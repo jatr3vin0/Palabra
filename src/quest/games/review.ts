@@ -30,8 +30,6 @@ export function mission(def: GameDef): GameDef {
             grade.call(c, ok, x, y, w, soft, choices);
             // A fixed board may ask another tile before the next lesson.
             if (!ok && w?.emoji && rec(w.id).refresh === "retry") {
-              c.setPrompt({ say: w.es, emoji: w.emoji });
-              c.say(w.es);
               markSeen(w.id);
             }
             blast.fire(ok, x, y);

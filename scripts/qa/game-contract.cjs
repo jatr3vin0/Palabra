@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false }) {
+async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -145,6 +145,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     const debug = () => scene.dbg();
     const draw = () => scene.draw(engine.g);
     draw();
+    let expected;
     let penalties = 0,
       actions = 0,
       frames = 0;
@@ -171,6 +172,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     const evidence = [];
     c.answer = function (...args) {
       if (lesson && !shown.has((args[3] ?? this.cur)?.es)) throw Error("Untaught answer");
+      if (!args[0]) expected = (args[3] ?? this.cur).es;
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
       // A fixed board can have fewer live choices than it had when drawn.
@@ -272,6 +274,16 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
     for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
+      if (!realtime && c.correcting) {
+        if (captureMiss) {
+          draw();
+          c.fx.draw(engine.g);
+          c.advanceCorrection(.4);
+          return {expected, penalties};
+        }
+        c.advanceCorrection(1/60);
+        continue;
+      }
       // A separate pointer test takes over at the first announcement.
       if (test === "approach" && rounds > 0) {
         engine.dpadHeld.clear();

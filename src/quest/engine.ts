@@ -40,7 +40,8 @@ export type Prompt = { say: string; es?: string; emoji?: string; en?: string; su
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
 export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
-export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
+export type Solution = Pick<Word, "id" | "es" | "en" | "emoji">;
+export type Hooks = { correction?(w: Solution | null): void; prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
 
 export interface Scene {
   update(dt: number): void;
@@ -87,6 +88,7 @@ export interface GameCtx {
   pool(): Word[];
   /** Unlocked words that have an honest picture (for games that draw the picture themselves). */
   picPool(): Word[];
+  deferCall?(text: string): boolean;
   round(n: number, o?: { mode?: Mode; speak?: boolean; from?: Word[] }): Round;
   setPrompt(p: Prompt): void;
   say(text: string): void;
@@ -192,7 +194,7 @@ export class Engine {
     };
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
-      if ((this.gate && !this.gate.open) || this.finger != null) return;
+      if (this.session?.correcting || (this.gate && !this.gate.open) || this.finger != null) return;
       if (e.isTrusted) canvas.setPointerCapture?.(e.pointerId);
       this.finger = e.pointerId;
       const p = this.toL(e);
@@ -247,6 +249,7 @@ export class Engine {
     on(document, "visibilitychange", interrupt);
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
+      if (this.session?.correcting) return;
       if (e.key === "Enter" && this.scene?.listening?.()) {
         e.preventDefault();
         if (!e.repeat) this.scene.resume?.();
@@ -335,7 +338,10 @@ export class Engine {
       this.last = now;
       const wait = (this.gate && !this.gate.open) || document.body.dataset.palHelp; // the pictures are still coming, or the help page is open
       this.t += dt;
-      if (!wait) { this.session?.tick(dt); this.pollPad(dt); this.scene?.update(dt); }
+      if (!wait) {
+        if (this.session?.correcting) this.session.advanceCorrection(dt);
+        else { this.session?.tick(dt); this.pollPad(dt); this.scene?.update(dt); }
+      }
       this.dpadHeld.seen(); this.keys.seen();
       const g = this.g;
       g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
@@ -457,6 +463,33 @@ export class Session implements GameCtx {
   private endAt = 0;
   private endWin = false;
   private done = false;
+  private correction?: { word: Solution; age: number; shown: boolean; ended?: number };
+  private readonly returns = new Map<string, number>();
+  get correcting(): boolean { return !!this.correction; }
+
+  // Independent clock. The crash particles still run, the world and the
+  // results countdown do not. A late audio callback owns only its own card.
+  advanceCorrection(dt: number): void {
+    const card = this.correction;
+    if (!card) return;
+    card.age += dt;
+    if (!card.shown && card.age >= .38) {
+      card.shown = true;
+      this.hooks.correction?.(card.word);
+      speakSpanish(card.word.es, undefined, () => { card.ended = card.age; });
+    }
+    if (card.age < 1.95 || (card.age < 9 && (card.ended === undefined || card.age < card.ended + .48))) return;
+    this.hooks.correction?.(null);
+    this.correction = undefined;
+    if (this.over) return;
+    if (this.afterCorrection) { const say = this.afterCorrection; this.afterCorrection = undefined; say(); }
+  }
+  private afterCorrection?: () => void;
+  deferCall(text: string): boolean {
+    if (!this.correction) return false;
+    if (text !== this.correction.word.es) this.afterCorrection = () => this.say(text);
+    return true;
+  }
   private practiced = new Map<string, Practiced>();
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[]) {
@@ -507,6 +540,7 @@ export class Session implements GameCtx {
     this.fx.burst = (x, y, color, n) => { burst.call(this.fx, x, y, color, n); if (!this.over && this.t - this.noisy > 0.06) { this.noisy = this.t; sfx("hit"); } };
   }
   say(text: string): void {
+    if (this.deferCall(text)) return;
     if (text !== this.cur?.es) told(text);
     speakSpanish(text);
   }
@@ -527,7 +561,22 @@ export class Session implements GameCtx {
       const ws0 = pickWords(n, from, avoid);
       return ws0.length < n ? pickWords(n, from) : ws0;
     };
-    let ws = draw(asked ? pics : src);
+    const bank = asked ? pics : src;
+    let ws = draw(bank);
+    // Recall a miss with unrelated choices in between. Fixed boards can
+    // already have recovered the word, in which case its ticket is gone.
+    if (this.returns.size) {
+      for (const [id, due] of this.returns) {
+        if (due > this.correct + this.wrong) continue;
+        const retry = bank.find(w => w.id === id);
+        if (!retry) continue;
+        const rest = pickWords(n - 1, bank.filter(w => !clash(w, retry)));
+        if (rest.length + 1 < ws.length) continue;
+        ws = [retry, ...rest];
+        this.returns.delete(id);
+        break;
+      }
+    }
     // A target that has a picture is asked with pictures, at every stage and every station (owner, 24 Dec: "more pictures than words"): it gets picture-only company.
     if (!asked && ws[0]?.emoji && n > 1) {
       const t = ws[0];
@@ -571,7 +620,7 @@ export class Session implements GameCtx {
     return round;
   }
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false, choices?: number): void {
-    if (this.over) return;
+    if (this.over || this.correcting) return;
     const w = word ?? this.cur;
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
@@ -594,7 +643,7 @@ export class Session implements GameCtx {
       }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
-      if (correct) pr.right++;
+      if (correct) { pr.right++; this.returns.delete(w.id); }
       else pr.wrong++;
       this.practiced.set(w.id, pr);
     }
@@ -617,15 +666,16 @@ export class Session implements GameCtx {
       this.wrong++;
       this.combo = 0;
       if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
-      if (w && !this.def.exam && this.curStage <= 1) this.fx.popup(x, y - 62, w.es, "#ffffff");
-      if (!this.scene.replay && w && !this.over) window.setTimeout(() => {
-        if (this.engine.session === this && this.cur === w && !this.over) this.say(w.es);
-      }, 350);
+      if (w && !this.def.exam) {
+        this.returns.set(w.id, this.correct + this.wrong + 2);
+        this.correction = { word: w, age: 0, shown: false };
+        if (w.emoji) warmPics([w.emoji]);
+      }
     }
     this.pushHud();
   }
   hurt(x: number, y: number): void {
-    if (this.over) return;
+    if (this.over || this.correcting) return;
     this.combo = 0;
     this.noisy = this.t;
     this.loseLife(x, y, "ouch");

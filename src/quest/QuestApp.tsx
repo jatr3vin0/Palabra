@@ -1,9 +1,10 @@
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "./observeSize";
+import { createPortal } from "react-dom";
 import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Prompt, type Result } from "./engine";
+import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Solution, type Prompt, type Result } from "./engine";
 import { artPic } from "./art";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
@@ -99,6 +100,7 @@ export function QuestApp(): ReactNode {
   const [path, setPath] = useState(false);
   const [settings, setSettings] = useState(false);
   const [picker, setPicker] = useState(false);
+  const [correction, setCorrection] = useState<Solution | null>(null);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [hud, setHud] = useState<Hud | null>(null);
   const [result, setResult] = useState<(Result & { gameId: string; first: boolean; chest?: { es: string; en: string }; said: string }) | null>(null);
@@ -300,7 +302,9 @@ export function QuestApp(): ReactNode {
     setHud(null);
     setPathRun(null);
     openSession(id, !!def.exam);
+    setCorrection(null);
     new Session(e, def, {
+      correction: setCorrection,
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => settle(id, r),
@@ -624,6 +628,19 @@ export function QuestApp(): ReactNode {
           commit();
         }}
         onDone={() => { setMeet(null); meet.go(); }} />}
+      {correction && screen === "play" && !onPath && createPortal(
+        <div data-solution={correction.es} className="fixed inset-0 z-[1450] flex touch-none items-center justify-center bg-[#061636]/65" onPointerDown={e => e.preventDefault()}>
+          <style>{`@keyframes revealAnswer{0%{transform:translateY(9px) scale(.94)}70%{transform:scale(1.045)}}
+            @media(prefers-reduced-motion:no-preference){[data-solution]>div{animation:revealAnswer .32s ease-out}}`}</style>
+          <div className={`relative flex items-center justify-center gap-4 rounded-[36px] border-[6px] border-emerald-300 bg-white p-5 text-center text-slate-900 shadow-[0_0_65px_#32f9ba90] ${wide ? "w-[74vw]" : "w-[78vw] flex-col"}`}>
+            <svg viewBox="0 0 52 52" aria-hidden className="absolute -right-3 -top-4 h-14 w-14"><circle cx="26" cy="26" r="24" fill="#008860" stroke="white" strokeWidth="3"/><path d="m14 26 8 8 16-17" stroke="white" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            {correction.emoji && <Pic e={correction.emoji} px={Math.floor(Math.min(innerWidth, innerHeight) * (wide ? .51 : .54))} />}
+            <div className={`min-w-0 font-black leading-tight ${wide ? "flex-1" : "w-full"}`}>
+              <Fit own text={correction.es} min={16} max={44} />
+              {!correction.emoji && <Fit own text={correction.en} min={14} max={25} className="text-slate-600"/>}
+            </div>
+          </div>
+        </div>, document.body)}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
       {screen === "play" && curGame === "frases" && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
         <SentenceCard key={prompt.say} line={prompt.say} />}

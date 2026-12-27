@@ -216,6 +216,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     setPrompt.call(c, p);
   };
   c.say = function (text) {
+    if (c.deferCall?.(text)) return;
     // A radio message must not replace a queued target on the voice player's single pending slot.
     if (protectedFor > 0) {
       if (text !== current?.target.es) deferred = text;
