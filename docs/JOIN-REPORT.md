@@ -352,3 +352,40 @@ This replaces the play-break design and measurements in section 3. Baseline 7544
 - Production build 0989b09c40. TypeScript passed, the build reported zero word problems and the existing large-bundle warning. The final `listen-check.cjs` sweep passed 1,210/1,210 cases across all 550 levels, with immediate and delayed openings. The delay is 12 simulated seconds. Nine board games use an idle-survival check in this suite. Other cases use painted positions, with extra cancellation, pulse and recovery probes.
 - WebKit on the final build passed 20 held-finger checks and 40 full touch flights across levels 1–10 at 393×668 and 741×323. That includes six deliberate first mistakes and twenty waits of at least 15 seconds at the landing deck. `pacific-live.cjs` used real-time browser touch taps and real media events. A new player met four forms, practised four, then answered eight in 58.48 seconds of game time. All eight in-flight clips started and ended in order. The gaps after the third and sixth answers were 10.13 and 10.14 seconds.
 - The preview on port 8169 served the exact built HTML, JS, CSS, worker and manifest over both loopback and Wi-Fi addresses. No new art or voice requests.
+
+## Finger play on the phone layouts
+
+Tested on Playwright WebKit at 393×668 and 741×323. A case uses the running game clock, hit testing on the canvas, touch pointer events across animation frames and at least one Playwright touchscreen tap. It checks for an actual correct answer, unexpected wrong answers, browser errors and input still held after release. The driver knows the requested word and observes painted positions. It uses existing learned words. This measures interaction samples, usually the first one or two answers with the play needed to reach them. It does not measure a child's understanding, full playthroughs of 1,100 levels, physical iPhone latency or time to display a pixel.
+
+### What broke and how to check it
+
+- **Shared arrows**. Sliding from left to right used to keep left pressed in both orientations. Keep pointer capture on the original button but transfer the direction under that thumb. A second thumb can hold another control. Sliding between unrelated actions cannot fire the second action. Clear held styling and movement pulses on resize, pause, visibility change and blur. The level 1 control sweep passed in both orientations for 42 games with arrows. The 13 others use direct touch. It checks real browser pointer capture with a mouse, simulated simultaneous touch, reversal, cancellation, pause and resize.
+- **Selva**. The drag handler required a hold that touch never set. A stationary tap still aims. Horizontal movement now runs, swiping up jumps and swiping down ducks. The 20 checks run to the next supply with a continuous contact, jumping at the pit.
+- **Piedras**. On level 7 in both orientations, the original raft missed all three steering beats and lost all three hearts with a moving finger on the glass. It now follows changes of lane through the landing and the ride. The 20 tests require all three beats without losing a heart, then a fresh tap for the next launch.
+- **Invasores**. Calling a word disarmed fire and also disabled steering until the finger lifted. The first sweep found nine zero-travel cases. Dismissing the demo and keeping the finger on the screen reproduced it consistently. Steering now uses the engine's current contact. Cancelling abandons the dock and clears pending fire. The test steers for 54 frames, cancels, waits 1.45 seconds for any stray answer and then taps a shelter.
+- **Conecta**. On level 6 a movement of only 8 by 3 CSS pixels within the right picture could trace a straight line through the wrong picture from a bend. Stay in destination mode until the finger leaves that cell. All 20 cases completed two routes, plus three extra level 6 runs each way. A separate driver error was expecting a single tap to turn every corner.
+- **Cápsulas and Escuadrón**. The renderer prepared a galaxy under a fully painted scene. Skip that work on painted levels and reuse small light brushes in the fallback sky. Before the change 20 of 40 samples had a frame gap above 100 ms. The immediate repeat had zero, as did four checks with the background images blocked. A WebKit GPU process also crashed in gradient rendering in the preliminary tap run. The incomplete Meteoros and Escuadrón checks passed on rerun, along with Cápsulas, both ways. The crash report alone cannot attribute that crash to a specific game.
+
+### Repeating the audit
+
+Run against the built preview using the project's Playwright installation. The result reader uses the last attempt for each game, level and orientation, even after a previous pass. It preserves previous outcomes in the history column. Input tests that waited passively at a crossing or hunt are recorded as failures. The corrected driver taps the launch arrow in Calle, hunts rivals and eggs in Justa, climbs shelves in Arcoíris, plays the bubble and snow fights and follows the next-move hint in Empuja using taps. It never calls scene.solve or writes player positions.
+
+```sh
+export QUEST_URL=http://127.0.0.1:8169/
+JOBS=1 SHOTS=/tmp/palabra-touch node scripts/qa/finger-check.cjs > /tmp/first.jsonl
+RETEST=/tmp/retest.json node scripts/qa/finger-results.cjs /tmp/first.jsonl > /tmp/first.csv
+CASES=/tmp/retest.json JOBS=1 node scripts/qa/finger-check.cjs > /tmp/again.jsonl
+node scripts/qa/finger-results.cjs /tmp/first.jsonl /tmp/again.jsonl > /tmp/touch.csv
+node scripts/qa/thumb-slide.cjs
+node scripts/qa/flight-drag.cjs
+```
+
+The timing screen flags a frame gap over 100 ms, 95th percentile frame interval over 33 ms, or a pointer event waiting over 80 ms for the next animation frame. These are retest thresholds. A functional pass can still have a timing flag. The first complete input matrix had 471 timing flags during parallel testing and unusually heavy system media activity. The retest queue includes every one of them. No system services were stopped.
+
+### Results on codex-join
+
+- Latest attempt per case, including retests. **1,100/1,100** functional passes, 550 upright and 550 sideways. All 55 games have exactly 20 cases. No contact left held, no browser error in the accepted runs. There were 3,047 trusted taps, 28,043 pointer moves and 1,653 correct answers in the latest samples. Sample duration ranged from 0.51 to 17.53 game seconds, with a median of 3.27. These are targeted interactions, often much shorter than a level.
+- All 471 flagged cases passed the input retest. 32 of those still had timing flags, so they ran once more on a single WebKit page. All 32 cleared. Across the resulting 249,036 measured intervals the median of per-case median frame times was 17 ms. The slowest per-case 95th percentile was 33 ms, the longest individual gap rounded to 100 ms and the longest event-to-frame wait rounded to 76 ms. These measurements include runs on intermediate builds for unchanged games. They do not guarantee constant 60 fps, especially under heavy load.
+- The early driver did not count trusted taps independently. All 140 cases that still lacked that evidence were repeated. The first long browser run stalled after 178 actual cases. Unstarted rows from shutting it down were excluded and the interrupted coverage was run again. Independent Escuadrilla drag-across-call checks passed 20/20.
+- TypeScript and the static build with ALLOW_MISSING_VOICE=1 passed. Build d0a4ead233 reported zero vocabulary problems and the existing bundle-size warning. The HTML, JavaScript, CSS and service worker on both port 8169 addresses matched the files on disk. No changes to voice, vocabulary, scoring or path files.
+- After 195/195 targeted gameplay regressions, ran `LEVELS=1-10 node scripts/qa/game-contract.cjs` on the final build. **4,230/4,230 passed**. Independently checked that each of 550 game-level pairs contained A, B, C, D and E. All 550 normal, 1,650 stress-word and 550 gamepad cases won. No wins in 930 ignore-the-words or 550 deliberate-wrong cases. This suite simulates the frame clock and controller in Chromium, independently of the real-time WebKit interaction samples.
