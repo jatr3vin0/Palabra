@@ -72,9 +72,9 @@ async function play({ id, level, view }) {
     if (kind === "cancel" || kind === "up") contacts.delete(pointer);
     return true;
   };
-  const tap = (pt) => {
-    if (pt && send("down", pt)) {
-      send("up");
+  const tap = (pt, finger = 31) => {
+    if (pt && send("down", pt, finger)) {
+      send("up", null, finger);
       last = now;
       return true;
     }
@@ -118,7 +118,8 @@ async function play({ id, level, view }) {
     } else if (pt[0] > 0 && pt[0] < innerWidth && pt[1] > 0 && pt[1] < innerHeight) send("move", pt);
   };
   const input = (d) => {
-    if (d) return tap(key(d));
+    // A second thumb can fire without lifting the steering contact.
+    if (d) return tap(key(d), 32);
     if (id === "defensor") return tap(pos(470, 831));
     if (id === "modulo") return tap(pos(360, 820));
     if (id === "capsulas") return tap(pic() || pos(360, 810));
@@ -361,7 +362,11 @@ async function play({ id, level, view }) {
           tap(pos(s.steer(i >= 0 && s.shuttered[i] ? -1 : i), 662));
         }
       } else if (id === "vuelo") {
-        const h = s.targetY + (s.feather ? (pick() - 1) * s.gap : 0);
+        if (s.feather) {
+          if (scene.listening?.() || gap > 1200) targetTap();
+          continue;
+        }
+        const h = s.targetY;
         if (!s.dead && gap > 100 && (s.ready || (s.y > h + 27 && s.v >= 0))) tap(pos(280, 658));
       } else if (id === "calle") {
         if (s.berthed && gap > 210) tap(pos(s.p.x, 428));
@@ -731,14 +736,15 @@ async function play({ id, level, view }) {
             to = Math.round(b.a);
           }
         }
-        if (charges && !dive && !live && bugs.some((m) => m.d > 0.78)) input();
-        if (live && wait > 1.28) {
-          to = ports[pick()];
-          if (state.target === to && state.tapped < 0 && Math.abs(diff(to)) < 0.15 && wait >= 3.7)
-            input();
+        if (live) {
+          hold(0, 0);
+          if (s.tapped < 0 && gap > 430) targetTap();
+        } else {
+          if (charges && !dive && bugs.some((m) => m.d > 0.78) && gap > 260) input("up");
+          if (dive) to = spikes.findIndex((s) => !s);
+          const off = diff(to);
+          hold(Math.abs(off) > 0.45 ? Math.sign(off) : 0, 0);
         }
-        if (dive) to = spikes.findIndex((s) => !s);
-        if (Math.abs(diff(to)) > 0.42) input(diff(to) > 0 ? "right" : "left");
       } else if (id === "ciempies") {
         const { x, y, tx, ty, live, marked, warn, chains, spiders } = state;
         let dest = x,
@@ -762,7 +768,9 @@ async function play({ id, level, view }) {
         const { ship, rocks, angle, bolts, immune, warp, live, warm, crystals, clear, dead } = state;
         const wrap = (n, w) => n - w * Math.round(n / w);
         const delta = (a) => wrap(a - angle, Math.PI * 2);
-        const distance = (r) => Math.hypot(wrap(r.x - ship.x, 720), wrap(r.y - ship.y, state.height));
+        const span =
+          engine.toL({ clientX: innerWidth, clientY: 0 }).x - engine.toL({ clientX: 0, clientY: 0 }).x;
+        const distance = (r) => Math.hypot(wrap(r.x - ship.x, span), wrap(r.y - ship.y, state.height));
         let aim = angle,
           best = Infinity;
         for (const r of rocks) {
@@ -770,7 +778,7 @@ async function play({ id, level, view }) {
             lead = d / 531;
           const a = Math.atan2(
             wrap(r.y - ship.y, state.height) + (r.vy - ship.vy) * lead,
-            wrap(r.x - ship.x, 720) + (r.vx - ship.vx) * lead,
+            wrap(r.x - ship.x, span) + (r.vx - ship.vx) * lead,
           );
           const cost = d - [19, 35, 57][r.size] + 28 * Math.abs(delta(a));
           if (cost < best) {
@@ -778,20 +786,19 @@ async function play({ id, level, view }) {
             aim = a;
           }
         }
-        if (live && warm < 1.6) {
-          const p = crystals[pick()];
-          aim = Math.atan2(p.y - ship.y, p.x - ship.x);
+        if (live) {
+          if (state.chosen < 0) targetTap();
+          continue;
         }
         if (!clear && !dead && !state.finale) {
-          if (live && warm < 1.6 && state.selected === pick() && state.chosen < 0) input();
-          else if (
+          if (
             immune < 0.3 &&
             warp &&
             (rocks.some((r) => distance(r) < [19, 35, 57][r.size] + 58) ||
               bolts.some((s) => s.hostile && distance(s) < 75))
           )
             input("down");
-          else if (Math.abs(delta(aim)) > 0.065) input(delta(aim) > 0 ? "right" : "left");
+          else guide(ship.x + 104 * Math.cos(aim), 208 + ship.y + 104 * Math.sin(aim));
         }
       } else if (id === "neon") {
         const { x, y, wells, gate, live, unlocked, relay, t } = s;
@@ -817,17 +824,16 @@ async function play({ id, level, view }) {
           tap(pos(360, 837));
         } else guide(Math.max(50, Math.min(670, x)), 746);
       } else if (id === "escalada") {
-        if (!state.death) {
-          const dest = state.landing(state.kit ? (pick() + state.offset) % choices : lane);
-          if (state.kit && !state.committed && pic() && gap > 300) {
-            swipe(pos(360, 740), pic());
-            continue;
-          }
-          if (state.ready || state.danger) input();
-          if (Math.abs(dest - state.aim) > 22.5) {
-            const d = dest > state.aim ? "right" : "left";
-            input(d);
-          }
+        if (s.death || s.finale) lift();
+        else if (s.kit) {
+          lift();
+          if (!s.committed && pic() && gap > 400) swipe(pos(360, 740), pic());
+        } else {
+          if (s.ready) {
+            lift();
+            if (gap > 170) input("up");
+          } else guide(s.landing(0), 665);
+          if (s.danger && gap > 230) input("up");
         }
       } else if (id === "aventura") {
         const {
@@ -869,23 +875,14 @@ async function play({ id, level, view }) {
         }
         hold(run, jump ? -1 : use ? 1 : 0);
       } else if (id === "zona") {
-        const { plane, dest, signal, relays, drift, guard, scroll, cycle } = state;
-        // Move to the tower showing the chosen engine item, even after a layout shuffle.
-        const tower = signal && relays[signal.options.indexOf(options[pick()])];
-        const aim = tower ? tower.x - drift : 360;
-        if (Math.abs(plane.x - aim) > 32 && Math.abs(dest.x - plane.x) < 6) {
-          const d = aim > plane.x ? "right" : "left";
-          input(d);
-        }
-        if (
-          (tower && state.armed && Math.abs(plane.x - aim) < 39) ||
-          (guard && scroll > 1930 && cycle >= 1.2)
-        ) {
-          input();
-        }
+        if (s.signal) targetTap();
+        else if (s.guard && s.scroll > 1930) {
+          lift();
+          if (gap > 380 && s.cycle >= 1.2) tap(pos(360, 410));
+        } else guide(360 + 76 * Math.sin(c.t), 680);
       } else if (id === "invasores") {
         if (s.loading) {
-          if (gap > 425) tap(pic());
+          targetTap();
         } else if (s.live) {
           const left = Math.min(...state.fleet.map((a) => a.x));
           const right = Math.max(...state.fleet.map((a) => a.x));
@@ -903,10 +900,11 @@ async function play({ id, level, view }) {
           }
           const threat = state.rain.find((p) => p.y > 744 && p.y < 916 && Math.abs(p.x - state.x) < 75);
           if (threat && !state.shield) aim = threat.x + (threat.x < 360 ? 98 : -98);
-          if (Math.abs(aim - state.x) > 26 && Math.abs(state.x - state.aim) < 5)
-            input(aim > state.x ? "right" : "left");
-          if (Math.abs(aim - state.x) <= 26) input("up");
-        } else if (gap > 220) input("up");
+          guide(Math.max(32, Math.min(688, aim)), 739);
+        } else {
+          lift();
+          if (gap > 350) input("up");
+        }
       } else throw Error("Missing touch strategy " + id);
     }
   } catch (e) {
@@ -993,9 +991,10 @@ async function worker(browser) {
   }
 }
 (async () => {
+  const jobs = Math.min(4, queue.length, Math.max(1, Number(env.JOBS || 1)));
   const browser = await { webkit, chromium }[browserName].launch();
   try {
-    await Promise.all(Array.from({ length: Math.min(4, Number(env.JOBS || 1)) }, () => worker(browser)));
+    await Promise.all(Array.from({ length: jobs }, () => worker(browser)));
   } finally {
     await browser.close();
   }
