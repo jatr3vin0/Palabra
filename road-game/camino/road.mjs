@@ -814,7 +814,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
     const breeze=Math.sin(s.t*2)
     for(let i=0;i<10;i++){
      const u=(s.travel*.019+i/10)%1,q=u*u,side=i%2?1:-1
-     const k=.66+q*1.45,dx=(273+771*q)*side,feet=q*453
+     const k=.66+q*1.45,dx=(273+771*q+score*17+beat*108)*side,feet=q*453
      const a=Math.min(1,u*7,(1-u)*9)
      prop('art:r-goldtree',dx,feet,267*k,343*k,a,.03*breeze)
      prop('art:tulips',dx-side*51*k,feet+46,213*k,145*k,a)
@@ -857,18 +857,30 @@ function portal(main    ,gates             ,setup            ,finish         ){
    }else if(setup.id===39){
     land(39,0)
     const sunrise=score*.11+exit*.45
-    const size=237+132*sunrise+232*exit
-    prop('city',0,18+exit*148,size*1.1,size,.48+sunrise)
-    for(let i=0;i<12;i++){
-     const side=i%2?1:-1,u=(s.travel*.017+i/12)%1,q=u*u,k=.64+1.76*q
-     const dx=side*(235+q*829+exit*121),base=33+q*428
-     const a=Math.min(1,9*u,7*(1-u))
-     prop('art:r-goldtree',dx,base,242*k,411*k,a)
-     prop('art:flowers',dx-side*43*k,base+35,207*k,115*k,a)
+    const size=348+162*sunrise+184*exit
+    prop('city',0,39+exit*148,size*1.2,size,.76+sunrise)
+    // Pass between paired towers. The last landings draw the two
+    // halves of the gate aside, leaving the procession in full view.
+    for(let i=0;i<3;i++){
+     const u=(s.travel*.013+i/3)%1,q=u*u,k=.62+1.73*q
+     const alpha=Math.min(1,9*u,7*(1-u))
+     for(const side of [-1,1]){
+      const dx=side*(267+q*862+exit*172),base=40+q*427
+      prop('castle',dx,base,291*k,361*k,alpha,0,side<0)
+      prop('flag',dx,base-297*k,98*k,127*k,alpha,.13*Math.sin(s.t*4+i),side<0)
+     }
     }
-    const door=272+172*exit
-    prop('art:doorgold',0,75+exit*68,door,door,1-exit)
-    prop('art:gateopen',0,75+exit*68,door,door,exit)
+    const shade=c.createLinearGradient(0,y-120,0,y+350)
+    shade.addColorStop(0,'#23134d00');shade.addColorStop(.66,'#251746b5');shade.addColorStop(1,'#2218403d')
+    c.fillStyle=shade;c.fillRect(L,y-120,FW,472)
+    const door=272+172*exit,open=Math.min(1,score*.18+exit)
+    prop('art:gateopen',0,75+exit*68,door,door,open)
+    for(const side of [-1,1]){
+     const slide=side*door*open*.46
+     c.save();c.beginPath();c.rect(x+slide,y-door,side*door*.52,door+182);c.clip()
+     prop('art:doorgold',slide,75+exit*68,door,door,1-open)
+     c.restore()
+    }
     if(setup.finale){
      const near=wide?259:185
      for(const side of [-1,1]){
