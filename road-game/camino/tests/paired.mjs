@@ -503,3 +503,22 @@ for(const id of [30,39]){
  assert.equal(s.phase,3)
  assert.equal(s.lives,hearts)
 }
+
+// On every rescue, walking into a star waits for the action button.
+// Tapping repeatedly must let the first star reach its balloon.
+let rescues=0
+for(const c of entries)if(!c.words){
+ const g=platform(c,1,()=>{}),s=g.s
+ const tasks=c.sections.flatMap((r,room)=>r.words.map((w,index)=>({w,room,index})))
+ const n=tasks.findIndex(({w})=>w[3].some(p=>p[3]==='rescue'))
+ if(n<0)continue
+ const {w,room,index}=tasks[n],steps=w[3].filter(p=>!['wrong','falseBlock','other'].includes(p[3]))
+ const phase=steps.findIndex(p=>p[3]==='rescue'),[x,y]=steps[phase]
+ Object.assign(s,{paired:true,engaged:true,n,room,index,phase,x:x-1,y,ground:true})
+ for(let i=0;i<120;i++)g.step(1/120,1)
+ assert(s.x<x&&x-s.x<=.57&&s.phase===phase,c.name+' star passed')
+ for(let i=0;i<60&&s.phase===phase;i++){g.down();g.step(1/120,0)}
+ assert.equal(s.phase,phase+1,c.name+' star stalled')
+ rescues++
+}
+assert(rescues>=14)

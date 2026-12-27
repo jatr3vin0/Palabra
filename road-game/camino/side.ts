@@ -259,7 +259,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'mix':s.carry='purple';break;
     case 'power':s.carry=k==='egg'?'meal':k;flash('¡Fuerza de miel!');break;
     case 'dish':s.carry='plate';flash('Plato lleno');break;
-    case 'rescue':s.projectile='star';s.throwX=x;s.throwY=y;return;
+    case 'rescue':if(s.paired&&s.projectile)return;s.projectile='star';s.throwX=x;s.throwY=y;return;
     case 'bird':if(peak&&Math.cos(s.clock*2)<-.3){refused('Espera la ventana');return}break;case 'plant':break;
     case 'blast':s.projectile='sparkBomb';s.throwX=x;s.throwY=y+1;return;
     case 'ferry':s.vehicle=k;s.boat=arg!;s.x=x;s.y=y;return;
@@ -545,10 +545,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
-  if(!pictureRun&&(course.id!==2||s.phase)&&(solidActions.has(op)||tile&&k!=='U')&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+  if(!pictureRun&&(course.id!==2||s.phase)&&(solidActions.has(op)||tile&&k!=='U'||s.paired&&op==='rescue'&&!s.projectile)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
-  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&(solidActions.has(op)||tile&&k!=='U')&&
+  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&(solidActions.has(op)||tile&&k!=='U'||s.paired&&op==='rescue'&&!s.projectile)&&
      Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
    s.x=x+Math.sign(priorX-x)*.56;s.vx=0
    if(pictureRun){down();send('autoPress');return}

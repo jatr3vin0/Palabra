@@ -31,6 +31,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fffcd7','#ffbe42','#290b3a'], // Promise
   ['#fff8df','#ffc23d','#265486'], // the shepherds’ glass
   ['#fff4d1','#ffb836','#481939'], // warning flags
+  ['#ffefb9','#ffb73f','#111540'], // lights on Mount Caution
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -526,6 +527,36 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      const fall=1-done
      prop('stone',dx+51*fall,level+79+fall*347,134,119,.84*fall,fall*7)
      prop('dove',dx*(1+exit*.39)+s.pick*strike*88,-91-116*strike-142*exit+19*Math.sin(s.t*6+j),104,89,done,.15*strike,j>2)
+    }
+   }else if(setup.id===33){
+    const dawn=score*.065+exit*.65
+    land(33,0);land(31,0,dawn)
+    const mist=c.createLinearGradient(0,y-201,0,y+309)
+    mist.addColorStop(0,'#10122937');mist.addColorStop(.56,'#6c93c87d');mist.addColorStop(1,'#09192de0')
+    c.save();c.globalAlpha=1-dawn;c.fillStyle=mist;c.fillRect(L,T,FW,FH);c.restore()
+    prop('moon',93,-152,137,138,1-dawn)
+    for(let i=0;i<12;i++){
+     const side=i%2?1:-1,u=(i/12+s.travel*.021)%1,q=u*u,k=.58+q*1.55
+     const dx=side*(254+q*832),feet=32+q*495
+     const a=Math.min(1,8*u,8*(1-u))
+     prop('pine',dx,feet,284*k,416*k,a)
+     prop('grave',dx-side*62*k,feet+14,132*k,126*k,a)
+     prop('firefly',dx-side*107*k,feet-26+46*Math.sin(s.t*3+i),42*k,47*k,a)
+    }
+    prop('cast:conocimiento',0,-11,166,226)
+    for(const side of [-1,1]){
+     const meet=side*((wide?329:212)-exit*81)
+     prop('neighbor',meet,53,141,179,.59+dawn,0,side>0)
+    }
+    if(setup.finale)for(let i=0;i<5;i++){
+     const lit=Math.min(1,Math.max(0,score-i))
+     const up=hit&&i===sparks-1?beat:0
+     const dx=(i-2)*(wide?136:103)+16*Math.sin(s.t*2+i)
+     const feet=81+15*Math.cos(s.t*3+i)-lit*95-exit*(116+42*(i%2))
+     c.save();c.shadowColor='#ffb725';c.shadowBlur=29*lit+21*up
+     prop('lamp',dx,feet,97,139,.26+lit,.11*Math.cos(s.t+i))
+     if(up>0)prop('star',dx+(s.pick*184-dx)*(1-flight),feet+252*(1-flight)-99*up,125,115,up,flight*6)
+     c.restore()
     }
    }
   }else if(mist&&painter){

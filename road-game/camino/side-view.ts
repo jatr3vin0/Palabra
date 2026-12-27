@@ -1027,6 +1027,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  // Stand beside the patient so the robe never covers the dressing.
  const treating=s.paired&&op==='pull'&&!!arg
  const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
+ if(s.tombs&&s.paired&&painter){
+  for(const e of s.echoes)if(e.room===s.room&&e.action==='rescue'&&t-e.time<3&&Math.abs(e.x-s.x)<v){
+   const u=(t-e.time)/3
+   c.save();c.translate(X(e.x-.75+Math.sin(u*7)),Y(e.y+.33+u*5))
+   c.globalAlpha=1-u;c.shadowBlur=size;c.shadowColor='#ffca43'
+   painter.prop(c,'lamp',size*1.36,size*1.5,t);c.restore()
+  }
+ }
  if(s.paired&&s.abyss&&!s.n&&painter){
   if(X(18)<W+size&&X(24)>-size){
    for(let j=0;j<3;j++){
@@ -1115,7 +1123,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
 
  }
- if((s.maul||s.palace||s.cavern||s.inn||s.trial||s.prison||s.mounts||s.abyss||s.tombs||s.trellis||s.city)&&op==='rescue')paint(tx,ty+3,'balloon',1.6)
+ // Keep the balloon below the voice strip and the traveller beside
+ // the launch point. The star meets the tether even on a short display.
+ const rescueHeight=clamp((Y(ty)-top)/size-1.64,1.26,3)
+ if(s.paired&&op==='rescue'&&painter&&!s.picking&&X(tx)>-size*3&&X(tx)<W+size*3){
+  const dx=s.x<=tx?1:-1
+  c.save();c.translate(X(tx+dx*1.54),Y(ty))
+  if(dx>0)c.scale(-1,1)
+  painter.prop(c,'wave',size*1.53,size*2,t);c.restore()
+  c.save();c.translate(X(tx),Y(ty+rescueHeight))
+  c.shadowBlur=size*.5;c.shadowColor='#ffca43';painter.prop(c,'balloon',size*1.4,size*1.55,t);c.restore()
+ }else if(!s.paired&&(s.maul||s.palace||s.cavern||s.inn||s.trial||s.prison||s.mounts||s.abyss||s.tombs||s.trellis||s.city)&&op==='rescue')paint(tx,ty+3,'balloon',1.6)
  if((s.maul||s.palace||s.cavern)&&op==='traffic')text(s.clock%4<2.45?'VERDE':'ROJO',X(tx),seen(Y(ty+3.2)),signFilter?30:18,s.clock%4<2.45?'#4aff82':'#ff655d')
  if(op==='winches'&&!s.winch)paint(92,4,'lever',1.35);
  if(op==='harvest')for(let j=-2;j<=2;j++)paint(tx+j*1.18*(1-s.charge),ty+(3.6-.31*j*j)*(1-s.charge),'coin',.77);
@@ -1128,7 +1146,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    line(cream,4,X(x-.26),Y(8.3),X(x+.24),Y(8.74));
    }
   }
-  if(op==='rescue')paint(tx,ty+3,'balloon',1.6)
+  if(!s.paired&&op==='rescue')paint(tx,ty+3,'balloon',1.6)
  }
  if(s.pair){
   paint(s.x,s.y,'lift',1.5);
@@ -1149,6 +1167,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(m==='rescue'&&s.paired){
+   if(!s.projectile)paint(x,y+.38,'star',1.33)
+   continue
+  }
   if(m==='spell'&&s.paired&&painter){
    const height=2.36+.09*Math.sin(5*t)
    c.save();c.translate(X(x),Y(y+height))
@@ -1201,7 +1223,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  else if(s.chaser>=0)paint(s.chaser,s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
  if(s.dust&&s.n===6&&!s.lit)at(X(52),Y(0),size*.049,()=>{c.globalAlpha=.5;draw('mouse')});
- if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
+ if(s.projectile)paint(s.throwX,s.paired&&op==='rescue'?ty+(s.throwY-ty)*rescueHeight/3:s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
  const doze=s.paired&&s.arbor&&s.room===4&&art==='chair'?Math.min(1,s.charge/1.36):0

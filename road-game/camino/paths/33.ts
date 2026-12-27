@@ -1,6 +1,6 @@
 import {scenePath} from '../side-script.ts'
 export const tombs=scenePath(33,'Las Tumbas del Monte Cautela','El Precipicio del Error','El Castillo y los Montes',`
-La hilera de piedra|96
+La hilera de piedra|96|4|3
 3:45:3 27:83:6 50:93:3
 9:0:grave 16:0:shard 30:3:grave 41:3:grave 55:0:grave 72:6:grave 89:0:grave
 apoyar|Para apoyar al grupo libera a los dos viajeros de los globos sobre las lápidas.|Busca dos estrellas a la altura de las figuras.|12:3:star:rescue 28:3:star:rescue
