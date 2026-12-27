@@ -5852,8 +5852,11 @@ function platform(course         ,seed       ,send                              
   // Keep the partner in view through both arcs, then grade the landing.
   if(s.paired&&op==='bird'&&hold&&near(x,y)&&(!peak||Math.cos(s.clock*2)>=-.3)){down();return}
   if(s.paired&&op==='echo'){
-   // A tolling bell stops forward pressure, never pulls a player back.
-   if((s.echo||s.ground&&near(x,y,.58))&&axis>0){axis=0;s.vx=0}
+   // Slow the approach to the two jumps only while walking toward them.
+   if(axis&&(s.echo||s.ground&&near(x,y,.58))){
+    const d=x-s.x
+    if(axis*d>=0)axis=Math.sign(axis)*clamp(Math.abs(d)*3-s.vx*Math.sign(axis)*.07,0,Math.abs(axis))
+   }
    if(s.echo===2){
     s.buffer=0
     if(s.ground){s.echo=0;earn();return}
