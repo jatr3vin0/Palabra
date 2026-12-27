@@ -141,7 +141,7 @@ function written(target: Word): PortalGate["options"] {
   }));
   return Math.random() < .5 ? pair : pair.reverse();
 }
-export function linkPath(k: number, words: string[], leave: () => void): Link {
+export function linkPath(k: number, words: string[], leave: () => void, pathWords: Paths["pathWords"]): Link {
   readyRoad(k);
   // Keep the road's exact spoken spelling as the lookup key, but report the
   // canonical id (e.g. vestido and el vestido share one learning record).
@@ -179,6 +179,14 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     practiced.set(w.id, p);
   };
   const byId = new Map(own.map((w) => [w.id, w]));
+  // The engine stores one id for both forms. If it brings a learned
+  // word back from an earlier road, keep the latest recorded road
+  // form (e.g. el escudo) until a new task teaches a different form.
+  const priorForm = new Map<string, string>();
+  for (let i = 0; i < k; i++) for (const es of pathWords(i)) {
+    const w = BY_ES.get(es);
+    if (w) priorForm.set(w.id, es);
+  }
   const answered = (w: Word, ok: boolean, meet: boolean, assisted = false) => {
     if (meet) markSeen(w.id); else record(w.id, ok, assisted);
     onAnswer(w.id, ok, { game, meet, assisted });
@@ -198,6 +206,10 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     // spelling. Keep its id and position, and replay the version he heard.
     const again = byId.get(ws[0].id);
     if (!own && again && hasClip(again.es)) ws[0] = again;
+    else if (!own && !isNew(rec(ws[0].id))) {
+      const es = priorForm.get(ws[0].id);
+      if (es && hasClip(es)) ws[0] = { ...ws[0], es };
+    }
     const target = ws[0], stage = stageOf(target.id);
     asked.push(target.id);
     const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)

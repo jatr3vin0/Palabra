@@ -96,7 +96,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
     Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit()));
+      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit(), m.pathWords));
       pics.current = l.pics;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
