@@ -1,6 +1,6 @@
 // A tap identifies the physical object in the rendered frame. Navigation receives
 // only that object's index, never the solution, and the scene still owns collisions.
-import type { GameCtx, GameDef, Round, Dir } from "../engine";
+import type { GameCtx, GameDef, Round, Dir, Pt } from "../engine";
 import { onStage, stageX, stageY } from "../stage";
 import { ringBoard } from "../draw";
 import { steer } from "../hero";
@@ -61,12 +61,13 @@ export function withListening(game: GameDef): GameDef {
       let active: Round | undefined;
       let buffered: Dir | undefined;
       let action = false;
-      let captured = false;
+      let captured = false, sliding = false;
       let count = 0;
       let started = false;
       const badges: Badge[] = [];
       const { round, answer, item } = c;
       c.round = function (...args) {
+        sliding = false;
         active = round.apply(c, args);
         action = false;
         s.choice = buffered = undefined;
@@ -138,28 +139,38 @@ export function withListening(game: GameDef): GameDef {
         };
       if (dir) scene.dir = (d) => press(d);
       if (act) scene.act = () => press("act");
+      // In the lens and ledge games the pilot can slide below a row
+      // to aim. Only releasing over a picture commits that drag.
+      const slide = game.id === "rayo" || game.id === "escalada";
+      function pictureAt(p: Pt) {
+        if (!s.follow || !active) return;
+        let best = Infinity, word: Token | undefined;
+        for (let i = 0; i < count; i++) {
+          const b = badges[i];
+          const distance = Math.hypot(p.x - b.x, p.y - b.y);
+          if (distance <= b.radius && distance < best) {
+            best = distance;
+            word = b.word;
+          }
+        }
+        return word;
+      }
+      function select(word: Token, p: Pt) {
+        s.choice = word;
+        s.select?.(word);
+        buffered = undefined;
+        action = false;
+        c.sfx("tick");
+        c.fx.burst(p.x, p.y, "#58f4ff", 10);
+      }
       scene.down = (p) => {
         s.waiting = false;
         s.acted = true;
-        captured = false;
-        let best = Infinity;
-        if (s.follow && active)
-          for (let i = 0; i < count; i++) {
-            const b = badges[i];
-            const distance = Math.hypot(p.x - b.x, p.y - b.y);
-            if (distance <= b.radius && distance < best) {
-              best = distance;
-              s.choice = b.word;
-              captured = true;
-            }
-          }
-        if (captured) {
-          if (s.choice) s.select?.(s.choice);
-          buffered = undefined;
-          action = false;
-          c.sfx("tick");
-          c.fx.burst(p.x, p.y, "#58f4ff", 10);
-        } else {
+        sliding = false;
+        const word = pictureAt(p);
+        captured = !!word;
+        if (word) select(word, p);
+        else {
           s.choice = undefined;
           down?.call(scene, p);
         }
@@ -168,12 +179,14 @@ export function withListening(game: GameDef): GameDef {
         // A continuing drag is input, even if the question arrived between
         // two moves. Mouse hover and an unmoving finger still allow listening.
         if (!captured && move && c.ptr.down) {
+          sliding = slide && !!active;
           s.waiting = false;
           s.acted = true;
         }
         if (!captured) move?.call(scene, p);
       };
       scene.cancel = (p) => {
+        sliding = false;
         if (captured) s.choice = undefined;
         if (!captured) (cancel ?? up)?.call(scene, p);
         captured = false;
@@ -182,7 +195,12 @@ export function withListening(game: GameDef): GameDef {
         // Letting go counts as playing, even when the finger went down before this word was called.
         s.waiting = false;
         s.acted = true;
-        if (!captured) up?.call(scene, p);
+        if (!captured) {
+          const word = sliding && pictureAt(p);
+          if (word) select(word, p);
+          up?.call(scene, p);
+        }
+        sliding = false;
         captured = false;
       };
       scene.draw = (g) => {

@@ -608,13 +608,18 @@ export function ascent(c: GameCtx, radio = false) {
     update,
     solve,
     down(p: Pt) {
-      steer(p);
-      cast();
+      if (kit) aim = rows[next][p.x < 242 ? 0 : p.x > 478 ? 2 : 1].x;
+      else {
+        steer(p);
+        cast();
+      }
     },
     destroy: unmount,
     act: () => (ready ? steer({ x, y: 913 }) : cast()),
     move(p: Pt) {
-      if (c.ptr.down && !kit) steer(p);
+      if (!c.ptr.down) return;
+      if (kit) aim = rows[next][p.x < 242 ? 0 : p.x > 478 ? 2 : 1].x;
+      else steer(p);
     },
     dir(d: Dir) {
       if (d === "up") return ready ? steer({ x, y: 913 }) : cast();

@@ -624,7 +624,10 @@ export function siege(c: GameCtx, radio = false) {
       } else steer(p);
     },
     move(p: Pt) {
-      if (c.ptr.down && !crate && p.y < 846) steer(p);
+      if (!c.ptr.down) return;
+      if (crate) {
+        if (tapped < 0) focus = p.x < 240 ? 0 : p.x > 480 ? 2 : 1;
+      } else if (p.y < 846) steer(p);
     },
     dbg: () => ({
       t,

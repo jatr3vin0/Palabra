@@ -2,7 +2,7 @@
 // Check idle survival and taps at the positions actually painted on screen.
 const { play } = require("./game-contract.cjs");
 const { chromium, devices } = require("playwright");
-async function probe({ id, level, late, arrival, pulse, recover=false }) {
+async function probe({ id, level, late, arrival, pulse, drag=false, recover=false }) {
   const q = __quest,
     engine = q.engine;
   if (!arrival) {
@@ -111,8 +111,24 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
           if (board) break;
           eligible = true;
           if (pos) {
-            scene.down?.(pos);
-            scene.up?.(pos);
+            if (drag) {
+              // Slide from below the cards, cancel once as on rotation,
+              // then release on the painted target. No fresh down on it.
+              for (const cancel of [true, false]) {
+                const origin = { x: 360, y: 740 };
+                engine.ptr = { ...origin, down: true };
+                scene.down(origin);
+                scene.move(pos);
+                engine.ptr.down = false;
+                if (cancel) {
+                  scene.cancel(pos);
+                  if (answers.length) throw Error("Cancelled drag submitted an answer");
+                } else scene.up(pos);
+              }
+            } else {
+              scene.down?.(pos);
+              scene.up?.(pos);
+            }
             // A defensive pulse during a beam approach must preserve the chosen lens.
             if (pulse && id==="rayo") scene.dir("down");
             tap = true;
@@ -142,7 +158,7 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
   const covered = start >= 0;
   const pass =
     covered && !waitingDamage && (id !== "bombas" || !damage) && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
-  return { id, level, late, pulse, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
+  return { id, level, late, pulse, drag, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
 }
 (async () => {
   const browser = await chromium.launch();
@@ -153,7 +169,8 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
     const ids = process.argv.length > 2 ? process.argv.slice(2) : await p.evaluate(() => __quest.games);
     for (const id of ids)
       for (const level of (process.env.LEVELS || "1").split(",").map(Number))
-        for (const late of [true, false]) {
+        for (const late of [true, false])
+        for (const drag of (["rayo", "escalada"].includes(id) ? [false, true] : [false])) {
           let arrival;
           if (["escalada", "vuelo", "aventura", "defensor"].includes(id)) {
             await p.evaluate(() => {
@@ -174,7 +191,7 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
             if(!result.pass)process.exitCode=1;
           }
           for (const pulse of id === "rayo" || id === "tuberias" ? [false, true] : [false]) {
-            const result = await p.evaluate(probe, { id, level, late, arrival, pulse });
+            const result = await p.evaluate(probe, { id, level, late, arrival, pulse, drag });
             console.log(JSON.stringify(result));
             if (!result.pass) process.exitCode = 1;
           }
