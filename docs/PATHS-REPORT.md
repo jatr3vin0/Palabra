@@ -87,6 +87,11 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 33 | 16 | 145.76 | 6.60 / 6.57 | 16.76–19.24 |
 | 34 | 16 | 145.79 | 6.70 | 18.08–18.64 |
 | 35 | 16 | 146.09 | 6.60 / 6.63 | 17.09–18.64 |
+| 36 | 16 | 146.12 | 6.63 | 17.89–18.64 |
+| 37 | 16 | 145.79 | 6.60 | 17.82–19.27 |
+| 38 | 16 | 146.03 | 6.90 | 16.53–19.54 |
+| 39 | 16 | 146.09 | 6.60 / 6.57 | 17.72–18.64 |
+| 40 | 16 | 145.83 | 7.89 | 18.02–18.74 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -102,6 +107,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 26–30 · A curling feather trail leads back to the roof. C5 fixed for contrast and depth on 28. The crystal grows on approach and sheds facets on landing. The straight track still repeats. On 29 five coins lead into the bag, then the flooded canal gives 30 a change of pace.
 
 31–35 · The desk lights up one step at a time and the bird waits by the paper above the ledge. The coin arc leads back to the chest on 33. The balloon flight and amber split read better in portrait. On 34 the long blue corridors could use more variety.
+
+36–40 · C3 fixed. Reproduced the matching orchards. On 38 the branches part with each splash. On 40 the city is closer, towers pass on both sides and a shaded lane separates the signs. Two earned landings open the gold gate for the procession. The river crossing on 39 remains my strongest finish.
 
 ## Earlier check before the action rhythm
 
