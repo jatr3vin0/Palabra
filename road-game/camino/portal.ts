@@ -44,8 +44,8 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
-   learn=(gate.fresh?1.3:.08)+(setup.intro&&!turn?3.4:0)
-   flight=setup.finale?Math.max(1.46,1.76-turn*.025):gate.fresh?1.96:1.62
+   learn=(gate.fresh?1.3:.045)+(setup.intro&&!turn?3.4:0)
+   flight=setup.finale?Math.max(1.46,1.76-turn*.025):gate.fresh?1.96:1.48
    return
   }
   learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
@@ -194,13 +194,13 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    if(turn+1<gates.length&&!s.last){
     // Let the corrected word finish, with a short beat to see the
     // right sign. A short word need not occupy a full sentence.
-    const ready=s.right?age>=(setup.swift?.435:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
+    const ready=s.right?age>=(setup.swift?.345:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
     if(ready)onward()
    }
-   else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
+   else if(age>=(s.right?setup.swift?.5:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?(setup.id===39?2.48:1.22):.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?(setup.id===39?2.48:1.22):setup.swift?.36:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */

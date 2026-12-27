@@ -179,8 +179,8 @@ function portal(main    ,gates             ,setup            ,finish         ){
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
-   learn=(gate.fresh?1.3:.08)+(setup.intro&&!turn?3.4:0)
-   flight=setup.finale?Math.max(1.46,1.76-turn*.025):gate.fresh?1.96:1.62
+   learn=(gate.fresh?1.3:.045)+(setup.intro&&!turn?3.4:0)
+   flight=setup.finale?Math.max(1.46,1.76-turn*.025):gate.fresh?1.96:1.48
    return
   }
   learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
@@ -329,13 +329,13 @@ function portal(main    ,gates             ,setup            ,finish         ){
    if(turn+1<gates.length&&!s.last){
     // Let the corrected word finish, with a short beat to see the
     // right sign. A short word need not occupy a full sentence.
-    const ready=s.right?age>=(setup.swift?.435:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
+    const ready=s.right?age>=(setup.swift?.345:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
     if(ready)onward()
    }
-   else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
+   else if(age>=(s.right?setup.swift?.5:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?(setup.id===39?2.48:1.22):.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?(setup.id===39?2.48:1.22):setup.swift?.36:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -19687,7 +19687,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(starter?[8,12,16,20,23]:light?[tasks.length-13,tasks.length-8,tasks.length-3]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
+ const stops=new Set(starter?[8,12,16,20,23]:light?[8,12,16,tasks.length-6,tasks.length-3,tasks.length-1]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
  let asked=0,gateway                               =null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
@@ -19706,36 +19706,23 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(identity(es))??-99)-wallTime()):0}
  function recallFlight(){
   finalFlight=true
-  if(starter){
-   const review=deck.filter(w=>count(w)<3||missedWords.has(w))
-   const older=deck.filter(w=>!review.includes(w)&&!cooldown(w)&&!recent.includes(identity(w)))
-   const close=host.recall ([...review,...older],true)
-   const final=close.slice(0,Math.max(5,review.length))
-   for(const w of review)if(!final.some(g=>g.es===w))final.unshift(close.find(g=>g.es===w) )
-   if(!enterFlight(final,true)&&side)game.finish()
-   return
-  }
-  const words=plan
-  // The final run builds from older targets to the newest. Each of the
-  // five newest returns again after the intervening gates.
-  const order=[-11,-10,-9,-8,-5,-4,-3,-2,-7,-1,-6].map(offset=>words.length+offset)
-  const flight=host.recall (order.map(i=>words[i]),false)
-  for(const pending of deferred.values())if(!flight.some(g=>g.id===pending.id))flight.push(pending)
-  deferred.clear()
-  const final=host.recall (words.slice(-5),true)
-  // Each outstanding miss gets a return. The last eleven already
-  // fly past at the end. Do not duplicate them inside the same flight.
-  const missed=host.recall ([...missedWords].filter(w=>!flight.some(g=>g.es===w)),true)
-  if(!enterFlight([...flight,...missed,...final],true)&&side)game.finish()
+  // The last five words were previewed in the middle of the road.
+  // Their next appearance was a safe physical try. Now win the escape.
+  const review=deck.filter(w=>count(w)<3||missedWords.has(w))
+  const older=deck.filter(w=>!review.includes(w)&&!cooldown(w)&&!recent.includes(identity(w)))
+  const needed=host.recall (review,true)
+  const extra=host.recall (older,true).slice(0,Math.max(0,5-needed.length))
+  const final=[...needed,...extra]
+  if(!enterFlight(final,true)&&side)game.finish()
  }
  function openGateway(){
   stops.delete(s.n)
-  // the words of the stretch just walked: they were shown on the road, here they are asked
-  const until=light?s.n-8:s.n
-  const met=starter?deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!recent.includes(identity(w))&&cooldown(w)<=.5)
-    .sort((a,b)=>Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,5)
+  const until=s.n
+  const met=light?deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!recent.includes(identity(w))&&cooldown(w)<=.5&&(starter||count(w)<3||missedWords.has(w)))
+    .sort((a,b)=>count(a)-count(b)||Number(missedWords.has(b))-Number(missedWords.has(a))||(spokenAt.get(identity(a))??0)-(spokenAt.get(identity(b))??0)).slice(0,5)
     :[...new Set(plan.slice(asked,until))]
-  const one=host.gates?null:host.gate?.(),gates=host.gates?host.gates(met):one?[one]:[]
+  const tunnel=!light||s.n===8||s.n===16||s.n===tasks.length-3
+  const one=host.gates?null:host.gate?.(),gates=host.gates?tunnel?host.gates(met):[]:one?[one]:[]
   asked=until
   if(light)gates.push(...host.recall (met.filter(es=>!gates.some(g=>g.es===es)),false))
   if(light){
@@ -19955,11 +19942,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
   const runLesson=starter&&course.id===0&&s.n===1
-  if(runLesson||light&&!starter&&s.n>=5){
-   const es=runLesson?'corre':plan[s.n-5]
+  const glimpse=light&&!starter&&s.n>=5&&s.n<10
+  const es=runLesson?'corre':glimpse?plan[plan.length-10+s.n]:
+   light&&!starter&&s.n>=10?plan.slice(0,s.n).find(w=>count(w)===2&&!cooldown(w)):undefined
+  if(es){
    const option=host.pair (es,'',[...shownHere]).find(o=>o.right)
    if(option){
-    if(runLesson)host.introduce?.(es)
+    if(runLesson||glimpse)host.introduce?.(es)
+    countWord(es)
     returning={option,es,at:wallTime(),until:wallTime()+9}
     host.stripChanged?.()
     speakReturn(returning)
