@@ -1,3 +1,4 @@
+import { vista, closeWalker } from "./distance";
 import { across, more, stage } from "../stage";
 import { art, floor } from "./paint";
 import { navigate, reading } from "./listening";
@@ -29,7 +30,7 @@ const W = 9,
 const dirs = ["left", "up", "down", "right"],
   arrows = ["←", "↑", "↓", "→"];
 const X = (pos: number) => 72 + (pos % W) * S,
-  Y = (pos: number) => 257 + Math.floor(pos / W) * 61;
+  Y = (pos: number) => (stage.wide ? 257 : 316) + Math.floor(pos / W) * 61;
 function adjacent(i: number, d: number) {
   if ((d === 0 && i % W === 0) || (d === 3 && i % W === W - 1) || (d === 1 && i < W) || (d === 2 && i >= W * (H - 1)))
     return -1;
@@ -66,6 +67,7 @@ export function mine(c: GameCtx, radio = false) {
   const zone = Math.min(9, level - 1);
   const terrain = ["earth","desert","meadow","brick","cave","snow","wood","metal","dungeon","lava"][zone];
   const local = ["digger1","crab","e-beetle","bat","giant1","dragonblue","digger2","giant3","horned1","dragonred"][zone];
+  const shaft = vista(["mine","desert","ruins","site","cave","snow","waterworks","station","castle","volcano"][zone], "lamp", "crystal");
   const ore = ["gemgreen","rock","mushroom","brick","crystal","icerock","ropevine","e-rails","gemblue","redrock"][zone];
   const full = c.lives;
   let streak = 0, repairs = 0, lastShaft = -1, same = 0, pursuit: Beast | undefined;
@@ -650,7 +652,20 @@ export function mine(c: GameCtx, radio = false) {
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
     const painted = floor(g, terrain, stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 330, dim: level === 1 ? 0.1 : 0.41 });
-    if (painted) for (let i = 0; i < more(16); i++) art(g, ore, across(i * 293), ((i * 311) % 680) + 210, 24 + (i % 4) * 5, { alpha: 0.34 });
+    shaft(g, 823, 208, time);
+    if (painted) {
+      // Mineral seams run below the tunnels. Every pocket has its own glint.
+      for (let i=0;i<more(6);i++) {
+        const u=across(22+i*283), v=310+(i*139)%422;
+        art(g,ore,u,v,64+(i%3)*12,{alpha:.44,rot:i*.4});
+        art(g,ore,u+36,v+21,38,{alpha:.55,rot:i*.4+.5});
+        oval(g,u-3,v-17,2+Math.sin(time*2+i),3,"#fffac6af");
+      }
+      if (!stage.wide) {
+        line(g,0,890,720,890,"#261a28",10);
+        art(g,"minecart",231+72*Math.sin(time*.53),888,84,{at:1});
+      }
+    }
     for (let i = 0; !painted && i < more(130); i++) {
       const u = across(i * 293),
         v = ((i * 311) % 680) + 210;
@@ -698,7 +713,7 @@ export function mine(c: GameCtx, radio = false) {
       ring(g, X(miner), Y(miner), 34 + Math.sin(time * 4) * 5, "#ffd255");
       g.save();
       g.translate(X(miner), Y(miner) + 27);
-      g.scale(0.62, 0.62);
+      g.scale(.78,.78);
       runner(g, 0, 0, 0, "#ffb847", { friend: true });
       g.restore();
     }
@@ -748,7 +763,7 @@ export function mine(c: GameCtx, radio = false) {
       if (b.fill) ring(g, 0, 0, 31, "#87ffdd", b.fill);
       g.restore();
     }
-    if (Y(pos) <= 260) slab(g, 0, 163, 720, 56, "#1e1631", 0);
+    slab(g, 0, 163, 720, 56, "#1e1631", 0);
     if (!away) {
       const f = Math.min(1, walking / stride),
         x = X(pos) + (X(prev) - X(pos)) * f,
@@ -771,11 +786,11 @@ export function mine(c: GameCtx, radio = false) {
       if (pumping) {
         line(g, x, y, X(hook?.pos ?? j), Y(hook?.pos ?? j), "#80fff5", 10);
       }
-      walker(g, x, y + 27, "burrow", { size: 0.66 });
-      if (blink > 0 || helmet) ring(g, x, y, 32, blink > 0 ? "#c5fff2" : "#71c0c688");
-      caption(g, arrows[face], x + [-30, 0, 0, 30][face], y + [0, -30, 30, 0][face], 24, "#fffa85");
+      const size = closeWalker(x, y+32, 226, .66, kit ? bins : undefined, X, Y);
+      walker(g, x, y + 32, "burrow", { size });
+      if (blink > 0 || helmet) ring(g, x, y+32-size*54, size*60, blink > 0 ? "#c5fff2" : "#71c0c688");
+      caption(g, arrows[face], x + [-40, 0, 0, 40][face], y + [0, -Math.max(30, size*108-17), 39, 0][face], 24, "#fffa85");
     }
-    if (Y(pos) > 260) slab(g, 0, 163, 720, 56, "#1e1631", 0); // in the top row the hero's head stands in front of the bar (it was drawn before him)
     caption(g, "◆ " + depth + " / " + stages, 84, 193);
     caption(g, "◉  " + beasts.length, 244, 193);
     caption(g, carrying || open ? "↑" : saved ? "✓" : "✦", 525, 193, 34);
@@ -788,7 +803,7 @@ export function mine(c: GameCtx, radio = false) {
           y = Y(bins[i]);
         slab(g, x - 35, y - 39, 70, 78, "#21788f", 15);
         slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
-        c.item(g, w, kit!.mode, x, y, 91, { box: 92, hl: +(c.hintOn && w === kit!.target) });
+        c.item(g, w, kit!.mode, x, y, 98, { box: 92, hl: +(c.hintOn && w === kit!.target) });
       });
   }
   function order(d: number) {

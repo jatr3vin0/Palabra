@@ -44,3 +44,19 @@ export function vista(place: string, near: string, crest: string, focus = .5) {
     g.drawImage(image,-32+Math.sin(t*.19)*19,y,784,h);
   };
 }
+
+/** The board must keep all its outside squares tappable. Place the focal
+ * plane at the walker's feet instead of cropping off a column. Ease back
+ * under a ceiling or an answer directly above the walker. */
+export function closeWalker(x: number, feet: number, top: number, normal: number,
+  cards: readonly number[] | undefined, X: (n:number)=>number, Y: (n:number)=>number): number {
+  if (stage.wide) return normal;
+  let space = feet - top;
+  if (cards) for (let i=0;i<cards.length;i++) {
+    const vertical = feet - Y(cards[i]);
+    if (vertical <= 40) continue;
+    const beside = Math.max(0,Math.abs(X(cards[i])-x)-46);
+    space = Math.min(space, vertical - 46 + beside * 3);
+  }
+  return Math.max(normal, Math.min(1.31, space / 111));
+}

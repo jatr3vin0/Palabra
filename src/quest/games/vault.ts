@@ -1,3 +1,4 @@
+import { vista, closeWalker } from "./distance";
 import { stage as glass, surround } from "../stage";
 import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
@@ -22,7 +23,7 @@ export const bombas: GameDef = {
 };
 const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
-  Y = (p: number) => 269 + 59.5 * Math.floor(p / 9);
+  Y = (p: number) => (glass.wide ? 269 : 317) + 59.5 * Math.floor(p / 9);
 const dirs: Dir[] = ["left", "up", "down", "right"];
 function adj(p: number, d: number) {
   if (
@@ -66,6 +67,8 @@ export function vault(c: GameCtx, radio = false) {
     ["marble", "night", "cubegold", "alien3a", "stepmetal", 5, [30,50]],
   ] as const;
   const [outer, inner, pillar, sentry, stepSound, bend, cuts] = courses[level - 1];
+  const skyline = vista(["castle","city","desert","lagoon","peaks","mine","night","station","volcano","palgate-l"][level-1],
+    ["r-castle","r-chimney","cactus","r-sailwhite","snowpine","crystal","r-moongate","r-aerial","deadtree","r-sungate"][level-1], "r-torchpost");
   const frost = level === 5 || level >= 9;
   const relay = level === 4 || level === 8 || level >= 9;
   const boss = level === 5 ? "snowman" : level === 10 ? "bossalien" : "";
@@ -760,6 +763,11 @@ export function vault(c: GameCtx, radio = false) {
     const painted = floor(g, stage === 1 ? outer : inner, glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: level === 9 ? 570 : 300, dim: level === 9 ? .58 : .23 });
     g.save();
     if (shock && !call) g.translate(5 * Math.sin(shock * 98), 0);
+    skyline(g, 812, 252, c.t);
+    if (!glass.wide) for(let j=0;j<7;j++) {
+      const phase=(c.t*.54+j*.33)%1;
+      oval(g,235+j*34+12*Math.sin(c.t*3+j),924-110*phase,3,4,level===5 ? "#c6fffaac" : "#ffba5aaf");
+    }
     surround(g, X(0), X(8), 72, Y(0), Y(80), 61, (x, y, k) => {
       if (fill(g, pillar, x - 36, y - 31, 72, 62)) return;
       slab(g, x - 33, y - 29, 66, 59, "#555b89");
@@ -854,8 +862,10 @@ export function vault(c: GameCtx, radio = false) {
     if (!retry) {
       const x = X(pos) + ((X(prev) - X(pos)) * walk) / 0.168,
         y = Y(pos) + ((Y(prev) - Y(pos)) * walk) / 0.168;
-      walker(g, x, y + 30, "vault", { size: .62 });
-      if (blink > 0 || protect) ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
+      const size = closeWalker(x, y+35, 224, .62, call ? slots : undefined, X, Y);
+      oval(g,x,y+30,31,8,"#15102e85");
+      walker(g, x, y + 35, "vault", { size });
+      if (blink > 0 || protect) ring(g, x, y + 35 - size*54, size*60, protect ? "#fff17e" : "#acfaff");
     }
     if (surge > 0 && !call && !retry) {
       const t = 1 - surge / .85;
@@ -882,7 +892,7 @@ export function vault(c: GameCtx, radio = false) {
     if (lesson && !call && !retry && !clear) {
       const x = X(lessonAt), y = Y(lessonAt);
       ring(g, x, y, 47, "#8effbf");
-      c.item(g, lesson.target, lesson.mode, x, y, 80, { box: 92, hl: 1 });
+      c.item(g, lesson.target, lesson.mode, x, y, 87, { box: 92, hl: 1 });
     }
     if (call)
       for (let i = 0; i < call.options.length; i++) {
@@ -890,7 +900,7 @@ export function vault(c: GameCtx, radio = false) {
           y = Y(slots[i]),
           w = call.options[i];
         slab(g, x - 34, y - 30, 68, 60, "#1b7277");
-        c.item(g, w, call.mode, x, y, 80, { box: 92, hl: +(c.hintOn && call.target === w) });
+        c.item(g, w, call.mode, x, y, 87, { box: 92, hl: +(c.hintOn && call.target === w) });
       }
     slab(g, 0, 159, 720, 58, "#171734", 0);
     label(g, "◆ " + stage + " / " + stages, 89, 191);

@@ -1,3 +1,4 @@
+import { vista, closeWalker } from "./distance";
 import { stage as glass, surround } from "../stage";
 import { art, fill, floor as soil } from "./paint";
 import { chosen, navigate, reading } from "./listening";
@@ -46,6 +47,8 @@ export function garden(c: GameCtx, radio = false) {
   const remove = controls(c, "laberinto", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const valley = vista(["jungle","meadow","cave","ruins","snow","lagoon","station","sunset","site","palace"][level-1],
+    ["r-hedgetunnel","r-windmill","crystal","ruin","snowpine","r-palm","lamp","r-house","r-torchpost","r-goldtree"][level-1], "rock");
   const district = Math.min(4, Math.floor((level - 1) / 2));
   const footsteps = ["stepdirt", "stepgrass", "stepstone", "stepstone", "stepsnow", "stepwater", "stepmetal", "stepwood", "stepstone", "stepstone"] as const;
   const homeArt = level - 1;
@@ -475,11 +478,17 @@ export function garden(c: GameCtx, radio = false) {
       layer = next;
     }
   }
+  const pictureY = (a:number) => Y(a) - (row(a) === 2 ? -53 : row(a) === 8 || row(a) === 4 ? 53 : 18);
   function draw(g: G) {
     g.fillStyle = "#10292d";
     g.fillRect(0, 0, 720, 1000);
     const land = (homeArt + (floor - 1) * 3) % 10, wall = blocks[land];
     const painted = soil(g, grounds[land], glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: 280, dim: land === 7 || land === 8 ? 0.46 : land === 4 || land === 9 ? 0.19 : 0.08 });
+    valley(g, 727, 304, c.t);
+    if (!glass.wide) {
+      const u = 350+172*Math.sin(c.t*.42);
+      art(g, level===5 ? Math.sin(c.t*7)>0 ? "dove1" : "dove2" : "r-firefly", u, 856+23*Math.sin(c.t*1.9), 40, {alpha:.88});
+    }
     surround(g, X(0), X(10), 60, Y(0), Y(120), 54, (x, y, k) => {
       if (fill(g, wall, x - 31, y - 31, 62, 62)) return;
       slab(g, x - 30, y - 29, 60, 59, "#234d40", 7);
@@ -562,6 +571,10 @@ export function garden(c: GameCtx, radio = false) {
       oval(g, x, y - 4, 6, 10, "#362239");
       g.restore();
     }
+    // A walker in front of a chest must keep his face. Only the
+    // answer picture belongs in front of the moving character.
+    if (call) for (const a of chests)
+      if (!fill(g, "chest", X(a) - 31, Y(a) - 30, 62, 60)) slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
     if (pulse > 0) ring(g, X(me), Y(me), 30 + 145 * (0.36 - pulse), "#75f8ff");
     const k = Math.min(1, cool / lastStep), escape = Math.min(1, (2.15 - wait) / 1.05),
       x = victory >= 0 ? X(me) + (X(exit) - X(me)) * escape : X(me) * (1 - k) + X(from) * k,
@@ -569,14 +582,15 @@ export function garden(c: GameCtx, radio = false) {
     if (shield) ring(g, x, y, 28, "#89effe", shield / 6);
     if (dead) label(g, "✹", x, y, 49);
     else {
-      walker(g, x, y + 27, "laberinto", { size: 0.72 });
+      const size = closeWalker(x, y+31, 201, .72, call ? chests : undefined, X, pictureY);
+      oval(g,x,y+26,31,9,"#102f4788");
+      walker(g, x, y + 31, "laberinto", { size });
     }
     // The contents sit above their chests, clear of the patrol lane.
     // A miss belongs to the previous call and never highlights the next.
     if (call) for (let i = 0; i < chests.length; i++) {
       const a = chests[i], w = call.options[i];
-      if (!fill(g, "chest", X(a) - 31, Y(a) - 30, 62, 60)) slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
-      c.item(g, w, call.mode, X(a), Y(a) - (row(a) === 2 ? -53 : row(a) === 8 || row(a) === 4 ? 53 : 18), glass.wide ? 90 : 84, {
+      c.item(g, w, call.mode, X(a), pictureY(a), glass.wide ? 90 : 91, {
         box: 97, hl: +(c.hintOn && w === call.target),
       });
     }

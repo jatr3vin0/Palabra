@@ -1,3 +1,4 @@
+import { vista } from "./distance";
 import { stage } from "../stage";
 import { art, fill as boxed, floor } from "./paint";
 import { surround } from "../stage";
@@ -121,6 +122,7 @@ export function depot(c: GameCtx, radio = false) {
   const twin = () => room === 4 && level >= 5;
   const surfacesByYard = ["wood", "meadow", "cave", "desert", "snow", "river", "metal", "roof", "dungeon", "marble"];
   const barriers = ["stoneblock", "hedge", "r-crackwall", "redrock", "ice", "icerock", "slab2", "brick", "bush", "starblock"];
+  const port = vista(["waterworks","meadow","mine","desert","snow","lagoon","station","city","ruins","palace"][level-1],"r-dock","barrel");
   const surface = () => (yard + 3 * room) % 10;
   // First four lifts teach lining up, turning, working across a divider,
   // and routing in reverse before the separated platforms appear.
@@ -653,6 +655,16 @@ export function depot(c: GameCtx, radio = false) {
   const star = (g: G, x: number, y: number) => art(g, "plate", x, y, 88);
   function draw(g: G) {
     if (!floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 360, dim: 0.45 })) { g.fillStyle = "#172437"; g.fillRect(0, 0, 720, 1000); }
+    if (call) {
+      port(g,816,208,c.t);
+      if (!stage.wide) {
+        if (level===6) art(g,"r-sailwhite",316+73*Math.sin(c.t*.38),904+6*Math.sin(c.t*2),70);
+        else {
+          line(g, 86, 901, 634, 901, "#241632", 9);
+          art(g,"minecart",360+192*Math.sin(c.t*.48),898,79,{at:1});
+        }
+      }
+    }
     const painted = floor(g, surfacesByYard[surface()], X(0), Y(0), 552, 552, { size: 330 });
     const wall = (x: number, y: number) => boxed(g, barriers[yard], x - 47, y - 50, 94, 98);
     msg(g, "▣ " + (room + 1) + " / 5", 119, 180, 29);
@@ -683,8 +695,10 @@ export function depot(c: GameCtx, radio = false) {
         slab(g, x - 44, y - 44, 88, 88, surfaces[(yard + room) % 5], 3);
         }
         if (pads.includes(i) && !(!call && star(g, x, y))) {
-          ring(g, x, y, 37, "#147f7b");
-          msg(g, call && pads[0] === i ? "★" : "●", x, y, 49, call && pads[0] === i ? "#ae5417" : "#147f7b");
+          const starPad = call && pads[0] === i;
+          oval(g,x,y,37,34,"#10243eeb");
+          ring(g, x, y, 36, starPad ? "#ffbb46" : "#56ebef");
+          if (!starPad || !art(g,"star",x,y,47)) msg(g, starPad ? "★" : "●", x, y, 49, starPad ? "#ffb340" : "#62e9ec");
         }
       }
     }
@@ -757,7 +771,7 @@ export function depot(c: GameCtx, radio = false) {
       frame = Math.floor(c.t * 9) % 4;
     if (s.helper) art(g, "robotguard", x, y, 81);
     else runner(g, x, y + 32, 0, "empuja", {
-      size: 0.88,
+      size: stage.wide ? .88 : call && sockets.includes(1) ? .85 : 1.26,
       face,
       pose: !go ? { view: "side", f: 8 } : up ? { view: "rear", f: [0, 6, 3, 1][frame] } : down ? { view: "front", f: [0, 1, 3, 4][frame] } : heavy ? { view: "act", f: 6 } : { view: "side", f: [0, 2, 3, 6][frame] },
     });
