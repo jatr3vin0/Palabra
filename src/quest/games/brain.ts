@@ -141,8 +141,8 @@ export const parejas: GameDef = mission({
       }
       ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
       if (first.w.id === c.w.id) {
+        // Both cards name the same object. It was called on the first flip.
         const a = first;
-        if (c.listening) ctx.say(c.w.es);
         first = null;
         recovered++;
         run++;

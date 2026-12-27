@@ -277,7 +277,7 @@ export class FX {
     }
     for (const q of this.pops) {
       const k = q.life / 1.1, m = g.getTransform(), wide = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d)), y = q.y - easeOut(k) * 70;
-      g.save(); g.translate(q.x, y); g.scale(1.15 / wide, wide > 1 ? 1.15 : 1.15 * Math.max(0.85, wide)); // the letters keep their shape on every glass
+      g.save(); g.translate(q.x, y); g.scale(1.15 / wide, 1.15); // the letters keep their shape on every glass
       txt(g, q.t, 0, 0, { size: 38, color: q.c, stroke: "rgba(20,30,70,.85)", sw: 8, alpha: 1 - k * k, shadow: true });
       g.restore();
     }

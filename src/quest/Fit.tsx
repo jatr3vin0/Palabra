@@ -23,7 +23,7 @@ export function Ask({ es, en, asked, wide }: { es?: string; en?: string; asked?:
     const el = r.current; if (!el) return; let w = -1;
     const fit = () => {
       if (el.clientWidth === w || !el.clientWidth) return; w = el.clientWidth;
-      const rows = [...el.children] as HTMLElement[], H = wide ? 62 : 72, two = rows.length === 2;
+      const rows = [...el.children] as HTMLElement[], H = wide ? 60 : 72, two = rows.length === 2;
       const ok = (size: number, wrap: boolean) => {
         rows.forEach((x, i) => { const s = x.style; s.whiteSpace = wrap ? "normal" : "nowrap"; s.fontSize = `${i ? Math.max(17, Math.min(24, Math.round(size * 0.62))) : size}px`; });
         return rows.every((x) => x.scrollWidth <= w + 1) && el.scrollHeight <= H;
