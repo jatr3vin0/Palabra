@@ -245,3 +245,73 @@ The shared Session lets the impact play, freezes movement and results, then show
 
 - scripts/qa/correction.cjs drove an actual wrong move on each of the 55 games at level 1. Reviewed 110 WebKit captures, upright and sideways. Some early captures had a dim background and no visible card despite a valid DOM rectangle. Removed the transparent first frame and checked opacity. Separate orientation passes resolved rotation timeouts. One WebKit screenshot stream failed on sideways Carriles and passed on an isolated rerun.
 - scripts/qa/recall-delay.cjs tested 55 delayed returns and 55 last-heart cases directly at the Session boundary. TypeScript passed. Audio evidence checks clip dispatch, not physical iPhone speaker output. These controls and the solution card are in the games. Path-specific feedback remains with Worker 2.
+
+## 3. Play between calls
+
+The 39 action games marked • give the player a physical challenge after three answers. Natural time between answers and the next board counts first. For the remaining time 30 games use their existing game physics without the radio and nine use a movement, shooting or ball challenge where the main obstacles always carry words. A gold meter counts down. Crashes burn bonus coins. The main clock, score, hearts and Spanish progress stay frozen and hints cannot be spent. The eight-answer floor stays, as do Aventura’s authored gates. No cadence changes in the 16 board, memory and language games.
+
+The first playthrough exposed extra calls in Zona and Escalada. Both now respect the silent interval. A first timing pass shortened the average final level from 92 s to 70 s. Reinvested the time in longer playable stretches as the number of removed questions increases, up to 19.5 s.
+
+A 106 s gap in Arcoíris level 6 reproduced twice. On the second peak after falling back from shelf 5 to 4, both the arrow and steering still aimed above shelf 5. Now they use the actual landing while respawn keeps the checkpoint. The driver checks this after every landing. All three repeats passed 28/28, the level 6 gap fell to 14.82 s each time, and ten fresh-save wins passed again. Cleared leftover controls guidance at the exact changeover and blocked hint consumption between questions. Inspected the level 5 bonus captures for all 39. The first set revealed stale prompt bars. The second set had none.
+
+The complete pass recorded 1,648/1,648 contract cases and 550/550 separate fresh-save wins. The driver asserts every simulated bonus frame preserves the question count, progress, result, clock, hearts and score. Ignoring Spanish or always choosing wrong did not win in the negative cases. The table uses the last Arcoíris rerun. Across 390 action levels mean duration went from 82.7 to 85.4 s. Level 1 still requires at least eight and takes 86.3 s on average versus 74.2. Level 5 went from 84.4 to 86.3 and level 10 from 91.8 to 87.8, with 8.13 calls instead of 15.92. Ordinary play can exceed the metered window, notably in Zona. The longest measured action gap was 23.7 s.
+
+Measured with scripts/qa/game-contract.cjs, correct normal play on levels 1–10. Q/min is the mean of ten board requests per simulated minute rates, not individual letters, moves or repeated audio. Gap is the maximum measured opening or time between an answer and the next question including the playable interval. Seconds is mean level duration. Random boards vary. Timings exclude the opening lesson and are not human response times.
+
+| Game | Old Q/min | Old gap s | Old seconds | New Q/min | New gap s | New seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| carriles • | 9.62 | 3.9 | 74.0 | 6.02 | 19.5 | 79.8 |
+| invasores • | 11.12 | 14.3 | 64.6 | 6.24 | 19.5 | 77.5 |
+| simon | 7.15 | 1.8 | 40.8 | 7.10 | 1.8 | 41.2 |
+| zona • | 9.05 | 22.3 | 79.8 | 5.79 | 23.7 | 83.0 |
+| aventura • | 6.79 | 6.0 | 77.8 | 5.87 | 10.1 | 89.7 |
+| bloques | 10.05 | 5.2 | 83.2 | 10.09 | 2.6 | 82.8 |
+| columnas | 9.59 | 3.0 | 87.2 | 9.60 | 3.3 | 87.0 |
+| pildoras | 9.55 | 17.8 | 88.7 | 9.41 | 22.5 | 90.0 |
+| gemas | 8.35 | 7.0 | 100.1 | 8.39 | 6.2 | 99.7 |
+| burbujas | 9.66 | 7.0 | 99.2 | 9.61 | 7.1 | 99.6 |
+| vuelo • | 7.49 | 7.7 | 95.1 | 4.89 | 19.5 | 98.3 |
+| escalada • | 9.54 | 9.8 | 74.4 | 5.83 | 19.5 | 82.6 |
+| ahorcado | 11.12 | 5.5 | 64.0 | 11.18 | 5.5 | 63.5 |
+| adivina | 14.38 | 2.5 | 58.2 | 14.67 | 2.5 | 56.7 |
+| crucigrama | 19.18 | 2.5 | 37.2 | 18.50 | 2.5 | 38.6 |
+| deletrea | 6.99 | 1.4 | 102.4 | 6.78 | 1.4 | 105.2 |
+| parejas | 2.75 | 3.0 | 91.5 | 2.75 | 3.0 | 91.8 |
+| conecta | 3.02 | 2.1 | 86.2 | 3.02 | 2.1 | 86.1 |
+| bandejas | 3.54 | 1.1 | 85.3 | 3.53 | 1.1 | 85.4 |
+| frases | 8.00 | 3.0 | 89.1 | 8.01 | 3.0 | 88.9 |
+| carrera • | 9.58 | 1.1 | 74.8 | 6.03 | 19.5 | 80.0 |
+| barriles • | 6.54 | 2.4 | 108.8 | 4.60 | 19.5 | 104.7 |
+| tuberias • | 9.60 | 5.5 | 74.1 | 6.25 | 19.5 | 76.7 |
+| comando • | 9.82 | 11.7 | 72.5 | 6.04 | 19.5 | 79.8 |
+| piramide • | 8.32 | 4.5 | 94.9 | 5.88 | 19.5 | 93.7 |
+| justa • | 6.86 | 10.7 | 104.0 | 4.69 | 19.5 | 102.6 |
+| excava • | 8.33 | 12.2 | 85.6 | 5.34 | 19.5 | 90.3 |
+| hamburguesa • | 8.53 | 7.0 | 83.5 | 5.33 | 19.5 | 90.1 |
+| arcoiris • | 8.20 | 7.5 | 87.3 | 5.21 | 19.5 | 92.2 |
+| pompas • | 9.12 | 8.4 | 84.5 | 5.91 | 19.5 | 91.6 |
+| nieve • | 7.75 | 12.1 | 92.7 | 4.90 | 19.5 | 97.9 |
+| selva • | 8.34 | 16.2 | 86.8 | 5.57 | 19.5 | 86.3 |
+| empuja | 10.40 | 3.7 | 68.6 | 10.40 | 3.7 | 68.6 |
+| piedras • | 10.26 | 7.7 | 69.4 | 7.36 | 19.5 | 65.3 |
+| honda • | 9.03 | 1.7 | 78.9 | 5.84 | 19.5 | 82.4 |
+| ladrillos • | 10.49 | 7.4 | 69.9 | 6.67 | 19.5 | 73.5 |
+| buscaminas | 11.50 | 4.2 | 61.8 | 11.49 | 4.3 | 61.8 |
+| bombas • | 6.79 | 17.1 | 105.3 | 5.07 | 20.1 | 95.3 |
+| flipper • | 10.71 | 1.5 | 67.1 | 6.49 | 19.5 | 74.1 |
+| misiles • | 7.62 | 12.2 | 94.3 | 4.90 | 19.5 | 97.9 |
+| laberinto • | 10.78 | 3.5 | 66.1 | 6.18 | 19.5 | 77.8 |
+| calle • | 11.55 | 2.1 | 72.4 | 7.66 | 19.5 | 78.4 |
+| serpiente • | 8.23 | 12.0 | 87.1 | 5.18 | 19.5 | 92.8 |
+| comecocos • | 7.71 | 5.4 | 92.1 | 5.49 | 19.5 | 87.5 |
+| defensor • | 7.35 | 14.7 | 97.5 | 5.08 | 19.5 | 95.2 |
+| aviones • | 8.53 | 2.5 | 83.4 | 5.74 | 19.5 | 83.8 |
+| capsulas • | 9.34 | 5.7 | 76.2 | 5.25 | 19.5 | 92.9 |
+| modulo • | 7.25 | 12.4 | 98.1 | 5.18 | 19.5 | 92.5 |
+| campanas • | 8.74 | 3.4 | 81.3 | 5.97 | 19.5 | 80.4 |
+| rayo • | 8.11 | 3.8 | 87.8 | 5.90 | 19.5 | 81.3 |
+| tunel • | 9.22 | 3.1 | 77.0 | 6.12 | 19.5 | 78.6 |
+| ciempies • | 12.47 | 6.8 | 57.2 | 7.39 | 23.1 | 65.8 |
+| meteoros • | 8.21 | 5.8 | 86.8 | 5.92 | 19.5 | 81.4 |
+| neon • | 9.54 | 7.0 | 74.7 | 6.85 | 19.5 | 70.2 |
+| escuadron • | 8.01 | 10.8 | 88.8 | 5.48 | 19.5 | 87.7 |

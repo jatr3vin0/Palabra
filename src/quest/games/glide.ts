@@ -549,6 +549,7 @@ export function glide(c: GameCtx, radio = false) {
     if (dead || returning) {
       g.save();
       g.globalAlpha = dead ? Math.max(0, 1 - dead / 0.55) : returning / 0.4;
+      if (c.ungraded) g.globalAlpha *= .35;
       g.fillStyle = sky;
       g.fillRect(stage.l, stage.t, stage.r - stage.l, stage.b - stage.t);
       g.restore();

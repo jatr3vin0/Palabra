@@ -8,6 +8,7 @@
  *            Perks only change play (lives/hints/speed) — recording a word is
  *            always the truth, and an assisted (hinted) answer is not scored.
  */
+import { installRun } from "./games/interlude";
 import { emoReady } from "./emo";
 import { artComing, artPic, warmArt } from "./art";
 import { heroComing, steer } from "./hero";
@@ -44,6 +45,7 @@ export type Solution = Pick<Word, "id" | "es" | "en" | "emoji">;
 export type Hooks = { correction?(w: Solution | null): void; prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
 
 export interface Scene {
+  runDraw?(g: CanvasRenderingContext2D): void;
   update(dt: number): void;
   draw(g: CanvasRenderingContext2D): void;
   /** Start or Enter keeps the current position during an unanswered call. */
@@ -67,6 +69,7 @@ export interface Scene {
 }
 
 export interface GameCtx {
+  readonly ungraded?: boolean;
   readonly W: number;
   readonly H: number;
   readonly PLAY: typeof PLAY;
@@ -88,7 +91,7 @@ export interface GameCtx {
   pool(): Word[];
   /** Unlocked words that have an honest picture (for games that draw the picture themselves). */
   picPool(): Word[];
-  deferCall?(text: string): boolean;
+  deferCall?(text: string, dispatch?: () => void): boolean;
   round(n: number, o?: { mode?: Mode; speak?: boolean; from?: Word[] }): Round;
   setPrompt(p: Prompt): void;
   say(text: string): void;
@@ -109,6 +112,7 @@ export interface GameCtx {
 }
 
 export interface GameDef {
+  freeRun?(c:GameCtx): Scene;
   id: string;
   mechanic: string;
   name: { es: string; en: string };
@@ -464,6 +468,17 @@ export class Session implements GameCtx {
   private endWin = false;
   private done = false;
   private correction?: { word: Solution; age: number; shown: boolean; ended?: number };
+  playSeconds=0;
+  private beginRun?: (natural: number) => void;
+  private between?: number;
+  private pendingPrompt?: Prompt;
+  private runCall?: () => void;
+  resumeCalls():void {
+    if(this.pendingPrompt) this.setPrompt(this.pendingPrompt);
+    this.pendingPrompt=undefined;
+    this.runCall?.();
+    this.runCall = undefined;
+  }
   private readonly returns = new Map<string, number>();
   get correcting(): boolean { return !!this.correction; }
 
@@ -485,7 +500,11 @@ export class Session implements GameCtx {
     if (this.afterCorrection) { const say = this.afterCorrection; this.afterCorrection = undefined; say(); }
   }
   private afterCorrection?: () => void;
-  deferCall(text: string): boolean {
+  deferCall(text: string, dispatch = () => this.say(text)): boolean {
+    if(this.scene?.runDraw){
+      if(!this.runCall || text===this.cur?.es) this.runCall=dispatch;
+      return true;
+    }
     if (!this.correction) return false;
     if (text !== this.correction.word.es) this.afterCorrection = () => this.say(text);
     return true;
@@ -501,12 +520,16 @@ export class Session implements GameCtx {
     this.revive = def.exam ? 0 : p.revive;
     this.coinBonus = def.exam ? 1 : p.coinBonus;
     this.goal = def.goal + (def.exam ? 0 : Math.min(def.goal, Math.floor((level - 1) / 2) * 2)); // higher levels: a few more rounds…
+    // Keep the eight-answer minimum. Later action levels increase physical
+    // difficulty without doubling the number of calls.
+    if(def.freeRun)this.goal=def.goal;
     if (!def.exam) this.speed = Math.min(1.8, this.speed * (1 + 0.06 * (level - 1))); // …and faster
     engine.session = this; hushCaption();
     useKit(def.id); this.bursts();
     engine.swipe = !!def.swipe;
     engine.repeatKeys = !!def.repeat;
     this.scene = def.make(this);
+    if(def.freeRun)this.beginRun=installRun(this,def.freeRun);
     engine.setScene(this.scene);
     this.pushHud();
   }
@@ -545,11 +568,20 @@ export class Session implements GameCtx {
     speakSpanish(text);
   }
   setPrompt(p: Prompt): void {
+    if(this.scene?.runDraw){this.pendingPrompt=p;return;}
     this.displayed = p.say;
     this.hooks.prompt(p);
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
+    // Let the ordinary level carry the player as far as it can first.
+    // Only fill the shortfall just before a new call would otherwise interrupt.
+    if (this.between !== undefined) {
+      const natural = this.t - this.between;
+      this.between = undefined;
+      if (!this.over) this.beginRun?.(natural);
+      if (this.scene.runDraw) this.hooks.prompt(null);
+    }
     const avoid = this.recent.slice(-4);
     const subset = o.from && this.taught ? o.from.filter(w => this.taught!.some(t => t.id === w.id && t.es === w.es)) : o.from;
     const all = subset && (subset.length >= n || !this.taught) ? subset : this.pool(), now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
@@ -672,6 +704,10 @@ export class Session implements GameCtx {
         if (w.emoji) warmPics([w.emoji]);
       }
     }
+    if (this.beginRun && !this.over && this.progress < this.goal && (this.correct + this.wrong) % 3 === 0) {
+      this.hooks.prompt(null);
+      this.between = this.t;
+    }
     this.pushHud();
   }
   hurt(x: number, y: number): void {
@@ -704,7 +740,7 @@ export class Session implements GameCtx {
     }
   }
   useHint(): boolean {
-    if (this.hintsLeft <= 0 || this.over || this.hintOn) return false;
+    if (this.hintsLeft <= 0 || this.over || this.hintOn || this.correcting || this.scene.runDraw) return false;
     this.hintsLeft--;
     this.hintOn = true;
     this.assisted = true;
@@ -737,6 +773,7 @@ export class Session implements GameCtx {
     if (!this.over) this.finishIn(0.6, win);
   }
   tick(dt: number): void {
+    if(this.scene.runDraw)return;
     this.t += dt;
     if (this.over && !this.done && this.t >= this.endAt) {
       this.done = true;

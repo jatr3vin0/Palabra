@@ -215,7 +215,7 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
-  if (!mobile()) { const paint = scene.draw; scene.draw = (g) => { const m = g.getTransform(); paint(g); g.save(); g.setTransform(m); drawCaption(g, 380); g.restore(); }; return scene; }
+  if (!mobile()) { const paint = scene.draw; scene.draw = (g) => { const m = g.getTransform(); (scene.runDraw ?? paint)(g); g.save(); g.setTransform(m); drawCaption(g, 380); g.restore(); }; return scene; }
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
@@ -326,7 +326,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     surface ??= drawingSurface(g);
     onStage(surface);
     const at = g.getTransform();
-    draw(surface);
+    (scene.runDraw ?? draw)(surface);
     g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore();
   };
   scene.destroy = () => {

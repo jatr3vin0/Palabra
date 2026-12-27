@@ -88,6 +88,8 @@ export function prism(c: GameCtx, radio = false) {
   let arc: Arc | undefined,
     stone = -1,
     peak = 0,
+    // Respawn keeps the best checkpoint. A fall changes which jump is reachable.
+    footing = 0,
     high = 0,
     time = 0,
     camera = 0,
@@ -220,7 +222,7 @@ export function prism(c: GameCtx, radio = false) {
     sea = b.h - 190;
     blink = 2.5;
     arc = undefined;
-    stone = high;
+    footing = stone = high;
     arcs.length = 0;
     held = step = tap = jump = cool = 0;
   }
@@ -375,7 +377,7 @@ export function prism(c: GameCtx, radio = false) {
       if (ride === 1) {
         ride = 0;
         trail = 0.82;
-        stone = destination;
+        footing = stone = destination;
         high = Math.max(high, stone);
         dwell = 0;
         hero.v = 0;
@@ -489,7 +491,7 @@ export function prism(c: GameCtx, radio = false) {
       if (cache) return;
     }
     if (climb >= 0) {
-      if (cache || high >= climb || c.held("left") || c.held("right")) climb = -1;
+      if (cache || footing >= climb || c.held("left") || c.held("right")) climb = -1;
       else {
         const ledge = land[climb];
         const delta = (ledge.left + ledge.right) / 2 - hero.x;
@@ -546,7 +548,7 @@ export function prism(c: GameCtx, radio = false) {
             if (hero.v < -100) landingSound();
             hero.h = b.h;
             hero.v = 0;
-            stone = i;
+            footing = stone = i;
             arc = undefined;
             if (i > high) {
               high = i;
@@ -616,7 +618,7 @@ export function prism(c: GameCtx, radio = false) {
   function plan(index: number) {
     if (ride || read || clear || retry) return;
     if (bonus > 0) return { dx: Math.sign(360 - hero.x) };
-    const target = land[Math.min(tiers, high + 1)];
+    const target = land[Math.min(tiers, footing + 1)];
     const middle = (target.left + target.right) / 2;
     if (stone >= 0) {
       if (cache) {
@@ -631,7 +633,7 @@ export function prism(c: GameCtx, radio = false) {
       return hero.face === face ? { cast: true } : { dx: face };
     }
     if (arc) {
-      if (high === tiers || (middle - arc.x) * Math.sign(arc.span) < -120) return { dy: 1 };
+      if (footing === tiers || (middle - arc.x) * Math.sign(arc.span) < -120) return { dy: 1 };
       const up = (hero.x - arc.x) / arc.span > 0.32;
       return { dy: up ? -1 : 0, dx: up && Math.abs(middle - hero.x) < 55 ? 0 : Math.sign(arc.span) };
     }
@@ -686,7 +688,7 @@ export function prism(c: GameCtx, radio = false) {
       slab(g, a.left, v, w, 31, "#826088", 13);
       slab(g, a.left, v - 5, w, 16, "#63ddb8", 8);
       }
-      if (i === (ride ? destination + 1 : high + 1) && !cache) {
+      if (i === (ride ? destination + 1 : footing + 1) && !cache) {
         const mid = (a.left + a.right) / 2;
         text(g, "⇧", mid, v - 37 + 8 * Math.sin(time * 6), 48, "#fff48a");
       }
@@ -881,6 +883,7 @@ export function prism(c: GameCtx, radio = false) {
       crabs,
       arc,
       high,
+      footing,
       peak,
       stone,
       casts,

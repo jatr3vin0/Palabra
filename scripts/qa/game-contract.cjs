@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false }) {
+async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -93,9 +93,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
   let heard = [];
   let freeAt = 0, longestPlay = 0, asking = false;
   proto.round = function (...args) {
-    if (!asking) longestPlay = Math.max(longestPlay, this.t - freeAt);
-    asking = true;
     const r = round.apply(this, args);
+    if (!asking) longestPlay = Math.max(longestPlay, this.t + (this.playSeconds||0) - freeAt);
+    asking = true;
     if (
       (!fresh && this.curStage === 0) ||
       (["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
@@ -182,7 +182,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       evidence.push(offered);
       resolved = true;
       answer.apply(this, args);
-      freeAt = this.t;
+      freeAt = this.t + (this.playSeconds||0);
       asking = false;
       if (!args[0]) {
         if (fresh && unseen) {
@@ -282,6 +282,25 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           return {expected, penalties};
         }
         c.advanceCorrection(1/60);
+        continue;
+      }
+      if (scene.runDraw) {
+        const frozen = [c.t,c.progress,c.lives,c.correct,c.wrong,c.score,c.over,rounds];
+        if (captureRun && c.playSeconds >= 3) return {free:c.playSeconds};
+        if (frames % 23 === 0) {
+          const move = frames % 46 === 0 ? "left":"right";
+          if(controller) {dir(move);button(0);}
+          else {scene.dir?.(move);scene.act?.();}
+        }
+        if (realtime) await new Promise(requestAnimationFrame);
+        else {
+          c.tick(1/60);
+          scene.update(1/60);
+          c.fx.update(1/60);
+          if ([c.t,c.progress,c.lives,c.correct,c.wrong,c.score,c.over,rounds].some((x,i)=>x!==frozen[i])) throw Error("Free play changed the lesson or hearts");
+          longestPlay = Math.max(longestPlay,c.t + c.playSeconds - freeAt);
+          if(frames%100===0)draw();
+        }
         continue;
       }
       // A separate pointer test takes over at the first announcement.
@@ -424,6 +443,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const d = scene.plan(state.call ? (blind ? 0 : state.plates[pick()]) : -1);
         if (d != null) input(["left", "up", "down", "right"][d]);
       } else if (id === "arcoiris") {
+        if (state.stone >= 0 && state.footing !== state.stone) throw Error("Guidance skipped the landing");
         // Read the rotated rack for word play. Blind play camps the physical left.
         const p = scene.plan(state.cache && !blind ? (pick() + state.shift) % 3 : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.cast);
@@ -1163,8 +1183,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       penalties,
       rounds,
       ...(lesson && {shown:[...shown]}),
+      bonus: +(c.playSeconds||0).toFixed(2),
       longestPlay: +longestPlay.toFixed(2),
-      qpm: +(60 * rounds / c.t).toFixed(2),
+      qpm: +(60 * rounds / (c.t + (c.playSeconds||0))).toFixed(2),
       evidence,
       seconds: Math.round(realtime ? c.t : frames / 60),
       ...(!pass && { state: debug() }),

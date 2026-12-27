@@ -137,7 +137,7 @@ export function delta(c: GameCtx, radio = false) {
     span = 0;
   const drift = () =>
     !signal && sector === 1 && Math.abs(plane.x - river(scroll - plane.y + 372)) < 65 ? 44 * Math.sin(scroll / 140) : 0;
-  const quota = () => Math.ceil(((sector + 1) * c.goal) / 3);
+  const quota = () => radio ? Math.ceil(((sector + 1) * c.goal) / 3) : 0;
   // Breaking the outer hull reveals one last live relay on the flagship.
   const approach = () => quota() - Number(sector === 2 && guard > 0);
   const armed = () => c.t - askedAt >= 1.2;
