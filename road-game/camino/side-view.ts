@@ -1249,8 +1249,11 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const x=X(hop.from+(hop.x-hop.from)*f),y=Y(hop.base+(hop.y-hop.base)*f+Math.sin(f*Math.PI)*1.36+.24)
    if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
    c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
-   const token=s.level===13&&move==='drink'?'droplet':'coin'
-   painter.prop(c,token,size*.44,size*.44,t);c.restore()
+   const boot=s.maul&&goal()[2]==='shield'
+   const token=boot?'boot':s.palace&&move==='guard'?'pants':s.level===13&&move==='drink'?'droplet':'coin'
+   const width=size*(boot||token==='pants'?.65:.44)
+   if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
+   painter.prop(c,token,width,width,t);c.restore()
   }
  }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
