@@ -49,59 +49,60 @@ Play starts immediately. Collect, jump and use the props even when their words a
 
 ## Clean replay · 27 December
 
-Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed, exit 1. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
+Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed. The sweep exited 1 for the two random wins. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
 
 - Listening and matching won 480/480. Always left lost 480/480. Always right lost 480/480. Random lost 478/480. The two failures were 08 Chromium and 30 WebKit, both landscape, seed 1. Both scored eight of ten, including all four landings, and finished with one heart. Lucky correct inputs are indistinguishable from knowing the words. Kept both failures.
-- All 160 timing runs and 160 complete films passed. The films contain 2,560 decisions and 1,280 play intervals. No overlapping speech or dropped word was logged. The minimum measured time from the end of a word to contact was 825 ms. The tests used browser clip durations. No physical iPhone listening or child retention study.
+- All 160 timing runs and 160 complete films passed. I compared both orientations in the Chromium film sheets and checked the timing logs in both browsers. The films run 180.84–191.93 seconds, with speech for 4–9% of that time. They contain 2,560 decisions and 1,280 play intervals. No overlapping speech or dropped word was logged. The minimum measured time from the end of a word to contact was 825 ms. The tests used browser clip durations. No physical iPhone listening or child retention study.
 - The Playwright checks use the actual game with simulated time. Match reads the speaker strip, remembers pictures and steers to drawn targets. Between answers it replays movement. The additional journeys below use controls throughout. The two legacy inspectors road-vende and road-landing assume an immediate question and were outside this sweep.
+- The source suite exited 0. All 46 scripts passed with and without armor (92 runs), alongside the catalog, bonus, armor and touch checks. The word and lesson scripts both exited 0. I fetched the 167-line tester list again after each ten and before finishing. No additions.
 - TypeScript exited 2 with the same eight server diagnostics as before, none under src. The Mac also reports a case collision for the two raw Dios files. Game assets come from the built sheets.
 
 ## Action timing after the iPhone review
 
-The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored Chromium films. Each row includes both orientations. Equal numbers are printed once. A slower player can play longer, especially after the last questions.
+The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored Chromium films. Both orientations are included. Equal numbers are printed once. Touch counts include older words, mistakes and extra time spent on the course. A player who pauses or misses jumps can spend longer playing after the final questions.
 
-| Road | Questions | Pure play | Longest burst | Shortest–longest play interval |
-|---|---:|---:|---:|---:|
-| 01 | 16 | 146.82 | 5.71 | 17.79–18.64 |
-| 02 | 16 | 148.04 | 6.57 | 17.85–19.37 |
-| 03 | 16 | 144.21 | 5.71 | 16.10–18.98 |
-| 04 | 16 | 145.89 | 6.57 | 17.82–19.24 |
-| 05 | 16 | 145.99 | 6.57 | 17.29–18.64 |
-| 06 | 16 | 145.76 | 6.57 | 17.52–19.80 |
-| 07 | 16 | 145.86 | 6.57 | 18.02–19.17 |
-| 08 | 16 | 145.83 | 6.57 | 17.52–18.68 |
-| 09 | 16 | 145.76 | 6.57 | 18.02–18.68 |
-| 10 | 16 | 145.73 | 6.57 | 18.02–18.64 |
-| 11 | 16 | 145.73 | 6.57 | 18.02–18.64 |
-| 12 | 16 | 146.09 | 6.57 | 17.32–18.91 |
-| 13 | 16 | 145.83 | 6.57 | 17.32–18.98 |
-| 14 | 16 | 145.83 | 6.57 | 18.02–18.74 |
-| 15 | 16 | 145.79 | 6.57 | 16.00–19.80 |
-| 16 | 16 | 145.83 | 6.57 | 17.42–19.24 |
-| 17 | 16 | 145.93 | 6.57 | 18.02–18.74 |
-| 18 | 16 | 146.03 | 6.57 | 17.52–18.64 |
-| 19 | 16 | 145.79 | 6.57 | 18.02–18.64 |
-| 20 | 16 | 146.03 | 6.57 | 16.80–18.71 |
-| 21 | 16 | 146.65 | 6.57 | 18.02–18.64 |
-| 22 | 16 | 145.79 | 6.57 | 17.46–18.88 |
-| 23 | 16 | 145.79 | 6.57 | 16.63–19.17 |
-| 24 | 16 | 145.99 | 6.57 | 17.23–18.74 |
-| 25 | 16 | 145.79 | 6.57 | 16.86–19.17 |
-| 26 | 16 | 145.79 | 6.57 | 18.02–18.64 |
-| 27 | 16 | 146.09 | 6.57 | 17.66–18.64 |
-| 28 | 16 | 146.09 | 6.57 | 17.16–18.64 |
-| 29 | 16 | 145.76 | 6.57 | 18.02–18.64 |
-| 30 | 16 | 146.12 | 6.57 | 17.49–18.64 |
-| 31 | 16 | 145.83 | 6.57 | 17.92–19.07 |
-| 32 | 16 | 145.76 | 6.57 | 18.02–18.68 |
-| 33 | 16 | 145.76 | 6.57 | 16.76–19.24 |
-| 34 | 16 | 145.79 | 6.57 | 18.08–18.64 |
-| 35 | 16 | 146.09 | 6.57 | 17.09–18.64 |
-| 36 | 16 | 146.12 | 6.93 | 17.89–18.64 |
-| 37 | 16 | 145.79 | 6.57 | 17.82–19.27 |
-| 38 | 16 | 146.03 | 6.60 | 16.53–19.54 |
-| 39 | 16 | 146.09 | 6.57 | 17.72–18.64 |
-| 40 | 16 | 145.83 | 7.85 | 18.02–18.74 |
+| Road | Questions | Pure play | Longest burst | Shortest–longest play interval | Touch questions |
+|---|---:|---:|---:|---:|---:|
+| 01 | 16 | 146.82 | 5.71 | 17.79–18.64 | 16–17 |
+| 02 | 16 | 148.04 | 6.57 | 17.85–19.37 | 18–19 |
+| 03 | 16 | 144.21 | 5.71 | 16.10–18.98 | 20–22 |
+| 04 | 16 | 145.89 | 6.57 | 17.82–19.24 | 22–23 |
+| 05 | 16 | 145.99 | 6.57 | 17.29–18.64 | 18–19 |
+| 06 | 16 | 145.76 | 6.57 | 17.52–19.80 | 20–21 |
+| 07 | 16 | 145.86 | 6.57 | 18.02–19.17 | 20–21 |
+| 08 | 16 | 145.83 | 6.57 | 17.52–18.68 | 20–21 |
+| 09 | 16 | 145.76 | 6.57 | 18.02–18.68 | 20–21 |
+| 10 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
+| 11 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
+| 12 | 16 | 146.09 | 6.57 | 17.32–18.91 | 18–19 |
+| 13 | 16 | 145.83 | 6.57 | 17.32–18.98 | 20–21 |
+| 14 | 16 | 145.83 | 6.57 | 18.02–18.74 | 20–21 |
+| 15 | 16 | 145.79 | 6.57 | 16.00–19.80 | 20–21 |
+| 16 | 16 | 145.83 | 6.57 | 17.42–19.24 | 20–21 |
+| 17 | 16 | 145.93 | 6.57 | 18.02–18.74 | 20–21 |
+| 18 | 16 | 146.03 | 6.57 | 17.52–18.64 | 18–19 |
+| 19 | 16 | 145.79 | 6.57 | 18.02–18.64 | 20–21 |
+| 20 | 16 | 146.03 | 6.57 | 16.80–18.71 | 18–19 |
+| 21 | 16 | 146.65 | 6.57 | 18.02–18.64 | 18–19 |
+| 22 | 16 | 145.79 | 6.57 | 17.46–18.88 | 20–21 |
+| 23 | 16 | 145.79 | 6.57 | 16.63–19.17 | 18–19 |
+| 24 | 16 | 145.99 | 6.57 | 17.23–18.74 | 18–19 |
+| 25 | 16 | 145.79 | 6.57 | 16.86–19.17 | 20–21 |
+| 26 | 16 | 145.79 | 6.57 | 18.02–18.64 | 20–21 |
+| 27 | 16 | 146.09 | 6.57 | 17.66–18.64 | 18–19 |
+| 28 | 16 | 146.09 | 6.57 | 17.16–18.64 | 18–19 |
+| 29 | 16 | 145.76 | 6.57 | 18.02–18.64 | 20–21 |
+| 30 | 16 | 146.12 | 6.57 | 17.49–18.64 | 18–19 |
+| 31 | 16 | 145.83 | 6.57 | 17.92–19.07 | 17–21 |
+| 32 | 16 | 145.76 | 6.57 | 18.02–18.68 | 20–21 |
+| 33 | 16 | 145.76 | 6.57 | 16.76–19.24 | 17–21 |
+| 34 | 16 | 145.79 | 6.57 | 18.08–18.64 | 17–21 |
+| 35 | 16 | 146.09 | 6.57 | 17.09–18.64 | 17–19 |
+| 36 | 16 | 146.12 | 6.93 | 17.89–18.64 | 17–19 |
+| 37 | 16 | 145.79 | 6.57 | 17.82–19.27 | 20–21 |
+| 38 | 16 | 146.03 | 6.60 | 16.53–19.54 | 17–19 |
+| 39 | 16 | 146.09 | 6.57 | 17.72–18.64 | 17–19 |
+| 40 | 16 | 145.83 | 7.85 | 18.02–18.74 | 18–21 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -173,9 +174,9 @@ The timing change supersedes the counts below. The opening roof sentence and oth
 
 ## Round three · Eight continuous touch journeys
 
-A simulated player learned from each previous road. Each save took the road lesson at entry and skipped the arcade games. The player read the visible controls, listened by clip identity and duration, reacted after 0.35 s, chose wrong 1,230 times in 6,255 decisions and missed 1,029 of 10,308 jumps. These runs preceded the final lane shuffle. The landscape girl without armor resumed at 17 from her saved end of 16 after fixing the retreat. The other seven journeys did not need that fix.
+A simulated player learned from each previous road. Each save took the road lesson at entry and skipped the arcade games. The player read the visible controls, listened by clip identity and duration, reacted after 0.35 s, chose wrong 1,229 times in 6,253 decisions and missed 1,029 of 10,318 jumps. All eight journeys ran from the beginning through 40 without a restart after the fixes to the retreat and the landings.
 
-313 wins, 7 losses without armor on 31, 33–36, 38 and 39. All eight players beat 01 and 40. The losses bunch up late. Median visit 216.18 s, range 185.6–253.55. All eight climbs on 04 and one trip on 03 went over four minutes. 16–23 decisions including recoveries, 4,335 graded and 1,920 safe. All 6,255 outcomes agreed. No repeat of the last three at a gate, unrecognized target, practice charge, voice overlap, result mismatch, console error or unresolved stop. In 313 wins every group was two or three. The seven single decisions ended in defeat.
+313 wins, 7 losses without armor on 31, 33–36, 38 and 39. All eight players beat 01 and 40. The losses bunch up late. Median visit 215.68 s, range 185.4–252.85. Only the eight climbs on 04 went over four minutes. 16–23 decisions including recoveries, 4,333 graded and 1,920 safe. All 6,253 outcomes agreed. No repeat of the last three at a gate, unrecognized target, practice charge, voice overlap, result mismatch, console error or unresolved stop. In 313 wins every group was two or three. The seven single decisions ended in defeat.
 
 Long holds on one direction for six seconds or more occurred on 03 at 42%, 58% and 96%, 08 at 92%, 10 at 64%, 11 at 63%, 14 at 24%, 32 at 46% and 40 at 96%. The control remained visible. The longest gaps between input, speech or a sound other than feet were on 13 (10.5 s), 10 (6.9), 08 and 14 (6.35), 28 (6.05). None prevented progress. On 40 three players still had about 24 s of movement after the last decision.
 
@@ -183,46 +184,46 @@ W or L followed by seconds / hearts left / words last answered right / longest q
 
 | Road | Words | Boy ↑ | Boy → | Girl ↑ | Girl → | Boy + ↑ | Boy + → | Girl + ↑ | Girl + → |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | 6 | W190/1/5/3.4 | W188/1/5/3.4 | W186/1/5/3.9 | W189/1/5/3.9 | W186/7/5/3.4 | W187/7/5/3.9 | W190/7/5/3.4 | W186/7/5/3.5 |
-| 02 | 10 | W196/2/8/2.1 | W203/1/8/2.1 | W199/2/8/2.3 | W197/2/8/2.2 | W202/7/8/3.1 | W198/7/8/2.4 | W197/7/8/2.1 | W200/7/8/2.2 |
-| 03 | 10 | W231/1/9/5.8 | W232/1/9/5.8 | W236/2/9/5.8 | W235/1/8/5.8 | W241/7/8/5.8 | W231/7/8/5.8 | W230/7/9/5.8 | W235/7/9/5.8 |
-| 04 | 10 | W253/1/8/5.2 | W254/2/8/5.2 | W250/2/9/5.2 | W250/2/9/5.2 | W249/7/9/5.2 | W250/7/9/5.2 | W253/7/8/5.2 | W252/7/8/5.2 |
-| 05 | 10 | W194/2/8/3.1 | W191/2/8/3.7 | W198/1/8/2.1 | W198/1/8/3.3 | W195/7/8/3.5 | W197/7/8/3.0 | W192/7/8/3.7 | W192/7/8/2.7 |
-| 06 | 10 | W218/1/8/5.0 | W219/1/8/5.0 | W218/1/9/5.0 | W216/2/9/5.0 | W217/7/9/5.0 | W218/7/9/5.0 | W218/7/8/5.0 | W219/7/8/5.0 |
-| 07 | 10 | W226/1/8/5.3 | W224/1/9/5.5 | W222/2/9/5.3 | W226/1/8/5.4 | W224/7/9/5.3 | W223/7/9/5.4 | W227/7/8/5.5 | W224/7/9/5.3 |
-| 08 | 10 | W226/1/9/5.5 | W231/1/9/6.3 | W225/1/8/5.8 | W229/1/8/5.9 | W223/7/9/5.5 | W229/7/8/5.5 | W227/7/9/5.5 | W224/7/9/5.5 |
-| 09 | 10 | W223/1/9/3.4 | W220/2/9/3.4 | W224/1/8/3.3 | W221/1/9/3.3 | W224/7/8/3.3 | W223/7/8/3.3 | W221/7/9/3.4 | W224/7/9/3.4 |
-| 10 | 10 | W224/2/9/5.9 | W227/1/8/5.2 | W222/1/9/6.9 | W227/1/9/5.1 | W226/7/8/6.7 | W225/7/9/5.1 | W221/7/9/6.9 | W224/7/8/6.8 |
-| 11 | 10 | W229/1/8/4.8 | W230/1/8/4.8 | W228/1/9/4.8 | W226/2/9/4.8 | W226/7/9/4.8 | W228/7/9/4.8 | W229/7/8/4.8 | W229/7/8/4.8 |
-| 12 | 10 | W194/2/8/3.8 | W197/1/8/3.0 | W194/2/8/2.4 | W194/2/8/2.4 | W197/7/8/3.9 | W193/7/8/3.8 | W192/7/8/3.5 | W197/7/8/2.5 |
-| 13 | 10 | W222/1/9/7.7 | W223/1/9/5.0 | W224/1/8/7.7 | W224/1/8/7.7 | W221/7/9/10.5 | W225/7/8/10.5 | W222/7/9/8.0 | W223/7/9/8.0 |
-| 14 | 10 | W232/1/9/3.1 | W230/2/9/3.2 | W232/1/8/6.3 | W230/1/9/3.1 | W232/7/8/6.3 | W232/7/8/5.5 | W230/7/9/5.5 | W230/7/9/5.5 |
-| 15 | 10 | W213/2/9/4.5 | W215/1/8/4.5 | W214/1/9/4.8 | W215/1/9/4.5 | W216/7/8/4.5 | W213/7/9/4.5 | W212/7/9/4.7 | W214/7/8/4.5 |
-| 16 | 10 | W225/1/8/3.9 | W229/1/8/5.6 | W223/1/9/3.1 | W223/2/9/4.3 | W223/7/9/3.0 | W225/7/9/3.9 | W226/7/8/4.2 | W229/7/8/5.6 |
-| 17 | 10 | W218/1/8/2.2 | W217/1/9/2.2 | W216/2/9/2.2 | W221/1/8/2.6 | W219/7/9/3.1 | W219/7/9/2.8 | W221/7/8/2.8 | W219/7/9/2.8 |
-| 18 | 10 | W196/1/8/3.8 | W196/1/8/3.9 | W191/2/8/3.8 | W189/2/8/3.8 | W192/7/8/3.8 | W191/7/8/3.8 | W194/7/8/3.8 | W196/7/8/3.9 |
-| 19 | 10 | W215/1/9/4.6 | W216/2/9/4.6 | W216/1/8/4.6 | W214/1/9/4.6 | W217/7/8/4.6 | W218/7/8/4.6 | W215/7/9/4.6 | W215/7/9/4.6 |
-| 20 | 10 | W195/2/8/2.8 | W193/2/8/3.0 | W198/1/8/3.1 | W200/1/8/3.4 | W195/7/8/2.8 | W199/7/8/2.8 | W196/7/8/2.8 | W196/7/8/2.8 |
-| 21 | 10 | W194/2/8/3.5 | W195/2/8/3.5 | W199/1/8/3.5 | W194/2/8/3.5 | W198/7/8/3.5 | W198/7/8/3.5 | W194/7/8/3.5 | W197/7/8/3.8 |
-| 22 | 10 | W220/1/8/3.2 | W217/1/9/3.2 | W216/2/9/3.2 | W218/1/8/3.2 | W217/7/9/3.2 | W216/7/9/3.2 | W219/7/8/3.2 | W216/7/9/3.2 |
-| 23 | 10 | W209/1/8/3.6 | W210/1/8/3.8 | W205/2/8/3.8 | W205/2/8/3.8 | W207/7/8/3.8 | W204/7/8/4.0 | W209/7/8/4.0 | W208/7/8/4.0 |
-| 24 | 10 | W195/1/8/4.1 | W192/2/8/3.2 | W190/2/8/3.2 | W193/1/8/3.2 | W190/7/8/4.2 | W191/7/8/3.5 | W195/7/8/4.1 | W192/7/8/5.0 |
-| 25 | 10 | W212/2/9/3.5 | W214/1/8/3.5 | W213/1/9/3.5 | W213/1/9/3.5 | W216/7/8/3.3 | W211/7/9/3.5 | W214/7/9/3.5 | W216/7/8/3.3 |
-| 26 | 10 | W219/1/8/2.7 | W218/1/8/2.7 | W217/1/9/3.1 | W216/2/9/2.7 | W216/7/9/2.7 | W217/7/9/3.1 | W220/7/8/2.7 | W218/7/8/2.7 |
-| 27 | 10 | W192/2/8/3.6 | W195/1/8/3.5 | W193/2/8/3.6 | W192/2/8/4.8 | W196/7/8/3.6 | W193/7/8/4.8 | W193/7/8/3.5 | W195/7/8/3.5 |
-| 28 | 10 | W202/1/8/6.0 | W202/1/8/4.4 | W199/2/8/4.9 | W198/2/8/2.6 | W198/7/8/4.7 | W197/7/8/4.7 | W201/7/8/4.7 | W203/7/8/5.0 |
-| 29 | 10 | W226/1/9/3.1 | W223/2/9/2.7 | W227/1/8/2.7 | W225/1/9/2.7 | W228/7/8/2.7 | W226/7/8/2.7 | W224/7/9/2.8 | W225/7/9/2.7 |
-| 30 | 10 | W199/2/8/4.0 | W197/2/8/3.0 | W202/1/8/4.5 | W201/1/8/3.5 | W200/7/8/4.5 | W200/7/8/3.0 | W200/7/8/4.5 | W197/7/8/4.0 |
-| 31 | 10 | W220/1/8/1.9 | W221/1/8/2.1 | L190/0/8/3.1 | W218/2/9/2.1 | W220/7/9/2.2 | W220/7/9/3.1 | W223/7/8/2.2 | W222/7/8/2.1 |
-| 32 | 10 | W225/1/8/2.7 | W221/1/9/2.2 | W223/2/9/2.3 | W224/1/8/2.7 | W222/7/9/3.1 | W222/7/9/2.7 | W225/7/8/2.5 | W221/7/9/2.7 |
-| 33 | 10 | W213/1/9/2.7 | L190/0/8/3.7 | W216/1/8/2.7 | W216/1/8/2.7 | W214/7/9/2.9 | W216/7/8/2.9 | W214/7/9/2.9 | W216/7/9/3.8 |
-| 34 | 10 | L191/0/8/4.7 | W224/2/9/5.5 | W225/1/8/4.6 | W224/1/9/4.6 | W226/7/8/5.4 | W226/7/8/4.6 | W225/7/9/5.5 | W224/7/9/4.7 |
-| 35 | 10 | W198/2/8/4.6 | W196/2/8/4.7 | W200/1/8/4.5 | L191/0/8/4.6 | W196/7/8/4.7 | W199/7/8/4.7 | W198/7/8/3.4 | W197/7/8/4.7 |
-| 36 | 10 | W199/2/8/4.2 | W199/2/8/4.2 | L194/0/8/4.2 | W199/2/8/4.2 | W203/7/8/4.2 | W204/7/8/4.2 | W200/7/8/4.3 | W198/7/8/4.2 |
-| 37 | 10 | W229/1/8/2.5 | W226/1/9/2.5 | W224/2/9/2.9 | W228/1/8/2.5 | W227/7/9/3.1 | W227/7/9/2.6 | W227/7/8/2.5 | W225/7/9/2.6 |
-| 38 | 10 | W199/1/8/4.2 | L192/0/8/4.2 | W196/2/8/4.2 | W198/2/8/4.2 | W196/7/8/4.2 | W198/7/8/4.2 | W202/7/8/4.2 | W201/7/8/4.7 |
-| 39 | 10 | L191/0/8/4.2 | W195/2/8/3.4 | W193/2/8/4.2 | W195/1/8/4.2 | W192/7/8/4.2 | W193/7/8/4.2 | W197/7/8/4.2 | W193/7/8/4.2 |
-| 40 | 10 | W219/3/8/3.5 | W227/2/8/3.4 | W220/2/8/3.5 | W227/2/9/3.5 | W218/7/8/3.5 | W224/7/9/3.4 | W225/7/9/3.4 | W228/7/8/3.5 |
+| 01 | 6 | W190/1/4/3.4 | W188/1/5/3.4 | W186/1/6/3.9 | W189/1/5/3.9 | W186/7/5/3.4 | W186/7/5/3.9 | W190/7/4/3.4 | W185/7/5/3.5 |
+| 02 | 10 | W196/2/8/2.2 | W201/1/8/2.0 | W199/2/8/2.3 | W198/2/8/2.1 | W204/7/8/3.1 | W199/7/8/2.2 | W197/7/8/2.1 | W202/7/8/3.7 |
+| 03 | 10 | W238/2/9/5.8 | W231/1/9/5.8 | W233/1/8/5.8 | W232/1/9/5.8 | W229/7/9/5.8 | W236/7/8/5.8 | W229/7/9/5.8 | W233/7/9/5.8 |
+| 04 | 10 | W253/1/8/5.2 | W252/2/9/5.2 | W249/2/9/5.2 | W250/2/9/5.2 | W249/7/9/5.2 | W250/7/9/5.2 | W253/7/8/5.2 | W252/7/8/5.2 |
+| 05 | 10 | W196/2/8/2.6 | W192/2/8/3.5 | W196/1/8/2.5 | W196/1/9/3.1 | W190/7/8/4.0 | W195/7/8/2.3 | W194/7/8/3.5 | W193/7/8/3.7 |
+| 06 | 10 | W218/1/9/5.0 | W218/1/8/5.0 | W216/1/9/5.0 | W215/2/9/5.0 | W216/7/9/5.0 | W218/7/9/5.0 | W218/7/8/5.0 | W218/7/8/5.0 |
+| 07 | 10 | W225/1/9/5.3 | W223/1/9/5.5 | W221/2/9/5.3 | W226/1/8/5.4 | W224/7/9/5.3 | W224/7/9/5.4 | W226/7/9/5.5 | W223/7/9/5.3 |
+| 08 | 10 | W227/1/9/5.5 | W231/1/9/6.3 | W226/1/8/5.8 | W227/1/9/5.6 | W223/7/9/5.5 | W227/7/8/5.5 | W227/7/9/5.7 | W224/7/9/5.5 |
+| 09 | 10 | W223/1/9/3.4 | W219/2/9/3.3 | W222/1/8/3.3 | W222/1/9/3.3 | W224/7/8/3.3 | W223/7/9/3.4 | W221/7/9/3.3 | W224/7/9/3.4 |
+| 10 | 10 | W224/2/9/5.8 | W227/1/8/5.2 | W222/1/9/6.9 | W226/1/9/5.1 | W224/7/8/6.8 | W226/7/9/5.1 | W221/7/9/6.9 | W224/7/8/6.7 |
+| 11 | 10 | W228/1/9/4.8 | W229/1/9/4.8 | W227/1/9/4.8 | W226/2/9/4.8 | W226/7/9/4.8 | W226/7/9/4.8 | W229/7/8/4.8 | W228/7/8/4.8 |
+| 12 | 10 | W193/2/8/2.4 | W197/1/8/3.0 | W193/2/8/2.7 | W194/2/8/3.9 | W196/7/9/3.9 | W193/7/8/3.5 | W192/7/8/3.5 | W197/7/8/2.5 |
+| 13 | 10 | W223/1/9/7.7 | W223/1/9/5.0 | W224/1/8/7.7 | W223/1/9/7.7 | W223/7/9/10.5 | W226/7/8/8.0 | W221/7/9/10.5 | W223/7/9/8.0 |
+| 14 | 10 | W232/1/9/3.1 | W230/2/9/3.2 | W231/1/8/6.3 | W230/1/9/3.1 | W232/7/8/6.3 | W232/7/8/5.5 | W231/7/9/5.5 | W230/7/9/5.5 |
+| 15 | 10 | W213/2/9/4.5 | W214/1/8/4.5 | W214/1/9/4.8 | W215/1/9/4.5 | W215/7/8/4.5 | W214/7/9/4.5 | W213/7/9/4.7 | W214/7/8/4.5 |
+| 16 | 10 | W224/1/9/3.9 | W225/1/8/5.4 | W222/1/9/3.0 | W223/2/9/4.4 | W222/7/9/3.0 | W224/7/9/3.9 | W225/7/9/4.3 | W226/7/8/5.4 |
+| 17 | 10 | W218/1/8/2.2 | W216/1/9/2.2 | W215/2/9/2.2 | W221/1/8/2.5 | W218/7/9/3.1 | W218/7/9/2.8 | W220/7/8/2.8 | W218/7/9/2.8 |
+| 18 | 10 | W195/1/8/3.9 | W196/1/9/3.9 | W192/2/8/3.8 | W189/2/8/3.8 | W192/7/8/3.8 | W191/7/8/3.8 | W193/7/9/3.9 | W195/7/8/3.9 |
+| 19 | 10 | W216/1/9/4.6 | W215/2/9/4.6 | W218/1/8/4.6 | W214/1/9/4.6 | W216/7/8/4.6 | W217/7/9/4.6 | W216/7/9/4.6 | W215/7/9/4.6 |
+| 20 | 10 | W196/2/8/2.8 | W193/2/8/2.8 | W197/1/8/3.1 | W199/1/8/3.5 | W195/7/8/3.1 | W199/7/8/2.8 | W196/7/8/2.8 | W197/7/8/2.8 |
+| 21 | 10 | W194/2/8/3.5 | W195/2/8/3.5 | W198/1/8/3.5 | W194/2/8/3.5 | W197/7/8/3.5 | W198/7/8/3.5 | W194/7/8/3.5 | W195/7/8/3.5 |
+| 22 | 10 | W219/1/8/3.2 | W217/1/9/3.2 | W216/2/9/3.2 | W218/1/8/3.2 | W217/7/9/3.2 | W215/7/9/3.2 | W218/7/9/3.2 | W217/7/9/3.2 |
+| 23 | 10 | W209/1/8/3.6 | W210/1/8/3.8 | W205/2/8/3.8 | W205/2/8/3.8 | W206/7/8/3.8 | W204/7/8/4.0 | W209/7/8/4.0 | W208/7/8/4.0 |
+| 24 | 10 | W194/1/8/3.2 | W191/2/8/3.2 | W190/2/8/4.5 | W193/1/9/3.5 | W190/7/8/4.2 | W191/7/8/3.5 | W194/7/8/3.5 | W190/7/8/3.5 |
+| 25 | 10 | W212/2/9/3.5 | W215/1/8/3.5 | W212/1/9/3.5 | W211/1/9/3.5 | W214/7/8/3.5 | W210/7/9/3.5 | W213/7/9/3.5 | W215/7/8/3.2 |
+| 26 | 10 | W218/1/8/2.7 | W217/1/9/2.7 | W217/1/9/3.1 | W217/2/9/2.7 | W214/7/9/2.7 | W217/7/9/3.1 | W217/7/8/2.7 | W218/7/8/2.7 |
+| 27 | 10 | W191/2/8/3.6 | W195/1/9/3.5 | W192/2/8/3.5 | W192/2/8/3.6 | W196/7/8/3.5 | W192/7/8/3.6 | W192/7/8/3.5 | W195/7/9/3.6 |
+| 28 | 10 | W201/1/8/6.0 | W200/1/8/3.5 | W198/2/8/4.9 | W197/2/8/4.7 | W198/7/8/4.7 | W197/7/8/4.7 | W200/7/8/4.3 | W202/7/8/5.0 |
+| 29 | 10 | W223/1/9/3.1 | W222/2/9/2.7 | W228/1/9/2.7 | W225/1/9/2.7 | W227/7/8/2.7 | W225/7/8/2.7 | W223/7/9/2.8 | W225/7/9/2.7 |
+| 30 | 10 | W200/2/8/4.0 | W197/2/8/4.2 | W202/1/8/4.5 | W202/1/8/4.1 | W199/7/8/4.5 | W199/7/8/3.0 | W200/7/8/4.5 | W198/7/8/4.1 |
+| 31 | 10 | W220/1/8/1.9 | W221/1/8/2.0 | L190/0/7/3.1 | W218/2/9/1.9 | W218/7/9/2.2 | W221/7/9/3.1 | W222/7/8/2.0 | W222/7/8/2.2 |
+| 32 | 10 | W224/1/8/2.7 | W223/1/9/2.5 | W223/2/9/2.2 | W224/1/8/2.7 | W223/7/9/3.1 | W223/7/9/2.7 | W224/7/8/2.4 | W221/7/9/2.7 |
+| 33 | 10 | W212/1/9/2.7 | L190/0/7/3.7 | W216/1/8/2.7 | W216/1/8/2.7 | W214/7/9/2.9 | W216/7/8/2.9 | W214/7/9/2.9 | W216/7/9/2.9 |
+| 34 | 10 | L190/0/7/4.7 | W224/2/9/5.5 | W226/1/8/4.6 | W224/1/9/4.6 | W226/7/8/5.4 | W226/7/8/4.6 | W226/7/9/5.5 | W223/7/9/4.7 |
+| 35 | 10 | W197/2/8/4.6 | W195/2/8/4.7 | W199/1/8/4.6 | L191/0/8/4.6 | W195/7/8/4.7 | W200/7/8/4.7 | W198/7/8/3.4 | W197/7/8/4.7 |
+| 36 | 10 | W199/2/8/4.2 | W199/2/8/4.2 | L193/0/7/4.2 | W198/2/8/4.1 | W202/7/8/4.2 | W204/7/9/4.1 | W199/7/8/4.3 | W199/7/8/4.2 |
+| 37 | 10 | W228/1/8/2.5 | W225/1/9/2.5 | W225/2/9/2.9 | W228/1/8/2.5 | W226/7/9/3.1 | W226/7/9/2.6 | W227/7/8/2.5 | W225/7/9/2.6 |
+| 38 | 10 | W200/1/8/4.2 | L192/0/7/4.2 | W196/2/8/4.2 | W197/2/8/4.2 | W196/7/8/4.2 | W198/7/8/4.2 | W201/7/8/4.2 | W200/7/9/4.5 |
+| 39 | 10 | L191/0/7/4.2 | W192/2/8/3.4 | W195/2/8/4.2 | W196/1/8/4.2 | W191/7/8/4.2 | W193/7/8/4.5 | W198/7/8/3.1 | W193/7/8/3.2 |
+| 40 | 10 | W219/3/8/3.5 | W226/2/9/3.4 | W219/2/8/3.5 | W227/2/9/3.5 | W217/7/8/3.5 | W224/7/9/3.1 | W224/7/9/3.4 | W227/7/8/3.3 |
 
 ## Round four · Which would I replay?
 
@@ -303,7 +304,7 @@ The sketches, five-word endings and twelve answers below date from before the ow
 - 4–6 — Every word comes back. Next-day recall is untested. Quiet around decisions, though the bucket instructions are close together. The shop and mill fit better than the cat jump.
 - 7–9 — The reflected shops part on the last five words. Bells and flying glass pay off the key. The street is more exciting than the crowded baker’s roof.
 - 10–12 — Whole and clear of the bar in the replay, but the 64 px pilgrim can blend into the houses. Short captions. I would replay to find the high route.
-- Round four — The splash and cart save the long market run. One of eight touch visits still took 241 seconds.
+- Round four — The splash and cart save the long market run. The longest touch visit took 238 seconds.
 
 ## 04 · El Monte Sinaí
 
@@ -1139,7 +1140,7 @@ No requests. The owner approved two written signs for these words. Saturday and 
 
 ## For Claude
 
-- All roads, src/quest/paths/PathGame.tsx at lessonWords. Verify the six-word lesson on integration. It needs to mark the cards before entry. Test the first visit on the owner’s phone and check recall the next day. The road no longer calls out instructions during the action.
+- All roads, src/quest/paths/PathGame.tsx at lessonWords. Enter with at least four already met words so the last-three rule can work. With fewer than two there is no legitimate choice. Verify the six-word lesson on integration. It needs to mark the cards before entry. Test the first visit on the owner’s phone and check recall the next day. The road no longer calls out instructions during the action.
 
 - public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
 - src/quest/lesson.ts at lessonFor and src/quest/Meet.tsx at finish. The current first lesson can include basics plus three items. Skipping calls onMet for the full list. Review the six-card limit, the minimum lesson size and what a skip should mark. Avoid previewing removed orders.
