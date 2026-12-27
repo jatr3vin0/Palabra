@@ -448,7 +448,7 @@ export function codes(c: GameCtx) {
       art(g, j < bars ? "key" : "lockdoor", 312 + 50 * j, 368, 41);
     giant(g);
     const heroX = 226 + (success ? ((round >= c.goal ? 2.8 : 2) - wait) * 20 : 0);
-    runner(g, heroX, 398, t, "#18bbb6", {at: heroX, face: 1});
+    runner(g, heroX, 398, t, "#18bbb6", {at: heroX, face: 1, size: stage.wide ? 1 : 1.31});
     const w = call.target;
     slab(g, 14, 208, 168, 152, "#6b452b", 18);
     slab(g, 21, 215, 154, 138, "#fff6dc", 14);

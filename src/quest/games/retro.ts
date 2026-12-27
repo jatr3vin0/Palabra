@@ -1422,7 +1422,7 @@ export const tuberias: GameDef = mission({
           }
         }
         if (P.inv > 0) ring(g, P.x, P.y - 42, 51, "#6bffde");
-        runner(g, P.x, P.y, !read && !wait && Math.abs(v) > 12 ? ctx.t : 0, "#18bbb6", { at: P.x, vy: P.vy, face: P.face });
+        runner(g, P.x, P.y, !read && !wait && Math.abs(v) > 12 ? ctx.t : 0, "#18bbb6", { size: stage.wide ? 1 : 1.21, at: P.x, vy: P.vy, face: P.face });
       },
       down(p) {
         if (jet) {
@@ -2176,7 +2176,7 @@ export const comando: GameDef = mission({
           if (tracer > 0) line(g, x, y - 51, impactX, 877, "#8cffff", 9);
         }
         if (burst > 0) ring(g, P.x, P.y - 55, 650 * (0.61 - burst), "#fff584");
-        runner(g, P.x, P.y - (vehicle ? 80 : 0), ctx.t, "#e69845", { at: P.x + (vehicle ? 0 : scroll), vy: P.vy, face: 1 });
+        runner(g, P.x, P.y - (vehicle ? 80 : 0), ctx.t, "#e69845", { size: stage.wide || vehicle ? 1 : 1.31, at: P.x + (vehicle ? 0 : scroll), vy: P.vy, face: 1 });
         if (P.inv > 0) ring(g, P.x, P.y - 44 - (vehicle ? 80 : 0), 58, "#8ffcff");
         if (boss && shield) for (let i=0;i<shield;i++) art(g,"pwguard",P.x+(i-(shield-1)/2)*27,P.y-148,29);
         // The near robot, jumper and projectiles can all cross the far placard.
@@ -2184,7 +2184,7 @@ export const comando: GameDef = mission({
           if (e.delay > 0 || (e.dead > 0 && !(missed && e.w === rd.target))) continue;
           const y = e.y - 132;
           card(g, e.x - 54, y - 54, 108, 108, { fill: "#fff", fill2: "#e6f0ff", r: 18 });
-          ctx.item(g, e.w, rd.mode, e.x, y, 94, { box: 104, hl: +((ctx.hintOn || missed) && e.w.id === rd.target.id) });
+          ctx.item(g, e.w, rd.mode, e.x, y, 101, { box: 104, hl: +((ctx.hintOn || missed) && e.w.id === rd.target.id) });
           if (aiming && rb[focus] === e) ring(g, e.x, y, 65, "#ffe270");
         }
         g.restore();

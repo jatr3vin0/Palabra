@@ -903,12 +903,13 @@ export function canopy(c: GameCtx, radio = false) {
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(hero.face * 0.86, 0.86);
+      const zoom = glass.wide ? .86 : 1.34;
+      g.scale(hero.face * zoom, zoom);
       runner(g, 0, 0, step > 0 || boost > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746", { vy: hero.v, pose: hero.duck ? POSES.crouch : undefined });
       slab(g, 6, -65, 40, 15, "#89f6f2");
       g.restore();
       if (blink > 0 || coat)
-        ring(g, hero.x, hero.y - 39, 46, coat ? "#ffdc78" : "#b8fff596", coat ? 1 : Math.min(1, blink / 2.5));
+        ring(g, hero.x, hero.y - 54*zoom, 61*zoom, coat ? "#ffdc78" : "#b8fff596", coat ? 1 : Math.min(1, blink / 2.5));
     }
     if (signal)
       for (let i = 0; i < signal.options.length; i++) {

@@ -169,7 +169,7 @@ export function prism(c: GameCtx, radio = false) {
   function claim(i: number) {
     if (!cache || !cache.options[i]) return;
     const x = gemX(i),
-      v = y(land[shelf].h + 146);
+      v = y(land[shelf].h + (stage.wide ? 146 : 219));
     const w = cache.target,
       ok = w === cache.options[(i + 3 - shift) % 3];
     const lives = protection();
@@ -758,10 +758,11 @@ export function prism(c: GameCtx, radio = false) {
     if (!retry) {
       g.save();
       g.translate(hero.x, y(hero.h));
-      g.scale(hero.face * 0.84, 0.84);
+      const zoom = stage.wide ? .84 : 1.32;
+      g.scale(hero.face * zoom, zoom);
       runner(g, 0, 0, step > 0 || held ? time : 0, "#ffe090", { vy: -hero.v });
       g.restore();
-      if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
+      if (blink > 0) ring(g, hero.x, y(hero.h) - 54*zoom, 60*zoom, "#fef4a987");
     }
     if (!cache && rockH && hazard > 3) {
       const v = y(rockH);
@@ -787,7 +788,7 @@ export function prism(c: GameCtx, radio = false) {
     if (cache)
       for (let i = 0; i < cache.options.length; i++) {
         const x = gemX(i),
-          v = y(land[shelf].h + 146),
+          v = y(land[shelf].h + (stage.wide ? 146 : 219)),
           w = cache.options[(i + 3 - shift) % 3];
         g.save();
         g.translate(x, v);

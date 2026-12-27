@@ -1747,7 +1747,7 @@ export const aventura: GameDef = mission({
           g.stroke();
         }
 
-        actor(g, P.x - cam, P.y + 4); person(g, P.x - cam, P.y + 4, stage.wide ? 1.05 : 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face, pose: P.on ? undefined : flying(P.vy) }); g.restore();
+        actor(g, P.x - cam, P.y + 4); person(g, P.x - cam, P.y + 4, stage.wide ? 1.05 : 0.95, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face, pose: P.on ? undefined : flying(P.vy) }); g.restore();
         for (const p of parts) {
           g.globalAlpha = clamp(p.life, 0, 1);
           g.fillStyle = p.c;
@@ -1765,7 +1765,7 @@ export const aventura: GameDef = mission({
               g.ellipse(360 + 60 * (i - 3), 639, 14, 21, 0, 0, 6.29);
               g.fill();
             }
-          actor(g, 360 + P.x - secret, 721); person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 }); g.restore();
+          actor(g, 360 + P.x - secret, 721); person(g, 360 + P.x - secret, 721, 0.95, skin, t, { walk: 1 }); g.restore();
         }
         // Show the jump direction at the actual obstacle when a runner stops against it.
         if (!gt?.active && P.on && !P.win && Math.abs(P.vx) < 25) {
