@@ -5,10 +5,9 @@ import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { BY_ES, broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
-import { SPELLED } from "../words";
 import { rec } from "../store";
 import type { Tile } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
@@ -17,15 +16,21 @@ import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** So many pieces of a line at a time. */
 const MAX = 3;
-const BY_ES = SPELLED, WALK = BY_ES.get("camina");
+const WALK = BY_ES.get("camina");
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
 class PadScene implements Scene {
   constructor(private e: Engine, private run: PathRun) {}
   private walking = false;
   update(): void {
     const { input } = this.run, h = (d: Dir) => this.e.held(d), st = this.run.state();
+    // A sign or tunnel removes both action buttons. A captured finger
+    // can then lift outside the document, with no pointerup for the pad.
+    if (st.picking || st.portal || st.cards) {
+      this.e.dpadHeld.delete("up");
+      this.e.dpadHeld.delete("down");
+    }
     const jump = h("up") || this.e.keys.has(" ") || this.pulse > 0;
-    if (st.steer && !st.portal) {
+    if (st.steer && !st.picking && !st.portal) {
       // Path 1 walks while a direction is held; the keyboard and a gamepad steer the same way as the thumb pad.
       const kb = this.e.keys.size > 0 || !this.e.dpadHeld.size, side = kb ? Number(h("right")) - Number(h("left")) : 0;
       if (side) { this.run.steer(side); this.walking = true; } else if (this.walking) { this.run.steer(null); this.walking = false; }
@@ -91,7 +96,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
     Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit()));
+      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit(), m.pathWords));
       pics.current = l.pics;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
@@ -127,11 +132,18 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const wide = size.w > size.h, share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
   // Thumb-sized: a fifth of the phone's width each, all of the ground under the hero's feet.
   const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, size.h * 0.155);
-  const lit = (p: string) => !!st && st.press.split(" ").includes(p), hold = lit("hold");
+  const lit = (p: string) => !!st && !st.portal && st.press.split(" ").includes(p), hold = lit("hold");
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
 
-  const press = (d: Dir) => { notifyUserGesture(); eng.current?.dpadHeld.add(d); }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
+  const press = (d: Dir) => {
+    notifyUserGesture();
+    eng.current?.dpadHeld.add(d);
+    // An entire tap can fall between PadScene updates. Start either action
+    // immediately. The path treats repeated true values as one press.
+    if (d === "up") run.current?.input.setJump(true);
+    if (d === "down") run.current?.input.setDown(true);
+  }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
   /** On the first three roads a hand shows the button that is wanted now: nobody has told a beginner what a pad is. */
   const hand = (on: boolean) => on && k < 3 && <span aria-hidden className="pal-hand pointer-events-none absolute -bottom-1 right-0 leading-none" style={{ fontSize: u * 0.42 }}>👆</span>;
   const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
@@ -139,19 +151,20 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
-  const zones = st?.steer && !st.portal ? 3 : 2;
+  const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
     if (!down && zone === null) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
     setZone(z);
-    if (zones === 3) run.current?.steer(z - 1);
+    if (st?.twoLanes) run.current?.steer(z ? 1 : -1);
+    else if (zones === 3) run.current?.steer(z - 1);
     else { release(z ? "left" : "right"); press(z ? "right" : "left"); }
   };
   const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
   const gate = !!st?.portal;
-  useEffect(() => { if (zone !== null) lift(); }, [pads, gate]); // a portal and the word cards start with a fresh touch
+  useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
     <div key={i} aria-label={name} role="img" className={`relative flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}{hand(on)}</div>
   );
@@ -211,10 +224,10 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
           <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
             onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
             {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
-            {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
+            {st.portal && zones === 3 ? cell(1, "Adelante", false, <Arrow turn={0} px={u * 0.46} />) : zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
             {cell(zones - 1, "Derecha", lit("right") || !!st.waiting, <Arrow turn={90} px={u * 0.46} />)}
           </div>
-          {!st.portal && (
+          {!st.portal && !st.picking && (
             <div className="flex" style={{ gap: wide ? 12 : 8 }}>
               {button("down", "Acción", "border-amber-50 bg-amber-400/85 shadow-[0_0_18px_rgba(255,190,60,.55)]", lit("down") || hold, 1, <span className="relative">{act}{hold && <span className="absolute -inset-3 animate-spin rounded-full border-4 border-white/30 border-t-white" />}</span>)}
               {button("up", "Saltar", "border-emerald-50 bg-emerald-400/85 text-[#06281f] shadow-[0_0_18px_rgba(90,255,180,.5)]", lit("up"), 1.08, <Arrow turn={0} px={u * 0.54} />)}

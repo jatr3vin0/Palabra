@@ -8,7 +8,7 @@
 import { emoji, SKINS } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
 import { paintStanding, standing } from "../stand";
-import { roadPainter } from "../roadart";
+import { roadPainter, roadWord, revealProp } from "../roadart";
 import { sfx } from "../engine";
 import { readyRoad, roadSound } from "./roadsound";
 import { onAnswer } from "../engage/bridge";
@@ -16,7 +16,7 @@ import { heroStageOf } from "../herostage";
 import { playPerks } from "../bag";
 import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
-import { picReady } from "../pictos";
+import { drawPic, isPic, picReady, picWanted, warmPics } from "../pictos";
 import { ALL_WORDS, SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
 import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
@@ -35,29 +35,37 @@ export function loadPaths(): Promise<Paths> {
   return (loading ??= import("./road.gen.mjs").catch((e) => { loading = null; throw e; }));
 }
 
-const BY_ES = SPELLED;
+// The road says fútbol. The bank uses the other Mexican stress, futbol.
+export const BY_ES = new Map(SPELLED);
+const soccer = SPELLED.get("futbol");
+if (soccer) BY_ES.set("fútbol", soccer);
 /** Says a recorded line; stays silent when there is no clip ("hola" tells whether the clip list has arrived yet). */
 export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) speakSpanish(t); }
 
 // ---- one voice, one line at a time. voice.ts keeps a single waiting line, and a path often has two to say (the word, then what to do with it).
-type Line = { es: string; how: Say; done?: () => void; line?: string };
+type Line = { es: string; how: Say; done?: () => void; current?: () => boolean; line?: string };
+const said = new Map<string, number>();
 let waiting: Line[] = [], talking: Line | null = null, since = 0;
 /** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
-export function hush(): void { waiting = []; talking = null; }
+export function hush(): void { said.clear(); waiting = []; talking = null; }
 function next(): void {
+  while (waiting[0]?.current?.() === false) waiting.shift();
   const l = waiting.shift();
   if (!l) return;
+  said.set(l.es, performance.now());
   talking = l; since = Date.now();
   speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; if (l.line) heardLast = l.line; l.done?.(); next(); });
 }
 /** word: the word being played · task: what to do now (the newest one wins) · call: urgent, everything waiting is dropped · near: only when nobody speaks */
-export function tell(es: string, how: Say = "word", done?: () => void): void {
+export function tell(es: string, how: Say = "word", done?: () => void, current?: () => boolean): void {
   if (!hasClip(es)) { if (!hasClip("hola")) sayClip(es); done?.(); return; }
   if (talking && Date.now() - since > 9000) talking = null; // a clip that never reported its end must not silence the path
   if (how === "near" && (talking || waiting.length || pieces(es).some((p) => help(p) === 2))) return; // a loose name of a thing nobody has shown yet only confuses
   let line: string | undefined;
   if (how === "task" || how === "call") { // an instruction: said as this player can take it (gloss.ts), and shown piece by piece
     const n = told(es, wanted === es || (told(es).times > 0 && how === "task")); // told a second time (he seems stuck), or asked for: all of it
+    // Different directions can reduce to the very same beginner clip.
+    if (!done && wanted !== es && performance.now() - (said.get(n.told.say) ?? -Infinity) < 20000) return;
     for (const k of lines.keys()) if (k !== es) lines.delete(k);
     if (!n.times++) heardLine(n.told.show.filter((p) => !p.silent));
     wanted = ""; line = es; es = n.told.say;
@@ -65,7 +73,7 @@ export function tell(es: string, how: Say = "word", done?: () => void): void {
   if (how !== "near" && talking?.es === es && !done) return;
   if (how === "call") waiting = waiting.filter((l) => l.done);
   else waiting = waiting.filter((l) => l.done || l.how === "call" || (how === "task" && l.how === "word"));
-  waiting.push({ es, how, done, line });
+  waiting.push({ es, how, done, current, line });
   if (!talking) next();
 }
 
@@ -106,9 +114,62 @@ export function tiles(line: string, max = 3, room = 9999, wide = false): { at: n
 }
 
 export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
-export function linkPath(k: number, words: string[], leave: () => void): Link {
+// Distinct unpictured list words. Avoid articles, accents and silent h
+// deciding a pair. This small pool also covers a first visit to a road.
+const signs = ["porque", "nunca", "soy", "muy", "frase", "ahora", "cuesta", "siempre", "hay", "tuyo", "por fin", "hacer", "memoria", "entonces", "además", "opinar", "lograr", "tampoco", "quizás", "resistir", "reconocer", "sin duda", "la voluntad", "la prudencia", "la gratitud", "en vano", "el propósito", "la conclusión", "la eternidad", "el presente"].map(es => BY_ES.get(es)).filter((w): w is Word => !!w && !w.emoji);
+const sound = (es: string) => es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(el|la|los|las) /, "").replace(/[h ]/g, "").replace(/z|c(?=[ie])/g, "s").replace(/v/g, "b").replace(/ll/g, "y");
+function contrasted(a: Word, b: Word) {
+  const x = sound(a.es), y = sound(b.es);
+  return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
+}
+function written(target: Word): PortalGate["options"] {
+  const day = target.es === "sábado" || target.es === "miércoles";
+  const pool = day ? [BY_ES.get(target.es === "sábado" ? "domingo" : "viernes")!] : signs.filter(w => contrasted(target, w));
+  const close = pool.filter(w => Math.abs(w.es.length - target.es.length) <= 3);
+  const from = close.length ? close : pool;
+  const foil = from[Math.floor(Math.random() * from.length)];
+  if (!foil) return [];
+  const pair = [target, foil].map(w => ({
+    right: w === target, label: w.es, day,
+    paint(c: CanvasRenderingContext2D, x: number, y: number, width: number) {
+      c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#2a1830";
+      c.font = "900 30px 'Nunito', sans-serif";
+      const px = Math.min(30, width * 30 / c.measureText(w.es).width);
+      c.font = `900 ${px}px 'Nunito', sans-serif`;
+      c.fillText(w.es, x, y + (day ? 7 : 1), width);
+    },
+  }));
+  return Math.random() < .5 ? pair : pair.reverse();
+}
+export function linkPath(k: number, words: string[], leave: () => void, pathWords: Paths["pathWords"]): Link {
   readyRoad(k);
-  const own = words.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w);
+  // Keep the road's exact spoken spelling as the lookup key, but report the
+  // canonical id (e.g. vestido and el vestido share one learning record).
+  const own = words.flatMap(es => {
+    const w = BY_ES.get(es);
+    return w ? [{ ...w, es }] : [];
+  });
+  warmPics(own.map(w => w.emoji));
+  // A familiar, visually distinct object for the very first fork when the prop has no word.
+  const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
+  const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
+    const target = BY_ES.get(es);
+    if (!target) return [];
+    if (!isPic(target.emoji)) return written({ ...target, es });
+    const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && w.emoji !== target.emoji && !clash(target, w);
+    const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
+    const past = met.map(t => BY_ES.get(t)).filter(different);
+    const foil = different(prop) ? prop : past[Math.floor(Math.random() * past.length)] ?? familiar.find(different);
+    if (!foil) return [];
+    const options = [target, foil].map(w => ({
+      right: w === target,
+      ready: () => picWanted(w.emoji),
+      failed: () => picReady(w.emoji) && !picWanted(w.emoji),
+      paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => drawPic(c, w.emoji, x, y, size),
+      turn: (c: CanvasRenderingContext2D, art: string, size: number) => revealProp(c, art, size),
+    }));
+    return Math.random() < .5 ? options : options.reverse();
+  };
   const ownIds = new Set(own.map((w) => w.id));
   const practiced = new Map<string, Practiced>();
   const game = pathId(k), asked: string[] = [], missed = new Set<string>();
@@ -118,6 +179,14 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     practiced.set(w.id, p);
   };
   const byId = new Map(own.map((w) => [w.id, w]));
+  // The engine stores one id for both forms. If it brings a learned
+  // word back from an earlier road, keep the latest recorded road
+  // form (e.g. el escudo) until a new task teaches a different form.
+  const priorForm = new Map<string, string>();
+  for (let i = 0; i < k; i++) for (const es of pathWords(i)) {
+    const w = BY_ES.get(es);
+    if (w) priorForm.set(w.id, es);
+  }
   const answered = (w: Word, ok: boolean, meet: boolean, assisted = false) => {
     if (meet) markSeen(w.id); else record(w.id, ok, assisted);
     onAnswer(w.id, ok, { game, meet, assisted });
@@ -133,24 +202,61 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     const ws = back ? [back] : [];
     for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (w.id !== back?.id) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
     if (ws.length < 3) return null;
+    // The engine can return a missed road word by its shorter dictionary
+    // spelling. Keep its id and position, and replay the version he heard.
+    const again = byId.get(ws[0].id);
+    if (!own && again && hasClip(again.es)) ws[0] = again;
+    else if (!own && !isNew(rec(ws[0].id))) {
+      const es = priorForm.get(ws[0].id);
+      if (es && hasClip(es)) ws[0] = { ...ws[0], es };
+    }
     const target = ws[0], stage = stageOf(target.id);
     asked.push(target.id);
     const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)
-      .map(({ w }) => ({ right: w === target, ready: () => picReady(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
+      .map(({ w }) => ({ right: w === target, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
     // a word of this road was shown a moment ago: it is asked, not shown again, and it is a real answer
     const fresh = !own && stage === 0;
     return { es: target.es, fresh, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, fresh); } };
   };
  /** A whole portal: first two words the road has just shown (the least known first), then one the engine wants back. */
   const gates = (met: string[]): PortalGate[] => {
-    const just = met.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w && !!w.emoji && hasClip(w.es) && !asked.includes(w.id))
+    const just = met.map((es) => own.find(w => w.es === es)).filter((w): w is Word => !!w && !!w.emoji && hasClip(w.es) && !asked.includes(w.id))
       .map((w) => ({ w, k: rec(w.id).box + Math.random() * 0.9 })).sort((a, b) => a.k - b.k).slice(0, 2).map((x) => gate(x.w));
     return [...just, gate()].filter((g): g is PortalGate => !!g);
+  };
+  // Bonus flights reuse words the child has already met. They never draw
+  // from, append to or reorder the engine's three normal portal questions.
+  const recall = (texts: string[], weakest: boolean): PortalGate[] => {
+    const met = own.filter(w => practiced.has(w.id));
+    const seen = met.filter(w => isPic(w.emoji));
+    const queue = texts.map(es => met.find(w => w.es === es)).filter((w): w is Word => !!w);
+    const rank = (w: Word) => {
+      const card = rec(w.id);
+      return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5;
+    };
+    if (weakest) queue.sort((a,b) => rank(a) - rank(b));
+    return queue.flatMap(target => {
+      if (!isPic(target.emoji)) {
+        const options = written(target);
+        return options.length === 2 ? [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
+      }
+      const choices = [target];
+      for (const w of [...seen, ...familiar].map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
+        if (choices.every(c => w.id !== c.id && w.emoji !== c.emoji && !clash(c,w))) choices.push(w);
+        if (choices.length === 3) break;
+      }
+      if (choices.length < 3) return [];
+      const options = choices.map(w => ({ w, draw: Math.random() })).sort((a,b) => a.draw-b.draw).map(({ w }) => ({
+        right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
+        paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
+      }));
+      return [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
+    });
   };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   warmHero(look); standing(look);
   const config: PathConfig = {
-    stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
+    stretch: k, beginner: false, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
     help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
     hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) }, art: roadPainter,
     host: {
@@ -161,6 +267,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
         if (outcome === null) { if (isNew(rec(id))) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
         answered(w, outcome, false, assisted);
       },
+      pair, recall,
       knows: (es) => { const w = BY_ES.get(es); return !!w && rec(w.id).box >= 2; },
       gates,
       leave,

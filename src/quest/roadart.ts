@@ -73,7 +73,7 @@ function far(g: G, w: number, y: number, road: number, room: number, scroll: num
 /** Roads that run away from us: [the land on both sides, the road itself, the light over them, the haze where they meet the sky]. */
 const RUN: Record<number, [land: string, road: string, light: string, haze: string]> = {
   0: ["meadow", "brick", "", "#f6cf9d"], 1: ["river", "earth", "#b9cfa4", "#dce7cd"], 4: ["meadow", "earth", "", "#f2dda6"], 11: ["meadow", "earth", "", "#dcedf0"], 17: ["night", "brick", "#8f97d6", "#41538f"], 19: ["sunset", "earth", "#c08a80", "#d9785c"],
-  20: ["cave", "earth", "#7d87bd", "#39466b"], 23: ["meadow", "earth", "#d59ac0", "#d98aa0"], 26: ["cave", "earth", "#a9a9c6", "#4b5366"], 27: ["snow", "marble", "#eadfce", "#f7f2e6"], 29: ["meadow", "earth", "#8a9f9a", "#9db0ae"], 34: ["sunset", "desert", "", "#e9b88c"],
+  20: ["cave", "earth", "#7d87bd", "#39466b"], 23: ["meadow", "earth", "#d59ac0", "#d98aa0"], 26: ["cave", "earth", "#a9a9c6", "#4b5366"], 27: ["snow", "marble", "#a7c5ee", "#c2ddf5"], 29: ["meadow", "earth", "#8a9f9a", "#9db0ae"], 34: ["sunset", "desert", "", "#e9b88c"],
   35: ["night", "earth", "#9d9dd2", "#6b86c4"], 37: ["meadow", "earth", "", "#f3dfa8"], 38: ["river", "wood", "#7379bd", "#6f6a9c"],
 };
 /** A band of the old drawing in one of these colours is another ground than the road's own. */
@@ -100,6 +100,11 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
     pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
     g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill();
+    if (road === 27 && w > 2 && w < 10) {
+      g.globalAlpha = w > 3 ? 0.49 : 0.22;
+      g.fillStyle = w > 3 ? "#363779" : "#22c7ed";
+      g.fill(); g.globalAlpha = 1;
+    }
     if (says) { g.globalAlpha = 0.6; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
     const away = Math.max(0, Math.min(0.92, (e - 9) / 20)); if (away) { g.globalAlpha = away; g.fillStyle = meanOf(name); g.fill(); g.globalAlpha = 1; } // no flicker of tiny stones far away
   }
@@ -179,7 +184,7 @@ function mist(g: G, road: number, w: number, h: number, y: number): void {
   const f = g.createLinearGradient(0, y - h * 0.05, 0, y + h * 0.13); f.addColorStop(0, `${haze}00`); f.addColorStop(0.3, `${haze}d8`); f.addColorStop(1, `${haze}00`); g.fillStyle = f; g.fillRect(0, y - h * 0.05, w, h * 0.18); g.restore();
 }
 /** Roads between two walls: [stones, how high, the cap's colour]. */
-const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11: ["brick", 0.95, "#cfc4ad"], 17: ["dungeon", 0.85, "#5f6fa6"] };
+const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11: ["brick", 1.32, "#f5d295"], 17: ["dungeon", 0.85, "#5f6fa6"] };
 const walled = (road: number): boolean => !!WALLS[road];
 /** A piece of the wall beside the road, 3 steps long, from `v` on; `z` = where he is. */
 function wall(g: G, road: number, side: number, v: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }): void {
@@ -217,8 +222,24 @@ const every = (i: number, n: number, at = 0): boolean => (i + 3000) % n === at;
 const EDGE: Record<number, (i: number, side: number) => Edge> = {
   0: (i, s) => i < 124 || (i > 421 && i < 467) ? (every(i, 12, s < 0 ? 0 : 6) ? ["art:r-house:219", 5.6, 1.75] : every(i, 12, s < 0 ? 6 : 0) ? ["art:oak:330", 5.4, 1.05] : every(i, 18, 3) ? ["lamp", 3.8, 1.1] : every(i, 18, 9) ? ["art:flowers:90", 3.9, 1] : null) : false,
   1: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:r-swamptree:360", 5.6, 1.05] : every(i, 6, 3) ? ["art:r-reedpond:120", 3.9, 1.1] : every(i, 9) ? ["art:lilypad:90", 3.4, 1] : ["art:reeds:80", 4.2, 1.1],
-  4: (i) => every(i, 15) ? ["lamp", 3.7, 1.1] : ["art:hedge:300", 4.6, 1.05],
-  11: (i, s) => every(i, 18, s < 0 ? 0 : 9) ? ["art:oak:330", 6.2, 1.1] : every(i, 18, s < 0 ? 9 : 0) ? ["art:r-haystack:200", 5.7, 1] : null,
+  4: (i, side) => {
+    // The five gardens change as the pilgrim moves into the evening.
+    const tall = every(i, 12, side < 0 ? 0 : 6);
+    if (i < 140) return tall ? ["art:oak:320", 5.65, 1.1] : every(i, 6, 3) ? ["art:flowers:128", 4, 1.1] : ["art:hedge:300", 4.6, 1];
+    if (i < 280) return tall ? ["art:r-willow:340", 5.7, 1.06] : every(i, 9) ? ["lamp", 3.85, 1] : ["art:bush:165", 4.35, 1];
+    if (i < 420) return every(i, 15) ? ["art:statue:118", 4.52, 1.1] : ["art:hedge:300", 4.6, 1.12];
+    if (i < 560) return tall ? ["art:r-goldtree:300", 5.7, 1.2] : ["art:sunflower:105", 4.25, .93];
+    return tall ? ["art:r-nighttree:350", 5.9, 1.03] : every(i, 9) ? ["art:r-torchpost:72", 3.9, 1.3] : ["art:hedge:300", 4.6, 1];
+  },
+  11: (i, side) => {
+    const tower = every(i, 24, side < 0 ? 0 : 12);
+    if (tower) return ["art:r-castle:384", 5.8, 1.32];
+    if (i < 140) return every(i, 9) ? ["art:oak:310", 6.2, 1.2] : null;
+    if (i < 280) return every(i, 9) ? ["art:r-hillflag:260", 5.4, 1.3] : null;
+    if (i < 420) return every(i, 6) ? ["art:boulder:170", 5.1, 1.26] : null;
+    if (i < 560) return every(i, 6) ? ["art:r-crackwall:165", 4.9, 1.22] : null;
+    return every(i, 9) ? ["art:r-torchpost:90", 4.55, 1.4] : null;
+  },
   17: (i, s) => every(i, 12) ? ["art:r-torchpost:70", 3.75, 1.35] : every(i, 12, s < 0 ? 3 : 9) ? ["art:r-willow:340", 5.9, 1.05] : null,
   19: (i, s) => every(i, 9) ? ["fire", 3.9, 1.5] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.1] : ["art:redrock:260", 5.2, 1.1],
   20: (i, s) => every(i, 9) ? ["lamp", 3.9, 1.25] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.15] : ["art:boulder:200", 5, 1.2],
@@ -310,6 +331,48 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
+  if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
+  if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
+  if (road === 28 || road === 30) all.push("art/r-signboard");
+  if (road === 39) all.push("art/crystal");
+  if ([12,14,15,16,18,21,22,24,30,31,32,33,36,39].includes(road)) all.push("cast/vecino", "art/star", "road/globo");
+  if (road === 39) all.push("cast/rey", "cast/esperanza", "cast/fiel", "cast/resplandeciente", "art/flowers", "art/r-goldtree", "art/r-city", "art/doorgold", "art/gateopen", "art/star", "road/corona");
+  if (road === 38) all.push("cast/esperanza", "art/r-dock", "art/r-bigwave", "art/wave-front", "art/r-ropeblue", "art/r-buoy", "art/raft", "art/lamp", "art/r-city");
+  if (road === 37) all.push("cast/vecino", "art/lilypad", "art/r-lily", "art/r-jug", "art/r-drop", "art/sunflower", "art/tulips", "art/jungleflower", "art/butterfly1", "art/butterfly2", "art/r-goldtree", "road/flor");
+  if (road === 36) all.push("cast/descuidado", "art/r-vine", "art/r-vinebasket", "art/treetop", "art/w-hoja", "road/uva", "road/flor");
+  if (road === 35) all.push("art/r-nighttree", "art/r-goldtree", "art/mushroom", "art/owlred1", "art/owlred2", "art/bell", "road/luna", "cast/esperanza", "art/r-firefly", "road/abeja", `bg/${landOf(36, 0)}`);
+  if (road === 34) all.push("art/web", "art/redrock", "art/boulder", "cast/esperanza", "cast/resplandeciente", "road/red", "road/paloma", "art/r-ropered", "art/star");
+  if (road === 33) all.push("cast/conocimiento", "art/lamp", "art/r-grave", "art/pine", "road/luna", "art/r-firefly", `bg/${landOf(31, 0)}`);
+  if (road === 32) all.push("art/redrock", "art/rock", "art/r-crest", "art/r-ropeblue", "cast/vigilante", "road/bandera", "road/paloma", "art/boulder");
+  if (road === 31) all.push("art/e-telescope", "art/snowball", "art/r-snowheap", "art/r-city", "art/pine", "art/star", "cast/pastor", "road/nube", "road/oveja");
+  if (road === 30) all.push("cast/gigante", "art/celldoor", "art/r-lockgate", "road/llave", "road/cadena", "art/torch", "art/rock", "art/ui-ajustes", `bg/${landOf(29, 0)}`);
+  if (road === 29) all.push("cast/chico", "art/r-fence", "road/mapa", "art/r-holeground", "art/r-castle", "road/tormenta", "art/r-boards");
+  if (road === 28) all.push("cast/pastor", "road/oveja", "art/raft", "art/r-dock", "art/r-lily", "art/oak", "road/manzana");
+  if (road === 27) all.push("art/r-salt", "cast/esperanza", "road/bandera", "road/nube", "art/r-snowheap");
+  if (road === 26) all.push(`bg/${landOf(26, 98)}`, "cast/mundano", "art/minecart", "art/crystal", "art/pine", "road/viento", "road/nube");
+  if (road === 25) all.push("art/r-windowbig", "art/r-balcony", "road/flor", "road/libro", "art/r-house", "cast/maestro", "cast/vecino", "cast/chica", "cast/chico", "cast/mama");
+  if (road === 24) all.push("cast/pregonero", "art/mkhammer", "art/w-balanza", "road/medicina", "cast/herido", "cast/fiel", "art/e-scroll", "art/r-stamp", "road/paloma", "art/star");
+  if (road === 23) all.push("cast/mercader", "road/perro", "road/gato", "road/oveja", "road/cesta", "road/globo", "road/nube", "art/r-shop", "art/w-conejo", "art/w-pato", "art/w-raton");
+  if (road === 22) all.push("cast/fiel", "cast/chico", "cast/panadera", "cast/hombre", "cast/mujer", "road/plato", "road/pan", "road/sopa", "road/queso", "road/mesa", "road/manzana", "road/naranja");
+  if (road === 21) all.push(`bg/${landOf(26, 98)}`, "cast/gigante", "cast/fiel", "art/crystal", "art/gemblue");
+  if (road === 20) all.push(`bg/${landOf(14, 4)}`, "cast/guardia", "art/r-nighttree", "art/pine", "art/lamp", "road/nube");
+  if (road === 19) all.push("bg/r11", "cast/mercader", "cast/apolion", "art/r-shop", "art/r-crest", "art/redrock", "art/star", "road/flor", "road/escudo", "road/fuego");
+  if (road === 18) all.push(`bg/${landOf(14, 4)}`, "cast/discrecion", "cast/prudencia", "cast/piedad", "cast/caridad", "art/lift", "art/r-windowbig", "art/r-arch", "road/casco", "road/escudo", "road/bota", "art/chest");
+  if (road === 17) all.push("cast/vigilante", "art/r-castle", "art/lamp", "road/leon", "road/cadena");
+  if (road === 16) all.push("cast/maul", "cast/guardia", "road/fuego", "art/boulder", "road/escudo");
+  if (road === 15) all.push("art/r-nighttree", "art/pine", "art/r-arch", "road/paloma", "cast/resplandeciente", "art/e-scroll");
+  if (road === 14) all.push("art/r-windowbig", "art/hangglider", "art/r-hillflag", "cast/temeroso", "road/fuente", "road/nube", "art/r-house");
+  if (road === 13) all.push("art/lamp", "art/r-moongate", "art/r-firefly", "cast/chico", "cast/descuidado", "art/r-hollowlog", "road/cadena");
+  if (road === 12) all.push("art/r-tombdoor", "cast/resplandeciente", "road/cruz", "road/saco", "road/tunica", "art/e-scroll", "road/paloma", "art/star", "road/flor");
+  if (road === 11) all.push("art/r-castle", "art/r-arch", "art/r-crackwall", "art/minecart", "art/bell", "cast/hipocresia");
+  if (road === 10) all.push("cast/hombre", "art/r-hayrack", "art/r-haystack", "art/platwood", "art/dustpile", "art/coin", "road/corona", "road/cesta");
+  if (road === 9) all.push("cast/mujer", "art/r-lily", "road/fuente");
+  if (road === 8) for (const n of ["cast/interprete", "art/campfire", "art/grate", "art/r-oil", "art/brick", "art/r-drop", "road/cubeta", "road/fuego", "road/paloma"]) artPic(n);
+  if (road === 7) for (const n of ["cast/pasion", "cast/paciencia", "road/coche", "road/regalo", "road/silla", "road/reloj"]) artPic(n);
+  if (road === 6) for (const n of ["cast/servicial", "road/escoba", "art/r-drop", "art/dustpile", "road/arcoiris"]) artPic(n);
+  if (road === 5) for (const n of ["cast/interprete", "road/avion", "road/cuadro", "bg/r04"]) artPic(n);
+  if (road === 4) for (const n of ["cast/buenavoluntad", "art/r-firefly", "road/escudo", "art/r-lockgate"]) artPic(n);
+  if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) artPic(n);
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
   return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
@@ -321,6 +384,22 @@ function prop(g: G, k: string, w: number, h: number, t: number): boolean {
   const a = THINGS[k], [kind, name] = k.split(":"), who = kind === "cast" ? CAST[name] : undefined, size = who ? who : name ? (artJson as unknown as Record<string, [number, number]>)[name] : a && [a[4], a[5]]; if (!size) return false;
   const s = Math.min(w / size[0], h / size[1]); g.save(); g.fillStyle = "rgba(5,10,36,.4)"; g.beginPath(); g.ellipse(0, 0, size[0] * s * 0.42, size[0] * s * 0.09, 0, 0, 6.283); g.fill(); g.scale(s, s);
   if (!name) g.translate(-(a[2] + a[4] / 2), -(a[3] + a[5])); const ok = who ? drawCast(g, name, 0, 0, 1, t, { tall: 420, face: 1, shadow: false }) : thing(g, name ? `${k}:${size[0]}` : k, t); g.restore(); return ok;
+}
+export function roadWord(k: string): string {
+  const thing = THINGS[k];
+  return thing?.[0] === "road" ? thing[1].replaceAll("_", " ") : "";
+}
+/** Fit the actual prop inside the turning card without distorting tall figures. */
+export function revealProp(g: G, k: string, size: number): boolean {
+  const a = THINGS[k];
+  if (!a) return false;
+  g.save();
+  const scale = size / Math.max(a[4], a[5]);
+  g.scale(scale, scale);
+  g.translate(-a[2] - a[4] / 2, -a[3] - a[5] / 2);
+  const ok = thing(g, k, 0);
+  g.restore();
+  return ok;
 }
 export const roadPainter = { prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;
