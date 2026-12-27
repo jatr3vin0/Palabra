@@ -595,6 +595,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — 63 px upright and 74 sideways minimum. Short commands. I would try the double jump again.
 - Open — Recheck the room with a moving bird during the journey. Next-day recall unknown.
 
+## 32 · Los Montes Deleitables
+
+- Story — The shepherds lend the pilgrims a telescope for a glimpse of the Celestial City.
+- Signature — A woolly snowball race, shepherd calls or a telescope. Choose the telescope. Look for the flock first and the city at the summit.
+- Curve — One look, two echo jumps, the harvest, bells and icy ledges. The snow rolls past and the wind carries him up to the clouds.
+- Big moment — Five answers focus the telescope. Clouds rush apart and the distant city grows inside the view.
+- Surprise — Catch the rolling snow to find a lamb inside.
+- Replay — Find the hidden lambs and the high shard above the lift before taking the downhill slide.
+- Before — Beautiful peaks, but another crate just after the prison. Four snowball hits, one over speech. 364 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
