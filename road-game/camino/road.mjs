@@ -142,6 +142,18 @@ function pathHeartPrize(wallet            ,section       ,index       ,count    
                                                                                                                                                                                                                            
                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+// Each correct landing drives the scene above it. Pads come towards the
+// pilgrim, with the same size, movement and light in every lane.
+const finishPads                         =[
+ ['stepstone','vault',95],['longlog','surf',37],['jug','pour',58],['steps','vault',114],['spring','strike',126],
+ ['film','glide',45],['jarDust','pour',52],['chest','strike',72],['oil','pour',82],['sluice','surf',62],
+ ['crate','haul',82],['brick','strike',94],['sunrise','rise',103],['bell','swing',78],['slabstone','vault',122],
+ ['vine','swing',91],['crest','strike',122],['lock','haul',72],['window','rise',75],['ironbox','strike',138],
+ ['torch','glide',72],['crystal','strike',91],['pan','pour',61],['ticket','glide',59],['stamp','strike',101],
+ ['plank','vault',68],['rail','haul',61],['pillar','rise',97],['lily','surf',46],['board','surf',70],
+ ['lock','strike',110],['whiteSail','rise',126],['magnet','haul',97],['lamp','glide',84],['web','haul',114],
+ ['bell','swing',109],['vine','swing',129],['leaves','surf',57],['stepstone','vault',76],['art:doorgold','rise',86],
+]
 const portalHues                         =[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x       ,y       ,z       )                =>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
@@ -177,6 +189,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
  let learn=0,flight=1
+ const escape=!!(setup.swift&&setup.finale)
  const pace=()=>{
   if(setup.swift){
    learn=(gate.fresh?1.3:.045)+(setup.intro&&!turn?3.4:0)
@@ -185,7 +198,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   }
   learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
  pace()
- const s={t:0,f:0,phase:'enter'                                             ,at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',won:0,calls:0,waited:0,last:false,told:false}
+ const s={t:0,f:0,phase:'enter'                                             ,at:0,lane:0,x:0,lean:0,touched:!setup.first&&!escape,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',won:0,calls:0,waited:0,last:false,told:false}
  let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
  const rnd=()=>{random=Math.imul(random^random>>>15,2246822519)+0x9e3779b9>>>0;return random/4294967296}
  const zig=rnd()<.5?-1:1
@@ -195,7 +208,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  // across the flight. Their pattern is independent of the answers.
  const bonus                          =[]
  /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
- function onward(){setup.arrange?.(turn+1);gate=gates[++turn];if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
+ function onward(){setup.arrange?.(turn+1);gate=gates[++turn];if(escape)s.touched=false;if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards                                                                            =[]
  const go=(phase               )=>{s.phase=phase;s.at=s.t}
@@ -317,11 +330,11 @@ function portal(main    ,gates             ,setup            ,finish         ){
   else if(s.phase==='fly'){
    // No gate in the middle of a written pair. Coast in sight of both
    // signs until the child steers, even on a later gate in this flight.
-   const wait=two()?s.lane===0&&s.f/flight>=.75:!s.touched&&s.f/flight>=.2
+   const wait=escape?(!s.touched||two()&&s.lane===0)&&s.f/flight>=.75:two()?s.lane===0&&s.f/flight>=.75:!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
    else if(s.f<flight-(setup.swift?.06:.85)||s.t>=spokenAt+.81)s.f+=dt
    s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
-   for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
+   if(!escape)for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
    if(s.f>=flight&&!wait)land()
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
@@ -1549,6 +1562,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    neon(k%2?glow:warm,Math.max(1,7/z),fade*.95,()=>{c.beginPath();c.moveTo(...l);c.lineTo(...m);c.quadraticCurveTo(bend[0],bend[1],n[0],n[1]);c.quadraticCurveTo(bent[0],bent[1],o[0],o[1]);c.lineTo(...q)})
   }
   // floor of glass: lanes, moving lines, and the lane the player has chosen
+  if(!escape){
   c.globalAlpha=.8
   const near=1.35,far=11
   for(let i=-1;i<=1;i++){
@@ -1558,6 +1572,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   }
   for(const x of [-1.5,-.5,.5,1.5])neon(glow,2,.5,()=>{c.beginPath();c.moveTo(...portalAt(x*portalLane,portalFloor,near));c.lineTo(...portalAt(x*portalLane,portalFloor,far))})
   if(!river)for(let i=0;i<14;i++){const z=i*.75-s.travel%.75+.9;if(z<1.2)continue;c.globalAlpha=Math.min(.42,1.5/z)*.8;c.strokeStyle=warm;c.lineWidth=4/z;c.beginPath();c.moveTo(...portalAt(-1.5*portalLane,portalFloor,z));c.lineTo(...portalAt(1.5*portalLane,portalFloor,z));c.stroke()}
+  }
   for(const p of dust){const z=p.z+.3,x=Math.cos(p.a)*p.r,y=Math.sin(p.a)*p.r*.8-.2;if(y>portalFloor)continue;c.globalAlpha=Math.min(.75,(12-p.z)/8);c.strokeStyle='#ffffff';c.lineWidth=Math.min(4,3/z);c.beginPath();c.moveTo(...portalAt(x,y,z));c.lineTo(...portalAt(x,y,z+.18+.24*s.speed));c.stroke()}
   c.globalAlpha=1;c.globalCompositeOperation='source-over'
   // orbs on the way: small coins that keep the hands busy
@@ -1566,10 +1581,58 @@ function portal(main    ,gates             ,setup            ,finish         ){
    const [x,y]=portalAt(lane*portalLane,portalFloor-.5,z),r=portalFocus/z*.14
    const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#ffe27a');g.addColorStop(1,'#ffb03000');c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)
   }
-  if(s.phase==='fly')for(const o of orbs)if(!o.got&&!o.missed)orb(o.lane,o.p*flight-s.f)
+  if(!escape&&s.phase==='fly')for(const o of orbs)if(!o.got&&!o.missed)orb(o.lane,o.p*flight-s.f)
   if(delayed)for(const o of bonus)orb(o.lane,o.at-s.t)
-  // the three gates
-  if(s.phase==='fly'||s.phase==='hit'&&age<.5){
+  // In the escape the actual landing replaces the arch. A tap or a
+  // slide commits the move. The pilot can still correct the aim in flight.
+  const [pad,move,force]=finishPads[setup.id]||finishPads[0]
+  const progress=s.phase==='fly'?Math.min(1,s.f/flight):0
+  const windup=s.phase==='fly'&&s.touched?Math.sin(progress*Math.PI):0
+  const impact=s.phase==='hit'&&s.right?Math.sin(Math.PI*portalEase(age/.34)):0
+  const rise=move==='rise'||move==='haul',vault=move==='vault'||move==='strike'
+  const swell=move==='surf'?Math.sin(s.travel*1.4)*14:0
+  if(escape&&painter&&(s.phase==='fly'||s.phase==='hit')){
+   const hit=s.phase==='hit',f=hit?1:progress
+   const born=hit?1:portalEase(s.f/.33),q=f*f
+   for(let j=0;j<gate.options.length;j++){
+    const lane=laneOf(j),o=gate.options[j],picked=lane===s.pick
+    const x=360+lane*(two()?184:218),base=688+q*114
+    const riding=lane===s.lane&&s.touched
+    const size=137+48*q
+    const recoil=hit&&picked?impact*force:0
+    const kick=move==='pour'||move==='swing'?recoil/110:0
+    c.save()
+    c.globalAlpha=born*(hit&&!picked?1-portalEase(age/.23):1)
+    c.translate(x,base+54+swell+(rise?-recoil:move==='strike'?recoil:0))
+    if(move==='swing')c.rotate(Math.sin(s.t*4)*.09)
+    if(move==='glide')c.translate(Math.sin(s.t*4)*10,0)
+    c.rotate(kick*(lane||1))
+    if(hit&&picked&&move==='strike')c.scale(1+impact*.24,1-impact*.53)
+    painter.prop(c,pad,size*.93,move==='surf'?size*.49:size*.75,s.t)
+    c.restore()
+    if(hit||born<.02)continue
+    const y=475+f*25
+    c.save();c.translate(x,y);c.globalAlpha=born
+    const r=two()?155:98,h=two()?57:96
+    round(-r,-h,r*2,h*2,two()?21:48)
+    c.shadowBlur=riding?28:15;c.shadowColor=riding?warm:'#170c37'
+    c.fillStyle='#fffae9';c.fill();c.shadowBlur=0
+    c.lineWidth=10;c.strokeStyle=deep;c.stroke()
+    c.lineWidth=5;c.strokeStyle=riding?warm:glow;c.stroke()
+    if(born>.5){
+     if(two()){
+      if(o.day){
+       c.fillStyle='#b53a40';round(-r+4,-h+4,r*2-8,18,7);c.fill()
+       c.fillStyle=deep
+       for(const a of [-.61,.61]){round(a*r-6,-h-9,12,24,4);c.fill()}
+      }
+      c.scale(1.7,1.7);o.paint(c,0,0,(2*r-22)/1.7)
+     }else o.paint(c,0,0,177)
+    }
+    c.restore()
+   }
+  }
+  if(!escape&&(s.phase==='fly'||s.phase==='hit'&&age<.5)){
    const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
    for(let j=0;j<gate.options.length;j++){
     const i=laneOf(j),option=gate.options[j]
@@ -1606,8 +1669,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
    }
   }
   // the pilgrim, riding the light
-  const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5-
-   (setup.swift&&(setup.id===36||setup.id===39)&&setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right?93*Math.sin(Math.PI*portalEase(age/.42)):0)
+  const [hx,hy]=portalAt(s.x*(escape&&two()?.99:portalLane),portalFloor,portalHero)
+  const lift=vault?windup*47+impact*force*.72:rise?windup*22+impact*force*.78:
+   move==='swing'?windup*36+impact*force*.63:move==='surf'?impact*force*.68-swell:windup*15+impact*force*.54
+  const bob=Math.sin(s.t*7)*5-(escape?lift:0)
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(setup.swift&&setup.id===22&&painter){
@@ -1778,7 +1843,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    if(show){c.fillStyle='#ffffff';c.textAlign='left';c.textBaseline='middle';c.fillText(label,left+64,y+2);c.textBaseline='alphabetic'}
   }
   // first portal: a hand shows how to steer
-  if(s.phase==='fly'&&!s.touched){const x=W/2+Math.sin(s.t*2.4)*210;c.font='92px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';neon('#ffffff',5,.7,()=>{c.beginPath();c.moveTo(W/2-220,900);c.lineTo(W/2+220,900)});c.fillText('👆',x,975)}
+  if(!escape&&s.phase==='fly'&&!s.touched){const x=W/2+Math.sin(s.t*2.4)*210;c.font='92px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';neon('#ffffff',5,.7,()=>{c.beginPath();c.moveTo(W/2-220,900);c.lineTo(W/2+220,900)});c.fillText('👆',x,975)}
   if(s.phase==='hit'&&age<.32){
    const color=s.right?warm:'#ff3850',r=155+age*480
    const flare=c.createRadialGradient(hx,hy-140,4,hx,hy-140,r)

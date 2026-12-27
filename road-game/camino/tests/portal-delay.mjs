@@ -105,3 +105,16 @@ for(const mode of ['missing','shield','last'])check(mode)
  assert.equal(done,1)
  assert.deepEqual(landings,[['hombre',false],['perdón',true]])
 }
+
+// The middle landing must be steered into as deliberately as either wing.
+{
+ const answers=[],main={n:22,lives:3,shield:0,coins:0}
+ const f=portal(main,[{es:'agua',options:[{right:false},{right:true},{right:false}],answer(ok){answers.push(ok)}}],
+  {id:0,swift:true,finale:true,first:false,streak:0,maxLives:3,say(es,end){end?.()},sfx(){},lose(){}},()=>{})
+ const tick=n=>{for(let i=0;i<n;i++)f.step(.01)}
+ tick(440)
+ assert.deepEqual(answers,[])
+ f.pointer(360,700,true)
+ tick(320)
+ assert.deepEqual(answers,[true])
+}
