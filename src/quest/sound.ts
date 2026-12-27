@@ -17,7 +17,21 @@ export const isSound = (n: string): n is SoundName => n in TAKES;
 /** What was played lately, for the inspector. */
 export const soundLog: Array<{ name: string; at: number }> = [];
 
-let ac: AudioContext | null = null, bus: GainNode | null = null, file: ArrayBuffer | null = null, loading = false;
+let ac: AudioContext | null = null, bus: GainNode | null = null, file: ArrayBuffer | null = null;
+let request: AbortController | null = null, away = false, retryAt = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    away = true;
+    request?.abort();
+    request = null;
+    late.clear();
+  });
+  window.addEventListener("pageshow", () => {
+    if (!away) return;
+    away = false;
+    if (ac && !file) warmSounds();
+  });
+}
 const ready = new Map<string, Array<AudioBuffer | null>>(), turn = new Map<string, number>(), lastAt = new Map<string, number>();
 let busy: number[] = [];
 const where = (): string => ((window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/").replace(/hero\/$/, "sfx/");
@@ -29,10 +43,23 @@ const wanted = new Set<string>();
 const late = new Map<string, { at: number; o: SoundOpts }>();
 /** Fetches the file and opens the mixer; safe to call again and again. The first touch wakes it on a phone. */
 export function warmSounds(): void {
-  if (typeof window === "undefined") return;
-  if (!loading) {
-    loading = true;
-    fetch(`${where()}sounds.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => { file = b; const w = [...wanted]; wanted.clear(); preload(w); }).catch(() => { window.setTimeout(() => { loading = false; }, 8000); });
+  if (typeof window === "undefined" || away) return;
+  if (!file && !request && performance.now() >= retryAt) {
+    const current = request = new AbortController();
+    fetch(`${where()}sounds.bin`, { signal: current.signal })
+      .then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))
+      .then(b => {
+        if (request !== current) return;
+        request = null;
+        file = b;
+        const w = [...wanted];
+        wanted.clear();
+        preload(w);
+      }).catch(() => {
+        if (request !== current) return;
+        request = null;
+        retryAt = performance.now() + 8000;
+      });
   }
   if (ac) return;
   try {
