@@ -61,6 +61,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - B3 fixed. The broken replay no longer lost three hearts, but forcing a splash returned the player to x=45.58 at the lake edge. Step a stride inland on the same floor, retain the bucket and hold until a jump or turn. The bank test holds forward for 450 ticks, charges once and jumps again.
 
+- B5 fixed. A wrong last landing opened the exit in a focused test. Each broken final step now needs another independent word. On 32 the *negar* miss stayed recorded, then *el siervo* opened the exit. The test with *hombre* kept the exit closed through the correction until *perdón* was right.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
