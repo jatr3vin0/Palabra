@@ -5,6 +5,7 @@ import { Pic } from "../PicView";
 import { sfx } from "../engine";
 import { picHere, picReady } from "../pictos";
 import { rec } from "../store";
+import { calendar } from "./recap";
 import type { Word } from "../words";
 
 const panel = "border-2 border-cyan-100/60 bg-[#0b1747]/90 text-white shadow-lg";
@@ -27,13 +28,17 @@ export function RoadRecap({ k, boards, size: { w, h }, onDone, onExit }: {
   const [spoken, setSpoken] = useState(false), [ready, setReady] = useState(false);
   const row = boards[n], word = row[i], cards = useMemo(() => shuffle(row), [row]);
   const total = boards.flat().length, done = boards.slice(0, n).flat().length + i;
-  const current = useRef(0), locked = useRef(false);
+  const current = useRef(0), locked = useRef(false), timeout = useRef(0);
   const show = !!miss || hit || !rec(word.id).right;
   const read = () => {
     const token = ++current.current;
     setSpoken(false);
     stopSpeaking();
-    speakSpanish(word.es, undefined, () => { if (token === current.current) setSpoken(true); });
+    // A replay needs its own deadline if iOS interrupts the clip.
+    window.clearTimeout(timeout.current);
+    const finish = () => { if (token === current.current) setSpoken(true); };
+    timeout.current = window.setTimeout(finish, 5200);
+    speakSpanish(word.es, undefined, finish);
   };
   useEffect(() => {
     let tries = 0;
@@ -50,11 +55,9 @@ export function RoadRecap({ k, boards, size: { w, h }, onDone, onExit }: {
     const play = () => { if (!document.hidden) read(); };
     play();
     document.addEventListener("visibilitychange", play);
-    // Do not strand a child if iOS never delivers the audio end event.
-    const timeout = window.setTimeout(() => setSpoken(true), 5200);
     return () => {
       current.current++;
-      window.clearTimeout(timeout);
+      window.clearTimeout(timeout.current);
       document.removeEventListener("visibilitychange", play);
       stopSpeaking();
     };
@@ -110,6 +113,7 @@ export function RoadRecap({ k, boards, size: { w, h }, onDone, onExit }: {
           return <button key={card.id} data-match={card.es} disabled={!ready || found || hit} onClick={() => pick(card)}
             className={`relative flex flex-col items-center justify-center rounded-[22px] border-[3px] shadow-xl transition-transform active:scale-95 ${tint}`}
             style={{ width: edge, height: edge, opacity: ready ? 1 : .5 }}>
+            {!art && calendar(card) && <span aria-hidden className="absolute inset-x-0 top-0 h-[20%] rounded-t-[18px] bg-red-500" />}
             {art && <Pic e={card.emoji} px={Math.floor(edge * (found ? .63 : .82))} />}
             {(!art || found) && <span data-own className="font-black leading-tight text-slate-900" style={{ fontSize: Math.min(art ? 19 : 26, (edge - 10) * 1.6 / card.es.length) }}>{card.es}</span>}
             {found && <span className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 font-black text-white">✓</span>}

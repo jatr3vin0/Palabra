@@ -143,7 +143,7 @@ function attempted(w: Word) {
   const c = rec(w.id);
   return stageOf(w.id) > 0 && c.right + c.wrong > 0;
 }
-function contrasted(a: Word, b: Word) {
+export function contrasted(a: Word, b: Word) {
   const x = sound(a.es), y = sound(b.es);
   return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
 }

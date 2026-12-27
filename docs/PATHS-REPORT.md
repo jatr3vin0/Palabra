@@ -49,7 +49,9 @@ Play starts immediately. Collect, jump and use the props even when their words a
 
 ## Memory recap before every road
 
-The shared introduction chose its own words and asked about at most three. The road could then draw familiar words from a different game. A first-road example showed four words in the introduction and seven on the road. The matching round now reads the exact question groups after the draw. It covers each distinct target once, including reviews and flights, with the same spoken spelling, picture or sign, and English. It also runs after the shared skip and on a review-only replay. The first six plus ten example fits four-card boards without adding road questions. Neither a wrong match nor a retry records a grade. The road clock starts after the last match.
+The shared introduction chose its own words and asked about at most three. The road could then draw familiar words from a different game. A first-road example showed four words in the introduction and seven on the road. The matching round now reads the exact question groups after the draw. It covers each distinct target once, including reviews and flights, with the same spoken spelling, picture or sign, and English. It also runs after the shared skip and on a review-only replay. A test with six new words and ten reviews covered all sixteen on boards of at most four. Repeated questions do not add extra cards. Neither a wrong match nor a retry records a grade. The road clock starts after the last match.
+
+Chromium matched 1,036 cards over 120 entries (40 roads × fresh, mixed and learned profiles). Every set equalled its scheduled targets. This test uses the real clip index and accelerated playback. Mobile WebKit verified 22 actual recordings on road 1 across those profiles. On the private Wi-Fi preview a fresh player completed the entire introduction, matched six distinct words, then entered a 16-question road. All six matched the road. A returning player may get eight. No physical iPhone run here. The guide and earlier three-picture drill still precede the recap when the shared lesson applies.
 
 ## Platform interactions · phone follow-up
 
