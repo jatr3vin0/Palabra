@@ -39,7 +39,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { stripChanged?():void; practice?(id:string,ok:boolean,assisted:boolean):void; recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
+  host: PracticeHost & { introduce?(es:string):void; stripChanged?():void; practice?(id:string,ok:boolean,assisted:boolean):void; recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -110,6 +110,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pairs=!!view&&!!host.pair
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
+ const deck=light?host.nextWords(tasks.length).map(w=>w.es):[]
+ const starter=light&&course.id<5&&deck.length>0&&deck.length<tasks.length
+ const plan=tasks.map((task,n)=>starter?deck[n%deck.length]:task[0])
+ const targetWord=()=>plan[s.n]??game.task()[0]
+ const heardCount=new Map<string,number>()
+ function countWord(w:string){heardCount.set(w,(heardCount.get(w)??0)+1)}
+ const count=(w:string)=>heardCount.get(w)??0
+ const upcoming=(w:string)=>starter&&plan.slice(s.n,s.n+5).includes(w)
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','retreat'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
@@ -165,7 +173,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(light?[tasks.length-13,tasks.length-8,tasks.length-3]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
+ const stops=new Set(starter?[8,12,16,20,23]:light?[tasks.length-13,tasks.length-8,tasks.length-3]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
  let asked=0,gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
@@ -173,7 +181,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  /** He has moved or jumped at least once: until then the first shelter waits for him (measured 25 Dec: on roads 14, 18, 20 and 23 a heart was gone before anybody could play). */
  let touched=false
  const useHint=game.hint
- game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
+ game.hint=()=>{const used=useHint();if(used)helped.add(targetWord());return used}
  let finalFlight=false
  const missedWords=new Set<string>()
  const spokenAt=new Map<string,number>()
@@ -184,7 +192,16 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function cooldown(es:string){return light?Math.max(0,20.2+(spokenAt.get(identity(es))??-99)-wallTime()):0}
  function recallFlight(){
   finalFlight=true
-  const words=tasks.map(t=>t[0])
+  if(starter){
+   const review=deck.filter(w=>count(w)<3||missedWords.has(w))
+   const older=deck.filter(w=>!review.includes(w)&&!cooldown(w)&&!recent.includes(identity(w)))
+   const close=host.recall!([...review,...older],true)
+   const final=close.slice(0,Math.max(5,review.length))
+   for(const w of review)if(!final.some(g=>g.es===w))final.unshift(close.find(g=>g.es===w)!)
+   if(!enterFlight(final,true)&&side)game.finish()
+   return
+  }
+  const words=plan
   // The final run builds from older targets to the newest. Each of the
   // five newest returns again after the intervening gates.
   const order=[-11,-10,-9,-8,-5,-4,-3,-2,-7,-1,-6].map(offset=>words.length+offset)
@@ -201,7 +218,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   stops.delete(s.n)
   // the words of the stretch just walked: they were shown on the road, here they are asked
   const until=light?s.n-8:s.n
-  const met=[...new Set(tasks.slice(asked,until).map((t:any)=>t[0] as string))]
+  const met=starter?deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!recent.includes(identity(w))&&cooldown(w)<=.5)
+    .sort((a,b)=>Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,5)
+    :[...new Set(plan.slice(asked,until))]
   const one=host.gates?null:host.gate?.(),gates=host.gates?host.gates(met):one?[one]:[]
   asked=until
   if(light)gates.push(...host.recall!(met.filter(es=>!gates.some(g=>g.es===es)),false))
@@ -211,7 +230,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    for(const g of gates)deferred.set(g.id??identity(g.es),g)
    gates.length=0
    for(const [id,g] of deferred){
-    if(recent.includes(id)||cooldown(g.es)>.5)continue
+    if(recent.includes(id)||cooldown(g.es)>.5||upcoming(g.es))continue
     gates.push(g);deferred.delete(id)
    }
   }
@@ -226,7 +245,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   function watch(g:PortalGate){
    const reply=g.answer
    g.answer=right=>{
-    remember(g.id??identity(g.es))
+    countWord(g.es);remember(g.id??identity(g.es))
     streak=right?streak+1:0
     if(!right)missedWords.add(g.es)
     else{missedWords.delete(g.es);if(!g.fresh)credit()}
@@ -238,7 +257,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // Keep the five closing moves together. At each landing choose an
   // eligible target, never one of the preceding three decisions.
   function reserve(at:number){
-   const pool=tasks.map(t=>t[0]).filter(w=>shownHere.has(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
+   const pool=deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
    const next=pool.length?host.recall!([pool[0]],false)[0]:undefined
    return next&&watch(next)
   }
@@ -321,7 +340,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const f=fork!
   f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
-  remember(id??lesson.es)
+  countWord(lesson.es);remember(id??lesson.es)
   if(id!==undefined){
    if(lesson.fresh)host.practice?.(id,f.ok,f.hint)
    else host.report(id,f.ok,f.hint)
@@ -421,10 +440,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(f.last){wrongAnswer(s,notify,lesson.es);return}
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
-  if(light&&s.n>=5){
-   const es=tasks[s.n-5][0]
+  const runLesson=starter&&course.id===0&&s.n===1
+  if(runLesson||light&&!starter&&s.n>=5){
+   const es=runLesson?'corre':plan[s.n-5]
    const option=host.pair!(es,'',[...shownHere]).find(o=>o.right)
    if(option){
+    if(runLesson)host.introduce?.(es)
     returning={option,es,at:wallTime(),until:wallTime()+9}
     host.stripChanged?.()
     speakReturn(returning)
@@ -434,7 +455,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  function teach(){
   if(s.done||extra||gateway||stops.has(s.n)||lesson.n===s.n)return
-  const es=game.task()[0]
+  const es=targetWord()
   returning=undefined
   lesson.fresh=es!==lesson.es&&!shownHere.has(es)&&!host.knows?.(es)
   lesson.n=s.n;lesson.es=es;lesson.at=seconds
@@ -446,7 +467,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     clear()
     s.picking=true
     const prop=side?game.goal()[2]:points.find((p:any)=>p.move!=='miss'&&p.z===wrong?.z)?.art??game.goal()?.art
-    fork={options,art:options[0].label||literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,launch:-1,answer:-1,ok:false,hint:false}
+    fork={options,art:options[0].label||game.task()[0]===es&&literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,launch:-1,answer:-1,ok:false,hint:false}
    }
   }
   shownHere.add(es)
@@ -473,7 +494,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(kind==='report'){
    const [n,value,skill]=data,es=tasks[n][0];
    if(!ids.size)for(const word of host.nextWords(tasks.length))if(!ids.has(word.es))ids.set(word.es,word.id)
-   if(value===null){s.trace=0;heard.add(es)}
+   if(value===null){s.trace=0;heard.add(plan[n]??es)}
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
    // Without cards a finished task proves the word only when the player had to choose by it.
@@ -613,7 +634,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function coaching(dt:number){
   if(s.done||show?.busy()||gateway||study.open||fork)return
   if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
-  const word=extra?'':game.task()[0],now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
+  const word=extra?'':targetWord(),now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
    const b=game.goal()
@@ -877,7 +898,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95)){
    now.press=game.padCues()
-   if(game.jumpGuide()){now.es='';now.grip=''}
+   if(game.jumpGuide()&&!(game.goal()[3]==='bounce'&&now.press.includes('up'))){now.es='';now.grip=''}
+   if(game.goal()[3]==='bounce'&&!s.ground)now.es=''
   }
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   // Do not ask the player to steer past the landing while in the air.
@@ -1159,10 +1181,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   hint(){
    if(fork){if(running&&fork.age&&fork.launch<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
    if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
-  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
+  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(targetWord());if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,twoLanes:!!gateway?.two(),waiting:arriving&&!fork,cards:study.open,row,
-   word:extra?'':returning?.es??game.task()[0],known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+   word:extra?'':returning?.es??targetWord(),known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
   debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar?:{left:number,right:number,bottom:number}|null)=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }
