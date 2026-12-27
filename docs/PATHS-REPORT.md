@@ -1,45 +1,45 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | 2be94abe | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | 2be94abe | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | 2be94abe | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | 2be94abe | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
+| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | e0502d6e | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
+| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
+| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
+| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
+| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | e0502d6e | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
+| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
+| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
+| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
+| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
+| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
+| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
+| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | e0502d6e | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
+| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | e0502d6e | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paintings / tasks is the original asset count. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Round three covers touch journeys. Round four covers the comparison and fixes. A tick records the pass through a round, not child testing.
 
@@ -47,52 +47,61 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
+## Clean replay · 27 December
+
+Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed, exit 1. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
+
+- Listening and matching won 480/480. Always left lost 480/480. Always right lost 480/480. Random lost 478/480. The two failures were 08 Chromium and 30 WebKit, both landscape, seed 1. Both scored eight of ten, including all four landings, and finished with one heart. Lucky correct inputs are indistinguishable from knowing the words. Kept both failures.
+- All 160 timing runs and 160 complete films passed. The films contain 2,560 decisions and 1,280 play intervals. No overlapping speech or dropped word was logged. The minimum measured time from the end of a word to contact was 825 ms. The tests used browser clip durations. No physical iPhone listening or child retention study.
+- The Playwright checks use the actual game with simulated time. Match reads the speaker strip, remembers pictures and steers to drawn targets. Between answers it replays movement. The additional journeys below use controls throughout. The two legacy inspectors road-vende and road-landing assume an immediate question and were outside this sweep.
+- TypeScript exited 2 with the same eight server diagnostics as before, none under src. The Mac also reports a case collision for the two raw Dios files. Game assets come from the built sheets.
+
 ## Action timing after the iPhone review
 
-The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored films. A slower player can play longer, especially after the last questions.
+The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored Chromium films. Each row includes both orientations. Equal numbers are printed once. A slower player can play longer, especially after the last questions.
 
 | Road | Questions | Pure play | Longest burst | Shortest–longest play interval |
 |---|---:|---:|---:|---:|
 | 01 | 16 | 146.82 | 5.71 | 17.79–18.64 |
-| 02 | 16 | 148.04 | 7.10 / 6.83 | 17.85–19.37 |
-| 03 | 16 | 144.21 | 7.03 / 5.97 | 16.10–18.98 |
-| 04 | 16 | 145.89 | 6.60 / 6.63 | 17.82–19.24 |
-| 05 | 16 | 145.99 | 6.60 | 17.29–18.64 |
-| 06 | 16 | 145.76 | 6.60 / 6.63 | 17.52–19.80 |
-| 07 | 16 | 145.86 | 6.60 | 18.02–19.17 |
-| 08 | 16 | 145.83 | 6.60 | 17.52–18.68 |
-| 09 | 16 | 145.76 | 6.60 | 18.02–18.68 |
-| 10 | 16 | 145.73 | 6.60 / 6.57 | 18.02–18.64 |
-| 11 | 16 | 145.73 | 6.57 / 6.60 | 18.02–18.64 |
-| 12 | 16 | 146.09 | 6.57 / 6.63 | 17.32–18.91 |
-| 13 | 16 | 145.83 | 6.57 / 6.60 | 17.32–18.98 |
-| 14 | 16 | 145.83 | 6.60 | 18.02–18.74 |
+| 02 | 16 | 148.04 | 6.57 | 17.85–19.37 |
+| 03 | 16 | 144.21 | 5.71 | 16.10–18.98 |
+| 04 | 16 | 145.89 | 6.57 | 17.82–19.24 |
+| 05 | 16 | 145.99 | 6.57 | 17.29–18.64 |
+| 06 | 16 | 145.76 | 6.57 | 17.52–19.80 |
+| 07 | 16 | 145.86 | 6.57 | 18.02–19.17 |
+| 08 | 16 | 145.83 | 6.57 | 17.52–18.68 |
+| 09 | 16 | 145.76 | 6.57 | 18.02–18.68 |
+| 10 | 16 | 145.73 | 6.57 | 18.02–18.64 |
+| 11 | 16 | 145.73 | 6.57 | 18.02–18.64 |
+| 12 | 16 | 146.09 | 6.57 | 17.32–18.91 |
+| 13 | 16 | 145.83 | 6.57 | 17.32–18.98 |
+| 14 | 16 | 145.83 | 6.57 | 18.02–18.74 |
 | 15 | 16 | 145.79 | 6.57 | 16.00–19.80 |
 | 16 | 16 | 145.83 | 6.57 | 17.42–19.24 |
-| 17 | 16 | 145.93 | 6.63 | 18.02–18.74 |
-| 18 | 16 | 146.03 | 6.57 / 6.60 | 17.52–18.64 |
-| 19 | 16 | 145.79 | 6.60 | 18.02–18.64 |
-| 20 | 16 | 146.03 | 6.60 / 6.57 | 16.80–18.71 |
-| 21 | 16 | 146.65 | 6.57 / 6.60 | 18.02–18.64 |
-| 22 | 16 | 145.79 | 6.57 / 6.60 | 17.46–18.88 |
-| 23 | 16 | 145.79 | 6.57 / 6.60 | 16.63–19.17 |
-| 24 | 16 | 145.99 | 6.60 | 17.23–18.74 |
-| 25 | 16 | 145.79 | 6.63 | 16.86–19.17 |
-| 26 | 16 | 145.79 | 6.60 | 18.02–18.64 |
-| 27 | 16 | 146.09 | 6.57 / 6.60 | 17.66–18.64 |
-| 28 | 16 | 146.09 | 6.60 / 6.57 | 17.16–18.64 |
-| 29 | 16 | 145.76 | 6.60 | 18.02–18.64 |
-| 30 | 16 | 146.12 | 6.63 / 6.60 | 17.49–18.64 |
+| 17 | 16 | 145.93 | 6.57 | 18.02–18.74 |
+| 18 | 16 | 146.03 | 6.57 | 17.52–18.64 |
+| 19 | 16 | 145.79 | 6.57 | 18.02–18.64 |
+| 20 | 16 | 146.03 | 6.57 | 16.80–18.71 |
+| 21 | 16 | 146.65 | 6.57 | 18.02–18.64 |
+| 22 | 16 | 145.79 | 6.57 | 17.46–18.88 |
+| 23 | 16 | 145.79 | 6.57 | 16.63–19.17 |
+| 24 | 16 | 145.99 | 6.57 | 17.23–18.74 |
+| 25 | 16 | 145.79 | 6.57 | 16.86–19.17 |
+| 26 | 16 | 145.79 | 6.57 | 18.02–18.64 |
+| 27 | 16 | 146.09 | 6.57 | 17.66–18.64 |
+| 28 | 16 | 146.09 | 6.57 | 17.16–18.64 |
+| 29 | 16 | 145.76 | 6.57 | 18.02–18.64 |
+| 30 | 16 | 146.12 | 6.57 | 17.49–18.64 |
 | 31 | 16 | 145.83 | 6.57 | 17.92–19.07 |
-| 32 | 16 | 145.76 | 6.60 | 18.02–18.68 |
-| 33 | 16 | 145.76 | 6.60 / 6.57 | 16.76–19.24 |
-| 34 | 16 | 145.79 | 6.70 | 18.08–18.64 |
-| 35 | 16 | 146.09 | 6.60 / 6.63 | 17.09–18.64 |
-| 36 | 16 | 146.12 | 6.63 | 17.89–18.64 |
-| 37 | 16 | 145.79 | 6.60 | 17.82–19.27 |
-| 38 | 16 | 146.03 | 6.90 | 16.53–19.54 |
-| 39 | 16 | 146.09 | 6.60 / 6.57 | 17.72–18.64 |
-| 40 | 16 | 145.83 | 7.89 | 18.02–18.74 |
+| 32 | 16 | 145.76 | 6.57 | 18.02–18.68 |
+| 33 | 16 | 145.76 | 6.57 | 16.76–19.24 |
+| 34 | 16 | 145.79 | 6.57 | 18.08–18.64 |
+| 35 | 16 | 146.09 | 6.57 | 17.09–18.64 |
+| 36 | 16 | 146.12 | 6.93 | 17.89–18.64 |
+| 37 | 16 | 145.79 | 6.57 | 17.82–19.27 |
+| 38 | 16 | 146.03 | 6.60 | 16.53–19.54 |
+| 39 | 16 | 146.09 | 6.57 | 17.72–18.64 |
+| 40 | 16 | 145.83 | 7.85 | 18.02–18.74 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
