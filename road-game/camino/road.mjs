@@ -20227,8 +20227,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const keys=now.press.filter(p=>p==='left'||p==='right')
     if(b.move==='jump'||b.move==='surface')now.press=s.y>.35?keys:[...keys,'up']
     if(b.move==='duck'||b.move==='dive'||b.move==='heal')now.press=[...keys,'hold']
-    if(b.move==='toss'&&Math.abs(s.x-b.x)<1)now.press=[...keys,'down']
+    if(b.move==='toss')now.press=Math.abs(s.x-b.x)<1?[...keys,'down']:keys
    }
+  }
+  // Chests and breakable props can stand beyond the last task.
+  // Signal the hand on approach and keep it lit while blocked.
+  if(light&&!extra&&!side&&!s.y&&game.pickups.some((p    )=>!p.taken&&p.z>=s.z-.54&&p.z<=s.z+3.4&&Math.abs(p.x-s.x)<.8&&['chest','stump','crate'].includes(p.art))){
+   if(!now.press.includes('down'))now.press.push('down')
   }
   if(onFoot())now.press=game.padCues()
   lastCue=now
@@ -20425,6 +20430,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const coasting=light&&!side&&!extra&&target!==null
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls()       ).s.v<=0&&!(controls()       ).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s       ).halo>0&&(touched||seconds>12))(s       ).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   if(light&&!side&&!extra&&course.id>=2&&!s.arena&&game.goal()?.move==='toss'){
+    // Catch the throwing line when steering towards it so the
+    // thumb can release and throw without overshooting the cart.
+    const dx=game.goal().x-s.x
+    if(Math.abs(dx)<1.05&&(!move||move*dx>0))move=clamp(dx*3-s.vx*.07,-1,1)
+   }
    if(onFoot())move=game.padAxis(move)
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
