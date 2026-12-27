@@ -171,7 +171,7 @@ export const parejas: GameDef = mission({
           lock = treasure * ctx.speed;
           ctx.fx.confetti(720);
         }
-        ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
+        ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w, undefined, pairs - recovered + 1);
       } else {
         const a = first;
         first = null;
@@ -184,7 +184,7 @@ export const parejas: GameDef = mission({
           if (leak) rival = Math.max(0, rival - leak / 6);
           leak = 0;
           rival += 0.1;
-          ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
+          ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w, undefined, pairs - recovered);
         } else {
           if (level >= 6) {
             leak = Math.min(6, leak + (deepMiss ? 3 : 2));
@@ -735,7 +735,7 @@ export const conecta: GameDef = mission({
             ctx.sfx("power", { vol: 0.52 });
             ctx.fx.burst(X(j), Y(j), "#63ffca", 22);
           }
-          ctx.answer(true, X(j), Y(j), rd.options[i]);
+          ctx.answer(true, X(j), Y(j), rd.options[i], undefined, unpaid());
           pulse = i;
           train = 1.55;
           paid[i] = 1;
@@ -788,6 +788,7 @@ export const conecta: GameDef = mission({
         g.lineTo(X(j) + (X(k) - X(j)) * 0.47, Y(j) + (Y(k) - Y(j)) * 0.47);
       }
     }
+    const unpaid = () => paid.filter((v, k) => !v && !grey(k)).length + Number(decoy >= 0 && !grey(4));
     function short(j: number, i: number) {
       if (paid[i] || trip > 0) return;
       trip = 0.68 * ctx.speed;
@@ -795,7 +796,7 @@ export const conecta: GameDef = mission({
       heldEnd = -1;
       fault = j;
       express = 0;
-      ctx.answer(false, X(j), Y(j), rd.options[i]);
+      ctx.answer(false, X(j), Y(j), rd.options[i], undefined, unpaid());
       for (const a of paths[i]) ctx.fx.burst(X(a), Y(a), "#ff7150", 7);
       ctx.fx.burst(X(j), Y(j), "#ff675a", 22);
       tracing = false;
@@ -1373,7 +1374,7 @@ export const deletrea: GameDef = mission({
             ctx.extraCoins += 2;
             ctx.fx.burst(boostX(), 340, "#fff2a2", 24);
           }
-          ctx.answer(true, 360, 495);
+          ctx.answer(true, 360, 495, undefined, undefined, new Set(tiles.map(t => t.ch)).size);
           lift = 1.2;
           ctx.sfx("gear", { vol: 0.52 });
           earned = 1.1;
@@ -1396,7 +1397,7 @@ export const deletrea: GameDef = mission({
         stone = 0.1;
         t.shake = 0.4;
         pressure = Math.max(0, pressure - 1);
-        ctx.answer(false, t.x, t.y);
+        ctx.answer(false, t.x, t.y, undefined, undefined, new Set(tiles.filter(t => !t.used).map(t => t.ch)).size);
         cooling = 0.6;
         wait = 1.7;
         crack = 1.7;

@@ -267,7 +267,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.instruction = undefined;
     }
   };
-  c.answer = function (ok, x, y, word, soft) {
+  c.answer = function (ok, x, y, word, soft, choices) {
     if (c.over) return;
     const before = c.lives,
       w = word ?? current?.target;
@@ -279,7 +279,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
         protectedFor = 0;
         deferred = "";
       }
-      answer.call(c, ok, x, y, word, w ? stageOf(w.id) === 0 : soft);
+      answer.call(c, ok, x, y, word, w ? stageOf(w.id) === 0 : soft, choices);
     } finally {
       resolving = false;
     }

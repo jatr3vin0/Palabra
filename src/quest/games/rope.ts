@@ -173,7 +173,7 @@ export function rescue(c: GameCtx) {
   }
   function resolve(win: boolean) {
     const w = call.target;
-    c.answer(win, 360, 330);
+    c.answer(win, 360, 330, call.target, undefined, balloons.length);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     complete = win;
     wait = win ? flightTime : 2.2;

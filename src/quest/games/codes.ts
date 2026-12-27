@@ -131,6 +131,9 @@ export function codes(c: GameCtx) {
       0,
       dials.findIndex((d) => !d.fixed),
     );
+    // The first wheel belongs to the player. A lucky brake on a one-letter
+    // lock cannot open it by repeatedly pulling the lever alone.
+    if (slot && dials[cursor]) dials[cursor].spin = false;
     // Keep these widths until the next vault, so locking one wheel never shifts another.
     split = n > 8 ? Math.ceil(n / 2) : 0;
     if (split) {
@@ -205,7 +208,7 @@ export function codes(c: GameCtx) {
   }
   function finish(win: boolean) {
     const w = call.target;
-    c.answer(win, 360, 420, w);
+    c.answer(win, 360, 420, w, undefined, dials.reduce((n,d) => d.opts.length > 1 ? Math.min(n, d.opts.length) : n, 6));
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     success = win;
     wait = win ? (boss() ? 2.8 : 2) : 2;

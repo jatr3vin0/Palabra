@@ -158,7 +158,7 @@ export function crossings(c: GameCtx) {
   const size = () => glass.wide ? 76 : tiles.length > 6 ? 45 : 52;
   function finish(win: boolean) {
     const w = call.target;
-    c.answer(win, 360, 380);
+    c.answer(win, 360, 380, call.target, undefined, new Set(tiles.map(t => t.k)).size);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     success = win;
     wait = win ? (round + 1 >= c.goal ? 3 : 1.95) : 1.9;

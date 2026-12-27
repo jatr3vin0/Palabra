@@ -172,7 +172,7 @@ export const frases: GameDef = mission({
       tail = () => 150 + train.length * width();
     function done(ok: boolean) {
       pending.length = 0;
-      c.answer(ok, 360, 380, ph);
+      c.answer(ok, 360, 380, ph, undefined, new Set(tiles.map(t => t.s)).size);
       success = ok;
       if (ok) {
         round++;

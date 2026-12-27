@@ -89,7 +89,7 @@ export interface GameCtx {
   setPrompt(p: Prompt): void;
   say(text: string): void;
   /** `soft`: a miss still counts for learning (and is spoken) but costs no life — for games where a stray bounce is not a real choice. */
-  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft?: boolean): void;
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft?: boolean, choices?: number): void;
   /** Lose a life to a hazard (car, collision) — never marks a word wrong. */
   hurt(x: number, y: number): void;
   /** Level games end themselves (at the flag) instead of when progress reaches the goal. */
@@ -528,9 +528,13 @@ export class Session implements GameCtx {
     // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
     if (o.speak !== false && mode !== "e2w") this.say(target.es);
     ws = shuffle(ws);
-    return { target, options: ws, mode };
+    const round = { target, options: ws, mode };
+    for (const w of ws) {
+      if (w === target || this.boards.get(w)?.target !== w) this.boards.set(w, round);
+    }
+    return round;
   }
-  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false): void {
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false, choices?: number): void {
     if (this.over) return;
     const w = word ?? this.cur;
     // A word's first meeting hands the child the answer (picture or gloss shown): it counts as "seen", not as a score.
@@ -543,7 +547,11 @@ export class Session implements GameCtx {
     }
     if (w) {
       if (meet) markSeen(w.id);
-      else record(w.id, correct, this.assisted);
+      else {
+        const board = this.boards.get(w as Word);
+        const offered = choices ?? board?.options.length ?? 0;
+        record(w.id, correct, this.assisted, offered);
+      }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
       if (correct) pr.right++;
@@ -581,6 +589,9 @@ export class Session implements GameCtx {
     this.loseLife(x, y, "ouch");
     this.pushHud();
   }
+  // A scene may keep several formations alive. A later draw, hint or
+  // prefetch must not change the evidence for a still-flying target.
+  private boards = new WeakMap<Word, Round>();
   private freeMiss = true;
   private loseLife(x: number, y: number, heard: GameSound = "bad"): void {
     if (this.shield <= 0) sfx(heard); // the shield rings by itself: Guards.tsx

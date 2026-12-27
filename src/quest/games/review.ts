@@ -25,9 +25,9 @@ export function mission(def: GameDef): GameDef {
           };
           const grade = c.answer,
             blast = impact(c);
-          c.answer = (ok, x, y, w) => {
+          c.answer = (ok, x, y, w, soft, choices) => {
             if (c.over) return;
-            grade.call(c, ok, x, y, w);
+            grade.call(c, ok, x, y, w, soft, choices);
             // A fixed board may ask another tile before the next lesson.
             if (!ok && w?.emoji && rec(w.id).refresh === "retry") {
               c.setPrompt({ say: w.es, emoji: w.emoji });
