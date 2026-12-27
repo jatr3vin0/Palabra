@@ -1,6 +1,9 @@
 // bun scripts/inspect/road-words.cjs — isolated in-memory store, no drawing.
 const assert=require('node:assert/strict')
-globalThis.Image=class {}
+const sheets=[]
+globalThis.Image=class {
+ set src(url){sheets.push(this);this.url=url}
+}
 const {SPELLED}=require('../../src/quest/words')
 const {rec,markSeen}=require('../../src/quest/store')
 const {isNew}=require('../../src/quest/srs')
@@ -16,6 +19,11 @@ for(const es of first.slice(0,6))markSeen(SPELLED.get(es).id)
 const initial=lessonWords(0,first)
 assert.equal(initial.length,6)
 const active=linkPath(0,initial,()=>{},pathWords)
+// The lesson has loaded, but an unrelated prop's atlas has not.
+for(const sheet of sheets){sheet.complete=true;sheet.naturalWidth=100}
+const ready=active.config.host.pair('casa','@niña',['rojo'])
+assert.equal(ready.length,2)
+assert(ready.every(option=>option.ready()),'use an available contrast instead of waiting for niña')
 markSeen(SPELLED.get(first[6]).id)
 assert(!active.config.host.runs.flat().includes(first[6]))
 assert.equal(active.config.host.recall([first[6]],false).length,0)

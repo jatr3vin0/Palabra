@@ -16,7 +16,7 @@ import { heroStageOf } from "../herostage";
 import { playPerks } from "../bag";
 import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
-import { drawPic, isPic, picReady, picWanted, warmPics } from "../pictos";
+import { drawPic, isPic, picHere, picReady, picWanted, warmPics } from "../pictos";
 import { ALL_WORDS, SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
 import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
@@ -202,9 +202,10 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     return w ? [{ ...w, es }] : [];
   });
   const admitted = new Set(own.filter(w => !isNew(rec(w.id))).map(w => w.id));
-  warmPics(own.map(w => w.emoji));
   // A familiar, visually distinct object for the very first fork when the prop has no word.
   const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
+  // Have both halves of a choice on hand during the opening action.
+  warmPics([...own, ...familiar].map(w => w.emoji));
   // Draw graded positions without replacement. Safe practice has its
   // own draw so a lucky streak there cannot leave all the tests on one side.
   const sides: number[] = [];
@@ -221,7 +222,15 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && distinctPictures(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);
-    const foil = different(prop) ? prop : past[Math.floor(Math.random() * past.length)] ?? familiar.find(different);
+    // A prop outside the lesson can need a cold sheet. Never stop the
+    // run for that sheet when a distinct known painting is already here.
+    const available = (w: Word) => picHere(w.emoji);
+    const ready = past.filter(available);
+    const foil = different(prop) && available(prop) ? prop
+      : ready[Math.floor(Math.random() * ready.length)]
+        ?? own.find(w => different(w) && available(w))
+        ?? familiar.find(w => different(w) && available(w))
+        ?? past[0] ?? familiar.find(different);
     if (!foil) return [];
     const options = [target, foil].map(w => ({
       right: w === target,

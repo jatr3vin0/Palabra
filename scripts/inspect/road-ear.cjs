@@ -118,6 +118,10 @@ exports.inspect=async(p,k,errs,end)=>{
    if(mode==='word'){
     if(at>10||!periods.length){periods.push([+(at*.033).toFixed(2),0]);start=f;at=0}
     periods.at(-1)[1]+=actual.filter(([t])=>t>=f&&t<to).length
+    // The interval counter stops when signs are requested. A missing
+    // sheet can still leave a silent freeze before the voice starts.
+    const onset=starts.find(([ms])=>ms>=f*33-40&&ms<to*33)
+    if(!onset||onset[0]-f*33>3000)issues.push(['waiting for signs',f,onset?.[0]-f*33])
     longest=Math.max(longest,(to-start)*.033)
    }
   }
