@@ -20474,8 +20474,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // The two drumheads trade sides. Carry the rebound across even
    // when a player releases the arrow between the two jumps.
    if(drum()&&s.phase&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
-   if(onFoot())move=game.padAxis(move)
-   if(script){play();if(!script)break}else controls().step(1/120,move,held)
+   // Tapes store the resolved physics axis for each step. Running a
+   // second idle thumb over it also brakes the hero at every ledge.
+   if(script){play();if(!script)break}
+   else controls().step(1/120,onFoot()?game.padAxis(move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
    if(coasting&&s.phase>0&&game.goal()){
     // The current carries the bread to the ducks. Let the child make
