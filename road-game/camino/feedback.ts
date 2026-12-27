@@ -623,7 +623,7 @@ const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Salta la p
  ["Dado que hay correo toma la carta · Acción", "Dásela a la paloma"],
  ["Ahora bien busca la luciérnaga · Acción", "Enciende la lámpara · Acción"],
  ["Para empezar salta a la campana", "Pasa la puerta sin saltar"]]
-const game36Calls=[["Para convencer al guía toma el mapa · Acción", "Envíalo con la paloma"],
+const game36Calls=[["Para convencer al guía toma el mapa · Acción", "Toca la campana", "Envíalo con la paloma"],
  ["Deja la culpa atrás. Huye del dragón", "Salta el tronco", "Enciende el farol · Acción"],
  ["Usa el discernimiento. Hoja sellada · Acción", "Pon otro sello · Acción", "Entrega en la torre"],
  ["Para contradecir al guía busca luz · Acción", "Enciende la lámpara · Acción"],

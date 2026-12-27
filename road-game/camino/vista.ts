@@ -482,7 +482,27 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(root){box(0,0,W,H*.34,'#281c32');place(0,0,24-z%28,1.5,()=>draw('bridge'))}
   if(s.n>=10&&s.n<15)for(let i=0;i<5;i++){const x=W*(.5+.36*Math.sin(t+i*.34)),y=H*(.23+.11*i);if(!painted){oval(x,y,W*.37,H*.15,'#bec1d054');continue}
    const r=W*.42,f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'#cdd2ea8c');f.addColorStop(1,'#cdd2ea00');c.fillStyle=f;c.fillRect(x-r,y-r,r*2,r*2)}
-  if((s.n>=5&&s.n<10||s.n>=20)&&z%28<6)for(let j=0;j<9;j++)place(.91+1.58*Math.sin(s.enemyTime*3+j),.42+.25*Math.cos(j+t*3),4-z%28,.41,()=>draw('bee',t));
+  if(s.paired&&painter){
+   const dz=z%28,ring=s.effect==='ring'?clamp((1.5-s.fx)*.94,0,1):0
+   if(!s.n||s.n===10){
+    const tree=!s.n?15:s.phase<1?8:19
+    place(-2.43,0,tree+3-dz,1,()=>painter!.prop(c,'cast:esperanza',136,178,t))
+    for(const side of [-1,1]){
+     place(2.41*side,0,tree-dz,1,()=>{
+      painter!.prop(c,'art:mushroom',106,71,t)
+      c.translate(0,-62-112*ring)
+      painter!.prop(c,'art:owlred'+(ring&&Math.sin(23*t)>0?'2':'1'),114,98,t)
+     })
+    }
+   }
+   if(!s.n||s.n===10||s.n>=5&&s.n<10||s.n>=20){
+    for(let j=0;j<8;j++){
+     const side=j%2?1:-1,x=side*((!s.n||s.n===10?1.02:2.27)+ring*2.49+.44*Math.sin(s.enemyTime*4+j))
+     place(x,.84+Math.sin(j*3+t*4)*.46+ring*2.12,(!s.n?15:12)+j*.46-dz,.54,()=>draw('bee',t))
+    }
+   }
+  }
+  if(!s.paired&&(s.n>=5&&s.n<10||s.n>=20)&&z%28<6)for(let j=0;j<9;j++)place(.91+1.58*Math.sin(s.enemyTime*3+j),.42+.25*Math.cos(j+t*3),4-z%28,.41,()=>draw('bee',t));
   place(0,0,3-z%28,1.75,()=>draw('soil'));
   if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
  }
@@ -636,7 +656,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
    const image=b.art==='linen'&&b.after==='redLine'?'redLine':b.art;
    const unit=Math.max(.001,project(b.x,0,d).l/100)
-   if(s.paired&&s.ravine&&image==='net'&&painter){
+   if(s.paired&&s.woods&&image==='bell'&&painter){
+    c.translate(0,-b.height*100);c.rotate(.18*Math.sin(t*4))
+    painter.prop(c,'bell',129,131,t)
+   }else if(s.paired&&s.ravine&&image==='net'&&painter){
     // A narrow mesh vanishes behind the runner at takeoff. Leave both
     // edges and their bright cords visible even while waiting to jump.
     for(const side of [-1,1]){

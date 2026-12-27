@@ -291,7 +291,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    else s.dive=Math.max(0,s.dive-dt);
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.7&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
-   if((s.n>=5&&s.n<10||s.n>=20)&&dist<5){
+   if(!s.paired&&(s.n>=5&&s.n<10||s.n>=20)&&dist<5){
     if(!s.quiet){send('buzz');s.quiet=4}
     if(dist>3.2&&!s.dive&&s.x>-.95&&s.y<.7&&!s.hit){s.hit=.68;if(contact('Enjambre')){s.slow=1.2;s.v=4;flash('Abejas · Cava o ve a la izquierda')}if(s.done)return}
    }

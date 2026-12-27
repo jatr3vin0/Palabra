@@ -33,6 +33,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff4d1','#ffb836','#481939'], // warning flags
   ['#ffefb9','#ffb73f','#111540'], // lights on Mount Caution
   ['#fff3bb','#ff8d3f','#612635'], // ravine
+  ['#ffeaba','#74eade','#211c56'], // enchanted wood
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -82,7 +83,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(s.right){
    if((peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&turn>=gates.length-5){
     sparks++
-    setup.lose(turn===gates.length-1?'bell':'grow')
+    setup.lose(setup.id===35||turn===gates.length-1?'bell':'grow')
    }
    if(hollow&&setup.finale&&turn>=gates.length-5){
     sparks++
@@ -581,6 +582,27 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
       prop('dove',dx+(i-2)*67*loose,-81-121*cut-168*exit+Math.sin(s.t*4+i)*18,87,73,loose,cut*.42,i<2)
      }
     }else prop('dove',cx,-76+Math.sin(s.t*5)*29,118,104)
+   }else if(setup.id===35){
+    const dawn=Math.min(1,.105*score+.6*exit)
+    land(35,0);land(36,0,dawn)
+    prop('moon',-106,-117-74*dawn,158,158,1-dawn)
+    for(let i=0;i<12;i++){
+     const u=(s.travel*.018+i/12)%1,q=u*u,k=.56+1.62*q
+     const side=i%2?1:-1,dx=side*(254+q*807),feet=27+q*422
+     const a=Math.min(1,9*u,8*(1-u))
+     prop('art:r-nighttree',dx,feet,263*k,467*k,a*(1-dawn),0,side<0)
+     prop('art:r-goldtree',dx,feet,263*k,467*k,a*dawn,0,side<0)
+     prop('art:mushroom',dx-side*75*k,feet+18,121*k,134*k,a)
+     prop('firefly',dx-side*101*k,feet-113+51*Math.sin(i+s.t*3),41*k,42*k,a)
+    }
+    prop('cast:esperanza',0,-48+exit*97,139+77*exit,164+96*exit)
+    if(setup.finale)for(let i=0;i<5;i++){
+     const done=Math.max(0,Math.min(1,score-i)),strike=i===sparks-1?beat:0
+     const dx=(i-2)*(wide?163:119),base=111+Math.abs(i-2)*16
+     const dy=base-97-done*(171+exit*65)-strike*93+done*16*Math.cos(s.t*6+i)
+     prop('bell',dx,base,106,108,1-exit,.72*strike*(i%2?1:-1))
+     prop('art:owlred'+(done&&Math.sin(s.t*17+i)>0?'2':'1'),dx*(1+exit*.17)+strike*31,dy,111+done*13,106+done*21,1,.2*strike,i<2)
+    }
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

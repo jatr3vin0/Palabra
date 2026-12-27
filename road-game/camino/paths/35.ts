@@ -1,6 +1,6 @@
 import {depthPath} from '../depth-script.ts'
 export const enchanted=depthPath(35,'La Tierra Encantada','La Encrucijada del Adulador','La Última Jornada',['El brezo','El enjambre','La niebla viajera','Bajo la raíz','El claro'],`
-convencer|Intenta convencer al guía. Manda el mapa de las raíces con la paloma.|Usa el mapa y no el libro.|8:1.6:map:press:map 8:-1.6:book:miss 19:-1.6:dove:deliver
+convencer|Intenta convencer al guía. Manda el mapa de las raíces con la paloma.|Usa el mapa y no el libro.|8:1.6:map:press:map 8:-1.6:book:miss 15:0:bell:press:ring 23:-1.6:dove:deliver
 la culpa|Deja la culpa atrás. Escapa de la sombra y salta el tronco hasta el farol.|No pares en el tronco.|8:-1.6:dragon:touch:pursuit 15:0:log:jump 23:1.6:lamp:press:free
 el discernimiento|Usa el discernimiento para escoger el documento con sello y llevarlo a la torre.|La otra hoja está en blanco.|8:1.6:sealed:press:paper 8:-1.6:paper:miss 16:0:stamp:press 23:-1.6:castle:deliver
 contradecir|Para contradecir al guía que dice que no hay luz, lleva el insecto luminoso a la lámpara.|Busca el insecto que brilla.|8:-1.6:firefly:press:torch 8:1.6:bee:miss 20:1.6:darkLamp:press:torch
