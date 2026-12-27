@@ -29,6 +29,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#f5ffa1','#ffd064','#075765'], // river flock
   ['#fff4c8','#ffbb51','#532249'], // shortcut flood
   ['#fffcd7','#ffbe42','#290b3a'], // Promise
+  ['#fff8df','#ffc23d','#265486'], // the shepherds’ glass
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -475,6 +476,33 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     c.rotate(turns-.68);c.shadowColor='#ffb411';c.shadowBlur=38+beat*39
     c.translate(0,75+beat*29)
     painter.prop(c,'bigKey',184+beat*79,174+beat*64,s.t);c.restore()
+   }else if(setup.id===31){
+    land(31,3)
+    const focus=score/5,zoom=116+188*focus+exit*122
+    const drift=22*Math.cos(s.t*1.31)*(1-focus)
+    const r=(wide?256:235)+exit*486+beat*18
+    const sky=c.createRadialGradient(x,y-49,r*.76,x,y-49,r*1.24)
+    sky.addColorStop(0,'#d4faff00');sky.addColorStop(.42,'#ffffea70')
+    sky.addColorStop(.57,'#07244dbc');sky.addColorStop(1,'#071639ba')
+    c.fillStyle=sky;c.fillRect(L,T,FW,FH)
+    c.save();c.shadowColor='#fffdb3';c.shadowBlur=32+beat*44
+    prop('city',drift,-35+47*focus+exit*54,zoom*1.22,zoom,.5+focus)
+    c.restore()
+    for(const side of [-1,1]){
+     prop('cloud',side*(44+focus*211+exit*209)+drift,-24+13*Math.sin(s.t*2+side),214+focus*86,161,.94-exit*.9)
+     for(let i=0;i<5;i++){
+      const u=(s.travel*.026+i/5)%1,q=u*u
+      const dx=side*(233+q*775),feet=53+389*q
+      prop(i%2?'pine':'snow',dx,feet,177+q*412,232+q*476,Math.min(1,8*u,6*(1-u)))
+     }
+     const bank=side*((wide?362:211)+exit*177)
+     prop('shepherd',bank,29,161,223,1-exit,0,side===1)
+     prop('scope',bank-side*68,42,125,158,1-exit,side*(.17*beat-.13),side===1)
+    }
+    for(let j=0;j<5;j++){
+     const lit=Math.min(1,Math.max(0,score-j))
+     if(lit>0)prop('star',(j-2)*(wide?71:54),-117-13*(2-Math.abs(j-2))-exit*165,58,58,lit,lit*6.28)
+    }
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

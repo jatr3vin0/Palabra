@@ -525,7 +525,7 @@ const game31Calls=[["Empieza el trabajo. Empuja desde la izquierda", "Baja la pa
  ["Para vencer toma el farol encendido", "Cruza las espinas"],
  ["Haz brotar una hoja. Toma la semilla", "Planta la semilla", "Rebota en la flor", "Aterriza en la bandera"],
  ["Para afirmar tu fe toma la luciérnaga", "Enciende el farol", "Abre la puerta"]]
-const game32Calls=[["El empleo es mover la caja. Empuja por la izquierda", "Abre el portón"],
+const game32Calls=[["Mira por el telescopio", "Alcanza la oveja"],
  ["Salta dos veces junto al siervo", "Espera junto a la oveja"],
  ["Para la cosecha toma la semilla", "Planta la semilla", "Rebota en la flor", "Cae en el trigo"],
  ["Para la reunión espera al pastor", "Corre a la placa", "Ve a la casa"],

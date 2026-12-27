@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const mounts=scenePath(31,'Los Montes Deleitables','El Castillo de la Desesperación','El Castillo y los Montes',`
-El redil|113
+El redil|113|5|3
 3:37:3 10:40:6 27:66:9 46:87:12 70:110:15
-13:3:sheep 19:6:shard 35:6:ice 57:9:sheep 94:15:house
-el empleo|Acepta el empleo de pastor. Cierra el redil. Empuja la caja a la placa y baja la puerta.|Empuja desde la izquierda del cajón.|9:3:crate:push:19 26:3:gate:shutter
+19:6:shard 35:6:ice 57:9:sheep 94:15:house
+el empleo|el empleo|Mira por el telescopio.|14:3:scope:use 26:3:sheep:walk
 el siervo|El siervo te enseña cómo frenar. Salta dos veces con él y detente junto a la oveja.|Busca al ayudante del pastor.|33:6:neighbor:echo 23:6:sheep:wait:.8
 la cosecha|Prepara la cosecha. Siembra el grano y rebota sobre la flor hasta el trigo.|Busca tierra junto a la nieve.|34:9:seed:take 43:9:soil:plant 53:9:flower:bounce 63:12:wheat:land
 la reunión|No faltes a la reunión. Espera al pastor y corre a la segunda placa.|Cruza el hielo sin detenerte.|69:12:shepherd:wait:.7 82:15:pad:dash:5 92:15:house:walk

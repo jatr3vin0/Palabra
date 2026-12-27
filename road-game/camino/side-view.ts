@@ -823,12 +823,26 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
- for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
+ for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
   if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
   if(s.hill&&s.paired&&painted&&['cross','hidden'].includes(p.art))continue
+  if(s.paired&&painter&&p.art==='snowRoll'){
+   const dx=X(p.x+8*g.tray(p.x))
+   if(dx>-size&&dx<W+size){
+    c.save();c.translate(dx,Y(p.y+.73));c.rotate(g.tray(p.x)*10)
+    c.translate(0,size*.73);painter.prop(c,'art:snowball',size*1.46,size*1.46,t);c.restore()
+   }
+   continue
+  }
+  if(p.art==='lostLamb'&&painter){
+   const u=clamp((t-p.opt!)/1.8,0,1),leap=Math.sin(Math.PI*u)
+   c.save();c.translate(X(p.x+1.32*u),Y(p.y+.63+leap*1.79))
+   c.globalAlpha=1-u*u;c.rotate(leap*.48)
+   painter.prop(c,'sheep',size*1.76,size*1.88,t);c.restore();continue
+  }
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
@@ -1008,6 +1022,28 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  // Stand beside the patient so the robe never covers the dressing.
  const treating=s.paired&&op==='pull'&&!!arg
  const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
+ if(s.paired&&s.mounts&&painter){
+  if(!s.n&&!s.picking){
+   if(!s.phase)paint(12.17,3,'shepherd',1.5)
+   else{
+    const r=size*1.57,f=clamp((s.x-13.2)/2.45,0,1)*clamp((25-s.x)/3,0,1)
+    if(f>0){
+     c.save();c.translate(X(s.x+2.63),Y(5.92))
+     c.globalAlpha=f;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.clip()
+     c.save();c.translate(-2*r,-r)
+     painter.back(c,4*r,2*r,31,0,0,.64);c.restore()
+     c.translate(0,r*.69);painter.prop(c,'sheep',r*1.67,r*1.58,t);c.restore()
+    }
+   }
+  }
+  if(s.room>=1&&s.room<=3){
+   const x=[0,40,18,10][s.room],y=[0,9,18,20][s.room]
+   if(X(x)>-size*5&&X(x)<W+size*3){
+    paint(x,y,'scope',1.52)
+    if(s.room===3)paint(x+3,20,'city',2.35)
+   }
+  }
+ }
  if(s.paired&&s.prison&&!s.n&&painter&&X(24)<W+4*size&&X(24)>-4*size){
   const lift=s.phase?1:clamp(s.pushed/12,0,1)
   c.save();c.translate(X(24),Y(3+3.64*lift))

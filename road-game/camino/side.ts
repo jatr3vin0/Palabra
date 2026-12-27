@@ -24,7 +24,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
- const tray=(x:number)=>Math.cos((s.paired&&s.inn?s.enemyTime:s.clock)*2.25+x*.24);
+ const tray=(x:number)=>Math.cos((s.paired&&(s.inn||s.mounts)?s.enemyTime:s.clock)*(s.paired&&s.mounts?.77:2.25)+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1)
  const fallY=(p:any)=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
@@ -393,7 +393,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.mounts){
    s.frozen=s.ground&&s.y>0&&s.y%6===0&&!hold;
    if(hold&&s.ground)s.vx*=.78;
-   if(!s.stun)for(const p of items[s.room])if(p.art==='snowRoll'&&near(p.x+8*tray(p.x),p.y,.76)&&s.ground){s.stun=2;if(contact('Bola de nieve · Salta','Bola de nieve/'+p.x)){s.v=5;s.ground=false;s.vx=-6;send('buzz')}if(s.done)return}
+   if(s.paired){
+    for(const p of items[s.room])if(p.art==='snowRoll'){
+     const at=p.x+8*tray(p.x)
+     if(near(at,p.y,.8)&&s.ground){
+      p.x=at;p.art='lostLamb';p.opt=s.clock;coin(2);send('good')
+     }
+    }
+   }else if(!s.stun)for(const p of items[s.room])if(p.art==='snowRoll'&&near(p.x+8*tray(p.x),p.y,.76)&&s.ground){s.stun=2;if(contact('Bola de nieve · Salta','Bola de nieve/'+p.x)){s.v=5;s.ground=false;s.vx=-6;send('buzz')}if(s.done)return}
   }
   if(s.prison||s.city){
    if(op==='quake'&&Math.abs(s.x-x)<1.4&&s.y>=y-.2){

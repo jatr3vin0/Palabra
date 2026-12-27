@@ -477,3 +477,16 @@ for(const id of [30,39]){
  assert.equal(s.lives,hearts)
  assert(!events.includes('heartHit'))
 }
+
+// Wait in the track of the first rolling snowball. The lamb appears
+// only once. No impact or extra answer while the child is listening.
+{
+ const marks=[],g=platform(entries.find(c=>c.id===31),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:10,index:0,room:2,x:21,y:3,ground:true})
+ const hearts=s.lives
+ for(let i=0;i<7200;i++)g.step(1/120,0)
+ assert.equal(g.items[2].filter(p=>p.art==='lostLamb').length,1)
+ assert.equal(s.lives,hearts)
+ assert.equal(s.x,21)
+ assert(!marks.some(k=>['heartHit','impact','report'].includes(k)))
+}
