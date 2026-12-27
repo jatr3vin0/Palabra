@@ -21,7 +21,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
   if(a?.[3]==='choice'&&s.x<7)return [4,0,'chain','climb',4];
   if(a?.[3]==='winches'&&s.winch===1)return [a[4]!,4,a[2],a[3],a[0]];
-  if(a?.[3]==='bird')return [a[0]+(s.paired&&(s.abyss||s.trellis)&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
+  if(a?.[3]==='bird')return [a[0]+(s.paired&&(s.abyss||s.trellis||s.city)&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
  const tray=(x:number)=>Math.cos((s.paired&&(s.inn||s.mounts)?s.enemyTime:s.clock)*(s.paired&&s.mounts?.77:2.25)+x*.24);
@@ -370,6 +370,15 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
+  // The second press used to advance the task instead of jumping.
+  // Keep the partner in view through both arcs, then grade the landing.
+  if(s.paired&&op==='echo'){
+   if(s.echo===2){
+    s.buffer=0
+    if(s.ground){s.echo=0;earn();return}
+   }
+   if(s.echo||s.ground&&near(x,y,.58))axis=clamp((x-s.x)*3-s.vx*.07,-1,1)
+  }
   // One call summons the next car. Walking away cancels the call.
   if(requestedCage>=0){
    if(op!=='cage'||requestedCage!==x||!near(x,y))requestedCage=-1
@@ -492,7 +501,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   s.wall=Math.max(0,s.wall-dt);
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
-   if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
+   if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(!s.paired&&s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
    s.v=s.boost>.56?19.7:s.coyote?((s.cavern||s.abyss&&s.phase===2)&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
@@ -538,7 +547,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(tile&&k==='U'&&near(x,y,.58)&&s.ground){
    down();send('autoPress');return
   }
-  if((s.abyss||s.trellis)&&s.paired&&!s.n){
+  if((s.abyss||s.trellis||s.city)&&s.paired&&!s.n){
    if(op==='land'&&s.ground&&s.y===4&&s.x>17.42){s.x=17.42;s.vx=0}
    if(op==='land'&&s.y<2.3&&s.v<0&&s.x>17){
     s.v=16;s.jumps=1;s.ground=false;send('jump')
@@ -547,7 +556,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     down();send('autoPress');return
    }
   }
-  const pictureRun=s.paired&&!s.n&&((s.abyss||s.trellis)&&(op==='use'||op==='take'||op==='bird')||s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.abyss||s.trellis||s.city)&&(op==='use'||op==='take'||op==='bird')||s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }

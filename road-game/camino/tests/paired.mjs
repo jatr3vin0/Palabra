@@ -550,3 +550,24 @@ for(const held of [true,false])for(const dir of [-1,1]){
  assert.ok(s.pushing,'reach statue from '+dir)
  assert.equal(s.lives,lives)
 }
+
+// Both presses must give a real jump. The second answer used to be
+// accepted on the ground, skipping the second jump completely.
+{
+ const g=platform(entries.find(c=>c.id===39),1,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ g.reveal()
+ for(let i=0;i<750;i++)g.step(1/120,1)
+ assert.equal(g.goal()[3],'echo')
+ for(let j=1;j<=2;j++){
+  g.jump()
+  g.step(1/120,1)
+  assert.ok(!s.ground&&s.v>0)
+  assert.equal(s.echo,j)
+  assert.equal(g.goal()[3],'echo')
+  while(!s.ground&&s.clock<16)g.step(1/120,1)
+  assert.ok(s.ground)
+  g.step(1/120,1)
+ }
+ assert.equal(g.goal()[3],'bird')
+}

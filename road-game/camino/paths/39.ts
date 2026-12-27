@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const city=scenePath(39,'La Ciudad Celestial','El Río de la Muerte','La Última Jornada',`
-El pozo de marfil|87
+El pozo de marfil|87|4|3
 3:58:3 20:82:6 20:84:9 9:61:12 6:48:15
 38:0:lift:3 38:3:lift:6 38:6:lift:9 66:6:window 69:6:shard 12:12:window
-el dilema|Resuelve el dilema del correo. Entrega la carta sellada a la paloma de la galería.|No elijas la hoja en blanco.|10:3:sealed:take 17:3:paper:wrong 26:3:dove:bird
+el dilema|Resuelve el dilema del correo. Entrega la carta sellada a la paloma de la galería.|No elijas la hoja en blanco.|10:3:sealed:take 17:3:paper:wrong 19:3:king:echo 26:3:dove:bird
 dar fruto|Para dar fruto planta la semilla junto al elevador. Rebota sobre la flor hasta el manzano.|Siembra en la tierra del balcón.|35:3:seed:take 42:3:soil:plant 51:6:flower:bounce 64:6:apple:take
 el júbilo|Comparte el júbilo de la llegada. Haz sonar las dos campanas de marfil.|Salta debajo de cada una.|77:9:bell:bump 57:9:bell:bump
 la parábola|Guía la luz al farol alto para leer la parábola del sembrador.|La luciérnaga ilumina el libro.|45:9:firefly:take 33:12:lamp:light 23:12:book:wait:1.2

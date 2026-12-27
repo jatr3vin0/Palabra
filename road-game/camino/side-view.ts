@@ -1199,13 +1199,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    paint(x,y,'chain')
    continue
   }
-  if(s.hill&&s.paired&&painter){
-   if(m==='release')continue
-   if(m==='echo'){
-    c.save();c.translate(X(x+1.37),Y(y+Math.max(0,Math.sin(t*6))*1.17))
-    painter.prop(c,k,size*1.7,size*2,t)
-    c.restore();continue
-   }
+  if(s.hill&&s.paired&&m==='release'&&painter)continue
+  if(s.paired&&painter&&m==='echo'){
+   const right=x<cx+v-3,sign=right?1:-1
+   const leap=s.echo?clamp(s.y-y,0,2.6):Math.max(0,Math.sin(t*5))*1.17
+   c.save();c.translate(X(x+sign*1.64),Y(y+leap))
+   if(right)c.scale(-1,1)
+   painter.prop(c,k,size*1.87,size*2.3,t)
+   c.restore();continue
   }
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;

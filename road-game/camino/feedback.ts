@@ -718,7 +718,7 @@ const game39Calls=[["Para terminar elige la llave cuadrada · Acción", "Tira de
  ["Evita la avaricia. Imán · Acción", "Reúne cinco monedas", "Dónalas al viajero · Acción"],
  ["Toma la página · Acción", "Salta a la piedra", "Llévala al sello"],
  ["Toma la noticia · Acción", "Envíala con la paloma", "Enciende el farol · Acción"]]
-const game40Calls=[["Resuelve el dilema. Toma la hoja sellada", "Envíala con la paloma"],
+const game40Calls=[["Resuelve el dilema. Toma la hoja sellada", "Salta dos veces con el rey", "Envíala con la paloma"],
  ["Para dar fruto toma semillas", "Plántalas en la tierra", "Rebota en la flor", "Recoge la manzana"],
  ["Salta a la campana con júbilo", "Salta a la segunda"],
  ["Para leer la parábola toma luz", "Enciende el farol", "Lee el libro sin moverte"],

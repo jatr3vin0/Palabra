@@ -37,6 +37,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#f9faad','#c6ed6a','#43336f'], // trellis
   ['#fffdd6','#f5be44','#00736f'], // Beulah
   ['#fff5ac','#66d8ff','#141647'], // the crossing
+  ['#fff5af','#ffc54b','#552364'], // Celestial City
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -187,7 +188,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&!s.last?(setup.id===39?2.48:1.22):.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -672,6 +673,39 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      const leap=hit&&i===sparks-1?beat:0
      prop('dock',dx,142-127*clear+heave-61*leap,161,127,clear)
      prop('lamp',dx,64-119*clear+heave-117*leap,86,89,clear)
+    }
+   }else if(setup.id===39){
+    land(39,0)
+    const sunrise=score*.11+exit*.45
+    const size=237+132*sunrise+232*exit
+    prop('city',0,18+exit*148,size*1.1,size,.48+sunrise)
+    for(let i=0;i<12;i++){
+     const side=i%2?1:-1,u=(s.travel*.017+i/12)%1,q=u*u,k=.64+1.76*q
+     const dx=side*(235+q*829+exit*121),base=33+q*428
+     const a=Math.min(1,9*u,7*(1-u))
+     prop('art:r-goldtree',dx,base,242*k,411*k,a)
+     prop('art:flowers',dx-side*43*k,base+35,207*k,115*k,a)
+    }
+    const door=272+172*exit
+    prop('art:doorgold',0,75+exit*68,door,door,1-exit)
+    prop('art:gateopen',0,75+exit*68,door,door,exit)
+    if(setup.finale){
+     const near=wide?259:185
+     for(const side of [-1,1]){
+      const jump=beat*78
+      prop('cast:resplandeciente',side*near,65-jump+exit*57,163+exit*48,212+exit*66,1,0,side>0)
+      prop(side<0?'cast:esperanza':'cast:fiel',side*(near+112),144-jump,139,207,exit,0,side>0)
+     }
+     prop('king',0,102+exit*47-84*beat,182+89*exit,237+103*exit,exit)
+     for(let i=0;i<5;i++){
+      const got=Math.min(1,Math.max(0,score-i)),lift=hit&&i===sparks-1?beat:0
+      const dx=(i-2)*(wide?133:103),top=(wide?-113:-225)+26*Math.abs(i-2)
+      prop('crown',dx*got+s.pick*(1-got)*208,top*got+175*(1-got)-107*lift,95+53*lift,99+58*lift,got,lift*.46)
+     }
+     if(exit)for(let j=0;j<28;j++){
+      const u=(j*.38197+age*.61)%1
+      prop(j%2?'star':'coin',(j%2?1:-1)*(119+(j*127)%439),u*948-358,43,44,Math.min(exit,u*8,6*(1-u)),s.t*4+j)
+     }
     }
    }
   }else if(mist&&painter){
@@ -1426,7 +1460,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   }
   // the pilgrim, riding the light
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5-
-   (setup.swift&&setup.id===36&&setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right?93*Math.sin(Math.PI*portalEase(age/.42)):0)
+   (setup.swift&&(setup.id===36||setup.id===39)&&setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right?93*Math.sin(Math.PI*portalEase(age/.42)):0)
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(setup.swift&&setup.id===22&&painter){
