@@ -92,6 +92,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.notice!==cue||!s.note)send('contact',cue)
   flash(cue)
  }
+ let bank=0
  function miss(cost=false,reason='',fall=false,answer=false){
   if(s.delay||s.done||answer&&rejectAnswer('',!!reason))return;
   const damage=cost?resolveHeartHit(s,send,fall):null
@@ -106,7 +107,16 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    return
   }
   if(s.paired&&fall){
-   position(s.safe[0],s.safe[1]);s.delay=.35;s.chaser=-1
+   const [x,y]=s.safe
+   bank=Math.sign(s.x-x)||Math.sign(s.vx)
+   // Back off one stride without changing floors or crossing another pit.
+   let dry=x
+   for(let i=1;i<=6;i++){
+    const u=x-bank*.22*i
+    if(u<.5||u>zone().width-.5||floor(u,y)!==y||floor(u-bank*.45,y)!==y)break
+    dry=u
+   }
+   position(dry,y);s.delay=.35;s.chaser=-1
    send('impact',reason);return
   }
   if(s.paired&&cost){
@@ -352,6 +362,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.done)return;s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun'] as const)s[k]=Math.max(0,s[k]-dt);
   if(s.delay)return;
+  // The splash must not turn one held direction into a second fall.
+  if(bank){
+   if(s.buffer||axis*bank<0)bank=0
+   else{axis=0;s.vx=0}
+  }
   if(s.loop){
    // Wait at the far bank. A jump pressed as the dock lights up
    // carries through the last stretch instead of skipping across it.
@@ -870,7 +885,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   const keys:string[]=[]
   if(Math.abs(dx)>.72||run)keys.push(dx<0?'left':'right')
-  if(up)keys.push('up')
+  if(up||bank&&dx*bank>=0)keys.push('up')
   else if(down)keys.push('down')
   return keys
  }

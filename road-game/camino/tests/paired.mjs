@@ -657,3 +657,22 @@ for(const [level,word,phase,x,y] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92
  }
  assert(s.lives&& (s.n!==n||s.phase!==phase),word+' '+[s.x,s.y,s.phase,s.lives])
 }
+
+// B3: hold the original direction for several seconds through a splash.
+// Keep the bucket, stop on dry ground, and allow a deliberate second leap.
+{
+ const g=platform(entries[2],7,()=>{}),s=g.s
+ Object.assign(s,{paired:true,engaged:true,x:47.4,y:-2.1,safe:[45.58,0],ground:false,phase:1,carry:'bucket'})
+ const before=s.lives
+ g.step(1/120,1)
+ assert.equal(s.lives,before-1)
+ assert(s.x<=44.7,'Too close to the bank: '+s.x)
+ for(let i=0;i<450;i++)g.step(1/120,1)
+ assert.equal(s.lives,before-1)
+ assert(s.ground&&s.x<46)
+ assert.equal(s.carry,'bucket')
+ assert.equal(s.phase,1)
+ g.padJump()
+ for(let i=0;i<22;i++)g.step(1/120,1)
+ assert(s.x>44.7&&s.y>0)
+}
