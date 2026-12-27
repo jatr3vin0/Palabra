@@ -631,6 +631,30 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     c.translate(-size*.54,0);c.rotate(.47+.26*Math.sin(t*3))
     painter.prop(c,'broom',size*1.46,size*1.64,t);c.restore()
    }
+   // Slam the shutters, then follow the gust to the high ledge.
+   if(s.paired&&s.room===0&&s.n===2&&X(79)>-12*size&&X(79)<W+3*size){
+    const shut=s.echoes.find(e=>e.room===0&&e.art==='window'&&e.action==='use')
+    const age=shut?t-shut.time:0
+    const close=Math.sin(clamp(age/.34,0,1)*Math.PI/2)
+    c.save();c.translate(X(79),Y(3.25))
+    painter.prop(c,'window',size*3.8,size*4,t)
+    for(const d of [-1,1]){
+     c.save();c.translate(size*d*(2.25-1.53*close),-size*1.48)
+     c.rotate(Math.PI/2+d*(1-close)*.19)
+     painter.prop(c,'plank',size*3.1,size*(.39+close),t)
+     c.restore()
+    }
+    c.restore()
+    if(shut&&age<2.5){
+     for(let j=0;j<6;j++){
+      const f=clamp((age-.075*j)/2,0,1)
+      c.save();c.globalAlpha=.84*Math.sin(Math.PI*f)
+      c.translate(X(79+10*f),Y(4.9+f*1.2+Math.sin(f*Math.PI)*1.5+.48*Math.cos(f*9+j)))
+      c.rotate(.7*Math.cos(j+6*f))
+      painter.prop(c,'feather',size*.72,size*.79,t);c.restore()
+     }
+    }
+   }
    const cloud=lens.dim?.dust??0
    // Dust in the window light falls away after water reaches the tiles.
    for(let j=0;j<13;j++){
