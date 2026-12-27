@@ -790,7 +790,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // After landing, point the walking pad at the prop. Lighting the
   // middle lane for a side pickup used to steer a child off course.
   if(light&&!extra&&course.id<2&&game.goal()){
-   const x=game.goal().x
+   const step=game.goal(),x=step.x,gap=step.z+s.n*length-s.z
+   if(step.move==='dive')now.press=gap<4&&!s.dive?['down']:[]
+   if(step.move==='surface')now.press=gap<3.5&&!s.y?['up']:[]
    now.press=now.press.filter(p=>p!=='left'&&p!=='right')
    if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }

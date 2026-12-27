@@ -50,6 +50,20 @@ export function resolveHeartHit(s            ,emit                              
  }
  return takeHeart(s,emit)
 }
+// Coins alone cannot keep a guesser alive. A learner who can identify
+// four out of five words earns the right to refill a lost heart again.
+// The tunnels still award the heart visibly, and armor adds its own saves.
+export function refillByEar(s            ,id       ,paired        ){
+ const cap=s.lives+(id<2?5:2)
+ if(paired)s.answerHearts=cap
+ const need=id<10?4:4+1.5*(id-9)/30
+ let correct=0
+ return ()=>{
+  if(!paired||s.done||s.answerHearts===undefined||++correct<need)return
+  correct-=need
+  s.answerHearts=Math.min(cap,s.answerHearts+1)
+ }
+}
 export function wrongAnswer(s            ,emit                              ,word       ){
  if(s.done)return true
  // Only a vocabulary mistake reduces the maximum refill. A later
@@ -81,8 +95,8 @@ export function limitHearts(s                                                 ,e
  // Five hearts at most, or as many as the breastplate gives (up to seven).
  const most=Math.max(5,s.lives);let hearts=s.lives
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
-  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,hearts+remaining))
-  remaining-=Math.max(0,next-hearts)
+  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,s.answerHearts===undefined?hearts+remaining:Infinity))
+  if(s.answerHearts===undefined)remaining-=Math.max(0,next-hearts)
   hearts=next
   if(value>hearts){
    const gold=5*(value-hearts)
