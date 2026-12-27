@@ -697,6 +697,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 63/75 px minimum. Short spoken cues. Worth another run to take the lower route.
 - Open — Hard to see the sleeper among the leaves on a small screen.
 
+## 38 · Los Jardines de Beulah
+
+- Story — Carry the sealed page through the King’s orchards. Help the gardener water the path to the river.
+- Signature — A fruit cart, a hedge maze or an orchard grown by hand. Grow the orchard. Water one flower, bounce across the pool and tend another after a timed bridge.
+- Curve — Bring water, leap, rest by the trees, pick a way through the terraces, cross at green, meet the monkey.
+- Big moment — Send five showers through the garden with the last words. Flowers carry the gardener above the water.
+- Surprise — Butterflies pour out of the tallest blossoms.
+- Replay — Follow the upper trail through the springs, reach the monkey and take all three shards.
+- Before — Thin brown ribbon in a bright turquoise pool. A flower could close under the runner after choosing a sign. Five late calls, 335 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
