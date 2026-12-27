@@ -2535,6 +2535,7 @@ function puzzle(v: Variant): GameDef {
             if (piece.c !== from) slide();
           }
         },
+        cancel() { startX = -1; dragged = false; },
         up() {
           if (phase !== "place" || startX < 0) return;
           startX = -1;

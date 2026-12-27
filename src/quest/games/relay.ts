@@ -712,6 +712,7 @@ export function passage(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (drag && c.ptr.down) steer(p);
     },
+    cancel() { drag = false; if (!autoCharge) { holding = false; charge = 0; } },
     up() {
       drag = false;
       if (!autoCharge) release();

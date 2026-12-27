@@ -787,6 +787,7 @@ export function delta(c: GameCtx, radio = false) {
       else if (!signal && guard && scroll > 1930 && Math.abs(p.x - 360) < 180 && Math.abs(p.y - 410) < 130) mark();
       else if (!lock) steer(p);
     },
+    cancel() { releasing = false; },
     up() {
       if (releasing && !signal && !(guard && scroll > 1930)) mark();
       releasing = false;

@@ -1162,6 +1162,7 @@ export const conecta: GameDef = mission({
           }
         }
       },
+      cancel() { heldEnd = touched = -1; },
       up(p) {
         const j = cell(p.x, p.y);
         heldEnd = -1;
@@ -2193,6 +2194,7 @@ export const bandejas: GameDef = mission({
           dragY = clamp(p.y, 218, 862);
         }
       },
+      cancel() { nextTray = dropAt = held = -1; dragX = dragY = 0; },
       up() {
         if (nextTray >= 0) {
           dropAt = active;

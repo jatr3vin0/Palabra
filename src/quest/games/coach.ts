@@ -1,12 +1,11 @@
 import { stageOf, rec } from "../store";
 import { stage } from "../stage";
 import { pace, playHelp } from "./playHelp";
-import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
 import { captionOn } from "./caption";
 import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
-import type { GameCtx, Round, Scene, Session } from "../engine";
+import type { GameCtx, Round, Scene } from "../engine";
 import type { LessonId } from "./lessons";
 import { screen, mobile, drawingSurface } from "./screen";
 import { slab, type G } from "./field";
@@ -195,12 +194,6 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   const s: Coach = { chain: 0, waves: [], pace: 0.8 };
   states.set(c, s);
   const { round, answer, hurt, setPrompt, finish } = c;
-  const resetInput = onInterrupt(() => {
-    const engine = (c as Partial<Session>).engine;
-    engine?.keys.clear();
-    engine?.dpadHeld.clear();
-    c.ptr.down = false;
-  });
   // A collision and a stage clear can occur on the same frame. The first result stands.
   c.finish = (win) => {
     if (!c.over) finish.call(c, win && c.progress >= c.goal);
@@ -384,7 +377,6 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     c.fx.draw = drawFx;
     radio.close();
     removePower();
-    resetInput();
     // Each new mission owns a fresh session. Ignore corrections still scheduled by the old session.
     c.say = () => {};
     c.finish = finish;

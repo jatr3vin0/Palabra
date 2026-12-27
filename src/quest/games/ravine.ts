@@ -684,6 +684,7 @@ export function ravine(c: GameCtx, radio = false) {
       }
       start = p;
     },
+    cancel() { start = undefined; },
     up(p: Pt) {
       if (!start) return;
       const dx = p.x - start.x,

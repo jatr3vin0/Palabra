@@ -550,6 +550,7 @@ export function codes(c: GameCtx) {
       grab.y = p.y;
       grab.moved = true;
     },
+    cancel() { grab = undefined; },
     up(p: Pt) {
       if (grab && !grab.moved) turn(grab.i, p.y < rows[grab.i] - 20 ? -1 : 1);
       grab = undefined;

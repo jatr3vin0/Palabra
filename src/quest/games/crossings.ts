@@ -503,6 +503,7 @@ export function crossings(c: GameCtx) {
         }
       } else if (i >= 0 && i !== trace[trace.length - 1]) add(i);
     },
+    cancel() { dragging = false; hover = -1; },
     up(p: Pt) {
       // Tapping letters one by one works too. A tap on the last letter takes it back; a short swipe is dropped for free.
       if (dragging) {

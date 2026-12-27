@@ -795,6 +795,7 @@ export function canyon(c: GameCtx) {
         pull.dy = p.y - pull.y;
       }
     },
+    cancel() { pull = undefined; },
     up(p: Pt) {
       if (!pull) return;
       pull.dx = p.x - pull.x;

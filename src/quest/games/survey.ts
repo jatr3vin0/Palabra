@@ -620,6 +620,7 @@ export function survey(c: GameCtx, radio = false) {
       cursor = hold = y * 6 + x;
       heldFor = 0;
     },
+    cancel() { hold = -1; },
     up() {
       if (hold >= 0) {
         cursor = hold;

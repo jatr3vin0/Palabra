@@ -982,6 +982,7 @@ export function canopy(c: GameCtx, radio = false) {
       }
       angle();
     },
+    cancel() { hold = 0; },
     up() {
       if (hold && ground <= 0) step = 0.6;
       hold = 0;

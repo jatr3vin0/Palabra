@@ -99,7 +99,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       pad.x = pad.y = 0;
       held.clear();
       knob.style.transform = "";
-      if (charge >= 0) scene.up?.({ x: 610, y: 925 });
+      if (charge >= 0) scene.cancel?.({ x: 610, y: 925 });
       charge = -1;
       for (const b of Array.from(buttons.children)) b.classList.remove("pressed");
     }
@@ -202,7 +202,8 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
             btn.classList.remove("pressed");
             if(jumpFinger===e.pointerId)jumpFinger=-1;
             if (charge === e.pointerId) {
-              scene.up?.({ x: 610, y: 925 });
+              if (e.type === "pointerup") scene.up?.({ x: 610, y: 925 });
+              else scene.cancel?.({ x: 610, y: 925 });
               charge = -1;
             }
           };

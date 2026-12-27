@@ -816,6 +816,7 @@ export function masonry(c: GameCtx) {
       if (ready) point(p);
       else goto = p.x;
     },
+    cancel() { holding = false; },
     up(p: Pt) {
       if (!holding) return;
       holding = false;

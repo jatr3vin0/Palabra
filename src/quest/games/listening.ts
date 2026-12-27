@@ -106,7 +106,7 @@ export function withListening(game: GameDef): GameDef {
       let pulse: Dir | undefined,
         until = 0;
       c.held = (d) => held.call(c, d) || (pulse === d && until > c.t);
-      const { update, draw, dir, act, down, move, up, destroy } = scene;
+      const { update, draw, dir, act, down, move, up, cancel, destroy } = scene;
       function press(key: Dir | "act") {
         s.waiting = false;
         s.acted = true;
@@ -165,6 +165,10 @@ export function withListening(game: GameDef): GameDef {
       };
       scene.move = (p) => {
         if (!captured) move?.call(scene, p);
+      };
+      scene.cancel = (p) => {
+        if (!captured) (cancel ?? up)?.call(scene, p);
+        captured = false;
       };
       scene.up = (p) => {
         // Letting go counts as playing, even when the finger went down before this word was called.

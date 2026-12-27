@@ -831,6 +831,7 @@ export const burbujas: GameDef = mission({
         }
         if (phase === "aim" || (!seals && shots % 2)) aiming = true;
       },
+      cancel() { aiming = dragLoad = false; },
       up(p) {
         if (aiming) {
           aiming = false;

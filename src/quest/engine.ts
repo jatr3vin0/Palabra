@@ -51,6 +51,8 @@ export interface Scene {
   down?(p: Pt): void;
   move?(p: Pt): void;
   up?(p: Pt): void;
+  /** Abandon a drag without committing its release action. */
+  cancel?(p: Pt): void;
   typed?(event: KeyboardEvent): void;
   dir?(d: Dir): void;
   act?(): void;
@@ -152,6 +154,7 @@ export class Engine {
   session: Session | null = null;
   private raf = 0;
   private last = 0;
+  private finger: number | null = null;
   private sx = 0;
   private sy = 0;
   private st = 0;
@@ -189,8 +192,9 @@ export class Engine {
     };
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
-      if (this.gate && !this.gate.open) return;
-      canvas.setPointerCapture?.(e.pointerId);
+      if ((this.gate && !this.gate.open) || this.finger != null) return;
+      if (e.isTrusted) canvas.setPointerCapture?.(e.pointerId);
+      this.finger = e.pointerId;
       const p = this.toL(e);
       this.ptr = { ...p, down: true };
       this.sx = p.x;
@@ -199,12 +203,15 @@ export class Engine {
       this.scene?.down?.(p);
     });
     on(canvas, "pointermove", (e: PointerEvent) => {
+      if (this.finger !== e.pointerId && (this.finger != null || e.pointerType !== "mouse" || e.buttons)) return;
       const p = this.toL(e);
       this.ptr.x = p.x;
       this.ptr.y = p.y;
       this.scene?.move?.(p);
     });
     const up = (e: PointerEvent) => {
+      if (e.pointerId !== this.finger) return;
+      this.finger = null;
       const p = this.toL(e);
       this.ptr.down = false;
       if (this.swipe) {
@@ -216,7 +223,28 @@ export class Engine {
       this.scene?.up?.(p);
     };
     on(canvas, "pointerup", up);
-    on(canvas, "pointercancel", up);
+    // iOS cancels a touch when switching apps or turning the device.
+    // A cancelled drag, a second finger or a press on the loading cover
+    // must never be turned into a new swipe, shot or answer.
+    const cancel = (e?: PointerEvent) => {
+      if (this.finger == null || (e && e.pointerId !== this.finger)) return;
+      this.finger = null;
+      this.ptr.down = false;
+      const scene = this.scene;
+      if (scene?.cancel) scene.cancel(this.ptr);
+      else scene?.up?.(this.ptr); // scenes whose release only clears a hold
+    };
+    on(canvas, "pointercancel", cancel);
+    on(canvas, "lostpointercapture", cancel);
+    on(window, "resize", () => cancel());
+    const interrupt = () => {
+      this.keys.clear();
+      this.dpadHeld.clear();
+      cancel();
+    };
+    on(window, "blur", interrupt);
+    on(window, "palabra:pause", interrupt);
+    on(document, "visibilitychange", interrupt);
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
       if (e.key === "Enter" && this.scene?.listening?.()) {
@@ -255,6 +283,9 @@ export class Engine {
     this.scene?.destroy?.();
     this.scene = sc;
     this.gate = sc && this.session ? { from: performance.now(), till: Date.now() + 7000, end: Date.now() + 30000, last: 0, frames: 0, most: 0, open: 0 } : null;
+    this.finger = null;
+    this.keys.clear();
+    this.dpadHeld.clear();
     this.ptr.down = false;
   }
   held(d: Dir): boolean {
