@@ -67,6 +67,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - Opening load fixed. The old roof command was absent from the timed run. *Corre* now appears with sound, picture and English as the runner takes off, before any longer roof call. Roads 1–5 use 14, 14, 15, 15 and 16 distinct road words respectively in 24–25 actions. The next visit prioritizes unseen words and weak reviews. Both visits together covered each full list in the store test. Clean films took 205–229 s, and all five timing runs passed after moving the dog cue before takeoff.
 
+- C1 fixed for the long door queue. Spread returns among six stretches of play. End on moving painted footholds with a different landing and scene for each road. The middle landing also needs a move. Checked the two ends of the journey and all four shared matches. The repeated steering still needs comparison in round four.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
