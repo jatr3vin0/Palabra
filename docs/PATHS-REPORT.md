@@ -646,6 +646,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 68/74 px minimum. Short spoken cues. I would try for the lower shard.
 - Open — Test how often children reach the ledge again after dropping for that shard.
 
+## 35 · La Encrucijada del Adulador
+
+- Story — Refuse the Flatterer’s offer. Outrun his traps. A Shining One comes to free Hopeful and the pilgrim.
+- Signature — Follow a white dove, bounce between cliffs or leap the Flatterer’s nets. Choose the nets. First one beside the letter, then two in the ravine.
+- Curve — Jump, send the letter back, light a lamp, clear the paired nets, pause to help the wounded traveller, race home.
+- Big moment — The five calls bring the Shining One down to cut the cords over Hopeful.
+- Surprise — The trapped flock bursts out over the canyon with him.
+- Replay — Ride the faster low side or take the high path for treasure. Look for the hidden turn.
+- Before — Strong split of light and shade, but five collisions with nets almost underneath the hero, an unrelated interlude, 327 s, 31/34 timing flags.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
