@@ -86,3 +86,22 @@ for(const mode of ['missing','shield','last'])check(mode)
  assert.deepEqual(answers,[true,true])
  assert.equal(main.lives,3)
 }
+
+// A mistake cannot unlock the exit. Keep the miss, then open it by ear
+// on a different, unassisted word.
+{
+ const landings=[],main={n:22,lives:3,shield:0,coins:0}
+ const make=es=>({es,fresh:false,written:false,options:[{right:true},{right:false}],answer(ok){landings.push([es,ok])}})
+ let done=0
+ const f=portal(main,[make('hombre')],{id:7,swift:true,finale:true,first:false,streak:0,maxLives:3,
+  reserve:()=>make('perdón'),say(es,end){end?.()},sfx(){},lose(){}},()=>done++)
+ const tick=n=>{for(let i=0;i<n;i++)f.step(.01)}
+ tick(120);f.pointer(620,700,true);tick(190)
+ assert.equal(main.lives,2)
+ tick(440)
+ assert.equal(done,0,'The last wrong landing opened the exit')
+ assert.deepEqual(landings,[['hombre',false]])
+ f.pointer(110,700,true);tick(440)
+ assert.equal(done,1)
+ assert.deepEqual(landings,[['hombre',false],['perdón',true]])
+}

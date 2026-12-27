@@ -237,6 +237,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   for(const g of gates)watch(g)
   // Keep the five closing moves together. At each landing choose an
   // eligible target, never one of the preceding three decisions.
+  function reserve(at:number){
+   const pool=tasks.map(t=>t[0]).filter(w=>shownHere.has(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
+   const next=pool.length?host.recall!([pool[0]],false)[0]:undefined
+   return next&&watch(next)
+  }
   function arrange(at:number){
    if(!light)return
    const tail=finale?gates.length-5:gates.length
@@ -249,16 +254,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     if(!wait)break
    }
    if(best<0||wait>2){
-    const pool=tasks.map(t=>t[0]).filter(w=>shownHere.has(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
-    if(pool.length){
-     const next=host.recall!([pool[0]],false)[0]
-     if(next){gates.splice(at,0,watch(next));return}
-    }
+    const next=reserve(at)
+    if(next){gates.splice(at,0,next);return}
    }
    if(best>at)gates.splice(at,0,...gates.splice(best,1))
   }
   arrange(0)
-  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
+  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,reserve:light?reserve:undefined,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
