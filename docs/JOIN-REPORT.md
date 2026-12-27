@@ -97,3 +97,94 @@ I reviewed the chronological contact sheets from both 3,600-second fresh starts 
 - Use a face and consoling hand for *el consuelo*, a clear brother cue for *hermano*, a finish tape for *ganó*, a high-contrast socket for centered freight in Empuja and a cup and saucer for *El café*. Also request distinct pilgrim dodging and stopping poses, mission goal icons and picture support for unillustrated early sentence pieces where possible. The word preflight counts 3,941 pictured words out of 5,000. A picture can still be ambiguous.
 - The eight missing recordings and 13 flagged recordings above are the strict voice list. The app team also requested short recorded explanations of league rank, mission targets and progress totals. No new script or media added.
 - For the road owner, review the first road's clustered instructions and immediate repeats, the market and stone push in road three, the shield name mismatch on road five and the 119 spelling differences noted in ENGINE-REPORT. Check gate choice counts and preview order on forced road tasks. Road internals were left with their owner. Starting all 40 roads is separate from finishing all 40.
+
+## Final checks and targeted reruns
+
+The joined checkpoint is 78abe6b3. The broad sweep ran on static build 1aee5e6d63. After the issues below, targeted retests used builds 9948ec2c4d and 21031f9768. The last build matches the source at f93dacc8. No changes to road files, the bible, word data, pictures or audio after joining. No PR or other branch updates.
+
+### Gameplay
+
+Chromium ran one process per game and orientation with a simulated clock, controlled packs and muted audio. Upright boy at 393 × 750 and sideways girl with full gear at 741 × 323. Checked each game, level and pack in the raw records and read the actual endWin flag.
+
+| Scenario | Cases | Wins | Result |
+|---|---:|---:|---|
+| A, correct | 1,100 | 1,100 | Goal met with zero errors |
+| B, long, short and unpictured words | 3,300 | 3,300 | Goal met with zero errors |
+| C, ignore the words, including fixed lanes and floors | 1,820 | 0 | 1,537 losses, 283 stalled to the time limit |
+| D, deliberately wrong | 1,100 | 0 | A penalty and zero progress in every run |
+| E, simulated gamepad | 1,100 | 1,100 | Full level completed |
+| Total | 8,420 | 5,500 | All expected outcomes |
+
+All 90,258 logged answer calls supplied a positive choice count. Counts of one only occurred in Parejas and Conecta. Minimum tested goal was eight. The separate reckless probe won zero of 330 simulated attempts at levels 1 and 10. That is evidence for these strategies. Random play can pick correct answers by luck. The exponential guess simulation credited 0.16 words per 100, a learning statistic separate from wins.
+
+### Failures investigated during the sweep
+
+- The first sideways Carriles level 1 tap probe showed no answer after two touches. The probe checked the result of steering before the game update that commits the turn. It now sends exactly one touch, checks the chosen lane on update and requires a single true answer within 5.5 simulated seconds with an 18-second wall limit. Three consecutive passes. The release retest of Carriles and Frases passed all 40 WebKit cases, one touch at every Carriles fork.
+- The separate WebKit phone inspection passed 54/55 at level 1. Frases reported LATE 2/3 because the badge moved the painted text off the wagon center. The inspector now gets the drawn label coordinate, preserving its tolerance and the actual answer bounds. Passed three times at level 1, then at 1/5/10 on the release build. All 140 Frases contract cases passed again.
+- The rewards check caught a pending music request during reload. The storage inspector also printed a WebKit request failure for the effects bank and music despite a zero exit code. Both loaders now abort pending requests on departure and reopen on return. The inspector now exits with failure on any bad result. Three consecutive full WebKit storage passes and one Chromium pass on the final build. Both browsers passed forced delayed downloads during page hide and return. Rewards passed in both browsers and orientations. Music passed all 95 games and roads.
+- The equipment probe answered Simón during the call and never reached the first timed attack. It now waits out the protected opening, checks timing reads both with and without gear, propagates exceptions and fails on absent effects. All 55 reported the expected life, hint, shield and revive differences and read the timing modifier.
+- All 330 sampled layout inspections at levels 1/5/10 passed. The stretch detector still flags the intentional rotating coin at 0.54–1.00 width in upright Aventura. No text failed that detector. All four caption modes fit 5,183 entries per orientation.
+- Passed 110/110 new-word probes, 115 listening probes across 55 games with zero waiting damage, and 40/40 independent road starts. The 30 collision traces are diagnostic. Fourteen did not reach the proximity threshold. The longest interval in Nieve at level 1 was 5.62 seconds, which includes its opening protection. They do not establish every possible collision.
+- Passed the lesson checks, engagement, engine and return simulations, TypeScript, app progression and rotation checks. Build with ALLOW_MISSING_VOICE=1 produced 14,420 files. The build warns of a large bundle. Strict voice remains red with the exact findings above. No audio or picture was replaced.
+
+### Per-game evidence from the broad sweep
+
+Each cell lists upright + sideways successes before targeted retests. The initial WebKit count was 1,099/1,100 with no false answers. Including the single-touch Carriles retest, all 1,100 distinct game, level and orientation combinations have a successful probe. Most probes exercise the first actionable choice. They are not exhaustive coverage of every coordinate, multi-touch sequence or device. The Aventura coin flag remains intentional.
+
+| Game | A–E | WebKit touch | Layout | Stretch |
+|---|---|---|---|---|
+| conecta | 80 + 80 | 10 + 10 | 3 + 3 | 1 + 1 |
+| parejas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| bandejas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| aviones | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| piedras | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| simon | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| frases | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| ahorcado | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| laberinto | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| empuja | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| escalada | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| columnas | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| pildoras | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| carriles | 70 + 70 | 10 + **9/10** | 3 + 3 | 1 + 1 |
+| burbujas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| adivina | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| buscaminas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| calle | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| deletrea | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| piramide | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| pompas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| vuelo | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| bombas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| defensor | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| justa | 100 + 100 | 10 + 10 | 3 + 3 | 1 + 1 |
+| ladrillos | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| zona | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| aventura | 70 + 70 | 10 + 10 | 3 + 3 | **0/1** + 1 |
+| barriles | 110 + 110 | 10 + 10 | 3 + 3 | 1 + 1 |
+| invasores | 100 + 100 | 10 + 10 | 3 + 3 | 1 + 1 |
+| neon | 100 + 100 | 10 + 10 | 3 + 3 | 1 + 1 |
+| bloques | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| campanas | 100 + 100 | 10 + 10 | 3 + 3 | 1 + 1 |
+| gemas | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| escuadron | 100 + 100 | 10 + 10 | 3 + 3 | 1 + 1 |
+| comecocos | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| tunel | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| selva | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| flipper | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| comando | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| meteoros | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| rayo | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| serpiente | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| honda | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| arcoiris | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| carrera | 90 + 90 | 10 + 10 | 3 + 3 | 1 + 1 |
+| misiles | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| modulo | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| ciempies | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| capsulas | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| nieve | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| tuberias | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| excava | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| hamburguesa | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+| crucigrama | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
