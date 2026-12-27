@@ -82,6 +82,11 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 28 | 16 | 146.09 | 6.60 / 6.57 | 17.16–18.64 |
 | 29 | 16 | 145.76 | 6.60 | 18.02–18.64 |
 | 30 | 16 | 146.12 | 6.63 / 6.60 | 17.49–18.64 |
+| 31 | 16 | 145.83 | 6.57 | 17.92–19.07 |
+| 32 | 16 | 145.76 | 6.60 | 18.02–18.68 |
+| 33 | 16 | 145.76 | 6.60 / 6.57 | 16.76–19.24 |
+| 34 | 16 | 145.79 | 6.70 | 18.08–18.64 |
+| 35 | 16 | 146.09 | 6.60 / 6.63 | 17.09–18.64 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -95,6 +100,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 21–25 · C4 fixed. I still saw the hospital under the drapes. A sick witness now sits up at the delivery and the scales settle. The star in the cave compresses beneath a shaft of light. The brighter edge helps in fog and at the inn. The market is still busy.
 
 26–30 · A curling feather trail leads back to the roof. C5 fixed for contrast and depth on 28. The crystal grows on approach and sheds facets on landing. The straight track still repeats. On 29 five coins lead into the bag, then the flooded canal gives 30 a change of pace.
+
+31–35 · The desk lights up one step at a time and the bird waits by the paper above the ledge. The coin arc leads back to the chest on 33. The balloon flight and amber split read better in portrait. On 34 the long blue corridors could use more variety.
 
 ## Earlier check before the action rhythm
 
