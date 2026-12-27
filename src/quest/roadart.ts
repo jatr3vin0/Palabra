@@ -409,6 +409,6 @@ export function revealProp(g: G, k: string, size: number): boolean {
   g.restore();
   return ok;
 }
-const treasure = (road: number) => "apple fish coin crystal firefly bread feather star shield art:r-drop gem balloon star carrot key grape shield lamp crown dragon fish crystal bread balloon key apple gem moon grape sheep shield feather dove lamp bell butterfly flower heart dove crown".split(" ")[road];
+const treasure = (road: number, _wave?: number) => "apple fish coin crystal firefly bread feather star shield art:r-drop gem balloon star carrot key grape shield lamp crown dragon fish crystal bread balloon key apple gem moon grape sheep shield feather dove lamp bell butterfly flower heart dove crown".split(" ")[road];
 export const roadPainter = { treasure, prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;

@@ -944,6 +944,9 @@ The sketches, five-word endings and twelve answers below date from before the ow
 - The key on road 1 put the child next to a small plant without showing how to pull it. The other 39 used the same hidden instruction system. The app now has a six-star hunt in every room. Run and jump through three moving pairs, then open the chest with the hand. The return arrow keeps the catches. Completion pays 6 + 12 coins once and returns automatically. No word or heart is at stake. The old standalone routes remain available in their original player.
 - The floor is higher in the key rooms and their controls are shorter. In WebKit the gap is 50 CSS pixels at 338 × 582 and 22 at 741 × 323. Two pointers changing directions used to let the first release cancel the second. The latest finger owns the pad now. All 80 room simulations passed (normal and slower enemies, including re-entry).
 
+- All 40 WebKit speaker runs completed. The first recovered from a deliberately paused *derecha*, the other 39 finished both the first play and a tap replay. All 3,941 painted vocabulary entries decoded with non-empty pixels. This does not judge whether each illustration is the best likeness.
+- Road selection keeps up to six lesson items first. For older words, aim for roughly three quarters from the road pack, objects and actions. The engine still chooses due reviews. A 5,000-word run selected 319 local words across 398 slots and 79 from outside those lists. No fresh words were asked. With 0, 2,500 and 5,000 learned words, the selector and every recorded word's sign pair and landing passed. The later two treasure waves can use paintings from this run without adding any questions or grades.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

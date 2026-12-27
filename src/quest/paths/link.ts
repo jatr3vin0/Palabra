@@ -10,6 +10,8 @@ import { paintHero, warmHero, type HeroLook } from "../hero";
 import { paintStanding, standing } from "../stand";
 import { roadPainter, roadWord, revealProp } from "../roadart";
 import { sfx } from "../engine";
+import teaching from "../data/roads-teach.json";
+import things from "../data/road-things.json";
 import { readyRoad, roadSound } from "./roadsound";
 import { onAnswer } from "../engage/bridge";
 import { heroStageOf } from "../herostage";
@@ -175,14 +177,48 @@ export function lessonWords(k: number, words: string[], pathWords?: Paths["pathW
     // Keep the first recorded road spelling for all its returns.
     if (w && !forms.has(w.id)) forms.set(w.id, es);
   }
-  const eligible = ALL_WORDS.filter(w => !isNew(rec(w.id)) && (isPic(w.emoji) || !w.emoji)
-    && BY_ES.get(forms.get(w.id) ?? w.es)?.id === w.id && (hasClip(forms.get(w.id) ?? w.es) || !hasClip("hola")));
+  const ids = (list: string[]) => new Set(list.map(es => BY_ES.get(es)?.id).filter(Boolean));
+  const pack = ids(words);
+  const props = (things as Record<string,string[]>)[k]?.map(roadWord) ?? [];
+  const actions = (teaching as Record<string,{ orders: string[] }>)[k]?.orders ?? [];
+  const scene = ids([...props, ...actions]);
+  // Before the voice index arrives, use only audited road forms and the
+  // four introductory controls. Never take an unverified bank recording.
+  const indexed = hasClip("hola");
+  const basics = new Set(["derecha", "izquierda", "salta", "abre"]);
+  const eligible = ALL_WORDS.filter(w => {
+    if (isNew(rec(w.id)) || (w.emoji && !isPic(w.emoji))) return false;
+    const es = forms.get(w.id) ?? w.es;
+    return BY_ES.get(es)?.id === w.id && (indexed ? hasClip(es) : forms.has(w.id) || basics.has(es));
+  });
+  const here = (w: Word) => pack.has(w.id) || scene.has(w.id);
   const recent = eligible.filter(w => !attempted(w)).sort((a,b) => rec(b.id).last - rec(a.id).last
-    || Number(words.includes(forms.get(b.id)!))-Number(words.includes(forms.get(a.id)!))).slice(0,6);
-  const seen = new Set(recent.map(w=>w.id));
-  const older = eligible.filter(w => !seen.has(w.id));
+    || Number(pack.has(b.id)) - Number(pack.has(a.id)) || Number(here(b)) - Number(here(a))).slice(0,6);
+  const older = eligible.filter(attempted);
   const count = (k === 0 ? 8 : 10) - recent.length;
-  const review = pickWords(count, older, []).slice(0,count);
+  // The engine still ranks each pool. Fill most review slots from things
+  // and moves on this road. Reserve the rest for reviews from any game.
+  const review: Word[] = [];
+  function take(pool: Word[], limit: number) {
+    if (!pool.length || review.length >= limit) return;
+    const available = pool.filter(w => !review.includes(w));
+    // A proposed review can clash with a word from an earlier pool.
+    // Draw alternatives in the same ranked pass, without reopening the pool.
+    for (const w of pickWords(limit, available, [])) {
+      if (review.length === limit) break;
+      if (!review.some(v => clash(w, v))) review.push(w);
+    }
+  }
+  const local = older.filter(here);
+  const quota = Math.round(count * .75);
+  take(local.filter(w => pack.has(w.id) && isPic(w.emoji)), Math.ceil(count / 2));
+  take(local.filter(w => pack.has(w.id)), Math.ceil(count / 2));
+  take(local.filter(w => isPic(w.emoji)), quota);
+  take(local, quota);
+  take(older, count);
+  // Bring back the props in the order of the journey on the first pass.
+  const position = new Map(words.map((es,i) => [BY_ES.get(es)?.id, i]));
+  review.sort((a,b) => (position.get(a.id) ?? Infinity) - (position.get(b.id) ?? Infinity));
   const selected = [...recent, ...review];
   return selected.map(w => forms.get(w.id) ?? w.es);
 }
@@ -256,7 +292,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     // run for that sheet when a distinct known painting is already here.
     const available = (w: Word) => picHere(w.emoji);
     const ready = past.filter(available);
-    const foil = different(prop) && available(prop) ? prop
+    const foil = different(prop) && !isNew(rec(prop.id)) && available(prop) ? prop
       : ready[Math.floor(Math.random() * ready.length)]
         ?? own.find(w => different(w) && available(w))
         ?? familiar.find(w => different(w) && available(w))
@@ -374,10 +410,25 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   warmHero(look); standing(look);
+  // The two later treasure waves can use paintings the child just
+  // encountered. No new question, voice, or extra grade for a catch.
+  const prizeArt = (wave: number) => {
+    const art = own.filter(w => (tried.has(w.id) || practiced.has(w.id)) && isPic(w.emoji) && picHere(w.emoji));
+    return [...new Set(art.map(w => w.emoji))][wave - 1];
+  };
   const config: PathConfig = {
     stretch: k, beginner: false, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
     help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
-    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) }, art: roadPainter,
+    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) },
+    art: {
+      ...roadPainter,
+      treasure: (road, wave) => (wave && prizeArt(wave)) || roadPainter.treasure(road),
+      prop: (c, name, w, h, t) => {
+        if (!isPic(name)) return roadPainter.prop(c, name, w, h, t);
+        drawPic(c, name, 0, -h / 2, Math.min(w, h));
+        return true;
+      },
+    },
     host: {
       runs: questionRuns(k, words.filter(es => admitted.has(BY_ES.get(es)?.id ?? ''))),
       nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),

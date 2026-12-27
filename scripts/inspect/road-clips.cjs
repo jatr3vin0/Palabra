@@ -2,17 +2,42 @@
 // Run from the app root with QUEST_URL pointing at the built site.
 const {webkit}=require('playwright'),assert=require('node:assert/strict')
 const {execFileSync}=require('node:child_process')
-const [packs,bank]=JSON.parse(execFileSync('bun',['-e',`
+const [packs,bank,art]=JSON.parse(execFileSync('bun',['-e',`
  globalThis.Image=class{}
  const {pathWords}=require('./src/quest/paths/road.gen.mjs')
  const {ALL_WORDS}=require('./src/quest/words')
- console.log(JSON.stringify([Array.from({length:40},(_,k)=>pathWords(k)).flat(),ALL_WORDS.map(w=>w.es)]))
+ console.log(JSON.stringify([Array.from({length:40},(_,k)=>pathWords(k)).flat(),ALL_WORDS.map(w=>w.es),ALL_WORDS.map(w=>w.emoji).filter(Boolean)]))
 `]))
 ;(async()=>{
  const b=await webkit.launch()
  try{
   const p=await b.newPage()
   await p.goto(new URL('/favicon.png',process.env.QUEST_URL).href)
+  const blank=await p.evaluate(async art=>{
+   const groups=new Map(),bad=[]
+   for(const token of art){
+    const [,sheet,i]=token.split(':')
+    if(!groups.has(sheet))groups.set(sheet,new Set())
+    groups.get(sheet).add(+i)
+   }
+   const canvas=document.createElement('canvas')
+   canvas.width=canvas.height=24
+   const c=canvas.getContext('2d',{willReadFrequently:true})
+   for(const [sheet,cells] of groups){
+    const im=new Image();im.src='/pictos/s'+sheet+'.webp'
+    await im.decode()
+    const size=+sheet>=1000?192:96
+    for(const i of cells){
+     c.clearRect(0,0,24,24)
+     c.drawImage(im,i%12*size,Math.floor(i/12)*size,size,size,0,0,24,24)
+     const pixels=c.getImageData(0,0,24,24).data
+     if(!pixels.some((v,j)=>j%4===3&&v>32))bad.push([sheet,i])
+    }
+   }
+   return bad
+  },art)
+  console.log({paintings:art.length,blank:blank.length})
+  assert.deepEqual(blank,[])
   const result=await p.evaluate(async words=>{
    const {clips:{narrator:m}}=await (await fetch('/voice-clips/manifest.json')).json()
    const ctx=new OfflineAudioContext(1,1,24000),bad=[],missing=[],levels={}
