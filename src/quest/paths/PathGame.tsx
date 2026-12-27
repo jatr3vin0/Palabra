@@ -172,6 +172,16 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const lift = (e?: React.PointerEvent<HTMLDivElement>) => {
     if (e && steering.current !== e.pointerId) return;
     steering.current = null; setZone(null); release("left"); release("right"); run.current?.steer(null); };
+  // An interrupted iPhone gesture may never deliver pointerup to the pad.
+  useEffect(() => {
+    const releaseAll = () => { lift(); eng.current?.dpadHeld.clear(); };
+    window.addEventListener("blur", releaseAll);
+    document.addEventListener("visibilitychange", releaseAll);
+    return () => {
+      window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("visibilitychange", releaseAll);
+    };
+  }, [eng]);
   const gate = !!st?.portal;
   useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (

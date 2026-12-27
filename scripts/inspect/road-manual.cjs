@@ -26,7 +26,11 @@ async function test(p,k,o){
  await p.evaluate(()=>{__path.link.config.host.speak=(es,how,done)=>done?.()})
  const start=await step(1)
  await p.waitForTimeout(180)
+ await p.mouse.move(o==='p'?295:540,190)
+ await p.mouse.down()
  const early=await step(65)
+ await p.mouse.up()
+ assert.equal(early.x,start.x,'resting finger moved hero')
  await photo('early')
  const late=await step(75)
  await photo('late')
@@ -42,7 +46,13 @@ async function test(p,k,o){
  await press('Izquierda')
  const back=await step(7)
  await p.mouse.up()
+ await press('Derecha')
+ await step(3)
+ await p.evaluate(()=>window.dispatchEvent(new Event('blur')))
+ const interrupted=await step(2)
  const end=await step(12)
+ await p.mouse.up()
+ assert.equal(end.x,interrupted.x,'interrupted gesture kept walking')
  if(k===3){
   // Hold left across a scheduled question, including a jump at the
   // deadline. A fresh press must be required for each successive choice.

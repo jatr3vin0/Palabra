@@ -47,6 +47,14 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
+## Platform interactions · phone follow-up
+
+On the old joined build at port 8169, the older automatic steering is still present. The roads preview runs separately on 8192. On that build a finger resting on the scenery still started a walk after 130 ms, and three sack monsters in the village could only be stunned. Walking into one cost nothing. The inventory before changes showed loose coins on all 40 roads, sack enemies on one side road, beetles on one rear road and crates on only six side roads and one rear road.
+
+The [Mario manual](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_NewSuperMarioBros_EN.pdf#page=10) and [Donkey Kong guide](https://www.nintendo.com/us/whatsnew/get-tips-to-start-your-barrel-blasting-adventure/) informed ten checks. Stop on release or interruption, dodge moving enemies, defeat by stomping, control the rebound, spend a shield or heart on side contact, protect the recovery, break a box, bump a suspended block, chain airborne rewards, and show and hear the result.
+
+The first change requires a real horizontal drag on side roads and in treasure rooms, and clears held controls on blur. Rear-view steering and the two-thumb pad still work independently.
+
 ## Manual platform controls · 27 December
 
 The Sinai phone photos exposed two separate faults. With no input, the live game walked from x=2 to 3.44. Opening a word moved the drawing 81 pixels right and 65 down on a 393 × 650 screen. Both orientations reproduced the float.
