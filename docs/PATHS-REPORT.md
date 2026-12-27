@@ -33,7 +33,7 @@
 | 31 El Castillo de la Desesperación | ✓ | review | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 32 Los Montes Deleitables | ✓ | review | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 33 El Precipicio del Error | ✓ | review | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | — | — | — | dc9c07a6 | — | — | 14/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | review | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
 | 35 La Encrucijada del Adulador | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 36 La Tierra Encantada | ✓ | — | — | — | dc9c07a6 | — | — | 14/24 |
 | 37 El Cenador del Perezoso | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
@@ -638,11 +638,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — When the last star rises, the lights lift together and the valley turns gold.
 - Replay — Drop below the first star for a shard. Find the shortcut past the lantern.
 - Before — The blue hillside is beautiful. Two small balloons hang over empty stars. The old middle scene took two hearts in 1.25 s. 349 s.
+- After — Wait at each star, send it up to the balloon, see the traveller in its light. Replaced the double hit with a flight through the valley.
+- Checks — 233–235 s, 31% voice, 25 words ×3 or more, 859 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — Match the sunlit picture or printed pair. Guessers lost. A bad sign drops and the good one stays within reach.
+- 4–6 — Quiet between the calls. Forgiveness and kindness both send help. Remembering abstract words tomorrow needs a real learner.
+- 7–9 — Two stars free two balloons, then a whole hillside lights up. Much stronger than the blank stars. The last glow is brief.
+- 10–12 — Hero clear at 68/74 px minimum. Short spoken cues. I would try for the lower shard.
+- Open — Test how often children reach the ledge again after dropping for that shard.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Running past rescue stars or tapping repeatedly restarted the shot | 14 side roads | Wait at the star. Keep the first flight. Draw the traveller and tether below the bar. | paired.mjs, paired-replay, road-landing |
 | A rock hit while pushing the statue | 33 | The seal from reconocer catches rocks with the same protection as the lamps on 4. | road-ear, paired replay |
 | Rolling snow hit during actions and speech | 32 | Let the child rescue a lamb once per snowball. Use enemy time and draw the full approach. | paired minute wait, road-ear |
 | Patrols struck during words. Late second jump erased the first. | 31, pulse also 40 | Put patrols behind bars. Hold each crest at the plate until cleared. | tests/paired.mjs, road-ear |
