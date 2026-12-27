@@ -1523,12 +1523,13 @@ export const deletrea: GameDef = mission({
           g.fillRect(platformX - 54, Math.max(294, platformY - lift * (1.2 - lift) * 65), 108, 12);
         }
         {
-          actor(g, platformX, Math.max(294, platformY));
+          const riderY = Math.max(294, platformY - Math.sin(step * 8) * 26 - lift * (1.2 - lift) * 65 + crack * (1.7 - crack) * 70);
+          actor(g, platformX, riderY);
           person(
             g,
             platformX,
-            Math.max(294, platformY - Math.sin(step * 8) * 26 - lift * (1.2 - lift) * 65 + crack * (1.7 - crack) * 70),
-            0.74,
+            riderY,
+            stage.wide ? .74 : Math.max(.74, Math.min(.95, (riderY - stage.free - 10) / 157)),
             suit,
             ctx.t * 3,
             { walk: step > 0 ? 1 : 0, face: platformX < 360 ? 1 : -1 },
