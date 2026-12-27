@@ -36,10 +36,11 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
         if (arrival && w.id === arrival) target = w;
         if (!arrival && !round.options.includes(w)) return;
         const t = g.getTransform();
-        marks.set(w, {
-          x: ((t.a * x + t.c * y + t.e) * 720) / g.canvas.width,
-          y: ((t.b * x + t.d * y + t.f) * 1000) / g.canvas.height,
-        });
+        const box = g.canvas.getBoundingClientRect();
+        marks.set(w, engine.toL({
+          clientX: box.left + (t.a*x+t.c*y+t.e)*box.width/g.canvas.width,
+          clientY: box.top + (t.b*x+t.d*y+t.f)*box.height/g.canvas.height,
+        }));
       };
       s.answer = function (ok, ...args) {
         answers.push(ok);

@@ -1,7 +1,7 @@
 // Mesa de estrellas: pinball against the dragon. The ball rolls down a flipper and the aim ring walks
 // from tunnel to tunnel; flip while it is on the named one and the shot goes up the tube into the dragon.
 import { art, fill, scene } from "./paint";
-import { navigate, reading } from "./listening";
+import { navigate, reading, chosen } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -180,6 +180,7 @@ export function table(c: GameCtx) {
     if (index < 0) return;
     const i = slot(index);
     armed = true;
+    hold = 0;
     if (mode === "ready") return launch();
     if (mode !== "roll" || burn[side] > 0) return;
     const aligned = lock();
@@ -375,7 +376,7 @@ export function table(c: GameCtx) {
       // Cradle the ball while listening. If the player watches a complete
       // scan without flipping, return it along the bat without a drain.
       if (u > 0.95 && !armed) { u = 0; hold = 0.25; }
-      if (hold <= 0 && !gone && burn[side] <= 0) u += dt * pace() * (0.75 + Math.max(0, u) * 0.5);
+      if (hold <= 0 && !gone && burn[side] <= 0) u += dt * pace() * (chosen(c) ? 1.65 : 1) * (0.75 + Math.max(0, u) * 0.5);
       const p = seat(side, u);
       b.x = p.x;
       b.y = p.y;

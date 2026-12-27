@@ -324,7 +324,9 @@ export function ravine(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     if (freeze > 0) { freeze -= dt; return; }
-    dt *= c.speed;
+    // A chosen fork draws the raft through the whole approach. Advance
+    // obstacles, dodges and steering together so the jump windows stay aligned.
+    dt *= c.speed * (locked === undefined ? 1 : 1.55);
     const steering = Number(c.held("right")) - Number(c.held("left"));
     holdTime = steering ? holdTime + dt : 0;
     if (locked === undefined && holdTime >= 0.34) {

@@ -254,6 +254,8 @@ export const carrera: GameDef = mission({
       const lane = rd.options.indexOf(word);
       if (lane < 0) return;
       if (picked !== lane) cue("servo", 0.35);
+      // Picking a fuel lane ends the preview, keeping time to draft past traffic.
+      approach = Math.min(approach, 0.75);
       picked = lane;
       if (barY >= 750 || blast > 0) aim = lane;
       else if (approach > 0.46 && barY < 620) aim = block;

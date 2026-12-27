@@ -191,7 +191,8 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
   const start = () => {
     if (panel) delete panel.dataset.demo;
     ready = false;
-    fading = 0.22;
+    // An explicit controller start should immediately hand over the controls.
+    fading = controller ? 0 : 0.22;
   };
   scene.act = () => (ready ? start() : act?.());
   scene.dir = (d) => (ready ? start() : dir?.(d));
@@ -205,7 +206,12 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       if (!controller && elapsed >= 3.6) start();
       return;
     }
-    if (fading > 0) return void (fading -= dt); // the example is gone before anything moves: it never lies on the first answers
+    if (fading > 0) {
+      const used = Math.min(dt, fading);
+      fading -= used;
+      dt -= used;
+      if (!dt) return;
+    } // the example is gone before anything moves: it never lies on the first answers
     update(dt * pace());
   };
   scene.draw = (g) => {
@@ -223,6 +229,11 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     if (ready || fading > 0) {
       g.save();
       g.globalAlpha = ready ? 1 : fading / 0.22;
+      const m = g.getTransform();
+      const fit = Math.min(m.a, m.d);
+      g.translate(360, 500);
+      g.scale(fit / m.a, fit / m.d);
+      g.translate(-360, -500);
       demo(g, id, elapsed, scene.preview);
       g.restore();
     }

@@ -27,6 +27,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           ...devices["iPhone 14 Pro"],
           defaultBrowserType: undefined,
           deviceScaleFactor: 1,
+          ...(process.env.VIEW === "l" ? {viewport:{width:741,height:323}} : {}),
         });
         const p = await cx.newPage();
         try {
@@ -50,10 +51,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           await p.goto(URL);
           await p.waitForFunction(() => window.__quest);
           await p.evaluate(
-            ({ id, level }) => {
+            ({ id, level, gender, armor }) => {
               const q = __quest,
                 s0 = q.save();
-              s0.gender = "boy";
+              s0.gender = gender;
+              if (armor) s0.gear = Object.fromEntries(["belt","shoes","breastplate","shield","helmet","sword"].map(k=>[k,8]));
               s0.stage = 2;
               for (let i = 0; i < 3; i++) q.learn(i);
               q.closeAll();
@@ -133,7 +135,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               if(id==="columnas") W.hp=q.session().lives;
               if (q.session().level !== level) throw Error("Wrong level");
             },
-            { id, level },
+            { id, level, gender: process.env.GENDER || "boy", armor: !!process.env.ARMOR },
           );
           await p.waitForTimeout(id==="parejas"?1550:5500);
           if (id === "columnas" || id === "pildoras" || id === "bloques" || id === "gemas") {
@@ -144,22 +146,22 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           }
           if(id==="buscaminas"){
             // Start sonar by tapping the animated beacon.
-            await p.touchscreen.tap(167,306);
+            await p.touchscreen.tap(...(process.env.VIEW === "l" ? [340,120] : [167,306]));
             await p.waitForTimeout(1300);
           }
           if (id === "vuelo") {
             // Launch from the visible start cue. A stationary bird has no word yet.
-            await p.touchscreen.tap(196, 522);
+            await p.touchscreen.tap(...(process.env.VIEW === "l" ? [370,210] : [196,522]));
             await p.waitForTimeout(3500);
           }
           if(id==="escalada"){
             // Use the launch button to jump onto the moving ledge.
-            await p.touchscreen.tap(352,619);
+            await p.locator('#arcade-controls [data-dir="up"]').tap();
             await p.waitForTimeout(1800);
           }
           if (id === "defensor") {
             // First pick up the visible traveler to the left of the starting hospital.
-            await p.touchscreen.tap(82, 498);
+            await p.touchscreen.tap(...(process.env.VIEW === "l" ? [282, 279] : [82, 498]));
             await p.waitForTimeout(1700);
           }
           let taps = 0;
@@ -263,7 +265,12 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               const b=document.querySelector(".pal-display > canvas").getBoundingClientRect();
               if (!b.width || !b.height) throw Error("No visible board");
               const { W, H }=__quest.session().scene.dbg();
-              return cards.filter(c=>c.w.id===cards[0].w.id).map(c=>[b.left+b.width*(c.x+W/2)/720,b.top+b.height*(c.y+H/2)/1000]);
+              const map = (x,y) => __quest.engine.toL({clientX:x,clientY:y});
+              const start=map(b.left,b.top), end=map(b.right,b.bottom);
+              return cards.filter(c=>c.w.id===cards[0].w.id).map(c=>[
+                b.left+b.width*(c.x+W/2-start.x)/(end.x-start.x),
+                b.top+b.height*(c.y+H/2-start.y)/(end.y-start.y)
+              ]);
             });
             for(const point of pair){await p.touchscreen.tap(...point);taps++;await p.waitForTimeout(160);}
             await p.waitForTimeout(1200);
@@ -325,6 +332,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             w ||
             (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea", "parejas", "bandejas"].includes(id) && !a.length) ||
             ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && a.length < 2) ||
+            (id === "flipper" && !a.length) ||
             (id === "bandejas" && a.length < 2) ||
             (id === "burbujas" && a.length < 2) || // load, shoot twice from the cannon, then load again
             (id === "simon" && a.length < 3)
