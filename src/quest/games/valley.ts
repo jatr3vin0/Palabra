@@ -280,7 +280,11 @@ export function patrol(c: GameCtx, radio = false) {
     pointer: Pt | undefined,
     releaseAt = 0;
   function stick(p: Pt) {
-    fly(((p.x - 360) * axes(c).wide) / 128, (p.y - 52 - y) / 106);
+    // Keep the craft above the thumb in open sky. Taper the offset near
+    // the valley floor so the lowest rescues do not require steering
+    // inside the warp and pulse strip.
+    const offset = 52 * clamp((790 - p.y) / 100, 0, 1);
+    fly(((p.x - 360) * axes(c).wide) / 128, (p.y - offset - y) / 106);
   }
   function route(dt: number) {
     const dx = axes(c).x || +c.held("right") - +c.held("left"),
