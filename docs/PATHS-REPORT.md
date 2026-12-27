@@ -113,6 +113,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 
 ### Touch follow-up
 
+- The six-card run had a predictable repeated order. The middle and final flights used the same two words. Shuffle the returns with three intervening answers and use a different pair at the end. 1,300 schedules checked for spacing, different flights and two or three visits to each new word. A lucky guesser can still choose the same targets as a listener.
+
 - On 40 a collected shield plus four right-hand landings allowed a right-only WebKit win. In a mixed flight reserve the written side first, then draw the painted landing from the other two lanes. The regression failed before the change and passes for both orders and both extreme random draws.
 
 - Found one hard cut on 10 landscape in both browsers. The pool now recedes over 0.4 s. Compared both cut frames with the new ten-frame-per-second film. A held throw on 18 sent 35 pops in one second. A single throw now keeps its arc and can correct its aim on all seven throwing roads. Focused reruns gave zero cuts and one pop. Both checks now fail on recurrence.

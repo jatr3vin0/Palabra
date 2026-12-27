@@ -182,6 +182,23 @@ export function questionRuns(k: number, words: string[]): string[][] {
 
   const limit = k === 0 || n === 6 ? 16 : 18;
   const questions = [...words,...words,...words].slice(0,limit);
+  // Keep lesson priority on the first two passes, but break the repeating
+  // sequence. The last two landings must use different words from the
+  // middle flight. A third pass can draw from the whole lesson.
+  if (n >= 6) {
+    const middle = limit === 16 ? 8 : 10;
+    for (let start = n; start < questions.length; start += n) {
+      const pool = start === n ? questions.slice(start, start + n) : words.slice();
+      for (let i = start; i < Math.min(start + n, questions.length); i++) {
+        const recent = questions.slice(i - 3, i);
+        if (i >= questions.length - 2) recent.push(...questions.slice(middle, middle + 2));
+        const ready = pool.filter(w => !recent.includes(w));
+        const pick = ready[Math.floor(Math.random() * ready.length)];
+        questions[i] = pick;
+        pool.splice(pool.indexOf(pick), 1);
+      }
+    }
+  }
   const size = n < 4 ? n : 2;
   const groups:string[][] = [];
   for(let i=0;i<questions.length;){

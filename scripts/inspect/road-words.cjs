@@ -64,6 +64,19 @@ try {
   assert.notEqual(lanes[0],lanes[1])
  }
 } finally { Math.random=draw }
+// A child should not be able to replay the first flight from memory.
+for(const k of [0,19,39])for(let n=6;n<=(k===0?8:10);n++){
+ const words=first.slice(0,n)
+ const orders=new Set()
+ for(let i=0;i<100;i++){
+  const groups=questionRuns(k,words), q=groups.flat()
+  assert(groups.at(-1).every(word=>!groups[4].includes(word)))
+  assert(q.every((w,i)=>words.includes(w)&&!q.slice(Math.max(0,i-3),i).includes(w)))
+  assert(words.slice(0,6).every(w=>[2,3].includes(q.filter(v=>v===w).length)))
+  orders.add(q.join('|'))
+ }
+ assert(orders.size>1)
+}
 for(let n=2;n<=10;n++)for(const k of [0,1,2]){
  const names=first.slice(0,n)
  const groups=questionRuns(k,names), q=groups.flat()
