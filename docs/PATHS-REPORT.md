@@ -936,6 +936,11 @@ The sketches, five-word endings and twelve answers below date from before the ow
 - 10–12 — Clear of the strip in both films. Short signs, including the long abstract words. I would come back for the high shards.
 - Round four — The towers and shaded approach separate the city from the orchard. Some players still have a long run after the last landing.
 
+## Phone follow-up · voice and keys
+
+- The iPhone speaker worked on a normal WebKit tap. Pausing the real *derecha* recording mid-play reproduced a delayed replay beyond the 1.9 s test limit. A deliberate tap can now release a stalled word. Repeated taps coalesce and a replay still works during the leap. The speaker lights while the voice is active. The exact cause on the owner's phone is unconfirmed.
+- WebKit decoded 976/976 road entries and 4,994/5,000 bank entries with no silent files. *Derecha* is 696 ms, −21 dB RMS. This tests signal and delivery, not the pronunciation of every recording.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
@@ -1139,6 +1144,8 @@ No requests. The owner approved two written signs for these words. Saturday and 
 - **40** · el dilema, la parábola, discernir, la insensatez, la templanza, sin querer, la gloria, menoscabar, fomentar, perseverar, inferir, exhortar, la austeridad, la integridad, la presunción, artículo
 
 ## For Claude
+
+- `public/voice-clips/manifest.json`, narrator. `road-clips.cjs` found no recording for *hipopótamo, overol, géiser, hiedra, tlacuache, ciempiés*. None is a road pack prompt. Please record these six for wider review.
 
 - All roads, src/quest/paths/PathGame.tsx at lessonWords. Enter with at least four already met words so the last-three rule can work. With fewer than two there is no legitimate choice. Verify the six-word lesson on integration. It needs to mark the cards before entry. Test the first visit on the owner’s phone and check recall the next day. The road no longer calls out instructions during the action.
 

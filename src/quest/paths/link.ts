@@ -20,7 +20,7 @@ import { drawPic, isPic, picHere, picReady, picWanted, warmPics } from "../picto
 import { ALL_WORDS, SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
 import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
-import { hasClip, speakSpanish } from "~/lib/voice";
+import { hasClip, speakSpanish, stopSpeaking } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
 /** Paths open in the app (0-based): all 40. A stretch that is not in here keeps the platformer run. */
@@ -48,6 +48,19 @@ const said = new Map<string, number>();
 let waiting: Line[] = [], talking: Line | null = null, since = 0;
 /** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
 export function hush(): void { said.clear(); waiting = []; talking = null; }
+// An interrupted iOS clip can keep the queue occupied until its watchdog.
+// A deliberate tap may reclaim that slot. Normal speech still finishes intact.
+export function replayWord(es: string): void {
+  if (!es || talking?.es !== es || talking.how !== "word") return;
+  if (Date.now() - since >= 1500) {
+    hush();
+    stopSpeaking();
+  } else {
+    // Multiple taps request one more complete reading. Its callback owns
+    // the current fork's clock, so retire superseded requests.
+    waiting = waiting.filter(l => l.how !== "word" || l.es !== es);
+  }
+}
 function next(): void {
   while (waiting[0]?.current?.() === false) waiting.shift();
   const l = waiting.shift();
@@ -58,7 +71,7 @@ function next(): void {
 }
 /** word: the word being played · task: what to do now (the newest one wins) · call: urgent, everything waiting is dropped · near: only when nobody speaks */
 export function tell(es: string, how: Say = "word", done?: () => void, current?: () => boolean): void {
-  if (!hasClip(es)) { if (!hasClip("hola")) sayClip(es); done?.(); return; }
+  if (!hasClip(es) && hasClip("hola")) { done?.(); return; }
   if (talking && Date.now() - since > 9000) talking = null; // a clip that never reported its end must not silence the path
   if (how === "near" && (talking || waiting.length || pieces(es).some((p) => help(p) === 2))) return; // a loose name of a thing nobody has shown yet only confuses
   let line: string | undefined;

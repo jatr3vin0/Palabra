@@ -4,8 +4,8 @@ import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
-import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { BY_ES, broad, hush, lessonWords, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
+import { BY_ES, broad, hush, lessonWords, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
 import { rec } from "../store";
@@ -62,6 +62,8 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
   const [st, setSt] = useState<(PathState & { part?: number }) | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  useEffect(() => onVoicePhase(phase => setSpeaking(phase === "speaking")), []);
   const [paused, setPaused] = useState(false);
   const [size, setSize] = useState({ w: 393, h: 750 });
   /** A line in groups that fit in readable letters on this very screen (the word that is learned stands in front, unless the line says it). */
@@ -171,7 +173,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   );
   const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
-  const again = () => { notifyUserGesture(); wantAll(line); run.current?.again(); };
+  const again = () => { replayWord(word); notifyUserGesture(); wantAll(line); run.current?.again(); };
   /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
   const strip = cut.current(line, word, false), lead = strip.lead, group = strip.of[Math.min(strip.of.length - 1, st?.part ?? 0)] ?? [];
   const row = [...lead, ...group], alone = row.length === 1; // one thing to show: large, the picture beside its word
@@ -181,9 +183,11 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
         {playing && st.picking && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
   </>;
   const words = chip && (
-    <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
+    <button ref={chipBox} aria-label="Escuchar otra vez"
+      onPointerUp={e => { if (e.isPrimary && e.button === 0) again(); }}
+      onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
-      <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
+      <span className={`flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
       <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
     </button>
   );
