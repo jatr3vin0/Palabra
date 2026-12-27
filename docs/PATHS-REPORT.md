@@ -47,6 +47,10 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
+## Memory recap before every road
+
+The shared introduction chose its own words and asked about at most three. The road could then draw familiar words from a different game. A first-road example showed four words in the introduction and seven on the road. The matching round now reads the exact question groups after the draw. It covers each distinct target once, including reviews and flights, with the same spoken spelling, picture or sign, and English. It also runs after the shared skip and on a review-only replay. The first six plus ten example fits four-card boards without adding road questions. Neither a wrong match nor a retry records a grade. The road clock starts after the last match.
+
 ## Platform interactions · phone follow-up
 
 On the old joined build at port 8169, the older automatic steering is still present. The roads preview runs separately on 8192. On that build a finger resting on the scenery still started a walk after 130 ms, and three sack monsters in the village could only be stunned. Walking into one cost nothing. The inventory before changes showed loose coins on all 40 roads, sack enemies on one side road, beetles on one rear road and crates on only six side roads and one rear road.

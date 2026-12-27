@@ -132,3 +132,26 @@ for(let k=0;k<40;k++){
 }
 assert.equal(targets,976)
 console.log({targets,different,shows,answers})
+
+// Include all reviews, not just unattempted words or the first three.
+const {recapBoards}=require('../../src/quest/paths/recap')
+const {BY_ES}=require('../../src/quest/paths/link')
+function checkBoards(runs) {
+ const boards=recapBoards(runs)
+ const ids=new Set(runs.flat().map(es=>BY_ES.get(es).id))
+ const cards=boards.flat()
+ assert.deepEqual(new Set(cards.map(c=>c.id)),ids)
+ assert.equal(cards.length,ids.size)
+ for(const row of boards){
+  assert(row.length>0&&row.length<=4)
+  assert(row.every(c=>!!c.emoji===!!row[0].emoji))
+  if(row[0].emoji)assert.equal(new Set(row.map(c=>c.emoji)).size,row.length)
+ }
+ return cards
+}
+const six=first.slice(0,6),ten=first.slice(6,16)
+assert.equal(checkBoards([six,ten,six]).length,16)
+checkBoards([['casa','verde','azul','sube'],['rojo','cruza','castillo','pisa']])
+checkBoards([['muy','porque','está'],['casa','muy']])
+for(let k=0;k<40;k++)checkBoards([pathWords(k),pathWords(k)])
+console.log('Recap coverage: six new + ten review, mixed signs, screenshot and all 40 road packs')

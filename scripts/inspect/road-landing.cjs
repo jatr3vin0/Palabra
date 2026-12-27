@@ -37,6 +37,7 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
      return draw.call(this,im,...args)
     }
    })
+   await require('./road-match.cjs')(p)
    await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8123/')
    await p.waitForFunction(()=>window.__quest)
    await p.evaluate(k=>{__quest.closeAll();__quest.save().route=k;__quest.path(k)},k)

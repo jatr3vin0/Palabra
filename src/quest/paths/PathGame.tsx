@@ -6,6 +6,8 @@ import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
 import { BY_ES, broad, hush, lessonWords, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
+import { RoadRecap } from "./RoadRecap";
+import { recapBoards } from "./recap";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
 import { rec } from "../store";
@@ -59,6 +61,7 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => (
  * the spoken instruction and the thumb buttons float over it. The button that does the job lights up, so nobody has to read a button's name.
  */
 export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
+  const [recap, setRecap] = useState<{ boards: ReturnType<typeof recapBoards>; start: () => void } | null>(null);
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
   const [st, setSt] = useState<(PathState & { part?: number }) | null>(null);
@@ -96,9 +99,18 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     let dead = false, timer = 0, end = 0, link: Link | null = null;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
-    Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
+    Promise.all([loadPaths(), warmRoad(k)]).then(async ([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
       const l = (link = linkPath(k, lessonWords(k, m.pathWords(k), m.pathWords), () => cb.current.onExit(), m.pathWords));
+      // The shared introduction can be skipped or have no new items.
+      // Always match the actual targets, even on a replay with only reviews.
+      window.clearTimeout(slow);
+      const boards = recapBoards(l.config.host.runs ?? []);
+      if (boards.length) {
+        await new Promise<void>(start => setRecap({ boards, start }));
+        if (dead || !cv.current || !root.current || !eng.current) return;
+        setRecap(null);
+      }
       pics.current = l.pics;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
@@ -256,7 +268,8 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
           )}
         </div>
       )}
-      {!st && (
+      {recap && <RoadRecap k={k} boards={recap.boards} size={size} onExit={onExit} onDone={recap.start} />}
+      {!st && !recap && (
         <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Cargando">
           <div className="absolute h-[150px] w-[150px] animate-spin rounded-full border-[6px] border-cyan-300/20 border-t-cyan-300 shadow-[0_0_40px_rgba(80,220,255,.45)]" />
           <div className="flex justify-center"><Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={92} e={to.icon} /></div>

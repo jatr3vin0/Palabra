@@ -36,6 +36,7 @@ console.log(JSON.stringify(['derecha','izquierda','salta','abre','casa','rojo'].
      return play.call(this)
     }
    },first)
+   await require('./road-match.cjs')(p)
    await p.goto(process.env.QUEST_URL)
    await p.waitForFunction(()=>window.__quest)
    await p.evaluate(k=>{

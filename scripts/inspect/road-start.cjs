@@ -8,6 +8,7 @@ const plans=JSON.parse(execFileSync('bun',['-e',`
  console.log(JSON.stringify(Array.from({length:40},(_,k)=>pathWords(k).map(es=>BY_ES.get(es)?.id))))
 `],{cwd:require('node:path').resolve(__dirname,'../..')}))
 module.exports=async(p,k)=>{
+ await require('./road-match.cjs')(p)
  const ids=plans[k]
  await p.addInitScript(({ids,k})=>{
   if(location.protocol==='about:'||sessionStorage.getItem('lesson-'+k))return

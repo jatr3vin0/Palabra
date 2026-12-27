@@ -32,6 +32,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
     const ready=new Promise(ok=>release=ok)
     await p.route('**/pictos/s3000.webp',async route=>{held=true;await ready;await route.continue()})
    }
+   await require('./road-match.cjs')(p)
    await p.goto(url,{waitUntil:'domcontentloaded'})
    await p.waitForFunction(()=>window.__quest)
    await p.evaluate(known=>{
