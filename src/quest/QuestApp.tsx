@@ -865,7 +865,7 @@ export function QuestApp(): ReactNode {
               const go = (game: string, level: number) => doNext({ kind: "game", i, game, level });
               const next = nextStep(), ready = canTravelOn(i);
               return (
-                <div className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
+                <div data-station-id={st.id} className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
                   <div className="flex items-center gap-3">
                     <Art n={`st${i + 1}`} px={92} e={st.icon} />
                     <div className="min-w-0 flex-1">

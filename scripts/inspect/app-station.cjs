@@ -18,7 +18,13 @@ async function test(engine){
     const id=q.stations[i].id
     s.stops={[id]:mode};s.cleared={}
     if(mode)for(const game of ids[i])for(let n=1;n<=mode*3;n++)s.cleared[id+'|'+game+'|'+n]=2
-    q.setRoute(i);q.openStation(i);await paint()
+    q.setRoute(i);q.openStation(i)
+    // A busy renderer can still be showing the previous station after two frames.
+    const until=performance.now()+2000
+    do {
+     await paint()
+     if(performance.now()>until)throw Error([mode,i,'station render timeout'].join('/'))
+    } while(document.querySelector('[data-station-id]')?.dataset.stationId!==String(id))
     const g=games(),check=(ok,k)=>{if(!ok)throw Error([mode,i,k].join('/'))}
     if(!mode)ids[i]=g.map(el=>el.dataset.game)
     check(g.length===3,'game count '+g.length)
