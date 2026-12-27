@@ -594,3 +594,25 @@ for(const id of [0,2,4,20,39]){
  for(let n=0;n<10&&!w.done;n++){wrongAnswer(w,emit,'pez');w.lives++}
  assert(w.done)
 }
+
+// With no map or aim coordinates, follow the same arrows as the player.
+// Include the fountain, well, floating stones and the crate on the hill.
+{
+ const g=platform(entries[2],3,()=>{}),s=g.s
+ s.engaged=s.paired=true
+ const cues=new Set()
+ let last='',at=0
+ for(let i=0;i<48000&&!s.done;i++){
+  const keys=g.padCues(),key=keys.join(' ')
+  if(last!==key){at=i;last=key}
+  const active=i-at>=92
+  if(active&&(i-at-92)%132===0){
+   if(keys.includes('up')){g.padJump();cues.add('up')}
+   if(keys.includes('down')){g.down();cues.add('down')}
+  }
+  const direction=active?Number(keys.includes('right'))-Number(keys.includes('left')):0
+  g.step(1/120,g.padAxis(direction),active&&keys.includes('down'))
+ }
+ assert.equal(cues.size,2)
+ assert(s.done&&s.lives>0,'Village could not be finished by following the pad at '+s.n+'/'+s.phase)
+}

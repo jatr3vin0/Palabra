@@ -806,6 +806,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const b=game.goal(),gap=b.z+s.n*length-s.z
    if(gap<=3.6){
     const keys=now.press.filter(p=>p==='left'||p==='right')
+    // A set piece can have its own cue on just one step. Never
+    // let that hide a preceding hand while the runner waits.
+    if(b.move==='press'&&gap<1&&!game.task()[3].some((p:any)=>p.move==='miss'&&p.z===b.z))now.press=[...keys,'down']
     if(b.move==='jump'||b.move==='surface')now.press=s.y>.35?keys:[...keys,'up']
     if(b.move==='duck'||b.move==='dive'||b.move==='heal')now.press=[...keys,'hold']
     if(b.move==='toss')now.press=Math.abs(s.x-b.x)<1?[...keys,'down']:keys
