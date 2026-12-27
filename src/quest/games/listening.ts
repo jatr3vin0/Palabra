@@ -80,6 +80,7 @@ export function withListening(game: GameDef): GameDef {
       c.answer = function (...args) {
         action = false;
         active = s.choice = buffered = undefined;
+        captured = false;
         s.waiting = s.reading = false;
         count = 0;
         answer.apply(c, args);
@@ -164,9 +165,16 @@ export function withListening(game: GameDef): GameDef {
         }
       };
       scene.move = (p) => {
+        // A continuing drag is input, even if the question arrived between
+        // two moves. Mouse hover and an unmoving finger still allow listening.
+        if (!captured && move && c.ptr.down) {
+          s.waiting = false;
+          s.acted = true;
+        }
         if (!captured) move?.call(scene, p);
       };
       scene.cancel = (p) => {
+        if (captured) s.choice = undefined;
         if (!captured) (cancel ?? up)?.call(scene, p);
         captured = false;
       };

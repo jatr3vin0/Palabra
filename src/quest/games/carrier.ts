@@ -696,7 +696,8 @@ export function crossing(c: GameCtx, radio = false) {
         c.item(g, w, drop!.mode, u, dy, stage.wide ? 99 : 100, { box: 130, hl: +(c.hintOn && w === drop!.target) });
       });
     slab(g, 20, 155, 680, 51, "#112e4f", 18);
-    text(g, formation + " / " + groups, 90, 181);
+    plane(g, 65, 181, .32, "#ff8266", 0);
+    text(g, String(formation), 120, 181);
     text(g, "◆ " + clears, 250, 181);
     if (!landing) text(g, "↻ " + loops, 400, 181);
     for (let j = 0; j < 3; j++) slab(g, 521 + j * 38, 172, 32, 18, j < hull ? "#74ffff" : "#243147", 5);
@@ -710,6 +711,7 @@ export function crossing(c: GameCtx, radio = false) {
     escort = 2;
     immune = 3;
   });
+  let rollTap: Pt | undefined, pressedAt = 0;
   return {
     destroy: remove,
     dir(d: string) {
@@ -722,13 +724,20 @@ export function crossing(c: GameCtx, radio = false) {
     update,
     solve,
     down(p: Pt) {
-      if (!landing && p.y > 785) loop();
-      else if (t >= finalTime && !landing && p.y < 420) steer({ x: p.x, y: 654 });
-      else steer({ x: p.x, y: p.y - 48 });
+      // Start steering immediately. Only a short, stationary tap rolls.
+      pressedAt = c.t;
+      rollTap = !landing && p.y > 785 ? p : undefined;
+      steer({ x: p.x, y: p.y - 48 });
     },
     move(p: Pt) {
+      if (rollTap && Math.hypot(p.x-rollTap.x, p.y-rollTap.y) > 20) rollTap = undefined;
       if (c.ptr.down) steer({ x: p.x, y: p.y - 48 });
     },
+    up() {
+      if (rollTap && c.t - pressedAt < 0.32) loop();
+      rollTap = undefined;
+    },
+    cancel() { rollTap = undefined; },
     act: loop,
     dbg: () => ({
       t,
