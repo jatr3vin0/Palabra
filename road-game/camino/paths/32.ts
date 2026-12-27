@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const abyss=scenePath(32,'El Precipicio del Error','Los Montes Deleitables','El Castillo y los Montes',`
-Las grietas doradas|91
-2:62:4 16:28:8:7 30:63:8 15:69:12 7:63:16 33:88:20
+Las grietas doradas|91|3|4
+2:18:4 19:24:6:7 24:34:6 30:63:8 15:69:12 7:63:16 33:88:20
 13:0:shard 17:4:net 39:4:ladder:8 75:20:mana
-reconocer|Debes reconocer el sello de la carta y entregarla a la paloma que lo lleva.|Busca la carta junto a la insignia.|8:4:crest 16:4:mail:take 29:4:dove:bird
+reconocer|Debes reconocer el sello de la carta y entregarla a la paloma que lo lleva.|Busca la carta junto a la insignia.|8:4:crest 15:4:mail:take 21:6:stone:land 29:6:dove:bird
 suponer|No basta con suponer el camino. Guía la luciérnaga al farol del rellano.|Elige el insecto luminoso.|35:8:firefly:take 43:8:bee:wrong 55:8:darkLamp:light
 torre|Gira la rueda de la torre y sube por las escaleras hasta el banderín.|Usa la rueda y no el reloj.|61:8:gear 49:12:steps:climb:16 36:16:flag:land
 mina|Ilumina la mina y usa la carga mágica para abrir el muro agrietado.|Elige el farol del túnel.|20:16:darkLamp:light 12:16:sparkBomb:take 29:16:cracked:blast 42:16:hidden:open

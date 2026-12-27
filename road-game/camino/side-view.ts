@@ -827,6 +827,11 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
+  if(s.paired&&s.abyss&&p.art==='net'&&painter){
+   c.save();c.translate(X(p.x),Y(p.y))
+   painter.prop(c,'art:r-ropeblue',size*.74,size*2.02,t);c.restore()
+   continue
+  }
   if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
   if(s.hill&&s.paired&&painted&&['cross','hidden'].includes(p.art))continue
   if(s.paired&&painter&&p.art==='snowRoll'){
@@ -939,7 +944,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     const light=c.createRadialGradient(u,v,0,u,v,pulse)
     light.addColorStop(0,'#edffff');light.addColorStop(.4,'#56e6ffb5');light.addColorStop(1,'#176aff00')
     c.save();c.globalCompositeOperation='lighter';c.fillStyle=light;c.fillRect(u-pulse,v-pulse,pulse*2,pulse*2);c.restore()
-    paint(p.x,p.y+1.5,s.cavern?'crystal':'lamp',1.1)
+    paint(p.x,p.y+1.5,s.cavern?'crystal':s.abyss?'crest':'lamp',1.1)
     if(!s.stun)paint(p.x,y,'rock',1.5)
     continue
    }
@@ -1022,6 +1027,18 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  // Stand beside the patient so the robe never covers the dressing.
  const treating=s.paired&&op==='pull'&&!!arg
  const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
+ if(s.paired&&s.abyss&&!s.n&&painter){
+  if(X(18)<W+size&&X(24)>-size){
+   for(let j=0;j<3;j++){
+    c.save();c.translate(X(18+j*.14),Y(2.31-j*.44));c.rotate(Math.PI/2)
+    painter.prop(c,'art:r-ropeblue',size*1.52,size*6,t);c.restore()
+   }
+  }
+  if(X(24.5)<W+size*2&&X(24.5)>-size*2){
+   c.save();c.translate(X(24.5),Y(6));c.scale(-1,1)
+   painter.prop(c,'cast:vigilante',size*1.9,size*2.7,t);c.restore()
+  }
+ }
  if(s.paired&&s.mounts&&painter){
   if(!s.n&&!s.picking){
    if(!s.phase)paint(12.17,3,'shepherd',1.5)

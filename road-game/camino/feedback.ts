@@ -549,7 +549,7 @@ const game32Calls=[["Mira por el telescopio", "Alcanza la oveja"],
  ["Busca el argumento. Toma la luciérnaga", "Enciende la lámpara", "Lee el libro sin moverte"],
  ["Lee la causa. Toma la hoja", "Sella el papel", "Entrégalo en la ranura"],
  ["No puedes negar ayuda. Toma la carta", "Dásela a la paloma", "Abre la casa"]]
-const game33Calls=[["Para reconocer el sello mira el escudo", "Recoge la carta", "Envíala con la paloma"],
+const game33Calls=[["Para reconocer el sello mira el escudo", "Recoge la carta", "Salta a la piedra", "Envíala con la paloma"],
  ["No basta suponer. Toma la luciérnaga", "Ilumina el farol"],
  ["Activa la rueda de la torre", "Sube los peldaños", "Cae en la bandera"],
  ["Ilumina la mina", "Toma la bomba", "Explota el muro", "Abre el paso"],

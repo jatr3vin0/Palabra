@@ -30,6 +30,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff4c8','#ffbb51','#532249'], // shortcut flood
   ['#fffcd7','#ffbe42','#290b3a'], // Promise
   ['#fff8df','#ffc23d','#265486'], // the shepherds’ glass
+  ['#fff4d1','#ffb836','#481939'], // warning flags
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -502,6 +503,29 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     for(let j=0;j<5;j++){
      const lit=Math.min(1,Math.max(0,score-j))
      if(lit>0)prop('star',(j-2)*(wide?71:54),-117-13*(2-Math.abs(j-2))-exit*165,58,58,lit,lit*6.28)
+    }
+   }else if(setup.id===32){
+    land(32,0)
+    const sunset=c.createLinearGradient(0,y-144,0,y+489)
+    sunset.addColorStop(0,'#47234720');sunset.addColorStop(.36,'#783043bb');sunset.addColorStop(1,'#130d25')
+    c.fillStyle=sunset;c.fillRect(L,T,FW,FH)
+    for(let j=0;j<12;j++){
+     const u=(s.travel*.032+j/12)%1,q=u*u,side=j%2?1:-1
+     const dx=side*(232+q*731),floor=94+508*q,scale=.44+q*1.17
+     prop('art:redrock',dx,floor,429*scale,625*scale,Math.min(1,8*u,9*(1-u)),side*(.17-q*.31))
+     const f=(s.t*.69+j*.34)%1
+     prop('rock',side*(196+q*365),-134+f*f*735,65*scale,76*scale,.71*Math.sin(f*Math.PI),f*6)
+    }
+    prop('cast:vigilante',0,-47+exit*35,166+exit*94,211+exit*89)
+    if(setup.finale)for(let j=0;j<5;j++){
+     const done=Math.min(1,Math.max(0,score-j)),dx=(j-2)*(wide?144:111)
+     const strike=hit&&j===sparks-1?beat:0
+     const level=97+14*Math.abs(j-2)-36*done+44*strike
+     prop('art:redrock',dx,level,wide?187:136,176,.78+done*.22)
+     prop('flag',dx,level-(wide?142:99),114,115,done,strike*.49+.11*Math.sin(s.t*4+j))
+     const fall=1-done
+     prop('stone',dx+51*fall,level+79+fall*347,134,119,.84*fall,fall*7)
+     prop('dove',dx*(1+exit*.39)+s.pick*strike*88,-91-116*strike-142*exit+19*Math.sin(s.t*6+j),104,89,done,.15*strike,j>2)
     }
    }
   }else if(mist&&painter){

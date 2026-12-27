@@ -490,3 +490,16 @@ for(const id of [30,39]){
  assert.equal(s.x,21)
  assert(!marks.some(k=>['heartHit','impact','report'].includes(k)))
 }
+
+// Carry the letter to the lip even if the direction stays held.
+// One brief jump after a long pause still clears the crack.
+{
+ const g=platform(entries.find(c=>c.id===32),1,()=>{}),s=g.s,hearts=s.lives
+ Object.assign(s,{paired:true,engaged:true,n:0,phase:2,x:16,y:4,ground:true,carry:'mail'})
+ for(let i=0;i<7200;i++)g.step(1/120,1)
+ assert(s.ground&&s.x>17&&s.x<18&&s.y===4&&s.phase===2)
+ g.jump();g.step(1/120,1);g.releaseJump()
+ for(let i=0;i<200&&s.phase===2;i++)g.step(1/120,Math.min(1,(21-s.x)*3))
+ assert.equal(s.phase,3)
+ assert.equal(s.lives,hearts)
+}
