@@ -5591,7 +5591,7 @@ function platform(course         ,seed       ,send                              
    if(s.buffer&&f>.87){if(s.paired)send('jump');s.loop=0;position(end ,y);s.v=6;s.ground=false;earn()}return
   }
   if(s.pair){
-   if(s.pair===1){s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
+   if(s.pair===1){if(s.paired&&s.buffer)s.buffer=Math.max(s.buffer,1.8);s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
    else {s.x-=dt*6;s.y=18+2*(53-s.x)/16+Math.sin((53-s.x)*Math.PI/16);if(s.x<=37){s.pair=0;position(37,20);earn()}}
    return
   }
@@ -19532,7 +19532,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
- const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
+ const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
@@ -20236,6 +20236,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(!now.press.includes('down'))now.press.push('down')
   }
   if(onFoot())now.press=game.padCues()
+  if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
+  // Do not ask the player to steer past the landing while in the air.
+  // Each of these flights already carries the jump to a fixed mark.
+  if(roofLift()||letterRun()||echoHill()||balcony()||warning()||guideChild()||tune()||lily()||hanging()||cross()){
+   now.press=now.press.filter(p=>p!=='right'&&p!=='left')
+  }
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}

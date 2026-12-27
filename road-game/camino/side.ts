@@ -349,7 +349,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(s.buffer&&f>.87){if(s.paired)send('jump');s.loop=0;position(end!,y);s.v=6;s.ground=false;earn()}return
   }
   if(s.pair){
-   if(s.pair===1){s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
+   if(s.pair===1){if(s.paired&&s.buffer)s.buffer=Math.max(s.buffer,1.8);s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
    else {s.x-=dt*6;s.y=18+2*(53-s.x)/16+Math.sin((53-s.x)*Math.PI/16);if(s.x<=37){s.pair=0;position(37,20);earn()}}
    return
   }
