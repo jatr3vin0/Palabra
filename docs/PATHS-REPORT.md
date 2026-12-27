@@ -49,7 +49,7 @@ Play starts immediately. Collect, jump and use the props even when their words a
 
 ## Action timing after the iPhone review
 
-The owner's new rhythm replaces the old three-hearings target. The earlier round marks below describe the previous playthroughs. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. A journey with reviews can ask 18. A missed last move can add one.
+The owner's new rhythm replaces the old three-hearings target. The earlier round marks below describe the previous playthroughs. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored films. A slower player can play longer, especially after the last questions.
 
 | Road | Questions | Pure play | Longest burst | Shortest–longest play interval |
 |---|---:|---:|---:|---:|
@@ -109,6 +109,13 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 31–35 · The desk lights up one step at a time and the bird waits by the paper above the ledge. The coin arc leads back to the chest on 33. The balloon flight and amber split read better in portrait. On 34 the long blue corridors could use more variety.
 
 36–40 · C3 fixed. Reproduced the matching orchards. On 38 the branches part with each splash. On 40 the city is closer, towers pass on both sides and a shaded lane separates the signs. Two earned landings open the gold gate for the procession. The river crossing on 39 remains my strongest finish.
+
+### Touch follow-up
+
+- A random choice run won on 03. Coins no longer erase a string of listening mistakes. Replayed the offending seed in both orientations and it lost. A longer set can earn a heart for listening. Finish on two correct landings.
+- A jump in the middle of 05 could leave both thumbs following the drum cue forever. The approach now aligns the first drum as well as the rebound. Both touch players completed 01–08. The old first-task cues also suppressed steering in the mine and at other off-center props. Show the approach direction alongside the action across all runner roads.
+- On 26 hold the hand while falling in the coat to glide. The landing still takes steering. The player can try the climb again from below.
+- Forty consecutive lesson snapshots, 240 new cards and every partial result passed in road-lessons.cjs. A separate clean store checked 976 presentations and 1,952 graded answers. Learning records changed only on the graded returns. The lesson boundary is simulated. Check final integration with the lesson worker.
 
 ## Earlier check before the action rhythm
 
