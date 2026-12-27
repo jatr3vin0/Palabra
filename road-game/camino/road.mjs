@@ -19996,7 +19996,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const heardLine=(line       )=>!!host.voiced?.(line)
  const say=(line       ,how    ='word',done          )=>{
   if(host.runs&&(!fork||how!=='word')){done?.();return}
-  const clip=heardLine(line)?line:clipFor(bank,line)
+  const clip=host.runs||heardLine(line)?line:clipFor(bank,line)
   if(!clip){done?.();return}
   // The child may finish the action while a previous clip is playing.
   // Keep the word and any required completion callback.
@@ -20267,7 +20267,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  let fork                                                                                                                                                                         =null
  function speakFork(){
   const f=fork
-  if(!f||f.answer>=0)return
+  if(!f)return
   const seq=++f.reading
   f.readyAt=f.repeat=Infinity
   spokenAt.set(identity(lesson.es),wallTime())
@@ -20376,14 +20376,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // A held thumb may change its mind until take-off.
    if(f.launch<0&&f.age>.25&&left!==right)f.pending=right?1:0
    if(f.launch>=0){
-    if(f.age-f.launch>=.38)contact()
+    if(f.age-f.launch>=.38&&f.age>=f.readyAt)contact()
    }else if(f.pending>=0&&f.age>=f.readyAt-.38){
     f.launch=f.age
     host.heard?.('jump',{side})
    }else if(f.age>=f.repeat)speakFork()
    return
   }
-  if(f.age-f.answer<(f.ok?.48:1.13))return
+  if(f.age<f.readyAt||f.age-f.answer<(f.ok?.48:1.13))return
   if(f.last){wrongAnswer(s,notify,lesson.es);return}
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
@@ -20476,7 +20476,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const steerLane=(x       )=>x<120?-1:x<240?0:1
  function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
- function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&fork.launch<0)speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
+ function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
@@ -21174,7 +21174,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   hint(){
    if(fork){if(running&&fork.age&&fork.launch<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
    if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
-  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(targetWord());if(lastCue.es)say(lastCue.es,'task')},
+  again(){if(!running||study.open)return;if(fork){if(fork.age)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(targetWord());if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,twoLanes:!!gateway?.two(),waiting:arriving&&!fork,cards:study.open,row,
    word:extra?'':returning?.es??targetWord(),known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:rhythm||fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
