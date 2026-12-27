@@ -53,7 +53,11 @@ On the old joined build at port 8169, the older automatic steering is still pres
 
 The [Mario manual](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_NewSuperMarioBros_EN.pdf#page=10) and [Donkey Kong guide](https://www.nintendo.com/us/whatsnew/get-tips-to-start-your-barrel-blasting-adventure/) informed ten checks. Stop on release or interruption, dodge moving enemies, defeat by stomping, control the rebound, spend a shield or heart on side contact, protect the recovery, break a box, bump a suspended block, chain airborne rewards, and show and hear the result.
 
-The first change requires a real horizontal drag on side roads and in treasure rooms, and clears held controls on blur. Rear-view steering and the two-thumb pad still work independently.
+Movement requires a real horizontal drag on side roads and in treasure rooms, and clears held controls on blur. Rear-view steering and the two-thumb pad still work independently.
+
+All 40 courses now use the same patrol, stomp, held-jump rebound, coin chain, break, bump and contact rules. Patrols follow the painted position and slow with armor. Enemies disappear on defeat. Side contact spends one shield or heart with 1.4 seconds to recover. A word choice pauses contact. Loose crates slide on side roads and break before a drop. The village push puzzle keeps priority. A high block pays three coins for a head bump. Gold, sound and impact effects mark success. The first new rear-view hazard waits until after the opening stretches.
+
+The 360 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. Full phone checks pending.
 
 ## Manual platform controls · 27 December
 
