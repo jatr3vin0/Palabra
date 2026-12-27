@@ -118,6 +118,16 @@ export type Link = { pics: Record<string, string>; config: PathConfig; result(r:
 // deciding a pair. This small pool also covers a first visit to a road.
 const signs = ["porque", "nunca", "soy", "muy", "frase", "ahora", "cuesta", "siempre", "hay", "tuyo", "por fin", "hacer", "memoria", "entonces", "además", "opinar", "lograr", "tampoco", "quizás", "resistir", "reconocer", "sin duda", "la voluntad", "la prudencia", "la gratitud", "en vano", "el propósito", "la conclusión", "la eternidad", "el presente"].map(es => BY_ES.get(es)).filter((w): w is Word => !!w && !w.emoji);
 const sound = (es: string) => es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(el|la|los|las) /, "").replace(/[h ]/g, "").replace(/z|c(?=[ie])/g, "s").replace(/v/g, "b").replace(/ll/g, "y");
+// A date or time drawn on a tiny page or dial should never be the only difference.
+const dates = new Set("lunes martes miércoles jueves viernes sábado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre hoy ayer mañana calendario fecha semana mes día año reloj hora minuto segundo".split(" "));
+export function distinctPictures(a: Word, b: Word) {
+  const date = (w: Word) => dates.has(w.es.replace(/^(el|la) /, ""));
+  return a.id !== b.id && a.emoji !== b.emoji && !(date(a) && date(b)) && !clash(a, b);
+}
+function attempted(w: Word) {
+  const c = rec(w.id);
+  return stageOf(w.id) > 0 && c.right + c.wrong > 0;
+}
 function contrasted(a: Word, b: Word) {
   const x = sound(a.es), y = sound(b.es);
   return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
@@ -169,7 +179,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const target = BY_ES.get(es);
     if (!target) return [];
     if (!isPic(target.emoji)) return written({ ...target, es });
-    const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && w.emoji !== target.emoji && !clash(target, w);
+    const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && distinctPictures(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);
     const foil = different(prop) ? prop : past[Math.floor(Math.random() * past.length)] ?? familiar.find(different);
@@ -219,7 +229,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     // a word missed at an earlier portal of this run comes back first, but never at the very next one (a short gap is what makes it stick)
     const back = own ?? from.find((w) => missed.has(w.id) && w.id !== asked[asked.length - 1]);
     const ws = back ? [back] : [];
-    for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (w.id !== back?.id) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
+    for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (w.id !== back?.id) if (ws.length < 3 && ws.every((o) => distinctPictures(o, w))) ws.push(w);
     if (ws.length < 3) return null;
     // The engine can return a missed road word by its shorter dictionary
     // spelling. Keep its id and position, and replay the version he heard.
@@ -234,7 +244,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)
       .map(({ w }) => ({ right: w === target, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
     // a word of this road was shown a moment ago: it is asked, not shown again, and it is a real answer
-    const fresh = !own && stage === 0;
+    const fresh = !own && !presented.has(target.id) && !attempted(target);
     return { id: target.id, es: target.es, fresh, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, fresh); } };
   };
  /** A whole portal: first two words the road has just shown (the least known first), then one the engine wants back. */
@@ -261,7 +271,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
       }
       const choices = [target];
       for (const w of [...seen, ...familiar].map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
-        if (choices.every(c => w.id !== c.id && w.emoji !== c.emoji && !clash(c,w))) choices.push(w);
+        if (choices.every(c => distinctPictures(c, w))) choices.push(w);
         if (choices.length === 3) break;
       }
       if (choices.length < 3) return [];
@@ -292,7 +302,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         if (w && stageOf(w.id) === 0) { markSeen(w.id); onAnswer(w.id, true, { game, meet: true }); }
       },
       pair, recall,
-      knows: (es) => { const w = BY_ES.get(es); return !!w && stageOf(w.id) >= 2; },
+      knows: (es) => { const w = BY_ES.get(es); return !!w && attempted(w); },
       gates,
       leave,
       firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },

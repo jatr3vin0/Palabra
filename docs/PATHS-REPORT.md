@@ -69,6 +69,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - C1 fixed for the long door queue. Spread returns among six stretches of play. End on moving painted footholds with a different landing and scene for each road. The middle landing also needs a move. Checked the two ends of the journey and all four shared matches. The repeated steering still needs comparison in round four.
 
+- B7 fixed. The two white dates still passed the picture filter. On 11 the first two calendars now face ordinary objects. Exclude lookalike calendar and dial pairs from the whole road, tunnels and final landings. B1 follow-up uses actual previous answers, so marking a preview seen cannot spend the free try. All 976 store cases and the four shared matches passed.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
