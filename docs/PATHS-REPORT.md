@@ -112,6 +112,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 
 ### Touch follow-up
 
+- Clean browser review found a left-only win on 01 landscape, seed 1. Keep practice separate, shuffle three scored signs to each side in every six and use different lanes for the painted landings in each flight. Extreme draws, both matching runs and both left-only runs passed on repeat.
+
 - On 17 a miss below the shield left the guide asking for a retreat from the floor. Guide back to the takeoff point first. Replayed landscape from the same save through 40 without a timeout. Added the missed landing to paired.mjs.
 
 - A random choice run won on 03. Coins no longer erase a string of listening mistakes. Replayed the offending seed in both orientations and it lost. A longer set can earn a heart for listening. Finish on two correct landings.

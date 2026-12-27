@@ -132,7 +132,7 @@ function contrasted(a: Word, b: Word) {
   const x = sound(a.es), y = sound(b.es);
   return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
 }
-function written(target: Word): PortalGate["options"] {
+function written(target: Word, side: () => number): PortalGate["options"] {
   const day = target.es === "sábado" || target.es === "miércoles";
   const pool = day ? [BY_ES.get(target.es === "sábado" ? "domingo" : "viernes")!] : signs.filter(w => contrasted(target, w));
   const close = pool.filter(w => Math.abs(w.es.length - target.es.length) <= 3);
@@ -149,7 +149,7 @@ function written(target: Word): PortalGate["options"] {
       c.fillText(w.es, x, y + (day ? 7 : 1), width);
     },
   }));
-  return Math.random() < .5 ? pair : pair.reverse();
+  return side() === 0 ? pair : pair.reverse();
 }
 // Snapshot eligibility before the first frame. An unattempted card just
 // shown by the lesson takes priority. Keep the engine's id and road audio.
@@ -205,10 +205,19 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   warmPics(own.map(w => w.emoji));
   // A familiar, visually distinct object for the very first fork when the prop has no word.
   const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
+  // Draw graded positions without replacement. Safe practice has its
+  // own draw so a lucky streak there cannot leave all the tests on one side.
+  const sides: number[] = [];
+  const side = () => {
+    if (!sides.length) sides.push(0, 0, 0, 1, 1, 1);
+    return sides.splice(Math.floor(Math.random() * sides.length), 1)[0];
+  };
+  const practiceSide = () => Math.floor(Math.random() * 2);
   const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
     const target = BY_ES.get(es);
     if (!target) return [];
-    if (!isPic(target.emoji)) return written({ ...target, es });
+    const position = tried.has(target.id) || attempted(target) ? side : practiceSide;
+    if (!isPic(target.emoji)) return written({ ...target, es }, position);
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && distinctPictures(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);
@@ -221,7 +230,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
       paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => drawPic(c, w.emoji, x, y, size),
       turn: (c: CanvasRenderingContext2D, art: string, size: number) => revealProp(c, art, size),
     }));
-    return Math.random() < .5 ? options : options.reverse();
+    return position() === 0 ? options : options.reverse();
   };
   const ownIds = new Set(own.map((w) => w.id));
   const practiced = new Map<string, Practiced>();
@@ -295,9 +304,12 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
       return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5 - (retry.has(w.id) ? 5 : 0);
     };
     if (weakest) queue.sort((a,b) => rank(a) - rank(b));
+    // Each flight makes the child steer. Randomize the first landing,
+    // then draw a different lane for the next painted landing.
+    const lanes = [0, 1, 2];
     return queue.flatMap(target => {
       if (!isPic(target.emoji)) {
-        const options = written(target);
+        const options = written(target, side);
         return options.length === 2 ? [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
       }
       const choices = [target];
@@ -310,6 +322,10 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
         paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
       }));
+      if (!lanes.length) lanes.push(0, 1, 2);
+      const lane = lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
+      const [answer] = options.splice(options.findIndex(option => option.right), 1);
+      options.splice(lane, 0, answer);
       return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
     });
   };

@@ -22,6 +22,24 @@ assert.equal(active.config.host.recall([first[6]],false).length,0)
 assert.deepEqual(active.result({win:false,coins:0,wordsHeard:first}).practiced,[])
 active.config.host.practice(SPELLED.get(first[0]).id,true,false)
 assert.deepEqual(active.result({win:false,coins:0,wordsHeard:first}).practiced.map(w=>w.es),[first[0]])
+// Even a lopsided run of random draws must leave both sides worth
+// listening for. Free practice cannot use up a scored sign position.
+const draw=Math.random
+try {
+ for (const value of [.01,.99]) {
+  Math.random=()=>value
+  const h=linkPath(0,initial,()=>{},pathWords).config.host
+  const positions=[]
+  for(const es of initial){
+   h.pair(es,'',initial)
+   h.practice(SPELLED.get(es).id,true,false)
+   positions.push(h.pair(es,'',initial).findIndex(v=>v.right))
+  }
+  assert.deepEqual(positions.sort(),[0,0,0,1,1,1])
+  const lanes=h.recall(initial.slice(0,2),false).map(g=>g.options.findIndex(v=>v.right))
+  assert.notEqual(lanes[0],lanes[1])
+ }
+} finally { Math.random=draw }
 for(let n=2;n<=10;n++)for(const k of [0,1,2]){
  const names=first.slice(0,n)
  const groups=questionRuns(k,names), q=groups.flat()
