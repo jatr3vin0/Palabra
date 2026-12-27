@@ -1,45 +1,45 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | 4803f2ee | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
+| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
+| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
+| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
+| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
+| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
+| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
+| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
+| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
+| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
+| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
+| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
+| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
+| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paintings / tasks is the original asset count. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Round three covers touch journeys. Round four covers the comparison and fixes. A tick records the pass through a round, not child testing.
 
@@ -53,13 +53,18 @@ On the old joined build at port 8169, the older automatic steering is still pres
 
 The [Mario manual](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_NewSuperMarioBros_EN.pdf#page=10) and [Donkey Kong guide](https://www.nintendo.com/us/whatsnew/get-tips-to-start-your-barrel-blasting-adventure/) informed ten checks. Stop on release or interruption, dodge moving enemies, defeat by stomping, control the rebound, spend a shield or heart on side contact, protect the recovery, break a box, bump a suspended block, chain airborne rewards, and show and hear the result.
 
-Movement requires a real horizontal drag on side roads and in treasure rooms, and clears held controls on blur. Rear-view steering and the two-thumb pad still work independently.
+On side roads and in treasure rooms, use the arrows or drag horizontally. A resting finger no longer starts a walk. Losing focus clears held controls. Rear-view steering and the two-thumb pad still work independently.
 
 All 40 courses now use the same patrol, stomp, held-jump rebound, coin chain, break, bump and contact rules. Patrols follow the painted position and slow with armor. Enemies disappear on defeat. Side contact spends one shield or heart with 1.4 seconds to recover. A word choice pauses contact. Loose crates slide on side roads and break before a drop. The village push puzzle keeps priority. A high block pays three coins for a head bump. Gold, sound and impact effects mark success. The first new rear-view hazard waits until after the opening stretches.
 
 The 400 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. A first phone sweep found early hits on roads 13, 16 and 17. The opening shield now lasts ten seconds at each course speed, visibly repels a monster, and recovery applies across hazard types. The new overhead blocks have gold stamped on them. Stomp effects now land at the feet. The reward at each arch pays once. The moon can be collected and the open gate loses its lock. The cross, mill, signal and ice belong to the release, balance, traffic and braking actions. Painted backdrops remain scenery.
 
-With the real clip lengths, the longer jump sequences on 4, 10, 15 and 23 delayed a word pair. These roads now aim for a safe landing before or after the move. The last double jump and lift on 15 are slower. All 40 portrait timelines and the four adjusted landscape timelines passed on seed 7. These scripted routes cannot predict a child's pauses.
+With the real clip lengths, the longer jump sequences on 4, 10, 15 and 23 delayed a word pair. These roads now aim for a safe landing before or after the move. The last double jump and lift on 15 are slower. All 40 portrait timelines and the four adjusted landscape timelines passed on seed 7. Across 320 intervals the range was 15.64 to 19.96 seconds. These scripted routes cannot predict a child's pauses.
+
+Checks across this change and focused reruns on the adjusted roads
+
+- Chromium completed 40 roads both ways, 80 runs with no early hits, hidden heroes, missing action pictures or unannounced cuts. WebKit completed nine sampled roads both ways, plus focused reruns. All 25 side courses passed stop, reverse and interrupted touch both ways in both browsers. Mobile WebKit opened the private Wi-Fi menu and roads 3, 4 and 31. No physical iPhone run here.
+- On road 3, staged contacts in Chromium and WebKit showed the sack disappear for three coins, a side hit spend one heart and the gold block break on a jump. Wild thumbs passed both ways. Checks on roads 1, 3 and 4 compared painted choices, blind guesses and learning reports. The 96 road test runs and standalone road type check passed. The app type check still exits 2 with the same eight server errors. The separate arcade games and joined preview are unchanged.
 
 ## Manual platform controls · 27 December
 
