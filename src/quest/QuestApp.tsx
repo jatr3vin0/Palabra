@@ -1114,8 +1114,10 @@ function Title({ onStart }: { onStart: () => void }) {
     <div className="pal-title pointer-events-auto absolute inset-0 grid items-center text-center text-white">
       <div className="pal-logo">
         <div className="font-black leading-none" onClick={() => say("Palabra")}>Palabra</div>
+        <div className="pal-subtitle">
         <div className="text-[35px] font-black leading-tight" onClick={() => say("El Camino del Peregrino")}>El Camino del Peregrino</div>
         <Gloss en="Learn Spanish by playing" className="!text-[23px] !text-cyan-100" />
+        </div>
         <HomeButton className="mt-3" />
       </div>
       <div className="pal-pair">
@@ -1134,7 +1136,7 @@ function Title({ onStart }: { onStart: () => void }) {
         {who ? <>
           <div className="flex justify-center gap-4">
             {SKINS.map((c, i) => (
-              <button key={c} aria-label={`Color ${i + 1}`} aria-pressed={skin === i} className={`h-[88px] w-[88px] rounded-full border-[6px] shadow-lg transition active:scale-90 ${skin === i ? "border-amber-300 ring-4 ring-white" : "border-white/75"}`} style={{ background: c }} onClick={() => tint(i)} />
+              <button key={c} aria-label={`Color ${i + 1}`} aria-pressed={skin === i} className={`pal-tint relative h-[88px] w-[88px] rounded-full border-[6px] shadow-lg transition active:scale-90 ${skin === i ? "border-amber-300 ring-4 ring-white" : "border-white/75"}`} style={{ background: c }} onClick={() => tint(i)} />
             ))}
           </div>
           <button className={`${BTN1} pal-next flex items-center gap-5 !rounded-[36px] !px-10 !text-[34px] leading-tight ring-4 ring-white`} onClick={begin}>
