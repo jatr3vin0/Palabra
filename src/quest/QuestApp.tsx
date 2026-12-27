@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { observeSize } from "./observeSize";
 import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -498,10 +499,9 @@ export function QuestApp(): ReactNode {
       eng.current?.setScale(s);
     };
     fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(box.current!);
+    const unwatch = observeSize(box.current!, fit);
     window.visualViewport?.addEventListener("resize", fit);
-    return () => { ro.disconnect(); window.visualViewport?.removeEventListener("resize", fit); document.removeEventListener("gesturestart", noZoom as EventListener); document.removeEventListener("gesturechange", noZoom as EventListener); };
+    return () => { unwatch(); window.visualViewport?.removeEventListener("resize", fit); document.removeEventListener("gesturestart", noZoom as EventListener); document.removeEventListener("gesturechange", noZoom as EventListener); };
   }, []);
 
   // ---------------------------------------------------------------- helpers

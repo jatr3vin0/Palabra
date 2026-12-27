@@ -15,7 +15,7 @@ const [, , id, o = "p", dir = "."] = process.argv, L = o === "l", [W, H] = L ? [
     await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/"); await p.waitForFunction(() => window.__quest); await p.touchscreen.tap(W / 2, H - 6); /* the first touch opens the sound of a phone */ await p.evaluate(() => { __quest.closeAll(); for (let i = 0; i < 4; i++) __quest.learn(i); });
     for (const l of levels) {
       await p.evaluate(() => { window.manual = false; });
-      await p.evaluate(([id, l]) => { const q = __quest; q.closeAll(); q.save().gender = l % 2 ? "boy" : "girl"; if (id === "aventura") q.pickLevel((l - 1) % 8, (l - 1) % 4); else q.play(id, undefined, undefined, l); }, [id, l]);
+      await p.evaluate(([id, l]) => { const q = __quest; q.closeAll(); q.save().gender = l % 2 ? "boy" : "girl"; if (id === "aventura") q.pickLevel(Math.floor((l - 1) / 4), (l - 1) % 4); else q.play(id, undefined, undefined, l); }, [id, l]);
       await p.waitForFunction(() => __quest.session() && (!__quest.ready || __quest.ready()), null, { timeout: 15000 }).catch(() => {}); await p.evaluate(async () => { __quest.sounds.length = 0; window.manual = true; for (let i = 0; i < 36; i++) { frames_(5); await new Promise((r) => setTimeout(r, 12)); } });
       const one = await p.screenshot({ type: "jpeg", quality: 80 });
       await p.evaluate(async () => { for (let k = 0; k < 165; k++) { const c = __quest.session(); if (!c || c.over) break; if (k % 2 === 0) try { if (c.scene.listening?.()) { const n = __quest.sounds.length; c.scene.resume(); __quest.sounds.length = n; } /* the game waits for a first touch at every word */ c.scene.solve?.(); } catch { /* not every moment can be solved */ } frames_(4); await new Promise((r) => setTimeout(r, 12)); } });

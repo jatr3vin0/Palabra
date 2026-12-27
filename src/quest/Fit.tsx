@@ -1,5 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 // A word is never cut off ("muchas gr…"): the text shrinks until it fits its line; a long sentence goes onto two small lines of the same height.
+import { observeSize } from "./observeSize";
 import { useLayoutEffect, useRef } from "react";
 /** `own`: a word of the lessons, its English (if any) stands beside it already: the app must not add another one */
 export function Fit({ text, max, min = 24, className = "", own }: { text: string; max: number; min?: number; className?: string; own?: boolean }) {
@@ -7,7 +8,7 @@ export function Fit({ text, max, min = 24, className = "", own }: { text: string
   useLayoutEffect(() => {
     const el = r.current; if (!el) return; let w = -1;
     const fit = () => { if (el.clientWidth === w) return; w = el.clientWidth; const s = el.style; s.whiteSpace = "nowrap"; s.lineHeight = ""; s.fontSize = `${max}px`; if (el.scrollWidth <= w) return; s.fontSize = `${Math.max(min, Math.floor(max * w / el.scrollWidth))}px`; if (el.scrollWidth <= w) return; s.whiteSpace = "normal"; s.lineHeight = "1.02"; };
-    fit(); const o = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit); o?.observe(el); return () => o?.disconnect();
+    fit(); return observeSize(el, fit);
   }, [text, max, min]);
   return <div ref={r} data-fit data-own={own || undefined} className={`overflow-hidden ${className}`} style={{ fontSize: max, paddingBottom: ".16em", marginBottom: "-.16em" /* the tails of g, j, p, q, y stay whole */ }}>{text}</div>;
 }
@@ -30,7 +31,7 @@ export function Ask({ es, en, asked, wide }: { es?: string; en?: string; asked?:
       for (let k = two ? 37 : 40; k >= 25; k--) if (ok(k, false)) return;
       for (let k = 32; k >= 15; k--) if (ok(k, true)) return;
     };
-    fit(); const o = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit); o?.observe(el); return () => o?.disconnect();
+    fit(); return observeSize(el, fit);
   }, [es, en, wide]);
   return (
     <div ref={r} data-ask className="min-w-0 flex-1 leading-[1.06] [text-wrap:balance]">

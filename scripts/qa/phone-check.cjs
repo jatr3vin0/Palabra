@@ -55,7 +55,7 @@ function watch([id, level, src]) {
       !W.covered.includes("Broken word: " + chipToken)
     )
       W.covered.push("Broken word: " + chipToken);
-    if (own && chipWidth && this.measureText(t).width > chipWidth) W.covered.push("Text wider than cell: " + t);
+    if (own && chipWidth && this.measureText(t).width * this.getTransform().a > chipWidth + 0.5) W.covered.push("Text wider than cell: " + t);
     if (tiles && this.canvas.isConnected) {
       const m = this.getTransform(),
         p = m.transformPoint({ x: arguments[1], y: arguments[2] }),
@@ -64,7 +64,7 @@ function watch([id, level, src]) {
         y = b.top + (p.y * b.height) / this.canvas.height;
       if (x > 16 && x < innerWidth - 16 && y > 16 && y < innerHeight - 16) tiles.push({ t: String(t), x, y });
     }
-    if (!own && EN.test(t) && !(window.W?.mean ?? []).some((m) => String(t).toLowerCase().includes(m)))
+    if (!own && EN.test(t) && !(window.W?.mean ?? []).some((m) => String(t).toLowerCase().trim() === m))
       eng.add(String(t));
     return fill.apply(this, arguments);
   };
@@ -94,7 +94,12 @@ function watch([id, level, src]) {
     s.say = say;
     s.round = function () {
       const z = round.apply(this, arguments);
-      W.mean.push(...z.options.map((o) => o.en.toLowerCase()));
+      for (const o of z.options) {
+        const en = o.en.toLowerCase();
+        W.mean.push(en);
+        const short = en.split(/[,;(]|(?<!\s)\/(?!\s)/)[0].trim();
+        if (short) W.mean.push(short);
+      }
       W.rounds.push({
         t: performance.now(),
         w: z.target.es,
@@ -192,12 +197,11 @@ function watch([id, level, src]) {
         if (w.emoji && mode === "w2e") W.text[w.es] = mode;
       }
       // Compare actual glyph widths with the grid cell, independent of the card renderer.
-      chipWidth =
-        id === "parejas" && mode !== "w2p"
-          ? 190
-          : id === "conecta" && mode !== "w2p"
-            ? 640 / s.scene.dbg().size
-            : undefined;
+      // The deck width varies from 154 to 260 and the renderer transforms
+      // the type independently of the card. Compare both in canvas pixels.
+      const cell = id === "parejas" ? s.scene.dbg().W - 12
+        : id === "conecta" ? 640 / s.scene.dbg().size : 0;
+      chipWidth = mode !== "w2p" ? cell * g.getTransform().a : 0;
       const token = mode === "w2e" ? w.en : w.es;
       chipToken = chipWidth ? token.trim().replace(/\s+/g, " ") : undefined;
       own = true;

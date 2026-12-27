@@ -79,7 +79,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     if (first.length && known < 3) return { id, basics, items: (short as Word[]).filter((p) => unmet(p) && p.emoji).slice(0, 3 - known), again: false, how: howWords(id) };
     if (!first.length) { const fresh = [...new Set(PHRASES.flatMap(newWords))].filter((w) => w.emoji).slice(0, 4); if (fresh.length) return { id, basics, items: fresh, again: false, how: (S().told?.[id] ?? 0) < 2 ? howWords(id) : [] }; }
   }
-  let names = plan ? words(plan.words.join(", ")).filter((w) => unmet(w) && w.emoji && !orders.some((o) => clash(o, w))).slice(0, Math.min(basics.length ? 0 : 2, room))
+  let names = plan ? words(plan.words.join(", ")).filter((w) => unmet(w) && w.emoji && !orders.some((o) => clash(o, w))).slice(0, Math.min(basics.length ? 0 : o.road === 0 ? 3 : 2, room + Number(o.road === 0)))
     : o.focus && o.focus.length >= 5 ? o.focus.filter((w) => unmet(w) && w.es.length <= 18 && !orders.some((o) => o === w || o.emoji === w.emoji)).slice(0, room)
     : teachSet(Math.max(room, must) + orders.length, must ? must + orders.length : 0).filter((w) => !orders.some((o) => o === w || clash(o, w))).slice(0, Math.max(room, must)), again = false;
   if (!names.length && !orders.length && o.lost && early) { names = weakWords(8).filter((w) => w.emoji && rec(w.id).box === 0).slice(0, 3); again = names.length > 1; if (!again) names = []; } // he lost: the words that beat him, once more

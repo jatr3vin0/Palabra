@@ -1,3 +1,4 @@
+import { observeSize } from "../observeSize";
 import { drawCaption, tickCaption } from "./caption";
 import type { Scene } from "../engine";
 import { onStage, plainStage, rows, stage } from "../stage";
@@ -292,14 +293,13 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       shell!.style.setProperty("--pal-y", String(scaleY));
       shell!.style.setProperty("--pal-hud", String(Math.min(scaleX, 1.45)));
     }
-    const obs = new ResizeObserver(layout);
     const viewport = shell.parentElement?.parentElement;
-    if (viewport) obs.observe(viewport);
+    const unwatch = viewport && observeSize(viewport, layout);
     layout();
     window.addEventListener("resize", layout);
     relayout = layout;
     cleanup = () => {
-      obs.disconnect();
+      unwatch?.();
       window.clearInterval(lamp);
       glow.remove();
       plainStage();
