@@ -208,3 +208,38 @@ for (let k=0;k<40;k++) {
   }
 }
 console.log("Passed 40 path lesson budgets and shared draws");
+
+// A returning player has old scores, previews, and a mixture of taught game
+// controls. Only completed introductions may expand the next launch bank.
+let replays = 0;
+for (const game of GAMES) {
+  st.resetAll();
+  const previouslyShown = new Set<string>();
+  const focus = distinct(st.pool(), 14);
+  for (const w of focus) st.markSeen(w.id); // old save with no lesson evidence
+  for (let level = 1; level <= 10; level++) {
+    st.S().route = level <= 5 ? 0 : 39;
+    if (game.id === "frases") readyPhrases(() => false); // fixed first sentences
+    const lesson = lessonFor(game.id, { focus });
+    const newItems = lesson?.items ?? [];
+    assert(newItems.length <= 4);
+    const key = (w: {id:string; es:string}) => w.id + "|" + w.es;
+    for (const w of newItems) {
+      st.introduceForm(w);
+      previouslyShown.add(key(w));
+    }
+    const bank = lessonBank(game.id, focus);
+    assert(bank.length >= 4, game.id+" "+level+" short launch bank");
+    for (const w of bank) assert(previouslyShown.has(key(w)), game.id+" unknown "+w.es);
+    for (let i = 0; i < 9; i++) {
+      const hand = st.pickWords(3,bank);
+      assert.equal(hand.length,3,game.id+" "+level);
+      for (const w of hand) assert(previouslyShown.has(key(w)), game.id+" unexpected draw "+w.es);
+      st.record(hand[0].id,i!==2,false,3,true);
+    }
+    st.flushMastery(); st.rereadStore();
+    replays++;
+  }
+}
+assert.equal(replays,550);
+console.log("Passed",replays,"returning launches with previously scored, preview-only and introduced forms");
