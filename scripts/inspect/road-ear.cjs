@@ -74,13 +74,17 @@ exports.inspect=async(p,k,errs,end)=>{
   events.push([f*33,clip?'request':'dropped or shortened',es,kind])
  }
  const issues=[...errs],count=new Map(),last=new Map(),ended=new Map()
- let busy=0,active=null,lastHand=-Infinity,lastStep=-Infinity
+ let busy=0,active=null,lastHand=-Infinity,lastStep=-Infinity,lastPop=-Infinity
  for(const row of events.sort((a,b)=>a[0]-b[0])){
   const [ms,event,name]=row
   console.log((ms/1000).toFixed(3),...row.slice(1))
   if(event==='sound'&&name==='act'){
    if(ms-lastHand<190)issues.push(['rapid hand',ms,ms-lastHand])
    lastHand=ms
+  }
+  if(event==='sound'&&name==='pop'){
+   if(ms-lastPop<70)issues.push(['rapid pop',ms,ms-lastPop])
+   lastPop=ms
   }
   if(event==='sound'&&name==='step'){
    if(ms-lastStep<110)issues.push(['rapid step',ms,ms-lastStep])

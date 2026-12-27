@@ -68,6 +68,7 @@ The owner's new rhythm replaces the old three-hearings target. The road sketches
 | 13 | 16 | 145.83 | 6.57 / 6.60 | 17.32–18.98 |
 | 14 | 16 | 145.83 | 6.60 | 18.02–18.74 |
 | 15 | 16 | 145.79 | 6.57 | 16.00–19.80 |
+| 16 | 16 | 145.83 | 6.57 | 17.42–19.24 |
 | 17 | 16 | 145.93 | 6.63 | 18.02–18.74 |
 | 18 | 16 | 146.03 | 6.57 / 6.60 | 17.52–18.64 |
 | 19 | 16 | 145.79 | 6.60 | 18.02–18.64 |
@@ -111,6 +112,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 36–40 · C3 fixed. Reproduced the matching orchards. On 38 the branches part with each splash. On 40 the city is closer, towers pass on both sides and a shaded lane separates the signs. Two earned landings open the gold gate for the procession. The river crossing on 39 remains my strongest finish.
 
 ### Touch follow-up
+
+- Found one hard cut on 10 landscape in both browsers. The pool now recedes over 0.4 s. Compared both cut frames with the new ten-frame-per-second film. A held throw on 18 sent 35 pops in one second. A single throw now keeps its arc and can correct its aim on all seven throwing roads. Focused reruns gave zero cuts and one pop. Both checks now fail on recurrence.
 
 - WebKit on 03 and 13 showed a long wait before a word. A separate cold-picture test reproduced a stall for the unused prop. Warm the contrasts during play and prefer a ready picture. Fail if a sign waits over three seconds for speech. The longest bursts on replay fell from 54.98 to 5.71 s and 50.33 to 6.57 s on the virtual clock.
 
