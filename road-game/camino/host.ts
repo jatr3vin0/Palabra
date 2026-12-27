@@ -1026,6 +1026,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     const dx=game.goal().x-s.x
     if(Math.abs(dx)<1.05&&(!move||move*dx>0))move=clamp(dx*3-s.vx*.07,-1,1)
    }
+   // The two drumheads trade sides. Carry the rebound across even
+   // when a player releases the arrow between the two jumps.
+   if(drum()&&s.phase&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
    if(onFoot())move=game.padAxis(move)
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
