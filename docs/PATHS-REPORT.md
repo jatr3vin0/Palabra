@@ -68,7 +68,7 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 13 | 16 | 145.83 | 6.57 / 6.60 | 17.32–18.98 |
 | 14 | 16 | 145.83 | 6.60 | 18.02–18.74 |
 | 15 | 16 | 145.79 | 6.57 | 16.00–19.80 |
-| 17 | 16 | 145.93 | 6.63 / 6.60 | 18.02–18.74 |
+| 17 | 16 | 145.93 | 6.63 | 18.02–18.74 |
 | 18 | 16 | 146.03 | 6.57 / 6.60 | 17.52–18.64 |
 | 19 | 16 | 145.79 | 6.60 | 18.02–18.64 |
 | 20 | 16 | 146.03 | 6.60 / 6.57 | 16.80–18.71 |
@@ -111,6 +111,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 36–40 · C3 fixed. Reproduced the matching orchards. On 38 the branches part with each splash. On 40 the city is closer, towers pass on both sides and a shaded lane separates the signs. Two earned landings open the gold gate for the procession. The river crossing on 39 remains my strongest finish.
 
 ### Touch follow-up
+
+- On 17 a miss below the shield left the guide asking for a retreat from the floor. Guide back to the takeoff point first. Replayed landscape from the same save through 40 without a timeout. Added the missed landing to paired.mjs.
 
 - A random choice run won on 03. Coins no longer erase a string of listening mistakes. Replayed the offending seed in both orientations and it lost. A longer set can earn a heart for listening. Finish on two correct landings.
 - A jump in the middle of 05 could leave both thumbs following the drum cue forever. The approach now aligns the first drum as well as the rebound. Both touch players completed 01–08. The old first-task cues also suppressed steering in the mine and at other off-center props. Show the approach direction alongside the action across all runner roads.
