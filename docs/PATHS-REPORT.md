@@ -32,7 +32,7 @@
 | 30 El Prado del Atajo | ✓ | review | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
 | 31 El Castillo de la Desesperación | ✓ | review | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 32 Los Montes Deleitables | ✓ | review | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | — | — | — | dc9c07a6 | — | — | 15/25 |
+| 33 El Precipicio del Error | ✓ | review | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
 | 34 Las Tumbas del Monte Cautela | ✓ | — | — | — | dc9c07a6 | — | — | 14/25 |
 | 35 La Encrucijada del Adulador | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 36 La Tierra Encantada | ✓ | — | — | — | dc9c07a6 | — | — | 14/24 |
@@ -621,11 +621,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Each flag releases a dove. The flock rises over Watchful at the end.
 - Replay — Go under the first ledge for the shard. Catch the mine cart and find the telescope at the last turn.
 - Before — 348 s. Fine canyon light. The first delivery felt like flat errands. A rock landed on the player pushing the statue.
+- After — 234–236 s. The seal shields against rocks. Leap to a cracking shelf above blue ropes. Bring the warning to the dove. The last five words mark the ridge.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, real pad both ways, WebKit and rotation. Get the crest before dropping for the first shard.
+- 1–3 — Reconocer is a written pair. None of the guessing runs won. Held right for a minute at the lip and cleared it in one tap. No extra heart lost.
+- 4–6 — Each word heard at least three times. 29% speech. Caution on the cliff fits. The late paper delivery repeats the theme.
+- 7–9 — A short ledge shakes loose as you leave. Flags go up and doves rise while stones fall. Strong sunset but the red rocks are busy sideways.
+- 10–12 — At least 63 px upright and 75 sideways. Brief signs. I would play again for the shard under the ledge.
+- Open — Little time to spare inside four minutes. Watch the cart and long written pair on the journey. Next-day recall unknown.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| A rock hit while pushing the statue | 33 | The seal from reconocer catches rocks with the same protection as the lamps on 4. | road-ear, paired replay |
 | Rolling snow hit during actions and speech | 32 | Let the child rescue a lamb once per snowball. Use enemy time and draw the full approach. | paired minute wait, road-ear |
 | Patrols struck during words. Late second jump erased the first. | 31, pulse also 40 | Put patrols behind bars. Hold each crest at the plate until cleared. | tests/paired.mjs, road-ear |
 | Letter tiles sped past unheard | 29, 31 | Let the recorded letter finish while approaching it. Run through U. | road-ear checks LUZ and SUR, 10 fps |
