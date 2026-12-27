@@ -74,6 +74,20 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     for (const pointer of pressed.keys()) release(pointer);
     for (const d of Object.keys(taps) as Dir[]) delete taps[d];
   }
+  function trigger(d: Input) {
+    if (d === "act") engine.scene?.act?.();
+    else engine.scene?.dir?.(d);
+  }
+  function press(pointer: number, d: Input) {
+    pressed.set(pointer, d);
+    buttons.get(d)!.dataset.held = "";
+    if (d !== "act") engine.dpadHeld.add(d);
+    trigger(d);
+    if (continuous && d !== "act") {
+      taps[d] = c.t + 0.115;
+      delete taps[({ up: "down", down: "up", left: "right", right: "left" } as const)[d]];
+    }
+  }
   function add(d: Input, side: "left" | "right", offset: boolean, high = false) {
     const b = document.createElement("button");
     b.type = "button";
@@ -88,22 +102,29 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     b.setAttribute("aria-label", { left: "Izquierda", right: "Derecha", up: jump ? "Salta" : turn === undefined ? "Acción" : "Arriba", down: "Abajo", act: "Acción" }[d]);
     b.style[side] = "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "var(--pad)" + (side === "right" ? " + 8px" : "") : "0px") + ")";
     b.style.bottom = "calc(var(--low) + " + (high ? "var(--pad) + 8px" : "0px") + ")";
-    const trigger = () => (d === "act" ? engine.scene?.act?.() : engine.scene?.dir?.(d));
     b.onpointerdown = (e) => {
       e.preventDefault();
-      b.setPointerCapture(e.pointerId);
-      pressed.set(e.pointerId, d);
-      b.dataset.held = "";
-      if (d !== "act") engine.dpadHeld.add(d);
-      trigger();
-      if (continuous && d !== "act") {
-        taps[d] = c.t + 0.115;
-        delete taps[({ up: "down", down: "up", left: "right", right: "left" } as const)[d]];
+      if (e.isTrusted) b.setPointerCapture(e.pointerId);
+      press(e.pointerId, d);
+    };
+    // Keep capture on the original button. A thumb can reverse across the
+    // seam without releasing its hold or retriggering the other thumb.
+    b.onpointermove = (e) => {
+      const current = pressed.get(e.pointerId);
+      if (!current || current === "act") return;
+      const other = ({ left: "right", right: "left", up: "down", down: "up" } as const)[current];
+      if (current === "up" || current === "down") {
+        // Two action keys (jump/fire, rotate/drop) aren't a movement axis.
+        if (id !== "carriles" && (actions?.[0] !== "↑" || actions[1] !== "↓")) return;
       }
+      const button = buttons.get(other);
+      if (!button?.contains(document.elementFromPoint(e.clientX, e.clientY))) return;
+      release(e.pointerId);
+      press(e.pointerId, other);
     };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = (e) => release(e.pointerId);
     b.onclick = (e) => {
-      if (!e.detail && !("pointerType" in e && e.pointerType)) trigger();
+      if (!e.detail && !("pointerType" in e && e.pointerType)) trigger(d);
     };
     buttons.set(d, b);
     root.append(b);
@@ -118,12 +139,15 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     if (stack) add("down", "right", false);
   }
   document.body.append(root);
-  window.addEventListener("blur", clear);
+  const interrupts = ["blur", "palabra:pause", "resize"];
+  for (const event of interrupts) window.addEventListener(event, clear);
+  document.addEventListener("visibilitychange", clear);
   return () => {
     clear();
     if (continuous) c.held = held;
     root.remove();
-    window.removeEventListener("blur", clear);
+    for (const event of interrupts) window.removeEventListener(event, clear);
+    document.removeEventListener("visibilitychange", clear);
   };
 }
 

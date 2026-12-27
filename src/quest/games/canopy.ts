@@ -77,6 +77,7 @@ export function canopy(c: GameCtx, radio = false) {
     formation = 0,
     battery = 0,
     boost = 0;
+  let anchor: Pt | undefined;
   const hero = { x: 148, y: floor, v: 0, face: 1, duck: false };
   const land: Platform[] = [],
     pits: Platform[] = [],
@@ -313,6 +314,8 @@ export function canopy(c: GameCtx, radio = false) {
       if (pits.some(p => hero.x >= p.x - 65 && hero.x < p.end + 37)) return;
       if (box < caches.length - 1) caches[box] = hero.x + 399;
       pulses.length = 0;
+      anchor = undefined;
+      hold = 0;
       signal = c.round(3);
       shift = repeats >= 2 && signal.options.indexOf(signal.target) === lastSlot ? 1 + box % 2 : 0;
       read = 3.2;
@@ -965,11 +968,21 @@ export function canopy(c: GameCtx, radio = false) {
     act: angle,
     dir: command,
     move(p: Pt) {
-      if (!hold) return;
-      if (p.y < 811 && leap <= 0 && ground > 0) command("up");
-      if (p.y >= 880 && p.x > 290 && p.x < 415) command("down");
+      if (!anchor || signal) return;
+      // Keep a stationary tap for aiming. Use relative displacement so a
+      // horizontal drag near the top cannot accidentally jump every landing.
+      const dx = p.x - anchor.x, dy = p.y - anchor.y;
+      if (Math.abs(dx) > 24) {
+        hold = hero.face = tap = Math.sign(dx);
+        anchor.x = p.x;
+      }
+      if (Math.abs(dy) > 52) {
+        command(dy < 0 ? "up" : "down");
+        anchor.y = p.y;
+      }
     },
     down(p: Pt) {
+      anchor = undefined;
       if (signal) {
         if (p.y >= 880) angle();
         else if (Math.abs(p.x - caches[box] + camera) < 82)
@@ -981,14 +994,16 @@ export function canopy(c: GameCtx, radio = false) {
         return;
       }
       if (p.y < 880) {
+        anchor = { x: p.x, y: p.y };
         hero.face = (p.x - 163) * axes(c).wide + 163 > hero.x - camera ? 1 : -1;
         aim = Math.abs(p.y - hero.y + 50) < 72 ? 0 : p.y < hero.y - 50 ? -1 : 1;
         return;
       }
       angle();
     },
-    cancel() { hold = 0; },
+    cancel() { anchor = undefined; hold = 0; },
     up() {
+      anchor = undefined;
       if (hold && ground <= 0) step = 0.6;
       hold = 0;
     },
