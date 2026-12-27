@@ -5,7 +5,7 @@ import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { BY_ES, broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { BY_ES, broad, hush, lessonWords, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
 import { rec } from "../store";
@@ -96,7 +96,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
     Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit(), m.pathWords));
+      const l = (link = linkPath(k, lessonWords(k, m.pathWords(k)), () => cb.current.onExit(), m.pathWords));
       pics.current = l.pics;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());

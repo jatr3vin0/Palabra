@@ -65,6 +65,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - B6 fixed. Reproduced on 31. *El mar* sounded while both the strip and replay said *idioma*. Both views now show the sea with its name and English, tap replays *el mar*, and the strip returns to the action with the sound. CHECK_ECHO checks the button during play.
 
+- Opening load fixed. The old roof command was absent from the timed run. *Corre* now appears with sound, picture and English as the runner takes off, before any longer roof call. Roads 1–5 use 14, 14, 15, 15 and 16 distinct road words respectively in 24–25 actions. The next visit prioritizes unseen words and weak reviews. Both visits together covered each full list in the store test. Clean films took 205–229 s, and all five timing runs passed after moving the dog cue before takeoff.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.

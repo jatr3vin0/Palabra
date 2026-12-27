@@ -141,6 +141,19 @@ function written(target: Word): PortalGate["options"] {
   }));
   return Math.random() < .5 ? pair : pair.reverse();
 }
+// Keep every platform and every word in the curriculum. On the early
+// roads a return visit introduces the rest, alongside the weakest reviews.
+export function lessonWords(k: number, words: string[]): string[] {
+  if (k >= 5) return words;
+  const limit = [14, 14, 15, 15, 16][k];
+  const priority = (es: string) => {
+    const c = rec(BY_ES.get(es)!.id);
+    return isNew(c) ? -Infinity : c.box * 100 + c.right - c.wrong * 2;
+  };
+  const selected = new Set(words.slice().sort((a,b) => priority(a) - priority(b)).slice(0, limit));
+  return words.filter(w => selected.has(w));
+}
+
 export function linkPath(k: number, words: string[], leave: () => void, pathWords: Paths["pathWords"]): Link {
   readyRoad(k);
   // Keep the road's exact spoken spelling as the lookup key, but report the
@@ -274,6 +287,10 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         answered(w, outcome, false, assisted);
       },
       practice: (id, ok) => { if (!ok) retry.add(id); },
+      introduce: es => {
+        const w=BY_ES.get(es);
+        if (w && stageOf(w.id) === 0) { markSeen(w.id); onAnswer(w.id, true, { game, meet: true }); }
+      },
       pair, recall,
       knows: (es) => { const w = BY_ES.get(es); return !!w && stageOf(w.id) >= 2; },
       gates,

@@ -7,6 +7,7 @@ export type Say = "word" | "task" | "call" | "near";
 export type PathHost = {
   nextWords(n: number): PathWord[];
   report(id: string, outcome: boolean | null, assisted?: boolean): void;
+  introduce?(es: string): void;
   stripChanged?(): void;
   practice?(id: string, correct: boolean, assisted: boolean): void;
   recall?(words: string[], weakest: boolean): PortalGate[];

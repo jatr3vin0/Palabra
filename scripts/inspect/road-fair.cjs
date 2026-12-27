@@ -83,6 +83,17 @@ exports.install=({policy,seed})=>{
    if(window.inspectTurn){const po=run.debug().portal();window.gatesSeen.at(-1).push(po.s.lane,run.state().picking,run.state().busy)}
    return
   }
+  // A teaching picture can also arrive during the run, between forks.
+  // Give the real strip time to paint, as we do at the signs.
+  if(!picking&&word&&!memory.has(word)){
+   const row=document.querySelector('[data-coach]'),pic=row?.querySelector('[role=img][style*=background]')
+   if(pic&&row.dataset.coach===word+'|'){
+    const st=pic.style,w=parseFloat(st.width)
+    memory.set(word,sig(st.backgroundImage,-parseFloat(st.backgroundPositionX)/w,-parseFloat(st.backgroundPositionY)/w))
+   }else if(window.lastTeaching!==word&&window.heard_?.at(-1)?.[1]==='word'){
+    window.lastTeaching=word;window.teaching=true
+   }
+  }
   if(!picking||chosen)return
   if(written.length>=2){
    const text=written.slice(-2)
@@ -125,11 +136,13 @@ exports.test=async(p,k,o,policy,errs)=>{
   // Let the live strip update once. Time spent waiting for the bar is
   // not part of the player's reaction time.
   if(await p.evaluate(()=>__path.run.state().picking&&!window.steered&&document.querySelector('[data-coach]')?.dataset.coach!==__path.run.state().word+'|'))await p.waitForTimeout(110)
+  if(await p.evaluate(()=>window.teaching)){await p.waitForTimeout(110);await p.evaluate(()=>window.teaching=false)}
   const step=await p.evaluate(({rotate,turns})=>{
    const run=__path.run,d=run.debug()
    for(let j=0;j<(rotate?90:1);j++){
     go(rotate?1:90,33)
     if(window.unmatched||d.s.done||!d.playing())return {end:true}
+    if(window.teaching)break
     if(!rotate)continue
     const s=run.state(),po=d.portal()
     const turn=s.picking&&window.steered&&noise.at(-1)?.[1]==='jump'?'jump':s.busy?'transition':

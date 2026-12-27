@@ -4,12 +4,19 @@ globalThis.Image=class {}
 const {SPELLED}=require('../../src/quest/words')
 const {rec}=require('../../src/quest/store')
 const {isNew}=require('../../src/quest/srs')
-const {linkPath}=require('../../src/quest/paths/link')
+const {linkPath,lessonWords}=require('../../src/quest/paths/link')
 const {pathWords}=require('../../src/quest/paths/road.gen.mjs')
 let targets=0,different=0,shows=0,answers=0
 for(let k=0;k<40;k++){
  const words=pathWords(k),link=linkPath(k,words,()=>{},pathWords)
  const h=link.config.host,own=h.nextWords(words.length)
+ if(k<5){
+  const first=lessonWords(k,words)
+  assert.equal(first.length,[14,14,15,15,16][k])
+  for(const es of first)h.report(own.find(w=>w.es===es).id,null,false)
+  const second=lessonWords(k,words)
+  assert.deepEqual(new Set([...first,...second]),new Set(words))
+ }
  assert.deepEqual(own.map(w=>w.es),words)
  for(const [n,es] of words.entries()){
   const w=SPELLED.get(es==='fútbol'?'futbol':es)

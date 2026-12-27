@@ -50,6 +50,7 @@ exports.test=async(p,k,errs)=>{
  for(let i=0;i<12000&&!end;i++){
   end=await p.evaluate(async()=>{
    if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
+   if(window.teaching){await new Promise(ok=>setTimeout(ok,110));window.teaching=false}
    const state=__path.run.state()
    // The bar can name the next word while its picture is still hidden
    // behind a portal. Yield a real HUD poll even with identical text.
