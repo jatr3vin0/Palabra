@@ -8,7 +8,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
 ;(async()=>{
  const b=await browser.launch()
  try{
-  for(const wide of [false,true])for(const mode of (process.env.MODES||'right,wrong,last,hint,quick,idle,known,slow').split(',')){
+  for(const wide of [false,true])for(const mode of (process.env.MODES||'right,wrong,gradedWrong,last,hint,quick,idle,known,slow').split(',')){
    const p=await b.newPage({serviceWorkers:mode==='slow'?'block':'allow',hasTouch:true,isMobile:true,viewport:wide?{width:741,height:323}:{width:393,height:750}})
    p.setDefaultTimeout(12000)
    const errs=[]
@@ -44,7 +44,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
      __quest.learn(19)
     }
     __quest.path(19)
-   },mode==='known')
+   },['known','last','gradedWrong'].includes(mode))
    if(mode==='slow'){
     await p.waitForFunction(()=>window.__path?.run.state().picking)
     await p.waitForTimeout(1100)
@@ -52,7 +52,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
     assert.equal(await p.evaluate(()=>painted.length),0,'neither option appears without the seller')
     release()
    }
-   if(mode==='known'){
+   if(['known','last','gradedWrong'].includes(mode)){
     await p.waitForFunction(()=>document.querySelector('[data-coach="vende|"]')&&painted.length===2)
     assert.equal(await p.locator('[data-coach] [role=img][style*=background]').count(),0)
     await p.locator('[aria-label=Pista]').tap()
@@ -60,8 +60,10 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
    await p.waitForFunction(()=>document.querySelector('[data-coach="vende|"] [role=img][style*=background]')&&painted.length===2)
    await p.evaluate(()=>{
     const h=__path.link.config.host,r=h.report
-    window.answers=[]
-    h.report=(...a)=>{if(a[1]!==null)answers.push(a);r(...a)}
+    window.answers=[];window.grades=[]
+    const practice=h.practice
+    h.practice=(...a)=>{answers.push(a);practice(...a)}
+    h.report=(...a)=>{if(a[1]!==null){answers.push(a);grades.push(a)};r(...a)}
    })
    if(mode==='last')await p.evaluate(()=>{__path.run.debug().s.lives=1})
    if(mode==='hint')await p.locator('[aria-label=Pista]').tap()
@@ -72,16 +74,17 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
     const same=a=>st.backgroundImage.includes(a.url)&&a.x===Math.round(-parseFloat(st.backgroundPositionX)/parseFloat(st.width))&&a.y===Math.round(-parseFloat(st.backgroundPositionY)/parseFloat(st.height))
     if(painted.filter(same).length!==1)return null
     return painted.find(a=>same(a)!==wrong)
-   },mode==='wrong'||mode==='last')
+   },mode==='wrong'||mode==='last'||mode==='gradedWrong')
    if(!spot)console.error(await p.evaluate(()=>[painted,document.querySelector('[data-coach] [role=img][style*=background]').style.cssText]))
    assert(spot,'one visible match')
    if(process.env.OUT&&mode==='right')await p.screenshot({path:path.join(process.env.OUT,'vende-'+(wide?'l':'p')+'.png')})
    await p.touchscreen.tap(spot.px,spot.py)
    if(mode==='quick')assert.deepEqual(await p.evaluate(()=>answers),[])
    await p.waitForFunction(()=>answers.length>0)
+   if(mode==='wrong'&&process.env.OUT)await p.screenshot({path:path.join(process.env.OUT,'safe-'+(wide?'l':'p')+'.png')})
    if(mode==='last'){
     await p.waitForTimeout(400)
-    assert.deepEqual(await p.evaluate(()=>[__path.run.state().picking,__path.run.debug().s.done,answers]),[true,false,[['vende',false,false]]])
+    assert.deepEqual(await p.evaluate(()=>[__path.run.state().picking,__path.run.debug().s.done,answers]),[true,false,[['vende',false,true]]])
     if(process.env.OUT)await p.screenshot({path:path.join(process.env.OUT,'last-'+(wide?'l':'p')+'.png')})
     await p.waitForFunction(()=>__path.run.debug().s.done)
     assert.equal(await p.evaluate(()=>__path.run.state().lives),0)
@@ -94,8 +97,9 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
    const r=await p.evaluate(()=>({answers,lives:__path.run.state().lives,task:__path.run.state().task,phase:__path.run.debug().s.phase}))
    console.log(wide?'l':'p',mode,JSON.stringify(r),errs)
    assert.deepEqual(errs,[])
-   assert.deepEqual(r.answers,[['vende',mode!=='wrong',mode==='hint'||mode==='known']])
-   assert.equal(r.lives,mode==='wrong'?2:3)
+   assert.deepEqual(r.answers,[['vende',mode!=='wrong'&&mode!=='gradedWrong',['hint','known','gradedWrong'].includes(mode)]])
+   assert.deepEqual(await p.evaluate(()=>grades),['gradedWrong','known'].includes(mode)?r.answers:[])
+   assert.equal(r.lives,mode==='gradedWrong'?2:3)
    assert.equal(r.task,0)
    // Finish the actual sale from that same gesture. No magnet hunt,
    // manual action or second price for the original mistake.

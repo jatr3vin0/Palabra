@@ -178,6 +178,8 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     if (ok) p.right++; else p.wrong++;
     practiced.set(w.id, p);
   };
+  // A guided landing is a meeting, never evidence of mastery.
+  const presented = new Set<string>(), retry = new Set<string>();
   const byId = new Map(own.map((w) => [w.id, w]));
   // The engine stores one id for both forms. If it brings a learned
   // word back from an earlier road, keep the latest recorded road
@@ -187,10 +189,14 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const w = BY_ES.get(es);
     if (w) priorForm.set(w.id, es);
   }
+  // A road answer carries the engine's easy (two-choice) weight even
+  // when the tunnel has three lanes. Older stores ignore argument four.
+  const scoreRoad: (id: string, ok: boolean, assisted: boolean, choices: number) => void = record;
   const answered = (w: Word, ok: boolean, meet: boolean, assisted = false) => {
-    if (meet) markSeen(w.id); else record(w.id, ok, assisted);
+    if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted, 2);
     onAnswer(w.id, ok, { game, meet, assisted });
-    note(w, ok);
+    if (meet) presented.add(w.id);
+    else note(w, ok);
   };
   /** One gate: a word (the one given, or the one the engine chooses) and two other pictures. */
   const gate = (own?: Word): PortalGate | null => {
@@ -227,12 +233,12 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   // Bonus flights reuse words the child has already met. They never draw
   // from, append to or reorder the engine's three normal portal questions.
   const recall = (texts: string[], weakest: boolean): PortalGate[] => {
-    const met = own.filter(w => practiced.has(w.id));
+    const met = own.filter(w => presented.has(w.id) || practiced.has(w.id));
     const seen = met.filter(w => isPic(w.emoji));
     const queue = texts.map(es => met.find(w => w.es === es)).filter((w): w is Word => !!w);
     const rank = (w: Word) => {
       const card = rec(w.id);
-      return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5;
+      return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5 - (retry.has(w.id) ? 5 : 0);
     };
     if (weakest) queue.sort((a,b) => rank(a) - rank(b));
     return queue.flatMap(target => {
@@ -264,11 +270,12 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
       report: (id, outcome, assisted) => {
         const w = byId.get(id);
         if (!w) return;
-        if (outcome === null) { if (isNew(rec(id))) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
+        if (outcome === null) { presented.add(id); if (stageOf(id) === 0) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
         answered(w, outcome, false, assisted);
       },
+      practice: (id, ok) => { if (!ok) retry.add(id); },
       pair, recall,
-      knows: (es) => { const w = BY_ES.get(es); return !!w && rec(w.id).box >= 2; },
+      knows: (es) => { const w = BY_ES.get(es); return !!w && stageOf(w.id) >= 2; },
       gates,
       leave,
       firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },

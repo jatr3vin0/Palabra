@@ -10,14 +10,28 @@ if(require.main===module){
 exports.install=({policy,seed})=>{
  const run=__path.run,host=__path.link.config.host
  const choices=window.decisions=[],reports=window.reports=[],memory=new Map()
- window.gateOutcomes=[]
+ window.gateOutcomes=[];window.lessons=[];window.gateLessons=[];window.charges=[]
  // Gates and signs send their sounds directly, outside the footsteps
  // and action events. Keep those sounds in the film and the voice check.
  const sfx=host.sfx
  host.sfx=name=>{noise.push([F,name]);return sfx(name)}
  for(const method of ['gates','recall']){
   const make=host[method]
-  if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);g.answer(ok)}}))
+  if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);if(g.fresh){gateLessons.push(F);if(!ok)checkFree(g.es)}g.answer(ok)}}))
+ }
+ const wallet=()=>{const {lives,shield,answerHearts}=run.debug().s;return [lives,shield,answerHearts].join('/')}
+ // The virtual clock can run several seconds in one microtask. Take
+ // the second sample before the next physics frame, before other rewards.
+ function checkFree(id){
+  const before=wallet()
+  requestAnimationFrame(()=>{if(wallet()!==before)charges.push([id,before,wallet()])})
+ }
+ const practice=host.practice
+ host.practice=(id,ok,hint)=>{
+  if(!ok)checkFree(id)
+  if(attempt){choices.push([F,...attempt]);attempt=null}
+  lessons.push([F,id,ok,hint])
+  practice(id,ok,hint)
  }
  const report=host.report
  let attempt
@@ -138,11 +152,15 @@ exports.test=async(p,k,o,policy,errs)=>{
  const r=await p.evaluate(()=>{
   const d=__path.run.debug(),s=__path.run.state(),words=__path.link.config.host.nextWords(99)
   const graded=reports.filter(e=>e[2]!==null)
-  const mismatch=decisions.filter(([f,w,i,ok],n)=>graded[n]?.[0]!==f||graded[n]?.[1]!==words.find(a=>a.es===w)?.id||graded[n]?.[2]!==ok)
+  const contacts=[...graded,...lessons].sort((a,b)=>a[0]-b[0])
+  const shows=reports.filter(e=>e[2]===null)
+  const missingShow=lessons.filter(([f,id])=>shows.filter(([t,w])=>t<f&&w===id).length!==1)
+  const mismatch=decisions.filter(([f,w,i,ok],n)=>contacts[n]?.[0]!==f||contacts[n]?.[1]!==words.find(a=>a.es===w)?.id||contacts[n]?.[2]!==ok)
   // Gate answers go directly into the engine through linkPath. Confirm
   // the final right/wrong totals per word as well as the host reports.
   const scores=new Map()
-  for(const [,es,...result] of [...decisions,...gateOutcomes]){
+  for(const [f,es,...result] of [...decisions,...gateOutcomes]){
+   if(lessons.some(a=>a[0]===f)||gateLessons.includes(f))continue
    const pair=scores.get(es)||[0,0]
    pair[result.at(-1)?0:1]++
    scores.set(es,pair)
@@ -153,14 +171,14 @@ exports.test=async(p,k,o,policy,errs)=>{
    scores.set(es,pair)
   }
   const delta=[...scores].filter(([,v])=>v[0]||v[1])
-  return {delta,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:graded.length,mismatch,wrong:graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
+  return {delta,charges,missingShow,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:contacts.length,mismatch,wrong:gateOutcomes.filter(e=>!e[2]).length+graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
  })
  if(process.env.TRACE)console.log(await p.evaluate(()=>[reports.filter(a=>a[2]!==null&&!decisions.some(b=>b[0]===a[0])).slice(0,3),decisions,window.gateOutcomes,window.gatesSeen,window.hits,__path.run.debug().s.lastMiss,noise.filter(a=>/wrong|heart|impact/i.test(a[1])).slice(-10)]))
  if(rotate){
   console.log('ROTATE',turns.join(','))
   for(const turn of ['jump','portal','finale'])if(!turns.includes(turn))errs.push('missed rotation at '+turn)
  }
- const ok=!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
+ const ok=!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
  console.log(k+1,o,process.env.SEED,policy,ok?'PASS':'FAIL',ok?[r.decisions,r.wrong,r.lives]:JSON.stringify([r,errs.slice(0,2)]))
  if(!ok){await p.screenshot({path:(process.env.OUT||'.')+'/fail-'+[k,o,policy,process.env.SEED,r.n].join('-')+'.png'});process.exitCode=1}
 }

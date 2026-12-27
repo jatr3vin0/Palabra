@@ -48,7 +48,9 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
     const match=targets.map(({key})=>pic?pic.backgroundImage.includes(key[0])&&key[1]===Math.round(-parseFloat(pic.backgroundPositionX)/parseFloat(pic.width))&&key[2]===Math.round(-parseFloat(pic.backgroundPositionY)/parseFloat(pic.height)):key===word)
     const h=__path.link.config.host,report=h.report
     window.answers=[];window.samples=[]
-    h.report=(...a)=>{if(a[1]!==null)answers.push(a);report(...a)}
+    const practice=h.practice
+    h.practice=(...a)=>{answers.push(a);practice(...a)}
+    h.report=(...a)=>{if(a[1]!==null)throw Error("Graded a first lesson");report(...a)}
     return {targets,match,word,id:h.nextWords(99).find(w=>w.es===word)?.id,en:bar.querySelector('[data-en]').textContent}
    })
    assert.equal(pair.match.filter(Boolean).length,1,JSON.stringify(pair))

@@ -45,13 +45,19 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashe
 
 ## What the player sees
 
-Steer the pilgrim left or right. He leaps into the seller for *vende*, then the seller turns into the magnet. All roads pair paintings with paintings, or words with words. Of 976 targets, 823 are illustrated, 151 have written signs and two have calendar signs. They all use the same jump. The bar shows a new word with its English. A wrong landing costs a heart or shield and reveals the right sign.
+Steer the pilgrim left or right. He leaps into the seller for *vende*, then the seller turns into the magnet. All roads pair paintings with paintings, or words with words. Of 976 targets, 823 are illustrated, 151 have written signs and two have calendar signs. They all use the same jump. The bar shows a new word with its English. The first guided try reveals the right sign without a penalty. A later wrong choice costs one heart or shield.
 
 ## Current check
 
 Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
 
-### Round three · Eight journeys
+### Independent review · codex-join and codex-engine
+
+- B1 fixed. Reproduced on *leche* at 19.70 s on Road 1. Present only once the signs are ready. A first try gives the correction and schedules recall without a grade, shield, heart or refill change. Applies to new tunnel words too. In the rerun the practice miss was free and the later *leche* answer counted. *Vende* also kept three hearts on its first miss, lost one on review and showed the correction on the last heart.
+- Spelling mismatch already gone in this build. The road form is kept for the voice and the canonical ID for both presentation and grading. The dictionary comparison now finds 120 differences including *fútbol*. In-memory link and store check with road-words passed all 976 presentations, 976 safe tries and 1,952 scored outcomes. A pending refresher at stage zero is taught safely. Road outcomes now pass the engine’s two-choice credit.
+- Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in 2a7cba99. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
+
+### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
 
