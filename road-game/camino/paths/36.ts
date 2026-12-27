@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const trellis=scenePath(36,'El Cenador del Perezoso','La Tierra Encantada','La Última Jornada',`
-El primer rebote|78
+El primer rebote|78|3|4
 2:58:4 24:75:8 17:67:12 6:60:16 18:68:20 36:75:24
 13:0:shard 23:4:hammock 48:8:ladder:16 51:16:hammock
-el sentido|Descubre el sentido de la flecha. Lleva el mapa al pájaro del este.|Busca la flecha que apunta a la derecha.|8:4:east 15:4:west:wrong 19:4:map:take 34:8:dove:bird
+el sentido|Descubre el sentido de la flecha. Lleva el mapa al pájaro del este.|Busca la flecha que apunta a la derecha.|8:4:east 15:4:west:wrong 19:4:map:take 28:8:dove:bird
 cambiar|Para cambiar la altura de la hamaca empuja la caja sobre el interruptor.|Empuja desde el lado del poste.|43:8:crate:push:55 62:12:lever
 de memoria|Recorre de memoria la ruta. Guía la luciérnaga al farol detrás de la primera hamaca.|Toma la luz de la rama.|49:12:firefly:take 38:12:lamp:light 24:16:flag:land
 la cumbre|Tira de la cuerda para elevar los peldaños hasta la cumbre y sube a la bandera.|Sube por el tallo de la izquierda.|12:16:chain:pull 24:16:sprout:climb:20 43:20:flag:land

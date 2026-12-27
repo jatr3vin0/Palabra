@@ -850,6 +850,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
+  if(s.paired&&s.trellis&&painter&&(p.art==='hammock'||p.art==='highVine')){
+   const bend=s.sag&&Math.abs(s.x-p.x)<1?.39:0
+   c.save();c.translate(X(p.x),Y(p.y-bend))
+   for(const side of [-1,1]){
+    c.save();c.translate(side*1.26*size,0);c.rotate(side*1.02)
+    painter.prop(c,'art:r-vine',size,2.57*size,t);c.restore()
+   }
+   painter.prop(c,'art:r-vinebasket',4*size,2.47*size,t)
+   c.restore()
+   continue
+  }
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
   if(p.art==='patrol'&&s.paired&&painter){
    const closed=!!(s.locks&1),feet=Y(p.y+(closed?1.66:0)),left=X(p.x)

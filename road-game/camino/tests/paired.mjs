@@ -522,3 +522,17 @@ for(const c of entries)if(!c.words){
  rescues++
 }
 assert(rescues>=14)
+
+// The hammock can hold a child who needs time to find Jump.
+{
+ const g=platform(entries.find(c=>c.id===36),1,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ g.reveal()
+ for(let i=0;i<7200;i++)g.step(1/120,1)
+ assert.ok(s.sag&&s.y===4&&s.phase===2,'waiting on the vine')
+ g.jump()
+ g.step(1/120,1)
+ g.releaseJump()
+ for(let i=0;i<420&&!s.n;i++)g.step(1/120,Math.sign(g.goal()[0]-s.x))
+ assert.equal(s.n,1,'one tap to the bird')
+}

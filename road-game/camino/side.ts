@@ -21,7 +21,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
   if(a?.[3]==='choice'&&s.x<7)return [4,0,'chain','climb',4];
   if(a?.[3]==='winches'&&s.winch===1)return [a[4]!,4,a[2],a[3],a[0]];
-  if(a?.[3]==='bird')return [a[0]+(s.paired&&s.abyss&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
+  if(a?.[3]==='bird')return [a[0]+(s.paired&&(s.abyss||s.trellis)&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
  const tray=(x:number)=>Math.cos((s.paired&&(s.inn||s.mounts)?s.enemyTime:s.clock)*(s.paired&&s.mounts?.77:2.25)+x*.24);
@@ -167,7 +167,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern||s.abyss)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
+ function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern||s.abyss||s.trellis)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
@@ -386,6 +386,12 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.arbor||s.abyss){for(const [l,r,h,gate] of zone().shelves)if(gate===7){const until=s.fracture.get(l);if(until&&s.clock>until+3)s.fracture.delete(l);else if(!until&&s.ground&&s.y===h&&s.x>=l&&s.x<=r){s.fracture.set(l,s.clock+(s.brace?4:1.35));s.brace=false;send("buzz")}}}
   if(s.garden&&s.y<.12){s.x=clamp(s.x+Math.sin(s.clock)*dt*.52,.4,zone().width-.4);s.water=.1}else if(s.garden)s.water=0
   if(s.abyss&&s.y<=0&&s.v< -12&&s.checkpoint[1]>=7&&y>=4&&s.n!==14){position(s.checkpoint[0],s.checkpoint[1]);flash("La red te devuelve");return}
+  // The first hammock holds the pilgrim until the jump, even if the
+  // thumb stays on Right. Later ones still give a small automatic bounce.
+  if(s.trellis&&s.paired&&!s.n&&op==='bird'&&s.ground&&s.y===4&&s.x>=22.25&&!s.stun){
+   s.sag=.23
+   if(!s.buffer){s.vx=0;return}
+  }
   if(s.trellis){if(s.sag>0){s.sag-=dt;if(s.buffer||s.sag<=0){s.v=s.buffer?19:13;s.jumps=1;s.sag=s.buffer=0;s.ground=false;s.stun=1.9;send("jump")}else return}
    else if(!s.stun&&s.ground&&items[s.room].some(p=>["hammock","highVine"].includes(p.art)&&near(p.x,p.y,.7))){s.sag=.23;flash('Salta para subir más');return}}
   if(s.city&&s.n===11&&!s.phase&&s.x<41&&s.x>37&&s.y>=5)s.wallTime=7;
@@ -532,7 +538,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(tile&&k==='U'&&near(x,y,.58)&&s.ground){
    down();send('autoPress');return
   }
-  if(s.abyss&&s.paired&&!s.n){
+  if((s.abyss||s.trellis)&&s.paired&&!s.n){
    if(op==='land'&&s.ground&&s.y===4&&s.x>17.42){s.x=17.42;s.vx=0}
    if(op==='land'&&s.y<2.3&&s.v<0&&s.x>17){
     s.v=16;s.jumps=1;s.ground=false;send('jump')
@@ -541,7 +547,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     down();send('autoPress');return
    }
   }
-  const pictureRun=s.paired&&!s.n&&(s.abyss&&(op==='use'||op==='take'||op==='bird')||s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.abyss||s.trellis)&&(op==='use'||op==='take'||op==='bird')||s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
