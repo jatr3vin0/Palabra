@@ -28,7 +28,14 @@ function clock(){
  window.noise=[];window.F=0;window.progressAt=0
 }
 
-function play({offset,skip}){
+function play({offset,skip,slips}){
+ // Optional stress run. Keep the road seed independent of the errors.
+ // Average one in five over many runs, allowing clusters after a good run.
+ function mistake(i){
+  if(!slips)return (i+offset)%5===0
+  slips=(Math.imul(slips,1664525)+1013904223)>>>0
+  return slips/4294967296<.2
+ }
  const memory=new Map(JSON.parse(sessionStorage.getItem('word-images')||'[]'))
  const pad=name=>document.querySelector('[aria-label="'+name+'"]')
  const lit=name=>pad(name)?.classList.contains('pal-lit')
@@ -87,7 +94,7 @@ function play({offset,skip}){
    if(!chosen&&F-since>=7){
     const key=pair?'word/'+word:memory.get(word),i=cards.findIndex(v=>v.key===key)
     if(i<0&&F-since<13)return
-    const wrong=(attempts.length+offset)%5===0
+    const wrong=mistake(attempts.length)
     const index=i<0?0:wrong?(i+1)%cards.length:i
     const name=index===0?'Izquierda':index===cards.length-1?'Derecha':'Adelante'
     button(91,name)
@@ -147,7 +154,7 @@ async function trip(){
     const host=__path.link.config.host,heard=host.heard
     host.heard=(name,...args)=>{noise.push([F,name]);heard(name,...args)}
    })
-   await p.evaluate(play,{offset:seed%5,skip:seed%10})
+   await p.evaluate(play,{offset:seed%5,skip:seed%10,slips:Number(env.SLIPS)||0})
    let end,cycles=0
    while(!end){
     if(env.TRACE&&cycles++%50===0)console.log(await p.evaluate(()=>[F,stopWalk().trace.slice(-2),stopWalk().attempts.slice(-1),stopWalk().events.slice(-1)]))

@@ -756,6 +756,14 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| The hand lit in an unreachable lane | 1, 25, 38 and depth roads | Carry the lane through pickup, accept a nearby early touch on contact and cancel it on a turn. | paired.mjs and road-walk |
+| Coins could never save an 80% listener | All | Correct decisions earn refill capacity, from one per four to one per 5½. A missed word still takes a heart or shield immediately. | paired.mjs and road-fair |
+| Next shelf or crate unclear | Side roads | Follow the path after landing, brake at drops and offer the jump for the nearest reachable shelf. Keep action cues on until used. | paired.mjs and road-walk |
+| A held button survived changing controls | 10 and shared pad | Release on entering a choice or tunnel and carry the dive only while the button stays down. | road-walk |
+| Rebound missed the other drum | 5 | Keep the cross-lane cue through the second jump. | road-walk with plain girl and armored boy |
+| Pot, underwater lamp or bench could be out of reach | 9, 29 and 38 | Wait at the grate, preserve upward speed and keep the hand reachable. | road-walk |
+| Review changed el escudo to escudo | 5 to 16 | Keep the engine’s ID and replay the most recent road form if recorded. | road-walk with plain girl |
+| A corrected miss came straight back | All | Clear on success, deduplicate outstanding returns and finish each correction before resuming. | road-walk and road-ear |
 | Second jump awarded before takeoff | 21 roads | Keep both arcs. Finish on landing and move the partner to the side. Renewed 21 paired tapes including the six older array scripts. | paired.mjs, paired-replay, road-landing |
 | Lit hand unreachable from the other lane at en vano | 38 and all first presses in depth | Reaching was restricted to later steps. Bind the tap to the nearby prop after steering. | paired.mjs both edges, held and tapped, monkey 38 p 23, paired-replay |
 | High bounce available only for 230 ms | 37 | Wait for the first jump. Keep the height on short taps. | paired.mjs, road-landing |
