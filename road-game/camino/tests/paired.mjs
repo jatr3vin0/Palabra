@@ -616,13 +616,14 @@ for(const id of [0,2,4,20,39]){
  assert(w.done)
 }
 
-// With no map or aim coordinates, follow the same arrows as the player.
+// Keep holding a requested direction during a jump or hand action. Pause
+// before a jump or change of direction. No map or aim coordinates.
 // Include the fountain, well, floating stones and the crate on the hill.
 {
  const g=platform(entries[2],3,()=>{}),s=g.s
  s.engaged=s.paired=true
  const cues=new Set()
- let last='',at=0
+ let last='',at=0,direction=0
  for(let i=0;i<48000&&!s.done;i++){
   const keys=g.padCues(),key=keys.join(' ')
   if(last!==key){at=i;last=key}
@@ -631,7 +632,8 @@ for(const id of [0,2,4,20,39]){
    if(keys.includes('up')){g.padJump();cues.add('up')}
    if(keys.includes('down')){g.padDown();cues.add('down')}
   }
-  const direction=active?Number(keys.includes('right'))-Number(keys.includes('left')):0
+  const ask=Number(keys.includes('right'))-Number(keys.includes('left'))
+  direction=active?ask:!keys.includes('up')&&direction===ask?direction:0
   g.step(1/120,g.padAxis(direction),active&&keys.includes('down'))
  }
  assert.equal(cues.size,2)
@@ -647,13 +649,13 @@ for(const id of [0,2,4,20,39]){
  assert(g.padCues().includes('down'))
  g.padDown()
  assert.equal(s.phase,0)
- for(let i=0;i<480;i++)g.step(1/120,g.padAxis(0),false)
+ for(let i=0;i<480;i++)g.step(1/120,g.padAxis(s.phase?0:1),false)
  assert.equal(s.phase,1)
  assert.equal(s.carry,'water')
 }
 
 // Rejoin a missed landing from below, without chasing an inaccessible
-// action. Test the drawing coordinates and follow the same illuminated pad.
+// action. Test the drawing coordinates and follow the same directions.
 for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92,0],[30,'idioma',0,36,0],[32,'plata',2,55,20],[33,'la evidencia',1,71,3],
  [10,'enero',1,108,0],
  [12,'debajo',1,37,0,'grape'],
@@ -676,7 +678,7 @@ for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana
  const guide=g.jumpGuide()
  assert(guide&&guide.base===y&&guide.y>y&&guide.y-y<=(word==='enero'?4.6:4.45),word)
  if(word==='camino')assert(guide.y<8.4)
- let last='',since=0
+ let last='',since=0,dir=0
  for(let i=0;i<2400&&s.n===n&&s.phase===phase;i++){
   const keys=g.padCues(),key=keys.join()
   if(last!==key){since=i;last=key}
@@ -684,7 +686,8 @@ for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana
    if(keys.includes('up'))g.padJump()
    if(keys.includes('down'))g.padDown()
   }
-  const dir=i-since>=42?+keys.includes('right')- +keys.includes('left'):0
+  const ask=+keys.includes('right')- +keys.includes('left')
+  dir=i-since>=42?ask:!keys.includes('up')&&dir===ask?dir:0
   g.step(1/120,g.padAxis(dir),keys.includes('down')&&i-since>=42)
  }
  assert(s.lives&& (s.n!==n||s.phase!==phase),word+' '+[s.x,s.y,s.phase,s.lives])
@@ -721,3 +724,25 @@ for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana
  assert.equal(g.breakAhead(),undefined)
  assert(g.padCues().includes('right'))
 }
+
+// The visible pad is advice only, even on roads with a special opening.
+for(const c of entries.filter(c=>!c.words)){
+ const g=platform(c,7,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ const start=s.x
+ for(let i=0;i<720;i++){
+  g.padCues()
+  assert.equal(g.padAxis(0),0,c.name)
+  g.step(1/120,0)
+ }
+ assert.equal(s.x,start,c.name)
+ for(const d of [1,-1]){
+  const before=s.x
+  for(let i=0;i<24;i++)g.step(1/120,g.padAxis(d))
+  assert((s.x-before)*d>0,c.name)
+  const stop=s.x
+  for(let i=0;i<120;i++)g.step(1/120,g.padAxis(0))
+  assert.equal(s.x,stop,c.name)
+ }
+}
+console.log('Manual walk, release and return on every side road')

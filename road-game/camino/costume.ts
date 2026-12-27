@@ -183,16 +183,16 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    const {x,y,start,back:land,approach,clock,k,w,h}=s.flight
    const x0=spot.e/k,y0=spot.f/k,scale=heroSpot.long/k
    const progress=start-land
-   const mid=w/2,base=Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735))
-   const advance=approach*(1-land)
+   const mid=back?w/2:x0,base=back?Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735)):y0
+   const advance=back?approach*(1-land):0
    const feet=y0+(base-y0)*advance
    const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
    const px=x0+(mid-x0)*advance+(x-mid)*progress
    const py=feet+(y+TALL*sz-base)*progress*(2-progress)
    const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
-   const dir=heading<0?-1:1
-   const moving=approach<1||progress>0
+   const dir=!back&&!progress?s.dir:heading<0?-1:1
+   const moving=back&&approach<1||progress>0
    const view=back&&!progress?'rear':'side'
    const f=progress>0?(land>0?12:start<.65?10:11):moving?RUNS[view][Math.floor(clock*13)%RUNS[view].length]:8
    heroSpot.x=px*k;heroSpot.y=py*k;heroSpot.k=heroSpot.long=sz*k;heroSpot.dir=view==='side'?dir:0;heroSpot.run=moving&&!progress

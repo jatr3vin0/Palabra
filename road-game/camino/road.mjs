@@ -2456,16 +2456,16 @@ function robe(c                         ,s    ,back=false){
    const {x,y,start,back:land,approach,clock,k,w,h}=s.flight
    const x0=spot.e/k,y0=spot.f/k,scale=heroSpot.long/k
    const progress=start-land
-   const mid=w/2,base=Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735))
-   const advance=approach*(1-land)
+   const mid=back?w/2:x0,base=back?Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735)):y0
+   const advance=back?approach*(1-land):0
    const feet=y0+(base-y0)*advance
    const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
    const px=x0+(mid-x0)*advance+(x-mid)*progress
    const py=feet+(y+TALL*sz-base)*progress*(2-progress)
    const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
-   const dir=heading<0?-1:1
-   const moving=approach<1||progress>0
+   const dir=!back&&!progress?s.dir:heading<0?-1:1
+   const moving=back&&approach<1||progress>0
    const view=back&&!progress?'rear':'side'
    const f=progress>0?(land>0?12:start<.65?10:11):moving?RUNS[view][Math.floor(clock*13)%RUNS[view].length]:8
    heroSpot.x=px*k;heroSpot.y=py*k;heroSpot.k=heroSpot.long=sz*k;heroSpot.dir=view==='side'?dir:0;heroSpot.run=moving&&!progress
@@ -5429,7 +5429,7 @@ mensaje|Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.|Llev
                                                                                        
 function platform(course         ,seed       ,send                               ,armor           ={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[]                    ,
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -5449,8 +5449,10 @@ function platform(course         ,seed       ,send                              
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1||s.abyss&&s.n>=1)
  const fallY=(p    )=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
+ const authoredCoins=new Set        ()
  const items=course.sections.map((a,i)=>{
   const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
+  for(const prop of row)if(prop.art==='coin')authoredCoins.add(prop)
   for(let x=2+(i+seed)%3;x<a.width;x+=3){
    if(a.pits?.some(([l,r])=>l<x&&x<r)&&!a.shelves.some(([l,r])=>l<=x&&x<=r))continue;
    const shelf=a.shelves.filter(([l,r])=>l<=x&&x<=r).at(-1);
@@ -5460,6 +5462,22 @@ function platform(course         ,seed       ,send                              
  });
  if(climb)for(const [i,a] of course.sections.entries())for(const [l,r,h] of a.shelves){
    for(let j=l+1+seed%3;j<r;j+=4)if(!items[i].some(p=>Math.abs(j-p.x)<1&&p.y>h&&p.y<h+1))items[i].push({x:j,y:h+.65,art:'coin',opt:0,taken:false})
+ }
+ // Scatter small caches instead of tracing a route. Keep every coin a
+ // separate pickup, on its own floor, including the coins on high shelves.
+ for(const row of items){
+  const caches=new Map                   ()
+  for(const p of row)if(p.art==='coin'&&!authoredCoins.has(p)){
+   const key=p.y+':'+Math.floor(p.x/10)
+   const cache=caches.get(key)??[]
+   cache.push(p);caches.set(key,cache)
+  }
+  for(const cache of caches.values()){
+   const x=cache[Math.floor(cache.length/2)].x
+   for(const [i,p] of cache.entries()){
+    p.x=x;p.y+=Math.min(.38,.14*i)
+   }
+  }
  }
  const vent=(p           )=>(s.clock+seed*.29+p.x*.16)%5;
  const heat=(x       )=>s.clean||s.room===4&&((s.valves&(x<45?1:x<75?2:4))||s.valves===7)||s.room===2&&s.jam&&x===23?0:(s.clock+x*.09+seed*.28)%4.1;
@@ -5834,11 +5852,12 @@ function platform(course         ,seed       ,send                              
   // Keep the partner in view through both arcs, then grade the landing.
   if(s.paired&&op==='bird'&&hold&&near(x,y)&&(!peak||Math.cos(s.clock*2)>=-.3)){down();return}
   if(s.paired&&op==='echo'){
+   // A tolling bell stops forward pressure, never pulls a player back.
+   if((s.echo||s.ground&&near(x,y,.58))&&axis>0){axis=0;s.vx=0}
    if(s.echo===2){
     s.buffer=0
     if(s.ground){s.echo=0;earn();return}
    }
-   if(s.echo||s.ground&&near(x,y,.58))axis=clamp((x-s.x)*3-s.vx*.07,-1,1)
   }
   // One call summons the next car. Walking away cancels the call.
   if(requestedCage>=0){
@@ -5854,7 +5873,7 @@ function platform(course         ,seed       ,send                              
   if(peak&&op==='fork'&&s.y>=12&&s.x>=23){earn();return}
   if(peak&&s.room===2&&s.y<=0&&s.v< -10){position(2,0);flash('La red te devuelve');return}
   if(s.arbor||s.abyss){for(const [l,r,h,gate] of zone().shelves)if(gate===7){const until=s.fracture.get(l);if(until&&s.clock>until+3)s.fracture.delete(l);else if(!until&&s.ground&&s.y===h&&s.x>=l&&s.x<=r){s.fracture.set(l,s.clock+(s.brace?4:1.35));s.brace=false;send("buzz")}}}
-  if(s.garden&&s.y<.12){s.x=clamp(s.x+Math.sin(s.clock)*dt*.52,.4,zone().width-.4);s.water=.1}else if(s.garden)s.water=0
+  if(s.garden&&s.y<.12){if(!s.paired)s.x=clamp(s.x+Math.sin(s.clock)*dt*.52,.4,zone().width-.4);s.water=.1}else if(s.garden)s.water=0
   if(s.abyss&&s.y<=0&&s.v< -12&&s.checkpoint[1]>=7&&y>=4&&s.n!==14){position(s.checkpoint[0],s.checkpoint[1]);flash("La red te devuelve");return}
   // The first hammock holds the pilgrim until the jump, even if the
   // thumb stays on Right. Later ones still give a small automatic bounce.
@@ -6269,7 +6288,7 @@ function platform(course         ,seed       ,send                              
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
   return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
  }
- let brakeUntil=0,lastStop='',padLift=0
+ let padLift=0
  function padJump(){
   const [,y]=goal()
   jump()
@@ -6282,18 +6301,9 @@ function platform(course         ,seed       ,send                              
   }
  }
  function padAxis(axis       ){
-  if(s.ladder||s.travel||s.cart||s.boat||s.loop||s.pair||s.projectile||s.delay)return axis
-  const {dx,edge,run}=footing()
-  // Continue the run from the sign. The child can steer either way,
-  // or let go to line up the jump or action on the approach.
-  if(!axis)axis=clamp(dx*2-s.vx*.07,-1,1)
-  if(run)return axis
-  if(lastStop!==s.n+'-'+s.phase&&s.clock<brakeUntil&&axis*dx<0){s.vx=0;return 0}
-  if(goal()[3]==='smash'&&s.ground&&!s.buffer&&Math.abs(dx)<1.4){s.vx=0;return 0}
-  if(edge&&!s.buffer&&axis*dx>0){s.vx=0;return 0}
-  const key=s.n+'-'+s.phase
-  if(Math.abs(dx)<1.45&&axis*dx>0&&lastStop!==key){lastStop=key;brakeUntil=s.clock+1.76}
-  if(lastStop===key&&s.clock<brakeUntil&&Math.abs(dx)<1.15)return clamp(dx*2-s.vx*.07,-1,1)
+  // No destination steering. Release stops a walk at the thumb, while
+  // jumps, rides and wall rebounds retain their own momentum.
+  if(!axis&&s.ground&&!s.cart&&!s.wall)s.vx=0
   return axis
  }
  // Use exactly the same takeoff for the strip, pad, arrow and camera.
@@ -6330,7 +6340,7 @@ function platform(course         ,seed       ,send                              
   else if(down)keys.push('down')
   return keys
  }
- return {s,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -6340,7 +6350,7 @@ function platform(course         ,seed       ,send                              
 
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
 // a single frame: the player touched the milk and stood in another picture. Now both glide to their new value.
-                                                                                                                           
+                                                                                                                                             
 const lenses=new WeakMap             ()
 function sideView(c                         ,g                            ,W       ,H       ){
  const {s,zone,task,goal,items}=g,pen=ink(c);
@@ -6382,12 +6392,16 @@ function sideView(c                         ,g                            ,W    
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
  // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
  const middle=signFilter&&W>H
- const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
+ const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v+.94,s.x-.94)
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
  const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y       )=>signFilter&&y>-size?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
- const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
+ const normal=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
+ // If a choice would cover the hero, ease the entire floor down with
+ // him. The actor never travels to a separate waiting spot.
+ const clearance=s.picking?Math.max(0,s.y*size+H*(W>H?.82:.75)-normal):0
+ const base=normal+(lens.clearance=(lens.clearance??0)+(clearance-(lens.clearance??0))*(1-Math.exp(-dt*10)))
  const X=(x       )=>(x-cx)*size,Y=(y       )=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
  const painted=still=!!painter?.back(c,W,H,s.level,s.room,cx*size*.22,clamp(s.y/26,0,1))
@@ -7042,7 +7056,7 @@ function sideView(c                         ,g                            ,W    
   }
   for(const [x,y,bit] of [[24,0,1],[49,0,2],[34,4,4],[39,8,8],[24,4,16],[57,0,32]]){
    at(X(x),Y(y),size*.017,()=>draw(s.locks&bit?'arch':'door'));
-   if(s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
+   if(!s.paired&&s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
    else if(s.locks&bit)star(X(x),Y(y+2.45),size*.24,yellow)
   }
   at(X(34),Y(0),size*.022,()=>draw('fountain'));
@@ -7305,7 +7319,7 @@ function sideView(c                         ,g                            ,W    
     paint(p.x,p.y,'vent');
     const pulse=g.vent(p);
     if(!s.clean){
-     if(pulse>4.1)text('↑',X(p.x),Y(.4),size,yellow);
+     if(pulse>4.1)oval(X(p.x),Y(.12),size*.72,size*.19,yellow);
      if(pulse<1.4)for(let i=0;i<11;i++)paint(p.x+Math.sin(i*48)*.8,(pulse*4+i/3)%4,'dust',.9)
     }
   }else if(p.art==='fall'){
@@ -7339,14 +7353,14 @@ function sideView(c                         ,g                            ,W    
     const up=s.ladder&&s.lift&&s.x===p.x?s.y-p.y:s.court?s.returnLift:0;
     paint(p.x,p.y+up,'lift');paint(p.x+1.5,p.opt -up,'rock')
    }
-   text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
+   if(!s.paired)text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
   }else if(p.art==='ladder'){
    if(!painter?.ladder(c,X(p.x),Y(p.y),Y(p.opt +.35),size*1.05)){
    for(let j=p.y;j<p.opt ;j+=.35)line(cream,3,X(p.x-.4),Y(j),X(p.x+.4),Y(j));
    for(let d of [-1,1])line(brown,5,X(p.x+d*.4),Y(p.y),X(p.x+d*.4),Y(p.opt ))
    }
    }else paint(p.x,p.y,p.art);
-  if(['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
+  if(!s.paired&&['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
  }
  dimRoom('ovens',s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1&&!s.lit,'#25192e',.52);
  if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===3&&!s.lit)paint(21,2.7,'ice',1.6);
@@ -7557,13 +7571,12 @@ function sideView(c                         ,g                            ,W    
    oval(x,y,r*.9,r*.9,'#ffa928')
    c.save();c.beginPath();c.arc(x,y,r,t*4,t*4+4.75)
    c.strokeStyle='#fffae2';c.lineWidth=3;c.stroke();c.restore()
-   text('↓',x,y,size*.74,shade)
+   if(s.stuck)text('↓',x,y,size*.74,shade)
   }
-  if(op==='push'){
+  if(op==='push'&&s.stuck){
    const dir=Math.sign(arg -tx),back=gx-1.1*dir
    rim(back,ty,.64)
    rim(arg ,ty,1.08+.1*Math.sin(t*5))
-   if(Math.abs(back-s.x)>1.1)text(dir>0?'→':'←',X(back),seen(Y(ty+.57)),size*.86,cream)
   }
  }
  if(s.paired&&painter&&!s.picking){
@@ -7582,13 +7595,6 @@ function sideView(c                         ,g                            ,W    
     c.save();c.globalAlpha=Math.sin(Math.PI*f)
     c.translate(X(gx+.87*Math.sin(j*4+f)),Y(gy+.33+1.84*f))
     painter.prop(c,'star',size*.31,size*.31,t);c.restore()
-   }
-  }
-  if(s.level===28&&k==='bag'&&X(gx)>-size&&X(gx)<W+7*size){
-   for(let j=0;j<5;j++){
-    const f=((t*.67+j*.127)%1)
-    c.save();c.translate(X(gx-7+7*f),Y(4.6+Math.sin(f*Math.PI)*1.76))
-    c.globalAlpha=Math.min(1,8*f,8*(1-f));painter.prop(c,'coin',size*.55,size*.55,t);c.restore()
    }
   }
   if(s.roofs&&k==='gust'&&m==='guard'){
@@ -7631,22 +7637,6 @@ function sideView(c                         ,g                            ,W    
    painter.prop(c,'jug',size*1.22,size*1.22,t);c.restore()
   }
  }
- if(hop&&painter){
-  rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
-  rim(hop.x,hop.y,.78)
-  // A small traveling arc, independent of the player's choice of sign.
-  for(let i=0;i<4;i++){
-   const f=(t*.97+i/4)%1
-   const x=X(hop.from+(hop.x-hop.from)*f),y=Y(hop.base+(hop.y-hop.base)*f+Math.sin(f*Math.PI)*1.36+.24)
-   if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
-   c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
-   const boot=s.maul&&goal()[2]==='shield'
-   const token=s.inn&&goal()[2]==='gust'?'shield':boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
-   const width=size*(boot||token==='pants'?.65:.44)
-   if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
-   painter.prop(c,token,width,width,t);c.restore()
-  }
- }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.tombs&&m==='bird'&&s.paired&&painter){
@@ -7685,7 +7675,7 @@ function sideView(c                         ,g                            ,W    
    continue
   }
   if(m==='cage'&&s.paired&&painter){
-   if(!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
+   if(!s.paired&&!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
    continue
   }
   if(s.roots&&s.paired&&painter&&m==='climb'&&k==='chain'){
@@ -7705,7 +7695,7 @@ function sideView(c                         ,g                            ,W    
   }
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
-  oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
+  if(!s.paired)oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
     if(s.bath&&s.paired&&painter){
      if(!s.boat){
       c.save();c.translate(X(u),Y(y-.79+.09*Math.sin(t*5)))
@@ -7720,7 +7710,7 @@ function sideView(c                         ,g                            ,W    
    const offset=s.level===2&&Math.abs(u-s.x)<.73&&Math.abs(floor-s.y)<1&&['arrowKey','squareKey','milk','egg','salt','leaves','relic','bread','soup','orange','wheat'].includes(k)?1.69:!lift&&!riding&&Math.abs(u-s.x)<.63&&Math.abs(floor-s.y)<.9&&['leaves','bread','coin','chain','seed','dust','key','apple'].includes(k)?1.74:0
    at(X(treating&&m===op?patient:u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
-  if(hop||!s.trace&&alternatives.length)continue
+  if(s.paired||hop||!s.trace&&alternatives.length)continue
   if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,seen(Y(y+2.1))-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),seen(Y(y+2.1)),13,cream)};continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg <tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
@@ -7774,19 +7764,41 @@ function sideView(c                         ,g                            ,W    
   painter.prop(c,'bandage',size*.87,size*.87,t);c.restore()
  }
  const dx=op==='toss'?arg :gx;
- if(!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
+ if(!s.paired&&!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
  const px=hop?X(hop.from):X(gx),py=hop?Y(hop.base+.4):Y(aim)
  const underPad=hop&&W>H&&py>H*.63&&(px<W*.3||px>W*.7)
- if(!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(underPad||px<8||px>W-8||py<size||py>H-5)){
+ if(!s.paired&&!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(underPad||px<8||px>W-8||py<size||py>H-5)){
   const dir=hop?Math.atan2(py-Y(s.y+.4),px-X(s.x)):Math.atan2(py-H*.5,px-W*.5)
   const edgeX=clamp(px,30,W-30),edgeY=clamp(py,Math.max(top+22,H*.18),H*(hop?.56:.82))
   oval(edgeX,edgeY,20,20,'#102636ed')
   c.save();c.translate(edgeX,edgeY);c.rotate(dir)
   poly('#ffe199',12,0,-7,-9,-3,0,-7,9);c.restore()
  }
- if(!s.picking&&!hop&&s.trace){
+ if(!s.paired&&!s.picking&&!hop&&s.trace){
   c.save();c.setLineDash([8,7]);line('#ffe35d',4,X(s.x),Y(s.y+.6),clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78));c.restore();
   star(clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78),12,yellow)
+ }
+ // One quiet directional hint after a stall. Walk to the takeoff first,
+ // then show the jump. Never draw a coin or point through a word choice.
+ if(s.paired&&s.stuck&&!s.picking&&s.ground){
+  const step=g.footing(),walk=hop&&Math.abs(s.x-hop.from)>.72
+  const x=hop?(walk?hop.from:hop.x):step.x,y=hop?(walk?hop.base:hop.y):step.y
+  const jump=!walk&&(hop||step.up),near=Math.abs(x-s.x)<.72&&!jump
+  const sx=X(s.x),sy=Y(s.y+1.1)
+  const d=Math.sign(x-s.x)
+  const ax=clamp(near?sx:sx+d*Math.min(size*3.15,Math.abs(X(x)-sx)),17,W-17)
+  const ay=clamp(near?sy-size*1.25:jump?sy-size*1.7:sy,top+22,H*.7)
+  const bx=near?ax:sx,by=near?ay-size*1.35:sy
+  const angle=near?Math.PI/2:Math.atan2(ay-by,ax-bx)
+  c.save();c.translate(ax,ay);c.rotate(angle);c.lineCap=c.lineJoin='round'
+  c.globalAlpha=.9+.1*Math.sin(t*4)
+  const len=clamp(Math.hypot(ax-bx,ay-by)-size*.68,32,86)
+  for(const [color,width] of [['#103748',7],['#a8ffff',3.6]]         ){
+   c.lineWidth=width;c.strokeStyle=color
+   c.setLineDash([.5,11]);c.beginPath();c.moveTo(-13,0);c.lineTo(-len,0);c.stroke()
+   c.setLineDash([]);c.beginPath();c.moveTo(-9,-8);c.lineTo(0,0);c.lineTo(-9,8);c.stroke()
+  }
+  c.restore()
  }
  if(s.saveFx)oval(X(s.x),Y(s.y+.8),size,size*1.1,'#82eaff7f');
  const note=s.saveFx?(s.saveType==='shield'?'Escudo · Corazón protegido':'Casco · Rescate'):s.delay?task()[2]:s.note?s.notice:'';
@@ -20596,7 +20608,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  let thumb=-1,lane=0
  const dock=course.id===0,row=dock&&!view
  const steerLane=(x       )=>x<120?-1:x<240?0:1
- function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
+ // Walking into a question must not choose for the child. Choosing a
+ // sign must not walk off a ledge or answer the next sign either.
+ let releaseLeft=false,releaseRight=false,idle=0
+ function clear(){
+  if(side){s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right}
+  thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
@@ -20630,7 +20647,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  }
  function act(){gesturing(lastCue.grip||'✋',toward());if(onFoot())game.padDown();else controls().down()}
  const input={
-  setLeft(v        ){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
+  setLeft(v        ){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v        ){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
@@ -20716,6 +20733,20 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   return game.task()[3].some((b    )=>{const d=b.z+s.n*length-s.z;return d>-1&&d<7})
  }
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
+ // A ride or a jump finishes before a sign can take the controls.
+ const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
+ let stepKey='',best=Infinity,stand=0
+ function checkProgress(dt       ){
+  const key=s.room+'-'+s.n+'-'+s.phase
+  const [x,y,,op,end]=game.goal()
+  const gap=Math.hypot((op==='toss'||op==='push'?end:x)-s.x,y-s.y)
+  // Count real play time, independent of road speed. Wiggling under a
+  // missed ledge should still earn help with the way back up.
+  if(key!==stepKey||s.delay||landed()&&(gap<best-.24||s.y>stand+.6)){
+   stepKey=key;best=gap;stand=s.y;idle=0
+  }else idle+=dt
+  s.stuck=idle>=5&&landed()&&Math.abs(s.vx)<.12
+ }
  function coaching(dt       ){
   if(s.done||show?.busy()||gateway||study.open||fork)return
   if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
@@ -21001,10 +21032,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(game.goal()[3]==='bounce'&&!s.ground)now.es=''
   }
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
-  // Do not ask the player to steer past the landing while in the air.
-  // Each of these flights already carries the jump to a fixed mark.
-  if(roofLift()||letterRun()||echoHill()||balcony()||warning()||guideChild()||tune()||lily()||hanging()||cross()){
+  if(light&&side&&!extra){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
+   if(s.stuck&&(!s.ground||Math.abs(s.vx)>.12))s.stuck=false
+   if(s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
@@ -21115,7 +21146,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
   if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
-    &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay
+    &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
   if(ready&&turns.length===1&&playTime<19.3)lateReview()
   if(ready&&turns.length>1){
    const group=turns.shift() 
@@ -21149,6 +21180,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
+  if(light&&side&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
   if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
   acc+=clamp((ms-previous)/1000,0,.085)*(rhythm&&!extra?actionRate:welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
@@ -21159,63 +21191,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(!move&&(runway()||(candle()||seedRun())&&!s.phase))move=1
-   if(candle()&&s.phase===2&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   // Roll to the edge, then carry the jump to the frame. A player
-   // who wants to go back can still steer with either thumb.
-   // Glide to a safe takeoff point. A tap anywhere along the
-   // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
-   if((lookout()||trialJump()||windowLift()||lambFerry()&&!s.n)&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(spelling()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(cliffMail()&&!move){
-    const edge=s.phase===2&&s.ground&&s.y===4&&!s.buffer
-    move=clamp(((edge?17.41:game.goal()[0])-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(firstLift()&&!move)move=clamp((game.goal()[0]-.52-s.x)*3-s.vx*.07,-1,1)
-   if((welcome()||canopy())&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(crank()&&!move)move=clamp(((s.phase?28:21)-s.x)*3-s.vx*.07,-1,1)
-   if(supper()&&!move)move=s.phase===2?clamp((34-s.x)*3-s.vx*.07,-1,1):1
-   if(echoThrow()&&!move){
-    const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(balcony()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(light&&s.lions&&!extra&&target!==null&&!s.phase&&s.z-s.n*length<4.44&&thumb===-1&&!axis){
     move=clamp(-s.x*3-s.vx*.07,-1,1)
-   }
-   if(warning()&&!move){
-    const aim=s.ground&&s.y<2&&!s.buffer?game.goal()[0]-3.3:game.goal()[0]
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(letterRun()&&!move){
-    const wait=s.ground&&!s.buffer
-    const aim=s.phase?(wait&&s.y<5?16.6:Math.max(18.6,game.goal()[0])):wait&&s.y<3?10.9:14
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(roofLift()&&!move){
-    const aim=s.phase?(s.ground&&!s.buffer?17.65:20):(!s.y&&!s.buffer?5:9)
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(guideChild()&&!move)move=s.phase===1?clamp((23-s.x)*3-s.vx*.07,-1,1):1
-   if(echoHill()&&!move){
-    const landing=s.phase?19:8
-    const waiting=s.ground&&!s.buffer&&(s.phase?s.y<3:s.y<1)
-    const aim=waiting?landing-4.35:landing
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(cross()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(tune()&&!move){
-    const x=game.goal()[0]-(!s.y&&!s.buffer?4.5:0)
-    move=clamp((x-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(lily()&&!move){
-    const x=s.phase===1&&!s.y&&!s.buffer?9.4:game.goal()[0]
-    move=s.phase===0?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(hanging()&&!move){
-    const x=game.goal()[0]-(s.phase===2&&!s.y&&!s.buffer?5.1:0)
-    move=s.phase<2?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
    }
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
@@ -21241,7 +21219,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
    if(script){play();if(!script)break}
-   else controls().step(1/120,onFoot()?game.padAxis(move):move,held)
+   else controls().step(1/120,side&&!extra?game.padAxis(view?axis:move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
    if(coasting&&s.phase>0&&game.goal()){
     // The current carries the bread to the ducks. Let the child make

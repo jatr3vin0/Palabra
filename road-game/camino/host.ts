@@ -578,7 +578,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  let thumb=-1,lane=0
  const dock=course.id===0,row=dock&&!view
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
- function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
+ // Walking into a question must not choose for the child. Choosing a
+ // sign must not walk off a ledge or answer the next sign either.
+ let releaseLeft=false,releaseRight=false,idle=0
+ function clear(){
+  if(side){s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right}
+  thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
@@ -612,7 +617,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  function act(){gesturing(lastCue.grip||'✋',toward());if(onFoot())game.padDown();else controls().down()}
  const input={
-  setLeft(v:boolean){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
+  setLeft(v:boolean){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
@@ -698,6 +703,20 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   return game.task()[3].some((b:any)=>{const d=b.z+s.n*length-s.z;return d>-1&&d<7})
  }
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
+ // A ride or a jump finishes before a sign can take the controls.
+ const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
+ let stepKey='',best=Infinity,stand=0
+ function checkProgress(dt:number){
+  const key=s.room+'-'+s.n+'-'+s.phase
+  const [x,y,,op,end]=game.goal()
+  const gap=Math.hypot((op==='toss'||op==='push'?end:x)-s.x,y-s.y)
+  // Count real play time, independent of road speed. Wiggling under a
+  // missed ledge should still earn help with the way back up.
+  if(key!==stepKey||s.delay||landed()&&(gap<best-.24||s.y>stand+.6)){
+   stepKey=key;best=gap;stand=s.y;idle=0
+  }else idle+=dt
+  s.stuck=idle>=5&&landed()&&Math.abs(s.vx)<.12
+ }
  function coaching(dt:number){
   if(s.done||show?.busy()||gateway||study.open||fork)return
   if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
@@ -983,10 +1002,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(game.goal()[3]==='bounce'&&!s.ground)now.es=''
   }
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
-  // Do not ask the player to steer past the landing while in the air.
-  // Each of these flights already carries the jump to a fixed mark.
-  if(roofLift()||letterRun()||echoHill()||balcony()||warning()||guideChild()||tune()||lily()||hanging()||cross()){
+  if(light&&side&&!extra){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
+   if(s.stuck&&(!s.ground||Math.abs(s.vx)>.12))s.stuck=false
+   if(s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
@@ -1097,7 +1116,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
   if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift()!)
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
-    &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay
+    &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
   if(ready&&turns.length===1&&playTime<19.3)lateReview()
   if(ready&&turns.length>1){
    const group=turns.shift()!
@@ -1131,6 +1150,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
+  if(light&&side&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
   if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
   acc+=clamp((ms-previous)/1000,0,.085)*(rhythm&&!extra?actionRate:welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
@@ -1141,63 +1161,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(!move&&(runway()||(candle()||seedRun())&&!s.phase))move=1
-   if(candle()&&s.phase===2&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   // Roll to the edge, then carry the jump to the frame. A player
-   // who wants to go back can still steer with either thumb.
-   // Glide to a safe takeoff point. A tap anywhere along the
-   // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
-   if((lookout()||trialJump()||windowLift()||lambFerry()&&!s.n)&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(spelling()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(cliffMail()&&!move){
-    const edge=s.phase===2&&s.ground&&s.y===4&&!s.buffer
-    move=clamp(((edge?17.41:game.goal()[0])-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(firstLift()&&!move)move=clamp((game.goal()[0]-.52-s.x)*3-s.vx*.07,-1,1)
-   if((welcome()||canopy())&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(crank()&&!move)move=clamp(((s.phase?28:21)-s.x)*3-s.vx*.07,-1,1)
-   if(supper()&&!move)move=s.phase===2?clamp((34-s.x)*3-s.vx*.07,-1,1):1
-   if(echoThrow()&&!move){
-    const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(balcony()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(light&&s.lions&&!extra&&target!==null&&!s.phase&&s.z-s.n*length<4.44&&thumb===-1&&!axis){
     move=clamp(-s.x*3-s.vx*.07,-1,1)
-   }
-   if(warning()&&!move){
-    const aim=s.ground&&s.y<2&&!s.buffer?game.goal()[0]-3.3:game.goal()[0]
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(letterRun()&&!move){
-    const wait=s.ground&&!s.buffer
-    const aim=s.phase?(wait&&s.y<5?16.6:Math.max(18.6,game.goal()[0])):wait&&s.y<3?10.9:14
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(roofLift()&&!move){
-    const aim=s.phase?(s.ground&&!s.buffer?17.65:20):(!s.y&&!s.buffer?5:9)
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(guideChild()&&!move)move=s.phase===1?clamp((23-s.x)*3-s.vx*.07,-1,1):1
-   if(echoHill()&&!move){
-    const landing=s.phase?19:8
-    const waiting=s.ground&&!s.buffer&&(s.phase?s.y<3:s.y<1)
-    const aim=waiting?landing-4.35:landing
-    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(cross()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
-   if(tune()&&!move){
-    const x=game.goal()[0]-(!s.y&&!s.buffer?4.5:0)
-    move=clamp((x-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(lily()&&!move){
-    const x=s.phase===1&&!s.y&&!s.buffer?9.4:game.goal()[0]
-    move=s.phase===0?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
-   }
-   if(hanging()&&!move){
-    const x=game.goal()[0]-(s.phase===2&&!s.y&&!s.buffer?5.1:0)
-    move=s.phase<2?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
    }
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
@@ -1223,7 +1189,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
    if(script){play();if(!script)break}
-   else controls().step(1/120,onFoot()?game.padAxis(move):move,held)
+   else controls().step(1/120,side&&!extra?game.padAxis(view?axis:move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
    if(coasting&&s.phase>0&&game.goal()){
     // The current carries the bread to the ducks. Let the child make

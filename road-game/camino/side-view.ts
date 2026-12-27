@@ -5,7 +5,7 @@ import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
 // a single frame: the player touched the milk and stood in another picture. Now both glide to their new value.
-type Lens={room:number,size:number,look:number,aim:number,ms:number,water?:number,giant?:number,dim?:Record<string,number>}
+type Lens={room:number,size:number,look:number,aim:number,ms:number,clearance?:number,water?:number,giant?:number,dim?:Record<string,number>}
 const lenses=new WeakMap<object,Lens>()
 export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform>,W:number,H:number){
  const {s,zone,task,goal,items}=g,pen=ink(c);
@@ -47,12 +47,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
  // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
  const middle=signFilter&&W>H
- const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
+ const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v+.94,s.x-.94)
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
  const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter&&y>-size?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
- const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
+ const normal=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
+ // If a choice would cover the hero, ease the entire floor down with
+ // him. The actor never travels to a separate waiting spot.
+ const clearance=s.picking?Math.max(0,s.y*size+H*(W>H?.82:.75)-normal):0
+ const base=normal+(lens.clearance=(lens.clearance??0)+(clearance-(lens.clearance??0))*(1-Math.exp(-dt*10)))
  const X=(x:number)=>(x-cx)*size,Y=(y:number)=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
  const painted=still=!!painter?.back(c,W,H,s.level,s.room,cx*size*.22,clamp(s.y/26,0,1))
@@ -707,7 +711,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   for(const [x,y,bit] of [[24,0,1],[49,0,2],[34,4,4],[39,8,8],[24,4,16],[57,0,32]]){
    at(X(x),Y(y),size*.017,()=>draw(s.locks&bit?'arch':'door'));
-   if(s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
+   if(!s.paired&&s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
    else if(s.locks&bit)star(X(x),Y(y+2.45),size*.24,yellow)
   }
   at(X(34),Y(0),size*.022,()=>draw('fountain'));
@@ -970,7 +974,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     paint(p.x,p.y,'vent');
     const pulse=g.vent(p);
     if(!s.clean){
-     if(pulse>4.1)text('↑',X(p.x),Y(.4),size,yellow);
+     if(pulse>4.1)oval(X(p.x),Y(.12),size*.72,size*.19,yellow);
      if(pulse<1.4)for(let i=0;i<11;i++)paint(p.x+Math.sin(i*48)*.8,(pulse*4+i/3)%4,'dust',.9)
     }
   }else if(p.art==='fall'){
@@ -1004,14 +1008,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     const up=s.ladder&&s.lift&&s.x===p.x?s.y-p.y:s.court?s.returnLift:0;
     paint(p.x,p.y+up,'lift');paint(p.x+1.5,p.opt!-up,'rock')
    }
-   text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
+   if(!s.paired)text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
   }else if(p.art==='ladder'){
    if(!painter?.ladder(c,X(p.x),Y(p.y),Y(p.opt!+.35),size*1.05)){
    for(let j=p.y;j<p.opt!;j+=.35)line(cream,3,X(p.x-.4),Y(j),X(p.x+.4),Y(j));
    for(let d of [-1,1])line(brown,5,X(p.x+d*.4),Y(p.y),X(p.x+d*.4),Y(p.opt!))
    }
    }else paint(p.x,p.y,p.art);
-  if(['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
+  if(!s.paired&&['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
  }
  dimRoom('ovens',s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1&&!s.lit,'#25192e',.52);
  if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===3&&!s.lit)paint(21,2.7,'ice',1.6);
@@ -1222,13 +1226,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    oval(x,y,r*.9,r*.9,'#ffa928')
    c.save();c.beginPath();c.arc(x,y,r,t*4,t*4+4.75)
    c.strokeStyle='#fffae2';c.lineWidth=3;c.stroke();c.restore()
-   text('↓',x,y,size*.74,shade)
+   if(s.stuck)text('↓',x,y,size*.74,shade)
   }
-  if(op==='push'){
+  if(op==='push'&&s.stuck){
    const dir=Math.sign(arg!-tx),back=gx-1.1*dir
    rim(back,ty,.64)
    rim(arg!,ty,1.08+.1*Math.sin(t*5))
-   if(Math.abs(back-s.x)>1.1)text(dir>0?'→':'←',X(back),seen(Y(ty+.57)),size*.86,cream)
   }
  }
  if(s.paired&&painter&&!s.picking){
@@ -1247,13 +1250,6 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     c.save();c.globalAlpha=Math.sin(Math.PI*f)
     c.translate(X(gx+.87*Math.sin(j*4+f)),Y(gy+.33+1.84*f))
     painter.prop(c,'star',size*.31,size*.31,t);c.restore()
-   }
-  }
-  if(s.level===28&&k==='bag'&&X(gx)>-size&&X(gx)<W+7*size){
-   for(let j=0;j<5;j++){
-    const f=((t*.67+j*.127)%1)
-    c.save();c.translate(X(gx-7+7*f),Y(4.6+Math.sin(f*Math.PI)*1.76))
-    c.globalAlpha=Math.min(1,8*f,8*(1-f));painter.prop(c,'coin',size*.55,size*.55,t);c.restore()
    }
   }
   if(s.roofs&&k==='gust'&&m==='guard'){
@@ -1296,22 +1292,6 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    painter.prop(c,'jug',size*1.22,size*1.22,t);c.restore()
   }
  }
- if(hop&&painter){
-  rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
-  rim(hop.x,hop.y,.78)
-  // A small traveling arc, independent of the player's choice of sign.
-  for(let i=0;i<4;i++){
-   const f=(t*.97+i/4)%1
-   const x=X(hop.from+(hop.x-hop.from)*f),y=Y(hop.base+(hop.y-hop.base)*f+Math.sin(f*Math.PI)*1.36+.24)
-   if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
-   c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
-   const boot=s.maul&&goal()[2]==='shield'
-   const token=s.inn&&goal()[2]==='gust'?'shield':boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
-   const width=size*(boot||token==='pants'?.65:.44)
-   if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
-   painter.prop(c,token,width,width,t);c.restore()
-  }
- }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.tombs&&m==='bird'&&s.paired&&painter){
@@ -1350,7 +1330,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    continue
   }
   if(m==='cage'&&s.paired&&painter){
-   if(!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
+   if(!s.paired&&!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
    continue
   }
   if(s.roots&&s.paired&&painter&&m==='climb'&&k==='chain'){
@@ -1370,7 +1350,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
-  oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
+  if(!s.paired)oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
     if(s.bath&&s.paired&&painter){
      if(!s.boat){
       c.save();c.translate(X(u),Y(y-.79+.09*Math.sin(t*5)))
@@ -1385,7 +1365,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const offset=s.level===2&&Math.abs(u-s.x)<.73&&Math.abs(floor-s.y)<1&&['arrowKey','squareKey','milk','egg','salt','leaves','relic','bread','soup','orange','wheat'].includes(k)?1.69:!lift&&!riding&&Math.abs(u-s.x)<.63&&Math.abs(floor-s.y)<.9&&['leaves','bread','coin','chain','seed','dust','key','apple'].includes(k)?1.74:0
    at(X(treating&&m===op?patient:u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
-  if(hop||!s.trace&&alternatives.length)continue
+  if(s.paired||hop||!s.trace&&alternatives.length)continue
   if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,seen(Y(y+2.1))-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),seen(Y(y+2.1)),13,cream)};continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
@@ -1439,19 +1419,41 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   painter.prop(c,'bandage',size*.87,size*.87,t);c.restore()
  }
  const dx=op==='toss'?arg!:gx;
- if(!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
+ if(!s.paired&&!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
  const px=hop?X(hop.from):X(gx),py=hop?Y(hop.base+.4):Y(aim)
  const underPad=hop&&W>H&&py>H*.63&&(px<W*.3||px>W*.7)
- if(!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(underPad||px<8||px>W-8||py<size||py>H-5)){
+ if(!s.paired&&!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(underPad||px<8||px>W-8||py<size||py>H-5)){
   const dir=hop?Math.atan2(py-Y(s.y+.4),px-X(s.x)):Math.atan2(py-H*.5,px-W*.5)
   const edgeX=clamp(px,30,W-30),edgeY=clamp(py,Math.max(top+22,H*.18),H*(hop?.56:.82))
   oval(edgeX,edgeY,20,20,'#102636ed')
   c.save();c.translate(edgeX,edgeY);c.rotate(dir)
   poly('#ffe199',12,0,-7,-9,-3,0,-7,9);c.restore()
  }
- if(!s.picking&&!hop&&s.trace){
+ if(!s.paired&&!s.picking&&!hop&&s.trace){
   c.save();c.setLineDash([8,7]);line('#ffe35d',4,X(s.x),Y(s.y+.6),clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78));c.restore();
   star(clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78),12,yellow)
+ }
+ // One quiet directional hint after a stall. Walk to the takeoff first,
+ // then show the jump. Never draw a coin or point through a word choice.
+ if(s.paired&&s.stuck&&!s.picking&&s.ground){
+  const step=g.footing(),walk=hop&&Math.abs(s.x-hop.from)>.72
+  const x=hop?(walk?hop.from:hop.x):step.x,y=hop?(walk?hop.base:hop.y):step.y
+  const jump=!walk&&(hop||step.up),near=Math.abs(x-s.x)<.72&&!jump
+  const sx=X(s.x),sy=Y(s.y+1.1)
+  const d=Math.sign(x-s.x)
+  const ax=clamp(near?sx:sx+d*Math.min(size*3.15,Math.abs(X(x)-sx)),17,W-17)
+  const ay=clamp(near?sy-size*1.25:jump?sy-size*1.7:sy,top+22,H*.7)
+  const bx=near?ax:sx,by=near?ay-size*1.35:sy
+  const angle=near?Math.PI/2:Math.atan2(ay-by,ax-bx)
+  c.save();c.translate(ax,ay);c.rotate(angle);c.lineCap=c.lineJoin='round'
+  c.globalAlpha=.9+.1*Math.sin(t*4)
+  const len=clamp(Math.hypot(ax-bx,ay-by)-size*.68,32,86)
+  for(const [color,width] of [['#103748',7],['#a8ffff',3.6]] as const){
+   c.lineWidth=width;c.strokeStyle=color
+   c.setLineDash([.5,11]);c.beginPath();c.moveTo(-13,0);c.lineTo(-len,0);c.stroke()
+   c.setLineDash([]);c.beginPath();c.moveTo(-9,-8);c.lineTo(0,0);c.lineTo(-9,8);c.stroke()
+  }
+  c.restore()
  }
  if(s.saveFx)oval(X(s.x),Y(s.y+.8),size,size*1.1,'#82eaff7f');
  const note=s.saveFx?(s.saveType==='shield'?'Escudo · Corazón protegido':'Casco · Rescate'):s.delay?task()[2]:s.note?s.notice:'';
