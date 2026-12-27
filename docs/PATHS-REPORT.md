@@ -629,6 +629,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — At least 63 px upright and 75 sideways. Brief signs. I would play again for the shard under the ledge.
 - Open — Little time to spare inside four minutes. Watch the cart and long written pair on the journey. Next-day recall unknown.
 
+## 34 · Las Tumbas del Monte Cautela
+
+- Story — Among the tombs, Conocimiento shows the pilgrims what it means to lose the path. Help the lost travellers find their way.
+- Signature — A torch relay, a bell choir or star rescues in the dark. Take the rescues. Two easy shots first. Free more travellers beyond the timed crossing and the swinging chains.
+- Curve — Hear apoyar, catch a star, free a traveller. Heal a neighbour, find the passage by lantern light, rest at the pine, escort the last pair.
+- Big moment — Each word sends a star up through the mist. Five lamps show the travellers the way out.
+- Surprise — When the last star rises, the lights lift together and the valley turns gold.
+- Replay — Drop below the first star for a shard. Find the shortcut past the lantern.
+- Before — The blue hillside is beautiful. Two small balloons hang over empty stars. The old middle scene took two hearts in 1.25 s. 349 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

@@ -335,6 +335,8 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
   if (road === 28 || road === 30) all.push("art/r-signboard");
   if (road === 39) all.push("art/crystal");
+  if ([12,14,15,16,18,21,22,24,30,31,32,33,36,39].includes(road)) all.push("cast/vecino", "art/star", "road/globo");
+  if (road === 33) all.push("cast/conocimiento", "art/lamp", "art/r-grave", "art/pine", "road/luna", "art/r-firefly", `bg/${landOf(31, 0)}`);
   if (road === 32) all.push("art/redrock", "art/rock", "art/r-crest", "art/r-ropeblue", "cast/vigilante", "road/bandera", "road/paloma", "art/boulder");
   if (road === 31) all.push("art/e-telescope", "art/snowball", "art/r-snowheap", "art/r-city", "art/pine", "art/star", "cast/pastor", "road/nube", "road/oveja");
   if (road === 30) all.push("cast/gigante", "art/celldoor", "art/r-lockgate", "road/llave", "road/cadena", "art/torch", "art/rock", "art/ui-ajustes", `bg/${landOf(29, 0)}`);
