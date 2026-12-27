@@ -1208,7 +1208,7 @@ export const tuberias: GameDef = mission({
             e.tier = 2;
             e.vx = Math.abs(e.vx) * (e.vx > 0 ? 1 : -1);
           }
-          if (e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
+          if (!pulseOnly && e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
             // stomp: the pilgrim comes down on top
             if (P.vy > 0 && P.y - 62 < e.y - 10) {
               e.stun = 5.2 - rank * 0.4;

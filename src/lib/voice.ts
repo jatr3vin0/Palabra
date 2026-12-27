@@ -317,9 +317,9 @@ function clipForQuiet(text: string, key?: string): string | null {
   return bucket && bucket[text] ? clipUrl(bucket[text]) : null;
 }
 
-/** A clip is audibly mid-play RIGHT NOW (never counts a stashed/denied line). */
+/** Include a clip still being fetched. A second tap must not cancel its start. */
 function clipBusy(): boolean {
-  return !!(status.speaking && clipEl && !clipEl.paused && clipEl.src);
+  return !!(status.speaking && clipEl && !clipIdle);
 }
 
 /** Deliver the queued line once the current clip has played start→end. */
@@ -390,36 +390,23 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
     fireSpeechEnd();
     deliverQueued();
   };
-  let flowWatch = window.setTimeout(() => {
-    if (seq === lineSeq && epoch === voiceEpoch) {
-      qaAudio(seq, "watchdog");
-      fireSpeechEnd();
-    }
-  }, 4000 + text.length * 120);
-  // Once the file's real duration is known, the flow waits for the WHOLE clip
-  // (bounded) — a long clip must not be cut mid-sentence by the next page.
-  el.onloadedmetadata = () => {
-    if (seq !== lineSeq || epoch !== voiceEpoch) return;
-    const ms = Math.min(30000, Math.round((el.duration || 0) * 1300) + 800);
-    if (ms > 4000 + text.length * 120) {
-      window.clearTimeout(flowWatch);
-      flowWatch = window.setTimeout(() => {
-        if (seq === lineSeq && epoch === voiceEpoch) {
-          qaAudio(seq, "watchdog");
-          fireSpeechEnd();
-        }
-      }, ms);
-    }
-  };
+  // Slow loads and backgrounding must never release the next card in the
+  // middle of a recording. Watch stalls, not elapsed time since the tap.
+  let flowWatch = 0, progress = -1;
   const rearmWatch = () => {
     window.clearTimeout(flowWatch);
     flowWatch = window.setTimeout(() => {
-      if (seq === lineSeq && epoch === voiceEpoch) {
-        qaAudio(seq, "watchdog");
-        fireSpeechEnd();
+      if (seq !== lineSeq || epoch !== voiceEpoch || clipIdle) return;
+      if (document.hidden || el.currentTime > progress) {
+        progress = el.currentTime;
+        rearmWatch();
+        return;
       }
-    }, 4000 + text.length * 120);
+      qaAudio(seq, "watchdog");
+      retryFromZero("stall");
+    }, Math.max(4200, 120 * text.length));
   };
+  rearmWatch();
   // A failing clip retries FROM 0 — the resolved corpus line never degrades
   // to a device voice (the owner's device has none; a garbage fallback would
   // be silence at best). Bounded: two retries, then the line ends silently.
@@ -429,12 +416,14 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
     clipStats.errors++;
     if (retries >= 2) {
       qaAudio(seq, "clip-end-silent");
-      fireSpeechEnd();
-      deliverQueued();
+      el.pause();
+      finish();
       return;
     }
     retries++;
+    progress = -1;
     qaAudio(seq, "clip-retry:" + why);
+    if (el.error || why === "stall") el.load();
     rearmWatch();
     try {
       el.currentTime = 0; // never resume mid-buffer
@@ -443,9 +432,12 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
     }
     startPlay();
   };
+  let attempt = 0;
   const startPlay = () => {
+    const ticket = ++attempt;
     el.play().then(() => { clipUnlocked = true; }, (err: DOMException) => {
       if (seq !== lineSeq || epoch !== voiceEpoch) return;
+      if (ticket !== attempt || clipIdle) return;
       if (err && err.name === "NotAllowedError") {
         // Autoplay policy: no gesture yet. Stash and retry on the first one —
         // nothing waits on speech meanwhile (the flow watchdog released above).

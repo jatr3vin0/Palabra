@@ -48,7 +48,9 @@ const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-l
 const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_0_18px_rgba(80,220,255,.35)]";
 /** Says it and tells when it is over; a phone that cannot speak yet never holds the lesson up. */
 function speak(t: string, then?: () => void): () => void {
-  let over = false; const end = () => { if (over) return; over = true; window.clearTimeout(id); then?.(); }, id = window.setTimeout(end, 5200);
+  let over = false;
+  const end = () => { if (over) return; over = true; window.clearTimeout(id); then?.(); };
+  const id = window.setTimeout(() => { if (voicePhase() === "idle") end(); }, 5200);
   stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearTimeout(id); };
 }
 const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
@@ -81,19 +83,39 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} he
 function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number; onStep: (word: Word, last: boolean) => void }) {
   const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
   const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0, target: 0 }), hit = useRef(() => {});
-  const advance = useRef(0);
+  const advance = useRef(0), listening = useRef(true), afterVoice = useRef<(() => void) | null>(null);
   useEffect(() => () => window.clearTimeout(advance.current), []);
   hit.current = () => {
     const s = g0.current;
     if (s.won) return;
     s.won = true; s.hold = s.target = 0; setWon(true); sfx("good");
-    advance.current = window.setTimeout(() => {
+    const moveOn = () => {
       onStep(word, n + 1 >= list.length);
       if (n + 1 >= list.length) return;
       s.n = n + 1; s.won = false; setWon(false); setN(n + 1);
+    };
+    advance.current = window.setTimeout(() => {
+      if (listening.current) afterVoice.current = moveOn;
+      else moveOn();
     }, n + 1 >= list.length ? 1100 : 800);
   };
-  useEffect(() => { let stop = speak(word.es); const id = window.setInterval(() => { if (!g0.current.won) stop = speak(word.es); }, 5000); return () => { stop(); window.clearInterval(id); }; }, [word]);
+  const replay = useRef(() => {});
+  useLayoutEffect(() => {
+    let stop = () => {};
+    const play = () => {
+      listening.current = true;
+      stop = speak(word.es, () => {
+        listening.current = false;
+        const next = afterVoice.current;
+        afterVoice.current = null;
+        next?.();
+      });
+    };
+    play();
+    replay.current = () => { if (!g0.current.won && !listening.current) play(); };
+    const id = window.setInterval(replay.current, 5000);
+    return () => { stop(); afterVoice.current = null; window.clearInterval(id); };
+  }, [word]);
   useEffect(() => {
     const L = myLook(); warmHero(L); let raf = 0, last = performance.now();
     const down = (e: KeyboardEvent, on: boolean) => { const s = g0.current; if (e.key === "ArrowRight" || e.key === "ArrowLeft") s.hold = on ? (e.key === "ArrowRight" ? 1 : -1) : 0; if (on && (e.key === "ArrowUp" || e.key === " ")) jump(); if (on && (e.key === "ArrowDown" || e.key === "Enter")) open(); };
@@ -142,7 +164,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
   return (
     <div data-meet="basics" data-now={word.es} className="absolute inset-0">
       <canvas ref={cv} className="absolute inset-0" style={{ width: w, height: h }} />
-      <button key={word.es} className={`meet-in absolute flex items-center gap-3 rounded-[28px] px-5 py-2 ${glass}`} style={wide ? (word.es === "derecha" ? { top: 10, left: 66 } : { top: 10, right: 76 }) /* never over the hero or his star */ : { top: 78, left: "50%", translate: "-50% 0" }} onClick={() => { notifyUserGesture(); speak(word.es); }}>
+      <button key={word.es} className={`meet-in absolute flex items-center gap-3 rounded-[28px] px-5 py-2 ${glass}`} style={wide ? (word.es === "derecha" ? { top: 10, left: 66 } : { top: 10, right: 76 }) /* never over the hero or his star */ : { top: 78, left: "50%", translate: "-50% 0" }} onClick={() => { notifyUserGesture(); replay.current(); }}>
         <Pic e={picOf(word)} px={wide ? 58 : 84} />
         <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
       </button>

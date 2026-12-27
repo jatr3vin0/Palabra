@@ -163,7 +163,7 @@ export class Engine {
   private coming(): number { return artComing() + picsComing() + (heroComing() ? 1 : 0) + (emoReady() ? 0 : 1); }
   private cover(g: CanvasRenderingContext2D, now: number): void {
     const q = this.gate!, left = this.coming(), W = this.canvas.width, H = this.canvas.height; q.frames++; q.most = Math.max(q.most, left); if (left < q.last) q.till = Date.now() + 7000; q.last = left;
-    if (!q.open && ((q.frames > 2 && !left) || Date.now() > Math.min(q.till, q.end))) { q.open = now; if (now - q.from > 900) this.scene?.replay?.(); this.session?.warm(); warmArt(((gameArt as Record<string, string[]>)[this.session?.def.id ?? ""] ?? [])); }
+    if (!q.open && ((q.frames > 2 && !left) || Date.now() > Math.min(q.till, q.end))) { q.open = now; this.session?.warm(); warmArt(((gameArt as Record<string, string[]>)[this.session?.def.id ?? ""] ?? [])); }
     const fade = q.open ? 1 - (now - q.open) / 220 : now - q.from < 160 ? 0 : 1; // a phone that has everything shows no cover at all
     if (q.open && fade <= 0) { this.gate = null; return; }
     if (fade <= 0) return;
@@ -247,8 +247,9 @@ export class Engine {
   setScale(s: number): void {
     this.scale = s;
     this.dpr = Math.min(2, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
-    this.canvas.width = Math.round(DW * s * this.dpr);
-    this.canvas.height = Math.round(DH * s * this.dpr);
+    const width = Math.round(DW * s * this.dpr), height = Math.round(DH * s * this.dpr);
+    if (this.canvas.width !== width) this.canvas.width = width;
+    if (this.canvas.height !== height) this.canvas.height = height;
   }
   setScene(sc: Scene | null): void {
     this.scene?.destroy?.();
@@ -352,7 +353,7 @@ function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, del
 export type GameSound = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | SoundName;
 let kit: Kit = GENERAL;
 /** The recordings of the game that begins now (undefined: the general ones, for map, menus and roads). */
-export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud"] as string[]); }
+export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud", "boombig", "warp", "gong", "giantfall", "confetti", "bell", "levelup", "cheer", "shatter"] as string[]); }
 const BIG: Record<string, (o?: SoundOpts) => boolean> = {
   crash: (o) => sound("thud", { ...o }), celebrate: (o) => sound("sparkle", { vol: 0.8, ...o }), guard: (o) => sound("guard", { ...o }), forge: (o) => sound("anvil", { ...o }), coin: (o) => sound("coin", { ...o }), roar: () => { sound("ogre", { pitch: -4, vol: 0.7, delay: 0.12 }); return sound("growl", { pitch: -6 }); }, warp: (o) => sound("warp", { ...o }), shatter: (o) => sound("shatter", { ...o }),
 };

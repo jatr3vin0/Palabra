@@ -76,15 +76,27 @@ export function sound(name: SoundName | string, o: SoundOpts = {}): boolean {
   warmSounds();
   const n = TAKES[name].length, k = ((turn.get(name) ?? Math.floor(Math.random() * n)) + 1) % n;
   const b = open(name, k) ?? ready.get(name)?.find((x) => x);
-  if (!ac || !bus || ac.state !== "running") { if (ac) void ac.resume(); return !!b; }
-  if (!b) { if (file) late.set(name, { at: now, o }); return !!file; }
-  turn.set(name, k); lastAt.set(name, now); soundLog.push({ name, at: now }); if (soundLog.length > 400) soundLog.splice(0, 200);
-  busy = busy.filter((t) => t > now); if (busy.length >= 10) return true;
+  if (!ac || !bus) return false;
+  if (ac.state !== "running") {
+    const context = ac;
+    void context.resume().then(() => {
+      if (context.state === "running" && performance.now() - now < 280) sound(name, o);
+    }).catch(() => {});
+    return true;
+  }
+  if (!b) { late.set(name, { at: now, o }); return true; }
+  busy = busy.filter((t) => t > now);
+  // Reserve the last two voices for the impacts and finish, even in a shower of coins.
+  const accent = /^(boombig|warp|gong|giantfall|confetti|bell|levelup|cheer|thud|sparkle|wrong)$/.test(name);
+  if (busy.length >= (accent ? 12 : 10)) return true;
+  turn.set(name, k); lastAt.set(name, now);
   const src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + (o.delay ?? 0);
   src.buffer = b; src.playbackRate.value = 2 ** (((o.pitch ?? 0) + (o.pitch === undefined ? Math.random() * 0.7 - 0.35 : 0)) / 12);
   g.gain.value = o.vol ?? 1; busy.push(now + ((o.delay ?? 0) + b.duration) * 1000);
   if (o.pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); src.connect(g).connect(p).connect(bus); } else src.connect(g).connect(bus);
-  src.start(t); return true;
+  src.start(t);
+  soundLog.push({ name, at: now }); if (soundLog.length > 400) soundLog.splice(0, 200);
+  return true;
 }
 let walked = 0;
 /** Steps of a hero who walks in the app's own places (the road map, the palace): call it every frame. */
