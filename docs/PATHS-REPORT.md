@@ -39,7 +39,7 @@
 | 37 El Cenador del Perezoso | ✓ | review | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
 | 38 Los Jardines de Beulah | ✓ | review | — | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
 | 39 El Río de la Muerte | ✓ | review | — | — | 688c0e15 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
+| 40 La Ciudad Celestial | ✓ | review | — | — | 4d9b7e8a | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. Round two reviews are provisional until the journey and comparison runs.
 
@@ -740,11 +740,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The arch opens on the King, Hopeful and the Shining Ones in a shower of gold.
 - Replay — Collect three shards on the balconies. Ride the lifts on the first pass.
 - Before — Light and gold, but six minutes to reach the King, 36 timing flags and a second jump awarded without taking off.
+- After — Two real landings with the King, two with the pilgrim, then five crowns and an open arch. 224 s both ways, 30% speech.
+- Checks — 92 source scripts, six Chromium wins, 18 guessing losses, six wild runs, both WebKit matches and two touch runs. The original Road 3 tape failed. The new one and the four shared matches passed.
+- 1–3 — A word beside another word or two paintings. Guessing lost. A missed sign falls away and its partner stays where it was.
+- 4–6 — 23 words heard at least three times, 31 gates, minimum 0.86 s to decide. The King finishes speaking at 4.83 s before the jumps at 5.25 and 6.11 s.
+- 7–9 — The King jumps with me. The crowns turn the golden road into a doorway. The last gathering reads best sideways.
+- 10–12 — Clear of the strip in both films. Short signs, including the long abstract words. I would come back for the high shards.
+- Open — The bright portrait sky makes the pale stages less distinct. Check the longer words and tomorrow’s recall with a child.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Second jump awarded before takeoff | 21 roads | Keep both arcs. Finish on landing and move the partner to the side. Renewed 21 paired tapes including the six older array scripts. | paired.mjs, paired-replay, road-landing |
 | Lit hand unreachable from the other lane at en vano | 38 and all first presses in depth | Reaching was restricted to later steps. Bind the tap to the nearby prop after steering. | paired.mjs both edges, held and tapped, monkey 38 p 23, paired-replay |
 | High bounce available only for 230 ms | 37 | Wait for the first jump. Keep the height on short taps. | paired.mjs, road-landing |
 | Swarm hits during speech | 36 | Moved bees to the sides and made them flee from the chime. | road-ear, road-landing, full run |
