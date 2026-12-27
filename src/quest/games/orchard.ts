@@ -1,4 +1,5 @@
 // CONTRACT fixed: [nearO, fastO, hotO] swappable: [orchard pickups]
+import { vista } from "./distance";
 import { stage } from "../stage";
 import { art, floor, hasArt } from "./paint";
 import { surround } from "../stage";
@@ -83,6 +84,7 @@ export function orchard(c: GameCtx, radio = false) {
     ["night", "r-manastar", "r-moongate", [1, 4, 7, 10], [2, 5, 9], [28, 31, 38, 45, 52, 55, 18, 125, 88, 91, 98, 105, 112, 115]],
     ["marble", "r-goldtree", "r-sungate", [2, 5, 8, 10], [2, 5, 8, 10], [26, 28, 31, 33, 39, 41, 42, 44, 51, 56, 87, 92, 99, 104, 112, 115]],
   ][level-1] as [string,string,string,number[],number[],number[]];
+  const grove = vista(["meadow","peaks","desert","jungle","cave","lagoon","castle","volcano","night","palace"][level-1],fringe,obstacle);
   const side = (i: number) => (i % 12 === 0 || i % 12 === 11) && gates.includes(row(i));
   const shaft = (i: number) => (i < 12 || i >= 132) && shafts.includes(i%12);
   const portal = (i: number) => side(i) || shaft(i);
@@ -549,6 +551,11 @@ export function orchard(c: GameCtx, radio = false) {
     const painted = floor(g, land, stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 420, dim: level === 8 ? 0.74 : 0.42 });
     if (!painted) { g.fillStyle = "#112c30"; g.fillRect(0, 0, 720, 1000); }
     else floor(g, land, X(0) - 28, Y(0) - 24, 56 * N, 48 * N, { size: 420, dim: level === 8 ? 0.60 : 0 });
+    grove(g,772,260,c.t);
+    if (!stage.wide) {
+      const u = 360+208*Math.cos(c.t*.56);
+      art(g, level>=7 ? "r-firefly" : Math.sin(c.t*10)>0 ? "butterfly1" : "butterfly2",u,868+19*Math.cos(c.t*3),41);
+    }
     msg(g, "◆ " + zone + " / 3", 95, 181, 23);
     msg(g, String(score).padStart(6, "0"), 360, 181, 23, "#fdd971");
     art(g,"apple",565,179,31);
@@ -622,7 +629,7 @@ export function orchard(c: GameCtx, radio = false) {
       if (b !== undefined && distance(a, b) === 1) line(g, x, y, X(b), Y(b), skin && !dead && (i || (!slow && !extra)) ? "#2f9a3c" : col, skin ? 26 : 32);
       if (skin) {
         if (i || dead) art(g, "snakebody", x, y, 42 - (i > body.length - 4 ? (4 - body.length + i) * 5 : 0), { alpha: dead ? 0.75 : 1 });
-        if (!i) { if (slow || extra) ring(g, x, y, 28, col); art(g, "snakehead", x, y, 58, { rot: [Math.PI, -Math.PI / 2, Math.PI / 2, 0][heading], flip: false }); if (ride > 0 || bank) ring(g, x, y, 29, "#79fcff"); continue; }
+        if (!i) { if (slow || extra) ring(g, x, y, 28, col); art(g, "snakehead", x, y, 68, { rot: [Math.PI, -Math.PI / 2, Math.PI / 2, 0][heading], flip: false }); if (ride > 0 || bank) ring(g, x, y, 29, "#79fcff"); continue; }
       } else {
       oval(g, x, y, i ? 20 : 25, i ? 20 : 25, col);
       oval(g, x - 6, y - 8, 9, 5, "#ffffff50");

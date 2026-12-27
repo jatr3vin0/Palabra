@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [spore pods]
+import { vista } from "./distance";
 import { art, floor } from "./paint";
 import { stage, surround } from "../stage";
 import { navigate } from "./listening";
@@ -78,6 +79,8 @@ export function garden(c: GameCtx, radio = false) {
   const spore = ["#8afed4", "#ffe190", "#fe94b7", "#86d8ff", "#c4ff5a"][biome];
   const soil = ["meadow","desert","snow","wood","river","earth","cave","night","lava","castle"][l-1];
   const seed = ["mushroom","cactus","snowpine","sunflower","jungleflower","bush","crystal","gemviolet","gemorange","gemgreen"][l-1];
+  const canopy = vista(["jungle","desert","snow","g5","lagoon","ruins","cave","night","volcano","castle"][l-1],
+    ["mushroom","cactus","snowpine","r-hollowlog","reeds","rock","crystal","r-nighttree","redrock","r-goldtree"][l-1], "bush");
   const height = 0.729;
   let active = 0, repairs = 0, streak = 0, shock = 0, queen = false, wake = 0;
   const boss = l === 5 || l === 10;
@@ -546,6 +549,11 @@ export function garden(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     const painted = floor(g, soil, stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 420, dim: l===3 || l===9 ? 0.47 : 0.29 });
     g.save();
+    canopy(g, 751, 274, t);
+    if (!stage.wide) for(let j=0;j<6;j++) {
+      const u=74+j*103;
+      art(g, "r-firefly",u+19*Math.sin(t+j),837+31*Math.cos(t*1.4+j),21+(j%3)*6,{alpha:.5});
+    }
     g.translate(shock>0 ? 4*Math.sin(shock*130):0, 205);
     g.scale(1, height);
     g.translate(0, -195);
@@ -642,7 +650,7 @@ export function garden(c: GameCtx, radio = false) {
       oval(g, a.x + 4, a.y - 4, 7, 7, "#fee086");
     }
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 19, "#82fff4", 7);
-    if (!art(g, "cannon", x, y + 6, 86)) {
+    if (!art(g, "cannon", x, y + 6, 112)) {
     for (const j of [-1, 1]) line(g, x, y - 21, x + j * 35, y + 23, "#7bddd4", 14);
     oval(g, x, y, 17, 29, "#fff8bb");
     oval(g, x, y, 10, 14, "#215978");
@@ -656,7 +664,7 @@ export function garden(c: GameCtx, radio = false) {
         const a = col(marked[i]),
           b = screenY(row(marked[i]));
         ring(g, a, b, 55, i === (tapped < 0 ? nearest() : tapped) ? "#ffda6b" : "#acbdc6", 3);
-        c.item(g, w, call!.mode, a, b, 94, { box: 146, hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, a, b, 103, { box: 146, hl: +(c.hintOn && w === call!.target) });
       });
     slab(g, 8, 149, 704, 49, "#11212b", 12);
     label(g, "⚑ " + wave + " / " + total, 125, 181);

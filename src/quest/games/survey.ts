@@ -109,6 +109,9 @@ export function survey(c: GameCtx, radio = false) {
     ["cave", "slab1", "r-manastar"], ["mine", "crate", "key"],
     ["night", "slab2", "lamp"], ["palace", "stoneblock", "gemred"],
   ][level - 1];
+  // Each dig has a local landmark below the last row. Keep the beacon
+  // itself free of strokes across the object the child should touch.
+  const landmark = ["jellyfish","barrel","ruin","icerock","r-sailwhite","jungleflower","crystal","minecart","r-nighttree","r-sungate"][level-1];
   const entrance = [14, 7, 22, 10, 15, 25, 9, 20, 26, 16][level - 1];
   const echo = new Uint8Array(N);
   let extraction = false, chainWin = 0, warned = -1, blocked = 0;
@@ -490,6 +493,18 @@ export function survey(c: GameCtx, radio = false) {
     const painted = scene(g, world);
     if (painted) { g.fillStyle = "#06142a66"; g.fillRect(-400, 0, 1520, 1000); g.fillStyle = "#0b1c33d0"; g.fillRect(-400, 158, 1520, 60); }
 
+    if (!stage.wide) {
+      const u=198+53*Math.sin(c.t*.45);
+      art(g, landmark, 41, 891+7*Math.sin(c.t), 98, {at:1});
+      art(g, landmark, 690, 896+6*Math.cos(c.t), 112, {at:1,flip:true});
+      if (level===1 || level===5) {
+        art(g, level===1 ? "crab" : "r-turtle", u, 840+6*Math.sin(c.t*4), 69);
+        for (let i=0;i<4;i++) ring(g, u+36+6*Math.sin(c.t+i), 823-((c.t*28+i*21)%81), 4+i, "#9fffff9c",2);
+      } else {
+        art(g,"lamp",184,879,98,{at:1});
+        oval(g,184,810,19+Math.sin(c.t*4)*3,25,"#fff68b45");
+      }
+    }
     if (ping > 0) {
       g.save();
       g.globalAlpha = ping / 1.5;
@@ -534,9 +549,8 @@ export function survey(c: GameCtx, radio = false) {
       if (blocked && warned === i) ring(g, x, y, 45 + 5 * Math.sin(blocked * 6), "#ffe87c");
       if (!started && i === lead()) {
         oval(g, x, y, 47, 45, "#112741e0");
-        art(g, prize, x, y + 4 * Math.sin(c.t * 4), 64);
-        ring(g, x, y, 20 + 17 * ((c.t * 1.45) % 1), "#6dfff1");
-        line(g, x, y, x + 25 * Math.cos(c.t * 4), y + 25 * Math.sin(c.t * 4), "#a5fff4", 5);
+        ring(g,x,y,44+6*Math.sin(c.t*5),"#6dfff1",5);
+        art(g, prize, x, y + 4 * Math.sin(c.t * 4), 69);
 
       }
       if (

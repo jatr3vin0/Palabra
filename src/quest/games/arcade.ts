@@ -600,20 +600,32 @@ export const carrera: GameDef = mission({
             oval(g, X, Y, 38 * z, 30 * z, h % 4 ? "#2f8f56" : "#c98d3c");
             oval(g, X - 8, Y - 9, 22 * z, 16 * z, h % 4 ? "#57b873" : "#f0b95c");
           }
-        for (let Y = 0; Y < 1000; Y += 8) {
+        // Draw the continuous curbs and lane dashes with fewer bands on straightaways.
+        const dy = circuit === 1 || !painted ? 8 : 11;
+        for (let Y = 0; Y < 1000; Y += dy) {
           const B = bend(Y),
             stripe = (scroll - Y + 1100) % 110;
           if (!painted) { g.fillStyle = asphalt; g.fillRect(B + 45, Y, 630, 9); }
           g.fillStyle = stripe < 55 ? "#fa6037" : "#fff5c9";
-          g.fillRect(B + 29, Y, 16, 9);
-          g.fillRect(B + 675, Y, 16, 9);
+          g.fillRect(B + 29, Y, 16, dy+1);
+          g.fillRect(B + 675, Y, 16, dy+1);
           if (stripe < 52) {
             g.fillStyle = "#dee6ef";
-            g.fillRect(B + 252, Y, 7, 9);
-            g.fillRect(B + 462, Y, 7, 9);
+            g.fillRect(B + 252, Y, 7, dy+1);
+            g.fillRect(B + 462, Y, 7, dy+1);
           }
         }
-        for (let h = 0; h < 36; h++) {
+        // Near trees flash past on phones too. Shadows fall into the lane
+        // before cars, warning paint and fuel medals are placed over them.
+        if (painted && !glass.wide) {
+          for (let k=0;k<10;k++) {
+            const y=(k*127+scroll)%1270-135, right=k%2;
+            const u=bend(y)+(right ? 706 : 14);
+            oval(g,u+(right ? -16 : 26),y+38,90,39,"#061c3744");
+            art(g,beside[k%3],u,y,122+17*(k%3),{flip:!!right});
+          }
+        }
+        for (let h = 0; h < 24; h++) {
           const Y = (h * 49 + scroll * (blast ? 2.7 : 1)) % 1030;
           const X = bend(Y) + (h % 2 ? 62 : 658);
           line(g, X, Y, X, Y + (blast ? 89 : 20), paint, blast ? 10 : 5);
@@ -753,7 +765,7 @@ export const carrera: GameDef = mission({
             oval(g, X + 5, fuelY + 11, 71, 68, "#0006");
             oval(g, X, fuelY, 68, 68, ctx.hintOn && w === rd.target ? "#ffdc67" : "#22baba");
             oval(g, X, fuelY, 60, 60, "#fff");
-            ctx.item(g, w, rd.mode, X, fuelY, 99, { box: 115 });
+            ctx.item(g, w, rd.mode, X, fuelY, 108, { box: 115 });
           }
         }
         if (queued) ring(g, 622, 224, 25, paint);
