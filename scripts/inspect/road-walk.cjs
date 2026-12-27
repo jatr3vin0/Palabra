@@ -77,7 +77,7 @@ function play({offset,skip}){
    const style=pic.style,w=parseFloat(style.width)
    memory.set(word,sig(style.backgroundImage,-parseFloat(style.backgroundPositionX)/w,-parseFloat(style.backgroundPositionY)/w))
   }
-  const choice=!pad('Saltar')&&[2,3].includes(cards.length)&&word
+  const choice=(!bar||bar.dataset.coach===word+'|')&&!pad('Saltar')&&[2,3].includes(cards.length)&&word
   const mark=choice?word+' '+cards.map(c=>c.key).join('|'):''
   if(mark!==seen){
    seen=mark;since=F;chosen=false
