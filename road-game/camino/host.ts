@@ -311,9 +311,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    }
    arriving=!rhythm&&!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
    if(finale&&side){game.finish();return}
-   if(finale&&view){
-    // Keep the earned sunrise through touchdown, even on a quick exit.
-    flash=1
+   if(view&&(finale||rhythm)){
+    // Dissolve the last painted frame over the road, including the mid-flight return.
+    if(finale)flash=1
     last=Object.assign(document.createElement('canvas'),{width:canvas.width,height:canvas.height})
     last.getContext('2d')!.drawImage(canvas,0,0)
     melting=1;meltFrom=performance.now()
@@ -1047,7 +1047,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   const halo=(s as {halo?:number}).halo??0
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
-  if(flash<.6)portalArrival(context,flash,course.id,w,h)
+  if(!rhythm&&flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show!.busy())paintSigns(context,w,h)
   else if(light&&!show!.busy())ribbon(context,w,h)
   context.restore()

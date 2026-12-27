@@ -1754,7 +1754,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    if(setup.shot){c.save();c.beginPath();c.rect(L,T,FW,FH);c.arc(W/2,portalEye,r,Math.PI*2,0,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-2000,-1600,5000,5000);c.drawImage(setup.shot,-last.ox,-last.oy,last.W,last.H);c.restore()}
    c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
   }
-  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/(setup.swift?.31:.5));const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(1100,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
+  if(!setup.swift&&!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/(setup.swift?.31:.5));const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(1100,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   c.restore()
  }
  setup.sfx('warp')

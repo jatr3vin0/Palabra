@@ -1224,6 +1224,22 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    if(Math.abs(back-s.x)>1.1)text(dir>0?'→':'←',X(back),seen(Y(ty+.57)),size*.86,cream)
   }
  }
+ if(s.paired&&painter&&!s.picking){
+  const [gx,gy,k,m]=goal()
+  if(s.level===12&&k==='barrel'&&m==='serve'&&X(19)>-3*size&&X(19)<W+size){
+   const f=(t*.46)%1,up=Math.min(1,f*1.24)
+   rim(19,0,.82+.18*Math.sin(t*5))
+   c.save();c.translate(X(18.16),Y(.48+up*3.24))
+   c.globalAlpha=Math.min(1,9*f,7*(1-f))
+   painter.prop(c,'basket',size*1.46,size*1.14,t)
+   c.translate(0,-size*.72);painter.prop(c,'grape',size*.86,size*.94,t);c.restore()
+  }
+  if(s.level===13&&m==='drink'&&X(gx)>-size&&X(gx)<W+size*2){
+   rim(gx-1,gy,.69+.13*Math.sin(t*6))
+   c.save();c.translate(X(gx-1),Y(gy+.24))
+   c.rotate(.2*Math.sin(t*4));painter.prop(c,'jug',size*1.16,size*1.39,t);c.restore()
+  }
+ }
  if(hop&&painter){
   rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
   rim(hop.x,hop.y,.78)
@@ -1233,7 +1249,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const x=X(hop.from+(hop.x-hop.from)*f),y=Y(hop.base+(hop.y-hop.base)*f+Math.sin(f*Math.PI)*1.36+.24)
    if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
    c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
-   painter.prop(c,'coin',size*.44,size*.44,t);c.restore()
+   const token=s.level===13&&move==='drink'?'droplet':'coin'
+   painter.prop(c,token,size*.44,size*.44,t);c.restore()
   }
  }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
