@@ -340,11 +340,21 @@ export function rapids(c: GameCtx) {
             oval(g, u, y - 8, 75, 40, "#e0e7ce");
           }
           const w = call.options[(k + 3 - shift) % 3];
-          if (lane === k) ring(g, u, y, 71 + 3 * Math.sin(now * 7), "#ffe888");
+          // A lane cursor is not a gold "correct" halo. Keep it beneath the picture.
+          if (lane === k && flight < 0.1) {
+            const top = y + 77 + Math.sin(now * 6) * 4;
+            for (const d of [-1, 1]) {
+              line(g, u + d * 24, top + 18, u, top, "#08355a", 16);
+              line(g, u + d * 24, top + 18, u, top, "#acffff", 8);
+            }
+          }
           // Takeoff commits the choice. Fold the badges back into the
           // stones as the runner crosses them. Keep the chosen rim lit.
           if (flight < 0.1) c.item(g, w, call.mode, u, y, 102, { box: 124, hl: +(c.hintOn && w === call.target) });
         } else if (y < v) {
+          // The upstream course becomes interactive after takeoff. Separate it
+          // visually from the three landing stones until the player commits.
+          if (call && flight < 0.1) continue;
           if (k === pearl(row)) {
             if (ride && row === upcoming()) {
               // Show the next steering move, never the launch answer.
@@ -370,9 +380,13 @@ export function rapids(c: GameCtx) {
       const y = complete ? v : v + (view - rock) * step;
       oval(g, startX, y + 12, 87, 37, "#21425c");
       if (!fill(g, pad, startX - 108, y - 58, 216, 130)) oval(g, startX, y, 89, 33, "#8ccda0");
-      if (!flight && !complete)
-        for (let i = 1; i < 6; i++)
-          oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - ((v - launchY) * i) / 10, 5, 5, "#ffe888");
+      if (!flight && !complete && call) {
+        const aim = point(rock + 1, lane);
+        for (let i = 0; i < 6; i++) {
+          const f = (i + (now * 3) % 1) / 6;
+          oval(g, x + (aim - x) * f, v - 37 - (v - launchY - 144) * f, 6, 6, "#acffff");
+        }
+      }
     }
     const lift = 69 * Math.sin(Math.PI * boost / 0.7);
     if (ride) {

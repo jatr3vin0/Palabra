@@ -211,7 +211,7 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   hamburguesa: [160, 780], honda: [150, 985], invasores: [150, 950], justa: [180, 920], laberinto: [145, 800], ladrillos: [150, 970],
   meteoros: [155, 860], misiles: [160, 870], modulo: [160, 880], neon: [150, 790], nieve: [165, 880], parejas: [170, 960],
   piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
-  serpiente: [150, 785], simon: [125, 940], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
+  serpiente: [150, 785], simon: [125, 1000], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };

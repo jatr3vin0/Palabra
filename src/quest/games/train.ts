@@ -1,6 +1,8 @@
 // Arma la Frase: the sentence train. Hook the word wagons in the order you hear them while the bridge
 // crumbles behind the last one. A finished sentence gives full steam and the train leaps the canyon.
 import { emoji } from "../draw";
+import { pieces } from "../gloss";
+import { isPic, picWanted } from "../pictos";
 import { pictureOf } from "../words";
 import { stage } from "../stage";
 import { art, fill, floor, hasArt, scene, squeeze } from "./paint";
@@ -35,6 +37,7 @@ const YARDS = ["desert", "wood", "earth", "water", "snow", "metal", "lava", "clo
 const PAINT = ["#e2574c", "#2f9fd0", "#3fae6a", "#c77ae0", "#e08a2e", "#d64f8a"];
 type Wagon = {
   s: string;
+  picture: string;
   x: number;
   y: number;
   row: number;
@@ -135,8 +138,18 @@ export const frases: GameDef = mission({
       if (decoy) cars.push(decoy);
       for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
       const paint = shuffle(PAINT.slice());
+      // Carry the same painting from the spoken strip onto the freight.
+      // Resolve distractors too. Function words stay intact, without borrowing
+      // the noun's picture or disclosing which wagon is next.
+      const picture = (s: string) => {
+        const part = pieces(ph.es).find(p => p.es === s || p.es.endsWith(" " + s));
+        const icon = part ? part.pic : pieces(s).find(p => p.es === s)?.pic;
+        if (!icon || !isPic(icon)) return "";
+        picWanted(icon);
+        return icon;
+      };
       tiles = shuffle(cars).map((s, i) => ({
-        s,
+        s, picture: picture(s),
         x: 0,
         y: 0,
         row: Math.floor(i / 2),
@@ -229,9 +242,18 @@ export const frases: GameDef = mission({
       if (fill(g, "wagon", x - w * 0.55, y - h * 1.62, w * 1.1, h * 1.72)) { // the word stands on its side board
         if (dim) { g.save(); g.globalAlpha *= 0.6; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.restore(); }
         slab(g, x - w * 0.485, y - h * 1.58, w * 0.97, 9 * k + 3, dim ? "#20263f" : q.color, 4);
+        const center = y - h * 1.02;
+        const badge = q.picture && !dim && w >= 210 && picWanted(q.picture)
+          ? Math.min(w * 0.25, h * 0.74 / Math.max(1, squeeze(g))) : 0;
+        if (badge) {
+          const left = x - w * 0.43;
+          slab(g, left, center - h * 0.37, badge, h * 0.74, "#fffdf7", 10);
+          emoji(g, q.picture, left + badge / 2, center, h * 0.64, false);
+        }
         g.font = "900 40px system-ui";
-        const size = Math.min(46 * Math.max(0.62, k), (w * 0.82 * 40) / Math.max(1, g.measureText(q.s).width));
-        text(g, q.s, x, y - h * 1.02, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+        const room = w * 0.82 - badge;
+        const size = Math.min(46 * Math.max(0.62, k), (room * 40) / Math.max(1, g.measureText(q.s).width));
+        text(g, q.s, x + badge / 2, center, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
         return;
       }
       for (const j of [-1, 1]) {
