@@ -18,8 +18,10 @@ async function check(engine){
    p.on('pageerror',e=>errors.push(e.message))
    await p.addInitScript(()=>{
     window.complete=[]
+    window.finished=[]
     const play=HTMLMediaElement.prototype.play,observed=new WeakSet()
     function end(e){
+     window.finished.push(e.target.currentSrc.split("/voice-clips/")[1]?.split("?")[0])
      const line=document.querySelector('[data-meet=sentence]')?.dataset.now
      if(line&&e.target.currentSrc?.includes('/voice-clips/'))complete.push([line,e.target.currentSrc.split('/voice-clips/')[1].split('?')[0]])
     }
@@ -35,7 +37,10 @@ async function check(engine){
    // Unlock audio with a real touch before launching the isolated train scenes.
    await p.evaluate(()=>{__quest.closeAll();__quest.engage('settings')})
    await p.locator('[data-voice-speed]').tap()
-   await p.waitForTimeout(3400)
+   // The speed control plays its own sample. A fixed delay could start
+   // the sentence fixture over that clip on a busy renderer.
+   assert.ok(clips.hola)
+   await p.waitForFunction(file=>finished.includes(file),clips.hola)
    for(const line of lines){
     const sample=examples.find(s=>s.es===line)
     assert.ok(sample&&clips[line],line)
