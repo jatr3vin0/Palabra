@@ -158,7 +158,9 @@ export function lessonWords(k: number, words: string[], pathWords?: Paths["pathW
   const previous = pathWords ? Array.from({ length: k }, (_, i) => pathWords(i)).flat() : [];
   for (const es of [...previous, ...words]) {
     const w = BY_ES.get(es);
-    if (w) forms.set(w.id, es);
+    // A later unplayed prop must not change what the child hears.
+    // Keep the first recorded road spelling for all its returns.
+    if (w && !forms.has(w.id)) forms.set(w.id, es);
   }
   const eligible = ALL_WORDS.filter(w => !isNew(rec(w.id)) && (isPic(w.emoji) || !w.emoji)
     && BY_ES.get(forms.get(w.id) ?? w.es)?.id === w.id && (hasClip(forms.get(w.id) ?? w.es) || !hasClip("hola")));

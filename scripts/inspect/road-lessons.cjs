@@ -1,15 +1,14 @@
 // bun scripts/inspect/road-words.cjs — isolated in-memory store, no drawing.
 const assert=require('node:assert/strict')
 globalThis.Image=class {}
-const {SPELLED}=require('../../src/quest/words')
 const {rec,markSeen}=require('../../src/quest/store')
 const {isNew}=require('../../src/quest/srs')
-const {linkPath,lessonWords,questionRuns,distinctPictures}=require('../../src/quest/paths/link')
+const {linkPath,lessonWords,BY_ES}=require('../../src/quest/paths/link')
 const {pathWords}=require('../../src/quest/paths/road.gen.mjs')
 // Forty successive lesson boundaries in the same store. All six new
 // cards must have a safe sign before a scored return. Verify the result
 // after each individual contact rather than only after a perfect finish.
-const {BY_ES}=require('../../src/quest/paths/link')
+const learned=new Map()
 let lessons=0
 for(let k=0;k<40;k++){
  const current=pathWords(k),fresh=current.map(es=>BY_ES.get(es)).filter(w=>isNew(rec(w.id))).slice(0,6)
@@ -27,6 +26,8 @@ for(let k=0;k<40;k++){
  for(const [i,es] of planned.entries()){
   const id=ids[i]
   assert(!isNew(rec(id)),es)
+  if(learned.has(id))assert.equal(es,learned.get(id))
+  learned.set(id,es)
   assert(!ids.slice(Math.max(0,i-3),i).includes(id),es)
   if(!asked.has(id)&&!h.knows(es)){
    const before={...rec(id)}

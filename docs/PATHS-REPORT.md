@@ -117,6 +117,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 - On 26 hold the hand while falling in the coat to glide. The landing still takes steering. The player can try the climb again from below.
 - Forty consecutive lesson snapshots, 240 new cards and every partial result passed in road-lessons.cjs. A separate clean store checked 976 presentations and 1,952 graded answers. Learning records changed only on the graded returns. The lesson boundary is simulated. Check final integration with the lesson worker.
 
+- Steering retest passed. The plain boy journey finished 37 roads and lost 3, with no timeout. On 20 the first lane fix cut 292 s to 195 s, on 24 the dog became reachable and on 27 the jump reached the rail. Three old targets changed article on review because another task listed a variant. Keep the first recorded road form for the same ID. Check the heard forms, actual contacts and result roster independently.
+
 ## Earlier check before the action rhythm
 
 Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.

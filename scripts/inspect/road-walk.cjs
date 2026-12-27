@@ -196,11 +196,19 @@ async function trip(){
    if(env.CHECK_ECHO&&!await p.evaluate(()=>window.checkedEcho))errors.push('Echo not reached')
    const r=await p.evaluate(()=>{
     const {run,link}=__path,words=link.config.host.nextWords(99)
+    const struck=[...[...reports.filter(a=>a[2]!==null),...lessons].map(([f,id])=>[f,id]),...gateOutcomes.map(([f,es])=>[f,words.find(w=>w.es===es)?.id])]
+    const asked=new Set(struck.map(row=>row[1]))
+    const result=link.result({win:false,stars:0,coins:0,wordsHeard:[]}).practiced
+    const audit=[]
+    if(struck.length>24)audit.push('over budget '+struck.length)
+    if(window.beforePath&&[...asked].some(id=>!beforePath.includes(id)))audit.push('not met before entry')
+    if(result.some(w=>!asked.has(w.id))||asked.size!==result.length)audit.push('results differ from answers')
     const last=new Map([...reports.filter(a=>a[2]!==null).map(([f,id,ok])=>[f,words.find(w=>w.id===id)?.es,ok]),...gateOutcomes].sort((a,b)=>a[0]-b[0]).map(([,w,ok])=>[w,ok]))
     // Capture a diagnostic only after the last input.
     const {s,game}=run.debug(),where=[s.n,s.phase,s.x,s.y,s.z,game.goal(),s.stopReason]
-    return {...stopWalk(),where,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
+    return {...stopWalk(),audit,where,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
    })
+   errors.push(...r.audit)
    const memory=await p.evaluate(()=>sessionStorage.getItem('word-images'))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.save'),JSON.stringify({memory,storage:await p.context().storageState()}))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.json'),JSON.stringify({id,k,seed,end,errors,...r}))
