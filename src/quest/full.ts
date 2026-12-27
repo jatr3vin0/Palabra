@@ -17,6 +17,10 @@ export function fitGlass(shell: HTMLElement, vw: number, vh: number, s: number):
   set("--uw", v.w + "px"); set("--uh", v.h + "px"); set("--uz", String(v.u / s));
 }
 export const GLASS_CSS = `
+ [data-stage=result]>[data-lid]{max-height:calc(100% - 216px)}
+ [data-wide] [data-stage=result]>[data-lid]{max-height:100%}
+ [data-wide] [data-stage=result]>div:has(>[data-praise]){margin-bottom:148px}
+ [data-stage=result]>[data-lid]>:not([data-review]){flex-shrink:0}
  @media(prefers-reduced-motion:no-preference){
   .pal-pass{pointer-events:none;position:absolute;inset:0;z-index:999;background:radial-gradient(ellipse at center,#ffe99955,#50286699);animation:pal-pass .38s ease-out both}
   @keyframes pal-pass{to{opacity:0}}

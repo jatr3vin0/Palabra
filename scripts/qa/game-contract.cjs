@@ -170,9 +170,16 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     };
     const answer = c.answer;
     const evidence = [];
+    const attempted = new Map();
     c.answer = function (...args) {
       if (lesson && !shown.has((args[3] ?? this.cur)?.es)) throw Error("Untaught answer");
       if (!args[0]) expected = (args[3] ?? this.cur).es;
+      if (lesson) {
+        const w = args[3] ?? this.cur;
+        const counts = attempted.get(w.es) ?? [0,0];
+        counts[args[0] ? 0 : 1]++;
+        attempted.set(w.es, counts);
+      }
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
       // A fixed board can have fewer live choices than it had when drawn.
@@ -1164,6 +1171,13 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");
+    }
+    if (lesson) {
+      if (attempted.size !== c.practiced.size) throw Error("Mismatch between result cards and attempted words");
+      for (const [es, [right, wrong]] of attempted) {
+        const word = c.practiced.get(es);
+        if (word?.right !== right || word.wrong !== wrong) throw Error("Incorrect result history: " + es);
+      }
     }
     const win = c.endWin === true;
     const pass = controller

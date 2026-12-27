@@ -33,7 +33,7 @@ import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
 import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
-import { T, chestLine, touchLine } from "./spoken";
+import { T, chestLine, resultLine, touchLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, distinct, lessonBank, roadVocabulary, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { uiEn } from "./ui-en";
@@ -43,7 +43,7 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
+import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
@@ -252,8 +252,9 @@ export function QuestApp(): ReactNode {
       setChestQ(chests);
     }
     commit();
-    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : (r.win ? "¡Excelente!" : "¡Casi!");
-    setResult({ ...r, gameId: id, first, chest, said });
+    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : resultLine(r.win, r.stars);
+    const practiced = pathOf(id) == null ? r.practiced : roadResults(r.practiced);
+    setResult({ ...r, practiced, gameId: id, first, chest, said });
     setScreen("result");
     setPrompt(null);
     setDpadOn(false);
@@ -540,6 +541,7 @@ export function QuestApp(): ReactNode {
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
   const onPath = screen === "play" && pathRun;
+  const showingResult = screen === "result" && result && !chestQ.length && !visitorOpen && !letter && !meet && !forge && !picker && !shop;
   const showHubControls = screen === "hub" && !walking && station == null && barrier == null && !shop && !path && !missionsOpen &&
     !settings && !cross && !celeste && !meet && !daily && !world && !worldMap && !album && !parent && !league && !rest && !picker && !letter;
   // An early Play tap belongs to this page only, even if the player backs out mid-name.
@@ -644,7 +646,7 @@ export function QuestApp(): ReactNode {
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
       {screen === "play" && curGame === "frases" && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
         <SentenceCard key={prompt.say} line={prompt.say} />}
-      <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet} />
+      <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet || !!showingResult} />
       {onPath && (
         <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
@@ -800,7 +802,7 @@ export function QuestApp(): ReactNode {
               <VisitorPanel id={visitor} say={say} onClose={() => setVisitorOpen(false)} onGo={() => visitorGo(visitor)} />
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
-            {screen === "result" && result && !chestQ.length && !visitorOpen && !letter && !meet && !forge && !picker && !shop && (() => {
+            {showingResult && result && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); };
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;

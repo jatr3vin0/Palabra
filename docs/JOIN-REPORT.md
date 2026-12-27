@@ -315,3 +315,17 @@ Measured with scripts/qa/game-contract.cjs, correct normal play on levels 1–10
 | meteoros • | 8.21 | 5.8 | 86.8 | 5.92 | 19.5 | 81.4 |
 | neon • | 9.54 | 7.0 | 74.7 | 6.85 | 19.5 | 70.2 |
 | escuadron • | 8.01 | 10.8 | 88.8 | 5.48 | 19.5 | 87.7 |
+
+## 4. Results and praise
+
+Games now build review cards from the exact forms answered in that session. Repeats share a card, orange frames come first, and previews with no attempts stay off the page. For paths the public record function keeps the current run’s attempts in memory. It resets at the next launch. The forty shared-bank simulations also check an empty history, one wrong answer and one recovery. Private path events that never reach record remain outside this evidence.
+
+The coin button and the headline use the existing narrator clips. One star gets “bien”, two get “muy bien”, three get “¡Excelente!” and a loss gets “¡Casi!”. All four files were present and readable. Official exam announcements stay unchanged. No new spoken lines or clips.
+
+The review grid reserves the navigation area and resizes on rotation. At first a 20-card loss on a sideways phone squeezed the cards down to 19 px. Putting the praise beneath the stars in landscape freed space. The results panel also suppresses leftover captions, including a chest message that covered the first row during testing. Reduced-motion mode gets the same layout.
+
+A further visual check caught a missing hero after Parejas despite intact stars, shadows and controls. On the same 1280×1536 costume sheet a previously painted frame changed from 24,370 opaque pixels to zero. WebKit retained the canvas dimensions and discarded its contents during a long accelerated game. Checking at mount and with an ordinary timer both missed that transition. The cache now detects lost contexts and checks one pixel in unused padding at stage entry and on early displayed frames. This also runs on return from a long stall. Healthy sheets are retained. No picture files changed.
+
+The fresh-save driver now compares each attempted form and its exact right/wrong totals to the engine’s result history. All 550 level histories matched, with all 550 levels won. These runs accelerate speech completion. The WebKit result driver checks real game settlement and synthetic histories with 0–24 cards, duplicate forms, unseen options, long words, all star counts, button hit tests, clipping, unwanted captions and the hero. It deliberately clears a costume before the four-word result. The game driver uses a normal word fixture, including for Frases. The separate new-player driver uses the actual first sentences.
+
+Final WebKit run 24/24 at 393×750 and 741×323. Inspected the rendered results including the recovered hero after Parejas in both orientations. TypeScript, the engine simulation, all 55 delayed-return and last-heart checks and the static build with ALLOW_MISSING_VOICE=1 passed. Both preview addresses served the built HTML, script, stylesheet and service worker (3c81420261). Physical phone audio and Worker 2’s private path questions remain unverified.

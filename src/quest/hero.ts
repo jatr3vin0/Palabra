@@ -73,11 +73,32 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
         const own = document.createElement("canvas"); own.width = im.naturalWidth; own.height = im.naturalHeight; const o = own.getContext("2d", { willReadFrequently: true })!; o.drawImage(im, 0, 0); // in the last three helmets his face is part of the painting: it takes his colour too
         const d = o.getImageData(0, 0, own.width, own.height); skinTint(d.data, own.width, own.height, L.skin, { pure: true, near: 2 }); o.putImageData(d, 0, 0); lay(own); own.width = 0;
       }
+      // A sentinel in the unused top padding detects a purged backing store.
+      // Sprite crops always start at least one pixel inside the cell.
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, 1, 1);
+      cv.addEventListener("contextlost", () => {
+        if (sheets.get(id) === mine) sheets.delete(id);
+        if (shown.get(slot) === cv) shown.delete(slot);
+      }, { once: true });
       mine.cv = cv; shown.set(slot, cv);
       for (const w of want) pics.delete(w); // the decoded pictures are big: only the dressed sheet stays in memory
     });
   }
   return shown.get(slot) ?? null;
+}
+// WebKit can keep the canvas object and its dimensions after discarding every
+// pixel. Check only at scene changes. A normal draw never reads pixels back.
+export function checkHeroSheets(): void {
+  for (const [id, sheet] of sheets) {
+    const cv = sheet.cv;
+    if (!cv) continue;
+    const g = cv.getContext("2d");
+    if (g && cv.width && cv.height && g.getImageData(0, 0, 1, 1).data[3]) continue;
+    sheets.delete(id);
+    for (const [slot, cached] of shown) if (cached === cv) shown.delete(slot);
+    cv.width = 0;
+  }
 }
 /** Is he still being dressed? (No picture of him in this view on the phone yet.) */
 export const heroComing = (): boolean => [...sheets].some(([id, s]) => !s.cv && !shown.has(id.split("|").slice(0, 2).join("|")));

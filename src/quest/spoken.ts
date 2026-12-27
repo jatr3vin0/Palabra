@@ -316,6 +316,9 @@ export const T = {
 
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;
 export const howLine = (howto: string) => `¿Cómo se juega? ${howto}`;
+// Exact keys in the narrator recording library.
+export const resultLine = (won: boolean, stars: number) =>
+  !won ? T.almostR : stars >= 3 ? "¡Excelente!" : stars === 2 ? "muy bien" : "bien";
 export const winLine = (coins: number) => `¡Muy bien! Ganaste ${coins} ${coins === 1 ? "moneda" : "monedas"}.`;
 export const pieceLine = (es: string, mat: string) => `${es}, ${mat}.`;
 export const upgradeLine = (es: string, mat: string) => `¡Mejora! ${es}, ${mat}.`;

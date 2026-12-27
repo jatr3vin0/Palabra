@@ -674,10 +674,13 @@ export class Session implements GameCtx {
         record(w.id, correct, this.assisted, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
       }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
-      const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
-      if (correct) { pr.right++; this.returns.delete(w.id); }
-      else pr.wrong++;
-      this.practiced.set(w.id, pr);
+      if (correct) this.returns.delete(w.id);
+      if (!meet) {
+        const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
+        if (correct) pr.right++;
+        else pr.wrong++;
+        this.practiced.set(w.es, pr);
+      }
     }
     this.noisy = this.t;
     if (!correct) sfx("crash");

@@ -3,7 +3,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { artPic, drawArt, drawBg } from "./art";
 import { myLook } from "./Armory";
 import { drawCast } from "./cast";
-import { paintHero, POSES, warmHero, type HeroPose } from "./hero";
+import { checkHeroSheets, paintHero, POSES, warmHero, type HeroPose } from "./hero";
 import { drawPic } from "./pictos";
 import { hasClip } from "~/lib/voice";
 import { Art } from "./PicView";
@@ -22,10 +22,17 @@ const PANEL = "relative flex shrink-0 flex-col gap-3 rounded-t-[36px] border-t-2
 export function StagePage({ bg, aim = 0.5, floor = 0.8, room, rays = false, party = false, light = "gold", act, roomy = false, children, over, name }: { /** a painting of public/hero/bg */ bg: string; /** what part of its width stands in the middle */ aim?: number; /** how far down in the painting he stands */ floor?: number; /** how high the hero may be, as a share of the free place */ room?: number; rays?: boolean; party?: boolean; light?: "gold" | "blue" | "none"; act: Act; /** sideways: more place for the picture, less for the words */ roomy?: boolean; children: ReactNode; /** something to touch in the picture itself */ over?: ReactNode; name: string }) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), now = useRef(act); now.current = act;
   useEffect(() => {
-    const L = myLook(), t0 = performance.now(), done = new Set<string>(); let raf = 0; warmHero(L); artPic(`bg/${bg}`);
+    const L = myLook(), t0 = performance.now(), done = new Set<string>(); let raf = 0; checkHeroSheets(); warmHero(L); artPic(`bg/${bg}`);
+    // Count presented frames, not timers. A long board teardown in WebKit
+    // can drain pending timers before the compositor purges old surfaces.
+    let frames = 0, previous = t0;
     const bits = Array.from({ length: party ? 46 : 0 }, (_, i) => ({ x: (i * 0.618) % 1, v: 0.16 + ((i * 7) % 10) / 60, p: (i * 0.37) % 1, c: ["#ffd54a", "#5ee0a0", "#6cc8ff", "#ff8fb1", "#c79bff"][i % 5], r: i }));
     const draw = (ms: number) => {
       raf = requestAnimationFrame(draw); const c = cv.current, b = box.current; if (!c || !b) return;
+      if (ms - previous > 400) frames = 0;
+      previous = ms;
+      frames++;
+      if (frames === 3 || frames === 15) { checkHeroSheets(); warmHero(L); }
       const W = c.clientWidth, H = c.clientHeight, q = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1) * (q.width / Math.max(1, W)), t = (ms - t0) / 1000;
       if (c.width !== Math.round(W * d)) c.width = Math.round(W * d); if (c.height !== Math.round(H * d)) c.height = Math.round(H * d);
       const g = c.getContext("2d")!; g.setTransform(d, 0, 0, d, 0, 0);

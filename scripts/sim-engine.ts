@@ -194,6 +194,13 @@ for (let k=0;k<40;k++) {
   assert.equal(distinct(shown,6).length,shown.length,"path clash "+k);
   shown.forEach(st.introduceForm);
   st.startRoadBank(roadVocabulary(k));
+  assert.deepEqual(st.roadResults(shown), [], "no preview-only results");
+  st.record(shown[0].id, false, false, 3);
+  st.record(shown[0].id, true, false, 3);
+  const results = st.roadResults(shown);
+  assert.equal(results.length,1);
+  assert.equal(results[0].es, shown[0].es);
+  assert.equal(results[0].right,1); assert.equal(results[0].wrong,1);
   for (let i=0;i<10;i++) {
     const board=st.pickWords(3);
     assert.equal(board.length,3);

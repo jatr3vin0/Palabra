@@ -108,8 +108,20 @@ let board: string[] = [];
 // Bound when the path actually starts, never while the cards are being read.
 // A path with its own fixed portals can use this same list for the whole run.
 let roadBank: readonly Word[] | null = null;
+// A portal can put several words on stage but receive just one answer.
+// Keep the unscored display history separate from persistent mastery.
+const roadAttempts = new Map<string, {right: number; wrong: number}>();
 export function startRoadBank(words: Word[]): void {
+  roadAttempts.clear();
   roadBank = words.filter(introduced);
+}
+export function roadResults(reported: readonly Pick<Word,"id" | "es" | "en" | "emoji">[]) {
+  const rows = [];
+  for (const [id, counts] of roadAttempts) {
+    const w = reported.find(w => w.id === id) ?? roadBank?.find(w => w.id === id) ?? BY_ID[id];
+    if (w) rows.push({id, es: w.es, en: w.en, emoji: w.emoji || "", ...counts});
+  }
+  return rows;
 }
 export function roadChoices(): readonly Word[] { return roadBank ?? []; }
 
@@ -137,6 +149,11 @@ export function beginPractice(id: string, onRoad: boolean): void {
 }
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
 export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false): void {
+  if (roadBank) {
+    const pair = roadAttempts.get(id) ?? {right: 0, wrong: 0};
+    if (correct) pair.right++; else pair.wrong++;
+    roadAttempts.set(id, pair);
+  }
   if (assisted) return;
   const m = M(); id = TWIN[id] ?? id;
   const before = rec(id), now = Date.now();
