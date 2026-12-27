@@ -1,5 +1,6 @@
 // Jump to the key unlock only. Use the real HUD to enter, play, exit and
-// return. Follow the highlighted pads, never the coordinates of the prize.
+// return. REVIEW=1 seeds practiced words for the personalized waves.
+// Follow the highlighted pads, never the coordinates of the prize.
 const {webkit,chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs')
 const out=process.env.OUT||'/tmp/keys',view={p:{width:338,height:582},l:{width:741,height:323}}
 fs.mkdirSync(out,{recursive:true})
@@ -13,10 +14,15 @@ fs.mkdirSync(out,{recursive:true})
    p.setDefaultTimeout(9000)
    p.on('pageerror',e=>{errors.push(String(e));console.error(k+1,String(e).slice(0,160))})
    p.on('response',r=>{if(r.status()>=400)errors.push([k+1,r.status(),r.url()])})
+   if(process.env.REVIEW)await require('./road-start.cjs')(p,k)
    await p.goto(process.env.QUEST_URL)
    await p.waitForFunction(()=>window.__quest)
    await p.evaluate(k=>{__quest.closeAll();__quest.path(k)},k)
    await p.waitForFunction(()=>window.__path?.run&&!__path.run.state().busy)
+   if(process.env.REVIEW)await p.evaluate(()=>{
+    const h=__path.link.config.host
+    for(const w of h.nextWords(6))h.practice(w.id,true,false)
+   })
    const initial=await p.evaluate(()=>{
     const d=__path.run.debug();d.s.awarded=4
     return [d.s.coins,d.s.lives,__path.link.practiced.size]
@@ -55,6 +61,10 @@ fs.mkdirSync(out,{recursive:true})
     },35)
    })
    try{
+    if(process.env.REVIEW){
+     await p.waitForFunction(()=>__path.run.debug().s.bonusCoins>=3)
+     await photo('memory')
+    }
     await p.waitForFunction(()=>__path.run.debug().s.trailStep===6,null,{timeout:25000})
     await photo('chest')
     await p.waitForFunction(()=>!__path.run.state().inside&&!__path.run.state().busy)
