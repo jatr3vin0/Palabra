@@ -37,7 +37,7 @@
 | 35 La Encrucijada del Adulador | ✓ | review | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
 | 36 La Tierra Encantada | ✓ | review | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
 | 37 El Cenador del Perezoso | ✓ | review | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | review | — | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
 | 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
 | 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
 
@@ -706,11 +706,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Butterflies pour out of the tallest blossoms.
 - Replay — Follow the upper trail through the springs, reach the monkey and take all three shards.
 - Before — Thin brown ribbon in a bright turquoise pool. A flower could close under the runner after choosing a sign. Five late calls, 335 s.
+- After — Lily pads stay up. The hand waters the flower and the petals rise. Wild run 23 exposed a lit hand that could not reach the statue for en vano. Fixed all first presses.
+- Checks — 227–230 s, 27% voice, 24 words ×3+, 858 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — Written pair, then a separate water drop. Blind play lost. Misses teach in place. The statue now responds from either edge.
+- 4–6 — Quiet while the sunflowers rise. Watering fits the orchard. Check the abstract words tomorrow with a child.
+- 7–9 — A floating garden, five showers and a cloud of butterflies. Stronger finish than the long view of empty fields.
+- 10–12 — Hero clear at 91/69 px minimum. Short cues. I would try for the monkey shard.
+- Open — The earthen strip still looks plain between the rows of trees.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Lit hand unreachable from the other lane at en vano | 38 and all first presses in depth | Reaching was restricted to later steps. Bind the tap to the nearby prop after steering. | paired.mjs both edges, held and tapped, monkey 38 p 23, paired-replay |
 | High bounce available only for 230 ms | 37 | Wait for the first jump. Keep the height on short taps. | paired.mjs, road-landing |
 | Swarm hits during speech | 36 | Moved bees to the sides and made them flee from the chime. | road-ear, road-landing, full run |
 | Nets cost five hearts at the start of a stretch | 35 | Replaced the blind contacts with visible jump targets. | road-landing with a 950 ms wait, road-ear |
