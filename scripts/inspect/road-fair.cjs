@@ -46,7 +46,7 @@ exports.install=({policy,seed})=>{
  let age=0,last='',chosen=false,rand=seed,gateAge=0
  const randomIndex=n=>Math.floor(((rand=Math.imul(rand,22695477)+1>>>0)/4294967296)*n)
  window.beforeGlass=()=>{sheets.length=written.length=0}
- if(policy==='walk')window.visibleInk=()=>({sig,signs:written,sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
+ if(policy==='walk')window.visibleInk=()=>({sig,signs:written.slice(-2),sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
  window.readGlass=(picking,portal)=>{
   if(!picking){age=0;chosen=false;window.steered=false}
   const word=window.heard_?.findLast(e=>e[1]==='word')?.[2]

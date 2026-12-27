@@ -23,6 +23,12 @@ class PadScene implements Scene {
   private walking = false;
   update(): void {
     const { input } = this.run, h = (d: Dir) => this.e.held(d), st = this.run.state();
+    // A sign or tunnel removes both action buttons. A captured finger
+    // can then lift outside the document, with no pointerup for the pad.
+    if (st.picking || st.portal || st.cards) {
+      this.e.dpadHeld.delete("up");
+      this.e.dpadHeld.delete("down");
+    }
     const jump = h("up") || this.e.keys.has(" ") || this.pulse > 0;
     if (st.steer && !st.picking && !st.portal) {
       // Path 1 walks while a direction is held; the keyboard and a gamepad steer the same way as the thumb pad.
