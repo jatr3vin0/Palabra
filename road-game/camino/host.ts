@@ -111,6 +111,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
@@ -466,7 +467,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v:boolean){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
-  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra){if(side)game.releaseJump();else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
+  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
@@ -796,6 +797,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    now.press=now.press.filter(p=>p!=='left'&&p!=='right')
    if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }
+  if(onFoot())now.press=game.padCues()
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
@@ -989,6 +991,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const coasting=light&&!side&&!extra&&target!==null
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   if(onFoot())move=game.padAxis(move)
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
    if(coasting&&s.phase>0&&game.goal()){

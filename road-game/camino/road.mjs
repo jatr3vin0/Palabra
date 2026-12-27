@@ -5415,6 +5415,7 @@ function platform(course         ,seed       ,send                              
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
   const [x,y,k,op,arg]=goal();
+  if(s.paired&&op==='bird'&&!near(x,y)&&Math.abs(y-s.y)<1.1)return
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
   if(s.belt){if(Math.abs(s.belt-arg )<1.55){s.jam=true;s.belt=0;earn()}else{miss(false,s.belt<arg ?'Demasiado pronto':'Demasiado tarde',false,true)};return}
   if((course.id===3||peak||course.id===15||s.maul||s.palace||s.cavern||s.inn)&&op==='toss'&&s.carry&&Math.abs(s.x-arg )>=1.4&&Math.abs(s.y-y)<.8){refused(s.x<arg ?'Ve a la raya →':'← Ve a la raya');return}
@@ -5614,6 +5615,7 @@ function platform(course         ,seed       ,send                              
   const [x,y,k,op,arg]=goal();
   // The second press used to advance the task instead of jumping.
   // Keep the partner in view through both arcs, then grade the landing.
+  if(s.paired&&op==='bird'&&hold&&near(x,y)&&(!peak||Math.cos(s.clock*2)>=-.3)){down();return}
   if(s.paired&&op==='echo'){
    if(s.echo===2){
     s.buffer=0
@@ -5745,7 +5747,7 @@ function platform(course         ,seed       ,send                              
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(!s.paired&&s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
-   s.v=s.boost>.56?19.7:s.coyote?((s.cavern||s.abyss&&s.phase===2)&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+   s.v=s.boost>.56?19.7:s.coyote?((s.cavern||s.abyss&&s.phase===2)&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.v=Math.max(s.v,padLift);padLift=s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
   if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){
@@ -5981,7 +5983,7 @@ function platform(course         ,seed       ,send                              
    if(['crate','brick','cracked','stack'].includes(p.art)){
     const floatingCrate=s.garden&&p.art==='crate'
     const stomp=s.v<0&&(!floatingCrate||old>p.y+.22)
-    if(s.edge||stomp||hold){
+    if(s.edge||stomp||hold||s.paired&&op==='push'&&s.pushed>0){
      const coins=floatingCrate?2:3
      p.taken=true;coin(coins);if(stomp)s.v=8
      // coin() already plays the reward. Don't drown out the next instruction.
@@ -6000,7 +6002,71 @@ function platform(course         ,seed       ,send                              
    if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
- return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ // The arrows are directions to the next physical step, after the
+ // language decision. Leave a thumb time to lift at a ledge or prop.
+ let ledge                    
+ function footing(){
+  let [x,y,,op,end]=goal()
+  if(op==='bird'||op==='catch')x=goals()[s.phase][0]
+  if(op==='toss')x=end 
+  if(op==='throw')x-=5
+  if(op==='push'){
+   const d=Math.sign(end -x),back=x+s.pushed-1.28*d
+   x=(s.x-back)*d>1.16||Math.abs(s.y-y)>.78?back:end 
+  }
+  // Use the nearest reachable shelf on a tall climb.
+  if(s.ground)ledge=undefined
+  if(y>s.y+8.65&&s.ground){
+   const step=shelves().filter(([a,b,h])=>h>s.y+.8&&h<=s.y+7.5&&h<y&&b-a>1)
+    .sort(([a,b,h],[u,v,z])=>Math.max(0,a-s.x,s.x-b)-h*.42-(Math.max(0,u-s.x,s.x-v)-z*.42))[0]
+   if(step)ledge=[clamp(s.x,step[0]+.9,step[1]-.9),step[2],s.n,s.phase]
+  }
+  if(ledge&&ledge[2]===s.n&&ledge[3]===s.phase)[x,y]=ledge
+  const dx=x-s.x,d=Math.sign(dx),gap=Math.abs(dx)
+  const edge=s.ground&&gap>.72&&(y>s.y+.6&&floor(s.x+d*.85,s.y)<s.y-.4||floor(s.x+d*1.1,s.y)<-1||floor(s.x+d*.82,s.y)<s.y-.3&&floor(s.x+d*2.4,s.y)<-1)
+  const high=y-s.y>.94&&gap<4.6
+  const hop=['bounce','catch','bump','smash','paint','bossLatch','echo'].includes(op)
+  const crate=op!=='push'&&s.ground&&items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)&&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.9,gap+.4))
+  const up=s.ground&&(edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
+  const drop=s.ground&&s.y-y>.94&&gap<.88
+  const close=gap<1.06&&Math.abs(y-s.y)<.96
+  const run=op==='push'&&x===end
+  const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
+  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand,run}
+ }
+ let brakeUntil=0,lastStop='',padLift=0
+ function padJump(){
+  const [,y]=goal()
+  jump()
+  // Hold a high jump for a tall ledge. The thumb should not have
+  // to press twice in the fraction of a second before the apex.
+  if(s.ground&&s.buffer)padLift=Math.min(21,Math.max(Math.abs(footing().dx)>4.5?17:0,Math.sqrt(48*Math.max(0,y-s.y+.44))))
+ }
+ function padAxis(axis       ){
+  if(s.ladder||s.travel||s.cart||s.boat||s.loop||s.pair||s.projectile||s.delay)return axis
+  const {dx,edge,run}=footing()
+  // Continue the run from the sign. The child can steer either way,
+  // or let go to line up the jump or action on the approach.
+  if(!axis)axis=clamp(dx*2-s.vx*.07,-1,1)
+  if(run)return axis
+  if(lastStop!==s.n+'-'+s.phase&&s.clock<brakeUntil&&axis*dx<0){s.vx=0;return 0}
+  if(goal()[3]==='smash'&&s.ground&&!s.buffer&&Math.abs(dx)<1.4){s.vx=0;return 0}
+  if(edge&&!s.buffer&&axis*dx>0){s.vx=0;return 0}
+  const key=s.n+'-'+s.phase
+  if(Math.abs(dx)<1.45&&axis*dx>0&&lastStop!==key){lastStop=key;brakeUntil=s.clock+1.76}
+  if(lastStop===key&&s.clock<brakeUntil&&Math.abs(dx)<1.15)return clamp(dx*2-s.vx*.07,-1,1)
+  return axis
+ }
+ function padCues(){
+  if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
+  const {dx,up,down,run}=footing()
+  const keys         =[]
+  if(Math.abs(dx)>.72||run)keys.push(dx<0?'left':'right')
+  if(up)keys.push('up')
+  else if(down)keys.push('down')
+  return keys
+ }
+ return {s,padCues,padAxis,padJump,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -19461,6 +19527,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
@@ -19816,7 +19883,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v        ){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
-  setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra){if(side)game.releaseJump();else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
+  setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v        ){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
@@ -20146,6 +20213,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.press=now.press.filter(p=>p!=='left'&&p!=='right')
    if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }
+  if(onFoot())now.press=game.padCues()
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
@@ -20339,6 +20407,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const coasting=light&&!side&&!extra&&target!==null
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls()       ).s.v<=0&&!(controls()       ).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s       ).halo>0&&(touched||seconds>12))(s       ).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   if(onFoot())move=game.padAxis(move)
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
    if(coasting&&s.phase>0&&game.goal()){
