@@ -59,6 +59,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 - Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in 2a7cba99. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
 - Last three and B2 fixed. Reproduced the waiting coins. Compare canonical IDs, retain blocked questions for a later section and choose a ready word after every landing. The landscape learner heard *mucho gusto* at one gate only, with no six-second cue gaps. All four shared roads passed both hearing and matching checks.
 
+- B3 fixed. The broken replay no longer lost three hearts, but forcing a splash returned the player to x=45.58 at the lake edge. Step a stride inland on the same floor, retain the bucket and hold until a jump or turn. The bank test holds forward for 450 ticks, charges once and jumps again.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
