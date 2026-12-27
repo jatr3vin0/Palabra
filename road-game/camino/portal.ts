@@ -138,6 +138,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
+   if(gate.fresh)return
    if(main.shield>0&&spendProtection(main,'mistake')){s.prize='shield';setup.lose('guarded')}
    else{
     s.last=main.lives<=1

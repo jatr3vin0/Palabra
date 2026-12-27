@@ -39,7 +39,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
+  host: PracticeHost & { practice?(id:string,ok:boolean,assisted:boolean):void; recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -211,7 +211,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   let shot:HTMLCanvasElement|null=null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);credit()}reply(right)}}
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);if(!g.fresh)credit()}reply(right)}}
   gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
@@ -273,17 +273,21 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const f=fork!
   f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
-  if(id!==undefined)host.report(id,f.ok,f.hint)
+  if(id!==undefined){
+   if(lesson.fresh)host.practice?.(id,f.ok,f.hint)
+   else host.report(id,f.ok,f.hint)
+  }
   helped.delete(lesson.es)
   if(!f.ok){
    missedWords.add(lesson.es)
+   if(lesson.fresh){say(lesson.es);return}
    if(spendProtection(s,'mistake'))notify('guarded')
    // As in the tunnel, let the correct picture and the voice land
    // before the loss screen takes the last mistake away.
    else if(s.lives===1)f.last=true
    else wrongAnswer(s,notify,lesson.es)
    say(lesson.es)
-  }else{if(!f.hint)credit();host.sfx('flip')}
+  }else{if(!lesson.fresh&&!f.hint)credit();host.sfx('flip')}
  }
  function placeSigns(w:number,h:number){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
@@ -346,6 +350,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     fork=null;s.picking=false;s.flight=null;clear();say(lesson.es);return
    }
    if(!f.options.every(o=>o.ready?.()!==false))return
+   const id=ids.get(lesson.es)
+   if(id!==undefined&&lesson.fresh)host.report(id,null,false)
    speakFork()
   }
   gestureStep(dt,false)
@@ -421,7 +427,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
    // Without cards a finished task proves the word only when the player had to choose by it.
-   if(id!==undefined&&!skill&&(!pairs||value===null)){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
+   if(id!==undefined&&!skill&&!pairs){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.

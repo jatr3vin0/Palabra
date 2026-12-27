@@ -273,6 +273,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
+   if(gate.fresh)return
    if(main.shield>0&&spendProtection(main,'mistake')){s.prize='shield';setup.lose('guarded')}
    else{
     s.last=main.lives<=1
@@ -19484,7 +19485,7 @@ function director(canvas                  ,view                        ,say     
                                                                                                                                   
                 
                                                            
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
                                                                                                   
                                  
                                                                                                                                                 
@@ -19656,7 +19657,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);credit()}reply(right)}}
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);if(!g.fresh)credit()}reply(right)}}
   gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
@@ -19718,17 +19719,21 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const f=fork 
   f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
-  if(id!==undefined)host.report(id,f.ok,f.hint)
+  if(id!==undefined){
+   if(lesson.fresh)host.practice?.(id,f.ok,f.hint)
+   else host.report(id,f.ok,f.hint)
+  }
   helped.delete(lesson.es)
   if(!f.ok){
    missedWords.add(lesson.es)
+   if(lesson.fresh){say(lesson.es);return}
    if(spendProtection(s,'mistake'))notify('guarded')
    // As in the tunnel, let the correct picture and the voice land
    // before the loss screen takes the last mistake away.
    else if(s.lives===1)f.last=true
    else wrongAnswer(s,notify,lesson.es)
    say(lesson.es)
-  }else{if(!f.hint)credit();host.sfx('flip')}
+  }else{if(!lesson.fresh&&!f.hint)credit();host.sfx('flip')}
  }
  function placeSigns(w       ,h       ){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
@@ -19791,6 +19796,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     fork=null;s.picking=false;s.flight=null;clear();say(lesson.es);return
    }
    if(!f.options.every(o=>o.ready?.()!==false))return
+   const id=ids.get(lesson.es)
+   if(id!==undefined&&lesson.fresh)host.report(id,null,false)
    speakFork()
   }
   gestureStep(dt,false)
@@ -19866,7 +19873,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
    // Without cards a finished task proves the word only when the player had to choose by it.
-   if(id!==undefined&&!skill&&(!pairs||value===null)){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
+   if(id!==undefined&&!skill&&!pairs){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
