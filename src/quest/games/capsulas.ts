@@ -692,14 +692,16 @@ export function flight(c: GameCtx, radio = false) {
   function draw(g: G) {
     if (!art) {
       art = [0, 1, 2, 3, 4].map(sprite);
-      sky = galaxy(184 + level * 27);
     }
     // The full span now shares one projection for terrain, hazards and touch.
 
     const view = axes(c).wide;
     g.fillStyle = "#0a0d2a"; g.fillRect(stage.l - 4, stage.t - 4, stage.r - stage.l + 8, 184 - stage.t); // behind the hearts and the words: always painted, or old pictures stay there
     const deep = scene(g, land, 0, { top: 178, scroll: -distance * 0.06 });
-    if (!deep) g.drawImage(sky!, 0, 0, 720, 1100);
+    if (!deep) {
+      sky ??= galaxy(184 + level * 27);
+      for (let left = stage.l; left < stage.r; left += 720) g.drawImage(sky, left, 0);
+    }
     else { g.fillStyle = "#0a0d2a5c"; g.fillRect(stage.l, 178, stage.r - stage.l, stage.b - 178); }
     for (let i = 0; i < more(deep ? 26 : 73); i++) {
       const X = stage.r + 26 - ((i * 229 + t * (22 + (i % 6) * 20)) % (746 + extra())),

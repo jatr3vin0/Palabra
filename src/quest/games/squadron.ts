@@ -34,21 +34,32 @@ export function galaxy(hue: number) {
   let seed = 736;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   g.globalCompositeOperation = "lighter";
-  for (let j = 0; j < 3200; j++) {
-    const t = rand(),
-      s = rand(),
-      spread = s * s * 400;
-    const x = 760 * t + (rand() - 0.5) * spread * 2,
-      y = 1000 - 900 * t + Math.sin(t * 9) * 90 + (rand() - 0.5) * spread * 2;
-    const radius = 6 + rand() ** 3 * 145;
-    const dust = g.createRadialGradient(x, y, 0, x, y, radius);
-    const color = (hue + 80 * t + rand() * 42) % 360;
-    dust.addColorStop(0, "hsla(" + color + ",90%,54%," + (0.01 + rand() * 0.032) + ")");
-    dust.addColorStop(1, "transparent");
-    g.fillStyle = dust;
-    g.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  // A small strip of reusable brushes avoids thousands of sampled
+  // gradients on WebKit's graphics thread when the painting is offline.
+  const brushes = document.createElement("canvas");
+  brushes.width = 8 * 66;
+  brushes.height = 66;
+  const brush = brushes.getContext("2d")!;
+  for (let i = 0; i < 8; i++) {
+    const x = 33 + i * 66;
+    const dust = brush.createRadialGradient(x, 33, 0, x, 33, 32);
+    const color = (hue + 16 * i) % 360;
+    dust.addColorStop(0, `hsl(${color} 90% 54%)`);
+    dust.addColorStop(1, `hsl(${color} 90% 54% / 0)`);
+    brush.fillStyle = dust;
+    brush.fillRect(x - 32, 1, 64, 64);
   }
-  for (let i = 0; i < 1750; i++) {
+  for (let j = 0; j < 480; j++) {
+    const t = rand(), spread = rand() ** 2 * 400;
+    const x = 760 * t + (rand() - 0.5) * spread * 2;
+    const y = 1000 - 900 * t + Math.sin(t * 9) * 90 + (rand() - 0.5) * spread * 2;
+    const radius = 6 + rand() ** 3 * 145;
+    const stamp = Math.round(t * 5 + rand() * 2);
+    g.globalAlpha = 0.07 + rand() * 0.2;
+    g.drawImage(brushes, stamp * 66 + 1, 1, 64, 64, x - radius, y - radius, radius * 2, radius * 2);
+  }
+  g.globalAlpha = 1;
+  for (let i = 0; i < 650; i++) {
     const x = rand() * 720,
       y = rand() * 1100,
       r = rand() ** 6 * 1.45 + 0.28;
@@ -796,16 +807,14 @@ export function mission(c: GameCtx, radio = false) {
   const foe = (kind: number) => kind === 4 ? flagship : escort[kind - 1];
   function draw(g: G) {
     const painted = scene(g, land, level === 1 ? 0 : 3, { scroll: -t * 7 });
-    if (!sky) {
-      sky = galaxy(228 + (level - 1) * 31);
-      ships = [0, 1, 2, 3, 4].map(sprite);
-    }
+    if (!ships.length) ships = [0, 1, 2, 3, 4].map(sprite);
     if (!painted) {
-    g.fillStyle = "#08031e";
-    g.fillRect(0, 0, 720, 1000);
-    const shift = (t * 9) % 1100;
-    g.drawImage(sky, 0, shift);
-    g.drawImage(sky, 0, shift - 1100);
+      sky ??= galaxy(228 + (level - 1) * 31);
+      const shift = (t * 9) % 1100;
+      for (let left = stage.l; left < stage.r; left += 720) {
+        g.drawImage(sky, left, shift);
+        g.drawImage(sky, left, shift - 1100);
+      }
     }
     for (let i = 0; i < 64; i++) {
       const X = across(i * 337),
