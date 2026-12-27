@@ -608,11 +608,25 @@ for(const id of [0,2,4,20,39]){
   const active=i-at>=92
   if(active&&(i-at-92)%132===0){
    if(keys.includes('up')){g.padJump();cues.add('up')}
-   if(keys.includes('down')){g.down();cues.add('down')}
+   if(keys.includes('down')){g.padDown();cues.add('down')}
   }
   const direction=active?Number(keys.includes('right'))-Number(keys.includes('left')):0
   g.step(1/120,g.padAxis(direction),active&&keys.includes('down'))
  }
  assert.equal(cues.size,2)
  assert(s.done&&s.lives>0,'Village could not be finished by following the pad at '+s.n+'/'+s.phase)
+}
+
+// The hand lights on approach. One tap fills the bucket on contact,
+// never at a distance, and cannot also empty it at the well.
+{
+ const g=platform(entries[2],3,()=>{}),s=g.s
+ const [x,y]=g.goal()
+ Object.assign(s,{engaged:true,paired:true,ground:true,x:x-1.9,y,vx:5})
+ assert(g.padCues().includes('down'))
+ g.padDown()
+ assert.equal(s.phase,0)
+ for(let i=0;i<480;i++)g.step(1/120,g.padAxis(0),false)
+ assert.equal(s.phase,1)
+ assert.equal(s.carry,'water')
 }

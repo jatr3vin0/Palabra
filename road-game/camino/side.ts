@@ -333,6 +333,20 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  let lastContact='',announced='',hazardContact=''
  let solidProp:(typeof items)[number][number]|undefined
  const solidActions=new Set(['fill','use','pour','take','serve','light','buy','open','unlock','latch','shutter','valve','drain','plant','mix','dig','link','free','stamp','pay','keyGate','stop','thaw','drink','climb','protect','refill','swap','power','dish','halt','healHeart','freeze','promise','giant','tiny'])
+ // Start reaching on the approach. A tap belongs to one physical
+ // step only. Turning around, leaving the floor or changing tasks
+ // cancels it, so a tap cannot spend money or skip a later action.
+ let reach: {n:number,phase:number,until:number}|undefined
+ const inStride=(x:number,y:number,op:string)=>s.ground&&!s.water&&solidActions.has(op)&&!['buy','pay','climb'].includes(op)&&Math.abs(s.y-y)<.68&&Math.abs(s.x-x)<4.6&&s.vx*(x-s.x)>0
+ function padDown(){
+  const [x,y,,op]=goal()
+  if(!near(x,y)&&inStride(x,y,op)){
+   reach={n:s.n,phase:s.phase,until:s.clock+1.12}
+   return
+  }
+  reach=undefined
+  down()
+ }
  let wrongTime=0,selectedPush=-1
  function step(dt:number,axis:number,hold=false){
   if(s.done)return;s.clock+=dt;tickGear(s,dt);
@@ -372,6 +386,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
+  if(reach){
+   if(s.n!==reach.n||s.phase!==reach.phase||s.clock>reach.until||!s.ground||s.vx*(x-s.x)<0)reach=undefined
+   else if(near(x,y,1)){reach=undefined;down();send('autoPress');return}
+  }
   // The second press used to advance the task instead of jumping.
   // Keep the partner in view through both arcs, then grade the landing.
   if(s.paired&&op==='bird'&&hold&&near(x,y)&&(!peak||Math.cos(s.clock*2)>=-.3)){down();return}
@@ -794,7 +812,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand,run}
+  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
  }
  let brakeUntil=0,lastStop='',padLift=0
  function padJump(){
@@ -830,5 +848,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   else if(down)keys.push('down')
   return keys
  }
- return {s,padCues,padAxis,padJump,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

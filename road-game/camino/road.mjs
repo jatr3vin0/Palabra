@@ -5580,6 +5580,20 @@ function platform(course         ,seed       ,send                              
  let lastContact='',announced='',hazardContact=''
  let solidProp                                         
  const solidActions=new Set(['fill','use','pour','take','serve','light','buy','open','unlock','latch','shutter','valve','drain','plant','mix','dig','link','free','stamp','pay','keyGate','stop','thaw','drink','climb','protect','refill','swap','power','dish','halt','healHeart','freeze','promise','giant','tiny'])
+ // Start reaching on the approach. A tap belongs to one physical
+ // step only. Turning around, leaving the floor or changing tasks
+ // cancels it, so a tap cannot spend money or skip a later action.
+ let reach                                                
+ const inStride=(x       ,y       ,op       )=>s.ground&&!s.water&&solidActions.has(op)&&!['buy','pay','climb'].includes(op)&&Math.abs(s.y-y)<.68&&Math.abs(s.x-x)<4.6&&s.vx*(x-s.x)>0
+ function padDown(){
+  const [x,y,,op]=goal()
+  if(!near(x,y)&&inStride(x,y,op)){
+   reach={n:s.n,phase:s.phase,until:s.clock+1.12}
+   return
+  }
+  reach=undefined
+  down()
+ }
  let wrongTime=0,selectedPush=-1
  function step(dt       ,axis       ,hold=false){
   if(s.done)return;s.clock+=dt;tickGear(s,dt);
@@ -5619,6 +5633,10 @@ function platform(course         ,seed       ,send                              
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
+  if(reach){
+   if(s.n!==reach.n||s.phase!==reach.phase||s.clock>reach.until||!s.ground||s.vx*(x-s.x)<0)reach=undefined
+   else if(near(x,y,1)){reach=undefined;down();send('autoPress');return}
+  }
   // The second press used to advance the task instead of jumping.
   // Keep the partner in view through both arcs, then grade the landing.
   if(s.paired&&op==='bird'&&hold&&near(x,y)&&(!peak||Math.cos(s.clock*2)>=-.3)){down();return}
@@ -6041,7 +6059,7 @@ function platform(course         ,seed       ,send                              
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand,run}
+  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
  }
  let brakeUntil=0,lastStop='',padLift=0
  function padJump(){
@@ -6077,7 +6095,7 @@ function platform(course         ,seed       ,send                              
   else if(down)keys.push('down')
   return keys
  }
- return {s,padCues,padAxis,padJump,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -19893,7 +19911,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(up)wasUp+=dt;else{if(wasUp>.16)host.heard('land',{side:heroSpot.dir!==0});wasUp=0}
   if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29&&wallTime()>=footAt){stepped=0;footAt=wallTime()+.15;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
  }
- function act(){gesturing(lastCue.grip,toward());controls().down()}
+ function act(){gesturing(lastCue.grip,toward());if(onFoot())game.padDown();else controls().down()}
  const input={
   setLeft(v        ){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
