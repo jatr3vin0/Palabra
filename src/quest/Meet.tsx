@@ -1,7 +1,7 @@
 /** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
-import { drawArt, drawBg, drawGround } from "./art";
+import { artPic, drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
 import { Fit } from "./Fit";
@@ -43,6 +43,14 @@ const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-l
 .meet-in{animation:meet-in .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes meet-in{0%{transform:scale(.3) rotate(-8deg);opacity:0}}
 .meet-off{animation:meet-off .34s ease-in both}@keyframes meet-off{to{transform:translateY(46vh) scale(.12);opacity:.2}}
 .meet-hand{animation:meet-hand .9s ease-in-out infinite alternate}@keyframes meet-hand{to{transform:translate(-6px,-12px) scale(1.12)}}
+.meet-speaker[data-voice=speaking] path+path{animation:meet-wave .68s ease-in-out infinite alternate}
+.meet-speaker[data-voice=generating] svg{animation:meet-wave .45s ease-in-out infinite alternate}
+@keyframes meet-wave{0%{opacity:.28}100%{opacity:1}}
+.meet-no,.meet-yes{position:relative;z-index:1}
+.meet-no::after,.meet-yes::after{content:"";position:absolute;top:2%;right:2%;width:30%;aspect-ratio:1;border:3px solid white;border-radius:50%;box-shadow:0 3px 10px #09183670;background:#087755}
+.meet-no::after{background:#bb183a}
+.meet-yes::before,.meet-no::before{content:"";position:absolute;top:2%;right:2%;width:30%;aspect-ratio:1;z-index:1;background:white;clip-path:polygon(17% 50%,28% 39%,43% 53%,72% 24%,83% 35%,43% 76%)}
+.meet-no::before{clip-path:polygon(20% 31%,31% 20%,50% 39%,69% 20%,80% 31%,61% 50%,80% 69%,69% 80%,50% 61%,31% 80%,20% 69%,39% 50%)}
 .meet-no{animation:meet-no .4s ease both}@keyframes meet-no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .meet-yes{animation:meet-yes .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes meet-yes{40%{transform:scale(1.16)}}`;
 const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_0_18px_rgba(80,220,255,.35)]";
@@ -203,6 +211,16 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
 }
 
 type Phase = "basics" | "see" | "find" | "how";
+function CallIcon() {
+  const [phase, setPhase] = useState(voicePhase);
+  useEffect(() => onVoicePhase(setPhase), []);
+  return <span className="meet-speaker" data-voice={phase} aria-hidden>
+    <svg viewBox="0 0 64 48" width="56" height="42" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 18H16L30 6V42L16 30H6Z" fill="#ffce5a" stroke="#ffe89c" />
+      <path d="M39 17Q46 24 39 31 M46 11Q59 24 46 37 M53 5Q70 24 53 43" />
+    </svg>
+  </span>;
+}
 export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (word: Word) => void; onDone: () => void; onExit: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
@@ -320,19 +338,22 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     id = window.setTimeout(() => say(0), 420); return () => { stop(); window.clearTimeout(id); };
   }, [phase]);
 
-  const big = wide ? Math.min(size.h * 0.58, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
+  const big = wide ? Math.min((size.h - 88) * 0.77, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
   const face = (w: Word, px: number) => picOf(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, english(w).length))) }}>{english(w)}</span>;
   return (
     <div ref={box} data-page data-meet={phase} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
+      {phase !== "basics" && <div aria-hidden className="pointer-events-none absolute inset-0" style={{
+        background: `linear-gradient(#06153acc,#092050b8 60%,#061538e6),url("${artPic("bg/g1")?.src ?? ""}") center / cover`
+      }} />}
       {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onStep={(word, last) => {
         if (last) S().basics = 1;
         introduce(word);
         if (last) next("basics");
       }} />}
       {phase === "see" && item && (
-        <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[8vh]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
+        <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[68px]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
           <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
             {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
             {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
@@ -346,10 +367,10 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         </button>
       )}
       {phase === "find" && ask && (
-        <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3" : "flex-col gap-6 pb-[8vh]"}`}>
-          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><span className="text-[34px]">🔊</span><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{byEar(ask.id) ? ask.es : null}</span></button>
+        <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3 pl-[52px] pr-2" : "flex-col gap-4 pt-[64px] pb-[24px]"}`}>
+          <button className={`flex min-h-[56px] shrink-0 items-center gap-2 rounded-[26px] px-5 active:scale-95 ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><CallIcon /><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{byEar(ask.id) ? ask.es : null}</span></button>
           <div className="flex flex-wrap items-center justify-center gap-3" style={{ maxWidth: wide ? "100%" : "94vw" }}>
-            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, (size.h * 0.66 / Math.ceil(L.items.length / 2) - 12) / 1.12); return (
+            {L.items.map((w) => { const px = wide ? Math.min((size.h - 98) / 1.12, ((size.w - 76) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, ((size.h - 162) / Math.ceil(L.items.length / 2) - 12) / 1.12); return (
               <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[28px] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[6px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "pal-lit bg-white" : "bg-white active:scale-95"}`} style={{ width: px * 1.12, height: px * 1.12 }} onClick={() => pick(w)}>{face(w, px)}</button>); })}
           </div>
         </div>

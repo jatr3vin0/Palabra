@@ -52,3 +52,23 @@ Baseline on a separate localhost preview. Real browser automation, no physical p
 - Carried final board size into recording. Fixed boards and spelling games report remaining matches or distinct playable glyphs instead of counting sampled words. A new listening flag opens print practice after unaided recognition, and three misses revoke it. A clean first find can unlock print without a grade. Matching has speaker cards. Retained exam rules. Added persistence, hint and exam checks to sim-engine. Explicit spelling, sentence construction and packs without pictures still require some literacy.
 - Separated several confusing picture pairs. Matched order cards to curriculum actions only when the gloss and verb agree. Kept distinct meanings separate. The first lesson now includes the existing greeting. Intro and partial-skip checks passed WebKit and Chromium in both orientations.
 - The set test now checks all 41 exact sizes, including the two empty review stations, the short 33-word opening set and the original large-set threshold on a 437-word set. TypeScript passed with local declarations for the subset of the Bun runtime and the generated SSR fetch entry used by the distribution scripts. This did not test an SSR deployment.
+
+### Integration retest
+
+At a2fdf904 the static build passed all 3,296 contract rows, all 330 touch probes (1/5/10), layout at 1/5/10, 110 opening word runs and the 40 road starts. The listening, collision, reckless play, storage, engagement, learning, guess, journey, typing, SRS, music and equipment checks passed. The station sweep sometimes read the previous card before React had committed the new one. Waited for its station ID before the original assertions. All 164 station states passed in each orientation and both browsers.
+
+The 55-game phone sweep returned 53 successes, one duplicate sound failure in Parejas and no response from Ahorcado. Stopped just the stalled inspector. Ahorcado passed alone. Removed a second call for the matched half in Parejas and passed WebKit 1/2/5/10. Fixed the shared popup scale (three affected titles passed a stretch rerun) and 47 long sideways meanings (5,183 entries in four modes, zero remaining overflow). Aventura's coin intentionally turns edge-on. Strict voice findings remain. The guess model still credits a small fraction of random choices. Its result is evidence against promising zero lucky answers.
+
+## First hour design decisions
+
+Recorded fresh 393 × 750 and 741 × 323 starts. Compared the phone frames to targeted reruns with the same screens. These are design judgments, not child testing. The last column names the implemented choice and the visible difference.
+
+| Moment | Three options considered | Decision and comparison |
+|---|---|---|
+| 1. Title against clouds | Darken sky, move logo, back the small type | A compact navy panel removes the doubled shadow and keeps the sky visible. |
+| 2. Skin choice | Enlarge circle, add check, change border | A white check on teal distinguishes all five selections even without hue. Checked 393, 741 and 568 widths. |
+| 3. First arrow | Hide unrelated keys, animate hand faster, isolate the lit key | A steady dark arrow over gold replaces the fading arrow. The open hand stays dim until needed. |
+| 4. Star and chest | Hide them, point back at controls, accept direct touches | Their moving centers now respond like the thumb buttons. The jump apex uses character units so it also works on a 260-high phone. |
+| 5. Meadow to cards | Keep blue, reuse the meadow, add a traveling transition | The same meadow stays dimly visible behind the cards. Reserved space for the shelf instead of drawing it over the hand. |
+| 6. Listening cue | Flash the board, pulse all cards, animate speaker waves | The replay button shows playback and has its own row clear of progress dots. |
+| 7. First mistake | Shake harder, show a popup, mark the chosen picture | Red cross and green check stay attached to the chosen picture and leave the other choices clear. |
