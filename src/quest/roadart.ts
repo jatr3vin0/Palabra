@@ -41,6 +41,12 @@ function thing(g: G, k: string, t: number): boolean {
     const H = (+wide * size[1]) / size[0]; g.drawImage(im, -wide / 2, -H, +wide, H); return true;
   }
   if (k.startsWith("art:")) { const [, name, wide] = k.split(":"), size = (artJson as unknown as Record<string, [number, number]>)[name]; if (!size) return false; const H = (+wide * size[1]) / size[0]; return pic(g, `art/${name}`, -wide / 2, -H, +wide, H); }
+  if (k === "bonusBrick") {
+    const base = THINGS.brick, coin = THINGS.coin, size = base[5] * .74;
+    if (!place(g, "brick")) return false;
+    pic(g, `art/${coin[1]}`, base[2] + (base[4] - size) / 2, base[3] + (base[5] - size) / 2, size, size);
+    return true;
+  }
   const a = THINGS[k];
   if (k === "signal") return pic(g, `art/${t % 4 < 2.45 ? "r-signalgreen" : "r-signalred"}`, a[2], a[3], a[4], a[5]);
   if (!a) return false;

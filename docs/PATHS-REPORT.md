@@ -57,7 +57,7 @@ Movement requires a real horizontal drag on side roads and in treasure rooms, an
 
 All 40 courses now use the same patrol, stomp, held-jump rebound, coin chain, break, bump and contact rules. Patrols follow the painted position and slow with armor. Enemies disappear on defeat. Side contact spends one shield or heart with 1.4 seconds to recover. A word choice pauses contact. Loose crates slide on side roads and break before a drop. The village push puzzle keeps priority. A high block pays three coins for a head bump. Gold, sound and impact effects mark success. The first new rear-view hazard waits until after the opening stretches.
 
-The 360 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. Full phone checks pending.
+The 400 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. A first phone sweep found early hits on roads 13, 16 and 17. The opening shield now lasts ten seconds at each course speed, visibly repels a monster, and recovery applies across hazard types. The new overhead blocks have gold stamped on them. Stomp effects now land at the feet. Full phone checks pending.
 
 ## Manual platform controls · 27 December
 
