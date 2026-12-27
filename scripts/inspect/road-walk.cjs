@@ -153,9 +153,9 @@ async function trip(){
     if(env.TRACE&&cycles++%50===0)console.log(await p.evaluate(()=>[F,stopWalk().trace.slice(-2),stopWalk().attempts.slice(-1),stopWalk().events.slice(-1)]))
     end=await p.evaluate(async()=>{
      const d=__path.run.debug()
-     for(let i=0;i<8;i++){
+     for(let i=0;i<2;i++){
       if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
-      F++;beforeGlass();advanceVoice();tick();walk()
+      F++;beforeGlass();advanceVoice();tick();await Promise.resolve();walk()
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
       if(F>=8000||F-progressAt>560)return 'timeout'
      }
