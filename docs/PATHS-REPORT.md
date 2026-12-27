@@ -31,7 +31,7 @@
 | 29 El Río de Dios | ✓ | review | — | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
 | 30 El Prado del Atajo | ✓ | review | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
 | 31 El Castillo de la Desesperación | ✓ | review | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 32 Los Montes Deleitables | ✓ | review | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 33 El Precipicio del Error | ✓ | — | — | — | dc9c07a6 | — | — | 15/25 |
 | 34 Las Tumbas del Monte Cautela | ✓ | — | — | — | dc9c07a6 | — | — | 14/25 |
 | 35 La Encrucijada del Adulador | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
@@ -604,11 +604,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Catch the rolling snow to find a lamb inside.
 - Replay — Find the hidden lambs and the high shard above the lift before taking the downhill slide.
 - Before — Beautiful peaks, but another crate just after the prison. Four snowball hits, one over speech. 364 s.
+- After — 231–232 s. Tap the telescope to find the lamb, reach the lookout, focus on the city through parting clouds.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs. Touch, WebKit, rotation and a minute in the path of a snowball.
+- 1–3 — A matching picture then one lit tap. No guessing wins. A late arrival can still catch the snow. No impact on a word.
+- 4–6 — 29% speech, every word at least three times. A shepherd’s first job is to find his flock. The mail run is less personal.
+- 7–9 — Sheep leap out of rolling snow. The stars light up as the city grows in the lens. The view from the summit pays off the climb.
+- 10–12 — At least 63 px upright, 75 sideways. Quick instructions. I would return to look for more lambs.
+- Open — The telescope is small next to the shepherd. Check the transfer high on the mountain with slower thumbs. Recall tomorrow unknown.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Rolling snow hit during actions and speech | 32 | Let the child rescue a lamb once per snowball. Use enemy time and draw the full approach. | paired minute wait, road-ear |
 | Patrols struck during words. Late second jump erased the first. | 31, pulse also 40 | Put patrols behind bars. Hold each crest at the plate until cleared. | tests/paired.mjs, road-ear |
 | Letter tiles sped past unheard | 29, 31 | Let the recorded letter finish while approaching it. Run through U. | road-ear checks LUZ and SUR, 10 fps |
 | Fence looked like a boy near a house | 2, 5, 15, 16, 18, 20, 27, 30, 36 reference rail or pen | Both used the other sense of cerca. Map the objects to r-fence in roads.txt. | road-landing, first fence at 5 s, matching replays |
