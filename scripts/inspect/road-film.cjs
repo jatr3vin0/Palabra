@@ -106,5 +106,6 @@ module.exports=async (page,k,o,dir,errors)=>{
  }
  fs.writeFileSync(file+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
  console.log(file,end,summary,errors.slice(0,2))
+ if(!detail&&process.env.FILM_LOG)await require('./road-ear.cjs').inspect(page,k,errors,end)
  if(!summary.frames||!['range','end'].includes(end)||!detail&&!summary.done||errors.length)process.exitCode=1
 }

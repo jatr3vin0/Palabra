@@ -151,17 +151,44 @@ function written(target: Word): PortalGate["options"] {
   }));
   return Math.random() < .5 ? pair : pair.reverse();
 }
-// Keep every platform and every word in the curriculum. On the early
-// roads a return visit introduces the rest, alongside the weakest reviews.
-export function lessonWords(k: number, words: string[]): string[] {
-  if (k >= 5) return words;
-  const limit = [14, 14, 15, 15, 16][k];
-  const priority = (es: string) => {
-    const c = rec(BY_ES.get(es)!.id);
-    return isNew(c) ? -Infinity : c.box * 100 + c.right - c.wrong * 2;
-  };
-  const selected = new Set(words.slice().sort((a,b) => priority(a) - priority(b)).slice(0, limit));
-  return words.filter(w => selected.has(w));
+// Snapshot eligibility before the first frame. An unattempted card just
+// shown by the lesson takes priority. Keep the engine's id and road audio.
+export function lessonWords(k: number, words: string[], pathWords?: Paths["pathWords"]): string[] {
+  const forms = new Map<string,string>();
+  const previous = pathWords ? Array.from({ length: k }, (_, i) => pathWords(i)).flat() : [];
+  for (const es of [...previous, ...words]) {
+    const w = BY_ES.get(es);
+    if (w) forms.set(w.id, es);
+  }
+  const eligible = ALL_WORDS.filter(w => !isNew(rec(w.id)) && (isPic(w.emoji) || !w.emoji)
+    && BY_ES.get(forms.get(w.id) ?? w.es)?.id === w.id && (hasClip(forms.get(w.id) ?? w.es) || !hasClip("hola")));
+  const recent = eligible.filter(w => !attempted(w)).sort((a,b) => rec(b.id).last - rec(a.id).last
+    || Number(words.includes(forms.get(b.id)!))-Number(words.includes(forms.get(a.id)!))).slice(0,6);
+  const seen = new Set(recent.map(w=>w.id));
+  const older = eligible.filter(w => !seen.has(w.id));
+  const count = (k === 0 ? 8 : 10) - recent.length;
+  const review = pickWords(count, older, []).slice(0,count);
+  const selected = [...recent, ...review];
+  return selected.map(w => forms.get(w.id) ?? w.es);
+}
+
+// No more than three encounters per word. A pair of short hops alternates
+// with the occasional three-way run. A thin first lesson gets fewer turns.
+export function questionRuns(k: number, words: string[]): string[][] {
+  const n = words.length;
+  if (n < 2) return [];
+
+  const limit = k === 0 || n === 6 ? 16 : 18;
+  const questions = [...words,...words,...words].slice(0,limit);
+  const size = n < 4 ? n : 2;
+  const groups:string[][] = [];
+  for(let i=0;i<questions.length;){
+    const left=questions.length-i;
+    const take=left===3 || (n>=6 && left>2*(8-groups.length) && groups.length%3===1) ? 3 : size;
+    groups.push(questions.slice(i,i+take));
+    i+=take;
+  }
+  return groups;
 }
 
 export function linkPath(k: number, words: string[], leave: () => void, pathWords: Paths["pathWords"]): Link {
@@ -172,6 +199,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const w = BY_ES.get(es);
     return w ? [{ ...w, es }] : [];
   });
+  const admitted = new Set(own.filter(w => !isNew(rec(w.id))).map(w => w.id));
   warmPics(own.map(w => w.emoji));
   // A familiar, visually distinct object for the very first fork when the prop has no word.
   const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
@@ -195,6 +223,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   };
   const ownIds = new Set(own.map((w) => w.id));
   const practiced = new Map<string, Practiced>();
+  const tried = new Set<string>();
   const game = pathId(k), asked: string[] = [], missed = new Set<string>();
   const note = (w: Word, ok: boolean) => {
     const p = practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
@@ -256,7 +285,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   // Bonus flights reuse words the child has already met. They never draw
   // from, append to or reorder the engine's three normal portal questions.
   const recall = (texts: string[], weakest: boolean): PortalGate[] => {
-    const met = own.filter(w => presented.has(w.id) || practiced.has(w.id));
+    const met = own.filter(w => admitted.has(w.id));
     const seen = met.filter(w => isPic(w.emoji));
     const queue = texts.map(es => met.find(w => w.es === es)).filter((w): w is Word => !!w);
     const rank = (w: Word) => {
@@ -289,6 +318,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
     hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) }, art: roadPainter,
     host: {
+      runs: questionRuns(k, words.filter(es => admitted.has(BY_ES.get(es)?.id ?? ''))),
       nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),
       report: (id, outcome, assisted) => {
         const w = byId.get(id);
@@ -296,7 +326,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         if (outcome === null) { presented.add(id); if (stageOf(id) === 0) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
         answered(w, outcome, false, assisted);
       },
-      practice: (id, ok) => { if (!ok) retry.add(id); },
+      practice: (id, ok) => { tried.add(id); if (!ok) retry.add(id); },
       introduce: es => {
         const w=BY_ES.get(es);
         if (w && stageOf(w.id) === 0) { markSeen(w.id); onAnswer(w.id, true, { game, meet: true }); }
@@ -316,10 +346,15 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   return {
     config, practiced, pics: Object.fromEntries(own.map((w) => [w.es, w.emoji])),
     result: (r) => {
-      const all = [...practiced.values()], correct = all.reduce((n, x) => n + x.right, 0), wrong = all.reduce((n, x) => n + x.wrong, 0);
+      const all = [...practiced.values()];
+      for (const id of tried) {
+        const w = byId.get(id);
+        if (w && !practiced.has(id)) all.push({id, es:w.es, en:w.en, emoji:w.emoji, right:0, wrong:0});
+      }
+      const correct = all.reduce((n, x) => n + x.right, 0), wrong = all.reduce((n, x) => n + x.wrong, 0);
       // A path is full of coins (up to ~270). The purse gets a share, so one run is worth about one good arcade game (the spoken line goes up to 60).
       const coins = r.win ? Math.min(60, 15 + Math.round(r.coins / 5)) : Math.min(8, Math.floor(correct / 2));
-      return { win: r.win, stars: r.stars, coins, correct, wrong, score: correct * 10, goal: words.length, progress: Math.min(words.length, r.wordsHeard.length - (r.win ? 0 : 1)), practiced: all };
+      return { win: r.win, stars: r.stars, coins, correct, wrong, score: correct * 10, goal: all.length, progress: all.length, practiced: all };
     },
   };
 }

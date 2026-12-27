@@ -10,6 +10,7 @@ if(require.main===module){
 exports.install=({policy,seed})=>{
  const run=__path.run,host=__path.link.config.host
  const choices=window.decisions=[],reports=window.reports=[],memory=new Map()
+ window.beats=[]
  window.sequence=[];window.repeats=[];window.gateOutcomes=[];window.lessons=[];window.gateLessons=[];window.charges=[]
  // Gates and signs send their sounds directly, outside the footsteps
  // and action events. Keep those sounds in the film and the voice check.
@@ -66,6 +67,8 @@ exports.install=({policy,seed})=>{
  window.beforeGlass=()=>{sheets.length=written.length=0}
  if(policy==='walk')window.visibleInk=()=>({sig,signs:written.slice(-2),sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
  window.readGlass=(picking,portal)=>{
+  const state=run.state(),mode=picking||portal?'word':state.busy||state.waiting?'transition':'play'
+  if(window.beats.at(-1)?.[1]!==mode)window.beats.push([F,mode])
   if(!picking){age=0;chosen=false;window.steered=false}
   const word=window.heard_?.findLast(e=>e[1]==='word')?.[2]
   const cards=sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)
@@ -188,14 +191,14 @@ exports.test=async(p,k,o,policy,errs)=>{
    scores.set(es,pair)
   }
   const delta=[...scores].filter(([,v])=>v[0]||v[1])
-  return {delta,repeats,charges,missingShow,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:contacts.length,mismatch,wrong:gateOutcomes.filter(e=>!e[2]).length+graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
+  return {delta,repeats,charges,missingShow,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),gates:gateOutcomes.filter(a=>a[2]).length,expected:__path.link.config.host.runs?.flat().length,missing:words.filter(w=>![...decisions,...gateOutcomes].some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:contacts.length,mismatch,wrong:gateOutcomes.filter(e=>!e[2]).length+graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
  })
  if(process.env.TRACE)console.log(await p.evaluate(()=>[reports.filter(a=>a[2]!==null&&!decisions.some(b=>b[0]===a[0])).slice(0,3),decisions,window.gateOutcomes,window.gatesSeen,window.hits,__path.run.debug().s.lastMiss,noise.filter(a=>/wrong|heart|impact/i.test(a[1])).slice(-10)]))
  if(rotate){
   console.log('ROTATE',turns.join(','))
   for(const turn of ['jump','portal','finale'])if(!turns.includes(turn))errs.push('missed rotation at '+turn)
  }
- const ok=!r.repeats.length&&!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
+ const ok=!r.repeats.length&&!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&(r.expected?r.decisions+r.gateErrors.length+r.gates===r.expected&&r.expected<=24:r.decisions===r.total)&&!r.wrong:r.wrong>0&&(!r.won&&r.lives<=0))
  console.log(k+1,o,process.env.SEED,policy,ok?'PASS':'FAIL',ok?[r.decisions,r.wrong,r.lives]:JSON.stringify([r,errs.slice(0,2)]))
  if(!ok){await p.screenshot({path:(process.env.OUT||'.')+'/fail-'+[k,o,policy,process.env.SEED,r.n].join('-')+'.png'});process.exitCode=1}
 }

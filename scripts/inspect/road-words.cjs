@@ -2,25 +2,37 @@
 const assert=require('node:assert/strict')
 globalThis.Image=class {}
 const {SPELLED}=require('../../src/quest/words')
-const {rec}=require('../../src/quest/store')
+const {rec,markSeen}=require('../../src/quest/store')
 const {isNew}=require('../../src/quest/srs')
-const {linkPath,lessonWords,distinctPictures}=require('../../src/quest/paths/link')
+const {linkPath,lessonWords,questionRuns,distinctPictures}=require('../../src/quest/paths/link')
 const {pathWords}=require('../../src/quest/paths/road.gen.mjs')
 for (const day of ['lunes','martes','jueves','viernes','domingo','enero','febrero']) {
  assert(!distinctPictures(SPELLED.get(day),SPELLED.get('jueves')),day)
  assert(distinctPictures(SPELLED.get(day),SPELLED.get('leche')),day)
 }
+const first=pathWords(0)
+assert.deepEqual(lessonWords(0,first),[])
+for(const es of first.slice(0,6))markSeen(SPELLED.get(es).id)
+const initial=lessonWords(0,first)
+assert.equal(initial.length,6)
+const active=linkPath(0,initial,()=>{},pathWords)
+markSeen(SPELLED.get(first[6]).id)
+assert(!active.config.host.runs.flat().includes(first[6]))
+assert.deepEqual(active.result({win:false,coins:0,wordsHeard:first}).practiced,[])
+active.config.host.practice(SPELLED.get(first[0]).id,true,false)
+assert.deepEqual(active.result({win:false,coins:0,wordsHeard:first}).practiced.map(w=>w.es),[first[0]])
+for(let n=2;n<=10;n++)for(const k of [0,1,2]){
+ const names=first.slice(0,n)
+ const groups=questionRuns(k,names), q=groups.flat()
+ assert(q.length<=24)
+ assert(groups.every(g=>g.length===2||g.length===3),JSON.stringify(groups))
+ for(const es of names.slice(0,6))assert([2,3].includes(q.filter(w=>w===es).length))
+ if(n>=4)for(let i=0;i<q.length;i++)assert(!q.slice(Math.max(0,i-3),i).includes(q[i]))
+}
 let targets=0,different=0,shows=0,answers=0
 for(let k=0;k<40;k++){
  const words=pathWords(k),link=linkPath(k,words,()=>{},pathWords)
  const h=link.config.host,own=h.nextWords(words.length)
- if(k<5){
-  const first=lessonWords(k,words)
-  assert.equal(first.length,[14,14,15,15,16][k])
-  for(const es of first)h.report(own.find(w=>w.es===es).id,null,false)
-  const second=lessonWords(k,words)
-  assert.deepEqual(new Set([...first,...second]),new Set(words))
- }
  assert.deepEqual(own.map(w=>w.es),words)
  for(const [n,es] of words.entries()){
   const w=SPELLED.get(es==='fútbol'?'futbol':es)
@@ -40,7 +52,8 @@ for(let k=0;k<40;k++){
   assert(!link.practiced.has(id),es)
   shows++;targets++
  }
- const gates=h.recall(words,false)
+ const replay=linkPath(k,words,()=>{},pathWords)
+ const gates=replay.config.host.recall(words,false)
  assert.deepEqual(gates.map(g=>g.es),words)
  for(const [n,{id,es}] of own.entries()){
   const before=rec(id),g=gates[n]
@@ -53,7 +66,7 @@ for(let k=0;k<40;k++){
   assert.equal(rec(id).right,before.right,es)
   h.report(id,true,false)
   assert.equal(rec(id).right,before.right+1,es)
-  assert.equal(link.practiced.get(id).es,es)
+  assert.equal(replay.practiced.get(id).es,es)
   answers+=2
  }
 }

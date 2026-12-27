@@ -107,7 +107,11 @@ function play({offset,skip,slips}){
    const action=lit('Saltar')?'Saltar':lit('Acción')?'Acción':null
    act(91,dir);act(92,action)
   }
-  const cue=[word,bar?.dataset.coach,seen,phases[91],phases[92],document.querySelector('[data-lives]')?.dataset.lives].join('/')
+  // An entire obstacle course can pass without a word. Count movement
+  // of the visible progress bar, retaining the same dead-end timeout.
+  const track=document.querySelector('[data-path] .from-cyan-300.to-amber-300')?.style.width
+  if(track&&track!==window.walkedTo){window.walkedTo=track;window.progressAt=F}
+  const cue=[track,word,bar?.dataset.coach,seen,phases[91],phases[92],document.querySelector('[data-lives]')?.dataset.lives].join('/')
   if(cue!==prev){trace.push([F,cue]);prev=cue;lastCue=F}
   if(F-lastCue===120)stalls.push([F,word])
   const progress=(noise.at(-1)?.[0]===F&&!['step','report'].includes(noise.at(-1)[1]))||timeline.at(-1)?.[0]>start-50||events.at(-1)?.[0]===F
@@ -136,6 +140,7 @@ async function trip(){
   for(let k=+a-1;k<+b;k++){
    errors.length=0
    const seed=1+(k+(o==='p'?0:6)+(kit==='plain'?0:2)+(who==='boy'?0:3))%25
+   await require('./road-start.cjs')(p,k)
    await p.goto(env.QUEST_URL||'http://127.0.0.1:8150/')
    await p.waitForFunction(()=>window.__quest,null,{polling:50})
    if(k===+a-1&&resume)await p.evaluate(memory=>sessionStorage.setItem('word-images',memory),resume.memory)

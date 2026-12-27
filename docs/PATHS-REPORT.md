@@ -45,13 +45,30 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashe
 
 ## What the player sees
 
-Steer the pilgrim left or right. He leaps into the seller for *vende*, then the seller turns into the magnet. All roads pair paintings with paintings, or words with words. Of 976 targets, 823 are illustrated, 151 have written signs and two have calendar signs. They all use the same jump. The bar shows a new word with its English. The first guided try reveals the right sign without a penalty. A later wrong choice costs one heart or shield.
+Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
-## Current check
+## Action timing after the iPhone review
+
+The owner's new rhythm replaces the old three-hearings target. The earlier round marks below describe the previous playthroughs. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. A journey with reviews can ask 18. A missed last move can add one.
+
+| Road | Questions | Pure play | Longest burst | Shortest–longest play interval |
+|---|---:|---:|---:|---:|
+| 01 | 16 | 146.82 | 5.71 | 17.79–18.64 |
+| 02 | 16 | 148.04 | 7.10 / 6.83 | 17.85–19.37 |
+| 03 | 16 | 144.21 | 7.03 / 5.97 | 16.10–18.98 |
+| 04 | 16 | 145.89 | 6.60 / 6.63 | 17.82–19.24 |
+| 05 | 16 | 145.99 | 6.60 | 17.29–18.64 |
+<!-- timing -->
+
+The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
+
+## Earlier check before the action rhythm
 
 Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
 
 ### Independent review · codex-join and codex-engine
+
+The timing change supersedes the counts below. The opening roof sentence and other spoken orders are removed from play. Four to six earlier gates now give way to one mid-course flight and one short finish.
 
 - B1 fixed. Reproduced on *leche* at 19.70 s on Road 1. Present only once the signs are ready. A first try gives the correction and schedules recall without a grade, shield, heart or refill change. Applies to new tunnel words too. In the rerun the practice miss was free and the later *leche* answer counted. *Vende* also kept three hearts on its first miss, lost one on review and showed the correction on the last heart.
 - Spelling mismatch already gone in this build. The road form is kept for the voice and the canonical ID for both presentation and grading. The dictionary comparison now finds 120 differences including *fútbol*. In-memory link and store check with road-words passed all 976 presentations, 976 safe tries and 1,952 scored outcomes. A pending refresher at stage zero is taught safely. Road outcomes now pass the engine’s two-choice credit.
@@ -1033,7 +1050,7 @@ No requests. The owner approved two written signs for these words. Saturday and 
 
 ## For Claude
 
-- Road 1, src/quest/paths/link.ts, firstGate. The inspectors normally replay after the initial tunnel explanation. The girl first-visit run passed 58 decisions. Verify the opening explanation and next-day recall with a child.
+- All roads, src/quest/paths/PathGame.tsx at lessonWords. Verify the six-word lesson on integration. It needs to mark the cards before entry. Test the first visit on the owner’s phone and check recall the next day. The road no longer calls out instructions during the action.
 
 - public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
 - All 40 openings need their five most frequent instructions checked after the shared coach changes. Compare the lines actually played by road-ear with the introductions. Wait for final pacing before recording replacements.

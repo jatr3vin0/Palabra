@@ -5,6 +5,7 @@ export type PortalGate = { id?: string; es: string; fresh: boolean; written: boo
 /** word: the Spanish word being played · task: what to do now · call: urgent, now · near: the name of a thing beside the hero */
 export type Say = "word" | "task" | "call" | "near";
 export type PathHost = {
+  runs?: string[][];
   nextWords(n: number): PathWord[];
   report(id: string, outcome: boolean | null, assisted?: boolean): void;
   introduce?(es: string): void;
