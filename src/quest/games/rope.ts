@@ -349,14 +349,15 @@ export function rescue(c: GameCtx) {
     actor(g, p.x, p.y);
     for (let i = 0; i < n && !dropped; i++) {
       const x = p.x + (i - (n - 1) / 2) * 34,
-        y = p.y - 118 - (i % 2) * 24 + Math.sin(t * 2 + i) * 4;
+        rise = stage.wide ? 118 : 151,
+        y = Math.max(stage.wide ? 0 : 196, p.y - rise - (i % 2) * 24 + Math.sin(t * 2 + i) * 4);
       line(g, x, y + 24, p.x, p.y - 34, "#fff8", 2);
       if (!art(g, paint[(i * 2 + done) % 5], x, y, 54)) oval(g, x, y, 23, 28, colors[(i * 2 + done) % 7]);
     }
     for (const k of [-1, 1]) line(g, p.x + k * 27, p.y - 6, p.x + k * 5, p.y - 40, "#8a5a34", 3);
     // The other child stands in the basket: arms up for joy, or for help when the crocodile is near.
-    runner(g, p.x, p.y + 20, 0, "ahorcado", { friend: true, size: 0.82, pose: complete ? { view: "act", f: 10 } : scare ? { view: "act", f: 2 } : { view: "front", f: 1 } });
-    if (art(g, "mkbasket", p.x, p.y + 5, 76)) {
+    runner(g, p.x, p.y + 20, 0, "ahorcado", { friend: true, size: stage.wide ? .82 : 1.24, pose: complete ? { view: "act", f: 10 } : scare ? { view: "act", f: 2 } : { view: "front", f: 1 } });
+    if (art(g, "mkbasket", p.x, p.y + 5, stage.wide ? 76 : 94)) {
       g.restore();
       g.restore();
       return;
@@ -515,7 +516,7 @@ export function rescue(c: GameCtx) {
     // the picture hangs from the cliff
     const w = call.target;
     g.save();
-    g.translate(128, 284);
+    g.translate(stage.wide ? 128 : 86, 284);
     g.scale(1 / Math.max(1, squeeze(g)), 1);
     g.translate(-128, -284);
     line(g, 128, 226, 128, 180, "#6b452b", 6);

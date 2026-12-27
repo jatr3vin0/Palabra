@@ -397,7 +397,11 @@ export function crossings(c: GameCtx) {
       hy = a.y + (z.y - a.y) * f - Math.sin(f * Math.PI) * 90 - 26;
     const top = 372 + (Math.max(glass.free, 166) - 372) / scale + 125;
     const feet = Math.max(top, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0));
-    if (jump >= 1 || success) runner(g, Math.min(659, Math.max(61, jump < 1 ? hx : z.x)), feet, 0, "#18bbb6", { pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
+    const x = Math.min(659, Math.max(61, jump < 1 ? hx : z.x));
+    // Preserve the left picture and the visible edge of a long vertical word.
+    const room = (feet - (top - 125)) / 111;
+    const heroSize = glass.wide ? 1 : Math.max(1, Math.min(1.31, room, (360+(x-360)*scale-151)/32));
+    if (jump >= 1 || success) runner(g, x, feet, 0, "#18bbb6", { size: heroSize, pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
 
     g.restore();
     g.restore();
