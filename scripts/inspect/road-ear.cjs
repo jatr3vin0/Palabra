@@ -90,6 +90,10 @@ exports.test=async(p,k,errs)=>{
   else if(event==='unfinished instruction'||event==='late instruction'||event==='overlap'||event==='sound'&&active&&['bad','win','wrongAnswer','heartHit','shatter'].includes(name))issues.push(row)
  }
  if(active)busy+=duration-active[0]
+ if(k===28||k===30){
+  const heard=[...ended.keys()].map(s=>/letra ([LSURZ])\./.exec(s)?.[1]).join('')
+  if(heard!==(k===28?'LUZ':'SUR'))issues.push(['unvoiced tiles',heard])
+ }
  for(const word of words)if((count.get(word)||0)<3)issues.push(['under 3',word,count.get(word)||0])
  for(const [f,es,ok] of gates)if(!ok)issues.push(['missed gate',f,es])
  for(const [f,es,,ok] of decisions)if(!ok)issues.push(['missed sign',f,es])
