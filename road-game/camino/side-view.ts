@@ -1240,6 +1240,21 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    c.rotate(.2*Math.sin(t*4));painter.prop(c,'jug',size*1.16,size*1.39,t);c.restore()
   }
  }
+ // The witness is sitting on the bench. After the delivery he sits
+ // upright and the scales swing back into balance.
+ if(s.trial&&s.paired&&painter&&s.room===1&&X(94)>-4*size&&X(94)<W+size*3){
+  const served=s.echoes.find(e=>e.room===1&&e.art==='hospital'&&e.action==='serve')
+  const age=served?t-served.time:0,rise=1-(1-clamp(age/.72,0,1))**3
+  c.save();c.translate(X(95),Y(4.32+.27*rise));c.rotate(-.87*(1-rise))
+  painter.prop(c,'injured',size*1.95,size*2.35,t);c.restore()
+  c.save();c.translate(X(96.3),Y(6.42));c.rotate(.34*(1-rise)+Math.sin(age*10)*Math.exp(-age*2)*.43)
+  painter.prop(c,'art:w-balanza',size*1.85,size*1.85,t);c.restore()
+  if(served&&age<1.4){
+   c.save();c.translate(X(94+rise*.75),Y(4.6+1.57*rise))
+   c.globalAlpha=clamp(2-1.5*age,0,1);c.rotate(.75*rise)
+   painter.prop(c,'jug',size*1.22,size*1.22,t);c.restore()
+  }
+ }
  if(hop&&painter){
   rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
   rim(hop.x,hop.y,.78)
@@ -1250,7 +1265,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
    c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
    const boot=s.maul&&goal()[2]==='shield'
-   const token=boot?'boot':s.palace&&move==='guard'?'pants':s.level===13&&move==='drink'?'droplet':'coin'
+   const token=boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
    const width=size*(boot||token==='pants'?.65:.44)
    if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
    painter.prop(c,token,width,width,t);c.restore()
@@ -1258,6 +1273,21 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(s.trial&&s.paired&&k==='hospital'&&m==='serve'&&painter){
+   rim(x,y,.81+.1*Math.sin(t*6))
+   paint(x-.62,y+.24,'jug',1.12)
+   continue
+  }
+  if(s.cavern&&s.paired&&k==='star'&&m==='bounce'&&painter){
+   const spring=.5+.5*Math.cos(t*6)
+   rim(x,y,.9+.14*spring)
+   c.save();c.translate(X(x),Y(y))
+   const shaft=c.createLinearGradient(0,0,0,-4*size)
+   shaft.addColorStop(0,'#a1fbffb8');shaft.addColorStop(1,'#80dfff00')
+   c.fillStyle=shaft;c.fillRect(-.62*size,-4*size,1.24*size,4*size)
+   painter.prop(c,'star',size*(1.7+.35*spring),size*(1.91-.81*spring),t);c.restore()
+   continue
+  }
   if(m==='rescue'&&s.paired){
    if(!s.projectile)paint(x,y+.38,'star',1.33)
    continue
