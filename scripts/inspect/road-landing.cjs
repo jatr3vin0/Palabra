@@ -79,6 +79,15 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===38){
+    const lives=await p.evaluate(()=>__path.run.state().lives)
+    const line=p.locator('button[aria-label="Acción"].pal-lit')
+    await line.waitFor({timeout:8500})
+    await p.waitForTimeout(680)
+    await line.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='la prudencia'&&__path.run.state().picking,null,{timeout:8500})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+   }
    if(k===37){
     const lives=await p.evaluate(()=>__path.run.state().lives)
     const water=p.locator('button[aria-label="Acción"].pal-lit')

@@ -714,6 +714,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 91/69 px minimum. Short cues. I would try for the monkey shard.
 - Open — The earthen strip still looks plain between the rows of trees.
 
+## 39 · El Río de la Muerte
+
+- Story — Christian falters in the deep water. Hopeful keeps him up. The lights across the river are the goal.
+- Signature — Follow a lighthouse, steer a ferry or pull a lifeline. Choose the line. Haul in a dock, then catch it again from the moving rafts.
+- Curve — Key and rope, green signal, mounting storm, a rest on the island, medicine for the injured, crossing in the dark.
+- Big moment — Each word draws Hopeful and the pilgrim out of the breaking waves towards the far shore.
+- Surprise — The wall of water opens and the golden city fills the sky.
+- Replay — Take the raft early for a smoother crossing, find the shards at the arch, island and last stone.
+- Before — Splendid city on the horizon. The first answer led to nearly 30 s of unrelated orders and the hero looked alone in the deep. 352–353 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
