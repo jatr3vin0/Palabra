@@ -25,6 +25,10 @@ for(let n=2;n<=10;n++)for(const k of [0,1,2]){
  const names=first.slice(0,n)
  const groups=questionRuns(k,names), q=groups.flat()
  assert(q.length<=24)
+ if(n>=6&&(k>0||n<=8)){
+  assert.equal(groups.length,8)
+  assert(groups[4].every(es=>groups.slice(0,4).flat().includes(es)), 'safe try before the middle flight')
+ }
  assert(groups.every(g=>g.length===2||g.length===3),JSON.stringify(groups))
  for(const es of names.slice(0,6))assert([2,3].includes(q.filter(w=>w===es).length))
  if(n>=4)for(let i=0;i<q.length;i++)assert(!q.slice(Math.max(0,i-3),i).includes(q[i]))

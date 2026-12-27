@@ -184,7 +184,7 @@ export function questionRuns(k: number, words: string[]): string[][] {
   const groups:string[][] = [];
   for(let i=0;i<questions.length;){
     const left=questions.length-i;
-    const take=left===3 || (n>=6 && left>2*(8-groups.length) && groups.length%3===1) ? 3 : size;
+    const take=left===3 || (n>=6 && left>2*(8-groups.length) && (groups.length===1 || groups.length===3)) ? 3 : size;
     groups.push(questions.slice(i,i+take));
     i+=take;
   }
