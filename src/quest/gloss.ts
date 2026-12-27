@@ -70,7 +70,14 @@ const look = (w: string | undefined): [Word | undefined, string] => { if (w?.sta
 /** An order as it is spoken: the word of the list when that is what it means ("salta" = jump!), else a word of its own: "lanza" is throw here and never the spear, "come" is eat, not eats. */
 export function orderWord(f: string): Word | undefined {
   const g = G[f], w = BY_ES.get(f); if (!g?.[2] || (w && /!/.test(w.en))) return w;
-  const [, pic] = look(g[1]); return pic ? { id: `ord-${f}`, es: f, en: `${g[0]}!`, emoji: pic, cat: "orden" } : w;
+  const [action, pic] = look(g[1]);
+  // Reuse the card only when a recorded infinitive really is the same
+  // action. A noun that happens to illustrate the instruction is not one.
+  if (action && /(?:ar|er|ir)(?:se)?$/.test(action.es) &&
+      action.en.split(/[,;]/).some(s => s.trim().replace(/^to /, "") === g[0])) {
+    return { ...action, es: f, en: `${g[0]}!`, cat: "orden" };
+  }
+  return pic ? { id: `ord-${f}`, es: f, en: `${g[0]}!`, emoji: pic, cat: "orden" } : w;
 }
 const cache = new Map<string, Piece[]>();
 export function pieces(line: string): Piece[] {

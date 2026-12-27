@@ -35,7 +35,7 @@ export function drawCaption(g: G, room: number): void {
   const m = g.getTransform(), k = stage.noteK, en = S().immersion < 2, H = 24, f1 = "900 15px system-ui", f2 = "700 12.5px system-ui";
   g.save(); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
   const parts = now.ps.map(({ p, h }) => {
-    const pic = h > 0 && !!p.pic, e = en && h === 2 ? p.en : ""; g.font = f1; const a = g.measureText(p.es).width; g.font = f2; const b = e ? g.measureText(e).width : 0;
+    const pic = h > 0 && !!p.pic, e = en && !pic && h === 2 ? p.en : ""; g.font = f1; const a = g.measureText(p.es).width; g.font = f2; const b = e ? g.measureText(e).width : 0;
     return { p, pic, e, a, b, w: (pic ? 28 : 0) + a + (b ? b + 5 : 0) };
   }), w = parts.reduce((s, x) => s + x.w + 9, 0) + 13, z = Math.min(1, room / w);
   g.translate(stage.noteX, stage.note); g.scale((m.d / m.a) * k * z, k * z); g.globalAlpha = Math.min(1, now.left * 4);

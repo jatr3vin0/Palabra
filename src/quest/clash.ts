@@ -19,6 +19,9 @@ const COVERS: Record<string, string[]> = {
   gracias: ["muchas gracias"], perdón: ["lo siento", "disculpe", "pedir perdón"], "lo siento": ["disculpe"], adiós: ["hasta luego", "hasta mañana"], "hasta luego": ["hasta mañana"],
   hola: ["buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
  
+  ganó: ["ganador", "primero", "podio", "victoria", "premio", "campeón"],
+  hermano: ["niño", "niños", "amigos", "amigo", "hermana", "hermanos"],
+  toca: ["tambor", "batería", "tocar"], luego: ["mariposa", "oruga"],
   barato: ["coche", "carro", "auto", "automóvil", "juguete", "moneda"], // its picture is a red car for one coin (found by Codex in Escalada)
   sucio: ["barro"], mojado: ["agua", "lluvia", "llueve"], hijo: ["hermano", "familia"], hija: ["hermana", "familia"],
   fruta: ["manzana", "uva", "naranja", "plátano", "pera", "fresa", "limón", "sandía", "melón", "piña", "cereza", "durazno", "fruto", "mandarina", "ciruela", "coco", "higo"],

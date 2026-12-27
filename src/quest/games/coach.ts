@@ -1,4 +1,4 @@
-import { stageOf } from "../store";
+import { stageOf, rec } from "../store";
 import { stage } from "../stage";
 import { pace, playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
@@ -229,7 +229,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       return;
     }
     if (resolving && active && text === current?.target.es) return;
-    radio.send(text, active && current?.target.es === text);
+    const word = current?.options.find(w => w.es === text);
+    radio.send(text, active && current?.target.es === text, !!word && !rec(word.id).right && !rec(word.id).wrong);
   };
   c.round = function (n, o) {
     // The dock row occupies the feedback area while listening pauses the scene.
