@@ -800,6 +800,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function padJump(){
   const [,y]=goal()
   jump()
+  if(s.garden&&s.water&&s.stroke)s.v=Math.max(s.v,Math.min(21,Math.sqrt(48*Math.max(0,y-s.y+.45))))
   // Hold a high jump for a tall ledge. The thumb should not have
   // to press twice in the fraction of a second before the apex.
   if(s.ground&&s.buffer)padLift=Math.min(21,Math.max(Math.abs(footing().dx)>4.5?17:0,Math.sqrt(48*Math.max(0,y-s.y+.44))))
