@@ -1,3 +1,4 @@
+import {encounters,patrol} from './encounters.ts'
 import {pathHeartPrize} from './heart-prizes.ts'
 import {impression,type Echo} from './effects.ts'
 import {limitHearts,equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
@@ -19,7 +20,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={jumpHeld:false,recoverUntil:0,flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -47,6 +48,25 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    }
   }else if(i>0&&i%2===0)pickups.push({z:i*length+5.5,x,art:'duckling',h:.14,taken:false})
  }
+ const bonusBoxes=new Set<object>()
+ const combat=encounters(s,send,collect,true)
+ let ready=false
+ function populate(){
+  // Leave the middle lane and the takeoff for every mandatory move clear.
+  // A high block is optional. Run under it or jump to knock out its gold.
+  for(let i=3;i<course.words.length-1;i+=2){
+   const side=((i+course.id*2)%4===1?1:-1)
+   const art=['bug','brick','crate'][(i>>1)%3]
+   const dist=[4,6,8,10,14,17,21].find(d=>!course.words[i][3].some(b=>Math.abs(b.z-d)<3)
+    &&!prides.some(p=>Math.abs(p.z-i*length-d)<2.5)
+    &&!pickups.some(p=>p.art!=='coin'&&Math.abs(p.z-i*length-d)<2))
+   if(!dist)continue
+   const p={z:i*length+dist,x:side*1.93,art,h:art==='brick'?2.14:0,taken:false}
+   if(art==='crate')bonusBoxes.add(p)
+   pickups.push(p)
+  }
+  ready=true
+ }
  const flockX=(p:typeof pickups[number])=>p.art==='duckling'?p.x+(.32+.035*s.n)*Math.sin(s.clock*1.9+p.z):p.x
  const total=pickups.filter(p=>p.art==='coin').length;
  let solidContact:(typeof pickups)[number]|undefined
@@ -63,7 +83,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;flash('Fragmento de luz  '+s.shards+' / 3');send('gem')}
  function jump(){
-  if(s.delay||s.done)return;
+  if(s.delay||s.done||s.picking)return;
   if(submitDecoy())return
   if(wet&&s.dive){s.dive=0;s.v=4;send('jump');return}
   if(s.carry&&(wall||s.crossing||s.meadow||s.fair||s.lions||s.valley||wet&&s.carry==='bread')&&goal()?.move==='toss'){
@@ -84,7 +104,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  let reaching:Beat|undefined
  let submitted=false,attempt=false
  function down(){
-  if(s.done||s.delay)return
+  if(s.done||s.delay||s.picking)return
   if(submitDecoy())return
   submitted=true
   const step=goal()
@@ -241,7 +261,9 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   return true
  }
  function step(dt:number,axis:number,hold=false){
-  if(s.done)return;
+  if(s.done||s.picking)return
+  if(s.paired&&!ready)populate()
+  if(!s.y)combat.floor()
   if(s.hunt&&s.huntDelay>0)s.huntDelay=Math.max(0,s.huntDelay-dt)
   attempt=submitted;submitted=false
   if((wet||wall||s.lions||s.valley||s.fair||s.meadow||s.crossing)&&s.engaged&&s.shot>0&&goal()?.move==='toss')s.shot=Math.max(s.shot,.08+dt)
@@ -479,6 +501,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(upcoming?.move==='heal'&&Math.abs(s.x-upcoming.x)<1&&d<2.2&&(hold||s.brake))s.held+=dt;
    s.z+=dt*(s.sprint?6.5:s.hunt?5.6:hold||s.brake?2.3:s.slow?2.7:aligning?3.25:4.55);
   }else s.z+=dt*(hold&&!s.well?1.35:s.brake?2.2:s.slow?3.1:wet?(s.fast||s.boat?6.2:s.dive?3.8:4.58):5.05);
+  const priorY=s.y
   s.v-=19*dt;if(s.cloak&&s.v<-.85)s.v=-.85;s.y+=dt*s.v;
   if(s.y<=0){s.y=s.v=s.jumps=0;if(s.buffer){s.buffer=0;jump()}}
   if(course.id===0&&!maze&&!s.well&&!wet){
@@ -506,6 +529,14 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(b&&reaching===b)hold=true
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
+   if(s.paired&&!p.taken&&p.art==='bug'){
+    patrol(p,s.enemyTime,1.6)
+    const close=Math.abs(p.z-s.z)<.65&&Math.abs(p.x-s.x)<.74
+    if(close&&s.mask&&s.y<.6){p.taken=true;send('guarded');collect(2)}
+    else combat.enemy(p,p.h,priorY,close)
+    if(s.done)return
+    continue
+   }
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):flockX(p);
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin((s.paired?s.enemyTime:s.clock)*2.8+p.z+seed*.3)*2.5)<1.05){
     p.taken=true
@@ -545,8 +576,24 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
      else if(s.flock%3===0)send('gem')
      collect(wet?3:s.flock%3===0?2:1)
      break
-    case 'coin':if(s.y>1.15)continue;s.pickedCoins++;collect(1);break;
+    case 'coin':if(s.y>1.15)continue;s.pickedCoins++;combat.prize(1);break;
+    case 'brick':
+     if(!combat.bumped(p,p.h,priorY,1.45)&&s.y+1.45>=p.h&&s.v>0)combat.breakOpen(p,3)
+     continue
     case 'crate':case 'stump':if(s.y>1.1)continue;
+     if(s.paired&&(s.slam||s.v<0&&s.y>.2)){
+      combat.breakOpen(p,2);combat.rebound();continue
+     }
+     if(bonusBoxes.has(p)){
+      if(s.y>.2)continue
+      if(hold||s.brake||s.mask)combat.breakOpen(p,3)
+      else{
+       p.taken=true;send('wood')
+       combat.hurt()
+       if(s.done)return
+      }
+      continue
+     }
      if(s.y<.2&&!s.brake&&!hold&&!s.slam&&!s.mask){
       if(solidContact!==p){
        solidContact=p

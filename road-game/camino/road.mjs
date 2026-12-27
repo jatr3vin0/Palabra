@@ -107,6 +107,111 @@ function limitHearts(s                                                 ,emit    
  }})
 }
 
+
+                                   
+
+// The same object supplies the painted position, contact and one-time reward.
+                                                                         
+function patrol(p       ,time       ,pace       ){
+ if(p.taken)return
+ p.home??=p.x
+ p.x=p.home+(p.span??.84)*Math.sin(time*pace+p.home)
+}
+
+                                                   
+                                                                                                   
+                                                                                   
+ 
+function encounters(s       ,send                              ,award                      ,rear        ){
+ let chain=0,airborne=false
+ function floor(){
+  chain=0;airborne=false
+ }
+ function prize(amount       ){
+  // Reward the next catch after a bounce, not each coin in a single stack.
+  if(airborne&&chain&&s.clock-lastCatch>.12){
+   amount+=Math.min(3,chain);send('bell')
+   lastCatch=s.clock
+  }
+  award(amount)
+ }
+ let lastCatch=-1
+ function breakOpen(p       ,value       ){
+  if(p.taken||s.picking||s.done)return
+  p.taken=true
+  send('wood')
+  prize(value)
+ }
+ function rebound(){
+  s.v=rear?(s.jumpHeld?9.1:6.2):(s.jumpHeld?15:9)
+  if(rear)s.slam=false
+  else s.ground=false
+  s.jumps=1
+  airborne=true
+ }
+ function bumped(p       ,bottom       ,old       ,head       ){
+  if(s.v<=0||old+head>bottom+.1||s.y+head<bottom)return false
+  breakOpen(p,3)
+  return true
+ }
+ function enemy(p       ,feet       ,old       ,close        ){
+  if(p.taken||s.picking||s.done)return
+  const dy=s.y-feet,top=rear?.73:.93
+  if(!close||dy>top+.22||dy<-.48)return
+  // Descending *onto* a head is different from brushing past on the way up.
+  if(dy>top)return
+  if((s.v<0&&old-feet>=top-.16)||s.slam&&old>feet+.18||(s.body??1)>1.5){
+   p.taken=true
+   if((s.body??1)<=1.5)rebound()
+   send('pop')
+   if(chain)send('bell')
+   award(3+Math.min(3,chain++));lastCatch=s.clock
+   return
+  }
+  if(s.v>0&&dy>.35||s.clock<s.recoverUntil||(s.halo??0)>0)return
+  // A collision spends this hazard. Backtracking never costs a second hit.
+  p.taken=true
+  floor()
+  hurt()
+ }
+ function hurt(){
+  if(s.picking||s.done||s.clock<s.recoverUntil||(s.halo??0)>0)return
+  if(resolveHeartHit(s,send)!=='ended')s.recoverUntil=s.clock+1.4
+ }
+ return {floor,prize,breakOpen,bumped,rebound,enemy,hurt}
+}
+
+// Use sheltered spans of permanent ledges. Never put a patrol on a hole,
+// a starting position, a word prop, an action mark or a changing platform.
+function sideSites(a     ,index       ){
+ const marks=a.words.flatMap(w=>w[3].map(([x,y])=>[x,y]))
+ const occupied=[a.spawn,...marks,...a.props.map(([x,y])=>[x,y])]
+ const ledges=[[0,a.width,0],...a.shelves.filter(r=>!r[3])]
+ const spots                                   =[]
+ for(const [l,r,y] of ledges){
+  for(let x=Math.ceil(l+1.25);x<=r-1.25;x++){
+   if(!y&&a.pits?.some(([u,v])=>u<x+1.5&&v>x-1.5))continue
+   if(Math.abs(x-a.spawn[0])<6&&Math.abs(y-a.spawn[1])<2)continue
+   if(occupied.some(([u,h])=>Math.abs(h-y)<1.65&&Math.abs(u-x)<2.3))continue
+   if(a.shelves.some(([u,v,h])=>h>y&&h<y+2.6&&u<x+1.1&&v>x-1.1))continue
+   const distance=Math.min(...marks.map(([u,h])=>Math.abs(u-x)+Math.abs(h-y)*3))
+   spots.push({x,y,score:Math.abs(distance-4)+Math.abs(x/a.width-(.25+(index%4)*.14))})
+  }
+ }
+ spots.sort((a,b)=>a.score-b.score)
+ const sites                                 =[]
+ function add(art       ,high=false){
+  const p=spots.find(({x,y})=>!sites.some(q=>Math.abs(q.x-x)<6&&Math.abs(q.y-y)<4)
+   &&(!high||!occupied.some(([u,h])=>Math.abs(u-x)<1.45&&Math.abs(h-y-2.65)<1.6)
+    &&!a.shelves.some(([u,v,h])=>h>y&&h<y+4.25&&u<x+1&&v>x-1)))
+  if(p)sites.push({x:p.x,y:p.y+(high?2.65:0),art})
+ }
+ if(!a.props.some(p=>p[2]==='sackMob'))add(index%2?'bug':'sackMob')
+ add('brick',true)
+ if(!a.props.some(p=>p[2]==='crate')&&index%2===0)add('crate')
+ return sites
+}
+
 // These prizes belong to the run, so a checkpoint cannot award one twice.
                                                                       
                                            
@@ -2572,6 +2677,7 @@ function scenePath(id       ,name       ,start       ,world       ,script       
 
 
 
+
                                                                                                                                                                                          
                                                                                      
                                                                                                                                                                             
@@ -2590,7 +2696,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={jumpHeld:false,recoverUntil:0,flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[]                    ,footprints:[]              };
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -2618,6 +2724,25 @@ function run(course       ,seed       ,send      ,armor           ={}){
    }
   }else if(i>0&&i%2===0)pickups.push({z:i*length+5.5,x,art:'duckling',h:.14,taken:false})
  }
+ const bonusBoxes=new Set        ()
+ const combat=encounters(s,send,collect,true)
+ let ready=false
+ function populate(){
+  // Leave the middle lane and the takeoff for every mandatory move clear.
+  // A high block is optional. Run under it or jump to knock out its gold.
+  for(let i=3;i<course.words.length-1;i+=2){
+   const side=((i+course.id*2)%4===1?1:-1)
+   const art=['bug','brick','crate'][(i>>1)%3]
+   const dist=[4,6,8,10,14,17,21].find(d=>!course.words[i][3].some(b=>Math.abs(b.z-d)<3)
+    &&!prides.some(p=>Math.abs(p.z-i*length-d)<2.5)
+    &&!pickups.some(p=>p.art!=='coin'&&Math.abs(p.z-i*length-d)<2))
+   if(!dist)continue
+   const p={z:i*length+dist,x:side*1.93,art,h:art==='brick'?2.14:0,taken:false}
+   if(art==='crate')bonusBoxes.add(p)
+   pickups.push(p)
+  }
+  ready=true
+ }
  const flockX=(p                       )=>p.art==='duckling'?p.x+(.32+.035*s.n)*Math.sin(s.clock*1.9+p.z):p.x
  const total=pickups.filter(p=>p.art==='coin').length;
  let solidContact                                   
@@ -2634,7 +2759,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;flash('Fragmento de luz  '+s.shards+' / 3');send('gem')}
  function jump(){
-  if(s.delay||s.done)return;
+  if(s.delay||s.done||s.picking)return;
   if(submitDecoy())return
   if(wet&&s.dive){s.dive=0;s.v=4;send('jump');return}
   if(s.carry&&(wall||s.crossing||s.meadow||s.fair||s.lions||s.valley||wet&&s.carry==='bread')&&goal()?.move==='toss'){
@@ -2655,7 +2780,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  let reaching               
  let submitted=false,attempt=false
  function down(){
-  if(s.done||s.delay)return
+  if(s.done||s.delay||s.picking)return
   if(submitDecoy())return
   submitted=true
   const step=goal()
@@ -2812,7 +2937,9 @@ function run(course       ,seed       ,send      ,armor           ={}){
   return true
  }
  function step(dt       ,axis       ,hold=false){
-  if(s.done)return;
+  if(s.done||s.picking)return
+  if(s.paired&&!ready)populate()
+  if(!s.y)combat.floor()
   if(s.hunt&&s.huntDelay>0)s.huntDelay=Math.max(0,s.huntDelay-dt)
   attempt=submitted;submitted=false
   if((wet||wall||s.lions||s.valley||s.fair||s.meadow||s.crossing)&&s.engaged&&s.shot>0&&goal()?.move==='toss')s.shot=Math.max(s.shot,.08+dt)
@@ -3050,6 +3177,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(upcoming?.move==='heal'&&Math.abs(s.x-upcoming.x)<1&&d<2.2&&(hold||s.brake))s.held+=dt;
    s.z+=dt*(s.sprint?6.5:s.hunt?5.6:hold||s.brake?2.3:s.slow?2.7:aligning?3.25:4.55);
   }else s.z+=dt*(hold&&!s.well?1.35:s.brake?2.2:s.slow?3.1:wet?(s.fast||s.boat?6.2:s.dive?3.8:4.58):5.05);
+  const priorY=s.y
   s.v-=19*dt;if(s.cloak&&s.v<-.85)s.v=-.85;s.y+=dt*s.v;
   if(s.y<=0){s.y=s.v=s.jumps=0;if(s.buffer){s.buffer=0;jump()}}
   if(course.id===0&&!maze&&!s.well&&!wet){
@@ -3077,6 +3205,14 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(b&&reaching===b)hold=true
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
+   if(s.paired&&!p.taken&&p.art==='bug'){
+    patrol(p,s.enemyTime,1.6)
+    const close=Math.abs(p.z-s.z)<.65&&Math.abs(p.x-s.x)<.74
+    if(close&&s.mask&&s.y<.6){p.taken=true;send('guarded');collect(2)}
+    else combat.enemy(p,p.h,priorY,close)
+    if(s.done)return
+    continue
+   }
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):flockX(p);
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin((s.paired?s.enemyTime:s.clock)*2.8+p.z+seed*.3)*2.5)<1.05){
     p.taken=true
@@ -3116,8 +3252,24 @@ function run(course       ,seed       ,send      ,armor           ={}){
      else if(s.flock%3===0)send('gem')
      collect(wet?3:s.flock%3===0?2:1)
      break
-    case 'coin':if(s.y>1.15)continue;s.pickedCoins++;collect(1);break;
+    case 'coin':if(s.y>1.15)continue;s.pickedCoins++;combat.prize(1);break;
+    case 'brick':
+     if(!combat.bumped(p,p.h,priorY,1.45)&&s.y+1.45>=p.h&&s.v>0)combat.breakOpen(p,3)
+     continue
     case 'crate':case 'stump':if(s.y>1.1)continue;
+     if(s.paired&&(s.slam||s.v<0&&s.y>.2)){
+      combat.breakOpen(p,2);combat.rebound();continue
+     }
+     if(bonusBoxes.has(p)){
+      if(s.y>.2)continue
+      if(hold||s.brake||s.mask)combat.breakOpen(p,3)
+      else{
+       p.taken=true;send('wood')
+       combat.hurt()
+       if(s.done)return
+      }
+      continue
+     }
      if(s.y<.2&&!s.brake&&!hold&&!s.slam&&!s.mask){
       if(solidContact!==p){
        solidContact=p
@@ -5428,13 +5580,14 @@ mensaje|Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.|Llev
 
 
 
+
                                                         
                                                 
                                                                                                                                                                  
                                                                                        
 function platform(course         ,seed       ,send                               ,armor           ={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[]                    ,
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -5450,6 +5603,7 @@ function platform(course         ,seed       ,send                              
   if(a?.[3]==='bird')return [a[0]+(s.paired&&(s.abyss||s.trellis||s.city)&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)]         :a
  };
+ const guardX=(x       )=>x+(s.locks&1?.38:1.51)*Math.sin(s.enemyTime*1.3+x)
  const tray=(x       )=>Math.cos((s.paired&&(s.inn||s.mounts)?s.enemyTime:s.clock)*(s.paired&&s.mounts?.77:2.25)+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1||s.abyss&&s.n>=1)
@@ -5483,6 +5637,24 @@ function platform(course         ,seed       ,send                              
     p.x=x;p.y+=Math.min(.38,.14*i)
    }
   }
+ }
+ const combat=encounters(s,send,coin,false)
+ const boxes=new Set(['crate','brick','stack','cracked'])
+ const added=new Set        ()
+ const pushStart=new Map               ()
+ let ready=false
+ function populate(){
+  for(const [i,a] of course.sections.entries())for(const spot of sideSites(a,i+course.id)){
+   const p={...spot,opt:0,taken:false}
+   items[i].push(p);added.add(p)
+  }
+  ready=true
+ }
+ function openBox(){
+  if(!s.paired||s.picking||!s.ground||s.delay||s.done)return false
+  const p=items[s.room].find(p=>!p.taken&&boxes.has(p.art)&&Math.abs(p.x-s.x)<1.12&&Math.abs(p.y-s.y)<.58)
+  if(!p)return false
+  combat.breakOpen(p,3);return true
  }
  const vent=(p           )=>(s.clock+seed*.29+p.x*.16)%5;
  const heat=(x       )=>s.clean||s.room===4&&((s.valves&(x<45?1:x<75?2:4))||s.valves===7)||s.room===2&&s.jam&&x===23?0:(s.clock+x*.09+seed*.28)%4.1;
@@ -5626,10 +5798,10 @@ function platform(course         ,seed       ,send                              
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
  function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern||s.abyss||s.trellis)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
- function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ function jump(){if(!s.delay&&!s.done&&!s.picking){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
-  if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
+  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil||openBox())return;
   const [x,y,k,op,arg]=goal();
   if(s.paired&&op==='bird'&&!near(x,y)&&Math.abs(y-s.y)<1.1)return
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
@@ -5780,7 +5952,7 @@ function platform(course         ,seed       ,send                              
    if(p.art==='burrow'){position(p.opt ,0);return}
    if(p.art==='portal'){s.red=!s.red;flash(s.red?'Pasión':'Paciencia');return}
    if(p.art==='chest'||p.art==='jar'){impression(s,s.room,p.x,p.y,p.art,'open');p.taken=true;if(p.art==='jar')gem();else{coin(6);send('burst','¡Tesoro! +6 monedas')}return}
-   if(p.art==='sackMob'&&s.stun&&!s.carry&&(course.id!==2||stunnedBag===p)){p.taken=true;s.carry='sackMob';return}
+   if(!s.paired&&p.art==='sackMob'&&s.stun&&!s.carry&&(course.id!==2||stunnedBag===p)){p.taken=true;s.carry='sackMob';return}
   }
   if(s.carry==='sackMob'){s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return}
   if(s.water){s.dive=2.5;s.stroke=0;s.v=-6;return}
@@ -5798,6 +5970,7 @@ function platform(course         ,seed       ,send                              
  const inStride=(x       ,y       ,op       )=>s.ground&&!s.water&&solidActions.has(op)&&!['buy','pay','climb'].includes(op)&&Math.abs(s.y-y)<.68&&Math.abs(s.x-x)<4.6&&s.vx*(x-s.x)>0
  function padDown(){
   const [x,y,,op]=goal()
+  if(s.picking||openBox())return
   if(!near(x,y)&&inStride(x,y,op)){
    reach={n:s.n,phase:s.phase,until:s.clock+1.12}
    return
@@ -5807,7 +5980,10 @@ function platform(course         ,seed       ,send                              
  }
  let wrongTime=0,selectedPush=-1
  function step(dt       ,axis       ,hold=false){
-  if(s.done)return;s.clock+=dt;tickGear(s,dt);
+  if(s.done||s.picking)return
+  if(s.paired&&!ready)populate()
+  if(s.ground)combat.floor()
+  s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun']         )s[k]=Math.max(0,s[k]-dt);
   if(s.delay)return;
   // The splash must not turn one held direction into a second fall.
@@ -5877,7 +6053,10 @@ function platform(course         ,seed       ,send                              
   if(op==='rush'&&!s.wallTime){s.phase--;flash('Se cerró · vuelve a la palanca');if(s.twins)send('impact','Tiempo agotado');return}
   if(op==='traffic'&&s.clock%4>=2.45&&(peak?axis<0:axis>0)){axis=0;s.vx=0;flash('Rojo · Espera')}
   if(s.race>0&&(s.race-=dt)<=0){miss(false,s.arbor?'Se apagó el botón':'Se agotó el tiempo',false,true);return}
-  for(const p of items[s.room])if(p.art==='sackMob'&&!s.stun)p.x+=dt*s.stats.enemySlow*1.35*Math.cos(s.enemyTime*1.35);
+  for(const p of items[s.room]){
+   if(s.paired&&(p.art==='sackMob'||p.art==='bug'))patrol(p,s.enemyTime,p.art==='bug'?1.65:1.25)
+   else if(p.art==='sackMob'&&!s.stun)p.x+=dt*s.stats.enemySlow*1.35*Math.cos(s.enemyTime*1.35)
+  }
   if(peak&&op==='fork'&&s.y>=12&&s.x>=23){earn();return}
   if(peak&&s.room===2&&s.y<=0&&s.v< -10){position(2,0);flash('La red te devuelve');return}
   if(s.arbor||s.abyss){for(const [l,r,h,gate] of zone().shelves)if(gate===7){const until=s.fracture.get(l);if(until&&s.clock>until+3)s.fracture.delete(l);else if(!until&&s.ground&&s.y===h&&s.x>=l&&s.x<=r){s.fracture.set(l,s.clock+(s.brace?4:1.35));s.brace=false;send("buzz")}}}
@@ -6080,8 +6259,34 @@ function platform(course         ,seed       ,send                              
   if(s.ground){s.y=base;s.v=s.jumps=0}
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
+  if(s.paired&&!s.cart){
+   for(const p of items[s.room]){
+    if(p.taken)continue
+    const gap=Math.abs(p.x-s.x)
+    if(p.art==='patrol'&&!(s.locks&1)&&Math.abs(guardX(p.x)-s.x)<.65){
+     // Leap past an active guard, or lose one shield/heart. A guard
+     // locked behind bars cannot touch anyone.
+     if(s.y>=p.y+1.55&&s.y<p.y+3.2&&!s.ground){p.taken=true;coin(2);send('bell')}
+     else if(Math.abs(s.y-p.y)<.97&&!s.ghost&&s.clock>=s.recoverUntil){
+      combat.hurt();p.taken=true;if(s.done)return
+     }
+    }else if((p.art==='sackMob'||p.art==='bug')&&!s.ghost){
+     combat.enemy(p,p.y,old,gap<.68)
+     if(s.done)return
+    }else if(gap<.74&&boxes.has(p.art)){
+     if(combat.bumped(p,p.y,old,1.84*s.body))continue
+     if(s.v<0&&old>=p.y+.72&&s.y<=p.y+.91&&s.y>p.y+.38){
+      combat.breakOpen(p,3);combat.rebound()
+     }
+    }
+   }
+  }
+  if(s.paired&&s.chaser>=0&&!s.chaseDelay&&!s.hill&&!s.tombs&&!s.trial&&Math.abs(s.chaser-s.x)<.93
+     &&s.v<0&&old-floor(s.x,old)>=1.1&&s.y-floor(s.x,old)<1.36){
+   s.chaser=-1;combat.rebound();coin(3);send('pop')
+  }
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
-  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(!s.paired?(climb||s.hill||s.dust||s.y<1.2):s.ground||s.y-floor(s.x,s.y)<1.14)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   // Hold the last ripple under his feet until he jumps. A late
   // jump releases the same wave, with no second countdown.
   if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
@@ -6187,7 +6392,7 @@ function platform(course         ,seed       ,send                              
    if(p.taken)continue;
    if(p.art==='coin'&&s.carry==='magnet'&&Math.hypot(p.x-s.x,p.y-s.y)<4){p.taken=true;s.pickedCoins++;coin(1)}
    if(p.taken||!near(p.x,p.y,.76))continue;
-   if(p.art==='coin'){p.taken=true;s.pickedCoins++;coin(s.mirror?2:1)}
+   if(p.art==='coin'){p.taken=true;s.pickedCoins++;combat.prize(s.mirror?2:1)}
    if(s.forge&&s.room===2&&p.art==='shard'&&!s.jam)continue;
    if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady))continue;
    if(s.trellis&&p.art==='leaves'){p.taken=true;coin(4);flash('Hojas · +4');send('good')}
@@ -6233,7 +6438,25 @@ function platform(course         ,seed       ,send                              
    if(p.art==='mana'){p.taken=true;const before=s.lives++;if(s.lives>before)flash('Maná · +1')}
    if(p.art==='shard'){p.taken=true;gem()}
    if(p.art==='spring'&&s.v<=0){s.v=15;s.ground=false;send('jump')}
-   if(['crate','brick','cracked','stack'].includes(p.art)){
+   if(s.paired&&boxes.has(p.art)){
+    if(Math.abs(p.y-s.y)>.64)continue
+    if(s.edge||hold||s.body>1.5||op==='push'&&s.pushed>0){combat.breakOpen(p,3);continue}
+    if(!s.ground||Math.abs(priorX-p.x)<.639999||Math.abs(s.x-p.x)>=.64)continue
+    const d=Math.sign(p.x-priorX)
+    if(added.has(p)){
+     // A loose crate slides under sustained pressure, never across a gap.
+     const start=pushStart.get(p)??p.x
+     pushStart.set(p,start)
+     const next=s.x+d*.64
+     if(Math.abs(next-start)>1.25||floor(next+d*.5,p.y)!==p.y)combat.breakOpen(p,2)
+     else p.x=next
+    }else{
+     s.x=p.x-d*.64;s.vx=0
+     if(solidProp!==p){solidProp=p;send('wood')}
+    }
+    continue
+   }
+   if(boxes.has(p.art)){
     const floatingCrate=s.garden&&p.art==='crate'
     const stomp=s.v<0&&(!floatingCrate||old>p.y+.22)
     if(s.edge||stomp||hold||s.paired&&op==='push'&&s.pushed>0){
@@ -6252,7 +6475,7 @@ function platform(course         ,seed       ,send                              
      }
     }
    }
-   if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
+   if(!s.paired&&p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
  // The arrows are directions to the next physical step, after the
@@ -6289,7 +6512,9 @@ function platform(course         ,seed       ,send                              
   const high=y-s.y>.94&&gap<4.6
   const hop=['bounce','catch','bump','smash','paint','bossLatch','echo'].includes(op)
   const crate=op!=='push'&&s.ground&&items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)&&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.9,gap+.4))
-  const up=s.ground&&(edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
+  const foe=s.paired&&s.ground&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
+   &&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.4,gap+.3))
+  const up=s.ground&&(foe||edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
   const drop=(s.ground||s.bath&&!!s.water)&&s.y-y>.94&&gap<.88
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
@@ -6348,7 +6573,7 @@ function platform(course         ,seed       ,send                              
   else if(down)keys.push('down')
   return keys
  }
- return {s,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,guardX,floor,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -7207,6 +7432,14 @@ function sideView(c                         ,g                            ,W    
  }
  const paint=(x       ,y       ,k       ,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
  for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
+  if(s.paired&&painter&&(p.art==='sackMob'||p.art==='bug')){
+   const bob=Math.sin(s.enemyTime*9+p.x)
+   c.save();c.translate(X(p.x),Y(p.y))
+   if(Math.cos(s.enemyTime*(p.art==='bug'?1.65:1.25)+((p                  ).home??p.x))<0)c.scale(-1,1)
+   c.rotate(bob*.07)
+   painter.prop(c,p.art,size*1.32,size*(1.19+.06*bob),t);c.restore()
+   continue
+  }
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -7249,7 +7482,7 @@ function sideView(c                         ,g                            ,W    
    const closed=!!(s.locks&1),feet=Y(p.y+(closed?1.66:0)),left=X(p.x)
    if(left>-4*size&&left<W+4*size){
     c.save();c.translate(left,feet);c.globalAlpha=closed?.71:.93
-    c.save();c.translate((closed?.38:1.51)*size*Math.sin(s.enemyTime*1.3+p.x),0)
+    c.save();c.translate((g.guardX(p.x)-p.x)*size,0)
     painter.prop(c,'guard',size*1.55,size*2.28,t);c.restore()
     if(closed)painter.prop(c,'art:celldoor',size*2.7,size*3.1,t)
     c.restore()
@@ -7725,7 +7958,7 @@ function sideView(c                         ,g                            ,W    
  }
  if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
  if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
- else if(s.chaser>=0)paint(s.chaser,s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
+ else if(s.chaser>=0)paint(s.chaser,s.paired?Math.max(0,g.floor(s.x,s.y)):s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
  if(s.dust&&s.n===6&&!s.lit)at(X(52),Y(0),size*.049,()=>{c.globalAlpha=.5;draw('mouse')});
  if(s.projectile)paint(s.throwX,s.paired&&op==='rescue'?ty+(s.throwY-ty)*rescueHeight/3:s.throwY,s.projectile);
@@ -21070,6 +21303,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   else if(kind==='coin')burst('coin','',at)
   else if(kind==='report'&&data[1]===true)burst('win','',at)
   else if(kind==='gem')burst('gold','',at)
+  else if(kind==='pop'||kind==='wood')burst('bump','',at)
   else if(kind==='good'||kind==='bell')burst('contact','',at)
  }
  const shown=(text       )=>sign(text,line=>heardLine(line)||heardLine(line.toLowerCase()))
@@ -21140,7 +21374,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    paintBursts(context,w,h,heroBox)
    if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):Math.min(w*.085,w*1.62/sceneName.length),titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
-  const halo=(s                  ).halo??0
+  const halo=Math.max(s.halo??0,s.recoverUntil-s.clock)
   if(halo>0&&!show .busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
   if(!rhythm&&flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show .busy())paintSigns(context,w,h)
@@ -21227,6 +21461,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(drum()&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
+   s.jumpHeld=jumping
    if(script){play();if(!script)break}
    else controls().step(1/120,side&&!extra?game.padAxis(view?axis:move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null

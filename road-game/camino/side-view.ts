@@ -854,6 +854,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
  for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='snowRoll'?9:p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
+  if(s.paired&&painter&&(p.art==='sackMob'||p.art==='bug')){
+   const bob=Math.sin(s.enemyTime*9+p.x)
+   c.save();c.translate(X(p.x),Y(p.y))
+   if(Math.cos(s.enemyTime*(p.art==='bug'?1.65:1.25)+((p as {home?:number}).home??p.x))<0)c.scale(-1,1)
+   c.rotate(bob*.07)
+   painter.prop(c,p.art,size*1.32,size*(1.19+.06*bob),t);c.restore()
+   continue
+  }
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -896,7 +904,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const closed=!!(s.locks&1),feet=Y(p.y+(closed?1.66:0)),left=X(p.x)
    if(left>-4*size&&left<W+4*size){
     c.save();c.translate(left,feet);c.globalAlpha=closed?.71:.93
-    c.save();c.translate((closed?.38:1.51)*size*Math.sin(s.enemyTime*1.3+p.x),0)
+    c.save();c.translate((g.guardX(p.x)-p.x)*size,0)
     painter.prop(c,'guard',size*1.55,size*2.28,t);c.restore()
     if(closed)painter.prop(c,'art:celldoor',size*2.7,size*3.1,t)
     c.restore()
@@ -1372,7 +1380,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
  if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
- else if(s.chaser>=0)paint(s.chaser,s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
+ else if(s.chaser>=0)paint(s.chaser,s.paired?Math.max(0,g.floor(s.x,s.y)):s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
  if(s.dust&&s.n===6&&!s.lit)at(X(52),Y(0),size*.049,()=>{c.globalAlpha=.5;draw('mouse')});
  if(s.projectile)paint(s.throwX,s.paired&&op==='rescue'?ty+(s.throwY-ty)*rescueHeight/3:s.throwY,s.projectile);

@@ -1,3 +1,4 @@
+import {encounters,patrol,sideSites} from './encounters.ts'
 import {pathHeartPrize} from './heart-prizes.ts'
 import {impression,type Echo} from './effects.ts'
 import {limitHearts,equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
@@ -8,7 +9,7 @@ export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pit
 export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
 export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -24,6 +25,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(a?.[3]==='bird')return [a[0]+(s.paired&&(s.abyss||s.trellis||s.city)&&!s.n?.85:5)*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
+ const guardX=(x:number)=>x+(s.locks&1?.38:1.51)*Math.sin(s.enemyTime*1.3+x)
  const tray=(x:number)=>Math.cos((s.paired&&(s.inn||s.mounts)?s.enemyTime:s.clock)*(s.paired&&s.mounts?.77:2.25)+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1||s.abyss&&s.n>=1)
@@ -57,6 +59,24 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     p.x=x;p.y+=Math.min(.38,.14*i)
    }
   }
+ }
+ const combat=encounters(s,send,coin,false)
+ const boxes=new Set(['crate','brick','stack','cracked'])
+ const added=new Set<object>()
+ const pushStart=new Map<object,number>()
+ let ready=false
+ function populate(){
+  for(const [i,a] of course.sections.entries())for(const spot of sideSites(a,i+course.id)){
+   const p={...spot,opt:0,taken:false}
+   items[i].push(p);added.add(p)
+  }
+  ready=true
+ }
+ function openBox(){
+  if(!s.paired||s.picking||!s.ground||s.delay||s.done)return false
+  const p=items[s.room].find(p=>!p.taken&&boxes.has(p.art)&&Math.abs(p.x-s.x)<1.12&&Math.abs(p.y-s.y)<.58)
+  if(!p)return false
+  combat.breakOpen(p,3);return true
  }
  const vent=(p:{x:number})=>(s.clock+seed*.29+p.x*.16)%5;
  const heat=(x:number)=>s.clean||s.room===4&&((s.valves&(x<45?1:x<75?2:4))||s.valves===7)||s.room===2&&s.jam&&x===23?0:(s.clock+x*.09+seed*.28)%4.1;
@@ -200,10 +220,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
  function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern||s.abyss||s.trellis)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
- function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ function jump(){if(!s.delay&&!s.done&&!s.picking){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
-  if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
+  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil||openBox())return;
   const [x,y,k,op,arg]=goal();
   if(s.paired&&op==='bird'&&!near(x,y)&&Math.abs(y-s.y)<1.1)return
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
@@ -354,7 +374,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.art==='burrow'){position(p.opt!,0);return}
    if(p.art==='portal'){s.red=!s.red;flash(s.red?'Pasión':'Paciencia');return}
    if(p.art==='chest'||p.art==='jar'){impression(s,s.room,p.x,p.y,p.art,'open');p.taken=true;if(p.art==='jar')gem();else{coin(6);send('burst','¡Tesoro! +6 monedas')}return}
-   if(p.art==='sackMob'&&s.stun&&!s.carry&&(course.id!==2||stunnedBag===p)){p.taken=true;s.carry='sackMob';return}
+   if(!s.paired&&p.art==='sackMob'&&s.stun&&!s.carry&&(course.id!==2||stunnedBag===p)){p.taken=true;s.carry='sackMob';return}
   }
   if(s.carry==='sackMob'){s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return}
   if(s.water){s.dive=2.5;s.stroke=0;s.v=-6;return}
@@ -372,6 +392,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const inStride=(x:number,y:number,op:string)=>s.ground&&!s.water&&solidActions.has(op)&&!['buy','pay','climb'].includes(op)&&Math.abs(s.y-y)<.68&&Math.abs(s.x-x)<4.6&&s.vx*(x-s.x)>0
  function padDown(){
   const [x,y,,op]=goal()
+  if(s.picking||openBox())return
   if(!near(x,y)&&inStride(x,y,op)){
    reach={n:s.n,phase:s.phase,until:s.clock+1.12}
    return
@@ -381,7 +402,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  }
  let wrongTime=0,selectedPush=-1
  function step(dt:number,axis:number,hold=false){
-  if(s.done)return;s.clock+=dt;tickGear(s,dt);
+  if(s.done||s.picking)return
+  if(s.paired&&!ready)populate()
+  if(s.ground)combat.floor()
+  s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun'] as const)s[k]=Math.max(0,s[k]-dt);
   if(s.delay)return;
   // The splash must not turn one held direction into a second fall.
@@ -451,7 +475,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(op==='rush'&&!s.wallTime){s.phase--;flash('Se cerró · vuelve a la palanca');if(s.twins)send('impact','Tiempo agotado');return}
   if(op==='traffic'&&s.clock%4>=2.45&&(peak?axis<0:axis>0)){axis=0;s.vx=0;flash('Rojo · Espera')}
   if(s.race>0&&(s.race-=dt)<=0){miss(false,s.arbor?'Se apagó el botón':'Se agotó el tiempo',false,true);return}
-  for(const p of items[s.room])if(p.art==='sackMob'&&!s.stun)p.x+=dt*s.stats.enemySlow*1.35*Math.cos(s.enemyTime*1.35);
+  for(const p of items[s.room]){
+   if(s.paired&&(p.art==='sackMob'||p.art==='bug'))patrol(p,s.enemyTime,p.art==='bug'?1.65:1.25)
+   else if(p.art==='sackMob'&&!s.stun)p.x+=dt*s.stats.enemySlow*1.35*Math.cos(s.enemyTime*1.35)
+  }
   if(peak&&op==='fork'&&s.y>=12&&s.x>=23){earn();return}
   if(peak&&s.room===2&&s.y<=0&&s.v< -10){position(2,0);flash('La red te devuelve');return}
   if(s.arbor||s.abyss){for(const [l,r,h,gate] of zone().shelves)if(gate===7){const until=s.fracture.get(l);if(until&&s.clock>until+3)s.fracture.delete(l);else if(!until&&s.ground&&s.y===h&&s.x>=l&&s.x<=r){s.fracture.set(l,s.clock+(s.brace?4:1.35));s.brace=false;send("buzz")}}}
@@ -654,8 +681,34 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.ground){s.y=base;s.v=s.jumps=0}
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
+  if(s.paired&&!s.cart){
+   for(const p of items[s.room]){
+    if(p.taken)continue
+    const gap=Math.abs(p.x-s.x)
+    if(p.art==='patrol'&&!(s.locks&1)&&Math.abs(guardX(p.x)-s.x)<.65){
+     // Leap past an active guard, or lose one shield/heart. A guard
+     // locked behind bars cannot touch anyone.
+     if(s.y>=p.y+1.55&&s.y<p.y+3.2&&!s.ground){p.taken=true;coin(2);send('bell')}
+     else if(Math.abs(s.y-p.y)<.97&&!s.ghost&&s.clock>=s.recoverUntil){
+      combat.hurt();p.taken=true;if(s.done)return
+     }
+    }else if((p.art==='sackMob'||p.art==='bug')&&!s.ghost){
+     combat.enemy(p,p.y,old,gap<.68)
+     if(s.done)return
+    }else if(gap<.74&&boxes.has(p.art)){
+     if(combat.bumped(p,p.y,old,1.84*s.body))continue
+     if(s.v<0&&old>=p.y+.72&&s.y<=p.y+.91&&s.y>p.y+.38){
+      combat.breakOpen(p,3);combat.rebound()
+     }
+    }
+   }
+  }
+  if(s.paired&&s.chaser>=0&&!s.chaseDelay&&!s.hill&&!s.tombs&&!s.trial&&Math.abs(s.chaser-s.x)<.93
+     &&s.v<0&&old-floor(s.x,old)>=1.1&&s.y-floor(s.x,old)<1.36){
+   s.chaser=-1;combat.rebound();coin(3);send('pop')
+  }
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
-  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(!s.paired?(climb||s.hill||s.dust||s.y<1.2):s.ground||s.y-floor(s.x,s.y)<1.14)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   // Hold the last ripple under his feet until he jumps. A late
   // jump releases the same wave, with no second countdown.
   if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
@@ -761,7 +814,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.taken)continue;
    if(p.art==='coin'&&s.carry==='magnet'&&Math.hypot(p.x-s.x,p.y-s.y)<4){p.taken=true;s.pickedCoins++;coin(1)}
    if(p.taken||!near(p.x,p.y,.76))continue;
-   if(p.art==='coin'){p.taken=true;s.pickedCoins++;coin(s.mirror?2:1)}
+   if(p.art==='coin'){p.taken=true;s.pickedCoins++;combat.prize(s.mirror?2:1)}
    if(s.forge&&s.room===2&&p.art==='shard'&&!s.jam)continue;
    if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady))continue;
    if(s.trellis&&p.art==='leaves'){p.taken=true;coin(4);flash('Hojas · +4');send('good')}
@@ -807,7 +860,25 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.art==='mana'){p.taken=true;const before=s.lives++;if(s.lives>before)flash('Maná · +1')}
    if(p.art==='shard'){p.taken=true;gem()}
    if(p.art==='spring'&&s.v<=0){s.v=15;s.ground=false;send('jump')}
-   if(['crate','brick','cracked','stack'].includes(p.art)){
+   if(s.paired&&boxes.has(p.art)){
+    if(Math.abs(p.y-s.y)>.64)continue
+    if(s.edge||hold||s.body>1.5||op==='push'&&s.pushed>0){combat.breakOpen(p,3);continue}
+    if(!s.ground||Math.abs(priorX-p.x)<.639999||Math.abs(s.x-p.x)>=.64)continue
+    const d=Math.sign(p.x-priorX)
+    if(added.has(p)){
+     // A loose crate slides under sustained pressure, never across a gap.
+     const start=pushStart.get(p)??p.x
+     pushStart.set(p,start)
+     const next=s.x+d*.64
+     if(Math.abs(next-start)>1.25||floor(next+d*.5,p.y)!==p.y)combat.breakOpen(p,2)
+     else p.x=next
+    }else{
+     s.x=p.x-d*.64;s.vx=0
+     if(solidProp!==p){solidProp=p;send('wood')}
+    }
+    continue
+   }
+   if(boxes.has(p.art)){
     const floatingCrate=s.garden&&p.art==='crate'
     const stomp=s.v<0&&(!floatingCrate||old>p.y+.22)
     if(s.edge||stomp||hold||s.paired&&op==='push'&&s.pushed>0){
@@ -826,7 +897,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
      }
     }
    }
-   if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
+   if(!s.paired&&p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
  // The arrows are directions to the next physical step, after the
@@ -863,7 +934,9 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   const high=y-s.y>.94&&gap<4.6
   const hop=['bounce','catch','bump','smash','paint','bossLatch','echo'].includes(op)
   const crate=op!=='push'&&s.ground&&items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)&&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.9,gap+.4))
-  const up=s.ground&&(edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
+  const foe=s.paired&&s.ground&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
+   &&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.4,gap+.3))
+  const up=s.ground&&(foe||edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
   const drop=(s.ground||s.bath&&!!s.water)&&s.y-y>.94&&gap<.88
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
@@ -922,5 +995,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   else if(down)keys.push('down')
   return keys
  }
- return {s,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,guardX,floor,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

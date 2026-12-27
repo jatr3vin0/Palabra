@@ -1032,6 +1032,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   else if(kind==='coin')burst('coin','',at)
   else if(kind==='report'&&data[1]===true)burst('win','',at)
   else if(kind==='gem')burst('gold','',at)
+  else if(kind==='pop'||kind==='wood')burst('bump','',at)
   else if(kind==='good'||kind==='bell')burst('contact','',at)
  }
  const shown=(text:string)=>sign(text,line=>heardLine(line)||heardLine(line.toLowerCase()))
@@ -1102,7 +1103,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    paintBursts(context,w,h,heroBox)
    if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):Math.min(w*.085,w*1.62/sceneName.length),titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
-  const halo=(s as {halo?:number}).halo??0
+  const halo=Math.max(s.halo??0,s.recoverUntil-s.clock)
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
   if(!rhythm&&flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show!.busy())paintSigns(context,w,h)
@@ -1189,6 +1190,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(drum()&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
+   s.jumpHeld=jumping
    if(script){play();if(!script)break}
    else controls().step(1/120,side&&!extra?game.padAxis(view?axis:move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null
