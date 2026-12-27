@@ -52,6 +52,42 @@ async function check(p) {
       new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
   );
   assert.deepEqual(await p.evaluate(() => [...__quest.engine.dpadHeld]), []);
+  // A real touch remains targeted at its capture owner. Exercise the
+  // touch path separately from the trusted mouse capture above.
+  for (const event of ["resize", "palabra:pause"]) {
+    const result = await p.evaluate(
+      ({ points, event }) => {
+        const b = document.querySelector('#arcade-controls [data-dir="left"]');
+        function send(kind, [clientX, clientY]) {
+          b.dispatchEvent(
+            new PointerEvent("pointer" + kind, {
+              pointerId: 113,
+              pointerType: "touch",
+              clientX,
+              clientY,
+              bubbles: true,
+            }),
+          );
+        }
+        send("down", points.left);
+        send("move", points.right);
+        const e = __quest.engine;
+        const reversed = e.dpadHeld.still("right") && !e.dpadHeld.still("left");
+        window.dispatchEvent(new Event(event));
+        send("move", points.left);
+        const held = document.querySelector("#arcade-controls [data-held]");
+        send("cancel", points.left);
+        return (
+          reversed &&
+          !held &&
+          !e.dpadHeld.still("right") &&
+          !e.dpadHeld.still("left")
+        );
+      },
+      { points, event },
+    );
+    assert(result, "Touch reversal or interruption failed on " + event);
+  }
   return true;
 }
 async function main() {
