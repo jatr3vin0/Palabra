@@ -37,11 +37,18 @@ export function music(p: string): void { if (p === place) return; place = p; pla
 /** The button in the settings. */
 export function musicSwitch(): boolean { S().music = !musicOn(); plan(); return musicOn(); }
 
+let loading: AbortController | undefined;
+function cancelPending(): void {
+  window.clearTimeout(next);
+  asked++;
+  loading?.abort();
+  loading = undefined;
+}
 function plan(): void {
   if (typeof window === "undefined") return;
   const list = musicOn() && !away ? piecesOf(place) : [];
   if (now && list.includes(now.name)) return;
-  window.clearTimeout(next); asked++; stop(list.length ? 0.9 : 0.25);
+  cancelPending(); stop(list.length ? 0.9 : 0.25);
   if (list.length) next = window.setTimeout(() => void begin(list), 350); // a screen that only flashes by starts nothing
 }
 /** Out softly; where it was is remembered. */
@@ -53,8 +60,11 @@ function stop(sec: number): void {
 async function begin(list: string[]): Promise<void> {
   const my = ++asked, name = [...list].sort((a, b) => (heard.get(a) ?? 0) - (heard.get(b) ?? 0))[0];
   warmSounds(); const ac = mixer(); if (!ac) return;
-  const b = await fetchPiece(name).catch(() => null);
-  if (my !== asked || now) return;
+  const controller = new AbortController();
+  loading = controller;
+  const b = await fetchPiece(name, controller.signal).catch(() => null);
+  if (loading === controller) loading = undefined;
+  if (my !== asked || now || away) return;
   if (!b) { next = window.setTimeout(() => void begin(list), 15000); return; } // no signal: the game goes on without music and asks again
   if (!bus) { bus = ac.createGain(); bus.gain.value = LOUD; bus.connect(ac.destination); onVoicePhase((p) => duck(p === "speaking")); }
   const src = ac.createBufferSource(), gain = ac.createGain(); let from = left.get(name) ?? 0; if (from > b.duration - 12) from = 0;
@@ -68,16 +78,24 @@ function duck(on: boolean): void {
   bus.gain.cancelScheduledValues(t); if (on) bus.gain.setTargetAtTime(UNDER, t, 0.06); else bus.gain.setTargetAtTime(LOUD, t + 0.5, 0.45); // half a second of patience: the next sentence often comes right away
 }
 /** One piece is about 0.8 MB on the way and 16 MB opened (24 kHz, one channel); only the last two stay open. */
-async function fetchPiece(name: string): Promise<AudioBuffer> {
+async function fetchPiece(name: string, signal: AbortSignal): Promise<AudioBuffer> {
   const got = open.get(name); if (got) { open.delete(name); open.set(name, got); return got; }
-  const r = await fetch(`${where()}${name}.mp3`); if (!r.ok) throw new Error(String(r.status));
+  const r = await fetch(`${where()}${name}.mp3`, { signal }); if (!r.ok) throw new Error(String(r.status));
   const raw = await r.arrayBuffer(); let b: AudioBuffer;
   try { b = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(raw.slice(0)); } catch { b = await mixer()!.decodeAudioData(raw); }
   open.set(name, b); while (open.size > 2) open.delete(open.keys().next().value!); return b;
 }
 if (typeof document !== "undefined") {
-  const seen = () => { away = document.visibilityState === "hidden"; if (away) { window.clearTimeout(next); asked++; stop(0.05); } else plan(); };
-  document.addEventListener("visibilitychange", seen); window.addEventListener("pagehide", () => { away = true; stop(0.02); }); window.addEventListener("pageshow", seen);
+  // Safari can send pagehide without first hiding the document. Retire
+  // the request before unloading, including the delayed start and retry.
+  const hide = () => { away = true; cancelPending(); stop(0.05); };
+  const seen = () => {
+    if (document.visibilityState === "hidden") { hide(); return; }
+    away = false; plan();
+  };
+  document.addEventListener("visibilitychange", seen);
+  window.addEventListener("pagehide", hide);
+  window.addEventListener("pageshow", seen);
 }
 /** For the inspector (scripts/inspect/music.cjs). */
 export const musicState = () => ({ place, name: now?.name ?? "", level: bus?.gain.value ?? 0, own: now?.gain.gain.value ?? 0, sec: now && mixer() ? now.from + mixer()!.currentTime - now.at : 0, open: [...open.keys()], ducked });
