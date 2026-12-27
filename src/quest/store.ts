@@ -127,13 +127,25 @@ export function beginPractice(id: string, onRoad: boolean): void {
   if (!last) { recent = []; warmAnswers = 0; }
 }
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
-export function record(id: string, correct: boolean, assisted = false, choices?: number): void {
+export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false): void {
   if (assisted) return;
   const m = M(); id = TWIN[id] ?? id;
   const before = rec(id), now = Date.now();
   const exam = activity.startsWith("examen_");
   if (before.refresh && before.refresh !== "shown" && !exam) return;
   const c = review(before, correct, now);
+  if (!exam && !road) {
+    if (correct) {
+      if (byEar) c.ear = true;
+      delete c.printMisses;
+    } else if (c.ear) {
+      c.printMisses = (c.printMisses ?? 0) + 1;
+      if (c.printMisses >= 3) {
+        delete c.ear;
+        delete c.printMisses;
+      }
+    }
+  }
   const hard = !road && (exam || (choices ?? (board.includes(id) ? board.length : 0)) >= 4);
   // A saved word already earned without choice metadata keeps its credit.
   if (before.challenge !== undefined || !learned(before)) {
@@ -168,6 +180,14 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   if (warmAnswers) warmAnswers--;
   saveMastery();
 }
+/** A clean first listen-and-find can unlock type without grading the lesson. */
+export function recognized(id: string): void {
+  const m = M(), key = TWIN[id] ?? id;
+  if (!m[key]) return;
+  m[key] = { ...rec(key), ear: true, printMisses: 0 };
+  saveMastery();
+}
+export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M(); id = TWIN[id] ?? id;

@@ -151,3 +151,24 @@ for (const gap of [7,60]) {
   st.record(first.id,true,false,4); assert(!learned(st.rec(first.id)));
 }
 console.log("Passed partial credit, board redraw, exam, 30-hour, 7-day and 60-day return checks");
+
+// First contact, hints and guessing never unlock printed questions. Misreading
+// the same word three times sends just that card back to listening practice.
+st.resetAll(); st.beginPractice("carrera", false);
+st.markSeen(a); st.markSeen(b);
+st.record(a,true,true,4,true);
+assert(!st.byEar(a));
+st.record(a,true,false,3,true);
+assert(st.byEar(a) && !st.byEar(b));
+st.recognized(b);
+const beforeFind = st.rec(b);
+assert(st.byEar(b) && beforeFind.right === 0 && !learned(beforeFind));
+st.record(a,false,false,4); st.record(a,false,false,4);
+st.flushMastery(); st.rereadStore();
+assert(st.byEar(a));
+st.record(a,false,false,4);
+assert(!st.byEar(a) && st.byEar(b));
+st.beginPractice("examen_a0",false);
+st.record(a,true,false,4,true);
+assert(!st.byEar(a));
+console.log("Passed listening before reading, three misses, persistence and exam isolation");

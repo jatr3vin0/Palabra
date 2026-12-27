@@ -20,7 +20,7 @@ import { playPerks } from "./bag";
 import { perks } from "./armor";
 import { preload, rightSound, sound, warmSounds, type SoundName, type SoundOpts } from "./sound";
 import { GENERAL, KITS, type Kit } from "./games/soundkits";
-import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
+import { byEar, markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
 import { heardText } from "./heard";
 import { hushCaption, onBoard, told } from "./games/caption";
@@ -413,6 +413,7 @@ export class Session implements GameCtx {
   extraCoins = 0;
   hintsLeft: number;
   cur: Word | null = null;
+  private displayed = "";
   private curMode: Mode = "w2p";
   private curStage: 0 | 1 | 2 | 3 = 3;
   private recent: string[] = [];
@@ -478,6 +479,7 @@ export class Session implements GameCtx {
     speakSpanish(text);
   }
   setPrompt(p: Prompt): void {
+    this.displayed = p.say;
     this.hooks.prompt(p);
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
@@ -510,6 +512,7 @@ export class Session implements GameCtx {
     else if (allPic) mode = st <= 2 || r01 < PICTURES ? "w2p" : "p2w"; // now and then picture → written word, so reading grows too; English never: the picture says it
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
+    if (!this.def.exam && !byEar(target.id)) mode = allPic ? "w2p" : "w2e";
     this.cur = target; onBoard(ws.map((w) => w.es), n === 1); // (one at a time out of many: the others stay on the board)
     this.recent.push(target.id);
     this.curStage = st;
@@ -537,6 +540,10 @@ export class Session implements GameCtx {
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false, choices?: number): void {
     if (this.over) return;
     const w = word ?? this.cur;
+    if (w && !this.def.exam && this.displayed === w.es) {
+      this.displayed = "";
+      this.hooks.prompt(null);
+    }
     // A word's first meeting hands the child the answer (picture or gloss shown): it counts as "seen", not as a score.
     const meet = !!w && w === this.cur && this.curStage === 0 && (this.curMode === "w2p" || this.curMode === "w2e");
     if (meet) soft = true;
@@ -550,7 +557,7 @@ export class Session implements GameCtx {
       else {
         const board = this.boards.get(w as Word);
         const offered = choices ?? board?.options.length ?? 0;
-        record(w.id, correct, this.assisted, offered);
+        record(w.id, correct, this.assisted, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
       }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
@@ -578,7 +585,9 @@ export class Session implements GameCtx {
       this.combo = 0;
       if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
       if (w && !this.def.exam && this.curStage <= 1) this.fx.popup(x, y - 62, w.es, "#ffffff");
-      if (!this.scene.replay && w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
+      if (!this.scene.replay && w && !this.over) window.setTimeout(() => {
+        if (this.engine.session === this && this.cur === w && !this.over) this.say(w.es);
+      }, 350);
     }
     this.pushHud();
   }
@@ -632,6 +641,7 @@ export class Session implements GameCtx {
   }
   private finishIn(sec: number, win: boolean): void {
     this.over = true;
+    if (!this.def.exam && this.progress < this.goal) win = false;
     this.endWin = win;
     this.endAt = this.t + sec;
     if (win) {

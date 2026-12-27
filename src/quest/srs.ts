@@ -13,6 +13,8 @@ export type Card = {
   right: number; wrong: number; // lifetime counts
   lapses: number; // times it fell back after being learned
   streak: number; // consecutive correct answers
+  ear?: boolean; // identified by hearing it without a hint
+  printMisses?: number;
   parked?: boolean; // shown, waiting for a place in practice
   firstDay?: number; // first unaided success, local calendar day
   firstGame?: string;

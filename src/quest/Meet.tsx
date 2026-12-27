@@ -13,7 +13,7 @@ import { Art, Pic } from "./PicView";
 import { help, pieces } from "./gloss";
 import { Strip } from "./Strip";
 import { pictureOf, sentenceOf, type Word } from "./words";
-import { rec, route, S } from "./store";
+import { rec, route, S, recognized, byEar } from "./store";
 
 /**
  * THE STANDARD MEETING, before every game, every level and every road: (1) the very first time his own thumbs try out right, left, jump and open; (2) every new word large, with its
@@ -275,6 +275,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (hit) return; notifyUserGesture();
     if (!heard.current) { pending.current ??= w; return; }
     if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); repeat(); return; }
+    if (!slips && ask.emoji) recognized(ask.id);
     sfx("good"); setHit(true); window.setTimeout(() => { if (!live.current) return; if (i + 1 < quiz.length) setI(i + 1); else next("find"); }, 800);
   };
   const choose = useRef(pick); choose.current = pick;
@@ -323,7 +324,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {phase === "find" && ask && (
         <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3" : "flex-col gap-6 pb-[8vh]"}`}>
-          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><span className="text-[34px]">🔊</span><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{ask.es}</span></button>
+          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><span className="text-[34px]">🔊</span><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{byEar(ask.id) ? ask.es : null}</span></button>
           <div className="flex flex-wrap items-center justify-center gap-3" style={{ maxWidth: wide ? "100%" : "94vw" }}>
             {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, (size.h * 0.66 / Math.ceil(L.items.length / 2) - 12) / 1.12); return (
               <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[28px] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[6px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "pal-lit bg-white" : "bg-white active:scale-95"}`} style={{ width: px * 1.12, height: px * 1.12 }} onClick={() => pick(w)}>{face(w, px)}</button>); })}

@@ -5,7 +5,7 @@ import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
-import { S } from "../store";
+import { S, byEar } from "../store";
 import type { Word } from "../words";
 
 const GUESTS = ["abuela", "mercader", "mujer", "pregonero", "hombre", "caridad", "fiel", "piedad", "servicial", "prudencia", "sincero", "esperanza", "interprete", "discrecion", "guardia"];
@@ -34,7 +34,7 @@ export const parejas: GameDef = mission({
     const deck = top + Math.ceil(2 * pairs / cols) * dy;
     rows.now = [174, deck + 151];
     type Cd = {
-      w: Word; pic: boolean; phrase: boolean; x: number; y: number; met: boolean;
+      w: Word; pic: boolean; listening: boolean; phrase: boolean; x: number; y: number; met: boolean;
       open: number; done: boolean; flash: number; reveal: number; tool: string;
     };
     let board = 0, rival = 0, ice = 0, eyes = 1, run = 0, flips = 0;
@@ -67,7 +67,7 @@ export const parejas: GameDef = mission({
           level >= 3 && slot === 2 ? "turtle" :
           level >= 2 && slot === 1 ? "r-seashell" : "";
         return {
-          ...c, phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
+          ...c, listening: !c.pic && !!c.w.emoji && !byEar(c.w.id), phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
           y: top + Math.floor(i / cols) * dy, open: 0, done: false, flash: 0, reveal: 0,
         };
       });
@@ -142,6 +142,7 @@ export const parejas: GameDef = mission({
       ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
       if (first.w.id === c.w.id) {
         const a = first;
+        if (c.listening) ctx.say(c.w.es);
         first = null;
         recovered++;
         run++;
@@ -174,6 +175,7 @@ export const parejas: GameDef = mission({
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w, undefined, pairs - recovered + 1);
       } else {
         const a = first;
+        if (c.listening) ctx.say(c.w.es);
         first = null;
         lock = 1.34 * ctx.speed;
         run = 0;
@@ -330,7 +332,10 @@ export const parejas: GameDef = mission({
               fill: "#fffef9", fill2: c.done ? "#99e5cd" : c.pic ? "#d3ecff" : "#ffefd6",
               r: 22, shadow: 0, border: c === first ? "#ffbd36" : c.done ? "#39d1a0" : "#fff",
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
+            // A face-up sound card speaks when turned. Before recognition
+            // there is no need to read it or match two identical pictures.
+            if (c.listening) txt(g, "🔊", 0, 0, { size: 61, color: "#145069" });
+            else ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#193f69", fill2: "#041b36", border: "#e6c188", r: 22, shadow: 0 });
             if (c.tool) {
@@ -989,6 +994,10 @@ export const conecta: GameDef = mission({
               continue;
             }
             const w = rd.options[e % 4];
+            if (e < 4 && w.emoji && !byEar(w.id)) {
+              txt(g, "🔊", x, y, { size: plate * 0.63, color: "#145069" });
+              continue;
+            }
             ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, plate, { box: room * (e < 4 ? 0.79 : 0.91), bare: e < 4 && hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
           }
         }
