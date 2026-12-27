@@ -195,7 +195,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(course.id===2&&s.engaged&&!s.paired&&!s.phase&&op==='push'){selectedPush=s.n;return}
    switch(op){
     case 'loop':s.loop=.01;s.buffer=0;return;
-    case 'spell':s.letters+=k;flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
+    case 'spell':s.letters+=k;if(!s.paired)flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
     case 'promise':s.promise=true;break;case 'keyGate':if(!s.promise){refused('Recupera la llave en la base');return}s.promise=false;break;
     case 'fork':s.lift=true;s.ladder=arg!;s.x=x;return;
     case 'transfer':s.pair=1;s.x=x;return;
@@ -521,14 +521,18 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.paired&&s.garden&&!s.n&&op==='loop'&&near(x,y,.56)&&s.ground){
    down();send('autoPress');return
   }
+  const tile=s.paired&&op==='spell'
+  if(tile&&k==='U'&&near(x,y,.58)&&s.ground){
+   down();send('autoPress');return
+  }
   const pictureRun=s.paired&&!s.n&&(s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
-  if(!pictureRun&&(course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+  if(!pictureRun&&(course.id!==2||s.phase)&&(solidActions.has(op)||tile&&k!=='U')&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
-  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
+  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&(solidActions.has(op)||tile&&k!=='U')&&
      Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
    s.x=x+Math.sign(priorX-x)*.56;s.vx=0
    if(pictureRun){down();send('autoPress');return}

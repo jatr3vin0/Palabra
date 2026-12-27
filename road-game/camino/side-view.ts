@@ -1096,6 +1096,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(m==='spell'&&s.paired&&painter){
+   const height=2.36+.09*Math.sin(5*t)
+   c.save();c.translate(X(x),Y(y+height))
+   painter.prop(c,'art:r-signboard',size*2.6,size*1.85,t)
+   c.translate(0,-size*.54)
+   c.scale(size*.017,size*.017);draw(k,t);c.restore()
+   continue
+  }
   if(m==='cage'&&s.paired&&painter){
    if(!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
    continue
