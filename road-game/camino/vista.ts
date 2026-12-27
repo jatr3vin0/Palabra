@@ -636,7 +636,17 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
    const image=b.art==='linen'&&b.after==='redLine'?'redLine':b.art;
    const unit=Math.max(.001,project(b.x,0,d).l/100)
-   at(0,-b.height*100,b.z===current?.z?objectiveScale(image,unit)/unit:1,()=>draw(image,t));
+   if(s.paired&&s.ravine&&image==='net'&&painter){
+    // A narrow mesh vanishes behind the runner at takeoff. Leave both
+    // edges and their bright cords visible even while waiting to jump.
+    for(const side of [-1,1]){
+     c.save();c.translate(side*83,0);c.rotate(side*.13)
+     painter.prop(c,'web',118,109,t)
+     c.translate(side*42,0);painter.prop(c,'scarletRope',43,140,t)
+     c.restore()
+    }
+    painter.prop(c,'net',128,126,t)
+   }else at(0,-b.height*100,b.z===current?.z?objectiveScale(image,unit)/unit:1,()=>draw(image,t));
    if(!s.trace&&task()[3].some(o=>o.move==="miss"&&o.z===b.z))return
    // a small sign over a thing: as wide as what it says, so one picture never sits in the middle of a long black bar
    const board=(str:string,y:number,size:number,fill=shade)=>{const say=caption(str);if(!say)return;c.font='800 '+size+'px system-ui';const wide=Math.max(size*1.5,c.measureText(say).width+size*.7);c.beginPath();c.roundRect(-wide/2,y-size*1.02,wide,size*1.4,size*.32);c.fillStyle=fill;c.globalAlpha=.86;c.fill();c.globalAlpha=1;text(str,0,y,size,cream)}
