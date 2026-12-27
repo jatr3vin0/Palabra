@@ -63,6 +63,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const combat=encounters(s,send,coin,false)
  const boxes=new Set(['crate','brick','bonusBrick','stack','cracked'])
  const added=new Set<object>()
+ const crossed=new Set<object>()
  const pushStart=new Map<object,number>()
  let ready=false
  function populate(){
@@ -249,7 +250,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    switch(op){
     case 'loop':s.loop=.01;s.buffer=0;return;
     case 'spell':s.letters+=k;if(!s.paired)flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
-    case 'promise':s.promise=true;break;case 'keyGate':if(!s.promise){refused('Recupera la llave en la base');return}s.promise=false;break;
+    case 'promise':s.promise=true;break;case 'keyGate':
+     if(!s.promise){refused('Recupera la llave en la base');return}
+     s.promise=false
+     if(s.paired)for(const p of items[s.room])if(p.art==='lock'&&p.x===x&&p.y===y){p.taken=true;send('bell')}
+     break;
     case 'fork':s.lift=true;s.ladder=arg!;s.x=x;return;
     case 'transfer':s.pair=1;s.x=x;return;
     case 'pay':if(s.carry==='ticket')break;if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='ticket';break;
@@ -814,6 +819,9 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.taken)continue;
    if(p.art==='coin'&&s.carry==='magnet'&&Math.hypot(p.x-s.x,p.y-s.y)<4){p.taken=true;s.pickedCoins++;coin(1)}
    if(p.taken||!near(p.x,p.y,.76))continue;
+   if(s.paired&&p.art==='moon'){p.taken=true;combat.prize(5);send('gem')}
+   // Reward the crossing once. The arch itself stays part of the room.
+   if(s.paired&&p.art==='arch'&&!crossed.has(p)){crossed.add(p);combat.prize(2);send('bell')}
    if(p.art==='coin'){p.taken=true;s.pickedCoins++;combat.prize(s.mirror?2:1)}
    if(s.forge&&s.room===2&&p.art==='shard'&&!s.jam)continue;
    if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady))continue;

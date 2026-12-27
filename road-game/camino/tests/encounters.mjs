@@ -63,6 +63,32 @@ for(const c of entries){
   checks++
  }
 }
+// Pickup and passage are one-time rewards, including on a return trip.
+for(const c of entries.filter(c=>!c.words)){
+ const g=platform(c,7,()=>{})
+ const {s}=g
+ s.paired=s.engaged=true
+ g.step(dt,0)
+ for(const [room,row] of g.items.entries())for(const p of row){
+  if(!['moon','arch','lock'].includes(p.art))continue
+  const zone=c.sections[room]
+  const gate=zone.words.findIndex(w=>w[3].some(b=>b[3]==='keyGate'))
+  Object.assign(s,{room,x:p.x,y:p.y,ground:true,v:0,vx:0,phase:0,index:Math.max(0,gate)})
+  if(p.art==='lock'){
+   s.phase=zone.words[gate][3].filter(b=>b[3]!=='wrong').findIndex(b=>b[3]==='keyGate')
+   s.promise=true;g.down()
+   assert(p.taken&&!s.promise,'open gate must lose its lock')
+   continue
+  }
+  const {coins}=s
+  g.step(dt,0)
+  assert(s.coins>=coins+(p.art==='arch'?2:5),c.name+' '+p.art)
+  const after=s.coins
+  g.step(dt,0)
+  assert.equal(s.coins,after)
+  assert.equal(p.taken,p.art==='moon')
+ }
+}
 // Two consecutive landings and a coin before touching down. A spent
 // enemy cannot pay twice. A second attacker waits out the recovery.
 for(const rear of [false,true]){
