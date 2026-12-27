@@ -638,6 +638,7 @@ for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana
  [12,'debajo',1,37,0,'grape'],
  [13,'bebo',2,124,0,'jug'],
  [16,'zapato',2,65,0],
+ [16,'sano',1,56.86,0],
  [18,'pantalón',1,53,0,'pants'],
  [21,'entró',1,109,0],
  [22,'peleó',1,126,0,'shield'],

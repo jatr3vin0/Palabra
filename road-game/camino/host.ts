@@ -145,7 +145,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const count=(w:string)=>heardCount.get(w)??0
  const upcoming=(w:string)=>starter&&plan.slice(s.n,s.n+5).includes(w)
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
- const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','retreat'].includes(game.goal()?.[3])
+ const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
