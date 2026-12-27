@@ -7,10 +7,16 @@
  * Check: scripts/inspect/keep.cjs
  */
 const SAVE = "palabra.quest.save.v1", MASTERY = "palabra.quest.mastery.v1", EVENTS = "palabra.quest.events.v1", ERASED = "palabra.quest.erased";
+// Keep headroom even for children with no disposable event diary. Never
+// export the padding or consume it for a log write. Replenish once per launch.
+const RESERVE = "palabra.quest.headroom";
+function reserve(L: Storage) {
+  try { if (!L.getItem(RESERVE)) L.setItem(RESERVE, " ".repeat(65536)); } catch { /* storage already full */ }
+}
 const DB = "palabra-keep", ST = "copies", DAYS = 8;
 /** 2026-12-26T18:05, in the time of this phone. */
 const stamp = (t: number): string => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
-const mine = (k: string): boolean => (k.startsWith("palabra.") || k.startsWith("camino.")) && k !== ERASED;
+const mine = (k: string): boolean => (k.startsWith("palabra.") || k.startsWith("camino.")) && k !== ERASED && k !== RESERVE;
 export type Copy = { at: number; keys: Record<string, string> };
 export type CopyInfo = { id: string; at: number; words: number; coins: number; route: number };
 
@@ -26,7 +32,7 @@ let closed = false;
 export function put(k: string, v: unknown): boolean {
   const L = store(); if (!L || closed) return false; const raw = JSON.stringify(v);
   const go = (): boolean => { try { L.setItem(k, raw); return true; } catch { return false; } };
-  const ok = go() || (k !== EVENTS && (L.removeItem(EVENTS), go())); // full: the diary of small events goes first
+  const ok = go() || (k !== EVENTS && (L.removeItem(RESERVE), go() || (L.removeItem(EVENTS), go())));
   if (ok) later(); return ok;
 }
 let timer = 0, last = 0;
@@ -63,6 +69,7 @@ const get = (id: string): Promise<Copy | undefined> => tx("readonly", (o) => o.g
 /** Before the first screen. All is well: takes no time. Damaged or gone: the newest copy that is whole comes back. Returns what was brought back. */
 export async function recover(): Promise<string[]> {
   const L = store(); if (!L) return [];
+  reserve(L);
   if (L.getItem(ERASED)) { L.removeItem(ERASED); await tx("readwrite", (o) => { o.delete(`${side()}|now`); }); return []; } // erased on purpose: stays erased
   const raw = L.getItem(SAVE), gone = raw === null, hurt: string[] = [];
   for (let i = 0; i < L.length; i++) { const k = L.key(i)!; if (mine(k) && k.endsWith(".v1") && !whole(L.getItem(k))) hurt.push(k); }
@@ -71,7 +78,7 @@ export async function recover(): Promise<string[]> {
   const ids = [`${side()}|now`, ...(gone ? [] : (await keysOf()).filter((k) => /\|\d{4}-/.test(k)).sort().reverse())], back: string[] = [];
   for (const id of ids) {
     const c = await get(id); if (!c) continue;
-    for (const k of gone ? Object.keys(c.keys) : hurt) if (!back.includes(k) && whole(c.keys[k] ?? null)) { try { L.setItem(k, c.keys[k]); back.push(k); } catch { /* full */ } }
+    for (const k of gone ? Object.keys(c.keys) : hurt) if (!back.includes(k) && whole(c.keys[k] ?? null)) { if (mine(k) && put(k, JSON.parse(c.keys[k]))) back.push(k); }
     if (gone || back.length === hurt.length) break;
   }
   return back;
@@ -94,9 +101,18 @@ export async function copies(): Promise<CopyInfo[]> {
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy): Promise<boolean> {
   const L = store(); if (!L || !whole(c.keys[SAVE] ?? null)) return false;
-  const before = take(); for (const k of Object.keys(L)) if (mine(k)) L.removeItem(k);
+  const before = take();
+  const old = Object.keys(L).filter(mine).map(k => [k,L.getItem(k)!] as const);
+  L.removeItem(RESERVE);
+  for (const [k] of old) L.removeItem(k);
   try { for (const [k, v] of Object.entries(c.keys)) if (mine(k) && typeof v === "string") L.setItem(k, v); }
-  catch { for (const [k, v] of Object.entries(before?.keys ?? {})) try { L.setItem(k, v); } catch { /* */ } return false; }
+  catch {
+    // The imported file may have filled the store with new keys before
+    // failing. Clear that partial write before restoring the original bytes.
+    for (const k of Object.keys(L)) if (mine(k)) L.removeItem(k);
+    for (const [k, v] of old) L.setItem(k, v);
+    return false;
+  }
   window.clearTimeout(timer); timer = 0; closed = true; if (before) await tx("readwrite", (o) => { o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
