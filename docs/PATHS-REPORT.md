@@ -30,7 +30,7 @@
 | 28 El Pilar de Sal | ✓ | review | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
 | 29 El Río de Dios | ✓ | review | — | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
 | 30 El Prado del Atajo | ✓ | review | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 31 El Castillo de la Desesperación | ✓ | review | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 32 Los Montes Deleitables | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 33 El Precipicio del Error | ✓ | — | — | — | dc9c07a6 | — | — | 15/25 |
 | 34 Las Tumbas del Monte Cautela | ✓ | — | — | — | dc9c07a6 | — | — | 14/25 |
@@ -587,11 +587,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Pulling the first lever traps the guards behind their own bars.
 - Replay — Look underneath the opening shelf and hunt the shard above the last lock.
 - Before — Strong lamplight. 369 s. Patrols struck five times, including while listening. The old detour sent the hero backwards twice.
+- After — 231–232 s. Run into the crate. The iron door rises. Tap the lever. Hear SUR tile by tile, jump the giant’s tremors and turn Promise.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, both touch landings, WebKit and rotation. A minute on each pulse, also in the city.
+- 1–3 — Buttons wait until needed. No guessing wins. No silent guard hits. Waiting through a second tremor keeps the first jump.
+- 4–6 — At least three hearings. 29% speech, all three letters heard. The key and locks carry the story. The island platforms are a stretch.
+- 7–9 — The jailers end up behind bars. The giant looms as the key spins and daylight pours in. Torches and chains give the stone depth.
+- 10–12 — 63 px upright and 74 sideways minimum. Short commands. I would try the double jump again.
+- Open — Recheck the room with a moving bird during the journey. Next-day recall unknown.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Patrols struck during words. Late second jump erased the first. | 31, pulse also 40 | Put patrols behind bars. Hold each crest at the plate until cleared. | tests/paired.mjs, road-ear |
+| Letter tiles sped past unheard | 29, 31 | Let the recorded letter finish while approaching it. Run through U. | road-ear checks LUZ and SUR, 10 fps |
 | Fence looked like a boy near a house | 2, 5, 15, 16, 18, 20, 27, 30, 36 reference rail or pen | Both used the other sense of cerca. Map the objects to r-fence in roads.txt. | road-landing, first fence at 5 s, matching replays |
 | Waiting by the sign cost a heart and a missed dock meant another lap | 29 | Replace thorns with an apple, start on the bank and hold at the dock | paired, road-landing, new tapes |
 | Upright throws shrank the hero to 61 px | 16, 17, 19, 29 | Narrow the throw view slightly. Minimum now 63 px on those runs | paths fails undersized throws, reran 16, 17, 19, 22, 29 |
