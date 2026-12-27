@@ -79,6 +79,15 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===39){
+    const lives=await p.evaluate(()=>__path.run.state().lives)
+    const jump=p.locator('button[aria-label="Saltar"].pal-lit')
+    await jump.tap()
+    await jump.waitFor({state:'hidden'})
+    await jump.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='dar fruto'&&__path.run.state().picking,null,{timeout:9000})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+   }
    if(k===38){
     const lives=await p.evaluate(()=>__path.run.state().lives)
     const line=p.locator('button[aria-label="Acción"].pal-lit')

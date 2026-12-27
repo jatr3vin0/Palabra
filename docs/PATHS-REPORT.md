@@ -731,6 +731,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 91/69 px minimum. Short calls. I would try taking the first raft all the way through.
 - Open — Hopeful can go beyond the right edge on the narrowest stretch.
 
+## 40 · La Ciudad Celestial
+
+- Story — Bring the sealed message to the King. The pilgrims enter the city together.
+- Signature — A trumpet procession, a crown relay or two jumps of joy with the King. Choose the jumps. Copy the King, then a fellow pilgrim in the high gallery.
+- Curve — Send the letter, plant a tree, ring both bells, escape the lion, rescue a traveller, take the lifts, bring the message home.
+- Big moment — The last five answers raise five crowns over the gate. Each one sends the pilgrim and his friends into the air.
+- Surprise — The arch opens on the King, Hopeful and the Shining Ones in a shower of gold.
+- Replay — Collect three shards on the balconies. Ride the lifts on the first pass.
+- Before — Light and gold, but six minutes to reach the King, 36 timing flags and a second jump awarded without taking off.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
