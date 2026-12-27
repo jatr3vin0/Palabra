@@ -73,6 +73,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - B8 fixed. The breakable near *adulto* waited for impact. It now pulses the amber hold control ahead of contact. Rings mark the pushing side and destination. B4 checks now also recover 11, 13, 14, 17, 19, 22, 23, 25, 26 and 29 by following the controls from below. On 16 the fresh sideways run stalled at the first tunnel at 70 s. Moving the arches closer on all roads restored that run (273 s) and 01 (202 s), 118/118 decisions accounted for.
 
+- C2 fixed at the moving figure on 05, 06, 15, 18, 19, 21–23, 29 and 34–37. A local shade behind the coat, pale edge and grounded foot shadow keep the same contrast across lanes without dimming the targets. Looked at all thirteen in landscape. The vine canopy on 37 is still busy.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
