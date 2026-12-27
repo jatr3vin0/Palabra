@@ -158,16 +158,37 @@ async function trip(){
    let end,cycles=0
    while(!end){
     if(env.TRACE&&cycles++%50===0)console.log(await p.evaluate(()=>[F,stopWalk().trace.slice(-2),stopWalk().attempts.slice(-1),stopWalk().events.slice(-1)]))
-    end=await p.evaluate(async()=>{
+    end=await p.evaluate(async echo=>{
      const d=__path.run.debug()
      for(let i=0;i<2;i++){
       if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
       F++;beforeGlass();advanceVoice();tick();await Promise.resolve();walk()
+      if(echo&&!window.checkedEcho&&document.querySelector('[aria-label=Saltar]')){
+       const clip=timeline.findLast(a=>a[1]==='start')
+       if(clip?.[2]===echo&&performance.now()-clip[0]>.25*1000&&d.game.task()[0]!==echo){
+        window.checkedEcho=true
+        return 'echo'
+       }
+      }
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
       if(F>=8000||F-progressAt>560)return 'timeout'
      }
-    })
+    },env.CHECK_ECHO)
+    if(end==='echo'){
+     await p.screenshot({path:path.join(out,id+'-echo.png')})
+     await p.evaluate(es=>{
+      const bar=document.querySelector('[data-coach]'),h=__path.link.config.host,say=h.speak
+      if(bar?.dataset.coach!==es+'|')throw Error('Speaker shows '+bar?.dataset.coach+' during '+es)
+      let heard
+      h.speak=(x,...args)=>{heard=x;say(x,...args)}
+      bar.click()
+      h.speak=say
+      if(heard!==es)throw Error('Speaker repeated '+heard+' during '+es)
+     },env.CHECK_ECHO)
+     end=null
+    }
    }
+   if(env.CHECK_ECHO&&!await p.evaluate(()=>window.checkedEcho))errors.push('Echo not reached')
    const r=await p.evaluate(()=>{
     const {run,link}=__path,words=link.config.host.nextWords(99)
     const last=new Map([...reports.filter(a=>a[2]!==null).map(([f,id,ok])=>[f,words.find(w=>w.id===id)?.es,ok]),...gateOutcomes].sort((a,b)=>a[0]-b[0]).map(([,w,ok])=>[w,ok]))
@@ -179,7 +200,7 @@ async function trip(){
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.save'),JSON.stringify({memory,storage:await p.context().storageState()}))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.json'),JSON.stringify({id,k,seed,end,errors,...r}))
    console.log(k+1,id,end,r.seconds,r.lives,r.quiet,r.right+'/'+r.total,r.stalls.length,errors.length)
-   if(errors.length||end==='timeout'){
+   if(errors.length||r.repeats.length||r.charges.length||end==='timeout'){
     process.exitCode=1
     await p.screenshot({path:path.join(out,id+'-'+(k+1)+'.png')})
     if(env.STOP)break

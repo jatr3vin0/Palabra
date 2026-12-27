@@ -63,6 +63,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - B5 fixed. A wrong last landing opened the exit in a focused test. Each broken final step now needs another independent word. On 32 the *negar* miss stayed recorded, then *el siervo* opened the exit. The test with *hombre* kept the exit closed through the correction until *perdón* was right.
 
+- B6 fixed. Reproduced on 31. *El mar* sounded while both the strip and replay said *idioma*. Both views now show the sea with its name and English, tap replays *el mar*, and the strip returns to the action with the sound. CHECK_ECHO checks the button during play.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.

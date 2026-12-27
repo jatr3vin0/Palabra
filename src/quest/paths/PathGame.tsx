@@ -112,6 +112,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
         const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
         if (c && v) chipBox.current!.style.opacity = c.bottom - v.top > 80 && x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - h < c.bottom - v.top ? ".3" : ""; // the camera keeps the hero below the words (safeTop in the roads' art.ts); if a scene cannot, the words step back
         return o && (Object.keys(n) as (keyof typeof n)[]).every((x) => o[x] === n[x]) ? o : n; });
+      l.config.host.stripChanged = poll;
       poll();
       timer = window.setInterval(poll, 100);
       (window as unknown as { __path: unknown }).__path = { run: g, link, win: () => { const own = l.config.host.nextWords(99); for (const w of own) l.config.host.report(w.id, true, false); cb.current.onDone(l.result({ win: true, stars: 3, coins: 60, shards: 3, deaths: 0, seconds: 90, wordsHeard: own.map((w) => w.es) })); } }; // QA: finish the road through the real result code
