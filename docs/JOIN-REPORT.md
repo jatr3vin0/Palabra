@@ -94,7 +94,7 @@ I reviewed the chronological contact sheets from both 3,600-second fresh starts 
 
 ## Handoff for artwork, speech and roads
 
-- Use a face and consoling hand for *el consuelo*, a clear brother cue for *hermano*, a finish tape for *ganó*, a high-contrast socket for centered freight in Empuja and a cup and saucer for *El café*. Also request distinct pilgrim dodging and stopping poses, mission goal icons and picture support for unillustrated early sentence pieces where possible. The word preflight counts 3,941 pictured words out of 5,000. A picture can still be ambiguous.
+- Use a face and consoling hand for *el consuelo*, a clear brother cue for *hermano*, a finish tape for *ganó* and a cup and saucer for *El café*. Also request distinct pilgrim dodging and stopping poses, mission goal icons and picture support for unillustrated early sentence pieces where possible. The word preflight counts 3,941 pictured words out of 5,000. A picture can still be ambiguous.
 - The eight missing recordings and 13 flagged recordings above are the strict voice list. The app team also requested short recorded explanations of league rank, mission targets and progress totals. No new script or media added.
 - For the road owner, review the first road's clustered instructions and immediate repeats, the market and stone push in road three, the shield name mismatch on road five and the 119 spelling differences noted in ENGINE-REPORT. Check gate choice counts and preview order on forced road tasks. Road internals were left with their owner. Starting all 40 roads is separate from finishing all 40.
 
@@ -188,3 +188,45 @@ Each cell lists upright + sideways successes before targeted retests. The initia
 | excava | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
 | hamburguesa | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
 | crucigrama | 70 + 70 | 10 + 10 | 3 + 3 | 1 + 1 |
+
+## Part 3 follow-up — portrait size and life
+
+Compared 55 games × levels 1, 5 and 10 at 393 × 750, with the same save setup and vocabulary seed on each side. Reviewed all 165 views before and again after, including the three replacement frames for Deletrea. These are sampled opening views. Escalada starts with a jump and Buscaminas with a beacon, so those frames show the first action rather than the later word choices. Reviewed the first landing in Pirámide separately.
+
+To reproduce the sheet, run `QUEST_URL=<preview> node scripts/inspect/size-life.cjs <folder>` once per build (before at 9a5b737f). Then run `node scripts/inspect/size-sheet.cjs <after-folder> <before-folder>`. The result includes levels.jpg and a standalone levels.html. Tap a frame to enlarge it and compare just that view. The Wi-Fi copy loads individual images on demand. The captures stay outside the repository.
+
+### Ten scenes with the least depth or sense of place
+
+I prioritized large uninterrupted surfaces, identical spaces between levels, and cases where it was hard to tell the player or landing spot from the floor. Each change uses existing artwork. The earlier request for an Empuja socket is covered by the painted star and recessed markings below. The distant layers share a cropped canvas cached per scene and width. A small horizontal drift moves that layer without repainting its individual objects every frame. The board, prompt and pictures stay on top.
+
+| Game | What I kept after comparison |
+| --- | --- |
+| Piedras | A horizon, rocky banks, flocks and breaking foam. The scene opens into green cliffs, snowy peaks and a castle at 1/5/10. Moved the stepping stones and their touch zone together, leaving room for the jump arrow. Picture draws grew from 56 to 64 px. |
+| Escalada | Swaying foreground plants and crystals, a passing bird or firefly and clearer cloud depth. Made both the pilgrim and later choice pictures bigger. |
+| Laberinto | A view past the bottom hedge into the valley. Drew the chest before the walker so the lid no longer hides the face. |
+| Empuja | A working dock with a cart or boat. Recessed gold star and cyan sockets stand out on wood and ice. The character stays compact with a picture directly overhead. |
+| Bombas | A distant skyline and drifting sparks beyond the floor. Lowered the upright board and its touch origin together to clear the first row. |
+| Excava | A mine beneath the playable shaft, mineral detail and moving cart. More space between the status bar and entrance. |
+| Carrera | Moving trees and roadside shadows now show the track's direction in portrait. Larger fuel pictures, fewer drawing bands along straight sections. |
+| Ciempiés | Painted horizons and fireflies at the edge of the field, with a bigger cannon and clearer choices. |
+| Serpiente | A larger head, grove, butterfly or firefly below the grid. No extra objects in the route. |
+| Buscaminas | Moving sea life and bubbles or lamp light outside the grid. Removed trial decorative shells that resembled prizes. Cleared the moving beacon of crossing lines. |
+
+### Size decisions in the other games
+
+The target is about 94 visible pixels on this phone. Piedras and Escalada went from about 73 to 98 pixels, measured head to feet in the opening images. The offscreen character canvases include transparent padding, so their full dimensions overstate visible height.
+
+- Enlarged Aventura, Adivina, Comando, Selva and Arcoíris. Lifted the Arcoíris choice row in both drawing and selection. Tuberías uses the space up to the next pipe.
+- Gave Hamburguesa, Nieve and Pompas more vertical space with matching position calculations. Rejected a fixed close view in Pompas that hid the upper pearl. The view now eases out during aiming and moves closer for the chase.
+- Moved Ahorcado's hanging picture away from the balloons and enlarged the rider. In Crucigrama, Pirámide and Deletrea the character grows where the word, summit or top of the lift allows it.
+- Left the other 32 games unchanged. The frame target is for a visible player. Some scenes have no human player. Kept the whole route visible on tight grids, the floor above in Barriles, clearance for fast ships, and the distinction between a rider and mount in Justa. A close crop would hide choices, hazards or the next landing.
+
+### Follow-up verification
+
+Reached 3,340 passing contract cases in the 23 changed games at levels 1–10, both orientations. A, B and E supplied 460 normal wins, 1,380 stress wins and 460 gamepad wins. C and D supplied 580 word-ignoring and 460 wrong-word attempts with zero wins. All 138 layout inspections passed at 1/5/10 in both orientations. TypeScript and the 14,420-file static build passed. A first draft of Crucigrama shadowed the letter wheel's size function. The compiler and browser both caught it. Renamed the local variable, then passed three consecutive upright 70-case sets and the sideways set. No checks were relaxed.
+
+All 460 distinct WebKit touch probes at 1–10 passed, upright and sideways. These cover the first actionable choice, including multi-tap sequences. Used a fresh browser per game, level and orientation after a shared WebKit run stalled. Rechecked Pompas after the camera adjustment. The follow-up numbers count the final configuration once per case.
+
+Paired the previous preview and the revised static build on localhost in Chromium, portrait level 5, all 23 changed games. Alternated order by game and sampled 90 real frame intervals per run following a 320 ms warm-up. Of 2,070 intervals per build, zero exceeded 50 ms on either build. The median of per-game means stayed at 8.33 ms. The median of the per-game 95th percentiles moved from 9.7 to 9.8 ms. Median start to ready was 357.4 and 357.5 ms. This short opening sample shows no material change in cadence. It does not measure late boss fights, hardware throttling or a physical iPhone.
+
+Verified both preview addresses in WebKit against the final bundle quest-OSR_ZYm1.js, including the first interaction and registry of 55. Verified the 165-image sheet, individual zoom comparisons, whole-sheet toggle and the JPEG served over Wi-Fi. Existing voice and road findings above remain open. No new game text, picture files or recordings.
