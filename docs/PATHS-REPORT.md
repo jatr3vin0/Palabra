@@ -57,7 +57,9 @@ Movement requires a real horizontal drag on side roads and in treasure rooms, an
 
 All 40 courses now use the same patrol, stomp, held-jump rebound, coin chain, break, bump and contact rules. Patrols follow the painted position and slow with armor. Enemies disappear on defeat. Side contact spends one shield or heart with 1.4 seconds to recover. A word choice pauses contact. Loose crates slide on side roads and break before a drop. The village push puzzle keeps priority. A high block pays three coins for a head bump. Gold, sound and impact effects mark success. The first new rear-view hazard waits until after the opening stretches.
 
-The 400 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. A first phone sweep found early hits on roads 13, 16 and 17. The opening shield now lasts ten seconds at each course speed, visibly repels a monster, and recovery applies across hazard types. The new overhead blocks have gold stamped on them. Stomp effects now land at the feet. Full phone checks pending.
+The 400 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. A first phone sweep found early hits on roads 13, 16 and 17. The opening shield now lasts ten seconds at each course speed, visibly repels a monster, and recovery applies across hazard types. The new overhead blocks have gold stamped on them. Stomp effects now land at the feet. The reward at each arch pays once. The moon can be collected and the open gate loses its lock. The cross, mill, signal and ice belong to the release, balance, traffic and braking actions. Painted backdrops remain scenery.
+
+With the real clip lengths, the longer jump sequences on 4, 10, 15 and 23 delayed a word pair. These roads now aim for a safe landing before or after the move. The last double jump and lift on 15 are slower. All 40 portrait timelines and the four adjusted landscape timelines passed on seed 7. These scripted routes cannot predict a child's pauses.
 
 ## Manual platform controls · 27 December
 
@@ -96,50 +98,50 @@ Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same 
 
 ## Action timing after the iPhone review
 
-The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Portrait / landscape values are seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. The table measures the runs in the stored Chromium films. Both orientations are included. Equal numbers are printed once. Touch counts include older words, mistakes and extra time spent on the course. A player who pauses or misses jumps can spend longer playing after the final questions.
+The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Times are in seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. Timing uses the new portrait audio runs, with both orientations rechecked for the four adjusted roads. Touch counts below are from the earlier manual control review. Touch counts include older words, mistakes and extra time spent on the course. A player who pauses or misses jumps can spend longer playing after the final questions.
 
 | Road | Questions | Pure play | Longest burst | Shortest–longest play interval | Touch questions |
 |---|---:|---:|---:|---:|---:|
 | 01 | 16 | 146.82 | 5.71 | 17.79–18.64 | 16–17 |
 | 02 | 16 | 148.04 | 6.57 | 17.85–19.37 | 18–19 |
 | 03 | 16 | 144.21 | 5.71 | 16.10–18.98 | 20–22 |
-| 04 | 16 | 145.89 | 6.57 | 17.82–19.24 | 22–23 |
+| 04 | 16 | 146.19 | 6.57 | 16.70–19.34 | 22–23 |
 | 05 | 16 | 145.99 | 6.57 | 17.29–18.64 | 18–19 |
-| 06 | 16 | 145.76 | 6.57 | 17.52–19.80 | 20–21 |
+| 06 | 16 | 145.79 | 6.57 | 17.23–19.21 | 20–21 |
 | 07 | 16 | 145.86 | 6.57 | 18.02–19.17 | 20–21 |
 | 08 | 16 | 145.83 | 6.57 | 17.52–18.68 | 20–21 |
-| 09 | 16 | 145.76 | 6.57 | 18.02–18.68 | 20–21 |
-| 10 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
-| 11 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
+| 09 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
+| 10 | 16 | 145.76 | 6.57 | 15.64–19.47 | 20–21 |
+| 11 | 16 | 145.79 | 6.57 | 15.74–19.04 | 20–21 |
 | 12 | 16 | 146.09 | 6.57 | 17.32–18.91 | 18–19 |
 | 13 | 16 | 145.83 | 6.57 | 17.32–18.98 | 20–21 |
-| 14 | 16 | 145.83 | 6.57 | 18.02–18.74 | 20–21 |
-| 15 | 16 | 145.79 | 6.57 | 16.00–19.80 | 20–21 |
-| 16 | 16 | 145.83 | 6.57 | 17.42–19.24 | 20–21 |
-| 17 | 16 | 145.93 | 6.57 | 18.02–18.74 | 20–21 |
+| 14 | 16 | 145.86 | 6.57 | 18.02–18.78 | 20–21 |
+| 15 | 16 | 148.34 | 6.57 | 15.91–19.67 | 20–21 |
+| 16 | 16 | 145.83 | 6.57 | 17.39–19.27 | 20–21 |
+| 17 | 16 | 145.93 | 6.57 | 16.80–19.40 | 20–21 |
 | 18 | 16 | 146.03 | 6.57 | 17.52–18.64 | 18–19 |
-| 19 | 16 | 145.79 | 6.57 | 18.02–18.64 | 20–21 |
+| 19 | 16 | 145.83 | 6.57 | 17.89–19.01 | 20–21 |
 | 20 | 16 | 146.03 | 6.57 | 16.80–18.71 | 18–19 |
 | 21 | 16 | 146.65 | 6.57 | 18.02–18.64 | 18–19 |
 | 22 | 16 | 145.79 | 6.57 | 17.46–18.88 | 20–21 |
-| 23 | 16 | 145.79 | 6.57 | 16.63–19.17 | 18–19 |
+| 23 | 16 | 145.83 | 6.57 | 17.13–19.01 | 18–19 |
 | 24 | 16 | 145.99 | 6.57 | 17.23–18.74 | 18–19 |
 | 25 | 16 | 145.79 | 6.57 | 16.86–19.17 | 20–21 |
 | 26 | 16 | 145.79 | 6.57 | 18.02–18.64 | 20–21 |
 | 27 | 16 | 146.09 | 6.57 | 17.66–18.64 | 18–19 |
 | 28 | 16 | 146.09 | 6.57 | 17.16–18.64 | 18–19 |
-| 29 | 16 | 145.76 | 6.57 | 18.02–18.64 | 20–21 |
+| 29 | 16 | 145.79 | 6.57 | 17.89–18.81 | 20–21 |
 | 30 | 16 | 146.12 | 6.57 | 17.49–18.64 | 18–19 |
-| 31 | 16 | 145.83 | 6.57 | 17.92–19.07 | 17–21 |
+| 31 | 16 | 145.83 | 6.57 | 17.72–18.64 | 17–21 |
 | 32 | 16 | 145.76 | 6.57 | 18.02–18.68 | 20–21 |
-| 33 | 16 | 145.76 | 6.57 | 16.76–19.24 | 17–21 |
+| 33 | 16 | 145.76 | 6.57 | 16.76–19.96 | 17–21 |
 | 34 | 16 | 145.79 | 6.57 | 18.08–18.64 | 17–21 |
 | 35 | 16 | 146.09 | 6.57 | 17.09–18.64 | 17–19 |
 | 36 | 16 | 146.12 | 6.93 | 17.89–18.64 | 17–19 |
-| 37 | 16 | 145.79 | 6.57 | 17.82–19.27 | 20–21 |
+| 37 | 16 | 145.79 | 6.57 | 17.82–18.74 | 20–21 |
 | 38 | 16 | 146.03 | 6.60 | 16.53–19.54 | 17–19 |
 | 39 | 16 | 146.09 | 6.57 | 17.72–18.64 | 17–19 |
-| 40 | 16 | 145.83 | 7.85 | 18.02–18.74 | 18–21 |
+| 40 | 16 | 145.83 | 7.85 | 17.98–18.84 | 18–21 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
