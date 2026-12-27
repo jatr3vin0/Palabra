@@ -35,7 +35,7 @@
 | 33 El Precipicio del Error | ✓ | review | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
 | 34 Las Tumbas del Monte Cautela | ✓ | review | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
 | 35 La Encrucijada del Adulador | ✓ | review | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | — | — | — | dc9c07a6 | — | — | 14/24 |
+| 36 La Tierra Encantada | ✓ | review | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
 | 37 El Cenador del Perezoso | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
 | 38 Los Jardines de Beulah | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
 | 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
@@ -672,11 +672,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — A whole flock follows Hopeful out into daylight.
 - Replay — Dig under the roots for coins. Take the high springs to the shards.
 - Before — Strong blue forest. A narrow, bare central path and a separate giant attack. Four swarm impacts, two hearts during speech including the giant. 316 s.
+- After — Bees hover by mushrooms and scatter when the bell rings. Widened the flight path through the trees. The second call waits 396 ms after the first chime.
+- Checks — 226 s, 30% voice, 24 words ×3+, 858 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — Match convencer in print, steer once, hear the bell cue. Guessing lost. Wrong choices light the other sign and let you stay.
+- 4–6 — Clear gaps. Bells for advertir and conversation to stay awake. Long abstract words need a next-day check.
+- 7–9 — Bells in the fog, five red owls and sunrise. Hearing the birds wake one at a time makes the final flight satisfying.
+- 10–12 — Hero clear at 91/69 px minimum. Short cues. I would go back to find the root tunnel.
+- Open — The first owl can be hard to spot before the chime.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Swarm hits during speech | 36 | Moved bees to the sides and made them flee from the chime. | road-ear, road-landing, full run |
 | Nets cost five hearts at the start of a stretch | 35 | Replaced the blind contacts with visible jump targets. | road-landing with a 950 ms wait, road-ear |
 | Running past rescue stars or tapping repeatedly restarted the shot | 14 side roads | Wait at the star. Keep the first flight. Draw the traveller and tether below the bar. | paired.mjs, paired-replay, road-landing |
 | A rock hit while pushing the statue | 33 | The seal from reconocer catches rocks with the same protection as the lamps on 4. | road-ear, paired replay |
