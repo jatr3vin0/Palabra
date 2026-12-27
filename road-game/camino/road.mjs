@@ -20213,6 +20213,18 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.press=now.press.filter(p=>p!=='left'&&p!=='right')
    if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }
+  // A missed jump can leave the runner between lanes. Keep the
+  // physical button visible alongside steering, even on the second
+  // or third jump in a row, until the obstacle has actually passed.
+  if(light&&!side&&!extra&&s.n&&!s.arena&&game.goal()){
+   const b=game.goal(),gap=b.z+s.n*length-s.z
+   if(gap<=3.6){
+    const keys=now.press.filter(p=>p==='left'||p==='right')
+    if(b.move==='jump'||b.move==='surface')now.press=s.y>.35?keys:[...keys,'up']
+    if(b.move==='duck'||b.move==='dive'||b.move==='heal')now.press=[...keys,'hold']
+    if(b.move==='toss'&&Math.abs(s.x-b.x)<1)now.press=[...keys,'down']
+   }
+  }
   if(onFoot())now.press=game.padCues()
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
@@ -20344,6 +20356,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
    if(!move&&(runway()||(candle()||seedRun())&&!s.phase))move=1
+   if(candle()&&s.phase===2&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    // Roll to the edge, then carry the jump to the frame. A player
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
