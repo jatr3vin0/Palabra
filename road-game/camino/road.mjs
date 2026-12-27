@@ -140,8 +140,8 @@ function pathHeartPrize(wallet            ,section       ,index       ,count    
 // cathedral, hears ONE word and steers into the gate that shows it. It runs between sections, so it never touches a level's layout.
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
                                                                                                                                                                                                                            
-                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                                                                                                                                                                                               
 const portalHues                         =[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x       ,y       ,z       )                =>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
@@ -195,7 +195,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  // across the flight. Their pattern is independent of the answers.
  const bonus                          =[]
  /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
- function onward(){gate=gates[++turn];if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
+ function onward(){setup.arrange?.(turn+1);gate=gates[++turn];if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards                                                                            =[]
  const go=(phase               )=>{s.phase=phase;s.at=s.t}
@@ -19670,8 +19670,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  let finalFlight=false
  const missedWords=new Set        ()
  const spokenAt=new Map               ()
+ const recent         =[],deferred=new Map                   ()
+ const identity=(es       )=>ids.get(es)??es
+ function remember(id       ){recent.push(id);if(recent.length>3)recent.shift()}
  const wallTime=()=>performance.now()/1000
- function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(es)??-99)-wallTime()):0}
+ function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(identity(es))??-99)-wallTime()):0}
  function recallFlight(){
   finalFlight=true
   const words=tasks.map(t=>t[0])
@@ -19679,6 +19682,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // five newest returns again after the intervening gates.
   const order=[-11,-10,-9,-8,-5,-4,-3,-2,-7,-1,-6].map(offset=>words.length+offset)
   const flight=host.recall (order.map(i=>words[i]),false)
+  for(const pending of deferred.values())if(!flight.some(g=>g.id===pending.id))flight.push(pending)
+  deferred.clear()
   const final=host.recall (words.slice(-5),true)
   // Each outstanding miss gets a return. The last eleven already
   // fly past at the end. Do not duplicate them inside the same flight.
@@ -19693,9 +19698,16 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const one=host.gates?null:host.gate?.(),gates=host.gates?host.gates(met):one?[one]:[]
   asked=until
   if(light)gates.push(...host.recall (met.filter(es=>!gates.some(g=>g.es===es)),false))
-  // A recent echo might still be ringing. Let an older gate lead,
-  // retaining all three of the engine's questions.
-  if(light)gates.sort((a,b)=>cooldown(a.es)-cooldown(b.es))
+  if(light){
+   // Two spellings can refer to one card. Keep the engine's pick once,
+   // carrying it across the next physical section if it is too recent.
+   for(const g of gates)deferred.set(g.id??identity(g.es),g)
+   gates.length=0
+   for(const [id,g] of deferred){
+    if(recent.includes(id)||cooldown(g.es)>.5)continue
+    gates.push(g);deferred.delete(id)
+   }
+  }
   return enterFlight(gates,false)
  }
  function enterFlight(gates             ,finale        ){
@@ -19704,8 +19716,42 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);if(!g.fresh)credit()}reply(right)}}
-  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
+  function watch(g           ){
+   const reply=g.answer
+   g.answer=right=>{
+    remember(g.id??identity(g.es))
+    streak=right?streak+1:0
+    if(!right)missedWords.add(g.es)
+    else{missedWords.delete(g.es);if(!g.fresh)credit()}
+    reply(right)
+   }
+   return g
+  }
+  for(const g of gates)watch(g)
+  // Keep the five closing moves together. At each landing choose an
+  // eligible target, never one of the preceding three decisions.
+  function arrange(at       ){
+   if(!light)return
+   const tail=finale?gates.length-5:gates.length
+   const end=at<tail?tail:gates.length
+   let best=-1,wait=Infinity
+   for(let j=at;j<end;j++){
+    const g=gates[j],delay=cooldown(g.es)
+    if(recent.includes(g.id??identity(g.es))||delay>=wait)continue
+    best=j;wait=delay
+    if(!wait)break
+   }
+   if(best<0||wait>2){
+    const pool=tasks.map(t=>t[0]).filter(w=>shownHere.has(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
+    if(pool.length){
+     const next=host.recall ([pool[0]],false)[0]
+     if(next){gates.splice(at,0,watch(next));return}
+    }
+   }
+   if(best>at)gates.splice(at,0,...gates.splice(best,1))
+  }
+  arrange(0)
+  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
@@ -19752,7 +19798,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!f||f.answer>=0)return
   const seq=++f.reading
   f.readyAt=f.repeat=Infinity
-  spokenAt.set(lesson.es,wallTime())
+  spokenAt.set(identity(lesson.es),wallTime())
   say(lesson.es,'word',()=>{if(seq===f.reading){f.readyAt=f.age+.81;f.repeat=f.age+3}})
  }
  function choose(i       ){
@@ -19766,6 +19812,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const f=fork 
   f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
+  remember(id??lesson.es)
   if(id!==undefined){
    if(lesson.fresh)host.practice?.(id,f.ok,f.hint)
    else host.report(id,f.ok,f.hint)
@@ -19870,7 +19917,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const option=host.pair (es,'',[...shownHere]).find(o=>o.right)
    if(option){
     returning={option,at:wallTime()}
-    spokenAt.set(es,wallTime())
+    spokenAt.set(identity(es),wallTime())
     say(es)
    }
   }
