@@ -1,45 +1,45 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | ✓ | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | ✓ | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | ✓ | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | ✓ | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | ✓ | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | ✓ | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | ✓ | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | ✓ | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | ✓ | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | ✓ | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | ✓ | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | ✓ | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | ✓ | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | ✓ | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | ✓ | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | ✓ | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | ✓ | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | ✓ | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | ✓ | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | ✓ | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | ✓ | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | ✓ | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | ✓ | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | ✓ | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | ✓ | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | ✓ | — | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | ✓ | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | ✓ | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | ✓ | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | ✓ | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | ✓ | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | ✓ | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | ✓ | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | ✓ | — | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | ✓ | — | — | 688c0e15 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | ✓ | — | — | 4d9b7e8a | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
+| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
+| 04 El Monte Sinaí | ✓ | ✓ | ✓ | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
+| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
+| 07 La Sala del Polvo | ✓ | ✓ | ✓ | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
+| 10 El Baño del Jardín | ✓ | ✓ | ✓ | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
+| 13 La Cruz | ✓ | ✓ | ✓ | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 15 La Colina Dificultad | ✓ | ✓ | ✓ | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
+| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
+| 23 La Posada de Gayo | ✓ | ✓ | ✓ | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
+| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
+| 28 El Pilar de Sal | ✓ | ✓ | ✓ | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
+| 29 El Río de Dios | ✓ | ✓ | ✓ | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 30 El Prado del Atajo | ✓ | ✓ | ✓ | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 33 El Precipicio del Error | ✓ | ✓ | ✓ | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
+| 36 La Tierra Encantada | ✓ | ✓ | ✓ | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
+| 39 El Río de la Muerte | ✓ | ✓ | ✓ | — | 688c0e15 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
+| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | — | 4d9b7e8a | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Marks are provisional until the journey and comparison runs. A tick records the pass through a round, not child testing.
 
@@ -50,6 +50,59 @@ Steer the pilgrim left or right. He leaps into the seller for *vende*, then the 
 ## Current check
 
 Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
+
+### Round three · Eight journeys
+
+All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
+
+Each column follows one new save across roads 1–40, without the arcade games. A scripted player watched the painted choices and controls, used the audio event with real recording lengths, and reacted after 0.35 s. The clock, touches and mistakes were simulated. ↑ means portrait, → landscape and + full armor. Each cell gives **result and seconds / hearts left / words right on last try / longest quiet seconds**. W means won. Quiet excludes footsteps and counts a new sound, voice event or input as activity.
+
+No unresolved stops. Four of eight players originally stalled at Road 5’s second drum. All eight now cross. The six-second cue watchdog logged 154 coin runs before or during the last five and four earlier ones on Road 1 after *rojo*, *castillo*, *adiós* or *olla*. The coins are playable while the next recording waits for its spacing. Longest quiet time 4.9 s. Median run 252.6 s, range 215.6–278.2 s. 248/320 went over four minutes with mistakes. Keep the correction audible and allow a longer run when a child needs help.
+
+Regularly spaced misses spared all four unarmored players on Road 40. With the same saves and an independent 20% chance per decision, 6 of 16 unarmored players lost and all 16 armored players won. A real device and children are still needed to judge the curve.
+
+| Road | Words | Boy ↑ | Boy → | Girl ↑ | Girl → | Boy + ↑ | Boy + → | Girl + ↑ | Girl + → |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 | 25 | W217/3/22/2.1 | W216/3/22/1.9 | W240/3/22/3.5 | W222/2/21/3.2 | W251/7/22/3.4 | W217/7/22/3.1 | W217/7/22/2.5 | W217/6/21/3.3 |
+| 02 | 25 | W217/3/22/2.9 | W221/3/22/2.9 | W221/3/22/3.5 | W218/3/22/2.4 | W226/7/24/3.4 | W222/6/21/4.0 | W221/7/22/2.9 | W219/7/22/2.9 |
+| 03 | 24 | W259/3/22/3.5 | W263/3/21/3.8 | W270/3/23/3.8 | W260/3/21/3.3 | W262/7/21/3.3 | W267/7/23/3.8 | W264/7/22/3.5 | W262/7/21/3.3 |
+| 04 | 24 | W266/3/21/2.9 | W265/3/21/2.9 | W265/3/21/3.5 | W266/3/22/2.5 | W271/7/23/2.9 | W267/7/21/3.5 | W267/7/21/2.9 | W266/7/21/2.9 |
+| 05 | 25 | W245/3/22/2.5 | W239/3/23/3.5 | W243/3/22/2.9 | W247/3/24/3.4 | W242/7/22/2.9 | W240/7/22/2.9 | W243/7/22/2.5 | W241/7/23/3.5 |
+| 06 | 25 | W252/3/23/3.5 | W252/3/22/2.9 | W259/3/24/2.9 | W255/3/22/3.4 | W253/7/22/2.9 | W259/7/24/3.6 | W253/7/23/3.5 | W255/7/22/2.9 |
+| 07 | 24 | W257/3/21/3.5 | W256/2/21/4.0 | W255/3/21/2.9 | W263/3/23/3.8 | W260/7/21/2.9 | W256/7/21/2.9 | W256/7/21/3.5 | W259/6/21/3.5 |
+| 08 | 24 | W263/2/21/3.5 | W258/3/21/2.9 | W270/3/23/3.4 | W262/3/21/2.7 | W253/7/21/2.9 | W265/7/23/3.4 | W257/6/21/3.5 | W266/7/21/2.9 |
+| 09 | 25 | W255/3/24/3.4 | W251/3/22/3.4 | W251/3/22/2.9 | W251/3/22/2.9 | W249/7/23/3.4 | W252/7/22/2.9 | W256/7/24/2.9 | W253/6/21/3.5 |
+| 10 | 25 | W253/3/22/3.5 | W251/3/23/3.3 | W249/3/22/3.3 | W257/3/24/3.3 | W252/7/22/3.3 | W252/7/22/3.3 | W253/7/22/3.3 | W249/7/23/3.3 |
+| 11 | 24 | W259/3/23/3.8 | W255/3/21/2.3 | W254/3/21/2.9 | W254/3/21/3.0 | W252/7/22/3.5 | W254/7/21/2.9 | W260/7/23/3.8 | W255/7/21/2.3 |
+| 12 | 24 | W229/3/21/2.7 | W228/3/22/3.5 | W230/3/21/2.9 | W232/3/23/2.9 | W227/7/21/2.9 | W225/7/21/2.9 | W230/7/21/2.7 | W228/6/21/4.3 |
+| 13 | 25 | W253/3/22/2.9 | W258/3/24/2.9 | W251/3/23/3.5 | W254/3/22/2.9 | W255/7/22/4.8 | W252/7/23/4.8 | W254/7/22/4.8 | W259/7/24/4.8 |
+| 14 | 25 | W268/3/24/2.9 | W264/3/22/3.5 | W262/3/22/2.9 | W263/3/22/2.9 | W261/7/23/3.5 | W260/7/22/2.9 | W268/7/24/3.7 | W263/7/22/3.5 |
+| 15 | 24 | W246/3/21/2.9 | W251/3/23/3.4 | W244/3/21/2.5 | W245/3/21/2.9 | W246/7/21/2.5 | W244/7/22/3.5 | W244/7/21/2.9 | W251/7/23/3.4 |
+| 16 | 24 | W268/3/23/3.4 | W268/3/21/3.5 | W262/3/21/2.9 | W264/3/21/2.9 | W264/6/21/3.5 | W264/7/21/2.9 | W270/7/23/3.4 | W268/7/21/2.9 |
+| 17 | 25 | W259/3/22/3.5 | W258/3/22/3.5 | W262/3/22/3.5 | W258/3/23/3.5 | W270/7/24/4.7 | W263/7/22/4.7 | W265/7/22/4.7 | W261/7/22/4.7 |
+| 18 | 25 | W234/3/22/2.9 | W244/3/24/2.9 | W233/3/23/3.5 | W237/3/22/2.9 | W238/7/22/3.5 | W233/7/23/2.6 | W237/7/22/2.9 | W244/7/24/3.7 |
+| 19 | 24 | W242/3/21/2.9 | W244/3/21/2.9 | W245/3/21/2.3 | W243/3/22/2.3 | W252/7/23/3.9 | W245/7/21/3.5 | W243/7/21/2.9 | W244/7/21/3.2 |
+| 20 | 24 | W241/3/21/2.9 | W244/3/23/2.9 | W240/2/21/4.4 | W242/3/21/2.9 | W245/7/21/2.9 | W244/6/21/4.4 | W243/7/21/2.9 | W249/7/23/3.4 |
+| 21 | 25 | W236/3/23/3.5 | W239/3/22/3.4 | W243/3/24/3.0 | W240/3/22/3.0 | W237/7/22/3.0 | W243/7/24/3.4 | W238/6/22/4.3 | W238/7/22/3.2 |
+| 22 | 25 | W256/3/22/2.9 | W255/3/22/2.9 | W255/3/22/3.4 | W252/3/23/2.3 | W261/7/24/2.9 | W255/7/22/3.4 | W254/7/22/2.9 | W261/7/22/3.4 |
+| 23 | 24 | W247/3/22/3.5 | W250/3/21/2.9 | W253/3/23/3.0 | W248/3/21/2.3 | W249/7/21/2.9 | W252/7/23/3.9 | W247/7/22/3.5 | W250/7/21/3.2 |
+| 24 | 24 | W238/2/21/3.5 | W238/2/21/3.5 | W236/3/21/3.5 | W231/3/22/3.5 | W238/7/23/3.9 | W238/7/21/3.4 | W237/7/21/2.9 | W236/7/21/2.9 |
+| 25 | 25 | W256/3/22/2.4 | W255/3/23/2.3 | W254/3/22/2.9 | W260/3/24/2.9 | W256/7/22/2.9 | W258/7/22/2.9 | W259/7/22/3.5 | W258/7/23/2.6 |
+| 26 | 25 | W256/3/23/2.5 | W254/3/22/2.9 | W262/3/24/3.7 | W258/3/22/2.5 | W257/7/22/2.9 | W261/7/24/3.4 | W255/7/23/2.5 | W257/7/22/2.9 |
+| 27 | 24 | W232/3/21/2.8 | W229/3/22/3.5 | W230/2/21/3.2 | W237/3/23/2.9 | W230/7/21/2.9 | W230/7/21/3.2 | W232/7/21/2.8 | W231/6/21/4.4 |
+| 28 | 24 | W231/2/21/4.8 | W232/2/21/3.2 | W237/3/23/3.2 | W236/3/21/3.2 | W231/7/21/3.2 | W238/7/23/3.2 | W230/6/21/4.8 | W232/7/21/3.2 |
+| 29 | 25 | W274/2/24/3.6 | W269/2/22/2.4 | W270/3/22/2.9 | W268/3/22/2.9 | W267/7/23/2.3 | W267/7/22/2.9 | W272/7/24/2.9 | W269/7/22/2.4 |
+| 30 | 25 | W247/2/22/3.4 | W242/3/23/2.9 | W243/2/22/2.9 | W249/2/24/3.0 | W244/7/22/2.9 | W243/7/22/2.9 | W246/6/21/4.5 | W243/7/23/2.9 |
+| 31 | 24 | W266/3/23/2.9 | W262/3/21/3.4 | W262/2/21/2.9 | W261/2/21/2.9 | W263/7/22/2.4 | W263/7/21/2.9 | W270/7/23/2.9 | W265/7/21/3.4 |
+| 32 | 24 | W264/3/21/2.3 | W265/2/21/3.5 | W263/2/21/2.9 | W271/3/23/3.6 | W261/7/21/2.9 | W262/7/21/2.9 | W263/7/21/2.3 | W261/6/21/3.5 |
+| 33 | 25 | W272/2/22/2.9 | W276/2/24/2.9 | W269/3/23/3.2 | W268/2/22/2.9 | W270/7/22/2.4 | W269/7/23/3.5 | W269/7/22/2.9 | W275/7/24/2.9 |
+| 34 | 25 | W277/2/24/3.1 | W275/2/22/3.0 | W273/2/22/3.0 | W273/2/22/3.0 | W271/6/22/3.5 | W272/7/22/3.0 | W278/7/24/3.1 | W274/7/22/3.0 |
+| 35 | 24 | W237/1/21/3.2 | W242/3/23/4.1 | W238/1/21/4.9 | W237/1/21/3.2 | W239/7/21/3.2 | W238/7/22/3.2 | W238/7/21/3.2 | W243/7/23/3.4 |
+| 36 | 24 | W247/3/23/3.1 | W242/2/21/2.7 | W239/1/21/2.9 | W241/1/21/2.9 | W240/7/22/2.7 | W239/7/21/2.9 | W248/7/23/3.1 | W242/7/21/2.7 |
+| 37 | 24 | W259/2/21/3.4 | W255/2/22/2.3 | W257/1/21/2.9 | W264/2/23/4.0 | W258/7/21/2.9 | W256/7/21/2.9 | W260/7/21/3.2 | W258/7/22/2.3 |
+| 38 | 24 | W241/2/22/3.5 | W242/1/21/3.0 | W250/2/23/3.1 | W247/1/20/4.4 | W241/7/21/2.9 | W248/7/23/3.4 | W241/7/22/3.5 | W241/7/21/3.0 |
+| 39 | 23 | W241/2/20/3.5 | W239/2/21/2.9 | W238/2/20/2.9 | W245/2/22/3.4 | W236/7/20/2.9 | W240/7/20/2.9 | W240/7/20/3.5 | W238/7/21/2.9 |
+| 40 | 23 | W257/2/20/3.1 | W255/3/20/3.1 | W263/3/22/4.0 | W259/3/20/3.1 | W258/7/20/3.1 | W264/7/22/3.4 | W257/7/20/3.1 | W255/7/20/3.1 |
 
 ### Round one at the time
 
@@ -756,6 +809,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| A replay braked without a thumb | 17 roads | The idle pad braked during playback even though the recording already held the resolved movement. Apply only one input per step. | road-ear, road-fair |
 | The hand lit in an unreachable lane | 1, 25, 38 and depth roads | Carry the lane through pickup, accept a nearby early touch on contact and cancel it on a turn. | paired.mjs and road-walk |
 | Coins could never save an 80% listener | All | Correct decisions earn refill capacity, from one per four to one per 5½. A missed word still takes a heart or shield immediately. | paired.mjs and road-fair |
 | Next shelf or crate unclear | Side roads | Follow the path after landing, brake at drops and offer the jump for the nearest reachable shelf. Keep action cues on until used. | paired.mjs and road-walk |
