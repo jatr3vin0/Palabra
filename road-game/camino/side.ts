@@ -243,6 +243,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    s.v=Math.min(21,Math.sqrt(48*(footing().y-s.y+.6)));s.y=s.water+.08;s.ground=false;s.dive=s.stroke=s.jumps=0;send('jump');return
   }
   if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ /** Standing still: a hop or a step takes a little of it away, never all (a child who fidgets waited beside a bed for minutes). */
+ function rest(dt:number){s.charge=s.paired?Math.max(0,s.charge-dt*.4):0}
  let requestedCage=-1
  function down(){
   // (s.loop: a second tap on the raft used to send it back to the start, again and again)
@@ -276,7 +278,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'loop':s.loop=.01;s.buffer=0;return;
     case 'spell':s.letters+=k;if(!s.paired)flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
     case 'promise':s.promise=true;break;case 'keyGate':
-     if(!s.promise){refused('Recupera la llave en la base');return}
+     // (whoever laid the key on its stand by mistake stood before the closed gate for ever: the lights never lead back to the stand)
+     if(!s.promise&&!s.paired){refused('Recupera la llave en la base');return}
      s.promise=false
      if(s.paired)for(const p of items[s.room])if(p.art==='lock'&&p.x===x&&p.y===y){p.taken=true;send('bell')}
      break;
@@ -393,7 +396,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(s.inn&&p.art==="stairs"){position(s.x,s.y>1?0:3);return}
    if(p.art==="cage"&&cage(p.x)<.23){s.ladder=p.opt!;s.lift=true;s.x=p.x;return}
    if(['ladder','chain','lift'].includes(p.art)){s.lift=p.art==='lift';s.ladder=p.opt!;s.x=p.x;return}
-   if(p.art==='restKey'){s.promise=!s.promise;flash(s.promise?'Llave recuperada':s.room===2?'Patrulla detenida':'Llave en la base');return}
+   if(p.art==='restKey'){s.promise=s.paired||!s.promise;flash(s.promise?'Llave recuperada':s.room===2?'Patrulla detenida':'Llave en la base');return}
    if(s.bath&&p.art==='dock'&&s.water){s.dive=2.5;s.stroke=0;s.v=-6;flash('Bucea · salta para subir');return}
    if(s.garden&&p.art==='stairs'){position(p.x,0);return}
    if(s.garden&&p.art==='dock'&&s.room===4){position(25,3);return}
@@ -900,8 +903,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if((op==='wait'||op==='release')&&Math.abs(s.vx)<.1||op==='pull'&&(s.hold>0||hold)){
     s.charge+=dt;
     if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=s.paired&&arg?'':k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=clockFor(goals()[s.phase+1][4]??3);earn();return}
-   }else s.charge=0
-  }else s.charge=0;
+   }else rest(dt)
+  }else rest(dt);
   if(op==='attract'&&Math.hypot(x-s.x,y-s.y)<2.8){coin(1);earn();return}
   if(solidProp&&(solidProp.taken||Math.abs(s.x-solidProp.x)>.82||Math.abs(s.y-solidProp.y)>.7))solidProp=undefined
   for(const p of items[s.room]){
@@ -1041,7 +1044,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   const high=y-s.y>.94&&gap<4.6
   const hop=['bounce','catch','bump','smash','paint','bossLatch','echo'].includes(op)
   const crate=op!=='push'&&s.ground&&items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)&&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.9,gap+.4))
-  const foe=s.paired&&s.ground&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
+  // Behind a load he pushes: the load runs them over. The arrow up stayed lit for a mob beyond the statue, and who followed it only hopped on the spot (road 32).
+  const foe=s.paired&&s.ground&&!(op==='push'&&x===end)&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
    &&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.4,gap+.3))
   const up=s.ground&&(foe||edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
   // A ledge above a single jump: the thumb is asked for its second jump in the air.

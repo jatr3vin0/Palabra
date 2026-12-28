@@ -2,6 +2,7 @@
  * MASH: a child who presses everything. On all 40 roads he follows the lights for a while and then hammers any button for a while, again and
  * again. Whatever he does, he must never freeze: standing still in the air or on the ground for 8 seconds while he keeps pressing is a fault,
  * and with the lights he must always come to the end. Pure logic.   bun road-game/camino/mash.ts [road 1..40 ...]   (SEEDS=3)
+ * CAMP=1: he begins at the two campfires of the road in turn (host.ts goOn) instead of at the first step.
  */
 import {entries} from './courses.ts'
 import {fieldCourse} from './field.ts'
@@ -16,6 +17,12 @@ for(const raw of entries as any[]){
   const course:any=fieldCourse(raw as any,rnd),kit={crossStoryComplete:true,help:{lives:7,shield:0,revive:0,hints:1,enemySlow:.8,coinBonus:1}} as any
   const g:any=side?platform(course,seed,()=>{},kit):run(course,seed,()=>{},kit),s=g.s,total=side?g.total:course.words.length
   s.paired=s.engaged=true;s.hero={stage:0,gender:'boy'}
+  if(process.env.CAMP){
+   const place=side?course.sections.map((_:any,i:number)=>course.sections.slice(0,i).reduce((k:number,z:any)=>k+z.words.length,0)).slice(1):Array.from({length:total},(_,i)=>i)
+   const at=[.4,.7].map(q=>place.reduce((a:number,b:number)=>Math.abs(b-q*total)<Math.abs(a-q*total)?b:a))[seed%2]
+   for(let i=0;i<at&&s.n<at;i++)g.bypass()
+   if(s.n!==at)seen.add(`the fire at ${at} is not reached: ${s.n}`)
+  }
   const hop=seed%2===0 // every second child also jumps all the time while he walks
   let axis=0,hold=false,wild=false,until=0,still=0,was='',n=-1,since=0
   for(let f=0;f<120*60*45&&!s.done;f++){

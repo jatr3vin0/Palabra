@@ -16,11 +16,11 @@ for(const raw of entries as any[]){
  let clock=0,down=false,keys:string[]=[],since=0
  /** one 120th of a second with the thumb of a person: the lit button is pressed about a sixth of a second later */
  const beat=()=>{
-  s.lives=7;s.answerHearts=7;clock++
+  s.lives=7;s.answerHearts=7;s.helped=true;clock++
   if(clock%20===0){const now:string[]=s.picking||s.delay?[]:g.padCues();
    if(now.includes('up')&&clock%40===0)g.padJump()
    if(now.includes('down')&&clock%40===0)g.padDown()
-   if(!now.length&&clock%120===0&&(s.cart||s.boat||s.travel||clock%360===0))g.jump() // the page lights the jump on a ride itself (host.ts); and a child presses something when nothing is lit
+   if(s.cart&&clock%60===0||!now.length&&clock%360===0)g.jump() // the page lights the jumps of a ride itself (host.ts); and a child presses something when nothing is lit
    keys=now}
   if(s.picking&&clock%60===0){s.picking=false}
   down=keys.includes('down')
