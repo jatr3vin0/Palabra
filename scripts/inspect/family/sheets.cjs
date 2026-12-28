@@ -12,6 +12,8 @@ async function sheets() {
     for (const player of players) {
       const row = (key, files) => [key, files.map((s) => path.join(dir, key, s + '.jpg'))]
       const groups = {
+        transfer: ['6', 'adult'].map((a) => row('earned-' + a, ['other', 'first-back', 'second-back'])),
+        net: ['6', '8', 'adult'].map((a) => row('net-' + a, ['slow', 'cold', 'continue'])),
         earned: ['6', '8', 'adult'].map((a) => row('earned-' + a, ['cold', 'claimed', 'final'])),
         pressure: [
           row('full-1', ['01-after', '02-reopened']),

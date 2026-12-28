@@ -90,6 +90,10 @@ async function earn(age, wide) {
         const last = await context.newPage()
         await go(last)
         const end = await cap(last, 'final')
+        if (process.env.TRANSFER) {
+          console.log(age, JSON.stringify(await require('./transfer.cjs')(context, last, end, dir, log)))
+          return
+        }
         console.log(
           age,
           JSON.stringify({
@@ -150,6 +154,6 @@ async function earn(age, wide) {
   }
 }
 ;(async () => {
-  for (const a of ['6', '8', 'adult'])
+  for (const a of process.env.TRANSFER ? ['6', 'adult'] : ['6', '8', 'adult'])
     await earn(a, a === '8').catch((e) => console.log(a, 'not proven', e.message.slice(0, 128)))
 })()

@@ -15,10 +15,38 @@ for (const phone of ['A', 'B']) {
     choices = of('chosen')
   const failures = ev.filter(
     (e) =>
-      ['between', 'error', 'exception'].includes(e.type) ||
+      ['error', 'exception'].includes(e.type) ||
       (e.type === 'chosen' && !e.match) ||
       (e.type === 'switch' && e.changes.length),
   )
+  // Back navigates out without a programmatic close. Its before snapshot
+  // is the end of that play period, including the active hero's daily gift.
+  let active = 0,
+    left = false,
+    backs = 0
+  for (const e of ev) {
+    if (e.type === 'chosen') {
+      if (active && !left) failures.push({ type: 'missed-close', active, day: e.day })
+      active = e.id
+    }
+    if (e.type === 'back' && e.left) {
+      left = true
+      backs++
+    }
+    if (e.type === 'between') {
+      const peer = 2 - active
+      if (!left || !active || JSON.stringify(e.saved[peer]) !== JSON.stringify(e.before[peer]))
+        failures.push(e)
+    }
+    if (e.type === 'switch') {
+      if (active !== e.id) failures.push({ type: 'unexpected-player', expected: active, day: e.day })
+      active = 0
+    }
+    if (left && (e.type === 'between' || e.type === 'chosen')) {
+      if (e.type === 'between') active = 0
+      left = false
+    }
+  }
   const people = phone === 'A' ? ['adult', '5'] : ['6', '14']
   const summary = people.map((age, i) => {
     const events = []
@@ -60,7 +88,7 @@ for (const phone of ['A', 'B']) {
   const same = handoffs.filter((e) => e.after[0].words === e.after[1].words && e.after[0].met > 0)
   const ok =
     summary.every((p) => p.visits === 16 && p.months === 12) &&
-    choices.length === handoffs.length &&
+    choices.length === handoffs.length + backs &&
     !failures.length &&
     !same.length
   const s = {
@@ -68,6 +96,7 @@ for (const phone of ['A', 'B']) {
     finished: finished.length,
     selections: choices.length,
     handoffs: handoffs.length,
+    backs,
     alternations: handoffs.filter((h, i) => i && h.id !== handoffs[i - 1].id).length,
     inactiveChanges: handoffs.filter((h) => h.changes.length).length,
     identicalNonemptyWordLedgers: same.length,
