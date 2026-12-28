@@ -5,7 +5,6 @@
  */
 import { priority } from "./srs";
 import { gameRoom, Pack } from "./pack";
-import { shuffle } from "./draw";
 import { GAME_BY_ID } from "./games";
 import { beginPractice, lineAge, metForms, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
@@ -47,6 +46,11 @@ type RoadPlan = { orders: string[]; words: string[] };
 const ROADS = teachJson as unknown as Record<string, RoadPlan>;
 export const roadPlan = (k: number): RoadPlan => ROADS[k] ?? { orders: [], words: [] };
 
+/** The old words in the order in which lessons take them. Equal ones: the longest waiting first, never by chance, so that ahead.ts can fetch exactly these words for a day without signal. */
+export function mostUrgent(ws: Word[], now = Date.now(), here = new Set<string>()): Word[] {
+  const rank = (w: Word) => { const c = rec(w.id); return (c.refresh === "retry" ? 2e6 : c.refresh ? 1e6 : 0) + (c.wrong && !c.streak ? 1e5 : 0) + (c.due <= now ? 1e4 : 0) + (here.has(w.id) ? 1000 : 0) + priority(c, now, 0); };
+  return ws.map((w) => ({ w, r: rank(w), due: rec(w.id).due })).sort((a, b) => b.r - a.r || a.due - b.due || (a.w.id < b.w.id ? -1 : 1)).map((x) => x.w);
+}
 export type Lesson = { pack?: Pack; id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
 // The exact form matters. "Salta" and the infinitive can share a mastery card.
 const FIRST = PHRASES;
@@ -149,11 +153,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const fresh:Word[]=[], list:Word[]=[];
   const localIDs=new Set([...local,...orders].map(w=>w.id));
   const now=Date.now();
-  const rank=(w:Word)=>{
-    const c=rec(w.id);
-    return (c.refresh==="retry"?2e6:c.refresh?1e6:0)+(c.wrong&&!c.streak?1e5:0)+(c.due<=now?1e4:0)+(localIDs.has(w.id)?1000:0)+priority(c,now,0);
-  };
-  const reviews=shuffle(old).map(w=>({w,rank:rank(w)})).sort((a,b)=>b.rank-a.rank);
+  const reviews=mostUrgent(old,now,localIDs).map(w=>({w}));
   // Interleave commands with the objects of this particular place.
   const freshPool=plan ? [...first,...orders.flatMap((w,i)=>[w,...local.slice(i,i+1)]),...local,...available,...all] : all;
   for(const w of freshPool) {

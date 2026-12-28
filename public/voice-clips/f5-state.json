@@ -22137,7 +22137,7 @@
 "text": "harina",
 "status": "f5",
 "score": 1.0,
-"tries": 25
+"tries": 1
 },
 "narrator/41a6fc725e661babe1bcd22f4c014413d51a34f0.mp3": {
 "text": "madera",
@@ -80125,6 +80125,12 @@
 "status": "f5",
 "score": 0.98,
 "tries": 2
+},
+"narrator/ef82a48750b58afcee5688ef5e488801643fc398.mp3": {
+"text": "El teléfono está lleno. No puedo guardar tu camino.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

@@ -841,7 +841,6 @@
    "La cabeza": "narrator/d9a599092e33c56b77f74adb340c502987c5dd08.mp3",
    "El hongo rojo": "narrator/b6b8f53acc9e289238f357ae36b62dba11600231.mp3",
    "Veneno": "narrator/99c5a0ea7f665628af5c0d2eb421c060c5b0eaf4.mp3",
-   "¡Púas!": "narrator/c16910276c1ab7194bcccd2305e8c3f7d2c5dcc4.mp3",
    "¡Rayo!": "narrator/44b2011281760218273cafe90625ab9b94f337b1.mp3",
    "Amarillo": "narrator/851e4cb43623693e7ff610272d86cf8c0e4099f8.mp3",
    "Blanco": "narrator/d9f3d7b72123321236a78394834861a324abdd2d.mp3",
@@ -9763,7 +9762,6 @@
    "Niveles": "narrator/d262b71f47a2771e99d55250ef90d6205cb90494.mp3",
    "La Noche": "narrator/1431dfb7673c71f896800d1b587acf36142aba11.mp3",
    "¡Mejora!": "narrator/144edde78e7d2123015c220bb0d1d98fa996adc7.mp3",
-   "Séllala.": "narrator/18478a1f98066d075d7408f18d095da125a717c0.mp3",
    "Ayúdala.": "narrator/3559f0e6651fbd8d325d26eeda2360cdd7e30d7d.mp3",
    "Cargando": "narrator/3a826360cfa4818660172dfa4d33a2dc72abaf8e.mp3",
    "La Nieve": "narrator/473d1b1eda5529f1a8b433e9977b06769701dc7d.mp3",
@@ -13216,7 +13214,8 @@
    "Los delfines son conocidos por su inteligencia.": "narrator/71e64a5b5ebc160daf1e0dac08b32acc14a980de.mp3",
    "Para aflojar un tornillo, gíralo a la izquierda.": "narrator/638f6f67a27024443ad6d132d6c9edaa098d7f25.mp3",
    "Juega, gana estrellas y alcanza a los otros peregrinos.": "narrator/5845027c974b18a50fcc3dd343fdeabdae6b030a.mp3",
-   "El puercoespín vive en el bosque.": "narrator/1106de49a3b41a307b4d79b48037c2fd6e34dd69.mp3"
+   "El puercoespín vive en el bosque.": "narrator/1106de49a3b41a307b4d79b48037c2fd6e34dd69.mp3",
+   "El teléfono está lleno. No puedo guardar tu camino.": "narrator/ef82a48750b58afcee5688ef5e488801643fc398.mp3"
   },
   "scripture": {
    "Escucha la Palabra de Dios.": "scripture/c89cf365f04238f3b0c7cdc7c407dac3663a7d21.mp3",

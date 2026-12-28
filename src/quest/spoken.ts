@@ -217,7 +217,6 @@ export const T = {
   faceBug: "La cabeza",
   mushroom: "El hongo rojo",
   toxin: "Veneno",
-  spines: "¡Púas!",
   zap: "¡Rayo!",
   goldBell: "Amarillo",
   whiteBell: "Blanco",

@@ -4,10 +4,11 @@
  * 3 leaving with ✕ keeps it   4 a guesser gets no fire   5 after two more tries it has burnt down   6 a finished road has no fire left
  */
 const { chromium } = require("playwright"), F = require("./family-year.cjs"), fs = require("fs");
+const [W, H] = (process.env.SIZE || "393x750").split("x").map(Number); // SIZE=741x323: sideways
 const K = +(process.argv[2] || 1), OUT = process.argv[3], k = K - 1, U = process.env.QUEST_URL; let bad = 0;
 const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok  " : "BAD ", what, more); };
 (async () => {
-  const b = await chromium.launch(), x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, deviceScaleFactor: 2 }); await x.addInitScript(F.hands, F.VOICES); const p = await x.newPage(), errors = []; p.on("pageerror", (e) => errors.push(e.message));
+  const b = await chromium.launch(), x = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, deviceScaleFactor: 2 }); await x.addInitScript(F.hands, F.VOICES); const p = await x.newPage(), errors = []; p.on("pageerror", (e) => errors.push(e.message));
   if (OUT) fs.mkdirSync(OUT, { recursive: true }); const shot = (n) => OUT && p.screenshot({ path: `${OUT}/${K}-${n}.png` });
   await p.goto(U + "favicon.png"); await p.evaluate(() => { sessionStorage.T0 = String(Date.UTC(2027, 0, 9, 16)); sessionStorage.seed = "5"; }); await p.goto(U); for (let i = 0; i < 200 && !(await p.evaluate(() => !!window.__quest)); i++) await p.waitForTimeout(100);
   await p.evaluate((k) => { const q = __quest, s = q.save(); s.gender = "girl"; s.route = k; q.closeAll(); for (let i = 0; i < k; i++) q.learn(i); q.closeAll(); }, k);
@@ -15,6 +16,9 @@ const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok  " :
   /** walks with this many wrong answers until the test of the page is true or the road is over */
   const walk = async (err, seed, until) => { await p.evaluate(F.fair, { policy: "walk", seed }); await p.evaluate(F.thumb, { offset: seed % 5, skip: seed % 10, slips: seed }); await p.evaluate((u) => { window.enough = u ? new Function("return " + u) : null; window.trap = (d) => { if (window.enough?.()) window.quit = true; }; }, until); return p.evaluate(F.road, { err, seed, stop: Infinity }); };
   const st = () => p.evaluate(() => { const r = window.__path?.run.state(); return { fires: r?.fires, task: r?.task, lives: r?.lives, max: r?.maxLives, camp: __quest.save().camp ?? null }; });
+  // First the tester learns the pictures of this road (he skipped the lesson): two walks with hearts that never end. What he has seen big stays in his memory.
+  await p.evaluate(() => { window.immortal = true; }); for (const seed of [11, 12]) { await begin(); await p.evaluate(F.fair, { policy: "walk", seed }); await p.evaluate(F.thumb, { offset: 1, skip: 2, slips: seed }); const w = await p.evaluate(F.road, { err: 0, seed, stop: Infinity }); console.log("     learning:", w.asked, "asked,", w.wrong, "not known"); await p.evaluate(() => fam.run(3000)); }
+  await p.evaluate(() => { window.immortal = false; delete __quest.save().camp; __quest.save().fell = {}; });
   await begin(); const a = await st(), fires = a.fires.split(" "); say(fires.length === 2 && fires.every((f) => f.endsWith("-")) && a.task === 0, "a new road: two grey fires, first step", JSON.stringify(a)); await p.evaluate(() => fam.run(1500)); await shot("1-new");
   const first = parseInt(fires[0]);
   // walks well until he has the first fire, then loses all hearts by wrong answers

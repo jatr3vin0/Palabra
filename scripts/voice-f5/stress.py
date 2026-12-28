@@ -85,7 +85,9 @@ def judge(rows):
         net = teach(X[part != p], K[part != p], y[part != p], p)
         with torch.no_grad(): out[part == p] = net(X[part == p]).squeeze(-1).masked_fill(~K[part == p], -1e9).softmax(-1)
     return out.numpy()
-LOAN = {"whisky", "curry", "ferry", "camping", "rugby", "snorkel", "récord"}   # said the way they are said everywhere, not by the rules of the spelling
+LOAN = {"whisky", "curry", "ferry", "camping", "rugby", "snorkel", "récord",   # said the way they are said everywhere, not by the rules of the spelling
+        # measured by hand, 28 Dec 2026: rrí is the loudest (0 dB, the end -9) and the highest (144 Hz, the end 88), like "película"; the judge knows no other word in -ículum and calls it weaker the stronger it is made
+        "currículum"}
 class Judge:
     """for the recorder: strong(clip, text) = chance that the right syllable is the strong one, None where there is nothing to say (a word of one syllable, a sentence)"""
     def __init__(s, measured, ear):

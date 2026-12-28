@@ -1122,9 +1122,8 @@ function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival
   const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
     <button aria-label={label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
-      {fire && <span data-fire className="pointer-events-none absolute -top-6 left-7 drop-shadow-[0_0_8px_#ffb340]"><Art n="campfire" px={52} e="🔥" /></span>}
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
-      <Art n={kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
+      <Art n={fire ? "campfire" : kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
         : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
         : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${Math.min(STATION_COUNT, i + (kind === "arrival" ? 1 : 2))}`} px={98} /></>}
