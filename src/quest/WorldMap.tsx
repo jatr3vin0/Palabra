@@ -6,6 +6,7 @@ import { stationGames } from "./kits";
 import { PALACE_STOP } from "./map";
 import { lamps, nextStep, winsAt } from "./loop";
 import { artSrc } from "./art";
+import { cssUrl } from "./pictos";
 import { Art } from "./PicView";
 import { T } from "./spoken";
 import { canTravelOn, route } from "./store";
@@ -42,7 +43,7 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
         <button aria-label="Volver" className={`${B} bg-white/15`} onClick={onClose}>✕</button>
       </div>
       <div ref={land} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
-        <div className="relative" style={{ background: `url("${artSrc(wide ? "worldmapwide" : "worldmap").replace("/art/", "/bg/")}") center / cover no-repeat` }}>
+        <div className="relative" style={{ background: `${cssUrl(artSrc(wide ? "worldmapwide" : "worldmap").replace("/art/", "/bg/"))} center / cover no-repeat` }}>
         {/* mist over the land he has not reached */}
         <div className="absolute inset-x-0 bottom-0" style={{ top: (Math.floor(rt / cols) + 0.55) * sy, background: `linear-gradient(180deg, rgba(70,84,140,0), rgba(70,84,140,.34) ${sy * 0.9}px, rgba(58,70,126,.38))` }} />
         <div className="relative mx-auto" style={{ width: W, height: rows * sy }}>

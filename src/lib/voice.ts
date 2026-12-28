@@ -364,6 +364,7 @@ function unlockClipElement(): void {
   clipEl.src = silentWav();
   clipEl.play().then(() => { clipUnlocked = true; }, () => { /* not a real gesture yet: the next one tries again */ });
 }
+let mute = false; // the phone made no sound at all for the last line, though its recording was here
 function playClip(text: string, src: string, o: SpeakOpts): void {
   const seq = lineSeq;
   const epoch = voiceEpoch;
@@ -395,19 +396,34 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
   };
   // Slow loads and backgrounding must never release the next card in the
   // middle of a recording. Watch stalls, not elapsed time since the tap.
-  let flowWatch = 0, progress = -1;
+  // A recording that is here and does not move is something else: the phone
+  // makes no sound (a call, another app). Then nobody waits long: one more try,
+  // and the lines after it only two seconds each, until one is heard again.
+  let flowWatch = 0, progress = -1, begun = false;
   const rearmWatch = () => {
     window.clearTimeout(flowWatch);
     flowWatch = window.setTimeout(() => {
       if (seq !== lineSeq || epoch !== voiceEpoch || clipIdle) return;
-      if (document.hidden || el.currentTime > progress) {
+      if (begun && (el.ended || (el.duration > 0 && el.currentTime >= el.duration - 0.08))) { finish(); return; } // it was said, only the "ended" never came
+      if (document.hidden) { rearmWatch(); return; }
+      if (el.currentTime > 0 && el.currentTime > progress) {
         progress = el.currentTime;
+        mute = false;
         rearmWatch();
         return;
       }
+      const here = begun && el.readyState >= 3;
+      if (here && (mute || retries)) {
+        mute = true;
+        qaAudio(seq, "clip-end-silent");
+        el.pause();
+        finish();
+        return;
+      }
+      if (!here && progress < 0) { progress = 0; rearmWatch(); return; } // still on its way: twice the time
       qaAudio(seq, "watchdog");
       retryFromZero("stall");
-    }, Math.max(4200, 120 * text.length));
+    }, mute || (begun && retries && el.readyState >= 3) ? 2000 : Math.max(4200, 120 * text.length));
   };
   rearmWatch();
   // A failing clip retries FROM 0 — the resolved corpus line never degrades
@@ -455,10 +471,11 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
       retryFromZero(err && err.name ? err.name : "play");
     });
   };
-  el.onended = finish;
+  el.onended = () => { mute = false; finish(); };
   el.onerror = () => retryFromZero("error");
   el.volume = voiceVol; // the "Voces" slider's stored purpose (clip gain)
   const begin = (url: string) => {
+    begun = true;
     el.src = url; // replaces any in-flight clip — ONE clip at a time
     try {
       el.currentTime = 0; // a reused element restarts from 0, never mid-buffer

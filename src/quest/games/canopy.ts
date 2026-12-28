@@ -387,6 +387,14 @@ export function canopy(c: GameCtx, radio = false) {
   function respawn() {
     boost = 0;
     hero.x = check * section + 148;
+    // Knocked down by the guardian: up again at its gate, not a whole valley back (eight seconds of running, up to five minutes for a small
+    // player), and every charge it spends on him wears it down.
+    if (boss.stage > 0 && boss.hp > 0) {
+      hero.x = Math.max(hero.x, end - 690);
+      for (const p of pits) if (hero.x >= p.x - 65 && hero.x < p.end + 37) hero.x = p.end + 60;
+      if (boss.hp > 1) boss.hp = Math.max(1, boss.hp - 5);
+      boss.timer = Math.max(boss.timer, 1.6);
+    }
     hero.v = 0;
     hero.y = floor;
     hero.face = 1;

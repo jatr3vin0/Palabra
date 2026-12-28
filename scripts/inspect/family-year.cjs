@@ -43,7 +43,7 @@ function hands(voices) {
   F.tapAt = (x, y) => { const el = document.elementFromPoint(x, y); if (!el) return null; const o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 5, pointerType: "touch", isPrimary: true, button: 0, buttons: 1 }; el.dispatchEvent(new PointerEvent("pointerdown", o)); el.dispatchEvent(new PointerEvent("pointerup", { ...o, buttons: 0 })); const b = el.closest("button,summary,a,[role=button]") ?? el; (window.lastTaps ??= []).push([Math.round(vt), b.getAttribute("aria-label") || b.tagName]); if (window.lastTaps.length > 40) window.lastTaps.splice(0, 20); if (!b.disabled) el.dispatchEvent(new MouseEvent("click", o)); return b; };
   F.tap = (sel) => { const els = typeof sel === "string" ? [...document.querySelectorAll(sel)] : [sel]; for (const el of els) { const s = !el.disabled && F.seen(el); if (s) { F.tapAt(s.x, s.y); if (F.double && rnd() < F.double) { const again = document.elementFromPoint(s.x, s.y); if (again) F.tapAt(s.x, s.y); } return el; } } return null; };
   F.name = (b) => (b.getAttribute("aria-label") || b.dataset.line || b.innerText || b.dataset.option || "?").replace(/\s+/g, " ").trim().slice(0, 40);
-  F.where = () => { const d = document; if (d.querySelector("[data-players]")) return "players"; if (d.querySelector("[data-pilgrim]")) return "title"; if (d.querySelector("[data-meet]")) return "meet"; if (d.querySelector("[data-path]")) return window.__path && window.__path !== window.oldPath && window.__path.run.debug().s ? "road" : "loading"; const s = window.__quest?.session?.(); if (s && !s.over && d.querySelector("[data-goal]")) return "game"; if (d.querySelector("[data-stage]")) return "stage:" + d.querySelector("[data-stage]").dataset.stage; if (d.querySelector("[data-page],.pal-veil,.pal-card,dialog[open]")) return "page"; if (d.querySelector("[aria-label='Ajustes']")) return "hub"; return "between"; };
+  F.where = () => { const d = document; if (d.querySelector("[data-players]")) return "players"; if (d.querySelector("[data-pilgrim]")) return "title"; if (d.querySelector("[data-meet]")) return "meet"; if (d.querySelector("[data-path]")) return window.__path && window.__path !== window.oldPath && window.__path.run.debug().s ? "road" : "loading"; const s = window.__quest?.session?.(); if (s && !s.over && d.querySelector("[data-goal]")) return "game"; if (d.querySelector("[data-stage]")) return "stage:" + d.querySelector("[data-stage]").dataset.stage; if (d.querySelector("[data-page],.pal-veil,.pal-card,dialog[open]")) return "page"; if (d.querySelector("[aria-label='Ajustes']")) return "hub"; return d.body.dataset.screen && d.body.dataset.screen !== "boot" ? "between" : "boot"; };
   F.state = () => { const s = __quest.save(), g = (k) => { try { const p = +(localStorage.getItem("familia.who") || 1); return JSON.parse(localStorage.getItem((p > 1 ? `p${p}:` : "") + k) || "{}"); } catch { return { damaged: 1 }; } }, m = g("palabra.quest.mastery.v1"), e = g("palabra.quest.engage.v1"), cards = Object.values(m); let size = 0; for (const k of Object.keys(localStorage)) size += k.length + localStorage.getItem(k).length;
     return { waiting: Object.entries(m).filter(([, c]) => c.parked).map(([k, c]) => k + (c.parkedAt ?? "")).slice(0, 12), gender: s.gender, coins: s.coins, route: s.route ?? 0, stage: s.stage, stars: Object.keys(s.cleared ?? {}).length, starSum: Object.values(s.cleared ?? {}).reduce((a, b) => a + b, 0), gear: Object.values(s.gear ?? {}).reduce((a, b) => a + b, 0), stops: Object.values(s.stops ?? {}).reduce((a, b) => a + b, 0), met: cards.length, right: cards.reduce((a, c) => a + (c.right || 0), 0), wrong: cards.reduce((a, c) => a + (c.wrong || 0), 0), boxes: cards.reduce((a, c) => (a[c.parked ? 8 : c.box]++, a), Array(9).fill(0)).join(" "), firm: cards.filter((c) => c.box >= 3).length, strong: cards.filter((c) => c.box >= 5).length, album: Object.values(e.words ?? {}).filter((x) => x.col).length, days: e.days ?? 0, miles: Math.round(e.milesTotal ?? 0), weeks: e.ws?.n ?? 0, chests: e.chestsOpened ?? 0, pin: !!localStorage.getItem("familia.pin"), size }; };
 }
@@ -60,6 +60,18 @@ function mind(P) {
     thumb: (x, y, a) => { if (slip > 0) return [...wild]; return [x, y, a]; }, numb: () => slip > 0,
     step: () => { steps++; F.beat(1000 / 60); if (slip > 0) slip--; else if (F.rnd() < P.slip / 60) { slip = 8 + Math.floor(F.rnd() * 26); wild = [Math.floor(F.rnd() * 3) - 1, Math.floor(F.rnd() * 3) - 1, F.rnd() < .3]; } return steps >= end; },
   };
+}
+/** An exam: hears or reads the question, thinks two to six seconds, taps an answer. How often he is right hangs on what he knows. */
+function exam(n) {
+  const F = window.fam, c = __quest.session(), sc = c.scene, last = c.goal; let f = 0, next = 120, stop = 0, was = -1, still = 0; window.family.done(n);
+  for (; !c.over && f < 60 * 1200; f++) {
+    if (window.family.step()) { stop = 1; break; }
+    if (c.correcting) { c.advanceCorrection(1 / 60); continue; } c.tick(1 / 60); sc.update(1 / 60); const d = sc.dbg(); if (d.i !== was) { was = d.i; still = f; } if (f - still > 60 * 30) break; if (f < next) continue;
+    const p = sc.solve(); if (!p) { next = f + 10; continue; }
+    const S = __quest.save(), k = Math.min(.95, .35 + (S.route ?? 0) / 60); if (F.rnd() > k) p.y = p.y > 780 ? p.y - 118 : p.y + 118;
+    sc.down(p); sc.up?.(); next = f + 60 * (2 + F.rnd() * 4);
+  }
+  return { ...(stop ? { left: true } : {}), win: c.endWin === true, ended: c.over, progress: c.progress, goal: last, right: c.correct, wrong: c.wrong, seconds: Math.round(f / 60), at: sc.dbg() };
 }
 async function road({ err, stop, seed }) {
   const mine = window.__path, Fm = window.fam, { run, link } = mine, d = run.debug(), t0 = Fm.vt(), host = link.config.host, heard = host.heard;
@@ -81,7 +93,9 @@ async function family(phone, days, from) {
   await x.addInitScript(hands, VOICES); let p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = back?.last ?? {}, born = back?.born ?? {}; let wide = false; if (back) { from = back.day + 1; days = days - from; r32 = back.r32; for (const n of H.who) WHO[n].id = back.ids?.[n]; console.log(phone, "goes on from day", from); }
   const until = async (f) => { for (let i = 0; i < 300; i++) { if (await p.evaluate(f).catch(() => false)) return; await p.waitForTimeout(100); } throw new Error("waited 30 s for " + String(f).slice(0, 120)); };
   const quiet = async (f, ...a) => { try { return await p.evaluate(f, ...a); } catch (e) { if (/Execution context|navigation|closed/.test(e.message)) return { gone: 1 }; throw e; } };
-  const run = (ms) => quiet((n) => fam.run(n), ms), tap = (s) => quiet((q) => { const e = fam.tap(q); return e ? fam.name(e) : ""; }, s), where = () => quiet(() => fam.where());
+  const run = (ms) => quiet((n) => fam.run(n), ms), tap = (s) => quiet((q) => { const e = fam.tap(q); return e ? fam.name(e) : ""; }, s);
+  /** where he is. While the page still starts, real time must pass (it reads real files), not only the clock of the test. */
+  const where = async () => { for (let i = 0; i < 200; i++) { const w = await quiet(() => fam.where()); if (w !== "boot") return w; await run(100); await p.waitForTimeout(100); } await fault("the app does not come out of its start"); return "between"; };
   /** opens the app at a moment of the year, as this player */
   async function open(name, when) {
     const P = WHO[name]; await p.evaluate(([t, s]) => { sessionStorage.setItem("T0", String(t)); sessionStorage.setItem("seed", String(s)); }, [when, Math.floor(rnd() * 1e9)]);
@@ -140,12 +154,14 @@ async function family(phone, days, from) {
   /** a game that is open now, on its own pads */
   async function game(P) {
     const g = await quiet(() => { const c = __quest.session(); if (c && !c.traced_) { c.traced_ = 1; const sp = c.setPrompt; window.prompts = []; c.setPrompt = function (q) { window.prompts.push([+this.t.toFixed(2), q.say, this.cruising, +(this.nextCall ?? 0).toFixed(2), this.correct, this.wrong, !!this.correcting, new Error().stack.split("\n").slice(2, 7).map((s) => (/at (\S+)/.exec(s) || [])[1] + (/:(\d+:\d+)\)?$/.exec(s) || ["", ""])[1]).join("<")]); if (window.prompts.length > 12) window.prompts.shift(); return sp.call(this, q); }; const an = c.answer; c.answer = function (...a) { window.prompts.push([+this.t.toFixed(2), "ANSWER " + a[0], a[3]?.es ?? this.cur?.es, this.displayed]); return an.apply(this, a); }; } fam.fresh(); cancelAnimationFrame(__quest.engine.raf); return c && !c.over ? { id: c.def.id, level: c.level } : null; }); if (!g || g.gone) return null;
+    // Back in a game left halfway: the hands of these two only know the words they heard themselves, from the first call on. A player would tap the loudspeaker; the tester goes out and starts again.
+    if (await quiet(() => { const c = __quest.session(), was = c?.hands_; if (c) c.hands_ = 1; return !!was; }) && ["simon", "comando"].includes(g.id)) { await home(P); return null; }
     const leave = rnd() < P.quit ? Math.floor(60 * between([4, 90])) : Infinity;
-    let r; try { r = await p.evaluate(([n]) => { window.fam.open = () => {}; window.family.done(n); }, [leave]).then(() => p.evaluate(play, { id: g.id, level: g.level, test: "A", fresh: true })); }
+    let r; try { r = g.id.startsWith("examen_") ? await p.evaluate(exam, leave) : await p.evaluate(([n]) => { window.fam.open = () => {}; window.family.done(n); }, [leave]).then(() => p.evaluate(play, { id: g.id, level: g.level, test: "A", fresh: true })); }
     catch (e) { r = { error: e.message.replace(/^page.evaluate: /, "").split("\n")[0].slice(0, 260) }; await fault(`game ${g.id}: ${r.error}`, { level: g.level, prompts: process.env.DRILL ? await quiet(() => window.prompts?.slice(-8)) : undefined }); }
     await quiet(() => { const e = __quest.engine; if (__quest.session()) { e.raf = 0; e.start(); } });
     if (!r.error && !r.left && !r.ended) await fault(`game ${g.id} level ${g.level} does not end in five minutes`, r);
-    await run(r.left || r.error ? 300 : 4200); return { ...g, ...r, state: undefined };
+    await run(r.left || r.error ? 300 : 4200); if (r.error) await home(P); return { ...g, ...r, state: undefined };
   }
   async function onRoad(P) {
     const k = roadNow, seed = 1 + Math.floor(rnd() * 1e6); await quiet(fair, { policy: "walk", seed }); await quiet(thumb, { offset: seed % 5, skip: seed % 10, slips: seed });
@@ -164,7 +180,7 @@ async function family(phone, days, from) {
       if (w === "hub" && i > 14) return null; await run(500);
       if (/^stage|page/.test(w) && i > 8) return null;
     }
-    await fault("something was opened and nothing starts", { at: await where() }); return null;
+    await fault("something was opened and nothing starts", { at: await where(), app: await quiet(() => ({ screen: document.body.dataset.screen, session: !!window.__quest?.session?.(), who: localStorage.getItem("familia.who") })) }); return null;
   }
   /** the page after a game: chests, guests, stars; then the big button, again, or another game */
   async function after(P, r) {

@@ -2,6 +2,7 @@
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { hasClip, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artSrc } from "./art";
+import { cssUrl } from "./pictos";
 import { help, pieces } from "./gloss";
 import { Art } from "./PicView";
 import { say } from "./Told";
@@ -19,7 +20,7 @@ export function JourneyPanel({ page, scene, line, how, emblem, tools, onClose, c
   }, [line, how]);
   return (
     <div data-page data-journey={page} className="pointer-events-auto absolute inset-0 z-30 flex flex-col overflow-hidden bg-sky-900 bg-cover bg-center px-6 pb-6 pt-4 font-black text-white"
-      style={{ backgroundImage: `linear-gradient(#041333a8,transparent 40%,#041333cf),url("${artSrc(scene).replace("/art/", "/bg/")}")` }}>
+      style={{ backgroundImage: `linear-gradient(#041333a8,transparent 40%,#041333cf),${cssUrl(artSrc(scene).replace("/art/", "/bg/"))}` }}>
       <header className="flex shrink-0 items-center gap-4">
         <button data-close aria-label="Volver" className="h-[90px] w-[90px] shrink-0 rounded-full bg-indigo-950/85 text-[44px] shadow-lg active:scale-90" onClick={onClose}>✕</button>
         <button data-line={line} className="flex min-h-[90px] items-center justify-center gap-4 rounded-full bg-indigo-950/85 px-5 text-[36px] active:scale-95" onClick={() => tell(line, how)}>
