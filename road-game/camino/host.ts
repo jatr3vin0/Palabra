@@ -128,19 +128,22 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   14:[19.5,19,19,19,18,17,17],
   22:[17.1]
  }
- let added=0,played=0
+ let added=0,played=0,stamp=0,seen=0
  const planned=runs?.reduce((n,group)=>n+group.length,0)??0
  // The words belong to the whole road. By the clock alone a slow walker had answered everything
  // after three minutes and played the second half without a word of Spanish. So the walker's own
  // speed tells how long the road still is, and the questions are spread over that time.
- const ahead=()=>{const part=s.awarded/tasks.length;return part<.12||played<30?0:played/part-played}
+ // Some roads count only four long stages: the time already spent inside the present one is taken off, or the estimate
+ // grows while he walks and all the time left over piles up before the last flight (road 4: 90 s without a question).
+ const ahead=()=>{if(s.awarded/tasks.length<.12||played<30)return 0;const each=stamp/s.awarded;return (tasks.length-s.awarded)*each-Math.min(played-stamp,each*.85)}
+ // The second half of a road is a little longer than the first (measured on all 40): 1.13.
  const spare=()=>turns.length>1&&deck.length>=5?Math.min(4-added,Math.floor((22-planned)/2)-added):0
- const spread=()=>Math.min(40,ahead()/Math.max(1,turns.length+Math.max(0,spare())))
+ const spread=()=>Math.min(54,1.13*ahead()/Math.max(1,turns.length+Math.max(0,spare())))
  const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return far>22?far:base}
  // A slow walker gets old words again in between (at most 24 questions on a road, the extra landings at the exit included). Each extra pair
  // must be old, spaced and already tried. The last group stays for the exit.
  function lateReview(){
-  if(tasks.length-s.awarded<(side?3:4)||deck.length<5)return
+  if(ahead()<26&&s.awarded/tasks.length>.5||deck.length<5)return
   // Never the word just asked and never one spoken a moment ago. All the rest is a wish, not a wall:
   // with six words in the lesson no pair was ever "rested" enough, and road 25 went two minutes without a question.
   const most=ahead()/turns.length>35?4:3,last=recent[recent.length-1]
@@ -1227,7 +1230,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
   if(light&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
-  if(rhythm&&!extra&&flash>=.6){const dt=clamp((ms-previous)/1000,0,.05);playTime+=dt;played+=dt}
+  if(rhythm&&!extra&&flash>=.6){const dt=clamp((ms-previous)/1000,0,.05);playTime+=dt;played+=dt;if(s.awarded!==seen){seen=s.awarded;stamp=played}}
   // Slow the last double jump and lift on the peak so the final
   // flight doesn't arrive on the heels of the last pair.
   const pace=course.id===14&&turns.length===1?actionRate*.84:actionRate
