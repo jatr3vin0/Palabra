@@ -36,10 +36,9 @@ e-battery|pila,batería
 e-beetle|escarabajo
 e-boom|explosión
 e-boots|botas
-e-bow2|arco
 e-bowling|bolos,boliche
 e-bubble|burbuja
-e-builder|albañil,constructor
+e-builder|constructor
 e-bulb|foco
 e-calendar|calendario
 e-camp|carpa,campamento
@@ -48,7 +47,7 @@ e-caterpillar|oruga
 e-cherries|cerezas,cereza
 e-chili|chile
 e-comet|cometa
-e-dice|dado,dados
+e-dice|dados
 e-flask|frasco
 e-fries|papas fritas
 e-ghost|fantasma
@@ -99,13 +98,12 @@ harbor|puerto
 hedge|seto
 hedgehog|erizo
 ice|hielo
-icerock|iceberg
 islandgreen|isla
 jellyfish|medusa
 key|llave
 ladder|escalera de mano
 lamp|farol,lámpara
-letter|carta,sobre
+letter|carta
 lever|palanca
 lily|lirio
 lock|candado
@@ -121,7 +119,6 @@ pepper|pimienta
 plate|plato
 r-acorn|bellota
 r-aerial|antena
-r-balcony|balcón
 r-bath|tina
 r-blackboard|pizarrón
 r-boards|tablas,tabla
@@ -139,7 +136,6 @@ r-dock|muelle
 r-drop|gota
 r-fan|ventilador
 r-fence|cerca
-r-film|película
 r-firefly|luciérnaga
 r-grave|tumba
 r-hayrack|heno
@@ -155,12 +151,10 @@ r-oil|aceite
 r-palm|palmera
 r-pan|sartén
 r-pool|piscina,alberca
-r-projector|proyector
 r-salt|sal
 r-scarf|bufanda
 r-school|escuela
 r-shelf|estante,repisa
-r-shop|tienda
 r-snowheap|nieve
 r-stamp|sello
 r-stool|banquito,taburete
@@ -261,7 +255,6 @@ w-pelota|pelota
 w-pera|pera
 w-periodico|periódico
 w-pescar|pescar
-w-pico|pico
 w-pincel|pincel
 w-pintar|pintar
 w-pluma|pluma

@@ -3582,7 +3582,7 @@ g97|taekwondo|a girl in a white uniform with a black v-neck collar and a blue ch
 g97|cuchilla|a single silver metal blade, long and sharp with a shining edge, a yellow arrow whose tip touches the shining edge
 g97|dado|one big white die, the top face shows four black dots, the left face three dots, the right face one dot
 v17|carro|one shiny red family car, seen a little from the front and the side
-v17|espalda|a boy seen from behind without a shirt, both arms hanging down, a big yellow arrow whose tip touches the middle of his back
+v17|espalda,la espalda|a boy seen from behind without a shirt, both arms hanging down, a big yellow arrow whose tip touches the middle of his back
 v17|retroceder|a blue car seen from the side with its red tail lights on, driving backwards, a big yellow arrow behind the car pointing backwards away from the bonnet
 v17|cría|a big mother cat lying down and one tiny kitten in front of her, a yellow arrow whose tip touches the tiny kitten
 v17|casi|a red and white target on a stand with an arrow stuck in the white outer ring just beside the red center, a small gap clearly visible, the boy beside it snapping his fingers with an oh-so-close face
@@ -3689,3 +3689,21 @@ v25|clima|a round picture divided into four quarters: sun, rain cloud, snow, win
 v25|apunta|the boy pointing with his stretched arm and finger at a big yellow star in the sky
 v25|soltero|a smiling young man alone with an empty hand held up showing no ring on his fingers
 v25|modesto|the girl with a gold medal looking down shyly, one hand waving off the praise, other children clapping
+t23|casi|a soccer ball bouncing off the outside of a white goal post, just beside the open goal net, the boy in front of it grabbing his head with both hands, so close
+t23|cadera|the front view of the smiling girl from head to knees with one hand resting on the side of her hip, the hip marked with a round glowing yellow spot, a yellow arrow whose tip touches the hip
+t23|tendón|one bare foot and bare lower leg seen from behind, one narrow glowing yellow cord running down the back of the heel, a yellow arrow whose tip touches the cord
+t23|desmontar|a toy car completely taken apart on a table: the red body in the middle, four loose wheels and the loose doors lying around it, a screwdriver, four small yellow arrows pointing outward from the body to the parts
+t23|interrumpir|a woman speaking with a big speech bubble, and the boy in front of her shouting with his arm raised, his own bigger red speech bubble with an exclamation mark pushed right over hers, the woman looks surprised
+t23|decena|two open hands side by side with all ten fingers spread, below them the big blue number 10
+t23|retroceder|a red car seen exactly from the side, its front to the right, driving backwards to the left, a big yellow arrow behind the car pointing to the left, two white motion lines at its front
+t23|desconectar|a hand holding an electric plug far away from a wall socket, a wide empty gap between them, a yellow arrow in the gap pointing from the socket toward the plug
+t23|intermitente|the back of a red car, only the left lamp shining bright orange with short orange rays, all other lamps dark, a yellow arrow whose tip touches the orange lamp
+t23|esquina|a brick building seen at its corner where two streets meet, the sharp corner edge of the building glowing yellow, a yellow arrow whose tip touches that corner
+t23|sobrino|a family tree with round portraits: grandparents on top, a line down to a man on the left and a woman on the right, a line going down only from the woman to a little boy below her, a yellow arrow whose tip touches the little boy
+t23|rodar|a round grey stone rolling down a green slope to the right, three dust puffs behind it higher up on the slope, round motion lines around the stone
+t24|el consuelo|the girl crying with tears on her cheeks while a kind woman holds her in her arms and strokes her head, faces large
+t24|hermano|the boy in the blue shirt standing with one arm around his smaller sister in the yellow shirt, she is greyed out, a yellow arrow whose tip touches the boy
+t24|ganó|the girl running through a red finish ribbon with both arms up, a checkered flag behind her, confetti
+t24|café|a cup of steaming dark coffee on a saucer with brown coffee beans lying around it
+t24|kilómetro|a long straight road seen from the side, a flag at its left end and a flag at its right end, a long double arrow along the road from flag to flag, above it a big sign 1 km
+t24|tío|a family tree with round portraits: grandparents on top, a line down to a woman on the left and a man on the right, a line going down only from the woman to a little boy below her, a yellow arrow whose tip touches the man on the right
