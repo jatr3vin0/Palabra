@@ -49,7 +49,9 @@ export const SIZE=.92
 /** How tall he stands, in drawing units (host.ts reports it, the inspector measures it). */
 export const TALL=150*SIZE
 /** Where the picture is free: below the hearts, and upright also below the words. The hero's head and what he carries never go above it (owner, 24 Dec: "covered by words a couple of times"). */
-export const safeTop=(w:number,h:number)=>signFilter?h>w?170:82:h*.08
+// The word bar grows on a tablet and a computer (the same rule as `grown` in the app's PathGame.tsx); 1 on every phone.
+const grown=(w:number,h:number)=>Math.max(1,Math.min(1.7,w>h?h/480:w/500))
+export const safeTop=(w:number,h:number)=>signFilter?(h>w?170:82)*grown(w,h):h*.08
 /** The highest his feet may be drawn so that all of him stays in the free part. A scene pans down by the difference: `floor=Math.max(floor,s.y*u+headroom(w,h,u))`. */
 export const headroom=(w:number,h:number,u:number,scale=.014)=>safeTop(w,h)+TALL*scale*u
 /** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
