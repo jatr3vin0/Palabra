@@ -10325,17 +10325,19 @@ function platform(course         ,seed       ,send                              
  // THE DOVE. Some steps can only be done once (a cape flight, a shelf that needs the last ride): whoever fell off after it could
  // never come back, and a child does fall off (roads 3, 15 and 25, 28 Dec). So whoever keeps trying for twenty seconds without
  // coming any nearer is carried to one stride before the lit step. That last stride stays his own.
- let nearest=Infinity,trying=0,sought='',from=0
+ let nearest=Infinity,trying=0,sought='',lastTry=-9,home                          
  function lost(dt       ,axis       ){
   if(s.cart||!s.engaged)return false
   const g=goal(),key=s.n+'-'+s.phase
-  if(key!==sought){sought=key;nearest=Infinity;trying=0;from=s.x}
+  if(key!==sought){sought=key;nearest=Infinity;trying=0;home=undefined}
+  if(!home&&s.ground&&s.y>=0)home=[s.x,s.y]
+  if(axis||!s.ground||s.buffer||s.hold)lastTry=s.clock
   const [x,y]=spot(),far=Math.abs(x-s.x)+1.5*Math.abs(y-s.y)
   if(far<nearest-.4&&s.ground){nearest=far;trying=0}
-  if(axis||!s.ground)trying+=dt
+  if(s.clock-lastTry<1.5)trying+=dt
   if(trying<20||!s.ground)return false
   trying=0
-  const back=from<x?-1:1,own=g[3]==='push'||g[3]==='throw'||g[3]==='toss'
+  const back=(home?.[0]??s.x)<x?-1:1,own=g[3]==='push'||g[3]==='throw'||g[3]==='toss'
   let best                          ,least=Infinity
   for(const o of own?[0,.3,-.3,.8]:[1.1,.8,1.5,.5,2,.2,2.8,-.6,-1.1]){
    const u=x+o*back
@@ -10346,6 +10348,7 @@ function platform(course         ,seed       ,send                              
    const cost=(y-f)*1.4+Math.abs(o)*.2
    if(cost<least){least=cost;best=[u,f]}
   }
+  best??=home // no floor anywhere near the step: at least back to where it began
   if(!best||Math.abs(best[0]-s.x)+Math.abs(best[1]-s.y)<1.6)return false
   s.dove={x:s.x,y:s.y,to:best,age:0};s.doves++;send('dove')
   return true
@@ -10455,7 +10458,7 @@ function platform(course         ,seed       ,send                              
   }
   if(s.trellis){if(s.sag>0){s.sag-=dt;if(s.buffer||s.sag<=0){s.v=s.buffer?19:13;s.jumps=1;s.sag=s.buffer=0;s.ground=false;s.stun=1.9;send("jump")}else return}
    else if(!s.stun&&s.ground&&items[s.room].some(p=>["hammock","highVine"].includes(p.art)&&near(p.x,p.y,.7))){s.sag=.23;flash('Salta para subir más');return}}
-  if(s.city&&s.n===11&&!s.phase&&s.x<41&&s.x>37&&s.y>=5)s.wallTime=7;
+  if(s.city&&s.n===11&&!s.phase&&s.x<(s.paired?59.2:41)&&s.x>37&&s.y>=5)s.wallTime=7; // the staircase stays open while he is on its ledge: the lights cannot lead back to the lever
   if(s.ground)s.coyote=.1;
   if(s.mounts){
    s.frozen=s.ground&&s.y>0&&s.y%6===0&&!hold;
