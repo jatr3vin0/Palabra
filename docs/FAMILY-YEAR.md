@@ -64,6 +64,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 44 | teen, adult | 45 of 50 right could mean "not passed", because one kind of question was too low, and nobody said which | a report card at the end: one bar for each kind with the mark it has to reach |
 | 45 | eight, after the last stop | with every star won the big button always chose the first game of the list: 275 times Conecta level 10 in ten weeks | the last twelve games rest; then the one he has not played for the longest time, in another place, one of its four hardest levels. `after-the-end.ts`: 2,000 games in a row, 55 of 55 different |
 | 46 | all | four of the 55 games (Tuberías, Excava, Hamburguesa, Crucigrama) stood at no stop: only who looked for them in the list ever met them | they stand at stops 29, 14, 23 and 30 in place of games that came six times |
+| 47 | looking at all 55 games in full armor | with full armor, a streak and many coins the row of hearts grew under the "?" (12 of 12 rows on six screens) | the row makes itself as small as it must, also when the picture of a shield arrives later. `hud-full.cjs`: 330 rows (55 games, six screens), none covered |
+| 48 | reading the lessons | the picture of a sentence often showed its commonest word ("mi" for "mi cinturón") | it shows its rarest word that has a picture; 233 of 350 sentences got the better one |
+| 49 | eight, day 365 to 375 | knowing 1,290 words, only **one new word a day** came: thirty old words fall due every day, and more than 24 waiting ones stopped every new one | an old word may be late by a seventh of its own time before it counts, and who knows more may have more waiting. Same boy, same month again: 81 new words in 23 evenings (before: 43 in 26), 85 of 100 answers right (before: 84) |
+| 50 | eight, day 376 | the page of a stop whose three games were finished was taller than a small phone: "Volver" stood below the edge, nothing on the screen led out | only the games of the page move; the way out always stands on the screen. New test `way-out.cjs`: 31 pages on eleven screens |
+| 51 | looking at all 55 games | Hamburguesa: the thumb buttons lay on the plates where the burgers land. Parejas: the wave was cut off straight | the plates stand above the buttons; the wave has an edge of foam |
 
 ## Reports that were not faults of the game
 
@@ -74,5 +79,6 @@ What they all do: touch buttons that are not next, open what they should not, tu
 - "The spoken order is not the one on the board" (Simón, 57 times in one visit): the 8-year-old left the game halfway and came back; the tester had forgotten the words it had already heard. A player taps the loudspeaker and hears them again.
 - "The lesson does not end" (eight, day 309): 20 words in the lesson, some of them missed and asked again; the tester gave up after 85 seconds, the lesson was going on.
 - "Something was opened and nothing starts" (adult, day 3): seen once, an empty screen. The tester's clock runs a hundred times faster than the phone reads its files. The tester now waits for the real start and reports if it lasts longer than 20 seconds: so far never again.
+- "The map is black and empty" (teen, days 210 and 223): going back into a Comando left halfway, the tester stopped the picture clock of the page and forgot to start it again. No player can do that.
 - The exams (A0, A1, A2, B1, B2) had no tester's hands: they have them now. All five run from the first to the last question, passed and not passed.
 - Phone A (the 5-year-old and the adult) had reached day 175 without a trap when it was stopped by mistake (that old tester did not write down its evenings). It plays the whole year again from day 0 on the newest version.
