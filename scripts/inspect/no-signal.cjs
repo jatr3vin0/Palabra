@@ -1,5 +1,5 @@
 // Playing without signal: opened once with signal (long enough to look at the map), then the server is switched off. Every picture and every recording of this stop and the next one must be there.
-// BUILD=<dist-quest> node scripts/inspect/no-signal.cjs [stop]
+// BUILD=<dist-quest> node scripts/inspect/no-signal.cjs [stop 0..40; 39 and 40 are the end of the journey]
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
 const D = path.resolve(process.env.BUILD || "dist-quest"), stop = +(process.argv[2] || 0), TYPE = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2" };
 (async () => {
@@ -16,7 +16,8 @@ const D = path.resolve(process.env.BUILD || "dist-quest"), stop = +(process.argv
   await p.goto("about:blank"); srv.closeAllConnections?.(); await new Promise((d) => srv.close(d));
   const lost = new Set(); p.on("requestfailed", (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText) && (r.resourceType() !== "fetch" || /music/.test(r.url()))) /* the fetching ahead itself stops at the first one */ lost.add(r.url().replace(U, "/").slice(0, 90)); }); let bad = 0;
   await go(); console.log("opened without signal: yes");
-  for (const k of [stop, stop + 1]) {
+  if (n < 300) { bad++; console.log("FAULT hardly anything was fetched for a day without signal:", n); }
+  for (const k of [stop, stop + 1].filter((k) => k < 40)) { // behind the last stop there is no road
     await p.evaluate((k) => { const q = __quest; q.closeAll(); q.save().route = k; window.__was = window.__path; q.path(k, false); }, k); const seen = {}; const end = Date.now() + 60000;
     while (Date.now() < end) {
       const s = await p.evaluate(() => { if (window.__path && window.__path !== window.__was) return "road"; const m = document.querySelector("[data-meet]"); if (!m) return null; const n = m.dataset.now || m.querySelector("[data-now]")?.dataset.now, kind = m.dataset.meet;

@@ -23,7 +23,8 @@ export function needs(i: number): string[] {
   const mine = stationWords(i), out: string[] = [...[0, 1, 2, 3].map((p) => sheetUrl("emo", p)), sheetUrl("signs")];
   const plan = roadPlan(i), games = stationGames(STATIONS[i]), show = (ws: { es: string; emoji: string }[]) => { for (const w of ws) out.push(picAddress(w.emoji || pictureOf(w.es)), clipAddress(w.es)); };
   show([...orderWords(plan.orders.join(", ")), ...mine, ...words(plan.words.join(", ")), ...controls]); // controls: the orders of all games
-  const road = roadPictures(i); for (const n of [...road.all, ...road.soon]) out.push(artAddress(n));
+  // The last stop has no road behind it. (It asked for a 41st one: from stop 40 on nothing was fetched for a day without signal; found by the family year, 28 Dec 2026.)
+  if (i < STATION_COUNT - 1) { const road = roadPictures(i); for (const n of [...road.all, ...road.soon]) out.push(artAddress(n)); }
   for (const g of games) for (const n of (gameArt as Record<string, string[]>)[g] ?? []) out.push(artAddress(n));
   if (S().gender) out.push(artAddress(`stand/${S().gender}-r`)); // he himself, on the page after a game
   if (musicOn()) for (const n of [...piecesOf(`road:${i}`), ...piecesOf("map")]) out.push(musicAddress(n));
