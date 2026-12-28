@@ -37,7 +37,7 @@ export function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                           
 export function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
  if((s.halo??0)>0||!fall&&(s.clock??0)<(s.recoverUntil??0)){emit('guarded');return 'heart'}
@@ -50,6 +50,9 @@ export function resolveHeartHit(s            ,emit                              
   emit('guarded',protection==='revive'?'Rescate':undefined)
   return protection
  }
+ // On the first ten roads a stumble never takes the last heart: only a wrong word can end
+ // the walk there (a beginner lost road 3 at the water before the first question was asked).
+ if(s.tender&&s.lives===1)return 'heart'
  return takeHeart(s,emit)
 }
 // Coins alone cannot keep a guesser alive. A learner who can identify

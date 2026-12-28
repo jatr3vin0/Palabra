@@ -952,11 +952,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   const foe=s.paired&&s.ground&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
    &&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.4,gap+.3))
   const up=s.ground&&(foe||edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
+  // A ledge above a single jump: the thumb is asked for its second jump in the air.
+  const again=!s.ground&&!s.water&&s.jumps===1&&s.v<9.5&&s.y+Math.max(0,s.v)**2/48<y+.06&&gap<4.6&&y-s.y<3.4
   const drop=(s.ground||s.bath&&!!s.water)&&s.y-y>.94&&gap<.88
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
+  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up:up||again,down:drop||hand||inStride(x,y,op),run}
  }
  let padLift=0
  function padJump(){

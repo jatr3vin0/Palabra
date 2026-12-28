@@ -208,6 +208,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // themselves are the budget for mistakes. No hidden accuracy test.
  const refill=refillByEar(s,course.id,pairs)
  if(rhythm)s.answerHearts=s.lives
+ s.tender=course.id<10
  let heardRight=0
  const credit=()=>{
   if(!rhythm){refill();return}
@@ -724,7 +725,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  // A ride or a jump finishes before a sign can take the controls.
  const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
- let stepKey='',best=Infinity
+ // A child who needed the lights keeps them until this errand is done (letting go at the first
+ // step left the player standing again: twelve side roads never ended). Needing them often makes
+ // them come sooner, an errand done alone makes them wait again.
+ let stepKey='',best=Infinity,led='',needed=0
  function checkProgress(dt:number){
   const key=s.room+'-'+s.n+'-'+s.phase
   const goal=game.goal()
@@ -732,10 +736,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // not progress. Ignore moving scenery and use the real, unscaled clock.
   const x=side?(goal[3]==='toss'||goal[3]==='push'?goal[4]:goal[0]):goal.x
   const gap=side?Math.hypot(x-s.x,goal[1]-s.y):Math.hypot(x-s.x,goal.z+s.n*length-s.z)
+  if(key!==stepKey){needed=stepKey&&led===stepKey?Math.min(3,needed+1):Math.max(0,needed-1);led=''}
   if(key!==stepKey||s.delay||(!side||landed())&&gap<best-.24){
    stepKey=key;best=gap;idle=0
   }else idle+=dt
-  s.stuck=idle>=5&&(!side||landed())
+  s.stuck=idle>=5-needed&&(!side||landed())
+  if(s.stuck)led=key
  }
  function objective(w:number,h:number){
   if(!cfg.art||!rhythm||extra||gateway||returning||s.done||s.delay||s.picking)return
@@ -1049,7 +1055,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
    if(s.stuck&&!s.ground)s.stuck=false
    const timed=s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush'
-   if(timed||s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
+   if(timed||s.stuck||led&&led===stepKey)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
