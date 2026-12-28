@@ -231,8 +231,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && !picFailed(w.emoji) && distinctPictures(target, w);
     const prop = lookup(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(lookup).filter(different);
-    // A prop outside the lesson can need a cold sheet. Never stop the
-    // run for that sheet when a distinct known painting is already here.
+    // Prefer a loaded painting from the pack over a cold sheet.
     const available = (w: Word) => picHere(w.emoji);
     const ready = past.filter(available);
     const foil = different(prop) && !isNew(rec(prop.id)) && available(prop) ? prop
@@ -263,9 +262,9 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   // A road answer carries the engine's easy (two-choice) weight even
   // when the tunnel has three lanes. Older stores ignore argument four.
   const scoreRoad: (id: string, ok: boolean, assisted: boolean, choices: number) => void = record;
-  const answered = (w: Word, ok: boolean, meet: boolean, assisted = false) => {
+  const answered = (w: Word, ok: boolean, meet: boolean, assisted = false, choices = 2) => {
     if(pack?.answer(w,ok)) assisted=true;
-    if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted, 2);
+    if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted, choices);
     onAnswer(w.id, ok, { game, meet, assisted });
     if (meet) presented.add(w.id);
     else note(w, ok);
@@ -289,16 +288,18 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     const ink = mixed ? side() : -1;
     const lanes = [0, 1, 2].filter(lane => lane !== ink * 2);
     return queue.flatMap(target => {
-      if (!painted(target)) {
+      const signs = () => {
         const options = written(target, mixed ? () => ink : side, own);
         return options.length === 2 ? [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
       }
+      if (!painted(target)) return signs();
       const choices = [target];
       for (const w of seen.map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
         if (choices.every(c => distinctPictures(c, w))) choices.push(w);
         if (choices.length === 3) break;
       }
-      if (choices.length < 3) return [];
+      // Missing or visually ambiguous art cannot silently remove a landing.
+      if (choices.length < 3) return signs();
       const options = choices.map(w => ({ w, draw: Math.random() })).sort((a,b) => a.draw-b.draw).map(({ w }) => ({
         right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
         paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
@@ -307,11 +308,11 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
       const lane = lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
       const [answer] = options.splice(options.findIndex(option => option.right), 1);
       options.splice(lane, 0, answer);
-      return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
+      return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false,false,options.length)}];
     });
   };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
-  warmHero(look); standing(look);
+  if (typeof window !== "undefined") { warmHero(look); standing(look); }
   // The two later treasure waves can use paintings the child just
   // encountered. No new question, voice, or extra grade for a catch.
   const prizeArt = (wave: number) => {
