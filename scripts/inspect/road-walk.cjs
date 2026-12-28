@@ -170,7 +170,7 @@ async function trip(){
      for(let i=0;i<(echo?2:+(env_steps));i++){
       if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
       F++;beforeGlass();advanceVoice();tick();await Promise.resolve();walk()
-      {const s=d.s,l=window.lastSteps??=[];l.push([F,+s.x.toFixed(2),+(s.y||0).toFixed(2),+(s.v||0).toFixed(1),s.ground?1:0,s.jumps||0,s.phase,+(s.stun||0).toFixed(1),+(s.water||0).toFixed(1),s.ladder?1:0,(d.padCues?.()??[]).join('+')]);if(l.length>300)l.shift();if(F%20===0)(window.path_??=[]).push([F,s.room,s.n,s.phase,+s.x.toFixed(1),+(s.y||0).toFixed(1),s.lives])} // his last 15 seconds, to see why he got stuck
+      {const s=d.s,l=window.lastSteps??=[];l.push([F,+s.x.toFixed(2),+(s.y||0).toFixed(2),+(s.v||0).toFixed(1),s.ground?1:0,s.jumps||0,s.phase,+(s.stun||0).toFixed(1),+(s.water||0).toFixed(1),s.ladder?1:0,(d.padCues?.()??[]).join('+')]);if(l.length>300)l.shift();if(F%20===0)(window.path_??=[]).push([F,s.room??Math.round(s.z),s.n,s.phase,+s.x.toFixed(1),+(s.y||0).toFixed(1),s.lives])} // his last 15 seconds, to see why he got stuck
       if(echo&&!window.checkedEcho&&document.querySelector('[aria-label=Saltar]')){
        const clip=timeline.findLast(a=>a[1]==='start')
        if(clip?.[2]===echo&&performance.now()-clip[0]>.25*1000&&d.game.task()[0]!==echo){
@@ -183,7 +183,7 @@ async function trip(){
      }
     },[env.CHECK_ECHO,env.STEPS||2])
     // FILM=20 : a picture every 20 seconds of play, to look at the whole road with one's own eyes
-    if(env.FILM){const f=await p.evaluate(()=>F/20);if(f>=(p.film??3)||end){p.film=f+ +env.FILM;await p.screenshot({path:path.join(out,id+'-'+(k+1)+'-'+String(Math.round(f)).padStart(3,'0')+'.jpg'),quality:80,type:'jpeg'})}if(end)p.film=3}
+    if(env.FILM){const f=await p.evaluate(()=>F/20);if(f>=(p.film??+(env.FROM||3))||end){p.film=f+ +env.FILM;await p.screenshot({path:path.join(out,id+'-'+(k+1)+'-'+String(Math.round(f)).padStart(3,'0')+'.jpg'),quality:80,type:'jpeg'})}if(end)p.film=3}
     if(end==='echo'){
      await p.screenshot({path:path.join(out,id+'-echo.png')})
      await p.evaluate(es=>{

@@ -100,15 +100,24 @@ function meanOf(name: string): string {
 function band(g: G, road: number, col: string, a: number, b: number, d: number, h: number, z: number, p: (x: number, d: number) => { x: number; y: number; l: number }, bottom: number, whole?: number): boolean {
   const w = whole ?? b - a, [land, own] = RUN[road] ?? ["meadow", "earth"], says = SAYS.has(col), name = ((w > 0.5 || col === "#456639") && GROUND.get(col)) || (w > 40 ? land : w > 2.2 || says ? own : ""); if (!name) return false;
   const pat = groundPattern(g, name); if (!pat) return false;
-  const T = (w > 40 ? 9 : 6.6) / 1280 * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return true;
-  const n = Math.max(1, Math.min(8, Math.ceil(Math.abs(y0 - y1) / 16)));
+  const wide = w > 6.6 && w < 9 ? w : 6.6, T = (w > 40 ? 9 : wide) / 1280 * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return true;
+  // The road itself is laid in thin strips and columns, each one slanted towards the horizon: in one tall upright piece every joint of the paving was a little staircase, not a straight line.
+  const n = w > 40 ? Math.max(1, Math.min(8, Math.ceil(Math.abs(y0 - y1) / 16))) : Math.max(1, Math.min(24, Math.ceil(Math.abs(y0 - y1) / 6)));
   for (let i = 0; i < n; i++) { // a near strip is cut in thin ones, so that the painting really lies down
     const e = d + (h * i) / n, f = d + (h * (i + 1)) / n, A = p(a, e), B = p(b, e), C = p(b, f), D = p(a, f), o = p(0, e), q = p(0, f); if (Math.min(A.y, B.y, C.y, D.y) > bottom) continue;
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
-    pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
+    const far = A.y + sy * ((z + e) % (1280 * T)), my = (A.y + D.y) / 2, cols = w > 40 || b - a < 1.2 || e > 20 ? 1 : 4; // the painting is nailed to the road: it comes nearer as he runs
+    const lay = (c0: number): void => { const m = p(c0, e), k = p(c0, f), lean = w > 40 || m.y === k.y ? 0 : (k.x - m.x) / (k.y - m.y); pat.setTransform(new DOMMatrix([l * T, 0, -sy * T * lean, -sy * T, w > 40 ? x : (m.x + k.x) / 2 - (wide / 2 + c0) * l + lean * (far - my), far])); };
     // The path reaches a hair under the strip behind it as well: the grass of its own strip showed through the seam as a thin green line across the whole road.
     const back = w > 40 ? 0 : up;
-    g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath(); g.fillStyle = pat; g.fill();
+    g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath();
+    if (cols === 1) { lay((a + b) / 2); g.fillStyle = pat; g.fill(); }
+    else for (let j = 0; j < cols; j++) {
+      const u = j / cols, v = (j + 1) / cols, on = (P: { x: number; y: number }, Q: { x: number; y: number }, s: number) => [P.x + (Q.x - P.x) * s, P.y + (Q.y - P.y) * s] as const, seam = j < cols - 1 ? 0.6 : 0; // each column reaches a hair under the next
+      const [ax, ay] = on(A, B, u), [bx, by] = on(A, B, v), [cx, cy] = on(D, C, v), [dx, dy] = on(D, C, u);
+      g.beginPath(); g.moveTo(ax, ay + up); g.lineTo(bx + seam, by + up); g.lineTo(cx + seam, cy - back); g.lineTo(dx, dy - back); g.closePath(); lay(a + (b - a) * (j + 0.5) / cols); g.fillStyle = pat; g.fill();
+    }
+    if (cols > 1) { g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath(); }
     if (road === 27 && w > 2) {
       g.globalAlpha = w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32;
       g.fillStyle = w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4";
@@ -298,7 +307,8 @@ function slab(g: G, x: number, y: number, w: number, h: number, u: number, road:
   }
   // Brown planks melted into a brown room (roads 11 and 26): what one can stand on throws a shadow and has a light edge.
   const T = top === 1 ? u * 0.62 : Math.min(u * 1.05, Math.max(u * 0.7, h * 1.15)), under = g.createLinearGradient(0, y + T * 0.45, 0, y + T + u * 0.42);
-  under.addColorStop(0, "rgba(10,8,28,.5)"); under.addColorStop(1, "rgba(10,8,28,0)"); g.fillStyle = under; g.fillRect(x + u * 0.04, y + T * 0.45, w - u * 0.08, T * 0.55 + u * 0.42);
+  under.addColorStop(0, "rgba(10,8,28,.5)"); under.addColorStop(1, "rgba(10,8,28,0)"); g.fillStyle = under;
+  const slope = Math.min(w * 0.2, u * 0.7), foot = y + T + u * 0.42; g.beginPath(); g.moveTo(x + u * 0.04, y + T * 0.45); g.lineTo(x + w - u * 0.04, y + T * 0.45); g.quadraticCurveTo(x + w - u * 0.1, foot, x + w - slope, foot); g.lineTo(x + slope, foot); g.quadraticCurveTo(x + u * 0.1, foot, x + u * 0.04, y + T * 0.45); g.fill(); // it tapers like the ledge itself, no square corners
   if (!bar(g, ledge, x - u * 0.05, y - u * 0.06, w + u * 0.1, T)) return false;
   if (ledge !== "platgrass") { g.fillStyle = "rgba(255,246,214,.82)"; g.fillRect(x, y - u * 0.05, w, Math.max(2, u * 0.075)); }
   return true;
