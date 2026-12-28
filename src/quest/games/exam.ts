@@ -3,9 +3,14 @@
  * their rules: listening items have no printed caption, the verse is heard and read before its blank is asked, and a
  * pass needs the total AND every per-type floor. Armor never helps (no hints, no extra lives, no slowdown) and a
  * miss costs no life: the exam always runs to the end, then says pass or not yet.
+ * Before that the report card: one bar for each kind of question with the mark it had to reach. (45 of 50 can fail, because one kind was too low; nobody was told which. Family year, 28 Dec 2026.)
  */
 import { backdrop, card, emoji, shuffle, txt } from "../draw";
-import type { GameDef } from "../engine";
+import type { GameDef, Pt } from "../engine";
+import { stage } from "../stage";
+import { screen } from "./screen";
+import { allow } from "../heard";
+import { speakSpanish, stopSpeaking } from "~/lib/voice";
 import exams from "../data/exams.json";
 import { SPELLED } from "../words";
 import { EXAM_TASKS } from "../spoken";
@@ -16,6 +21,8 @@ type Item = {
   passage?: string; question?: string; answer?: string; captionSplit?: string[]; reference?: string; unit?: string;
 };
 type Exam = { title: string; pass: number; of: number; floors: Record<string, number>; items: Item[] };
+/** The picture of each kind of question on the report card. */
+const KIND: [Item["type"], string][] = [["hear-choose", "👂"], ["hear-act", "👆"], ["gap-fill", "📝"], ["verse-complete", "📜"], ["reading-item", "📖"]];
 const EXAMS = exams as unknown as Record<string, Exam>;
 
 function wrap(g: CanvasRenderingContext2D, text: string, maxW: number, size: number): string[] {
@@ -30,6 +37,30 @@ function wrap(g: CanvasRenderingContext2D, text: string, maxW: number, size: num
   return out;
 }
 
+/** screen.ts keeps the shape of the letters when the board is stretched: [how wide, how tall] a letter really comes out, in board units. */
+function shape(g: CanvasRenderingContext2D): [number, number] {
+  const m = g.getTransform(), q = Math.hypot(m.a, m.c) / Math.max(1e-4, Math.hypot(m.b, m.d)), f = q > 0.92 && q < 1.1 ? 1 : q > 1 ? Math.min(1.25, Math.sqrt(q)) : Math.max(0.74, q);
+  return [f / (f === 1 ? 1 : q), f];
+}
+/** Text as big as it fits into a box (never bigger than `max`), its middle on x, y. */
+function block(g: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, h: number, max: number, color: string, weight = 700): void {
+  const [sx, sy] = shape(g);
+  let size = max, lines = wrap(g, text, w / sx, size);
+  const wide = () => { g.font = `${weight} ${size}px sans-serif`; return Math.max(...lines.map((l) => g.measureText(l).width)) * sx; };
+  while (size > 12 && (lines.length * size * 1.3 * sy > h || wide() > w)) { size -= 1; lines = wrap(g, text, w / sx, size); }
+  // The rule "only what can be heard is written" (heard.ts) knows whole recordings, not a line of one, nor a sentence with a gap: it wiped them, and the card stood empty (found by looking, 28 Dec 2026).
+  lines.forEach((l, k) => { allow(l); txt(g, l, x, y + (k - (lines.length - 1) / 2) * size * 1.3 * sy, { size, color, weight }); });
+}
+const GAP = "\u2009____\u2009";
+/** The sentence of a verse in which the word is missing (the voice reads all of it; seven verses of Luke do not fit on a phone), with what stands before it as long as it stays short. */
+function aroundGap(all: string): string {
+  const parts = all.split(/(?<=[.;:?!])\s+/), at = parts.findIndex((x) => x.includes("___"));
+  let from = at, to = at, size = parts[at].length;
+  while (from > 0 && size + parts[from - 1].length < 150) size += parts[--from].length + 1;
+  while (to < parts.length - 1 && size + parts[to + 1].length < 150) size += parts[++to].length + 1;
+  return (from ? "… " : "") + parts.slice(from, to + 1).join(" ");
+}
+
 function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
   const ex = EXAMS[band];
   return {
@@ -37,7 +68,9 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
     howto: { es: `Examen ${band}: ${ex.items.length} preguntas. Escucha, lee y elige. Sin ayudas.`, en: `${band} exam: ${ex.items.length} questions. Listen, read and choose. No help.` },
     goal: ex.items.length, theme: "castle", exam: true,
     make(ctx) {
-      let i = 0, sel = -1, wait = 0;
+      let i = 0, sel = -1, wait = 0, talk = 0, card_ = -1; // card_: seconds the report card is on the board; -1 = not yet
+      const passed = () => total >= ex.pass && Object.entries(ex.floors).every(([k, f]) => (got[k] ?? 0) >= f);
+      const many = (k: string) => ex.items.reduce((n, it) => n + (it.type === k ? 1 : 0), 0);
       const got: Record<string, number> = {};
       let total = 0;
       let order: string[] = [];
@@ -57,67 +90,87 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         if (it.type !== "reading-item" && it.type !== "gap-fill") ctx.say(heard);
       };
       start();
-      const OY = 575, ranges = () => { const n = order.length, h = n === 4 ? 88 : 104; return { h, ys: order.map((_, k) => OY + k * (h + 11)) }; };
+      // Upright: the question above, the answers below. Sideways: the question on the left, the answers on the right, both as big as the phone allows (screen.ts, "examen").
+      const ranges = () => {
+        const n = order.length;
+        if (stage.wide) { const h = (424 - (n - 1) * 12) / n; return { h, x: 372, w: 336, ys: order.map((_, k) => 210 + k * (h + 12)) }; }
+        const h = n === 4 ? 88 : 104; return { h, x: 40, w: 640, ys: order.map((_, k) => 575 + k * (h + 11)) };
+      };
       const choose = (k: number) => {
-        if (ctx.over || wait > 0 || k < 0 || k >= order.length) return;
+        if (ctx.over || card_ >= 0 || wait > 0 || k < 0 || k >= order.length) return;
         sel = k;
         const it = ex.items[i], ok = order[k] === correct;
         if (ok) { total++; got[it.type] = (got[it.type] ?? 0) + 1; }
-        ctx.answer(ok, 360, 700, wordFor(it.es), true);
-        if (it.type === "gap-fill" && it.sentence) ctx.say(it.sentence.replace("___", correct));
-        wait = 1.0;
+        stopSpeaking(); // he has answered: the rest of a long verse would talk over the next question
+        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, wordFor(it.es), true);
+        wait = ok ? 1.0 : 1.7; // time to see the right one
+        if (it.type === "gap-fill" && it.sentence) { talk = 6; speakSpanish(it.sentence.replace("___", correct), undefined, () => { talk = Math.min(talk, 0.25); }); } // the whole sentence, to its end
       };
-      return {
-        update(dt) {
-          if (ctx.over || wait <= 0) return;
-          wait -= dt;
-          if (wait > 0) return;
+      const report = (g: CanvasRenderingContext2D) => {
+        const rows = [["", "🎯", total, ex.items.length, ex.pass] as const, ...KIND.filter(([k]) => many(k) && Object.keys(ex.floors).length > 1).map(([k, e]) => [k, e, got[k] ?? 0, many(k), ex.floors[k] ?? 0] as const)];
+        const h = Math.min(130, (stage.wide ? 384 : 700) / rows.length), top = (stage.wide ? 422 : 560) - (rows.length * h) / 2;
+        card(g, 30, top - 22, 660, rows.length * h + 44, { fill: "#fffdf6", fill2: "#efe6d0", r: 34, shadow: 8 });
+        rows.forEach(([, e, n, all, need], j) => {
+          const y = top + h * (j + 0.5), ok = n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 158, w = 330;
+          emoji(g, e, 96, y, h * 0.62);
+          g.fillStyle = "#d9cfb6"; g.beginPath(); g.roundRect(x, y - 19, w, 38, 19); g.fill();
+          if (n) { g.fillStyle = ok ? "#36b26a" : "#f08a3c"; g.beginPath(); g.roundRect(x, y - 19, Math.max(38, (w * n * part) / all), 38, 19); g.fill(); }
+          if (need) { const m = x + (w * need) / all; g.fillStyle = "#1f2a44"; g.beginPath(); g.roundRect(m - 3.5, y - 29, 7, 58, 3.5); g.fill(); }
+          txt(g, `${Math.round(n * part)}/${all}`, 560, y + 1, { size: 32, color: "#1f2a44", align: "center" });
+          if (part >= 1) emoji(g, ok ? "✅" : "💪", 646, y, h * 0.42);
+        });
+      };
+      return screen({
+        update(dt: number) {
+          if (ctx.over) return;
+          if (card_ >= 0) { card_ += dt; if (card_ > 5) ctx.finish(passed()); return; }
+          if (wait <= 0) return;
+          wait -= dt; talk -= dt;
+          if (wait > 0 || talk > 0) { wait = Math.max(wait, 0.001); return; }
           i++;
           if (i >= ex.items.length) {
-            const ok = total >= ex.pass && Object.entries(ex.floors).every(([k, f]) => (got[k] ?? 0) >= f);
-            ctx.finish(ok);
+            i = ex.items.length - 1; card_ = 0;
             return;
           }
           start();
         },
-        draw(g) {
+        draw(g: CanvasRenderingContext2D) {
           backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
+          if (card_ >= 0) { report(g); return; }
           const it = ex.items[Math.min(i, ex.items.length - 1)];
-          txt(g, `Pregunta ${Math.min(i + 1, ex.items.length)} de ${ex.items.length}`, 360, 205, { size: 26, color: "#fff", stroke: "rgba(30,25,60,.7)", sw: 6 });
-          card(g, 30, 222, 660, 330, { fill: "#fffdf6", fill2: "#efe6d0", r: 30, shadow: 8 });
+          const side = stage.wide, C = side ? { x: 12, y: 210, w: 348, h: 424 } : { x: 30, y: 222, w: 660, h: 330 }, cx = C.x + C.w / 2, cy = C.y + C.h / 2;
+          card(g, C.x, C.y, C.w, C.h, { fill: "#fffdf6", fill2: "#efe6d0", r: 30, shadow: 8 });
+          // how far he is: a line along the top of the card
+          for (const [c, n] of [["#d9cfb6", 1], ["#36b26a", (i + (sel >= 0 ? 1 : 0)) / ex.items.length]] as const) if (n) { g.fillStyle = c; g.beginPath(); g.roundRect(C.x + 34, C.y + 16, (C.w - 68) * n, 9, 4.5); g.fill(); }
           if (it.type === "hear-choose" || it.type === "hear-act") {
-            emoji(g, "🔊", 360, 360, 130);
-            txt(g, it.type === "hear-act" ? "Escucha y toca" : "Escucha y elige", 360, 470, { size: 38, color: "#5a4a2a" });
+            emoji(g, "🔊", cx, cy - 27, 130);
+            block(g, it.type === "hear-act" ? "Escucha y toca" : "Escucha y elige", cx, cy + 90, C.w - 40, 90, 38, "#5a4a2a");
           } else if (it.type === "gap-fill") {
-            const lines = wrap(g, (it.sentence ?? "").replace("___", "＿＿＿＿"), 590, 40);
-            lines.forEach((l, k) => txt(g, l, 360, 330 + (k - (lines.length - 1) / 2) * 56, { size: 40, color: "#2a2a44" }));
+            block(g, (it.sentence ?? "").replace("___", GAP), cx, cy + 10, C.w - 50, C.h - 70, side ? 40 : 46, "#2a2a44");
           } else if (it.type === "verse-complete") {
-            txt(g, it.reference ?? "", 360, 252, { size: 22, color: "#8a6a2a" });
-            const lines = it.captionSplit ?? [];
-            lines.forEach((l, k) => { const t = l.replace("___", "＿＿＿"); g.font = "800 29px sans-serif"; const fs = Math.min(29, (610 / Math.max(1, g.measureText(t).width)) * 29); txt(g, t, 360, 300 + k * 44 + (5 - lines.length) * 18, { size: fs, color: "#2a2a44" }); });
+            block(g, aroundGap((it.captionSplit ?? []).join(" ")).replace("___", GAP), cx, cy + 10, C.w - 50, C.h - 70, side ? 36 : 42, "#2a2a44", 800);
           } else {
-            const ps = wrap(g, it.passage ?? "", 610, 25);
-            ps.forEach((l, k) => txt(g, l, 360, 255 + k * 31, { size: 25, color: "#3a3a54", weight: 600 }));
-            txt(g, it.question ?? "", 360, 255 + ps.length * 31 + 34, { size: 32, color: "#8a3a1a" });
+            block(g, it.passage ?? "", cx, C.y + C.h * 0.42, C.w - 40, C.h * 0.62, side ? 32 : 36, "#3a3a54", 600);
+            block(g, it.question ?? "", cx, C.y + C.h * 0.86, C.w - 40, C.h * 0.24, 32, "#8a3a1a");
           }
-          const { h, ys } = ranges();
+          const { h, x, w: wd, ys } = ranges();
           order.forEach((o, k) => {
             const done = sel >= 0, isRight = o === correct, mine = k === sel;
-            card(g, 40, ys[k], 640, h, { fill: done ? (isRight ? "#c8f3d2" : mine ? "#f8c9c9" : "#ffffff") : "#ffffff", fill2: done ? (isRight ? "#8fdca0" : mine ? "#e59a9a" : "#e8ecf8") : "#dfe7ff", r: 26, shadow: 5 });
+            card(g, x, ys[k], wd, h, { fill: done ? (isRight ? "#c8f3d2" : mine ? "#f8c9c9" : "#ffffff") : "#ffffff", fill2: done ? (isRight ? "#8fdca0" : mine ? "#e59a9a" : "#e8ecf8") : "#dfe7ff", r: 26, shadow: 5 });
             const w = it.type === "hear-act" ? wordFor(o) : undefined;
-            if (w?.emoji) emoji(g, w.emoji, 360, ys[k] + h / 2, h * 0.72);
-            else { g.font = "800 38px sans-serif"; const fs = Math.min(38, (600 / Math.max(1, g.measureText(o).width)) * 38); txt(g, o, 360, ys[k] + h / 2 + 2, { size: fs, color: "#1f2a44" }); }
+            if (w?.emoji) emoji(g, w.emoji, x + wd / 2, ys[k] + h / 2, h * (side ? 0.78 : 0.74));
+            else block(g, o, x + wd / 2, ys[k] + h / 2 + 2, wd - 36, h - 8, 38, "#1f2a44", 800);
           });
         },
-        down(p) { const { h, ys } = ranges(); ys.forEach((y, k) => { if (p.y >= y && p.y <= y + h && p.x >= 40 && p.x <= 680) choose(k); }); },
-        dbg: () => ({ i, total, got, type: ex.items[Math.min(i, ex.items.length - 1)].type }),
+        down(p: Pt) { if (card_ >= 0) { if (card_ > 1.6) card_ = 9; return; } const { h, x, w, ys } = ranges(); ys.forEach((y, k) => { if (p.y >= y && p.y <= y + h && p.x >= x && p.x <= x + w) choose(k); }); },
+        dbg: () => ({ i, total, got, report: card_ >= 0, type: ex.items[Math.min(i, ex.items.length - 1)].type }),
         solve() {
-          if (wait > 0 || ctx.over) return;
-          const { h, ys } = ranges();
+          if (wait > 0 || card_ >= 0 || ctx.over) return;
+          const { h, x, w, ys } = ranges();
           const k = order.indexOf(correct);
-          return { x: 360, y: ys[k] + h / 2 };
+          return { x: x + w / 2, y: ys[k] + h / 2 };
         },
-      };
+      }, "examen");
     },
   };
 }

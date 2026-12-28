@@ -206,7 +206,7 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
   capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
   comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
-  escalada: [130, 960], escuadron: [180, 900], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
+  escalada: [130, 960], escuadron: [180, 900], examen: [188, 646], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
   hamburguesa: [160, 780], honda: [150, 985], invasores: [150, 950], justa: [180, 920], laberinto: [145, 800], ladrillos: [150, 970],
   meteoros: [155, 860], misiles: [160, 870], modulo: [160, 880], neon: [150, 790], nieve: [165, 880], parejas: [170, 960],
   piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
@@ -326,7 +326,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     onStage(surface);
     const at = g.getTransform();
     draw(surface);
-    g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore();
+    if (id !== "examen") { g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore(); } // an exam never prints what it asks him to hear
   };
   scene.destroy = () => {
     cleanup?.();
