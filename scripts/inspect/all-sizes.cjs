@@ -21,7 +21,7 @@ async function keysAndMouse(p, W, H) {
   for (const [k, id] of ids.entries()) {
     cur = id; await p.evaluate(([id, l, girl]) => { window.manual = false; const q = __quest; q.closeAll(); q.save().gender = girl ? "girl" : "boy"; if (id === "aventura") q.pickLevel(0, l - 1); else q.play(id, undefined, undefined, l); }, [id, +lv, k % 2]);
     await p.waitForFunction(() => __quest.session() && (!__quest.ready || __quest.ready()), null, { timeout: 15000 }).catch(() => { bad++; console.log("NOT READY", id); });
-    const old = await p.evaluate((was) => { const e = document.querySelector("[data-ask]"), now = e?.textContent.trim() || ""; return was && now === was ? now : ""; }, bar); if (old) { bad++; console.log(id, "OLD QUESTION of the game before: " + old); }
+    const old = await p.evaluate((was) => { const e = document.querySelector("[data-ask]"), now = e?.textContent.trim() || ""; const w = __quest.session()?.cur?.es; return was && now === was && !(w && now.includes(w)) ? now : ""; /* the same word may really be asked again */ }, bar); if (old) { bad++; console.log(id, "OLD QUESTION of the game before: " + old); }
     await p.evaluate(async () => { window.manual = true; for (let i = 0; i < 24; i++) { frames_(5); await new Promise((r) => setTimeout(r, 10)); }
       // play until an answer has been given and the next question stands on the board
       for (let i = 0; i < 110; i++) { const c = __quest.session(); if (!c || c.over || (c.correct >= 1 && !c.cruising && c.cur && i > 40)) break; if (i % 2 === 0) try { if (c.scene.listening?.()) c.scene.resume(); c.scene.solve?.(); } catch { } frames_(4); await new Promise((r) => setTimeout(r, 8)); } });
