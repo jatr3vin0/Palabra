@@ -33,6 +33,10 @@ async function test(p,k,o){
  assert.equal(early.x,start.x,'resting finger moved hero')
  await photo('early')
  const late=await step(75)
+ if(process.env.OBJECTIVES){
+  assert.match(late.press,/left|right|up|down|hold/,'no guidance after a stall')
+  if(OUT)await p.screenshot({path:OUT+'/'+(k+1)+o+'.jpg',quality:87})
+ }
  await photo('late')
  const press=async name=>{
   const r=await p.locator('[aria-label="'+name+'"]').boundingBox()
