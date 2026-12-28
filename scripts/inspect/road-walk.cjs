@@ -159,16 +159,18 @@ async function trip(){
     const host=__path.link.config.host,heard=host.heard
     host.heard=(name,...args)=>{noise.push([F,name]);heard(name,...args)}
    })
+   if(env.IDLE)await p.evaluate(n=>{window.idle_=n},+env.IDLE) // how many steps without any progress before we call it stuck
    if(env.MAXF)await p.evaluate(n=>{window.__maxF=n},+env.MAXF)
    await p.evaluate(play,{offset:seed%5,skip:seed%10,slips:Number(env.SLIPS)||0})
    let end,cycles=0
    while(!end){
     if(env.TRACE&&cycles++%50===0)console.log(await p.evaluate(()=>[F,stopWalk().trace.slice(-2),stopWalk().attempts.slice(-1),stopWalk().events.slice(-1)]))
-    end=await p.evaluate(async echo=>{
+    end=await p.evaluate(async ([echo,env_steps])=>{
      const d=__path.run.debug()
-     for(let i=0;i<2;i++){
+     for(let i=0;i<(echo?2:+(env_steps));i++){
       if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
       F++;beforeGlass();advanceVoice();tick();await Promise.resolve();walk()
+      {const s=d.s,l=window.lastSteps??=[];l.push([F,+s.x.toFixed(2),+(s.y||0).toFixed(2),+(s.v||0).toFixed(1),s.ground?1:0,s.jumps||0,s.phase,+(s.stun||0).toFixed(1),+(s.water||0).toFixed(1),s.ladder?1:0,(d.padCues?.()??[]).join('+')]);if(l.length>300)l.shift();if(F%20===0)(window.path_??=[]).push([F,s.room,s.n,s.phase,+s.x.toFixed(1),+(s.y||0).toFixed(1),s.lives])} // his last 15 seconds, to see why he got stuck
       if(echo&&!window.checkedEcho&&document.querySelector('[aria-label=Saltar]')){
        const clip=timeline.findLast(a=>a[1]==='start')
        if(clip?.[2]===echo&&performance.now()-clip[0]>.25*1000&&d.game.task()[0]!==echo){
@@ -177,9 +179,11 @@ async function trip(){
        }
       }
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
-      if(F>=+(window.__maxF||12000)||F-progressAt>1000)return 'timeout'
+      if(F>=+(window.__maxF||12000)||F-progressAt>(window.idle_||1000))return 'timeout'
      }
-    },env.CHECK_ECHO)
+    },[env.CHECK_ECHO,env.STEPS||2])
+    // FILM=20 : a picture every 20 seconds of play, to look at the whole road with one's own eyes
+    if(env.FILM){const f=await p.evaluate(()=>F/20);if(f>=(p.film??3)||end){p.film=f+ +env.FILM;await p.screenshot({path:path.join(out,id+'-'+(k+1)+'-'+String(Math.round(f)).padStart(3,'0')+'.jpg'),quality:80,type:'jpeg'})}if(end)p.film=3}
     if(end==='echo'){
      await p.screenshot({path:path.join(out,id+'-echo.png')})
      await p.evaluate(es=>{
@@ -207,7 +211,7 @@ async function trip(){
     const last=new Map([...reports.filter(a=>a[2]!==null).map(([f,id,ok])=>[f,words.find(w=>w.id===id)?.es,ok]),...gateOutcomes].sort((a,b)=>a[0]-b[0]).map(([,w,ok])=>[w,ok]))
     // Capture a diagnostic only after the last input.
     const {s,game}=run.debug(),where=[s.n,s.phase,s.x,s.y,s.z,game.goal(),s.stopReason]
-    return {...stopWalk(),audit,where,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
+    return {...stopWalk(),audit,where,lastSteps:window.lastSteps,path:window.path_,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
    })
    errors.push(...r.audit)
    const memory=await p.evaluate(()=>sessionStorage.getItem('word-images'))

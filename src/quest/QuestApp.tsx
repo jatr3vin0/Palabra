@@ -28,7 +28,7 @@ import { MissionsPanel } from "./MissionsPanel";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { Armory } from "./Armory";
-import { FOODS, inBag, justEaten, type Food } from "./bag";
+import { comeback, FOODS, inBag, justEaten, type Food } from "./bag";
 import { PalaceScene, type Place } from "./palace";
 import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
@@ -242,6 +242,7 @@ export function QuestApp(): ReactNode {
     releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
     lost.current = r.win ? null : id;
+    comeback(id, r.win);
     s.coins += r.coins;
     s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
     s.plays[id] = (s.plays[id] ?? 0) + 1;

@@ -106,7 +106,9 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const e = d + (h * i) / n, f = d + (h * (i + 1)) / n, A = p(a, e), B = p(b, e), C = p(b, f), D = p(a, f), o = p(0, e), q = p(0, f); if (Math.min(A.y, B.y, C.y, D.y) > bottom) continue;
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
     pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
-    g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill();
+    // The path reaches a hair under the strip behind it as well: the grass of its own strip showed through the seam as a thin green line across the whole road.
+    const back = w > 40 ? 0 : up;
+    g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath(); g.fillStyle = pat; g.fill();
     if (road === 27 && w > 2) {
       g.globalAlpha = w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32;
       g.fillStyle = w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4";

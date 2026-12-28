@@ -508,7 +508,7 @@ export class Session implements GameCtx {
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[], public readonly pack?: Pack) {
     if (!def.exam) this.objectKind = objectKind(def.id);
-    const p = def.exam ? perks() : playPerks();
+    const p = def.exam ? perks() : playPerks(def.id);
     this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
     this.hintsLeft = def.exam ? 0 : p.hints;

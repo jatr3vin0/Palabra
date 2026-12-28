@@ -334,7 +334,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
       return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false,false,options.length)}];
     });
   };
-  const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
+  const p = playPerks(pathId(k)), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   if (typeof window !== "undefined") { warmHero(look); standing(look); }
   // The two later treasure waves can use paintings the child just
   // encountered. No new question, voice, or extra grade for a catch.

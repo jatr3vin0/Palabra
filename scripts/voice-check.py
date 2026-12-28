@@ -38,8 +38,15 @@ if "--asr" in sys.argv:
            "bad=0\nfor v,t,f in json.load(sys.stdin):\n h=a(f,generate_kwargs={'language':'spanish'})['text'];r=difflib.SequenceMatcher(None,nm(h),nm(t)).ratio()\n if r<0.75: bad+=1;print('  ASR MISMATCH',repr(t[:50]),'->',repr(h[:50]),round(r,2))\nprint('ASR spot test:',len(json.load(open('/dev/null')) if False else []) or 'done','bad =',bad);sys.exit(1 if bad else 0)"
     r = subprocess.run([py, "-c", code], input=json.dumps([(v, t, os.path.join(cl, f)) for v, t, f in sample]), text=True)
     if r.returncode: sys.exit(1)
+# THE STRONG SYLLABLE (owner: "Oeste and cae sound a little off"). Every one-word clip was measured (scripts/voice-f5/stress.py); stress-wrong.json names the takes that lean on the
+# wrong one. A name leaves the list by being recorded again: the check compares the sound file itself, so an old take can never slip back in.
+import hashlib
+wrong = json.load(open(os.path.join(root, "scripts", "voice-f5", "stress-wrong.json")))
+off = [w for w, h in wrong.items() if w in known and os.path.exists(os.path.join(cl, known[w])) and hashlib.sha1(open(os.path.join(cl, known[w]), "rb").read()).hexdigest()[:12] == h]
+print(f"strong syllable: {len(off)} of {len(known)} recordings still lean on the wrong one" + (": " + ", ".join(off[:12]) if off else ""))
 rc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check-voice-clips.py")]).returncode
 if missing or rc or unlisted: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)
 if "--strict" in sys.argv and (status["fallback"] or status["never"]):
     print("FAIL (--strict): every spoken line must be F5-verified — run scripts/voice.sh, then fix any fallback lines (reword them or add a pronunciation override)"); sys.exit(1)
+if "--strict" in sys.argv and off: print("FAIL (--strict): words said with the wrong strong syllable: record them again (colab/batch.json)"); sys.exit(1)
 print("OK")
