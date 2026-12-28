@@ -66,7 +66,7 @@ exports.install=({policy,seed})=>{
  ctx.fillText=function(str,x,y,width){
   if(width>0&&ctx.textAlign==='center'&&ctx.textBaseline==='middle'){
    const pt=ctx.getTransform().transformPoint(new DOMPoint(x,y))
-   written.push({key:'word/'+str,x:pt.x/canvas.width,y:pt.y/canvas.height,width:width/canvas.width})
+   written.push({key:'word/'+str,x:pt.x/canvas.width,y:pt.y/canvas.height,width:Math.min(width,ctx.measureText(str).width)*Math.abs(ctx.getTransform().a)/canvas.width})
   }
   drawText(...arguments)
  }
@@ -134,12 +134,24 @@ exports.install=({policy,seed})=>{
   if(policy==='random')i=randomIndex(2)
   const press=i?run.input.setRight:run.input.setLeft
   attempt=[word,i,pair[i].key===key]
+  if(window.inspectPickups){
+   const painted=pair.every(v=>!v.key.startsWith('word/'))
+   const record=window.inspectPickups
+   if(painted){
+    record.objects++
+    if(!window.pickupShot)window.pickupShot=canvas.toDataURL('image/jpeg',.86)
+   }else record.written++
+   if(!!run.debug().s.flight?.pickup!==painted||run.state().press||
+      pair.some(v=>v.x-v.width/2<0||v.x+v.width/2>1||v.y<0||v.y>1)||
+      pair[0].x>=.5||pair[1].x<=.5||pair[0].key===pair[1].key)record.errors.push([F,word,pair])
+  }
   chosen=true;window.steered=true
   press(true);press(false)
  }
 }
 exports.test=async(p,k,o,policy,errs)=>{
  await p.evaluate(()=>{window.eyes=false;window.fastGlass=true;window.inspectTurn=true})
+ if(process.env.PICKUPS)await p.evaluate(()=>window.inspectPickups={objects:0,written:0,errors:[]})
  const rotate=process.env.ROTATE==='1'
  const turns=[]
  let end
@@ -209,6 +221,12 @@ exports.test=async(p,k,o,policy,errs)=>{
  if(rotate){
   console.log('ROTATE',turns.join(','))
   for(const turn of ['jump','portal','finale'])if(!turns.includes(turn))errs.push('missed rotation at '+turn)
+ }
+ if(process.env.PICKUPS){
+  const {record,shot}=await p.evaluate(()=>({record:window.inspectPickups,shot:window.pickupShot}))
+  if(shot&&process.env.OUT)require('node:fs').writeFileSync(process.env.OUT+'/'+(k+1)+o+'.jpg',Buffer.from(shot.split(',')[1],'base64'))
+  if(record.errors.length||record.objects+record.written!==r.decisions||policy==='match'&&!record.objects)errs.push(record)
+  console.log('Pickups',record.objects,'signs',record.written,'finale',r.gates)
  }
  const ok=!r.repeats.length&&!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&(r.expected?r.decisions+r.gateErrors.length+r.gates===r.expected&&r.expected<=24:r.decisions===r.total)&&!r.wrong:r.wrong>0&&(!r.won&&r.lives<=0))
  console.log(k+1,o,process.env.SEED,policy,ok?'PASS':'FAIL',ok?[r.decisions,r.wrong,r.lives]:JSON.stringify([r,errs.slice(0,2)]))

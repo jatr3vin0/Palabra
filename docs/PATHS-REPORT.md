@@ -47,6 +47,16 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
+## Playable words and objectives · 27 December · fb80dda1
+
+On Mount Sinai the clock ran while the red plate was several screens away. After a timeout the guide was offscreen in the other direction. Reproduced both missing cues. Pause beside the guide, run left to the red plate, then start the climb. Timed moves now show a pulsing direction, the destination and time remaining. Other stalled moves get help after five seconds. The arrows never pick a Spanish answer.
+
+All 40 roads use the same checked paintings, word IDs and timing as the recap. Side roads put both objects on ledges, runners bring them down the lanes, and the last flight puts them above moving props. Steer or touch either object. The world waits for the choice. The hero reaches it before the engine scores. A miss removes the wrong object and repeats the right word with its painting still lit. Written pairs and day signs remain available.
+
+- 80 automated completions, Chromium portrait and WebKit landscape, 40 roads each. Recorded moves drove platforming. The choice test matched drawn pictures and writing. Per orientation, 404 of 480 ordinary choices were pickups and 76 used signs. All roads had pickups. Another 160 answers were in flights. No wrong matches, missing words or score mismatches. Inspected sample frames from every road in both orientations.
+- 50 side-road control checks covered stopping, reversing and delayed help. Inspected the stalled cues in both orientations and corrected the missing flag on road 10. The 611-task side catalog includes 14 timed returns, all checked. WebKit reproduced the Sinai timeout, return and successful run in both orientations. Touch tests on roads 1 and 4 caught both objects fading on a miss. Added a check for the correct painting remaining visible and verified it after the fix.
+- Road tests and static build passed. The project type check still reports the same eight server errors. Automated tests use simulated input and clocks. No physical phone or child playtest in this pass.
+
 ## Memory recap before every road
 
 The shared introduction chose its own words and asked about at most three. The road could then draw familiar words from a different game. A first-road example showed four words in the introduction and seven on the road. The matching round now reads the exact question groups after the draw. It covers each distinct target once, including reviews and flights, with the same spoken spelling, picture or sign, and English. It also runs after the shared skip and on a review-only replay. A test with six new words and ten reviews covered all sixteen on boards of at most four. Repeated questions do not add extra cards. Neither a wrong match nor a retry records a grade. The road clock starts after the last match.

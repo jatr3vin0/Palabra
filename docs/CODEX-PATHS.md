@@ -12,6 +12,12 @@ Read this file whole before you touch anything, and **read it again every time y
 - **Finish what you start.** One finished road is worth more than three started ones. The first ten roads are what every player meets: give them the most.
 - **Shared before single:** what helps all 40 roads is built once in the shared code.
 
+## Owner update · 27 December · playable words and directions on every road
+
+- On every road use the learning engine’s recap and question schedule. Keep the stretches of uninterrupted action. Whenever both choices have checked paintings, use the paintings themselves as playable objects. Put them on the level’s ledges or running lanes. A tap or steering input sends the hero to collect one. Score at contact. Give both the same light and motion until a decision or requested hint. Use paired signs for words without pictures and keep the calendars.
+- After five seconds without progress, show the next physical move and its destination. For timed challenges, show where to start, the countdown and where to go immediately. A timeout should point back to the start. Keep this help out of Spanish choices. Never use a coin trail as directions or force a side-view walk.
+- Check both orientations with `PICKUPS=1 FAIR=match` in `scripts/inspect/paths.cjs`. Exercise touch and correction in `road-objectives.cjs` and stalls with `OBJECTIVES=1` in `road-manual.cjs`.
+
 ## Owner update · 26 December · overrides conflicting instructions below
 
 - For a word without a usable picture, use **two written signs**. Say the word. At first show it with English on the bar. The other sign must be another hard-to-draw list word, unmistakably different in print and sound. Never pair *esta* with *está* or *tus* with *sus*. Never mix a painting and a written choice. *sábado* and *miércoles* keep calendar signs. This applies to all 153 gaps and supersedes the picture-only rule for those words.
