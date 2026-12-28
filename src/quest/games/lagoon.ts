@@ -444,6 +444,10 @@ export function lagoon(c: GameCtx, radio = false) {
   }
   function drift(dt: number) {
     for (const b of bubbles) {
+      // move() can consume this bubble as a springboard, and a neighbouring
+      // pop can consume it in a chain. A spent bubble must never trap a
+      // creature before retain() removes it or the room becomes unwinnable.
+      if (b.gone) continue;
       b.age += dt;
       if (geyser > 0 && b.caught && b.moon) {
         b.x += (wx - b.x) * Math.min(1, dt * 6);

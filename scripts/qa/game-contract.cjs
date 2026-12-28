@@ -487,6 +487,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         const p = scene.plan(state.cache && !blind ? (pick() + state.shift) % 3 : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.cast);
       } else if (id === "pompas") {
+        for (const a of state.beasts)
+          if (a.trapped && !a.gone && !state.bubbles.some(b => !b.gone && b.caught === a))
+            throw Error("Trapped creature without a live bubble in room " + state.room);
         const p = scene.plan(state.signal && !blind ? pick() : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
       } else if (id === "nieve") {
