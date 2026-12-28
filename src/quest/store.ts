@@ -48,6 +48,7 @@ export type Save = {
   y?: number; // last position on the road
   villages?: Record<string, string[]>; // words touched per village
   pn?: number; // plays begun, for the parts of a heart (bag.ts)
+  fell?: Record<string, number>; // extra hearts for a game or road he has just lost, until it is won (bag.ts)
   bag?: string[]; // food from the palace, eaten by the next game or road (bag.ts)
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
