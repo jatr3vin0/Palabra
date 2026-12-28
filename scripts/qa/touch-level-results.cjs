@@ -41,7 +41,7 @@ function outcome(r) {
   return "win";
 }
 const fields =
-  "id level view browser outcome goal progress correct wrong lives seconds wall downs moves blocked frames p95 stalls testedCarry hits history".split(
+  "id level view browser outcome goal progress correct wrong lives seconds wall downs moves blocked frames p95 stalls testedCarry hits history timingHistory renderGapMs nativeTapMs".split(
     " ",
   );
 const emit = (row) => console.log(fields.map((k) => row[k] ?? "").join(","));
@@ -73,6 +73,7 @@ for (const spec of cases) {
     outcome: status,
     hits: r?.hits?.join(" "),
     history: h.map(outcome).join(" "),
+    timingHistory: h.map((a) => [a.p95 ?? "-", a.stalls ?? "-"].join("/")).join(" "),
   });
 }
 console.error({

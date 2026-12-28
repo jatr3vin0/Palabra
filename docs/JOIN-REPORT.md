@@ -389,3 +389,50 @@ The timing screen flags a frame gap over 100 ms, 95th percentile frame interval 
 - The early driver did not count trusted taps independently. All 140 cases that still lacked that evidence were repeated. The first long browser run stalled after 178 actual cases. Unstarted rows from shutting it down were excluded and the interrupted coverage was run again. Independent Escuadrilla drag-across-call checks passed 20/20.
 - TypeScript and the static build with ALLOW_MISSING_VOICE=1 passed. Build d0a4ead233 reported zero vocabulary problems and the existing bundle-size warning. The HTML, JavaScript, CSS and service worker on both port 8169 addresses matched the files on disk. No changes to voice, vocabulary, scoring or path files.
 - After 195/195 targeted gameplay regressions, ran `LEVELS=1-10 node scripts/qa/game-contract.cjs` on the final build. **4,230/4,230 passed**. Independently checked that each of 550 game-level pairs contained A, B, C, D and E. All 550 normal, 1,650 stress-word and 550 gamepad cases won. No wins in 930 ignore-the-words or 550 deliberate-wrong cases. This suite simulates the frame clock and controller in Chromium, independently of the real-time WebKit interaction samples.
+
+## Full levels with phone controls · December 27
+
+The earlier short WebKit samples stopped after the opening interactions. The earlier full contract wins used a simulated clock. This check played through the entire level on the browser's animation clock, from the first live frame through the engine's final win or loss. It did not stop at the first answers or at the goal counter.
+
+[Full results by game and level](TOUCH-LEVEL-RESULTS.csv) cover all 55 games, levels 1–10, upright at 393 × 668 and sideways at 741 × 323. **1,100 of 1,100** combinations won, 550 each way, with 10,594 correct answers. The final runs took 18 hours 31 minutes of combined play, with concurrent pages. The median run was 61.58 seconds. The shortest took 18.23 seconds and the longest took 118.43. Escuadrilla del Pacífico (aviones) reached exactly eight correct answers in each of its 20 runs.
+
+### What this tested
+
+- Playwright opened an isolated, already-taught profile directly at each level. The controller read targets, scene state, painted positions and route or trajectory calculations. It sent touch pointer events to the hit-tested canvas or thumb buttons, keeping each drag with its original contact. It used Playwright touchscreen taps for the demo and powers. Totals were 90,028 contacts and 1,350,820 moves. Seventeen games used moving contacts. Other games used taps and held buttons. No keyboard, gamepad, clock stepping, answer calls or direct changes to the score drove these runs.
+- To count, the session had to settle with a win, reach its goal with correct answers, record increasing progress times and finish without a wrong answer, blocked press, held control or page error. Defensor also had to demonstrate steering reversal across a pickup. No bonus screen after settlement was required. Separate negative tests cover ignoring words and deliberate errors.
+- The matrix includes the latest full run per combination, 992 in Chromium and 108 in WebKit. Unaffected games retain runs from intermediate builds. The CSV keeps the outcome and timing history across 1,945 attempts. There were 31 losses, 34 timeouts, 43 interruptions, 19 runs with blocked contacts and 20 older Defensor runs without a verified reversal. All those cases were replayed. These counts include development of the controller and browser interruptions. They are not player error rates.
+- The real-time player uses information a child would not have, including the correct target and hidden cards. This verifies that the controls can carry a complete run. It cannot establish what a child understands, the feel of a physical iPhone, or pronunciation. It starts at gameplay, so it does not measure lesson or menu navigation.
+
+### What broke during full play
+
+| Game | Finding and fix |
+| --- | --- |
+| Burbujas | After a shot, the reload circle could freeze while the next pictures were already active. The cannon now shows reload only when charged. The player can answer as soon as the pictures appear. |
+| Ladrillos | The paddle could travel farther than a finger could reach at either edge. The middle still follows the finger directly. Near the edges the last bit of travel now puts both corner returns within reach. |
+| Defensor | A pickup discarded the active drag. The ship now waits while listening, then accepts a deliberate movement without a lift. Near the floor the thumb offset tapers so a low rescue does not require pressing a power button. |
+| Excava | A direction released in the pump frame could cancel the pump and send the player toward the creature. A fresh turn can still cancel, but the previous turn no longer overrides the pump. |
+| Carriles | Sideways, two perspective layers repeatedly painted overlapping fractional strips. Snap the rows to actual pixels and adjust the spacing. At 741 × 323 the opening scene went from about 227 patterned fills per frame to 86, from roughly 37 to 74 fps in the same Chromium probe. Checked the river and lava pictures. The longest independently measured animation gap in the final Chromium sweep was 31 ms. |
+| Neón | A random deal let a player win level 7 by camping the left socket. After two successful charges from one location, a different socket must supply the next charge. Misses cannot reset this limit. Picture order changes before the offer is painted. The words and scoring stay the same. |
+
+Burbujas, Ladrillos, Defensor and Excava each had at least three consecutive successful replays of their previously failing cases. Test-driver fixes included following the reordered Laberinto chests, matching Bandejas orders, tapping Adivina dials individually, using the worker swap in Empuja, and keeping the second thumb separate. Laberinto levels 1 and 2 passed three consecutive times both ways after correcting the driver. Goals, word lists and scoring stayed the same.
+
+### Release replays
+
+- In WebKit, played the six changed games at 1, 5 and 10 both ways. Defensor lost a sideways level 10 to damage after four successful deliveries, with no wrong choice, blocked touch or steering failure. The screenshot and state showed a normal loss. Three more sideways WebKit attempts finished with all three hearts. Damage and enemy difficulty stayed in place. Six long frame gaps on paired WebKit pages cleared on single-page replays.
+- The first separate contract sweep found one blind win among 4,230 cases. Neón level 7 reached eight correct answers from the left socket despite three mistakes. Added 30 adversarial cases that put the right word at the same incoming index every round, across three sockets and ten levels. All 30 won before the fix. After the fix all 30 lost with at most two correct answers, three consecutive times. Kept the original unmodified deals and blind strategies in the suite too. The informed player uses the order shown on the screen.
+- TypeScript passed. The final static build with ALLOW_MISSING_VOICE=1 produced 28428aab97, with zero vocabulary errors and the existing bundle size warning. Verified index, JavaScript, CSS, service worker and manifest against both preview addresses on port 8169.
+- Replayed Escuadrilla del Pacífico in WebKit at every level, in both orientations. All 20 reached eight correct answers with no blocked touches. The final separate accelerated suite passed 4,260 of 4,260 checks. Each of 550 game-level pairs had all five test groups. Normal play (550), stress words (1,650) and gamepad (550) won. Ignoring words (960) and deliberately wrong choices (550) never won in these probes. This does not rule out every lucky guessing strategy.
+
+### Reading the evidence
+
+In the CSV, p means upright and l means sideways. Wall time is elapsed browser time in seconds. Hits are game seconds when progress advanced. History runs oldest to newest. Timing history pairs each run's 95th percentile interval in milliseconds with the number of intervals over 100 ms. A dash means the instrument did not collect that value. Missing timing, a rounded 95th percentile above 33 ms or a gap over 100 ms prompted a replay. All 1,100 final rows have timing and none triggered that screen. A slow machine can still produce delays.
+
+The timing loop includes waits for the browser to send a native tap. A separate animation sampler added for Carriles revealed that a long tap round trip can span several short frames. The last two columns report the independent frame gap and tap wait where collected. Both checks remain active.
+
+```sh
+BROWSER=chromium JOBS=2 node scripts/qa/touch-levels.cjs > full.jsonl
+RETRY=retry.json TIMING=timing.json node scripts/qa/touch-level-results.cjs full.jsonl > results.csv
+BROWSER=chromium CASES=retry.json node scripts/qa/touch-levels.cjs > replay.jsonl
+BROWSER=chromium CASES=timing.json node scripts/qa/touch-levels.cjs > timing.jsonl
+node scripts/qa/touch-level-results.cjs full.jsonl replay.jsonl timing.jsonl > results.csv
+```
