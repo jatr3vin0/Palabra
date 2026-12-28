@@ -961,7 +961,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(op==='toss')x=end!
   if(op==='throw')x-=5
   if(op==='push'){
-   const d=Math.sign(end!-x),back=x+s.pushed-1.28*d
+   const d=Math.sign(end!-x)
+   let back=x+s.pushed-1.28*d
+   // A load can stand right at the end of its shelf: then the spot behind it hangs in the air. Whoever followed the
+   // lights jumped straight up beside the shelf for ever (road 3, the market). Stand on the first piece of real floor.
+   for(let i=0;i<12&&floor(back,y)<y-.4&&(x+s.pushed-back)*d>.2;i++)back+=d*.1
    x=(s.x-back)*d>1.16||Math.abs(s.y-y)>.78?back:end!
   }
   // Use the nearest reachable shelf on a tall climb.
@@ -1046,7 +1050,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   const keys:string[]=[]
   // Beside the end of a ledge, half a step decides whether the jump lands on it.
-  const beside=Math.abs(dx)>.15&&y>s.y+.5&&floor(s.x,y)<y-.4&&floor(x,y)>=y-.4
+  const beside=Math.abs(dx)>.15&&(y>s.y+.5||!s.ground&&!s.water)&&floor(s.x,y)<y-.4&&floor(x,y)>=y-.4 // the arrow stays lit through the whole jump
   if(Math.abs(dx)>.72||run||beside)keys.push(dx<0?'left':'right')
   if(up||bank&&dx*bank>=0)keys.push('up')
   else if(down)keys.push('down')

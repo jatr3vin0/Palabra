@@ -30,7 +30,7 @@ export function fieldLesson(game:any,say:(word:string)=>void){
  if(s.done||s.delay||s.lessonIndex===s.n)return false
  s.lessonIndex=s.n
  const [word,,,points]=game.task()
- const key='camino.object.v1.'+word
+ const own=(globalThis as any).__palKey, key=own?own('camino.object.v1.'+word):'camino.object.v1.'+word // several players on one phone: each has his own notes
  if(fieldMemory.has(key)){say(word);return false}
  try{if(localStorage.getItem(key)){say(word);return false}}catch{}
  const choice=s.level===2?points.find((p:any)=>p[3]!=='wrong')[2]:
