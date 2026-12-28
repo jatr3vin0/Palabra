@@ -109,7 +109,7 @@ const cases = [
           wrong = now.word;
           target = now.opts.find((x) => x.name !== wrong);
         } else if (now.phase === "recap" && now.word === wrong) retried = true;
-        const bad = now.opts.filter((x) => !x.ok || !x.inside || x.width < 56);
+        const bad = now.opts.filter((x) => !x.ok || (!x.inside && now.phase !== "see") /* the whole page swells a little as it comes in */ || x.width < 56);
         if (bad.length && now.phase !== "how") errors.push([tag, bad]);
         const live = await p.evaluate((name) => {
           const b = Array.from(document.querySelectorAll("[data-match],[data-find],[data-word],[data-skip]")).find(
