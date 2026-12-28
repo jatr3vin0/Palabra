@@ -37,6 +37,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 17 | teen and six, Comando level 4 | who reached the big gate quickly was asked the last question in the middle of the free play (no hint, no heart counted) | the gate waits; and in all 55 games a question always ends the free play |
 | 18 | anyone with quick thumbs, the very first lesson (arrows) | a second tap on the first arrow in the instant the lesson went on to the next one: the hero ran the wrong way for ever and every other tap was ignored, only closing helped | the lesson obeys the step he is on now; proved by tapping exactly in that instant, and with every button of the lesson at every change |
 | 19 | same lesson | a word whose sound got lost could hold the lesson up | it goes on by itself after a few seconds; tested with sound that never starts, never ends, is refused, or is missing |
+| 20 | worker 1 (branch `codex-family`), first visit on a phone whose storage is full | the first session vanished without a word at the next start | everything the game remembers has a second room now (`box.ts`): what the small store refuses goes to the big one and comes back by itself; if the whole phone is full, the game says so. Proved on a store filled to the last letter: first visit, middle of the year, second player, PIN (10 of 10) |
+| 21 | worker 1, the parents' page on a full phone | the new PIN was not saved and nobody was told | the same second room |
+| 22 | worker 1, a second child on a full phone | the animal could be touched and nothing happened | the same second room |
+| 23 | worker 1, a child who cannot read yet, without internet | a picture that had not been fetched yet became the written word | while the player looks at the map, the phone quietly fetches what this stop and the next one need: pictures, recordings, games, road, music, and the old words that come next (`ahead.ts`). Proved with the server switched off |
+| 24 | worker 1's note about the clock | turning the phone's clock back gave the daily gift again; words learned with a clock that ran ahead would have come back only then | no second gift, and those words come back in time |
 
 ## Reports that were not faults of the game
 
