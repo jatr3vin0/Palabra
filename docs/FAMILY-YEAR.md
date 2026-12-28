@@ -42,6 +42,14 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 22 | worker 1, a second child on a full phone | the animal could be touched and nothing happened | the same second room |
 | 23 | worker 1, a child who cannot read yet, without internet | a picture that had not been fetched yet became the written word | while the player looks at the map, the phone quietly fetches what this stop and the next one need: pictures, recordings, games, road, music, and the old words that come next (`ahead.ts`). Proved with the server switched off |
 | 24 | worker 1's note about the clock | turning the phone's clock back gave the daily gift again; words learned with a clock that ran ahead would have come back only then | no second gift, and those words come back in time |
+| 25 | six and eight, all roads | whoever lost or left halfway began again at the first step; half of all losses came after question 12 of 24 | **the campfire**, two on every road: whoever answers three of four words right goes on from there next time (two tries, two stars at most; never together with the extra hearts, so guessing gains nothing). Proved on 40 of 40 roads from both fires |
+| 26 | a child who falls into the river, road 29 | under the bridge the rule of another road held him in the water for ever (28 places) | the rule belongs to road 10 only: 0 of 967 falls |
+| 27 | a child who jumps at every number, roads 9, 10 and 11 | he hung in the air under a wrong number and nothing moved any more | he falls down again |
+| 28 | a child who cannot stand still, wherever one has to wait a moment (a bed, a pine) | every hop set the waiting back to nothing: four minutes at one bed | a hop takes only a little of the time away |
+| 29 | the same child, road 31 (castle) | who laid the key back on its stand stood before the closed gate, and the lights never lead back to the stand | the key stays with him, the gate opens |
+| 30 | road 32 (mountains) | behind the statue walked a small enemy: the arrow up stayed lit, and who obeyed it hopped on the spot and never pushed | behind a load the load runs them over; the arrow is not lit |
+| 31 | adult and eight, after the last stop | the phone looked for the pictures of a 41st road, which does not exist: from stop 40 on nothing was fetched for a day without signal | the last stop fetches its own games, words and pictures; `no-signal.cjs 39` and `40` |
+| 32 | all 40 roads walked with a list | 68 pictures were first fetched in the moment they were needed (a hole for an instant on a slow line) | they belong to the list of their road (`road-more.json`) |
 
 ## Reports that were not faults of the game
 
