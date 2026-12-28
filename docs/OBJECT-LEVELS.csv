@@ -1,0 +1,551 @@
+game,level,interaction,portrait_win,landscape_win,portrait_words,landscape_words,portrait_opening_matches,landscape_opening_matches,portrait_answers,landscape_answers,portrait_observed,landscape_observed,portrait_cruise_s,landscape_cruise_s
+carriles,1,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,2,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,3,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,4,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,5,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,6,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,7,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,8,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,9,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carriles,10,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,1,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,2,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,3,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,4,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,5,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,6,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,7,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,8,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,9,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+invasores,10,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+simon,1,pad,True,True,4,4,True,True,8,8,8,8,0,0
+simon,2,pad,True,True,4,4,True,True,8,8,8,8,0,0
+simon,3,pad,True,True,4,4,True,True,10,10,9,9,0,0
+simon,4,pad,True,True,4,4,True,True,10,10,9,9,0,0
+simon,5,pad,True,True,4,4,True,True,12,12,10,10,0,0
+simon,6,pad,True,True,4,4,True,True,12,12,10,10,0,0
+simon,7,pad,True,True,4,4,True,True,14,14,12,12,0,0
+simon,8,pad,True,True,4,4,True,True,14,14,12,12,0,0
+simon,9,pad,True,True,4,4,True,True,16,16,14,14,0,0
+simon,10,pad,True,True,4,4,True,True,16,16,14,14,0,0
+zona,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+zona,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aventura,1,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aventura,2,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aventura,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+aventura,4,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aventura,5,loot,True,True,4,4,True,True,9,9,9,9,20.27,20.27
+aventura,6,loot,True,True,4,4,True,True,9,9,9,9,20.23,20.23
+aventura,7,loot,True,True,4,4,True,True,9,9,9,9,20.27,20.27
+aventura,8,loot,True,True,4,4,True,True,9,9,9,9,20.27,20.27
+aventura,9,loot,True,True,4,4,True,True,10,10,10,10,30.35,30.35
+aventura,10,loot,True,True,4,4,True,True,10,10,10,10,30.4,30.4
+bloques,1,socket,True,True,4,4,True,True,10,10,10,10,0,0
+bloques,2,socket,True,True,4,4,True,True,10,10,10,10,0,0
+bloques,3,socket,True,True,4,4,True,True,12,12,12,12,0,0
+bloques,4,socket,True,True,4,4,True,True,12,12,12,12,0,0
+bloques,5,socket,True,True,4,4,True,True,14,14,14,14,0,0
+bloques,6,socket,True,True,4,4,True,True,14,14,14,14,0,0
+bloques,7,socket,True,True,4,4,True,True,16,16,16,16,0,0
+bloques,8,socket,True,True,4,4,True,True,16,16,16,16,0,0
+bloques,9,socket,True,True,4,4,True,True,18,18,18,18,0,0
+bloques,10,socket,True,True,4,4,True,True,18,18,18,18,0,0
+columnas,1,socket,True,True,4,4,True,True,10,10,10,10,0,0
+columnas,2,socket,True,True,4,4,True,True,10,10,10,10,0,0
+columnas,3,socket,True,True,4,4,True,True,12,12,12,12,0,0
+columnas,4,socket,True,True,4,4,True,True,12,12,12,12,0,0
+columnas,5,socket,True,True,4,4,True,True,14,14,14,14,0,0
+columnas,6,socket,True,True,4,4,True,True,14,14,14,14,0,0
+columnas,7,socket,True,True,4,4,True,True,16,16,16,16,0,0
+columnas,8,socket,True,True,4,4,True,True,16,16,16,16,0,0
+columnas,9,socket,True,True,4,4,True,True,18,18,18,18,0,0
+columnas,10,socket,True,True,4,4,True,True,18,18,18,18,0,0
+pildoras,1,socket,True,True,4,4,True,True,10,10,10,10,0,0
+pildoras,2,socket,True,True,4,4,True,True,10,10,10,10,0,0
+pildoras,3,socket,True,True,4,4,True,True,12,12,12,12,0,0
+pildoras,4,socket,True,True,4,4,True,True,12,12,12,12,0,0
+pildoras,5,socket,True,True,4,4,True,True,14,14,14,14,0,0
+pildoras,6,socket,True,True,4,4,True,True,14,14,14,14,0,0
+pildoras,7,socket,True,True,4,4,True,True,16,16,16,16,0,0
+pildoras,8,socket,True,True,4,4,True,True,16,16,16,16,0,0
+pildoras,9,socket,True,True,4,4,True,True,18,18,18,18,0,0
+pildoras,10,socket,True,True,4,4,True,True,18,18,18,18,0,0
+gemas,1,socket,True,True,4,4,True,True,10,10,10,10,0,0
+gemas,2,socket,True,True,4,4,True,True,10,10,10,10,0,0
+gemas,3,socket,True,True,4,4,True,True,12,12,12,12,0,0
+gemas,4,socket,True,True,4,4,True,True,12,12,12,12,0,0
+gemas,5,socket,True,True,4,4,True,True,14,14,14,14,0,0
+gemas,6,socket,True,True,4,4,True,True,14,14,14,14,0,0
+gemas,7,socket,True,True,4,4,True,True,16,16,16,16,0,0
+gemas,8,socket,True,True,4,4,True,True,16,16,16,16,0,0
+gemas,9,socket,True,True,4,4,True,True,18,18,18,18,0,0
+gemas,10,socket,True,True,4,4,True,True,18,18,18,18,0,0
+burbujas,1,bubble,True,True,4,4,True,True,12,12,12,12,0,0
+burbujas,2,bubble,True,True,4,4,True,True,12,12,12,12,0,0
+burbujas,3,bubble,True,True,4,4,True,True,14,14,14,14,0,0
+burbujas,4,bubble,True,True,4,4,True,True,14,14,14,14,0,0
+burbujas,5,bubble,True,True,4,4,True,True,16,16,16,16,0,0
+burbujas,6,bubble,True,True,4,4,True,True,16,16,16,16,0,0
+burbujas,7,bubble,True,True,4,4,True,True,18,18,18,18,0,0
+burbujas,8,bubble,True,True,4,4,True,True,18,18,18,18,0,0
+burbujas,9,bubble,True,True,4,4,True,True,20,20,20,20,0,0
+burbujas,10,bubble,True,True,4,4,True,True,20,20,20,20,0,0
+vuelo,1,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,2,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,3,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,4,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,5,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,6,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,7,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,8,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,9,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+vuelo,10,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,1,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,2,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,3,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,4,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,5,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,6,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,7,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,8,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,9,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escalada,10,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ahorcado,1,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+ahorcado,2,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+ahorcado,3,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+ahorcado,4,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+ahorcado,5,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+ahorcado,6,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+ahorcado,7,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+ahorcado,8,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+ahorcado,9,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+ahorcado,10,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+adivina,1,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+adivina,2,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+adivina,3,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+adivina,4,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+adivina,5,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+adivina,6,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+adivina,7,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+adivina,8,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+adivina,9,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+adivina,10,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+crucigrama,1,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+crucigrama,2,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+crucigrama,3,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+crucigrama,4,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+crucigrama,5,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+crucigrama,6,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+crucigrama,7,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+crucigrama,8,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+crucigrama,9,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+crucigrama,10,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+deletrea,1,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+deletrea,2,letter clue,True,True,4,4,True,True,8,8,8,8,0,0
+deletrea,3,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+deletrea,4,letter clue,True,True,4,4,True,True,10,10,10,10,0,0
+deletrea,5,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+deletrea,6,letter clue,True,True,4,4,True,True,12,12,12,12,0,0
+deletrea,7,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+deletrea,8,letter clue,True,True,4,4,True,True,14,14,14,14,0,0
+deletrea,9,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+deletrea,10,letter clue,True,True,4,4,True,True,16,16,16,16,0,0
+parejas,1,memory match,True,True,4,4,True,True,12,12,10,10,0,0
+parejas,2,memory match,True,True,4,4,True,True,12,12,12,12,0,0
+parejas,3,memory match,True,True,4,4,True,True,15,15,14,15,0,0
+parejas,4,memory match,True,True,4,4,True,True,16,16,14,15,0,0
+parejas,5,memory match,True,True,4,4,True,True,16,16,15,13,0,0
+parejas,6,memory match,True,True,4,4,True,True,16,16,14,14,0,0
+parejas,7,memory match,True,True,4,4,True,True,20,20,17,19,0,0
+parejas,8,memory match,True,True,4,4,True,True,20,20,17,18,0,0
+parejas,9,memory match,True,True,4,4,True,True,20,20,20,20,0,0
+parejas,10,memory match,True,True,4,4,True,True,20,20,18,18,0,0
+conecta,1,socket,True,True,4,4,True,True,12,12,12,12,0,0
+conecta,2,socket,True,True,4,4,True,True,12,12,12,12,0,0
+conecta,3,socket,True,True,4,4,True,True,16,16,16,16,0,0
+conecta,4,socket,True,True,4,4,True,True,16,16,16,16,0,0
+conecta,5,socket,True,True,4,4,True,True,16,16,16,16,0,0
+conecta,6,socket,True,True,4,4,True,True,16,16,16,16,0,0
+conecta,7,socket,True,True,4,4,True,True,20,20,20,20,0,0
+conecta,8,socket,True,True,4,4,True,True,20,20,20,20,0,0
+conecta,9,socket,True,True,4,4,True,True,20,20,20,20,0,0
+conecta,10,socket,True,True,4,4,True,True,20,20,20,20,0,0
+bandejas,1,goods,True,True,4,4,True,True,12,12,12,12,0,0
+bandejas,2,goods,True,True,4,4,True,True,12,12,12,12,0,0
+bandejas,3,goods,True,True,4,4,True,True,12,12,12,12,0,0
+bandejas,4,goods,True,True,4,4,True,True,12,12,12,12,0,0
+bandejas,5,goods,True,True,4,4,True,True,15,15,15,15,0,0
+bandejas,6,goods,True,True,4,4,True,True,15,15,15,15,0,0
+bandejas,7,goods,True,True,4,4,True,True,18,18,18,18,0,0
+bandejas,8,goods,True,True,4,4,True,True,18,18,18,18,0,0
+bandejas,9,goods,True,True,4,4,True,True,18,18,18,18,0,0
+bandejas,10,goods,True,True,4,4,True,True,18,18,18,18,0,0
+frases,1,sentence wagons,True,True,4,4,True,True,8,8,8,8,0,0
+frases,2,sentence wagons,True,True,4,4,True,True,8,8,8,8,0,0
+frases,3,sentence wagons,True,True,4,4,True,True,10,10,10,10,0,0
+frases,4,sentence wagons,True,True,4,4,True,True,10,10,10,10,0,0
+frases,5,sentence wagons,True,True,4,4,True,True,12,12,12,12,0,0
+frases,6,sentence wagons,True,True,4,4,True,True,12,12,12,12,0,0
+frases,7,sentence wagons,True,True,4,4,True,True,14,14,14,14,0,0
+frases,8,sentence wagons,True,True,4,4,True,True,14,14,14,14,0,0
+frases,9,sentence wagons,True,True,4,4,True,True,16,16,16,16,0,0
+frases,10,sentence wagons,True,True,4,4,True,True,16,16,16,16,0,0
+carrera,1,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,2,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,3,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,4,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,5,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,6,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,7,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,8,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,9,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+carrera,10,boost,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+barriles,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+barriles,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+tuberias,1,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,2,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,3,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,4,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,5,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,6,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,7,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,8,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,9,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tuberias,10,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comando,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piramide,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+piramide,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,1,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,2,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,3,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,4,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,5,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,6,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,7,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,8,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,9,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+justa,10,gust,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+excava,1,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,2,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,3,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,4,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,5,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,6,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,7,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,8,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,9,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+excava,10,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+hamburguesa,1,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,2,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,3,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,4,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,5,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,6,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,7,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,8,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,9,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+hamburguesa,10,goods,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+arcoiris,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,1,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,2,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,3,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,4,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,5,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,6,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,7,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,8,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,9,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+pompas,10,bubble,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+nieve,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+selva,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+empuja,1,loot,True,True,4,4,True,True,8,8,8,8,0,0
+empuja,2,loot,True,True,4,4,True,True,8,8,8,8,0,0
+empuja,3,loot,True,True,4,4,True,True,10,10,10,10,0,0
+empuja,4,loot,True,True,4,4,True,True,10,10,10,10,0,0
+empuja,5,loot,True,True,4,4,True,True,12,12,12,12,0,0
+empuja,6,loot,True,True,4,4,True,True,12,12,12,12,0,0
+empuja,7,loot,True,True,4,4,True,True,14,14,14,14,0,0
+empuja,8,loot,True,True,4,4,True,True,14,14,14,14,0,0
+empuja,9,loot,True,True,4,4,True,True,16,16,16,16,0,0
+empuja,10,loot,True,True,4,4,True,True,16,16,16,16,0,0
+piedras,1,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,2,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,3,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,4,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,5,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,6,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,7,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,8,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,9,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+piedras,10,water,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+honda,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ladrillos,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+buscaminas,1,loot,True,True,4,4,True,True,8,8,8,8,0,0
+buscaminas,2,loot,True,True,4,4,True,True,8,8,8,8,0,0
+buscaminas,3,loot,True,True,4,4,True,True,10,10,10,10,0,0
+buscaminas,4,loot,True,True,4,4,True,True,10,10,10,10,0,0
+buscaminas,5,loot,True,True,4,4,True,True,12,12,12,12,0,0
+buscaminas,6,loot,True,True,4,4,True,True,12,12,12,12,0,0
+buscaminas,7,loot,True,True,4,4,True,True,14,14,14,14,0,0
+buscaminas,8,loot,True,True,4,4,True,True,14,14,14,14,0,0
+buscaminas,9,loot,True,True,4,4,True,True,16,16,16,16,0,0
+buscaminas,10,loot,True,True,4,4,True,True,16,16,16,16,0,0
+bombas,1,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,2,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,3,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,4,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,5,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,6,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,7,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,8,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,9,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+bombas,10,loot,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,1,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,2,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,3,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,4,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,5,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,6,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,7,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,8,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,9,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+flipper,10,pad,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+misiles,1,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,2,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,3,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,4,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,5,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,6,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,7,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,8,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,9,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+misiles,10,beacon,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,1,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,2,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,3,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,4,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,5,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,6,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,7,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,8,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,9,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+laberinto,10,loot,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,1,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,2,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,3,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,4,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,5,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,6,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,7,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,8,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,9,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+calle,10,water,True,True,4,4,True,True,8,8,8,8,20.23,20.23
+serpiente,1,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,2,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,3,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,4,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,5,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,6,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,7,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,8,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,9,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+serpiente,10,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,1,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,2,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,3,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,4,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,5,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,6,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,7,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,8,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,9,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+comecocos,10,goods,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,1,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,2,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,3,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,4,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,5,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,6,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,7,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,8,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,9,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+defensor,10,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,1,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,2,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,3,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,4,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,5,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,6,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,7,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,8,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,9,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+aviones,10,cargo,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,1,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,2,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,3,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,4,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,5,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,6,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,7,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,8,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,9,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+capsulas,10,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,1,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,2,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,3,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,4,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,5,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,6,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,7,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,8,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,9,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+modulo,10,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,1,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,2,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,3,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,4,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,5,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,6,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,7,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,8,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,9,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+campanas,10,gust,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,1,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,2,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,3,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,4,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,5,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,6,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,7,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,8,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,9,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+rayo,10,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,1,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,2,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,3,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,4,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,5,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,6,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,7,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,8,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,9,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+tunel,10,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+ciempies,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,1,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,2,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,3,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,4,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,5,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,6,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,7,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,8,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,9,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+meteoros,10,sight,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,1,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,2,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,3,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,4,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,5,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,6,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,7,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,8,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,9,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+neon,10,beacon,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,1,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,2,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,3,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,4,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,5,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,6,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,7,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,8,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,9,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
+escuadron,10,jet,True,True,4,4,True,True,8,8,8,8,20.27,20.27
