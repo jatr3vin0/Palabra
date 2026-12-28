@@ -165,3 +165,47 @@ I reviewed the pictures as contact sheets, including the other orientation for 0
 |8|14 · 5|Move a patch of moonlight from the full cup up to the pine. Pouring the water reveals a sleeping figure in the reflection.|
 |9|13 · 5|Put the grapes in a counterweight basket. Ride it to the press as the view opens toward the cross.|
 |10|17 · 5|Let the reinforced boot stomp in time with Grim. Each matching stomp raises a stone from the thorns toward the shield.|
+
+## Joined paths and shared opening · second viewing
+
+The first five and the earlier ten lowest marks overlap at 03. These are my new marks for the 14 distinct courses. I reviewed frame sheets sampled through the exit, with scripted movement and timed calls. A mark describes this run. It does not certify a physical phone or every possible fall. P is upright, L is sideways. Open the linked sheets on the preview Mac.
+
+|Path and new film|Old /10|Now /10|What I could see|
+|---|---:|---:|---|
+|[01 P](http://localhost:8169/audit/dec27/01-p.jpg)|6.5|8|Red roofs, the white bridge and two blue flights make clear chapters. The last turn leads straight to the prize. The dark runner still gets lost on tiles.|
+|[02 L](http://localhost:8169/audit/dec27/02-l.jpg)|7.5|8|Going from logs to flooded walkways to a raft feels like crossing a real swamp. Islands mark the next jump.|
+|[03 P](http://localhost:8169/audit/dec27/03-p.jpg)|5|7.5|The cart and water carry now lead through to the evening market in the recorded run. Neighbouring shopfronts are very similar.|
+|[04 L](http://localhost:8169/audit/dec27/04-l.jpg)|5.5|7.5|Lightning picks out the climb. The runner reached the high ledges but is small against the mountain.|
+|[05 P](http://localhost:8169/audit/dec27/05-p.jpg)|6|7.5|The shutter rush pays off quickly. The brown runner still merges with the brown track in sun.|
+|[26 L](http://localhost:8169/audit/dec27/26-l.jpg)|4|6.5|The roof run reaches the gate. Amber edges disappear against the next amber terrace. I'd light the next chimney on landing.|
+|[34 L](http://localhost:8169/audit/dec27/34-l.jpg)|4.5|7|White steps stand out in moonlight. I had to search for the small dark figure between them.|
+|[22 L](http://localhost:8169/audit/dec27/22-l.jpg)|4.5|7.5|The sapphire cave leads naturally to the turquoise flight. The outer lip of the last stone needs more light.|
+|[25 P](http://localhost:8169/audit/dec27/25-p.jpg)|4.5|7|Red curtains and gilded figures frame a clear exit. The court's upper floors still look alike.|
+|[07 P](http://localhost:8169/audit/dec27/07-p.jpg)|5|7|Dust and the cold blue flight break up the warm hall. The long sequence of identical doors makes distance hard to judge.|
+|[11 P](http://localhost:8169/audit/dec27/11-p.jpg)|5|6.5|The glowing circular exit reads immediately. Brass on brown makes the small player and shelf edges hard to separate.|
+|[14 L](http://localhost:8169/audit/dec27/14-l.jpg)|5|7|Lanterns stand out against the cool sky and the night crossing. More contrast under the lip of the bridge would help.|
+|[13 P](http://localhost:8169/audit/dec27/13-p.jpg)|5|7|The light on the hills and the sudden dark flight work together. The jump rings fade into the yellow grass.|
+|[17 P](http://localhost:8169/audit/dec27/17-p.jpg)|5|7|Flames silhouette the climb and then give way to a bright opening. Separate the torch glare from the gold landing cues.|
+
+### What happened to the old faults
+
+The old marks above describe the old app. For the joined run see gameplay commit `6abdf844` and [the opening and target lists](BACKPACK-COVERAGE.csv). Course movement is automated. I visually compared the sampled frames, including wrong and recovery frames. I did not operate a physical phone.
+
+|Earlier finding|New evidence and verdict|
+|---|---|
+|B1 first lesson costs a heart|Did not recur in 40 deliberate first misses on new saves. The first fork reported practice and the next decision had the same heart count. On 04 and 33 a movement hazard had already taken a heart before the first choice, including on the correct runs.|
+|B2 duplicate after flight|Did not recur on 01. The middle flight had *salta* at 93.8 and *derecha* at 95.7 in the first-miss trace. Play resumed and the next pair began with *gira*. The exit was *gira*, *abre*. Waiting without steering did not earn a win.|
+|B3 market chain loss|The paired run got through the market and the first-hour journey cleared it. I could not reproduce the precise cart overshoot and return from the old build. The new player following lights stalled much earlier. Leave the exact fall open.|
+|B4 guidance after a drop|Still open. The [stalled screens](http://localhost:8169/audit/dec27/timeouts.jpg) show why a successful tape alone is misleading. See reproduction below.|
+|B5 wrong last landing wins|The joined version first overcorrected. On 08 one missed last landing ended the run with three hearts going in. The flight could find no legal replacement because every word had already appeared three times. The shared path adapter now keeps a spaced third visit in reserve for short lists. [08 recovery](http://localhost:8169/audit/dec27/8-last.jpg) shows *salta* corrected and *pisa* earning the exit. On all 40 new saves one final miss cost one heart, and a separate correct landing won with two remaining.|
+|B6 voice says another word over the old strip|No conflicting five-back call found in the 31 recording. I compared the ordered voice starts with the picture decisions and landings. The course vocabulary changed, so this does not independently prove every old replay-button timing.|
+|C1 door parade|The old finish did not recur. There are stretches of play between short pairs or trios. The final flight has two scored landings on a clean run.|
+|C2 hero contrast|Still visible in daylight on 05. A narrow light edge on the coat and a darker contact shadow would preserve the painting.|
+
+**B4 reproduction.** Run `OUT=walk node scripts/inspect/road-walk.cjs 3 3 p` with the worker's course data. Walk follows the illuminated controls and makes intentional mistakes. Compare with the recorded movement film on the same course. On 03 the runner is still below the fountain after the lesson sign sequence. On 26 he faces the roof gap. On 14 he is just left of the ladder. No directional button is lit in those frames. The HUD keeps offering vocabulary even while the physical route is barely advancing. In the saved traces, 03, 04, 07, 11, 13, 14, 22, 25, 26 and 31 timed out at 0% on the bar. 17 and 34 reached 4%. This is a failure of the illuminated-controls strategy. A freely steering player can finish.
+
+At `src/quest/paths/road.gen.mjs` around 21302 the light side-view branch filters out left and right unless the character is already stuck. Movement then clears that state. The question clock near 21417 can advance without a new landing. The course owner should restore the first useful direction after a short idle interval and keep it until a useful movement or takeoff. Delay the next pair if the player is still at the same obstacle. Keep the answer side hidden. Test a stationary start, a short press, a dropped jump and the return from a wrong fork on each side course. No generated road code changed here.
+
+In the same imperfect runs, 01 and 05 won with a heart left, 02 and 08 lost. The twelve timeouts above are separate from those losses. The inspector exits successfully even for a timeout, so I used the saved outcome, trace and screenshot, not the process status.
+
+**Release film check.** All 40 course films reached an exit with zero ear-check failures. These start after an inspector-supplied six-card introduction. The final films show 679 decisions with the same 679 spoken targets in order, no overlapping starts and no adjacent repeats. This is separate from the four-profile test, which plays the real opening and uses the engine's actual mix. For the older review I inspected all 40 frame sheets. After the recovery change I rechecked the first five, the earlier ten weakest, and 08, 31, 38 and 40. The films are available on the preview Mac under `/audit/dec27/NN-p.jpg` for odd numbers and `NN-l.jpg` for even numbers, with matching JSON traces.
