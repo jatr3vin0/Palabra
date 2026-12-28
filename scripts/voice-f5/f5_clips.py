@@ -77,7 +77,7 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
 PRON = {"Yelmo": "Ielmo", "entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
-LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"],
+LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["arína", "aríina.", "arríina", "aríiina", "a ríina.", "aríina, "], "currículum": ["kurríikulum", "kurríkulum.", "ku rríikulum", "kurríiculum,"], "Séllala.": ["Séeyala.", "Sée yala.", "Séyala, ", "Séeyala"], "¡Púas!": ["Púuas.", "Púu as.", "Púas, ", "Púuaas"],
     "gis": ["jis", "jiis", "jís.", "hiss", "jiss."], "rehilete": ["reilete", "reiléte", "rei lé te", "re ilete."], "soya": ["sóya", "so ya", "sóia", "soia."], "pozole": ["posole", "posóle", "po só le", "posole."],
     "ciempiés": ["siempiés", "siem piés", "sié mpiés", "siempi és."], "tlacuache": ["tlacuáche", "tla cuache", "tlakuáche.", "atlacuache"], "hipopótamo": ["ipopótamo", "ipo pótamo", "ipopóotamo", "ipopótamo."], "oró": ["o ró", "oróo", "oró."], "tía": ["tíia", "tí a", "tía."]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
