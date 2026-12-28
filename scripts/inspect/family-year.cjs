@@ -76,7 +76,7 @@ async function family(phone, days, from) {
   let r32 = 1 + phone.charCodeAt(0) * 977 + (+process.env.SEED || 0) * 7919; const rnd = () => { r32 = (r32 * 48271) % 2147483647; return r32 / 2147483647; }, between = ([a, b]) => a + rnd() * (b - a);
   const log = fs.createWriteStream(path.join(OUT, phone + ".jsonl")), note = (o) => log.write(JSON.stringify(o) + "\n"), found = new Map(); let shots = 0;
   const fault = async (what, more = {}, pic = true) => { const key = what.replace(/\d+/g, "#").slice(0, 110), n = (found.get(key) ?? 0) + 1; found.set(key, n); if (n > 3) return; const f = pic && shots < 90 ? path.join(OUT, `${phone}-fault-${++shots}.png`) : null; if (f) await p.screenshot({ path: f, timeout: 9000 }).catch(() => {}); note({ fault: what, ...more, f }); console.log(phone, "FAULT", what.slice(0, 170), JSON.stringify(more).slice(0, 200)); };
-  await x.addInitScript(hands, VOICES); const p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = {}, born = {}; let wide = false;
+  await x.addInitScript(hands, VOICES); let p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = {}, born = {}; let wide = false;
   const until = async (f) => { for (let i = 0; i < 300; i++) { if (await p.evaluate(f).catch(() => false)) return; await p.waitForTimeout(100); } throw new Error("waited 30 s for " + String(f).slice(0, 120)); };
   const quiet = async (f, ...a) => { try { return await p.evaluate(f, ...a); } catch (e) { if (/Execution context|navigation|closed/.test(e.message)) return { gone: 1 }; throw e; } };
   const run = (ms) => quiet((n) => fam.run(n), ms), tap = (s) => quiet((q) => { const e = fam.tap(q); return e ? fam.name(e) : ""; }, s), where = () => quiet(() => fam.where());
@@ -214,7 +214,7 @@ async function family(phone, days, from) {
         if (s && !s.gone) last[name] = { ...s, how: dead ? "phone went off" : "closed" }; note({ day, name, when: new Date(when).toISOString(), wide, dead, did, ...s });
         if (day % 30 === 0 || (s && last["pic" + name] !== s.route && s.route % 10 === 0)) { last["pic" + name] = s?.route; await p.screenshot({ path: path.join(OUT, `${name}-day${String(day).padStart(3, "0")}-stop${s?.route}.png`), timeout: 9000 }).catch(() => {}); }
         await p.goto(U + "favicon.png");
-      } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }); await p.goto(U + "favicon.png").catch(() => {}); }
+      } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }, !/crashed|closed/.test(e.message)); if (/crashed|closed/.test(e.message)) { p = await x.newPage(); p.setDefaultTimeout(45000); } await p.goto(U + "favicon.png").catch(() => {}); }
     }
     if (day % 5 === 4) console.log(phone, "day", day + 1, H.who.map((n) => last[n] ? `${n}: stop ${last[n].route + 1}, words ${last[n].met}/${last[n].firm}, coins ${last[n].coins}` : `${n}: -`).join(" | "), `${total} games ${Math.round((Date.now() - t00) / 1000)} s`);
   }
