@@ -56,5 +56,26 @@ const voice = require("../../src/lib/voice");
     }
     console.log(n,"existing words, 40 paths,",checks,"pairs and flights");
   }
+  // A picture the player learned on the ground may never turn into an
+  // unfamiliar written answer in flight, even in the sparsest courses.
+  for (const k of [37,39]) {
+    const words=pathWords(k).slice(0,6);
+    for(let i=0;i<30;i++) {
+      const {config,pics}=linkPath(k,words,()=>{},pathWords);
+      const {runs,recall}=config.host;
+      assert.deepEqual(new Set(runs.flat()),new Set(words));
+      for(const w of words) assert.equal(runs.flat().filter(v=>v===w).length,3);
+      for(const group of [runs.at(-4),runs.at(-1),words]) {
+        const gates=recall(group,false);
+        assert.equal(gates.length,group.length);
+        for (const g of gates) {
+          assert.equal(g.options.length,2);
+          assert.equal(g.options.filter(o=>o.right).length,1);
+          assert.equal(!!g.options.find(o=>o.right).label,!pics[g.es]);
+        }
+      }
+    }
+  }
+  console.log("Two paintings and four written signs, 60 flight schedules");
   assert(sheets.size>0);
 })().catch(e=>{console.error(e);process.exitCode=1});

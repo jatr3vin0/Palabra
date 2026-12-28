@@ -272,7 +272,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   const recall = (texts: string[], weakest: boolean): PortalGate[] => {
     const met = own;
     const seen = met.filter(w => isPic(w.emoji) && !picFailed(w.emoji));
-    const canFly = new Set(seen.map(w => w.emoji)).size >= 3;
+    const canFly = new Set(seen.map(w => w.emoji)).size >= 2;
     const painted = (w: Word) => canFly && isPic(w.emoji) && !picFailed(w.emoji);
     const queue = texts.map(resolve).filter((w): w is Word => !!w);
     const rank = (w: Word) => {
@@ -299,13 +299,13 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
         if (choices.length === 3) break;
       }
       // Missing or visually ambiguous art cannot silently remove a landing.
-      if (choices.length < 3) return signs();
+      if (choices.length < 2) return signs();
       const options = choices.map(w => ({ w, draw: Math.random() })).sort((a,b) => a.draw-b.draw).map(({ w }) => ({
         right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
         paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
       }));
       if (!lanes.length) lanes.push(0, 1, 2);
-      const lane = lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
+      const lane = choices.length===2 ? side() : lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
       const [answer] = options.splice(options.findIndex(option => option.right), 1);
       options.splice(lane, 0, answer);
       return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false,false,options.length)}];
@@ -321,6 +321,24 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   };
   const sequence=[...own].sort((a,b)=>Number(!!pack?.missed.has(b.es))-Number(!!pack?.missed.has(a.es)));
   const runs=questionRuns(k,sequence.map(w=>w.es));
+  // A sparse bank can show a pair of paintings on foot but lacks a third
+  // painting for the air. Give its written cards the two-lane flights when
+  // possible. Swap identities across the entire schedule, keeping intervals,
+  // frequencies and any priority recalls. A two-picture flight also works.
+  const pictures = own.filter(w=>isPic(w.emoji) && !picFailed(w.emoji));
+  if (pictures.length < 3 && runs.length >= 4) {
+    const inFlight = new Set([...runs[runs.length-4], ...runs[runs.length-1]]);
+    const ink = own.filter(w=>!pictures.includes(w) && !inFlight.has(w.es) && !pack?.missed.has(w.es));
+    for (const w of pictures) {
+      if (!inFlight.has(w.es) || pack?.missed.has(w.es)) continue;
+      const swap = ink.pop();
+      if (!swap) break;
+      for (const row of runs) for (let i=0; i<row.length; i++) {
+        if (row[i]===w.es) row[i]=swap.es;
+        else if (row[i]===swap.es) row[i]=w.es;
+      }
+    }
+  }
   // Revisit shaky words on a later stretch without displacing unique words.
   for(const es of pack?.missed??[]) {
     if(runs.flat().filter(w=>w===es).length!==1) continue;

@@ -22,7 +22,7 @@ function install() {
   window.setup = ({ id, level, k, profile }) => {
     q.closeAll();
     q.fresh(0);
-    Object.assign(q.save(), { muted: true, basics: 1, gender: "boy" });
+    Object.assign(q.save(), { muted: true, basics: profile==="new" ? 0 : 1, gender: "boy" });
     if (profile !== "new") {
       const seeds = [
         ...q.words.filter((w) => w.emoji).slice(0, 70),
@@ -60,12 +60,29 @@ function install() {
     if (spec.replay) document.querySelector('[aria-label="Otra vez"]').click();
     else window.setup(spec);
     const start = Date.now();
+    let previousPress="", lastTouch=0;
     try {
       while (spec.k == null ? q.session() === before : !window.__path || window.__path === road) {
         await new Promise((r) => wait(r, 5));
         const m = document.querySelector("[data-meet]");
-        if (Date.now() - start > 12000) throw Error("Stuck " + m?.dataset.meet + " " + m?.dataset.now);
+        if (Date.now() - start > 12000) throw Error("Stuck " + m?.dataset.meet + " " + (m?.dataset.now||previousPress) + " "+[...cards].join(","));
         if (!m) continue;
+        if (m.dataset.meet === "basics") {
+          const step = m.querySelector("[data-now]");
+          const action = step?.dataset.now;
+          if (!action) throw Error("Empty control lesson");
+          cards.add(action);
+          const key = step.querySelector('[aria-label="' + action + '"]');
+          if (previousPress!==action || Date.now()-lastTouch>550) {
+            previousPress=action;
+            lastTouch=Date.now();
+            for (const kind of ["pointerdown", "pointerup"])
+              key.dispatchEvent(new PointerEvent(kind, { bubbles: true, pointerType: "touch" }));
+          }
+          // The course clock also owns the introductory walk and jump.
+          if (window.tick) window.tick();
+          continue;
+        }
         const es = m.dataset.now;
         if (m.dataset.meet === "see") {
           cards.add(es);

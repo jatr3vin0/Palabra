@@ -18,6 +18,9 @@ const url = process.env.QUEST_URL || 'http://127.0.0.1:8150/'
 async function film() {
   fs.mkdirSync(dir,{recursive:true})
   const b = await pw[engine].launch(), p = await b.newPage({viewport, isMobile:true, hasTouch:true})
+  // First two roads highlight a direction. Later platform courses rely on
+  // free movement, so replay their recorded input against its original layout.
+  if(process.env.HOUR) await p.addInitScript(require('../qa/course-layout.cjs'))
   const errs=[]
   p.on('pageerror',e=>{console.error(e.message); errs.push(e.message)})
   await p.addInitScript(()=>{
@@ -198,7 +201,7 @@ async function film() {
             requestAnimationFrame(drive)
           }
           drive()
-        },[rows,extra,!!process.env.SKIP,k===2,hands]);path=s.road
+        },[rows,extra,!!process.env.SKIP,k===2,hands&&(!process.env.HOUR||k<2)]);path=s.road
       }
       const age=s.now-since
       const detail=(s.screen.split(' ')[0])+' '+(s.beat||'')+' '+s.route+' '+s.wins
