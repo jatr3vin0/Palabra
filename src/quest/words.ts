@@ -64,7 +64,7 @@ export const CATS: Record<string, { es: string; en: string; emoji: string }> = {
   naturaleza: { es: "la naturaleza", en: "nature", emoji: "🌳" },
   animales: { es: "los animales", en: "animals", emoji: "🐑" },
   lugares: { es: "los lugares", en: "places", emoji: "🏰" },
-  colores: { es: "los colores", en: "colours", emoji: "🎨" },
+  colores: { es: "los colores", en: "colors", emoji: "🎨" },
 };
 
 /** Simple present-tense sentences: [id, es, en]. */

@@ -92,7 +92,7 @@ export const VILLAGES: Village[] = [
     pal: "desert", ground: ["#c9a96a", "#a07f48"], speck: "#8a6a38", decor: ["🪨", "🌵"],
     gate: { y: 2060, side: 1 },
     objs: lay([
-      ["la fuente", "the spring", "⛲", "splash", "La fuente tiene agua fresca.", "The spring has fresh water."],
+      ["la fuente", "the fountain", "⛲", "splash", "La fuente tiene agua fresca.", "The fountain has fresh water."],
       ["el león", "the lion", "🦁", "shake", "El león está atado.", "The lion is chained."],
       ["la montaña", "the mountain", "🗻", "pop", "La montaña es muy alta.", "The mountain is very tall."],
       ["el bastón", "the walking stick", "🦯", "shake", "El bastón me ayuda a subir.", "The walking stick helps me climb."],
