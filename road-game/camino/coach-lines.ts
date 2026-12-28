@@ -323,7 +323,7 @@ export const coachFixed:Record<string,string>={"Nada por los tres aros. Toca par
  "Siembra.":"Siembra la semilla.",
  "Enjuaga.":"Enjuaga la boca.",
  "Lanza.":"Lanza la piedra.",
- "Sellala.":"Séllala.",
+ "Sellala.":"Sella la hoja.",
  "Pasa sin ruido. 1 s.":"Pasa sin ruido.",
  "Pasa sin ruido. 2 s.":"Pasa sin ruido.",
  "Pasa sin ruido. 3 s.":"Pasa sin ruido.",

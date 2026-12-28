@@ -17,7 +17,7 @@ for(const raw of entries as any[]){
  /** one 120th of a second with the thumb of a person: the lit button is pressed about a sixth of a second later */
  const beat=()=>{
   s.lives=7;s.answerHearts=7;s.helped=true;clock++
-  if(clock%20===0){const now:string[]=s.picking||s.delay?[]:g.padCues();
+  if(clock%20===0){const now:string[]=s.picking||s.delay?[]:s.sag?['up']:g.padCues(); // (in a hammock the page lights the arrow up: host.ts)
    if(now.includes('up')&&clock%40===0)g.padJump()
    if(now.includes('down')&&clock%40===0)g.padDown()
    if(s.cart&&clock%60===0||!now.length&&clock%360===0)g.jump() // the page lights the jumps of a ride itself (host.ts); and a child presses something when nothing is lit
