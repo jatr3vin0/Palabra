@@ -36,6 +36,30 @@ Before the Cross, both the main page and a locked piece now show the immediate s
 `armory.cjs` tested the first locked state on all three sizes both ways and checked all six slots in each. The next picture was on screen, the return worked and the coin, gear, route and stage snapshot stayed identical. This fixture covers the road branch. Type check passed. Armor has no contract game ID. The separate Conecta checks passed 80/80 in each requested orientation.
 
 
+## Rotation and input
+
+**Repaired in `e1340de57`, build `af30f4ec87`.** Start Ahorcado 2 sideways and rotate upright after the board appears. The right end of the score row moved before Help and Power. Power stayed at x=608 on a 360 px display and x=635 on a 375 px display. The last off-screen sample was 98–141 ms after the turn. It happened in all three normal-speed Chromium attempts and all three WebKit attempts. [Before](../scripts/inspect/family/evidence/step/before/turn.jpg) · [After](../scripts/inspect/family/evidence/step/after/turn.jpg) · [Frame counts and positions](../scripts/inspect/family/evidence/step/turn.csv).
+
+[The shared dock](../src/quest/games/dock.ts#L10) previously polled every 200 ms. It now watches the viewport and the actual row and reconnects when a prompt is replaced. After the change, all six repeats had both buttons in their settled positions from the third measured frame. The type check and the two Ahorcado commands passed, 70 cases each.
+
+The control pass sent real browser input to the center of each enabled direction, action and power button, including controls identified only by an icon. The capture listener compared the target of each trusted press to the intended control. It also checked screen bounds. Both directions of the phone were exercised at all 550 levels per device. Vuelo has no matching pad or power button in this pass. Its flight input is on [the canvas](../src/quest/games/glide.ts#L602) and was exercised separately in the direct runs. This test measures delivery, not whether every possible action is useful at every instant.
+
+| Device | Levels with control warnings before | After | Presses in the repaired run |
+|---|---:|---:|---:|
+| A | 62 | 0 | 3,928 |
+| B | 98 | 0 | 3,940 |
+| C | 63 | 0 | 3,875 |
+
+All 252 original control warnings across 223 device-level combinations involved Power. Eleven games were affected. They were Ahorcado, Adivina, Deletrea, Crucigrama, Parejas, Conecta, Bandejas, Frases, Honda, Ladrillos and Flipper. [Full comparison](../scripts/inspect/family/evidence/step/pads.csv).
+
+**Still uncertain.** One immediate [rotation capture](../scripts/inspect/family/evidence/step/after/transient.jpg) on the final build showed a black playfield under the corrected HUD. This occurred in two of the three original Chromium captures and one of the three repaired captures. All had artwork after 700 ms. This is a screenshot taken during the turn, not proof of a persistent black screen. Check [QuestApp.tsx line 545](../src/quest/QuestApp.tsx#L545) and [engine.ts lines 287–292](../src/quest/engine.ts#L287), where changing the canvas dimensions clears its pixels before repaint. These files are outside my scope.
+
+## Contracts and wrong answers
+
+Both the armor build and the dock build ran the unmodified full game contract suite with `LEVELS=1-10`, `VIEW=p` and `VIEW=l`. Each build passed **4,291 upright and 4,291 sideways**, with a successful correct-play case for every level. A separate forced-wrong run on each age and each of the 544 previously unreached levels ended in **2,720 losses, zero wins, zero progress**. This includes nine games whose special inputs can bypass the generic mistake picker. The tests show what these strategies do. They cannot exclude every lucky guess or prove a person learned Spanish.
+
+Two long WebKit forced-miss sessions threw InvalidStateError at the transition into Crucigrama 7 and Bandejas 1. The interrupted cases finished on resumption. Opening each in a fresh context at normal speed three times with the wrong-answer driver produced three mistakes, three penalties, zero progress and an ordinary loss each time. **Not proven as game faults.** [Six timed outcomes](../scripts/inspect/family/evidence/step/realtime.jsonl) · [Crucigrama](../scripts/inspect/family/evidence/step/8-crucigrama-7-D-1.jpg) · [Bandejas](../scripts/inspect/family/evidence/step/5-bandejas-1-D-1.jpg).
+
 ## Historical record only
 
 The results below predate this merge. The retest above supersedes them.
