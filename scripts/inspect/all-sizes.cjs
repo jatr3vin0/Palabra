@@ -17,10 +17,11 @@ async function keysAndMouse(p, W, H) {
   await p.addInitScript(() => { let vt = 1000, q = [], n = 0; performance.now = () => vt; window.requestAnimationFrame = (f) => { q.push([++n, f]); return n; }; window.cancelAnimationFrame = (i) => { q = q.filter((x) => x[0] !== i); }; window.frames_ = (k) => { while (k--) { vt += 16.7; const c = q; q = []; for (const [, f] of c) f(vt); } }; setInterval(() => { if (!window.manual) window.frames_(1); }, 16);
     HTMLMediaElement.prototype.play = function () { setTimeout(() => { this.dispatchEvent(new Event("playing")); setTimeout(() => { this.onended && this.onended(new Event("ended")); this.dispatchEvent(new Event("ended")); }, 20); }, 2); return Promise.resolve(); }; });
   await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/"); await p.waitForFunction(() => window.__quest); await p.evaluate(() => { __quest.closeAll(); for (let i = 0; i < 4; i++) __quest.learn(i); });
-  const ids = only ? only.split(",") : await p.evaluate(() => [...__quest.games]), shots = []; if (!ids.length) throw Error("no games: nothing was looked at");
+  const ids = only ? only.split(",") : await p.evaluate(() => [...__quest.games]), shots = []; let bar = ""; if (!ids.length) throw Error("no games: nothing was looked at");
   for (const [k, id] of ids.entries()) {
     cur = id; await p.evaluate(([id, l, girl]) => { window.manual = false; const q = __quest; q.closeAll(); q.save().gender = girl ? "girl" : "boy"; if (id === "aventura") q.pickLevel(0, l - 1); else q.play(id, undefined, undefined, l); }, [id, +lv, k % 2]);
     await p.waitForFunction(() => __quest.session() && (!__quest.ready || __quest.ready()), null, { timeout: 15000 }).catch(() => { bad++; console.log("NOT READY", id); });
+    const old = await p.evaluate((was) => { const e = document.querySelector("[data-ask]"), now = e?.textContent.trim() || ""; return was && now === was ? now : ""; }, bar); if (old) { bad++; console.log(id, "OLD QUESTION of the game before: " + old); }
     await p.evaluate(async () => { window.manual = true; for (let i = 0; i < 24; i++) { frames_(5); await new Promise((r) => setTimeout(r, 10)); }
       // play until an answer has been given and the next question stands on the board
       for (let i = 0; i < 110; i++) { const c = __quest.session(); if (!c || c.over || (c.correct >= 1 && !c.cruising && c.cur && i > 40)) break; if (i % 2 === 0) try { if (c.scene.listening?.()) c.scene.resume(); c.scene.solve?.(); } catch { } frames_(4); await new Promise((r) => setTimeout(r, 8)); } });
@@ -32,6 +33,7 @@ async function keysAndMouse(p, W, H) {
       return { out, small, over, glass: +glass.toFixed(2) }; }, [W, H]);
     const say = [r.out.length && "OUT " + r.out.join(","), r.small.length && "SMALL " + r.small.join(","), r.over.length && "OVER " + r.over.join(","), r.glass < .97 && "BARE " + r.glass].filter(Boolean).join(" · "); if (say) { bad++; console.log(id, say); }
     const f0 = mouse && await keysAndMouse(p, W, H); if (f0) { bad++; console.log(id, f0); }
+    bar = await p.evaluate(() => { const e = document.querySelector("[data-ask]"); return e?.textContent.trim() || ""; });
     const f = await p.screenshot({ type: "jpeg", quality: 82 }); fs.writeFileSync(`${dir}/${id}.jpg`, f); shots.push([id, f]);
   }
   const cols = W > H ? 4 : 7, w = W > H ? 440 : 250, per = W > H ? 28 : 28, pg = await (await b.newContext({ viewport: { width: cols * (w + 6) + 6, height: 400 } })).newPage();

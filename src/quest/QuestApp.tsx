@@ -324,6 +324,7 @@ export function QuestApp(): ReactNode {
     setDpadOn(!!def.dpad);
     setScreen("play");
     setHud(null);
+    setPrompt(null); // a game that starts straight from another one never shows the question of the last one (seen in Safari's pictures, 28 Dec)
     setPathRun(null);
     openSession(id, !!def.exam);
     setCorrection(null);
