@@ -517,7 +517,7 @@ export function QuestApp(): ReactNode {
         else if (k === "card") showGrant([{ type: "card", id: v ?? "casa", dup: false, rarity: "golden" } as never]);
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
-      road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setMeet(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setMeet(null); setWorld(false); setStation(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -950,8 +950,8 @@ export function QuestApp(): ReactNode {
               const go = (game: string, level: number) => doNext({ kind: "game", i, game, level });
               const next = nextStep(), ready = canTravelOn(i);
               return (
-                <div data-station-id={st.id} className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
-                  <div className="flex items-center gap-3">
+                <div data-station-id={st.id} className="absolute inset-x-3 bottom-3 z-20 flex max-h-[96%] flex-col rounded-[28px] bg-white/97 p-4 shadow-2xl">
+                  <div className="flex shrink-0 items-center gap-3">
                     <Art n={`st${i + 1}`} px={92} e={st.icon} />
                     <div className="min-w-0 flex-1">
                       <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT}</div>
@@ -960,13 +960,14 @@ export function QuestApp(): ReactNode {
                     </div>
                     <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
                   </div>
-                  <div className="mt-2 flex items-center gap-2">
+                  <div className="mt-2 flex shrink-0 items-center gap-2">
                     {i > 0 && i < STATION_COUNT - 1 && <Wins n={winsAt(i)} size={34} />}
                     <span className="text-[20px] font-bold text-slate-600">📚</span>
                     <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${(pr.learned / Math.max(1, pr.total)) * 100}%` }} /></div>
                     <span className="text-[18px] font-bold text-slate-500">{pr.learned}/{pr.total}</span>
                   </div>
-                  <div className="mt-2 grid gap-2 [[data-wide]_&]:grid-flow-col [[data-wide]_&]:auto-cols-fr">
+                  {/* only the games move: the way out stays where a small thumb can find it, on every phone */}
+                  <div className="pointer-events-auto mt-2 grid min-h-0 gap-2 overflow-y-auto overscroll-contain [[data-wide]_&]:grid-flow-col [[data-wide]_&]:auto-cols-fr">
                     {games.map((gid) => {
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
                       const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game;
@@ -998,7 +999,7 @@ export function QuestApp(): ReactNode {
                       );
                     })}
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex shrink-0 flex-wrap gap-2">
                     {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
                     {i < STATION_COUNT - 1 && <button className={ready ? BTN1 + " pal-next" : BTN2} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>{ready ? "🏃" : "🔒"} Camino</button>}
                     <button className={BTN2} onClick={close}>Volver</button>

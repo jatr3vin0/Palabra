@@ -24,7 +24,7 @@ export const hamburguesa: GameDef = {
 const width = 13,
   base = 5,
   pitch = 102,
-  plateY = 852,
+  plateY = 836,
   X = (p: number) => 48 + 52 * (p % width),
   Y = (p: number) => 298 + pitch * Math.floor(p / width);
 const dirs: Dir[] = ["left", "up", "down", "right"],
@@ -67,7 +67,7 @@ function label(g: G, t: string, x: number, y: number, size = 24, col = "#fff4cf"
 }
 // Fill the space between the orders and the bottom controls with the
 // five working shelves. The plate shelf stays below the last ladder.
-const viewY = () => stage.wide ? .68 : .81;
+const viewY = () => stage.wide ? .68 : .7; // the plates stand above the thumb buttons: every finished burger can be seen (28 Dec 2026)
 const kitchenY = (y:number) => 170 + viewY() * y;
 export function kitchen(c: GameCtx, radio = false) {
   c.manualEnd = true;
