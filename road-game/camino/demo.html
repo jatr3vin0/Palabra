@@ -9905,7 +9905,7 @@ mensaje|Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.|Llev
                                                                                        
 function platform(course         ,seed       ,send                               ,armor           ={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={helped:false,jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={dove:undefined                                                               ,doves:0,helped:false,jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[]                    ,
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -10327,6 +10327,35 @@ function platform(course         ,seed       ,send                              
   down()
  }
  let wrongTime=0,selectedPush=-1,caught=0 // caught = the direction of the thumb when he was stopped at the lit spot
+ // THE DOVE. Some steps can only be done once (a cape flight, a shelf that needs the last ride): whoever fell off after it could
+ // never come back, and a child does fall off (roads 3, 15 and 25, 28 Dec). So whoever keeps trying for twenty seconds without
+ // coming any nearer is carried to one stride before the lit step. That last stride stays his own.
+ let nearest=Infinity,trying=0,sought='',from=0
+ function lost(dt       ,axis       ){
+  if(s.cart||!s.engaged)return false
+  const g=goal(),key=s.n+'-'+s.phase
+  if(key!==sought){sought=key;nearest=Infinity;trying=0;from=s.x}
+  const [x,y]=spot(),far=Math.abs(x-s.x)+1.5*Math.abs(y-s.y)
+  if(far<nearest-.4&&s.ground){nearest=far;trying=0}
+  if(axis||!s.ground)trying+=dt
+  if(trying<20||!s.ground)return false
+  trying=0
+  const back=from<x?-1:1,own=g[3]==='push'||g[3]==='throw'||g[3]==='toss'
+  let best                          ,least=Infinity
+  for(const o of own?[0,.3,-.3,.8]:[1.1,.8,1.5,.5,2,.2,2.8,-.6,-1.1]){
+   const u=x+o*back
+   if(u<.8||u>zone().width-.8)continue
+   const f=floor(u,y+.2)
+   if(f<0||y-f>2.9||floor(u-.35,f)!==f||floor(u+.35,f)!==f)continue
+   if(items[s.room].some(p=>!p.taken&&['fire','thorn','ice','spike','bug','sackMob'].includes(p.art)&&near2(p,u,f)))continue
+   const cost=(y-f)*1.4+Math.abs(o)*.2
+   if(cost<least){least=cost;best=[u,f]}
+  }
+  if(!best||Math.abs(best[0]-s.x)+Math.abs(best[1]-s.y)<1.6)return false
+  s.dove={x:s.x,y:s.y,to:best,age:0};s.doves++;send('dove')
+  return true
+ }
+ const near2=(p                    ,x       ,y       )=>Math.abs(p.x-x)<.9&&Math.abs(p.y-y)<.9
  function step(dt       ,axis       ,hold=false){
   if(s.done||s.picking)return
   if(s.paired&&!ready)populate()
@@ -10334,6 +10363,15 @@ function platform(course         ,seed       ,send                              
   s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun']         )s[k]=Math.max(0,s[k]-dt);
   if(s.delay)return;
+  if(s.dove){
+   const {x,y,to}=s.dove,u=s.dove.age=Math.min(1,s.dove.age+dt/1.3),f=u*u*(3-2*u)
+   s.x=x+(to[0]-x)*f;s.y=y+(to[1]-y)*f+1.6*Math.sin(Math.PI*u);s.vx=s.v=0;s.ground=false;s.dir=Math.sign(to[0]-x)||s.dir
+   if(u===1){
+    s.dove=undefined;position(...to);s.recoverUntil=Math.max(s.recoverUntil,s.clock+2.2)
+    if(s.chaser>=0){s.chaser=Math.max(0,s.x-6);s.chaseDelay=1.2}
+   }
+   return
+  }
   // The splash must not turn one held direction into a second fall.
   if(bank){
    if(s.buffer||axis*bank<0)bank=0
@@ -10521,7 +10559,8 @@ function platform(course         ,seed       ,send                              
   s.wall=Math.max(0,s.wall-dt);
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(!s.paired&&s.echo===2){s.echo=0;earn();return}}
-   if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
+   // On the shelf an egg is not to be jumped with. Whoever fell off the shelf has no other way up again (road 3, the kitchen).
+   if(s.carry==='egg'&&!(s.paired&&y>s.y+.9)){miss(false,'No saltes con el huevo',false,true);return}
    s.v=s.boost>.56?19.7:s.coyote?((s.cavern||s.abyss&&s.phase===2)&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.v=Math.max(s.v,padLift);padLift=s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
@@ -10626,6 +10665,7 @@ function platform(course         ,seed       ,send                              
   if(s.ground){s.y=base;s.v=s.jumps=0}
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
+  if(s.paired&&lost(dt,axis))return
   if(s.paired&&!s.cart){
    for(const p of items[s.room]){
     if(p.taken)continue
@@ -10852,7 +10892,8 @@ function platform(course         ,seed       ,send                              
  // The arrows are directions to the next physical step, after the
  // language decision. Leave a thumb time to lift at a ledge or prop.
  let ledge                    
- function footing(){
+ // Where he has to stand for the lit step.
+ function spot()                {
   let [x,y,,op,end]=goal()
   if(op==='bird'||op==='catch')x=goals()[s.phase][0]
   if(op==='toss')x=end 
@@ -10865,6 +10906,11 @@ function platform(course         ,seed       ,send                              
    for(let i=0;i<12&&floor(back,y)<y-.4&&(x+s.pushed-back)*d>.2;i++)back+=d*.1
    x=(s.x-back)*d>1.16||Math.abs(s.y-y)>.78?back:end 
   }
+  return [x,y]
+ }
+ function footing(){
+  const [,,,op,end]=goal()
+  let [x,y]=spot()
   // Use the nearest reachable shelf on a tall climb.
   if(s.ground)ledge=undefined
   if(y>s.y+4.45&&s.ground&&!s.water){
@@ -12365,6 +12411,10 @@ function sideView(c                         ,g                            ,W    
   c.save();c.translate(X(s.x-s.dir*.47),Y(s.y+.52));c.scale(s.dir,1)
   c.rotate(open?-1.08:.15*Math.sin(7*t))
   painter.prop(c,'coat',size*(open?2.24:1.09),size*1.71,t);c.restore()
+ }
+ if(s.dove&&painter){
+  c.save();c.translate(X(s.x),Y(s.y+2.35+.12*Math.sin(t*9)));c.scale(s.dir<0?-1:1,1)
+  painter.prop(c,'dove',size*2.5,size*2.1,t);c.restore()
  }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
  at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
