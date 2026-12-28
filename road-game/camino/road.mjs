@@ -20598,16 +20598,19 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // after three minutes and played the second half without a word of Spanish. So the walker's own
  // speed tells how long the road still is, and the questions are spread over that time.
  const ahead=()=>{const part=s.awarded/tasks.length;return part<.12||played<30?0:played/part-played}
- const spare=()=>turns.length>1&&deck.length>=6?Math.min(3-added,Math.floor((22-planned)/2)-added):0
+ const spare=()=>turns.length>1&&deck.length>=5?Math.min(4-added,Math.floor((22-planned)/2)-added):0
  const spread=()=>Math.min(40,ahead()/Math.max(1,turns.length+Math.max(0,spare())))
  const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return far>22?far:base}
  // A slow walker gets old words again in between (at most 24 questions on a road, the extra landings at the exit included). Each extra pair
  // must be old, spaced and already tried. The last group stays for the exit.
  function lateReview(){
-  if(tasks.length-s.awarded<(side?3:4)||deck.length<6||turns.length===1&&deck.length<7)return
-  const most=ahead()/turns.length>35?4:3
-  const pair=deck.filter(w=>shownHere.has(w)&&count(w)<most&&!recent.includes(identity(w))&&!turns[0].includes(w)&&!cooldown(w))
-   .sort((a,b)=>Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,2)
+  if(tasks.length-s.awarded<(side?3:4)||deck.length<5)return
+  // Never the word just asked and never one spoken a moment ago. All the rest is a wish, not a wall:
+  // with six words in the lesson no pair was ever "rested" enough, and road 25 went two minutes without a question.
+  const most=ahead()/turns.length>35?4:3,last=recent[recent.length-1]
+  const tired=(w       )=>Number(recent.includes(identity(w)))+Number(turns[0].includes(w))
+  const pair=deck.filter(w=>shownHere.has(w)&&count(w)<most&&!cooldown(w)&&identity(w)!==last)
+   .sort((a,b)=>tired(a)-tired(b)||Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,2)
   if(pair.length===2){turns.unshift(pair);added++}
  }
  // Match each course's native distance to eight stretches of action.
@@ -21655,7 +21658,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval()
     &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
   if(ready&&spare()>0&&ahead()/turns.length>24)lateReview()
-  else if(ready&&turns.length===1&&added<Math.min(3,Math.floor((22-planned)/2))&&(ahead()>24||playTime<19.3))lateReview()
+  else if(ready&&turns.length===1&&added<Math.min(4,Math.floor((22-planned)/2))&&(ahead()>24||playTime<19.3))lateReview()
   if(ready&&turns.length>1){
    const group=turns.shift() 
    if(turns.length===3&&!flown&&group.every(w=>shownHere.has(w))&&deck.length>=4){
