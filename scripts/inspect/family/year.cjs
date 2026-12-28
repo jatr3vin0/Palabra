@@ -405,7 +405,7 @@ async function play() {
         continue
       if (await sequence({ s, notes, fail, touch, wait, log })) continue
       if (st || s.g) {
-        const pics = s.pics.filter((x) => x.w > 27),
+        const pics = s.pics.filter((x) => x.w > 27 && (age !== '5' || !x.ink)),
           target = pics.find((x) => x.id === s.img)
         const options = pics.filter((x) => x.id !== s.img)
         const blind = process.env.BLIND

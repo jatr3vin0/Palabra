@@ -60,6 +60,41 @@ Both the armor build and the dock build ran the unmodified full game contract su
 
 Two long WebKit forced-miss sessions threw InvalidStateError at the transition into Crucigrama 7 and Bandejas 1. The interrupted cases finished on resumption. Opening each in a fresh context at normal speed three times with the wrong-answer driver produced three mistakes, three penalties, zero progress and an ordinary loss each time. **Not proven as game faults.** [Six timed outcomes](../scripts/inspect/family/evidence/step/realtime.jsonl) · [Crucigrama](../scripts/inspect/family/evidence/step/8-crucigrama-7-D-1.jpg) · [Bandejas](../scripts/inspect/family/evidence/step/5-bandejas-1-D-1.jpg).
 
+## Previously unreached levels
+
+The direct sweep covered the ten levels of 55 games minus the six previously reached level ones in Aviones, Piedras, Simón, Frases, Ahorcado and Conecta. That gives **544 per age**, 2,720 completed runs. It used the new merge build before the dock repair. The two full sets of contracts and control comparisons above cover the subsequent changes. The fresh journeys below use the repaired build.
+
+| Age | Levels | Wins | Losses | Mistakes in scored runs | Interruption taps | Forced-wrong losses |
+|---|---:|---:|---:|---:|---:|---:|
+| 5 | 544 | 238 | 306 | 1,232 | 6,156 | 544 |
+| 6 | 544 | 178 | 366 | 1,323 | 10,050 | 544 |
+| 8 | 544 | 516 | 28 | 463 | 5,804 | 544 |
+| 14 | 544 | 329 | 215 | 1,041 | 5,927 | 544 |
+| Adult | 544 | 535 | 9 | 274 | 5,807 | 544 |
+
+[Every age and level](../scripts/inspect/family/evidence/step/grid.csv) · [Original alerts and repeat counts](../scripts/inspect/family/evidence/step/alerts.json)
+
+The opening part of each case used browser touches, rotated the viewport, closed the actual page and opened the same origin again. I recorded 33,744 presses including repeated taps and off-target attempts when a visible option was available. The scored part used the contract's direct learned bank, muted, with accelerated game frames, simulated movement slips and wrong choices. The age-specific base error probabilities were 34%, 41%, 11%, 26% and 7%. Game-specific drivers do not all use the same choice function. These are stress results, not estimates of children's ability. A re-launch starts the level explicitly. This does not prove automatic mid-level restoration or a finger-only playthrough of every level. The forced-miss counters came from separate attempts in the opposite orientation with 8,043 actual recorded mistakes.
+
+**18 initial alerts in WebKit.** Two page load timeouts on Aventura 1 and sixteen cases with asset load errors around a quick close. Each device-level pair got three repeats with the same orientation, real clock interruption and reopen, followed by a separate simulated scored run. All 54 repeats finished without those errors. For the two aborted plays the table uses the first completed repeat. The alerts remain in the evidence. No game fault was proven by those errors.
+
+### Reproducing the direct sweep
+
+Run from the repo root with Playwright available, a fresh static build and `QUEST_URL` set to the server. Keep this isolated from the journey profiles. These are the commands for one age. Repeat with 5, 6, 8, 14 and adult. The first command can resume after a browser stop.
+
+```sh
+f=scripts/inspect/family
+out=/tmp/palabra-family-check
+age=8
+node "$f/levels.cjs" "$out/grid" "$age"
+node "$f/mistakes.cjs" "$out/miss" "$age"
+for n in 1 2 3; do
+  RECHECK="$out/grid" node "$f/levels.cjs" "$out/retry$n" "$age"
+done
+```
+
+`turn.cjs <dir> 6` and `turn.cjs <dir> 8` run the six timed rotations. `pads.cjs <dir> A` runs the control sweep, also run it with B and C. `check-grid.cjs <out>` compares the results. It expects directories pads and pads-fixed, and full contract stdout files all-p, all-l, final-p, final-l with matching .status files for process exit codes. The two runs were before and after the dock repair.
+
 ## Historical record only
 
 The results below predate this merge. The retest above supersedes them.

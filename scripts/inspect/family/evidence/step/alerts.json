@@ -1,0 +1,128 @@
+[
+  [
+    "5",
+    "carriles/6",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/column.webp.",
+    3,
+    3
+  ],
+  [
+    "5",
+    "zona/1",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/jetblue.webp.",
+    3,
+    3
+  ],
+  [
+    "5",
+    "aventura/1",
+    "page.goto: Timeout 30000ms exceeded.",
+    3,
+    3
+  ],
+  [
+    "5",
+    "aventura/2",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/icon-aventura.webp.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "simon/7",
+    "TypeError: Load failed /127.0.0.1:18374/hero/cast/ogro-2.webp.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "aventura/1",
+    "page.goto: Timeout 30000ms exceeded.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "aventura/2",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/doorgold.webp.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "pildoras/10",
+    "TypeError: Load failed /127.0.0.1:18374/hero/emo.webp?v=61cf5214683a0c55.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "flipper/9",
+    "TypeError: Load failed /127.0.0.1:18374/pictos/s1100.webp?v=48dd518457360c73.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "misiles/2",
+    "TypeError: Load failed /127.0.0.1:18374/hero/pose/girl-side.webp?v=c96b207c069cf4c7.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "laberinto/8",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/star.webp.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "calle/4",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/lilypad.webp.",
+    3,
+    3
+  ],
+  [
+    "8",
+    "escuadron/9",
+    "TypeError: Load failed /127.0.0.1:18374/hero/pose/boy-front.webp?v=2b63d3771d0676b3.",
+    3,
+    3
+  ],
+  [
+    "adult",
+    "zona/4",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/balloons.webp.",
+    3,
+    3
+  ],
+  [
+    "adult",
+    "aventura/1",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/starblock.webp.",
+    3,
+    3
+  ],
+  [
+    "adult",
+    "gemas/3",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/wasp1.webp.",
+    3,
+    3
+  ],
+  [
+    "adult",
+    "escalada/7",
+    "TypeError: Load failed /127.0.0.1:18374/pictos/s1400.webp?v=394172f10563267e.",
+    3,
+    3
+  ],
+  [
+    "adult",
+    "empuja/6",
+    "TypeError: Load failed /127.0.0.1:18374/hero/art/bush.webp.",
+    3,
+    3
+  ]
+]
