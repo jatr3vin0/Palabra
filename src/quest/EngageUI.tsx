@@ -94,6 +94,7 @@ let seenHour = 0;
 export function GoldenRibbon() {
   const [, tick] = useState(0), born = useRef(0);
   useEffect(() => { const h = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(h); }, []);
+  // Upright it stands above both rows of thumb buttons (it lay behind the lightning, 28 Dec), sideways between them.
   // In a game the star chip glows instead: a ribbon at the bottom lay over letters and buttons (25 Dec). It shows once, for the first seconds of the hour.
   const total = useRef(0), g = E().goldenUntil;
   if (!goldenActive()) return null;
@@ -101,7 +102,7 @@ export function GoldenRibbon() {
   if (now() - born.current > 3500) return null;
   const left = Math.max(0, Math.ceil((E().goldenUntil - now()) / 1000));
   return (
-    <div className="pointer-events-none absolute bottom-[26px] left-1/2 z-20 -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
+    <div className="pointer-events-none absolute bottom-[262px] left-1/2 z-20 [[data-wide]_&]:bottom-[26px] -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
       ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
     </div>
   );

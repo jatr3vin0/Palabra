@@ -60,6 +60,8 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => (
  * A path fills the WHOLE screen, upright and sideways (docs/DESIGN-PATHS.md, "Full frame"). The scene is drawn edge to edge; hearts,
  * the spoken instruction and the thumb buttons float over it. The button that does the job lights up, so nobody has to read a button's name.
  */
+/** Hearts, word bar and hints grow on a tablet and a computer as they do in the games; on every phone this is 1. */
+const grown = (s: { w: number; h: number }) => Math.max(1, Math.min(1.7, s.w > s.h ? s.h / 480 : s.w / 500));
 export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack; k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
@@ -72,7 +74,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   const front = (word: string): Tile[] => { const w = BY_ES.get(word); return word ? [{ es: word, en: w?.en.split(/[;,(]/)[0].trim() ?? "", pic: w?.emoji ?? "", word: w, order: false, key: word, help: w && rec(w.id).box < 2 ? 2 : 1 }] : []; };
   const cut = useRef<(line: string, word: string, card: boolean) => { at: number; of: Tile[][]; lead: Tile[] }>(() => ({ at: 0, of: [], lead: [] }));
   cut.current = (line, word, card) => {
-    const wide = size.w > size.h, room = (card ? size.w * 0.86 : wide ? size.w - 360 : size.w - 92) / 0.86, own = front(word); // letters shrink by a seventh at most
+    const wide = size.w > size.h, w = size.w / grown(size), room = (card ? w * 0.86 : wide ? w - 360 : w - 92) / 0.86, own = front(word); // letters shrink by a seventh at most
     const inside = own.length > 0 && tiles(line, 99).of.some((g) => g.some((t) => says(t, word))), lead = inside ? [] : own;
     return { ...tiles(line, MAX, room - lead.reduce((k, t) => k + broad(t, wide), 0), wide), lead };
   };
@@ -142,6 +144,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = st?.scene === "secret"
     ? Math.max(56, Math.min(u * (wide ? .84 : 1.1), size.h * (wide ? .239 : .135)))
     : wide ? u : Math.min(u * 1.24, size.h * 0.155);
+  const big = grown(size);
   const lit = (p: string) => !!st && !st.portal && st.press.split(" ").includes(p), hold = lit("hold");
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
@@ -206,7 +209,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   const words = chip && (
     <button ref={chipBox} aria-label="Escuchar otra vez"
       onPointerUp={e => { if (e.isPrimary && e.button === 0) again(); }}
-      onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`}
+      onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`} style={wide ? undefined : { zoom: big }}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
       <span className={`flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
       <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
@@ -227,7 +230,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
         </div>
         <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />
       </div>
-      <div className={`pointer-events-none absolute left-2 right-2 flex items-center ${wide ? "top-[23px]" : "top-[26px]"}`} data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? 1 : Math.min(1, size.w / 393) }}>
+      <div className={`pointer-events-none absolute left-2 right-2 flex items-center ${wide ? "top-[23px]" : "top-[26px]"}`} data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? big : size.w < 393 ? size.w / 393 : big }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
         {/* everything that keeps him alive in one box: hearts, shield, helmet */}
         <div data-lives={st?.lives} className={`flex h-[46px] shrink-0 items-center gap-1.5 rounded-2xl px-2 text-[20px] ${glass}`}>
@@ -240,9 +243,9 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
       </div>
 
       {!wide && words}
-      {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5">{more}</div>}
+      {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5" style={{ zoom: big }}>{more}</div>}
       {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
-        <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: wide ? "57.5%" : "55%" }}><div className="max-w-full rounded-[26px] bg-[#07123a]/80 px-4 py-2 ring-2 ring-white/25"><Strip tiles={of} wide={false} size={wide ? 1.45 : 1.5} /></div></div>
+        <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: wide ? "57.5%" : "55%" }}><div style={{ zoom: big }} className="max-w-full rounded-[26px] bg-[#07123a]/80 px-4 py-2 ring-2 ring-white/25"><Strip tiles={of} wide={false} size={wide ? 1.45 : 1.5} /></div></div>
       ); })()}
 
       {pads && (

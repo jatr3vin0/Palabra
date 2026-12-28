@@ -170,12 +170,15 @@ export function drawingSurface(g: G) {
 /** Thumb buttons, in real pixels: never smaller than a thumb. The same size for every game and, in PathGame, for every path. */
 export const padSize = (w: number, h: number) => (h > w ? Math.min(96, Math.max(72, w * 0.205)) : Math.min(96, Math.max(72, h * 0.27)));
 
+/** How big hearts, goal and word are. Sideways the width counts too: on an iPhone SE (667 wide) the "?" lay on the goal, "1/" instead of "1/8". */
+const hudSize = (w: number, h: number, upright: boolean) => Math.min(1.35, upright ? w / 393 : Math.min(h / 323, w / 715));
+
 /**
  * The two HUD rows (hearts, word) in real pixels. Upright: one under the other. Sideways: next to each other in one strip, because a second row
  * would cost a fifth of the height. ox/oy = pixels per HUD unit of the stretched layer, z = pixels per unit we want.
  */
 function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: number, upright: boolean) {
-  const x0 = (w - 720 * ox) / 2, k = Math.min(1.35, upright ? w / 393 : h / 323);
+  const x0 = (w - 720 * ox) / 2, k = hudSize(w, h, upright);
   const rows = upright
     ? [{ l: 8, t: 7, r: w - 8, z: 0.84 * k }, { l: 8, t: 7 + 50 * k, r: w - 8, z: 0.74 * k }]
     : [{ l: 8, t: 6, r: w * 0.46, z: 0.84 * k }, { l: w * 0.46 + 8, t: 2, r: w - 8, z: 0.68 * k }];
@@ -267,7 +270,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       const full = w / (s * 720);
       scaleX = full;
       stage.wide = !upright;
-      const small = Math.min(1.35, upright ? w / 393 : h / 323), note = NOTE * small;
+      const small = hudSize(w, h, upright), note = NOTE * small;
       if (upright) {
         // The same rule as sideways: the first row the game uses begins under the word and the strip of the last answer. The sky above it goes on behind the hearts.
         plainStage();

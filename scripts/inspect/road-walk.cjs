@@ -131,7 +131,7 @@ async function trip(){
  try{
   fs.mkdirSync(out,{recursive:true})
   const resume=env.RESUME&&+a>1?JSON.parse(fs.readFileSync(path.join(env.RESUME,id+'-'+(+a-1)+'.save'))):null
-  const p=await browser.newPage({storageState:resume?.storage,viewport:o==='p'?{width:393,height:750}:{width:741,height:323},deviceScaleFactor:+(env.DPR||.4),hasTouch:true,isMobile:true})
+  const p=await browser.newPage({storageState:resume?.storage,viewport:o==='p'?{width:393,height:750}:o==='l'?{width:741,height:323}:{width:+o.split('x')[0],height:+o.split('x')[1]},deviceScaleFactor:+(env.DPR||.4),hasTouch:true,isMobile:true})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error'&&!/204/.test(m.text()))errors.push(m.text())})
