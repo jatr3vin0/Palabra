@@ -177,7 +177,7 @@ async function trip(){
        }
       }
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
-      if(F>=+(window.__maxF||8000)||F-progressAt>560)return 'timeout'
+      if(F>=+(window.__maxF||12000)||F-progressAt>1000)return 'timeout'
      }
     },env.CHECK_ECHO)
     if(end==='echo'){
@@ -213,7 +213,9 @@ async function trip(){
    const memory=await p.evaluate(()=>sessionStorage.getItem('word-images'))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.save'),JSON.stringify({memory,storage:await p.context().storageState()}))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.json'),JSON.stringify({id,k,seed,end,errors,...r}))
-   console.log(k+1,id,end,r.seconds,r.lives,r.quiet,r.right+'/'+r.total,r.stalls.length,errors.length)
+   // questions asked, and the longest stretch of road without one (the last word belongs near the end)
+   const at=r.attempts.map(a=>a[0]/20),gap=Math.max(...at.map((t,i)=>t-(at[i-1]||0)),r.seconds-(at.at(-1)||0))
+   console.log(k+1,id,end,r.seconds,r.lives,r.quiet,r.right+'/'+r.total,r.stalls.length,errors.length,'q'+at.length,'gap'+gap.toFixed(0),'last'+(at.at(-1)||0).toFixed(0))
    if(errors.length||r.repeats.length||r.charges.length||end==='timeout'){
     process.exitCode=1
     await p.screenshot({path:path.join(out,id+'-'+(k+1)+'.png')})

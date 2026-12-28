@@ -60,29 +60,65 @@ def features(path, text):
         if not len(seg): return None
         out.append([round(r - l, 3), round(float(seg.max() - top), 2), round(float(np.sqrt((10 ** (seg / 10)).mean()) and 10 * np.log10((10 ** (seg / 10)).mean()) - top), 2), round(float(np.median(p)), 1) if len(p) else 0, round(float(p.max()), 1) if len(p) else 0])
     return {"text": text, "word": word, "n": total, "st": st, "score": round(score, 2), "syl": out}
+def table(r):
+    """what the judge sees of one clip: length, loudness and pitch of every syllable, against the rest of the word"""
+    A = np.array(r["syl"], float); n = len(A); f = np.where(A[:, 3] > 0, A[:, 3], np.nan); g = np.where(A[:, 4] > 0, A[:, 4], np.nan); base = np.nanmedian(f) if np.isfinite(f).any() else 100
+    d = np.log(A[:, 0]); q = np.nan_to_num(12 * np.log2(f / base), nan=-3); m = np.nan_to_num(12 * np.log2(g / base), nan=-3); last = np.eye(n)[-1]; first = np.eye(n)[0]
+    X = [d - d.mean(), A[:, 1] - A[:, 1].mean(), A[:, 2] - A[:, 2].mean(), np.clip(q, -9, 9), np.clip(m, -9, 9)]; dn = np.append(X[4][:-1] - X[4][1:], 0); X.append(np.clip(dn, -9, 9)); X.append(np.clip(np.append(0, X[1][1:] - X[1][:-1]), -20, 20))
+    X = np.stack(X, 1); return np.concatenate([X, X * last[:, None], X * first[:, None], last[:, None], first[:, None]], 1)
+def pack(rows, mu=None, sd=None):
+    import torch
+    fs = [table(r) for r in rows]; M = np.concatenate(fs); mu, sd = (M.mean(0), M.std(0) + 1e-6) if mu is None else (mu, sd); W = max(len(f) for f in fs); X = torch.zeros(len(rows), W, M.shape[1]); K = torch.zeros(len(rows), W, dtype=torch.bool)
+    for i, f in enumerate(fs): X[i, :len(f)] = torch.tensor((f - mu) / sd); K[i, :len(f)] = True
+    return X, K, mu, sd
+def teach(X, K, y, seed):
+    import torch
+    torch.manual_seed(seed); net = torch.nn.Sequential(torch.nn.Linear(X.shape[2], 24), torch.nn.Tanh(), torch.nn.Linear(24, 1)); opt = torch.optim.Adam(net.parameters(), .03, weight_decay=1e-4)
+    for _ in range(150):
+        loss = torch.nn.functional.cross_entropy(net(X).squeeze(-1).masked_fill(~K, -1e9), y); opt.zero_grad(); loss.backward(); opt.step()
+    return net
 def judge(rows):
     """chance (0..1) that the syllable asked for is the strong one, by clips the judge was not taught with (10 parts)"""
     import torch; torch.set_num_threads(1)
-    def F(r):
-        A = np.array(r["syl"], float); n = len(A); f = np.where(A[:, 3] > 0, A[:, 3], np.nan); g = np.where(A[:, 4] > 0, A[:, 4], np.nan); base = np.nanmedian(f) if np.isfinite(f).any() else 100
-        d = np.log(A[:, 0]); q = np.nan_to_num(12 * np.log2(f / base), nan=-3); m = np.nan_to_num(12 * np.log2(g / base), nan=-3); last = np.eye(n)[-1]; first = np.eye(n)[0]
-        X = [d - d.mean(), A[:, 1] - A[:, 1].mean(), A[:, 2] - A[:, 2].mean(), np.clip(q, -9, 9), np.clip(m, -9, 9)]; dn = np.append(X[4][:-1] - X[4][1:], 0); X.append(np.clip(dn, -9, 9)); X.append(np.clip(np.append(0, X[1][1:] - X[1][:-1]), -20, 20))
-        X = np.stack(X, 1); return np.concatenate([X, X * last[:, None], X * first[:, None], last[:, None], first[:, None]], 1)
-    fs = [F(r) for r in rows]; M = np.concatenate(fs); mu, sd = M.mean(0), M.std(0) + 1e-6; W = max(len(f) for f in fs); X = torch.zeros(len(rows), W, M.shape[1]); K = torch.zeros(len(rows), W, dtype=torch.bool)
-    for i, f in enumerate(fs): X[i, :len(f)] = torch.tensor((f - mu) / sd); K[i, :len(f)] = True
-    y = torch.tensor([r["st"] for r in rows]); part = torch.tensor([int(hashlib.md5(r["word"].encode()).hexdigest(), 16) % 10 for r in rows]); out = torch.zeros(len(rows), W)
+    X, K, _, _ = pack(rows); y = torch.tensor([r["st"] for r in rows]); part = torch.tensor([int(hashlib.md5(r["word"].encode()).hexdigest(), 16) % 10 for r in rows]); out = torch.zeros(X.shape[:2])
     for p in range(10):
-        torch.manual_seed(p); net = torch.nn.Sequential(torch.nn.Linear(X.shape[2], 24), torch.nn.Tanh(), torch.nn.Linear(24, 1)); opt = torch.optim.Adam(net.parameters(), .03, weight_decay=1e-4); tr = part != p
-        for _ in range(150):
-            s = net(X[tr]).squeeze(-1).masked_fill(~K[tr], -1e9); loss = torch.nn.functional.cross_entropy(s, y[tr], label_smoothing=0.0); opt.zero_grad(); loss.backward(); opt.step()
+        net = teach(X[part != p], K[part != p], y[part != p], p)
         with torch.no_grad(): out[part == p] = net(X[part == p]).squeeze(-1).masked_fill(~K[part == p], -1e9).softmax(-1)
     return out.numpy()
+LOAN = {"whisky", "curry", "ferry", "camping", "rugby", "snorkel", "récord"}   # said the way they are said everywhere, not by the rules of the spelling
+class Judge:
+    """for the recorder: strong(clip, text) = chance that the right syllable is the strong one, None where there is nothing to say (a word of one syllable, a sentence)"""
+    def __init__(s, measured, ear):
+        import torch
+        ready(ear); rows = [json.loads(l) for l in open(measured)]; X, K, s.mu, s.sd = pack(rows); y = torch.tensor([r["st"] for r in rows]); s.nets = [teach(X, K, y, i) for i in range(5)]
+    def strong(s, path, text):
+        import torch
+        w = re.sub(r"[¡!¿?.,…]", "", text.lower()).strip()
+        if not ONE.fullmatch(w) or w in LOAN: return None
+        try: r = features(path, text)
+        except Exception: return None
+        if not r: return None
+        X, K, _, _ = pack([r], s.mu, s.sd)
+        with torch.no_grad(): return float(np.mean([n(X).squeeze(-1).masked_fill(~K, -1e9).softmax(-1)[0, r["st"]] for n in s.nets]))
+ONE = re.compile(r"(?:(?:el|la|los|las|un|una) )?[a-záéíóúüñ]+")
+def marked(text):
+    """the same word with an accent written on its strong vowel ("tapa" -> "tápa"): for the voice only, it then leans on it"""
+    m = re.fullmatch(r"((?:(?:el|la|los|las|un|una) )?)([a-zñü]+)([.!]?)", text.replace("¡", ""), re.I)
+    if not m: return text
+    w = m.group(2); E, vs, syl, total, st = syllables(w.lower())
+    at = [i for i, c in enumerate(w.lower()) if c in "aeiouü" and not (c == "u" and (w[i-1:i].lower() == "q" or w[i-1:i].lower() == "g" and w[i+1:i+2].lower() in ("e", "i")))]
+    if total < 2 or len(at) != len(vs): return text
+    mine = [i for i, s in zip(at, syl) if s == st]; k = next((i for i in mine if w[i].lower() in "aeo"), mine[-1])
+    return m.group(1) + w[:k] + dict(zip("aeiouAEIOU", "áéíóúÁÉÍÓÚ")).get(w[k], w[k]) + w[k+1:] + m.group(3)
+def ready(ear):
+    global EAR, PAD, G
+    EAR = ear; PAD = EAR.pad; G = {k: [i for i, n in EAR.names.items() if n and n[0] in s] for k, s in SAME.items()}; G["tʃ"] = [i for i, n in EAR.names.items() if n.startswith(("tʃ", "tɕ", "ʃ", "dʒ"))]
+    for c in set(e[0] for w in ("bcdfghjklmnpqrstvwxyzñ",) for e in expect(w)[0]): G.setdefault(c, [i for i, n in EAR.names.items() if n and n[0] == c])
 if __name__ == "__main__":
     what, f = sys.argv[1], sys.argv[2]; opt = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
     if what == "measure":
         import torch; torch.set_num_threads(int(opt("--threads", "1"))); from sounds import Ear
-        EAR = Ear(); PAD = EAR.pad; G = {k: [i for i, n in EAR.names.items() if n and n[0] in s] for k, s in SAME.items()}; G["tʃ"] = [i for i, n in EAR.names.items() if n.startswith(("tʃ", "tɕ", "ʃ", "dʒ"))]
-        for c in set(e[0] for w in ("bcdfghjklmnpqrstvwxyzñ",) for e in expect(w)[0]): G.setdefault(c, [i for i, n in EAR.names.items() if n and n[0] == c])
+        ready(Ear())
         man = json.load(open(opt("--manifest", f"{CL}/manifest.json")))["clips"]["narrator"]; base = opt("--base", CL); a, b = map(int, opt("--part", "0/1").split("/")); have = {json.loads(l)["file"] for l in open(f)} if os.path.exists(f) else set()
         T = [t for t in man if re.fullmatch(r"(?:(?:el|la|los|las|un|una) )?[a-záéíóúüñ]+", re.sub(r"[¡!¿?.,…]", "", t.lower()).strip())]; T = [t for i, t in enumerate(sorted(T)) if i % b == a and man[t] not in have]; print(len(T), "clips", flush=True); bad = 0
         with open(f, "a") as o:

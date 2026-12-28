@@ -32,6 +32,7 @@ ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before i
 ap.add_argument("--lone-min", type=float, default=1.0, help="lone words: smallest likelihood margin over the closest-sounding neighbour that counts as verified")
 ap.add_argument("--audit", action="store_true", help="re-listen to clips already installed (score<0.97, names, shouted words) with the strict per-word check; failures are written to audit.jsonl")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
+ap.add_argument("--stress", default="", help="measured clips (stress.py measure): a word whose wrong syllable is the strong one is recorded again")
 ap.add_argument("--no-sounds", action="store_true", help="skip the phoneme check (English j, lisped c/z); only for testing")
 a = ap.parse_args()
 import torch
@@ -133,6 +134,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sounds import Ear, faults, skipped
 import crisp
 ear = None if a.no_sounds else Ear(a.device)
+import stress
+lean = stress.Judge(a.stress, ear) if a.stress and ear else None
+def weak(mp3, text):   # the right syllable must be the strong one ("CA-e", owner, 27 Dec)
+    p = lean.strong(mp3, text) if lean else None
+    return f" [strong syllable: {p:.2f}]" if p is not None and p < .5 else ""
 def listen(mp3, text):   # a "ch" begins at once, or it is heard as "sh" (owner, 26 Dec: "ahashate")
     snd = ear.hear(mp3)
     return ear.hear(mp3) if "ch" in text.lower() and crisp.fix(mp3, ear.places(text, snd)) else snd
@@ -142,6 +148,8 @@ def check(mp3, text):
         snd = listen(mp3, speak(text)); bad = faults(speak(text), snd) + ear.soft(speak(text), snd)
         gone = [w for w, lost, n in skipped(speak(text), snd) if lost >= 4 or lost == n >= 3] if len(text.split()) > 2 else []
         if gone: return min(sc, 0.5), heard + "  [skipped: " + ", ".join(gone) + "]"
+        soft = "" if bad else weak(mp3, text)
+        if soft: return min(sc, 0.5), heard + soft
         if bad: return min(sc, 0.5), heard + "  [sounds: " + ", ".join(f"{w} {l}={h}" for l, w, h in bad) + "]"
     return sc, heard
 def check_words(mp3, text):
@@ -180,7 +188,7 @@ def lone_word(text, dest, alex_s, neighbours):
         tries += 1; w = dest + ".w.wav"
         gen = max(0.7, alex_s * (1.0 + 0.12 * (att % 4)))
         with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
-            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=(lambda v: say(v[att % len(v)]) if v else say(text))(LONE_VARIANTS.get(text)).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
+            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=(lambda v: say(v[att % len(v)]) if v else say(stress.marked(text) if a.stress and att % 2 else text))(LONE_VARIANTS.get(text)).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
                      seed=7 + a.seed_base + att * 13, nfe_step=a.nfe, fix_duration=REF_DUR + gen)
         post(w, dest + ".try.mp3"); os.remove(w)
         d = dur(dest + ".try.mp3")
@@ -189,6 +197,8 @@ def lone_word(text, dest, alex_s, neighbours):
             heard = max(sc, key=sc.get)
             snd = listen(dest + ".try.mp3", text) if ear else ""; bad = faults(text, snd) + ear.soft(text, snd) if ear else []
             if bad: margin = min(margin, 0.4); heard += " [sounds: " + ", ".join(f"{l}={h}" for l, _, h in bad) + "]"
+            soft = "" if bad or not ear else weak(dest + ".try.mp3", text)
+            if soft: margin = min(margin, 0.5); heard += soft
             if margin > best[0]: best = (margin, f"{heard} ({margin:+.1f})"); os.replace(dest + ".try.mp3", dest)
             else: os.remove(dest + ".try.mp3")
             if best[0] >= 1.5: break
@@ -235,7 +245,7 @@ for idx, (v, text, f) in enumerate(jobs):
             gen = max(0.7, alex_s * (1.10 + 0.18 * (att % 3)))
             w = dest + ".wav"
             _t = time.time()
-            say_text = apart(say(txt), att).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+            say_text = apart(say(stress.marked(txt) if a.stress and att % 2 else txt), att).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
             with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
                 f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
                          seed=7 + a.seed_base + att * 11, nfe_step=a.nfe,

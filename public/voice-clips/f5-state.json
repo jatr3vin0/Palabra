@@ -77545,6 +77545,630 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/21e610d9b8b79d9bebfb70013015aa04e9233347.mp3": {
+"text": "Abre la boca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/93dd35e9673e8683bf157d037f06ef8ad1a3dc17.mp3": {
+"text": "Dame la mano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b197041448c1ef53248a6cbfa1303e09a05bdb94.mp3": {
+"text": "¿Qué es esto?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c6a2f307e9b60303b765dd3a241988f98bd6eca4.mp3": {
+"text": "Dios es amor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8af70f3720294630260307cb3f9b66f45f01cd90.mp3": {
+"text": "Dios es santo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed5e6012d175bfd9087bf0a6375cb2deb0a107ce.mp3": {
+"text": "Me gusta todo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/56da2d6182735e5a5ecaf5a9f868a88efce85cd5.mp3": {
+"text": "¿Quién es ella?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5b2115164844291e69a56e95c4ebc1e675f9458a.mp3": {
+"text": "Pon la caja ahí.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6b58f7527e5605c95439d88b19c96e5272ca8000.mp3": {
+"text": "Ya es muy tarde.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/72be6db66cc6a43ab53c23b21e4dd37a17716369.mp3": {
+"text": "Mi tía es poeta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7eb9e11e5623cab58e6f83272e8e336c4f912e09.mp3": {
+"text": "Me duele el pie.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/838b27a03166f16344264955bb4d076451c9c73b.mp3": {
+"text": "Me lavo la cara.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e7faca14f57c2af206ad9fb30e0a4dcc29a807af.mp3": {
+"text": "Te quiero mucho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/09a56599ba2b56cf2ff35445c0ed2d8abb30aabf.mp3": {
+"text": "Me duele el codo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/180a282a303f4d88a811691d072622f171b834db.mp3": {
+"text": "Tú eres mi amigo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2eb85c741095c1878ff33ff51757c5a35e0578d3.mp3": {
+"text": "Perdón, no te vi.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/421a2abc73429b9cbfc3752b9b2a3e058d5406a4.mp3": {
+"text": "Voy a la escuela.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7a40c5990110b7c1fc9e85115ed32db252c700de.mp3": {
+"text": "Me duele el oído.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7de8c565786d572a543984e993c715d7d74ebfa4.mp3": {
+"text": "Levanta el brazo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b881f960e8d32b21ff4c83379831bff966ccaa50.mp3": {
+"text": "Me corté el dedo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d3de5a3663d8bcd33e15631301218b3898f6fd9f.mp3": {
+"text": "Ella es mi amiga.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f89c16bc52edc9816fd0705cabe1b555a54c6452.mp3": {
+"text": "El coche es rojo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0adeb0cb54e3af01f50ed74d86cd9212cd62ab23.mp3": {
+"text": "Quiero comer algo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20b05c7c4dba67d5746a28f783950df06c15b9dc.mp3": {
+"text": "Ella es mi esposa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4de0ba8975e0422c7d614253829540500f981ec2.mp3": {
+"text": "El vaso está roto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6cdc507be006e2727aaee28be49824e40aab0c0c.mp3": {
+"text": "El tomate es rojo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7419d3c5eb4a42826026d68ab4ae1ecc3401239b.mp3": {
+"text": "No seas hipócrita.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b7873a632e01d20890df35ff1043190f64c8a177.mp3": {
+"text": "Hay falta de agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b82b7961d7fcd5f3ae548f6f8ef2cc16d410478e.mp3": {
+"text": "Cuenta hasta diez.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f43ef4c4688ced1cdaaab3b0766d33d14853b29d.mp3": {
+"text": "Me duele la oreja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/11bbcdcc5dd913f7e2695cf73483a88089f409d1.mp3": {
+"text": "Mi gato está gordo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/16d9e8e595318d31e02dd17c9ffaafb72f3e1235.mp3": {
+"text": "Me duele la frente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20d259eca02b1a0d8cc90f1a5392373da8126f66.mp3": {
+"text": "Mi abuela hace pan.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/28fe5a2804f1d75c654062ded2dba5c86f96e04d.mp3": {
+"text": "Mi abuelo es viudo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8439c1bdcf966a8b318b77e1bfb4ef156de1125f.mp3": {
+"text": "El hada tiene alas.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/8e3a8e80f94fc7403f66fae407c348b3159b7128.mp3": {
+"text": "El hielo es sólido.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/97cbafdda54050037257188c694197eac881c417.mp3": {
+"text": "Este pan es barato.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e8523fec56fc690dccecc7da3954dab8a5d5013e.mp3": {
+"text": "Tengo mucha hambre.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0aae3e9fa40cd2207fc76730b1b85a168e6b37ad.mp3": {
+"text": "El correo llega hoy.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/200be15c0dc959b0925d2096c2d5ecea6c8fdf96.mp3": {
+"text": "El río es muy ancho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2258dfa7424aaae92dbbc179ff6d724dc687549b.mp3": {
+"text": "Me duele la rodilla.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/30d9c79e6d899a358138ce65c296215bf6a57ec3.mp3": {
+"text": "Es mi quinta visita.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/596dbd10de3448ad183548b05dfa234af98c817b.mp3": {
+"text": "Me duele el tobillo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/802f133f335d558913c83c68ee963126c921b595.mp3": {
+"text": "El perro está abajo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87690e4495ceac789713d6e9486708f1b08397aa.mp3": {
+"text": "El león va a atacar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8babe336d2f853351655a49c712c41308b3634bc.mp3": {
+"text": "Me lavo los dientes.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8d42fcf72a68664fc8135dbd19f87fc0a9721ffb.mp3": {
+"text": "Tengo tres hermanos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9c082442f4534e143ee398387b78e02c2115c993.mp3": {
+"text": "Vamos a orar juntos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a5f4f4f7c64544ba2069dc1707c1e6ad13997a1c.mp3": {
+"text": "Mi hermano es zurdo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c1fe81e4315beaf21fc82da38cda9bcced4e5185.mp3": {
+"text": "Hoy estoy muy feliz.",
+"status": "f5",
+"score": 0.95,
+"tries": 1
+},
+"narrator/c95446978b1a678e65735dad2ca86a5af164ff93.mp3": {
+"text": "¿Cuánto cuesta esto?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cceb8eff2d31d4bf099d1092d43842d11a83b713.mp3": {
+"text": "Respeto tu religión.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff7254d42fd9a9a39661e8fdbc37d5ccfafcd95f.mp3": {
+"text": "Mi pantalón es azul.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/14c8175489c7f05965cb56b0c94dbb5c65b52a0b.mp3": {
+"text": "La caja es de cartón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1ca9236b34cebc5cbe14f78eb934a405be9007d5.mp3": {
+"text": "Escribo con un lápiz.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2cd61594560216ef387f5fdc4b5fa45d2ee808cb.mp3": {
+"text": "El perro anda suelto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/459870f21a2a35b9565b017ea302122dae8bd5f6.mp3": {
+"text": "Dame un trozo de pan.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6403075f310c3f9764d57d72bbf67f2ce0c98b8b.mp3": {
+"text": "Respeto tu intimidad.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a3b894111f43ca48d2845d21dc855bc3f122b2e.mp3": {
+"text": "La cuenta, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6bca16e74fa589ae393900ac94b870f80476ffad.mp3": {
+"text": "Hoy me quedo en casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80ce5ad05bb4ffa61608a7023f22a415781f41af.mp3": {
+"text": "Hoy hace buen tiempo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bdd0190ef27561e5b046262d52f70f5a2245c476.mp3": {
+"text": "Hoy es mi cumpleaños.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cd82e3618924147435c95f38c252e633e6ed946c.mp3": {
+"text": "Voy a tender la ropa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e40e488ff4a96323aa2b9052bb0a8105122b7555.mp3": {
+"text": "Me lastimé un nervio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ef4923804ec58ee3c6359072b965e62b4e9dd1b1.mp3": {
+"text": "Gracias por la ayuda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/00d38f719a3e191c5b4878c9164e26d7fa941654.mp3": {
+"text": "Es un alumno ejemplar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1c41dd1ca069a89117299b26c74ffb792f0af675.mp3": {
+"text": "Hoy hace mucho viento.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5b6ef60241e8a4ebee9a1dad8efdefcd68834a46.mp3": {
+"text": "La mesa mide un metro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61bd90df93aa6db9102923a111c858c8f0f6996b.mp3": {
+"text": "Me gusta esta canción.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6433bc7838f374153ee6a773bb8077c79b86d040.mp3": {
+"text": "Mi cinturón es blanco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/662e602c483c81ac89f2f5cc3657599efdd4a64e.mp3": {
+"text": "Este juego es difícil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68c68171141cf85e4d4080ca85cbca20b70cf963.mp3": {
+"text": "Te propongo un cambio.",
+"status": "f5",
+"score": 0.92,
+"tries": 1
+},
+"narrator/70ef5c86c2cf083c9ec8feaf1ef08a43eac2b207.mp3": {
+"text": "¡Cuidado con el perro!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8de5afd226ae4e9e945b90e793f8030dec3fb62e.mp3": {
+"text": "La luna sale de noche.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dbade36941a06020e72e6d1952c18b7352bdc067.mp3": {
+"text": "Voy a amarrar el bote.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dd1d887d27631d5021457831399e95c1f298c909.mp3": {
+"text": "Hago ejercicio físico.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fcdb84829e15454f9e46aa37dac78258796c6094.mp3": {
+"text": "Trabajo por la mañana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fd1c69fd29b4501c9df819aad92dd3e4d402bcaf.mp3": {
+"text": "El limón es muy ácido.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0c1d96194b4d111f9e653fc63668807f793f4a03.mp3": {
+"text": "Me gusta esta película.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/15b453ed2baab460e28c98d7d43c43d11ddb044e.mp3": {
+"text": "Quiero pagar la cuenta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3a48d9d238cee61bcbbfb6c28188d2d583a1ac36.mp3": {
+"text": "Siempre digo la verdad.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/484f6377bde6127ded4321c74013d7cad7dd0a81.mp3": {
+"text": "Tengo sed, quiero agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/584c82e768d4a162f54cd096d7b64f3e4ff49300.mp3": {
+"text": "Vivo en una zona rural.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6c45e03a41c5d8cd3369f39a3d287123988c15e4.mp3": {
+"text": "Hay vacas en la granja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/847c43b7e0e7e9518510578c6a2a9c27d52f6d0e.mp3": {
+"text": "No hay nada en la caja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8561f50db8fb5a6f036d55a754b45f56ba3c0c16.mp3": {
+"text": "Voy a batir los huevos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/964c6233c7018fe271da97a6c82eb519bf2ddb8d.mp3": {
+"text": "Tomo café en la mañana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9da56842c32fae83300030006301ce0fda7b16d4.mp3": {
+"text": "Mi abuelo es muy bueno.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bbb348e91339e0045cee74d6fb400c7596b9ceab.mp3": {
+"text": "El rezo es a las siete.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c354f9823c8d5100fd6eeec93057a045150354e0.mp3": {
+"text": "Ella me enseña español.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce09ac8b76f7c46267ca5d4f024d54bb8b33a3b8.mp3": {
+"text": "Tengo los labios secos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d21bbf5f8decf0715e01701767c44a114debe845.mp3": {
+"text": "No puedo oír la música.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d8bb384a853c61d0ba63a020272c9f6e6607614e.mp3": {
+"text": "El conejo come lechuga.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ddb8473ed9fdab6599f9e2c4b4efab94e4b3aecc.mp3": {
+"text": "El bombero es un héroe.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/f187037e313b6ad9709c6dc88a2b7a59bca4618a.mp3": {
+"text": "Ella es quien me ayudó.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f22860b83fc42dfcc219132258bbcf8b06e42b0d.mp3": {
+"text": "Mi abuelo usa sombrero.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0c42ab59b8267ec550bd0e34eb1707082f14247a.mp3": {
+"text": "El buzo ve muchos peces.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1357995b4509d1478e9907c374007ab7e416ea43.mp3": {
+"text": "Nuestro perro es blanco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1c8b6f79af8e50842a40b2d2636640f7ec8a543e.mp3": {
+"text": "Voy a limpiar mi cuarto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20c348f36687862f20af05172f34572015f5f568.mp3": {
+"text": "Mi mamá me quiere mucho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/24323f795aca782f5dde80f5caa485d78ce2b84d.mp3": {
+"text": "El bote está en el lago.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26f36f3c3c6a0e504fff27eabcb41c6dc03cf1ce.mp3": {
+"text": "La venganza no es buena.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/28951e86fad1ca2f3f381d84ef978683be2eafa7.mp3": {
+"text": "Hay que pulsar el botón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/29ded9531747ba7fb7032bdf6c22d0a5e4bbec03.mp3": {
+"text": "Voy a ordenar mi cuarto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

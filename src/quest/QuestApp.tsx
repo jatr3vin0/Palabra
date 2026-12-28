@@ -894,14 +894,14 @@ export function QuestApp(): ReactNode {
               const ready = canTravelOn(k), again = k < route();
               const close = () => { setBarrier(null); hub.current?.setFrozen(false); };
               return (
-                <div data-lid className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-[28px] bg-white/97 p-4 shadow-2xl [[data-wide]_&]:inset-x-[12%] [[data-wide]_&]:flex-nowrap">
-                  <div className="flex min-w-0 basis-full items-start justify-center gap-2 [[data-wide]_&]:flex-1 [[data-wide]_&]:basis-0">
+                <div data-lid className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-[28px] bg-white/97 p-4 shadow-2xl [[data-wide]_&]:inset-x-3 [[data-wide]_&]:mx-auto [[data-wide]_&]:w-fit [[data-wide]_&]:max-w-[calc(100%-24px)] [[data-wide]_&]:flex-nowrap">
+                  <div className="flex min-w-0 basis-full items-start justify-center gap-2 [[data-wide]_&]:shrink [[data-wide]_&]:basis-auto">
                     {[{ st: from, n: k + 1 }, null, { st: to, n: k + 2 }].map((x) => x ? (
-                      <button key={x.n} onClick={() => say(x.st.es)} className="pointer-events-auto flex w-[190px] flex-col items-center text-center"><Art n={`st${x.n}`} px={112} e={x.st.icon} /><span className="text-[23px] font-extrabold leading-[1.08] text-indigo-800">{x.st.es}</span></button>
-                    ) : <span key="way" className="flex items-center gap-1 pt-7 text-[34px] font-black text-amber-500">▶<Art n="mdrun" px={72} e="👟" />▶</span>)}
+                      <button key={x.n} onClick={() => say(x.st.es)} className="pointer-events-auto flex w-[190px] min-w-0 shrink flex-col items-center text-center"><Art n={`st${x.n}`} px={112} e={x.st.icon} /><span className="text-[23px] font-extrabold leading-[1.08] text-indigo-800">{x.st.es}</span></button>
+                    ) : <span key="way" className="flex shrink-0 items-center gap-1 pt-7 text-[34px] font-black text-amber-500">▶<Art n="mdrun" px={72} e="👟" />▶</span>)}
                   </div>
                   {!again && k > 0 && !ready && <div className="flex items-center gap-3 text-[40px]"><Art n="e-gamepad" px={54} e="🎮" /><Wins n={winsAt(k)} size={40} /></div>}
-                  <div className="flex items-center gap-3">
+                  <div className="flex shrink-0 items-center gap-3">
                     {ready ? <JourneyButton kind="road" i={k} go={() => doNext({ kind: "road", k })} /> : k === route() && <NextButton go={doNext} />}
                     <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(ready ? T.roadReady : T.roadClosed)}>🔊</button>
                     <button aria-label="Volver" data-close className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-white text-[34px] font-black text-slate-700 shadow-[0_4px_0_rgba(0,0,0,.22)] ring-2 ring-slate-200" onClick={close}>✕</button>
