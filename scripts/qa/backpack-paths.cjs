@@ -27,7 +27,7 @@ function clock() {
     for (const f of frames.values()) f(now);
   };
 }
-async function drive([main, controls]) {
+async function drive([main, controls, fault]) {
   const { run, link } = __path,
     d = run.debug(),
     host = link.config.host,
@@ -37,7 +37,27 @@ async function drive([main, controls]) {
   let desired = 0,
     at = 0,
     wait = false;
-  const requests = [];
+  const requests = [], moves = [], captures=[];
+  let captureUntil=-1;
+  const count=host.runs.flat().length;
+  const note=(kind,id,ok)=>{
+    moves.push({kind,id,ok,at:Math.round(performance.now()),lives:d.s.lives});
+    if(!ok) captureUntil=frames+100;
+  };
+  for(const key of ["report","practice"]){
+    const send=host[key];
+    host[key]=(id,ok,...args)=>{
+      if(ok!==null)note(key,id,ok);
+      return send(id,ok,...args);
+    };
+  }
+  const recall=host.recall;
+  host.recall=(...args)=>recall(...args).map(g=>{
+    const answer=g.answer;
+    g.answer=ok=>{note("flight",g.id,ok);answer(ok)};
+    return g;
+  });
+  const wrong=()=>fault==="first"?!moves.length:fault==="last"&&moves.length===count-1;
   host.pair = (es, ...args) => {
     const opts = make(es, ...args);
     requests.push(es);
@@ -53,9 +73,14 @@ async function drive([main, controls]) {
     }
     const po = d.portal(),
       s = run.state();
-    if (po?.s.phase === "fly") po.pointer(120 + 240 * (po.solve() + 1), 700, false);
+    const capture=fault && frames%13===0 && (frames<=captureUntil||wrong()&&(s.picking||po)||fault==="last"&&moves.length>=count);
+    d.blind(!capture);
+    if (po?.s.phase === "fly"){
+      const lane=po.solve();
+      po.pointer(120+240*((wrong()?(lane===-1?1:-1):lane)+1),700,false);
+    }
     if (s.picking && desired && performance.now() > at) {
-      run.steer(desired);
+      run.steer(wrong()?-desired:desired);
       at = performance.now() + 330;
     }
     const moving = s.waiting && !s.picking;
@@ -65,6 +90,12 @@ async function drive([main, controls]) {
     }
     advanceVoice();
     tick();
+    if(capture&&captures.length<20){
+      const canvas=document.querySelector("[data-path] canvas"),frame=document.createElement("canvas");
+      frame.width=innerWidth;frame.height=innerHeight;
+      frame.getContext("2d").drawImage(canvas,0,0,innerWidth,innerHeight);
+      captures.push(frame.toDataURL("image/jpeg",.76));
+    }
     await Promise.resolve();
     if (!d.playing() && !d.s.done) break;
     if (frames % 300 === 0) await new Promise((r) => setTimeout(r, 0));
@@ -74,7 +105,7 @@ async function drive([main, controls]) {
     lives: d.s.lives,
     task: run.state().task,
     seconds: Math.round(frames * 0.033),
-    requests,
+    requests,moves,captures,
     calls: timeline.filter((r) => r[1] === "start").map((r) => r[2]),
     overlaps: timeline.filter((r) => r[1] === "overlap"),
   };
@@ -106,10 +137,18 @@ async function drive([main, controls]) {
           const rows = JSON.parse(
             z.gunzipSync(fs.readFileSync(fs.existsSync(paired) ? paired : root + "replays/" + k + ".gz")),
           );
-          const result = await p.evaluate(drive, [rows, controls[k]]);
+          const fault=process.env.FAULT;
+          const {captures,...result} = await p.evaluate(drive, [rows, controls[k],fault]);
+          if(fault&&process.env.SHOTS){
+            const out=process.env.SHOTS+"/"+number+"-"+fault;fs.mkdirSync(out,{recursive:true});
+            captures.forEach((v,i)=>fs.writeFileSync(out+"/"+String(i).padStart(3,"0")+".jpg",Buffer.from(v.split(",")[1],"base64")));
+          }
           const data = await p.evaluate(evidence);
+          const misses=result.moves.filter(m=>!m.ok);
+          const caught=fault==="last" ? misses.length===1 && (!result.win || result.moves.at(-1).ok) :
+            fault==="first" ? misses.length===1 && result.moves[0].kind==="practice" && result.moves[1]?.lives===result.moves[0].lives && !!result.win : !!result.win && !misses.length;
           const pass =
-            !!result.win &&
+            caught &&
             !errors.length &&
             !data.outside.length &&
             !data.unused.length &&

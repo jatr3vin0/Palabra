@@ -252,3 +252,44 @@ for (const game of GAMES) {
 }
 assert.equal(replays,550);
 console.log("Passed",replays,"returning launches with previously scored, preview-only and introduced forms");
+
+// Vary the active load, not the selector. A shorter session and a full
+// sixteen-word course must obey exactly the same learning budget.
+for (const active of [2,4]) {
+  st.resetAll(); st.beginPractice("simon",false); st.S().basics=1;
+  const known=distinct(ALL_WORDS,44);
+  for (const [i,w] of known.entries()) {
+    st.introduceForm(w);
+    Object.assign(st.rec(w.id),{right:8,wrong:0,streak:3,box:i<active?1:4,last:clock,due:clock+GAP[2],parked:false});
+  }
+  const plan=lessonFor("camino-1",{road:0})!.pack!;
+  assert.equal(plan.words.length,16);
+  assert.equal(plan.fresh.length,6-active);
+  assert.equal(plan.words.length-plan.fresh.length,10+active);
+  for(const [i,w] of plan.words.entries())assert(!plan.words.slice(0,i).some(v=>st.clash(v,w)));
+  for(const w of plan.words)plan.practice(w,true,6);
+  assert.equal(plan.again().review.length,0);
+  const miss=plan.words[8];
+  plan.answer(miss,false);
+  assert.deepEqual(plan.again().review,[miss]);
+  console.log("16-word opening",plan.fresh.length,"new",16-plan.fresh.length,"old");
+}
+
+// Four known written cards are a legal recap. Missing art is not permission
+// to introduce new words to a returning player.
+st.resetAll();
+st.S().basics=1;
+const ink: typeof ALL_WORDS[number][]=[];
+for (const w of ALL_WORDS) {
+  if(!w.emoji && w.es.length<=22 && !ink.some(v=>v.id===w.id || st.clash(w,v))) ink.push(w);
+  if(ink.length===4) break;
+}
+assert.equal(ink.length,4);
+for(const w of ink) {
+  st.introduceForm(w);
+  Object.assign(st.rec(w.id),{right:4,streak:2,box:3,last:clock-30*86400000,parked:false});
+}
+const writtenRecap=lessonFor("simon")!.pack!;
+assert.equal(writtenRecap.fresh.length,0);
+assert.deepEqual(new Set(writtenRecap.words.map(w=>w.es)),new Set(ink.map(w=>w.es)));
+console.log("Written-only return stays review-only");

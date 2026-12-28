@@ -120,9 +120,22 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const available=pool();
   const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS]);
   const count=o.boundary ? 0 : lessonRoom();
-  const old=all.filter(w=>(known(w) || (o.boundary && rec(w.id).s)) && usable(w));
+  const old=all.filter(w=>known(w)&&usable(w));
+  // A path-only replay starts *after* the lesson, with its own stored cards.
+  // Never discard a card already introduced there because another resembles
+  // it. The fork and flight choose their foils separately with distinctPictures.
+  if(road && o.boundary) {
+    const pending=ALL_WORDS.filter(w=>{
+      const c=rec(w.id);
+      return c.s && !c.right && !c.wrong && usable(w);
+    }).sort((a,b)=>rec(b.id).last-rec(a.id).last);
+    if(pending.length>=4) {
+      const pack=new Pack(room,pending.slice(0,room),[]);
+      return {id,road:o.road,basics:[],items:[],how:[],again:false,pack};
+    }
+  }
   const viable:Word[]=[];
-  for(const w of old) if(w.emoji && fits(w,viable)){viable.push(w);if(viable.length===4)break;}
+  for(const w of old) if(fits(w,viable)){viable.push(w);if(viable.length===4)break;}
   // Start with enough different cards to play, even on an empty old save.
   const allowance=Math.min(room, Math.max(4-viable.length,Math.min(count,road ? Math.min(6,Math.floor(room/3)) : 4)));
   const fresh:Word[]=[], list:Word[]=[];

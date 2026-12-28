@@ -92,6 +92,12 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
   const schedule = [], calls = [], hitTimes = [];
   let interval = 0, playTime = 0, protectedState;
   const shown = new Set(), found = new Set();
+  // Frases teaches the individual words, then calls the recorded sentence.
+  // Require every spoken token including articles, never just a line id.
+  function introduced(w) {
+    const parts=q.pack()?.forms.get(w?.es);
+    return !!parts?.length && parts.every(t=>shown.has(t.es));
+  }
   let heard = [];
   let freeAt = 0, longestPlay = 0, asking = false;
   proto.round = function (...args) {
@@ -102,11 +108,11 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     asking = true;
     if (
       (!fresh && this.curStage === 0) ||
-      (profile && id==="frases" ? !this.pack?.sentences.some(s=>s.line===r.target && s.parts.length>=3) : ["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
+      ((profile || lesson) && id==="frases" ? !this.pack?.sentences.some(s=>s.line===r.target && s.parts.length>=3) : ["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
       (pool && !pool.includes(r.target))
     )
       throw Error("Invalid learned fixture or options");
-    if (lesson && [r.target,...r.options].some(w=>!shown.has(w.es))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
+    if (lesson && [r.target,...r.options].some(w=>!introduced(w))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
     if (sameSocket) {
       // Worst possible shuffle for the extra Neón camping probes. Preserve
       // the engine's target and distractors, only change the incoming order.
@@ -155,10 +161,10 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       scene = c.scene;
     if (c.level !== level || c.def.id !== id || c.goal < 8) throw Error("Incorrect launch");
     if (lesson) {
-      if (!c.taught?.length || c.taught.some(w => !shown.has(w.es))) throw Error("Lesson bank contains a stranger");
+      if (!c.taught?.length || c.taught.some(w => !introduced(w))) throw Error("Lesson bank contains a stranger");
       const item = c.item;
       c.item = function(g,w,...rest) {
-        if (!shown.has(w.es)) throw Error("Untaught picture "+w.es);
+        if (!introduced(w)) throw Error("Untaught picture "+w.es);
         return item.call(this,g,w,...rest);
       };
     }
@@ -193,7 +199,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     const evidence = [];
     const attempted = new Map();
     c.answer = function (...args) {
-      if (lesson && !shown.has((args[3] ?? this.cur)?.es)) throw Error("Untaught answer");
+      if (lesson && !introduced(args[3] ?? this.cur)) throw Error("Untaught answer");
       if (!args[0]) expected = (args[3] ?? this.cur).es;
       if (lesson) {
         const w = args[3] ?? this.cur;
@@ -1194,6 +1200,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         throw Error("Expected unanswered reminders every six seconds");
     }
     if (lesson) {
+      if (!c.pack || c.pack.outside.length || c.pack.words.some(w=>!c.pack.asked.has(w.es))) throw Error("Word list not covered");
       if (attempted.size !== c.practiced.size) throw Error("Mismatch between result cards and attempted words");
       for (const [es, [right, wrong]] of attempted) {
         const word = c.practiced.get(es);
