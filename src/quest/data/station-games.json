@@ -144,13 +144,13 @@
  },
  "cruz": {
   "main": [
-   "parejas",
+   "excava",
    "ahorcado",
    "invasores"
   ],
   "alt": [
    "barriles",
-   "excava"
+   "parejas"
   ]
  },
  "tres-durmientes": {
@@ -244,12 +244,12 @@
  "cueva-valle": {
   "main": [
    "laberinto",
-   "conecta",
+   "hamburguesa",
    "flipper"
   ],
   "alt": [
    "barriles",
-   "hamburguesa"
+   "conecta"
   ]
  },
  "posada-gayo": {
@@ -309,24 +309,24 @@
  },
  "pilar-sal": {
   "main": [
-   "parejas",
+   "tuberias",
    "tunel",
    "defensor"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "parejas"
   ]
  },
  "rio-dios": {
   "main": [
-   "piedras",
+   "crucigrama",
    "justa",
    "arcoiris"
   ],
   "alt": [
    "barriles",
-   "crucigrama"
+   "piedras"
   ]
  },
  "prado-atajo": {

@@ -22,14 +22,28 @@ export function nextLevel(i: number, game: string): number {
 }
 /** Stars won with one game at one stop, 0..10. */
 const starsAt = (i: number, game: string): number => { let n = 0; for (let lv = 1; lv <= LEVELS; lv++) if (S().cleared?.[stationLevelKey(STATIONS[i].id, game, lv)]) n++; return n; };
+/** So many different games come between two rounds of the same one, once the journey is over. */
+const REST = 12;
 /**
  * He stands in the Celestial City and there is no road left. The journey does not stop there: before, the big button simply vanished and nobody told the
- * player what to do for the rest of the year. Now it leads back to the stop with the fewest stars, so every stop gets its ten levels and the learned words keep coming back.
+ * player what to do for the rest of the year. Now it leads back to the stops with the fewest stars, so every stop gets its ten levels and the learned words keep coming back.
+ * Never the same game again and again: the last twelve games rest. (With every star won the button always chose the first game of the list: the 8-year-old of the family year was sent
+ * to Conecta 275 times in ten weeks. 28 Dec 2026.) When all stars are won: the game he has not played for the longest time.
+ * Check: bun scripts/inspect/after-the-end.ts
  */
 function afterTheEnd(): Next {
-  let best = { i: 0, game: "", n: Infinity };
-  for (let i = 0; i < STATION_COUNT; i++) for (const game of stationGames(STATIONS[i])) { const n = starsAt(i, game); if (n < best.n) best = { i, game, n }; }
-  return { kind: "game", i: best.i, game: best.game, level: nextLevel(best.i, best.game) };
+  const last = S().last ?? {}, spots: { i: number; game: string }[] = [];
+  for (let i = 0; i < STATION_COUNT; i++) for (const game of stationGames(STATIONS[i])) spots.push({ i, game });
+  const known = [...new Set(spots.map((s) => s.game))].filter((g) => last[g]).sort((a, b) => last[b] - last[a]), rest = new Set(known.slice(0, REST));
+  let best: { i: number; game: string; n: number } | undefined;
+  for (const s of spots) {
+    if (rest.has(s.game)) continue;
+    const n = starsAt(s.i, s.game);
+    if (!best || n < best.n || (n === best.n && (last[s.game] ?? 0) < (last[best.game] ?? 0))) best = { ...s, n };
+  }
+  if (best && best.n < LEVELS) return { kind: "game", i: best.i, game: best.game, level: nextLevel(best.i, best.game) };
+  const game = best?.game ?? known[known.length - 1] ?? spots[0].game, mine = spots.filter((s) => s.game === game), turn = S().plays?.[game] ?? 0;
+  return { kind: "game", i: mine[turn % mine.length].i, game, level: LEVELS - (turn % 4) }; // another place each time, and one of its four hardest levels
 }
 /** Is the next game one of the three that light the lamps of the stop where he stands? */
 export const lamps = (): boolean => route() < STATION_COUNT - 1 || winsAt(route()) < GAMES_PER_STOP;
