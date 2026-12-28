@@ -60,7 +60,7 @@ for (const spec of cases) {
   if (status === "win") {
     wins++;
     seconds += r.wall;
-    if (r.p95 > 33 || r.stalls > 0) timing.push(spec);
+    if (!Number.isFinite(r.p95) || !Number.isFinite(r.stalls) || r.p95 > 33 || r.stalls > 0) timing.push(spec);
   } else {
     retry.push(spec);
     if (!r) missing++;

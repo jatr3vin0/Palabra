@@ -35,7 +35,9 @@ async function play({ id, level, view }) {
     last = 0,
     reason,
     blocked = 0,
-    prev = 0;
+    prev = 0,
+    longest = 0,
+    longestAt = 0;
   const pos = (x, y) => {
     const a = engine.toL({ clientX: 0, clientY: 0 }),
       b = engine.toL({ clientX: 1, clientY: 1 });
@@ -166,7 +168,13 @@ async function play({ id, level, view }) {
         reason = "timeout";
         break;
       }
-      if (prev) delays.push(now - prev);
+      if (prev) {
+        delays.push(now - prev);
+        if (now - prev > longest) {
+          longest = now - prev;
+          longestAt = c.t;
+        }
+      }
       prev = now;
       if (c.progress !== hits.length) {
         hits.push(+c.t.toFixed(2));
@@ -970,6 +978,8 @@ async function play({ id, level, view }) {
     seconds: +c.t.toFixed(2),
     wall: +((now - start) / 1000).toFixed(2),
     frames,
+    maxGapMs: Math.round(longest),
+    maxGapAt: +longestAt.toFixed(2),
     stalls: delays.filter((n) => n > 100).length,
     p95: Math.round(delays[Math.floor(delays.length * 0.95)]),
     downs,
