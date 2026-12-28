@@ -231,7 +231,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function jump(){if(!s.delay&&!s.done&&!s.picking){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
-  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil||openBox())return;
+  // (s.loop: a second tap on the raft used to send it back to the start, again and again)
+  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.loop||s.clock<s.sampleUntil||openBox())return;
   const [x,y,k,op,arg]=goal();
   if(s.paired&&op==='bird'&&!near(x,y)&&Math.abs(y-s.y)<1.1)return
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
@@ -995,6 +996,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  }
  function padCues(){
   if(s.belt)return s.belt>=goal()[4]!-1.5?['down']:[]
+  if(s.loop)return (1-Math.cos(s.loop*.57))*.5>.87?['up']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
   const {dx,up,down,run,x,y}=footing()
   if(s.ground){

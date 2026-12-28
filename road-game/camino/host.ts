@@ -635,9 +635,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29&&wallTime()>=footAt){stepped=0;footAt=wallTime()+.15;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
  }
  function act(){gesturing(lastCue.grip||'✋',toward());if(onFoot())game.padDown();else controls().down()}
+ // While the lights help, a jump under a high ledge is strong enough for it (the first rooms use
+ // the free double jump, and a beginner stood under that ledge for ever).
+ const guided=()=>light&&side&&!extra&&!cross()&&!!led&&led===stepKey&&!s.cart&&!s.loop&&!s.pair
  const input={
   setLeft(v:boolean){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
-  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
+  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot()||guided())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot()&&!guided())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
