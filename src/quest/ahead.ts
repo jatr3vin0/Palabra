@@ -41,15 +41,28 @@ export function old(): string[] {
   return [...new Set(known.flatMap((w) => [picAddress(w.emoji), clipAddress(w.es)]).filter(Boolean))];
 }
 const have = new Set<string>();
+/** The service worker keeps what is fetched. On the very first visit it takes over a moment after the page has opened. */
+const keeper = async (): Promise<boolean> => { for (let i = 0; i < 40; i++) { if (navigator.serviceWorker?.controller) return true; if (!navigator.serviceWorker) return false; await new Promise((ok) => window.setTimeout(ok, 500)); } return false; };
+const get = async (u: string): Promise<boolean> => { if (have.has(u)) return true; try { const r = await fetch(u, { priority: "low" } as RequestInit); await r.arrayBuffer(); if (r.ok) have.add(u); return true; } catch { return false; } };
+/** As soon as the app is open (he still chooses his pilgrim, or looks at the map): the paintings and the recordings of the very next little lesson, three at a time. A small child whose
+ *  signal is gone after the first minute sees the house, not the written word (worker 1, 28 Dec 2026: 3 of 3 phones with slow pictures). Once for each start of the app; few files, so nothing stops it. */
+let looked = false;
+export async function firstLook(route: number): Promise<void> {
+  if (looked || route >= STATION_COUNT) return; looked = true;
+  if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || !(await keeper())) return;
+  const plan = roadPlan(route), ws = [...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...stationWords(route)].slice(0, 30);
+  const list = [...new Set([...ws.map((w) => picAddress(w.emoji || pictureOf(w.es))), sheetUrl("signs"), ...ws.map((w) => clipAddress(w.es))].filter(Boolean))];
+  await Promise.all([0, 1, 2].map(async () => { for (;;) { const u = list.shift(); if (!u || !(await get(u))) return; } }));
+}
 /** Starts (or goes on) after a moment; the returned function stops it at once. */
 export function lookAhead(route: number): () => void {
   let on = true; const line = navigator as Navigator & { connection?: { saveData?: boolean } };
-  if (!line.serviceWorker?.controller || line.connection?.saveData) return () => {};
+  if (!line.serviceWorker || line.connection?.saveData) return () => {};
   const run = async (): Promise<void> => {
+    if (!(await keeper())) return;
     const n = nextStep(), next = n.kind === "game" && n.i !== route ? needs(n.i) : []; // after the last stop the big button leads back to the level with the fewest stars
     for (const u of [...next, ...needs(route), ...old(), ...needs(route + 1)]) {
-      if (!on || !line.onLine) return; if (have.has(u)) continue;
-      try { const r = await fetch(u, { priority: "low" } as RequestInit); await r.arrayBuffer(); if (r.ok) have.add(u); } catch { return; } // the signal is gone: next time
+      if (!on || !line.onLine || !(await get(u))) return; // the signal is gone: next time
     }
   };
   const t = window.setTimeout(() => void run(), 5000); return () => { on = false; window.clearTimeout(t); };

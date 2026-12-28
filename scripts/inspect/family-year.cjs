@@ -136,7 +136,7 @@ async function family(phone, days, from) {
   }
   /** the little lesson before a game or a road: looks, listens, answers, sometimes wrong, sometimes away */
   async function lesson(P) {
-    for (let i = 0; i < 130; i++) {
+    for (let i = 0; i < 260; i++) {
       const r = await quiet(async (P) => {
         const m = document.querySelector('[data-meet][data-now]:not([data-now=""])') || document.querySelector("[data-meet]"); if (!m) return "over"; const { meet, now } = m.dataset;
         if (P.skip && fam.rnd() < .5) fam.tap("[data-skip]");
