@@ -7,8 +7,19 @@ export function dock(button: HTMLElement, rowOf: "Salir" | "Escuchar"): () => vo
   style.textContent = `body[data-screen=play]:has(#${button.id}) div:has(>button[aria-label="${rowOf}"]){right:104px;--dock:1}
  body[data-screen]:not([data-screen=play]) #${button.id}{display:none!important}`;
   document.head.append(style);
+  // The HUD changes width on rotation. Reposition its fixed sibling before
+  // paint, even if the turn landed just after the late-mount check. Neither
+  // the viewport nor the row depends on the size of the fixed button.
+  const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
+  resize?.observe(document.documentElement);
+  let watched: HTMLElement | null = null;
   function place() {
     const row = document.querySelector(`button[aria-label="${rowOf}"]`)?.parentElement;
+    if (watched !== (row ?? null)) {
+      if (watched) resize?.unobserve(watched);
+      watched = row ?? null;
+      if (watched) resize?.observe(watched);
+    }
     const board = row?.offsetParent?.getBoundingClientRect();
     button.style.visibility = row && board ? "" : "hidden"; // no word on screen yet
     if (!row || !board) return;
@@ -24,8 +35,10 @@ export function dock(button: HTMLElement, rowOf: "Salir" | "Escuchar"): () => vo
     button.style.right = "auto";
   }
   place();
+  // A game may add or replace its entire prompt row between turns.
   const timer = window.setInterval(place, 200);
   return () => {
+    resize?.disconnect();
     window.clearInterval(timer);
     style.remove();
   };

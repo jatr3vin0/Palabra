@@ -9,7 +9,8 @@ import { standing } from "./stand";
 import { heroStageOf, stageLine } from "./herostage";
 import { Art, PieceIcon } from "./PicView";
 import { pieceLine, upgradeLine } from "./spoken";
-import { markSeen, route, S, type Gear } from "./store";
+import { GAMES_PER_STOP, markSeen, S, type Gear } from "./store";
+import { nextStep, winsAt } from "./loop";
 import { armorWord } from "./lesson";
 
 /**
@@ -30,7 +31,32 @@ export const GEMS: Gem[] = [
 ];
 const LEFT: Gear[] = ["helmet", "breastplate", "sword"], RIGHT: Gear[] = ["belt", "shoes", "shield"];
 const WHY = { cross: "Primero llega a la Cruz.", goal: "Cumple la meta.", coins: "Te faltan monedas.", max: "¡Nivel máximo! Armadura gloriosa." } as const;
-const CROSS = 13; // the stop where the burden falls and the armor begins
+/** Mirror the map's next activity. This is a way back to the map, never a
+ * shortcut past its lesson, the forge requirements or the price. */
+function NextPicture({ close }: { close: () => void }) {
+  const next = nextStep();
+  const road = next.kind === "road", here = road ? next.k : next.i;
+  const art = road ? "gateopen" : `icon-${next.game}`;
+  const won = winsAt(here);
+  return (
+    <button data-next-picture={art} aria-label="Volver" onClick={close}
+      className="pointer-events-auto flex min-h-[108px] w-full items-center justify-evenly gap-2 rounded-3xl border-2 border-emerald-300/60 bg-gradient-to-r from-sky-950 to-emerald-800 px-3 active:translate-y-[3px]">
+      <Art n={`st${here + 1}`} px={78} />
+      <svg aria-hidden="true" width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="#fde68a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 20h36M27 6l14 14-14 14" />
+      </svg>
+      <span className="grid h-[92px] w-[104px] place-items-center rounded-3xl bg-amber-200/15 ring-4 ring-amber-300"><Art n={art} px={84} /></span>
+      {road ? <Art n={`st${here + 2}`} px={80} /> : (
+        <span className="flex items-center gap-1">
+          {Array.from({ length: GAMES_PER_STOP }, (_, i) =>
+            <span key={i} className={i === won ? "motion-safe:animate-pulse" : i > won ? "opacity-30" : ""}>
+              <Art n={i < won ? "e-bulb" : "lamp"} px={42} />
+            </span>)}
+        </span>
+      )}
+    </button>
+  );
+}
 export const myLook = () => { const s = S(), L = pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>); return { who: L.art!.who, skin: L.skin, stage: s.stage, gear: { ...(L.tiers ?? {}) } }; };
 
 export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { smith?: boolean; gift?: Show; wide: boolean; say: (t: string) => void; onClose: () => void; onPalace: () => void; first?: Gear }) {
@@ -121,7 +147,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
                   {Array.from({ length: 10 }).map((_, k) => <span key={k} className={`h-[26px] w-[26px] rounded-full ${k < n ? "bg-amber-300 shadow-[0_0_12px_#fcd34d]" : "bg-white/20"}`} />)}{set > 0 && "✨"}
                 </button>
                 {s.stage < 1 ? (
-                  <button className="pointer-events-auto flex min-h-[104px] items-center gap-3 rounded-3xl bg-white/10 px-4" onClick={() => say(WHY.cross)}><Art n="st1" px={76} e="🏙️" />{bar(route() / CROSS)}<Art n="st14" px={86} e="✝️" /></button>
+                  <NextPicture close={close} />
                 ) : (
                   <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[34px] font-extrabold active:translate-y-[3px] ${can.length ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15"}`} onClick={() => { if (smith) touch(can[0] ?? "sword"); else onPalace(); }}>
                     <Art n="mkhammer" px={78} e="🔨" />{can.slice(0, 4).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={66} />)}{!smith && <Art n="pbcastle" px={92} e="🏰" />}
@@ -137,7 +163,9 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
                 </div>
                 {c.reason === "max" ? <button className="pointer-events-auto min-h-[104px] text-center text-[64px]" onClick={() => say(WHY.max)}>👑</button> : (
                   <>
-                    <div className="flex items-center gap-3 text-[27px] font-extrabold"><span className="text-[42px]">{d.goal.icon}</span>{bar(c.have / Math.max(1, c.need))}<span className="whitespace-nowrap">{c.have >= c.need ? "✅" : `${c.have}/${c.need}`}</span></div>
+                    {c.reason === "cross" ? <NextPicture close={close} /> : (
+                      <div className="flex items-center gap-3 text-[27px] font-extrabold"><span className="text-[42px]">{d.goal.icon}</span>{bar(c.have / Math.max(1, c.need))}<span className="whitespace-nowrap">{c.have >= c.need ? "✅" : `${c.have}/${c.need}`}</span></div>
+                    )}
                     <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[38px] font-extrabold active:translate-y-[3px] ${c.ok ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15 text-white/80"}`} onClick={() => forge(d.id)}>
                       <Art n="mkhammer" px={78} e="🔨" /><span className={c.reason === "coins" ? "text-rose-300" : ""}>🪙 {c.cost}</span>{c.ok ? !smith && <Art n="pbcastle" px={86} e="🏰" /> : <span>🔒</span>}
                     </button>
