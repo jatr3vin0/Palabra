@@ -35,6 +35,8 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 15 | six, "Otra vez" | two taps at the very same moment opened the lesson and the road behind it | one tap counts, the second is ignored; never a road behind an open lesson |
 | 16 | all, day of an update | whoever opened the app in the second a new version arrived saw a dark page (seen twice, because the new version was copied in while they played) | the page tries again by itself, up to three times; the roads are fetched early, so an update cannot take the next road away |
 | 17 | teen and six, Comando level 4 | who reached the big gate quickly was asked the last question in the middle of the free play (no hint, no heart counted) | the gate waits; and in all 55 games a question always ends the free play |
+| 18 | anyone with quick thumbs, the very first lesson (arrows) | a second tap on the first arrow in the instant the lesson went on to the next one: the hero ran the wrong way for ever and every other tap was ignored, only closing helped | the lesson obeys the step he is on now; proved by tapping exactly in that instant, and with every button of the lesson at every change |
+| 19 | same lesson | a word whose sound got lost could hold the lesson up | it goes on by itself after a few seconds; tested with sound that never starts, never ends, is refused, or is missing |
 
 ## Reports that were not faults of the game
 
