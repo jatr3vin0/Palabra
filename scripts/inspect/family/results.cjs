@@ -78,6 +78,12 @@ const check = (log) =>
     return i === -1 ? s : { test: s.slice(0, i).trim(), ...parse(s.slice(i)) }
   })
 const proof = {
+  midnight: lines('midnight/adult/events.ndjson')
+    .map(parse)
+    .filter((e) => e.type === 'midnight'),
+  freeze: lines('newproofs/earned-6/events.ndjson')
+    .map(parse)
+    .filter((e) => e.type === 'resume'),
   baseline: check('earned.log'),
   merged: check('newearned.log'),
   transfer: check('transfer.log'),

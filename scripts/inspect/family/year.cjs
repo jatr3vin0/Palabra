@@ -96,7 +96,7 @@ async function play() {
   }
   async function visitDay() {
     spent = 0
-    time = day.at
+    time = process.env.MIDNIGHT ? +new Date('2027-12-31T23:30:00') : day.at
     wide = pair ? !!(Math.floor(visit / 2) % 2) : !!(visit % 2)
     if (p.isClosed()) p = await context.newPage()
     await p.setViewportSize(size(wide))
@@ -142,6 +142,23 @@ async function play() {
         s.g?.h,
         buttons.map((b) => b.a).join('|'),
       ].join('/')
+      if (process.env.MIDNIGHT && s.g && !tried.has('midnight')) {
+        const n = s.g.id
+        tried.add('midnight')
+        time = +new Date('2027-12-31T23:59:58')
+        await p.clock.setSystemTime(new Date(time))
+        const before = await p.evaluate(ledger)
+        await wait(3800)
+        const next = await p.evaluate(read)
+        log('midnight', {
+          n,
+          game: next.g,
+          afterTime: await p.evaluate(() => new Date().toString()),
+          before,
+          after: await p.evaluate(ledger),
+        })
+        if (next.g?.id !== n) throw Error('Did not remain in game at midnight')
+      }
       const question = [view, s.step, s.word, st?.task, s.g?.n].join(':')
       if (key !== last) {
         log('view', {

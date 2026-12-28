@@ -1,6 +1,8 @@
 # A family on three phones
 
-Field evidence in progress. The independent journeys started on `01af6d6ba`, static build `599f6c1e99`. Once profiles arrived I merged `origin/path-link` at `c7ee29290` into `codex-family` as `ab38eee2e` and built `c05c8185b1` separately. Results below distinguish the two. Only tests, evidence and this report are mine. No game repairs.
+**Four confirmed current failures. None of the five simulated players reached the Celestial City.** The farthest got through path 3. These runs measure what the touch scripts reached. They cannot establish that a person would be blocked there. [Measurements and normal-speed trials](../scripts/inspect/family/evidence/results.json).
+
+The independent journeys started on `01af6d6ba`, static build `599f6c1e99`. Once profiles arrived I merged `origin/path-link` at `c7ee29290` into `codex-family` as `ab38eee2e` and built `c05c8185b1` separately. Results below distinguish the two. Only tests, evidence and this report are mine. No game repairs.
 
 ## Confirmed failures on the build with profiles
 
@@ -37,6 +39,62 @@ Each row in the sheet reads from left to right. Each case was repeated at normal
 
 **Not proven.** Whether two stale player pickers can create identical animal signs. After correcting the test's duplicated control selector, two runs timed out at character creation and one during navigation to the picker. No duplicate sign was observed. The test stops after the three attempts.
 
+## Five independent years
+
+These are scripted play observations. The visit counts are samples spanning 365 calendar dates from 2 December 2027 through 30 November 2028, America/Chicago, with no activity on unscheduled days. The five annual runs on the initial build covered 158 visits and 261 page loads. Each player's sheet has one row per month. I reviewed all 60 rows. The position-only challenge was separate, so no child inherited those attempts.
+
+| Player and pictures | Visits / play minutes | Last cleared path / 40 | Games entered | Loss screens | Coins / stars / chests | Word records / learned | Load ms first → last |
+|---|---:|---:|---|---:|---:|---:|---:|
+| [5, A](../scripts/inspect/family/evidence/months-5.jpg) | 24 / 96 | 1 | Aviones, Piedras | 10 | 402 / 5 / 6 | 10 / 0 | 524 → 1,035 |
+| [6, B](../scripts/inspect/family/evidence/months-6.jpg) | 24 / 88 | 0 | none | 8 | 246 / 0 / 3 | 11 / 0 | 419 → 433 |
+| [8, C](../scripts/inspect/family/evidence/months-8.jpg) | 24 / 93 | 2 | Aviones, Piedras, Simón, Frases | 0 | 499 / 11 / 8 | 23 / 9 | 531 → 639 |
+| [14, B](../scripts/inspect/family/evidence/months-14.jpg) | 24 / 68 | 0 | none | 5 | 244 / 0 / 3 | 10 / 0 | 409 → 424 |
+| [Adult, A](../scripts/inspect/family/evidence/months-adult.jpg) | 62 / 222 | 2 | Aviones, Piedras, Simón, Frases | 35 | 868 / 9 / 23 | 18 / 9 | 558 → 427 |
+
+## Follow-up on the merged build
+
+Both shared phones started fresh. Each pair alternated across 16 dates per player over the same 365-day window. Age 8 played a separate second year with reading enabled. These are separate histories. Do not add their rewards to the first table.
+
+| Player | Visits / minutes | Last path cleared | Coins / stars | Word records / learned | Load ms first → last | Furthest play |
+|---|---:|---:|---:|---:|---:|---|
+| 5, A | 16 / 63 | 1 | 352 / 8 | 9 / 0 | 1,426 → 1,444 | Aviones, Piedras and Simón at the first stop |
+| 6, B | 16 / 59 | 0 | 174 / 0 | 11 / 0 | 1,103 → 963 | Path 1 |
+| 8, C | 24 / 168 | 2 | 579 / 17 | 16 / 3 | 619 → 372 | Path 3, task index 20 of 25, one observed loss |
+| 14, B | 16 / 43 | 0 | 141 / 0 | 10 / 0 | 1,011 → 961 | Path 1 |
+| Adult, A | 16 / 114 | 3 | 567 / 18 | 27 / 12 | 1,748 → 1,754 | Conecta at stop 3 |
+
+**Isolation.** Phone A logged 51 selections, 47 closes and 4 navigations out with Back. B logged 47 selections, 43 closes and 4 navigations out. Each had 31 changes between people. No observed change in the inactive player's coins, stars, word ledger, stops, hero, rewards or equipment. The test checked the full saved mastery data by digest and the sibling's fields before and after play, including after page close. A Back exit has a new load instead of a close, so the comparison spans the two snapshots around navigation. I checked the active player's change separately. A daily award for the selected player did not belong to the sibling. Shared launch timings include waiting for the picker and selection. Compare within a row only.
+
+**Armor and purchases remain unverified.** Every equipment inventory stayed empty. The forge requires stage 1 (the Cross, stop 13) and chest armor checks that stage too (`src/quest/armor.ts:97`, `src/quest/Armory.tsx:33`, `src/quest/QuestApp.tsx:551–554`). The test could not verify a real purchase interrupted mid-write or a worn item's isolation. I did not insert gear or unlock stops.
+
+**Coverage.** The union includes paths 1–3 and level 1 of Aviones, Piedras, Simón, Frases, Ahorcado and Conecta. All except Conecta recorded positive stars in at least one profile. The reading strategy beat the train and Ahorcado on both A and C. On C, seven-minute sessions ended before the script completed the third road. The shared adult repeatedly stopped making progress in Conecta. No evidence makes this an app lock.
+
+- **37/40 paths unseen**, paths 4–40.
+- **544/550 game-level pairs unseen**, levels 2–10 of those six games plus every level of the following 49 IDs from `src/quest/games/index.ts`.
+- ladrillos, calle, serpiente, empuja, laberinto, parejas, deletrea, bandejas, escalada, carriles, invasores, honda, aventura, comecocos, vuelo, carrera, escuadron, meteoros, neon, bloques, columnas, pildoras, gemas, burbujas, barriles, tuberias, comando, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies, justa, piramide, excava, hamburguesa, pompas, arcoiris, nieve, selva, zona, misiles, bombas, buscaminas, adivina, crucigrama, flipper.
+
+**Calendar and retry controls.** Each initial calendar crossed New Year in recap and visited both Chicago daylight-saving boundaries. A separate merged-build clock test moved to 23:59:58 while Aviones was open. At 00:00:01 it was still in Aviones with three hearts, 75 coins and the same route. The initial eight-year-old, adult and five-visit reader logs had two, one and two stalls respectively where the requested picture was absent from recap. The merged builder changed the last-word refill in `src/quest/Meet.tsx:542–547`. Zero such stalls in the shared or second SE runs. A current defect is **not proven**. No new game code was written to work around these results.
+
+## Interpretation by player
+
+- **5** used picture associations, long presses and combinations of movement buttons, with seven early walkaways. The first road took until the 21st visit, 14 October. The child finally earned five stars but had no words meeting the spaced-learning threshold. That long wait for a new activity is the biggest risk here.
+- **6** turned the screen 360 times and tried ten consecutive taps on the same control 200 times. Path 1 reached task index 16 out of 25 tasks. The armor page kept offering a goal far beyond this child's progress. There were seven forced closes after pressing forge. None was a completed purchase.
+- **8** sometimes steered the wrong way deliberately, resumed after eight game interruptions and hit the same train many times. The initial picture-based script never assembled the first sentence. Its zero loss screens understate frustration because it repeatedly left stalled attempts. A second year with a reading strategy is reported separately.
+- **14** used skips and effects-off, made decisions without the voice at road gates and returned after the 21-day January gap. The best task index was 11. The same gift, recap and first road dominate the sheet. Effects-off alone does not establish a fully muted phone.
+- **Adult** made 62 evening visits with a 15-minute ceiling. Only one lasted the full 15 minutes in the original script. It ended 61 after repeated lack of progress. It failed on the same written train as the eight-year-old. The reading control used actual clip starts plus visible wagon fragments and letter buttons. In five visits and 63 minutes it cleared three roads and reached Conecta. This disproves a hard lock at Frases. Matching Conecta's two sides is beyond this script's single-picture strategy.
+
+**Persistence and timing.** Across 236 close-to-load comparisons, zero decreases in the tracked route, star, gear, word-count, answer, win or chest fields and no negative coin changes. Each independent calendar registered one extra visit when set back from leap day. The 24-date profiles logged 25 game days and the adult logged 63 on 62 dates. Each showed a +10 balance change between the snapshot before closing and the one after the rollback reload. Writes can lag a screen, so this observation alone cannot establish a second award. A real-time duplication bug is **not proven**. See the equality test in `src/quest/engage/daily.ts:69–72`. No permanent lock was demonstrated.
+
+Timings use host elapsed milliseconds, median of the first and last five page loads through availability of the read-only game monitor. The five-year-old's sample nearly doubled. The adult sample improved. Different machine load, caching and only 70,854–89,659 stored characters per final independent profile, including reserve, prevent attributing either to save growth. These are modest saves. Large late-game saves, hardware frame rate and physical phone speed remain unverified.
+
+**Guessing.** Five fresh real-time, position-only runs with no word matching entered path 1. In age order 5, 6, 8, 14, adult they finished with 3, 0, 1, 6 and 1 coins. All five had zero stars, zero learned words and zero roads completed. In three more Android attempts, pressing up to five targets at the same time and turning the screen during a hold produced 1,091 contact groups and 122 rotations. None made it past practice in 310 seconds or earned a coin. A small coin balance is possible without progress. This sample cannot rule out every guessing strategy.
+
+**What the numbers mean.** The counters for words count stored records and the criteria in `src/quest/srs.ts:140–148`. A record may contain only an introduction or a miss. Loss screens are distinct entries into a result with ¡Casi!, a lower bound. Stars are per saved ID, not per visit. Games are counted once per ID and level regardless of how many stops used them. The simulator observes visible controls, painted objects, clip starts and the presented prompt. It uses read-only game metadata to associate the prompt with its picture and identify the active task. The simulated error probabilities per changed prompt were 34%, 41%, 11%, 46% and 7% respectively. These are approximate player policies, not measured child learning. Recognition is optimistic, especially for the youngest. The teen could still match pictures outside the road gates. Only the position-only challenge completely ignored the target.
+
+**Hardware and interruptions.** No iOS Simulator was available. A used WebKit at 430 × 932, C WebKit at 375 × 667 and B Chromium at 360 × 640, plus their landscape equivalents. Touchscreen taps interacted with the page. Chromium used native multiple contact points. WebKit holds used a pointer down plus touchscreen taps because the automation interface only exposes single taps. No hardware palm rejection, real calls or OS power cut was tested. All 32 simulated call-tab openings left the headless document visible. A separate Chromium freeze and resume during real play kept task 2. The calendars also exercised 20 Back navigations, 26 temporary disconnects, 27 recap interruptions or lesson exits across the adult and child profiles where logged, and multiple game, win and chest closures. Double taps sampled reachable controls. They did not exhaust all controls.
+
+The accelerated calendars advanced browser time, with animation callbacks scheduled every 48 ms. Audio follows wall time. Only the independent normal-time cases above count as confirmed defects. No automation calls a game action, modifies a save, solves a stage or unlocks travel. Each attempt uses a browser profile created from scratch. This cannot estimate how long a real child would take.
+
 ## Repeat
 
 Serve each static build on its own localhost port. Set QUEST_URL to its root URL with trailing slash. From the matching repo root with Playwright installed, use a fresh evidence directory per run. The network case serves its own copy of dist-quest, optionally selected with BUILD. Review the recorded states, including unsuccessful attempts, rather than just process exit codes.
@@ -52,3 +110,36 @@ node "$f/sheets.cjs" /tmp/transfer transfer
 node "$f/twins.cjs" /tmp/proofs
 node "$f/palm.cjs" /tmp/proofs
 ```
+
+Use ordinary builds with `bun install` and `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Point QUEST_URL at the baseline for independent runs and the five-visit control. Point it at the merged build for the other follow-ups. Each script creates its own browser context. Run sequentially or on otherwise idle phones for timing comparisons.
+
+```sh
+d=/tmp/family
+f=scripts/inspect/family
+# Baseline
+for a in 5 6 14; do node "$f/year.cjs" "$a" "$d/year"; done
+for a in 8 adult; do node "$f/year.cjs" "$a" "$d/year2"; done
+READER=1 MAX_VISITS=5 node "$f/year.cjs" adult "$d/readers"
+node "$f/blind.cjs" "$d/proofs" > "$d/blind.log"
+node "$f/earned.cjs" "$d/proofs" > "$d/earned.log"
+node "$f/stats.cjs" "$d/year" 5 6 14
+node "$f/stats.cjs" "$d/year2" 8 adult
+node "$f/stats.cjs" "$d/readers" adult
+node "$f/sheets.cjs" "$d/year" 5 6 14
+node "$f/sheets.cjs" "$d/year2" 8 adult
+# Switch QUEST_URL to the build with profiles
+for a in A B; do READER=1 node "$f/year.cjs" "$a" "$d/shared"; done
+READER=1 node "$f/year.cjs" 8 "$d/reading"
+READER=1 MIDNIGHT=1 MAX_VISITS=1 node "$f/year.cjs" adult "$d/midnight"
+node "$f/stats.cjs" "$d/reading" 8
+node "$f/family-stats.cjs" "$d/shared"
+node "$f/prove.cjs" "$d/newproofs" shutdown settings full > "$d/newproof.log"
+node "$f/prove.cjs" "$d/newproofs" full-pin full-sign > "$d/quota.log"
+node "$f/network.cjs" "$d/newproofs" > "$d/newnet.log"
+node "$f/earned.cjs" "$d/newproofs" > "$d/newearned.log"
+TRANSFER=1 node "$f/earned.cjs" "$d/transfer" > "$d/transfer.log"
+node "$f/palm.cjs" "$d/newproofs" > "$d/palm.log"
+node "$f/results.cjs" "$d" "$d/results.json"
+```
+
+Game randomness and network timing change the specific words and rewards. Keep the raw failed attempts. A normal-speed failure needs a separate clean context, the actual screen and a source location. Treat a timeout in the driver as inconclusive. The complete evidence export requires all dates and both shared-phone checks.
