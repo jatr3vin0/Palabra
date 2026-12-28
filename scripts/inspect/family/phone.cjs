@@ -11,7 +11,7 @@ async function phone(age, dir, wide = false) {
   fs.mkdirSync(dir, { recursive: true })
   const [width, height] = sizes[device],
     size = (l) => (l ? { width: height, height: width } : { width, height })
-  const browser = await (android ? pw.chromium : pw.webkit).launch()
+  const browser = await (android || process.env.CHROMIUM ? pw.chromium : pw.webkit).launch()
   const context = await browser.newContext({
     isMobile: true,
     hasTouch: true,

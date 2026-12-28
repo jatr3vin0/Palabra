@@ -288,8 +288,17 @@ export class Engine {
     this.scale = s;
     this.dpr = Math.min(2, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
     const width = Math.round(DW * s * this.dpr), height = Math.round(DH * s * this.dpr);
-    if (this.canvas.width !== width) this.canvas.width = width;
-    if (this.canvas.height !== height) this.canvas.height = height;
+    if (this.canvas.width === width && this.canvas.height === height) return;
+    this.canvas.width = width; this.canvas.height = height;
+    if (this.raf) this.paint(performance.now()); // a new size empties the board: draw it again at once, or the phone shows one black picture while he turns it (worker 1, 28 Dec 2026)
+  }
+  /** The board as it stands now. Changes nothing in the game. */
+  private paint(now: number): void {
+    const g = this.g;
+    g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
+    newFrame(); this.scene?.draw(g);
+    this.session?.fx.draw(g);
+    if (this.gate) this.cover(g, now);
   }
   setScene(sc: Scene | null): void {
     this.scene?.destroy?.();
@@ -352,12 +361,8 @@ export class Engine {
         else { this.session?.tick(dt); this.pollPad(dt); this.scene?.update(dt); }
       }
       this.dpadHeld.seen(); this.keys.seen();
-      const g = this.g;
-      g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
-      newFrame(); this.scene?.draw(g);
       this.session?.fx.update(dt);
-      this.session?.fx.draw(g);
-      if (this.gate) this.cover(g, now);
+      this.paint(now);
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
