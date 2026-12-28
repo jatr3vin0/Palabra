@@ -50,6 +50,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 30 | road 32 (mountains) | behind the statue walked a small enemy: the arrow up stayed lit, and who obeyed it hopped on the spot and never pushed | behind a load the load runs them over; the arrow is not lit |
 | 31 | adult and eight, after the last stop | the phone looked for the pictures of a 41st road, which does not exist: from stop 40 on nothing was fetched for a day without signal | the last stop fetches its own games, words and pictures; `no-signal.cjs 39` and `40` |
 | 32 | all 40 roads walked with a list | 68 pictures were first fetched in the moment they were needed (a hole for an instant on a slow line) | they belong to the list of their road (`road-more.json`) |
+| 33 | eight, Selva level 10 | the guardian at the end knocked him down again and again, and each time he ran a whole valley back (8 seconds): up to five minutes for one level, 170 seconds of it without a question | he gets up again at the guardian's gate, and each fall wears the guardian down: the slowest of 14 games now 165 seconds (before: 300). Of 2,334 timed games no other game does this |
+| 34 | test "phone without sound" (a call, another app) | the opening lesson went on, but only after 26 seconds for every word: 258 seconds for ten steps | the first silent word gives up after some 8 seconds, the next ones after 2, until a word is heard again; a slow line keeps its patience. Now 33 seconds for the ten steps |
+| 35 | all, a day without signal | the old words of a lesson were partly drawn by chance, so the phone could not know which ones to fetch (5 recordings and a picture missing at stop 40) | the most urgent words come first, equal ones in a fixed order; the phone fetches exactly these. The land of the next level and the prizes are fetched too |
+| 36 | the phone link | with two players, "¿Quién juega?" stood behind the link's own menu after opening it again: nobody could get in; a new player landed in that menu; the panels had no landscape | all three repaired and played through with two players on the link itself |
+| 37 | the voice check, seven roads | the order "Séllala" leaned on the wrong syllable in 12 of 12 recordings | the orders say "Sella la hoja / la nota / el mensaje", recorded and checked |
 
 ## Reports that were not faults of the game
 
@@ -57,3 +62,8 @@ What they all do: touch buttons that are not next, open what they should not, tu
 - "A wrong word costs nothing" (Defensor, Misiles): two hits in the same moment. While the right answer is being shown, the second one does not count, on purpose. 60 more games of Misiles and 14 of Defensor: nothing.
 - "The app does not open within 30 seconds" (twice): a new version was copied in at that second; see 16.
 - The browser of the 8-year-old was stopped by this computer (no memory left). One long visit with 30 games and roads was measured: the data of the game stays at 20 MB, its drawings at 90 MB, nothing piles up.
+- "The spoken order is not the one on the board" (Simón, 57 times in one visit): the 8-year-old left the game halfway and came back; the tester had forgotten the words it had already heard. A player taps the loudspeaker and hears them again.
+- "The lesson does not end" (eight, day 309): 20 words in the lesson, some of them missed and asked again; the tester gave up after 85 seconds, the lesson was going on.
+- "Something was opened and nothing starts" (adult, day 3): seen once, an empty screen. The tester's clock runs a hundred times faster than the phone reads its files. The tester now waits for the real start and reports if it lasts longer than 20 seconds: so far never again.
+- The exams (A0, A1, A2, B1, B2) had no tester's hands: they have them now. All five run from the first to the last question, passed and not passed.
+- Phone A (the 5-year-old and the adult) had reached day 175 without a trap when it was stopped by mistake (that old tester did not write down its evenings). It plays the whole year again from day 0 on the newest version.
