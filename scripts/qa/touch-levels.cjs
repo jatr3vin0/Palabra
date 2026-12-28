@@ -145,7 +145,9 @@ async function play({ id, level, view }) {
     if (act && now - last > 95) input();
   };
   const board = (x, y) => W.board && tap([W.board[0] + W.board[2] * x, W.board[1] + W.board[3] * y]);
-  const pick = () => W.opts?.indexOf(id === "laberinto" ? c.cur?.id : W.t) ?? -1;
+  // Laberinto balances chests after the deal. Follow the visible order.
+  const pick = () =>
+    id === "laberinto" ? W.cards?.indexOf(c.cur) ?? -1 : W.opts?.indexOf(W.t) ?? -1;
   let drag,
     first = true,
     plan,
