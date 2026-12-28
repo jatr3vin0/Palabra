@@ -65,8 +65,8 @@
 "narrator/167bb5037e21d099415df1548300faacbd17184e.mp3": {
 "text": "oró",
 "status": "f5",
-"score": 0.86,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/25c1b4c9a91fd9a5f5c988903881edf2e68261d1.mp3": {
 "text": "hay",
@@ -78,7 +78,7 @@
 "text": "tía",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 12
 },
 "narrator/37e6353627fd1a152855749142ebf9b8536030a2.mp3": {
 "text": "tío",
@@ -1157,7 +1157,7 @@
 "narrator/6c981f98abfc311b22fe8fd9c5bfbd1ab2cea50c.mp3": {
 "text": "oeste",
 "status": "f5",
-"score": 0.91,
+"score": 1.0,
 "tries": 1
 },
 "narrator/4762a586e52be9633948c30ba1d0e4fd6d340efd.mp3": {
@@ -2022,7 +2022,7 @@
 "narrator/5f041593ed3661e93849fa6441987862d16f667b.mp3": {
 "text": "porque",
 "status": "f5",
-"score": 0.92,
+"score": 1.0,
 "tries": 1
 },
 "narrator/600b9467ba9d3679a00d3479be824e17b5ab8ef1.mp3": {
@@ -4336,7 +4336,7 @@
 "text": "¡Gracias!",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/76f3e84e6ba363d4139a44a784e9b02d07e55027.mp3": {
 "text": "el cactus",
@@ -5593,7 +5593,7 @@
 "text": "la entereza",
 "status": "f5",
 "score": 1.0,
-"tries": 4
+"tries": 3
 },
 "villagerM/8f1b99ad52f1effdf1399c03837bb4c2ddf3740f.mp3": {
 "text": "buenos días",
@@ -5935,7 +5935,7 @@
 "text": "probablemente",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/435c618f044037affe7df2ed7a87e31d99a11b48.mp3": {
 "text": "Llave pequeña",
@@ -15188,7 +15188,7 @@
 "text": "ave",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/3f8ec3eba2e4c7936d9caffc374de52105389c76.mp3": {
 "text": "año",
@@ -15392,7 +15392,7 @@
 "text": "ahí",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/d2d43bce5c2e304f476bd0c6c02e9dcc1698ad56.mp3": {
 "text": "don",
@@ -15872,7 +15872,7 @@
 "text": "crío",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/3b1c2eadfe656b0d189aed86fc00c8d0fae924d1.mp3": {
 "text": "lote",
@@ -16105,8 +16105,8 @@
 "narrator/5189e61b04fdc3cdfb860fa299c3e2595ccdff10.mp3": {
 "text": "cría",
 "status": "f5",
-"score": 0.89,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/51f4618f51be04c45a8ea923c49cb937fd08bd5f.mp3": {
 "text": "clip",
@@ -16574,7 +16574,7 @@
 "text": "raíz",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/8a453cae25359eb59f2f62c16ca1f87c88d9c8fa.mp3": {
 "text": "vara",
@@ -16724,7 +16724,7 @@
 "text": "leve",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/a725046265986b0e30766a3af84585ac10115b60.mp3": {
 "text": "buzo",
@@ -17023,8 +17023,8 @@
 "narrator/da3cfacbf7f5c33a5339c6de57b50c8a173e1748.mp3": {
 "text": "tapa",
 "status": "f5",
-"score": 0.89,
-"tries": 1
+"score": 1.0,
+"tries": 12
 },
 "narrator/da4a46c992d4fecdad5b2b286876380341bed6ff.mp3": {
 "text": "allá",
@@ -18920,7 +18920,7 @@
 "text": "álbum",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 6
 },
 "narrator/6c4e8f794470b7ce311a54e5ce3dc8181ab5c692.mp3": {
 "text": "trato",
@@ -19610,7 +19610,7 @@
 "text": "vacío",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/9e11684e7d9f93f2f04725b9daf197dbffb413cf.mp3": {
 "text": "fondo",
@@ -20030,7 +20030,7 @@
 "text": "sitio",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/ba7da2197fc574643da87dc383687677235c24a2.mp3": {
 "text": "donde",
@@ -21620,7 +21620,7 @@
 "text": "método",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/21399320424d8983ee51fc6b9349e5e12683733d.mp3": {
 "text": "cúpula",
@@ -23043,7 +23043,7 @@
 "text": "tóxico",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/757a105f5040e2eb3a792c9ac78e608feae6379c.mp3": {
 "text": "adulto",
@@ -23384,14 +23384,14 @@
 "narrator/8c7bc7e9903db75cad131ac32293014c9aab9710.mp3": {
 "text": "década",
 "status": "f5",
-"score": 0.92,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "narrator/8c867846513e6a884224cddc89e72fefe8d71a5d.mp3": {
 "text": "núcleo",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/8d2392c9c9adfaba15f84b9f5bc23e97da3c78fb.mp3": {
 "text": "quinta",
@@ -24009,7 +24009,7 @@
 "text": "hockey",
 "status": "f5",
 "score": 1.0,
-"tries": 8
+"tries": 2
 },
 "narrator/b14a1e74a931b06508f2d1d7bfa34d8c916be38d.mp3": {
 "text": "urbano",
@@ -24519,7 +24519,7 @@
 "text": "océano",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/d2b2c25c82b9e209e593bfe5e9e01e99cbd8ff29.mp3": {
 "text": "navaja",
@@ -25797,7 +25797,7 @@
 "text": "charlar",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/175469754676f4317fbb7e5f35c2529e4af6d3fa.mp3": {
 "text": "ombligo",
@@ -26961,7 +26961,7 @@
 "text": "brújula",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/5b69202e123243c1d09533faf3cb7b1ef50053d3.mp3": {
 "text": "cambiar",
@@ -27579,7 +27579,7 @@
 "text": "líquido",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/7992617d6bd1ae4e2c33deee3e2d6d5dce102558.mp3": {
 "text": "envidia",
@@ -27681,7 +27681,7 @@
 "text": "incapaz",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/8022937dde2582da237b54eecab4d143c2b75131.mp3": {
 "text": "cultivo",
@@ -27824,7 +27824,7 @@
 "narrator/87e7768cfc61fb562a421615996bfc878a30e6de.mp3": {
 "text": "bacalao",
 "status": "f5",
-"score": 0.86,
+"score": 1.0,
 "tries": 1
 },
 "narrator/8800746eb4f1f959e7b0ed38b5a912883eef3768.mp3": {
@@ -27879,7 +27879,7 @@
 "text": "lágrima",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/8953f7658ef7297182f4ec97f824eb759214d767.mp3": {
 "text": "volante",
@@ -27897,7 +27897,7 @@
 "text": "déficit",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/8a110a5b3ef4792888264667ad3dbaf2ecb566a8.mp3": {
 "text": "clínica",
@@ -29025,7 +29025,7 @@
 "text": "tráiler",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/cdcb5ce21b70305b41507941f44935cc8fc5f40f.mp3": {
 "text": "apuntar",
@@ -29157,7 +29157,7 @@
 "text": "período",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 9
 },
 "narrator/d4918289010117d40f20e084f7944d69d5a7f033.mp3": {
 "text": "noventa",
@@ -29265,7 +29265,7 @@
 "text": "abanico",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/dad1e3e750e1b11e9db0e19e763e14bf5aec9b02.mp3": {
 "text": "extremo",
@@ -29276,7 +29276,7 @@
 "narrator/db3751c6351cd281992f1fb5c75b72c74ea1bd7e.mp3": {
 "text": "inmenso",
 "status": "f5",
-"score": 0.93,
+"score": 1.0,
 "tries": 1
 },
 "narrator/dc0ac6a22bfcf348ddfd8242a530c44792b368e3.mp3": {
@@ -29378,7 +29378,7 @@
 "narrator/e1311be6234ae6a2e32779fea7cd66a77c53eae2.mp3": {
 "text": "balance",
 "status": "f5",
-"score": 0.92,
+"score": 1.0,
 "tries": 1
 },
 "narrator/e16a64f139e35553967b2c9579db1174c5ee6cd5.mp3": {
@@ -30261,7 +30261,7 @@
 "text": "cicatriz",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/13809e44242d9155df3673d32572dcf52b918da0.mp3": {
 "text": "gracioso",
@@ -30987,7 +30987,7 @@
 "text": "apéndice",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/3c4a59696c092cb5bafa9a300442210fb109b539.mp3": {
 "text": "comenzar",
@@ -31262,8 +31262,8 @@
 "narrator/4dc4b80beb63023ad10f18f7f3c9249f912c698b.mp3": {
 "text": "barbacoa",
 "status": "f5",
-"score": 0.88,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "narrator/4de4a993466c187a93718dfd430c5da6d4a3c03a.mp3": {
 "text": "poderoso",
@@ -31761,7 +31761,7 @@
 "text": "voleibol",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/71f522843e8b423c444334a73d4af5975e0d19e2.mp3": {
 "text": "dialogar",
@@ -32085,7 +32085,7 @@
 "text": "artículo",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/8a1ee37f56a914c3aac5bbed0d5c46e11d9a1dce.mp3": {
 "text": "esquivar",
@@ -32348,7 +32348,7 @@
 "narrator/967330d224b85d3eb2e96ddc7feb175b84072281.mp3": {
 "text": "marítimo",
 "status": "f5",
-"score": 0.93,
+"score": 1.0,
 "tries": 1
 },
 "narrator/96b6d5c574f8f8ae90df1e08d61b0cc3fc005bfe.mp3": {
@@ -32727,7 +32727,7 @@
 "text": "absorber",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/ae1c0b8ee67ee2eb5578fd7a11280fa937692671.mp3": {
 "text": "terrible",
@@ -33783,7 +33783,7 @@
 "text": "estatuto",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 9
 },
 "narrator/efd78e5e325cd173bfb898cfa297a90dcce9d6d7.mp3": {
 "text": "concepto",
@@ -35073,7 +35073,7 @@
 "text": "bolígrafo",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/5e5b2bf4feb5107dfcc405d2c8a49dfff9e316c2.mp3": {
 "text": "vestuario",
@@ -36213,7 +36213,7 @@
 "text": "alzheimer",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/c9a6e9b04bd929085f56c33aac2309021b086693.mp3": {
 "text": "dominante",
@@ -36705,7 +36705,7 @@
 "text": "fotógrafo",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/f56697767cab9821d0b40ffd946484283b6093df.mp3": {
 "text": "costumbre",
@@ -37101,7 +37101,7 @@
 "text": "termómetro",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/37454011c5e60ea08eb08d2545604efef6a70842.mp3": {
 "text": "consciente",
@@ -37419,7 +37419,7 @@
 "text": "emperatriz",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/60252692c6ecaa4adbec0d9111fcf1127a447c2c.mp3": {
 "text": "observador",
@@ -55337,7 +55337,7 @@
 "text": "Día",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/e5bd90da0f3107fbb5fa1632789198b2d444eda8.mp3": {
 "text": "min",
@@ -58218,7 +58218,7 @@
 "text": "¡Furia!",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 3
 },
 "narrator/b8685d885ac2a8f69d9c5c7f79024d8d247e815d.mp3": {
 "text": "¡Corre!",
@@ -59568,7 +59568,7 @@
 "text": "Plántala.",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/94f91b4da9dc42aedb8b540a95dda025b06c1a26.mp3": {
 "text": "Nivel uno",
@@ -59760,7 +59760,7 @@
 "text": "Deslízate.",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/04b28c51d58d9c85f8d18b12853143e4a33947f8.mp3": {
 "text": "El Castillo",
@@ -60042,7 +60042,7 @@
 "text": "Entrégasela.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/a62362bfdd2bffc19c0d90c237636160fd9e6245.mp3": {
 "text": "Di disculpe.",
@@ -73931,8 +73931,8 @@
 "narrator/987f2040bb786a338397ad71b7ca1a03026c6741.mp3": {
 "text": "cae",
 "status": "f5",
-"score": 0.67,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/0bd7e6d25964ddb865aeda59ffe88911a2199db5.mp3": {
 "text": "pide",
@@ -74202,7 +74202,7 @@
 "text": "distrae",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/7e783693eeddeeaf32a17963a2b2a1c521460714.mp3": {
 "text": "desliza",
@@ -74322,7 +74322,7 @@
 "text": "acércate",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/5516d5301383665449391d9efdd1471b7d751ad4.mp3": {
 "text": "equilibra",
@@ -74532,7 +74532,7 @@
 "text": "extrae",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 12
 },
 "narrator/464515a312e2e4661c69cee780bbe63e6430415c.mp3": {
 "text": "repara",
@@ -74748,7 +74748,7 @@
 "text": "practica",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/0373018ed3b41f46096eddeb53117f9ad536065b.mp3": {
 "text": "sintoniza",
@@ -75228,7 +75228,7 @@
 "text": "pelícano",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/edbf971645f81daea830a75b32a05940ac25943a.mp3": {
 "text": "pitahaya",
@@ -75432,7 +75432,7 @@
 "text": "lombriz",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 6
 },
 "narrator/f41e12529661d0d834daa3c4fdb4d98ccab7e3a7.mp3": {
 "text": "snorkel",
@@ -75498,7 +75498,7 @@
 "text": "cempasúchil",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 8
 },
 "narrator/446a61d68864df3ca5760d39c8d240f3a4cf9160.mp3": {
 "text": "Las charolas",
@@ -76301,7 +76301,7 @@
 "narrator/e42406790117c9ad2492bac03acc54b932179e03.mp3": {
 "text": "sacapuntas",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "narrator/e75242b303a62a3bf385749e448a08a2af0364a0.mp3": {
@@ -78211,6 +78211,1914 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/43c522012432080f3a1edd171bba32391695d39b.mp3": {
+"text": "ciempiés",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3db69d3642ee62e6fe74680afaf33739ed8a6d88.mp3": {
+"text": "jubilarse",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/498d6faa2cf3de507ce7123d49c5de16a1c28a7d.mp3": {
+"text": "agacharse",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed51f50f8e677c5f524fb38ea091dc06b6f28078.mp3": {
+"text": "tlacuache",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/33d0777380b52d6796275ca3d3b10bb00460f758.mp3": {
+"text": "desmayarse",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bdf7210cbac8ddba4a50308fc27eba76b4b480d5.mp3": {
+"text": "hipopótamo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ef9948c92bffa2b7ed12e7e87c3e57044b3f7a11.mp3": {
+"text": "esforzarse",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/83bc2751918d2c4a1f67465780b4a4b77a298d73.mp3": {
+"text": "Voy en metro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9799c9e22332bf4d89646ab43d0bc7ded9c25da1.mp3": {
+"text": "Trae tu regla.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d1392fc0ddf49ca67cf1dfe7c138ad03f50bb1f4.mp3": {
+"text": "Retira la tapa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/573292ab1083bd841379092812d3b7970adb5fa9.mp3": {
+"text": "Echa el cerrojo.",
+"status": "f5",
+"score": 0.93,
+"tries": 1
+},
+"narrator/be2928f199e56b418c0be6af72cba109f8104773.mp3": {
+"text": "Marca mi número.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c4e2a0ab505d66a5909ef243b6a61cfef3cf1263.mp3": {
+"text": "Elige un regalo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1eb10e19c241b83b103c0b718bb27ea123a7bae.mp3": {
+"text": "Me enamoré de ti.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dd8613b202c9c827a1799ceda09a9b2d1af137fe.mp3": {
+"text": "Amo a mi familia.",
+"status": "f5",
+"score": 1.0,
+"tries": 5
+},
+"narrator/36d20492c69c0cd02c7f3cbfc1c1d78fdce26024.mp3": {
+"text": "Mi hermano es bajo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54f1a99682abf99dbb6e9dc4c67dcfbcaecb35d3.mp3": {
+"text": "Hay un cargo extra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/692e6ae483fde90c47adf7568cbc354e4f84cc54.mp3": {
+"text": "Quiero una galleta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/98760997c8b55247f6aeee91b772b42442ce1565.mp3": {
+"text": "Él es mi prometido.",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/acbdd7a621403e5b6a0d875d5abfc0ceadf91ddb.mp3": {
+"text": "Habla por el micro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b7e550858de7ec0ca892570434a809919804b7f8.mp3": {
+"text": "Todo está en orden.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c24a2b402f1d32f1267cd6fd8ef62f08ef57a1a5.mp3": {
+"text": "¡Esquiva la pelota!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e15a5a4b1855e5a9ab2ffac9c65a75ac1ef7c6b3.mp3": {
+"text": "Mi pañuelo es rojo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/335d448b84ea78817ec39ea43d48b0aaff953f19.mp3": {
+"text": "La afición aplaudió.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4cbc0fdf9b3232c447d6bc84a30111295753a168.mp3": {
+"text": "El pico está nevado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54513d973c1ca6da8fd4cd096497930e49a87797.mp3": {
+"text": "La familia es pobre.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a547e7162ecafe32fb43f85009a958abea915680.mp3": {
+"text": "Voy a asar el pollo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b7189be00b34d77ec3a9d9335afacf6235efd16a.mp3": {
+"text": "El terreno es llano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c90f2c709bc8dd59ec89a1abe3a1aa06a21c92c6.mp3": {
+"text": "Mi tío tiene bigote.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f8933696d912951b705cda74b6f83df32772c40b.mp3": {
+"text": "¿Dónde va el acento?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4a2d25b1327e21b8269877a855a800f0ac970b30.mp3": {
+"text": "Aquí está la entrada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b5f3fce236bae43e8dd8ea8e395264e4991abcea.mp3": {
+"text": "Ascendimos a la cima.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c5e1a135385d61f151b0bc20bf8fad1987beac1c.mp3": {
+"text": "Esta es mi dirección.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/237291765abbaeae0911fa63507188a14a49d83c.mp3": {
+"text": "Ese olor es asqueroso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/286646a9155fade175b38c9c64b625f839e38cf9.mp3": {
+"text": "La masa lleva manteca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7e0c368b0ac03be0fec2700dfa0c15c70fae5744.mp3": {
+"text": "Respeta su privacidad.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1cb18f7f6cfba0f3ef75d58751db2e5fbc1b4976.mp3": {
+"text": "Ella se frotó los ojos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5def410ae7f882c8e53701498dbcce8b94ccab88.mp3": {
+"text": "El ratón vio la trampa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5fa6844857c286bcf800420e1928d75e4fe43cb9.mp3": {
+"text": "Una plaga dañó el maíz.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d6c961cd0e9d662586f7ee039831f09d871144f4.mp3": {
+"text": "¡Qué gatito tan tierno!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fadb8bc9277d13b7398b6f239511d6bdd17e1e86.mp3": {
+"text": "El ascenso fue difícil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/18bd4f208d02cdecc54af1ad1b4114e98e9831b6.mp3": {
+"text": "Voy a sacudir el tapete.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4702e55aab7a01d76868b30a58df8eabb2538369.mp3": {
+"text": "Toca la nariz del perro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/47d12d4979ab20985b9773cb4833871f18b1d1fd.mp3": {
+"text": "El sol sale por el este.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54c9bd39ee9d51687883083c1735a04d1368a6c9.mp3": {
+"text": "Mi patrón es muy amable.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5f4c2b60a653f5ee4b30ee0071bfcffe95bd0ae9.mp3": {
+"text": "El caracol es muy lento.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/60cfd64b9fd06490095fd95548c64a141b5abd1c.mp3": {
+"text": "Hoy tengo mucha energía.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/62fa9ab0f2858a2a9019de88dc1c0517b95ecf7d.mp3": {
+"text": "Esa planta tiene veneno.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/635cb2699e99cc9765b6f93a31171a29e73d5551.mp3": {
+"text": "El mercurio es un metal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68901ab14d8e10c0764491ef9a678b5aff7449c5.mp3": {
+"text": "Voy a terminar mi tarea.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6afc6dd3359dc6976eec162877aa153d9e804f47.mp3": {
+"text": "Mi papá se va a afeitar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6bdd6f1dde672cb8ca6db40cbd8a4b618516efec.mp3": {
+"text": "¿Cómo se llama tu perro?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6ed530b1d04eb584d4284556d333a90638ee3464.mp3": {
+"text": "Vivo en un departamento.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/708c7c0e4e1d9af722b2a201ef79e3e05d0114c5.mp3": {
+"text": "Quiero un refresco frío.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7687f7b50c654f7034830fa6fe618714c1dc1610.mp3": {
+"text": "No hay nadie en la casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/78fc1b427a7cb29b4371c943955e3c9d17301ac8.mp3": {
+"text": "Mi abuelo está retirado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/79305608d70d79bcaea2c8a53f16ede84410fe64.mp3": {
+"text": "Dormimos en una pensión.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8733aac940f73ea44e4a0d783ea0fab28af74b2a.mp3": {
+"text": "Yo tampoco tengo hambre.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/92d84ed5efc09584cfdf925354484f76b7d8dbf2.mp3": {
+"text": "El perro está muy flaco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/92fb720d6c6d3d8190b644df1d5113b16e32f5d8.mp3": {
+"text": "El juez escucha a todos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9f9eb0c942cab59b0ede4d4e0998cb124d870a0c.mp3": {
+"text": "El mono come un plátano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a47cf4e7b56210250e181b6cecb57f88a0619a5c.mp3": {
+"text": "La columna es de piedra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a5afa281827e40adde1d68e2fc12530512c2227f.mp3": {
+"text": "Soy tu humilde servidor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a674f52d31bd80b4bfabc6d2004361d9d3072325.mp3": {
+"text": "Dejé mi celular en casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ba1ab5a949c74822dee85f025cc4c66426427096.mp3": {
+"text": "Es una canción infantil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bdb17a34adbc0a5bda4fe8694240cc452449f15f.mp3": {
+"text": "Tuvo el valor de hablar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c2cb480a9c41910f471c209cfe8a6dbfb1c5e338.mp3": {
+"text": "Elige una carta al azar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c4481d57315a20de9333b713ac91ddf9f7e3a7ee.mp3": {
+"text": "Mi camisa es azul claro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce2fce6cc74cacfff64133f2dd782cf03c77682a.mp3": {
+"text": "El perro tiene un hueso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f1075a5e50b79d03338277e7dddaa42de20a59c2.mp3": {
+"text": "En invierno uso guantes.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/facf3ae5fccf9b0dcda502e2b1408c8184e98222.mp3": {
+"text": "El golpe me dolió mucho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/04c624125976d8fb19e71ffe2c309b7563ecf6f8.mp3": {
+"text": "El cachorro duerme mucho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0db6e7c3ca0d2189a20c7f6fa1a5e60275963bf9.mp3": {
+"text": "Vamos a adornar el árbol.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0fbf66f12fc47f2cba8d7315ef4cbd67fb26db10.mp3": {
+"text": "El martes voy al mercado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/161436e3fff4acf56561fe2706e1f9db2fc820d1.mp3": {
+"text": "La ballena es muy grande.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/19b1574fe1757029974543678dc8589d71cd64be.mp3": {
+"text": "Tengo un reloj deportivo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26dbd183b89e1725c1835a714eccebd70b36d742.mp3": {
+"text": "Hay una obra en mi calle.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3af6ea3a1f807759eb8d377e722a08d42d610cd9.mp3": {
+"text": "Este libro es muy grueso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/497fbde26f815e138138499d21d209f6e805a9bd.mp3": {
+"text": "Hoy las olas están altas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4ffb158e5c296ff071f7a2ba64b8f702cfb18b66.mp3": {
+"text": "El cubo tiene seis lados.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5beca0913e8391a62835d4b2d89f6fcddc47f283.mp3": {
+"text": "El peine está en el baño.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5cea86cf25475623bacba650d7f315698c474864.mp3": {
+"text": "La tijera corta el papel.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/912a5cee8e7adc848be96c5bdce222140cbeb15d.mp3": {
+"text": "La leona cuida a su cría.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/badb01e56efd9014cb7b360c86c405e87f441801.mp3": {
+"text": "No quiero romper el vaso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c0a8a50b03d3587b9cba4814f1e757044e5729c0.mp3": {
+"text": "Soy un hombre afortunado.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/c92bbf4465a0fe4436b1e8120d9582c9fb1d9355.mp3": {
+"text": "La corona real es de oro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cd9dbe27f4b50e7701779a56797244e51a492d99.mp3": {
+"text": "Escuché un ruido extraño.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d8be8506ecce0651c696c180c44bb891fabf6d4e.mp3": {
+"text": "Hablo un poco de español.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/de9086319cf1a9cb3b149b2086314803f5ab2c6b.mp3": {
+"text": "El pájaro tiene dos alas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e5d1641111fdf82ad230e4cbb31b1501049e759b.mp3": {
+"text": "El doctor revisa mi peso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e654835886638e08429676ea0c1764b462acb5d9.mp3": {
+"text": "¿Cuándo es tu cumpleaños?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e7f06820ef816958b3f7e52099218376547146a7.mp3": {
+"text": "Es un hombre muy modesto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb79a39722385953ed1fcf0679bc8ad47d29710c.mp3": {
+"text": "El barco va por el canal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eef734fbb8d80fabc72a9ffb0fc57d41cb2f6d29.mp3": {
+"text": "Vamos a juntar las mesas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0072a99bab1eb724e60db68128533f630d78f216.mp3": {
+"text": "Voy a voltear el hot cake.",
+"status": "f5",
+"score": 0.98,
+"tries": 4
+},
+"narrator/069c3fc3edc78eb6c2acec5c8096317a02c94dc7.mp3": {
+"text": "El temporal duró dos días.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/06e9e988b3444bf6ae02197bb039144769f0518b.mp3": {
+"text": "Los niños no deben pelear.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/09304cb00c3d87bad1405d41727a2231b7811d40.mp3": {
+"text": "El desodorante huele bien.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/119f7b6cf7532519b7185c70d7cb766d76747ba5.mp3": {
+"text": "No debes envidiar a nadie.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1a29757442008969d82459f085684e1c3650efcc.mp3": {
+"text": "El viernes recibo mi paga.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20cb7e0bf1fd13e39647dce9eecb97b778c08b7a.mp3": {
+"text": "La cebolla me hace llorar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2d470cfe5d6e2d8d888b6430f2fb63d2c36c64e7.mp3": {
+"text": "El gato duerme en mi cama.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/338472716cff1ac3055881de0713c0a41f6b3fa1.mp3": {
+"text": "Soy el primero de la fila.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/352eba9ed5ede5ae1797d3fad05a8431df52bc6f.mp3": {
+"text": "Me gusta tu corte de pelo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/489d97212796aa22d0653f110d42cb5ffc11234d.mp3": {
+"text": "El conejo come zanahorias.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4f228acf41f88d48e0b51d3c8f61beb7d9cb6906.mp3": {
+"text": "Ella compró verduras ayer.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/566edf45653b640761389784cdb5176cad4278bb.mp3": {
+"text": "El vidrio es muy delicado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5b2569d932920fa3f617d02397af4167c584515c.mp3": {
+"text": "Su negativa me sorprendió.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/65c3d1b8b8fccf5a7b3ea2845416ba1823db1d48.mp3": {
+"text": "Vive con mucha austeridad.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7d35238273062a3b252b6b7f4c65bb8aebb6f0b9.mp3": {
+"text": "El juez leyó la sentencia.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/8642a912a1b738fbe252ec6ae1ef1b6fb164ceca.mp3": {
+"text": "En julio hace mucho calor.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/9ef4f6cd26248a6b80c2a40f311aee4094b77aaf.mp3": {
+"text": "Me lanzaron un salvavidas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a2ee02f2658bb6de67a78b1390791ad3d9f23cf5.mp3": {
+"text": "El guarda cuida la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a3b1178d802a889456bee736a19f0d3cad05f7d2.mp3": {
+"text": "Súbete la manga izquierda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a7b14e664650bdc716d4bf81264cb36850295238.mp3": {
+"text": "El amor de Dios es eterno.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b956430c5626b72911ccd0b58c0fc5c13a0ba969.mp3": {
+"text": "Ya estoy listo para salir.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b9ae9650817504f89bffa822db194763e06da240.mp3": {
+"text": "El toro tiene dos cuernos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d5df8905f369ac8d0ab8db7e46aa1bee3aaf70aa.mp3": {
+"text": "Sé amable con tus vecinos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d86668e0978ec1b49029573408b9f2b04ff5c815.mp3": {
+"text": "Hay barriles en la bodega.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dcbfd8400917ed2830e06fdb5d32bfae8ff6756e.mp3": {
+"text": "Van a internar al enfermo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ea9853ee6cf8845692cfd58aae8db9c5e161439f.mp3": {
+"text": "Hay un aviso en la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ebe6c2818e6a791773396198aa51e24b0d15e863.mp3": {
+"text": "El perro le ladra al gato.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed5d0f636bd841b33087ec503a6e29f4a8788226.mp3": {
+"text": "Quiero mucho a mi familia.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f456ca41b52da8abd9ca4567a00d41edcdedac60.mp3": {
+"text": "La baraja está en la mesa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fe697a434966d3ee7b50216b502940296a9a97e0.mp3": {
+"text": "Ella tiene una voz bonita.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/07defb87f08246ab174d0d557478246433166445.mp3": {
+"text": "El niño juega en el parque.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/25bb9afc957c5b72ca224003ebad8a04151d0bed.mp3": {
+"text": "Voy a recoger mis juguetes.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/31719e668c616a0fe22079167046581978c9e0d5.mp3": {
+"text": "La educación es importante.",
+"status": "f5",
+"score": 1.0,
+"tries": 11
+},
+"narrator/3c254421e71aa6ca7c37eace0a007c0a50644cea.mp3": {
+"text": "El triángulo es una figura.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3dabef801c476a816af99eee3e3d37a5e2927698.mp3": {
+"text": "Voy a estrenar mis zapatos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/40c9dd35ceb6596e097bada0501f5bed16402deb.mp3": {
+"text": "Voy a archivar los papeles.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/45940fbb28f2232aca43d6d5bfe5c2a9f7c7919e.mp3": {
+"text": "Quiero visitar a mi abuela.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/466503c372340b1f50fa5998d9318202884eeaac.mp3": {
+"text": "El cerdo vive en la granja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4831e4ff2dca9a0024ee973d8950eb5c9f44c240.mp3": {
+"text": "Hay una fuente en la plaza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/50ec9019c42e7c189b4d35d88cc80105bc9affb6.mp3": {
+"text": "Van a suspender el partido.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/57288f12d5e0f54b0b0d59079a540cce03c1fb05.mp3": {
+"text": "Corta la leña con el hacha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/678ef77fe91909e9ddce238f5ad0a61c783e2a5b.mp3": {
+"text": "En verano vamos a la playa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6aba4379f8904b8f4d2976de1f31422c806dae53.mp3": {
+"text": "No quiero discutir contigo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6c823a103f39837352692e56df427feae188ce5c.mp3": {
+"text": "Mi hermana es muy ordenada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/731f7e57f9b1cbea31bf1dd80724e4f72f3f7d45.mp3": {
+"text": "El paciente no debe sufrir.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7ed2bbbda7d969f7bdc446e554fb9cd0c584d333.mp3": {
+"text": "Esperaba que se recuperara.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7ef0b74e39035c2d01dfcf541e29e303501f8373.mp3": {
+"text": "El soldado es muy valiente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9eadffbbf7de3b1e2dc3c547f5551661888909e9.mp3": {
+"text": "Dio un puñetazo en la mesa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a2f967fd8946581b02d6f508acd163e34597b768.mp3": {
+"text": "Son las nueve de la mañana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a72a23769f5b22a60ac261b2d9b5a7194afea7c9.mp3": {
+"text": "Solamente tengo una moneda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aadf2970a03c59d81bb36b285b4a68e3efb9b310.mp3": {
+"text": "El pájaro perdió una pluma.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b07bd49f436284fd631102668502a41eae1c02ed.mp3": {
+"text": "La brújula señala el norte.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b9a0a97410c696ccd1f3dd7b48e1e09e7ca8cf67.mp3": {
+"text": "No debes arriesgar tu vida.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b9da23fd056939e945442ac1e690811d7719a5b4.mp3": {
+"text": "Es un hombre menudo y ágil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bfb7c40d7fd89aa35756a542a9b5a76e1b60ec32.mp3": {
+"text": "Sigue recto por esta calle.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ceb5a791387ce0e82333c5a9cb6884b171a4d062.mp3": {
+"text": "Mi abuela vive en un asilo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e1cf3c9d72d6a8beda641a2066a507e465c53767.mp3": {
+"text": "Vive en un pueblo retirado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f96d9aeb2e61ef9d136188037b79736c38e0c28d.mp3": {
+"text": "El castellano es mi idioma.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fb4deae722eacee0cab2b7fc9c974d1de577a541.mp3": {
+"text": "Jugamos después de la cena.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0604e3937cb1fca3afc0d81afcbc15c9066b265a.mp3": {
+"text": "¿Me ayudas a cargar la caja?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/06912ca34b7cee66144720508e31b7cf1ef9cd78.mp3": {
+"text": "Quiero invitar a mis amigos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b509a3eda1140c5a9c1a93d30d9a0b7d1f723a9.mp3": {
+"text": "El engranaje mueve la rueda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1454efd44872dc9665449bf2c4826b675b1aaadd.mp3": {
+"text": "Ayúdame a empujar la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1fb08b8f375be7556cb1b73fb156ef2308067c27.mp3": {
+"text": "Vamos a disfrutar la fiesta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/219ab4966e1c0591bf0eef8f106c4357f74e72b9.mp3": {
+"text": "El policía detuvo al ladrón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/255c9ad29c2fe3fdea07a0ab8e6c761dbb84e158.mp3": {
+"text": "Cubre al niño con la cobija.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2ec697b0b03c80790016a6562ba5b3b6b6bdc4f7.mp3": {
+"text": "Me lavo las manos con jabón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/33438e0b75005813ed2a5243a581b334dde636bd.mp3": {
+"text": "El taladro hace mucho ruido.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/3536cfa0f91a002ee7ccbcbaa70d95fdc6b0143b.mp3": {
+"text": "Fue un error por ignorancia.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/39a48406b5d84fd9366b4afaf17a96bbf0aa0416.mp3": {
+"text": "Fue un matrimonio muy feliz.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3d7f81a8431fd7df92b0513f2e96b65793a936ab.mp3": {
+"text": "Hay que respetar las normas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/63aa33c66d82d4566377afd77c9ca55534485b9d.mp3": {
+"text": "Marca la respuesta correcta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7d5c3b073a54c19b24751a0b5a34965e7dcc087a.mp3": {
+"text": "Me pongo crema en las manos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7dbaad84dc807a8405ccfac85508ca758839b02c.mp3": {
+"text": "El perico sabe imitar voces.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7eb5432fc4e815da6ddda64b2b1a7df81a82c6dd.mp3": {
+"text": "El bikini está en la maleta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8d54acdea8759e489798bddb08508c1383d28361.mp3": {
+"text": "El médico estudia el cáncer.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/96f40a90ced4cca987d63ef587c4b8a5f380748e.mp3": {
+"text": "Hay que aspirar aire limpio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9ed4904d5624bf0c673511177344058ac799ef54.mp3": {
+"text": "Vamos a planificar el viaje.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a1dcec5c2024948c792a5c2874a99f25dd62c017.mp3": {
+"text": "El tsunami llegó a la costa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a90dec19dd89fc60256072dc842f7caddcec736d.mp3": {
+"text": "Voy a despedir a mi hermano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b0f4f6854c03da124a43c7c11489fbfa7389fcaf.mp3": {
+"text": "El carro no quiere arrancar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b9f5a99ffc09825a1656c16dd065b3a17a8278c6.mp3": {
+"text": "Voy a recortar una estrella.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bcf6191259af3db5a179f72451521649854b97f9.mp3": {
+"text": "El cocido está muy caliente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cf931b707a0a1ff70d29e46b64a9adb9b6cd4500.mp3": {
+"text": "El autobús llega a las ocho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d29c33b610d81663641a0c0543f2c4a546f933bd.mp3": {
+"text": "Me gusta despertar temprano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d413ec38e9076014a26d4ea7065b459c96626e2b.mp3": {
+"text": "Voy a acompañar a mi abuela.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dc151c8114271418488eaf75f481f5a408b36237.mp3": {
+"text": "Ella tiene el cabello largo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb4b97554bfc42759d6f9c8df2a876adf6e1e6ac.mp3": {
+"text": "Mi disfraz es de dinosaurio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/edcc6d5b38709f4009edff3b659acd0ddaa55755.mp3": {
+"text": "El cuarto tiene una ventana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f091df7ee40f63d71005b86d5b9f628ca5e0c061.mp3": {
+"text": "La estatua tiene una espada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f862d8a2e70485abf5358310d4d79290ddcb1c4d.mp3": {
+"text": "Espera un minuto, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f9901ab5fa84aa6fa0814862eb4d3021ee331aa4.mp3": {
+"text": "En Navidad comemos buñuelos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff12e95c77c65d573913b5bafbc3195bc65a313e.mp3": {
+"text": "El genio sale de la lámpara.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0070f1b47593369029f8fd3d9d489543fc645abe.mp3": {
+"text": "¿Qué tipo de música te gusta?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/01596c832f4d84f1d6415ca461511a3ad155ef91.mp3": {
+"text": "El arreglo del carro es caro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0832c988a04bba6dfd3b088e8216c149549455f7.mp3": {
+"text": "La sirena nadó hasta la roca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/09d13ac9c1b1d0cf15f9efd6e64d3256b23a3ddf.mp3": {
+"text": "Tiene un tatuaje en el brazo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0e43a80a4ceb297169f29b0e27003499f3452654.mp3": {
+"text": "El asiento trasero es grande.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1d5ec15804aaad6959e98e92acb37a67eef03068.mp3": {
+"text": "Tengo una cita con el doctor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1f4fbcca02d336a5b9215eece37b85b318f3229f.mp3": {
+"text": "Es hora de callar y escuchar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27221c5c967e5f6baab7fa1138a0b8240d16a360.mp3": {
+"text": "El carro va por la autopista.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27d2d96ceeaaa3241d31db149dcf57bc124b937c.mp3": {
+"text": "La plancha está muy caliente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2c479184f0ad6d61f1edbb75fae42202de2a5de6.mp3": {
+"text": "El mago hace trucos de magia.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2f66fafb6d570fd46426ba50683df9c5b72f7e99.mp3": {
+"text": "Me gusta la pasta con tomate.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3dd4cc4dd8d7e06faa51a90f1276a4c10d90c792.mp3": {
+"text": "Estoy encantado de conocerte.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/5ac762cff6b432abb2eeb3ee216f7f3d01f5f3bc.mp3": {
+"text": "Los niños juegan en la arena.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6acd30cfbbf522df37f42edc812db1b8cf7ae7fe.mp3": {
+"text": "Te voy a contar una historia.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/70b73215b4dae3e99fa7280aabd491ad6518d601.mp3": {
+"text": "Comemos principalmente arroz.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/836dc9a96d900c2f697494e1b19935e715a3d18a.mp3": {
+"text": "El estudio tiene una ventana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/95164e77e7d4198da223809d284c932b6a419724.mp3": {
+"text": "El petrolero llegó al puerto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a2add392e3a8733437411ebb6f74c58f533a88e9.mp3": {
+"text": "Este es mi escondite secreto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a60ca1785841add11c24fcdc814cba2e2f813668.mp3": {
+"text": "Sube por la escalera de mano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a762dbb22024449f5784218cb636ea3b7167c315.mp3": {
+"text": "El cerebro está en la cabeza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ac6e0419433915181d9b18a8cefb8a9672061643.mp3": {
+"text": "El árbol tiene raíces largas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1ea5274a4b4a39aa390f388e0ef9b33f6c1d7ea.mp3": {
+"text": "Necesito una aguja y un hilo.",
+"status": "f5",
+"score": 0.96,
+"tries": 2
+},
+"narrator/bf7f19082120fd930e67cdf7409f74d8e6f5b5d2.mp3": {
+"text": "Una tribu vivía junto al río.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c89ead6156c4a0f213902a2bfa546b7d894da0cd.mp3": {
+"text": "La atmósfera rodea la Tierra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d696dcbfde68386be74d1529b669a50c5c82ca68.mp3": {
+"text": "La niña contesta la pregunta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e58ce0b57f0cbad81460cadc6f86fd5a9cccc42f.mp3": {
+"text": "Los niños juegan en la plaza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb31b16172130eba421df7195c7768d2669d949d.mp3": {
+"text": "Me gusta el pan con embutido.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed7db56c9bc8517c899c2e05ff3c1c67cb10f6a9.mp3": {
+"text": "La planta crece en la tierra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f47375823781c9cae52075036f944952c7377da8.mp3": {
+"text": "Pásame el control de la tele.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fae64bd2c77980f0e70a5343834798607947b5dd.mp3": {
+"text": "Hay mucha nieve en la sierra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fcef184bb2d03b8a85f9ee7c1e17880bd1e915d0.mp3": {
+"text": "Hablamos del plan en detalle.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/01a47a529e16c9639bd15de82294229c1a32255d.mp3": {
+"text": "Quiero presentar a mi hermano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0275687dafd71d8c831329d4398b023c4b1636e1.mp3": {
+"text": "Voy a atar la cuerda al árbol.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/067f7c276c578232dd63f4e0aed0baa9ddacf2ba.mp3": {
+"text": "Ella tiene un espíritu alegre.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/087032b58dc191d49bb50b17bbc2bfd5932d7a56.mp3": {
+"text": "El domingo vamos a la iglesia.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1191001ab37a6cad484502b2861f58466995ec0f.mp3": {
+"text": "Ella insistió en que yo fuera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/16fab32fa502a2a7fbf66247d4b115e655f7bbde.mp3": {
+"text": "Mi abuela sabe tejer bufandas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1cf9d5e8fe433a843b869991186923ae05b5c97c.mp3": {
+"text": "El sacerdote ora en el templo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26bcacb37488c40831d8dfe7dae38b832fc2661d.mp3": {
+"text": "Vivo en una localidad pequeña.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2dd0eea6322a70ebc1ce48c78a2ae166a8ef5422.mp3": {
+"text": "Jugamos contra el otro equipo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42df9144e16daabeeb7375b516294a07edb14990.mp3": {
+"text": "El doctor me dio una medicina.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54e7fda371058dc4fe1bb1d33a7366658a7644c7.mp3": {
+"text": "Mira la trayectoria del balón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5ed41920168ffaadbdf1fdb74f5c05a42ecafbc3.mp3": {
+"text": "El caballero lleva una espada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5f2e108490f79514d5921d77e017c19b033878bd.mp3": {
+"text": "El calor va a fundir el hielo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6fed94e4b4434929902dc51f8865e1e6102e9725.mp3": {
+"text": "No debes desordenar el cuarto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/769b6727d273bfd55880e77f60886c10b8f9dae8.mp3": {
+"text": "El gato duerme junto al perro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80bada9ca52f228102eb47a7ac4d54114aa27139.mp3": {
+"text": "El cazador tiene una escopeta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a1d61a1d4a643359d24fdeed9f60e7cb138762f2.mp3": {
+"text": "El policía detiene el tráfico.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce223f54d467d727f2be03df97aa3a57e79cc534.mp3": {
+"text": "Duermo en la litera de arriba.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d01fa390588ab65aca18f97edc8828b75da34ef2.mp3": {
+"text": "La pelota tiene forma redonda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb0097b870777f23ea303a6866a06d6eb7817d97.mp3": {
+"text": "El doctor usa una bata blanca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0a448f2a681fe3b86897b0ebc3365bb164a2351a.mp3": {
+"text": "El gato está dentro de la caja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1eaad62337b4144ab7f6c423a1774b2074879a97.mp3": {
+"text": "La maestra señala con una vara.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2a5b2f24c429c53eb143e9ae7bbe4f755051c59a.mp3": {
+"text": "Mi materia favorita es el arte.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3ae92e33a8361b7febe0c90c5e4544f843037211.mp3": {
+"text": "Un niño llamado Juan vive aquí.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5257be7b0faa438fa7a31148c3e5d4131c548a68.mp3": {
+"text": "Vimos un esqueleto en el museo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/55003bbc029290c7e048963a807aec47e5447ecc.mp3": {
+"text": "El perezoso duerme en el árbol.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6115a77dc3dbe6e9109d8b09ddfd44174131ea19.mp3": {
+"text": "El carro pasa despacio el tope.",
+"status": "f5",
+"score": 1.0,
+"tries": 9
+},
+"narrator/7a469f321f5e1af9dee3b190852d4c9e823c2033.mp3": {
+"text": "Una hora tiene sesenta minutos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/afdf3acb9fc1dd16dc4323502d2162ec7a00e3b9.mp3": {
+"text": "Compré el libro en la librería.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cbf2a7b642ffc11e6414b57f1cef902da535bfb2.mp3": {
+"text": "Quiero experimentar algo nuevo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e3d30cb388a132dab1302a2667e09ffbd21d37d2.mp3": {
+"text": "El marinero limpia la cubierta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fff535759e9027cd8cb3314e61f6cdd9e4c90101.mp3": {
+"text": "El cohete viaja por el espacio.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/0e187fe6144c5ef950cfd9ac0096012951ea826b.mp3": {
+"text": "Me gusta estar en la naturaleza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12f434eadcd5265ab0fef55a39a0518fa5af1973.mp3": {
+"text": "El caballo perdió una herradura.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/270478fd0303b865d1354ffaa9914fa7a9b4d554.mp3": {
+"text": "Este suéter verde es muy bonito.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27093983df4b92f63d736f6bc8ae8144d1fd7c6a.mp3": {
+"text": "El borrador está junto al lápiz.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/616521fc3634664ec1a8f00af1e93fcdda0eaaeb.mp3": {
+"text": "El cóctel de frutas lleva hielo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a2d8e07bb25e488411cdf85a97835539fb474d6.mp3": {
+"text": "El niño va en el lomo del burro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6bd7c3723009c1603406ce1eaef34b65cf3201b3.mp3": {
+"text": "Los platos están en el gabinete.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7278fdc38b09bde4dcd8c58cb08cdf185f49d388.mp3": {
+"text": "La jirafa tiene el cuello largo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/78d72f3680f7c2aaadf5316ef7b94e06b59980cd.mp3": {
+"text": "El tiburón tiene muchos dientes.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b8b8cc6c9fbbaf7667234a9f1b6e0b375ed8ed8.mp3": {
+"text": "Contesta el teléfono, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8f28692a23098db080187d213cdb86807dadde4b.mp3": {
+"text": "Está orgulloso de su apariencia.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a221d2d3344d8f64cd4941fdf7d50078eaadf972.mp3": {
+"text": "Le pego a la pelota con el bate.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a3eebee527cae482f716289f06ab3373da293300.mp3": {
+"text": "El león tiene una melena grande.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bde279f4727e1c0177a465953f5773084b7a579c.mp3": {
+"text": "¿Cuál es el propósito del viaje?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d79be20b3e6cb14313c1b744e414b7168c7b4409.mp3": {
+"text": "El agua es buena para el cuerpo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f78f3c79ef98a04e7db78eceff227f3c96d99e88.mp3": {
+"text": "Quiero retirar dinero del banco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/164e4b57f24055ddc31f388b0bf114c474c55a67.mp3": {
+"text": "Mi hermano menor tiene seis años.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/25e832b2435fcb1f45152fadcab14718aaf3203f.mp3": {
+"text": "Ella tiene un don para la música.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/561cc9f7980a5380656d4dbcebf1eff2b46e1e99.mp3": {
+"text": "Ella es una cocinera profesional.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5b3e9de4de1a749441575b15c71ac167a7f284ee.mp3": {
+"text": "Digo una oración antes de dormir.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/63f29a3dc4fe6b8a8e5e116d267ff8f3730273c9.mp3": {
+"text": "Voy a sacar la ropa de la maleta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/67335d57984b7125d96d4e97ab6508438ed33d39.mp3": {
+"text": "Quiero una hamburguesa con queso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/759ae414e29a49e03def03896d4c23d475703368.mp3": {
+"text": "La lluvia nos va a impedir salir.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/98efa8aef0a7698efc649f702b95f5f0cdf91dee.mp3": {
+"text": "Fue una carrera contra el tiempo.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/ada00cf7cf67dacc52a8d2386a0cabfe9938af29.mp3": {
+"text": "No me puedes obligar a comer eso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bad5785c22e727de57d11873ff37a05a995f9024.mp3": {
+"text": "Falta una pieza del rompecabezas.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/1f628d792d9498aed215c282292dcbbbe30434f3.mp3": {
+"text": "La maestra va a corregir la tarea.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/75aac5900b36d27cba61b051a1343baa3b8be3b5.mp3": {
+"text": "La partida del tren es a las seis.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/78b54d1fbd4432bb2327f190cb6a70bbc7e4e532.mp3": {
+"text": "Dos opiniones son mejores que una.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/793ad458239b3bd4f019b98065cbbe408e35584a.mp3": {
+"text": "Compra los boletos en la taquilla.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c519c1aa5e600abf9037f7ce4206a0ea496d933e.mp3": {
+"text": "El perro está detrás de la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c5c969eb1e8f0977b4e51686987520c87311a433.mp3": {
+"text": "Guardé el maquillaje en una bolsa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d7b5d1bfc36b51b7f74b3f50427a2321ebca6714.mp3": {
+"text": "El castillo está en el acantilado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/254d1623a490ff4a7602a6617c04788d5553ec15.mp3": {
+"text": "La policía va a investigar el robo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27776a251d3f061b9818f645cea595af4a797763.mp3": {
+"text": "Buscan una cura para la enfermedad.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/71cae4a51a3ce1889aa033519daafcd4ed4dc498.mp3": {
+"text": "Me encanta el patinaje sobre hielo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7800d1ee6b6d799dc38ed31c8c280b4d9f6b8e5f.mp3": {
+"text": "Voy a trazar una línea en el papel.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c89ea89785ba313a0f20af8516877daff7fcdc19.mp3": {
+"text": "El malabarista lanza siete pelotas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dfbeb16fbe867479b8a72fd3ddb1071f393e49ba.mp3": {
+"text": "Hay que aplicar la crema dos veces.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ea30a49aa4b58645b8713f5ba26c47211a8a1b72.mp3": {
+"text": "El termómetro marca treinta grados.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0f72985ca7cb49e95d536c09b4aa9911a4047384.mp3": {
+"text": "Muchas familias viven en la pobreza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/add50c983ba4a8372b97ab4b53b08e54d47898b5.mp3": {
+"text": "Las golondrinas vuelan por el cielo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e78b219f502c0338d9346ac1fadd9c16a412e44b.mp3": {
+"text": "El trineo baja por la colina nevada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f74162ed9f2694c23188ab0645185f156fbcdccd.mp3": {
+"text": "Hay una cola muy larga en la tienda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/043b5725069ed7b7c423fbd3c7d22ee49168dd19.mp3": {
+"text": "El recluso pidió un pedazo de pastel.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/24168978ee7db56126a6b499d218703e169ded40.mp3": {
+"text": "Vivimos en armonía con la naturaleza.",
+"status": "f5",
+"score": 1.0,
+"tries": 7
+},
+"narrator/7315f64f8a116447ff9c71daa60318862f8a4044.mp3": {
+"text": "Al elefante le gustan los cacahuates.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8e5b6ebbc3c5d8ad8b53c9a5b2a6af10d8223950.mp3": {
+"text": "La maestra va a dictar diez palabras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bcd8b905a94c11dae3c2072d52cd22e7890b6b8c.mp3": {
+"text": "La radiografía muestra las costillas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d6c60a8402338b70573ff353d6681cd34a56fe20.mp3": {
+"text": "El informático reparó mi computadora.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2127f0acc5d980c400944e176d96a8c358e43ab1.mp3": {
+"text": "El médico me tomó la tensión arterial.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/059eeaab4d25048b39c362ce84ba4b7262dd3396.mp3": {
+"text": "Van a rebajar el precio de los zapatos.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/3f780dc5124bd566fc4c55cfce7193d582df6750.mp3": {
+"text": "Voy a copiar la palabra en mi cuaderno.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/70a3ef45a78b9768ede89c5e57aa775f1f71d91d.mp3": {
+"text": "Hay cuatrocientos árboles en el parque.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/32786e39ac488f15887ae819238b805d6997ac1e.mp3": {
+"text": "Dondequiera que vayan, serán bienvenidos.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/3a14db4d8c386665afe59a8ff3327ea43b52393d.mp3": {
+"text": "La gente hace cosas extrañas por codicia.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/6bdf599e63981c7df6311b26728685b5e5f386c9.mp3": {
+"text": "Los corderos son las crías de las ovejas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9a0e910c9cbea8c805b382a0a03856c13cccf959.mp3": {
+"text": "Cuando él habló, todos se quedaron mudos.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/c52a8362b9bf39c98dceef348e7bcb7b15f36fd1.mp3": {
+"text": "Debo averiguar exactamente qué salió mal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/906095622a59c53971adb3bd1ef6627aed762204.mp3": {
+"text": "¿Quién es tu personaje favorito del cuento?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2c665aa6728eda1d33b3bb75e4970393a6de61de.mp3": {
+"text": "La estalactita cuelga del techo de la cueva.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/befba7cb2441f7cf9324636fa3db43b1215f5bf5.mp3": {
+"text": "La carne y los huevos tienen mucha proteína.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/65d1be178181b6c1fe4f0bdc3bcf2b4fbf77a313.mp3": {
+"text": "Cada palabra que aprendes te lleva más arriba.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b7d4f17166a305aa688c2085f56116962ce15349.mp3": {
+"text": "Elige un juego y un tema. Gana tres estrellas.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/71e64a5b5ebc160daf1e0dac08b32acc14a980de.mp3": {
+"text": "Los delfines son conocidos por su inteligencia.",
+"status": "f5",
+"score": 1.0,
+"tries": 4
+},
+"narrator/638f6f67a27024443ad6d132d6c9edaa098d7f25.mp3": {
+"text": "Para aflojar un tornillo, gíralo a la izquierda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5845027c974b18a50fcc3dd343fdeabdae6b030a.mp3": {
+"text": "Juega, gana estrellas y alcanza a los otros peregrinos.",
+"status": "f5",
+"score": 1.0,
+"tries": 6
 }
 }
 }
