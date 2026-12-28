@@ -4,8 +4,10 @@ import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
-import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { BY_ES, broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
+import { BY_ES, broad, hush, checkedRoadWords, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
+import { RoadRecap } from "./RoadRecap";
+import { recapBoards } from "./recap";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
 import { rec } from "../store";
@@ -59,9 +61,12 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => (
  * the spoken instruction and the thumb buttons float over it. The button that does the job lights up, so nobody has to read a button's name.
  */
 export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
+  const [recap, setRecap] = useState<{ boards: ReturnType<typeof recapBoards>; start: () => void } | null>(null);
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
   const [st, setSt] = useState<(PathState & { part?: number }) | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  useEffect(() => onVoicePhase(phase => setSpeaking(phase === "speaking")), []);
   const [paused, setPaused] = useState(false);
   const [size, setSize] = useState({ w: 393, h: 750 });
   /** A line in groups that fit in readable letters on this very screen (the word that is learned stands in front, unless the line says it). */
@@ -94,9 +99,20 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     let dead = false, timer = 0, end = 0, link: Link | null = null;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
-    Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
+    Promise.all([loadPaths(), warmRoad(k)]).then(async ([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit(), m.pathWords));
+      const words = await checkedRoadWords(k, m.pathWords);
+      if (dead || !cv.current || !root.current || !eng.current) return;
+      const l = (link = linkPath(k, words, () => cb.current.onExit(), m.pathWords));
+      // The shared introduction can be skipped or have no new items.
+      // Always match the actual targets, even on a replay with only reviews.
+      window.clearTimeout(slow);
+      const boards = recapBoards(l.config.host.runs ?? []);
+      if (boards.length) {
+        await new Promise<void>(start => setRecap({ boards, start }));
+        if (dead || !cv.current || !root.current || !eng.current) return;
+        setRecap(null);
+      }
       pics.current = l.pics;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
@@ -112,6 +128,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
         const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
         if (c && v) chipBox.current!.style.opacity = c.bottom - v.top > 80 && x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - h < c.bottom - v.top ? ".3" : ""; // the camera keeps the hero below the words (safeTop in the roads' art.ts); if a scene cannot, the words step back
         return o && (Object.keys(n) as (keyof typeof n)[]).every((x) => o[x] === n[x]) ? o : n; });
+      l.config.host.stripChanged = poll;
       poll();
       timer = window.setInterval(poll, 100);
       (window as unknown as { __path: unknown }).__path = { run: g, link, win: () => { const own = l.config.host.nextWords(99); for (const w of own) l.config.host.report(w.id, true, false); cb.current.onDone(l.result({ win: true, stars: 3, coins: 60, shards: 3, deaths: 0, seconds: 90, wordsHeard: own.map((w) => w.es) })); } }; // QA: finish the road through the real result code
@@ -131,7 +148,9 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const from = STATIONS[k], to = STATIONS[Math.min(k + 1, STATIONS.length - 1)];
   const wide = size.w > size.h, share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
   // Thumb-sized: a fifth of the phone's width each, all of the ground under the hero's feet.
-  const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, size.h * 0.155);
+  const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = st?.scene === "secret"
+    ? Math.max(56, Math.min(u * (wide ? .84 : 1.1), size.h * (wide ? .239 : .135)))
+    : wide ? u : Math.min(u * 1.24, size.h * 0.155);
   const lit = (p: string) => !!st && !st.portal && st.press.split(" ").includes(p), hold = lit("hold");
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
@@ -153,8 +172,10 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
   const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
+  const steering = useRef<number | null>(null);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
-    if (!down && zone === null) return;
+    if (down) steering.current = e.pointerId;
+    else if (steering.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
     setZone(z);
@@ -162,7 +183,19 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     else if (zones === 3) run.current?.steer(z - 1);
     else { release(z ? "left" : "right"); press(z ? "right" : "left"); }
   };
-  const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
+  const lift = (e?: React.PointerEvent<HTMLDivElement>) => {
+    if (e && steering.current !== e.pointerId) return;
+    steering.current = null; setZone(null); release("left"); release("right"); run.current?.steer(null); };
+  // An interrupted iPhone gesture may never deliver pointerup to the pad.
+  useEffect(() => {
+    const releaseAll = () => { lift(); eng.current?.dpadHeld.clear(); };
+    window.addEventListener("blur", releaseAll);
+    document.addEventListener("visibilitychange", releaseAll);
+    return () => {
+      window.removeEventListener("blur", releaseAll);
+      document.removeEventListener("visibilitychange", releaseAll);
+    };
+  }, [eng]);
   const gate = !!st?.portal;
   useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
@@ -170,19 +203,21 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   );
   const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
-  const again = () => { notifyUserGesture(); wantAll(line); run.current?.again(); };
+  const again = () => { replayWord(word); notifyUserGesture(); wantAll(line); run.current?.again(); };
   /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
   const strip = cut.current(line, word, false), lead = strip.lead, group = strip.of[Math.min(strip.of.length - 1, st?.part ?? 0)] ?? [];
   const row = [...lead, ...group], alone = row.length === 1; // one thing to show: large, the picture beside its word
   /** The two buttons that come and go. Sideways they stand under the coins, so that the words keep the whole top row. */
   const more = <>
         {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 !px-1 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
-        {playing && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
+        {playing && st.picking && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
   </>;
   const words = chip && (
-    <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
+    <button ref={chipBox} aria-label="Escuchar otra vez"
+      onPointerUp={e => { if (e.isPrimary && e.button === 0) again(); }}
+      onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
-      <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
+      <span className={`flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
       <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
     </button>
   );
@@ -235,7 +270,8 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
           )}
         </div>
       )}
-      {!st && (
+      {recap && <RoadRecap k={k} boards={recap.boards} size={size} onExit={onExit} onDone={recap.start} />}
+      {!st && !recap && (
         <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Cargando">
           <div className="absolute h-[150px] w-[150px] animate-spin rounded-full border-[6px] border-cyan-300/20 border-t-cyan-300 shadow-[0_0_40px_rgba(80,220,255,.45)]" />
           <div className="flex justify-center"><Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={92} e={to.icon} /></div>

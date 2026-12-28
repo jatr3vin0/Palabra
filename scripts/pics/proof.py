@@ -9,7 +9,7 @@ W = [w for w in json.load(open(sys.argv[1])) if w["pic"].startswith("pic:") and 
 only = opt("--words", ""); W = [w for w in W if w["es"] in only.split(",")] if only else [w for w in W if opt("--from", 0) <= w["n"] < opt("--to", 99999)]
 cols, per = opt("--cols", 8), opt("--per", 48); f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 17); f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13); sheets = {}
 def cell(tok):
-    _, s, i = tok.split(":"); i = int(i); sheets.setdefault(s, Image.open(f"{ROOT}/public/pictos/s{s}.webp").convert("RGBA")); x, y = i % 12 * 192, i // 12 * 192; return sheets[s].crop((x, y, x + 192, y + 192))
+    _, s, i = tok.split(":"); i = int(i); sheets.setdefault(s, Image.open(f"{ROOT}/public/pictos/s{s}.webp").convert("RGBA")); x, y = i % 3 * 192, i // 3 * 192; return sheets[s].crop((x, y, x + 192, y + 192))
 def fit(d, t, font, w):                                                          # a long line is written smaller, never cut
     while d.textlength(t, font) > w and font.size > 7: font = font.font_variant(size=font.size - 1)
     return font

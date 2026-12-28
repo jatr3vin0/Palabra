@@ -4,6 +4,7 @@ const { chromium } = require("playwright"), fs = require("fs");
 const [o, part, dir] = process.argv.slice(2), [w, h] = o === "p" ? [393, 750] : [741, 323], [a, n] = part.split("/").map(Number), LOW = o === "p" ? 172 : 80;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }); let bad = 0, seen = 0;
+  await require('./road-match.cjs')(p)
   await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8150/"); await p.waitForFunction(()=>window.__quest,null,{timeout:40000,polling:50});
   for (let k = 0; k < 40; k++) {
     if (k % n !== a) continue;

@@ -81,8 +81,8 @@ function play({offset,skip,slips}){
   if(!pad('Saltar')&&sprites.length===1&&sprites[0].width>.105&&Math.abs(sprites[0].x-.5)<.01&&word)memory.set(word,sprites[0].key)
   const bar=document.querySelector('[data-coach]'),pic=bar?.querySelector('[role=img][style*=background]')
   if(pic&&word&&bar.dataset.coach===word+'|'){
-   const style=pic.style,w=parseFloat(style.width)
-   memory.set(word,sig(style.backgroundImage,-parseFloat(style.backgroundPositionX)/w,-parseFloat(style.backgroundPositionY)/w))
+   const style=pic.style
+   memory.set(word,sig(style.backgroundImage))
   }
   const choice=(!bar||bar.dataset.coach===word+'|')&&!pad('Saltar')&&[2,3].includes(cards.length)&&word
   const mark=choice?word+' '+cards.map(c=>c.key).join('|'):''
@@ -107,7 +107,11 @@ function play({offset,skip,slips}){
    const action=lit('Saltar')?'Saltar':lit('Acción')?'Acción':null
    act(91,dir);act(92,action)
   }
-  const cue=[word,bar?.dataset.coach,seen,phases[91],phases[92],document.querySelector('[data-lives]')?.dataset.lives].join('/')
+  // An entire obstacle course can pass without a word. Count movement
+  // of the visible progress bar, retaining the same dead-end timeout.
+  const track=document.querySelector('[data-path] .from-cyan-300.to-amber-300')?.style.width
+  if(track&&track!==window.walkedTo){window.walkedTo=track;window.progressAt=F}
+  const cue=[track,word,bar?.dataset.coach,seen,phases[91],phases[92],document.querySelector('[data-lives]')?.dataset.lives].join('/')
   if(cue!==prev){trace.push([F,cue]);prev=cue;lastCue=F}
   if(F-lastCue===120)stalls.push([F,word])
   const progress=(noise.at(-1)?.[0]===F&&!['step','report'].includes(noise.at(-1)[1]))||timeline.at(-1)?.[0]>start-50||events.at(-1)?.[0]===F
@@ -136,6 +140,7 @@ async function trip(){
   for(let k=+a-1;k<+b;k++){
    errors.length=0
    const seed=1+(k+(o==='p'?0:6)+(kit==='plain'?0:2)+(who==='boy'?0:3))%25
+   await require('./road-start.cjs')(p,k)
    await p.goto(env.QUEST_URL||'http://127.0.0.1:8150/')
    await p.waitForFunction(()=>window.__quest,null,{polling:50})
    if(k===+a-1&&resume)await p.evaluate(memory=>sessionStorage.setItem('word-images',memory),resume.memory)
@@ -158,28 +163,57 @@ async function trip(){
    let end,cycles=0
    while(!end){
     if(env.TRACE&&cycles++%50===0)console.log(await p.evaluate(()=>[F,stopWalk().trace.slice(-2),stopWalk().attempts.slice(-1),stopWalk().events.slice(-1)]))
-    end=await p.evaluate(async()=>{
+    end=await p.evaluate(async echo=>{
      const d=__path.run.debug()
      for(let i=0;i<2;i++){
       if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
       F++;beforeGlass();advanceVoice();tick();await Promise.resolve();walk()
+      if(echo&&!window.checkedEcho&&document.querySelector('[aria-label=Saltar]')){
+       const clip=timeline.findLast(a=>a[1]==='start')
+       if(clip?.[2]===echo&&performance.now()-clip[0]>.25*1000&&d.game.task()[0]!==echo){
+        window.checkedEcho=true
+        return 'echo'
+       }
+      }
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
       if(F>=8000||F-progressAt>560)return 'timeout'
      }
-    })
+    },env.CHECK_ECHO)
+    if(end==='echo'){
+     await p.screenshot({path:path.join(out,id+'-echo.png')})
+     await p.evaluate(es=>{
+      const bar=document.querySelector('[data-coach]'),h=__path.link.config.host,say=h.speak
+      if(bar?.dataset.coach!==es+'|')throw Error('Speaker shows '+bar?.dataset.coach+' during '+es)
+      let heard
+      h.speak=(x,...args)=>{heard=x;say(x,...args)}
+      bar.click()
+      h.speak=say
+      if(heard!==es)throw Error('Speaker repeated '+heard+' during '+es)
+     },env.CHECK_ECHO)
+     end=null
+    }
    }
+   if(env.CHECK_ECHO&&!await p.evaluate(()=>window.checkedEcho))errors.push('Echo not reached')
    const r=await p.evaluate(()=>{
     const {run,link}=__path,words=link.config.host.nextWords(99)
+    const struck=[...[...reports.filter(a=>a[2]!==null),...lessons].map(([f,id])=>[f,id]),...gateOutcomes.map(([f,es])=>[f,words.find(w=>w.es===es)?.id])]
+    const asked=new Set(struck.map(row=>row[1]))
+    const result=link.result({win:false,stars:0,coins:0,wordsHeard:[]}).practiced
+    const audit=[]
+    if(struck.length>24)audit.push('over budget '+struck.length)
+    if(window.beforePath&&[...asked].some(id=>!beforePath.includes(id)))audit.push('not met before entry')
+    if(result.some(w=>!asked.has(w.id))||asked.size!==result.length)audit.push('results differ from answers')
     const last=new Map([...reports.filter(a=>a[2]!==null).map(([f,id,ok])=>[f,words.find(w=>w.id===id)?.es,ok]),...gateOutcomes].sort((a,b)=>a[0]-b[0]).map(([,w,ok])=>[w,ok]))
     // Capture a diagnostic only after the last input.
     const {s,game}=run.debug(),where=[s.n,s.phase,s.x,s.y,s.z,game.goal(),s.stopReason]
-    return {...stopWalk(),where,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
+    return {...stopWalk(),audit,where,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
    })
+   errors.push(...r.audit)
    const memory=await p.evaluate(()=>sessionStorage.getItem('word-images'))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.save'),JSON.stringify({memory,storage:await p.context().storageState()}))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.json'),JSON.stringify({id,k,seed,end,errors,...r}))
    console.log(k+1,id,end,r.seconds,r.lives,r.quiet,r.right+'/'+r.total,r.stalls.length,errors.length)
-   if(errors.length||end==='timeout'){
+   if(errors.length||r.repeats.length||r.charges.length||end==='timeout'){
     process.exitCode=1
     await p.screenshot({path:path.join(out,id+'-'+(k+1)+'.png')})
     if(env.STOP)break

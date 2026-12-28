@@ -31,5 +31,9 @@ self.addEventListener("fetch", (e) => {
   if (e.request.mode === "navigate") e.respondWith(first(u.origin + "/"));
   else if (u.pathname === "/voice-clips/manifest.json") e.respondWith(first(path));
   else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(caches.match(path).then((h) => h || full(path)));
+  // Keep the content version in the offline cache key. A failed check must
+  // really go to the network, even when the old sheet is available offline.
+  else if (/^\/(hero|pictos)\//.test(u.pathname) && u.searchParams.has("v"))
+    e.respondWith(u.searchParams.has("retry") ? fetch(e.request, { cache: "reload" }) : used(u.href));
   else if (/^\/(voice-clips|hero|pictos|sfx|music|icons)\//.test(u.pathname)) e.respondWith(used(path).then((r) => piece(e.request, r)));
 });

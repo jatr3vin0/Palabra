@@ -3,7 +3,8 @@
  * (scripts/art/roads.txt), the land behind (public/hero/bg/r00..r39), the ground and the ledges. The roads ask through `painter` (camino/art.ts); every function returns false while its
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
-import { artPic, drawBg, drawGround, groundPattern } from "./art";
+import { checkedCell, prepareSheet } from "./pictos";
+import { paintedWidth, artPic, drawBg, drawGround, groundPattern } from "./art";
 import artJson from "./data/art.json";
 import { drawCast } from "./cast";
 import { chasm } from "./games/paint";
@@ -41,6 +42,12 @@ function thing(g: G, k: string, t: number): boolean {
     const H = (+wide * size[1]) / size[0]; g.drawImage(im, -wide / 2, -H, +wide, H); return true;
   }
   if (k.startsWith("art:")) { const [, name, wide] = k.split(":"), size = (artJson as unknown as Record<string, [number, number]>)[name]; if (!size) return false; const H = (+wide * size[1]) / size[0]; return pic(g, `art/${name}`, -wide / 2, -H, +wide, H); }
+  if (k === "bonusBrick") {
+    const base = THINGS.brick, coin = THINGS.coin, size = base[5] * .74;
+    if (!place(g, "brick")) return false;
+    pic(g, `art/${coin[1]}`, base[2] + (base[4] - size) / 2, base[3] + (base[5] - size) / 2, size, size);
+    return true;
+  }
   const a = THINGS[k];
   if (k === "signal") return pic(g, `art/${t % 4 < 2.45 ? "r-signalgreen" : "r-signalred"}`, a[2], a[3], a[4], a[5]);
   if (!a) return false;
@@ -67,8 +74,8 @@ function back(g: G, w: number, h: number, road: number, room: number, scroll: nu
 /** The land at the end of a road that runs away from us: its horizon stands on the line `y`. */
 function far(g: G, w: number, y: number, road: number, room: number, scroll: number): boolean {
   const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false;
-  const at = HORIZON[road] ?? 0.55, iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
-  g.drawImage(im, 0, 0, iw, part, x, y - ih * at * s, W, part * s); return true;
+  const at = HORIZON[road] ?? 0.55, iw = paintedWidth(im), ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
+  g.drawImage(im, 0, 0, im.naturalWidth, part, x, y - ih * at * s, W, part * s); return true;
 }
 /** Roads that run away from us: [the land on both sides, the road itself, the light over them, the haze where they meet the sky]. */
 const RUN: Record<number, [land: string, road: string, light: string, haze: string]> = {
@@ -100,9 +107,9 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
     pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
     g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill();
-    if (road === 27 && w > 2 && w < 10) {
-      g.globalAlpha = w > 3 ? 0.49 : 0.22;
-      g.fillStyle = w > 3 ? "#363779" : "#22c7ed";
+    if (road === 27 && w > 2) {
+      g.globalAlpha = w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32;
+      g.fillStyle = w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4";
       g.fill(); g.globalAlpha = 1;
     }
     if (says) { g.globalAlpha = 0.6; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
@@ -116,7 +123,7 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
  */
 function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
   const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
-  const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / iw, up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
+  const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / paintedWidth(im), up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
   const rim: { x: number; y: number; l: number }[] = [], nA = Math.max(2, Math.round(wide / 0.4)), jx = Math.min(0.16, wide * 0.1), bump = look === "roof" ? 0.2 : 0.08;
   for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? (rnd(i * 3.1 + a) > 0.72 ? 0.42 : rnd(i * 5.3 + a) * 0.12) : 0)));
   const edge = (dy: number, start: boolean) => rim.forEach((q, i) => { if (!i) { if (start) g.moveTo(q.x, q.y + dy * q.l); return; } const o = rim[i - 1], c = p(a + (wide * (i - 0.5)) / nA, 0, from + bump); g.quadraticCurveTo(c.x, Math.min(o.y, q.y) - Math.abs(c.y - rim[0].y) * 1.3 + dy * q.l, q.x, q.y + dy * q.l); }); // round tile ends, some are gone
@@ -145,7 +152,7 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
 }
 /** A cut through the ground, seen from the front: broken edge on top, earth, stones or lava rock going down into the dark. `ox` = how far the road has scrolled. */
 function face(g: G, look: "roof" | "earth" | "stone" | "lava", x: number, y: number, w: number, h: number, ox = 0, part = 1): boolean {
-  const im = artPic(`art/edge-${look}`); if (!im) return false; const all = h / part, W = (all * im.naturalWidth) / im.naturalHeight; g.save(); g.beginPath(); g.rect(x, y - h * 0.04, w, h * 1.04); g.clip();
+  const im = artPic(`art/edge-${look}`); if (!im) return false; const all = h / part, W = (all * paintedWidth(im)) / im.naturalHeight; g.save(); g.beginPath(); g.rect(x, y - h * 0.04, w, h * 1.04); g.clip();
   for (let X = x - (((ox % W) + W) % W); X < x + w; X += W) g.drawImage(im, X, y - h * 0.04, W + 0.6, all * 1.06); g.restore(); return true;
 }
 /** A crack or pit across the way, seen a little from above: the far wall (`face`), and the broken rim of the near side in front of it. */
@@ -173,7 +180,7 @@ function lane(g: G, road: number, w: number, h: number, top: { l: number; r: num
 }
 /** A flood that rolls towards us, from one side of the glass to the other: its foot on `y`, `high` points tall. Two rows of the painted wave, the front one a little lower and faster. */
 function wave(g: G, w: number, y: number, high: number, t: number): boolean {
-  const im = artPic("art/wave-front"); if (!im) return false; const W = (high * im.naturalWidth) / im.naturalHeight; g.save();
+  const im = artPic("art/wave-front"); if (!im) return false; const W = (high * paintedWidth(im)) / im.naturalHeight; g.save();
   for (const [k, dy, v] of [[1, -high * 0.16, -0.07], [0.86, 0, 0.11]] as const) { const D = W * k, H = high * k, o = (((t * v * W) % (2 * D)) + 2 * D) % (2 * D), up = Math.sin(t * 3 + k * 9) * high * 0.03; for (let i = -1; i * D - o < w + D; i++) { const X = i * D - o; if (X + D < 0) continue; if (((i % 2) + 2) % 2) { g.save(); g.translate(X + D, 0); g.scale(-1, 1); g.drawImage(im, -0.5, y - H + dy + up, D + 1, H); g.restore(); } else g.drawImage(im, X - 0.5, y - H + dy + up, D + 1, H); } }
   const d = g.createLinearGradient(0, y - high * 0.16, 0, y + high * 0.1); d.addColorStop(0, "rgba(255,255,255,0)"); d.addColorStop(0.6, "rgba(235,250,255,.75)"); d.addColorStop(1, "rgba(235,250,255,0)"); g.fillStyle = d; g.fillRect(0, y - high * 0.16, w, high * 0.26); g.restore(); return true; // the foam it pushes before it
 }
@@ -245,7 +252,7 @@ const EDGE: Record<number, (i: number, side: number) => Edge> = {
   20: (i, s) => every(i, 9) ? ["lamp", 3.9, 1.25] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.15] : ["art:boulder:200", 5, 1.2],
   23: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:r-booth:250", 5.2, 1.15] : every(i, 12, s < 0 ? 6 : 0) ? ["art:e-tent:270", 5.6, 1.2] : every(i, 12, 3) ? ["balloon", 3.9, 1.1] : ["lamp", 3.8, 1.1],
   26: (i, s) => i > 585 ? ["art:oak:330", 5.4, 1.1] : every(i, 9) ? ["art:r-torchpost:70", 3.75, 1.35] : every(i, 9, s < 0 ? 3 : 6) ? ["crystal", 3.9, 1.5] : ["art:boulder:220", 4.9, 1.3],
-  27: (i, s) => every(i, 9, s < 0 ? 0 : 3) ? ["art:r-salt:150", 4.8, 1.5] : every(i, 9, 6) ? ["art:r-snowheap:150", 4.4, 1.2] : null,
+  27: (i, s) => every(i, 15, s < 0 ? 0 : 6) ? ["art:r-salt:150", 4.9, 1.1] : every(i, 12, 3) ? ["art:r-snowheap:150", 4.6, 0.8] : null,
   29: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:oak:330", 5.8, 1] : ["art:r-fence:260", 4.5, 1.05],
   34: (i, s) => every(i, 9, s < 0 ? 0 : 3) ? ["art:redrock:320", 5.6, 1.3] : every(i, 9, 6) ? ["art:cactus:90", 4.2, 1.4] : ["art:r-sandheap:120", 4.2, 1],
   35: (i, s) => every(i, 6, s < 0 ? 0 : 3) ? ["art:r-nighttree:380", 5.5, 1.15] : every(i, 9, 3) ? ["art:mushroom:110", 3.9, 1] : ["art:bush:140", 4.1, 1],
@@ -321,15 +328,27 @@ function spike(g: G, x: number, y: number, w: number, h: number, down: boolean, 
  * A SIGN CARRIES THE PICTURE OF ITS OWN WORD (owner, 26 Dec: "rápido looks like a path"): what stands under a sign is a lever, a gate, a flag; what the word means is shown by our painting of that word.
  * What the sign says -> the word whose painting it gets (1 = the same word). Left out on purpose: names of things that stand right there (mapa, cofre) and words that mean something else on the roads (control, prueba, alto = stop).
  */
-const signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim(), SIGNS = signsJson as Record<string, number>, SIGN = 96;
-/** Has this sign a painting? (All of them are on one small sheet, fetched before the road opens.) */
-const knows = (said: string): boolean => signKey(said) in SIGNS && !!artPic("road/signs");
-function word(g: G, said: string, x: number, y: number, size: number): void { const i = SIGNS[signKey(said)], im = i === undefined ? null : artPic("road/signs"); if (im) g.drawImage(im, (i % 12) * SIGN, Math.floor(i / 12) * SIGN, SIGN, SIGN, x - size / 2, y - size / 2, size, size); }
+const signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim(), SIGNS = signsJson as Record<string, number>;
+const knows = (said: string): boolean => !!checkedCell("signs", SIGNS[signKey(said)]);
+function word(g: G, said: string, x: number, y: number, size: number): void {
+  const tile = checkedCell("signs", SIGNS[signKey(said)]);
+  if (tile) g.drawImage(tile, x - size / 2, y - size / 2, size, size);
+}
 // ---- before a road opens ----------------------------------------------------------------------------------------------------------------------------------------------------------
 /** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
-  const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  let signsReady = false;
+  void prepareSheet("signs").then(() => { signsReady = true; });
+  const all = [...first, ...[...(USED[road] ?? []), "sackMob", "bug", "brick", "crate"].flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  // The key can be opened on a runner as well as on a platform road.
+  const prize = treasure(road);
+  for (const k of ["chest", "star", "bigKey", "crown", "coin", prize]) {
+    const a = THINGS[k];
+    if (a) artPic(`${a[0]}/${a[1]}`);
+  }
+  if (prize.startsWith("art:")) artPic("art/" + prize.slice(4));
+  artPic(`bg/ter-${ground}`);
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
@@ -375,7 +394,7 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) artPic(n);
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
-  return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
+  return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if ((!left && signsReady) || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
 /** What he walks on: from behind the road itself, from the side the ledge. The sounds use it (paths/roadsound.ts). */
 export const groundOf = (road: number, side: boolean): string => (side ? EARTH[road]?.[0] ?? "platgrass" : RUN[road]?.[1] ?? EARTH[road]?.[1] ?? "earth");
@@ -401,5 +420,6 @@ export function revealProp(g: G, k: string, size: number): boolean {
   g.restore();
   return ok;
 }
-export const roadPainter = { prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
+const treasure = (road: number, _wave?: number) => "apple fish coin crystal firefly bread feather star shield art:r-drop gem balloon star carrot key grape shield lamp crown dragon fish crystal bread balloon key apple gem moon grape sheep shield feather dove lamp bell butterfly flower heart dove crown".split(" ")[road];
+export const roadPainter = { treasure, prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;

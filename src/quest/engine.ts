@@ -12,7 +12,7 @@ import { pace } from "./games/playHelp";
 import { emoReady } from "./emo";
 import { artComing, artPic, warmArt } from "./art";
 import { heroComing, steer } from "./hero";
-import { picHere, picsComing, warmPics } from "./pictos";
+import { picFailed, picHere, picsComing, warmPics } from "./pictos";
 import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
@@ -522,7 +522,7 @@ export class Session implements GameCtx {
     this.pushHud();
   }
   /** The pictures of the next minutes, fetched quietly once the game is on: the words that come soonest first. */
-  warm(): void { warmPics([...pickWords(24, this.pool()), ...this.pool().slice(-160)].map((w) => w.emoji)); }
+  warm(): void { warmPics(pickWords(24, this.pool()).map((w) => w.emoji)); }
   get ptr() {
     return this.engine.ptr;
   }
@@ -532,7 +532,9 @@ export class Session implements GameCtx {
     return this.focus && this.focus.length >= 5 ? this.focus : pool();
   }
   picPool(): Word[] {
-    return this.pool().filter((w) => w.emoji);
+    const pictures = this.pool().filter(w => w.emoji);
+    const good = pictures.filter(w => !picFailed(w.emoji));
+    return good.length >= 14 ? good : pictures;
   }
   held(d: Dir): boolean {
     return this.engine.held(d);
@@ -565,7 +567,10 @@ export class Session implements GameCtx {
     // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
     const avoid = this.recent.slice(-4);
     const subset = o.from && this.taught ? o.from.filter(w => this.taught!.some(t => t.id === w.id && t.es === w.es)) : o.from;
-    const all = subset && (subset.length >= n || !this.taught) ? subset : this.pool(), now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
+    const allowed = subset && (subset.length >= n || !this.taught) ? subset : this.pool();
+    const good = allowed.filter(w => !picFailed(w.emoji));
+    const all = good.filter(w => w.emoji).length >= n ? good : allowed;
+    const now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
     const src = now.filter((w) => w.emoji).length >= n + 6 ? now : all;
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
@@ -596,7 +601,7 @@ export class Session implements GameCtx {
       const rest = pickWords(n - 1, pics.filter((w) => !clash(w, t)), [...avoid, t.id]);
       if (rest.length === n - 1) ws = [t, ...rest];
     }
-    const allPic = ws.every((w) => w.emoji);
+    const allPic = ws.every((w) => w.emoji && !picFailed(w.emoji));
     const target = ws[0];
     const st = stageOf(target.id);
     const r01 = Math.random();

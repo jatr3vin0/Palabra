@@ -1,55 +1,285 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | ✓ | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | ✓ | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | ✓ | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | ✓ | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | ✓ | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | ✓ | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | ✓ | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | ✓ | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | ✓ | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | ✓ | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | ✓ | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | ✓ | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | ✓ | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | ✓ | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | ✓ | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | ✓ | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | ✓ | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | ✓ | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | ✓ | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | ✓ | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | ✓ | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | ✓ | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | ✓ | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | ✓ | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | ✓ | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | ✓ | — | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | ✓ | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | ✓ | — | — | 28a3cd4e | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | ✓ | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | ✓ | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | ✓ | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | ✓ | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | ✓ | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | ✓ | — | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | ✓ | — | — | 688c0e15 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | ✓ | — | — | 4d9b7e8a | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
+| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
+| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
+| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
+| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
+| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
+| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
+| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
+| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
+| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
+| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
+| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
+| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
+| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Marks are provisional until the journey and comparison runs. A tick records the pass through a round, not child testing.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paintings / tasks is the original asset count. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Round three covers touch journeys. Round four covers the comparison and fixes. A tick records the pass through a round, not child testing.
 
 ## What the player sees
 
-Steer the pilgrim left or right. He leaps into the seller for *vende*, then the seller turns into the magnet. All roads pair paintings with paintings, or words with words. Of 976 targets, 823 are illustrated, 151 have written signs and two have calendar signs. They all use the same jump. The bar shows a new word with its English. A wrong landing costs a heart or shield and reveals the right sign.
+Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
-## Current check
+## Memory recap before every road
+
+The shared introduction chose its own words and asked about at most three. The road could then draw familiar words from a different game. A first-road example showed four words in the introduction and seven on the road. The matching round now reads the exact question groups after the draw. It covers each distinct target once, including reviews and flights, with the same spoken spelling, picture or sign, and English. It also runs after the shared skip and on a review-only replay. A test with six new words and ten reviews covered all sixteen on boards of at most four. Repeated questions do not add extra cards. Neither a wrong match nor a retry records a grade. The road clock starts after the last match.
+
+Chromium matched 1,036 cards over 120 entries (40 roads × fresh, mixed and learned profiles). Every set equalled its scheduled targets. This test uses the real clip index and accelerated playback. Mobile WebKit verified 22 actual recordings on road 1 across those profiles. On the private Wi-Fi preview a fresh player completed the entire introduction, matched six distinct words, then entered a 16-question road. All six matched the road. A returning player may get eight. No physical iPhone run here. The guide and earlier three-picture drill still precede the recap when the shared lesson applies.
+
+## Platform interactions · phone follow-up
+
+On the old joined build at port 8169, the older automatic steering is still present. The roads preview runs separately on 8192. On that build a finger resting on the scenery still started a walk after 130 ms, and three sack monsters in the village could only be stunned. Walking into one cost nothing. The inventory before changes showed loose coins on all 40 roads, sack enemies on one side road, beetles on one rear road and crates on only six side roads and one rear road.
+
+The [Mario manual](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_NewSuperMarioBros_EN.pdf#page=10) and [Donkey Kong guide](https://www.nintendo.com/us/whatsnew/get-tips-to-start-your-barrel-blasting-adventure/) informed ten checks. Stop on release or interruption, dodge moving enemies, defeat by stomping, control the rebound, spend a shield or heart on side contact, protect the recovery, break a box, bump a suspended block, chain airborne rewards, and show and hear the result.
+
+On side roads and in treasure rooms, use the arrows or drag horizontally. A resting finger no longer starts a walk. Losing focus clears held controls. Rear-view steering and the two-thumb pad still work independently.
+
+All 40 courses now use the same patrol, stomp, held-jump rebound, coin chain, break, bump and contact rules. Patrols follow the painted position and slow with armor. Enemies disappear on defeat. Side contact spends one shield or heart with 1.4 seconds to recover. A word choice pauses contact. Loose crates slide on side roads and break before a drop. The village push puzzle keeps priority. A high block pays three coins for a head bump. Gold, sound and impact effects mark success. The first new rear-view hazard waits until after the opening stretches.
+
+The 400 staged contact checks passed, as did the physical replay of all 976 tasks including a new recording for road 11. A first phone sweep found early hits on roads 13, 16 and 17. The opening shield now lasts ten seconds at each course speed, visibly repels a monster, and recovery applies across hazard types. The new overhead blocks have gold stamped on them. Stomp effects now land at the feet. The reward at each arch pays once. The moon can be collected and the open gate loses its lock. The cross, mill, signal and ice belong to the release, balance, traffic and braking actions. Painted backdrops remain scenery.
+
+With the real clip lengths, the longer jump sequences on 4, 10, 15 and 23 delayed a word pair. These roads now aim for a safe landing before or after the move. The last double jump and lift on 15 are slower. All 40 portrait timelines and the four adjusted landscape timelines passed on seed 7. Across 320 intervals the range was 15.64 to 19.96 seconds. These scripted routes cannot predict a child's pauses.
+
+Checks across this change and focused reruns on the adjusted roads
+
+- Chromium completed 40 roads both ways, 80 runs with no early hits, hidden heroes, missing action pictures or unannounced cuts. WebKit completed nine sampled roads both ways, plus focused reruns. All 25 side courses passed stop, reverse and interrupted touch both ways in both browsers. Mobile WebKit opened the private Wi-Fi menu and roads 3, 4 and 31. No physical iPhone run here.
+- On road 3, staged contacts in Chromium and WebKit showed the sack disappear for three coins, a side hit spend one heart and the gold block break on a jump. Wild thumbs passed both ways. Checks on roads 1, 3 and 4 compared painted choices, blind guesses and learning reports. The 96 road test runs and standalone road type check passed. The app type check still exits 2 with the same eight server errors. The separate arcade games and joined preview are unchanged.
+
+## Manual platform controls · 27 December
+
+The Sinai phone photos exposed two separate faults. With no input, the live game walked from x=2 to 3.44. Opening a word moved the drawing 81 pixels right and 65 down on a 393 × 650 screen. Both orientations reproduced the float.
+
+- On all 25 side roads, let go to stop walking. Jump momentum and rides are physical, and the 15 rear-view roads keep their steering. A direction held into a question cannot choose, and holding an answer cannot walk or choose again. A question waits for landing. When space is tight the floor moves with the hero.
+- The gold trail above a jump and the moving coins leading to the bag were scenery. Removed both. Loose coins are real pickups in small groups. After five seconds without progress a dotted blue arrow shows the way to the takeoff or the jump. Hand and danger cues still work.
+- A one-sided brake broke the two-jump challenges. The first Chromium sweep exited 1, and an initial source replay stopped on road 8. Slow only while steering toward the jump. Recorded roads 8, 9, 13, 29, 33 and 34 again with their existing players. The browser inspector now rejects an exhausted recording even if no drawing error was reported.
+- At `4803f2ee`, `road-manual.cjs` passed 50/50 in Chromium and 50/50 in WebKit, including held controls through a jump and two word choices on Sinai. The new source test also walks, releases and reverses on every side road. Tests that relied on automatic walking now explicitly hold a direction during jumps and hand actions.
+- Final results including reruns, exit 0. All 976 steps completed in order, 92 plain and equipped test runs passed, and 80 treasure hunts covered partial exit and re-entry. Full replays finished 80/80 in Chromium and 50/50 side-view runs in WebKit. No detected cuts, old figures, blank signs, unseen actions or hero overlap with the top bar. Recordings test completion, not how easily a child finds the way.
+- The Wi-Fi preview matches the rebuilt game. WebKit loaded the 40-link menu and opened roads 1, 20 and 40. On road 4 at 338 × 582, the hero stayed at 3.44 after the whistle through the delayed hint, word and rotation to 741 × 323. Physical iPhone play is unverified. Type check exited 2 with the same eight server errors as before (serve.ts and vercel-entry.ts).
+
+## Phone audit · 27 December
+
+Built the two branches from fresh local clones at `0cc557a7` and `5cf851fd`. The rebuilt road bundle matched. See “Phone follow-up” above Bugs for the speaker, key room and review changes.
+
+| Check | Result |
+|---|---|
+| All 40 roads × portrait and landscape × Chromium and WebKit | 160/160 complete, 160/160 films, 160/160 timing runs. No unexpected cuts, missing heroes or hidden feet flagged. Compared 160 film sheets to the earlier run by pixel difference and inspected selected differences by eye. |
+| Key rooms | 40/40 WebKit and 40/40 Chromium, with a rotation and an early return on each. The test advances to the unlock, then uses the visible controls. Chromium also seeds the practice history for the two personalized waves. I reviewed both orientations, reward pictures and second waves. All rooms share a hunt with different paintings and movement patterns. |
+| Sound and pacing | 2,560 decisions, at least 825 ms after audio. Six pre-taught words, 16 questions, 144.21–148.04 s of pure play. Breaks of 16–19.8 s. Longest question group 7.85 s. Speech occupied 5–9% of each run. Browser timing uses actual clip lengths on a simulated clock. The separate speaker check uses real playback. |
+| Wild thumbs and listening | 480 wild runs passed. Matching won 480/480, fixed left and right lost 960/960. Random guesses lost 475/480. |
+| Five failing checks | Seed 1 won on 08 WebKit portrait and 15 Chromium landscape with two wrong answers. On 26 it won with one wrong answer in Chromium portrait and both WebKit orientations. All four flight answers were correct in every case. These remain failures in the 795/800 total (exit 1). A child who earned 8 or 9 out of 10 with hearts left should keep the win. Chance cannot be completely ruled out. |
+| Frame timing | Compared the previous phone preview with the new one on 01, 03, 13 and 20. Two-second Mac WebKit samples of road starts and key rooms in both orientations had 16–17 ms median frame intervals. New 95th percentiles were 18–19 ms. These are browser samples, not measurements of the owner's phone. |
+| Additional checks | Source suite exit 0, 92 equipped and plain runs plus 80 treasure simulations. All 976 word IDs, 1,952 grades, 240 lesson entries and the vocabulary sweep passed. TypeScript exit 2, only the same eight server diagnostics. The shared games, engine, art bank and voice files are unchanged. |
+
+## Earlier clean replay · 27 December
+
+Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed. The sweep exited 1 for the two random wins. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
+
+- Listening and matching won 480/480. Always left lost 480/480. Always right lost 480/480. Random lost 478/480. The two failures were 08 Chromium and 30 WebKit, both landscape, seed 1. Both scored eight of ten, including all four landings, and finished with one heart. Lucky correct inputs are indistinguishable from knowing the words. Kept both failures.
+- All 160 timing runs and 160 complete films passed. I compared both orientations in the Chromium film sheets and checked the timing logs in both browsers. The films run 180.84–191.93 seconds, with speech for 4–9% of that time. They contain 2,560 decisions and 1,280 play intervals. No overlapping speech or dropped word was logged. The minimum measured time from the end of a word to contact was 825 ms. The tests used browser clip durations. No physical iPhone listening or child retention study.
+- The Playwright checks use the actual game with simulated time. Match reads the speaker strip, remembers pictures and steers to drawn targets. Between answers it replays movement. The additional journeys below use controls throughout. The two legacy inspectors road-vende and road-landing assume an immediate question and were outside this sweep.
+- The source suite exited 0. All 46 scripts passed with and without armor (92 runs), alongside the catalog, bonus, armor and touch checks. The word and lesson scripts both exited 0. I fetched the 167-line tester list again after each ten and before finishing. No additions.
+- TypeScript exited 2 with the same eight server diagnostics as before, none under src. The Mac also reports a case collision for the two raw Dios files. Game assets come from the built sheets.
+
+## Action timing after the iPhone review
+
+The owner's new rhythm replaces the old three-hearings target. The road sketches later in this file describe the earlier design. Each row here measures full runs with six pre-taught words and no history, seed 7, using actual clip lengths. Questions include flights. Pure play excludes questions and scene changes. The longest burst runs from the first question until play resumes, including the landing. Times are in seconds. With reviews the plan includes up to 18. A longer climb can add two pairs. One spare landing leaves the ceiling at 23. Timing uses the new portrait audio runs, with both orientations rechecked for the four adjusted roads. Touch counts below are from the earlier manual control review. Touch counts include older words, mistakes and extra time spent on the course. A player who pauses or misses jumps can spend longer playing after the final questions.
+
+| Road | Questions | Pure play | Longest burst | Shortest–longest play interval | Touch questions |
+|---|---:|---:|---:|---:|---:|
+| 01 | 16 | 146.82 | 5.71 | 17.79–18.64 | 16–17 |
+| 02 | 16 | 148.04 | 6.57 | 17.85–19.37 | 18–19 |
+| 03 | 16 | 144.21 | 5.71 | 16.10–18.98 | 20–22 |
+| 04 | 16 | 146.19 | 6.57 | 16.70–19.34 | 22–23 |
+| 05 | 16 | 145.99 | 6.57 | 17.29–18.64 | 18–19 |
+| 06 | 16 | 145.79 | 6.57 | 17.23–19.21 | 20–21 |
+| 07 | 16 | 145.86 | 6.57 | 18.02–19.17 | 20–21 |
+| 08 | 16 | 145.83 | 6.57 | 17.52–18.68 | 20–21 |
+| 09 | 16 | 145.73 | 6.57 | 18.02–18.64 | 20–21 |
+| 10 | 16 | 145.76 | 6.57 | 15.64–19.47 | 20–21 |
+| 11 | 16 | 145.79 | 6.57 | 15.74–19.04 | 20–21 |
+| 12 | 16 | 146.09 | 6.57 | 17.32–18.91 | 18–19 |
+| 13 | 16 | 145.83 | 6.57 | 17.32–18.98 | 20–21 |
+| 14 | 16 | 145.86 | 6.57 | 18.02–18.78 | 20–21 |
+| 15 | 16 | 148.34 | 6.57 | 15.91–19.67 | 20–21 |
+| 16 | 16 | 145.83 | 6.57 | 17.39–19.27 | 20–21 |
+| 17 | 16 | 145.93 | 6.57 | 16.80–19.40 | 20–21 |
+| 18 | 16 | 146.03 | 6.57 | 17.52–18.64 | 18–19 |
+| 19 | 16 | 145.83 | 6.57 | 17.89–19.01 | 20–21 |
+| 20 | 16 | 146.03 | 6.57 | 16.80–18.71 | 18–19 |
+| 21 | 16 | 146.65 | 6.57 | 18.02–18.64 | 18–19 |
+| 22 | 16 | 145.79 | 6.57 | 17.46–18.88 | 20–21 |
+| 23 | 16 | 145.83 | 6.57 | 17.13–19.01 | 18–19 |
+| 24 | 16 | 145.99 | 6.57 | 17.23–18.74 | 18–19 |
+| 25 | 16 | 145.79 | 6.57 | 16.86–19.17 | 20–21 |
+| 26 | 16 | 145.79 | 6.57 | 18.02–18.64 | 20–21 |
+| 27 | 16 | 146.09 | 6.57 | 17.66–18.64 | 18–19 |
+| 28 | 16 | 146.09 | 6.57 | 17.16–18.64 | 18–19 |
+| 29 | 16 | 145.79 | 6.57 | 17.89–18.81 | 20–21 |
+| 30 | 16 | 146.12 | 6.57 | 17.49–18.64 | 18–19 |
+| 31 | 16 | 145.83 | 6.57 | 17.72–18.64 | 17–21 |
+| 32 | 16 | 145.76 | 6.57 | 18.02–18.68 | 20–21 |
+| 33 | 16 | 145.76 | 6.57 | 16.76–19.96 | 17–21 |
+| 34 | 16 | 145.79 | 6.57 | 18.08–18.64 | 17–21 |
+| 35 | 16 | 146.09 | 6.57 | 17.09–18.64 | 17–19 |
+| 36 | 16 | 146.12 | 6.93 | 17.89–18.64 | 17–19 |
+| 37 | 16 | 145.79 | 6.57 | 17.82–18.74 | 20–21 |
+| 38 | 16 | 146.03 | 6.60 | 16.53–19.54 | 17–19 |
+| 39 | 16 | 146.09 | 6.57 | 17.72–18.64 | 17–19 |
+| 40 | 16 | 145.83 | 7.85 | 17.98–18.84 | 18–21 |
+<!-- timing -->
+
+The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
+
+06–10 · The workroom silhouette is clearer. Shutters swing shut on 07 and feathers travel up to the double jump. The red and blue halves, furnace updraft and rising pool still read well. The white flash at the middle flight stood out here. See the fix below.
+
+11–15 · Calendar choices face different objects. The bell, vineyard, moonlit fountain and climb now flow back from the middle flight without a white flash on all roads. Basket and grapes pulse at the chain on 13. Water drops lead toward the jug on 14.
+
+16–20 · The hold warning precedes the block. Boots and cloth follow the recovery arcs on 17 and 19. The chain guards and the fires turning to flowers on 20 read well in motion. The torch rows on 17 still repeat.
+
+21–25 · C4 fixed. I still saw the hospital under the drapes. A sick witness now sits up at the delivery and the scales settle. The star in the cave compresses beneath a shaft of light. The brighter edge helps in fog and at the inn. The market is still busy.
+
+26–30 · A curling feather trail leads back to the roof. C5 fixed for contrast and depth on 28. The crystal grows on approach and sheds facets on landing. The straight track still repeats. On 29 five coins lead into the bag, then the flooded canal gives 30 a change of pace.
+
+31–35 · The desk lights up one step at a time and the bird waits by the paper above the ledge. The coin arc leads back to the chest on 33. The balloon flight and amber split read better in portrait. On 34 the long blue corridors could use more variety.
+
+36–40 · C3 fixed. Reproduced the matching orchards. On 38 the branches part with each splash. On 40 the city is closer, towers pass on both sides and a shaded lane separates the signs. Two earned landings open the gold gate for the procession. The river crossing on 39 remains my strongest finish.
+
+### Touch follow-up
+
+- The six-card run had a predictable repeated order. The middle and final flights used the same two words. Shuffle the returns with three intervening answers and use a different pair at the end. 1,300 schedules checked for spacing, different flights and two or three visits to each new word. A lucky guesser can still choose the same targets as a listener.
+
+- On 40 a collected shield plus four right-hand landings allowed a right-only WebKit win. In a mixed flight reserve the written side first, then draw the painted landing from the other two lanes. The regression failed before the change and passes for both orders and both extreme random draws.
+
+- Found one hard cut on 10 landscape in both browsers. The pool now recedes over 0.4 s. Compared both cut frames with the new ten-frame-per-second film. A held throw on 18 sent 35 pops in one second. A single throw now keeps its arc and can correct its aim on all seven throwing roads. Focused reruns gave zero cuts and one pop. Both checks now fail on recurrence.
+
+- WebKit on 03 and 13 showed a long wait before a word. A separate cold-picture test reproduced a stall for the unused prop. Warm the contrasts during play and prefer a ready picture. Fail if a sign waits over three seconds for speech. The longest bursts on replay fell from 54.98 to 5.71 s and 50.33 to 6.57 s on the virtual clock.
+
+- Clean browser review found a left-only win on 01 landscape, seed 1. Keep practice separate, shuffle three scored signs to each side in every six and use different lanes for the painted landings in each flight. Extreme draws, both matching runs and both left-only runs passed on repeat.
+
+- On 17 a miss below the shield left the guide asking for a retreat from the floor. Guide back to the takeoff point first. Replayed landscape from the same save through 40 without a timeout. Added the missed landing to paired.mjs.
+
+- A random choice run won on 03. Coins no longer erase a string of listening mistakes. Replayed the offending seed in both orientations and it lost. A longer set can earn a heart for listening. Finish on two correct landings.
+- A jump in the middle of 05 could leave both thumbs following the drum cue forever. The approach now aligns the first drum as well as the rebound. Both touch players completed 01–08. The old first-task cues also suppressed steering in the mine and at other off-center props. Show the approach direction alongside the action across all runner roads.
+- On 26 hold the hand while falling in the coat to glide. The landing still takes steering. The player can try the climb again from below.
+- Forty consecutive lesson snapshots, 240 new cards and every partial result passed in road-lessons.cjs. A separate clean store checked 976 presentations and 1,952 graded answers. Learning records changed only on the graded returns. The lesson boundary is simulated. Check final integration with the lesson worker.
+
+- Steering retest passed. The plain boy journey finished 37 roads and lost 3, with no timeout. On 20 the first lane fix cut 292 s to 195 s, on 24 the dog became reachable and on 27 the jump reached the rail. Three old targets changed article on review because another task listed a variant. Keep the first recorded road form for the same ID. Check the heard forms, actual contacts and result roster independently.
+
+## Earlier check before the action rhythm
 
 Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
+
+### Independent review · codex-join and codex-engine
+
+The timing change supersedes the counts below. The opening roof sentence and other spoken orders are removed from play. Four to six earlier gates now give way to one mid-course flight and one short finish.
+
+- B1 fixed. Reproduced on *leche* at 19.70 s on Road 1. Present only once the signs are ready. A first try gives the correction and schedules recall without a grade, shield, heart or refill change. Applies to new tunnel words too. In the rerun the practice miss was free and the later *leche* answer counted. *Vende* also kept three hearts on its first miss, lost one on review and showed the correction on the last heart.
+- Spelling mismatch already gone in this build. The road form is kept for the voice and the canonical ID for both presentation and grading. The dictionary comparison now finds 120 differences including *fútbol*. In-memory link and store check with road-words passed all 976 presentations, 976 safe tries and 1,952 scored outcomes. A pending refresher at stage zero is taught safely. Road outcomes now pass the engine’s two-choice credit.
+- B4 fixed. Deliberately dropped below *camino*. The old arrow pointed up at the flag. The new one points left above the thumb, then rings and rising coins show where to jump. The camera and controls share that step. The object order waits. Two rings count down partner jumps. Recovery tests from below passed on 04, 07, 31, 33 and 34, as did their five landscape learner runs.
+- Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in 2a7cba99. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
+- Last three and B2 fixed. Reproduced the waiting coins. Compare canonical IDs, retain blocked questions for a later section and choose a ready word after every landing. The landscape learner heard *mucho gusto* at one gate only, with no six-second cue gaps. All four shared roads passed both hearing and matching checks.
+
+- B3 fixed. The broken replay no longer lost three hearts, but forcing a splash returned the player to x=45.58 at the lake edge. Step a stride inland on the same floor, retain the bucket and hold until a jump or turn. The bank test holds forward for 450 ticks, charges once and jumps again.
+
+- B5 fixed. A wrong last landing opened the exit in a focused test. Each broken final step now needs another independent word. On 32 the *negar* miss stayed recorded, then *el siervo* opened the exit. The test with *hombre* kept the exit closed through the correction until *perdón* was right.
+
+- B6 fixed. Reproduced on 31. *El mar* sounded while both the strip and replay said *idioma*. Both views now show the sea with its name and English, tap replays *el mar*, and the strip returns to the action with the sound. CHECK_ECHO checks the button during play.
+
+- Opening load fixed. The old roof command was absent from the timed run. *Corre* now appears with sound, picture and English as the runner takes off, before any longer roof call. Roads 1–5 use 14, 14, 15, 15 and 16 distinct road words respectively in 24–25 actions. The next visit prioritizes unseen words and weak reviews. Both visits together covered each full list in the store test. Clean films took 205–229 s, and all five timing runs passed after moving the dog cue before takeoff.
+
+- C1 fixed for the long door queue. Spread returns among six stretches of play. End on moving painted footholds with a different landing and scene for each road. The middle landing also needs a move. Checked the two ends of the journey and all four shared matches. The steering remains similar. See the round four comparison.
+
+- B7 fixed. The two white dates still passed the picture filter. On 11 the first two calendars now face ordinary objects. Exclude lookalike calendar and dial pairs from the whole road, tunnels and final landings. B1 follow-up uses actual previous answers, so marking a preview seen cannot spend the free try. All 976 store cases and the four shared matches passed.
+
+- B8 fixed. The breakable near *adulto* waited for impact. It now pulses the amber hold control ahead of contact. Rings mark the pushing side and destination. B4 checks now also recover 11, 13, 14, 17, 19, 22, 23, 25, 26 and 29 by following the controls from below. On 16 the fresh sideways run stalled at the first tunnel at 70 s. Moving the arches closer on all roads restored that run (273 s) and 01 (202 s), 118/118 decisions accounted for.
+
+- C2 fixed at the moving figure on 05, 06, 15, 18, 19, 21–23, 29 and 34–37. A local shade behind the coat, pale edge and grounded foot shadow keep the same contrast across lanes without dimming the targets. Looked at all thirteen in landscape. The vine canopy on 37 is still busy.
+
+## Round three · Eight continuous touch journeys
+
+A simulated player learned from each previous road. Each save took the road lesson at entry and skipped the arcade games. The player read the visible controls, listened by clip identity and duration, reacted after 0.35 s, chose wrong 1,229 times in 6,253 decisions and missed 1,029 of 10,318 jumps. All eight journeys ran from the beginning through 40 without a restart after the fixes to the retreat and the landings.
+
+313 wins, 7 losses without armor on 31, 33–36, 38 and 39. All eight players beat 01 and 40. The losses bunch up late. Median visit 215.68 s, range 185.4–252.85. Only the eight climbs on 04 went over four minutes. 16–23 decisions including recoveries, 4,333 graded and 1,920 safe. All 6,253 outcomes agreed. No repeat of the last three at a gate, unrecognized target, practice charge, voice overlap, result mismatch, console error or unresolved stop. In 313 wins every group was two or three. The seven single decisions ended in defeat.
+
+Long holds on one direction for six seconds or more occurred on 03 at 42%, 58% and 96%, 08 at 92%, 10 at 64%, 11 at 63%, 14 at 24%, 32 at 46% and 40 at 96%. The control remained visible. The longest gaps between input, speech or a sound other than feet were on 13 (10.5 s), 10 (6.9), 08 and 14 (6.35), 28 (6.05). None prevented progress. On 40 three players still had about 24 s of movement after the last decision.
+
+W or L followed by seconds / hearts left / words last answered right / longest quiet gap in seconds. Words is the planned vocabulary for that run. ↑ is portrait, → landscape, + armor. Counts measure the last scored answer, not memory tomorrow.
+
+| Road | Words | Boy ↑ | Boy → | Girl ↑ | Girl → | Boy + ↑ | Boy + → | Girl + ↑ | Girl + → |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 | 6 | W190/1/4/3.4 | W188/1/5/3.4 | W186/1/6/3.9 | W189/1/5/3.9 | W186/7/5/3.4 | W186/7/5/3.9 | W190/7/4/3.4 | W185/7/5/3.5 |
+| 02 | 10 | W196/2/8/2.2 | W201/1/8/2.0 | W199/2/8/2.3 | W198/2/8/2.1 | W204/7/8/3.1 | W199/7/8/2.2 | W197/7/8/2.1 | W202/7/8/3.7 |
+| 03 | 10 | W238/2/9/5.8 | W231/1/9/5.8 | W233/1/8/5.8 | W232/1/9/5.8 | W229/7/9/5.8 | W236/7/8/5.8 | W229/7/9/5.8 | W233/7/9/5.8 |
+| 04 | 10 | W253/1/8/5.2 | W252/2/9/5.2 | W249/2/9/5.2 | W250/2/9/5.2 | W249/7/9/5.2 | W250/7/9/5.2 | W253/7/8/5.2 | W252/7/8/5.2 |
+| 05 | 10 | W196/2/8/2.6 | W192/2/8/3.5 | W196/1/8/2.5 | W196/1/9/3.1 | W190/7/8/4.0 | W195/7/8/2.3 | W194/7/8/3.5 | W193/7/8/3.7 |
+| 06 | 10 | W218/1/9/5.0 | W218/1/8/5.0 | W216/1/9/5.0 | W215/2/9/5.0 | W216/7/9/5.0 | W218/7/9/5.0 | W218/7/8/5.0 | W218/7/8/5.0 |
+| 07 | 10 | W225/1/9/5.3 | W223/1/9/5.5 | W221/2/9/5.3 | W226/1/8/5.4 | W224/7/9/5.3 | W224/7/9/5.4 | W226/7/9/5.5 | W223/7/9/5.3 |
+| 08 | 10 | W227/1/9/5.5 | W231/1/9/6.3 | W226/1/8/5.8 | W227/1/9/5.6 | W223/7/9/5.5 | W227/7/8/5.5 | W227/7/9/5.7 | W224/7/9/5.5 |
+| 09 | 10 | W223/1/9/3.4 | W219/2/9/3.3 | W222/1/8/3.3 | W222/1/9/3.3 | W224/7/8/3.3 | W223/7/9/3.4 | W221/7/9/3.3 | W224/7/9/3.4 |
+| 10 | 10 | W224/2/9/5.8 | W227/1/8/5.2 | W222/1/9/6.9 | W226/1/9/5.1 | W224/7/8/6.8 | W226/7/9/5.1 | W221/7/9/6.9 | W224/7/8/6.7 |
+| 11 | 10 | W228/1/9/4.8 | W229/1/9/4.8 | W227/1/9/4.8 | W226/2/9/4.8 | W226/7/9/4.8 | W226/7/9/4.8 | W229/7/8/4.8 | W228/7/8/4.8 |
+| 12 | 10 | W193/2/8/2.4 | W197/1/8/3.0 | W193/2/8/2.7 | W194/2/8/3.9 | W196/7/9/3.9 | W193/7/8/3.5 | W192/7/8/3.5 | W197/7/8/2.5 |
+| 13 | 10 | W223/1/9/7.7 | W223/1/9/5.0 | W224/1/8/7.7 | W223/1/9/7.7 | W223/7/9/10.5 | W226/7/8/8.0 | W221/7/9/10.5 | W223/7/9/8.0 |
+| 14 | 10 | W232/1/9/3.1 | W230/2/9/3.2 | W231/1/8/6.3 | W230/1/9/3.1 | W232/7/8/6.3 | W232/7/8/5.5 | W231/7/9/5.5 | W230/7/9/5.5 |
+| 15 | 10 | W213/2/9/4.5 | W214/1/8/4.5 | W214/1/9/4.8 | W215/1/9/4.5 | W215/7/8/4.5 | W214/7/9/4.5 | W213/7/9/4.7 | W214/7/8/4.5 |
+| 16 | 10 | W224/1/9/3.9 | W225/1/8/5.4 | W222/1/9/3.0 | W223/2/9/4.4 | W222/7/9/3.0 | W224/7/9/3.9 | W225/7/9/4.3 | W226/7/8/5.4 |
+| 17 | 10 | W218/1/8/2.2 | W216/1/9/2.2 | W215/2/9/2.2 | W221/1/8/2.5 | W218/7/9/3.1 | W218/7/9/2.8 | W220/7/8/2.8 | W218/7/9/2.8 |
+| 18 | 10 | W195/1/8/3.9 | W196/1/9/3.9 | W192/2/8/3.8 | W189/2/8/3.8 | W192/7/8/3.8 | W191/7/8/3.8 | W193/7/9/3.9 | W195/7/8/3.9 |
+| 19 | 10 | W216/1/9/4.6 | W215/2/9/4.6 | W218/1/8/4.6 | W214/1/9/4.6 | W216/7/8/4.6 | W217/7/9/4.6 | W216/7/9/4.6 | W215/7/9/4.6 |
+| 20 | 10 | W196/2/8/2.8 | W193/2/8/2.8 | W197/1/8/3.1 | W199/1/8/3.5 | W195/7/8/3.1 | W199/7/8/2.8 | W196/7/8/2.8 | W197/7/8/2.8 |
+| 21 | 10 | W194/2/8/3.5 | W195/2/8/3.5 | W198/1/8/3.5 | W194/2/8/3.5 | W197/7/8/3.5 | W198/7/8/3.5 | W194/7/8/3.5 | W195/7/8/3.5 |
+| 22 | 10 | W219/1/8/3.2 | W217/1/9/3.2 | W216/2/9/3.2 | W218/1/8/3.2 | W217/7/9/3.2 | W215/7/9/3.2 | W218/7/9/3.2 | W217/7/9/3.2 |
+| 23 | 10 | W209/1/8/3.6 | W210/1/8/3.8 | W205/2/8/3.8 | W205/2/8/3.8 | W206/7/8/3.8 | W204/7/8/4.0 | W209/7/8/4.0 | W208/7/8/4.0 |
+| 24 | 10 | W194/1/8/3.2 | W191/2/8/3.2 | W190/2/8/4.5 | W193/1/9/3.5 | W190/7/8/4.2 | W191/7/8/3.5 | W194/7/8/3.5 | W190/7/8/3.5 |
+| 25 | 10 | W212/2/9/3.5 | W215/1/8/3.5 | W212/1/9/3.5 | W211/1/9/3.5 | W214/7/8/3.5 | W210/7/9/3.5 | W213/7/9/3.5 | W215/7/8/3.2 |
+| 26 | 10 | W218/1/8/2.7 | W217/1/9/2.7 | W217/1/9/3.1 | W217/2/9/2.7 | W214/7/9/2.7 | W217/7/9/3.1 | W217/7/8/2.7 | W218/7/8/2.7 |
+| 27 | 10 | W191/2/8/3.6 | W195/1/9/3.5 | W192/2/8/3.5 | W192/2/8/3.6 | W196/7/8/3.5 | W192/7/8/3.6 | W192/7/8/3.5 | W195/7/9/3.6 |
+| 28 | 10 | W201/1/8/6.0 | W200/1/8/3.5 | W198/2/8/4.9 | W197/2/8/4.7 | W198/7/8/4.7 | W197/7/8/4.7 | W200/7/8/4.3 | W202/7/8/5.0 |
+| 29 | 10 | W223/1/9/3.1 | W222/2/9/2.7 | W228/1/9/2.7 | W225/1/9/2.7 | W227/7/8/2.7 | W225/7/8/2.7 | W223/7/9/2.8 | W225/7/9/2.7 |
+| 30 | 10 | W200/2/8/4.0 | W197/2/8/4.2 | W202/1/8/4.5 | W202/1/8/4.1 | W199/7/8/4.5 | W199/7/8/3.0 | W200/7/8/4.5 | W198/7/8/4.1 |
+| 31 | 10 | W220/1/8/1.9 | W221/1/8/2.0 | L190/0/7/3.1 | W218/2/9/1.9 | W218/7/9/2.2 | W221/7/9/3.1 | W222/7/8/2.0 | W222/7/8/2.2 |
+| 32 | 10 | W224/1/8/2.7 | W223/1/9/2.5 | W223/2/9/2.2 | W224/1/8/2.7 | W223/7/9/3.1 | W223/7/9/2.7 | W224/7/8/2.4 | W221/7/9/2.7 |
+| 33 | 10 | W212/1/9/2.7 | L190/0/7/3.7 | W216/1/8/2.7 | W216/1/8/2.7 | W214/7/9/2.9 | W216/7/8/2.9 | W214/7/9/2.9 | W216/7/9/2.9 |
+| 34 | 10 | L190/0/7/4.7 | W224/2/9/5.5 | W226/1/8/4.6 | W224/1/9/4.6 | W226/7/8/5.4 | W226/7/8/4.6 | W226/7/9/5.5 | W223/7/9/4.7 |
+| 35 | 10 | W197/2/8/4.6 | W195/2/8/4.7 | W199/1/8/4.6 | L191/0/8/4.6 | W195/7/8/4.7 | W200/7/8/4.7 | W198/7/8/3.4 | W197/7/8/4.7 |
+| 36 | 10 | W199/2/8/4.2 | W199/2/8/4.2 | L193/0/7/4.2 | W198/2/8/4.1 | W202/7/8/4.2 | W204/7/9/4.1 | W199/7/8/4.3 | W199/7/8/4.2 |
+| 37 | 10 | W228/1/8/2.5 | W225/1/9/2.5 | W225/2/9/2.9 | W228/1/8/2.5 | W226/7/9/3.1 | W226/7/9/2.6 | W227/7/8/2.5 | W225/7/9/2.6 |
+| 38 | 10 | W200/1/8/4.2 | L192/0/7/4.2 | W196/2/8/4.2 | W197/2/8/4.2 | W196/7/8/4.2 | W198/7/8/4.2 | W201/7/8/4.2 | W200/7/9/4.5 |
+| 39 | 10 | L191/0/7/4.2 | W192/2/8/3.4 | W195/2/8/4.2 | W196/1/8/4.2 | W191/7/8/4.2 | W193/7/8/4.5 | W198/7/8/3.1 | W193/7/8/3.2 |
+| 40 | 10 | W219/3/8/3.5 | W226/2/9/3.4 | W219/2/8/3.5 | W227/2/9/3.5 | W217/7/8/3.5 | W224/7/9/3.1 | W224/7/9/3.4 | W227/7/8/3.3 |
+
+## Round four · Which would I replay?
+
+I compared the 80 films with 39 for movement, 20 for contrast and 09 for an action that changes the scene. The independent review put 26, 34, 22, 25, 03, 07, 11, 14, 13 and 17 last. Each got another pass. I would play the coat glide and market cart again. The workshop and torch passages still repeat more scenery than I like. I would try 04 with a child before judging its difficulty.
+
+For the twelve questions, the safe picture match, local correction and short spoken groups work in both orientations. Choosing at random can still get lucky. I cannot rate next-day recall without a child. The short finish is more satisfying than the long row of gates, though the steering is still similar across roads. The new notes below give the individual comparison. Older designs and test counts are retained as history.
 
 ### Round one at the time
 
@@ -69,6 +299,10 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - On road 40, seed 23, always left, always right and random all won before the refill change. All six retests lost across the two orientations. Matching the painted cards won both runs with seven correct decisions. Those runs still failed the all-words check for 16 missing paintings. The same check after the refill change reached the end of roads 1, 3, 13 and 20 with 25, 24, 20 and 21 correct picture matches respectively. The last two exited 1 for the listed gaps.
 - The chapter, last recall, pacing, integration of the cards into the scenery, prop sizes, hero clearance and full film review are still open. No journey or weakest-ten pass yet.
 
+## Original design and prior tests
+
+The sketches, five-word endings and twelve answers below date from before the owner changed the rhythm. The tables above and the last line of each road describe the new version. Each finish now needs two correct landings.
+
 ## 01 · El Campo del Evangelista
 
 - Story — Evangelist points across the field. Follow his light away from the city and reach the gate.
@@ -84,7 +318,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three spaced hearings each. Tomorrow’s recall needs a child test. The voice rests. Carrying milk through boxes is silly but gives the strength to break them.
 - 7–9 — The roofs fall away as you fly into daybreak. The accelerating last five earn the light. The blue tunnels still look too alike for a top visual mark.
 - 10–12 — The hero stays whole in the checked gameplay, 92 px upright and 72 px sideways on the ground. The flying hero is smaller. No long reading in the films. I would replay for the well and shards.
-- Open — Keep this on the visual review list. Check new-player difficulty without the recorded controls in round three.
+- Round four — I would replay the dove release. The feather trail gives me something to chase between the roofs.
 
 ## 02 · El Pantano del Desánimo
 
@@ -102,7 +336,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 25 words three times, with quiet between them. Test recall tomorrow with a child. The bread, boat and diving fit, though the train is an odd detour.
 - 7–9 — A duck rides the rapids. The wave rises and Help arrives. The logs now stay clear of the pictures.
 - 10–12 — The ground hero stayed clear of the bar and buttons in both orientations. The raft is small sideways. The prompts are short. I would replay to look for the hidden hollow.
-- Open — Check how a child manages the jumps and steering without the platforming replay.
+- Round four — I would take the raft again. Steering between the ducklings reads immediately.
 
 ## 03 · La Aldea de la Moralidad
 
@@ -120,7 +354,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Every word comes back. Next-day recall is untested. Quiet around decisions, though the bucket instructions are close together. The shop and mill fit better than the cat jump.
 - 7–9 — The reflected shops part on the last five words. Bells and flying glass pay off the key. The street is more exciting than the crowded baker’s roof.
 - 10–12 — Whole and clear of the bar in the replay, but the 64 px pilgrim can blend into the houses. Short captions. I would replay to find the high route.
-- Open — Check the side-view pace without scripted controls and lift the hero out of the brown roofs on visual review.
+- Round four — The splash and cart save the long market run. The longest touch visit took 238 seconds.
 
 ## 04 · El Monte Sinaí
 
@@ -138,7 +372,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three hearings each, next day untested. The voice rests. The blue lamps belong, the soup cart less so.
 - 7–9 — The lamps travel up the cliff in the storm. The bell and the reunion make a real finish. The stepped river still looks too square.
 - 10–12 — The hero stays clear, reaching 92/81 px on the jump. Short lines. I would replay for the high wall.
-- Open — Check the timing of the dog rebound with new players. The scripted climb moves fast.
+- Round four — The dog rebound and lamp climb now read against the cliff. Missed jumps pushed all eight touch visits past four minutes.
 
 ## 05 · La Puerta Estrecha
 
@@ -155,7 +389,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 25 heard at least three times. Short calls leave room for the drums and the rescue. Tomorrow needs a child test.
 - 7–9 — Flying with the fireflies as the gate lights up is the part I would tell someone about. Five gardens finally look different.
 - 10–12 — Clear hero and short calls. I would return for the upper wall and try to keep the shield.
-- Open — The gate still fades briefly back to the path before the prize.
+- Round four — The drum rebound leads neatly to the shutters. I can get back up without a second drum cue.
 
 ## 06 · La Casa del Intérprete
 
@@ -172,7 +406,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings each, 853 ms minimum after the clip. One bell call leaves space for the balloon. The family reunion and picture belong here. Retention untested.
 - 7–9 — The gold frame grows and you fly into it. The Interpreter appears in daylight. The rooms change colour but still share the same shelves.
 - 10–12 — Hero whole, small upright at 64 px. Brief captions. I would replay to catch the shard above the lift.
-- Open — The lift and chest come quickly together. Check a new player can follow both.
+- Round four — The lift and plane stand out from the warm room. The shelves still repeat.
 
 ## 07 · La Sala del Polvo
 
@@ -189,7 +423,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three or more hearings of each word, 24 choices, 32 gates. Speech 45% of 230–232 seconds. The water settles the dust. Tomorrow remains untested.
 - 7–9 — Changing size is playful. The rain and rainbow make a striking finish. The patterned wall repeats on the long beams.
 - 10–12 — Clear of the controls from tiny to giant. Short lines. I would replay for the high beam.
-- Open — All 25 wind timings now work through the chase. A fixed movement recording still overshoots later platforms when gusts change. Test a player who adjusts jumps there.
+- Round four — The shutters make the wind visible before the double jump. The feathers show the return.
 
 ## 08 · El Cuarto de Pasión y Paciencia
 
@@ -206,7 +440,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three hearings or more for each word. Speech 42% over 226–227 s. Waiting and earning match the two children. Retention needs real players.
 - 7–9 — The toy car grows. The red coins run out while gifts pile up on the blue side. The children are small sideways.
 - 10–12 — Hero clear and whole. Brief lines. I would replay for the shutters and the presents.
-- Open — Verify the tray timing with a beginner who stops to look.
+- Round four — The split room and car read clearly. The last straightaway is less lively.
 
 ## 09 · El Fuego tras el Muro
 
@@ -223,7 +457,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words heard at least three times including sábado and tienes, 33 gate decisions. Smallest pause 859 ms. Plant, bounce and ride the heat.
 - 7–9 — Water never puts the fire out. The furnace fills the passage after paz. The wall opening is clearer than the little oil drops.
 - 10–12 — The hero stays clear of the bar and the controls. Short labels. I would return to find the upper shelf.
-- Open — Try larger drops in the final comparison. Check next-day recognition with a child.
+- Round four — The updraft and growing flame are worth replaying for the movement alone.
 
 ## 10 · El Baño del Jardín
 
@@ -240,7 +474,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three hearings or more for each of 25 words, 33 gate decisions. 858 ms minimum pause. Delivery follows its call by over two seconds.
 - 7–9 — A flower takes flight. Each of five answers lifts a separate jet. The last sky no longer paints over the fountain.
 - 10–12 — Clear of the bar and controls, readable labels. I would come back for the underwater chest.
-- Open — The breath before octubre is near six seconds. Next-day recall still needs a child.
+- Round four — The rising water changes the route. The straight after the boat is quiet.
 
 ## 11 · El Cuarto del Hombre del Rastrillo
 
@@ -257,7 +491,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 24 words three times or more, 32 gates. Minimum pause 858 ms. Looking up pays at the antenna, the rake and the crown.
 - 7–9 — Each answer opens another pair of shutters. Strong finish with mira, warm sparks and the bell. The rake itself looks plainer than the workshop.
 - 10–12 — Hero clear of bar and buttons. Short calls. I would return for the moving coins.
-- Open — Check the second jump with a young player and test recall tomorrow.
+- Round four — The rotating workshop and shutters read well. I no longer have to compare two near-identical calendar pages.
 
 ## 12 · El Camino del Muro de la Salvación
 
@@ -274,7 +508,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three hearings or more for 24 words, 32 gate decisions and at least 860 ms after the clip. Dice calls back to the guard at the bell.
 - 7–9 — The cart runs between broken walls. The bell swings and the arch fills the screen. The open fields are quieter than the workshop.
 - 10–12 — The smallest hero was 69 px, clear of the bar. Short labels. I would replay for the high lane.
-- Open — Check the throw instruction and recall with a beginner.
+- Round four — The bell makes a good target against the snow. I would take the high route again.
 
 ## 13 · La Cruz
 
@@ -291,7 +525,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings for 25 words, 33 gate decisions, shortest gap 860 ms. Espera becomes the action that changes everything.
 - 7–9 — The close-up shows the sack fall and roll to the dark doorway. The light opens across the hills with three figures, though the gifts look small sideways.
 - 10–12 — The full hero is clear of the controls. Short calls. I would go back for the bell above the cross.
-- Open — Watch the sack against the moving feet in the final comparison. Check next-day recall.
+- Round four — The grapes mark the basket and the burden falling is a strong reward. The crossing can feel quiet.
 
 ## 14 · La Hondonada de los Tres Durmientes
 
@@ -308,7 +542,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words heard at least three times. 33 gate decisions, shortest gap 858 ms. Caminar slows the pilgrim beside the sleepers.
 - 7–9 — A trail of lanterns leads back to the child. The last five lights change the color of the hollow. High lights sit near the top sideways.
 - 10–12 — Clear of the bar and controls, short calls. I would replay to search the roots.
-- Open — The sleepers use one repeated figure. Check recognition after a night away.
+- Round four — The drops pull my eye back to the jug. The moon and lanterns carry the finish.
 
 ## 15 · La Colina Dificultad
 
@@ -325,7 +559,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 24 heard at least three times. Room to breathe while vaulting poles. Volar comes back in flight.
 - 7–9 — The house is a launch ramp. Train, cave and a red glider above the reservoir. Bell at the refuge. The white cards could separate more from the clouds.
 - 10–12 — Hero clear both ways. Short cues. I would replay for the low shard and the train.
-- Open — Check the cliff against the best finales in round four. Recall tomorrow still needs families.
+- Round four — The high glider view is a good reward for the climb. The change of scale stands out.
 
 ## 16 · El Cenador de la Colina
 
@@ -342,7 +576,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 24 words at least three times. Quiet at the bench. The early letter gives the final search a purpose.
 - 7–9 — A dove brings back the roll in a tunnel of blue pines. Gold light grows with the last answers and the bell rings. The valley could vary more.
 - 10–12 — Body clear of the bar and buttons. Short cues. I would chase the bird again for the low shard.
-- Open — The fallen roll is small at phone size. Test recall tomorrow with families.
+- Round four — The early hold cue makes the block readable. The returning dove is easier to pick out against the trees.
 
 ## 17 · El Paso del Gigante Grim
 
@@ -359,7 +593,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words heard three times or more. The red wave call ends 810 ms before jumping and the retreat call ends before reaching safety. Healing gives the chase a purpose.
 - 7–9 — Grim looms above falling stones. Five shield strikes push him into the distance. Good scale, busy at the edges.
 - 10–12 — Landing is visible through sparks. Cues short. I would replay for the rail jumps.
-- Open — Compare the fire against the lions in round four. Tomorrow’s recall needs a family test.
+- Round four — The raised boot and jump guide bring me back to the shield. The row of torches still repeats.
 
 ## 18 · El Paso de los Leones Encadenados
 
@@ -376,7 +610,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words three or more times. Quiet between jumps. Pasa por el centro fits Watchful’s advice.
 - 7–9 — A pair of lions closes in around the lamp. The chains catch, Watchful steps forward in gold light. The middle stretch of paving repeats.
 - 10–12 — Hero clear upright and sideways. Short written pairs. I would replay the last crossing and the hospital jump.
-- Open — Paired tape recorded on seed 1 and verified across all 40. The recording driver expects a restart on deliberate misses in seed 2, which the app prevents. Normal tests passed.
+- Round four — The guard and the pull of the chains make the lions feel close. I would play this again.
 
 ## 19 · El Palacio Hermoso
 
@@ -393,7 +627,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 24 heard at least three times. The instruction ends before boarding. Bringing the heart upstairs is my favourite act.
 - 7–9 — Riding through the roof past armour and stained glass feels earned. Both hands and the landing stay visible. The windows are busy.
 - 10–12 — No overlap with the bar or pad. Cues short. I would replay for the hidden upper shard.
-- Open — Films 1–18 label the parked task in the gold caption during flight. The white speech line and actual game are separate. Refilm with corrected labels at final verification.
+- Round four — The cloth points up the recovery route. The stained glass comes alive at the lift.
 
 ## 20 · El Valle de la Humillación
 
@@ -410,7 +644,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 24 words heard at least three times, 32 gate decisions, 858 ms minimum gap in films. Speech 24%. The magnet has a purpose after the sale. Retention needs a child.
 - 7–9 — The shield fires back through five words. Apollyon shrinks and roses open behind the last burst. The glow leaves the lanes clear. The middle stretch still has similar lamps.
 - 10–12 — Whole hero at least 69 px sideways, 91 upright. Short signs with spoken targets. I would replay for a clean run past the three seals.
-- Open — The optional recording tool now checks in-place recovery on a wrong turn. It passed here and on 24. Retest the seal timing with beginners.
+- Round four — The shield and roses make this one of my first three. The sale prop is playable even when vende is outside the lesson.
 
 ## 21 · El Valle de Sombra de Muerte
 
@@ -427,7 +661,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words heard at least three times, 33 gate decisions. Speech 24%, 858 ms minimum gap in both films. Resting makes paciente visible. Tomorrow still needs a child.
 - 7–9 — Twin lights split the steam and lead to five lamps above the trees. Grow tones, then the bell and a sunlit path. Lowered the arch so it stays in the sideways view.
 - 10–12 — Hero at least 67 px sideways and 88 upright, clear of the strip. Quick signs. I would go back for the steam jumps.
-- Open — The guard is small in the distance. Check against other endings in the final comparison.
+- Round four — The bright edge holds up against the fog. Following the two lamps feels different from the fight.
 
 ## 22 · La Cueva a la Salida del Valle
 
@@ -444,7 +678,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 25 words heard at least three times, 33 gate decisions. Speech 27%, 859 ms minimum gap in films. The throw returns at the wall, web and roof. Retention untested.
 - 7–9 — Blue gems fly back into the ceiling with each answer. Crystals sweep past the two giants, then Faithful steps into the light. The first throw shows a clear arc.
 - 10–12 — The seed shrinks the hero for two crawls, as small as 29 px upright. No bar collisions. Short directions. I would replay to take the low route.
-- Open — Check the tiny passage on a physical phone. The small hero is intentional but might need stronger rim light.
+- Round four — The star flattens before the launch and the shaft of light shows the way out. I would replay that bounce.
 
 ## 23 · La Posada de Gayo
 
@@ -461,7 +695,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 24 words heard at least three times, 32 gate decisions. Speech 26%, 859 ms minimum gap in both films. Serving makes sense here. Retention needs a child.
 - 7–9 — Ride between spinning dishes. Five answers set the table, each with a sound and another guest. Moved the side plates away from the signs.
 - 10–12 — Whole hero, at least 62 px upright and 74 sideways. A short sharing cue before landing. I would replay to find the flour loft.
-- Open — The luggage cart has nearly ten seconds without a new word. It has jumps to play. Watch the beginner there.
+- Round four — Passing the bread is more memorable than the final plates. The brighter outline helps at the table.
 
 ## 24 · La Feria de la Vanidad
 
@@ -478,7 +712,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 24 words heard at least three times, 32 gates, speech 24%, 859 ms minimum film gap. Fiel stays with you. Retention untested.
 - 7–9 — Five balloon baskets rise above the stalls. The dog leaps to each with a chime and lands back beside the hero. Sunset colours, no gold blanket.
 - 10–12 — Whole hero at least 69 px sideways, 91 upright. Quick signs. I would take the cart through the spring detour again.
-- Open — The last baskets are small sideways. Check them on a phone.
+- Round four — The dog in the balloon makes a good reward. The booths still compete for attention.
 
 ## 25 · El Tribunal de la Feria
 
@@ -495,7 +729,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — All 25 heard at least three times. Speech 28%. The judge and gallery fit. Some food errands still feel incidental.
 - 7–9 — The hammer lifts him over the court. Five scrolls become birds. The hammer against the ornate gold scales could be bolder.
 - 10–12 — Hero stays clear, 68 px minimum. Short bars. I would go back for the high shards.
-- Open — Compare the court palette beside the fair. Check overnight recall with a family.
+- Round four — I can see who needs the water. The witness rises and the scales tilt, giving the delivery a purpose.
 
 ## 26 · La Casa de Mnasón
 
@@ -512,7 +746,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings each, 32% speech. Strong welcome and care. Cart ride gives a useful break from speech.
 - 7–9 — The window carries you. Answering brings five hosts out on their balconies. The roofs are vivid, the flowers small sideways.
 - 10–12 — 68 px or larger and clear. Short instructions. I would go back to ride the long rail and find the fountain.
-- Open — Check the row of faces against the best endings. Overnight recall unverified.
+- Round four — Gliding in the coat is worth repeating. The feathers lead back to the roof after a fall.
 
 ## 27 · La Mina de Plata de Demas
 
@@ -529,7 +763,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings, 24% speech. The fresh air and rail fit the mine. A couple of errands on foot feel less connected.
 - 7–9 — Riding the gusts above the silver works. Bright against the blue crystals, sharp contrast with the hills. Check the return to blue after the outdoor stretch.
 - 10–12 — Whole hero, minimum 69 px. Short cues. I would try the timed branch.
-- Open — Compare with road 12 for cart variety. Test recall tomorrow.
+- Round four — The rail leap and escape cart are clearer with the approach cue. I would take the high rail again.
 
 ## 28 · El Pilar de Sal
 
@@ -546,7 +780,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three or more hearings. Speech 26–27%. Clothing and water fit, the wine errand less so.
 - 7–9 — Red flags show the wind and stand out in the squall. Track edges read at a glance. The salt horizon is still pale.
 - 10–12 — Hero at least 69 px and clear. Brief cues. I would replay to ride the drift.
-- Open — Check the wind with slower reactions and measure next-day recall.
+- Round four — The darker ridge and flying facets make the salt readable. I would shorten the straight run.
 
 ## 29 · El Río de Dios
 
@@ -563,7 +797,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings each. 30–31% speech. The quiet river and care for lambs fit. Stamping paper is less convincing.
 - 7–9 — Sharing a raft with a lamb feels special. Five little leaps are a gentle finish. The fruit trees glow over the moving water.
 - 10–12 — 63 px upright and 74 sideways minimum. Brief cues. I would take the raft back for a second ride.
-- Open — Check the landing timing for slower thumbs. Next-day recall unknown.
+- Round four — The arc of coins leads back to the bag. Sharing the raft is the moment I remember.
 
 ## 30 · El Prado del Atajo
 
@@ -580,7 +814,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Three or more hearings, 29% speech. The messenger, chase and flood work together. The balloon release feels less connected.
 - 7–9 — The map flies off alone. Five landings build a bridge in the flood. The rails rush past, the light returns and the castle looms over it.
 - 10–12 — 88 px upright, 67 sideways or taller. One short call to jump. I would race the water again.
-- Open — The boy vanishes quickly. Next-day recall unknown.
+- Round four — The flooded track changes the jump timing. The loose rail paying off as a bridge works.
 
 ## 31 · El Castillo de la Desesperación
 
@@ -597,7 +831,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — At least three hearings. 29% speech, all three letters heard. The key and locks carry the story. The island platforms are a stretch.
 - 7–9 — The jailers end up behind bars. The giant looms as the key spins and daylight pours in. Torches and chains give the stone depth.
 - 10–12 — 63 px upright and 74 sideways minimum. Short commands. I would try the double jump again.
-- Open — Recheck the room with a moving bird during the journey. Next-day recall unknown.
+- Round four — The jailers behind bars and growing daylight are a good payoff. The desk now lights up in order.
 
 ## 32 · Los Montes Deleitables
 
@@ -614,7 +848,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 29% speech, every word at least three times. A shepherd’s first job is to find his flock. The mail run is less personal.
 - 7–9 — Sheep leap out of rolling snow. The stars light up as the city grows in the lens. The view from the summit pays off the climb.
 - 10–12 — At least 63 px upright, 75 sideways. Quick instructions. I would return to look for more lambs.
-- Open — The telescope is small next to the shepherd. Check the transfer high on the mountain with slower thumbs. Recall tomorrow unknown.
+- Round four — I would fly over the snow again. The climb still has one long steering hold.
 
 ## 33 · El Precipicio del Error
 
@@ -631,7 +865,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Each word heard at least three times. 29% speech. Caution on the cliff fits. The late paper delivery repeats the theme.
 - 7–9 — A short ledge shakes loose as you leave. Flags go up and doves rise while stones fall. Strong sunset but the red rocks are busy sideways.
 - 10–12 — At least 63 px upright and 75 sideways. Brief signs. I would play again for the shard under the ledge.
-- Open — Little time to spare inside four minutes. Watch the cart and long written pair on the journey. Next-day recall unknown.
+- Round four — The coins lead back to the chest. Breaking ledges and the drop below make the escape feel urgent.
 
 ## 34 · Las Tumbas del Monte Cautela
 
@@ -648,7 +882,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Quiet between the calls. Forgiveness and kindness both send help. Remembering abstract words tomorrow needs a real learner.
 - 7–9 — Two stars free two balloons, then a whole hillside lights up. Much stronger than the blank stars. The last glow is brief.
 - 10–12 — Hero clear at 68/74 px minimum. Short spoken cues. I would try for the lower shard.
-- Open — Test how often children reach the ledge again after dropping for that shard.
+- Round four — The waiting bird and the freed balloons give the climb a purpose. The blue corridors still repeat.
 
 ## 35 · La Encrucijada del Adulador
 
@@ -665,7 +899,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Room to hear each word, then act on the instruction. The letter goes back with the dove. Next-day recall unmeasured.
 - 7–9 — Two nets and a rescue among passing red spires. The ropes drop and the birds escape. Better depth than the old empty canyon.
 - 10–12 — Hero clear at 91/69 px minimum. Short jump calls. I would come back to try both jumps without waiting.
-- Open — The birds are small in landscape.
+- Round four — The split in the amber rock reads better upright. I would take the rescue route again.
 
 ## 36 · La Tierra Encantada
 
@@ -682,7 +916,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Clear gaps. Bells for advertir and conversation to stay awake. Long abstract words need a next-day check.
 - 7–9 — Bells in the fog, five red owls and sunrise. Hearing the birds wake one at a time makes the final flight satisfying.
 - 10–12 — Hero clear at 91/69 px minimum. Short cues. I would go back to find the root tunnel.
-- Open — The first owl can be hard to spot before the chime.
+- Round four — The owls taking wing are easy to follow through the fog. The red stands out.
 
 ## 37 · El Cenador del Perezoso
 
@@ -699,7 +933,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Bounce cue ends 263 ms before liftoff. Room to listen in the arbour. Check recall of the long written words tomorrow.
 - 7–9 — Pendulum of grapes above a flying hammock. The leafy setting is dense. Bright purple clusters still stand out.
 - 10–12 — Hero clear at 63/75 px minimum. Short spoken cues. Worth another run to take the lower route.
-- Open — Hard to see the sleeper among the leaves on a small screen.
+- Round four — The hammock and swinging grapes are fun. The canopy is still busy even with the brighter silhouette.
 
 ## 38 · Los Jardines de Beulah
 
@@ -716,7 +950,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Quiet while the sunflowers rise. Watering fits the orchard. Check the abstract words tomorrow with a child.
 - 7–9 — A floating garden, five showers and a cloud of butterflies. Stronger finish than the long view of empty fields.
 - 10–12 — Hero clear at 91/69 px minimum. Short cues. I would try for the monkey shard.
-- Open — The earthen strip still looks plain between the rows of trees.
+- Round four — The moving branches and splashes make the orchard feel different from the city.
 
 ## 39 · El Río de la Muerte
 
@@ -733,7 +967,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — Wide gaps between words. Both lifeline calls precede the pull. The passage fits the book. Recall tomorrow still needs testing.
 - 7–9 — Riding out the storm together makes the city feel earned. Breaking waves and five lamps mark the way in.
 - 10–12 — Hero clear at 91/69 px minimum. Short calls. I would try taking the first raft all the way through.
-- Open — Hopeful can go beyond the right edge on the narrowest stretch.
+- Round four — My first choice. The waves, rescue and first sight of the far shore work together.
 
 ## 40 · La Ciudad Celestial
 
@@ -750,12 +984,57 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 23 words heard at least three times, 31 gates, minimum 0.86 s to decide. The King finishes speaking at 4.83 s before the jumps at 5.25 and 6.11 s.
 - 7–9 — The King jumps with me. The crowns turn the golden road into a doorway. The last gathering reads best sideways.
 - 10–12 — Clear of the strip in both films. Short signs, including the long abstract words. I would come back for the high shards.
-- Open — The bright portrait sky makes the pale stages less distinct. Check the longer words and tomorrow’s recall with a child.
+- Round four — The towers and shaded approach separate the city from the orchard. Some players still have a long run after the last landing.
+
+## Phone follow-up · voice and keys
+
+- A normal WebKit tap replayed the recording. Pausing the real *derecha* recording mid-play reproduced a delayed replay beyond the 1.9 s test limit. A deliberate tap can now release a stalled word. Repeated taps coalesce and a replay still works during the leap. The speaker lights while the voice is active. The exact cause on the owner's phone is unconfirmed.
+- WebKit decoded 976/976 road entries and 4,994/5,000 bank entries with no silent files. *Derecha* is 696 ms, −21 dB RMS. This tests signal and delivery, not the pronunciation of every recording.
+
+- The key on road 1 put the child next to a small plant without showing how to pull it. The other 39 used the same hidden instruction system. The app now has a six-star hunt in every room. Run and jump through three moving pairs, then open the chest with the hand. The return arrow keeps the catches. Completion pays 6 + 12 coins once and returns automatically. No word or heart is at stake. The old standalone routes remain available in their original player.
+- The floor is higher in the key rooms and their controls are shorter. In WebKit the gap is 50 CSS pixels at 338 × 582 and 22 at 741 × 323. Two pointers changing directions used to let the first release cancel the second. The latest finger owns the pad now. All 80 room simulations passed (normal and slower enemies, including re-entry).
+
+- All 40 WebKit speaker runs completed. The first recovered from a deliberately paused *derecha*, the other 39 finished both the first play and a tap replay. All 3,941 painted vocabulary entries decoded with non-empty pixels. This does not judge whether each illustration is the best likeness.
+- Road selection keeps up to six lesson items first. For older words, aim for roughly three quarters from the road pack, objects and actions. The engine still chooses due reviews. A 5,000-word run selected 319 local words across 398 slots and 79 from outside those lists. No fresh words were asked. With 0, 2,500 and 5,000 learned words, the selector and every recorded word's sign pair and landing passed. The later two treasure waves can use paintings from this run without adding any questions or grades.
+
+## iPhone picture check · 27 December
+
+**Izquierda.** The word pointed to cell 1. The old renderer only checked for a nonzero image width, then cropped and scaled in one call. CSS independently drew from the whole sheet. Neither checked the painted result. With 12 cells packed into 1320 pixels, each occupies 110 pixels. Taking pixels 192 through 384 reads cells 1.745 through 3.491, putting *salta* in the middle with pieces of both neighbors. I reproduced this with a deliberately squeezed sheet. The phone's original trigger remains unknown.
+
+**What I ruled out.** Compared file dimensions and SHA-256 against pushed fbbc1f72, including local source and built copies outside Git. All 359 sheets on 8149, 8169, 8177, 8179, 8192 and 18369 matched. On 8123 and 8127 the 335 older sheets differed. Their s1100 cell 1 is a castle. Both versions measure 2304 × 192. Port 8219 returned 404 for s1100. None of the 14 local copies was narrow. Original WebKit draws stayed correct on first and second visit, after switching away and back, changing the page version and delaying delivery. The old file can give a wrong whole picture, but cannot explain this slice. This Mac has no iPhone Simulator. No physical iPhone retest.
+
+**Protection.** Rebuild fingerprints with `python3 scripts/inspect/road-fingerprints.py` after editing paintings or lists. The word, icon and road sign sheets now have content versions. A native-size cut must pass a dimension check and an 8 × 8 color check before canvas or CSS can use it. Six pairs reuse the same art within a sheet, so the check also samples distinguishing pixels. A failure retries with a unique address, including the index and pack on the phone link. The lesson and road recap verify their own lists before opening. Selectable words can swap for another eligible verified word. Fixed controls and instructions keep their meaning and use writing if the art fails. Round pictures are released on completion or exit.
+
+**Measurements.** Of 4,615 cells, maximum channel difference from the final painting was 2 in Chromium and 1 in WebKit. Maximum browser-to-browser difference was 1. The closest incorrect cell on the same sheet differed by 10 across 181,158 ordered comparisons per browser. Limit 4. Seven local runs from starting road 1 to the first lesson frame gave medians of 49 → 8 ms in Chromium and 83 → 27 ms in WebKit. This excludes initial app download, which grew by about 1.6 MB uncompressed, and is not a device speed claim.
+
+**Proof.** The original code drew wrong pixels for wrong width, same-size squeezing, a one-cell shift and the old sheet in both browsers. `node scripts/inspect/true-pictures.cjs --red` repeats the unchecked control and must exit 1. Without that flag, permanent faults must stay off the screen, fresh downloads must recover and replacements must keep word and picture together. The pixel matrix uses the road and arcade drawing functions and the lesson, album and result picture components with browser screenshots. It checks 4,104 word entries and 39 orders, including all 12 on s1100 first. All 82,860 render comparisons passed in Chromium and WebKit, both orientations. The drawing checks are separate from playing every game. WebKit also passed the visible-picture matching runs on roads 1 upright and 20 sideways. WebKit entered all 40 roads after 240 recap matches. Chromium ran all 40 with both new and returning learners, 638 matches. On the owner's updated preview, WebKit played the four introductory controls, three teaching cards and all six recap matches through to road 1. The left arrow was intact. The road 20 slow-sheet check held the seller until both cards were safe and matched *vende* both ways. Static build passed. TypeScript still reports the same eight pre-existing server and Bun errors outside src.
+
+## Narrow phone pictures · 27 December
+
+**Tested the clue first.** With the previous build (588bf54d), the test server shrank every bitmap wider than the simulated physical screen, horizontally only. At 1320, 750 and 720 px the previous guard correctly rejected shrunken words. I saw written cards in place of art, missing painted icons, distorted scenery and a broken sword in the armory. At 750 and 720 the running boy split into fragments and armor parts moved out of place. The maps kept their layout. The old 1152 px road signs were also above both small limits. Other individual characters already fit. This reproduces the effects of the proposed trigger. It does not establish what happened on the owner's phone.
+
+**Change.** Rebuilt 4,143 word cells from source at 192 × 192, 3 across and 4 down on 359 sheets. Same IDs and cell order. Signs are 576 px wide and icons are on four 640 px pages. Repacked 152 pose and 18 armory sheets without resizing. All 2,330 hero pieces retained their alpha pixels exactly. The mean absolute difference in premultiplied color and alpha was 0.13 out of 255 for the hero, 0.56 for words after WebP encoding. The game checks hero dimensions before assembly and retries a bad download. Every changed sheet, phone pack and pack index has a content version. Fixed the offline worker dropping version and retry parameters. Checked 1,574 packed files byte for byte and the phone resolver on all 539 hero, word, icon and sign files including the single braid and plain dolls. No changes to lesson.ts, Meet.tsx, game rules or timing.
+
+**Whole paintings.** All 102 wider files remain byte-identical. They are single pictures. Backgrounds and dolls use their painted proportions even if a bitmap arrives narrower. The unchanged files under public/hero are
+
+- Eight continuous surfaces in `art/` — edge-earth.webp, edge-lava.webp, edge-roof.webp, edge-stone.webp, pbtable.webp, pbwindow.webp, pbwonders.webp, wave-front.webp.
+- 80 landscapes and maps in `bg/` — armory.webp, camp.webp, castle.webp, cave.webp, city.webp, cross.webp, cyber.webp, deep.webp, desert.webp, g1.webp, g10.webp, g16.webp, g5.webp, g7.webp, g8.webp, g9.webp, jungle.webp, kitchen.webp, lab.webp, lagoon.webp, meadow.webp, mine.webp, night.webp, palace.webp, palgate-l.webp, palgate-p.webp, peaks.webp, planet.webp, r00.webp, r01.webp, r02.webp, r03.webp, r04.webp, r05.webp, r06.webp, r07.webp, r08.webp, r09.webp, r10.webp, r11.webp, r12.webp, r13.webp, r14.webp, r15.webp, r16.webp, r17.webp, r18.webp, r19.webp, r20.webp, r21.webp, r22.webp, r23.webp, r24.webp, r25.webp, r26.webp, r27.webp, r28.webp, r29.webp, r30.webp, r31.webp, r32.webp, r33.webp, r34.webp, r35.webp, r36.webp, r37.webp, r38.webp, r39.webp, ruins.webp, sea.webp, site.webp, snow.webp, space.webp, station.webp, sunset.webp, volcano.webp, water.webp, waterworks.webp, worldmap.webp, worldmapwide.webp.
+- Ten stage paintings at the top level — stage-1.webp, stage-10.webp, stage-2.webp, stage-3.webp, stage-4.webp, stage-5.webp, stage-6.webp, stage-7.webp, stage-8.webp, stage-9.webp.
+- Four complete dolls in `stand/` — boy-0.webp, boy-r.webp, girl-0.webp, girl-r.webp.
+
+**Regression.** Run `PATHS=../roads node scripts/inspect/road-squeeze.cjs dist-quest /tmp/road-photos`. I inspected the lesson, local map, world map, armory, Parejas, Burbujas, Conecta, Ladrillos, Aventura and frames of a full first road. WebKit at 1320 and 750, Chromium at 720 all finished with 12 correct answers and 3 hearts. No cell sheet was resized, no out-of-bounds cut or page error. Compared ordinary phone, iPad and desktop screenshots side by side with the previous build. The composition and controls matched. All 40 WebKit road entries passed with 240 recap words, alternating portrait and landscape. These are browser simulations.
+
+**Pixels.** The unchecked control in `true-pictures.cjs --red` exited 1 on all eight cases (wrong size, squeezed, shifted, obsolete × two browsers). The guarded run rejected all four faults and recovered on all four fresh-download cases per browser. All 82,860 word and surface checks passed across both orientations and browsers. Across 4,615 cells and 181,158 substitution comparisons per browser, the worst valid difference was 2, the smallest wrong difference 13 and the unchanged cutoff 4.
+
+**Loading.** Checking the same 8 × 8 grid one block at a time removed unnecessary work per pixel. In 14 alternating cold starts of each build per browser, median navigation to the first lesson picture including the harness wait went from 544.5 to 507.5 ms in Chromium and 416.5 to 416 ms in WebKit. From requesting the lesson it was 27.5 to 26 ms and 74 to 74.5 ms respectively. Canvas storage held at 53,787,376 bytes. At 900 ms the median live image estimate fell from 43,424,256 to 42,768,896 bytes in both browsers. WebKit sometimes retained temporary pose images at 300 ms on either build. Chromium heap rose about 60 KB. Combined measured storage fell. All sheets together went from 59,648,596 to 59,517,858 bytes on disk. These are local browser measurements. Physical phone RAM was not measured.
+
+**Rebuild.** Run build_atlas.py, orders.py, emo.py and the sign export in roads.py, then scripts/inspect/road-fingerprints.py. Run scripts/hero-art/narrow.py after exporting hero layers to repack and stamp them. Static build passed with ALLOW_MISSING_VOICE=1. TypeScript still exits 2 with the same eight server diagnostics as before and no new ones.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| A replay braked without a thumb | 17 roads | The idle pad braked during playback even though the recording already held the resolved movement. Apply only one input per step. | road-ear, road-fair |
 | The hand lit in an unreachable lane | 1, 25, 38 and depth roads | Carry the lane through pickup, accept a nearby early touch on contact and cancel it on a turn. | paired.mjs and road-walk |
 | Coins could never save an 80% listener | All | Correct decisions earn refill capacity, from one per four to one per 5½. A missed word still takes a heart or shield immediately. | paired.mjs and road-fair |
 | Next shelf or crate unclear | Side roads | Follow the path after landing, brake at drops and offer the jump for the nearest reachable shelf. Keep action cues on until used. | paired.mjs and road-walk |
@@ -955,7 +1234,9 @@ No requests. The owner approved two written signs for these words. Saturday and 
 
 ## For Claude
 
-- Road 1, src/quest/paths/link.ts, firstGate. The inspectors normally replay after the initial tunnel explanation. The girl first-visit run passed 58 decisions. Verify the opening explanation and next-day recall with a child.
+- `public/voice-clips/manifest.json`, narrator. `road-clips.cjs` found no recording for *hipopótamo, overol, géiser, hiedra, tlacuache, ciempiés*. None is a road pack prompt. Please record these six for wider review.
+
+- All roads, src/quest/paths/PathGame.tsx at lessonWords. Enter with at least four already met words so the last-three rule can work. With fewer than two there is no legitimate choice. Verify the six-word lesson on integration. It needs to mark the cards before entry. Test the first visit on the owner’s phone and check recall the next day. The road no longer calls out instructions during the action.
 
 - public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
-- All 40 openings need their five most frequent instructions checked after the shared coach changes. Compare the lines actually played by road-ear with the introductions. Wait for final pacing before recording replacements.
+- src/quest/lesson.ts at lessonFor and src/quest/Meet.tsx at finish. The current first lesson can include basics plus three items. Skipping calls onMet for the full list. Review the six-card limit, the minimum lesson size and what a skip should mark. Avoid previewing removed orders.

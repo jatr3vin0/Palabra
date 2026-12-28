@@ -19,7 +19,7 @@ def pick(s):
     f = f"{R}/data-src/pictos-raw/{raw.get(ids.get(name.lower(), ''), 'own_' + plain(name))}.webp"
     if os.path.exists(f): im = Image.open(f).convert("RGBA")
     else:
-        _, st, i = own[name].split(":"); i = int(i); im = Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA").crop((i % 12 * 192, i // 12 * 192, i % 12 * 192 + 192, i // 12 * 192 + 192))
+        _, st, i = own[name].split(":"); i = int(i); im = Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA").crop((i % 3 * 192, i // 3 * 192, i % 3 * 192 + 192, i // 3 * 192 + 192))
     im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 30)).getbbox()); n = plain(name).lower(); im.save(f"{R}/public/hero/road/{n}.webp", quality=88, method=6); used.add(n + ".webp"); return ("road", n, im.size)
 for l in open(f"{R}/scripts/art/roads.txt", encoding="utf8"):
     l = l.strip()
@@ -32,11 +32,11 @@ for l in open(f"{R}/scripts/art/roads.txt", encoding="utf8"):
         f = (w * h / (iw * ih)) ** .5; f = min(f, 1.18 * w / iw, 1.18 * h / ih) if not (h < 55 or w < 55) else f; f *= big; W, H = iw * f, ih * f     # the same area as the old drawing, about in its box
     X = x + w / 2 - W / 2; Y = y if "hang" in opt or "wide" in opt else y + h / 2 - H / 2 if "mid" in opt else y + h - H
     out[k] = [p[0], p[1], round(X, 1), round(Y, 1), round(W, 1), round(H, 1), "".join(c for o, c in (("flip", "f"), ("dim", "d"), ("code", "c")) if o in opt)]
-# ---- the signs' word pictures: one sheet, 12 to a row, 96 px each ----
+# ---- the signs' word pictures: one sheet, 6 to a row, 96 px each ----
 said = dict((l.split("=") + [l])[:2] for l in open(f"{R}/scripts/art/signs.txt", encoding="utf8").read().split("\n") if l and l[0] != "#"); words = sorted(set(said.values())); none = [w for w in words if w not in own]; assert not none, none
-sheet = Image.new("RGBA", (12 * 96, -(-len(words) // 12) * 96))
+sheet = Image.new("RGBA", (6 * 96, -(-len(words) // 6) * 96))
 for i, n in enumerate(words):
-    _, st, c = own[n].split(":"); c = int(c); sheet.paste(Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA").crop((c % 12 * 192, c // 12 * 192, c % 12 * 192 + 192, c // 12 * 192 + 192)).resize((96, 96), Image.LANCZOS), (i % 12 * 96, i // 12 * 96))
+    _, st, c = own[n].split(":"); c = int(c); sheet.paste(Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA").crop((c % 3 * 192, c // 3 * 192, c % 3 * 192 + 192, c // 3 * 192 + 192)).resize((96, 96), Image.LANCZOS), (i % 6 * 96, i // 6 * 96))
 sheet.save(f"{R}/public/hero/road/signs.webp", quality=74, alpha_quality=70, method=6); used.add("signs.webp"); json.dump({k: words.index(v) for k, v in sorted(said.items())}, open(Q + "signs.json", "w"), ensure_ascii=False, separators=(",", ":"))
 for f in os.listdir(f"{R}/public/hero/road"):
     if f not in used and f.endswith(".webp"): os.remove(f"{R}/public/hero/road/{f}")

@@ -29,14 +29,15 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
      return write.apply(this,arguments)
     }
     proto.drawImage=function(im,...args){
-     if(args.length===8&&/pictos\/s\d+\.webp/.test(im.src)){
-      const [x,y,w,h,u,v,W,H]=args
+     if(args.length===4&&im instanceof HTMLCanvasElement&&im.width===192&&im.height===192){
+      const [u,v,W,H]=args
       if(W*Math.hypot(this.getTransform().a,this.getTransform().b)*innerWidth/this.canvas.width>65)
-       remember(this,[im.src,x/w,y/h],u+W/2,v+H/2)
+       remember(this,im.toDataURL(),u+W/2,v+H/2)
      }
      return draw.call(this,im,...args)
     }
    })
+   await require('./road-start.cjs')(p,k)
    await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8123/')
    await p.waitForFunction(()=>window.__quest)
    await p.evaluate(k=>{__quest.closeAll();__quest.save().route=k;__quest.path(k)},k)
@@ -45,10 +46,12 @@ for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2)
    const pair=await p.evaluate(()=>{
     const bar=document.querySelector('[data-coach]'),word=bar.querySelector('[data-own]').textContent
     const tile=bar.querySelector('[role=img][style*=background]'),pic=tile&&getComputedStyle(tile)
-    const match=targets.map(({key})=>pic?pic.backgroundImage.includes(key[0])&&key[1]===Math.round(-parseFloat(pic.backgroundPositionX)/parseFloat(pic.width))&&key[2]===Math.round(-parseFloat(pic.backgroundPositionY)/parseFloat(pic.height)):key===word)
+    const match=targets.map(({key})=>pic?pic.backgroundImage.includes(key):key===word)
     const h=__path.link.config.host,report=h.report
     window.answers=[];window.samples=[]
-    h.report=(...a)=>{if(a[1]!==null)answers.push(a);report(...a)}
+    const practice=h.practice
+    h.practice=(...a)=>{answers.push(a);practice(...a)}
+    h.report=(...a)=>{if(a[1]!==null)throw Error("Graded a first lesson");report(...a)}
     return {targets,match,word,id:h.nextWords(99).find(w=>w.es===word)?.id,en:bar.querySelector('[data-en]').textContent}
    })
    assert.equal(pair.match.filter(Boolean).length,1,JSON.stringify(pair))

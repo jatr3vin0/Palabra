@@ -3,7 +3,7 @@
  * Only the painting: the hall, the light, the hero as big as the page (the big standing doll, stand.ts: the running frames of the games are too small for this), a piece tried on, and the smith's show when a piece gets better. The buttons around him are Armory.tsx.
  */
 import standData from "./data/stand.json";
-import { artPic, drawArt } from "./art";
+import { paintedWidth, artPic, drawArt } from "./art";
 import { tierOf, PIECES } from "./armor";
 import { clamp, FX } from "./draw";
 import { sfx } from "./engine";
@@ -56,7 +56,7 @@ export class ArmoryStage {
     const { W, H, cx, feet, k, t } = this, total = PIECES.reduce((a, p) => a + (this.look.gear[p.id] ?? 0), 0), power = clamp(total / 48, 0, 1), s = this.show;
     g.fillStyle = "#0c1330"; g.fillRect(0, 0, W, H);
     const im = artPic("bg/armory"); // the window's light falls exactly on the spot where he stands
-    if (im) { const h = Math.max(feet / 0.815, H * 0.8), w = (h * im.naturalWidth) / im.naturalHeight, y = feet - h * 0.815; for (let i = -1; i <= 1; i++) { const x = cx - w / 2 + i * w; if (x > W || x + w < 0) continue; if (i) { g.save(); g.translate(x + w, y); g.scale(-1, 1); g.drawImage(im, 0, 0, w, h); g.restore(); } else g.drawImage(im, x, y, w, h); } const f = g.createLinearGradient(0, y + h - 220, 0, y + h); f.addColorStop(0, "rgba(12,19,48,0)"); f.addColorStop(1, "#0c1330"); g.fillStyle = f; g.fillRect(0, y + h - 220, W, 221); }
+    if (im) { const h = Math.max(feet / 0.815, H * 0.8), w = (h * paintedWidth(im)) / im.naturalHeight, y = feet - h * 0.815; for (let i = -1; i <= 1; i++) { const x = cx - w / 2 + i * w; if (x > W || x + w < 0) continue; if (i) { g.save(); g.translate(x + w, y); g.scale(-1, 1); g.drawImage(im, 0, 0, w, h); g.restore(); } else g.drawImage(im, x, y, w, h); } const f = g.createLinearGradient(0, y + h - 220, 0, y + h); f.addColorStop(0, "rgba(12,19,48,0)"); f.addColorStop(1, "#0c1330"); g.fillStyle = f; g.fillRect(0, y + h - 220, W, 221); }
     g.save(); g.globalCompositeOperation = "lighter";
     const tall = 150 * k, mid = feet - tall * 0.52;
     const ray = g.createRadialGradient(cx, mid, tall * 0.1, cx, mid, tall * 0.84); ray.addColorStop(0, `rgba(255,214,120,${0.05 + 0.12 * power})`); ray.addColorStop(1, "rgba(255,214,120,0)"); // fades out before it ends

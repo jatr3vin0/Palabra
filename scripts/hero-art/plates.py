@@ -43,9 +43,9 @@ def one(job):
     soft = np.clip(nd.gaussian_filter(keep.astype(float), 1.1) * 2 - .35, 0, 1) * keep; soft = np.where(nd.binary_dilation(keep, EIGHT) & (al < .95), al, soft)
     return t, v, f, small(col, soft * al, x, y), best[1:]
 if __name__ == "__main__":
-    TT = [int(q) for q in os.environ.get("T", "3,4,5,6,7,8").split(",")]; out = {(t, v): np.zeros((C * 4, C * 4, 4), np.uint8) for t in TT for v in ("side", "act")}
+    TT = [int(q) for q in os.environ.get("T", "3,4,5,6,7,8").split(",")]; out = {(t, v): np.zeros((C * 8, C * 2, 4), np.uint8) for t in TT for v in ("side", "act")}
     with mp.Pool(4) as pool:
         for t, v, f, im, mv in pool.imap_unordered(one, [(t, i) for t in TT for i in range(32)], 4):
-            out[t, v][(f // 4) * C:(f // 4) * C + C, (f % 4) * C:(f % 4) * C + C] = im
+            out[t, v][(f // 2) * C:(f // 2) * C + C, (f % 2) * C:(f % 2) * C + C] = im
             if mv != (0, 0): print("moved", t, v, f, mv)
     for (t, v), im in out.items(): Image.fromarray(im).save(f"{P}chest-{t}-{v}.webp", quality=92, method=5)

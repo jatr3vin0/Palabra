@@ -1,11 +1,11 @@
 /** @jsxImportSource ~/quest/paint */
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { artSrc, hasArt } from "./art";
 import { PIECE_BY_ID } from "./armor";
 import { castSrc, inCast } from "./cast";
 import { VIS } from "./engage/lines";
 import type { VisitorId } from "./engage/surprise";
-import { isPic, picStyle } from "./pictos";
+import { isPic, onPicture, picFailed, picReady, picStyle, pictureLabel } from "./pictos";
 import type { Gear } from "./store";
 
 const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
@@ -15,9 +15,13 @@ const cut = new Intl.Segmenter("es", { granularity: "grapheme" });
 export const glyphs = (e: string) => [...cut.segment(e)].filter((s) => s.segment.trim()).length;
 
 /** A word's picture in the DOM: an emoji glyph, or an ARASAAC pictogram cell (see pictos.ts). Both are as big as `px` says: two or three emoji share the room. */
+function CheckedPic({ e, px }: { e: string; px: number }) {
+  useSyncExternalStore(onPicture, () => picReady(e), () => false);
+  return <span role="img" style={picStyle(e, px)}>{picFailed(e) ? pictureLabel(e) : null}</span>;
+}
 export function Pic({ e, px }: { e: string; px: number }) {
   if (!e) return null;
-  if (isPic(e)) return <span role="img" style={picStyle(e, px)} />;
+  if (isPic(e)) return <CheckedPic e={e} px={px} />;
   return <span role="img" className="inline-block shrink-0 whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
 }
 /** One of our own paintings (art.ts) in a page; while it is missing, the old sign `e`. `px` = size of its square. */

@@ -2,7 +2,7 @@
 """The phone link's pictures in bundles: one page there may hold 512 files, we have about 1,400. Each bundle holds what is needed together: one armor piece from
 all sides, one game's things, two neighbouring roads, three sheets of words of the same stops. Writes p/NNN.webp + pictures.json ({at: {path: [bundle, from, size]}}), removes hero/ and pictos/.
   python3 scripts/link/packs.py /home/user/lk"""
-import json, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 D = sys.argv[1].rstrip('/') + '/'; R = os.path.dirname(os.path.abspath(__file__)) + '/../../src/quest/data/'
 J = lambda n: json.load(open(R + n))
 size = lambda f: os.path.getsize(D + f)
@@ -38,7 +38,7 @@ for f in hero: groups.setdefault(group(f), []).append(f)
 for k in sorted(groups, key=str):
     fs = groups[k]
     if k == ('7art', '2some'): fs.sort(key=lambda f: (min([order[g] for g in who.get(f, [])] or [999]), f))
-    bundle(fs, 330_000 if k[0] in ('3ground', '4bg') else 420_000 if k[0] != '1pose' else 10**9)
+    bundle(fs, 330_000 if k[0] in ('3ground', '4bg') else 420_000 if k[0] != '1pose' else 1_300_000)
 stop = {}; at = J('pictos-atlas.json')
 for w in J('vocab5000.json'):
     a = at.get(w['id'])
@@ -50,7 +50,14 @@ for i, fs in enumerate(packs):
     with open(f'{D}p/{i:03d}.webp', 'wb') as o:
         for f in fs: b = open(D + f, 'rb').read(); where[f] = [i, o.tell(), len(b)]; o.write(b)
 assert len(where) == len(hero) + len(pic)
-json.dump({'at': where}, open(D + 'pictures.json', 'w'), separators=(',', ':'))
+def digest(file):
+    with open(D + file, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()[:16]
+versions = [digest(f'p/{i:03d}.webp') for i in range(len(packs))]
+json.dump({'at': where, 'versions': versions}, open(D + 'pictures.json', 'w'), separators=(',', ':'))
+if os.path.isfile(D + 'index.html'):
+    html = open(D + 'index.html').read().replace('@@PICTURES', digest('pictures.json'))
+    open(D + 'index.html', 'w').write(html)
 shutil.rmtree(D + 'hero'); shutil.rmtree(D + 'pictos')
 sz = [sum(size_ for _, _, size_ in [where[f] for f in fs]) for fs in packs]
 print(len(where), 'pictures in', len(packs), 'bundles,', round(sum(sz) / 1e6, 1), 'MB, biggest', round(max(sz) / 1e3), 'KB, middle', round(sorted(sz)[len(sz) // 2] / 1e3), 'KB')

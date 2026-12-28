@@ -19,8 +19,8 @@ def cut(name, n):
 if __name__ == "__main__":
     L = rows()
     for s in range(-(-len(L) // 12)):
-        sheet = Image.new("RGBA", (C * 12, C))
+        sheet = Image.new("RGBA", (C * 3, C * 4))
         for i, (n, src) in enumerate(L[s * 12 : s * 12 + 12]):
             k, v = src.split(":"); im = Image.open(f"{R}/public/hero/art/{v}.webp").convert("RGBA") if k == "art" else cut(k, int(v)); im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 30)).getbbox()); f = (C - 10) / max(im.size)
-            im = im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.LANCZOS); sheet.paste(im, (i * C + (C - im.width) // 2, (C - im.height) // 2))
+            im = im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.LANCZOS); sheet.paste(im, (i % 3 * C + (C - im.width) // 2, i // 3 * C + (C - im.height) // 2))
         sheet.save(f"{R}/public/pictos/s{5200 + s}.webp", quality=88, method=6); print(5200 + s, os.path.getsize(f"{R}/public/pictos/s{5200 + s}.webp") // 1024, "KB")

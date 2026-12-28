@@ -21,7 +21,7 @@ def key(a):  # magenta away, soft edge, no pink rim
     sp = np.clip(np.minimum(col[..., 0], col[..., 2]) - col[..., 1] - 16, 0, None); col[..., 0] -= sp * .8; col[..., 2] -= sp * .8; return np.clip(col, 0, 255), al
 big = lambda m, n: (lambda l: np.isin(l, np.flatnonzero(np.bincount(l.ravel()) >= n)[1:]))(nd.label(m, EIGHT)[0])
 def skinny(c): r, g, b = c[..., 0], c[..., 1], c[..., 2]; return (r > 150) & (b > .42 * r) & (b < .8 * r) & (g > .58 * r) & (g < .92 * r) & (g > b)  # skin; not hair (less blue), not gold, not bronze
-def frame(im, f): return im[(f // 4) * C:(f // 4) * C + C, (f % 4) * C:(f % 4) * C + C]
+def frame(im, f): return im[(f // 2) * C:(f // 2) * C + C, (f % 2) * C:(f % 2) * C + C]
 def small(rgb, al, x, y, top=0):  # from the painted cell to the frame of the game; helmets have TOP more rows above it, for crests, wings and the halo
     pre = Image.fromarray(np.clip(np.dstack([rgb * al[..., None], al * 255]), 0, 255).astype(np.uint8), "RGBA"); q = np.stack([np.asarray(Image.fromarray(np.asarray(pre)[..., j]).resize((Z, Z), Image.LANCZOS)).astype(float) for j in range(4)], -1)
     y += top; H = C + top; out = np.zeros((H, C, 4)); a = q[..., 3:] / 255; q[..., :3] = np.where(a > .01, q[..., :3] / np.maximum(a, .01), 0); x0, y0, x1, y1 = max(0, x), max(0, y), min(C, x + Z), min(H, y + Z); out[y0:y1, x0:x1] = q[y0 - y:y1 - y, x0 - x:x1 - x]; return np.clip(out, 0, 255)
@@ -35,8 +35,8 @@ def shift(a, b, m):  # does the painted sheet lie exactly on ours? (measured on 
 def big_of(im):  # our own frame at the painted size
     return np.asarray(Image.fromarray(im).resize((Q, Q), Image.LANCZOS)).astype(float)
 bodies = {(w, v): np.array(Image.open(f"{P}{w}-{v}.webp").convert("RGBA")) for w in ("boy", "girl") for v in ("side", "act")}
-tall = lambda im, f: im[(f // 4) * (C + TOP):(f // 4) * (C + TOP) + C + TOP, (f % 4) * C:(f % 4) * C + C]
-hat = {(t, v): np.zeros(((C + TOP) * 4, C * 4, 4), np.uint8) for t in range(1, 9) for v in ("side", "act")}; under = {}
+tall = lambda im, f: im[(f // 2) * (C + TOP):(f // 2) * (C + TOP) + C + TOP, (f % 2) * C:(f % 2) * C + C]
+hat = {(t, v): np.zeros(((C + TOP) * 8, C * 2, 4), np.uint8) for t in range(1, 9) for v in ("side", "act")}; under = {}
 def one(job):
     v, f = job; res = {}
     if True:

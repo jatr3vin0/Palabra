@@ -21,6 +21,7 @@ module.exports=async (page,k,o,dir,errors)=>{
    // Yield to the browser for pending image and audio events. A 150-frame
    // batch could make one missed event look like a five-second silence.
    for(let i=0;i<8;i++){
+    if(window.teaching)return 'teaching'
     if(window.loadingDuration)return 'audio'
     let end=go(1,33)||((d.s.done||!d.playing())?'end':''),t=F*.033,s=__path.run.state()
     const state=[s.task,d.s.phase,s.portal&&d.portal()?.s.phase,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
@@ -83,6 +84,7 @@ module.exports=async (page,k,o,dir,errors)=>{
    await page.evaluate(url=>addGlass(url),'data:image/jpeg;base64,'+shot.toString('base64'))
    end=end==='last'?'end':null
   }
+  if(end==='teaching'){await page.waitForTimeout(110);await page.evaluate(()=>window.teaching=false);end=null}
   if(end==='audio'){
    await page.evaluate(async()=>{await window.loadingDuration;window.loadingDuration=null})
    end=null
@@ -104,5 +106,6 @@ module.exports=async (page,k,o,dir,errors)=>{
  }
  fs.writeFileSync(file+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
  console.log(file,end,summary,errors.slice(0,2))
+ if(!detail&&process.env.FILM_LOG)await require('./road-ear.cjs').inspect(page,k,errors,end)
  if(!summary.frames||!['range','end'].includes(end)||!detail&&!summary.done||errors.length)process.exitCode=1
 }

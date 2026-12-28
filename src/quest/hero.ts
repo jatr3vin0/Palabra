@@ -4,6 +4,7 @@
  * owner's sheets in src-art/); sword and shield hang on the hands (or on the back when the hands are busy). hero-anchors.json: head, neck, lean, hands.
  * Feet at (0,0), 150 units tall.
  */
+import { heroImage, heroSource } from "./heroSheets";
 import anchorsJson from "./data/hero-anchors.json";
 import { skinTint } from "./skin";
 
@@ -14,14 +15,13 @@ type Anchor = { h: [number, number]; t: number; n: [number, number]; a: number; 
 const ANCHORS = anchorsJson as unknown as Record<HeroView, Anchor[]>;
 const C = 320, MID = 160, FOOT = 311, K = 150 / 290;
 const TOP = 64, CH = C + TOP; // every drawing has room above it in the dressed sheet: crests, wings and the halo rise over the frame he was painted in
-const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 
 // ---------------------------------------------------------------- pictures
 const pics = new Map<string, Promise<HTMLImageElement | null>>();
 function pic(path: string): Promise<HTMLImageElement | null> {
   let p = pics.get(path);
   if (!p) {
-    p = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { setTimeout(() => pics.delete(path), 700); ok(null); }; im.src = base() + path; });
+    p = heroImage(path).then(im => { if (!im) setTimeout(() => pics.delete(path), 700); return im; });
     pics.set(path, p);
   }
   return p;
@@ -45,7 +45,10 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: HeroView): void {
   if (L.stage < 1) for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue;
     const r = d[i], gr = d[i + 1], b = d[i + 2], mx = Math.max(r, gr, b), sat = (mx - Math.min(r, gr, b)) / (mx || 1);
-    if (sat < 0.3 && mx > 105 && !(r > 165 && sat > 0.27 && r - gr > 22)) { const x = (i >> 2) % cv.width, y = ((i >> 2) / cv.width) | 0, H = heads[((y / CH) | 0) * cols + ((x / C) | 0)]; if (H && (x % C - H[0]) ** 2 + (y % CH - TOP - H[1]) ** 2 < 1300) continue; /* his teeth and the white of his eyes are not cloth */ const n = Math.sin(x * 0.19 + Math.sin(y * 0.11) * 2) * Math.sin(y * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; }
+    if (sat < 0.3 && mx > 105 && !(r > 165 && sat > 0.27 && r - gr > 22)) { const x = (i >> 2) % cv.width, y = ((i >> 2) / cv.width) | 0, H = heads[((y / CH) | 0) * cols + ((x / C) | 0)]; if (H && (x % C - H[0]) ** 2 + (y % CH - TOP - H[1]) ** 2 < 1300) continue; /* his teeth and the white of his eyes are not cloth */
+      // Keep the same cloth texture at each pose's original four-column coordinates.
+      const row = Math.floor(y / CH), u = x + (row % 2) * cv.width, v = Math.floor(row / 2) * CH + y % CH;
+      const n = Math.sin(u * 0.19 + Math.sin(v * 0.11) * 2) * Math.sin(v * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; }
   }
   skinTint(d, cv.width, cv.height, L.skin);
   g.putImageData(im, 0, 0);
@@ -63,7 +66,7 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
     const want = [`pose/${L.who}${helm > 3 ? "c" : helm ? "h" : ""}-${view}.webp`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, f]) => `pose/${f}-${L.gear[g]}-${view}.webp`)];
     void Promise.all(want.map(pic)).then((ims) => {
       if (sheets.get(id) !== mine) return;
-      if (!ims[0]) { sheets.delete(id); return; } // no network yet: asked again at the next frame
+      if (!ims[0] || ims.includes(null)) { sheets.delete(id); return; } // no network yet: asked again at the next frame
       const cv = document.createElement("canvas"); const w = ims[0].naturalWidth, rows = ims[0].naturalHeight / C; cv.width = w; cv.height = rows * CH;
       const g = cv.getContext("2d", { willReadFrequently: true })!;
       const lay = (im: HTMLImageElement | HTMLCanvasElement) => { const h = ("naturalHeight" in im ? im.naturalHeight : im.height) / rows; for (let q = 0; q < rows; q++) g.drawImage(im, 0, q * h, w, h, 0, (q + 1) * CH - h, w, h); }; // helmets come with the room above them, the rest without
@@ -108,7 +111,7 @@ const fetched = new Set<string>();
 function ahead(L: HeroLook): void {
   const id = `${L.who}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`; if (fetched.has(id) || typeof Image === "undefined") return; fetched.add(id);
   const helm = L.gear.helmet ?? 0;
-  for (const v of ["side", "act", "rear", "front"] as const) for (const f of [`${L.who}${helm > 3 ? "c" : helm ? "h" : ""}`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, n]) => `${n}-${L.gear[g]}`)]) if (!fetched.has(f + v)) { fetched.add(f + v); new Image().src = `${base()}pose/${f}-${v}.webp`; }
+  for (const v of ["side", "act", "rear", "front"] as const) for (const f of [`${L.who}${helm > 3 ? "c" : helm ? "h" : ""}`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, n]) => `${n}-${L.gear[g]}`)]) if (!fetched.has(f + v)) { fetched.add(f + v); new Image().src = heroSource(`pose/${f}-${v}.webp`); }
 }
 export function warmHero(L: HeroLook, views: HeroView[] = ["side", "act", "rear", "front"]): void { for (const v of views) sheet(L, v); for (const p of ["sword", "shield"]) if (L.gear[p]) item(`${p}-${L.gear[p]}`); }
 
@@ -194,7 +197,7 @@ function greet(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, age: number):
   const path = (P: [number, number][]) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
   const beat = age * 15, up = Math.min(1, age * 7), arm = Math.sin(beat) * 0.17 * up, hand = Math.sin(beat - 0.7) * 0.3 * up;
   g.save(); g.scale(K, K); g.translate(-MID, -FOOT);
-  const cell = (f: number) => g.drawImage(cv, (f % 4) * C + 1, Math.floor(f / 4) * CH + 1, C - 2, CH - 2, 1, 1 - TOP, C - 2, CH - 2);
+  const cell = (f: number) => g.drawImage(cv, (f % (cv.width / C)) * C + 1, Math.floor(f / (cv.width / C)) * CH + 1, C - 2, CH - 2, 1, 1 - TOP, C - 2, CH - 2);
   g.save(); g.beginPath(); g.rect(-20, -20 - TOP, 360, 360 + TOP); ARM.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip("evenodd"); cell(15); g.restore();
   g.translate(...ELBOW); g.rotate(arm); g.translate(-ELBOW[0], -ELBOW[1]);
   g.save(); g.translate(...WRIST); g.rotate(hand); g.scale(-1.12, 1.12); g.translate(-PALM_AT[0], -PALM_AT[1]); path(PALM); g.clip(); cell(12); g.restore();
