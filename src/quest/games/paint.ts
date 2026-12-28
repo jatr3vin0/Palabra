@@ -145,12 +145,20 @@ export function chasm(g: G, name: string, x0: number, x1: number, top: number, o
 }
 /** Painted ground that runs to the horizon (a runner's road): `at(y)` tells for a line of the glass how big things are there (k), where the middle is (x) and how far away it is (z). */
 export function plain(g: G, name: string, top: number, bottom: number, at: (y: number) => { k: number; x: number; z: number }, o: { size?: number; mood?: number; /** <1: the pattern repeats more often along the road */ squash?: number } = {}): boolean {
-  let ok = true;
-  for (let y = top, n = 0; y < bottom && ok; n++) {
-    const h = Math.min(bottom - y, 3 + (y - top) * 0.014), a = at(y), b = at(y + h), sy = h / Math.max(1e-3, a.z - b.z);
+  // In landscape each of the two perspective layers used to stamp ~110
+  // overlapping strips onto just 217 rows. Match their edges to actual pixels.
+  const m = g.getTransform();
+  const wide = stage.wide && m.d > 0;
+  const snap = (y: number) => wide ? (Math.round(m.d * y + m.f) - m.f) / m.d : y;
+  let y = snap(top), ok = true;
+  const end = snap(bottom);
+  while (y < end && ok) {
+    const step = wide ? Math.max(4 / m.d, 6 + (y - top) * 0.038) : 3 + (y - top) * 0.014;
+    const next = Math.min(end, snap(y + step));
+    const h = next - y, a = at(y), b = at(next), sy = h / Math.max(1e-3, a.z - b.z);
     g.save(); g.transform(a.k, 0, 0, sy, a.x, y);
-    ok = drawGround(g, name, (stage.l - 40 - a.x) / a.k, 0, (stage.r - stage.l + 80) / a.k, (h + 0.8) / sy, { size: o.size ?? 420, oy: a.z, squash: o.squash });
-    g.restore(); y += h;
+    ok = drawGround(g, name, (stage.l - 40 - a.x) / a.k, 0, (stage.r - stage.l + 80) / a.k, (wide ? h : h + 0.8) / sy, { size: o.size ?? 420, oy: a.z, squash: o.squash });
+    g.restore(); y = next;
   }
   if (ok && o.mood && LIGHT[o.mood]) { g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = LIGHT[o.mood]; g.fillRect(stage.l - 40, top, stage.r - stage.l + 80, bottom - top); g.restore(); }
   return ok;

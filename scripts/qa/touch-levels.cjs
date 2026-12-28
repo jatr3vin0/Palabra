@@ -38,6 +38,20 @@ async function play({ id, level, view }) {
     prev = 0,
     longest = 0,
     longestAt = 0;
+  // Playwright round trips can span several frames. Keep the original
+  // controller timing checks and measure rendering independently as well.
+  let animation = 0, lastFrame = 0, renderGap = 0, tapWait = 0;
+  function sample() {
+    const stamp = performance.now();
+    if (lastFrame) renderGap = Math.max(renderGap, stamp - lastFrame);
+    lastFrame = stamp;
+    animation = requestAnimationFrame(sample);
+  }
+  const screenTap = async (x, y) => {
+    const before = performance.now();
+    await nativeTap(x, y);
+    tapWait = Math.max(tapWait, performance.now() - before);
+  };
   const pos = (x, y) => {
     const a = engine.toL({ clientX: 0, clientY: 0 }),
       b = engine.toL({ clientX: 1, clientY: 1 });
@@ -113,7 +127,7 @@ async function play({ id, level, view }) {
     if (!el.contains(document.elementFromPoint(x, y))) return;
     lastPower = now;
     downs++;
-    await nativeTap(x, y);
+    await screenTap(x, y);
   };
   const guide = (x, y) => {
     const pt = pos(x, y);
@@ -160,6 +174,7 @@ async function play({ id, level, view }) {
     last = now;
   };
   try {
+    animation = requestAnimationFrame(sample);
     while (!c.done) {
       await new Promise(requestAnimationFrame);
       now = performance.now();
@@ -205,7 +220,7 @@ async function play({ id, level, view }) {
         if (document.querySelector("#arcade-controls[data-demo]")) {
           const [x, y] = pos(360, 605);
           if (document.elementFromPoint(x, y) !== engine.canvas) throw Error("Demo covered");
-          await nativeTap(x, y);
+          await screenTap(x, y);
           downs++;
           continue;
         }
@@ -946,6 +961,7 @@ async function play({ id, level, view }) {
   } catch (e) {
     reason = e.message + " " + e.stack?.split("\n")[0];
   } finally {
+    cancelAnimationFrame(animation);
     for (const i of contacts.keys()) send("cancel", null, i);
   }
   const state = scene.dbg?.() || {};
@@ -978,6 +994,8 @@ async function play({ id, level, view }) {
     seconds: +c.t.toFixed(2),
     wall: +((now - start) / 1000).toFixed(2),
     frames,
+    renderGapMs: Math.ceil(renderGap),
+    nativeTapMs: Math.ceil(tapWait),
     maxGapMs: Math.round(longest),
     maxGapAt: +longestAt.toFixed(2),
     stalls: delays.filter((n) => n > 100).length,
