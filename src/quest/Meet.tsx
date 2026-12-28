@@ -69,9 +69,10 @@ const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_
 /** Says it and tells when it is over; a phone that cannot speak yet never holds the lesson up. */
 function speak(t: string, then?: () => void): () => void {
   let over = false;
-  const end = () => { if (over) return; over = true; window.clearTimeout(id); then?.(); };
-  const id = window.setTimeout(() => { if (voicePhase() === "idle") end(); }, 5200);
-  stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearTimeout(id); };
+  const end = () => { if (over) return; over = true; window.clearInterval(id); then?.(); };
+  // Whatever happens to the sound (no line, a call comes in), the lesson goes on: after 5.2 s as soon as it is quiet, after 12 s unless it is still speaking, after 30 s in any case.
+  const from = performance.now(), id = window.setInterval(() => { const ms = performance.now() - from; const v = voicePhase(); if ((ms > 5200 && v === "idle") || (ms > 12000 && v !== "speaking") || ms > 30000) end(); }, 300);
+  stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearInterval(id); };
 }
 const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
 
@@ -150,6 +151,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
       if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
       const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = unit, far = Math.max(1, Math.min(w / 2 - 62 * k, 250)), act = list[s.n].es, t = now / 1000;
       // A short tap on the lit arrow runs all the way to its star, even between two slow frames.
+      if (s.target && act !== (s.target > 0 ? "derecha" : "izquierda")) s.target = 0;
       const move = s.target || s.hold;
       s.x = Math.max(-far, Math.min(far, s.x));
       if (move && !s.won) { s.x = Math.max(-far, Math.min(far, s.x + move * dt * Math.max(270, far * 2))); s.face = move; s.run += dt; }
@@ -197,9 +199,9 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
   const side = (d: number) => (e: React.PointerEvent) => {
     e.preventDefault(); notifyUserGesture();
     const s = g0.current;
-    if (s.won || s.target) return;
+    if (s.won) return;
     if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
-    if (word.es === (d > 0 ? "derecha" : "izquierda")) s.target = d;
+    if (list[s.n].es === (d > 0 ? "derecha" : "izquierda")) s.target = d; // the step he is on NOW, not the one still painted: a double tap at the change sent him the wrong way for ever (28 Dec)
     else s.hold = d;
   }, lift = () => { g0.current.hold = 0; };
   const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 active:scale-95 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;

@@ -34,7 +34,7 @@ diez|Cuenta hasta diez.|Count to ten.
 escuela|Voy a la escuela.|I go to school.
 plátano|El mono come un plátano.|The monkey eats a banana.
 feliz|Hoy estoy muy feliz.|I am very happy today.
-pantalón|Mi pantalón es azul.|My trousers are blue.
+pantalón|Mi pantalón es azul.|My pants are blue.
 sombrero|Mi abuelo usa sombrero.|My grandfather wears a hat.
 cerdo|El cerdo vive en la granja.|The pig lives on the farm.
 abuela|Mi abuela hace pan.|My grandmother makes bread.
@@ -452,3 +452,4 @@ champiñón|Me gusta la pizza con champiñón.|I like mushroom pizza.
 ambicioso|No me dijiste que eras tan ambicioso.|You didn't tell me you were so ambitious.
 apunta|Apunta a la estrella.|Point at the star.
 trompa|El elefante tiene una trompa larga.|The elephant has a long trunk.
+puercoespín|El puercoespín vive en el bosque.|The porcupine lives in the forest.

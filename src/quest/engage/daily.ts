@@ -66,7 +66,10 @@ export type Visit = { days: number; coins: number; chest: Grant[]; returned: boo
  */
 export function visit(t = now()): Visit {
   const e = E(), today = dayKey(t);
-  if (e.lastDay === today) return null;
+  if (e.lastDay && today <= e.lastDay) { // the same day, or somebody turned the clock back: no second gift. A clock that had run far ahead is forgiven at once.
+    if (new Date(e.lastDay).getTime() - new Date(today).getTime() > 2 * 864e5) { e.lastDay = today; saveEngage(); }
+    return null;
+  }
   const first = !e.lastDay, last = e.lastDay;
   const rested = last ? Math.max(0, Math.round((new Date(today).getTime() - new Date(last).getTime()) / 864e5) - 1) : 0;
   e.lastDay = today; e.days++;

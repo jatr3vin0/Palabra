@@ -148,11 +148,21 @@ export function learned(c: Card): boolean {
 }
 
 /** A road names many objects. Only a small group is practised between roads. */
+/** Words he is stuck on right now: never known yet, the last answer was wrong. A word he once knew and has just missed (a slip of the thumb in an arcade game) is not one of them. */
+export const struggling = (cards: Card[]): number => cards.filter(c => !c.parked && !isNew(c) && c.box < 2 && unripe(c) && c.streak === 0 && c.wrong > 0).length;
+const unripe = (c: Card): boolean => !c.lapses || c.right < 3;
+/**
+ * Room for new words. Measured with the family of five (28 Dec 2026): every wrong tap sent a known word back into the small group that is being learned, and one stuck word stopped all new ones.
+ * A child who was right nine times out of ten learned half as many words in 90 days as one who was right 95 times in a hundred; at 86 in a hundred a third. Now a word that comes back takes a third of a place,
+ * two stuck words stop the new ones (one, while he knows fewer than 20), the group and the pile of due words may grow a little with what he knows. In 90 days: 65 to 101 → 165 to 181 words learned
+ * (8 years), 24 to 26 → 38 to 48 (6 years, many slips), with the same share of right answers.  Check: SLIP=.08 bun scripts/sim-family.ts 90 1 eight
+ */
 export function roomForPractice(cards: Card[], now: number): number {
-  const active = cards.filter(c => !c.parked && !isNew(c) && c.box < 2);
-  const struggling = active.filter(c => c.streak === 0 && c.wrong > 0).length;
-  const cap = active.some(c => c.wrong >= c.right && c.wrong > 0) ? 5
-    : active.length >= 5 && active.every(c => c.streak >= 2) ? 8 : 6;
-  if (struggling || cards.filter(c => c.box >= 2 && c.due <= now).length >= 8) return 0;
-  return Math.max(0, cap - active.length);
+  const active = cards.filter(c => !c.parked && !isNew(c) && c.box < 2), known = cards.length - active.length;
+  const fresh = active.filter(unripe), back = active.length - fresh.length;
+  const cap = (fresh.some(c => c.wrong >= c.right && c.wrong > 0) ? 5 : fresh.length >= 5 && fresh.every(c => c.streak >= 2) ? 8 : 6) + Math.min(4, Math.floor(known / 40));
+  // After a week away every word that fell due is met again before it is asked (refresh). They count like any other due word: a pile of them pauses the new ones.
+  const pile = cards.filter(c => c.refresh || c.box >= 2 && c.due <= now).length;
+  if (struggling(cards) >= (known < 20 ? 1 : 2) || pile >= Math.min(24, 8 + Math.floor(known / 25))) return 0;
+  return Math.max(0, Math.floor(cap - fresh.length - back / 3));
 }

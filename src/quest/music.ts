@@ -25,6 +25,8 @@ const GAMES: Record<string, string> = Object.fromEntries((
 export function piecesOf(place: string): string[] {
   const [k, v] = place.split(":"); return ((k === "road" ? ROADS[Number(v)] : k === "game" ? GAMES[v] : PLACES[k]) ?? "").split(" ").filter(Boolean);
 }
+/** The address of a piece (ahead.ts). */
+export const musicAddress = (name: string): string => `${where()}${name}.mp3`;
 export const musicOn = (): boolean => S().music !== false;
 
 type Now = { name: string; src: AudioBufferSourceNode; gain: GainNode; at: number; from: number };

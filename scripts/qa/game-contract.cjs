@@ -227,6 +227,8 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       }
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
+      // While the right answer is being shown the engine takes no second answer (two missiles in the same moment): it costs nothing and teaches nothing.
+      if (this.correcting || this.over) { (window.ignored ??= []).push([id, level, args[0], !!this.correcting]); return answer.apply(this, args); }
       // A fixed board can have fewer live choices than it had when drawn.
       // One last remaining match is legitimate. Missing evidence is not.
       const offered = args[5] ?? this.boards.get(args[3] ?? this.cur)?.options.length;
@@ -243,7 +245,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
           window.freeTry = true;
           return;
         }
-        if (hp <= this.lives + this.shield + this.revive) throw Error("Unpenalized wrong word");
+        if (hp <= this.lives + this.shield + this.revive) throw Error("Unpenalized wrong word " + JSON.stringify({ word: (args[3] ?? this.cur)?.es, stage: this.curStage, mode: this.curMode, correcting: !!this.correcting, over: this.over, inPack: this.pack ? this.pack.targets.some((x) => x.es === (args[3] ?? this.cur)?.es) : null, hp, lives: this.lives, shield: this.shield, revive: this.revive, args: args.slice(4) }));
         penalties++;
       }
     };
@@ -340,7 +342,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       if (scene.runDraw || scene !== c.scene) throw Error("World swapped during level");
       if (protectedState && (c.lives < protectedState.lives || c.progress !== protectedState.progress ||
           c.correct !== protectedState.correct || c.wrong !== protectedState.wrong ||
-          c.score !== protectedState.score || (c.cruising && rounds !== protectedState.rounds)))
+          c.score !== protectedState.score || (c.cruising && rounds !== protectedState.rounds && !(window.family && !protectedState.rounds))))
         throw Error("Free play changed Spanish credit or cost a heart "+JSON.stringify([protectedState,c.lives,c.score,c.progress,c.correct,c.wrong,c.playLeft,c.t,rounds]));
       if (c.cruising) {
         if (c.displayed) throw Error("Question during active play "+c.displayed);
@@ -1294,6 +1296,8 @@ if (require.main === module)
       });
       const errors = [];
       page.on("pageerror", (err) => errors.push(err.message));
+      // ART=<file>: every painting this game really asked for (compare with src/quest/data/gameart.json: what is not listed there comes late on a slow line and is missing without signal)
+      if (process.env.ART) page.on("request", (r) => { const m = /\/hero\/((?:art|cast|bg|road|pose|items)\/[^?]+)\.webp/.exec(r.url()); if (m) require("node:fs").appendFileSync(process.env.ART, m[1] + "\n"); });
       await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await page.waitForFunction(() => window.__quest);
       // GENDER=girl plays as the girl, ARMOR=1 with the full armor

@@ -11,7 +11,7 @@ import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
-import { countWin, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
+import { countWin, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
@@ -28,7 +28,7 @@ import { MissionsPanel } from "./MissionsPanel";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { Armory } from "./Armory";
-import { comeback, FOODS, inBag, justEaten, type Food } from "./bag";
+import { comeback, helping, FOODS, inBag, justEaten, type Food } from "./bag";
 import { PalaceScene, type Place } from "./palace";
 import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
@@ -50,6 +50,8 @@ import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, ro
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
+import { lookAhead } from "./ahead";
+import { onFull } from "./box";
 import { copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
@@ -244,7 +246,7 @@ export function QuestApp(): ReactNode {
     releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
     lost.current = r.win ? null : id;
-    comeback(id, r.win);
+    if (!GAME_BY_ID[id]?.exam) comeback(id, r.win); // an exam lends no hearts
     s.coins += r.coins;
     s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
     s.plays[id] = (s.plays[id] ?? 0) + 1;
@@ -297,6 +299,10 @@ export function QuestApp(): ReactNode {
   useEffect(() => {
     if (inRound) return () => releasePictures();
   }, [inRound]);
+  // On the map the phone fetches what the next stops need (ahead.ts), and says so if it is too full to remember anything (box.ts).
+  const onMap = screen === "hub" && !inRound && !pathRun, here = S().route ?? 0;
+  useEffect(() => (onMap ? lookAhead(here) : undefined), [onMap, here]);
+  useEffect(() => { if (!onMap) return; onFull(() => say(T.noRoom)); return () => onFull(null); }, [onMap]);
   // The music follows the player: one piece for each kind of place (music.ts).
   const place = screen === "boot" || screen === "title" ? "map" : pathRun ? `road:${pathRun.k}` : cross ? "cross" : celeste ? "city" : worldMap ? "game:aventura" : meet?.game ? `game:${meet.game}` : screen === "play" || screen === "result" ? `game:${curGame}` : screen === "palace" || shop || forge ? "palace" : screen === "village" ? "village" : "map";
   useEffect(() => { music(place); }, [place]);
@@ -363,7 +369,7 @@ export function QuestApp(): ReactNode {
       setMeet({ lesson, go: () => startPath(k, true, pack) });
       return;
     }
-    commit();
+    commit(); setMeet(null); // never a road behind a lesson that is still open
     focusRef.current = null; missionRef.current = null; levelRef.current = null; roadRef.current = k;
     setNoNew(false);
     setBarrier(null); setDialog(null); setPicker(false); setResult(null); setPrompt(null); setHud(null); setDpadOn(false);
@@ -387,7 +393,6 @@ export function QuestApp(): ReactNode {
 
   /** THE NEXT THING TO DO, from wherever it is offered. */
   const doNext = useCallback((n: Next) => {
-    if (n.kind === "end") return;
     const h = hub.current;
     const start = () => n.kind === "road" ? startRoad(n.k) : playAt(n.i, n.game, n.level);
     stopSpeaking();
@@ -604,8 +609,8 @@ export function QuestApp(): ReactNode {
   }, [worldMap, wide, nextAdventureLevel]);
   const journeyPlay = (close: () => void) => {
     const n = nextStep();
-    return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : n.kind === "end" ? "pbcastle" : "gateopen"} px={90} />}
-      onGo={() => { close(); if (n.kind === "end") goHub(); else doNext(n); }} />;
+    return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : "gateopen"} px={90} />}
+      onGo={() => { close(); doNext(n); }} />;
   };
   const exitGame = () => { stopSpeaking(); goHub(); };
   // A phone is put down and somebody else picks it up. The page is still the old one, perhaps from yesterday: ask who plays, and greet the new day.
@@ -857,7 +862,7 @@ export function QuestApp(): ReactNode {
             {letter && <Letter onClose={() => setLetter(false)} />}
             {showingResult && result && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,currentPack.current); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,currentPack.current); } };
-              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
+              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
@@ -1104,20 +1109,23 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
 /** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
   const n = nextStep();
-  if (n.kind === "end") return null;
   return <JourneyButton kind={n.kind} i={n.kind === "game" ? n.i : n.k} game={n.kind === "game" ? n.game : undefined} go={() => go(n)} />;
 }
 
 function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival" | "light" | "retry"; i: number; game?: string; go: () => void }) {
   const g = game && GAME_BY_ID[game];
   const label = kind === "retry" ? "Otra vez" : kind === "arrival" ? "¡Seguir el camino!" : kind === "light" ? "Al camino" : g ? g.name.es : "¡Correr!";
-  const lamps = kind === "game" || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
-  const gate = !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
+  const lamps = kind === "game" && lampsLeft() || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
+  const last = useRef(-9e3), once = () => { const n = performance.now(); if (n - last.current < 700) return; last.current = n; go(); }; // a child taps twice: one start is enough
+  const hand = kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
+  const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
-    <button aria-label={label} data-next={kind} className={`${btn} pal-next flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={go}>
+    <button aria-label={label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+      {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
       <Art n={kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
-        : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${i + (kind === "arrival" ? 1 : 2)}`} px={98} /></>}
+        : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
+        : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${Math.min(STATION_COUNT, i + (kind === "arrival" ? 1 : 2))}`} px={98} /></>}
       <span className="mr-2 text-[44px]">▶</span>
     </button>
   );

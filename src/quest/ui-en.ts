@@ -22,7 +22,7 @@ Vuelve mañana para mantener tu racha.=Come back tomorrow to keep your streak.|m
 ¡Hola! — Primeros saludos=Hello! First greetings|¡Jugar!=Play!|¡Ninguna todavía!=None yet!|¡Un cofre!=A chest!|¡Vamos!=Let's go!|¡Misión cumplida!=Mission complete!|¡Casi lo logras!=So close!|moneda=coin|monedas=coins
 Con las monedas comprarás armadura. Primero llega a la Cruz.=With coins you will buy armor. First reach the Cross.|Palabras que practicaste:=Words you practised:|Otra vez=Again|Abrir=Open|Otro juego=Another game|Al camino=To the road|A la aldea=To the village|Siguiente nivel=Next level|Mundo siguiente=Next world|Niveles=Levels
 Muy bien, peregrino.=Well done, pilgrim.|pronto=soon|Palabras=Words|Explorar=Explore|¡Subiste!=You went up!|¡Mejoraste!=You got better!|más=more|Nivel máximo=Top level|Armadura gloriosa=Glorious armor|¿Borrar todo el progreso?=Delete all progress?
-Escucha=Listen|¿Quién juega?=Who is playing?|Jugador nuevo=New player|Mi peregrino=My pilgrim|Cargando=Loading|`;
+Escucha=Listen|¿Quién juega?=Who is playing?|Jugador nuevo=New player|El teléfono está lleno=The phone is full|No puedo guardar tu camino=I cannot save your road|Mi peregrino=My pilgrim|Cargando=Loading|`;
 const EN = new Map(T.split(/[|\n]/).filter((x) => x.includes("=")).map((x) => [x.slice(0, x.indexOf("=")).trim(), x.slice(x.indexOf("=") + 1).trim()] as const));
 const DECOR = /[\p{Extended_Pictographic}\uFE0E\uFE0F\u200D★☆✔✓▶◀→←↑↓·•⬆⬇]/gu;
 const seen = new Map<string, string>();

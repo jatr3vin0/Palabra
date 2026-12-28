@@ -565,6 +565,7 @@ export class Session implements GameCtx {
   }
   setPrompt(p: Prompt): void {
     if(this.pack && p.say && !this.pack.forms.has(p.say)) p={say:this.pack.prompt(p.say)};
+    if (p.say && this.cruising) this.nextCall = this.t; // a question ends the free play: hearts, hints and the voice count again (no game may ask in the middle of it, this is the net under all 55)
     this.displayed = p.say;
     // An effect icon after a pickup must not bring back a dead speaker
     // or suggest another question during flight.

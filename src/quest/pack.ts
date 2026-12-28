@@ -1,6 +1,6 @@
 // One run owns one vocabulary draw. Nothing here is persisted as a second save.
 import { type Word } from "./words";
-import { introduceForm, markSeen, practiceChoice, record } from "./store";
+import { builtLine, introduceForm, markSeen, practiceChoice, record } from "./store";
 import { shuffle } from "./draw";
 
 // One capacity calculation for both the opening and the actual session.
@@ -65,10 +65,14 @@ export class Pack {
   }
   // A phrase is one game move. Award at most one successful retrieval
   // to each of its real words, never to an unrelated synthetic phrase id.
+  // A sentence built wrong costs its heart, but it does not say WHICH word he did not know: it takes nothing from the words
+  // (before, one wrong order pushed three to six known words back to the start and stopped every new word).
   sentence(es: string, correct: boolean, assisted: boolean, choices: number) {
+    builtLine(es);
+    if (assisted || !correct) return;
     for (const w of new Set(this.forms.get(es))) {
-      if (assisted || (correct && this.charged.has(w.id))) continue;
-      record(w.id, correct, false, choices);
+      if (this.charged.has(w.id)) continue;
+      record(w.id, true, false, choices);
       this.charged.add(w.id);
     }
   }

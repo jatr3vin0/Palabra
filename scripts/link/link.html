@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+    <script>/* The page came, but the game itself did not (the line broke, or an update arrived in that second): never a dark screen, try again up to three times. */
+    addEventListener("error",e=>{const t=e.target;if(!t||t===window||!(t.tagName==="SCRIPT"||t.rel==="stylesheet"))return;let n=0;try{n=+sessionStorage.getItem("again")||0;if(n>2)return;sessionStorage.setItem("again",n+1)}catch{return}
+    const go=()=>setTimeout(()=>location.reload(),900+n*1500);navigator.onLine===false?addEventListener("online",go,{once:true}):go()},true);
+    addEventListener("load",()=>setTimeout(()=>{try{if(document.getElementById("root").childElementCount)sessionStorage.removeItem("again")}catch{}},4000))</script>
     <title>Palabra: El Camino</title>
     <meta name="claude:search" content="Palabra, a private test build of the Spanish-learning pilgrimage: 40 adventure roads and 55 arcade games, boy or girl hero, armor, recorded Spanish voice.">
     <meta name="theme-color" content="#1e1b4b" />

@@ -7,11 +7,11 @@ import { priority } from "./srs";
 import { gameRoom, Pack } from "./pack";
 import { shuffle } from "./draw";
 import { GAME_BY_ID } from "./games";
-import { beginPractice, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
+import { beginPractice, lineAge, metForms, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
-import { ALL_WORDS, PHRASES, sentenceOf, setPhrases, SPELLED, type Word } from "./words";
+import { ALL_WORDS, PHRASES, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
 import { orderWord, pieces } from "./gloss";
 import { hasClip } from "~/lib/voice";
 
@@ -36,9 +36,9 @@ export const HOW: Record<string, string> = {
 export const BASICS = ["derecha", "izquierda", "salta", "abre"];
 
 const BARE = new Map(ALL_WORDS.map((w) => [w.es.toLowerCase().replace(/^(el|la|los|las) /, ""), w] as [string, Word]).reverse()), byEs = (x: string): Word | undefined => SPELLED.get(x) ?? BARE.get(x);
-const words = (list: string): Word[] => list.split(", ").map(byEs).filter((w): w is Word => !!w);
+export const words = (list: string): Word[] => list.split(", ").map(byEs).filter((w): w is Word => !!w);
 /** Orders mean what the voice means by them: "lanza" = throw, not the spear; "ayuda" = help!, not the help. */
-const orderWords = (list: string): Word[] => list.split(", ").map((x) => orderWord(x) ?? byEs(x)).filter((w): w is Word => !!w);
+export const orderWords = (list: string): Word[] => list.split(", ").map((x) => orderWord(x) ?? byEs(x)).filter((w): w is Word => !!w);
 export const howWords = (id: string): Word[] => orderWords(HOW[id] ?? "");
 /** What each piece of the armor is called in one plain word: met before he gets the piece ("by the time they get a sword, they know what espada is"). */
 const ARMOR: Record<Gear, string> = { belt: "cinturón", shoes: "calzado", breastplate: "coraza", shield: "escudo", helmet: "yelmo", sword: "espada" };
@@ -50,7 +50,7 @@ export const roadPlan = (k: number): RoadPlan => ROADS[k] ?? { orders: [], words
 export type Lesson = { pack?: Pack; id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
 // The exact form matters. "Salta" and the infinitive can share a mastery card.
 const FIRST = PHRASES;
-const controls = [...new Set([...Object.keys(HOW).flatMap(howWords), ...words(BASICS.join(", "))])];
+export const controls = [...new Set([...Object.keys(HOW).flatMap(howWords), ...words(BASICS.join(", "))])];
 const forms = (ws: Word[]) => Array.from(ws.reduce((m,w)=>m.has(w.es)?m:m.set(w.es,w),new Map<string,Word>()).values());
 export function distinct(ws: Word[], n: number): Word[] {
   const out: Word[] = [];
@@ -92,6 +92,9 @@ function trainPack(room:number, allowance:number) {
     const line=sentenceOf(w.id);
     return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
   })];
+  // Sentences he has not built yet come first, then the ones he built longest ago.
+  const age=new Map(candidates.map(p=>[p.es,lineAge(p.es)]));
+  candidates.sort((a,b)=>age.get(a.es)!-age.get(b.es)!);
   for(const p of candidates) {
     if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
     const names=tokens(p.es);
@@ -107,6 +110,11 @@ function trainPack(room:number, allowance:number) {
   }
   return new Pack(room,list,fresh,sentences);
 }
+/** Every form he has met, also those no list names ("cae" of caer): what was taught once can always come back. */
+const met=():Word[]=>metForms().flatMap(({id,es})=>{
+  const w=SPELLED.get(es) ?? orderWord(es);
+  return w && (w.id===id || TWIN[w.id]===id) ? [w] : [];
+});
 export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number; level?:number; boundary?: boolean; lost?: boolean; replay?:Pack } = {}): Lesson | null {
   const road = o.road != null;
   beginPractice(id,road);
@@ -118,7 +126,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const local=plan ? words(plan.words.join(", ")) : o.focus ?? [];
   const first=plan && !S().basics && !o.boundary ? words(BASICS.join(", ")) : [];
   const available=pool();
-  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS]);
+  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS,...met()]);
   const count=o.boundary ? 0 : lessonRoom();
   const old=all.filter(w=>known(w)&&usable(w));
   // A path-only replay starts *after* the lesson, with its own stored cards.

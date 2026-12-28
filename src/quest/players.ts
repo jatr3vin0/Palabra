@@ -6,20 +6,20 @@
  *  - A player exists as soon as he has chosen his pilgrim. He is recognised by his animal: a five-year-old cannot read a name, and nobody has to type one.
  * The parents' PIN belongs to the phone, not to a player.   Check: scripts/inspect/players.cjs
  */
+import { drop, lay as set, look as get } from "./box";
+
 const WHO = "familia.who", SIGNS = "familia.signs", ASKED = "familia.asked", PIN = "familia.pin", SAVE = "palabra.quest.save.v1";
 /** Four fit into the room a phone gives (keep.ts). */
 export const MOST = 4;
 export const ANIMALS = ["león", "gato", "perro", "paloma", "pez", "caballo", "conejo", "oveja"] as const;
 
-const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
-const get = (k: string): string | null => { try { return store()?.getItem(k) ?? null; } catch { return null; } };
-const set = (k: string, v: string): boolean => { try { store()!.setItem(k, v); return true; } catch { return false; } };
-const drop = (k: string): void => { try { store()?.removeItem(k); } catch { /* */ } };
 const signs = (): Record<string, string> => { try { const o = JSON.parse(get(SIGNS) ?? "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } };
 
 const known = (n: number): number => (Number.isInteger(n) && n >= 1 && n <= MOST ? n : 1);
 let me = known(Number(get(WHO)));
 export const who = (): number => me;
+/** The second room (box.ts) was opened: read again who played last. */
+export const rereadWho = (): void => { me = known(Number(get(WHO))); };
 export const pre = (id = me): string => (id === 1 ? "" : `p${id}:`);
 /** The real name of a store entry of this player. */
 export const key = (k: string, id = me): string => pre(id) + k;

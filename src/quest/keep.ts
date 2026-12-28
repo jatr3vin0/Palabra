@@ -8,16 +8,16 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { expected, key, MOST, pre, who } from "./players";
+import { drop, fill, lay, look, names, RESERVE, tx } from "./box";
+import { expected, key, MOST, pre, rereadWho, who } from "./players";
 
-const SAVE = "palabra.quest.save.v1", MASTERY = "palabra.quest.mastery.v1", EVENTS = "palabra.quest.events.v1", ERASED = "palabra.quest.erased";
+const SAVE = "palabra.quest.save.v1", MASTERY = "palabra.quest.mastery.v1", ERASED = "palabra.quest.erased";
 // Keep headroom even for children with no disposable event diary. Never
 // export the padding or consume it for a log write. Replenish once per launch.
-const RESERVE = "palabra.quest.headroom";
 function reserve(L: Storage) {
   try { if (!L.getItem(RESERVE)) L.setItem(RESERVE, " ".repeat(65536)); } catch { /* storage already full */ }
 }
-const DB = "palabra-keep", ST = "copies", DAYS = 8;
+const DAYS = 8;
 /** 2026-12-26T18:05, in the time of this phone. */
 const stamp = (t: number): string => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 /** The plain name of an entry of this player; "" = not his. */
@@ -27,25 +27,21 @@ export type CopyInfo = { id: string; at: number; words: number; coins: number; r
 
 const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 /** The private link keeps two games apart (its tester and the journey): their copies too. */
-const side = (id = who()): string => { let s = "-"; try { s = JSON.parse(store()?.getItem("pv-mode") ?? '""') || "-"; } catch { /* */ } return id === 1 ? s : `${s}~${id}`; };
+const side = (id = who()): string => { let s = "-"; try { s = JSON.parse(look("pv-mode") ?? '""') || "-"; } catch { /* */ } return id === 1 ? s : `${s}~${id}`; };
 const whole = (raw: string | null): boolean => { try { const v = JSON.parse(raw ?? ""); return !!v && typeof v === "object"; } catch { return false; } };
 
 /** After erasing or going back to a copy nothing of the old game may be written any more: the page is loaded again. */
 let closed = false;
 // ---- writing ---------------------------------------------------------------------------------------------------
-/** Writes one key. False only if the phone lets nothing be written at all (private window). */
+/** Writes one key (box.ts finds the room). */
 export function put(k: string, v: unknown): boolean {
-  const L = store(); if (!L || closed) return false; const raw = JSON.stringify(v);
-  const go = (): boolean => { try { L.setItem(key(k), raw); return true; } catch { return false; } };
-  const free = (id: number): boolean => { L.removeItem(key(EVENTS, id)); return go(); }; // the diary of old answers makes room: first his own, then the others'
-  const ok = go() || (k !== EVENTS && (L.removeItem(RESERVE), go() || free(who()) || Array.from({ length: MOST }, (_, i) => i + 1).some(free)));
-  if (ok) later(); return ok;
+  if (closed) return false; const ok = lay(key(k), JSON.stringify(v)); if (ok) later(); return ok;
 }
 let timer = 0, last = 0;
 function later(): void { if (typeof window === "undefined" || timer) return; timer = window.setTimeout(() => void copyNow(), Math.max(4000, 30000 - (Date.now() - last))); }
 function take(): Copy | null {
-  const L = store(); if (!L || !whole(L.getItem(key(SAVE)))) return null;
-  const keys: Record<string, string> = {}; for (let i = 0; i < L.length; i++) { const k = L.key(i)!, n = plain(k); if (n) keys[n] = L.getItem(k)!; }
+  if (!whole(look(key(SAVE)))) return null;
+  const keys: Record<string, string> = {}; for (const k of names()) { const n = plain(k); if (n) keys[n] = look(k)!; }
   return { at: Date.now(), keys };
 }
 /** The copy is made a moment after something was earned (twice a minute at most) and whenever the player leaves. */
@@ -56,40 +52,30 @@ export async function copyNow(): Promise<void> {
   const old = (await keysOf()).filter((k) => /\|\d{4}-/.test(k)).sort().slice(0, -DAYS); if (old.length) await tx("readwrite", (o) => { for (const k of old) o.delete(k); });
 }
 
-// ---- the other store -------------------------------------------------------------------------------------------
-let db: Promise<IDBDatabase | null> | null = null;
-function open(): Promise<IDBDatabase | null> {
-  return (db ??= new Promise((done) => {
-    const no = () => done(null); window.setTimeout(no, 1500); // Safari sometimes never answers: the game does not wait for it
-    try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(ST); r.onsuccess = () => done(r.result); r.onerror = no; r.onblocked = no; } catch { no(); }
-  }));
-}
-async function tx<T>(mode: IDBTransactionMode, f: (o: IDBObjectStore) => IDBRequest<T> | void): Promise<T | undefined> {
-  const d = await open(); if (!d) return undefined;
-  return new Promise((done) => { try { const t = d.transaction(ST, mode), r = f(t.objectStore(ST)); t.oncomplete = () => done(r ? r.result : undefined); t.onerror = t.onabort = () => done(undefined); } catch { done(undefined); } });
-}
+// ---- the other store (box.ts opens it) -------------------------------------------------------------------------
 const keysOf = async (id = who()): Promise<string[]> => ((await tx("readonly", (o) => o.getAllKeys())) as string[] | undefined ?? []).filter((k) => String(k).startsWith(`${side(id)}|`));
 const get = (id: string): Promise<Copy | undefined> => tx("readonly", (o) => o.get(id) as IDBRequest<Copy>);
 
 // ---- coming back -----------------------------------------------------------------------------------------------
 /** Before the first screen, for every player of this phone. All is well: takes no time. Damaged or gone: the newest copy that is whole comes back. Returns what was brought back. */
 export async function recover(): Promise<string[]> {
-  const L = store(); if (!L) return [];
-  reserve(L); const back: string[] = [], wiped = L.getItem(key(SAVE, 1)) === null; // seen before anybody comes back
-  for (let id = 1; id <= MOST; id++) if (id === 1 || wiped || expected(id)) back.push(...(await recoverOne(L, id))); // where there never was a player the other store is not even opened
+  if (typeof window === "undefined") return [];
+  const more = await fill(); if (more) rereadWho();
+  const L = store(); if (L) reserve(L); const back: string[] = more ? ["more"] : [], wiped = look(key(SAVE, 1)) === null; // seen before anybody comes back
+  for (let id = 1; id <= MOST; id++) if (id === 1 || wiped || expected(id)) back.push(...(await recoverOne(id))); // where there never was a player the other store is not even opened
   return back;
 }
-async function recoverOne(L: Storage, id: number): Promise<string[]> {
-  const at = (n: string) => key(n, id), have = (n: string) => L.getItem(at(n)), now = `${side(id)}|now`;
-  if (have(ERASED)) { L.removeItem(at(ERASED)); await tx("readwrite", (o) => { o.delete(now); }); return []; } // erased on purpose: stays erased
+async function recoverOne(id: number): Promise<string[]> {
+  const at = (n: string) => key(n, id), have = (n: string) => look(at(n)), now = `${side(id)}|now`;
+  if (have(ERASED)) { drop(at(ERASED)); await tx("readwrite", (o) => { o.delete(now); }); return []; } // erased on purpose: stays erased
   const raw = have(SAVE), gone = raw === null, hurt: string[] = [];
-  for (let i = 0; i < L.length; i++) { const k = L.key(i)!, n = plain(k, id); if (n.endsWith(".v1") && !whole(L.getItem(k))) hurt.push(n); }
+  for (const k of names()) { const n = plain(k, id); if (n.endsWith(".v1") && !whole(look(k))) hurt.push(n); }
   if (!gone && whole(raw) && have(MASTERY) === null && ((JSON.parse(raw) as { route?: number }).route ?? 0) > 0) hurt.push(MASTERY); // on the road, but not one word: the words are gone
   if (!gone && !hurt.length) return [];
   const ids = [now, ...(gone ? [] : (await keysOf(id)).filter((k) => /\|\d{4}-/.test(k)).sort().reverse())], back: string[] = [];
   for (const c of ids) {
     const copy = await get(c); if (!copy) continue;
-    for (const n of gone ? Object.keys(copy.keys) : hurt) if (!back.includes(n) && whole(copy.keys[n] ?? null) && plain(at(n), id)) { try { L.setItem(at(n), copy.keys[n]); back.push(n); } catch { /* no room: the next one may fit */ } }
+    for (const n of gone ? Object.keys(copy.keys) : hurt) if (!back.includes(n) && whole(copy.keys[n] ?? null) && plain(at(n), id)) { if (lay(at(n), copy.keys[n])) back.push(n); }
     if (gone || back.length === hurt.length) break;
   }
   return back;
@@ -98,7 +84,8 @@ async function recoverOne(L: Storage, id: number): Promise<string[]> {
 export async function erase(all = false): Promise<void> {
   const c = take(); if (!all && c) await tx("readwrite", (o) => { o.put(c, `${side()}|${stamp(c.at)}`); });
   closed = true;
-  const L = store(); if (L) { for (const k of Object.keys(L)) if (plain(k)) L.removeItem(k); try { L.setItem(key(ERASED), "1"); } catch { /* */ } }
+  for (const k of names()) if (plain(k)) drop(k);
+  lay(key(ERASED), "1");
   window.clearTimeout(timer); timer = 0; if (all) { const ks = await keysOf(); await tx("readwrite", (o) => { for (const k of ks) o.delete(k); }); }
 }
 const info = (id: string, c: Copy): CopyInfo | null => {
@@ -111,19 +98,10 @@ export async function copies(): Promise<CopyInfo[]> {
 }
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy): Promise<boolean> {
-  const L = store(); if (!L || !whole(c.keys[SAVE] ?? null)) return false;
-  const before = take();
-  const old = Object.keys(L).filter((k) => plain(k)).map(k => [k,L.getItem(k)!] as const);
-  L.removeItem(RESERVE);
-  for (const [k] of old) L.removeItem(k);
-  try { for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") L.setItem(key(n), v); }
-  catch {
-    // The imported file may have filled the store with new keys before
-    // failing. Clear that partial write before restoring the original bytes.
-    for (const k of Object.keys(L)) if (plain(k)) L.removeItem(k);
-    for (const [k, v] of old) L.setItem(k, v);
-    return false;
-  }
+  if (!whole(c.keys[SAVE] ?? null)) return false;
+  const before = take(); drop(RESERVE);
+  for (const k of names()) if (plain(k)) drop(k);
+  for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
   window.clearTimeout(timer); timer = 0; closed = true; if (before) await tx("readwrite", (o) => { o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }

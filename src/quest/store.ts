@@ -6,10 +6,11 @@
  */
 import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
+import { look } from "./box";
 import { put } from "./keep";
 import { key } from "./players";
 export { clash } from "./clash";
-import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, stageOf as cardStage, type Card } from "./srs";
+import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, struggling, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
@@ -28,6 +29,8 @@ export type Save = {
   slow?: boolean; // slow voice for learners
   day?: string; // last local calendar day played (YYYY-MM-DD)
   streak?: number; // consecutive days played
+  newDay?: string; // the last calendar day on which he met a new word
+  lines?: string[]; // sentences of the train he has built, the latest last
   road?: number; // (old free-walk road, unused)
   route?: number; // furthest station reached on the 41-station journey (0-based); words are unlocked up to here
   stops?: Record<string, number>; // station id → games won there (three open the road onward)
@@ -46,6 +49,7 @@ export type Save = {
   y?: number; // last position on the road
   villages?: Record<string, string[]>; // words touched per village
   pn?: number; // plays begun, for the parts of a heart (bag.ts)
+  fell?: Record<string, number>; // extra hearts for a game or road he has just lost, until it is won (bag.ts)
   bag?: string[]; // food from the palace, eaten by the next game or road (bag.ts)
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
@@ -58,9 +62,8 @@ const MK = "palabra.quest.mastery.v1";
 const SK = "palabra.quest.save.v1";
 
 function read<T>(k: string, fresh: () => T): T {
-  if (typeof localStorage === "undefined") return fresh();
   try {
-    const raw = localStorage.getItem(key(k));
+    const raw = look(key(k));
     if (!raw) return fresh();
     const v = JSON.parse(raw);
     return v && typeof v === "object" ? v : fresh();
@@ -89,6 +92,8 @@ let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
   if (mastery) return mastery;
   mastery = read<Record<string, Rec>>(MK, () => ({}));
+  // The phone's clock had run ahead (children turn it on for other games) and is right again: what was learned then counts as learned now, or those words would not come back for months.
+  const now = Date.now(); for (const c of Object.values(mastery)) if (c.last > now + 864e5) { c.due -= c.last - now; c.last = now; }
   for (const t in TWIN) if (mastery[t]) { const a = mastery[TWIN[t]]; if (!a || a.box < mastery[t].box) mastery[TWIN[t]] = mastery[t]; delete mastery[t]; } // one word, one card
   return mastery;
 }
@@ -142,7 +147,7 @@ export function beginPractice(id: string, onRoad: boolean): void {
     const m = M();
     for (const id of Object.keys(m)) {
       const c = rec(id);
-      if (BY_ID[id]?.emoji && c.right + c.wrong && c.refresh !== "retry") m[id] = { ...c, refresh: "waiting" };
+      if (BY_ID[id]?.emoji && c.right + c.wrong && c.refresh !== "retry" && (c.box < 2 || c.due <= Date.now())) m[id] = { ...c, refresh: "waiting" };
     }
     saveMastery();
   }
@@ -229,14 +234,34 @@ export function introduceForm(w: Word): void {
   markSeen(w.id);
   if (introduced(w)) return;
   const c = rec(w.id);
+  if (!c.right && !c.wrong && !c.lesson?.length) { S().newDay = dayKey(new Date(Date.now())); commit(); }
   M()[TWIN[w.id] ?? w.id] = { ...c, lesson: [...(c.lesson ?? []), w.es] };
   saveMastery();
 }
+/**
+ * Forms he has met of a word whose first spelling he never met: a road said "cae", so the card "caer" is his, but no game ever asked it again (the lesson only looked for "caer").
+ * One such word held every new word back for ten months in the family test.
+ */
+export function metForms(): { id: string; es: string }[] {
+  return Object.keys(M()).filter(id => BY_ID[id] && !isNew(rec(id))).flatMap(id => (M()[id].lesson ?? []).map(es => ({ id, es })));
+}
+/** The sentences of the train: the ones built longest ago come first, so it is not the same five for a year. */
+export const lineAge = (es: string): number => (S().lines ?? []).indexOf(es);
+export function builtLine(es: string): void { S().lines = [...(S().lines ?? []).filter(x => x !== es), es].slice(-150); commit(); }
 export function lessonRoom(): number {
   if (noNew || warmAnswers) return 0;
-  const cards = Object.keys(M()).filter(k => BY_ID[k]).map(rec);
-  if (cards.some(c => c.refresh)) return 0;
-  return Math.max(0, roomForPractice(cards, Date.now()) - cards.filter(c => c.parked).length);
+  return roomNow(Object.keys(M()).filter(k => BY_ID[k]).map(rec));
+}
+/**
+ * How many new words fit in now. NEVER A DAY WITHOUT A NEW WORD (the family of five, 28 Dec 2026): with only the brakes (one word he fails, eight words due, one word still to be
+ * met again after a holiday) a teenager stood still at 124 words from March to December, because a single word that never came up held every other one back. The pile may make
+ * new words slow, never stop them: the first lesson of a day brings one, unless he is failing three words at once.
+ * A word that was only looked at (sword, shield, belt in the armory) holds no place: no lesson had it, so nobody asks it, and after one look round the armory
+ * four of the six places were gone for ever.
+ */
+function roomNow(cards: ReturnType<typeof rec>[]): number {
+  const room = Math.max(0, roomForPractice(cards, Date.now()) - cards.filter(c => c.parked && (c.right || c.wrong || c.lesson?.length)).length);
+  return room || (S().newDay !== dayKey(new Date(Date.now())) && struggling(cards) < 3 ? 1 : 0);
 }
 export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
@@ -276,7 +301,7 @@ export function teachSet(n = 4, must = 0): Word[] {
   // Fill unused places from encounters first. Only teach extra words when a board needs them.
   if (noNew) return [];
   const seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
-  const room = warmAnswers || seenCards.some(c => c.refresh) ? 0 : Math.max(0, roomForPractice(seenCards, Date.now()) - seenCards.filter(c => c.parked).length);
+  const room = warmAnswers ? 0 : roomNow(seenCards);
   if (room === 0 && !must) return [];
   n = Math.min(n, Math.max(Math.min(4, room), must)); // `must`: a board needs so many words he knows
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);

@@ -128,6 +128,7 @@ async function drive([main, controls, fault]) {
           p.on("pageerror", (e) => errors.push(e.message));
           await p.addInitScript(require("./course-layout.cjs"));
           await p.addInitScript(clock);
+          if (process.env.LIMIT) await p.addInitScript(`window.packLimit=${+process.env.LIMIT}`);
           await p.goto(process.env.QUEST_URL);
           await p.waitForFunction(() => window.__quest, null, { polling: 50 });
           await p.evaluate(install);

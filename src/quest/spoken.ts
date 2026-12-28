@@ -282,6 +282,7 @@ export const T = {
   welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
   whoPlays: "¿Quién juega?",
   newPlayer: "Jugador nuevo",
+  noRoom: "El teléfono está lleno. No puedo guardar tu camino.",
   boy: "Soy un niño.",
   girl: "Soy una niña.",
   path: "Mi camino.",
