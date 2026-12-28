@@ -57,7 +57,7 @@ async function drive([main, controls, fault]) {
     g.answer=ok=>{note("flight",g.id,ok);answer(ok)};
     return g;
   });
-  const wrong=()=>fault==="first"?!moves.length:fault==="last"&&moves.length===count-1;
+  const wrong=()=>fault==="wrong" || (fault==="first"?!moves.length:fault==="last"&&moves.length===count-1);
   host.pair = (es, ...args) => {
     const opts = make(es, ...args);
     requests.push(es);
@@ -73,13 +73,13 @@ async function drive([main, controls, fault]) {
     }
     const po = d.portal(),
       s = run.state();
-    const capture=fault && frames%13===0 && (frames<=captureUntil||wrong()&&(s.picking||po)||fault==="last"&&moves.length>=count);
+    const capture=(fault==="first"||fault==="last") && frames%13===0 && (frames<=captureUntil||wrong()&&(s.picking||po)||fault==="last"&&moves.length>=count);
     d.blind(!capture);
-    if (po?.s.phase === "fly"){
+    if (fault!=="ignore" && po?.s.phase === "fly"){
       const lane=po.solve();
       po.pointer(120+240*((wrong()?(lane===-1?1:-1):lane)+1),700,false);
     }
-    if (s.picking && desired && performance.now() > at) {
+    if (fault!=="ignore" && s.picking && desired && performance.now() > at) {
       run.steer(wrong()?-desired:desired);
       at = performance.now() + 330;
     }
@@ -145,7 +145,18 @@ async function drive([main, controls, fault]) {
           }
           const data = await p.evaluate(evidence);
           const misses=result.moves.filter(m=>!m.ok);
-          const caught=fault==="last" ? misses.length===1 && (!result.win || result.moves.at(-1).ok) :
+          if(fault==="wrong" || fault==="ignore") {
+            // These two runs are meant to fail at the gates, so the player
+            // must not complete the list. Full coverage is checked separately.
+            const pass = !result.win && !errors.length && !data.outside.length && result.requests.length>0 &&
+              (fault==="wrong" ? misses.length===result.moves.length && misses.length>0 && !result.lives :
+                !result.moves.length && result.seconds>500 && result.lives>0);
+            console.log(JSON.stringify({...spec,pass,fault,...data,...result,errors}));
+            if(!pass) process.exitCode=1;
+            continue;
+          }
+          const caught=fault==="last" ? misses.length===1 && !!result.win && result.moves.at(-1).ok &&
+            result.moves.at(-2)===misses[0] && result.lives>0 && result.lives===misses[0].lives-1 :
             fault==="first" ? misses.length===1 && result.moves[0].kind==="practice" && result.moves[1]?.lives===result.moves[0].lives && !!result.win : !!result.win && !misses.length;
           const pass =
             caught &&

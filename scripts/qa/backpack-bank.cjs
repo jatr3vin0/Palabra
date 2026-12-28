@@ -6,7 +6,7 @@ const sheets = require("../inspect/road-picture-store.cjs")();
 const manifest = require("../../public/voice-clips/manifest.json");
 const { ALL_WORDS } = require("../../src/quest/words");
 const { lessonFor } = require("../../src/quest/lesson");
-const { linkPath, distinctPictures } = require("../../src/quest/paths/link");
+const { linkPath, distinctPictures, questionRuns } = require("../../src/quest/paths/link");
 const { pathWords } = require("../../src/quest/paths/road.gen.mjs");
 const { introduceForm, rec, resetAll, S } = require("../../src/quest/store");
 const voice = require("../../src/lib/voice");
@@ -77,5 +77,19 @@ const voice = require("../../src/lib/voice");
     }
   }
   console.log("Two paintings and four written signs, 60 flight schedules");
+  for(let n=4; n<=6; n++) for(let i=0; i<200; i++) {
+    const names=pathWords(7).slice(0,n);
+    const rows=questionRuns(7,names,true), turns=rows.flat();
+    assert(rows.every(g=>[2,3].includes(g.length)));
+    assert.equal(rows.at(-1).length,2);
+    assert.equal(turns.length,n*3-1);
+    const reserved=names.filter(w=>turns.filter(t=>t===w).length===2);
+    assert.equal(reserved.length,1);
+    assert(!turns.slice(-3).includes(reserved[0]));
+    turns.push(reserved[0]);
+    for(const name of names) assert.equal(turns.filter(t=>t===name).length,3);
+    for(let i=0;i<turns.length;i++) assert(!turns.slice(Math.max(0,i-3),i).includes(turns[i]));
+  }
+  console.log("600 small packs with one spaced recovery landing");
   assert(sheets.size>0);
 })().catch(e=>{console.error(e);process.exitCode=1});

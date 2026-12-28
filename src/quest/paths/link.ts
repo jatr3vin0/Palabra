@@ -7,7 +7,7 @@ import { lessonFor, levelRoom } from "../lesson";
  *  - only recorded clips are ever spoken (never the phone's robot voice);
  *  - portals ask words chosen by the engine, so a word missed in any game can come back on the road, and the other way round.
  */
-import { SKINS } from "../draw";
+import { SKINS, shuffle } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
 import { paintStanding, standing } from "../stand";
 import { roadPainter, roadWord, revealProp } from "../roadart";
@@ -170,16 +170,39 @@ export function lessonWords(k:number, _words:string[], _pathWords?: Paths["pathW
   return lessonFor(pathId(k),{road:k})!.pack!.words.filter(w=>!isNew(rec(w.id))).map(w=>w.es);
 }
 
-export function questionRuns(k: number, words: string[]): string[][] {
+export function questionRuns(k: number, words: string[], reserve = false): string[][] {
   const n = words.length;
   if (n < 2) return [];
 
-  const limit = levelRoom(pathId(k),1,k);
+  const capacity = levelRoom(pathId(k),1,k);
+  // The exit needs two correct landings. The course can offer a recovery
+  // only for a word seen fewer than three times and outside the last three.
+  // Keep one third visit in reserve on small live decks. All unique words
+  // still appear on the first pass and both exit slots remain compulsory.
+  const hold = reserve && n>=4 && 3*n<=capacity;
+  const limit = hold ? 3*n-1 : capacity;
   const questions = Array.from({length:limit},(_,i)=>words[i%n]);
+  if (hold) {
+    const middle = n===6 ? 9 : 6;
+    const fill = (i:number):boolean => {
+      if(i===limit+1) return true;
+      const used=questions.slice(i-i%n,i);
+      const recent=questions.slice(i-3,i);
+      for(const next of shuffle([...words])) {
+        if(used.includes(next)||recent.includes(next)) continue;
+        if(n>=5 && i>=limit-2 && i<limit && questions.slice(middle,middle+2).includes(next)) continue;
+        questions[i]=next;
+        if(fill(i+1)) return true;
+      }
+      return false;
+    };
+    if (!fill(n)) throw Error("No spaced course schedule");
+    questions.pop(); // offered by the course only after a missed landing
+  }
   // Keep lesson priority on the first two passes, but break the repeating
   // sequence. The last two landings must use different words from the
   // middle flight. A third pass can draw from the whole lesson.
-  if (n >= 6) {
+  if (!hold && n >= 6) {
     const middle = limit === 16 ? 8 : 10;
     for (let start = n; start < questions.length; start += n) {
       const pool = words.slice();
@@ -197,7 +220,7 @@ export function questionRuns(k: number, words: string[]): string[][] {
   const groups:string[][] = [];
   for(let i=0;i<questions.length;){
     const left=questions.length-i;
-    const take=left===3 || (n>=3 && left>2*(8-groups.length) && (groups.length===1 || groups.length===3)) ? 3 : size;
+    const take=(hold && limit===11 && groups.length===1) || left===3 || (n>=3 && left>2*(8-groups.length) && (groups.length===1 || groups.length===3)) ? 3 : size;
     groups.push(questions.slice(i,i+take));
     i+=take;
   }
@@ -320,7 +343,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     return [...new Set(art.map(w => w.emoji))][wave - 1];
   };
   const sequence=[...own].sort((a,b)=>Number(!!pack?.missed.has(b.es))-Number(!!pack?.missed.has(a.es)));
-  const runs=questionRuns(k,sequence.map(w=>w.es));
+  const runs=questionRuns(k,sequence.map(w=>w.es),!!pack);
   // A sparse bank can show a pair of paintings on foot but lacks a third
   // painting for the air. Give its written cards the two-lane flights when
   // possible. Swap identities across the entire schedule, keeping intervals,
