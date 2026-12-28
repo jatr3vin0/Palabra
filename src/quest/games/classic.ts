@@ -481,13 +481,19 @@ export function chase(c: GameCtx, radio = false) {
           }
       }
     }
-    // Look beyond the next junction. Avoid a corridor if hunters can seal both ends.
+    // Look beyond the next junction. When a player taps an object, start
+    // planning for the end of protection a full corridor ahead. Waiting
+    // until the last two steps can force the same ambush on every respawn.
+    const protectedFor = Math.max(grace, fright);
+    const horizon = 5;
     function escape(n: number, prev: number, steps: number): number {
       if (stars.has(n) || n === goal) return 6;
       let nearest = 10;
       for (const h of hunters) if (h.retreat < steps * rate) nearest = Math.min(nearest, dist[n][h.a]);
-      if (nearest <= Math.floor((steps * rate) / slow())) return steps - 1;
-      if (steps === 5) return steps;
+      // A hunter may take its next step immediately. Count its partially
+      // elapsed turn, and allow passage through cells we leave while safe.
+      if (protectedFor < (steps+1)*rate && nearest <= Math.floor((enemyT+steps*rate) / slow())) return steps - 1;
+      if (steps === horizon) return steps;
       let longest = steps;
       for (const u of roads[n]) if (u >= 0 && u !== prev) longest = Math.max(longest, escape(u, n, steps + 1));
       return longest;
@@ -505,7 +511,7 @@ export function chase(c: GameCtx, radio = false) {
       }
       if (b === from) cost += 2;
       if (stars.has(b) && goal < 0) cost -= 16;
-      if (!asleep() && fright < 0.8 && grace < 0.6 && !stars.has(b)) {
+      if (!asleep() && protectedFor < horizon*rate && !stars.has(b)) {
         const danger = hunters.filter((h) => !h.retreat).map((h) => dist[b][h.a]);
         if (Math.min(...danger) < 5) {
           const star = Math.min(...Array.from(stars, (k) => dist[b][k]));
@@ -514,10 +520,10 @@ export function chase(c: GameCtx, radio = false) {
             (e) => e >= 0 && e !== a && !hunters.some((h) => !h.retreat && dist[e][h.a] < 2),
           );
           if (!exits.length) cost += 17;
-          cost += Math.max(0, 5 - escape(b, a, 1)) * 11;
+          cost += Math.max(0, horizon - escape(b, a, 1)) * 11;
         }
       }
-      if (!asleep() && fright < 0.65 && grace < 0.5 && !stars.has(b) && b !== goal)
+      if (!asleep() && protectedFor < 2*rate && !stars.has(b) && b !== goal)
         for (const h of hunters)
           if (!h.retreat) {
             const away = dist[b][h.a];

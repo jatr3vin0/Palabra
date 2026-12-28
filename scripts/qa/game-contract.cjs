@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false, inspectObjects = false }) {
+async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, mazeRoute, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false, inspectObjects = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -113,6 +113,13 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     )
       throw Error("Invalid learned fixture or options");
     if (lesson && [r.target,...r.options].some(w=>!introduced(w))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
+    // Replay placements only. The engine still chooses all words and the
+    // driver still has to steer and win through both halves of the maze.
+    if (mazeRoute) {
+      const slot = Number(mazeRoute[rounds % 4]);
+      const i = r.options.indexOf(r.target);
+      [r.options[i], r.options[slot]] = [r.options[slot], r.options[i]];
+    }
     if (sameSocket) {
       // Worst possible shuffle for the extra fixed-station probes. Preserve
       // the engine's target and distractors, only change the incoming order.
@@ -1302,6 +1309,12 @@ if (require.main === module)
       for (const id of games) {
         for (let level = 1; level <= 10; level++) {
           cases.push({ id, level, test: "A", pack: "normal" });
+          if (id === "comecocos" && level === 9) {
+            // 1222 stranded the route helper twice at the same junction.
+            const routes = process.env.MAZE_ROUTES === "all"
+              ? Array.from({length:81},(_,i)=>i.toString(3).padStart(4,"0")) : ["1222"];
+            for (const mazeRoute of routes) cases.push({ id, level, test:"A", pack:"normal", mazeRoute });
+          }
           // Full release sweep also exercises stress, blind, wrong and gamepad play between milestones.
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
