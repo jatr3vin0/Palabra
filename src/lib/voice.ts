@@ -308,6 +308,9 @@ export function partOfClip(text: string): boolean {
   return clipBook.includes(text.toLowerCase());
 }
 
+/** The address of a recording, "" = there is none (quest/ahead.ts). */
+export const clipAddress = (text: string): string => { const u = clipForQuiet(text) ?? ""; return u.startsWith("/") ? u : ""; };
+
 /** clipFor WITHOUT the stats side effects — for QA logging at request time
  * (the queue branch) so hits/misses still count once, at delivery. */
 function clipForQuiet(text: string, key?: string): string | null {

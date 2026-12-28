@@ -352,20 +352,19 @@ function word(g: G, said: string, x: number, y: number, size: number): void {
   if (tile) g.drawImage(tile, x - size / 2, y - size / 2, size, size);
 }
 // ---- before a road opens ----------------------------------------------------------------------------------------------------------------------------------------------------------
-/** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
-export function warmRoad(road: number, most = 6000): Promise<void> {
+/** Everything a road shows: `all` is waited for, `soon` comes later on the road. */
+export function roadPictures(road: number): { all: string[]; soon: string[] } {
+  const soon: string[] = [];
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
-  let signsReady = false;
-  void prepareSheet("signs").then(() => { signsReady = true; });
-  const all = [...first, ...[...(USED[road] ?? []), "sackMob", "bug", "brick", "crate"].flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  const all = [...first, ...[...(USED[road] ?? []), "sackMob", "bug", "brick", "crate"].flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [];
   // The key can be opened on a runner as well as on a platform road.
   const prize = treasure(road);
   for (const k of ["chest", "star", "bigKey", "crown", "coin", prize]) {
     const a = THINGS[k];
-    if (a) artPic(`${a[0]}/${a[1]}`);
+    if (a) soon.push(`${a[0]}/${a[1]}`);
   }
-  if (prize.startsWith("art:")) artPic("art/" + prize.slice(4));
-  artPic(`bg/ter-${ground}`);
+  if (prize.startsWith("art:")) soon.push("art/" + prize.slice(4));
+  soon.push(`bg/ter-${ground}`);
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
@@ -403,14 +402,21 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   if (road === 11) all.push("art/r-castle", "art/r-arch", "art/r-crackwall", "art/minecart", "art/bell", "cast/hipocresia");
   if (road === 10) all.push("cast/hombre", "art/r-hayrack", "art/r-haystack", "art/platwood", "art/dustpile", "art/coin", "road/corona", "road/cesta");
   if (road === 9) all.push("cast/mujer", "art/r-lily", "road/fuente");
-  if (road === 8) for (const n of ["cast/interprete", "art/campfire", "art/grate", "art/r-oil", "art/brick", "art/r-drop", "road/cubeta", "road/fuego", "road/paloma"]) artPic(n);
-  if (road === 7) for (const n of ["cast/pasion", "cast/paciencia", "road/coche", "road/regalo", "road/silla", "road/reloj"]) artPic(n);
-  if (road === 6) for (const n of ["cast/servicial", "road/escoba", "art/r-drop", "art/dustpile", "road/arcoiris"]) artPic(n);
-  if (road === 5) for (const n of ["cast/interprete", "road/avion", "road/cuadro", "bg/r04"]) artPic(n);
-  if (road === 4) for (const n of ["cast/buenavoluntad", "art/r-firefly", "road/escudo", "art/r-lockgate"]) artPic(n);
-  if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) artPic(n);
+  if (road === 8) for (const n of ["cast/interprete", "art/campfire", "art/grate", "art/r-oil", "art/brick", "art/r-drop", "road/cubeta", "road/fuego", "road/paloma"]) soon.push(n);
+  if (road === 7) for (const n of ["cast/pasion", "cast/paciencia", "road/coche", "road/regalo", "road/silla", "road/reloj"]) soon.push(n);
+  if (road === 6) for (const n of ["cast/servicial", "road/escoba", "art/r-drop", "art/dustpile", "road/arcoiris"]) soon.push(n);
+  if (road === 5) for (const n of ["cast/interprete", "road/avion", "road/cuadro", "bg/r04"]) soon.push(n);
+  if (road === 4) for (const n of ["cast/buenavoluntad", "art/r-firefly", "road/escudo", "art/r-lockgate"]) soon.push(n);
+  if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) soon.push(n);
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
-  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
+  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) soon.push(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) soon.push(n); // for later on the road: not waited for
+  return { all, soon };
+}
+/** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
+export function warmRoad(road: number, most = 6000): Promise<void> {
+  let signsReady = false; const { all, soon } = roadPictures(road), end = Date.now() + most;
+  void prepareSheet("signs").then(() => { signsReady = true; });
+  for (const n of soon) artPic(n);
   return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if ((!left && signsReady) || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
 /** What he walks on: from behind the road itself, from the side the ledge. The sounds use it (paths/roadsound.ts). */

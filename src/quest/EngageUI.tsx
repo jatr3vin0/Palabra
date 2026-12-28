@@ -11,6 +11,7 @@ import { speakSpanish } from "~/lib/voice";
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
+import { settled } from "./box";
 import { erase } from "./keep";
 import { JourneyPanel, Meter } from "./JourneyPanel";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -364,7 +365,7 @@ export function EraseButton({ all = false }: { all?: boolean }) {
   const accept = () => {
     if (!prompt.current?.open || busy.current) return;
     busy.current = true;
-    void erase(all).finally(() => location.reload());
+    void erase(all).then(settled).finally(() => location.reload());
   };
   if (!asking) return <button className={`${btn} !text-[20px] bg-rose-100 text-rose-700`} onClick={() => ask(true)}>{all ? "Borrar todo" : "Borrar progreso"}</button>;
   return (

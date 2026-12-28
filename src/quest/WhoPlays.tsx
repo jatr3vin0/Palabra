@@ -5,6 +5,7 @@
  * Real pixels, not the board's: upright two by two, sideways all in one row, never scrolling.
  */
 import { useEffect, useRef, useState } from "react";
+import { settled } from "./box";
 import { pilgrimLook } from "./draw";
 import { checkHeroSheets, paintHero, POSES, warmHero } from "./hero";
 import { Art, Pic } from "./PicView";
@@ -79,4 +80,4 @@ export function PlayersPage({ onGo, onClose, start = false }: { /** this player 
   );
 }
 /** From inside the running game: the other player's own game is loaded. */
-export function playAs(id: number): void { if (become(id, true)) window.location.reload(); }
+export function playAs(id: number): void { if (become(id, true)) void settled().then(() => window.location.reload()); }

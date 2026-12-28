@@ -3,6 +3,7 @@
  * Plus the append-only event log (counts and ids only — never free text, never location).
  */
 import type { Grant } from "./rewards";
+import { drop, look } from "../box";
 import { put } from "../keep";
 import { key } from "../players";
 import { CFG } from "./config";
@@ -75,7 +76,7 @@ export const now = (): number => clock();
 export function E(): Engage {
   if (st) return st;
   try {
-    const raw = typeof localStorage !== "undefined" ? localStorage.getItem(key(KEY)) : null;
+    const raw = look(key(KEY));
     const o = raw ? (JSON.parse(raw) as Engage) : null;
     st = o && o.v === 1 ? { ...fresh(), ...o, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh();
   } catch { st = fresh(); }
@@ -92,7 +93,7 @@ export function flushEngage(): void {
 }
 /** Something came back from a copy (keep.ts): read it all again. */
 export function rereadEngage(): void { st = null; log.length = 0; loaded = false; }
-export function resetEngage(): void { st = fresh(); log.length = 0; flushEngage(); try { localStorage.removeItem(key(EV)); } catch { /* */ } }
+export function resetEngage(): void { st = fresh(); log.length = 0; flushEngage(); drop(key(EV)); }
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => { flushEngage(); flushEvents(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { flushEngage(); flushEvents(); } });
@@ -120,7 +121,7 @@ export type Ev = { t: number; k: string; a?: string; b?: string | number; c?: nu
 const log: Ev[] = [];
 let loaded = false, evTimer: ReturnType<typeof setTimeout> | null = null;
 export function events(): Ev[] {
-  if (!loaded) { loaded = true; try { const raw = typeof localStorage !== "undefined" ? localStorage.getItem(key(EV)) : null; if (raw) log.push(...(JSON.parse(raw) as Ev[])); } catch { /* */ } }
+  if (!loaded) { loaded = true; try { const raw = look(key(EV)); if (raw) log.push(...(JSON.parse(raw) as Ev[])); } catch { /* */ } }
   return log;
 }
 /** Append one event: kind, up to two ids/strings and a number. Never free text. */

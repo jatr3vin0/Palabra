@@ -50,6 +50,8 @@ import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, ro
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
+import { lookAhead } from "./ahead";
+import { onFull } from "./box";
 import { copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
@@ -297,6 +299,10 @@ export function QuestApp(): ReactNode {
   useEffect(() => {
     if (inRound) return () => releasePictures();
   }, [inRound]);
+  // On the map the phone fetches what the next stops need (ahead.ts), and says so if it is too full to remember anything (box.ts).
+  const onMap = screen === "hub" && !inRound && !pathRun, here = S().route ?? 0;
+  useEffect(() => (onMap ? lookAhead(here) : undefined), [onMap, here]);
+  useEffect(() => { if (!onMap) return; onFull(() => say(T.noRoom)); return () => onFull(null); }, [onMap]);
   // The music follows the player: one piece for each kind of place (music.ts).
   const place = screen === "boot" || screen === "title" ? "map" : pathRun ? `road:${pathRun.k}` : cross ? "cross" : celeste ? "city" : worldMap ? "game:aventura" : meet?.game ? `game:${meet.game}` : screen === "play" || screen === "result" ? `game:${curGame}` : screen === "palace" || shop || forge ? "palace" : screen === "village" ? "village" : "map";
   useEffect(() => { music(place); }, [place]);

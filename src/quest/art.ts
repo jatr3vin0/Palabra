@@ -35,6 +35,8 @@ export function warmArt(paths: string[]): void {
   const pump = () => { while (busy < 3 && later.length) { const p = later.shift()!; if (pics.has(p)) continue; busy++; quiet.add(p); hush = true; artPic(p); hush = false; const look = () => { if (pics.get(p) || !pics.has(p)) { quiet.delete(p); busy--; pump(); } else window.setTimeout(look, 60); }; look(); } };
   pump();
 }
+/** Its address (ahead.ts). */
+export const artAddress = (path: string): string => `${base()}${path}.webp`;
 export const hasArt = (name: string): boolean => !!ART[name];
 /** Width and height of a painting (only their ratio counts). */
 export const artSize = (name: string): [number, number] => ART[name] ?? [1, 1];

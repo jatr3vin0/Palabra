@@ -36,9 +36,9 @@ export const HOW: Record<string, string> = {
 export const BASICS = ["derecha", "izquierda", "salta", "abre"];
 
 const BARE = new Map(ALL_WORDS.map((w) => [w.es.toLowerCase().replace(/^(el|la|los|las) /, ""), w] as [string, Word]).reverse()), byEs = (x: string): Word | undefined => SPELLED.get(x) ?? BARE.get(x);
-const words = (list: string): Word[] => list.split(", ").map(byEs).filter((w): w is Word => !!w);
+export const words = (list: string): Word[] => list.split(", ").map(byEs).filter((w): w is Word => !!w);
 /** Orders mean what the voice means by them: "lanza" = throw, not the spear; "ayuda" = help!, not the help. */
-const orderWords = (list: string): Word[] => list.split(", ").map((x) => orderWord(x) ?? byEs(x)).filter((w): w is Word => !!w);
+export const orderWords = (list: string): Word[] => list.split(", ").map((x) => orderWord(x) ?? byEs(x)).filter((w): w is Word => !!w);
 export const howWords = (id: string): Word[] => orderWords(HOW[id] ?? "");
 /** What each piece of the armor is called in one plain word: met before he gets the piece ("by the time they get a sword, they know what espada is"). */
 const ARMOR: Record<Gear, string> = { belt: "cinturón", shoes: "calzado", breastplate: "coraza", shield: "escudo", helmet: "yelmo", sword: "espada" };
@@ -50,7 +50,7 @@ export const roadPlan = (k: number): RoadPlan => ROADS[k] ?? { orders: [], words
 export type Lesson = { pack?: Pack; id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
 // The exact form matters. "Salta" and the infinitive can share a mastery card.
 const FIRST = PHRASES;
-const controls = [...new Set([...Object.keys(HOW).flatMap(howWords), ...words(BASICS.join(", "))])];
+export const controls = [...new Set([...Object.keys(HOW).flatMap(howWords), ...words(BASICS.join(", "))])];
 const forms = (ws: Word[]) => Array.from(ws.reduce((m,w)=>m.has(w.es)?m:m.set(w.es,w),new Map<string,Word>()).values());
 export function distinct(ws: Word[], n: number): Word[] {
   const out: Word[] = [];

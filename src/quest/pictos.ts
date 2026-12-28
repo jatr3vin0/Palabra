@@ -158,6 +158,10 @@ export async function preparePics(list: string[]) {
     return request(key, i);
   }));
 }
+/** The address of the sheet a picture stands on (ahead.ts). */
+export const picAddress = (e: string): string => { if (!isPic(e)) return ""; const { key, i } = locate(e); return specs[key]?.labels?.[i] ? sheetUrl(key, key === "emo" ? Math.floor(i / 90) : 0) : ""; };
+// The signal is back: what could not be fetched before is asked for again.
+if (typeof window !== "undefined") window.addEventListener("online", () => { for (const s of sheets.values()) { s.rejected.clear(); s.retried = false; } notify(); });
 const queue = new Set<string>();
 let running = 0;
 export function warmPics(list: string[]): void {
