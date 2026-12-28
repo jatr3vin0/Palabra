@@ -348,7 +348,16 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
         if (outcome === null) { presented.add(id); if (stageOf(id) === 0) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
         answered(w, outcome, false, assisted);
       },
-      practice: (id, ok) => { if(pack) pack.answer(byId.get(id)??pack.find(id),ok); tried.add(id); if (!ok) retry.add(id); },
+      practice: (id, ok) => {
+        const w=byId.get(id) ?? pack?.find(id);
+        if(!w) return;
+        // A guided move belongs in the result history, never in mastery.
+        pack?.answer(w,ok);
+        record(w.id,ok,true,2);
+        note(w,ok);
+        tried.add(w.id);
+        if (!ok) retry.add(w.id);
+      },
       introduce: es => {
         const w=lookup(es);
         if (w && stageOf(w.id) === 0) { markSeen(w.id); onAnswer(w.id, true, { game, meet: true }); }

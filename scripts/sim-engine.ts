@@ -1,7 +1,7 @@
 // Regression checks for the real store, including saves made before due dates.
 import assert from "node:assert/strict";
 import { GAMES } from "../src/quest/games";
-import { distinct, roadVocabulary, lessonBank, lessonFor, readyPhrases } from "../src/quest/lesson";
+import { distinct, lessonFor, readyPhrases } from "../src/quest/lesson";
 import { GAP, isNew, learned, newCard, review } from "../src/quest/srs";
 import { ALL_WORDS } from "../src/quest/words";
 import * as st from "../src/quest/store";
@@ -86,23 +86,29 @@ let boards = 0;
 for (const game of GAMES) for (let level=1; level<=10; level++) {
   st.resetAll();
   if (game.id === "frases") readyPhrases(() => true);
-  const l = lessonFor(game.id);
+  const l = lessonFor(game.id,{level});
   assert(l,game.id);
   assert(l.items.length <= 4);
   for (const w of l.items) st.introduceForm(w);
-  const opening = lessonBank(game.id);
+  let deal=l.pack!;
+  const opening = deal.words;
   assert.equal(opening.length,4,game.id);
   assert(opening.every(w=>l.items.some(o=>o.es===w.es)),game.id);
   assert.equal(st.pickWords(4,opening).length,4,game.id);
-  if (game.id === "frases") continue; // separate sentence pool
+  if (game.id === "frases") {
+    assert(deal.sentences.length>=2);
+    assert.deepEqual(new Set(deal.sentences.flatMap(p=>p.parts)),new Set(opening));
+    continue;
+  }
   const n = game.id === "parejas" ? 3+Math.floor((level-1)/3) : game.id === "conecta" || game.id === "bandejas" ? 5 : 3;
   // Also check the full-size later board after a second lesson.
   if (n>4) {
-    const more = lessonFor(game.id);
+    const more = lessonFor(game.id,{level});
     assert(more && more.items.length<=4);
     for (const w of more.items) st.introduceForm(w);
+    deal=more.pack!;
   }
-  const board = st.pickWords(n,lessonBank(game.id));
+  const board = deal.deal(n,[],deal.room);
   assert.equal(board.length,n);
   assert(!isNew(st.rec(board[0].id)),game.id);
   if (["parejas","conecta","bandejas"].includes(game.id)) assert(board.every(w => !isNew(st.rec(w.id))), game.id);
@@ -146,21 +152,24 @@ for (const gap of [7,60]) {
   clock += gap*GAP[2];
   // This is the returning-player case. Their first lesson preceded the gap.
   const lesson = lessonFor("simon")!;
-  assert(lesson.again); assert.equal(lesson.items.length,4); // all four Simón pads must now be reintroduced
-  assert(lesson.items.every(w=>w.emoji && !isNew(st.rec(w.id)) && st.stageOf(w.id)===0));
-  for (const w of lesson.items) st.markSeen(w.id);
-  const first = st.pickWords(4)[0];
-  assert(lesson.items.includes(first)); assert.equal(st.stageOf(first.id),1);
-  st.record(first.id,false,false,4); assert.equal(st.stageOf(first.id),0);
+  // A long absence now starts with a blind listen across the entire level.
+  const recap=lesson.pack!;
+  assert.equal(lesson.items.length,0); assert.equal(recap.fresh.length,0);
+  assert.equal(recap.review.length,8);
+  assert(recap.review.every(w=>w.emoji && !isNew(st.rec(w.id)) && st.stageOf(w.id)===0));
+  const first=recap.review[0];
+  for(const w of recap.review) recap.practice(w,w!==first,6);
+  assert.equal(recap.deal(4,[],8)[0].id,first.id);
+  assert.equal(st.stageOf(first.id),0);
   assert(!learned(st.rec(first.id)));
   const misses = {...st.rec(first.id)};
   st.record(first.id,true,false,4); assert.deepEqual(st.rec(first.id),misses);
   st.flushMastery(); st.rereadStore();
   const replay = lessonFor("piedras")!;
-  assert.equal(replay.items[0].id,first.id);
-  for (const w of replay.items) st.markSeen(w.id);
-  assert.equal(st.stageOf(first.id),1);
-  st.record(first.id,true,false,4); assert(!learned(st.rec(first.id)));
+  assert.equal(replay.pack!.review[0].id,first.id);
+  assert.equal(replay.items.length,0);
+  replay.pack!.practice(first,true,6);
+  assert(!learned(st.rec(first.id)));
 }
 console.log("Passed partial credit, board redraw, exam, 30-hour, 7-day and 60-day return checks");
 
@@ -193,7 +202,7 @@ for (let k=0;k<40;k++) {
   assert(shown.length<=6 && shown.length>=2,"path "+k);
   assert.equal(distinct(shown,6).length,shown.length,"path clash "+k);
   shown.forEach(st.introduceForm);
-  st.startRoadBank(roadVocabulary(k));
+  st.startRoadBank(l.pack!.words);
   assert.deepEqual(st.roadResults(shown), [], "no preview-only results");
   st.record(shown[0].id, false, false, 3);
   st.record(shown[0].id, true, false, 3);
@@ -220,7 +229,7 @@ for (const game of GAMES) {
   for (let level = 1; level <= 10; level++) {
     st.S().route = level <= 5 ? 0 : 39;
     if (game.id === "frases") readyPhrases(() => false); // fixed first sentences
-    const lesson = lessonFor(game.id, { focus });
+    const lesson = lessonFor(game.id, { focus,level });
     const newItems = lesson?.items ?? [];
     assert(newItems.length <= 4);
     const key = (w: {id:string; es:string}) => w.id + "|" + w.es;
@@ -228,7 +237,7 @@ for (const game of GAMES) {
       st.introduceForm(w);
       previouslyShown.add(key(w));
     }
-    const bank = lessonBank(game.id, focus);
+    const bank = lesson!.pack!.words;
     assert(bank.length >= 4, game.id+" "+level+" short launch bank");
     for (const w of bank) assert(previouslyShown.has(key(w)), game.id+" unknown "+w.es);
     for (let i = 0; i < 9; i++) {

@@ -63,17 +63,6 @@ export function distinct(ws: Word[], n: number): Word[] {
 export function learnedPictures(): Word[] {
   return forms([...pool(), ...controls]).filter(w => w.emoji && introduced(w) && stageOf(w.id) > 0);
 }
-// Copy once at launch. No level-up, in-game encounter or stale mission can enlarge a running game.
-export function lessonBank(id: string, focus?: Word[] | null): Word[] {
-  if (id === "frases") return PHRASES.filter(p => introduced(p) || !p.id.startsWith("ph-")) as Word[];
-  const learned = learnedPictures();
-  const local = focus?.filter(w => introduced(w) && w.emoji && stageOf(w.id) > 0) ?? [];
-  return distinct(local, 4).length === 4 ? local : forms([...local, ...learned]);
-}
-export function roadVocabulary(k: number): Word[] {
-  const plan = roadPlan(k);
-  return forms([...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...learnedPictures()]).filter(introduced);
-}
 // A level offers a number of answer slots. A short bank can recur within those
 // slots, but increasing the level must never admit an extra word mid-run.
 export function levelRoom(id: string, level: number, road?: number) {
@@ -84,7 +73,7 @@ export function levelRoom(id: string, level: number, road?: number) {
 }
 function known(w:Word) {
   const c=rec(w.id);
-  return introduced(w) || (!c.lesson?.length && !!(c.right || c.wrong || c.s));
+  return introduced(w) || (!c.lesson?.length && !!(c.right || c.wrong));
 }
 const usable=(w:Word)=>!!w.es && w.es.length<=22 && (!hasClip("hola") || hasClip(w.es));
 const date=/^(el |la )?(lunes|martes|miércoles|jueves|viernes|sábado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|hoy|ayer|mañana|calendario|fecha|semana|mes|día|año|reloj|hora|minuto|segundo)$/;
@@ -131,7 +120,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const available=pool();
   const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS]);
   const count=o.boundary ? 0 : lessonRoom();
-  const old=all.filter(w=>known(w)&&usable(w));
+  const old=all.filter(w=>(known(w) || (o.boundary && rec(w.id).s)) && usable(w));
   const viable:Word[]=[];
   for(const w of old) if(w.emoji && fits(w,viable)){viable.push(w);if(viable.length===4)break;}
   // Start with enough different cards to play, even on an empty old save.
@@ -141,7 +130,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const now=Date.now();
   const rank=(w:Word)=>{
     const c=rec(w.id);
-    return (c.refresh?1e6:0)+(c.wrong&&!c.streak?1e5:0)+(c.due<=now?1e4:0)+(localIDs.has(w.id)?1000:0)+priority(c,now,0);
+    return (c.refresh==="retry"?2e6:c.refresh?1e6:0)+(c.wrong&&!c.streak?1e5:0)+(c.due<=now?1e4:0)+(localIDs.has(w.id)?1000:0)+priority(c,now,0);
   };
   const reviews=shuffle(old).map(w=>({w,rank:rank(w)})).sort((a,b)=>b.rank-a.rank);
   // Interleave commands with the objects of this particular place.
