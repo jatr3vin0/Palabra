@@ -7,10 +7,22 @@ import artJson from "./data/art.json";
 const ART = artJson as unknown as Record<string, [number, number]>;
 const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 const pics = new Map<string, HTMLImageElement | null>(), again = new Map<string, number>();
+// A phone can return a narrower bitmap. Preserve the painted aspect at the
+// destination while sampling only pixels present in the downloaded image.
+const widths = new WeakMap<HTMLImageElement, number>();
+export const paintedWidth = (im: HTMLImageElement) => widths.get(im) ?? im.naturalWidth;
+const wide: Record<string, number> = { city: 1490, cross: 1490, palace: 1491, "palgate-l": 2124,
+  "palgate-p": 1080, worldmap: 860, worldmapwide: 1700 };
 export function artPic(path: string): HTMLImageElement | null {
   const got = pics.get(path); if (got !== undefined) { if (!got && !hush) quiet.delete(path); return got; }
   if (typeof Image === "undefined" || (again.get(path) ?? 0) > Date.now()) return null;
-  pics.set(path, null); const im = new Image(); im.onload = () => pics.set(path, im); im.onerror = () => { pics.delete(path); again.set(path, Date.now() + 900); }; im.src = `${base()}${path}.webp`; return null;
+  pics.set(path, null); const im = new Image(); im.onload = () => {
+    const name = path.slice(path.indexOf("/") + 1);
+    const width = path.startsWith("bg/") ? wide[name] ?? (im.naturalHeight === 1000 ? 1792 : 0)
+      : path.startsWith("art/") ? ART[name]?.[0] : 0;
+    if (width && width > im.naturalWidth) widths.set(im, width);
+    pics.set(path, im);
+  }; im.onerror = () => { pics.delete(path); again.set(path, Date.now() + 900); }; im.src = `${base()}${path}.webp`; return null;
 }
 /** How many paintings are on their way right now. */
 export const artComing = (): number => { let n = 0; for (const [p, im] of pics) if (!im && !quiet.has(p)) n++; return n; };
@@ -39,7 +51,7 @@ export function drawArt(g: CanvasRenderingContext2D, name: string, x: number, y:
 /** A wide painting behind everything, as high as the glass and mirrored on both sides, so it never ends; `scroll` moves it. `foot` = where its ground begins to be cut (0..1). */
 export function drawBg(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number, scroll = 0): boolean {
   const im = artPic(`bg/${name}`); if (!im) return false;
-  const s = Math.max(h / im.naturalHeight, w / im.naturalWidth / 2), iw = im.naturalWidth * s, ih = im.naturalHeight * s, mid = x + w / 2 - iw / 2 + scroll;
+  const s = Math.max(h / im.naturalHeight, w / paintedWidth(im) / 2), iw = paintedWidth(im) * s, ih = im.naturalHeight * s, mid = x + w / 2 - iw / 2 + scroll;
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
   for (let k = Math.floor((x - mid) / iw), X = mid + k * iw; X < x + w; k++, X += iw) { if (k & 1) { g.save(); g.translate(X + iw, y + h - ih); g.scale(-1, 1); g.drawImage(im, -0.5, 0, iw + 1, ih); g.restore(); } else g.drawImage(im, X - 0.5, y + h - ih, iw + 1, ih); }
   g.restore(); return true;

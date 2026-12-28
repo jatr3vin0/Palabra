@@ -2,32 +2,41 @@
  * ever gets the original sheet. Rebuild with scripts/inspect/road-fingerprints.py. */
 import checks from "./data/picture-checks.json";
 
-type Spec = { hash: string; labels: string[]; grid: string; probes: Record<number, number[]> };
+type Spec = { hashes: string[]; labels: string[]; grid: string; probes: Record<number, number[]> };
 const specs: Record<string, Spec> = checks;
 export const isOwn = (e: string | undefined): boolean => !!e && /^pic:\d{4}:/.test(e);
 export const isPic = (e: string | undefined): boolean => !!e && e.startsWith("pic:");
 type Hooks = { __PICTO_BASE?: string; __HERO_BASE?: string; __PIC_CSS?: (p: string) => string };
 export const cssUrl = (path: string): string => (window as unknown as Hooks).__PIC_CSS?.(path) ?? `url("${path}")`;
-export function sheetUrl(key: string): string {
+export function sheetUrl(key: string, page = 0): string {
   const hooks = window as unknown as Hooks;
   const path = key === "emo" || key === "signs"
-    ? (hooks.__HERO_BASE || "/hero/") + (key === "emo" ? "emo" : "road/signs")
+    ? (hooks.__HERO_BASE || "/hero/") + (key === "emo" ? "emo" + (page ? page + 1 : "") : "road/signs")
     : (hooks.__PICTO_BASE || "/pictos/") + "s" + key;
-  return `${path}.webp?v=${specs[key].hash}`;
+  return `${path}.webp?v=${specs[key].hashes[page]}`;
 }
 
 // Max channel difference in 8x8 premultiplied RGBA. Averaging avoids reliance
 // on the browser's resampling filter. Extra samples distinguish reused paintings.
 function matches(data: Uint8ClampedArray, size: number, grid: string, index: number, probes?: number[]) {
-  const block = size / 8, totals = new Float64Array(256);
-  for (let y = 0, j = 0; y < size; y++) for (let x = 0; x < size; x++, j += 4) {
-    const n = (Math.floor(y / block) * 8 + Math.floor(x / block)) * 4, a = data[j + 3];
-    totals[n] += data[j] * a; totals[n + 1] += data[j + 1] * a;
-    totals[n + 2] += data[j + 2] * a; totals[n + 3] += a * 255;
+  // Accumulate one block at a time. Avoid two divisions and a grid lookup
+  // per pixel when checking all the icons on the first frame.
+  const block = size / 8, norm = block * block * 255;
+  let n = index * 256;
+  for (let y = 0; y < size; y += block) for (let x = 0; x < size; x += block) {
+    let r = 0, g = 0, b = 0, alpha = 0;
+    for (let row = y; row < y + block; row++) {
+      const start = (row * size + x) * 4;
+      for (let j = start; j < start + block * 4; j += 4) {
+        const a = data[j + 3];
+        r += data[j] * a; g += data[j + 1] * a; b += data[j + 2] * a; alpha += a;
+      }
+    }
+    if (Math.abs(Math.round(r / norm) - grid.charCodeAt(n++)) > 4 ||
+        Math.abs(Math.round(g / norm) - grid.charCodeAt(n++)) > 4 ||
+        Math.abs(Math.round(b / norm) - grid.charCodeAt(n++)) > 4 ||
+        Math.abs(Math.round(alpha * 255 / norm) - grid.charCodeAt(n++)) > 4) return false;
   }
-  const norm = block * block * 255;
-  for (let n = 0; n < 256; n++)
-    if (Math.abs(Math.round(totals[n] / norm) - grid.charCodeAt(index * 256 + n)) > 4) return false;
   if (probes) for (let n = 0; n < probes.length; n += 2) {
     const i = probes[n], v = Math.round(data[i] * data[i | 3] / 255);
     if (Math.abs(v - probes[n + 1]) > 4) return false;
@@ -38,32 +47,37 @@ function matches(data: Uint8ClampedArray, size: number, grid: string, index: num
 type Tile = { canvas: HTMLCanvasElement; url?: string };
 type Sheet = {
   cells: Map<number, Tile>; wanted: Set<number>; rejected: Set<number>;
-  grid: string; source?: HTMLImageElement; loading?: Promise<void>; retried: boolean;
+  grid: string; source?: HTMLImageElement[]; loading?: Promise<void>; retried: boolean;
 };
 const sheets = new Map<string, Sheet>();
 const listeners = new Set<() => void>();
 export function onPicture(f: () => void) { listeners.add(f); return () => { listeners.delete(f); }; }
 const notify = () => { for (const f of listeners) f(); };
 let nonce = 0;
-function download(key: string, fresh: boolean): Promise<HTMLImageElement> {
+function download(key: string, fresh: boolean, page: number): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const im = new Image();
     const timeout = window.setTimeout(reject, 6000);
     im.onload = () => { clearTimeout(timeout); resolve(im); };
     im.onerror = () => { clearTimeout(timeout); reject(); };
-    im.src = sheetUrl(key) + (fresh ? `&retry=${Date.now()}-${++nonce}` : "");
+    im.src = sheetUrl(key, page) + (fresh ? `&retry=${Date.now()}-${++nonce}` : "");
   });
 }
 function cut(key: string, sheet: Sheet, index: number): boolean {
-  const im = sheet.source!, size = key === "emo" ? 128 : key === "signs" ? 96 : 192;
-  const cols = key === "emo" ? 20 : 12, spec = specs[key];
-  if (im.naturalWidth !== cols * size || im.naturalHeight !== Math.ceil(spec.labels.length / cols) * size) return false;
+  const spec = specs[key];
+  const size = key === "emo" ? 128 : key === "signs" ? 96 : 192;
+  const cols = key === "emo" ? 5 : key === "signs" ? 6 : 3;
+  const page = key === "emo" ? Math.floor(index / 90) : 0;
+  const im = sheet.source![page], local = index - page * 90;
+  const rows = key === "emo" ? Math.min(18, Math.ceil((spec.labels.length - page * 90) / cols))
+    : key === "signs" ? Math.ceil(spec.labels.length / cols) : 4;
+  if (!im || im.naturalWidth !== cols * size || im.naturalHeight !== rows * size) return false;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const g = canvas.getContext("2d", { willReadFrequently: true });
   if (!g) return false;
   // Clip at native resolution, never ask a phone to scale and crop together.
-  g.drawImage(im, -(index % cols) * size, -Math.floor(index / cols) * size);
+  g.drawImage(im, -(local % cols) * size, -Math.floor(local / cols) * size);
   if (!matches(g.getImageData(0, 0, size, size).data, size, sheet.grid, index, spec.probes[index])) {
     canvas.width = 0;
     return false;
@@ -74,7 +88,7 @@ function cut(key: string, sheet: Sheet, index: number): boolean {
 async function load(key: string, sheet: Sheet) {
   for (;;) {
     try {
-      sheet.source ??= await download(key, sheet.retried);
+      sheet.source ??= await Promise.all(specs[key].hashes.map((_, page) => download(key, sheet.retried, page)));
       if (sheets.get(key) !== sheet) return;
       for (const i of sheet.wanted) if (cut(key, sheet, i)) sheet.wanted.delete(i);
     } catch { /* timeout, network failure or unreadable canvas */ }

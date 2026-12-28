@@ -16,9 +16,9 @@ const album=fragment('EngageUI.tsx',/<Pic e=\{w.emoji\} px=\{34\} \/>/)
 const result=fragment('ResultPage.tsx',/<Pic e=\{w.emoji\} px=\{wide[^>]+\/>/)
 const road=fragment('paths/link.ts',/paint: \(c: CanvasRenderingContext2D, x:[^\n]+=> drawPic\([^\n]+\),/)
 const {createHash}=require('node:crypto')
-for(const [s,v] of Object.entries(meta)){
-  const file=s==='emo'?'hero/emo':s==='signs'?'hero/road/signs':'pictos/s'+s
-  assert.equal(createHash('sha256').update(fs.readFileSync('public/'+file+'.webp')).digest('hex').slice(0,16),v.hash,file)
+for(const [s,v] of Object.entries(meta))for(const [page,hash] of v.hashes.entries()){
+  const file=s==='emo'?'hero/emo'+(page?page+1:''):s==='signs'?'hero/road/signs':'pictos/s'+s
+  assert.equal(createHash('sha256').update(fs.readFileSync('public/'+file+'.webp')).digest('hex').slice(0,16),hash,file)
 }
 const names=new Map(require('../../src/quest/data/vocab5000.json').map(w=>[w.id,w.es]))
 for(const [id,[s,i]] of Object.entries(require('../../src/quest/data/pictos-atlas.json')))assert.equal(meta[s].labels[i],names.get(id))
@@ -55,9 +55,9 @@ const damage = Object.fromEntries(['size','squeeze','shift','old'].map(k=>[k,k==
 from PIL import Image,ImageChops
 import sys
 im=Image.open('public/pictos/s1100.webp')
-if '${k}'=='size': im=im.resize((1320,192))
+if '${k}'=='size': im=im.resize((330,768))
 if '${k}'=='squeeze':
-    small=im.resize((1320,192)); im.paste(small)
+    small=im.resize((330,768)); im.paste(small)
 if '${k}'=='shift': im=ImageChops.offset(im,-192,0)
 im.save(sys.stdout.buffer,'PNG')
 `])]))
@@ -67,7 +67,7 @@ async function fixture(b,wide,bad,once=false){
   await p.route('http://localhost/**',r=>{
     const url=new URL(r.request().url()), name=url.pathname.slice(1)
     if(!name)return r.fulfill({contentType:'text/html',body:'<meta name="viewport" content="width=device-width,initial-scale=1"><style>*{margin:0}main{display:flex;flex-wrap:wrap;align-items:start}</style><main></main>'})
-    if(!/^(master|pictos|hero)\/(s\d+|emo|road\/signs)\.webp$/.test(name))return r.abort()
+    if(!/^(master|pictos|hero)\/(s\d+|emo[2-4]?|road\/signs)\.webp$/.test(name))return r.abort()
     if(name==='pictos/s1100.webp'){
       urls.push(url.href)
       if(bad&&(!once||urls.length===1))return r.fulfill({body:damage[bad],contentType:bad==='old'?'image/webp':'image/png'})
@@ -119,7 +119,7 @@ async function faults(b,red){
       assert.equal(new Set(urls).size,2,JSON.stringify(urls))
       assert.equal(result.valid,once,bad)
       assert.equal(result.painted,once,bad)
-      assert(urls.every(url=>url.includes('?v='+meta[1100].hash)))
+      assert(urls.every(url=>url.includes('?v='+meta[1100].hashes[0])))
       if(!once){
         assert.equal(result.text,'izquierda');assert.equal(result.dom,'izquierda')
         const replacement=await p.evaluate(async()=>{
@@ -142,6 +142,7 @@ async function main(){
       await faults(b,red)
       if(!red){
         await phone(b)
+        await phone(b,true)
         console.log(browser,'4 spoiled sheets rejected, 4 repeat downloads recovered')
         const {p}=await fixture(b,false)
         try{await distances(p,browser)}finally{await p.close()}
@@ -160,10 +161,11 @@ async function render(batch) {
     const im=new Image()
     im.src='/master/s'+key+'.webp'
     await im.decode()
+    if(im.width!==576||im.height!==768)throw Error("wrong master size "+key)
     const g=canvas(im.width,im.height);g.drawImage(im,0,0)
     return Array.from({length:n},(_,i)=>{
       const master=canvas(192,192)
-      master.putImageData(g.getImageData(i*192,0,192,192),0,0)
+      master.putImageData(g.getImageData((i%3)*192,Math.floor(i/3)*192,192,192),0,0)
       return {key,i,e:'pic:'+key+':'+i,master:master.canvas}
     })
   }))
@@ -313,14 +315,14 @@ async function distances(p,browser){
 }
 
 // Run the actual phone bundle resolver, including an old pack on first hit.
-async function phone(b){
+async function phone(b,versioned=false){
   const {p}=await fixture(b,false)
   try{
     const file=fs.readFileSync('public/pictos/s1100.webp')
     const old=damage.old
     let indexes=0
     const packs=[]
-    await p.route('**/pictures.json*',r=>r.fulfill({json:{at:{'pictos/s1100.webp':[0,0,++indexes===1?old.length:file.length]}}}))
+    await p.route('**/pictures.json*',r=>r.fulfill({json:{versions:versioned?['pack-version']:undefined,at:{'pictos/s1100.webp':[0,0,++indexes===1?old.length:file.length]}}}))
     await p.route('**/p/000.webp*',r=>{
       packs.push(r.request().url())
       return r.fulfill({body:packs.length===1?old:file,contentType:'image/webp'})
@@ -334,7 +336,7 @@ async function phone(b){
     })
     assert(ok,JSON.stringify({indexes,packs}))
     assert.equal(indexes,2)
-    assert(packs[0].endsWith('?v='+meta[1100].hash)&&packs[1].includes('&retry='))
+    assert(packs[0].endsWith('?v='+(versioned?'pack-version':meta[1100].hashes[0]))&&packs[1].includes('&retry='))
   }finally{await p.close()}
 }
 main().catch(e=>{console.error(e.message.slice(0,550),e.stack.split("\n").slice(-4));process.exitCode=1})

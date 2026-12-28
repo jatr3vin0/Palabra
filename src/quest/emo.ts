@@ -1,11 +1,11 @@
 /**
  * NO PHONE EMOJI IN THE GAMES. Whatever game or road writes an emoji on a canvas (fillText), our own small painting of the same thing is drawn there instead:
- * same place, same size. One sheet (public/hero/emo.webp, 128 px cells), one table (data/emo.json), both made by scripts/art/emo.py from scripts/art/emo.txt.
+ * same place, same size. Four pages (public/hero/emo*.webp, 128 px cells), one table (data/emo.json), both made by scripts/art/emo.py from scripts/art/emo.txt.
  * An emoji without a painting, or a sheet still on its way, stays what it was.
  */
 import emoJson from "./data/emo.json";
 import { cellBackground, checkedCell, prepareSheet, sheetUrl } from "./pictos";
-const CELL = 128, COLS = 20, MAP = emoJson as Record<string, number>;
+const CELL = 128, COLS = 5, MAP = emoJson as Record<string, number>;
 const HAS = /[\u231A-\u23FF\u2600-\u27BF\u2B50\u2B55]|[\uD83C-\uD83E]/, ONE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu;
 type Bit = string | number;
 const cut = new Map<string, Bit[] | null>();
@@ -31,7 +31,7 @@ function bits(t: string): Bit[] | null {
   const v = any ? out : null; cut.set(t, v); return v;
 }
 export const emoCell = (e: string): number | undefined => MAP[e.replace(/\uFE0F/g, "")];
-export const emoSheet = { cell: CELL, cols: COLS, cells: 1 + Math.max(...Object.values(MAP).map((n) => (n < 0 ? -1 - n : n))), src: () => sheetUrl("emo") };
+export const emoSheet = { cell: CELL, cols: COLS, cells: 1 + Math.max(...Object.values(MAP).map((n) => (n < 0 ? -1 - n : n))), src: (page = 0) => sheetUrl("emo", page) };
 /** For pages (paint/jsx-runtime.ts): the pieces of a text, null when nothing in it is painted. */
 const pieces = new Map<string, ({ n: number; e: string } | string)[] | null>();
 export function emoBits(t: string): ({ n: number; e: string } | string)[] | null {

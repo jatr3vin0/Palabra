@@ -30,13 +30,13 @@
     <script>
 window.__HERO_BASE='hero/';window.__PICTO_BASE='pictos/';
 // The pictures come in bundles too (scripts/link/packs.py): this page may hold 512 files, the game has about 1,400 pictures. Every <img>, canvas picture and CSS picture asks here.
-{const got=[],url={},css={},nap=k=>new Promise(r=>setTimeout(r,k)),table=(async()=>{for(;;)try{const r=await fetch('pictures.json');if(!r.ok)throw 0;return(await r.json()).at}catch{await nap(900)}})();
- const pull=p=>got[p]??=(async()=>{for(let t=3;;)try{const r=await fetch('p/'+String(p).padStart(3,'0')+'.webp');if(!r.ok)throw 0;return await r.blob()}catch(e){if(!--t){delete got[p];throw e}await nap(700)}})();
+{const got=[],url={},css={},nap=k=>new Promise(r=>setTimeout(r,k)),table=(async()=>{for(;;)try{const r=await fetch('pictures.json?v=@@PICTURES');if(!r.ok)throw 0;return await r.json()}catch{await nap(900)}})();
+ const pull=(p,version)=>got[p]??=(async()=>{for(let t=3;;)try{const r=await fetch('p/'+String(p).padStart(3,'0')+'.webp'+(version?'?v='+version:''));if(!r.ok)throw 0;return await r.blob()}catch(e){if(!--t){delete got[p];throw e}await nap(700)}})();
  // Keep the version on bundle requests. A failed cell reloads both the index and the pack.
  const pic=u=>url[u]??=(async()=>{const [key,q]=u.split('?'),fresh=q?.includes('retry=');
-  const index=fresh?(await(await fetch('pictures.json?'+q,{cache:'reload'})).json()).at:await table;
-  const a=index[key];if(!a)throw 0;
-  const pack=q?await pullVersion(a[0],q):await pull(a[0]);
+  const index=fresh?await(await fetch('pictures.json?'+q,{cache:'reload'})).json():await table;
+  const a=index.at[key];if(!a)throw 0;const version=index.versions?.[a[0]];
+  const pack=fresh||(!version&&q)?await pullVersion(a[0],q):await pull(a[0],version);
   return URL.createObjectURL(pack.slice(a[1],a[1]+a[2],'image/webp'))})().catch(e=>{delete url[u];throw e});
  const pullVersion=async(p,q)=>{const r=await fetch('p/'+String(p).padStart(3,'0')+'.webp?'+q,{cache:q.includes('retry=')?'reload':'default'});if(!r.ok)throw 0;return r.blob()};
  const ours=u=>/^(hero|pictos)\//.test(u),P=HTMLImageElement.prototype,D=Object.getOwnPropertyDescriptor(P,'src'),A=Element.prototype.setAttribute;

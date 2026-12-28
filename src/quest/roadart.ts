@@ -4,7 +4,7 @@
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
 import { checkedCell, prepareSheet } from "./pictos";
-import { artPic, drawBg, drawGround, groundPattern } from "./art";
+import { paintedWidth, artPic, drawBg, drawGround, groundPattern } from "./art";
 import artJson from "./data/art.json";
 import { drawCast } from "./cast";
 import { chasm } from "./games/paint";
@@ -74,8 +74,8 @@ function back(g: G, w: number, h: number, road: number, room: number, scroll: nu
 /** The land at the end of a road that runs away from us: its horizon stands on the line `y`. */
 function far(g: G, w: number, y: number, road: number, room: number, scroll: number): boolean {
   const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false;
-  const at = HORIZON[road] ?? 0.55, iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
-  g.drawImage(im, 0, 0, iw, part, x, y - ih * at * s, W, part * s); return true;
+  const at = HORIZON[road] ?? 0.55, iw = paintedWidth(im), ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
+  g.drawImage(im, 0, 0, im.naturalWidth, part, x, y - ih * at * s, W, part * s); return true;
 }
 /** Roads that run away from us: [the land on both sides, the road itself, the light over them, the haze where they meet the sky]. */
 const RUN: Record<number, [land: string, road: string, light: string, haze: string]> = {
@@ -123,7 +123,7 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
  */
 function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
   const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
-  const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / iw, up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
+  const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / paintedWidth(im), up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
   const rim: { x: number; y: number; l: number }[] = [], nA = Math.max(2, Math.round(wide / 0.4)), jx = Math.min(0.16, wide * 0.1), bump = look === "roof" ? 0.2 : 0.08;
   for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? (rnd(i * 3.1 + a) > 0.72 ? 0.42 : rnd(i * 5.3 + a) * 0.12) : 0)));
   const edge = (dy: number, start: boolean) => rim.forEach((q, i) => { if (!i) { if (start) g.moveTo(q.x, q.y + dy * q.l); return; } const o = rim[i - 1], c = p(a + (wide * (i - 0.5)) / nA, 0, from + bump); g.quadraticCurveTo(c.x, Math.min(o.y, q.y) - Math.abs(c.y - rim[0].y) * 1.3 + dy * q.l, q.x, q.y + dy * q.l); }); // round tile ends, some are gone
@@ -152,7 +152,7 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
 }
 /** A cut through the ground, seen from the front: broken edge on top, earth, stones or lava rock going down into the dark. `ox` = how far the road has scrolled. */
 function face(g: G, look: "roof" | "earth" | "stone" | "lava", x: number, y: number, w: number, h: number, ox = 0, part = 1): boolean {
-  const im = artPic(`art/edge-${look}`); if (!im) return false; const all = h / part, W = (all * im.naturalWidth) / im.naturalHeight; g.save(); g.beginPath(); g.rect(x, y - h * 0.04, w, h * 1.04); g.clip();
+  const im = artPic(`art/edge-${look}`); if (!im) return false; const all = h / part, W = (all * paintedWidth(im)) / im.naturalHeight; g.save(); g.beginPath(); g.rect(x, y - h * 0.04, w, h * 1.04); g.clip();
   for (let X = x - (((ox % W) + W) % W); X < x + w; X += W) g.drawImage(im, X, y - h * 0.04, W + 0.6, all * 1.06); g.restore(); return true;
 }
 /** A crack or pit across the way, seen a little from above: the far wall (`face`), and the broken rim of the near side in front of it. */
@@ -180,7 +180,7 @@ function lane(g: G, road: number, w: number, h: number, top: { l: number; r: num
 }
 /** A flood that rolls towards us, from one side of the glass to the other: its foot on `y`, `high` points tall. Two rows of the painted wave, the front one a little lower and faster. */
 function wave(g: G, w: number, y: number, high: number, t: number): boolean {
-  const im = artPic("art/wave-front"); if (!im) return false; const W = (high * im.naturalWidth) / im.naturalHeight; g.save();
+  const im = artPic("art/wave-front"); if (!im) return false; const W = (high * paintedWidth(im)) / im.naturalHeight; g.save();
   for (const [k, dy, v] of [[1, -high * 0.16, -0.07], [0.86, 0, 0.11]] as const) { const D = W * k, H = high * k, o = (((t * v * W) % (2 * D)) + 2 * D) % (2 * D), up = Math.sin(t * 3 + k * 9) * high * 0.03; for (let i = -1; i * D - o < w + D; i++) { const X = i * D - o; if (X + D < 0) continue; if (((i % 2) + 2) % 2) { g.save(); g.translate(X + D, 0); g.scale(-1, 1); g.drawImage(im, -0.5, y - H + dy + up, D + 1, H); g.restore(); } else g.drawImage(im, X - 0.5, y - H + dy + up, D + 1, H); } }
   const d = g.createLinearGradient(0, y - high * 0.16, 0, y + high * 0.1); d.addColorStop(0, "rgba(255,255,255,0)"); d.addColorStop(0.6, "rgba(235,250,255,.75)"); d.addColorStop(1, "rgba(235,250,255,0)"); g.fillStyle = d; g.fillRect(0, y - high * 0.16, w, high * 0.26); g.restore(); return true; // the foam it pushes before it
 }

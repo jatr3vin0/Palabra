@@ -15,7 +15,16 @@ const [W,H]=O==="p"?[393,750]:O==="l"?[741,323]:O.split("x").map(Number);const p
 const coach=JSON.parse(fs.readFileSync(R+"COACH.json","utf8"));
 (async()=>{const b=process.env.BROWSER==='webkit'?await webkit.launch():await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DPR||(every>0?1:.4)),hasTouch:true,isMobile:true});const errs=[];p.on("requestfailed",r=>{if(process.env.NETLOG)console.log("request failed",r.url(),r.failure())});p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>m.type()=="error"&&!/404/.test(m.text())&&errs.push(m.text().slice(0,200)));
 await p.route(/voice-clips\/.*/,r=>{const f=ROOT+"/public/"+decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\//,''));if(/manifest\.json/.test(f)){const m=JSON.parse(fs.readFileSync(f.split('?')[0]));const any=m.clips.narrator['¡Agáchate!'];if(!process.env.EAR&&!process.env.FILM)for(const l of coach)m.clips.narrator[l]??=any;return r.fulfill({json:m})}return fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404})});
-for(const d of ['hero','pictos','icons'])await p.route(new RegExp('81\\d\\d/'+d+'/'),r=>{const f=ROOT+"/public"+decodeURIComponent(new URL(r.request().url()).pathname);return fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404})});
+if(process.env.SQUEEZE){
+ await p.setExtraHTTPHeaders({'X-Screen-Width':process.env.SQUEEZE})
+ p.on('response',r=>{
+  const path=new URL(r.url()).pathname
+  if(r.headers()['x-squeezed'] && /^\/(pictos|hero\/(pose|emo|road\/signs))/.test(path)){
+   console.error('resized cell sheet',path);process.exitCode=1
+  }
+ })
+}
+else for(const d of ['hero','pictos','icons'])await p.route(new RegExp('81\\d\\d/'+d+'/'),r=>{const f=ROOT+"/public"+decodeURIComponent(new URL(r.request().url()).pathname);return fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404})});
 if(process.env.FIT&&k>1)await p.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}}); // measuring needs no 3D scenery: the hero stands in the same place
 await p.addInitScript(()=>{window.__people={};let vt=1000,q=[],id=0;const raf=window.requestAnimationFrame.bind(window);performance.now=()=>vt;window.requestAnimationFrame=f=>{q.push([++id,f]);return id};window.cancelAnimationFrame=i=>{q=q.filter(x=>x[0]!==i)};window.frames_=(n,dt=16.7)=>{while(n--){vt+=dt;const c=q;q=[];for(const [,f] of c)f(vt)}};window.__pathSeed=1;
  window.said=[];HTMLMediaElement.prototype.play=function(){said.push(String(this.currentSrc||this.src));setTimeout(()=>{this.dispatchEvent(new Event('playing'));setTimeout(()=>{this.onended&&this.onended(new Event('ended'));this.dispatchEvent(new Event('ended'))},20)},2);return Promise.resolve()}});

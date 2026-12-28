@@ -29,7 +29,7 @@ const [packs,bank,art]=JSON.parse(execFileSync('bun',['-e',`
     const size=+sheet>=1000?192:96
     for(const i of cells){
      c.clearRect(0,0,24,24)
-     c.drawImage(im,i%12*size,Math.floor(i/12)*size,size,size,0,0,24,24)
+     c.drawImage(im,i%(im.naturalWidth/size)*size,Math.floor(i/(im.naturalWidth/size))*size,size,size,0,0,24,24)
      const pixels=c.getImageData(0,0,24,24).data
      if(!pixels.some((v,j)=>j%4===3&&v>32))bad.push([sheet,i])
     }

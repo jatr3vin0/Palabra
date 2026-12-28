@@ -13,7 +13,7 @@ ALL = json.load(open(sys.argv[1])); own = [w for w in ALL if w["pic"].startswith
 W = [w for w in own if w["es"] in only.split(",")] if only else [w for w in own if opt("--from", 0) <= w["n"] < opt("--to", 99999)]
 sheets = {s: Image.open(f"{ROOT}/public/pictos/s{s}.webp").convert("RGBA") for s in {w["pic"].split(":")[1] for w in W}}; random.seed(7)
 def png(w):
-    _, s, i = w["pic"].split(":"); i = int(i); x, y = i % 12 * 192, i // 12 * 192; c = sheets[s].crop((x, y, x + 192, y + 192)); o = Image.new("RGB", (208, 208), "#eef4f6"); o.paste(c, (8, 8), c); o = o.resize((128, 128), Image.LANCZOS); b = io.BytesIO(); o.save(b, "PNG"); return base64.b64encode(b.getvalue()).decode()
+    _, s, i = w["pic"].split(":"); i = int(i); x, y = i % 3 * 192, i // 3 * 192; c = sheets[s].crop((x, y, x + 192, y + 192)); o = Image.new("RGB", (208, 208), "#eef4f6"); o.paste(c, (8, 8), c); o = o.resize((128, 128), Image.LANCZOS); b = io.BytesIO(); o.save(b, "PNG"); return base64.b64encode(b.getvalue()).decode()
 usd = []
 def ask(parts):
     body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "thinkingConfig": {"thinkingLevel": "low"}}}

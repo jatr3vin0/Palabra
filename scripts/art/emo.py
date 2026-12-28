@@ -17,9 +17,9 @@ for r in open(f"{R}/scripts/art/emo.txt"):
     elif plain(v) in own: out[k] = own[plain(v)]
     elif "w-" + "".join(c for c in unicodedata.normalize("NFD", v) if not unicodedata.combining(c)) in art: out[k] = "art:w-" + "".join(c for c in unicodedata.normalize("NFD", v) if not unicodedata.combining(c))
     else: no_word.append((e, v))
-# one sheet, 128 px cells, 20 across: public/hero/emo.webp ; emo.json: emoji -> cell (negative = mirrored, -1 - cell)
+# four pages, 128 px cells, 5 across: public/hero/emo{,2,3,4}.webp ; emo.json: emoji -> cell (negative = mirrored, -1 - cell)
 from PIL import Image
-C, COLS = 128, 20
+C, COLS = 128, 5
 cells, index = {}, {}
 for k, v in out.items():
     flip = v.endswith(":flip"); src = v[:-5] if flip else v
@@ -27,11 +27,18 @@ for k, v in out.items():
 sheet = Image.new("RGBA", (C * COLS, C * -(-len(cells) // COLS)))
 for src, n in cells.items():
     if src.startswith("pic:"):
-        _, st, i = src.split(":"); im = Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA"); i = int(i); im = im.crop((i % 12 * 192, i // 12 * 192, i % 12 * 192 + 192, i // 12 * 192 + 192))
+        _, st, i = src.split(":"); im = Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA"); i = int(i); im = im.crop((i % 3 * 192, i // 3 * 192, i % 3 * 192 + 192, i // 3 * 192 + 192))
     else: im = Image.open(f"{R}/public/hero/art/{src[4:]}.webp").convert("RGBA")
     b = im.getchannel("A").point(lambda a: 255 * (a > 30)).getbbox(); im = im.crop(b); k = (C - 6) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     sheet.paste(im, (n % COLS * C + (C - im.width) // 2, n // COLS * C + (C - im.height) // 2))
-sheet.save(f"{R}/public/hero/emo.webp", quality=70, alpha_quality=75, method=6)
+# Keep each decoded page below 4096 pixels in either direction.
+split = 18 * C
+for n, top in enumerate(range(0, sheet.height, split)):
+    name = "emo" if not n else f"emo{n+1}"
+    bottom = min(top + split, sheet.height)
+    page = sheet.crop((0, top, sheet.width, bottom))
+    page.save(f"{R}/public/hero/{name}.webp", quality=70, alpha_quality=75, method=6)
+    print(name, page.size)
 json.dump(index, open(f"{R}/src/quest/data/emo.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print(len(index), "emoji painted,", sheet.size, os.path.getsize(f"{R}/public/hero/emo.webp") // 1024, "KB")
+print(len(index), "emoji painted")
 print("no own picture of the word:", " ".join(f"{e}{v}" for e, v in no_word)); print("not painted yet:", " ".join(f"{e}{v}" for e, v in no_art))

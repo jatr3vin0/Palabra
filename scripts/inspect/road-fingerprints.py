@@ -25,9 +25,20 @@ for key, names in labels.items():
     path = Path("public") / {"emo": "hero/emo.webp", "signs": "hero/road/signs.webp"}.get(key, f"pictos/s{key}.webp")
     image = Image.open(path).convert("RGBa")  # premultiplied, invisible colors have no weight
     size = {"emo": 128, "signs": 96}.get(key, 192)
-    cols = 20 if key == "emo" else 12
+    pages = [path]
+    cols = {"emo": 5, "signs": 6}.get(key, 3)
     count = len(names)
-    assert image.size == (cols * size, ((count + cols - 1) // cols) * size)
+    rows = 4 if key.isnumeric() else (count + cols - 1) // cols
+    if key == "emo":
+        joined = Image.new("RGBa", (cols * size, rows * size))
+        for page, row in enumerate(range(0, rows, 18)):
+            if page:
+                pages.append(path.with_name(f"emo{page+1}.webp"))
+                image = Image.open(pages[-1]).convert("RGBa")
+            assert image.size == (cols * size, min(18, rows-row) * size)
+            joined.paste(image, (0, row * size))
+        image = joined
+    assert image.size == (cols * size, rows * size) and count <= rows * cols
     small = image.resize((cols * 8, image.height // size * 8), Image.Resampling.BOX)
 
     def cell(im, n, side):
@@ -49,7 +60,7 @@ for key, names in labels.items():
             for n, im in ((i, left), (j, right)):
                 probes.setdefault(n, []).extend([offset, im.tobytes()[offset]])
         grids.append(grid)
-    out[key] = dict(hash=hashlib.sha256(path.read_bytes()).hexdigest()[:16],
+    out[key] = dict(hashes=[hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in pages],
                     labels=[names[n] for n in range(count)],
                     grid=base64.b64encode(b"".join(grids)).decode(), probes=probes)
 

@@ -162,6 +162,10 @@ exports.test=async(p,k,o,policy,errs)=>{
    }
    return {}
   },{rotate,turns})
+  if(process.env.SQUEEZE&&[3,12,25,48,77,95].includes(i)){
+   await p.evaluate(()=>{__path.run.debug().blind(false);frames_(1,16)})
+   await p.screenshot({path:process.env.OUT+'/road-'+i+'.jpg',quality:91})
+  }
   end=step.end
   if(step.turn){
    const {width,height}=p.viewportSize()

@@ -5,7 +5,7 @@
  * top of the house the Delectable Mountains. Two parts: the way up to the gate (seen from behind, a tap jumps over it), then the great hall, seen from the front: the hero walks along it with the
  * stick or with a tap, whoever keeps a place offers it in a picture, and it opens when he walks up to it. The open gate on the left leads back to the road.
  */
-import { artPic, artSize, drawArt, warmArt } from "./art";
+import { paintedWidth, artPic, artSize, drawArt, warmArt } from "./art";
 import { tierOf, upgradable } from "./armor";
 import { FOODS, inBag } from "./bag";
 import { drawCast } from "./cast";
@@ -105,7 +105,7 @@ export class PalaceScene implements Scene {
     const wide = stage.wide, W = stage.r - stage.l, H = stage.b - stage.t, im = artPic(wide ? "bg/palgate-l" : "bg/palgate-p"), a = this.at, left = this.way - a;
     const gy = wide ? 0.7 : 0.574, near = this.first ? 1.55 : 0, stop = this.first ? 3.1 : 0; // he sees them, stands still, and goes on
     g.save(); g.translate(stage.l, stage.t); g.fillStyle = "#3a2352"; g.fillRect(0, 0, W, H); if (!im) { g.restore(); return; }
-    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s, top = wide ? (H - ih) * 0.6 : (H - ih) / 2, GX = W / 2, GY = top + ih * gy, G0 = GY - ih * 0.045;
+    const s = Math.max(W / paintedWidth(im), H / im.naturalHeight), iw = paintedWidth(im) * s, ih = im.naturalHeight * s, top = wide ? (H - ih) * 0.6 : (H - ih) / 2, GX = W / 2, GY = top + ih * gy, G0 = GY - ih * 0.045;
     const e = clamp(1 - left / 0.95, 0, 1), z = 1 + a * 0.012 + e * e * 3.4;
     g.save(); g.translate(GX, G0); g.scale(z, z); g.translate(-GX, -G0);
     g.drawImage(im, GX - iw / 2, top, iw, ih);
@@ -144,7 +144,7 @@ export class PalaceScene implements Scene {
     g.fillStyle = "#e8d2a4"; g.fillRect(0, 0, W, H);
     const im = artPic("bg/palace");
     if (im) {
-      const iw = im.naturalWidth, ih = im.naturalHeight, cut = ih * 0.728, bh = Math.max(kerb * 1.04, 470), s = bh / cut, w = iw * s, off = -(cam * 0.42) % (w * 2), gw = band * 3.1;
+      const iw = im.naturalWidth, ih = im.naturalHeight, cut = ih * 0.728, bh = Math.max(kerb * 1.04, 470), s = bh / cut, w = paintedWidth(im) * s, off = -(cam * 0.42) % (w * 2), gw = band * 3.1;
       const lay = (x: number, wd: number, sy: number, sh: number, y: number, h: number, odd: boolean) => { if (x > W || x + wd < 0) return; if (odd) { g.save(); g.translate(x + wd, 0); g.scale(-1, 1); g.drawImage(im, 0, sy, iw, sh, 0, y, wd + 0.5, h); g.restore(); } else g.drawImage(im, 0, sy, iw, sh, x, y, wd + 0.5, h); };
       for (let i = -1; i < 6; i++) lay(off + i * w - w * 0.16, w, 0, cut, kerb - bh, bh, !!(i & 1));
       for (let i = Math.floor(cam / gw); i * gw - cam < W; i++) lay(i * gw - cam, gw, cut, ih - cut, kerb, band, !!(i & 1));
