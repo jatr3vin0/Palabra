@@ -89,6 +89,7 @@ async function play() {
     const limit = 1000 * patience
     const pictures = new Set(),
       notes = {}
+    const reader = require('./reader.cjs')
     const sequence = require('./sequence.cjs')
     while (spent < limit) {
       const s = await p.evaluate(read),
@@ -228,7 +229,7 @@ async function play() {
         const sound = buttons.find((x) => x.option === 'effects')
         if (age === '14' && !s.muted) b = sound || b
         if (age === 'adult' && !tried.has('parent' + visit)) {
-          b = by(/Padres/) || b
+          b = buttons.find((x) => x.a.includes('👪')) || by(/Padres/) || b
           tried.add('parent' + visit)
         }
       }
@@ -262,6 +263,7 @@ async function play() {
       }
       if (view === 'game' && age === '8' && s.g?.n === 0 && rand() < 0.04) b = by(/^Ayuda$/) || b
       if (age === '14') b = buttons.find((x) => x.skip != null) || b
+      if (process.env.READER && (await reader({ s, p, notes, touch, wait, log, spent, fail, by }))) continue
       if (await sequence({ s, notes, fail, touch, wait, log })) continue
       if (st || s.g) {
         const pics = s.pics.filter((x) => x.w > 27),
@@ -341,6 +343,7 @@ async function play() {
     await p.close()
     for (day of plan) {
       if (!day.play) continue
+      if (process.env.MAX_VISITS && visit >= Number(process.env.MAX_VISITS)) break
       try {
         const end = await visitDay()
         seen.add(day.date.slice(0, 7))

@@ -29,6 +29,7 @@ async function phone(age, dir, wide = false) {
     p.setDefaultTimeout(6500)
   })
   await context.addInitScript(require('./sight.cjs'))
+  if (process.env.READER) await context.addInitScript(require('./letters.cjs'))
   // Observe audible clip starts. Never queue, skip or complete media for the app.
   const clips = JSON.parse(fs.readFileSync('public/voice-clips/manifest.json')).clips
   const es = Object.fromEntries(
