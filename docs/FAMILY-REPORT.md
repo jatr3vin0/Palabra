@@ -18,9 +18,15 @@ To repeat 4, run `network.cjs` in the family directory against the fresh build. 
 
 ## Conecta
 
-**The old script was following a stale word.** In [brain.ts lines 541–554](../src/quest/games/brain.ts#L541) one round sets up a board. [Lines 743–755](../src/quest/games/brain.ts#L743) advance the request within that board. The old phone reader used the round's first target throughout. In a fresh, normal-speed WebKit replay the first word was derecha. At 1/12 the screen and voice had already moved to izquierda. Eight of the twelve choices differed from that first-target field. The revised script used the current cue and a held picture and won 12/12. [Changed prompt](../scripts/inspect/family/evidence/step/conecta-prompt.jpg).
+**A separate game defect appeared in a fresh journey.** At 6/12 the adult chose the wrong picture for escucha. After correction the speaker and word row vanished while the board still required the same connection. The glowing tile remained playable, so this was a real loss of guidance rather than an unwinnable board. [Journey screen](../scripts/inspect/family/evidence/step/before/wire-journey.jpg).
 
-I opened each level directly and chose the moves myself on the 360×640 Chromium touch bench, at normal speed, from the picture positions and prompt. No auto-player for these ten wins. A hold connects the cable. Level 2 took two wrong selections and still finished with one heart. No game-code change was justified.
+To reproduce, run `node scripts/inspect/family/wire-retry.cjs <folder> 1`. Choose an incorrect picture on the first spoken request, wait for the correction and the short circuit to finish and try to replay the request. The speaker was absent on all three sizes before the repair. [Before](../scripts/inspect/family/evidence/step/before/wire.jpg) · [After](../scripts/inspect/family/evidence/step/after/wire.jpg).
+
+The engine clears a submitted prompt at [engine.ts lines 666–670](../src/quest/engine.ts#L666). [Conecta now restores the outstanding request](../src/quest/games/brain.ts#L899) when the short circuit ends, without a new round, a second automatic announcement or free credit. Build `83a99c5896` passed the type check and both 80-case Conecta commands. [Normal-speed repetitions](../scripts/inspect/family/evidence/step/wire.jsonl) cover all three phone sizes at levels 1, 5 and 10. All nine showed the same word, replayed its clip on demand, charged one heart and advanced only on the subsequent correct hold.
+
+**The old script was also following a stale word.** In [brain.ts lines 541–554](../src/quest/games/brain.ts#L541) one round sets up a board. [Lines 743–755](../src/quest/games/brain.ts#L743) advance the request within that board. The old phone reader used the round's first target throughout. In a fresh, normal-speed WebKit replay the first word was derecha. At 1/12 the screen and voice had already moved to izquierda. Eight of the twelve choices differed from that first-target field. The revised script used the current cue and a held picture and won 12/12. [Changed prompt](../scripts/inspect/family/evidence/step/conecta-prompt.jpg).
+
+I opened each level directly and chose the moves myself on the 360×640 Chromium touch bench, at normal speed, from the picture positions and prompt. No auto-player for these ten wins. A hold connects the cable. Level 2 took two wrong selections and still finished with one heart. Those wins alone did not expose the missing speaker after a mistake.
 
 | Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|

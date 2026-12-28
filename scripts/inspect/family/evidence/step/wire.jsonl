@@ -1,0 +1,12 @@
+{"attempt":1,"age":"adult","n":1,"cue":"derecha","after":"","speaker":false,"replayed":false,"hearts":2,"progress":1,"pass":false}
+{"attempt":2,"age":"6","n":1,"cue":"derecha","after":"","speaker":false,"replayed":false,"hearts":2,"progress":1,"pass":false}
+{"attempt":3,"age":"8","n":1,"cue":"derecha","after":"","speaker":false,"replayed":false,"hearts":2,"progress":1,"pass":false}
+{"attempt":1,"age":"adult","n":1,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":2,"age":"6","n":1,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":3,"age":"8","n":1,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":1,"age":"adult","n":5,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":2,"age":"6","n":5,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":3,"age":"8","n":5,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":1,"age":"adult","n":10,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":2,"age":"6","n":10,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}
+{"attempt":3,"age":"8","n":10,"cue":"derecha","after":"derecha","speaker":true,"replayed":true,"hearts":2,"progress":1,"pass":true}

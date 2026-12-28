@@ -896,7 +896,15 @@ export const conecta: GameDef = mission({
         // the station immediately hands control back to free tracing.
         if (heldEnd >= 0 && ctx.ptr.down && armed === live && live >= 0 &&
             (heldFor += dt) >= 0.36 * ctx.speed) contact(heldEnd);
-        trip = Math.max(0, trip - dt);
+        if (trip > 0) {
+          trip = Math.max(0, trip - dt);
+          // A miss clears the engine prompt, but this wire is still due.
+          // Restore the speaker without interrupting the spoken correction.
+          if (!trip && request >= 0 && !paid[request]) {
+            const word = rd.options[request].es;
+            ctx.setPrompt({ say: word, sub: word });
+          }
+        }
         if (!trip && buffered >= 0) {
           const j = buffered;
           buffered = -1;
