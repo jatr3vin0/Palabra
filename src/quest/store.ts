@@ -92,6 +92,8 @@ let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
   if (mastery) return mastery;
   mastery = read<Record<string, Rec>>(MK, () => ({}));
+  // The phone's clock had run ahead (children turn it on for other games) and is right again: what was learned then counts as learned now, or those words would not come back for months.
+  const now = Date.now(); for (const c of Object.values(mastery)) if (c.last > now + 864e5) { c.due -= c.last - now; c.last = now; }
   for (const t in TWIN) if (mastery[t]) { const a = mastery[TWIN[t]]; if (!a || a.box < mastery[t].box) mastery[TWIN[t]] = mastery[t]; delete mastery[t]; } // one word, one card
   return mastery;
 }
