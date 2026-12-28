@@ -17,6 +17,7 @@ import { picFailed, picHere, picsComing, warmPics } from "./pictos";
 import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
+import { objectKind, type ObjectKind } from "./objects";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
 import { perks } from "./armor";
@@ -500,9 +501,12 @@ export class Session implements GameCtx {
     if (text !== this.correction.word.es) this.afterCorrection = () => this.say(text);
     return true;
   }
+  private readonly objectKind?: ObjectKind;
+  private pictureRun = 0;
   private practiced = new Map<string, Practiced>();
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[], public readonly pack?: Pack) {
+    if (!def.exam) this.objectKind = objectKind(def.id);
     const p = def.exam ? perks() : playPerks();
     this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
@@ -541,7 +545,7 @@ export class Session implements GameCtx {
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void {
     if (this.pack && !this.pack.forms.has(w.es)) w=this.pack.find(w.es);
     if(this.pack && mode==="w2e") mode=w.emoji?"w2p":"p2w";
-    drawItem(g, w, mode, x, y, size, o);
+    drawItem(g, w, mode, x, y, size, o, this.objectKind, this.t);
   }
   sfx(k: GameSound, o?: SoundOpts): void {
     this.noisy = this.t;
@@ -618,6 +622,12 @@ export class Session implements GameCtx {
     if (!this.def.exam && !byEar(target.id)) mode = allPic ? "w2p" : "w2e";
     // Mixed sets keep their pictures. drawItem falls back to Spanish ink per missing painting.
     if (this.pack && !this.pack.sentences.length && !allPic) mode="w2p";
+    // Keep the reading exercise, but never deal it in place of either
+    // of the first two playable picture rounds or twice in a short burst.
+    if (this.objectKind && allPic && !o.mode && n >= 2) {
+      if (mode === "p2w" && this.pictureRun < 2) mode = "w2p";
+      this.pictureRun = mode === "w2p" ? this.pictureRun + 1 : 0;
+    }
     this.cur = target; onBoard(ws.map((w) => w.es), n === 1); // (one at a time out of many: the others stay on the board)
     this.recent.push(target.id);
     this.curStage = st;

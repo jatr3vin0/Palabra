@@ -2,6 +2,7 @@
  * Vector drawing kit — gradients, soft shadows, glossy cards, particles,
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
+import { paintObject, type ObjectKind } from "./objects";
 import { drawBg } from "./art";
 import { count, paintHero, POSES, running, type HeroPose } from "./hero";
 import { heroStageOf } from "./herostage";
@@ -133,10 +134,10 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
 /** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
 export const meaning = (en: string): string => en.split(/[,;(]|(?<!\s)\/(?!\s)/)[0].replace(/\s+/g, " ").trim() || en;
 /** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
-export type Plate = { x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number };
+export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number };
 let plates: Plate[] = [], shown: Plate[] = [];
 export const platesNow = (): Plate[] => shown;
-function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number, object?: ObjectKind): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { object, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
 /** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
 const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
 /** Letters under 10.5 real pixels cannot be read on a phone: this is that height in the units of the drawing. A long word may then stand out a little over its plate. */
@@ -147,8 +148,8 @@ function readable(g: CanvasRenderingContext2D): number {
   const m = g.getTransform(); return 10.5 / Math.max(1e-3, Math.hypot(m.c, m.d) * ratio.k);
 }
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}): void {
-  if (mode === "w2p" && !picWanted(w.emoji)) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}, kind?: ObjectKind, time = 0): void {
+  if (mode === "w2p" && (!w.emoji || !picWanted(w.emoji))) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
@@ -158,6 +159,21 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
   if (L !== 1) { g.translate(x, y); g.scale(1 / L, K); g.translate(-x, -y); }
   if (o.alpha != null) g.globalAlpha = o.alpha;
   if (mode === "w2p") {
+    if (kind) {
+      // The scene can be stretched to the phone. Keep paintings round without
+      // changing the game's input coordinates or taking more than its slot.
+      g.save();
+      if (q > 1.05) {
+        g.translate(x,y); g.scale(1/q, 1); g.translate(-x,-y);
+      }
+      if (paintObject(g,w.emoji,kind,x,y,size,time,!!o.hl)) {
+        notePlate(g,x,y,size*.82,size*.82,true,w.es,undefined,kind);
+        g.restore();
+        g.restore();
+        return;
+      }
+      g.restore();
+    }
     g.beginPath();
     g.arc(x, y, size * 0.56, 0, Math.PI * 2);
     g.fillStyle = lin(g, x, y - size / 2, x, y + size / 2, [[0, "#ffffff"], [1, o.tint ?? "#dbe8ff"]]);
