@@ -134,7 +134,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     return r;
   };
   try {
-    if(profile) {
+    if (window.family) { // scripts/inspect/family-year.cjs: the game was opened by hand, through the app's own buttons
+      await window.family.open();
+    } else if(profile) {
       await window.openPack({profile,id,level});
     } else if (lesson) {
       q.fresh(0);
@@ -167,6 +169,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     const c = q.session(),
       scene = c.scene;
     if (c.level !== level || c.def.id !== id || c.goal < 8) throw Error("Incorrect launch");
+    // The family opens its games by hand: the question on the glass is read from the running game, whenever a new one stands there.
+    let seenBoard;
+    const lookAt = () => { const b = c.cur && c.boards.get(c.cur); if (b && b !== seenBoard && b.options.includes(c.cur)) { seenBoard = b; options = b.options; target = options.indexOf(c.cur); choices = options.length; rounds++; } };
     if (lesson) {
       if (!c.taught?.length || c.taught.some(w => !introduced(w))) throw Error("Lesson bank contains a stranger");
       const item = c.item;
@@ -318,7 +323,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     let snakeMove = -1, paintedRound = -1;
     const blind = test === "C",
       wrong = test === "D";
-    const pick = () => (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target);
+    const pick = () => window.family ? window.family.pick(target, options, c) : (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target);
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
     for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
@@ -361,6 +366,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         }
         if (scene.listening()) throw Error("Neutral resume ignored");
       }
+      if (window.family) lookAt();
       const state = debug();
       if (realtime && ((fresh && window.freeTry) || (replay && c.progress >= Math.ceil(c.goal / 2)))) {
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
@@ -370,6 +376,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         paintedRound = rounds;
       }
       function hold(ax, ay, act = false) {
+        if (window.family) [ax, ay, act] = window.family.thumb(ax, ay, act);
         const held = [ay < 0, ay > 0, ax < 0, ax > 0];
         for (let i = 0; i < 4; i++) {
           const d = ["up", "down", "left", "right"][i];
@@ -386,6 +393,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         if (act || ax || ay) actions++;
       }
       function input(d) {
+        if (window.family?.numb()) return;
         if (controller) d ? dir(d) : button(0);
         else d ? scene.dir(d) : scene.act();
         actions++;
@@ -1215,8 +1223,10 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         c.tick(1 / 60);
         scene.update(1 / 60); engine.dpadHeld.seen(); engine.keys.seen();
         c.fx.update(1 / 60);
+        if (window.family?.step(c)) return { left: true, progress: c.progress, goal: c.goal, seconds: Math.round(frames / 60) };
       }
     }
+    if (window.family) return { win: c.endWin === true, ended: c.over, progress: c.progress, goal: c.goal, right: c.correct, wrong: c.wrong, rounds, seconds: Math.round(frames / 60), ...(!c.over && { state: JSON.stringify(debug()).slice(0, 900) }) };
     if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");

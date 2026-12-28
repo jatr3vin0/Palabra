@@ -280,6 +280,8 @@ export const T = {
   shootWord: "Escucha y dispara",
   tapWord: "Escucha y toca",
   welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
+  whoPlays: "¿Quién juega?",
+  newPlayer: "Jugador nuevo",
   boy: "Soy un niño.",
   girl: "Soy una niña.",
   path: "Mi camino.",
