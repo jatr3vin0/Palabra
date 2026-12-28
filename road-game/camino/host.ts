@@ -119,7 +119,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const runCount=turns.length
  const lessonIds=host.nextWords(tasks.length)
  if(rhythm)for(const w of lessonIds)ids.set(w.es,w.id)
- let playTime=0,turnWords:string[]=[],exitHits=0
+ let playTime=0,turnWords:string[]=[],flown=false
  // Aim at the safe landings beside the long climbs, ferry and jump
  // sequences. Never open a pair while the child is still airborne.
  const landings:Record<number,number[]>={
@@ -128,14 +128,21 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   14:[19.5,19,19,19,18,17,17],
   22:[17.1]
  }
- const interval=()=>landings[course.id]?.[runCount-turns.length]??18
- let added=0
- // A learner may spend longer on a climb than a clean run. Keep the
- // last pair for the exit. Each extra pair must be old, spaced and
- // already tried. Leave a slot for a missed landing.
+ let added=0,played=0
+ const planned=runs?.reduce((n,group)=>n+group.length,0)??0
+ // The words belong to the whole road. By the clock alone a slow walker had answered everything
+ // after three minutes and played the second half without a word of Spanish. So the walker's own
+ // speed tells how long the road still is, and the questions are spread over that time.
+ const ahead=()=>{const part=s.awarded/tasks.length;return part<.12||played<30?0:played/part-played}
+ const spare=()=>turns.length>1&&deck.length>=6?Math.min(3-added,Math.floor((22-planned)/2)-added):0
+ const spread=()=>Math.min(40,ahead()/Math.max(1,turns.length+Math.max(0,spare())))
+ const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return far>22?far:base}
+ // A slow walker gets old words again in between (at most 24 questions on a road, the extra landings at the exit included). Each extra pair
+ // must be old, spaced and already tried. The last group stays for the exit.
  function lateReview(){
-  if(turns.length!==1||added>=2||tasks.length-s.awarded<(side?3:4)||deck.length<7)return
-  const pair=deck.filter(w=>shownHere.has(w)&&count(w)<3&&!recent.includes(identity(w))&&!turns[0].includes(w)&&!cooldown(w))
+  if(tasks.length-s.awarded<(side?3:4)||deck.length<6||turns.length===1&&deck.length<7)return
+  const most=ahead()/turns.length>35?4:3
+  const pair=deck.filter(w=>shownHere.has(w)&&count(w)<most&&!recent.includes(identity(w))&&!turns[0].includes(w)&&!cooldown(w))
    .sort((a,b)=>Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,2)
   if(pair.length===2){turns.unshift(pair);added++}
  }
@@ -212,10 +219,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  let heardRight=0
  const credit=()=>{
   if(!rhythm){refill();return}
-  // Longer sets with review words can earn back one mistake.
-  const reward=++heardRight===(course.id<30?6:9)||(course.id<5&&added===2&&heardRight===12)
-  if(reward&&runCount===8&&deck.length>6&&s.answerHearts<s.stats.lives){
-   s.answerHearts++;s.lives++;host.sfx('good')
+  // Knowing words brings hearts back: every fourth right answer (every fifth on the last twenty roads),
+  // never above the hearts of the start. Simulated on the 17 questions of a road: who knows 8 of 10
+  // words wins 2 roads of 3 (before: 1 of 3), who guesses still loses 97 of 100.
+  const start=s.stats.lives,need=course.id<20?4:5
+  if(++heardRight%need===0&&(s.lives<start||s.answerHearts<start)){
+   s.answerHearts=Math.min(start,s.answerHearts+1)
+   if(s.lives<start)s.lives++
+   host.sfx('good')
   }
  }
  if(pairs||fieldMode(course.id))s.engaged=true
@@ -289,7 +300,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   function watch(g:PortalGate){
    const reply=g.answer
    g.answer=right=>{
-    if(rhythm){heard.add(g.es);if(finale&&right)exitHits++}
+    if(rhythm)heard.add(g.es)
     countWord(g.es);remember(g.id??identity(g.es))
     streak=right?streak+1:0
     if(!right)missedWords.add(g.es)
@@ -303,10 +314,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // eligible target, never one of the preceding three decisions.
   function reserve(at:number){
    if(rhythm){
-    if(!finale||gates.length>=3)return
-    const spare=deck.find(w=>!gates.some(g=>g.es===w)&&shownHere.has(w)&&count(w)<3&&!recent.includes(identity(w))&&!cooldown(w))
-    const next=spare&&host.recall!([spare],false)[0]
-    return next?watch(next):undefined
+    // The exit wants two right answers. A miss there costs one heart, like everywhere, and brings one
+    // more word (first the ones missed before, never the one just shown), as long as there are hearts.
+    // Before, one slip at the end lost the whole road with two hearts still left.
+    if(!finale||gates.length>=5)return
+    const just=gates[at-1]?.es
+    const next=deck.filter(w=>w!==just&&shownHere.has(w)&&!gates.slice(at).some(g=>g.es===w))
+     .sort((a,b)=>Number(cooldown(a)>2)-Number(cooldown(b)>2)||Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)||cooldown(a)-cooldown(b))
+    const more=next.length?host.recall!([next[0]],false)[0]:undefined
+    return more?watch(more):undefined
    }
    const pool=deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
    const next=pool.length?host.recall!([pool[0]],false)[0]:undefined
@@ -335,7 +351,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(dead||s.done)return
    if(rhythm){
     playTime=0
-    if(finale&&(exitHits<2||!s.lives)){endAttempt();return}
+    if(finale&&!s.lives){endAttempt();return}
    }
    arriving=!rhythm&&!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
    if(finale&&side){
@@ -743,7 +759,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(key!==stepKey||s.delay||(!side||landed())&&gap<best-.24){
    stepKey=key;best=gap;idle=0
   }else idle+=dt
-  s.stuck=idle>=5-needed&&(!side||landed())
+  // Against the clock the lights come on at once: two seconds of waiting were half of the time.
+  const race=side&&(s.race>0||s.ghost>0||s.wallTime>0)
+  s.stuck=idle>=(race?.5:5-needed)&&(!side||landed())
   if(s.stuck)led=key
  }
  function objective(w:number,h:number){
@@ -1172,19 +1190,19 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift()!)
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval()
     &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
-  if(ready&&turns.length===1&&playTime<19.3)lateReview()
+  if(ready&&spare()>0&&ahead()/turns.length>24)lateReview()
+  else if(ready&&turns.length===1&&added<Math.min(3,Math.floor((22-planned)/2))&&(ahead()>24||playTime<19.3))lateReview()
   if(ready&&turns.length>1){
    const group=turns.shift()!
-   if(turns.length===3&&group.every(w=>shownHere.has(w))&&deck.length>=4){
-    enterFlight(host.recall!(group,false),false)
+   if(turns.length===3&&!flown&&group.every(w=>shownHere.has(w))&&deck.length>=4){
+    flown=true;enterFlight(host.recall!(group,false),false)
    }else{
     turnWords=group
     ask(turnWords.shift()!)
    }
   }
-  // A slow climb must not force a long wait for the last questions.
-  // The remaining physical obstacles are still played to the finish.
-  if(ready&&!fork&&!gateway&&turns.length===1&&playTime>=19.25)recallFlight()
+  // The last flight belongs to the end of the road, within its last steps.
+  if(ready&&!fork&&!gateway&&turns.length===1&&playTime>=19.25&&ahead()<14)recallFlight()
   if(light&&!finalFlight&&!extra&&!gateway&&s.awarded===tasks.length&&!s.done)recallFlight()
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
@@ -1206,7 +1224,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
   if(light&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
-  if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
+  if(rhythm&&!extra&&flash>=.6){const dt=clamp((ms-previous)/1000,0,.05);playTime+=dt;played+=dt}
   // Slow the last double jump and lift on the peak so the final
   // flight doesn't arrive on the heels of the last pair.
   const pace=course.id===14&&turns.length===1?actionRate*.84:actionRate
@@ -1247,6 +1265,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
    s.jumpHeld=jumping
+   if(side)s.helped=guided()
    if(script){play();if(!script)break}
    else controls().step(1/120,side&&!extra?game.padAxis(view?axis:move):move,held)
    if(coasting&&courier()&&s.phase>0&&!game.goal())target=null

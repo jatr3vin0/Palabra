@@ -725,7 +725,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  function advance(){
    blocked=-1
    if(s.n===course.words.length-1||s.timeTrial&&s.n===18){s.done=true;settleCoins(s);send('win');return}
-   s.ferry=false;s.tiny=false;s.pushing=false;s.wave=0;s.cart=false;s.n++;s.inPocket=false;s.hunt=s.sprint=s.held=0;s.phase=0;s.drained=s.mount=false;s.shot=s.dive=0;s.workshop=false;s.mask=0;s.footprints=[];reveal()
+   s.ferry=false;s.tiny=false;s.pushing=false;s.wave=0;s.cart=false;s.n++;s.recoverUntil=Math.max(s.recoverUntil,s.clock+2.2);s.inPocket=false;s.hunt=s.sprint=s.held=0;s.phase=0;s.drained=s.mount=false;s.shot=s.dive=0;s.workshop=false;s.mask=0;s.footprints=[];reveal()
  }
  return {s,flockX,courseWords:course.words,bypass,raftX,petal,rain,wind,seal,prides,paw,hint,pickups,task,goal,step,jump,down,reveal,total};
 }

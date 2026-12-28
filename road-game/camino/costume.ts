@@ -170,8 +170,6 @@ function turning(c:CanvasRenderingContext2D,t:number){
 export const heroSpot={x:0,y:0,k:1,long:1,/** which way he looks: 1 right, -1 left, 0 from behind or in front */dir:0,/** does he run in the picture */run:false}
 /** The road waits while no thumb is on the glass (host.ts): then he stands, he does not freeze in the middle of a step. */
 export const rest={on:false}
-// Preserve the outline against timber, mist, spray and backlit arches.
-const rimLight=new Set([4,5,14,17,18,20,21,22,28,33,34,35,36])
 export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
@@ -212,7 +210,9 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    const ok=drawnReach||paint(c,{view,f},clock)
    c.restore();return ok
   }
-  if(rimLight.has(s.level)){
+  // A light edge, a soft dark ground behind him and a shadow under his feet, on all 40 roads: brown on
+  // brown he was lost on the tiles, in the barn and in the sun (workers 2 and 4, roads 1, 5, 11 and 26).
+  {
    c.save()
    const tone=c.createRadialGradient(0,-53,13,0,-53,87)
    tone.addColorStop(0,'#170d368f');tone.addColorStop(1,'#170d3600')

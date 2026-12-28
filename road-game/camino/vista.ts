@@ -142,7 +142,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(maze){
    band(-60,60,d,1,'#315638');band(-3.3,3.3,d,1,i%2?'#c58c52':'#d29b5c');
    const split=i%28<16&&i%28>6;
-   if(split)for(let j of [0,1]){const v=(s.n===6?j*2-1:0);band(v-.16,v+.16,d,1,'#456639')}
+   if(split&&!painted)for(let j of [0,1]){const v=(s.n===6?j*2-1:0);band(v-.16,v+.16,d,1,'#456639')}
    for(let n=0;n<4;n++){const l=2.9*Math.cos(n*6.9+i);band(l,l+.18,d+.1*n,.07,'#ffe4ae')}
    continue
   }
@@ -206,6 +206,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    for(let m=0;m<6;m++)oval(x+49*Math.sin(i+6.8*m),y+36*Math.cos(m*7.1),7,9,m%2?red:sand)
   }
  }
+ // The two paths of the garden are parted by low painted bushes (it was a flat green stripe).
+ if(maze&&painted)for(let i=Math.ceil(z+1);i<z+34;i++)if(i%28<16&&i%28>6)for(const v of s.n===6?[-1,1]:[0])place(v+.05*Math.sin(i*2.3),0,i-z,.3+.05*Math.cos(i*1.7),()=>draw('art:bush:150'))
  for(let i=Math.floor(z/3)*3;i<z+43;i+=3)for(let side of [-1,1]){
   const v=s.mine?i:i+(side+1)*.8;
   if(painted&&painter!.walled(s.level)&&i-z>-6)list.push({d:Math.max(0,i-z+1.5),paint:()=>painter!.wall(c,s.level,side,i,z,project)})

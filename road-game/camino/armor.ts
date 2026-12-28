@@ -37,12 +37,16 @@ export function spendProtection(s:Gear,reason:'mistake'|'fall'){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-type HeartWallet={tender?:boolean;paired?:boolean,clock?:number,recoverUntil?:number,answerHearts?:number,/** Seconds of safety after a portal or a door: a hit then costs no heart. */halo?:number,lives:number,shield:number,revive?:number,deaths?:number,done?:boolean,saveType?:string,saveFx?:number}
+type HeartWallet={n?:number;/** the step on which a stumble has cost a heart already */bruise?:string;tender?:boolean;paired?:boolean,clock?:number,recoverUntil?:number,answerHearts?:number,/** Seconds of safety after a portal or a door: a hit then costs no heart. */halo?:number,lives:number,shield:number,revive?:number,deaths?:number,done?:boolean,saveType?:string,saveFx?:number}
 export function resolveHeartHit(s:HeartWallet,emit:(kind:string,data?:any)=>void,fall=false){
  if(s.done)return 'ended'
  if((s.halo??0)>0||!fall&&(s.clock??0)<(s.recoverUntil??0)){emit('guarded');return 'heart'}
  // Physical hits share a recovery window. Word decisions use wrongAnswer.
- if(s.paired&&s.clock!==undefined)s.recoverUntil=s.clock+1.4
+ if(s.paired&&s.clock!==undefined)s.recoverUntil=s.clock+3.5
+ // One step costs one heart at most, not three: who stands before its obstacles and tries again gets up
+ // free of charge until the step is done (road 25 took three hearts in ten seconds, one for each part).
+ const step=String(s.n)
+ if(s.paired&&s.bruise===step){emit('guarded');return 'heart'}
  const protection=fall&&(s.revive??0)>0?'revive':s.shield>0?'shield':null
  if(protection){
   s[protection]=(s[protection]??0)-1
@@ -53,6 +57,7 @@ export function resolveHeartHit(s:HeartWallet,emit:(kind:string,data?:any)=>void
  // On the first ten roads a stumble never takes the last heart: only a wrong word can end
  // the walk there (a beginner lost road 3 at the water before the first question was asked).
  if(s.tender&&s.lives===1)return 'heart'
+ if(s.paired)s.bruise=step
  return takeHeart(s,emit)
 }
 // Coins alone cannot keep a guesser alive. A learner who can identify

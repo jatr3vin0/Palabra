@@ -9,7 +9,7 @@ export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pit
 export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
 export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={helped:false,jumpHeld:false,recoverUntil:0,rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,stuck:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -189,7 +189,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;if(course.id===2)s.trace=0;s.pushed=s.hold=s.charge=0;
   if(goal())return;if(s.inn)s.halt=2;if(s.cavern)s.stun=3;if(s.arbor)s.brace=true;
   pathHeartPrize(s,s.room,s.index,zone().words.length,task()[0],send)
-  s.body=1;s.stroll=false;if(s.dust||s.forge||s.roots)s.clean=Math.max(s.clean,2.6);report(true);coin(s.edge?2:1);s.awarded++;s.phase=0;
+  s.body=1;s.stroll=false;if(s.dust||s.forge||s.roots)s.clean=Math.max(s.clean,2.6);report(true);coin(s.edge?2:1);s.awarded++;s.phase=0;s.recoverUntil=Math.max(s.recoverUntil,s.clock+2.2);
   advance()
  }
  function bypass(){
@@ -218,6 +218,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   s.n++;reveal()
  }
+ // Every time a race against the clock has to be run again it lasts longer (a third more, up to
+ // double), so that nobody can be stuck on one for ever.
+ const again=new Map<string,number>()
+ function clockFor(seconds:number){
+  const key=s.n+'-'+s.phase,n=again.get(key)??0
+  again.set(key,n+1)
+  return seconds*(1+Math.min(3,n)/3)
+ }
  function floor(x:number,y:number){
   let top=zone().pits?.some(([a,b])=>x>a&&x<b)?-10:0;
   for(const [a,b,h] of shelves())if(x>=a-.2&&x<=b+.2&&y>=h-.04&&h>top)top=h;
@@ -241,6 +249,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(op==='toss'&&Math.abs(s.x-arg!)<1.4&&Math.abs(s.y-y)<.8&&s.carry){
    s.projectile=peak?'linen':(s.city||s.trellis||s.abyss||s.prison||s.maul||s.palace||s.cavern||s.garden)?s.carry:'plate';s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
   }
+  // From a ledge above, the lit button means "drop": thrown from there it flew over the target and came back, for ever.
+  if(s.helped&&op==='throw'&&s.ground&&s.y-y>1.2){s.y-=.25;s.ground=false;s.v=-2;return}
   if(op==='throw'&&["sack","net","ball"].includes(s.carry)&&x-s.x>0&&x-s.x<10){
    s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
   }
@@ -286,7 +296,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'scan':s.halt=3;break;
     case 'halt':s.halt=7;break;
     case 'drink':if(!s.carry){refused('Recoge la bebida primero');return}coin(2);break;
-    case 'vanish':s.ghost=9;break;
+    case 'vanish':s.ghost=clockFor(9);break;
     case 'stroll':s.stroll=true;break;
     case 'grapple':s.travel=arg!;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
     case 'flood':s.water=3;s.dive=0;break;
@@ -304,7 +314,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'cool':if(s.valves!==7){refused('Abre las tres válvulas');return}s.clean=25;break;
     case 'swap':s.red=!!arg;flash(s.red?'Pasión':'Paciencia');break;
     case 'balance':s.steady=true;s.carry='';break;
-    case 'timed':s.wallTime=7;break;
+    case 'timed':s.wallTime=clockFor(7);break;
     case 'clock':if(s.clock%2>1){refused('Espera la campanada');return}break;
     case 'settle':s.clean=12;s.carry='';if(s.room===4){const p=items[s.room].find(p=>p.art==='washTile');if(p&&!p.taken){p.taken=true;gem()}}break;
     case 'drain':s.water=0;s.dive=0;s.drained=true;break;
@@ -616,6 +626,12 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(s.x>=s.cart){position(s.cart,s.fromY);s.cart=0;earn();return}}
   else if(!s.wall)s.vx+=clamp(axis*speed-s.vx,-dt*(s.frozen?12:46),dt*(s.frozen?12:46));
   const priorX=s.x
+  // While the lights help, the hero waits at the edge for the jump. The light came on a sixth of a
+  // second before the drop, so a beginner fell off the same ledge again and again.
+  if(s.helped&&s.ground&&s.vx&&!s.wall&&!s.wind){
+   const step=footing()
+   if(step.up&&step.dx*s.vx>0&&floor(s.x+s.vx*dt+Math.sign(s.vx)*.02,s.y)<s.y-.4)s.vx=0
+  }
   s.x=clamp(s.x+s.vx*dt,.4,zone().width-.4);
   const contactKey=s.n+'-'+s.phase+'-'+op
   if(hazardContact&&(hazardContact!==contactKey||Math.abs(s.x-x)>.82||Math.abs(s.y-y)>.7))hazardContact=''
@@ -818,7 +834,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    }
    if((op==='wait'||op==='release')&&Math.abs(s.vx)<.1||op==='pull'&&(s.hold>0||hold)){
     s.charge+=dt;
-    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=s.paired&&arg?'':k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
+    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=s.paired&&arg?'':k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=clockFor(goals()[s.phase+1][4]??3);earn();return}
    }else s.charge=0
   }else s.charge=0;
   if(op==='attract'&&Math.hypot(x-s.x,y-s.y)<2.8){coin(1);earn();return}
@@ -1009,7 +1025,9 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    }
   }
   const keys:string[]=[]
-  if(Math.abs(dx)>.72||run)keys.push(dx<0?'left':'right')
+  // Beside the end of a ledge, half a step decides whether the jump lands on it.
+  const beside=Math.abs(dx)>.15&&y>s.y+.5&&floor(s.x,y)<y-.4&&floor(x,y)>=y-.4
+  if(Math.abs(dx)>.72||run||beside)keys.push(dx<0?'left':'right')
   if(up||bank&&dx*bank>=0)keys.push('up')
   else if(down)keys.push('down')
   return keys
