@@ -36,7 +36,7 @@ export const lamps = (): boolean => route() < STATION_COUNT - 1 || winsAt(route(
 export function nextStep(): Next {
   const i = route();
   if (i >= STATION_COUNT - 1 && winsAt(i) >= GAMES_PER_STOP) return afterTheEnd();
-  if (canTravelOn(i)) return { kind: "road", k: i };
+  if (i < STATION_COUNT - 1 && canTravelOn(i)) return { kind: "road", k: i }; // no road leads on from the Celestial City, however many of its words he knows
   const games = stationGames(STATIONS[i]), game = games[winsAt(i) % games.length]; // three wins, three different games
   return { kind: "game", i, game, level: nextLevel(i, game) };
 }

@@ -81,7 +81,7 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
           </button>}
           <button data-map-next={next.kind} aria-label={game?.name.es ?? "¡Correr!"} className={`${B} pal-next flex min-w-0 flex-1 items-center justify-center gap-3 !px-2 text-[34px] text-slate-950 ${game ? "bg-amber-300" : "bg-emerald-300"}`} onClick={onNext}>
             <Art n={game ? `icon-${game.id}` : "gateopen"} px={78} />
-            {game ? (lamps() ? <Wins n={winsAt(rt)} size={28} /> : <Art n={`st${next.kind === "game" ? next.i + 1 : 1}`} px={76} />) : <Art n={`st${rt+2}`} px={76} />}
+            {game ? (lamps() ? <Wins n={winsAt(rt)} size={28} /> : <Art n={`st${next.kind === "game" ? next.i + 1 : 1}`} px={76} />) : <Art n={`st${Math.min(STATION_COUNT, rt + 2)}`} px={76} />}
             <span>▶</span>
           </button>
         </div>
