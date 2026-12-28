@@ -33,6 +33,8 @@ import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { Meet } from "./Meet";
+import { checkedLesson } from "./roundPictures";
+import { releasePictures, warmPics } from "./pictos";
 import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
@@ -68,6 +70,16 @@ const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
 const btn = "pointer-events-auto min-h-[88px] min-w-[88px] rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
 const BTN1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`;
 const BTN2 = `${btn} bg-white text-slate-700 hover:bg-slate-50`;
+
+function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?: Word[] | null }) {
+  const [prepared, setPrepared] = useState<{ source: Lesson; value: Lesson }>();
+  useEffect(() => {
+    let live = true;
+    void checkedLesson(props.lesson, focus).then(value => { if (live) setPrepared({ source: props.lesson, value }); });
+    return () => { live = false; };
+  }, [props.lesson, focus]);
+  return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : null;
+}
 
 export function QuestApp(): ReactNode {
   const box = useRef<HTMLDivElement>(null);
@@ -197,6 +209,7 @@ export function QuestApp(): ReactNode {
   /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
   const settle = useCallback((id: string, r: Result) => {
     const s = S();
+    releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
     lost.current = r.win ? null : id;
     s.coins += r.coins;
@@ -238,7 +251,11 @@ export function QuestApp(): ReactNode {
   /** The "?" of the games (playHelp.ts): the game whose help page is open. */
   const [asking, setAsking] = useState<string | null>(null);
   useEffect(() => { const on = () => setAsking(document.body.dataset.palHelp ? (eng.current?.session?.def.id ?? null) : null); window.addEventListener("palabra:help", on); return () => window.removeEventListener("palabra:help", on); }, []);
-  const [meet, setMeet] = useState<{ lesson: Lesson; go: () => void; exit?: () => void; game?: string } | null>(null);
+  const [meet, setMeet] = useState<{ lesson: Lesson; go: () => void; exit?: () => void; game?: string; focus?: Word[] | null } | null>(null);
+  const inRound = !!meet || screen === "play" || screen === "result";
+  useEffect(() => {
+    if (inRound) return () => releasePictures();
+  }, [inRound]);
   // The music follows the player: one piece for each kind of place (music.ts).
   const place = screen === "boot" || screen === "title" ? "map" : pathRun ? `road:${pathRun.k}` : cross ? "cross" : celeste ? "city" : worldMap ? "game:aventura" : meet?.game ? `game:${meet.game}` : screen === "play" || screen === "result" ? `game:${curGame}` : screen === "palace" || shop || forge ? "palace" : screen === "village" ? "village" : "map";
   useEffect(() => { music(place); }, [place]);
@@ -252,7 +269,7 @@ export function QuestApp(): ReactNode {
     if (lesson) {
       setDialog(null); setPicker(false); setResult(null);
       if (lesson.how.length) { S().told = { ...S().told, [id]: (S().told?.[id] ?? 0) + 1 }; commit(); }
-      setMeet({ lesson, game: id, go: () => startGame(id, focus, mission, level, true) });
+      setMeet({ lesson, focus: focus ?? focusRef.current, game: id, go: () => startGame(id, focus, mission, level, true) });
       return;
     }
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
@@ -381,6 +398,7 @@ export function QuestApp(): ReactNode {
 
   useEffect(() => {
     setClipRate(S().slow ? 0.8 : 1);
+    warmPics(["derecha", "izquierda", "salta", "abre"].map(es => pictureOf(es)));
     emoReady(); // our own small paintings in place of the phone's emoji: on their way before the first screen
     warmVoice(); // loads the pre-generated voice-clip manifest (and arms the device-voice fallback)
     const e = new Engine(cv.current!);
@@ -509,7 +527,7 @@ export function QuestApp(): ReactNode {
         </div>
       )}
       {/* HOW TO PLAY, heard before the first plays: fills the whole phone, upright and sideways */}
-      {meet && <Meet key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
+      {meet && <CheckedMeet focus={meet.focus} key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
         onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/^ord-/.test(w.id) || (/[ ]/.test(w.es) && /^ph-/.test(w.id))) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
         onDone={() => { setMeet(null); meet.go(); }} />}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}

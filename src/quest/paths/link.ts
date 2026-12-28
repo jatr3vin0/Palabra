@@ -18,7 +18,8 @@ import { heroStageOf } from "../herostage";
 import { playPerks } from "../bag";
 import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
-import { drawPic, isPic, picHere, picReady, picWanted, warmPics } from "../pictos";
+import { checkedWords } from "../roundPictures";
+import { drawPic, isPic, picFailed, preparePics, picHere, picReady, picWanted, warmPics } from "../pictos";
 import { ALL_WORDS, SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
 import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
@@ -223,6 +224,18 @@ export function lessonWords(k: number, words: string[], pathWords?: Paths["pathW
   return selected.map(w => forms.get(w.id) ?? w.es);
 }
 
+const familiarWords = ["casa", "leche", "sol", "gato", "pan"];
+/** Freeze one draw for the recap and the whole road, including substitutions. */
+export async function checkedRoadWords(k: number, pathWords: Paths["pathWords"]) {
+  const selected = lessonWords(k, pathWords(k), pathWords).map(es => ({ ...BY_ES.get(es)!, es }));
+  const choices = () => ALL_WORDS.filter(w => !isNew(rec(w.id)) && BY_ES.get(w.es)?.id === w.id && hasClip(w.es));
+  const [ready] = await Promise.all([
+    checkedWords(selected, choices),
+    preparePics(familiarWords.map(es => BY_ES.get(es)!.emoji)),
+  ]);
+  return ready.map(w => w.es);
+}
+
 // No more than three encounters per word. A pair of short hops alternates
 // with the occasional three-way run. A thin first lesson gets fewer turns.
 export function questionRuns(k: number, words: string[]): string[][] {
@@ -269,7 +282,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   });
   const admitted = new Set(own.filter(w => !isNew(rec(w.id))).map(w => w.id));
   // A familiar, visually distinct object for the very first fork when the prop has no word.
-  const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
+  const familiar = familiarWords.map(es => BY_ES.get(es)!).filter(w => !picFailed(w.emoji));
   // Have both halves of a choice on hand during the opening action.
   warmPics([...own, ...familiar].map(w => w.emoji));
   // Draw graded positions without replacement. Safe practice has its
@@ -284,8 +297,8 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     const target = BY_ES.get(es);
     if (!target) return [];
     const position = tried.has(target.id) || attempted(target) ? side : practiceSide;
-    if (!isPic(target.emoji)) return written({ ...target, es }, position);
-    const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && distinctPictures(target, w);
+    if (!isPic(target.emoji) || picFailed(target.emoji)) return written({ ...target, es }, position);
+    const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && !picFailed(w.emoji) && distinctPictures(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);
     // A prop outside the lesson can need a cold sheet. Never stop the
@@ -297,7 +310,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         ?? own.find(w => different(w) && available(w))
         ?? familiar.find(w => different(w) && available(w))
         ?? past[0] ?? familiar.find(different);
-    if (!foil) return [];
+    if (!foil) return written({ ...target, es }, position);
     const options = [target, foil].map(w => ({
       right: w === target,
       ready: () => picWanted(w.emoji),
@@ -340,7 +353,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   const gate = (own?: Word): PortalGate | null => {
     const open = new Set(pool().map((w) => w.id));
     // every pictured word unlocked so far, plus any word already met on a road. The path's own words only when they were missed.
-    const from = ALL_WORDS.filter((w) => { if (!w.emoji) return false; const c = rec(w.id); return (open.has(w.id) || !isNew(c)) && (!ownIds.has(w.id) || c.wrong > c.right) && hasClip(w.es); });
+    const from = ALL_WORDS.filter((w) => { if (!w.emoji || picFailed(w.emoji)) return false; const c = rec(w.id); return (open.has(w.id) || !isNew(c)) && (!ownIds.has(w.id) || c.wrong > c.right) && hasClip(w.es); });
     // a word missed at an earlier portal of this run comes back first, but never at the very next one (a short gap is what makes it stick)
     const back = own ?? from.find((w) => missed.has(w.id) && w.id !== asked[asked.length - 1]);
     const ws = back ? [back] : [];
@@ -364,7 +377,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   };
  /** A whole portal: first two words the road has just shown (the least known first), then one the engine wants back. */
   const gates = (met: string[]): PortalGate[] => {
-    const just = met.map((es) => own.find(w => w.es === es)).filter((w): w is Word => !!w && !!w.emoji && hasClip(w.es) && !asked.includes(w.id))
+    const just = met.map((es) => own.find(w => w.es === es)).filter((w): w is Word => !!w && !!w.emoji && !picFailed(w.emoji) && hasClip(w.es) && !asked.includes(w.id))
       .map((w) => ({ w, k: rec(w.id).box + Math.random() * 0.9 })).sort((a, b) => a.k - b.k).slice(0, 2).map((x) => gate(x.w));
     return [...just, gate()].filter((g): g is PortalGate => !!g);
   };
@@ -372,7 +385,9 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
   // from, append to or reorder the engine's three normal portal questions.
   const recall = (texts: string[], weakest: boolean): PortalGate[] => {
     const met = own.filter(w => admitted.has(w.id));
-    const seen = met.filter(w => isPic(w.emoji));
+    const seen = met.filter(w => isPic(w.emoji) && !picFailed(w.emoji));
+    const canFly = new Set([...seen, ...familiar].map(w => w.emoji)).size >= 3;
+    const painted = (w: Word) => canFly && isPic(w.emoji) && !picFailed(w.emoji);
     const queue = texts.map(es => met.find(w => w.es === es)).filter((w): w is Word => !!w);
     const rank = (w: Word) => {
       const card = rec(w.id);
@@ -383,11 +398,11 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     // then draw a different lane for the next painted landing.
     // Written signs use the outer two lanes. Reserve that side before
     // placing the painted target, whichever of the two comes first.
-    const mixed = queue.length === 2 && isPic(queue[0].emoji) !== isPic(queue[1].emoji);
+    const mixed = queue.length === 2 && painted(queue[0]) !== painted(queue[1]);
     const ink = mixed ? side() : -1;
     const lanes = [0, 1, 2].filter(lane => lane !== ink * 2);
     return queue.flatMap(target => {
-      if (!isPic(target.emoji)) {
+      if (!painted(target)) {
         const options = written(target, mixed ? () => ink : side);
         return options.length === 2 ? [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
       }

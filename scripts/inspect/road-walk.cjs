@@ -81,8 +81,8 @@ function play({offset,skip,slips}){
   if(!pad('Saltar')&&sprites.length===1&&sprites[0].width>.105&&Math.abs(sprites[0].x-.5)<.01&&word)memory.set(word,sprites[0].key)
   const bar=document.querySelector('[data-coach]'),pic=bar?.querySelector('[role=img][style*=background]')
   if(pic&&word&&bar.dataset.coach===word+'|'){
-   const style=pic.style,w=parseFloat(style.width)
-   memory.set(word,sig(style.backgroundImage,-parseFloat(style.backgroundPositionX)/w,-parseFloat(style.backgroundPositionY)/w))
+   const style=pic.style
+   memory.set(word,sig(style.backgroundImage))
   }
   const choice=(!bar||bar.dataset.coach===word+'|')&&!pad('Saltar')&&[2,3].includes(cards.length)&&word
   const mark=choice?word+' '+cards.map(c=>c.key).join('|'):''

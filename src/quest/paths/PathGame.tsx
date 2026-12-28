@@ -5,7 +5,7 @@ import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
-import { BY_ES, broad, hush, lessonWords, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
+import { BY_ES, broad, hush, checkedRoadWords, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
 import { RoadRecap } from "./RoadRecap";
 import { recapBoards } from "./recap";
 import { Strip } from "../Strip";
@@ -101,7 +101,9 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
     Promise.all([loadPaths(), warmRoad(k)]).then(async ([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k, lessonWords(k, m.pathWords(k), m.pathWords), () => cb.current.onExit(), m.pathWords));
+      const words = await checkedRoadWords(k, m.pathWords);
+      if (dead || !cv.current || !root.current || !eng.current) return;
+      const l = (link = linkPath(k, words, () => cb.current.onExit(), m.pathWords));
       // The shared introduction can be skipped or have no new items.
       // Always match the actual targets, even on a replay with only reviews.
       window.clearTimeout(slow);

@@ -1,8 +1,8 @@
 // bun scripts/inspect/road-bank.cjs — real clip index, isolated mastery.
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const manifest=require('../../public/voice-clips/manifest.json')
-const sheets=[]
-globalThis.Image=class{ set src(v){if(!v.startsWith("/pictos/"))return;sheets.push(v);this.complete=true;this.naturalWidth=2304;this.onload?.()} }
+globalThis.Image=class{}
+const sheets=require('./road-picture-store.cjs')()
 const {ALL_WORDS}=require('../../src/quest/words')
 const {record,rec}=require('../../src/quest/store')
 const {isNew}=require('../../src/quest/srs')

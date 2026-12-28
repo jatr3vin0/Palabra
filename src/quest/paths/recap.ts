@@ -1,3 +1,4 @@
+import { picFailed } from "../pictos";
 import type { Word } from "../words";
 import { BY_ES, contrasted, distinctPictures } from "./link";
 
@@ -16,7 +17,7 @@ export function recapBoards(runs: readonly string[][]): Word[][] {
     const word = BY_ES.get(es);
     if (!word || seen.has(word.id)) continue;
     seen.add(word.id);
-    const card = { ...word, es };
+    const card = { ...word, es, emoji: picFailed(word.emoji) ? "" : word.emoji };
     const board = boards.find(row => row.length < 4 && row.every(other => together(card, other)));
     if (board) board.push(card);
     else boards.push([card]);

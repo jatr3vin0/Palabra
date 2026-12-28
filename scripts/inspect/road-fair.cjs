@@ -44,13 +44,21 @@ exports.install=({policy,seed})=>{
   if(a[1]!==null)sequence.push(a[0])
   reports.push([F,...a]);report(...a)
  }
- const sig=(url,x,y)=>[url.match(/s(\d+)\.webp/)?.[1],Math.round(x),Math.round(y)].join('/')
+ // Match the actual isolated PNG on the bar to the pixels on the canvas.
+ const seenTiles=new WeakMap()
+ const sig=url=>{
+  const data=url.match(/data:image[^")]+/)?.[0]||''
+  let h=2166136261
+  for(let i=0;i<data.length;i++)h=Math.imul(h^data.charCodeAt(i),16777619)
+  return String(h)
+ }
  const sheets=[],canvas=document.querySelector('[data-path] canvas')
  const ctx=canvas.getContext('2d'),draw=ctx.drawImage.bind(ctx)
  ctx.drawImage=function(img,...a){
-  if(a.length===8&&/pictos\/s\d+\.webp/.test(img.src)){
-   const [x,y,w,h,dx,dy,dw,dh]=a,b=ctx.getTransform(),point=b.transformPoint(new DOMPoint(dx+dw/2,dy+dh/2))
-   sheets.push({key:sig(img.src,x/w,y/h),x:point.x/canvas.width,y:point.y/canvas.height,width:Math.hypot(b.a,b.b)*dw/canvas.width})
+  if(a.length===4&&img instanceof HTMLCanvasElement&&img.width===192&&img.height===192){
+   if(!seenTiles.has(img))seenTiles.set(img,sig(img.toDataURL()))
+   const [dx,dy,dw,dh]=a,b=ctx.getTransform(),point=b.transformPoint(new DOMPoint(dx+dw/2,dy+dh/2))
+   sheets.push({key:seenTiles.get(img),x:point.x/canvas.width,y:point.y/canvas.height,width:Math.hypot(b.a,b.b)*dw/canvas.width})
   }
   draw(img,...a)
  }
@@ -91,8 +99,8 @@ exports.install=({policy,seed})=>{
   if(!picking&&word&&!memory.has(word)){
    const row=document.querySelector('[data-coach]'),pic=row?.querySelector('[role=img][style*=background]')
    if(pic&&row.dataset.coach===word+'|'){
-    const st=pic.style,w=parseFloat(st.width)
-    memory.set(word,sig(st.backgroundImage,-parseFloat(st.backgroundPositionX)/w,-parseFloat(st.backgroundPositionY)/w))
+    const st=pic.style
+    memory.set(word,sig(st.backgroundImage))
    }else if(window.lastTeaching!==word&&window.heard_?.at(-1)?.[1]==='word'){
     window.lastTeaching=word;window.teaching=true
    }
@@ -108,8 +116,8 @@ exports.install=({policy,seed})=>{
   if(cards.length<2)return
   const bar=document.querySelector('[data-coach]'),pic=bar?.querySelector('[role=img][style*=background]')
   if(pic&&!cards[0].key.startsWith("word/")&&bar.dataset.coach===word+'|'){
-   const style=pic.style,w=parseFloat(style.width)
-   memory.set(word,sig(style.backgroundImage,-parseFloat(style.backgroundPositionX)/w,-parseFloat(style.backgroundPositionY)/w))
+   const style=pic.style
+   memory.set(word,sig(style.backgroundImage))
   }
   if(word!==last){last=word;age=0}
   if(++age<13)return

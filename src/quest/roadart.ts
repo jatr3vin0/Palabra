@@ -3,6 +3,7 @@
  * (scripts/art/roads.txt), the land behind (public/hero/bg/r00..r39), the ground and the ledges. The roads ask through `painter` (camino/art.ts); every function returns false while its
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
+import { checkedCell, prepareSheet } from "./pictos";
 import { artPic, drawBg, drawGround, groundPattern } from "./art";
 import artJson from "./data/art.json";
 import { drawCast } from "./cast";
@@ -327,15 +328,19 @@ function spike(g: G, x: number, y: number, w: number, h: number, down: boolean, 
  * A SIGN CARRIES THE PICTURE OF ITS OWN WORD (owner, 26 Dec: "rápido looks like a path"): what stands under a sign is a lever, a gate, a flag; what the word means is shown by our painting of that word.
  * What the sign says -> the word whose painting it gets (1 = the same word). Left out on purpose: names of things that stand right there (mapa, cofre) and words that mean something else on the roads (control, prueba, alto = stop).
  */
-const signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim(), SIGNS = signsJson as Record<string, number>, SIGN = 96;
-/** Has this sign a painting? (All of them are on one small sheet, fetched before the road opens.) */
-const knows = (said: string): boolean => signKey(said) in SIGNS && !!artPic("road/signs");
-function word(g: G, said: string, x: number, y: number, size: number): void { const i = SIGNS[signKey(said)], im = i === undefined ? null : artPic("road/signs"); if (im) g.drawImage(im, (i % 12) * SIGN, Math.floor(i / 12) * SIGN, SIGN, SIGN, x - size / 2, y - size / 2, size, size); }
+const signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim(), SIGNS = signsJson as Record<string, number>;
+const knows = (said: string): boolean => !!checkedCell("signs", SIGNS[signKey(said)]);
+function word(g: G, said: string, x: number, y: number, size: number): void {
+  const tile = checkedCell("signs", SIGNS[signKey(said)]);
+  if (tile) g.drawImage(tile, x - size / 2, y - size / 2, size, size);
+}
 // ---- before a road opens ----------------------------------------------------------------------------------------------------------------------------------------------------------
 /** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
-  const all = ["road/signs", ...first, ...[...(USED[road] ?? []), "sackMob", "bug", "brick", "crate"].flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  let signsReady = false;
+  void prepareSheet("signs").then(() => { signsReady = true; });
+  const all = [...first, ...[...(USED[road] ?? []), "sackMob", "bug", "brick", "crate"].flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   // The key can be opened on a runner as well as on a platform road.
   const prize = treasure(road);
   for (const k of ["chest", "star", "bigKey", "crown", "coin", prize]) {
@@ -389,7 +394,7 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) artPic(n);
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
-  return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
+  return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if ((!left && signsReady) || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
 /** What he walks on: from behind the road itself, from the side the ledge. The sounds use it (paths/roadsound.ts). */
 export const groundOf = (road: number, side: boolean): string => (side ? EARTH[road]?.[0] ?? "platgrass" : RUN[road]?.[1] ?? EARTH[road]?.[1] ?? "earth");

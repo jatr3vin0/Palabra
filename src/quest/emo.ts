@@ -4,17 +4,22 @@
  * An emoji without a painting, or a sheet still on its way, stays what it was.
  */
 import emoJson from "./data/emo.json";
-import { cssUrl } from "./pictos";
+import { cellBackground, checkedCell, prepareSheet, sheetUrl } from "./pictos";
 const CELL = 128, COLS = 20, MAP = emoJson as Record<string, number>;
 const HAS = /[\u231A-\u23FF\u2600-\u27BF\u2B50\u2B55]|[\uD83C-\uD83E]/, ONE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu;
 type Bit = string | number;
 const cut = new Map<string, Bit[] | null>();
-let sheet: HTMLImageElement | null = null, ready = false;
+let started = false, ready = false;
 const waiting = new Set<() => void>();
-const base = (): string => (window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/";
 function load(): boolean {
-  if (sheet) return ready;
-  const im = (sheet = new Image()); im.onload = () => { ready = true; for (const f of waiting) f(); }; im.onerror = () => window.setTimeout(() => { sheet = null; }, 900); im.src = `${base()}emo.webp`; return false;
+  if (!started) {
+    started = true;
+    void prepareSheet("emo").then(ok => {
+      ready = ok;
+      if (ok) for (const f of waiting) f();
+    });
+  }
+  return ready;
 }
 /** "🦦 5" -> [cell, " 5"]; null when nothing in it is painted. */
 function bits(t: string): Bit[] | null {
@@ -26,7 +31,7 @@ function bits(t: string): Bit[] | null {
   const v = any ? out : null; cut.set(t, v); return v;
 }
 export const emoCell = (e: string): number | undefined => MAP[e.replace(/\uFE0F/g, "")];
-export const emoSheet = { cell: CELL, cols: COLS, cells: 1 + Math.max(...Object.values(MAP).map((n) => (n < 0 ? -1 - n : n))), src: () => `${base()}emo.webp` };
+export const emoSheet = { cell: CELL, cols: COLS, cells: 1 + Math.max(...Object.values(MAP).map((n) => (n < 0 ? -1 - n : n))), src: () => sheetUrl("emo") };
 /** For pages (paint/jsx-runtime.ts): the pieces of a text, null when nothing in it is painted. */
 const pieces = new Map<string, ({ n: number; e: string } | string)[] | null>();
 export function emoBits(t: string): ({ n: number; e: string } | string)[] | null {
@@ -41,9 +46,9 @@ export function emoBits(t: string): ({ n: number; e: string } | string)[] | null
 export const emoReady = (): boolean => load();
 export const onEmo = (f: () => void): (() => void) => { waiting.add(f); return () => waiting.delete(f); };
 export function emoStyle(b: number): Record<string, string | number> {
-  const n = b < 0 ? -1 - b : b, W = 1.16, rowsN = Math.ceil((1 + Math.max(...Object.values(MAP).map((x) => (x < 0 ? -1 - x : x)))) / COLS);
+  const n = b < 0 ? -1 - b : b, W = 1.16;
   return { display: "inline-block", width: `${W}em`, height: `${W}em`, verticalAlign: "-0.22em", flexShrink: 0, transform: b < 0 ? "scaleX(-1)" : "none",
-    background: `${cssUrl(`${base()}emo.webp`)} ${-(n % COLS) * W}em ${-Math.floor(n / COLS) * W}em / ${COLS * W}em ${rowsN * W}em no-repeat` };
+    background: `${cellBackground("emo", n)} center / contain no-repeat` };
 }
 /** For buttons that a game builds by hand (no React): the text with its emoji painted. */
 export function emoText(el: HTMLElement, t: string): void {
@@ -67,7 +72,7 @@ export function paintedEmoji(): void {
     g.textAlign = "left";
     list.forEach((b, i) => {
       if (typeof b === "string") write.call(g, b, at, 0);
-      else if (inked) { const n = b < 0 ? -1 - b : b, D = f * 1.16; g.save(); g.translate(at + W / 2, mid); if (b < 0) g.scale(-1, 1); g.drawImage(sheet!, (n % COLS) * CELL, Math.floor(n / COLS) * CELL, CELL, CELL, -D / 2, -D / 2, D, D); g.restore(); }
+      else if (inked) { const n = b < 0 ? -1 - b : b, D = f * 1.16; g.save(); g.translate(at + W / 2, mid); if (b < 0) g.scale(-1, 1); g.drawImage(checkedCell("emo", n)!, -D / 2, -D / 2, D, D); g.restore(); }
       at += widths[i];
     });
     g.restore();

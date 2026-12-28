@@ -1,64 +1,190 @@
-/**
- * ARASAAC pictograms (CC BY-NC-SA 4.0, https://arasaac.org — credit shown in Settings). A word with a pictogram carries a token in `Word.emoji`:
- * "pic:<sheet>:<index>" = cell <index> of the small sprite sheet pictos/s<sheet>.webp (12 columns; scripts/vocab/build5000/build_atlas.py). Everything that tests `w.emoji` for
- * "has a picture" keeps working; the two renderers (canvas `emoji()` in draw.ts, DOM `<Pic>` in QuestApp) draw the cell instead of a glyph.
- */
-const COLS = 12, cellOf = (s: number): number => (s >= 1000 ? 192 : 96); // sheets from 1000 on are our own paintings (scripts/pics), twice as sharp
-/** One of our own paintings: it carries its own outline and rounded frame, so it may fill its disc. */
+/** All sprite sheets stop here. Neither a CSS background nor a game canvas
+ * ever gets the original sheet. Rebuild with scripts/inspect/road-fingerprints.py. */
+import checks from "./data/picture-checks.json";
+
+type Spec = { hash: string; labels: string[]; grid: string; probes: Record<number, number[]> };
+const specs: Record<string, Spec> = checks;
 export const isOwn = (e: string | undefined): boolean => !!e && /^pic:\d{4}:/.test(e);
 export const isPic = (e: string | undefined): boolean => !!e && e.startsWith("pic:");
-const base = (): string => (typeof window !== "undefined" && (window as unknown as { __PICTO_BASE?: string }).__PICTO_BASE) || "/pictos/";
-const sheets = new Map<number, HTMLImageElement | null>(), tries = new Map<number, number>(), asked = new Set<number>(), queue: number[] = [];
+type Hooks = { __PICTO_BASE?: string; __HERO_BASE?: string; __PIC_CSS?: (p: string) => string };
+export const cssUrl = (path: string): string => (window as unknown as Hooks).__PIC_CSS?.(path) ?? `url("${path}")`;
+export function sheetUrl(key: string): string {
+  const hooks = window as unknown as Hooks;
+  const path = key === "emo" || key === "signs"
+    ? (hooks.__HERO_BASE || "/hero/") + (key === "emo" ? "emo" : "road/signs")
+    : (hooks.__PICTO_BASE || "/pictos/") + "s" + key;
+  return `${path}.webp?v=${specs[key].hash}`;
+}
+
+// Max channel difference in 8x8 premultiplied RGBA. Averaging avoids reliance
+// on the browser's resampling filter. Extra samples distinguish reused paintings.
+function matches(data: Uint8ClampedArray, size: number, grid: string, index: number, probes?: number[]) {
+  const block = size / 8, totals = new Float64Array(256);
+  for (let y = 0, j = 0; y < size; y++) for (let x = 0; x < size; x++, j += 4) {
+    const n = (Math.floor(y / block) * 8 + Math.floor(x / block)) * 4, a = data[j + 3];
+    totals[n] += data[j] * a; totals[n + 1] += data[j + 1] * a;
+    totals[n + 2] += data[j + 2] * a; totals[n + 3] += a * 255;
+  }
+  const norm = block * block * 255;
+  for (let n = 0; n < 256; n++)
+    if (Math.abs(Math.round(totals[n] / norm) - grid.charCodeAt(index * 256 + n)) > 4) return false;
+  if (probes) for (let n = 0; n < probes.length; n += 2) {
+    const i = probes[n], v = Math.round(data[i] * data[i | 3] / 255);
+    if (Math.abs(v - probes[n + 1]) > 4) return false;
+  }
+  return true;
+}
+
+type Tile = { canvas: HTMLCanvasElement; url?: string };
+type Sheet = {
+  cells: Map<number, Tile>; wanted: Set<number>; rejected: Set<number>;
+  grid: string; source?: HTMLImageElement; loading?: Promise<void>; retried: boolean;
+};
+const sheets = new Map<string, Sheet>();
+const listeners = new Set<() => void>();
+export function onPicture(f: () => void) { listeners.add(f); return () => { listeners.delete(f); }; }
+const notify = () => { for (const f of listeners) f(); };
+let nonce = 0;
+function download(key: string, fresh: boolean): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    const timeout = window.setTimeout(reject, 6000);
+    im.onload = () => { clearTimeout(timeout); resolve(im); };
+    im.onerror = () => { clearTimeout(timeout); reject(); };
+    im.src = sheetUrl(key) + (fresh ? `&retry=${Date.now()}-${++nonce}` : "");
+  });
+}
+function cut(key: string, sheet: Sheet, index: number): boolean {
+  const im = sheet.source!, size = key === "emo" ? 128 : key === "signs" ? 96 : 192;
+  const cols = key === "emo" ? 20 : 12, spec = specs[key];
+  if (im.naturalWidth !== cols * size || im.naturalHeight !== Math.ceil(spec.labels.length / cols) * size) return false;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext("2d", { willReadFrequently: true });
+  if (!g) return false;
+  // Clip at native resolution, never ask a phone to scale and crop together.
+  g.drawImage(im, -(index % cols) * size, -Math.floor(index / cols) * size);
+  if (!matches(g.getImageData(0, 0, size, size).data, size, sheet.grid, index, spec.probes[index])) {
+    canvas.width = 0;
+    return false;
+  }
+  sheet.cells.set(index, { canvas });
+  return true;
+}
+async function load(key: string, sheet: Sheet) {
+  for (;;) {
+    try {
+      sheet.source ??= await download(key, sheet.retried);
+      if (sheets.get(key) !== sheet) return;
+      for (const i of sheet.wanted) if (cut(key, sheet, i)) sheet.wanted.delete(i);
+    } catch { /* timeout, network failure or unreadable canvas */ }
+    if (!sheet.wanted.size) break;
+    if (sheet.retried) {
+      for (const i of sheet.wanted) sheet.rejected.add(i);
+      sheet.wanted.clear();
+      break;
+    }
+    sheet.retried = true;
+    sheet.source = undefined;
+  }
+  sheet.loading = undefined;
+  notify();
+}
+function request(key: string, i: number) {
+  if (typeof Image === "undefined" || !specs[key]?.labels?.[i]) return;
+  let s = sheets.get(key);
+  if (!s) {
+    s = { cells: new Map(), wanted: new Set(), rejected: new Set(), grid: atob(specs[key].grid), retried: false };
+    sheets.set(key, s);
+  }
+  if (s.cells.has(i) || s.rejected.has(i)) return;
+  s.wanted.add(i);
+  // Coalesce requests for the same sheet, including synchronous cache hits.
+  const sheet = s;
+  s.loading ??= Promise.resolve().then(() => load(key, sheet));
+  return s.loading;
+}
+export async function prepareSheet(key: "emo" | "signs") {
+  await Promise.all(specs[key].labels.map((_, i) => request(key, i)));
+  return sheets.get(key)?.cells.size === specs[key].labels.length;
+}
+export const checkedCell = (key: string, i: number) => sheets.get(key)?.cells.get(i)?.canvas;
+function url(tile: Tile) { return tile.url ??= `url("${tile.canvas.toDataURL()}")`; }
+export function cellBackground(key: string, i: number) {
+  const tile = sheets.get(key)?.cells.get(i);
+  return tile ? url(tile) : "none";
+}
+const locate = (e: string) => { const [, key, n] = e.split(":"); return { key, i: Number(n) }; };
+export const pictureLabel = (e: string) => { const { key, i } = locate(e); return specs[key]?.labels?.[i] ?? ""; };
+export function picHere(e: string): boolean {
+  if (!isPic(e)) return true;
+  const { key, i } = locate(e);
+  return !!checkedCell(key, i);
+}
+export function picFailed(e: string): boolean {
+  if (!isPic(e)) return false;
+  const { key, i } = locate(e);
+  return !specs[key]?.labels?.[i] || !!sheets.get(key)?.rejected.has(i);
+}
+const asked = new Set<string>();
+export function picWanted(e: string): boolean {
+  if (picHere(e)) return true;
+  const { key, i } = locate(e);
+  if (request(key, i)) asked.add(e);
+  return false;
+}
+export const picReady = (e: string) => picWanted(e) || picFailed(e);
+export function picsComing(): number {
+  for (const e of asked) if (picHere(e) || picFailed(e)) asked.delete(e);
+  return asked.size;
+}
+export async function preparePics(list: string[]) {
+  await Promise.all([...new Set(list.filter(isPic))].map(e => {
+    const { key, i } = locate(e);
+    return request(key, i);
+  }));
+}
+const queue = new Set<string>();
 let running = 0;
-const parse = (e: string): { s: number; i: number } => { const [, s, i] = e.split(":"); return { s: +s, i: +i }; };
-/** Starts the download of a sheet; a lost connection is tried again, four times. */
-function fetchSheet(s: number, done?: () => void): void {
-  const im = new Image(); sheets.set(s, im);
-  im.onload = () => done?.();
-  im.onerror = () => { const n = (tries.get(s) ?? 0) + 1; tries.set(s, n); if (n > 4) { sheets.set(s, null); done?.(); } else window.setTimeout(() => fetchSheet(s, done), 500 * n); };
-  im.src = `${base()}s${s}.webp`;
-}
-const here = (s: number): HTMLImageElement | null => { const v = sheets.get(s); return v && v.complete && v.naturalWidth > 0 ? v : null; };
-function sheet(s: number): HTMLImageElement | null {
-  if (typeof Image === "undefined") return null;
-  if (!sheets.has(s)) fetchSheet(s);
-  const v = here(s); if (!v) asked.add(s); return v;
-}
-/** Is this picture on the phone already? (Asking does not start a download.) */
-export const picHere = (e: string): boolean => !isPic(e) || !!here(parse(e).s);
-/** The same for a picture that is needed now: fetches it, and the start of the game waits for it. */
-export const picWanted = (e: string): boolean => !isPic(e) || !!sheet(parse(e).s);
-/** Pictures that somebody wanted to draw and that are still on their way. */
-export const picsComing = (): number => { for (const s of asked) if (here(s) || sheets.get(s) === null) asked.delete(s); return asked.size; };
-/** Fetches the sheets of these pictures quietly, two at a time, the first ones first: before a game needs them. */
 export function warmPics(list: string[]): void {
-  if (typeof Image === "undefined") return;
-  for (const e of list) if (isPic(e)) { const { s } = parse(e); if (!sheets.has(s) && !queue.includes(s)) queue.push(s); }
-  const pump = () => { while (running < 2 && queue.length) { const s = queue.shift()!; if (sheets.has(s)) continue; running++; fetchSheet(s, () => { running--; pump(); }); } };
+  for (const e of list) if (isPic(e) && !picHere(e)) queue.add(e);
+  function pump() {
+    while (running < 2 && queue.size) {
+      const e = queue.values().next().value!;
+      queue.delete(e); running++;
+      preparePics([e]).finally(() => { running--; pump(); });
+    }
+  }
   pump();
 }
-/** Draws a pictogram centred at (x, y), `size` px square. Draws nothing until its sheet has loaded (then appears on the next frame). */
+/** Keep the interface icons. A late download cannot put the previous round back. */
+export function releasePictures() {
+  queue.clear(); asked.clear();
+  for (const [key, sheet] of sheets) if (key !== "emo") {
+    sheets.delete(key);
+    for (const tile of sheet.cells.values()) tile.canvas.width = 0;
+    sheet.cells.clear(); sheet.source = undefined;
+  }
+  notify();
+}
 export function drawPic(g: CanvasRenderingContext2D, e: string, x: number, y: number, size: number): void {
-  const { s, i } = parse(e), im = sheet(s), CELL = cellOf(s);
-  if (!im) return;
+  const { key, i } = locate(e), tile = checkedCell(key, i);
+  if (!tile && !picReady(e)) return;
   g.save();
-  g.shadowColor = "rgba(20,30,60,.25)"; g.shadowBlur = size * 0.1;
-  g.drawImage(im, (i % COLS) * CELL, Math.floor(i / COLS) * CELL, CELL, CELL, x - size / 2, y - size / 2, size, size);
+  if (tile) {
+    g.shadowColor = "rgba(20,30,60,.25)"; g.shadowBlur = size * 0.1;
+    g.drawImage(tile, x - size / 2, y - size / 2, size, size);
+  } else {
+    g.font = `900 ${size * .32}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.lineWidth = size * .045; g.strokeStyle = "white"; g.fillStyle = "#241936";
+    g.strokeText(pictureLabel(e), x, y, size); g.fillText(pictureLabel(e), x, y, size);
+  }
   g.restore();
 }
-/** False while the sheet of this pictogram is still downloading (asking starts the download). Emoji, and sheets that failed, are always ready. */
-export function picReady(e: string): boolean {
-  if (!isPic(e)) return true;
-  const { s } = parse(e);
-  return !!sheet(s) || sheets.get(s) === null;
-}
-/** A picture in CSS. The phone link carries its pictures in bundles (one page there may hold 512 files) and gives the address itself; in the real app every picture is its own file. */
-export const cssUrl = (path: string): string => (window as unknown as { __PIC_CSS?: (p: string) => string }).__PIC_CSS?.(path) ?? `url("${path}")`;
-/** CSS for a DOM element `px` square showing the pictogram. */
 export function picStyle(e: string, px: number): Record<string, string | number> {
-  const { s, i } = parse(e), CELL = cellOf(s), k = px / CELL;
-  return {
-    width: px, height: px, flexShrink: 0, display: "inline-block", backgroundImage: cssUrl(`${base()}s${s}.webp`), backgroundRepeat: "no-repeat",
-    backgroundSize: `${COLS * CELL * k}px auto`, backgroundPosition: `-${(i % COLS) * CELL * k}px -${Math.floor(i / COLS) * CELL * k}px`,
-  };
+  const { key, i } = locate(e);
+  picWanted(e);
+  return { width: px, height: px, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center",
+    backgroundImage: cellBackground(key, i), backgroundSize: "contain", backgroundRepeat: "no-repeat",
+    fontSize: Math.min(px * .32, px * 1.65 / Math.max(1, pictureLabel(e).length)), fontWeight: 900, color: "#241936", textShadow: "0 0 3px white" };
 }
