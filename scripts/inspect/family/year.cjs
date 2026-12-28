@@ -6,14 +6,41 @@ const { phone, go, read, pick, tap, shot } = require('./phone.cjs'),
   ledger = require('./ledger.cjs'),
   calendar = require('./calendar.cjs')
 const fs = require('node:fs')
-const age = process.argv[2],
-  dir = process.argv[3] + '/' + age
-const plan = calendar(age),
+const device = process.argv[2],
+  dir = process.argv[3] + '/' + device
+const pair = { A: ['adult', '5'], B: ['6', '14'] }[device]
+let age = pair?.[0] || device,
+  shared,
+  id = 1
+const plan = pair
+    ? calendar(age)
+        .filter((d) =>
+          [
+            '12-02',
+            '12-03',
+            '12-31',
+            '01-01',
+            '01-22',
+            '02-29',
+            '03-12',
+            '04-14',
+            '05-14',
+            '06-14',
+            '07-14',
+            '08-14',
+            '09-14',
+            '10-14',
+            '11-05',
+            '11-30',
+          ].includes(d.date.slice(5)),
+        )
+        .flatMap((d) => pair.map((a, i) => ({ ...d, play: true, age: a, id: i + 1, at: d.at + i * 1800000 })))
+    : calendar(age),
   days = plan.filter((v) => v.play)
-const patience = { 5: 300, 6: 220, 8: 420, 14: 185, adult: 900 }[age]
+const budget = { 5: 300, 6: 220, 8: 420, 14: 185, adult: 900 }
 let seed = 90521 + (Number(age) || 31)
 const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-const missRate = { 5: 0.34, 6: 0.41, 8: 0.11, 14: 0.46, adult: 0.07 }[age]
+const missRate = { 5: 0.34, 6: 0.41, 8: 0.11, 14: 0.46, adult: 0.07 }
 async function play() {
   if (fs.existsSync(dir + '/events.ndjson')) throw Error('Choose an unused evidence directory')
   const env = await phone(age, dir),
@@ -34,7 +61,7 @@ async function play() {
   const seen = new Set(),
     tried = new Set()
   async function photo(tag) {
-    const file = day.date + '-' + Math.round(spent) + '-' + tag
+    const file = day.date + (pair ? '-' + age : '') + '-' + Math.round(spent) + '-' + tag
     await shot(p, dir + '/' + file)
     log('photo', { file, date: day.date, wide, tag })
   }
@@ -43,7 +70,8 @@ async function play() {
     if (p.isClosed()) p = await context.newPage()
     await p.clock.setSystemTime(new Date(time))
     hold = await require('./touch.cjs')(p, android)
-    await go(p)
+    if (shared) await shared.open(p, id, day.date)
+    else await go(p)
     log('load', { date: day.date, ms: Date.now() - start, wide, state: await p.evaluate(ledger) })
     await wait(540)
   }
@@ -56,6 +84,7 @@ async function play() {
   async function close(reason) {
     log('close', { date: day.date, reason, spent, state: await p.evaluate(ledger) })
     await p.close()
+    if (shared) await shared.close(day.date)
   }
   async function touch(b, times = 1) {
     for (let j = 0; j < times; j++) await tap(p, b)
@@ -68,7 +97,7 @@ async function play() {
   async function visitDay() {
     spent = 0
     time = day.at
-    wide = !!(visit % 2)
+    wide = pair ? !!(Math.floor(visit / 2) % 2) : !!(visit % 2)
     if (p.isClosed()) p = await context.newPage()
     await p.setViewportSize(size(wide))
     await open()
@@ -84,9 +113,9 @@ async function play() {
       prompt = '',
       fail = false,
       loss = 0
-    const month = day.date.slice(0, 7),
+    const month = day.date.slice(0, 7) + (pair ? age : ''),
       first = !seen.has(month)
-    const limit = 1000 * patience
+    const limit = 1000 * budget[age]
     const pictures = new Set(),
       notes = {}
     const reader = require('./reader.cjs')
@@ -138,7 +167,7 @@ async function play() {
       }
       if (prompt !== question) {
         prompt = question
-        fail = rand() < missRate
+        fail = rand() < missRate[age]
         if (s.word && (view === 'recap' || view === 'find' || st?.picking || s.g)) {
           log('ask', { date: day.date, where, word: s.word, plannedMiss: fail })
         }
@@ -233,6 +262,19 @@ async function play() {
           tried.add('parent' + visit)
         }
       }
+      if (
+        shared &&
+        age === 'adult' &&
+        buttons.some((x) => x.a === '⌫') &&
+        (await p.locator('[data-sum]').count())
+      ) {
+        const [a, b] = (await p.locator('[data-sum]').innerText()).match(/\d+/g).map(Number)
+        for (const n of String(a * b)) {
+          await touch(buttons.find((x) => x.a === n))
+          await wait(450)
+        }
+        continue
+      }
       if (age === 'adult' && buttons.some((x) => x.a === '⌫')) {
         for (const n of ['2', '5', '4', '7']) {
           const key = buttons.find((x) => x.a === n)
@@ -284,7 +326,14 @@ async function play() {
               continue
             }
           }
-          log('picture', { date: day.date, where, x: obj.x, y: obj.y, match: obj.id === s.img, n: pics.length })
+          log('picture', {
+            date: day.date,
+            where,
+            x: obj.x,
+            y: obj.y,
+            match: obj.id === s.img,
+            n: pics.length,
+          })
           await touch(obj, age === '6' && rand() < 0.15 ? 10 : 1)
           lastTouch = spent
           await wait(725)
@@ -341,12 +390,17 @@ async function play() {
       window.cancelAnimationFrame = (id) => window.clearTimeout(id)
     })
     await p.close()
+    if (pair) shared = await require('./shared.cjs')(context, log, dir, wait)
     for (day of plan) {
+      if (pair) {
+        age = day.age
+        id = day.id
+      }
       if (!day.play) continue
       if (process.env.MAX_VISITS && visit >= Number(process.env.MAX_VISITS)) break
       try {
         const end = await visitDay()
-        seen.add(day.date.slice(0, 7))
+        seen.add(day.date.slice(0, 7) + (pair ? age : ''))
         const state = await p.evaluate(ledger)
         log('end', { date: day.date, spent, state, wide, end, phone: new Date(time).toString() })
         console.log(
@@ -364,6 +418,10 @@ async function play() {
       } catch (e) {
         log('exception', { date: day.date, message: e.message.slice(0, 300) })
         console.error('ERROR', day.date, e.message.slice(0, 180))
+        if (shared) {
+          await shot(p, dir + '/' + day.date + '-failure').catch(() => {})
+          break
+        }
         await context.setOffline(false)
         if (!p.isClosed()) await p.close()
       }

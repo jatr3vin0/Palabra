@@ -20,7 +20,7 @@ async function test(age) {
   let offline = false,
     drops = 0,
     slow = 0
-  const root = path.resolve('dist-quest')
+  const root = path.resolve(process.env.BUILD || 'dist-quest')
   const server = http.createServer((req, res) => {
     if (offline) {
       drops++

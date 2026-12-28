@@ -1,20 +1,38 @@
-# Family playtest
+# A family on three phones
 
-**Interim evidence.** Built from `origin/path-link` at `01af6d6ba74066cfb424f5ec23ad856e86246a87` (static build `599f6c1e99`). The game files are unchanged. Only the following defects have normal-clock evidence so far. The annual runs and profile checks are separate.
+Field evidence in progress. The independent journeys started on `01af6d6ba`, static build `599f6c1e99`. Once profiles arrived I merged `origin/path-link` at `c7ee29290` into `codex-family` as `ab38eee2e` and built `c05c8185b1` separately. Results below distinguish the two. Only tests, evidence and this report are mine. No game repairs.
 
-## Confirmed in normal time
+## Confirmed failures on the build with profiles
 
-Each row below reproduced independently in three disposable browser contexts. One run used WebKit at 375 × 667, one Chromium at 640 × 360 and one WebKit at 430 × 932. The pictures read left to right.
+Each row in the sheet reads from left to right. Each case was repeated at normal speed with a real browser clock in three new, disposable contexts. The tests fill only unrelated keys in localStorage on the test origin. They never write a hero, a result or a word. These are origin quota tests. They do not establish what happens when an iPhone's entire disk is full.
 
-![Unaccelerated sessions, including the settings before and after a second tab writes](../scripts/inspect/family/evidence/normal.jpg)
+![Before, action and return for four normal-time failures](../scripts/inspect/family/evidence/pressure.jpg)
 
-1. **Full storage silently forgets the whole first session.** First row. Fill origin storage with unrelated data before the first visit (5,242,408 test characters, no application keys written by the test). Pick the girl, start and finish right, left, jump, open. At the first new word reload. All three returned to the boy/girl choice. No hero, controls completion or word records reached the persisted save. There was no warning. In `src/quest/keep.ts:32–36` the retries can return false when even the reserve did not fit. `src/quest/store.ts:70,493–494` discards that result. This proves first-session loss under a full origin quota, not loss of an existing year of play or of the phone's entire disk.
-2. **A parent PIN disappears when an older tab closes last.** Second row. After the opening controls leave the lesson and open the same game in another tab. Leave that tab idle. In the first tab open Ajustes → Padres and set a test PIN. Wait for the weekly summary. Close that tab first, navigate away in the older tab, then close it too. Reopen and visit Padres. All three asked to create a new PIN. The foreground tab saved the setting (`src/quest/EngageUI.tsx:388`). The older tab cached the former settings (`src/quest/engage/state.ts:74–81`) and flushed them even without edits on page hide (`88–90,96–97`). Reversing the close order left the newer setting intact in three controls.
-3. **An uncached picture leaves a nonreader with only writing offline.** Last row and [upright detail](../scripts/inspect/family/evidence/house.jpg). Use the network test's local server, which delays picture sheets by 1.75 seconds. Complete the four controls, leave on the next word and close the page. Cut the server connection and reopen, then press the next button. The lesson showed *casa* twice, with *house* underneath and no house picture in all three runs. The offline cache holds only fetched art (`scripts/pwa/sw.js:18–19,36–37`). After the retry fails, `src/quest/pictos.ts:94–103` rejects the cell and `src/quest/Meet.tsx:388,404,409` prints the word in both places. This is a nonreader usability fault. The game itself opened.
-4. **A music change restores sound effects that the family switched off.** Third row. Open two tabs at the hub. Turn effects off in the first. In the other turn music off. Close the first and reload the second. Effects came back on in all three runs. Both switches commit the entire cached save (`src/quest/QuestApp.tsx:1022–1029`, `src/quest/store.ts:483–494`). This is a different store from the parent PIN.
+1. **The first session silently vanishes.** Row 1, `prove.cjs full`, 3/3. Before a first visit fill this origin to quota (5,242,408 test characters). Start the girl, complete right, left, jump and open, then reload on *gira*. The character chooser returns. No saved hero, controls flag or mastery record survived. The reserve never fit. `src/quest/keep.ts:37–42` returns false after fallback writes fail. `src/quest/store.ts:71,494–495` discards the result. Existing full-year save loss is unproven.
+2. **Parents are told nothing when a new PIN fails to save.** Row 2, `prove.cjs full-pin`, 3/3. Complete the opening controls, exit the lesson, tap Ajustes → Padres, answer the multiplication and enter three digits. Fill storage, enter the fourth digit and observe the weekly report. Close, reopen and return to Padres. The initial arithmetic setup appears again. No phone PIN survived. `src/quest/players.ts:16,65` discards a failed write and `src/quest/EngageUI.tsx:393` immediately opens the parent panel. The arithmetic check still protects it.
+3. **A second child can get a dead button.** Row 3, `prove.cjs full-sign`, 3/3. From the first player's map tap Ajustes → ¿Quién juega? → +. Fill storage with the animal choices open (5,174,664–5,174,688 characters). Tap the cat. After 2.4 seconds the same grid remains, without an error. Reload and only the original hero is available. `src/quest/players.ts:50–53` returns zero on the failed sign write and `src/quest/WhoPlays.tsx:55` has no response for zero.
+4. **An offline nonreader loses the picture.** Row 4, `network.cjs`. Delay art responses by 1.75 seconds. Complete the controls, leave on the next word, close, cut the connection on the server and reopen. Follow the arrow to resume. The game opened on all three phones. An uncached house became the word *casa* twice plus *house* ([detail from the baseline](../scripts/inspect/family/evidence/house.jpg)). The worker caches only fetched art (`scripts/pwa/sw.js:18–19,36–37`). After failed retries `src/quest/pictos.ts:94–103` rejects the cell and `src/quest/Meet.tsx:388,404,409` uses the word for both image and caption.
 
-## Controls and limits
+## What changed during the test
 
-- Normal-clock reload after the opening controls retained the controls flag in three ordinary profiles. A second unfinished character selection overwriting a completed tutorial was **not proven** in three attempts. The second tab never reached the expected controls screen.
-- Playwright's offline switch caused an internal navigation error in two WebKit runs. A separate server-side disconnect allowed all three engines and sizes to reopen and resume. An offline startup defect is **not proven**. The player-facing picture failure above appeared with an actual disconnected server.
-- To repeat from the repo root serve dist-quest on 127.0.0.1 port 18372. With Playwright available run `node scripts/inspect/family/prove.cjs /tmp/proofs full tabs settings stale-parent shutdown offline journey-restart` and `node scripts/inspect/family/network.cjs /tmp/proofs`. These tests record observations including unsuccessful reproductions. Judge the result fields, not just the exit code.
+![A real reward survived reopening before an old tab wrote on the initial build](../scripts/inspect/family/evidence/old-tab.jpg)
+
+**Baseline data loss, 3/3.** In `earned.cjs` leave the lesson after the controls, open another copy of the map and leave it idle. In the first tab finish path 1, double-tap the chest, close and reopen. Accept the pending reward and close. In the original idle tab change Ajustes → Voz lenta, close and open the game again. Top to bottom, Android lost 74 coins, SE lost 76 and Pro Max lost 74. Each lost one star and returned from stop 1 to 0. Android also lost seven recorded correct answers and the chest counter. The initial control reopen kept the win. At `01af6d6ba`, `src/quest/store.ts:483–494` wrote the stale save wholesale. `src/quest/store.ts:79–90` and `src/quest/engage/state.ts:74–90,96–97` could flush stale word and reward caches on page hide. A valid older save did not trigger corruption recovery.
+
+![The new build kept the PIN and both sound switches](../scripts/inspect/family/evidence/kept.jpg)
+
+**Two earlier failures no longer reproduced, 3/3 controls each.** [Baseline pictures](../scripts/inspect/family/evidence/normal.jpg), rows 2–3. With two map tabs, set a PIN in the first, close it before navigating away from the older tab, then reopen Padres. The old build asked for a new PIN (old `EngageUI.tsx:388` and engagement flush above). Reverse close order kept it. The merged version asked for the saved PIN. Also switch off effects in one tab, turn off music in the other, close the first and reload the second. Originally effects came back (`QuestApp.tsx:1022–1029`, cached save above). Both stayed off after the merge. The builder moved the PIN to phone storage and added a stale-tab guard in `src/quest/keep.ts:154–158`.
+
+**Not proven.** A second character screen replacing completed controls in three attempts. Normal reload preserved controls three times. Playwright offline navigation failed internally in two WebKit runs, but disconnecting the actual server allowed all three to resume. No confirmed offline startup failure.
+
+## Repeat
+
+Serve each static build on its own localhost port. Set QUEST_URL to its root URL with trailing slash. From the matching repo root with Playwright installed, use a fresh evidence directory per run. The network case serves its own copy of dist-quest, optionally selected with BUILD. Review the recorded states, including unsuccessful attempts, rather than just process exit codes.
+
+```sh
+f=scripts/inspect/family
+node "$f/prove.cjs" /tmp/proofs full full-pin full-sign shutdown settings
+node "$f/network.cjs" /tmp/proofs
+node "$f/earned.cjs" /tmp/proofs
+node "$f/sheets.cjs" /tmp/proofs pressure kept earned
+```

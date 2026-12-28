@@ -79,6 +79,11 @@ async function earn(age, wide) {
         await fresh.close()
         await q.bringToFront()
         await q.locator('[aria-label="Ajustes"]').tap()
+        await q.waitForTimeout(1250)
+        if (!(await q.locator('[data-option=speed]').count())) {
+          log('protected', { state: await cap(q, 'refreshed') })
+          await q.locator('[aria-label="Ajustes"]').tap()
+        }
         await q.locator('[data-option=speed]').tap()
         const wrote = await cap(q, 'changed')
         await q.close()

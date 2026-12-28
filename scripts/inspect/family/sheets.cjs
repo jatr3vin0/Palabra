@@ -10,8 +10,23 @@ async function sheets() {
   try {
     const page = await b.newPage()
     for (const player of players) {
+      const row = (key, files) => [key, files.map((s) => path.join(dir, key, s + '.jpg'))]
+      const groups = {
+        earned: ['6', '8', 'adult'].map((a) => row('earned-' + a, ['cold', 'claimed', 'final'])),
+        pressure: [
+          row('full-1', ['01-after', '02-reopened']),
+          row('full-pin-1', ['01-create', '02-accepted', '03-return']),
+          row('full-sign-2', ['01-offered', '02-wait', '03-return']),
+          row('net-6', ['slow', 'cold', 'continue']),
+        ],
+        kept: [
+          row('shutdown-1', ['01-saved', '02-reopened']),
+          row('settings-1', ['01-off', '02-music', '03-reopened']),
+        ],
+      }
       const refs =
-        player === 'proofs'
+        groups[player] ||
+        (player === 'proofs'
           ? ['full-1', 'shutdown-1', 'settings-1', 'net-6'].map((key) => [
               key,
               fs
@@ -51,9 +66,9 @@ async function sheets() {
                 ]
                 const images = tags.map((t) => a.find((e) => e.endsWith('-' + t + '.jpg'))).filter(Boolean)
                 return [month, [...new Set([...images, ...a])].slice(0, 5)]
-              })
+              }))
       if (!refs.length) continue
-      const proof = player === 'proofs',
+      const proof = player === 'proofs' || !!groups[player],
         w = proof ? 308 : 152,
         h = proof ? 325 : 135
       await page.setViewportSize({ width: (proof ? 3 : 5) * w + 99, height: refs.length * (h + 4) })

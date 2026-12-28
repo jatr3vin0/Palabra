@@ -79,6 +79,61 @@ async function proof(name, i, age) {
       }
     }
     await go(p)
+    if (name === 'full-sign' || name === 'full-pin') {
+      await start(p, 'girl')
+      await basics(p)
+      await button(p, '[data-meet] [aria-label=Salir]')
+      await sleep(p, 1200)
+      await button(p, '[aria-label="Ajustes"]')
+      if (name === 'full-sign') {
+        await button(p, '[data-people]')
+        await button(p, '[data-player=new]')
+        const before = await mark(p, '01-offered')
+        const used = await fill(p)
+        const sign = p.locator('[data-animal]').first()
+        await sign.tap()
+        await sleep(p, 2400)
+        const pending = !!(await p.locator('[data-animal]').count())
+        await mark(p, '02-wait')
+        await p.reload()
+        await sleep(p, 1200)
+        const end = await mark(p, '03-return')
+        return {
+          used,
+          hero: end.hero,
+          repro:
+            pending &&
+            end.hero === before.hero &&
+            !(await p.evaluate(() => localStorage.getItem('familia.signs'))),
+        }
+      }
+      const parents = async () =>
+        p
+          .getByRole('button', { name: /Padres/ })
+          .last()
+          .tap()
+      await parents()
+      const [x, y] = (await p.locator('[data-sum]').innerText()).match(/\d+/g).map(Number)
+      const press = async (n) => p.getByRole('button', { name: n, exact: true }).last().tap()
+      for (const n of String(x * y)) await press(n)
+      for (const n of '254') await press(n)
+      await mark(p, '01-create')
+      const used = await fill(p)
+      await press('7')
+      await p.getByText('Esta semana', { exact: true }).last().waitFor()
+      await mark(p, '02-accepted')
+      const saved = await p.evaluate(() => !!localStorage.getItem('familia.pin'))
+      await p.close()
+      const cold = await context.newPage()
+      await go(cold)
+      await button(cold, '[aria-label="Ajustes"]')
+      await cold
+        .getByRole('button', { name: /Padres/ })
+        .last()
+        .tap()
+      await mark(cold, '03-return')
+      return { used, saved, repro: !saved && !!(await cold.locator('[data-sum]').count()) }
+    }
     if (name === 'stale-parent' || name === 'shutdown') {
       await start(p, 'girl')
       await basics(p)
@@ -96,9 +151,20 @@ async function proof(name, i, age) {
         await sleep(p, 600)
       }
       await parents()
+      if (await p.locator('[data-sum]').count()) {
+        const [x, y] = (await p.locator('[data-sum]').innerText()).match(/\d+/g).map(Number)
+        for (const n of String(x * y)) await p.getByRole('button', { name: n, exact: true }).last().tap()
+      }
       for (const n of ['2', '5', '4', '7']) await p.getByRole('button', { name: n, exact: true }).last().tap()
       await p.getByText('Esta semana', { exact: true }).last().waitFor()
-      const set = () => p.evaluate(() => !!JSON.parse(localStorage.getItem('palabra.quest.engage.v1')).parent.pin)
+      const set = () =>
+        p.evaluate(
+          () =>
+            !!(
+              localStorage.getItem('familia.pin') ||
+              JSON.parse(localStorage.getItem('palabra.quest.engage.v1')).parent.pin
+            ),
+        )
       const first = await set()
       await mark(p, '01-saved')
       if (name === 'shutdown') {
@@ -116,7 +182,9 @@ async function proof(name, i, age) {
           .last()
           .tap()
         await mark(cold, '02-reopened')
-        const reset = await cold.getByText('Crea un PIN', { exact: true }).count()
+        const reset =
+          (await cold.locator('[data-sum]').count()) ||
+          (await cold.getByText('Crea un PIN', { exact: true }).count())
         return { first, reset, repro: first && reset === 1 }
       }
       // Ordinary background tab navigates away. No actions in the parent panel there.
@@ -203,6 +271,7 @@ async function proof(name, i, age) {
         await page.bringToFront()
         await button(page, '[aria-label="Ajustes"]')
         await sleep(page, 550)
+        if (!(await page.locator('[data-option]').count())) await button(page, '[aria-label="Ajustes"]')
         await button(page, '[data-option="' + key + '"]')
       }
       await toggle(p, 'effects')

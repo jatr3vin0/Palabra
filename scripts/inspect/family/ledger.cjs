@@ -1,6 +1,8 @@
 // Read persisted state separately from the displayed state, including after a cold start.
 module.exports = function ledger() {
-  const read = (name) => JSON.parse(localStorage.getItem('palabra.quest.' + name + '.v1') || '{}')
+  const id = Number(localStorage.getItem('familia.who') || 1)
+  const prefix = id > 1 ? 'p' + id + ':' : ''
+  const read = (name) => JSON.parse(localStorage.getItem(prefix + 'palabra.quest.' + name + '.v1') || '{}')
   const m = read('mastery'),
     e = read('engage'),
     s = read('save')
