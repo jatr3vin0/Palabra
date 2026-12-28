@@ -143,7 +143,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    band(-60,60,d,1,'#315638');band(-3.3,3.3,d,1,i%2?'#c58c52':'#d29b5c');
    const split=i%28<16&&i%28>6;
    if(split&&!painted)for(let j of [0,1]){const v=(s.n===6?j*2-1:0);band(v-.16,v+.16,d,1,'#456639')}
-   for(let n=0;n<4;n++){const l=2.9*Math.cos(n*6.9+i);band(l,l+.18,d+.1*n,.07,'#ffe4ae')}
+   if(!painted)for(let n=0;n<4;n++){const l=2.9*Math.cos(n*6.9+i);band(l,l+.18,d+.1*n,.07,'#ffe4ae')} // on the painted earth they looked like bits of paper
    continue
   }
   if(wet){

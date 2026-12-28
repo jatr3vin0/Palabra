@@ -236,11 +236,18 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
  function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern||s.abyss||s.trellis)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
- function jump(){if(!s.delay&&!s.done&&!s.picking){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ function jump(){if(!s.delay&&!s.done&&!s.picking){
+  // From the top of the water he leaps out onto the ledge above. A swimming stroke never reached it: whoever fell in
+  // under the palm of road 10 could not get out any more.
+  if(s.bath&&s.paired&&s.water&&s.ground&&s.y>=s.water-.1&&goal()[1]-s.y>.94){
+   s.v=Math.min(21,Math.sqrt(48*(footing().y-s.y+.6)));s.y=s.water+.08;s.ground=false;s.dive=s.stroke=s.jumps=0;send('jump');return
+  }
+  if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
   // (s.loop: a second tap on the raft used to send it back to the start, again and again)
-  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.loop||s.clock<s.sampleUntil||openBox())return;
+  // (s.cart: a second tap on the cart dropped him through the rail, and it then pushed against a post for ever: road 15)
+  if(s.done||s.picking||s.delay||s.ladder||s.boat||s.loop||s.cart||s.clock<s.sampleUntil||openBox())return;
   const [x,y,k,op,arg]=goal();
   if(s.paired&&op==='bird'&&!near(x,y)&&Math.abs(y-s.y)<1.1)return
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
@@ -423,7 +430,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   reach=undefined
   down()
  }
- let wrongTime=0,selectedPush=-1
+ let wrongTime=0,selectedPush=-1,caught=0 // caught = the direction of the thumb when he was stopped at the lit spot
  function step(dt:number,axis:number,hold=false){
   if(s.done||s.picking)return
   if(s.paired&&!ready)populate()
@@ -434,6 +441,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   // The splash must not turn one held direction into a second fall.
   if(bank){
    if(s.buffer||axis*bank<0)bank=0
+   else{axis=0;s.vx=0}
+  }
+  if(caught){
+   if(axis*caught<=0||s.buffer||!s.helped||s.ground&&(footing().x-s.x)*caught>.3)caught=0
    else{axis=0;s.vx=0}
   }
   if(s.loop){
@@ -618,6 +629,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    s.v=s.boost>.56?19.7:s.coyote?((s.cavern||s.abyss&&s.phase===2)&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.v=Math.max(s.v,padLift);padLift=s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
+  if(s.cart&&s.paired&&s.y<s.fromY-1.6){position(s.depart,s.fromY);send('buzz')} // whatever happens on the ride, he never stays under the rail
   if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){
     // Let the springs compress against the pole. The cart releases
     // as soon as the jump clears it, without losing the first hurdle.
@@ -631,6 +643,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.helped&&s.ground&&s.vx&&!s.wall&&!s.wind){
    const step=footing()
    if(step.up&&step.dx*s.vx>0&&floor(s.x+s.vx*dt+Math.sign(s.vx)*.02,s.y)<s.y-.4)s.vx=0
+   // He stops at the very spot where the action (or the way down) is lit, until the thumb lifts. A thumb that lifted a moment
+   // late ran past it, the arrow flipped back, and he ran past again: left, right, left, right for ever (road 6, 28 Dec).
+   else if((step.down||step.up||Math.abs(step.y-s.y)<.96&&['wait','release','harvest','attract','gavel','quake'].includes(goal()[3]))&&!s.cart&&s.x!==step.x&&(s.x-step.x)*(s.x+s.vx*dt-step.x)<=0){caught=Math.sign(s.vx);s.x=step.x;s.vx=0}
+  }
+  // The same in the air: over the ledge he has to land on, he comes down on it. A late thumb flew past it, back, and past again (road 4: six times).
+  if(s.helped&&!s.ground&&s.vx&&!s.wall&&!s.wind&&!s.water&&!s.travel&&!s.cart){
+   const spot=footing()
+   if(s.y>=spot.y-.05&&(s.x-spot.x)*(s.x+s.vx*dt-spot.x)<0&&Math.abs(floor(spot.x,s.y)-spot.y)<.1){caught=Math.sign(s.vx);s.x=spot.x;s.vx=0}
   }
   s.x=clamp(s.x+s.vx*dt,.4,zone().width-.4);
   const contactKey=s.n+'-'+s.phase+'-'+op

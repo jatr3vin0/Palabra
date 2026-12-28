@@ -138,7 +138,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const ahead=()=>{if(s.awarded/tasks.length<.12||played<30)return 0;const each=stamp/s.awarded;return (tasks.length-s.awarded)*each-Math.min(played-stamp,each*.85)}
  // The second half of a road is a little longer than the first (measured on all 40): 1.13.
  const spare=()=>turns.length>1&&deck.length>=5?Math.min(4-added,Math.floor((22-planned)/2)-added):0
- const spread=()=>Math.min(54,1.13*ahead()/Math.max(1,turns.length+Math.max(0,spare())))
+ const spread=()=>Math.min(70,1.13*ahead()/Math.max(1,turns.length+Math.max(0,spare())))
  const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return far>22?far:base}
  // A slow walker gets old words again in between (at most 24 questions on a road, the extra landings at the exit included). Each extra pair
  // must be old, spaced and already tried. The last group stays for the exit.
@@ -659,7 +659,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function act(){gesturing(lastCue.grip||'✋',toward());if(onFoot())game.padDown();else controls().down()}
  // While the lights help, a jump under a high ledge is strong enough for it (the first rooms use
  // the free double jump, and a beginner stood under that ledge for ever).
- const guided=()=>light&&side&&!extra&&!cross()&&!!led&&led===stepKey&&!s.cart&&!s.loop&&!s.pair
+ const against=()=>s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush' // against the clock the lights are on at once
+ const guided=()=>light&&side&&!extra&&(!cross()||game.goal()?.[3]==='release')&&(!!led&&led===stepKey||against())&&!s.cart&&!s.loop&&!s.pair
  const input={
   setLeft(v:boolean){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot()||guided())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot()&&!guided())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
@@ -768,7 +769,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // Against the clock the lights come on at once: two seconds of waiting were half of the time.
   const race=side&&(s.race>0||s.ghost>0||s.wallTime>0)
   s.stuck=idle>=(race?.5:5-needed)&&(!side||landed())
-  if(s.stuck)led=key
+  // On something bouncy he never stands still, and the lights never came: he bounced up and down for ever (road 33).
+  if(s.stuck||side&&idle>=6.5-needed&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile)led=key
  }
  function objective(w:number,h:number){
   if(!cfg.art||!rhythm||extra||gateway||returning||s.done||s.delay||s.picking)return
@@ -1081,8 +1083,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(light&&side&&!extra){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
    if(s.stuck&&!s.ground)s.stuck=false
-   const timed=s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush'
-   if(timed||s.stuck||led&&led===stepKey)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
+   if(against()||s.stuck||led&&led===stepKey)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
