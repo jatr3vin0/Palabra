@@ -312,6 +312,10 @@ export const T = {
   chestOpen: "¡Mira lo que hay dentro!",
   album: "Mi álbum.",
   league: "Liga.",
+  // What the page is for, said after its name (JourneyPanel): the league, the missions and "Mi camino" could only be understood by reading.
+  leagueHow: "Juega, gana estrellas y alcanza a los otros peregrinos.",
+  missionsHow: "Elige un juego y un tema. Gana tres estrellas.",
+  pathHow: "Cada palabra que aprendes te lleva más arriba.",
 } as const;
 
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;

@@ -78,6 +78,17 @@ export function warmSounds(): void {
 export const mixer = (): AudioContext | null => ac;
 /** Opens the recordings a game is about to need, so the first one is not late. */
 export function preload(names: string[]): void { for (const n of names) for (let i = 0; i < (TAKES[n]?.length ?? 0); i++) open(n, i); }
+let soon: string[] = [], soonTimer = 0;
+/** Opens one take of everything else a game may play (its boom at the end, its gate): three at a time, so the start of the game stays smooth. Until then such a sound was silent the first time. */
+export function preloadSoon(names: string[]): void {
+  soon = [...names]; clearTimeout(soonTimer);
+  const next = (): void => {
+    if (!soon.length || away) return;
+    if (file && ac) for (const n of soon.splice(0, 3)) if (TAKES[n]?.length) open(n, 0);
+    soonTimer = window.setTimeout(next, file && ac ? 90 : 400);
+  };
+  if (typeof window !== "undefined") soonTimer = window.setTimeout(next, 500);
+}
 function open(name: string, i: number): AudioBuffer | null {
   if (!file || !ac) wanted.add(name);
   const got = ready.get(name) ?? ready.set(name, []).get(name)!;

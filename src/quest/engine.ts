@@ -21,7 +21,8 @@ import { objectKind, type ObjectKind } from "./objects";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
 import { perks } from "./armor";
-import { preload, rightSound, sound, warmSounds, type SoundName, type SoundOpts } from "./sound";
+import { preload, preloadSoon, rightSound, sound, warmSounds, type SoundName, type SoundOpts } from "./sound";
+import gameSounds from "./data/gamesounds.json"; // scripts/sfx/gamesounds.py
 import { GENERAL, KITS, type Kit } from "./games/soundkits";
 import { byEar, markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
@@ -398,7 +399,7 @@ function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, del
 export type GameSound = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | SoundName;
 let kit: Kit = GENERAL;
 /** The recordings of the game that begins now (undefined: the general ones, for map, menus and roads). */
-export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud", "boombig", "warp", "gong", "giantfall", "confetti", "bell", "levelup", "cheer", "shatter", "gate", "flap", "key", "harp", "swoop"] as string[]); }
+export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud", "boombig", "warp", "gong", "giantfall", "confetti", "bell", "levelup", "cheer", "shatter", "gate", "flap", "key", "harp", "swoop"] as string[]); if (id) preloadSoon((gameSounds as Record<string, string[]>)[id] ?? []); }
 const BIG: Record<string, (o?: SoundOpts) => boolean> = {
   crash: (o) => sound("thud", { ...o }), celebrate: (o) => sound("sparkle", { vol: 0.8, ...o }), guard: (o) => sound("guard", { ...o }), forge: (o) => sound("anvil", { ...o }), coin: (o) => sound("coin", { ...o }), roar: () => { sound("ogre", { pitch: -4, vol: 0.7, delay: 0.12 }); return sound("growl", { pitch: -6 }); }, warp: (o) => sound("warp", { ...o }), shatter: (o) => sound("shatter", { ...o }),
 };

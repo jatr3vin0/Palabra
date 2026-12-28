@@ -78,7 +78,8 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     return re.sub(r"\d+", es_num, t)
 PRON = {"Yelmo": "Ielmo", "entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
 LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"],
-    "gis": ["jis", "jiis", "jís.", "hiss", "jiss."], "rehilete": ["reilete", "reiléte", "rei lé te", "re ilete."], "soya": ["sóya", "so ya", "sóia", "soia."], "pozole": ["posole", "posóle", "po só le", "posole."]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
+    "gis": ["jis", "jiis", "jís.", "hiss", "jiss."], "rehilete": ["reilete", "reiléte", "rei lé te", "re ilete."], "soya": ["sóya", "so ya", "sóia", "soia."], "pozole": ["posole", "posóle", "po só le", "posole."],
+    "ciempiés": ["siempiés", "siem piés", "sié mpiés", "siempi és."], "tlacuache": ["tlacuáche", "tla cuache", "tlakuáche.", "atlacuache"], "hipopótamo": ["ipopótamo", "ipo pótamo", "ipopóotamo", "ipopótamo."], "oró": ["o ró", "oróo", "oró."], "tía": ["tíia", "tí a", "tía."]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
@@ -98,6 +99,7 @@ def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish:
     s = re.sub(r"(?<=[aeou])y\b", "i", norm(s))   # "rey lete" is how "rehilete" sounds
     s = re.sub(r"ball\b", "bol", s).replace("ll", "y")   # Whisper writes "basketball" for basquetbol
     s = s.replace("qu", "k").replace("h", "")
+    s = re.sub(r"\bi(?=[aeou])", "y", s); s = re.sub(r"(?<=[aeou])y(?![aeiou])", "i", s); s = re.sub(r"n(?=[pbv])", "m", s)   # "hiedra" = "yedra", "géiser" = "geyser", "ciempiés" = "cienpiés": good takes were thrown away for the spelling
     s = re.sub(r"c(?=[ei])", "s", s).replace("z", "s").replace("c", "k").replace("v", "b").replace("w", "u")
     return re.sub(r"(.)\1+", r"\1", s)
 def chunks(t, mx):
@@ -162,7 +164,9 @@ def _check(mp3, text):
     t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
     m = re.match(r"^(\w+): .*….* ¡\1!$", text)  # spelling lines ("pan: pe… a… ene. ¡pan!"): Whisper writes the letters ("P-A-N"), so only the word itself is verified: said at least twice
     if m: w = fold(m.group(1)); return (1.0 if fold(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, fold(t), w * 2).ratio()), t
-    return max(difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, fold(t), fold(speak(text))).ratio()), t
+    a_, b_ = fold(t), fold(speak(text))
+    if " " not in text.strip(): a_, b_ = a_.replace(" ", ""), b_.replace(" ", "")   # one word may be written as two ("100 pies" for "ciempiés")
+    return max(difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, a_, b_).ratio()), t
 
 from transformers import WhisperTokenizer
 _wtok = WhisperTokenizer.from_pretrained(a.asr); _wtok.set_prefix_tokens(language="spanish", task="transcribe", predict_timestamps=False)

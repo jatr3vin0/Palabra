@@ -1,24 +1,28 @@
 /** @jsxImportSource ~/quest/paint */
 import { useLayoutEffect, useState, type ReactNode } from "react";
-import { speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
+import { hasClip, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artSrc } from "./art";
+import { help, pieces } from "./gloss";
 import { Art } from "./PicView";
+import { say } from "./Told";
 
+const tell = (line: string, how?: string): void => { speakSpanish(line, undefined, how && hasClip(how) ? () => say(how) : undefined); };
 /** The picture, caption and its replay stay together while the tray underneath changes. */
-export function JourneyPanel({ page, scene, line, emblem, tools, onClose, children, action }: {
-  page: string; scene: string; line: string; emblem: ReactNode; tools?: ReactNode;
+export function JourneyPanel({ page, scene, line, how, emblem, tools, onClose, children, action }: {
+  page: string; scene: string; line: string; /** what the page is for: said after its name at every tap on it, and by itself as long as its words are new */ how?: string; emblem: ReactNode; tools?: ReactNode;
   onClose: () => void; children: ReactNode; action?: ReactNode;
 }) {
   useLayoutEffect(() => {
-    const id = window.setTimeout(() => speakSpanish(line), 120);
+    const fresh = !!how && hasClip(how) && pieces(how).some((p) => help(p) === 2);
+    const id = window.setTimeout(() => tell(line, fresh ? how : undefined), 120);
     return () => { window.clearTimeout(id); stopSpeaking(); };
-  }, [line]);
+  }, [line, how]);
   return (
     <div data-page data-journey={page} className="pointer-events-auto absolute inset-0 z-30 flex flex-col overflow-hidden bg-sky-900 bg-cover bg-center px-6 pb-6 pt-4 font-black text-white"
       style={{ backgroundImage: `linear-gradient(#041333a8,transparent 40%,#041333cf),url("${artSrc(scene).replace("/art/", "/bg/")}")` }}>
       <header className="flex shrink-0 items-center gap-4">
         <button data-close aria-label="Volver" className="h-[90px] w-[90px] shrink-0 rounded-full bg-indigo-950/85 text-[44px] shadow-lg active:scale-90" onClick={onClose}>✕</button>
-        <button data-line={line} className="flex min-h-[90px] items-center justify-center gap-4 rounded-full bg-indigo-950/85 px-5 text-[36px] active:scale-95" onClick={() => speakSpanish(line)}>
+        <button data-line={line} className="flex min-h-[90px] items-center justify-center gap-4 rounded-full bg-indigo-950/85 px-5 text-[36px] active:scale-95" onClick={() => tell(line, how)}>
           {emblem}{line.replace(/\.$/, "")}<Art n="e-sound" px={44} />
         </button>
         {tools}

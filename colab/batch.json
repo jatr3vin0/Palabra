@@ -139,11 +139,8 @@
 "oeste": "narrator/6c981f98abfc311b22fe8fd9c5bfbd1ab2cea50c.mp3",
 "hipopótamo": "narrator/bdf7210cbac8ddba4a50308fc27eba76b4b480d5.mp3",
 "El carro pasa despacio el tope.": "narrator/6115a77dc3dbe6e9109d8b09ddfd44174131ea19.mp3",
-"hiedra": "narrator/d6a9ceccdd601f12f37c05727e421f17cfb5b136.mp3",
 "tlacuache": "narrator/ed51f50f8e677c5f524fb38ea091dc06b6f28078.mp3",
 "ciempiés": "narrator/43c522012432080f3a1edd171bba32391695d39b.mp3",
-"overol": "narrator/500a42b6d657448b1fa670e520724ca7377f366c.mp3",
-"géiser": "narrator/2765342e26a7a4361250943763a9f2b7d40c5aab.mp3",
 "El puercoespín tiene muchas púas.": "narrator/3ed617a76832783b7e1ba08249f7a29ef74b946e.mp3",
 "El sol sale por el este.": "narrator/47d12d4979ab20985b9773cb4833871f18b1d1fd.mp3",
 "El gato duerme en mi cama.": "narrator/2d470cfe5d6e2d8d888b6430f2fb63d2c36c64e7.mp3",
@@ -454,7 +451,10 @@
 "En Navidad comemos buñuelos.": "narrator/f9901ab5fa84aa6fa0814862eb4d3021ee331aa4.mp3",
 "La atmósfera rodea la Tierra.": "narrator/c89ead6156c4a0f213902a2bfa546b7d894da0cd.mp3",
 "¡Esquiva la pelota!": "narrator/c24a2b402f1d32f1267cd6fd8ef62f08ef57a1a5.mp3",
-"Elige un regalo.": "narrator/c4e2a0ab505d66a5909ef243b6a61cfef3cf1263.mp3"
+"Elige un regalo.": "narrator/c4e2a0ab505d66a5909ef243b6a61cfef3cf1263.mp3",
+"Juega, gana estrellas y alcanza a los otros peregrinos.": "narrator/5845027c974b18a50fcc3dd343fdeabdae6b030a.mp3",
+"Elige un juego y un tema. Gana tres estrellas.": "narrator/b7d4f17166a305aa688c2085f56116962ce15349.mp3",
+"Cada palabra que aprendes te lleva más arriba.": "narrator/65d1be178181b6c1fe4f0bdc3bcf2b4fbf77a313.mp3"
 }
 }
 }

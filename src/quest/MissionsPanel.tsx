@@ -55,7 +55,7 @@ export function MissionsPanel({ wide, onClose, onGo }: { wide: boolean; onClose:
       <Art n={x.art} px={68} />
     </button>)}
   </div>;
-  return <JourneyPanel page="missions" scene="castle" line={T.missions} emblem={null} tools={tabs} onClose={onClose}>
+  return <JourneyPanel page="missions" scene="castle" line={T.missions} how={T.missionsHow} emblem={null} tools={tabs} onClose={onClose}>
     <div className={`mx-auto flex h-full max-w-[1460px] gap-6 pb-1 ${wide ? "" : "flex-col"}`}>
       <div className={`flex shrink-0 flex-col items-center justify-evenly rounded-[48px] border-4 border-amber-100/75 bg-indigo-950/85 px-6 py-4 shadow-xl ${wide ? "w-[43%]" : "h-[48%]"}`}>
         <button data-preview={pick.id} aria-label={pick.es} className="flex min-h-[98px] items-center justify-center gap-6 text-[62px] leading-none active:scale-95"

@@ -239,7 +239,7 @@ export function LeaguePanel({ onClose, play, hero, wide, say }: { onClose: () =>
   const target = v.me.pts + (v.toPass ?? 0);
   const ghost = (look: number, px: number) => <span className="inline-flex" style={{ animation: "pal-bob 2.4s infinite ease-in-out", animationDelay: -look / 3 + "s", filter: `hue-rotate(${look * 49}deg)` }}><Art n="e-ghost" px={px} /></span>;
   return (
-    <JourneyPanel page="league" scene="peaks" onClose={onClose} line={enabled ? T.league : "La liga está apagada."} emblem={<Art n={tier} px={70} />}
+    <JourneyPanel page="league" scene="peaks" onClose={onClose} line={enabled ? T.league : "La liga está apagada."} how={enabled ? T.leagueHow : undefined} emblem={<Art n={tier} px={70} />}
       tools={enabled && <button data-standing aria-pressed={detail} aria-label="Peregrinos fantasma" onClick={() => { setDetail(!detail); speakSpanish(detail ? T.league : "Peregrinos fantasma"); }}
         className="ml-auto flex h-[90px] min-w-[98px] items-center justify-center rounded-3xl bg-indigo-950/85 px-3 text-[46px] active:scale-95"><Art n={detail ? "e-gold" : "e-ghost"} px={70} />{detail ? "‹" : "≡"}</button>}
       action={enabled ? play : undefined}>

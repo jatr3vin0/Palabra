@@ -32,7 +32,7 @@ export function ProgressPanel({ wide, hero, play, onClose }: { wide: boolean; he
     if(page==="units")current.current?.scrollIntoView({block:"center"});
   }, [page,wide]);
   return <JourneyPanel page="progress" scene="castle" onClose={back} action={play}
-    line={page==="climb" ? T.path : page==="units" ? "Niveles" : "Palabras difíciles"}
+    line={page==="climb" ? T.path : page==="units" ? "Niveles" : "Palabras difíciles"} how={page==="climb" ? T.pathHow : undefined}
     emblem={<Art n={page==="review"?"e-rewind":page==="units"?"bookpile":"r-hillflag"} px={72} />}>
     {page==="climb" ? <div className={`mx-auto flex h-full max-w-[1460px] items-center justify-center gap-5 ${wide ? "" : "flex-col"}`}>
       <div data-climb className="relative min-h-0 w-full flex-1">
