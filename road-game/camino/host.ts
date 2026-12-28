@@ -218,7 +218,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // themselves are the budget for mistakes. No hidden accuracy test.
  const refill=refillByEar(s,course.id,pairs)
  if(rhythm)s.answerHearts=s.lives
- s.tender=course.id<10
+ s.tender=light
  let heardRight=0
  const credit=()=>{
   if(!rhythm){refill();return}

@@ -55,8 +55,8 @@ function resolveHeartHit(s            ,emit                              ,fall=f
   emit('guarded',protection==='revive'?'Rescate':undefined)
   return protection
  }
- // On the first ten roads a stumble never takes the last heart: only a wrong word can end
- // the walk there (a beginner lost road 3 at the water before the first question was asked).
+ // A stumble costs hearts, but never the last one: only a wrong word can end the walk, on every road
+ // (a beginner lost road 3 at the water before the first question, and road 25 by its third fall).
  if(s.tender&&s.lives===1)return 'heart'
  if(s.paired)s.bruise=step
  return takeHeart(s,emit)
@@ -20682,7 +20682,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // themselves are the budget for mistakes. No hidden accuracy test.
  const refill=refillByEar(s,course.id,pairs)
  if(rhythm)s.answerHearts=s.lives
- s.tender=course.id<10
+ s.tender=light
  let heardRight=0
  const credit=()=>{
   if(!rhythm){refill();return}

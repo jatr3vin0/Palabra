@@ -54,8 +54,8 @@ export function resolveHeartHit(s            ,emit                              
   emit('guarded',protection==='revive'?'Rescate':undefined)
   return protection
  }
- // On the first ten roads a stumble never takes the last heart: only a wrong word can end
- // the walk there (a beginner lost road 3 at the water before the first question was asked).
+ // A stumble costs hearts, but never the last one: only a wrong word can end the walk, on every road
+ // (a beginner lost road 3 at the water before the first question, and road 25 by its third fall).
  if(s.tender&&s.lives===1)return 'heart'
  if(s.paired)s.bruise=step
  return takeHeart(s,emit)
