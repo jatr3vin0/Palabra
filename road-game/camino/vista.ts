@@ -48,9 +48,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   const q=6/(6+d),l=scale*q;
   const a=z+d;
   const crest=clamp((a-129)/9,0,1)*clamp((243-a)/11,0,1)*1.45;
-  const mound=a>397&&a<420?Math.sin(Math.PI*(a-397)/23)*clamp(-x,0,1)*1.4:0;
   if(s.front)return {x:W/2+(x-s.x*.45)*scale*clamp(.97+d*.01,.9,1.25),y:H*(.586+d*.033)+lift-y*scale,l:scale*clamp(.97+d*.01,.9,1.25)};
-  const height=s.crossing||s.flowers||s.woods?0:s.ravine?(Math.max(0,(painted?Math.min(x,3.6):x)-.52)-Math.max(0,s.x-.52))*.48:s.meadow||s.saltRoad||s.mine?0:s.fair||s.fog||s.valley?0:s.lions?0:s.wall?((a>=140&&a<280&&x<-.85?1.1:0)-s.loft)*.65:maze?0:wet?(clamp((a-680)/20,0,1)-clamp((z-680)/20,0,1))*1.4:crest+mound-s.loft;
+  const height=s.crossing||s.flowers||s.woods?0:s.ravine?(Math.max(0,(painted?Math.min(x,3.6):x)-.52)-Math.max(0,s.x-.52))*.48:s.meadow||s.saltRoad||s.mine?0:s.fair||s.fog||s.valley?0:s.lions?0:s.wall?((a>=140&&a<280&&x<-.85?1.1:0)-s.loft)*.65:maze?0:wet?(clamp((a-680)/20,0,1)-clamp((z-680)/20,0,1))*1.4:crest-s.loft;
   y+=height;
   return {x:W/2+(x+bend(z+d)-bend(z)-s.x*.45)*l,y:sky+(deep+lift)*q-y*l,l}
  };
@@ -69,7 +68,14 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.crossing){
    const bank=i<140||i>=560;
    band(-60,60,d,1,i%4?'#458ba4':'#579eb5');
-   if(bank||i%28>23)band(-3.25,3.25,d,1,bank?'#d6c8a5':'#77a861');
+   if(bank||i%28>23&&!painted)band(-3.25,3.25,d,1,bank?'#d6c8a5':'#77a861');
+   // A lawn on the water is an island: sand all around, round corners. (It lay there like a green carpet.)
+   if(!bank&&painted&&(i%28===24||i%28>24&&i===Math.ceil(z-4))){
+    const first=i-i%28+24-z,shore=(k:number,low:number)=>{c.beginPath();for(let n=0;n<48;n++){const v=n*Math.PI/24,e=(q:number)=>Math.sign(q)*Math.abs(q)**.45,p=project(e(Math.cos(v))*(3.25+k),0,Math.max(-5,first+2+e(Math.sin(v))*(2+k)));n?c.lineTo(p.x,p.y+low*p.l):c.moveTo(p.x,p.y+low*p.l)}c.closePath()}
+    c.save();shore(.34,.2);c.fillStyle='#6d4a2c';c.fill();shore(.34,0);c.fillStyle='#d9b878';c.fill();shore(.06,0);c.clip()
+    for(let q=3;q>=0;q--)if(first+q>-6)band(-3.4,3.4,first+q,1,'#77a861')
+    c.restore()
+   }
    if(!bank){for(let j=-3;j<4;j++){const a=j*1.7+.45*Math.cos(i+j+t*2);band(a,a+.76,d,.05,'#b1e5eb')}}
    continue
   }
@@ -187,6 +193,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  }
  if(painted&&s.level===0&&z>86&&z<243)painter!.pit(c,'roof',-.55,.55,132-z,Math.min(239-z,46),z,project,H)
  if(painted)painter!.mist(c,s.level,W,H,s.front?H*.46:sky+H*.06)
+ // The great wave behind him, when he runs towards us: painted, and it grows the nearer it comes (it was a rope of ovals under a flat blue box).
+ const flood=!!painted&&!!s.front&&(s.fog||s.meadow)&&painter!.wave(c,W,H*.5,H*clamp(.2+.03*(s.wave-z%28),.16,.46),t)
  world("flush",c,true)
  if(s.level<2&&!painted)lightRoad(c,W,H,sky+H*.053,wet)
  const list:{d:number,paint:()=>void}[]=[];
@@ -843,9 +851,9 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  world("flush",c,true)
  if(s.meadow&&s.n>=5&&s.n<20)for(let j=0;j<87*g.rain();j++){const x=j*437%W,y=(t*425+j*97)%H;line('#cef2ff91',1,x,y,x-4,y+17)}
  if(s.fog||s.meadow&&s.front){
-  if(s.front){
+  if(s.front){if(!flood){
    const h=H*(.266+.028*(s.wave-z%28));box(0,0,W,h,'#38829c');
-   for(let j=0;j<W+35;j+=27)oval(j,h+Math.sin(t*7+j)*5,24,12,'#b5e8ed');
+   for(let j=0;j<W+35;j+=27)oval(j,h+Math.sin(t*7+j)*5,24,12,'#b5e8ed');}
   }else{const f=c.createLinearGradient(0,0,0,H*.64);f.addColorStop(0,'#201b39');f.addColorStop(.5,s.light?'#97a1b875':'#8597a9b9');f.addColorStop(1,'#65567800');c.fillStyle=f;c.fillRect(0,0,W,H)}
  }
  if(s.trace&&s.meadow&&current?.art==='chapel'){

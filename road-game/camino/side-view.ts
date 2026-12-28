@@ -675,7 +675,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     c.restore()
    }
   }
-  if(s.room===3&&!s.drained)box(0,Y(2),W,2*size,'#2f9bbbcd');
+  if(s.room===3&&!s.drained){c.save();c.globalAlpha*=.86;const painted=painter?.pool(c,0,Y(2),W,2*size,size,cx*size,t,'water');c.restore();if(!painted)box(0,Y(2),W,2*size,'#2f9bbbcd')}
   if(s.room===4)at(X(117),Y(2),size*.022,()=>draw('door'))
  }else
  if(s.court){

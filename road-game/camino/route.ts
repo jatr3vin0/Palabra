@@ -506,8 +506,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(s.y<=0){s.y=s.v=s.jumps=0;if(s.buffer){s.buffer=0;jump()}}
   if(course.id===0&&!maze&&!s.well&&!wet){
    const ramp=clamp((s.z-129)/9,0,1)*clamp((243-s.z)/11,0,1);
-   const mound=s.n===14?Math.sin(Math.PI*clamp((s.z-397)/23,0,1))*clamp(-s.x,0,1):0;
-   s.loft=ramp*1.45+mound*1.4;
+   s.loft=ramp*1.45; // (there was a hill on the left half of the road here: with real paving it looked like a broken road)
   }
   if(s.well){
    for(let i=0;i<3;i++)if(!(s.planks&(1<<i))&&Math.abs(s.z-(4+i*4))<.8&&s.y<.5&&(s.brake||s.slam)){
