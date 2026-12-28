@@ -59,6 +59,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 39 | worker 1, seen by chance | the board was black for an instant when the phone was turned upright during a game (measured: 3 of 3 turns) | the board is drawn again in the same instant; new test `scripts/inspect/turn-black.cjs` |
 | 40 | worker 1 (repaired by worker 1) | after turning the phone the help and power buttons stood outside the screen for a moment (11 games, 62 to 98 levels on each phone) | they follow the row at once: 0 warnings in 550 levels on three phones |
 | 41 | worker 1 (repaired by worker 1) | the armory showed a child at the start a goal that lies twelve stops away | it shows the next step on the map as a picture, and a tap leads there |
+| 42 | the exam of level A1, found by looking at its pictures | **the sentence with the gap and the Bible verse were not on the card**: the rule "only what can be heard is written" did not know a sentence with a gap and wiped it. The player could only guess. No test saw it, because all of them only counted | everything stands there again and is as big as the phone allows; of a long verse the part around the gap. New tests `exam-look.cjs` (pictures and real fingers, four screen sizes) and `blanked.cjs` (every text that loses its letters, 55 games and five exams) |
+| 43 | all exams, phone held sideways | the exam stood in a narrow strip in the middle | the question on the left, the answers on the right, over the whole phone |
+| 44 | teen, adult | 45 of 50 right could mean "not passed", because one kind of question was too low, and nobody said which | a report card at the end: one bar for each kind with the mark it has to reach |
+| 45 | eight, after the last stop | with every star won the big button always chose the first game of the list: 275 times Conecta level 10 in ten weeks | the last twelve games rest; then the one he has not played for the longest time, in another place, one of its four hardest levels. `after-the-end.ts`: 2,000 games in a row, 55 of 55 different |
+| 46 | all | four of the 55 games (Tuberías, Excava, Hamburguesa, Crucigrama) stood at no stop: only who looked for them in the list ever met them | they stand at stops 29, 14, 23 and 30 in place of games that came six times |
 
 ## Reports that were not faults of the game
 
