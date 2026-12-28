@@ -39,7 +39,7 @@ I opened each level directly and chose the moves myself on the 360×640 Chromium
 
 Before the Cross, both the main page and a locked piece now show the immediate step chosen by the same function the map uses. The picture points from the stop to the road or game. Tapping returns to the map. No new text, art, voice, price, requirement or shortcut. [Before](../scripts/inspect/family/evidence/step/before/6-p.jpg) · [After](../scripts/inspect/family/evidence/step/after/6-p.jpg) · [Belt before](../scripts/inspect/family/evidence/step/before/6-l-belt.jpg) · [Belt after](../scripts/inspect/family/evidence/step/after/6-l-belt.jpg).
 
-`armory.cjs` tested the first locked state on all three sizes both ways and checked all six slots in each. The next picture was on screen, the return worked and the coin, gear, route and stage snapshot stayed identical. This fixture covers the road branch. Type check passed. Armor has no contract game ID. The separate Conecta checks passed 80/80 in each requested orientation.
+`armory.cjs` tested the first locked state on all three sizes both ways and checked all six slots in each. The next picture was on screen, the return worked and the coin, gear, route and stage snapshot stayed identical. This fixture covers the road branch. During real navigation from zero, the six-year-old saw the [plane and three lamps](../scripts/inspect/family/evidence/step/after/armor-game.jpg) and later the [next road](../scripts/inspect/family/evidence/step/after/armor-road.jpg) on 640×360 Chromium. Type check passed. Armor has no contract game ID. The separate Conecta checks passed 80/80 in each requested orientation.
 
 
 ## Rotation and input
@@ -62,13 +62,13 @@ All 252 original control warnings across 223 device-level combinations involved 
 
 ## Contracts and wrong answers
 
-Both the armor build and the dock build ran the unmodified full game contract suite with `LEVELS=1-10`, `VIEW=p` and `VIEW=l`. Each build passed **4,291 upright and 4,291 sideways**, with a successful correct-play case for every level. A separate forced-wrong run on each age and each of the 544 previously unreached levels ended in **2,720 losses, zero wins, zero progress**. This includes nine games whose special inputs can bypass the generic mistake picker. The tests show what these strategies do. They cannot exclude every lucky guess or prove a person learned Spanish.
+The armor, dock and final Conecta builds each ran the unmodified full game contract suite with `LEVELS=1-10`, `VIEW=p` and `VIEW=l`. Each build passed **4,291 upright and 4,291 sideways**, with a successful correct-play case for every level. The [case counts by build, orientation and level](../scripts/inspect/family/evidence/step/contracts.csv) come from the original output. I compared the case identifiers including the pack, floor, route, lane and socket flags. The same cases ran in all six passes. No blind win needed the suite’s lucky-win recheck. A separate forced-wrong run on each age and each of the 544 previously unreached levels ended in **2,720 losses, zero wins, zero progress**. This includes nine games whose special inputs can bypass the generic mistake picker. The tests show what these strategies do. They cannot exclude every lucky guess or prove a person learned Spanish.
 
 Two long WebKit forced-miss sessions threw InvalidStateError at the transition into Crucigrama 7 and Bandejas 1. The interrupted cases finished on resumption. Opening each in a fresh context at normal speed three times with the wrong-answer driver produced three mistakes, three penalties, zero progress and an ordinary loss each time. **Not proven as game faults.** [Six timed outcomes](../scripts/inspect/family/evidence/step/realtime.jsonl) · [Crucigrama](../scripts/inspect/family/evidence/step/8-crucigrama-7-D-1.jpg) · [Bandejas](../scripts/inspect/family/evidence/step/5-bandejas-1-D-1.jpg).
 
 ## Previously unreached levels
 
-The direct sweep covered the ten levels of 55 games minus the six previously reached level ones in Aviones, Piedras, Simón, Frases, Ahorcado and Conecta. That gives **544 per age**, 2,720 completed runs. It used the new merge build before the dock repair. The two full sets of contracts and control comparisons above cover the subsequent changes. The fresh journeys below use the repaired build.
+The direct sweep covered the ten levels of 55 games minus the six previously reached level ones in Aviones, Piedras, Simón, Frases, Ahorcado and Conecta. That gives **544 per age**, 2,720 completed runs. It used the new merge build before the dock repair. The three sets of contracts and the control comparison above cover the subsequent changes. The fresh journeys below use the repaired build.
 
 | Age | Levels | Wins | Losses | Mistakes in scored runs | Interruption taps | Forced-wrong losses |
 |---|---:|---:|---:|---:|---:|---:|
@@ -99,7 +99,7 @@ for n in 1 2 3; do
 done
 ```
 
-`turn.cjs <dir> 6` and `turn.cjs <dir> 8` run the six timed rotations. `pads.cjs <dir> A` runs the control sweep, also run it with B and C. `check-grid.cjs <out>` compares the results. It expects directories pads and pads-fixed, and full contract stdout files all-p, all-l, final-p, final-l with matching .status files for process exit codes. The two runs were before and after the dock repair.
+`turn.cjs <dir> 6` and `turn.cjs <dir> 8` run the six timed rotations. `pads.cjs <dir> A` runs the control sweep, also run it with B and C. `check-grid.cjs <out>` compares the results. It expects directories pads and pads-fixed, and full contract stdout files all-p, all-l, final-p, final-l, wfinal-p and wfinal-l with matching .status files for process exit codes. These pairs are the armor, dock and final Conecta builds in that order.
 
 ## Historical record only
 

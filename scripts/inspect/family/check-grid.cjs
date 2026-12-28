@@ -106,9 +106,38 @@ const lines = [
 ]
 fs.writeFileSync(root + '/grid.csv', lines.join('\n') + '\n')
 fs.writeFileSync(root + '/alerts.json', JSON.stringify(flags, null, 2) + '\n')
-for (const run of ['all', 'final'])
+// One line per game and level, keeping both orientations and all three
+// post-merge builds. Don't accept an omitted case replaced by a duplicate.
+let reference
+const summary = ['run,view,game,level,A,B,C,D,E,failed,lucky_rechecks']
+for (const run of ['all', 'final', 'wfinal'])
   for (const v of ['p', 'l']) {
     const a = read(run + '-' + v)
+    const identity = a
+      .map(({ id, level, test, pack, floor, lane, sameSocket, mazeRoute }) =>
+        JSON.stringify([id, level, test, pack, floor, lane, sameSocket, mazeRoute]),
+      )
+      .sort()
+    reference ??= identity
+    if (JSON.stringify(reference) !== JSON.stringify(identity)) throw Error('Changed cases: ' + run + '/' + v)
+    for (const id of roster)
+      for (let level = 1; level <= 10; level++) {
+        const batch = a.filter((x) => x.id === id && x.level === level)
+        const n = 'ABCDE'.split('').map((t) => batch.filter((x) => x.test === t && x.pass).length)
+        summary.push(
+          [
+            run,
+            v,
+            id,
+            level,
+            ...n,
+            batch.filter((x) => !x.pass).length,
+            batch.filter((x) => x.luckyWin).length,
+          ].join(','),
+        )
+        if (!batch.some((x) => x.test === 'A' && x.win && x.ended && x.progress >= x.goal))
+          process.exitCode = 1
+      }
     const failures = a.filter((x) => !x.pass)
     const reached = new Set(a.filter((x) => x.test === 'A' && x.win).map((x) => x.id + '/' + x.level))
     console.log(
@@ -130,6 +159,7 @@ for (const run of ['all', 'final'])
     )
       process.exitCode = 1
   }
+fs.writeFileSync(root + '/contracts.csv', summary.join('\n') + '\n')
 const pads = ['phone,game/level,old_anomalies,new_anomalies,touches']
 for (const phone of ['A', 'B', 'C']) {
   const before = new Map(read('pads/' + phone + '.jsonl').map((x) => [x.key, x]))
