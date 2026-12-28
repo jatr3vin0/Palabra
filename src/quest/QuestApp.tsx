@@ -1117,10 +1117,12 @@ function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival
   const label = kind === "retry" ? "Otra vez" : kind === "arrival" ? "¡Seguir el camino!" : kind === "light" ? "Al camino" : g ? g.name.es : "¡Correr!";
   const lamps = kind === "game" && lampsLeft() || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
   const last = useRef(-9e3), once = () => { const n = performance.now(); if (n - last.current < 700) return; last.current = n; go(); }; // a child taps twice: one start is enough
-  const hand = kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
+  const fire = !game && kind !== "arrival" && kind !== "light" && S().camp?.k === i && S().camp!.left > 0; // he goes on from his campfire: with the hearts of a new road
+  const hand = fire || kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
   const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
     <button aria-label={label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+      {fire && <span data-fire className="pointer-events-none absolute -top-6 left-7 drop-shadow-[0_0_8px_#ffb340]"><Art n="campfire" px={52} e="🔥" /></span>}
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
       <Art n={kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>

@@ -55,6 +55,7 @@ export type Save = {
   mstars?: Record<string, number>; // best stars per mission
   exams?: string[]; // bands passed
   palace?: 1; // he has met the two lions (the way up to the gate is short from then on)
+  camp?: { /** road */ k: number; /** task */ n: number; /** seconds played until there */ t: number; /** how often he may still go on from here */ left: number }; // the last campfire he earned on the road he has not finished yet
   gates?: 1; // the first light portal of a path has been shown (it waits for the player's first move)
 };
 

@@ -218,7 +218,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
 
   return (
     <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{`.pal-hand{z-index:6;animation:pal-hand .55s ease-in-out infinite alternate}@keyframes pal-hand{to{transform:translate(-5px,-10px) scale(1.12)}}.pal-teach{position:relative;z-index:5;animation:pal-teach 2.2s cubic-bezier(.3,1.3,.5,1) both}@keyframes pal-teach{0%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}14%{opacity:1}14%,66%{transform:translate(var(--dx),var(--dy)) scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <style>{`@keyframes pal-fire{0%{scale:.3}35%{scale:2.6}100%{scale:1}}.pal-fire{animation:pal-fire 1.1s cubic-bezier(.3,1.3,.5,1) both;filter:drop-shadow(0 0 6px #ffb340)}.pal-hand{z-index:6;animation:pal-hand .55s ease-in-out infinite alternate}@keyframes pal-hand{to{transform:translate(-5px,-10px) scale(1.12)}}.pal-teach{position:relative;z-index:5;animation:pal-teach 2.2s cubic-bezier(.3,1.3,.5,1) both}@keyframes pal-teach{0%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}14%{opacity:1}14%,66%{transform:translate(var(--dx),var(--dy)) scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
       <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
@@ -226,6 +226,10 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
         <Art n={`st${k + 1}`} px={22} e={from.icon} />
         <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/60 ring-1 ring-white/30">
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
+          {/* the campfires: grey until he has earned them, then they burn and he can go on from there */}
+          {st?.fires.split(" ").filter(Boolean).map((f) => { const lit = f.endsWith("+"); return (
+            <div key={f} data-fire={f} className={`absolute top-1/2 z-[2] ${lit ? "pal-fire" : "opacity-60 grayscale"}`} style={{ left: share(parseInt(f)), transform: "translate(-50%,-62%)" }}><Art n="campfire" px={lit ? 26 : 20} e="🔥" /></div>
+          ); })}
           {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2 ${(st.task >= n && !st.portal) || st.task > n ? "border-white bg-amber-300" : "border-cyan-200 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
         </div>
         <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />

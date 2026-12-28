@@ -15,7 +15,7 @@ import { sfx } from "../engine";
 import { readyRoad, roadSound } from "./roadsound";
 import { onAnswer } from "../engage/bridge";
 import { heroStageOf } from "../herostage";
-import { playPerks } from "../bag";
+import { helping, playPerks } from "../bag";
 import { clash, commit, markSeen, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
 import { drawPic, isPic, picFailed, picHere, picReady, picWanted, warmPics } from "../pictos";
@@ -368,7 +368,12 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     const later=runs.slice(4,-1).find(row=>row.length===2);
     if(later && runs.flat().length<20) later.push(es);
   }
+  // THE CAMPFIRE (host.ts): a lost or broken off road goes on from the last fire. A fire burns only for one who answers three of four words
+  // right, and it burns down after two more tries: guessing must never carry anybody through a road (simulated: who guesses gains almost nothing).
+  const fire = s.camp?.k === k && s.camp.left > 0 ? { ...s.camp } : undefined;
+  if (fire) { s.camp!.left--; p.lives = Math.max(1, p.lives - helping(pathId(k))); commit(); } // the fire or the extra hearts after a loss (bag.ts), never both
   const config: PathConfig = {
+    from: fire && { n: fire.n, t: fire.t },
     stretch: k, beginner: false, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
     help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
     hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) },
@@ -383,6 +388,13 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     },
     host: {
       runs,
+      camp: (n, t) => {
+        let right = 0, wrong = 0;
+        for (const p of practiced.values()) { right += p.right; wrong += p.wrong; }
+        if (right + wrong < 3 || right < 3 * wrong) return false;
+        s.camp = { k, n, t: Math.round(t), left: 2 }; commit();
+        return true;
+      },
       nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),
       report: (id, outcome, assisted) => {
         const w = byId.get(id) ?? pack?.find(id);
@@ -427,7 +439,9 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
       const correct = all.reduce((n, x) => n + x.right, 0), wrong = all.reduce((n, x) => n + x.wrong, 0);
       // A path is full of coins (up to ~270). The purse gets a share, so one run is worth about one good arcade game (the spoken line goes up to 60).
       const coins = r.win ? Math.min(60, 15 + Math.round(r.coins / 5)) : Math.min(8, Math.floor(correct / 2));
-      return { win: r.win, stars: r.stars, coins, correct, wrong, score: correct * 10, goal: all.length, progress: all.length, practiced: all };
+      if (s.camp?.k === k && (r.win || s.camp.left < 1)) delete s.camp;
+      const stars = fire && r.stars === 3 ? 2 : r.stars; // three stars are for the whole road in one go
+      return { win: r.win, stars, coins, correct, wrong, score: correct * 10, goal: all.length, progress: all.length, practiced: all };
     },
   };
 }
