@@ -525,8 +525,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.woods){
   const root=s.secret&&s.n===15;
   if(root){box(0,0,W,H*.34,'#281c32');place(0,0,24-z%28,1.5,()=>draw('bridge'))}
-  if(s.n>=10&&s.n<15)for(let i=0;i<5;i++){const x=W*(.5+.36*Math.sin(t+i*.34)),y=H*(.23+.11*i);if(!painted){oval(x,y,W*.37,H*.15,'#bec1d054');continue}
-   const r=W*.42,f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'#cdd2ea8c');f.addColorStop(1,'#cdd2ea00');c.fillStyle=f;c.fillRect(x-r,y-r,r*2,r*2)}
+  if(s.n>=10&&s.n<15)for(let i=0;i<5;i++){const x=W*(.5+.46*Math.sin(t*.6+i*(painted?1.9:.34))),y=H*(.23+.11*i);if(!painted){oval(x,y,W*.37,H*.15,'#bec1d054');continue}
+   const r=W*.42,f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'#cdd2ea5c');f.addColorStop(1,'#cdd2ea00');c.fillStyle=f;c.fillRect(x-r,y-r,r*2,r*2)}
   if(s.paired&&painter){
    const dz=z%28,ring=s.effect==='ring'?clamp((1.5-s.fx)*.94,0,1):0
    if(!s.n||s.n===10){
