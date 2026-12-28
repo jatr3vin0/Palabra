@@ -13,7 +13,7 @@ const START = Date.UTC(2027, 0, 9, 15);
 const WHO = {
   five:  { sign: "león",    who: "girl", day: .55, min: [4, 9],   err: .55, keep: .75, slip: .16, wander: .30, quit: .16, dead: .30, turn: .10, read: 0 },
   adult: { sign: "caballo", who: "boy",  day: .85, min: [12, 20], err: .30, keep: .95, slip: .04, wander: .06, quit: .02, dead: .03, turn: .03, read: 1, parent: true },
-  six:   { sign: "gato",    who: "boy",  day: .60, min: [6, 13],  err: .48, keep: .80, slip: .13, wander: .28, quit: .12, dead: .20, turn: .30, read: .3, double: .5, shop: .30 },
+  six:   { sign: "león",    who: "boy",  day: .60, min: [6, 13],  err: .48, keep: .80, slip: .13, wander: .28, quit: .12, dead: .20, turn: .30, read: .3, double: .5, shop: .30 },
   teen:  { sign: "perro",   who: "girl", day: .38, min: [10, 28], err: .25, keep: .85, slip: .02, wander: .10, quit: .10, dead: .10, turn: .05, read: 1, skip: true, away: [[40, 22], [150, 34], [260, 21]] },
   eight: { sign: "león",    who: "boy",  day: .72, min: [10, 22], err: .36, keep: .88, slip: .06, wander: .14, quit: .06, dead: .12, turn: .12, read: .9, again: true },
 };
@@ -44,7 +44,7 @@ function hands(voices) {
   F.name = (b) => (b.getAttribute("aria-label") || b.dataset.line || b.innerText || b.dataset.option || "?").replace(/\s+/g, " ").trim().slice(0, 40);
   F.where = () => { const d = document; if (d.querySelector("[data-players]")) return "players"; if (d.querySelector("[data-pilgrim]")) return "title"; if (d.querySelector("[data-meet]")) return "meet"; if (d.querySelector("[data-path]")) return window.__path && window.__path !== window.oldPath && window.__path.run.debug().s ? "road" : "loading"; const s = window.__quest?.session?.(); if (s && !s.over && d.querySelector("[data-goal]")) return "game"; if (d.querySelector("[data-stage]")) return "stage:" + d.querySelector("[data-stage]").dataset.stage; if (d.querySelector("[data-page],.pal-veil,.pal-card,dialog[open]")) return "page"; if (d.querySelector("[aria-label='Ajustes']")) return "hub"; return "between"; };
   F.state = () => { const s = __quest.save(), g = (k) => { try { const p = +(localStorage.getItem("familia.who") || 1); return JSON.parse(localStorage.getItem((p > 1 ? `p${p}:` : "") + k) || "{}"); } catch { return { damaged: 1 }; } }, m = g("palabra.quest.mastery.v1"), e = g("palabra.quest.engage.v1"), cards = Object.values(m); let size = 0; for (const k of Object.keys(localStorage)) size += k.length + localStorage.getItem(k).length;
-    return { gender: s.gender, coins: s.coins, route: s.route ?? 0, stage: s.stage, stars: Object.keys(s.cleared ?? {}).length, starSum: Object.values(s.cleared ?? {}).reduce((a, b) => a + b, 0), gear: Object.values(s.gear ?? {}).reduce((a, b) => a + b, 0), stops: Object.values(s.stops ?? {}).reduce((a, b) => a + b, 0), met: cards.length, right: cards.reduce((a, c) => a + (c.right || 0), 0), wrong: cards.reduce((a, c) => a + (c.wrong || 0), 0), boxes: cards.reduce((a, c) => (a[c.parked ? 8 : c.box]++, a), Array(9).fill(0)).join(" "), firm: cards.filter((c) => c.box >= 3).length, strong: cards.filter((c) => c.box >= 5).length, album: Object.values(e.words ?? {}).filter((x) => x.col).length, days: e.days ?? 0, miles: Math.round(e.milesTotal ?? 0), weeks: e.ws?.n ?? 0, chests: e.chestsOpened ?? 0, pin: !!localStorage.getItem("familia.pin"), size }; };
+    return { waiting: Object.entries(m).filter(([, c]) => c.parked).map(([k, c]) => k + (c.parkedAt ?? "")).slice(0, 12), gender: s.gender, coins: s.coins, route: s.route ?? 0, stage: s.stage, stars: Object.keys(s.cleared ?? {}).length, starSum: Object.values(s.cleared ?? {}).reduce((a, b) => a + b, 0), gear: Object.values(s.gear ?? {}).reduce((a, b) => a + b, 0), stops: Object.values(s.stops ?? {}).reduce((a, b) => a + b, 0), met: cards.length, right: cards.reduce((a, c) => a + (c.right || 0), 0), wrong: cards.reduce((a, c) => a + (c.wrong || 0), 0), boxes: cards.reduce((a, c) => (a[c.parked ? 8 : c.box]++, a), Array(9).fill(0)).join(" "), firm: cards.filter((c) => c.box >= 3).length, strong: cards.filter((c) => c.box >= 5).length, album: Object.values(e.words ?? {}).filter((x) => x.col).length, days: e.days ?? 0, miles: Math.round(e.milesTotal ?? 0), weeks: e.ws?.n ?? 0, chests: e.chestsOpened ?? 0, pin: !!localStorage.getItem("familia.pin"), size }; };
 }
 /** The way this player plays a game or answers a road: known words mostly right, new and forgotten ones often wrong; the thumb slips. */
 function mind(P) {
@@ -63,9 +63,9 @@ function mind(P) {
 async function road({ err, stop, seed }) {
   const mine = window.__path, Fm = window.fam, { run, link } = mine, d = run.debug(), t0 = Fm.vt(), host = link.config.host, heard = host.heard;
   host.heard = (name, ...a) => { noise.push([F, name]); heard(name, ...a); }; window.slipRate = err; window.F = 0; window.progressAt = 0; let stuck = 0, knocked = 0;
-  const out = (o) => { const w = window.stopWalk(); window.thin = false; window.oldPath = window.__path; return { won: !!d.s.done && d.s.lives > 0, lives: d.s.lives, asked: w.attempts.length, wrong: w.attempts.filter((a) => a[3] !== "match").length, seconds: Math.round((Fm.vt() - t0) / 1000), where: [d.s.n, d.s.phase], knocked, ...o }; };
+  const out = (o) => { const w = window.stopWalk(); window.thin = false; window.oldPath = window.__path; return { won: !!d.s.done && d.s.lives > 0, lives: d.s.lives, asked: w.attempts.length, wrong: w.attempts.filter((a) => a[3] !== "match").length, seconds: Math.round((Fm.vt() - t0) / 1000), where: [d.s.n, d.s.phase], knocked, doves: d.s.doves, ...o }; };
   for (let f = 0; f < 14000; f++) {
-    window.F++; if (window.immortal) { d.s.lives = 4; d.s.answerHearts = 4; } if (window.knocks && d.game.footing && window.F % 130 === 129 && d.s.ground && !d.s.picking && !d.s.delay && !d.s.travel && !d.s.ladder && !d.s.water && d.s.y > .9 && Fm.rnd() < window.knocks) { d.s.y -= .5; d.s.ground = false; d.s.v = -1; knocked++; } // a child falls off window.beforeGlass(); window.thin = true; Fm.beat(50); await Promise.resolve(); if (!document.querySelector("[data-path]") || window.__path !== mine) return out(d.s.lives > 0 ? { won: true } : {}); (window.lastSteps ??= []).push([window.F, d.s.n, d.s.phase, +d.s.x.toFixed(2), +(d.s.y || 0).toFixed(2), +(d.s.v || 0).toFixed(1), d.s.ground ? "ground" : "air" + (d.s.jumps ?? ""), "lit:" + [...document.querySelectorAll("[data-path] .pal-lit")].map((b) => b.getAttribute("aria-label")).join("+"), "asks:" + JSON.stringify(run.state().press), d.s.stuck ? "stuck" : "", JSON.stringify(d.game.footing?.() ?? "")].join(" ")); if (window.lastSteps.length > 400) window.lastSteps.splice(0, 200); if (f % 4 === 0) { await Fm.breathe(); await Fm.breathe(); } window.walk(); if (f % 400 === 0) await Fm.breathe(5);
+    window.F++; if (window.immortal) { d.s.lives = 4; d.s.answerHearts = 4; } if (window.knocks && d.game.footing && window.F % 130 === 129 && d.s.ground && !d.s.picking && !d.s.delay && !d.s.travel && !d.s.ladder && !d.s.water && d.s.y > .9 && Fm.rnd() < window.knocks) { d.s.y -= .5; d.s.ground = false; d.s.v = -1; knocked++; } /* a child falls off */ window.trap?.(d); window.beforeGlass(); window.thin = true; Fm.beat(50); await Promise.resolve(); if (!document.querySelector("[data-path]") || window.__path !== mine) return out(d.s.lives > 0 ? { won: true } : {}); (window.lastSteps ??= []).push([window.F, d.s.n, d.s.phase, +d.s.x.toFixed(2), +(d.s.y || 0).toFixed(2), +(d.s.v || 0).toFixed(1), d.s.ground ? "ground" : "air" + (d.s.jumps ?? ""), "lit:" + [...document.querySelectorAll("[data-path] .pal-lit")].map((b) => b.getAttribute("aria-label")).join("+"), "asks:" + JSON.stringify(run.state().press), d.s.stuck ? "stuck" : "", JSON.stringify(d.game.footing?.() ?? "")].join(" ")); if (window.lastSteps.length > 400) window.lastSteps.splice(0, 200); if (f % 4 === 0) { await Fm.breathe(); await Fm.breathe(); } window.walk(); if (f % 400 === 0) await Fm.breathe(5);
     if (d.s.done || !d.s.lives) return out({}); if (window.F - window.progressAt > 1500) { const w = window.stopWalk(); return out({ stuck: true, goal: d.game.goal?.(), room: d.s.room, x: d.s.x, y: d.s.y, cues: d.padCues?.(), trace: w.trace.slice(-3), events: w.events.slice(-14), steps: window.lastSteps.slice(-160) }); } if (Fm.vt() - t0 > stop) return out({ left: true });
   }
   return out({ stuck: true });
@@ -94,18 +94,24 @@ async function family(phone, days, from) {
       if ((await where()) !== "title") { // somebody plays here already
         await home(P); await tap("[aria-label=Ajustes]"); await run(500); await tap("[data-people]"); await run(700); await tap("[data-player=new]"); await run(500); await quiet((s) => { fam.tap(`[data-animal="${s}"]`); }, P.sign); await p.waitForTimeout(150); await run(1500).catch(() => {}); await until(() => window.fam && document.querySelector("[data-pilgrim]")); await run(500);
       }
-      await tap(`[data-pilgrim=${P.who}]`); await run(900); await tap(".pal-start .pal-next"); await run(900); born[name] = true;
+      await tap(`[data-pilgrim=${P.who}]`); await run(900); await tap(".pal-start .pal-next"); await run(900); born[name] = true; P.id = await quiet(() => +(localStorage.getItem("familia.who") || 1));
     }
     await quiet(mind, P); await run(300);
     const s = await quiet(() => fam.state()), b = last[name]; if (s.gender !== P.who) await fault(`${name} plays somebody else's pilgrim`, { s });
     if (b && s.gender) for (const k of ["coins", "route", "stage", "stars", "gear", "stops", "met", "right", "album", "days", "miles", "chests"]) if (s[k] < b[k]) await fault(`${name}: ${k} went down over a night`, { was: b[k], is: s[k], how: b.how });
     return P;
   }
+  /** taps his own animal on "¿Quién juega?" */
+  async function own(P) {
+    const ok = await quiet((sign) => { const b = [...document.querySelectorAll("[data-player]")].find((b) => b.innerText.toLowerCase().includes(sign)); return b ? !!fam.tap(b) : false; }, P.sign); if (!ok) { await tap("[data-close]"); await run(600); return; }
+    await run(1500).catch(() => {}); await p.waitForTimeout(120); await until(() => window.fam && window.__quest); await quiet(mind, P); await run(400);
+  }
   /** back to the map by the ways a player has; if none works he is locked in */
   async function home(P, max = 34) {
     let trail = [];
     for (let i = 0; i < max; i++) {
-      const w = await where(); if (w === "hub") { const free = await quiet(() => !!fam.seen(document.querySelector("[aria-label='Ajustes']"))); if (free) return true; }
+      const w = await where(); if (w === "hub") { const free = await quiet(() => !!fam.seen(document.querySelector("[aria-label='Ajustes']"))); if (free) { if (!P.id || (await quiet(() => +(localStorage.getItem("familia.who") || 1))) === P.id) return true; trail.push("somebody else's map"); await tap("[aria-label=Ajustes]"); await run(500); await tap("[data-people]"); await run(700); await own(P); continue; } }
+      if (w === "players") { trail.push("own pilgrim"); await own(P); continue; }
       if (w?.gone) { await until(() => window.__quest || document.querySelector("[data-players]")); await run(500); continue; }
       const t = w === "game" ? await tap("[aria-label=Salir]") : w === "road" || w === "loading" ? await tap("[data-path] [aria-label=Salir],[aria-label=Salir]") : w === "meet" ? await tap("[data-meet] [aria-label=Salir],[aria-label=Salir]") : await quiet(() => { const a = fam.tap("dialog[open] button") || fam.tap("[data-stage] .pal-next,[data-stage] button.pal-next") || fam.tap("[data-close]") || fam.tap("[aria-label=Volver]") || [...document.querySelectorAll("button")].filter((b) => /^(volver|listo|seguir|luego|¡gracias!|gracias|al camino|abrir|descansar|✕)/i.test(b.innerText.trim())).map((b) => fam.tap(b)).find(Boolean) || fam.tap(".pal-next"); if (!a) fam.tapAt(innerWidth / 2, innerHeight / 2); return a ? fam.name(a) : "(middle)"; });
       trail.push(w + ">" + t); await run(i < 6 ? 700 : 1800);
@@ -181,11 +187,12 @@ async function family(phone, days, from) {
     const wd = new Date(START + day * DAY).getUTCDay(), holiday = [75, 76, 77, 78, 79, 330, 331, 332].includes(day);
     for (const name of H.who) {
       const P = WHO[name]; if (P.away?.some(([a, n]) => day >= a && day < a + n)) continue; if (day > 0 && rnd() > P.day * (wd === 0 || wd === 6 || holiday ? 1.25 : .9)) continue; if (day < 0) continue;
-      const when = START + day * DAY + (name === "adult" ? 5.5 : 0) * 36e5 + rnd() * 3 * 36e5 + (rnd() < .02 ? 36e5 * 5 : 0), end = between(P.min) * 6e4; const did = [];
+      const when = START + day * DAY + (name === "adult" ? 5.5 : 0) * 36e5 + rnd() * 3 * 36e5 + (rnd() < .02 ? 36e5 * 5 : 0) - (day === 200 ? 3 * DAY : 0), end = between(P.min) * 6e4; const did = [];
       try {
-        await open(name, when); const t = () => quiet(() => fam.vt());
+        await open(name, when); const full = day >= 120 && day < 124, dark = rnd() < .05; if (day === 200) did.push("the phone's clock is three days back"); if (full) { did.push("the phone is full"); await quiet(() => { let n = 1 << 20; while (n > 8) { try { localStorage.setItem("junk" + Math.random(), "x".repeat(n)); } catch { n >>= 1; } } }); } const t = () => quiet(() => fam.vt());
         if (P.skip && !last[name]) { await home(P); await tap("[aria-label=Ajustes]"); await run(400); await tap("[data-option=effects]"); await tap("[data-option=music]"); await run(200); }
         for (let turn = 0; turn < 60; turn++) {
+          if (dark && turn === 1) { await x.setOffline(true); did.push("no internet"); }
           const v = await t(); if (typeof v !== "number") { await until(() => window.fam); await quiet(mind, P); continue; } if (v > end) break;
           if (rnd() < P.turn) { wide = !wide; const [w, h] = wide ? H.wide : H.size; await p.setViewportSize({ width: w, height: h }); await run(300); did.push("turned"); }
           const w = await where(); if (["meet", "game", "road"].includes(w)) { roadNow = await quiet(() => __quest.save().route ?? 0); const a = await quiet(() => fam.state()), r = await playIt(P, name); if (r) { await gain(r, a); did.push(r); total++; await after(P, r); } continue; }
@@ -199,6 +206,7 @@ async function family(phone, days, from) {
           }
           await run(2600); const r = await playIt(P, name); if (r) { await gain(r, s); did.push(r); total++; if (rnd() < .5 * P.dead) { did.push("dead on the result page"); break; } await after(P, r); }
         }
+        await x.setOffline(false); if (full) await quiet(() => { for (const k of Object.keys(localStorage)) if (k.startsWith("junk")) localStorage.removeItem(k); });
         const errs = await quiet(() => window.errs_?.splice(0) ?? []); for (const e of Array.isArray(errs) ? errs : []) await fault(`page error: ${e}`, { name, day });
         const dead = rnd() < P.dead, s = await quiet(() => { try { return fam.state(); } catch { return null; } });
         await quiet((dead) => { if (dead) { for (const t of ["pagehide", "visibilitychange", "beforeunload"]) for (const w of [window, document]) w.addEventListener(t, (e) => e.stopImmediatePropagation(), true); } }, dead);
@@ -206,7 +214,7 @@ async function family(phone, days, from) {
         if (s && !s.gone) last[name] = { ...s, how: dead ? "phone went off" : "closed" }; note({ day, name, when: new Date(when).toISOString(), wide, dead, did, ...s });
         if (day % 30 === 0 || (s && last["pic" + name] !== s.route && s.route % 10 === 0)) { last["pic" + name] = s?.route; await p.screenshot({ path: path.join(OUT, `${name}-day${String(day).padStart(3, "0")}-stop${s?.route}.png`), timeout: 9000 }).catch(() => {}); }
         await p.goto(U + "favicon.png");
-      } catch (e) { await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }); await p.goto(U + "favicon.png").catch(() => {}); }
+      } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }); await p.goto(U + "favicon.png").catch(() => {}); }
     }
     if (day % 5 === 4) console.log(phone, "day", day + 1, H.who.map((n) => last[n] ? `${n}: stop ${last[n].route + 1}, words ${last[n].met}/${last[n].firm}, coins ${last[n].coins}` : `${n}: -`).join(" | "), `${total} games ${Math.round((Date.now() - t00) / 1000)} s`);
   }

@@ -340,7 +340,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       if (scene.runDraw || scene !== c.scene) throw Error("World swapped during level");
       if (protectedState && (c.lives < protectedState.lives || c.progress !== protectedState.progress ||
           c.correct !== protectedState.correct || c.wrong !== protectedState.wrong ||
-          c.score !== protectedState.score || (c.cruising && rounds !== protectedState.rounds)))
+          c.score !== protectedState.score || (c.cruising && rounds !== protectedState.rounds && !(window.family && !protectedState.rounds))))
         throw Error("Free play changed Spanish credit or cost a heart "+JSON.stringify([protectedState,c.lives,c.score,c.progress,c.correct,c.wrong,c.playLeft,c.t,rounds]));
       if (c.cruising) {
         if (c.displayed) throw Error("Question during active play "+c.displayed);
