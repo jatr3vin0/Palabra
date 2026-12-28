@@ -39,7 +39,7 @@ function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                                                                                           
+                                                                                                                                                                                                                                                                                                           
 function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
  if((s.halo??0)>0||!fall&&(s.clock??0)<(s.recoverUntil??0)){emit('guarded');return 'heart'}
@@ -52,6 +52,9 @@ function resolveHeartHit(s            ,emit                              ,fall=f
   emit('guarded',protection==='revive'?'Rescate':undefined)
   return protection
  }
+ // On the first ten roads a stumble never takes the last heart: only a wrong word can end
+ // the walk there (a beginner lost road 3 at the water before the first question was asked).
+ if(s.tender&&s.lives===1)return 'heart'
  return takeHeart(s,emit)
 }
 // Coins alone cannot keep a guesser alive. A learner who can identify
@@ -6672,11 +6675,13 @@ function platform(course         ,seed       ,send                              
   const foe=s.paired&&s.ground&&items[s.room].some(p=>!p.taken&&(p.art==='sackMob'||p.art==='bug')
    &&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.4,gap+.3))
   const up=s.ground&&(foe||edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
+  // A ledge above a single jump: the thumb is asked for its second jump in the air.
+  const again=!s.ground&&!s.water&&s.jumps===1&&s.v<9.5&&s.y+Math.max(0,s.v)**2/48<y+.06&&gap<4.6&&y-s.y<3.4
   const drop=(s.ground||s.bath&&!!s.water)&&s.y-y>.94&&gap<.88
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
+  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up:up||again,down:drop||hand||inStride(x,y,op),run}
  }
  let padLift=0
  function padJump(){
@@ -20641,6 +20646,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // themselves are the budget for mistakes. No hidden accuracy test.
  const refill=refillByEar(s,course.id,pairs)
  if(rhythm)s.answerHearts=s.lives
+ s.tender=course.id<10
  let heardRight=0
  const credit=()=>{
   if(!rhythm){refill();return}
@@ -21157,7 +21163,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  // A ride or a jump finishes before a sign can take the controls.
  const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
- let stepKey='',best=Infinity
+ // A child who needed the lights keeps them until this errand is done (letting go at the first
+ // step left the player standing again: twelve side roads never ended). Needing them often makes
+ // them come sooner, an errand done alone makes them wait again.
+ let stepKey='',best=Infinity,led='',needed=0
  function checkProgress(dt       ){
   const key=s.room+'-'+s.n+'-'+s.phase
   const goal=game.goal()
@@ -21165,10 +21174,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // not progress. Ignore moving scenery and use the real, unscaled clock.
   const x=side?(goal[3]==='toss'||goal[3]==='push'?goal[4]:goal[0]):goal.x
   const gap=side?Math.hypot(x-s.x,goal[1]-s.y):Math.hypot(x-s.x,goal.z+s.n*length-s.z)
+  if(key!==stepKey){needed=stepKey&&led===stepKey?Math.min(3,needed+1):Math.max(0,needed-1);led=''}
   if(key!==stepKey||s.delay||(!side||landed())&&gap<best-.24){
    stepKey=key;best=gap;idle=0
   }else idle+=dt
-  s.stuck=idle>=5&&(!side||landed())
+  s.stuck=idle>=5-needed&&(!side||landed())
+  if(s.stuck)led=key
  }
  function objective(w       ,h       ){
   if(!cfg.art||!rhythm||extra||gateway||returning||s.done||s.delay||s.picking)return
@@ -21482,7 +21493,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
    if(s.stuck&&!s.ground)s.stuck=false
    const timed=s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush'
-   if(timed||s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
+   if(timed||s.stuck||led&&led===stepKey)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now

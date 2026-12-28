@@ -131,7 +131,7 @@ async function trip(){
  try{
   fs.mkdirSync(out,{recursive:true})
   const resume=env.RESUME&&+a>1?JSON.parse(fs.readFileSync(path.join(env.RESUME,id+'-'+(+a-1)+'.save'))):null
-  const p=await browser.newPage({storageState:resume?.storage,viewport:o==='p'?{width:393,height:750}:{width:741,height:323},deviceScaleFactor:.4,hasTouch:true,isMobile:true})
+  const p=await browser.newPage({storageState:resume?.storage,viewport:o==='p'?{width:393,height:750}:{width:741,height:323},deviceScaleFactor:+(env.DPR||.4),hasTouch:true,isMobile:true})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error'&&!/204/.test(m.text()))errors.push(m.text())})
@@ -159,6 +159,7 @@ async function trip(){
     const host=__path.link.config.host,heard=host.heard
     host.heard=(name,...args)=>{noise.push([F,name]);heard(name,...args)}
    })
+   if(env.MAXF)await p.evaluate(n=>{window.__maxF=n},+env.MAXF)
    await p.evaluate(play,{offset:seed%5,skip:seed%10,slips:Number(env.SLIPS)||0})
    let end,cycles=0
    while(!end){
@@ -176,7 +177,7 @@ async function trip(){
        }
       }
       if(d.s.done||!d.s.lives)return d.s.lives?'won':'lost'
-      if(F>=8000||F-progressAt>560)return 'timeout'
+      if(F>=+(window.__maxF||8000)||F-progressAt>560)return 'timeout'
      }
     },env.CHECK_ECHO)
     if(end==='echo'){

@@ -304,3 +304,4 @@ perezoso|flojo
 minero|mina,minería
 ropa|prenda
 mío|mi
+cuadrado|cuadrada

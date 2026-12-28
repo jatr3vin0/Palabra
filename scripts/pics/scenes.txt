@@ -3545,3 +3545,147 @@ t20|~banco|one simple wooden park bench with a back rest and dark iron legs, see
 t20|~capa|one long flowing royal blue cape with a golden clasp at the neck, floating open as in the wind, nobody wears it
 t20|~usa|a big hand turning a screwdriver in a big silver screw, one curved yellow arrow around the screwdriver
 t20|~ponte|the boy putting on an orange jacket, one arm already in its sleeve, the other arm on its way into the other sleeve, a curved yellow arrow beside it
+t21|docena|an open egg carton seen from above with exactly twelve white eggs, two rows of six, and a big blue number 12 beside it
+t21|ciento|a big neat square of small round blue beads, ten rows of ten, and a big golden number 100 below it
+t21|restar|five red apples in a row, two of them crossed out with a thick red X, and below in big blue signs 5 - 2
+t21|resultado|big glossy blue signs 2 + 2 = and after them a big golden 4 with a small sparkle star, the 4 is the largest
+t21|decena|exactly ten coloured pencils standing side by side in two rows of five, a big blue number 10 beside them
+t21|sílaba|a toy train of four wagons in a row, on the wagons the big letters MA, RI, PO, SA, one syllable on each wagon, a butterfly flying above
+t21|fácil|the smiling girl at a blackboard with the big chalk sum 1 + 1 = 2 and a green tick, thumb up
+t21|llamado|the smiling boy with a big white name badge on his chest that says JUAN, his finger pointing at the badge
+t21|cuánto|a gift box with a price tag, on the tag a big blue question mark, a gold coin beside it
+t21|kilómetro|a straight grey road between two wooden posts, a long double arrow from post to post, above it a big sign 1 km
+t21|litro|a glass measuring jug filled with water exactly to a thick red line, beside the line big letters 1 L
+t21|gramo|a small kitchen scale with one single paper clip on it, the display shows big letters 1 g
+t22|traductor|a man at a desk between two open pages, the left page with the big word HOLA, the right page with the big word HELLO, a curved yellow arrow from left to right
+t22|tachar|a sheet of paper with the big word CASA crossed out by a thick red line, a red pen beside it
+t22|aprender,aprende|the girl at a school desk with an open book, a glowing light bulb above her head, and the teacher pointing at letters A B C on a blackboard
+t22|nochebuena|a family at a dinner table at night with candles, a window with a bright star, a calendar page with a big 24
+t22|factura|a sheet of paper with three rows, each with a small picture of a thing and a price, and at the bottom a big total in a red frame 95
+t22|recibo|a hand holding a small long paper receipt with a wavy lower edge, a few rows of numbers on it
+t22|bingo|a bingo card with a grid of numbers, five numbers in one row covered with round red counters, small numbered wooden balls beside it
+t22|perdido|the boy alone in a dark forest looking around worried, holding a map upside down, a question mark above him
+t22|hora|two round clocks side by side, the left one shows exactly 2 o'clock, the right one exactly 3 o'clock, a curved yellow arrow from the left clock to the right clock
+t22|madrugada|a dark blue sky with a thin stripe of first orange light at the horizon behind sleeping houses, a big round clock that shows 5 o'clock
+t22|ayer|three calendar pages in a row, the middle one bright with a red circle, a big curved yellow arrow going back from the middle page to the left page, the left page glowing
+t22|fertilizante|a sack with a picture of a plant and a plus sign, beside it a big healthy green plant in rich dark soil with small brown grains around it
+g97|paladar|a wide open mouth seen from below the upper teeth, the pink roof of the mouth glows bright, a yellow arrow whose tip touches the roof of the mouth
+g97|borrador|a pink and blue rubber eraser rubbing out a pencil line on paper, small crumbs beside it
+g97|extraño|a very strange animal: a purple fish with a top hat walking on two human feet in yellow boots
+g97|emperador|an emperor with a golden laurel wreath and a purple cloak on a marble throne
+g97|vinagre|a bottle of dark red vinegar with a picture of grapes on it, pouring a few drops over a green salad
+g97|filete|a long flat boneless slice of raw salmon with a tapered end on a white plate, a slice of lemon beside it
+g97|ligamento|a knee joint of two white bones joined by a strong light red band at the side, a yellow arrow whose tip touches the red band
+g97|infarto|a grey-haired man bending over in pain, both hands pressed on the left side of his chest, sweat drops, a red heart with a white zigzag heartbeat line beside him
+g97|capullo|a closed green and pink rose bud on its stem, a yellow arrow whose tip touches the closed bud
+g97|taekwondo|a girl in a white uniform with a black v-neck collar and a blue chest protector and helmet, doing a high kick
+g97|cuchilla|a single silver metal blade, long and sharp with a shining edge, a yellow arrow whose tip touches the shining edge
+g97|dado|one big white die, the top face shows four black dots, the left face three dots, the right face one dot
+v17|carro|one shiny red family car, seen a little from the front and the side
+v17|espalda|a boy seen from behind without a shirt, both arms hanging down, a big yellow arrow whose tip touches the middle of his back
+v17|retroceder|a blue car seen from the side with its red tail lights on, driving backwards, a big yellow arrow behind the car pointing backwards away from the bonnet
+v17|cría|a big mother cat lying down and one tiny kitten in front of her, a yellow arrow whose tip touches the tiny kitten
+v17|casi|a red and white target on a stand with an arrow stuck in the white outer ring just beside the red center, a small gap clearly visible, the boy beside it snapping his fingers with an oh-so-close face
+v17|triángulo|one big glossy blue triangle with three straight sides
+v17|atmósfera|the planet Earth with a thick light blue shell of air and small clouds all around it, a yellow arrow whose tip touches the blue shell
+v17|trompa|the head of a grey elephant with its long trunk raised, a yellow arrow whose tip touches the middle of the trunk
+v17|cuerno|the head of a brown bull with two big white horns, a yellow arrow whose tip touches one white horn
+v17|fumar|a grown man with a moustache holding a lit cigarette to his lips
+v17|desembarcar|people with suitcases walking down a ramp from a big white ship to the dock, a big yellow arrow pointing down along the ramp toward the dock
+v17|flojo|the boy lying lazily in a hammock with half closed eyes, a broom and a full laundry basket untouched beside him
+v18|techo|a small house with a big red tiled roof, a yellow arrow whose tip touches the red roof
+v18|arco|a wooden archery bow with its string, one arrow laid across it
+v18|pico|a pickaxe with a wooden handle and a pointed metal head
+v18|caña|a fishing rod with a reel, a line and a small fish on the hook
+v18|subrayar|a page with thick grey lines of writing, a hand with a red pen drawing one straight red line under one of the lines
+v18|arca|a big wooden ark ship with a small house on it, a pair of giraffes and a pair of elephants looking out over the side
+v18|timón|a big wooden ship's steering wheel with eight handles
+v18|el cántico|a small choir of four children in white robes singing with open mouths inside a church with a stained glass window, golden music notes above
+v18|costa|a piece of land with a sandy shore meeting blue sea waves, seen from above, a yellow arrow whose tip touches the shoreline where sand and water meet
+v18|casado|a man and a woman in everyday clothes holding hands and smiling, each with a shiny plain golden ring, the two golden rings also large above them linked together
+v18|lento|a small green turtle walking slowly, a big clock with a sleepy face behind it
+v18|esquiva,esquivar|the boy leaning far to one side while a red ball flies past his head, motion lines behind the ball coming toward him from the front
+v19|sobre|a cat sitting on top of a wooden box, a yellow arrow whose tip touches the place where the paws meet the top of the box
+v19|echar|a hand dropping a banana peel into a grey metal trash can, a curved yellow arrow down into the can
+v19|tío|a family tree with round portraits: grandparents on top, a line going down to two brothers side by side, below the left brother the little boy, a yellow arrow whose tip touches the right brother
+v19|corriente|a blue river flowing past rocks with a small paper boat, three white arrows in the water all pointing the same way as the boat
+v19|moreno|a smiling young man with dark brown skin and dark brown hair, face large
+v19|inútil|an umbrella full of big holes with rain falling through it onto the sad wet girl who holds it
+v19|fragmento|a broken blue vase with one big broken piece lying in front of it, a yellow arrow whose tip touches the broken piece
+v19|horizontal|a big blue bar lying perfectly level, with a long double yellow arrow perfectly level under it
+v19|sobrino|a family tree with round portraits: grandparents on top, a line going down to a woman and her brother side by side, below the woman a little boy, a yellow arrow whose tip touches the little boy
+v19|desconectar|a hand pulling an electric plug out of a wall socket, a wide gap between plug and socket, a yellow arrow pointing away from the socket
+v19|morder|a brown dog biting into a red shoe, its white teeth clearly in the shoe
+v19|cálido|the smiling girl in a light sweater sitting comfortably in soft sunshine beside a warm fireplace, a thermometer at the middle in orange
+v20|adelantar|a road seen from above with a slow blue car, a red car swinging around it and passing it, one curved yellow arrow around the blue car
+v20|pasto|a thick patch of bright green grass, very close, a yellow arrow whose tip touches the blades of grass
+v20|rodar|a round grey stone rolling down a green slope, curved motion lines and a round yellow arrow around it
+v20|cortina|a window with a long red curtain, a yellow arrow whose tip touches the red fabric
+v20|costero|a small village of white houses right at the edge of the blue sea on a sandy shore, fishing boats in front
+v20|desatar|two hands pulling open a loose knot in a rope, one free end sliding out, a curved yellow arrow at the free end
+v20|codo|a bent arm of the boy, the elbow marked with a round glowing yellow spot, a yellow arrow whose tip touches the elbow
+v20|cadera|the body outline of a woman from the waist to the knees in blue shorts, the side of the hip glowing yellow, her hand resting on the hip
+v20|polen|a yellow flower seen from very close with big round grains of bright yellow pollen, a bee's leg covered in the yellow grains
+v20|tendón|a foot and lower leg seen from behind, one narrow glowing yellow cord running down the back of the ankle to the heel, a yellow arrow whose tip touches the cord
+v20|iceberg|one huge white and blue mass of ice floating in dark blue sea, a small top above the water and a very big part visible under the water
+v20|proyector|a film projector sending a wide beam of light onto a white screen with a picture of a star
+v21|calzada|a wide paved city street seen from above between two sidewalks, the whole paved street glowing, two small cars on it
+v21|pestaña|a big open eye with long black eyelashes, a yellow arrow whose tip touches one black eyelash
+v21|bache|a grey road with a deep broken hole in the asphalt with a puddle in it, a car wheel just in front of it
+v21|la cumbre|a high snowy mountain with a red flag on its very top, a yellow arrow whose tip touches the top at the flag
+v21|albañil|a bricklayer with a yellow hard hat laying red bricks with a trowel on a half built brick wall
+v21|ustedes|the boy pointing with his open hand toward three smiling children together, one big yellow bracket around all three children
+v21|desmontar|a bicycle taken apart: the frame in the middle and both wheels, the saddle and the handlebar lying around it, yellow arrows pointing outwards from the frame to each part, a wrench
+v21|fotocopia|two identical sheets of paper side by side, each with the same red heart, a small grey copying machine behind them
+v21|intermitente|the front of a red car with one orange lamp at the side flashing brightly with orange rays, a yellow arrow whose tip touches the orange lamp
+v21|muleta|one metal crutch with a grey handgrip standing alone, large
+v21|tapón|a black rubber bath plug on a small chain, large, a sink drain behind it
+v21|brazalete|a wide golden bracelet around the wrist of a hand
+v22|circunferencia|one perfect big blue circle line seen straight from the front, a pencil drawing its last piece
+v22|liga|two hands stretching one red rubber band between their fingers
+v22|tienda|a small shop with a striped awning, in its window apples, milk, bread, a toy and a broom, an open door
+v22|Dios|bright golden light breaking through great white clouds, large open hands of light over a small green Earth
+v22|de nada|the girl holding a gift says thanks, the boy who gave it smiles with his hand on his heart and the other hand waving it off, a yellow arrow whose tip points to the boy
+v22|vivir,vive,vivo|a cut-open little house: inside the boy sits at a table eating, a bed and a lamp in the room above, seen from the front
+v22|esposa|a man and a woman in everyday clothes at home, arm in arm, both with a golden ring, a yellow arrow whose tip touches the woman
+v22|esposo|a man and a woman in everyday clothes at home, arm in arm, both with a golden ring, a yellow arrow whose tip touches the man
+v22|duro|a fist knocking on a big grey rock, small white impact lines, the rock has no dent
+v22|país|a map with several countries in pale colours and one whole country in bright green with a clear border and a flag stuck in it
+v22|te levantas,me levanto|the boy just out of bed standing on the floor beside the bed, stretching both arms up, the blanket thrown back, morning sun in the window
+v22|serio|the face of a man with a calm straight mouth and an attentive look, no smile and no anger, wearing a tie
+v23|alcanzar|the girl on tiptoe on a stool, her hand just touching a red apple on a high branch
+v23|destino|a map with a dotted path that ends at a big red location pin, a yellow arrow whose tip touches the pin
+v23|colocar|a hand putting a blue vase on a wooden shelf, a yellow arrow pointing straight down to the shelf
+v23|testigo|a woman peeking around a corner watching a masked thief run away with a bag, wide eyes, a yellow arrow whose tip touches the woman
+v23|esquina|the corner of two city streets with a street lamp and a crosswalk, seen from above, a yellow arrow whose tip touches the corner of the sidewalk
+v23|interrumpir|two girls talking to each other with speech bubbles, a boy pushing in between them with his hand up and his own bubble in front of theirs
+v23|cachar|the boy with a brown baseball glove catching a white ball, the ball just landing in the glove, motion lines behind the ball
+v23|derrotar|a small knight standing proudly with his foot on a fallen dark dragon lying on its back
+v23|redondo|a round red ball, a round clock and a round plate, all with a thick yellow circle line around them
+v23|el pueblo|a big happy crowd of many different people of all ages and jobs together on a town square
+v23|inmersión|a diver with mask and tank under the blue water going down, bubbles rising, the water surface above him
+v23|rectangular|one long red rectangular box lid seen straight from above with a double arrow along the long side and one along the short side
+v24|mudo|the girl speaking with her hands in sign language, her lips closed, her hands large
+v24|abono|a hand with a small shovel putting dark brown compost from a bucket around the foot of a young plant
+v24|escalada|a climber with helmet and rope climbing up a grey rock wall, hands and feet on the rock, a yellow arrow pointing up
+v24|manantial|clear water bubbling out of the ground between mossy rocks and forming a tiny stream, a yellow arrow whose tip touches the place where the water comes out
+v24|ganso|a white goose with a very long neck and an orange pointed bill standing on orange feet
+v24|cucharada|a big spoon heaped full with sugar held over a bowl, seen from the side
+v24|alcantarilla|a street cut open: a round manhole on top and below it a big round pipe with green water, a yellow arrow whose tip touches the pipe
+v24|elige|the boy looking at three gift boxes, red, blue and green, his finger touching the red one, a big green tick above the red one
+v24|ella|the girl standing and smiling, a big yellow arrow pointing at her from the side
+v24|fuera|a brown dog sitting outside in front of its dog house, a yellow arrow pointing from the door of the dog house out to the dog
+v24|balcón|the front of a yellow house with one big balcony with a railing and flower pots sticking out in front of a door
+v24|pisa|a big brown boot stepping down on a round grey stone, a yellow arrow pointing down
+v25|taza|an empty white cup with a blue handle on a saucer
+v25|foto|one printed photograph of the smiling boy with a white border
+v25|atrás|the boy walking to the right, a big yellow arrow behind him pointing to the left
+v25|película|a strip of film with a red movie clapperboard in front of it
+v25|olvidar|the boy walking to school slapping his forehead, a thought bubble above him with his blue backpack in it
+v25|mayordomo|an elderly butler in a black tailcoat and white gloves opening a big door and bowing
+v25|listón|one long straight strip of shiny red ribbon, loosely curling, no bow
+v25|rastro|a line of dark animal footprints going across the sand into the distance
+v25|clima|a round picture divided into four quarters: sun, rain cloud, snow, wind in palm trees, a big thermometer in the middle
+v25|apunta|the boy pointing with his stretched arm and finger at a big yellow star in the sky
+v25|soltero|a smiling young man alone with an empty hand held up showing no ring on his fingers
+v25|modesto|the girl with a gold medal looking down shyly, one hand waving off the praise, other children clapping

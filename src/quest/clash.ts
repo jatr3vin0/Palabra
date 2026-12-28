@@ -7,6 +7,7 @@
  */
 import type { Word } from "./words";
 import same from "./data/lookalikes.json";
+import seen from "./data/clash-seen.json"; // pairs that looked alike to the eye of a reviewer (all 5,183 pictures, docs/WORD-CHECK.md)
 
 const SAME = new Set(Object.entries(same as Record<string, string[]>).flatMap(([a, bs]) => bs.flatMap((b) => [a + "|" + b, b + "|" + a])));
 const bare = (t: string): string => t.toLowerCase().replace(/^(el|la|los|las|the|a|an|to) /, "").replace(/\s*\(.*?\)/g, "").trim();
@@ -43,7 +44,7 @@ const COVERS: Record<string, string[]> = {
   cuerpo: ["brazo", "pierna", "mano", "pie", "cabeza", "espalda", "hombre", "persona"], cara: ["ojo", "boca", "nariz", "feliz", "contento", "cabeza"], cama: ["dormir", "duermo", "habitación", "recámara", "me acuesto", "descansar"],
   libro: ["leer", "lee", "biblioteca", "página", "biblia", "cuento", "estudiar"], tienda: ["mercado", "compro", "comprar", "vende", "vender", "supermercado"], dinero: ["moneda", "rico", "precio", "pagar", "compro", "billete", "gastar"], feliz: ["alegría", "reír", "contento", "alegre", "sonrisa", "sano", "alegrarse"], triste: ["llorar", "tristeza"], enojado: ["enojo", "furioso", "ira"], barco: ["mar", "bote", "buque", "barca", "navegar", "puerto"], coche: ["carro", "conducir", "auto", "taxi", "vehículo", "automóvil"], música: ["canción", "cantar", "piano", "violín", "guitarra", "tambor"], fuego: ["llama", "incendio", "calor", "caliente", "fogata", "quemar"], enfermo: ["fiebre", "dolor", "medicina", "gripe"], médico: ["hospital", "enfermo", "doctor", "enfermero", "curar"],
 };
-const COV = new Set(Object.entries(COVERS).flatMap(([a, bs]) => bs.flatMap((b) => [a + "|" + b, b + "|" + a])));
+const COV = new Set([...Object.entries(COVERS), ...(seen as [string, string][]).map(([a, b]): [string, string[]] => [bare(a), [bare(b)]])].flatMap(([a, bs]) => bs.flatMap((b) => [a + "|" + b, b + "|" + a])));
 
 const memo = new Map<string, boolean>();
 export function clash(a: Word, b: Word): boolean {

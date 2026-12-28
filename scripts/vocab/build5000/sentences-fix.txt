@@ -73,10 +73,8 @@ dedo|Me corté el dedo.|I cut my finger.
 rodilla|Me duele la rodilla.|My knee hurts.
 cuello|La jirafa tiene el cuello largo.|The giraffe has a long neck.
 oír|No puedo oír la música.|I cannot hear the music.
-querer|Te quiero mucho.|I love you very much.
 amar|Amo a mi familia.|I love my family.
 enseñar|Ella me enseña español.|She teaches me Spanish.
-contestar|Contesta el teléfono, por favor.|Answer the phone, please.
 esposa|Ella es mi esposa.|She is my wife.
 tampoco|Yo tampoco tengo hambre.|I am not hungry either.
 despertar|Me gusta despertar temprano.|I like to wake up early.
@@ -123,7 +121,6 @@ ahí|Pon la caja ahí.|Put the box there.
 obra|Hay una obra en mi calle.|There is a building site on my street.
 corte|Me gusta tu corte de pelo.|I like your haircut.
 falta|Hay falta de agua.|There is a lack of water.
-metro|La mesa mide un metro.|The table measures one meter.
 sacar|Voy a sacar la ropa de la maleta.|I am going to take the clothes out of the suitcase.
 profesional|Ella es una cocinera profesional.|She is a professional cook.
 voz|Ella tiene una voz bonita.|She has a pretty voice.
@@ -147,9 +144,7 @@ atacar|El león va a atacar.|The lion is going to attack.
 disfrutar|Vamos a disfrutar la fiesta.|Let us enjoy the party.
 golpe|El golpe me dolió mucho.|The blow hurt me a lot.
 rural|Vivo en una zona rural.|I live in a rural area.
-detener|El policía detiene el tráfico.|The police officer stops the traffic.
 cita|Tengo una cita con el doctor.|I have an appointment with the doctor.
-marcar|Marca la respuesta correcta.|Mark the correct answer.
 extraño|Escuché un ruido extraño.|I heard a strange noise.
 pieza|Falta una pieza del rompecabezas.|A piece of the puzzle is missing.
 religión|Respeto tu religión.|I respect your religion.
@@ -165,7 +160,6 @@ evolución|Estudiamos la evolución de la música.|We study the evolution of mus
 magia|El mago hace trucos de magia.|The magician does magic tricks.
 sólido|El hielo es sólido.|Ice is solid.
 guarda|El guarda cuida la puerta.|The guard watches the door.
-retirar|Quiero retirar dinero del banco.|I want to withdraw money from the bank.
 oído|Me duele el oído.|My ear hurts.
 paga|El viernes recibo mi paga.|On Friday I receive my pay.
 infantil|Es una canción infantil.|It is a children's song.
@@ -217,7 +211,6 @@ eterno|El amor de Dios es eterno.|God's love is eternal.
 trozo|Dame un trozo de pan.|Give me a piece of bread.
 azar|Elige una carta al azar.|Pick a card by chance.
 autopista|El carro va por la autopista.|The car goes along the highway.
-retirado|Vive en un pueblo retirado.|He lives in a remote town.
 bikini|El bikini está en la maleta.|The bikini is in the suitcase.
 tsunami|El tsunami llegó a la costa.|The tsunami reached the coast.
 tatuaje|Tiene un tatuaje en el brazo.|He has a tattoo on his arm.
@@ -304,3 +297,158 @@ tejer|Mi abuela sabe tejer bufandas.|My grandmother knows how to knit scarves.
 bata|El doctor usa una bata blanca.|The doctor wears a white lab coat.
 perezoso|El perezoso duerme en el árbol.|The sloth sleeps in the tree.
 melena|El león tiene una melena grande.|The lion has a big mane.
+malabarista|El malabarista lanza siete pelotas.|The juggler tosses seven balls.
+manga|Súbete la manga izquierda.|Roll up your left sleeve.
+tornillo|Para aflojar un tornillo, gíralo a la izquierda.|To loosen a screw, turn it to the left.
+asar|Voy a asar el pollo.|I'm going to roast the chicken.
+manteca|La masa lleva manteca.|The dough contains lard.
+celular|Dejé mi celular en casa.|I left my cell phone at home.
+trampa|El ratón vio la trampa.|The mouse saw the trap.
+corazón|Sé que está en mi corazón.|I know it's in my heart.
+entrada|Aquí está la entrada.|Here is the entrance.
+estudio|El estudio tiene una ventana.|The studio has a window.
+ilegal|Es ilegal parar el carro ahí.|It's illegal to stop the car there.
+insistir|Ella insistió en que yo fuera.|She insisted that I go.
+plaga|Una plaga dañó el maíz.|Pests damaged the corn.
+cáncer|El médico estudia el cáncer.|The doctor studies cancer.
+averiguar|Debo averiguar exactamente qué salió mal.|I need to find out exactly what went wrong.
+perro|¿Cómo se llama tu perro?|What's your dog's name?
+escalera|Sube por la escalera de mano.|Climb up the ladder.
+recto|Sigue recto por esta calle.|Go straight along this street.
+vecino|Sé amable con tus vecinos.|Be kind to your neighbors.
+querer|Quiero una galleta.|I want a cookie.
+contestar|La niña contesta la pregunta.|The girl answers the question.
+pobre|La familia es pobre.|The family is poor.
+cuarto|El cuarto tiene una ventana.|The room has a window.
+orden|Todo está en orden.|Everything is in order.
+historia|Te voy a contar una historia.|I'm going to tell you a story.
+educación|La educación es importante.|Education is important.
+control|Pásame el control de la tele.|Pass me the TV remote.
+opinión|Dos opiniones son mejores que una.|Two opinions are better than one.
+dirección|Esta es mi dirección.|This is my address.
+metro|Voy en metro.|I take the subway.
+valor|Tuvo el valor de hablar.|He had the courage to speak.
+fuente|Hay una fuente en la plaza.|There's a fountain in the square.
+espacio|El cohete viaja por el espacio.|The rocket travels through space.
+carrera|Fue una carrera contra el tiempo.|It was a race against time.
+tocar|Toca la nariz del perro.|Touch the dog's nose.
+acompañar|Voy a acompañar a mi abuela.|I'm going with my grandmother.
+detalle|Hablamos del plan en detalle.|We discussed the plan in detail.
+naturaleza|Me gusta estar en la naturaleza.|I like being out in nature.
+cargo|Hay un cargo extra.|There is an extra charge.
+personaje|¿Quién es tu personaje favorito del cuento?|Who's your favorite character in the story?
+detener|El policía detuvo al ladrón.|The officer arrested the thief.
+marcar|Marca mi número.|Dial my number.
+cubrir|Cubre al niño con la cobija.|Cover the boy with the blanket.
+discutir|No quiero discutir contigo.|I don't want to argue with you.
+temporal|El temporal duró dos días.|The storm lasted two days.
+tensión|El médico me tomó la tensión arterial.|The doctor took my blood pressure.
+pobreza|Muchas familias viven en la pobreza.|Many families live in poverty.
+retirar|Retira la tapa.|Remove the lid.
+tribu|Una tribu vivía junto al río.|A tribe lived by the river.
+pasta|Me gusta la pasta con tomate.|I like pasta with tomato sauce.
+gabinete|Los platos están en el gabinete.|The plates are in the cabinet.
+bienvenido|Dondequiera que vayan, serán bienvenidos.|Wherever you go, you'll be welcome.
+crema|Me pongo crema en las manos.|I put cream on my hands.
+estatua|La estatua tiene una espada.|The statue has a sword.
+acento|¿Dónde va el acento?|Where does the accent mark go?
+proteína|La carne y los huevos tienen mucha proteína.|Meat and eggs contain a lot of protein.
+recuperar|Esperaba que se recuperara.|I hoped he would recover.
+mercurio|El mercurio es un metal.|Mercury is a metal.
+ascender|Ascendimos a la cima.|We climbed to the top.
+petrolero|El petrolero llegó al puerto.|The oil tanker arrived at the port.
+ascenso|El ascenso fue difícil.|The climb was hard.
+tierno|¡Qué gatito tan tierno!|What a sweet kitten!
+micro|Habla por el micro.|Speak into the mic.
+experimentar|Quiero experimentar algo nuevo.|I want to experience something new.
+retirado|Mi abuelo está retirado.|My grandfather is retired.
+trayectoria|Mira la trayectoria del balón.|Look at the path of the ball.
+prometido|Él es mi prometido.|He's my fiancé.
+llano|El terreno es llano.|The ground is flat.
+verdura|Ella compró verduras ayer.|She bought vegetables yesterday.
+cordero|Los corderos son las crías de las ovejas.|Lambs are baby sheep.
+asqueroso|Ese olor es asqueroso.|That smell is disgusting.
+bodega|Hay barriles en la bodega.|There are barrels in the cellar.
+la apariencia|Está orgulloso de su apariencia.|He's proud of his appearance.
+maquillaje|Guardé el maquillaje en una bolsa.|I put the makeup in a bag.
+pañuelo|Mi pañuelo es rojo.|My scarf is red.
+afición|La afición aplaudió.|The fans applauded.
+informático|El informático reparó mi computadora.|The IT specialist fixed my computer.
+sacudir|Voy a sacudir el tapete.|I'm going to shake out the rug.
+bigote|Mi tío tiene bigote.|My uncle has a mustache.
+mudo|Cuando él habló, todos se quedaron mudos.|When he spoke, everyone fell silent.
+sirena|La sirena nadó hasta la roca.|The mermaid swam to the rock.
+suéter|Este suéter verde es muy bonito.|This green sweater is very pretty.
+inteligencia|Los delfines son conocidos por su inteligencia.|Dolphins are known for their intelligence.
+cóctel|El cóctel de frutas lleva hielo.|The fruit cocktail has ice.
+esqueleto|Vimos un esqueleto en el museo.|We saw a skeleton at the museum.
+disfraz|Mi disfraz es de dinosaurio.|I have a dinosaur costume.
+rebajar|Van a rebajar el precio de los zapatos.|They're going to lower the price of the shoes.
+voltear|Voy a voltear el hot cake.|I'm going to flip the pancake.
+cacahuate|Al elefante le gustan los cacahuates.|The elephant likes peanuts.
+ladrar|El perro le ladra al gato.|The dog barks at the cat.
+la codicia|La gente hace cosas extrañas por codicia.|People do strange things out of greed.
+recluso|El recluso pidió un pedazo de pastel.|The prisoner asked for a piece of cake.
+radiografía|La radiografía muestra las costillas.|The X-ray shows the ribs.
+nevado|El pico está nevado.|The peak is covered in snow.
+frotar|Ella se frotó los ojos.|She rubbed her eyes.
+patinaje|Me encanta el patinaje sobre hielo.|I love ice skating.
+golondrina|Las golondrinas vuelan por el cielo.|Swallows fly through the sky.
+ignorancia|Fue un error por ignorancia.|It was a mistake made out of ignorance.
+armonía|Vivimos en armonía con la naturaleza.|We live in harmony with nature.
+asilo|Mi abuela vive en un asilo.|My grandmother lives in a care home.
+nacionalidad|¿De qué nacionalidad es ese camarógrafo?|What is that cameraman's nationality?
+privacidad|Respeta su privacidad.|Respect her privacy.
+trineo|El trineo baja por la colina nevada.|The sled goes down the snowy hill.
+cerrojo|Echa el cerrojo.|Bolt the door.
+estalactita|La estalactita cuelga del techo de la cueva.|The stalactite hangs from the cave ceiling.
+bajo|Mi hermano es bajo.|My brother is short.
+regla|Trae tu regla.|Bring your ruler.
+salvavidas|Me lanzaron un salvavidas.|They threw me a life ring.
+enamorar|Me enamoré de ti.|I fell in love with you.
+buñuelo|En Navidad comemos buñuelos.|At Christmas we eat fritters.
+atmósfera|La atmósfera rodea la Tierra.|The atmosphere surrounds the Earth.
+esquiva|¡Esquiva la pelota!|Dodge the ball!
+elige|Elige un regalo.|Choose a gift.
+pescar|A mi abuelo le encanta pescar.|My grandfather loves fishing.
+capucha|Quítate la capucha.|Take your hood off.
+sala|Algunos chicos entraron a la sala.|Some kids came into the living room.
+reciclar|Esta tienda solía reciclar papel.|This store used to recycle paper.
+lana|¿Cuánto cuesta limpiar un traje de lana?|How much does it cost to clean a wool suit?
+reemplazar|Necesito reemplazar mi piano por uno nuevo.|I need to replace my piano with a new one.
+disfrazar|Ella se disfrazó de hombre.|She disguised herself as a man.
+respirar|No puedo respirar por la nariz.|I can't breathe through my nose.
+tratar|Ella le dijo que siguiera tratando.|She told him to keep trying.
+fortuna|La fortuna sonríe a los valientes.|Fortune favors the brave.
+actividad|Tenemos más tiempo para actividades.|We have more time for activities.
+propuesta|Estoy de acuerdo con la propuesta.|I agree with the proposal.
+diana|La flecha cayó junto a la diana.|The arrow landed next to the target.
+tardar|Si vamos a pie tardaremos mucho.|If we walk, it'll take us a long time.
+jardinero|El jardinero no deja que pisemos el césped.|The gardener doesn't let us walk on the grass.
+conejo|Los conejos tienen las orejas grandes.|Rabbits have big ears.
+nariz|Tiene una nariz grande.|She has a big nose.
+caliente|Ayer el agua estaba muy caliente.|The water was very hot yesterday.
+comprar|Al final, ¿qué zapatos te compraste?|Which shoes did you end up buying?
+reina|Recuerdo haber visto a la reina.|I remember seeing the queen.
+ayer|Ayer el agua estaba muy caliente.|The water was very hot yesterday.
+tráfico|Debes obedecer las señales de tráfico.|You must obey traffic signs.
+revelar|No puedo revelar mis fuentes.|I can't reveal my sources.
+huelga|¿Quién pondrá fin a esta huelga?|Who's going to put an end to this strike?
+obedecer|Debes obedecer las señales de tráfico.|You must obey traffic signs.
+exquisito|El pastel está exquisito.|The cake is delicious.
+lente|Estoy buscando mis lentes de contacto.|I'm looking for my contact lenses.
+cheque|He perdido mis cheques de viaje.|I lost my traveler's checks.
+panqué|Este panqué es de plátano.|This is a banana muffin.
+apurarse|Hay que apurarse, ya es tarde.|We have to hurry. It's already late.
+cocinero|Dicen que es una buena cocinera.|They say she's a good cook.
+tubería|Hubo daños a las tuberías.|The pipes were damaged.
+rutina|Ellos se hicieron a la rutina.|They got used to the routine.
+agresión|Debemos defender a nuestro país de agresiones extranjeras.|We must defend our country against foreign aggression.
+estricto|Mis padres no son estrictos conmigo.|My parents aren't strict with me.
+quemadura|Me duele la quemadura.|My burn hurts.
+lista|Borré mi nombre de la lista.|I erased my name from the list.
+botana|Hay botana para todos en la mesa.|There are snacks on the table for everyone.
+champiñón|Me gusta la pizza con champiñón.|I like mushroom pizza.
+ambicioso|No me dijiste que eras tan ambicioso.|You didn't tell me you were so ambitious.
+apunta|Apunta a la estrella.|Point at the star.
+trompa|El elefante tiene una trompa larga.|The elephant has a long trunk.
