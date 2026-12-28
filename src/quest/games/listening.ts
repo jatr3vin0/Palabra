@@ -5,6 +5,24 @@ import { onStage, stageX, stageY } from "../stage";
 import { ringBoard } from "../draw";
 import { steer } from "../hero";
 type Token = Round["target"];
+
+// A stationary player cannot keep recharging one of three fixed stations.
+// Only move the incoming objects, before rendering. A miss or a new wave
+// does not reset a station. A successful visit elsewhere does.
+export function threeStations() {
+  let last = -1, streak = 0;
+  return {
+    place({ options, target }: Round) {
+      if (streak < 2 || options[last] !== target) return;
+      const other = (last + 1 + Math.floor(Math.random() * 2)) % 3;
+      [options[last], options[other]] = [options[other], options[last]];
+    },
+    powered(i: number) {
+      streak = last === i ? streak + 1 : 1;
+      last = i;
+    },
+  };
+}
 type Badge = { word: Token; x: number; y: number; radius: number };
 type Intent = {
   waiting: boolean;

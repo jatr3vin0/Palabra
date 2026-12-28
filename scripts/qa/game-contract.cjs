@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
+async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false, inspectObjects = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -114,7 +114,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       throw Error("Invalid learned fixture or options");
     if (lesson && [r.target,...r.options].some(w=>!introduced(w))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
     if (sameSocket) {
-      // Worst possible shuffle for the extra Neón camping probes. Preserve
+      // Worst possible shuffle for the extra fixed-station probes. Preserve
       // the engine's target and distractors, only change the incoming order.
       const i = r.options.indexOf(r.target);
       [r.options[i], r.options[floor]] = [r.options[floor], r.options[i]];
@@ -169,7 +169,12 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       };
     }
     const debug = () => scene.dbg();
-    const draw = () => scene.draw(engine.g);
+    const draw = () => {
+      if (inspectObjects) window.objectFrame();
+      scene.draw(engine.g);
+      if (inspectObjects) window.objectPainted();
+    };
+    if (inspectObjects) await window.objectSetup();
     draw();
     let expected;
     let penalties = 0,
@@ -199,6 +204,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     const evidence = [];
     const attempted = new Map();
     c.answer = function (...args) {
+      if (inspectObjects) window.objectAnswer(args[3] ?? this.cur);
       if (lesson && !introduced(args[3] ?? this.cur)) throw Error("Untaught answer");
       if (!args[0]) expected = (args[3] ?? this.cur).es;
       if (lesson) {
@@ -302,7 +308,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       scene.update(0.3);
       if (before === JSON.stringify(debug())) throw Error("Start ignored");
     }
-    let snakeMove = -1;
+    let snakeMove = -1, paintedRound = -1;
     const blind = test === "C",
       wrong = test === "D";
     const pick = () => (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target);
@@ -352,7 +358,10 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       if (realtime && ((fresh && window.freeTry) || (replay && c.progress >= Math.ceil(c.goal / 2)))) {
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
       }
-      if (!realtime && frames % 120 === 0) draw();
+      if (!realtime && (frames % (inspectObjects ? 30 : 120) === 0 || (inspectObjects && rounds !== paintedRound))) {
+        draw();
+        paintedRound = rounds;
+      }
       function hold(ax, ay, act = false) {
         const held = [ay < 0, ay > 0, ax < 0, ax > 0];
         for (let i = 0; i < 4; i++) {
@@ -1137,6 +1146,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         } else scene.solve();
       } else if (id === "invasores") {
         if (state.loading) {
+          // Like Neón, an exhausted shelter can move a new delivery before
+          // the first frame. Follow the actual positions only in sighted play.
+          if (!blind) target = options.indexOf(c.cur);
           // Keep firing and weaving between the depots when ignoring calls.
           const aim = blind
             ? floor === undefined ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * floor
@@ -1293,7 +1305,7 @@ if (require.main === module)
             // Keep the existing blind probes and camp each thermal or winch floor.
             if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
-            if (id === "neon") for (const floor of [0, 1, 2])
+            if (id === "neon" || id === "invasores") for (const floor of [0, 1, 2])
               cases.push({ id, level, test: "C", pack: "normal", floor, sameSocket: true });
             if (id === "laberinto") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "selva") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });

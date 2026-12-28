@@ -1,6 +1,7 @@
 import { across, more, stage } from "../stage";
 import { art, scene, fill } from "./paint";
 import { padStart } from "./padStart";
+import { threeStations } from "./listening";
 import { onSurge } from "./surge";
 
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -148,6 +149,7 @@ export function outpost(c: GameCtx, radio = false) {
   const quota = () => Math.ceil((wave * c.goal) / waves);
   let charge = 0,
     docking = false;
+  const shelters = threeStations();
   function repair(dt: number) {
     if (!radio || charge || c.progress >= quota()) return;
     if (!call) {
@@ -155,6 +157,7 @@ export function outpost(c: GameCtx, radio = false) {
       if (c.cruising || cooldown > 0) return;
       tracked = undefined;
       call = c.round(3, { speak: false });
+      shelters.place(call);
       c.setPrompt({ say: call.target.es, es: call.target.es });
       replay();
       docking = false;
@@ -190,6 +193,7 @@ export function outpost(c: GameCtx, radio = false) {
       shield = 4.6;
       score += 300;
 
+      shelters.powered(place);
       repairs++;
       // A clean run of repairs can restore a damaged hull, never bank extra lives.
       if (c.combo > 0 && c.combo % 4 === 0 && (c.lives < 3 || prisms < 3)) {
