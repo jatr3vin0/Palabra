@@ -6168,7 +6168,7 @@ function platform(course         ,seed       ,send                              
   const g=goal(),key=s.n+'-'+s.phase
   if(key!==sought){sought=key;nearest=Infinity;trying=0;home=undefined}
   if(!home&&s.ground&&s.y>=0)home=[s.x,s.y]
-  if(axis||!s.ground||s.buffer||s.hold)lastTry=s.clock
+  if(axis||!s.ground||s.buffer||s.hold||s.stroke)lastTry=s.clock // (stroke: a jump out of water)
   const [x,y]=spot(),far=Math.abs(x-s.x)+1.5*Math.abs(y-s.y)
   if(far<nearest-.4&&s.ground){nearest=far;trying=0}
   if(s.clock-lastTry<1.5)trying+=dt
@@ -6369,7 +6369,8 @@ function platform(course         ,seed       ,send                              
     }
     if(s.done)return}
    if(op==='bump'&&s.v>0&&s.y>y+.68&&s.y<y+1.7){
-    if(task()[3].some(([u,h,k,o])=>o==='falseBlock'&&Math.abs(s.x-u)<.84)){miss(false,'',false,true);return}
+    if(task()[3].some(([u,h,k,o])=>o==='falseBlock'&&Math.abs(s.x-u)<.84)){if(s.paired){s.v=-4;send('buzz')}else{miss(false,'',false,true);return}} // he bumps his head and comes down again (he used to hang in the air under the wrong number for ever)
+    else
     if(Math.abs(s.x-x)<.9){s.v=12;s.jumps=1;coin(3);earn();return}
    }
   }
@@ -6484,7 +6485,7 @@ function platform(course         ,seed       ,send                              
   }
   if(s.water&&s.y<=s.water+.05){
    if(hold)s.dive=.3;
-   const under=s.room===2&&((s.x>19&&s.x<43)||(s.x>57&&s.x<73));
+   const under=s.bath&&s.room===2&&((s.x>19&&s.x<43)||(s.x>57&&s.x<73)); // the two tunnels of road 10 only: in the river of road 29 the same rule held whoever fell in there for ever
    if(s.dive||under){s.v=-5;s.y=Math.max(0,s.y-5*dt)}
    else if(s.stroke){s.v-=10*dt;s.y+=s.v*dt}
    else{s.y=Math.min(s.water,s.y+dt*3.5);s.v=0}
