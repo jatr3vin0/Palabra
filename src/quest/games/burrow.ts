@@ -554,7 +554,10 @@ export function mine(c: GameCtx, radio = false) {
         return;
       }
       const key = dirs.findIndex((d) => c.held(d as "up" | "down" | "left" | "right"));
-      if (key >= 0) {
+      // Turning and pressing the pump can land in one frame. The previous
+      // direction still counts as held, even if that thumb already lifted.
+      // Finish this pump unless a fresh direction explicitly cancels it in order().
+      if (key >= 0 && !pumping) {
         routeTo = -1;
         pursuit = undefined;
         release();

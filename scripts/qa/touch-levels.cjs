@@ -283,9 +283,7 @@ async function play({ id, level, view }) {
       } else if (id === "adivina") {
         if (!s.wait && s.next <= 0 && gap > 160 && W.board) {
           const d = s.dials.find((d) => !d.fixed && (d.at !== d.want || d.spin));
-          if (!s.slot && d) {
-            if (gap > 440) board(98, 284);
-          } else if (!d) board(360, 880);
+          if (!d) board(360, 880);
           else if (!d.spin || d.at === d.want) board(d.x, d.y);
         }
       } else if (id === "crucigrama") {
