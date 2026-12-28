@@ -227,6 +227,8 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       }
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
+      // While the right answer is being shown the engine takes no second answer (two missiles in the same moment): it costs nothing and teaches nothing.
+      if (this.correcting || this.over) { (window.ignored ??= []).push([id, level, args[0], !!this.correcting]); return answer.apply(this, args); }
       // A fixed board can have fewer live choices than it had when drawn.
       // One last remaining match is legitimate. Missing evidence is not.
       const offered = args[5] ?? this.boards.get(args[3] ?? this.cur)?.options.length;
@@ -243,7 +245,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
           window.freeTry = true;
           return;
         }
-        if (hp <= this.lives + this.shield + this.revive) throw Error("Unpenalized wrong word");
+        if (hp <= this.lives + this.shield + this.revive) throw Error("Unpenalized wrong word " + JSON.stringify({ word: (args[3] ?? this.cur)?.es, stage: this.curStage, mode: this.curMode, correcting: !!this.correcting, over: this.over, inPack: this.pack ? this.pack.targets.some((x) => x.es === (args[3] ?? this.cur)?.es) : null, hp, lives: this.lives, shield: this.shield, revive: this.revive, args: args.slice(4) }));
         penalties++;
       }
     };

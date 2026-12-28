@@ -1920,7 +1920,7 @@ export const comando: GameDef = mission({
             P.vy = 0;
             P.y = GROUND;
             cue("lock",550);
-            spawn();
+            if (ctx.cruising) wait = .01; else spawn(); // the gate waits for the end of the free play
           }
           return;
         }

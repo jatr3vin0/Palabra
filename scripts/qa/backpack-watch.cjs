@@ -158,7 +158,7 @@ const cases = [
         (wrong && !retried) ||
         result.sounds.length === 0
       )
-        process.exitCode = 1;
+        { process.exitCode = 1; console.log("FAULTS", JSON.stringify({ errors, active: result.active, shown: result.shown.length, words: data.words.length, wrong, retried, sounds: result.sounds.length }).slice(0, 900)); }
       await p.close();
     }
   } finally {

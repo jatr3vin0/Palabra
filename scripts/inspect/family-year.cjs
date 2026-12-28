@@ -73,11 +73,12 @@ async function road({ err, stop, seed }) {
 }
 // ------------------------------------------------------------------------------------------------ the year
 async function family(phone, days, from) {
-  const H = PHONE[phone], browser = await chromium.launch(), x = await browser.newContext({ viewport: { width: H.size[0], height: H.size[1] }, hasTouch: true, deviceScaleFactor: 1 });
+  const H = PHONE[phone], browser = await chromium.launch(), keep = path.join(OUT, `state-${phone}.json`), back = process.env.RESUME && fs.existsSync(keep) ? JSON.parse(fs.readFileSync(keep)) : null, // RESUME=1 goes on from the last evening that was kept
+    x = await browser.newContext({ viewport: { width: H.size[0], height: H.size[1] }, hasTouch: true, deviceScaleFactor: 1, ...(back ? { storageState: back.phone } : {}) });
   let r32 = 1 + phone.charCodeAt(0) * 977 + (+process.env.SEED || 0) * 7919; const rnd = () => { r32 = (r32 * 48271) % 2147483647; return r32 / 2147483647; }, between = ([a, b]) => a + rnd() * (b - a);
-  const log = fs.createWriteStream(path.join(OUT, phone + ".jsonl")), note = (o) => log.write(JSON.stringify(o) + "\n"), found = new Map(); let shots = 0;
+  const log = fs.createWriteStream(path.join(OUT, phone + ".jsonl"), { flags: back ? "a" : "w" }), note = (o) => log.write(JSON.stringify(o) + "\n"), found = new Map(); let shots = 0;
   const fault = async (what, more = {}, pic = true) => { const key = what.replace(/\d+/g, "#").slice(0, 110), n = (found.get(key) ?? 0) + 1; found.set(key, n); if (n > 3) return; const f = pic && shots < 90 ? path.join(OUT, `${phone}-fault-${++shots}.png`) : null; if (f) await p.screenshot({ path: f, timeout: 9000 }).catch(() => {}); note({ fault: what, ...more, f }); console.log(phone, "FAULT", what.slice(0, 170), JSON.stringify(more).slice(0, 200)); };
-  await x.addInitScript(hands, VOICES); let p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = {}, born = {}; let wide = false;
+  await x.addInitScript(hands, VOICES); let p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = back?.last ?? {}, born = back?.born ?? {}; let wide = false; if (back) { from = back.day + 1; days = days - from; r32 = back.r32; for (const n of H.who) WHO[n].id = back.ids?.[n]; console.log(phone, "goes on from day", from); }
   const until = async (f) => { for (let i = 0; i < 300; i++) { if (await p.evaluate(f).catch(() => false)) return; await p.waitForTimeout(100); } throw new Error("waited 30 s for " + String(f).slice(0, 120)); };
   const quiet = async (f, ...a) => { try { return await p.evaluate(f, ...a); } catch (e) { if (/Execution context|navigation|closed/.test(e.message)) return { gone: 1 }; throw e; } };
   const run = (ms) => quiet((n) => fam.run(n), ms), tap = (s) => quiet((q) => { const e = fam.tap(q); return e ? fam.name(e) : ""; }, s), where = () => quiet(() => fam.where());
@@ -114,7 +115,7 @@ async function family(phone, days, from) {
       const w = await where(); if (w === "hub") { const free = await quiet(() => !!fam.seen(document.querySelector("[aria-label='Ajustes']"))); if (free) { if (!P.id || (await quiet(() => +(localStorage.getItem("familia.who") || 1))) === P.id) return true; trail.push("somebody else's map"); await tap("[aria-label=Ajustes]"); await run(500); await tap("[data-people]"); await run(700); await own(P); continue; } }
       if (w === "players") { trail.push("own pilgrim"); await own(P); continue; }
       if (w?.gone) { await until(() => window.__quest || document.querySelector("[data-players]")); await run(500); continue; }
-      const t = w === "game" ? await tap("[aria-label=Salir]") : w === "road" || w === "loading" ? await tap("[data-path] [aria-label=Salir],[aria-label=Salir]") : w === "meet" ? await tap("[data-meet] [aria-label=Salir],[aria-label=Salir]") : await quiet(() => { const a = fam.tap("dialog[open] button") || fam.tap("[data-stage] .pal-next,[data-stage] button.pal-next") || fam.tap("[data-close]") || fam.tap("[aria-label=Volver]") || [...document.querySelectorAll("button")].filter((b) => /^(volver|listo|seguir|luego|¡gracias!|gracias|al camino|abrir|descansar|✕)/i.test(b.innerText.trim())).map((b) => fam.tap(b)).find(Boolean) || fam.tap(".pal-next"); if (!a) fam.tapAt(innerWidth / 2, innerHeight / 2); return a ? fam.name(a) : "(middle)"; });
+      const t = w === "game" ? await tap("[aria-label=Salir]") : w === "road" || w === "loading" ? await tap("[data-path] [aria-label=Salir],[aria-label=Salir]") : w === "meet" ? await tap("[data-meet] [aria-label=Salir],[aria-label=Salir]") : await quiet(() => { const a = fam.tap("dialog[open] button") || fam.tap("[data-stage] .pal-next,[data-stage] button.pal-next") || fam.tap("[data-close]") || fam.tap("[aria-label=Volver]") || fam.tap("[aria-label='El mapa']") || [...document.querySelectorAll("button")].filter((b) => /^(volver|listo|seguir|luego|¡gracias!|gracias|al camino|abrir|descansar|✕)/i.test(b.innerText.trim())).map((b) => fam.tap(b)).find(Boolean) || fam.tap(".pal-next"); if (!a) fam.tapAt(innerWidth / 2, innerHeight / 2); return a ? fam.name(a) : "(middle)"; });
       trail.push(w + ">" + t); await run(i < 6 ? 700 : 1800);
     }
     await fault("no way back to the map", { trail: trail.slice(-8) }); return false;
@@ -138,10 +139,10 @@ async function family(phone, days, from) {
   }
   /** a game that is open now, on its own pads */
   async function game(P) {
-    const g = await quiet(() => { const c = __quest.session(); fam.fresh(); cancelAnimationFrame(__quest.engine.raf); return c && !c.over ? { id: c.def.id, level: c.level } : null; }); if (!g || g.gone) return null;
+    const g = await quiet(() => { const c = __quest.session(); if (c && !c.traced_) { c.traced_ = 1; const sp = c.setPrompt; window.prompts = []; c.setPrompt = function (q) { window.prompts.push([+this.t.toFixed(2), q.say, this.cruising, +(this.nextCall ?? 0).toFixed(2), this.correct, this.wrong, !!this.correcting, new Error().stack.split("\n").slice(2, 7).map((s) => (/at (\S+)/.exec(s) || [])[1] + (/:(\d+:\d+)\)?$/.exec(s) || ["", ""])[1]).join("<")]); if (window.prompts.length > 12) window.prompts.shift(); return sp.call(this, q); }; const an = c.answer; c.answer = function (...a) { window.prompts.push([+this.t.toFixed(2), "ANSWER " + a[0], a[3]?.es ?? this.cur?.es, this.displayed]); return an.apply(this, a); }; } fam.fresh(); cancelAnimationFrame(__quest.engine.raf); return c && !c.over ? { id: c.def.id, level: c.level } : null; }); if (!g || g.gone) return null;
     const leave = rnd() < P.quit ? Math.floor(60 * between([4, 90])) : Infinity;
     let r; try { r = await p.evaluate(([n]) => { window.fam.open = () => {}; window.family.done(n); }, [leave]).then(() => p.evaluate(play, { id: g.id, level: g.level, test: "A", fresh: true })); }
-    catch (e) { r = { error: e.message.replace(/^page.evaluate: /, "").split("\n")[0].slice(0, 260) }; await fault(`game ${g.id}: ${r.error}`, { level: g.level }); }
+    catch (e) { r = { error: e.message.replace(/^page.evaluate: /, "").split("\n")[0].slice(0, 260) }; await fault(`game ${g.id}: ${r.error}`, { level: g.level, prompts: process.env.DRILL ? await quiet(() => window.prompts?.slice(-8)) : undefined }); }
     await quiet(() => { const e = __quest.engine; if (__quest.session()) { e.raf = 0; e.start(); } });
     if (!r.error && !r.left && !r.ended) await fault(`game ${g.id} level ${g.level} does not end in five minutes`, r);
     await run(r.left || r.error ? 300 : 4200); return { ...g, ...r, state: undefined };
@@ -187,11 +188,16 @@ async function family(phone, days, from) {
   for (let day = from; day < from + days; day++) {
     const wd = new Date(START + day * DAY).getUTCDay(), holiday = [75, 76, 77, 78, 79, 330, 331, 332].includes(day);
     for (const name of H.who) {
+      if (process.env.ONLY && process.env.ONLY !== name) continue;
       const P = WHO[name]; if (P.away?.some(([a, n]) => day >= a && day < a + n)) continue; if (day > 0 && rnd() > P.day * (wd === 0 || wd === 6 || holiday ? 1.25 : .9)) continue; if (day < 0) continue;
       const when = START + day * DAY + (name === "adult" ? 5.5 : 0) * 36e5 + rnd() * 3 * 36e5 + (rnd() < .02 ? 36e5 * 5 : 0) - (day === 200 ? 3 * DAY : 0), end = between(P.min) * 6e4; const did = [];
       try {
         await open(name, when); const full = day >= 120 && day < 124, dark = rnd() < .05; if (day === 200) did.push("the phone's clock is three days back"); if (full) { did.push("the phone is full"); await quiet(() => { let n = 1 << 20; while (n > 8) { try { localStorage.setItem("junk" + Math.random(), "x".repeat(n)); } catch { n >>= 1; } } }); } const t = () => quiet(() => fam.vt());
         if (P.skip && !last[name]) { await home(P); await tap("[aria-label=Ajustes]"); await run(400); await tap("[data-option=effects]"); await tap("[data-option=music]"); await run(200); }
+        if (process.env.DRILL) { // DRILL=defensor:4:20[:stop]  one game again and again with this player's mistakes
+          const [id, lv, n, stop] = process.env.DRILL.split(":"); await quiet((k) => { const q = __quest, s = q.save(); s.route = k; s.stops = {}; for (let i = 0; i <= k; i++) q.learn(i); }, +(stop ?? 20));
+          for (let i = 0; i < +n; i++) { await quiet(([id, lv]) => { __quest.closeAll(); __quest.launch(id, undefined, undefined, lv); }, [id, +lv]); await run(2600); const r = await playIt(P, name); console.log(phone, name, id, lv, i, JSON.stringify(r).slice(0, 260)); await run(1500); } continue;
+        }
         for (let turn = 0; turn < 60; turn++) {
           if (dark && turn === 1) { await x.setOffline(true); did.push("no internet"); }
           const v = await t(); if (typeof v !== "number") { await until(() => window.fam); await quiet(mind, P); continue; } if (v > end) break;
@@ -217,6 +223,7 @@ async function family(phone, days, from) {
         await p.goto(U + "favicon.png");
       } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }, !/crashed|closed/.test(e.message)); if (/crashed|closed/.test(e.message)) { p = await x.newPage(); p.setDefaultTimeout(45000); } await p.goto(U + "favicon.png").catch(() => {}); }
     }
+    if (day % 2 === 1) fs.writeFileSync(keep, JSON.stringify({ day, r32, last, born, ids: Object.fromEntries(H.who.map((n) => [n, WHO[n].id])), phone: await x.storageState({ indexedDB: true }) }));
     if (day % 5 === 4) console.log(phone, "day", day + 1, H.who.map((n) => last[n] ? `${n}: stop ${last[n].route + 1}, words ${last[n].met}/${last[n].firm}, coins ${last[n].coins}` : `${n}: -`).join(" | "), `${total} games ${Math.round((Date.now() - t00) / 1000)} s`);
   }
   note({ end: 1, found: [...found] }); console.log(phone, "END", JSON.stringify([...found].map(([k, n]) => `${n}x ${k}`))); await browser.close();
