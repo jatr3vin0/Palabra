@@ -37,14 +37,20 @@ const plan = pair
         .flatMap((d) => pair.map((a, i) => ({ ...d, play: true, age: a, id: i + 1, at: d.at + i * 1800000 })))
     : calendar(age),
   days = plan.filter((v) => v.play)
-const budget = { 5: 300, 6: 220, 8: 420, 14: 185, adult: 900 }
+// The full unaccelerated opening already took 219–222s without a
+// miss or a shop visit. Keep short sessions, and give the other children
+// time to actually attempt the end gate on longer visits.
+const budget = { 5: 300, 6: 420, 8: 420, 14: 360, adult: 900 }
 let seed = 90521 + (Number(age) || 31)
 const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
-const missRate = { 5: 0.34, 6: 0.41, 8: 0.11, 14: 0.46, adult: 0.07 }
+const missRate = { 5: 0.34, 6: 0.41, 8: 0.11, 14: 0.26, adult: 0.07 }
+const practice = new Map()
+const connect = require('./prompt.cjs')
 async function play() {
   if (fs.existsSync(dir + '/events.ndjson')) throw Error('Choose an unused evidence directory')
   const env = await phone(age, dir),
-    { context, browser, log, size, android } = env
+    { context, browser, size, android } = env
+  const log = (type, data) => env.log(type, { ...data, age })
   let p = env.page,
     hold,
     wide = false,
@@ -112,10 +118,14 @@ async function play() {
       action = '',
       prompt = '',
       fail = false,
+      lastPlay = -1,
+      listenAt = 0,
+      listened = false,
       loss = 0
     const month = day.date.slice(0, 7) + (pair ? age : ''),
       first = !seen.has(month)
-    const limit = 1000 * budget[age]
+    const brief = { 6: 220, 14: 185 }
+    const limit = 1000 * ((day.i % 3 === 1 && brief[age]) || budget[age])
     const pictures = new Set(),
       notes = {}
     const reader = require('./reader.cjs')
@@ -159,7 +169,17 @@ async function play() {
         })
         if (next.g?.id !== n) throw Error('Did not remain in game at midnight')
       }
-      const question = [view, s.step, s.word, st?.task, s.g?.n].join(':')
+      const question = [
+        view,
+        s.step,
+        s.word,
+        st?.task,
+        st?.picking,
+        st?.portal,
+        st?.lives,
+        s.g?.h,
+        s.g?.id === 'simon' ? undefined : s.g?.n,
+      ].join(':')
       if (key !== last) {
         log('view', {
           date: day.date,
@@ -184,9 +204,16 @@ async function play() {
       }
       if (prompt !== question) {
         prompt = question
-        fail = rand() < missRate[age]
-        if (s.word && (view === 'recap' || view === 'find' || st?.picking || s.g)) {
-          log('ask', { date: day.date, where, word: s.word, plannedMiss: fail })
+        listenAt = spent
+        lastPlay = -1
+        listened = false
+        fail = false
+        if (s.word && (view === 'recap' || view === 'find' || st?.picking || st?.portal || s.g)) {
+          const token = age + '/' + s.word
+          const times = practice.get(token) || 0
+          fail = rand() < missRate[age] / Math.sqrt(1 + times)
+          practice.set(token, times + 1)
+          log('ask', { date: day.date, where, word: s.word, plannedMiss: fail, times })
         }
       }
       if (
@@ -267,13 +294,11 @@ async function play() {
       }
       let b = pick(s, ['5', '14'].includes(age) ? 'boy' : 'girl', fail)
       if (view === 'hub' && !errand) {
-        if ((age === 'adult' && visit % 5 === 2) || (age === '14' && !s.muted)) b = by(/^Ajustes/) || b
+        if (age === 'adult' && visit % 5 === 2) b = by(/^Ajustes/) || b
         else if (age === '6' || visit % 6 === 3) b = by(/^Armadura/) || b
         if (b) errand = true
       }
       if (view === 'settings') {
-        const sound = buttons.find((x) => x.option === 'effects')
-        if (age === '14' && !s.muted) b = sound || b
         if (age === 'adult' && !tried.has('parent' + visit)) {
           b = buttons.find((x) => x.a.includes('👪')) || by(/Padres/) || b
           tried.add('parent' + visit)
@@ -322,28 +347,89 @@ async function play() {
       }
       if (view === 'game' && age === '8' && s.g?.n === 0 && rand() < 0.04) b = by(/^Ayuda$/) || b
       if (age === '14') b = buttons.find((x) => x.skip != null) || b
-      if (process.env.READER && (await reader({ s, p, notes, touch, wait, log, spent, fail, by }))) continue
+      // A spoken choice must have a matching 'playing' event. Never tap
+      // a stale answer between turns. When it is quiet, try the speaker.
+      if ((st || s.g) && by(/^Seguir$/)) {
+        await touch(by(/^Seguir$/))
+        await wait(480)
+        continue
+      }
+      const hearing =
+        !process.env.BLIND &&
+        s.word &&
+        (['recap', 'find'].includes(view) ||
+          st?.picking ||
+          st?.portal ||
+          (s.g && !['frases', 'ahorcado'].includes(s.g.id) && s.pics.length))
+      if (hearing && !listened) {
+        if (s.heard === s.word) {
+          log('listen', { where, word: s.heard, date: day.date, delay: spent - listenAt })
+          listened = true
+          // The last drum cue disappears as the game switches to echo.
+          // Touch it in the frame where we heard it.
+          if (s.g?.id === 'simon') {
+            if (await sequence({ s, notes, fail, touch, wait, log })) continue
+          }
+          await wait(300)
+        } else {
+          // Media clocks are real even when the calendar is accelerated.
+          await p.waitForTimeout(95)
+          if (spent - listenAt > 1800 && (lastPlay < 0 || spent - lastPlay > 2750)) {
+            const replay = by(/^Escuchar|^Repetir/)
+            if (replay) {
+              await touch(replay)
+              lastPlay = spent
+            }
+          }
+          await wait(240)
+        }
+        continue
+      }
+      if (s.g?.id === 'simon' && !s.prompt && spent - listenAt > 3300 && by(/^Escuchar$/)) {
+        await touch(by(/^Escuchar$/))
+        log('repeat', { where, date: day.date })
+        notes.last = ''
+        listenAt = spent
+        await wait(400)
+        continue
+      }
+      if (await connect({ s, hold, wait, log, fail })) {
+        fail = false
+        continue
+      }
+      if (
+        process.env.READER &&
+        age !== '5' &&
+        (await reader({ s, p, notes, touch, wait, log, spent, fail, by }))
+      )
+        continue
       if (await sequence({ s, notes, fail, touch, wait, log })) continue
       if (st || s.g) {
         const pics = s.pics.filter((x) => x.w > 27),
           target = pics.find((x) => x.id === s.img)
         const options = pics.filter((x) => x.id !== s.img)
-        const blind = (age === '14' && st?.portal) || process.env.BLIND
+        const blind = process.env.BLIND
         const wanted = target || pics.find((x) => x.ink && x.id === s.word)
-        const obj = blind ? pics[0] : fail ? options.find((x) => x !== wanted) || wanted : wanted
+        const obj = blind ? pics[0] : fail && wanted ? options.find((x) => x !== wanted) || wanted : wanted
         const asking = st?.picking || st?.portal || st?.cards || (s.g && s.word)
         if (asking && obj && spent - lastTouch > 600) {
           if (st?.portal) {
             const x = obj.x / size(wide).width
-            const lane = by(x < 0.39 ? /^Izquierda$/ : x > 0.61 ? /^Derecha$/ : /^Adelante$/)
+            const lane = st.twoLanes
+              ? by(x < 0.5 ? /^Izquierda$/ : /^Derecha$/)
+              : by(x < 0.39 ? /^Izquierda$/ : x > 0.61 ? /^Derecha$/ : /^Adelante$/)
             if (lane) {
               await tap(p, lane)
+              fail = false
               log('lane', { date: day.date, word: s.word, name: lane.a, x })
               await wait(680)
               continue
             }
           }
           log('picture', {
+            heard: s.heard,
+            word: s.word,
+            listened,
             date: day.date,
             where,
             x: obj.x,
@@ -352,27 +438,33 @@ async function play() {
             n: pics.length,
           })
           await touch(obj, age === '6' && rand() < 0.15 ? 10 : 1)
+          fail = false
           lastTouch = spent
           await wait(725)
+          continue
+        }
+        if (st && (st.picking || st.portal)) {
+          await wait(270)
           continue
         }
         if (asking && !obj && spent - stuck > 3600 && !st?.portal) {
           b = by(/^Pista$/) || buttons.find((x) => x.a === 'Izquierda') || pics[0] || b
         }
-        if (st && !st.picking && !st.portal && !st.busy && !st.cards) {
+        if (st && !st.picking && !st.portal && !st.cards) {
           const dir = buttons.find((x) => x.lit && /Izquierda|Derecha|Adelante/.test(x.a))
           const jump = buttons.find((x) => x.lit && /Saltar|Acción/.test(x.a))
-          let pts = [dir, jump].filter(Boolean)
-          if (age === '8' && rand() < 0.035) pts = [by(/Derecha/)].filter(Boolean)
-          if (age === '5' && rand() < 0.13)
-            pts = buttons.filter((x) => /Izquierda|Derecha|Adelante|Acción|Saltar/.test(x.a))
+          const pts = [dir, jump].filter(Boolean)
+
           if (pts.length) {
             log('hold', { date: day.date, points: pts.map((x) => x.a) })
-            await hold(pts, age === '5' ? 960 : 430, wait)
+            await hold(pts, age === '5' ? 540 : 390, wait)
             continue
           }
         }
-        if (s.g && by(/^Seguir$/)) b = by(/^Seguir$/)
+        if (st) {
+          await wait(350)
+          continue
+        }
         if (s.g && !obj && !b) {
           const power = by(/^Energía$|^Acción$|^Saltar$|^Disparar$/)
           if (power && rand() < 0.32) b = power
@@ -392,6 +484,7 @@ async function play() {
         tried.add(k)
         log('tap', { date: day.date, view, name: b.a, card: b.card, slot: b.slot, many, x: b.x, y: b.y })
         await touch(b, many)
+        if (b.card) fail = false
       }
       await wait(view === 'game' ? 440 : age === '14' ? 475 : age === 'adult' ? 1370 : 810)
     }

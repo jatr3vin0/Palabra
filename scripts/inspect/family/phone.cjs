@@ -92,7 +92,7 @@ function read() {
   const sound = window.familyHeard
   const heard = sound && performance.now() - sound.time < 9000 ? sound.word : ''
   const prompt = document.querySelector('[data-ask] [data-own]:not([data-en])')?.textContent || ''
-  const word = g?.def.id === 'simon' ? prompt : m?.dataset.now || (st?.portal ? heard : st?.word) || g?.cur?.es
+  const word = ['simon', 'conecta'].includes(g?.def.id) ? prompt : m?.dataset.now || (st?.portal ? heard : st?.word) || g?.cur?.es
 
   const img = (st || g) && word ? q.words.find((w) => w.es === word)?.emoji : undefined
   const pics = st || g ? window.familyPictures() : []

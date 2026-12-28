@@ -1,3 +1,47 @@
+# Family retest on codex-family
+
+Merged path-link `e495c3eb4` at `d849bafa4` and built `dc35caa765` from that merge. The second build `c2accb4e2f` adds just the armor change in `d2a552285`. No earlier preview or earlier play counts are included in the retest. Tests use WebKit at 375×667 and 430×932 and Chromium at 360×640, plus rotated viewports. These are emulated phones. The people are scripted except for the explicitly manual Conecta pass.
+
+## Five previous proofs, repeated with the normal clock
+
+| Proof | Result | Observed |
+|---|---|---|
+| 1. First session on a full origin | PASS 3/3 | After close and reopen the child returned to the map. The old localStorage-only counter sees no save here. Reopening the actual UI is the test. |
+| 2. Parent PIN under storage pressure | PASS 3/3 | PIN survived reopening. |
+| 3. Second child under storage pressure | PASS 3/3 | Selecting the new child's sign advanced the screen. |
+| 4. Slow pictures, then offline | **FAIL 3/3** | The app reopened. After Continue, the child saw the word twice in place of the house painting. |
+| 5. A stale tab changes settings after a win | PASS 3/3 | All retained path 1, one star, one opened chest and seven correct answers. Final coins were 73 on B, 74 on C and 76 on A. |
+
+[Storage tests](../scripts/inspect/family/evidence/step/sheet-pressure.jpg) · [Three offline returns](../scripts/inspect/family/evidence/step/sheet-net.jpg) · [Earned wins](../scripts/inspect/family/evidence/step/sheet-earned.jpg)
+
+To repeat 4, run `network.cjs` in the family directory against the fresh build. It delays picture responses by 1,750 ms, completes the four opening controls, waits two seconds on the first lesson card, closes the tab, disconnects the origin, opens again, taps the lit button and waits 3.8 seconds. See the last column. The fallback in [Meet.tsx lines 390–411](../src/quest/Meet.tsx#L390) shows text when the picture is unavailable. [sw.js lines 34–38](../scripts/pwa/sw.js#L34) handles versioned requests. This proves the visible failure under that cutoff. It does not establish why a usable sheet was absent or that a fully downloaded picture was lost. No changes to these five features.
+
+## Conecta
+
+**The old script was following a stale word.** In [brain.ts lines 541–554](../src/quest/games/brain.ts#L541) one round sets up a board. [Lines 743–755](../src/quest/games/brain.ts#L743) advance the request within that board. The old phone reader used the round's first target throughout. In a fresh, normal-speed WebKit replay the first word was derecha. At 1/12 the screen and voice had already moved to izquierda. Eight of the twelve choices differed from that first-target field. The revised script used the current cue and a held picture and won 12/12. [Changed prompt](../scripts/inspect/family/evidence/step/conecta-prompt.jpg).
+
+I opened each level directly and chose the moves myself on the 360×640 Chromium touch bench, at normal speed, from the picture positions and prompt. No auto-player for these ten wins. A hold connects the cable. Level 2 took two wrong selections and still finished with one heart. No game-code change was justified.
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Correct / required |12/12|12/12|16/16|16/16|16/16|16/16|20/20|20/20|20/20|20/20|
+| Hearts left |3|1|3|3|3|3|3|3|3|3|
+
+[Last board](../scripts/inspect/family/evidence/step/conecta-10.jpg) · [Win](../scripts/inspect/family/evidence/step/conecta-win.jpg). Reproduce with `node scripts/inspect/family/desk.cjs <output> 6`, entering `g 1` through `g 10` and touch coordinates, or `node scripts/inspect/family/connect-check.cjs <output> adult 1` for the independent reader test.
+
+## Armor
+
+Before the Cross, both the main page and a locked piece now show the immediate step chosen by the same function the map uses. The picture points from the stop to the road or game. Tapping returns to the map. No new text, art, voice, price, requirement or shortcut. [Before](../scripts/inspect/family/evidence/step/before/6-p.jpg) · [After](../scripts/inspect/family/evidence/step/after/6-p.jpg) · [Belt before](../scripts/inspect/family/evidence/step/before/6-l-belt.jpg) · [Belt after](../scripts/inspect/family/evidence/step/after/6-l-belt.jpg).
+
+`armory.cjs` tested the first locked state on all three sizes both ways and checked all six slots in each. The next picture was on screen, the return worked and the coin, gear, route and stage snapshot stayed identical. This fixture covers the road branch. Type check passed. Armor has no contract game ID. The separate Conecta checks passed 80/80 in each requested orientation.
+
+
+## Historical record only
+
+The results below predate this merge. The retest above supersedes them.
+
+<details><summary>Earlier family report and original reproduction steps</summary>
+
 # A family on three phones
 
 **Four confirmed current failures. None of the five simulated players reached the Celestial City.** The farthest got through path 3. These runs measure what the touch scripts reached. They cannot establish that a person would be blocked there. [Measurements and normal-speed trials](../scripts/inspect/family/evidence/results.json).
@@ -143,3 +187,5 @@ node "$f/results.cjs" "$d" "$d/results.json"
 ```
 
 Game randomness and network timing change the specific words and rewards. Keep the raw failed attempts. A normal-speed failure needs a separate clean context, the actual screen and a source location. Treat a timeout in the driver as inconclusive. The complete evidence export requires all dates and both shared-phone checks.
+
+</details>
