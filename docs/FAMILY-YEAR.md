@@ -34,3 +34,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 14 | six, roads 1, 3 and 4 | one road lost seven times in six days. There was a help (one more heart after a loss), but it was forgotten when the app was closed or another game came in between | **the helping hand**: one more heart after every loss (a road 3 at most, a game 2), saved until it is won, shown as hearts on the button. Who is right 78 times in 100 wins 34 of 100 roads without it and 84 with all three; who only guesses still loses 95 of 100 |
 | 15 | six, "Otra vez" | two taps at the very same moment opened the lesson and the road behind it | one tap counts, the second is ignored; never a road behind an open lesson |
 | 16 | all, day of an update | whoever opened the app in the second a new version arrived saw a dark page (seen twice, because the new version was copied in while they played) | the page tries again by itself, up to three times; the roads are fetched early, so an update cannot take the next road away |
+| 17 | teen and six, Comando level 4 | who reached the big gate quickly was asked the last question in the middle of the free play (no hint, no heart counted) | the gate waits; and in all 55 games a question always ends the free play |
+
+## Reports that were not faults of the game
+
+- "The way back to the map is missing" (three times): the tester stood in the palace and did not know its map button. It knows it now.
+- "A wrong word costs nothing" (Defensor, Misiles): two hits in the same moment. While the right answer is being shown, the second one does not count, on purpose. 60 more games of Misiles and 14 of Defensor: nothing.
+- "The app does not open within 30 seconds" (twice): a new version was copied in at that second; see 16.
+- The browser of the 8-year-old was stopped by this computer (no memory left). One long visit with 30 games and roads was measured: the data of the game stays at 20 MB, its drawings at 90 MB, nothing piles up.
