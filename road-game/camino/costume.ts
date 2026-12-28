@@ -180,17 +180,22 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
   // normal armored run and jump frames. Restore the world landing spot
   // exactly, including on a moving platform or after a resize.
   if(s.picking&&s.flight){
-   const {x,y,start,back:land,approach,clock,k,w,h}=s.flight
+   const {x,y,start,back:land,approach,clock,k,w,h,pickup,runner}=s.flight
+   // Stay on the actual ground until the player chooses. A running
+   // pickup is at chest height, a side pickup just above the head.
+   if(pickup)back=runner
    const x0=spot.e/k,y0=spot.f/k,scale=heroSpot.long/k
    const progress=start-land
    const mid=back?w/2:x0,base=back?Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735)):y0
-   const advance=back?approach*(1-land):0
+   const advance=back&&!pickup?approach*(1-land):0
    const feet=y0+(base-y0)*advance
    const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
-   const px=x0+(mid-x0)*advance+(x-mid)*progress
-   const py=feet+(y+TALL*sz-base)*progress*(2-progress)
-   const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
+   const px=x0+(mid-x0)*advance+(x-(pickup?x0:mid))*progress
+   const py=pickup
+    ? feet+(y+TALL*sz*(runner?.56:1)-feet)*progress-Math.sin(progress*Math.PI)*Math.min(h*.115,56)
+    : feet+(y+TALL*sz-base)*progress*(2-progress)
+   const heading=pickup?(x-x0)*(land>0?-1:1):(land>0?mid-x:start>0?x-mid:mid-x0)
    const dir=!back&&!progress?s.dir:heading<0?-1:1
    const moving=back&&approach<1||progress>0
    const view=back&&!progress?'rear':'side'

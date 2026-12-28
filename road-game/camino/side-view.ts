@@ -112,7 +112,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   still=false;
   if(s.lit||s.wallTime){const f=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);f.addColorStop(0,'#ffe07b95');f.addColorStop(1,'#ffdf8000');c.fillStyle=f;c.fillRect(0,0,W,H)}
-  if(s.wallTime)text(s.wallTime.toFixed(1),W/2,H*.35,19,yellow)
+  if(s.wallTime&&!(s.paired&&move==='rush'))text(s.wallTime.toFixed(1),W/2,H*.35,19,yellow)
  }else
  if(s.abyss){
   const ash=c.createLinearGradient(0,0,0,H);ash.addColorStop(0,'#d7b26b');ash.addColorStop(1,'#211736');paper(ash);
@@ -600,7 +600,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.room===3){
    const gateY=s.wallTime?7:3.8;
    for(let x of [57,65]){box(X(x),Y(gateY),.7*size,3.8*size,brown);for(let j=0;j<6;j++)star(X(x+.35),Y(gateY-.4-.6*j),.18*size,yellow)}
-   if(s.wallTime)text(s.wallTime.toFixed(1),W*.5,H*.34,22,cream)
+   if(s.wallTime&&!(s.paired&&move==='rush'))text(s.wallTime.toFixed(1),W*.5,H*.34,22,cream)
   }
   if(s.red&&s.room===1)for(let [x,r,y] of a.shelves){
    const u=g.tray(x);
@@ -1378,7 +1378,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
  }
- if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
+ if(!s.paired&&s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
  if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
  else if(s.chaser>=0)paint(s.chaser,s.paired?Math.max(0,g.floor(s.x,s.y)):s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
@@ -1443,7 +1443,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  // One quiet directional hint after a stall. Walk to the takeoff first,
  // then show the jump. Never draw a coin or point through a word choice.
- if(s.paired&&s.stuck&&!s.picking&&s.ground){
+ const timed=s.race>0||g.raceStart()||s.wallTime>0&&op==='rush'
+ if(s.paired&&(timed||s.stuck)&&!s.picking&&s.ground){
+  if(!hop&&Math.abs(gx-s.x)<v)rim(gx,ty,.94+.10*Math.sin(t*6))
   const step=g.footing(),walk=hop&&Math.abs(s.x-hop.from)>.72
   const x=hop?(walk?hop.from:hop.x):step.x,y=hop?(walk?hop.base:hop.y):step.y
   const jump=!walk&&(hop||step.up),near=Math.abs(x-s.x)<.72&&!jump
@@ -1454,9 +1456,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   const bx=near?ax:sx,by=near?ay-size*1.35:sy
   const angle=near?Math.PI/2:Math.atan2(ay-by,ax-bx)
   c.save();c.translate(ax,ay);c.rotate(angle);c.lineCap=c.lineJoin='round'
-  c.globalAlpha=.9+.1*Math.sin(t*4)
+  c.globalAlpha=.79+.21*Math.sin(t*5)
   const len=clamp(Math.hypot(ax-bx,ay-by)-size*.68,32,86)
-  for(const [color,width] of [['#103748',7],['#a8ffff',3.6]] as const){
+  for(const [color,width] of [['#103748',7],[timed?'#ffe78c':'#a8ffff',3.6]] as const){
    c.lineWidth=width;c.strokeStyle=color
    c.setLineDash([.5,11]);c.beginPath();c.moveTo(-13,0);c.lineTo(-len,0);c.stroke()
    c.setLineDash([]);c.beginPath();c.moveTo(-9,-8);c.lineTo(0,0);c.lineTo(-9,8);c.stroke()

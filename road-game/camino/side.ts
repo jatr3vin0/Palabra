@@ -17,6 +17,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
  const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
  const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
+ // The start of a race is still the destination after a timeout.
+ function raceStart(){
+  const op=goal()?.[3]
+  if(op!=='wait'&&op!=='timed')return false
+  const next=goals()[s.phase+1]?.[3]
+  return op==='wait'&&next==='dash'||op==='timed'&&next==='rush'
+ }
  const goal=():Point=>{
   const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [zone().words[0][3][0][0],1.7,'fountain','refill'];
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
@@ -1003,5 +1010,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   else if(down)keys.push('down')
   return keys
  }
- return {s,guardX,floor,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,guardX,floor,raceStart,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

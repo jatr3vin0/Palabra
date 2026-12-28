@@ -1776,11 +1776,19 @@ function portal(main    ,gates             ,setup            ,finish         ){
     const y=475+f*25
     c.save();c.translate(x,y);c.globalAlpha=born
     const r=two()?155:98,h=two()?57:96
-    round(-r,-h,r*2,h*2,two()?21:48)
-    c.shadowBlur=riding?28:15;c.shadowColor=riding?warm:'#170c37'
-    c.fillStyle='#fffae9';c.fill();c.shadowBlur=0
-    c.lineWidth=10;c.strokeStyle=deep;c.stroke()
-    c.lineWidth=5;c.strokeStyle=riding?warm:glow;c.stroke()
+    if(two()){
+     round(-r,-h,r*2,h*2,21)
+     c.shadowBlur=riding?28:15;c.shadowColor=riding?warm:'#170c37'
+     c.fillStyle='#fffae9';c.fill();c.shadowBlur=0
+     c.lineWidth=10;c.strokeStyle=deep;c.stroke()
+     c.lineWidth=5;c.strokeStyle=riding?warm:glow;c.stroke()
+    }else{
+     // Fly into the painting above the moving prop. The light follows
+     // the lane the player steers into, regardless of the answer.
+     const light=c.createRadialGradient(0,0,0,0,0,128)
+     light.addColorStop(0,'#fffdeafa');light.addColorStop(.53,riding?'#ffdb81db':'#fff7ceb5');light.addColorStop(1,'#ffec9600')
+     c.fillStyle=light;c.fillRect(-128,-128,256,256)
+    }
     if(born>.5){
      if(two()){
       if(o.day){
@@ -2568,17 +2576,22 @@ function robe(c                         ,s    ,back=false){
   // normal armored run and jump frames. Restore the world landing spot
   // exactly, including on a moving platform or after a resize.
   if(s.picking&&s.flight){
-   const {x,y,start,back:land,approach,clock,k,w,h}=s.flight
+   const {x,y,start,back:land,approach,clock,k,w,h,pickup,runner}=s.flight
+   // Stay on the actual ground until the player chooses. A running
+   // pickup is at chest height, a side pickup just above the head.
+   if(pickup)back=runner
    const x0=spot.e/k,y0=spot.f/k,scale=heroSpot.long/k
    const progress=start-land
    const mid=back?w/2:x0,base=back?Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735)):y0
-   const advance=back?approach*(1-land):0
+   const advance=back&&!pickup?approach*(1-land):0
    const feet=y0+(base-y0)*advance
    const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
-   const px=x0+(mid-x0)*advance+(x-mid)*progress
-   const py=feet+(y+TALL*sz-base)*progress*(2-progress)
-   const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
+   const px=x0+(mid-x0)*advance+(x-(pickup?x0:mid))*progress
+   const py=pickup
+    ? feet+(y+TALL*sz*(runner?.56:1)-feet)*progress-Math.sin(progress*Math.PI)*Math.min(h*.115,56)
+    : feet+(y+TALL*sz-base)*progress*(2-progress)
+   const heading=pickup?(x-x0)*(land>0?-1:1):(land>0?mid-x:start>0?x-mid:mid-x0)
    const dir=!back&&!progress?s.dir:heading<0?-1:1
    const moving=back&&approach<1||progress>0
    const view=back&&!progress?'rear':'side'
@@ -3940,6 +3953,129 @@ function ink(c                         ){
  }
  }
  return {box,oval,poly,line,text,at,star,draw}
+}
+
+
+
+
+
+// Screen coordinates shared by the scene, steering hit test and hero.
+// Side roads grow a pair of small ledges. In perspective the two pickups
+// approach down the lanes together. Neither position depends on the answer.
+function pickupLayout(w       ,h       ,age       ,side        ){
+ const wide=w>h,near=1-(1-clamp(age/.6,0,1))**2
+ const depth=side?1:.76+.24*near
+ const size=Math.min(wide?112:128,w*.29,h*(wide?.264:.295))*depth
+ const span=(wide?Math.min(w*.167,150):w*.232)*depth
+ const floor=Math.max((wide?74:145)+size,h*(wide?.525:side?.515:.58))-(side?0:1-near)*h*.072
+ return {size,span,half:size*.55,y:floor-size*.5}
+}
+
+function drawPickup(c                         ,art        ,road       ,room       ,
+ option             ,size       ,side        ,age       ,elapsed       ,lit        ,collected        ){
+ const unit=size*.31
+ const fall=lit?0:clamp(elapsed/.38,0,1)
+ if(fall>=1)return
+ const take=collected?clamp(elapsed/.45,0,1):0
+ const rise=1-clamp(age/.23,0,1)
+ const bob=Math.sin(age*3.6)*size*.028
+ c.save()
+ c.globalAlpha=1-rise
+ c.translate(0,size*rise*.28)
+ // Anchor the two paintings to the same material as this stretch.
+ c.save()
+ c.globalAlpha*=1-Math.max(fall,take)
+ if(side)art.slab(c,-size*.605,size*.48,size*1.21,unit*.56,unit,road,0,room)
+ c.fillStyle='#21132c60'
+ c.beginPath();c.ellipse(0,size*.48,size*.38,size*.068,0,0,Math.PI*2);c.fill()
+ // A matched pair of pulsing rings separates pickups from houses,
+ // trees or other scenery depicting the same thing.
+ const pulse=.5+.5*Math.sin(age*4)
+ c.lineWidth=size*.048;c.strokeStyle='#392239ab'
+ c.stroke()
+ c.lineWidth=size*.024;c.strokeStyle='#fff3a4';c.stroke()
+ c.strokeStyle='#ffdf70';c.lineWidth=size*.016;c.globalAlpha*=1-pulse
+ c.beginPath();c.ellipse(0,size*.48,size*(.38+.14*pulse),size*(.068+.038*pulse),0,0,Math.PI*2);c.stroke()
+ c.restore()
+ const glow=c.createRadialGradient(0,0,0,0,0,size*.72)
+ glow.addColorStop(0,lit?'#fff484':'#fffdeaed')
+ glow.addColorStop(.53,lit?'#ffdc58c9':'#fff5c687')
+ glow.addColorStop(1,'#ffec9600')
+ c.globalAlpha*=1-fall
+ c.fillStyle=glow;c.fillRect(-size,-size,2*size,2*size)
+ if(lit){
+  const ripple=size*(.48+.065*Math.sin(8*age))
+  c.lineWidth=3;c.strokeStyle='#fff8ad'
+  c.beginPath();c.ellipse(0,size*.47,ripple,size*.09,0,0,Math.PI*2);c.stroke()
+  for(let i=0;i<9;i++){
+   const a=i*Math.PI*2/9+age*.48,r=size*(.49+take*.29)
+   c.save();c.translate(Math.cos(a)*r,Math.sin(a)*r)
+   c.fillStyle=i%2?'#ffcf48':'#fffdea'
+   c.rotate(a);c.fillRect(-2,-4,4,8);c.restore()
+  }
+ }
+ c.translate(0,bob+size*(fall*fall-.3*take))
+ c.rotate(fall*.72)
+ c.globalAlpha*=1-take*take
+ // On a miss keep the answer intact for the spoken correction.
+ option.paint(c,0,0,size*(1+.14*Math.sin(take*Math.PI)-.8*take*take))
+ c.restore()
+}
+
+// A timed target can be several screens away. Show its actual painting,
+// the direction to take now and the time remaining together below the HUD.
+// A pause fills up, a race counts down. Never called during a word choice.
+function drawObjective(c                         ,art        ,w       ,h       ,t       ,
+ target       ,dir       ,remaining       ,duration       ,progress       ){
+ const pulse=.5+.5*Math.sin(t*5),timed=remaining>0,waiting=progress>=0
+ const size=clamp(h*.09,41,52),half=size*(timed?1.65:1.15)
+ const edge=timed&&remaining<2?'#ff9471':waiting?'#77ffe3':'#ffe78c'
+ c.save();c.translate(w/2,(w>h?68:72)+size*.5)
+ c.shadowColor='#09132366';c.shadowBlur=6
+ c.beginPath();c.roundRect(-half,-size*.5,2*half,size,size*.46)
+ c.fillStyle='#0b203aed';c.fill();c.shadowBlur=0
+ c.strokeStyle=edge;c.lineWidth=2;c.stroke()
+ const facing=dir==='left'?-1:1
+ c.save();c.translate(facing*(half-size*.59),size*.335)
+ // Flags, calendar pages, numbers and letter blocks are drawn by
+ // the road sign painter. They have no standalone sprite.
+ if(/^[@#]|^[A-Z]$/.test(target)){
+  c.scale(size/126,size/126)
+  ink(c).draw(target.length===1?'#'+target:target,t)
+ }else if(!art.prop(c,target,size*.82,size*.70,t)){
+  c.scale(size/160,size/160)
+  ink(c).draw(target,t)
+ }
+ c.restore()
+ c.translate(facing*(half-size*1.67),0)
+ if(dir==='down'||dir==='hold'){
+  c.save();c.translate(0,size*.35)
+  art.prop(c,dir==='hold'?'art:e-handup':'art:e-tap',size*.79,size*.74,t)
+  c.restore()
+ }else if(!waiting){
+  c.save();c.rotate(dir==='up'?-Math.PI/2:dir==='drop'?Math.PI/2:dir==='left'?Math.PI:0)
+  c.translate(size*(pulse-.5)*.13,0);c.strokeStyle=edge
+  c.lineCap=c.lineJoin='round';c.lineWidth=4;c.globalAlpha=.57+.43*pulse
+  for(const x of [-.16,.09]){
+   c.beginPath();c.moveTo(size*(x-.06),-size*.17);c.lineTo(size*(x+.10),0);c.lineTo(size*(x-.06),size*.17);c.stroke()
+  }
+  c.restore()
+ }
+ if(timed||waiting){
+  if(timed)c.translate(-facing*size*1.08,0)
+  c.lineWidth=3;c.lineCap='round'
+  c.beginPath();c.arc(0,0,size*.33,0,2*Math.PI);c.strokeStyle='#fff4';c.stroke()
+  c.beginPath();c.arc(0,0,size*.33,-Math.PI/2,Math.PI*(2*clamp(timed?remaining/duration:progress,0,1)-.5))
+  c.strokeStyle=edge;c.stroke()
+  c.fillStyle='#fff'
+  if(waiting){
+   for(const x of [-.12,.04])c.fillRect(x*size,-size*.136,.08*size,.272*size)
+  }else{
+   c.font='900 '+Math.round(size*.46)+'px system-ui';c.textAlign='center';c.textBaseline='middle'
+   c.fillText(String(Math.ceil(remaining)),0,0)
+  }
+ }
+ c.restore()
 }
 
 
@@ -5600,6 +5736,13 @@ function platform(course         ,seed       ,send                              
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
  const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
  const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
+ // The start of a race is still the destination after a timeout.
+ function raceStart(){
+  const op=goal()?.[3]
+  if(op!=='wait'&&op!=='timed')return false
+  const next=goals()[s.phase+1]?.[3]
+  return op==='wait'&&next==='dash'||op==='timed'&&next==='rush'
+ }
  const goal=()      =>{
   const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [zone().words[0][3][0][0],1.7,'fountain','refill'];
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
@@ -6586,7 +6729,7 @@ function platform(course         ,seed       ,send                              
   else if(down)keys.push('down')
   return keys
  }
- return {s,guardX,floor,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,guardX,floor,raceStart,footing,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -6703,7 +6846,7 @@ function sideView(c                         ,g                            ,W    
   }
   still=false;
   if(s.lit||s.wallTime){const f=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);f.addColorStop(0,'#ffe07b95');f.addColorStop(1,'#ffdf8000');c.fillStyle=f;c.fillRect(0,0,W,H)}
-  if(s.wallTime)text(s.wallTime.toFixed(1),W/2,H*.35,19,yellow)
+  if(s.wallTime&&!(s.paired&&move==='rush'))text(s.wallTime.toFixed(1),W/2,H*.35,19,yellow)
  }else
  if(s.abyss){
   const ash=c.createLinearGradient(0,0,0,H);ash.addColorStop(0,'#d7b26b');ash.addColorStop(1,'#211736');paper(ash);
@@ -7191,7 +7334,7 @@ function sideView(c                         ,g                            ,W    
   if(s.room===3){
    const gateY=s.wallTime?7:3.8;
    for(let x of [57,65]){box(X(x),Y(gateY),.7*size,3.8*size,brown);for(let j=0;j<6;j++)star(X(x+.35),Y(gateY-.4-.6*j),.18*size,yellow)}
-   if(s.wallTime)text(s.wallTime.toFixed(1),W*.5,H*.34,22,cream)
+   if(s.wallTime&&!(s.paired&&move==='rush'))text(s.wallTime.toFixed(1),W*.5,H*.34,22,cream)
   }
   if(s.red&&s.room===1)for(let [x,r,y] of a.shelves){
    const u=g.tray(x);
@@ -7969,7 +8112,7 @@ function sideView(c                         ,g                            ,W    
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg <tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
  }
- if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
+ if(!s.paired&&s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
  if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
  else if(s.chaser>=0)paint(s.chaser,s.paired?Math.max(0,g.floor(s.x,s.y)):s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
@@ -8034,7 +8177,9 @@ function sideView(c                         ,g                            ,W    
  }
  // One quiet directional hint after a stall. Walk to the takeoff first,
  // then show the jump. Never draw a coin or point through a word choice.
- if(s.paired&&s.stuck&&!s.picking&&s.ground){
+ const timed=s.race>0||g.raceStart()||s.wallTime>0&&op==='rush'
+ if(s.paired&&(timed||s.stuck)&&!s.picking&&s.ground){
+  if(!hop&&Math.abs(gx-s.x)<v)rim(gx,ty,.94+.10*Math.sin(t*6))
   const step=g.footing(),walk=hop&&Math.abs(s.x-hop.from)>.72
   const x=hop?(walk?hop.from:hop.x):step.x,y=hop?(walk?hop.base:hop.y):step.y
   const jump=!walk&&(hop||step.up),near=Math.abs(x-s.x)<.72&&!jump
@@ -8045,9 +8190,9 @@ function sideView(c                         ,g                            ,W    
   const bx=near?ax:sx,by=near?ay-size*1.35:sy
   const angle=near?Math.PI/2:Math.atan2(ay-by,ax-bx)
   c.save();c.translate(ax,ay);c.rotate(angle);c.lineCap=c.lineJoin='round'
-  c.globalAlpha=.9+.1*Math.sin(t*4)
+  c.globalAlpha=.79+.21*Math.sin(t*5)
   const len=clamp(Math.hypot(ax-bx,ay-by)-size*.68,32,86)
-  for(const [color,width] of [['#103748',7],['#a8ffff',3.6]]         ){
+  for(const [color,width] of [['#103748',7],[timed?'#ffe78c':'#a8ffff',3.6]]         ){
    c.lineWidth=width;c.strokeStyle=color
    c.setLineDash([.5,11]);c.beginPath();c.moveTo(-13,0);c.lineTo(-len,0);c.stroke()
    c.setLineDash([]);c.beginPath();c.moveTo(-9,-8);c.lineTo(0,0);c.lineTo(-9,8);c.stroke()
@@ -20286,6 +20431,7 @@ function director(canvas                  ,view                        ,say     
 }
 
 
+
                                                         
 
 
@@ -20703,7 +20849,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    say(lesson.es)
   }else{if(!lesson.fresh&&!f.hint)credit();host.sfx('flip')}
  }
+ // Only a word without a usable painting needs a written sign.
+ const collecting=()=>!!(rhythm&&cfg.art&&fork&&!fork.options[0].label)
  function placeSigns(w       ,h       ){
+  if(collecting())return pickupLayout(w,h,fork .age,side)
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
   const written=!!fork?.options[0].label
   const half=written?Math.min(wide?105:121,w*(wide?.146:.228)):size*.51
@@ -20721,7 +20870,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const start=f.launch<0?0:clamp((f.age-f.launch)/.38,0,1)
   const back=f.answer<0?0:clamp((f.age-f.answer)/.46,0,1)
   const approach=clamp(f.age/.55,0,1)
-  return {x:w*.5+(f.pending===1?span:-span),y:y+size*(f.options[0].label?.39:.51),
+  return {x:w*.5+(f.pending===1?span:-span),y:y+size*(collecting()?.22:f.options[0].label?.39:.51),pickup:collecting(),runner:!side,
    start,back,approach,clock:f.age,k:canvas.width/w,w,h}
  }
  function paintSigns(c                         ,w       ,h       ){
@@ -20732,6 +20881,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const appear=clamp(f.age*4,0,1)
   f.options.forEach((o,i)=>{
    const right=o.right,lit=right&&(f.hint||f.answer>=0),drop=right?0:clamp(elapsed*2.8,0,1)
+   if(collecting()){
+    c.save();c.translate(w/2+(i?span:-span),y)
+    drawPickup(c,cfg.art ,course.id,s.room,o,size,side,f.age,elapsed,lit,right&&f.answer>=0&&f.ok)
+    c.restore()
+    return
+   }
    const flip=right?turn:0
    c.save()
    c.globalAlpha=appear*(1-drop)*(1-clamp((flip-.78)/.22,0,1))
@@ -20877,7 +21032,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // sign must not walk off a ledge or answer the next sign either.
  let releaseLeft=false,releaseRight=false,idle=0
  function clear(){
-  if(side){s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right}
+  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right
   thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
@@ -21001,17 +21156,41 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  // A ride or a jump finishes before a sign can take the controls.
  const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
- let stepKey='',best=Infinity,stand=0
+ let stepKey='',best=Infinity
  function checkProgress(dt       ){
   const key=s.room+'-'+s.n+'-'+s.phase
-  const [x,y,,op,end]=game.goal()
-  const gap=Math.hypot((op==='toss'||op==='push'?end:x)-s.x,y-s.y)
-  // Count real play time, independent of road speed. Wiggling under a
-  // missed ledge should still earn help with the way back up.
-  if(key!==stepKey||s.delay||landed()&&(gap<best-.24||s.y>stand+.6)){
-   stepKey=key;best=gap;stand=s.y;idle=0
+  const goal=game.goal()
+  // A higher floor in the wrong direction or walking against a wall is
+  // not progress. Ignore moving scenery and use the real, unscaled clock.
+  const x=side?(goal[3]==='toss'||goal[3]==='push'?goal[4]:goal[0]):goal.x
+  const gap=side?Math.hypot(x-s.x,goal[1]-s.y):Math.hypot(x-s.x,goal.z+s.n*length-s.z)
+  if(key!==stepKey||s.delay||(!side||landed())&&gap<best-.24){
+   stepKey=key;best=gap;idle=0
   }else idle+=dt
-  s.stuck=idle>=5&&landed()&&Math.abs(s.vx)<.12
+  s.stuck=idle>=5&&(!side||landed())
+ }
+ function objective(w       ,h       ){
+  if(!cfg.art||!rhythm||extra||gateway||returning||s.done||s.delay||s.picking)return
+  if(sealFight()){
+   const landing=s.arena>=2
+   drawObjective(context,cfg.art,w,h,s.clock,landing?'crest':'fire',
+    landing?'up':['left','up','hold'][s.counters],0,0,-1)
+   return
+  }
+  const g=game.goal()
+  if(!g)return
+  const waiting=side&&(g[3]==='wait'||g[3]==='release')&&Math.abs(g[0]-s.x)<1.23&&Math.abs(g[1]-s.y)<1.1
+  const race=side&&s.race>0,clock=side&&s.wallTime>0&&g[3]==='rush'
+  const urgent=race||clock||side&&game.raceStart()
+  if(!urgent&&!waiting&&!s.stuck)return
+  const keys=lastCue.press
+  // Aim across a gap first, jump at takeoff, then operate the prop.
+  const dir=waiting?'pause':keys.includes('up')?'up':keys.includes('left')?'left':keys.includes('right')?'right':
+   keys.includes('hold')?'hold':keys.includes('down')?(side&&s.y>g[1]+.94?'drop':'down'):
+   urgent?(Math.abs(s.x-g[0])<.72?'drop':s.x>g[0]?'left':'right'):''
+  if(!dir)return
+  drawObjective(context,cfg.art,w,h,s.clock,side?g[2]:g.art,dir,
+   (race?s.race:clock?s.wallTime:0)/actionRate,(race?g[4]||3:7)/actionRate,waiting?s.charge/(g[4]||.38):-1)
  }
  function coaching(dt       ){
   if(s.done||show?.busy()||gateway||study.open||fork)return
@@ -21300,8 +21479,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   if(light&&side&&!extra){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
-   if(s.stuck&&(!s.ground||Math.abs(s.vx)>.12))s.stuck=false
-   if(s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
+   if(s.stuck&&!s.ground)s.stuck=false
+   const timed=s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush'
+   if(timed||s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
@@ -21403,7 +21583,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(halo>0&&!show .busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
   if(!rhythm&&flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show .busy())paintSigns(context,w,h)
-  else if(light&&!show .busy())ribbon(context,w,h)
+  else if(light&&!show .busy()){objective(w,h);ribbon(context,w,h)}
   context.restore()
  }
  function tick(ms       ){
@@ -21448,7 +21628,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  if(light&&side&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
+  if(light&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
   if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
   // Slow the last double jump and lift on the peak so the final
   // flight doesn't arrive on the heels of the last pair.

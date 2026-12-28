@@ -1,3 +1,4 @@
+import {pickupLayout,drawPickup,drawObjective} from './pickups.ts'
 import {spendProtection,wrongAnswer,refillByEar} from './armor.ts'
 import type {PortalOption,PortalGate} from './portal.ts'
 import {pathCall} from './feedback.ts'
@@ -416,7 +417,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    say(lesson.es)
   }else{if(!lesson.fresh&&!f.hint)credit();host.sfx('flip')}
  }
+ // Only a word without a usable painting needs a written sign.
+ const collecting=()=>!!(rhythm&&cfg.art&&fork&&!fork.options[0].label)
  function placeSigns(w:number,h:number){
+  if(collecting())return pickupLayout(w,h,fork!.age,side)
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
   const written=!!fork?.options[0].label
   const half=written?Math.min(wide?105:121,w*(wide?.146:.228)):size*.51
@@ -434,7 +438,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const start=f.launch<0?0:clamp((f.age-f.launch)/.38,0,1)
   const back=f.answer<0?0:clamp((f.age-f.answer)/.46,0,1)
   const approach=clamp(f.age/.55,0,1)
-  return {x:w*.5+(f.pending===1?span:-span),y:y+size*(f.options[0].label?.39:.51),
+  return {x:w*.5+(f.pending===1?span:-span),y:y+size*(collecting()?.22:f.options[0].label?.39:.51),pickup:collecting(),runner:!side,
    start,back,approach,clock:f.age,k:canvas.width/w,w,h}
  }
  function paintSigns(c:CanvasRenderingContext2D,w:number,h:number){
@@ -445,6 +449,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const appear=clamp(f.age*4,0,1)
   f.options.forEach((o,i)=>{
    const right=o.right,lit=right&&(f.hint||f.answer>=0),drop=right?0:clamp(elapsed*2.8,0,1)
+   if(collecting()){
+    c.save();c.translate(w/2+(i?span:-span),y)
+    drawPickup(c,cfg.art!,course.id,s.room,o,size,side,f.age,elapsed,lit,right&&f.answer>=0&&f.ok)
+    c.restore()
+    return
+   }
    const flip=right?turn:0
    c.save()
    c.globalAlpha=appear*(1-drop)*(1-clamp((flip-.78)/.22,0,1))
@@ -590,7 +600,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // sign must not walk off a ledge or answer the next sign either.
  let releaseLeft=false,releaseRight=false,idle=0
  function clear(){
-  if(side){s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right}
+  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right
   thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
@@ -714,17 +724,41 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  // A ride or a jump finishes before a sign can take the controls.
  const landed=()=>s.ground&&!s.travel&&!s.boat&&!s.cart&&!s.loop&&!s.pair&&!s.ladder&&!s.belt&&!s.projectile&&!s.buffer
- let stepKey='',best=Infinity,stand=0
+ let stepKey='',best=Infinity
  function checkProgress(dt:number){
   const key=s.room+'-'+s.n+'-'+s.phase
-  const [x,y,,op,end]=game.goal()
-  const gap=Math.hypot((op==='toss'||op==='push'?end:x)-s.x,y-s.y)
-  // Count real play time, independent of road speed. Wiggling under a
-  // missed ledge should still earn help with the way back up.
-  if(key!==stepKey||s.delay||landed()&&(gap<best-.24||s.y>stand+.6)){
-   stepKey=key;best=gap;stand=s.y;idle=0
+  const goal=game.goal()
+  // A higher floor in the wrong direction or walking against a wall is
+  // not progress. Ignore moving scenery and use the real, unscaled clock.
+  const x=side?(goal[3]==='toss'||goal[3]==='push'?goal[4]:goal[0]):goal.x
+  const gap=side?Math.hypot(x-s.x,goal[1]-s.y):Math.hypot(x-s.x,goal.z+s.n*length-s.z)
+  if(key!==stepKey||s.delay||(!side||landed())&&gap<best-.24){
+   stepKey=key;best=gap;idle=0
   }else idle+=dt
-  s.stuck=idle>=5&&landed()&&Math.abs(s.vx)<.12
+  s.stuck=idle>=5&&(!side||landed())
+ }
+ function objective(w:number,h:number){
+  if(!cfg.art||!rhythm||extra||gateway||returning||s.done||s.delay||s.picking)return
+  if(sealFight()){
+   const landing=s.arena>=2
+   drawObjective(context,cfg.art,w,h,s.clock,landing?'crest':'fire',
+    landing?'up':['left','up','hold'][s.counters],0,0,-1)
+   return
+  }
+  const g=game.goal()
+  if(!g)return
+  const waiting=side&&(g[3]==='wait'||g[3]==='release')&&Math.abs(g[0]-s.x)<1.23&&Math.abs(g[1]-s.y)<1.1
+  const race=side&&s.race>0,clock=side&&s.wallTime>0&&g[3]==='rush'
+  const urgent=race||clock||side&&game.raceStart()
+  if(!urgent&&!waiting&&!s.stuck)return
+  const keys=lastCue.press
+  // Aim across a gap first, jump at takeoff, then operate the prop.
+  const dir=waiting?'pause':keys.includes('up')?'up':keys.includes('left')?'left':keys.includes('right')?'right':
+   keys.includes('hold')?'hold':keys.includes('down')?(side&&s.y>g[1]+.94?'drop':'down'):
+   urgent?(Math.abs(s.x-g[0])<.72?'drop':s.x>g[0]?'left':'right'):''
+  if(!dir)return
+  drawObjective(context,cfg.art,w,h,s.clock,side?g[2]:g.art,dir,
+   (race?s.race:clock?s.wallTime:0)/actionRate,(race?g[4]||3:7)/actionRate,waiting?s.charge/(g[4]||.38):-1)
  }
  function coaching(dt:number){
   if(s.done||show?.busy()||gateway||study.open||fork)return
@@ -1013,8 +1047,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   if(light&&side&&!extra){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
-   if(s.stuck&&(!s.ground||Math.abs(s.vx)>.12))s.stuck=false
-   if(s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
+   if(s.stuck&&!s.ground)s.stuck=false
+   const timed=s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush'
+   if(timed||s.stuck)for(const p of game.padCues())if(!now.press.includes(p))now.press.push(p)
   }
   if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
@@ -1116,7 +1151,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
   if(!rhythm&&flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show!.busy())paintSigns(context,w,h)
-  else if(light&&!show!.busy())ribbon(context,w,h)
+  else if(light&&!show!.busy()){objective(w,h);ribbon(context,w,h)}
   context.restore()
  }
  function tick(ms:number){
@@ -1161,7 +1196,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  if(light&&side&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
+  if(light&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
   if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
   // Slow the last double jump and lift on the peak so the final
   // flight doesn't arrive on the heels of the last pair.

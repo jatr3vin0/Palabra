@@ -1531,11 +1531,19 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     const y=475+f*25
     c.save();c.translate(x,y);c.globalAlpha=born
     const r=two()?155:98,h=two()?57:96
-    round(-r,-h,r*2,h*2,two()?21:48)
-    c.shadowBlur=riding?28:15;c.shadowColor=riding?warm:'#170c37'
-    c.fillStyle='#fffae9';c.fill();c.shadowBlur=0
-    c.lineWidth=10;c.strokeStyle=deep;c.stroke()
-    c.lineWidth=5;c.strokeStyle=riding?warm:glow;c.stroke()
+    if(two()){
+     round(-r,-h,r*2,h*2,21)
+     c.shadowBlur=riding?28:15;c.shadowColor=riding?warm:'#170c37'
+     c.fillStyle='#fffae9';c.fill();c.shadowBlur=0
+     c.lineWidth=10;c.strokeStyle=deep;c.stroke()
+     c.lineWidth=5;c.strokeStyle=riding?warm:glow;c.stroke()
+    }else{
+     // Fly into the painting above the moving prop. The light follows
+     // the lane the player steers into, regardless of the answer.
+     const light=c.createRadialGradient(0,0,0,0,0,128)
+     light.addColorStop(0,'#fffdeafa');light.addColorStop(.53,riding?'#ffdb81db':'#fff7ceb5');light.addColorStop(1,'#ffec9600')
+     c.fillStyle=light;c.fillRect(-128,-128,256,256)
+    }
     if(born>.5){
      if(two()){
       if(o.day){
