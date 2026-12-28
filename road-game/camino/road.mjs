@@ -6488,7 +6488,8 @@ function platform(course         ,seed       ,send                              
   else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(!s.paired?(climb||s.hill||s.dust||s.y<1.2):s.ground||s.y-floor(s.x,s.y)<1.14)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   // Hold the last ripple under his feet until he jumps. A late
   // jump releases the same wave, with no second countdown.
-  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
+  // Only on the hammer's own floor: whoever had fallen to the street below was held there under the ledge and never got out (road 25).
+  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4&&s.y>y-.8){
    s.chaser=-1
    if(s.x>x&&s.vx>0){s.x=x;s.vx=0}
    s.shock=Math.min(1.66,s.shock+dt*s.stats.enemySlow)
@@ -6497,7 +6498,7 @@ function platform(course         ,seed       ,send                              
    }
    return
   }
-  if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
+  if(!s.paired&&op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;
     s.shock-=dt*6*s.stats.enemySlow;
@@ -21118,9 +21119,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const steerLane=(x       )=>x<120?-1:x<240?0:1
  // Walking into a question must not choose for the child. Choosing a
  // sign must not walk off a ledge or answer the next sign either.
- let releaseLeft=false,releaseRight=false,idle=0
+ let releaseLeft=false,releaseRight=false,idle=0,clearedAt=0
+ // A finger that simply stays on the arrow is taken up again a good second after the question: before, it was ignored for ever
+ // and the hero stood still under a pressed, lit arrow (road 25).
+ const stillHeld=()=>!fork&&!gateway&&!s.picking&&!s.delay&&wallTime()-clearedAt>1.1
  function clear(){
-  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right
+  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right;clearedAt=wallTime()
   thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
@@ -21159,7 +21163,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const against=()=>s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush' // against the clock the lights are on at once
  const guided=()=>light&&side&&!extra&&(!cross()||game.goal()?.[3]==='release')&&(!!led&&led===stepKey||against())&&!s.cart&&!s.loop&&!s.pair
  const input={
-  setLeft(v        ){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
+  setLeft(v        ){if(!v||releaseLeft&&stillHeld())releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(!v||releaseRight&&stillHeld())releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot()||guided())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot()&&!guided())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v        ){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };

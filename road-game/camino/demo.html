@@ -10656,7 +10656,8 @@ function platform(course         ,seed       ,send                              
   else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(!s.paired?(climb||s.hill||s.dust||s.y<1.2):s.ground||s.y-floor(s.x,s.y)<1.14)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   // Hold the last ripple under his feet until he jumps. A late
   // jump releases the same wave, with no second countdown.
-  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
+  // Only on the hammer's own floor: whoever had fallen to the street below was held there under the ledge and never got out (road 25).
+  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4&&s.y>y-.8){
    s.chaser=-1
    if(s.x>x&&s.vx>0){s.x=x;s.vx=0}
    s.shock=Math.min(1.66,s.shock+dt*s.stats.enemySlow)
@@ -10665,7 +10666,7 @@ function platform(course         ,seed       ,send                              
    }
    return
   }
-  if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
+  if(!s.paired&&op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;
     s.shock-=dt*6*s.stats.enemySlow;

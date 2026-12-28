@@ -621,9 +621,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
  // Walking into a question must not choose for the child. Choosing a
  // sign must not walk off a ledge or answer the next sign either.
- let releaseLeft=false,releaseRight=false,idle=0
+ let releaseLeft=false,releaseRight=false,idle=0,clearedAt=0
+ // A finger that simply stays on the arrow is taken up again a good second after the question: before, it was ignored for ever
+ // and the hero stood still under a pressed, lit arrow (road 25).
+ const stillHeld=()=>!fork&&!gateway&&!s.picking&&!s.delay&&wallTime()-clearedAt>1.1
  function clear(){
-  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right
+  s.stuck=false;idle=0;releaseLeft||=left;releaseRight||=right;clearedAt=wallTime()
   thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
@@ -662,7 +665,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const against=()=>s.race>0||game.raceStart()||s.wallTime>0&&game.goal()?.[3]==='rush' // against the clock the lights are on at once
  const guided=()=>light&&side&&!extra&&(!cross()||game.goal()?.[3]==='release')&&(!!led&&led===stepKey||against())&&!s.cart&&!s.loop&&!s.pair
  const input={
-  setLeft(v:boolean){if(!v)releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(!v)releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
+  setLeft(v:boolean){if(!v||releaseLeft&&stillHeld())releaseLeft=false;if(!releaseLeft&&running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(!v||releaseRight&&stillHeld())releaseRight=false;if(!releaseRight&&running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot()||guided())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot()&&!guided())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
