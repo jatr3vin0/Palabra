@@ -1296,6 +1296,8 @@ if (require.main === module)
       });
       const errors = [];
       page.on("pageerror", (err) => errors.push(err.message));
+      // ART=<file>: every painting this game really asked for (compare with src/quest/data/gameart.json: what is not listed there comes late on a slow line and is missing without signal)
+      if (process.env.ART) page.on("request", (r) => { const m = /\/hero\/((?:art|cast|bg|road|pose|items)\/[^?]+)\.webp/.exec(r.url()); if (m) require("node:fs").appendFileSync(process.env.ART, m[1] + "\n"); });
       await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await page.waitForFunction(() => window.__quest);
       // GENDER=girl plays as the girl, ARMOR=1 with the full armor

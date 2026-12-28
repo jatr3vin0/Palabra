@@ -13,6 +13,7 @@ Resumable: results.jsonl in --out records each line; finished lines are skipped.
 """
 import sys, argparse, difflib, json, os, re, subprocess, sys, time, unicodedata
 import soundfile as sf
+import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", required=True); ap.add_argument("--orig", required=True); ap.add_argument("--out", required=True)
@@ -32,6 +33,7 @@ ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before i
 ap.add_argument("--lone-min", type=float, default=1.0, help="lone words: smallest likelihood margin over the closest-sounding neighbour that counts as verified")
 ap.add_argument("--audit", action="store_true", help="re-listen to clips already installed (score<0.97, names, shouted words) with the strict per-word check; failures are written to audit.jsonl")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
+ap.add_argument("--cut", default="", help="json {word: [recording, from, to]}: a lone word that never comes out right alone is cut out of a sentence of ours in which it is said well (same voice, natural stress), and must pass the same checks")
 ap.add_argument("--stress", default="", help="measured clips (stress.py measure): a word whose wrong syllable is the strong one is recorded again")
 ap.add_argument("--no-sounds", action="store_true", help="skip the phoneme check (English j, lisped c/z); only for testing")
 a = ap.parse_args()
@@ -42,12 +44,14 @@ from f5_tts.api import F5TTS
 from transformers import pipeline
 
 ck = hf_hub_download("jpgallegoar/F5-Spanish", "model_1250000.safetensors"); vc = hf_hub_download("jpgallegoar/F5-Spanish", "vocab.txt")
-f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device=a.device)
+CUT = json.load(open(a.cut)) if a.cut else {}
+if not a.cut: f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device=a.device)
 if a.device == "cpu":
-    # bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
-    _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
-    _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
-    _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
+    if not a.cut:
+        # bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
+        _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
+        _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
+        _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
     asr = pipeline("automatic-speech-recognition", model=a.asr, device=-1, torch_dtype=torch.bfloat16)
 else:
     asr = pipeline("automatic-speech-recognition", model=a.asr, device=0, torch_dtype=torch.float16)
@@ -191,7 +195,11 @@ def lone_word(text, dest, alex_s, neighbours):
     for att in range(max(8, a.tries)):
         tries += 1; w = dest + ".w.wav"
         gen = max(0.7, alex_s * (1.0 + 0.12 * (att % 4)))
-        with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
+        if text in CUT:   # a few hundredths earlier or later every time, with a soft beginning and end
+            src, t0, t1 = CUT[text]; x, sr = sf.read(os.path.join(os.path.dirname(a.pool or a.manifest), src)); x = x.mean(1) if x.ndim > 1 else x
+            i, j = int((t0 + .01 * ((att + 1) // 2) * (1 if att % 2 else -1)) * sr), int(min(t1, len(x) / sr) * sr); y = x[max(0, i):j].copy(); f = int(.012 * sr); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); sf.write(w, y, sr)
+        else:
+         with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
             f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=(lambda v: say(v[att % len(v)]) if v else say(stress.marked(text) if a.stress and att % 2 else text))(LONE_VARIANTS.get(text)).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
                      seed=7 + a.seed_base + att * 13, nfe_step=a.nfe, fix_duration=REF_DUR + gen)
         post(w, dest + ".try.mp3"); os.remove(w)

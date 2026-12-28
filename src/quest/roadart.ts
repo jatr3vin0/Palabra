@@ -12,6 +12,7 @@ import castJson from "./data/cast.json";
 import roadsJson from "./data/roads.json";
 import thingsJson from "./data/road-things.json";
 import signsJson from "./data/signs.json";
+import moreJson from "./data/road-more.json";
 type G = CanvasRenderingContext2D;
 type Thing = [kind: "art" | "cast" | "road", name: string, x: number, y: number, w: number, h: number, flags: string];
 const THINGS = roadsJson as unknown as Record<string, Thing>, CAST = castJson as unknown as Record<string, [number, number, number]>, USED = thingsJson as unknown as Record<string, string[]>;
@@ -410,6 +411,7 @@ export function roadPictures(road: number): { all: string[]; soon: string[] } {
   if (road === 3) for (const n of ["cast/evangelista", "art/lamp", "art/boulder"]) soon.push(n);
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) soon.push(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) soon.push(n); // for later on the road: not waited for
+  soon.push(...((moreJson as Record<string, string[]>)[road] ?? [])); // measured by walking the road (scripts/inspect/road-pictures.ts)
   return { all, soon };
 }
 /** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
