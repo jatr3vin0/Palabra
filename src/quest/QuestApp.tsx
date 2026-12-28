@@ -11,7 +11,7 @@ import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
-import { countWin, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
+import { countWin, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
@@ -387,7 +387,6 @@ export function QuestApp(): ReactNode {
 
   /** THE NEXT THING TO DO, from wherever it is offered. */
   const doNext = useCallback((n: Next) => {
-    if (n.kind === "end") return;
     const h = hub.current;
     const start = () => n.kind === "road" ? startRoad(n.k) : playAt(n.i, n.game, n.level);
     stopSpeaking();
@@ -604,8 +603,8 @@ export function QuestApp(): ReactNode {
   }, [worldMap, wide, nextAdventureLevel]);
   const journeyPlay = (close: () => void) => {
     const n = nextStep();
-    return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : n.kind === "end" ? "pbcastle" : "gateopen"} px={90} />}
-      onGo={() => { close(); if (n.kind === "end") goHub(); else doNext(n); }} />;
+    return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : "gateopen"} px={90} />}
+      onGo={() => { close(); doNext(n); }} />;
   };
   const exitGame = () => { stopSpeaking(); goHub(); };
   // A phone is put down and somebody else picks it up. The page is still the old one, perhaps from yesterday: ask who plays, and greet the new day.
@@ -857,7 +856,7 @@ export function QuestApp(): ReactNode {
             {letter && <Letter onClose={() => setLetter(false)} />}
             {showingResult && result && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,currentPack.current); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,currentPack.current); } };
-              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
+              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
@@ -1104,19 +1103,19 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
 /** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
   const n = nextStep();
-  if (n.kind === "end") return null;
   return <JourneyButton kind={n.kind} i={n.kind === "game" ? n.i : n.k} game={n.kind === "game" ? n.game : undefined} go={() => go(n)} />;
 }
 
 function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival" | "light" | "retry"; i: number; game?: string; go: () => void }) {
   const g = game && GAME_BY_ID[game];
   const label = kind === "retry" ? "Otra vez" : kind === "arrival" ? "¡Seguir el camino!" : kind === "light" ? "Al camino" : g ? g.name.es : "¡Correr!";
-  const lamps = kind === "game" || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
+  const lamps = kind === "game" && lampsLeft() || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
   const gate = !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
     <button aria-label={label} data-next={kind} className={`${btn} pal-next flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={go}>
       <Art n={kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
+        : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
         : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${i + (kind === "arrival" ? 1 : 2)}`} px={98} /></>}
       <span className="mr-2 text-[44px]">▶</span>
     </button>

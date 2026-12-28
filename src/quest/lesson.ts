@@ -7,11 +7,11 @@ import { priority } from "./srs";
 import { gameRoom, Pack } from "./pack";
 import { shuffle } from "./draw";
 import { GAME_BY_ID } from "./games";
-import { beginPractice, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
+import { beginPractice, lineAge, metForms, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
-import { ALL_WORDS, PHRASES, sentenceOf, setPhrases, SPELLED, type Word } from "./words";
+import { ALL_WORDS, PHRASES, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
 import { orderWord, pieces } from "./gloss";
 import { hasClip } from "~/lib/voice";
 
@@ -92,6 +92,9 @@ function trainPack(room:number, allowance:number) {
     const line=sentenceOf(w.id);
     return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
   })];
+  // Sentences he has not built yet come first, then the ones he built longest ago.
+  const age=new Map(candidates.map(p=>[p.es,lineAge(p.es)]));
+  candidates.sort((a,b)=>age.get(a.es)!-age.get(b.es)!);
   for(const p of candidates) {
     if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
     const names=tokens(p.es);
@@ -107,6 +110,11 @@ function trainPack(room:number, allowance:number) {
   }
   return new Pack(room,list,fresh,sentences);
 }
+/** Every form he has met, also those no list names ("cae" of caer): what was taught once can always come back. */
+const met=():Word[]=>metForms().flatMap(({id,es})=>{
+  const w=SPELLED.get(es) ?? orderWord(es);
+  return w && (w.id===id || TWIN[w.id]===id) ? [w] : [];
+});
 export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number; level?:number; boundary?: boolean; lost?: boolean; replay?:Pack } = {}): Lesson | null {
   const road = o.road != null;
   beginPractice(id,road);
@@ -118,7 +126,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const local=plan ? words(plan.words.join(", ")) : o.focus ?? [];
   const first=plan && !S().basics && !o.boundary ? words(BASICS.join(", ")) : [];
   const available=pool();
-  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS]);
+  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS,...met()]);
   const count=o.boundary ? 0 : lessonRoom();
   const old=all.filter(w=>known(w)&&usable(w));
   // A path-only replay starts *after* the lesson, with its own stored cards.

@@ -148,11 +148,13 @@ export function learned(c: Card): boolean {
 }
 
 /** A road names many objects. Only a small group is practised between roads. */
+/** Words he is stuck on right now: the last answer was wrong and he cannot do them yet. */
+export const struggling = (cards: Card[]): number => cards.filter(c => !c.parked && !isNew(c) && c.box < 2 && c.streak === 0 && c.wrong > 0).length;
 export function roomForPractice(cards: Card[], now: number): number {
   const active = cards.filter(c => !c.parked && !isNew(c) && c.box < 2);
-  const struggling = active.filter(c => c.streak === 0 && c.wrong > 0).length;
   const cap = active.some(c => c.wrong >= c.right && c.wrong > 0) ? 5
     : active.length >= 5 && active.every(c => c.streak >= 2) ? 8 : 6;
-  if (struggling || cards.filter(c => c.box >= 2 && c.due <= now).length >= 8) return 0;
+  // After a week away every word that fell due is met again before it is asked (refresh). They count like any other due word: eight of them pause the new ones.
+  if (struggling(cards) || cards.filter(c => c.refresh || c.box >= 2 && c.due <= now).length >= 8) return 0;
   return Math.max(0, cap - active.length);
 }

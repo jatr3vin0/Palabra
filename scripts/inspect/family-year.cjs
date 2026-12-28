@@ -11,11 +11,11 @@ const START = Date.UTC(2027, 0, 9, 15);
 /** day: chance that he plays on a normal day; min: minutes; err: how often a word he does not know yet is taken wrong; keep: how well words stay; slip: how often the thumb does something else;
  *  wander: touches things that are not next; quit: runs away in the middle; dead: the phone goes off without a goodbye */
 const WHO = {
-  five:  { sign: "león",    who: "girl", day: .55, min: [4, 9],   err: .55, keep: .75, slip: .16, wander: .30, quit: .16, dead: .30, turn: .10, reads: false },
-  adult: { sign: "caballo", who: "boy",  day: .85, min: [12, 20], err: .30, keep: .95, slip: .04, wander: .06, quit: .02, dead: .03, turn: .03, reads: true, parent: true },
-  six:   { sign: "gato",    who: "boy",  day: .60, min: [6, 13],  err: .48, keep: .80, slip: .13, wander: .28, quit: .12, dead: .20, turn: .30, double: .5, shop: .30 },
-  teen:  { sign: "perro",   who: "girl", day: .38, min: [10, 28], err: .25, keep: .85, slip: .02, wander: .10, quit: .10, dead: .10, turn: .05, reads: true, skip: true, away: [[40, 22], [150, 34], [260, 21]] },
-  eight: { sign: "león",    who: "boy",  day: .72, min: [10, 22], err: .36, keep: .88, slip: .06, wander: .14, quit: .06, dead: .12, turn: .12, again: true },
+  five:  { sign: "león",    who: "girl", day: .55, min: [4, 9],   err: .55, keep: .75, slip: .16, wander: .30, quit: .16, dead: .30, turn: .10, read: 0 },
+  adult: { sign: "caballo", who: "boy",  day: .85, min: [12, 20], err: .30, keep: .95, slip: .04, wander: .06, quit: .02, dead: .03, turn: .03, read: 1, parent: true },
+  six:   { sign: "gato",    who: "boy",  day: .60, min: [6, 13],  err: .48, keep: .80, slip: .13, wander: .28, quit: .12, dead: .20, turn: .30, read: .3, double: .5, shop: .30 },
+  teen:  { sign: "perro",   who: "girl", day: .38, min: [10, 28], err: .25, keep: .85, slip: .02, wander: .10, quit: .10, dead: .10, turn: .05, read: 1, skip: true, away: [[40, 22], [150, 34], [260, 21]] },
+  eight: { sign: "león",    who: "boy",  day: .72, min: [10, 22], err: .36, keep: .88, slip: .06, wander: .14, quit: .06, dead: .12, turn: .12, read: .9, again: true },
 };
 const PHONE = { A: { size: [430, 790], wide: [860, 370], who: ["five", "adult"] }, B: { size: [360, 640], wide: [640, 320], who: ["six", "teen"] }, C: { size: [375, 560], wide: [667, 331], who: ["eight"] } };
 
@@ -55,17 +55,17 @@ function mind(P) {
   let slip = 0, wild = null, steps = 0, end = Infinity, told = null, choice = 0; F.double = P.double || 0;
   window.family = {
     open: () => F.open(), done: (s) => { end = s; steps = 0; slip = 0; told = null; },
-    pick: (t, options, c) => { const key = c.cur?.es + "|" + c.progress + "|" + (c.correct + c.wrong); if (key !== told) { told = key; choice = F.misses(options?.[t]) && options?.length > 1 ? (t + 1 + Math.floor(F.rnd() * (options.length - 1))) % options.length : t; } return choice < 0 ? t : choice; },
+    pick: (t, options, c) => { const key = c.cur?.es + "|" + c.progress + "|" + (c.correct + c.wrong); if (key !== told) { told = key; choice = (c.pack?.sentences.length ? (() => { const ps = c.pack.forms.get(c.cur?.es) ?? []; return ps.filter((w) => F.misses(w)).length > ps.length / 3; })() : (c.curMode === "p2w" && F.rnd() > P.read) || F.misses(options?.[t])) && options?.length > 1 ? (t + 1 + Math.floor(F.rnd() * (options.length - 1))) % options.length : t; } return choice < 0 ? t : choice; },
     thumb: (x, y, a) => { if (slip > 0) return [...wild]; return [x, y, a]; }, numb: () => slip > 0,
     step: () => { steps++; F.beat(1000 / 60); if (slip > 0) slip--; else if (F.rnd() < P.slip / 60) { slip = 8 + Math.floor(F.rnd() * 26); wild = [Math.floor(F.rnd() * 3) - 1, Math.floor(F.rnd() * 3) - 1, F.rnd() < .3]; } return steps >= end; },
   };
 }
 async function road({ err, stop, seed }) {
   const mine = window.__path, Fm = window.fam, { run, link } = mine, d = run.debug(), t0 = Fm.vt(), host = link.config.host, heard = host.heard;
-  host.heard = (name, ...a) => { noise.push([F, name]); heard(name, ...a); }; window.slipRate = err; window.F = 0; window.progressAt = 0; let stuck = 0;
-  const out = (o) => { const w = window.stopWalk(); window.thin = false; window.oldPath = window.__path; return { won: !!d.s.done && d.s.lives > 0, lives: d.s.lives, asked: w.attempts.length, wrong: w.attempts.filter((a) => a[3] !== "match").length, seconds: Math.round((Fm.vt() - t0) / 1000), where: [d.s.n, d.s.phase], ...o }; };
+  host.heard = (name, ...a) => { noise.push([F, name]); heard(name, ...a); }; window.slipRate = err; window.F = 0; window.progressAt = 0; let stuck = 0, knocked = 0;
+  const out = (o) => { const w = window.stopWalk(); window.thin = false; window.oldPath = window.__path; return { won: !!d.s.done && d.s.lives > 0, lives: d.s.lives, asked: w.attempts.length, wrong: w.attempts.filter((a) => a[3] !== "match").length, seconds: Math.round((Fm.vt() - t0) / 1000), where: [d.s.n, d.s.phase], knocked, ...o }; };
   for (let f = 0; f < 14000; f++) {
-    window.F++; if (window.immortal) { d.s.lives = 4; d.s.answerHearts = 4; } window.beforeGlass(); window.thin = true; Fm.beat(50); await Promise.resolve(); if (!document.querySelector("[data-path]") || window.__path !== mine) return out(d.s.lives > 0 ? { won: true } : {}); (window.lastSteps ??= []).push([window.F, d.s.n, d.s.phase, +d.s.x.toFixed(2), +(d.s.y || 0).toFixed(2), +(d.s.v || 0).toFixed(1), d.s.ground ? "ground" : "air" + (d.s.jumps ?? ""), "lit:" + [...document.querySelectorAll("[data-path] .pal-lit")].map((b) => b.getAttribute("aria-label")).join("+"), "asks:" + JSON.stringify(run.state().press), d.s.stuck ? "stuck" : "", JSON.stringify(d.game.footing?.() ?? "")].join(" ")); if (window.lastSteps.length > 400) window.lastSteps.splice(0, 200); if (f % 4 === 0) { await Fm.breathe(); await Fm.breathe(); } window.walk(); if (f % 400 === 0) await Fm.breathe(5);
+    window.F++; if (window.immortal) { d.s.lives = 4; d.s.answerHearts = 4; } if (window.knocks && d.game.footing && window.F % 130 === 129 && d.s.ground && !d.s.picking && !d.s.delay && !d.s.travel && !d.s.ladder && !d.s.water && d.s.y > .9 && Fm.rnd() < window.knocks) { d.s.y -= .5; d.s.ground = false; d.s.v = -1; knocked++; } // a child falls off window.beforeGlass(); window.thin = true; Fm.beat(50); await Promise.resolve(); if (!document.querySelector("[data-path]") || window.__path !== mine) return out(d.s.lives > 0 ? { won: true } : {}); (window.lastSteps ??= []).push([window.F, d.s.n, d.s.phase, +d.s.x.toFixed(2), +(d.s.y || 0).toFixed(2), +(d.s.v || 0).toFixed(1), d.s.ground ? "ground" : "air" + (d.s.jumps ?? ""), "lit:" + [...document.querySelectorAll("[data-path] .pal-lit")].map((b) => b.getAttribute("aria-label")).join("+"), "asks:" + JSON.stringify(run.state().press), d.s.stuck ? "stuck" : "", JSON.stringify(d.game.footing?.() ?? "")].join(" ")); if (window.lastSteps.length > 400) window.lastSteps.splice(0, 200); if (f % 4 === 0) { await Fm.breathe(); await Fm.breathe(); } window.walk(); if (f % 400 === 0) await Fm.breathe(5);
     if (d.s.done || !d.s.lives) return out({}); if (window.F - window.progressAt > 1500) { const w = window.stopWalk(); return out({ stuck: true, goal: d.game.goal?.(), room: d.s.room, x: d.s.x, y: d.s.y, cues: d.padCues?.(), trace: w.trace.slice(-3), events: w.events.slice(-14), steps: window.lastSteps.slice(-160) }); } if (Fm.vt() - t0 > stop) return out({ left: true });
   }
   return out({ stuck: true });
