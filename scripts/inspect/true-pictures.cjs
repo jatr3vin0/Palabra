@@ -12,8 +12,8 @@ const fragment=(file,pattern)=>{
   return hit[0]
 }
 const intro=fragment('Meet.tsx',/<Pic e=\{picOf\(word\)\}[^>]+\/>/)
-const album=fragment('EngageUI.tsx',/<Pic e=\{w.emoji\} px=\{34\} \/>/)
-const result=fragment('ResultPage.tsx',/<Pic e=\{w.emoji\} px=\{wide[^>]+\/>/)
+const album=fragment('EngageUI.tsx',/<Pic e=\{w.emoji\} px=\{108\} \/>/)
+const result=fragment('ResultPage.tsx',/<Pic e=\{w.emoji\} px=\{px\} \/>/)
 const road=fragment('paths/link.ts',/paint: \(c: CanvasRenderingContext2D, x:[^\n]+=> drawPic\([^\n]+\),/)
 const {createHash}=require('node:crypto')
 for(const [s,v] of Object.entries(meta))for(const [page,hash] of v.hashes.entries()){
@@ -40,7 +40,7 @@ const bundle = require('esbuild').buildSync({
       choice.paint(c,x,y,size)
     }
     function face(e,slot){
-      const wide=innerWidth>innerHeight,w={emoji:e},word=w
+      const wide=innerWidth>innerHeight,w={emoji:e},word=w,px=wide?84:96
       return [${intro},${album},${result}][slot]
     }
     const root=createRoot(document.querySelector("main"))
@@ -173,7 +173,7 @@ async function render(batch) {
   await P.preparePics(cards.map(c=>c.e))
   const main=document.querySelector('main'),dom=[],rects=[],errors=[]
   // Use the same Pic component and sizes as Meet, AlbumPanel and ResultPage.
-  const sizes=[wide?58:84,34,wide?66:76]
+  const sizes=innerWidth>innerHeight?[58,108,84]:[84,108,96]  // the opening lesson, the album, the result page
   function verify(actual,ref,name,e){
     let sum=0,ink=0
     for(let i=0;i<actual.length;i+=4){

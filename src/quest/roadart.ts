@@ -294,7 +294,12 @@ function slab(g: G, x: number, y: number, w: number, h: number, u: number, road:
     const d = g.createLinearGradient(0, y, 0, y + u * 5); d.addColorStop(0, "rgba(12,10,30,.42)"); d.addColorStop(0.16, "rgba(12,10,30,.08)"); d.addColorStop(1, "rgba(12,10,30,.5)"); g.fillStyle = d; g.fillRect(x, y, w, h); g.restore();
     return bar(g, ledge, x - u * 0.06, y - T * 0.08, w + u * 0.12, T, top);
   }
-  return bar(g, ledge, x - u * 0.05, y - u * 0.06, w + u * 0.1, top === 1 ? u * 0.62 : Math.min(u * 1.05, Math.max(u * 0.7, h * 1.15)));
+  // Brown planks melted into a brown room (roads 11 and 26): what one can stand on throws a shadow and has a light edge.
+  const T = top === 1 ? u * 0.62 : Math.min(u * 1.05, Math.max(u * 0.7, h * 1.15)), under = g.createLinearGradient(0, y + T * 0.45, 0, y + T + u * 0.42);
+  under.addColorStop(0, "rgba(10,8,28,.5)"); under.addColorStop(1, "rgba(10,8,28,0)"); g.fillStyle = under; g.fillRect(x + u * 0.04, y + T * 0.45, w - u * 0.08, T * 0.55 + u * 0.42);
+  if (!bar(g, ledge, x - u * 0.05, y - u * 0.06, w + u * 0.1, T)) return false;
+  if (ledge !== "platgrass") { g.fillStyle = "rgba(255,246,214,.82)"; g.fillRect(x, y - u * 0.05, w, Math.max(2, u * 0.075)); }
+  return true;
 }
 /** Water, mud or lava between two shores, with a moving edge of light. */
 function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: number, t: number, kind: "water" | "mud" | "lava", road?: number): boolean {
