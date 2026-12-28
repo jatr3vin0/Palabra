@@ -40,7 +40,7 @@ export type Dir = "up" | "down" | "left" | "right";
 /** w2p: hear/read Spanish → pick the picture · p2w: see the picture → pick the Spanish · w2e: Spanish → pick the English · e2w: English → pick the Spanish. */
 export type Mode = "w2p" | "p2w" | "w2e" | "e2w";
 export type Round = { target: Word; options: Word[]; mode: Mode };
-export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
+export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string; /** already answered right: the bar says so until the next word is called */ done?: boolean };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
 export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
@@ -747,7 +747,13 @@ export class Session implements GameCtx {
     }
     this.combo = 0;
     this.noisy = this.t;
-    this.loseLife(x, y, "ouch");
+    // The same law as on the 40 roads: while a game is still new (levels 1 to 3) a stumble never takes the last heart,
+    // only a wrong word can end it. It costs treasure and the streak, and he can feel and hear it.
+    if (this.level <= 3 && this.lives === 1 && this.shield <= 0 && !this.def.exam) {
+      this.extraCoins = Math.max(0, this.extraCoins - 1);
+      this.fx.burst(x, y, "#ff6748", 16);
+      sfx("ouch");
+    } else this.loseLife(x, y, "ouch");
     this.pushHud();
   }
   // A scene may keep several formations alive. A later draw, hint or

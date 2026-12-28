@@ -92,7 +92,7 @@ async function check(p) {
 }
 async function main() {
   const ids = process.argv.length > 2 ? process.argv.slice(2) : roster;
-  const b = await webkit.launch();
+  const b = await require("./browser.cjs").launch();
   try {
     for (const view of ["p", "l"]) {
       const p = await b.newPage({

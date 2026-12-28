@@ -1,0 +1,10 @@
+# ANOTHER FORM OF THE SAME WORD (28 Dec 2026, worker 5's open points). old|new|English. Read by sentences_fix.py: goes in only when the new form is recorded.
+# Mexico says these with "se"; the word keeps its id, so its picture, its place and the players' saves stay.
+agachar|agacharse|to duck down
+desmayar|desmayarse|to faint
+esforzar|esforzarse|to make an effort
+jubilar|jubilarse|to retire
+# Only the capital letter: the same sound, so the recording of the old spelling is used.
+navidad|Navidad|Christmas
+# Nobody says "florar" at home: "florecer" (already in the list, station 32) takes its place at station 22.
+florar|florecer|to bloom

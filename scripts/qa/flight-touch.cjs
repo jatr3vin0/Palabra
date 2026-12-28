@@ -124,7 +124,7 @@ async function fly({ level, drag, miss }) {
   };
 }
 (async () => {
-  const browser = await webkit.launch();
+  const browser = await require("./browser.cjs").launch();
   try {
     const page = await browser.newPage({
       viewport: { width: 393, height: 668 },

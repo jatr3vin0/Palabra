@@ -3,7 +3,7 @@ const { webkit } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 (async () => {
-  const b = await webkit.launch();
+  const b = await require("./browser.cjs").launch();
   try {
     const page = await b.newPage({
       viewport: { width: 393, height: 668 },

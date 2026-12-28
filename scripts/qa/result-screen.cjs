@@ -7,7 +7,7 @@ const {play} = require("./game-contract.cjs");
 const shots=process.env.SHOTS;
 const labels=["¡Casi!","bien","muy bien","¡Excelente!"];
 (async()=>{
-  const browser=await webkit.launch();
+  const browser=await require("./browser.cjs").launch();
   try {
     if(shots)fs.mkdirSync(shots,{recursive:true});
     for(const [side,width,height] of [["p",393,750],["l",741,323]]){

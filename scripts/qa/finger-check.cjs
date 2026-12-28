@@ -554,7 +554,7 @@ async function worker(b, queue) {
 }
 (async () => {
   if (shots) fs.mkdirSync(shots, { recursive: true });
-  const b = await webkit.launch();
+  const b = await require("./browser.cjs").launch();
   try {
     const queue =
       cases ||

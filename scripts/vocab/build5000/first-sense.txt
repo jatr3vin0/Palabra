@@ -122,3 +122,5 @@ arca|ark; chest
 borrador|eraser; draft
 timón|ship's wheel; rudder
 destino|destination; destiny
+título|degree (diploma), title
+¿Cómo te llamas?|What is your name? (to a friend)

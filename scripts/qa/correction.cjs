@@ -5,7 +5,7 @@ const fs=require("node:fs");
 const dir=process.env.SHOTS || "/tmp/solutions";
 fs.mkdirSync(dir,{recursive:true});
 (async()=>{
-  const browser=await webkit.launch();
+  const browser=await require("./browser.cjs").launch();
   try{
     const page=await browser.newPage({hasTouch:true,serviceWorkers:"block"});
     const errors=[];

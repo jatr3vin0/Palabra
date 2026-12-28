@@ -78187,6 +78187,18 @@
 "status": "f5",
 "score": 1.0,
 "tries": 8
+},
+"narrator/a471cb617ad23e956b872cf6f67a5e9f7ac93e0c.mp3": {
+"text": "Navidad",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c148fd2de37226bdce02b889717e881582e0443b.mp3": {
+"text": "¿Con quién planeas pasar la Navidad?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

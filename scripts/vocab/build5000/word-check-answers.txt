@@ -1,0 +1,17 @@
+# Findings of docs/WORD-CHECK.csv that a program cannot judge. word/kind|answer, looked at in the finished picture sheets on 28 Dec 2026. Read by word_check.py.
+espalda/Picture|the arrow now ends in the middle of his back
+esquiva/Picture|repainted: the ball flies at the boy, he leans away; the sentence says "la pelota"
+esquivar/Picture|same new painting as esquiva
+vivir/Picture|repainted: a house cut open, the boy at home at his table
+vive/Picture|same new painting as vivir
+aprender/Picture|repainted: a girl in class understands (lamp), teacher at the board
+aprende/Picture|same new painting as aprender
+te levantas/Picture|repainted: he stands beside the bed and stretches
+cuadrada/Picture|uses the plain square of cuadrado; the two are never in one question
+disfrazar/Sentence|only the English was wrong; now "She disguised herself as a man."
+navidad/Word or meaning|now Navidad, in its sentences too
+¿Cómo se llama usted?/Word or meaning|(polite), and ¿Cómo te llamas? says (to a friend)
+agachar/Word or meaning|agacharse, picture of the boy ducking on his feet; goes in with its recording (renames.txt)
+desmayar/Word or meaning|desmayarse, goes in with its recording (renames.txt)
+esforzar/Word or meaning|esforzarse, goes in with its recording (renames.txt)
+jubilar/Word or meaning|jubilarse, goes in with its recording (renames.txt)

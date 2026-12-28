@@ -305,3 +305,4 @@ minero|mina,minería
 ropa|prenda
 mío|mi
 cuadrado|cuadrada
+agáchate|agachar,agacharse

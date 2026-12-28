@@ -265,6 +265,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   c.answer = function (ok, x, y, word, soft, choices) {
     if (c.over) return;
     const before = c.lives,
+      mine = current,
       w = word ?? current?.target;
     resolving = true;
     try {
@@ -278,6 +279,9 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     } finally {
       resolving = false;
     }
+    // Answered: the bar shows the word with its picture and a ✓ until the next word is called. It used to ask on
+    // while there was nothing left to find ("veinticuatro" stood over the open exit of Serpiente). In the breaks of pure play the bar stays away.
+    if (ok && w && mine === current && mine?.target === w && !c.over && !c.cruising) setPrompt.call(c, { say: w.es, es: w.es, emoji: w.emoji, en: w.en, done: true });
     if (ok) {
       recharge(c);
       s.chain++;

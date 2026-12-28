@@ -92,6 +92,8 @@ export function ferry(c: GameCtx, radio = false) {
   const lanes = [0, 83, -101, 61, 0, -165, 118, -201, 98];
   // Permanent islands break up traffic. Later routes exchange them
   // for moving refuges and diving platforms.
+  // A beginner has time to look: the cars of the first two levels are slower (it was lost three times in a first hour).
+  if (level <= 2) for (const r of [5, 6, 7, 8]) lanes[r] *= level === 1 ? 0.74 : 0.86;
   if (level === 1) lanes[2] = lanes[6] = lanes[8] = 0;
   if (level === 2) lanes[7] = 0;
   if (level === 3) lanes[5] = 0;
