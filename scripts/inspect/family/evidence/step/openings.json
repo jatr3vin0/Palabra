@@ -1,0 +1,335 @@
+[
+  {
+    "age": "8",
+    "phone": "C",
+    "visits": 2,
+    "months": 1,
+    "minutes": 14,
+    "route": 1,
+    "coins": 166,
+    "right": 43,
+    "wrong": 5,
+    "met": 11,
+    "learned": 4,
+    "heard": 95,
+    "arrows": 362,
+    "pictures": 84,
+    "matchingCue": 84,
+    "differentChoice": 4,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 5,
+    "mistakenPicture": 4,
+    "lanes": 20,
+    "drum": 0,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1"
+    ],
+    "roads": [
+      "path1"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "recap",
+    "lastDay": "2027-12-03",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        1,
+        20,
+        1,
+        109
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        43,
+        5,
+        166
+      ]
+    ]
+  },
+  {
+    "age": "5",
+    "phone": "A",
+    "visits": 2,
+    "months": 1,
+    "minutes": 6,
+    "route": 1,
+    "coins": 84,
+    "right": 11,
+    "wrong": 1,
+    "met": 10,
+    "learned": 0,
+    "heard": 37,
+    "arrows": 264,
+    "pictures": 49,
+    "matchingCue": 49,
+    "differentChoice": 4,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {},
+    "turns": 0,
+    "opens": 2,
+    "mistakenPicture": 4,
+    "lanes": 18,
+    "drum": 0,
+    "wire": 0,
+    "games": [],
+    "roads": [
+      "path1"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "recap",
+    "lastDay": "2027-12-03",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "walk-away",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        11,
+        1,
+        84
+      ]
+    ]
+  },
+  {
+    "age": "adult",
+    "phone": "A",
+    "visits": 2,
+    "months": 1,
+    "minutes": 30,
+    "route": 3,
+    "coins": 432,
+    "right": 84,
+    "wrong": 7,
+    "met": 13,
+    "learned": 6,
+    "heard": 195,
+    "arrows": 1140,
+    "pictures": 236,
+    "matchingCue": 236,
+    "differentChoice": 5,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        8,
+        8
+      ],
+      "ahorcado": [
+        8,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 3,
+    "mistakenPicture": 5,
+    "lanes": 58,
+    "drum": 10,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1",
+      "ahorcado/1"
+    ],
+    "roads": [
+      "path1",
+      "path2",
+      "path3"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "recap",
+    "lastDay": "2027-12-03",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        2,
+        45,
+        2,
+        229
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        3,
+        84,
+        7,
+        432
+      ]
+    ]
+  },
+  {
+    "age": "6",
+    "phone": "B",
+    "visits": 2,
+    "months": 1,
+    "minutes": 11,
+    "route": 1,
+    "coins": 128,
+    "right": 21,
+    "wrong": 9,
+    "met": 13,
+    "learned": 1,
+    "heard": 68,
+    "arrows": 356,
+    "pictures": 69,
+    "matchingCue": 69,
+    "differentChoice": 9,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        7,
+        8
+      ]
+    },
+    "turns": 44,
+    "opens": 3,
+    "mistakenPicture": 9,
+    "lanes": 21,
+    "drum": 0,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1"
+    ],
+    "roads": [
+      "path1"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "piedras",
+    "lastDay": "2027-12-03",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        1,
+        16,
+        3,
+        90
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        21,
+        9,
+        128
+      ]
+    ]
+  },
+  {
+    "age": "14",
+    "phone": "B",
+    "visits": 2,
+    "months": 1,
+    "minutes": 4,
+    "route": 0,
+    "coins": 10,
+    "right": 4,
+    "wrong": 1,
+    "met": 10,
+    "learned": 0,
+    "heard": 23,
+    "arrows": 226,
+    "pictures": 35,
+    "matchingCue": 35,
+    "differentChoice": 1,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {},
+    "turns": 0,
+    "opens": 2,
+    "mistakenPicture": 1,
+    "lanes": 9,
+    "drum": 0,
+    "wire": 0,
+    "games": [],
+    "roads": [
+      "path1"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "path1",
+    "lastDay": "2027-12-03",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "walk-away",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        0,
+        4,
+        1,
+        10
+      ]
+    ]
+  }
+]

@@ -117,6 +117,9 @@ function read() {
   const pics = st || g ? window.familyPictures() : []
   const artFor = (es) => {
     const word = q.words.find((w) => w.es === es)
+    // A command and a noun can share spelling. Use the exact painting
+    // when present on the board, then try the order's infinitive.
+    if (word?.emoji && pics.some((p) => p.id === word.emoji)) return word.emoji
     const alias = window.familyOrderArt?.[es]
     if (alias && !word?.en?.includes('!')) {
       const id = alias.startsWith('pic:') ? alias : q.words.find((w) => w.es === alias)?.emoji
@@ -125,6 +128,13 @@ function read() {
     return word?.emoji
   }
   const img = (st || g) && word ? artFor(word) : undefined
+  // Match genuinely painted word tiles when a road uses print alone.
+  if (st?.picking && window.familyLetters) {
+    for (const v of window.familyLetters()) {
+      if (!/^\p{L}+(?: \p{L}+)*$/u.test(v.w) || pics.some((p) => p.id === v.w)) continue
+      pics.push({ id: v.w, x: v.x, y: v.y, w: 32, ink: true })
+    }
+  }
   if (g) {
     const canvas = q.engine.g.canvas,
       r = canvas.getBoundingClientRect()

@@ -1,0 +1,12 @@
+{
+  "phone": "B",
+  "finished": 32,
+  "selections": 55,
+  "handoffs": 51,
+  "backs": 4,
+  "alternations": 31,
+  "inactiveChanges": 0,
+  "identicalNonemptyWordLedgers": 0,
+  "failures": [],
+  "ok": true
+}

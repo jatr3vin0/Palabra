@@ -106,11 +106,11 @@ const lines = [
 ]
 fs.writeFileSync(root + '/grid.csv', lines.join('\n') + '\n')
 fs.writeFileSync(root + '/alerts.json', JSON.stringify(flags, null, 2) + '\n')
-// One line per game and level, keeping both orientations and all three
+// One line per game and level, keeping both orientations and all four
 // post-merge builds. Don't accept an omitted case replaced by a duplicate.
 let reference
 const summary = ['run,view,game,level,A,B,C,D,E,failed,lucky_rechecks']
-for (const run of ['all', 'final', 'wfinal'])
+for (const run of ['all', 'final', 'wfinal', 'release'])
   for (const v of ['p', 'l']) {
     const a = read(run + '-' + v)
     const identity = a

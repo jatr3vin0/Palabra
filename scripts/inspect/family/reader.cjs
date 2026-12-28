@@ -8,6 +8,12 @@ module.exports = async ({ s, p, notes, touch, wait, log, spent, fail, by }) => {
   if (notes.key !== key) {
     Object.assign(notes, { key, rest: '', chosen: new Set(), start: spent, learned: false, shown: false })
   }
+  if (id === 'frases' && notes.learned && spent - (notes.played ?? notes.start) > 4200) {
+    // A tap on a departing wagon may have missed. Listen again.
+    notes.learned = false
+    notes.rest = ''
+    notes.played = spent
+  }
   if (s.heard === s.word && !notes.learned) {
     notes.rest = s.heard.trim()
     notes.learned = true
@@ -44,6 +50,7 @@ module.exports = async ({ s, p, notes, touch, wait, log, spent, fail, by }) => {
     if (next !== choice) notes.missed = true
     else if (id === 'frases') notes.rest = notes.rest.slice(next.w.length).trim()
     notes.chosen.add(next.w)
+    notes.played = spent
     log('letter', { key, printed: next.w, x: next.x, y: next.y })
     await touch(next)
   }
