@@ -326,10 +326,20 @@ export function swarm(c: GameCtx, radio = false) {
   let call: Round | undefined,
     next = 1.65,
     warm = 0;
+  // A well can supply two successful links in a row. It stays depleted
+  // through misses until the player connects somewhere else.
+  let lastLink = -1, linksHere = 0;
   function siphon(dt: number) {
     if (!radio) return;
     if (!c.cruising && !call && !legs && t >= next && c.progress < c.goal) {
       call = c.round(3);
+      if (linksHere >= 2 && call.options[lastLink] === call.target) {
+        // Move pictures before drawing. Keep the same word, alternatives,
+        // hit testing, steering and scoring for the whole life of this call.
+        const other = (lastLink + 1 + Math.floor(Math.random() * 2)) % 3;
+        const cards = call.options;
+        [cards[lastLink], cards[other]] = [cards[other], cards[lastLink]];
+      }
       autoFly = false;
       shots.length = 0;
       warm = 4;
@@ -370,6 +380,8 @@ export function swarm(c: GameCtx, radio = false) {
       warm = 0;
       next = t + 1.35;
       if (ok) {
+        linksHere = lastLink === i ? linksHere + 1 : 1;
+        lastLink = i;
         named++;
         unlocked = c.progress >= c.goal;
         strength[i] = 1;

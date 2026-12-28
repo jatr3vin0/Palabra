@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
+async function play({ id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -107,6 +107,12 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     )
       throw Error("Invalid learned fixture or options");
     if (lesson && [r.target,...r.options].some(w=>!shown.has(w.es))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
+    if (sameSocket) {
+      // Worst possible shuffle for the extra Neón camping probes. Preserve
+      // the engine's target and distractors, only change the incoming order.
+      const i = r.options.indexOf(r.target);
+      [r.options[i], r.options[floor]] = [r.options[floor], r.options[i]];
+    }
     options = r.options;
     heard = [];
     target = r.options.indexOf(r.target);
@@ -851,6 +857,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         }
       } else if (id === "neon") {
         const { x, y, wells, gate, live, unlocked, targets, immune, t } = state;
+        if (!blind && live) target = options.indexOf(c.cur);
         const dest = unlocked
           ? gate
           : state.relay
@@ -1205,7 +1212,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       : controller
       ? actions > 0 && win && c.over && c.progress >= c.goal && c.wrong === 0
       : blind
-        ? !win && rounds > 0 && frames > 0
+        ? !win && rounds > 0 && frames > 0 && (!sameSocket || (c.correct <= 2 && penalties > 0))
         : wrong
           ? !win && c.over && penalties > 0 && c.progress === 0
           : win && c.over && c.progress >= c.goal && c.progress === c.correct && c.wrong === 0;
@@ -1277,6 +1284,8 @@ if (require.main === module)
             // Keep the existing blind probes and camp each thermal or winch floor.
             if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "neon") for (const floor of [0, 1, 2])
+              cases.push({ id, level, test: "C", pack: "normal", floor, sameSocket: true });
             if (id === "laberinto") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "selva") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
