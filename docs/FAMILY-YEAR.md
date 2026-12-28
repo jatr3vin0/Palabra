@@ -1,0 +1,32 @@
+# One year with a family (28 December 2026)
+
+Order of the owner: five players (5, 6, 8, 14 years and an adult), their own accounts, three phones, about a year of playing, from the beginning to the end; each behaves as somebody of that age does; "be thorough and do not guess on anything".
+
+## The family
+
+| Phone | Size | Who | How they play |
+|---|---|---|---|
+| A | iPhone Pro Max, 430 x 790 | **5** (girl) and **adult** (boy pilgrim, father or mother) | 5: half of the days, 4 to 9 minutes, knows no letters, often wrong, thumb slips, runs away in the middle, phone dies without a goodbye. Adult: most days, 12 to 20 minutes |
+| B | small Android, 360 x 640 | **6** (boy) and **14** (girl) | 6: taps twice, turns the phone all the time, loves the shop. 14: skips lessons, no music, away for three weeks, five weeks, three weeks |
+| C | iPhone SE, 375 x 560 | **8** (boy) | almost every day, 10 to 22 minutes, plays again after losing |
+
+What they all do: touch buttons that are not next, open what they should not, turn the phone in the middle of a game, leave in the middle of a lesson, a game, a road, the result page; the screen goes dark without warning; no internet for a visit; the phone completely full (days 120 to 123); the clock three days back (day 200); New Year.
+
+**How it is measured.** The real game in a real browser, with the phone's clock running fast. The test taps where a finger would tap: a button that is covered is a finding. Games are played through their own controls, with the wrong answers and slips of the age; roads are walked by a slow thumb that knows only what is lit, painted and said. After every night what is stored on the phone is compared with the evening before: nothing may shrink, double or belong to somebody else.
+
+## What it found, and what was done
+
+| # | Found by | What went wrong | Now |
+|---|---|---|---|
+| 1 | five, first lesson | whoever missed the LAST picture of the little memory game was asked for a picture that had left the table, for ever: locked in | the asked picture always stays |
+| 2 | adult, road 3 (market) | behind the load that has to be pushed there was no floor: jumping on the spot for ever (5 of 7 tries) | the place behind a load is always on real floor |
+| 3 | six, road 25 (court) | whoever fell off the ledge with the hammer was held fast on the street below it (4 of 6 tries) | the hammer holds only who stands on its floor |
+| 4 | six, road 3 (kitchen) | with the egg in the hand nobody may jump; who fell off the shelf had no other way up | below the shelf the jump is free |
+| 5 | road 15 (refuge) | after the one flight with the cape a fall led to a place without any way back | **the dove**: whoever keeps trying for twenty seconds without coming nearer is carried to one stride before the lit step, on all roads |
+| 6 | teen, coming back after three weeks | one word that had to be met again and never came up stopped all new words, from March to December | never a day without a new word; such words count like any other |
+| 7 | six, armory | a look round the armory put sword, shield, belt and breastplate on the list of words to practise; no lesson ever took them, and they held four of the six places for new words, for ever | a word that was only looked at holds no place |
+| 8 | eight | one slip of the thumb stopped all new words; a child right nine times out of ten learned half as many words as one right 95 times in a hundred | a known word that was missed takes a third of a place; twice as many words in 90 days with the same share of right answers |
+| 9 | eight | Frases built the same five sentences again and again; one wrong sentence threw back all its words | the sentence that has waited longest comes first; only the sentence is missed |
+| 10 | all | words met only as an order ("cae") never came back | every form that was taught can come back |
+| 11 | all, stop 41 | after the last stop the big button disappeared; with many words known it led to a road that does not exist | it leads to the level with the fewest stars, all ten levels of all stops |
+| 12 | all | an arrow that was still held after a question did nothing until the thumb was lifted | it goes on after a second |
