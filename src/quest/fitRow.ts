@@ -4,6 +4,7 @@
  * Check: scripts/inspect/hud-full.cjs
  */
 import { useCallback, useLayoutEffect, useRef } from "react";
+import { observeSize } from "./observeSize";
 
 function fit(row: HTMLElement): void {
   const goal = row.querySelector<HTMLElement>("[data-goal]"), last = row.lastElementChild as HTMLElement | null, first = row.firstElementChild as HTMLElement | null;
@@ -16,13 +17,13 @@ function fit(row: HTMLElement): void {
   row.style.setProperty("--fit", now === old ? old : now);
 }
 export function useFitRow(): (el: HTMLDivElement | null) => void {
-  const row = useRef<HTMLDivElement | null>(null), watch = useRef<ResizeObserver | null>(null);
+  const row = useRef<HTMLDivElement | null>(null), stop = useRef<() => void>(() => {});
   useLayoutEffect(() => { if (row.current) fit(row.current); }); // after every change of hearts, coins or goal
   return useCallback((el: HTMLDivElement | null) => {
-    watch.current?.disconnect(); row.current = el;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    let w = -1; // only a new width counts, not the one we set ourselves
-    watch.current = new ResizeObserver(() => { const full = Math.round(el.clientWidth * Number(el.style.getPropertyValue("--fit") || 1)); if (Math.abs(full - w) > 1) { w = full; fit(el); } });
-    watch.current.observe(el);
+    stop.current(); stop.current = () => {}; row.current = el; if (!el) return;
+    // the row itself (the phone is turned, the "?" arrives) and its plates (the picture of the shield is loaded a moment later than the row is drawn)
+    const again = () => { if (row.current === el) fit(el); }, offs = [el, ...Array.from(el.children)].map((e) => observeSize(e, again));
+    el.addEventListener("load", again, true); // pictures inside
+    stop.current = () => { offs.forEach((off) => off()); el.removeEventListener("load", again, true); };
   }, []);
 }

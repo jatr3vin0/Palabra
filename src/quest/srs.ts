@@ -162,7 +162,9 @@ export function roomForPractice(cards: Card[], now: number): number {
   const fresh = active.filter(unripe), back = active.length - fresh.length;
   const cap = (fresh.some(c => c.wrong >= c.right && c.wrong > 0) ? 5 : fresh.length >= 5 && fresh.every(c => c.streak >= 2) ? 8 : 6) + Math.min(4, Math.floor(known / 40));
   // After a week away every word that fell due is met again before it is asked (refresh). They count like any other due word: a pile of them pauses the new ones.
-  const pile = cards.filter(c => c.refresh || c.box >= 2 && c.due <= now).length;
-  if (struggling(cards) >= (known < 20 ? 1 : 2) || pile >= Math.min(24, 8 + Math.floor(known / 25))) return 0;
+  // A word may be late by a seventh of its own time before it counts: tomorrow's word matters today, a word he has known for months may wait some days. (The 8-year-old of the family year
+  // knew 1,290 words; some thirty fall due every day, more than he meets in a quarter of an hour, and with the old limit of 24 only one new word a day was left. 28 Dec 2026.)
+  const pile = cards.filter(c => c.refresh || c.box >= 2 && c.due + 0.15 * GAP[Math.min(c.box, GAP.length - 1)] <= now).length;
+  if (struggling(cards) >= (known < 20 ? 1 : 2) || pile >= 8 + Math.floor(known / 25)) return 0;
   return Math.max(0, Math.floor(cap - fresh.length - back / 3));
 }
