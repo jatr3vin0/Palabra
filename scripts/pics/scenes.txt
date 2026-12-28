@@ -3707,3 +3707,4 @@ t24|ganó|the girl running through a red finish ribbon with both arms up, a chec
 t24|café|a cup of steaming dark coffee on a saucer with brown coffee beans lying around it
 t24|kilómetro|a long straight road seen from the side, a flag at its left end and a flag at its right end, a long double arrow along the road from flag to flag, above it a big sign 1 km
 t24|tío|a family tree with round portraits: grandparents on top, a line down to a woman on the left and a man on the right, a line going down only from the woman to a little boy below her, a yellow arrow whose tip touches the man on the right
+t25|español|the girl speaks and in her big white speech bubble stand one big yellow letter Ñ and beside it the flag of Mexico
