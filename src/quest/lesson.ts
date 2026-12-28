@@ -3,6 +3,9 @@
  * first, so they can understand the instructions"). One rule for the 55 games, all their levels and the 40 roads: nobody is asked or told a word he has not met.
  * lessonFor() says what this player meets now, Meet.tsx shows it: up to six on roads and four in games, an order he will hear (salta, agáchate) before a name, always with its picture.
  */
+import { priority } from "./srs";
+import { gameRoom, Pack } from "./pack";
+import { shuffle } from "./draw";
 import { GAME_BY_ID } from "./games";
 import { beginPractice, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
@@ -44,11 +47,11 @@ type RoadPlan = { orders: string[]; words: string[] };
 const ROADS = teachJson as unknown as Record<string, RoadPlan>;
 export const roadPlan = (k: number): RoadPlan => ROADS[k] ?? { orders: [], words: [] };
 
-export type Lesson = { id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
+export type Lesson = { pack?: Pack; id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
 // The exact form matters. "Salta" and the infinitive can share a mastery card.
 const FIRST = PHRASES;
 const controls = [...new Set([...Object.keys(HOW).flatMap(howWords), ...words(BASICS.join(", "))])];
-const forms = (ws: Word[]) => [...new Map(ws.map(w => [w.es, w])).values()];
+const forms = (ws: Word[]) => Array.from(ws.reduce((m,w)=>m.has(w.es)?m:m.set(w.es,w),new Map<string,Word>()).values());
 export function distinct(ws: Word[], n: number): Word[] {
   const out: Word[] = [];
   for (const w of ws) {
@@ -71,40 +74,101 @@ export function roadVocabulary(k: number): Word[] {
   const plan = roadPlan(k);
   return forms([...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...learnedPictures()]).filter(introduced);
 }
-export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number; lost?: boolean } = {}): Lesson | null {
-  const road = o.road != null;
-  beginPractice(id, road);
-  if (GAME_BY_ID[id]?.exam) return null;
-  const plan = road ? roadPlan(o.road!) : null;
-  const basics = plan && !S().basics ? words(BASICS.join(", ")) : [];
-  const orders = plan ? orderWords(plan.orders.join(", ")) : howWords(id);
-  const source = plan ? words(plan.words.join(", ")) : forms([...(o.focus ?? []), ...pool()]);
-  const phrase = id === "frases";
-  const controlsNeeded = orders.filter(w => !introduced(w) && !basics.some(b => b.es === w.es));
-  const candidates = plan ? forms([...controlsNeeded.slice(0, Math.max(0, 2 - basics.length)), ...source, ...orders])
-    : phrase ? [...FIRST].sort((a,b) => a.es.split(" ").length - b.es.split(" ").length) as Word[] : forms([...orders, ...source]);
-  const known = phrase ? lessonBank(id) : learnedPictures();
-  const minimum = road ? 0 : Math.max(0, 4 - distinct(known, 4).length);
-  const limit = Math.max(minimum, Math.min(road ? 6 : 4, lessonRoom()));
-  const refresh = candidates.filter(w => rec(w.id).refresh === "waiting" || rec(w.id).refresh === "retry")
-    .sort((a, b) => Number(rec(b.id).refresh === "retry") - Number(rec(a.id).refresh === "retry"));
-  const fresh = candidates.filter(w => !introduced(w) && w.es.length <= 22);
-  const required = distinct([...basics, ...refresh], road ? 6 : Math.max(3, minimum));
-  // First-ever game needs a playable board. Compare additions with existing
-  // cards too when there are not yet four independent choices.
-  const slots = Math.max(required.length, limit);
-  const batch = [...basics, ...required.filter(w => !basics.includes(w))].slice(0, road ? 6 : 4);
-  const support = distinct(known, 4);
-  for (const w of fresh) {
-    if (batch.length >= slots) break;
-    if (!w.emoji || batch.some(o => w.id === o.id || clash(o, w))) continue;
-    if (minimum && support.some(o => clash(o, w))) continue;
-    batch.push(w);
+// A level offers a number of answer slots. A short bank can recur within those
+// slots, but increasing the level must never admit an extra word mid-run.
+export function levelRoom(id: string, level: number, road?: number) {
+  if (road != null) return road === 0 ? 16 : 18;
+  const def = GAME_BY_ID[id];
+  if (!def) return 8;
+  return gameRoom(def,level);
+}
+function known(w:Word) {
+  const c=rec(w.id);
+  return introduced(w) || (!c.lesson?.length && !!(c.right || c.wrong || c.s));
+}
+const usable=(w:Word)=>!!w.es && w.es.length<=22 && (!hasClip("hola") || hasClip(w.es));
+const date=/^(el |la )?(lunes|martes|miércoles|jueves|viernes|sábado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|hoy|ayer|mañana|calendario|fecha|semana|mes|día|año|reloj|hora|minuto|segundo)$/;
+function fits(w:Word, list:Word[]) {
+  return list.every(v=>v.id!==w.id && !clash(v,w) && !(date.test(w.es)&&date.test(v.es)));
+}
+// The train's cargo is its actual tokens, including function words. Only
+// choose whole, recorded lines that fit together inside the learning budget.
+function trainPack(room:number, allowance:number) {
+  const list:Word[]=[], fresh:Word[]=[], sentences:Pack["sentences"]=[];
+  const tokens=(line: string)=>line.toLowerCase().replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/);
+  // Prefer related recordings when a small bank can cover two whole sentences.
+  const overlap=(es:string)=>Math.max(...FIRST.filter(p=>p.es!==es).map(p=>
+    tokens(p.es).filter(w=>tokens(es).includes(w)).length));
+  const candidates=[...FIRST.slice().sort((a,b)=>overlap(b.es)-overlap(a.es)),...ALL_WORDS.flatMap(w=>{
+    const line=sentenceOf(w.id);
+    return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
+  })];
+  for(const p of candidates) {
+    if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
+    const names=tokens(p.es);
+    if(names.length<3||names.length>6||sentences.some(s=>s.line.es===p.es)) continue;
+    const parts=names.map(name=>SPELLED.get(name)).filter((w):w is Word=>!!w && usable(w));
+    if(parts.length!==names.length || parts.some((w,i)=>w.es.toLowerCase()!==names[i])) continue;
+    const add=forms(parts).filter(w=>!list.includes(w));
+    const unseen=add.filter(w=>!known(w));
+    if(!add.length || list.length+add.length>room || fresh.length+unseen.length>allowance) continue;
+    if(add.some((w,j)=>!fits(w,[...list,...add.slice(0,j)]))) continue;
+    list.push(...add); fresh.push(...unseen);
+    sentences.push({line:{...p,emoji:parts.find(w=>w.emoji)?.emoji || "",cat:"phrase"},parts});
   }
-  const items = batch.filter(w => !basics.includes(w));
-  if (!items.length && !basics.length) return null;
-  const how = !plan && !phrase && !S().told?.[id] ? orders.filter(w => introduced(w) || items.includes(w)) : [];
-  return { id, road: o.road, basics, items, again: !!refresh.length, how };
+  return new Pack(room,list,fresh,sentences);
+}
+export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number; level?:number; boundary?: boolean; lost?: boolean; replay?:Pack } = {}): Lesson | null {
+  const road = o.road != null;
+  beginPractice(id,road);
+  if(GAME_BY_ID[id]?.exam) return null;
+  if(o.replay) return {id,road:o.road,basics:[],items:[],how:[],again:true,pack:o.replay.again()};
+  const room=levelRoom(id,o.level??1,o.road);
+  const plan=road ? roadPlan(o.road!) : undefined;
+  const orders=plan ? orderWords(plan.orders.join(", ")) : howWords(id);
+  const local=plan ? words(plan.words.join(", ")) : o.focus ?? [];
+  const first=plan && !S().basics && !o.boundary ? words(BASICS.join(", ")) : [];
+  const available=pool();
+  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS]);
+  const count=o.boundary ? 0 : lessonRoom();
+  const old=all.filter(w=>known(w)&&usable(w));
+  const viable:Word[]=[];
+  for(const w of old) if(w.emoji && fits(w,viable)){viable.push(w);if(viable.length===4)break;}
+  // Start with enough different cards to play, even on an empty old save.
+  const allowance=Math.min(room, Math.max(4-viable.length,Math.min(count,road ? Math.min(6,Math.floor(room/3)) : 4)));
+  const fresh:Word[]=[], list:Word[]=[];
+  const localIDs=new Set([...local,...orders].map(w=>w.id));
+  const now=Date.now();
+  const rank=(w:Word)=>{
+    const c=rec(w.id);
+    return (c.refresh?1e6:0)+(c.wrong&&!c.streak?1e5:0)+(c.due<=now?1e4:0)+(localIDs.has(w.id)?1000:0)+priority(c,now,0);
+  };
+  const reviews=shuffle(old).map(w=>({w,rank:rank(w)})).sort((a,b)=>b.rank-a.rank);
+  // Interleave commands with the objects of this particular place.
+  const freshPool=plan ? [...first,...orders.flatMap((w,i)=>[w,...local.slice(i,i+1)]),...local,...available,...all] : all;
+  for(const w of freshPool) {
+    if(fresh.length>=allowance) break;
+    if((!w.emoji && !orders.includes(w))||known(w)||!usable(w)||!fits(w,list)|| (viable.length<4&&!fits(w,viable))) continue;
+    fresh.push(w);list.push(w);
+  }
+  for(const {w} of reviews) {
+    if(list.length>=room) break;
+    if(fits(w,list)) list.push(w);
+  }
+  // A partial legacy vocabulary may contain only a few incompatible pictures.
+  for(const w of all) {
+    if(list.length>=4) break;
+    if(w.emoji && usable(w)&&fits(w,list)){list.push(w);if(!known(w))fresh.push(w);}
+  }
+  let pack=new Pack(room, list, fresh);
+  if(id==="frases") {
+    const train=trainPack(room,allowance);
+    if(train.sentences.length) pack=train;
+  }
+  const basics=first.every(w=>pack.fresh.includes(w)) ? first : [];
+  const items=pack.fresh.filter(w=>!basics.includes(w));
+  const how=!road && !S().told?.[id] ? orders.filter(w=>pack.fresh.some(v=>w.es===v.es)) : [];
+  return {id,road:o.road,basics,items,how,again:false,pack};
 }
 export function readyPhrases(voiced: (t: string) => boolean = hasClip): void {
   const got: { p: (typeof FIRST)[number]; odd: number }[] = [], seen = new Set<string>(), strange = (w?: Word) => !w || !introduced(w);

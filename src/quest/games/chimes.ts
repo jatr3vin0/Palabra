@@ -134,8 +134,9 @@ export function chimes(c: GameCtx) {
     const other = shuffle([0, 1, 2, 3].filter((i) => i !== lead));
     // Only the round's own word may be new. Every other word in the list has been met before; with too few of them the list stays short.
     const known = other.filter((i) => stageOf(round.options[i].id) > 0);
+    if (c.pack) known.sort((a,b)=>Number(c.pack!.asked.has(round.options[a].es))-Number(c.pack!.asked.has(round.options[b].es)));
     const usable = [lead, ...known];
-    const want = known.length ? Math.min(length, c.goal - c.progress) : 1;
+    const want = known.length ? Math.min(length, c.goal - c.progress, c.pack ? usable.length : Infinity) : 1;
     seq = shuffle(usable.slice(0, want));
     while (seq.length < want) {
       const next = shuffle(

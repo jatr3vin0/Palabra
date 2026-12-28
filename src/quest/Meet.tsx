@@ -8,7 +8,8 @@ import { shuffle } from "./draw";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
 import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
-import { picReady, warmPics } from "./pictos";
+import type { Pack } from "./pack";
+import { picFailed, picReady, warmPics } from "./pictos";
 import { distinct, learnedPictures, type Lesson } from "./lesson";
 import { Art, Pic } from "./PicView";
 import { help, pieces } from "./gloss";
@@ -41,6 +42,7 @@ const ACT: Record<string, (t: number) => Pose> = {
 };
 const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 7px #ffffffaa,0 0 34px 8px #ffe27a;filter:brightness(1.35)}}
 .meet-lit{animation:meet-lit 1s ease-in-out infinite}@keyframes meet-lit{0%,100%{background:#ffc538;color:#10204f}50%{background:#ffe47c;color:#10204f;box-shadow:0 0 0 4px #fff,0 0 20px #ffc538}}
+.meet-deal{animation:meet-deal .23s ease-out both}@keyframes meet-deal{from{opacity:.52}}
 .meet-in{animation:meet-in .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes meet-in{0%{transform:scale(.3) rotate(-8deg);opacity:0}}
 .meet-off{animation:meet-off .34s ease-in both}@keyframes meet-off{to{transform:translateY(46vh) scale(.12);opacity:.2}}
 .meet-hand{animation:meet-hand .9s ease-in-out infinite alternate}@keyframes meet-hand{to{transform:translate(-6px,-12px) scale(1.12)}}
@@ -211,7 +213,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
   );
 }
 
-type Phase = "basics" | "see" | "find" | "how";
+type Phase = "recap" | "basics" | "see" | "find" | "how";
 function CallIcon() {
   const [phase, setPhase] = useState(voicePhase);
   useEffect(() => onVoicePhase(setPhase), []);
@@ -227,11 +229,11 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
   useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
   const cards = useMemo(() => [...L.basics, ...L.items], [L]);
-  const deck = useMemo(() => distinct([...cards, ...learnedPictures()], Math.max(2, cards.length)), [cards]);
+  const deck = useMemo(() => L.pack ? (cards.length===1 ? [cards[0], ...L.pack.words.filter(w=>w!==cards[0]).slice(0,1)] : cards) : distinct([...cards, ...learnedPictures()], Math.max(2, cards.length)), [cards]);
   const quiz = useMemo(() => deck.length >= 2 ? shuffle([...cards]) : [], [deck]);
   const previous = useRef<Word[]>([]), missed = useRef(new Set<string>()), locked = useRef(false);
   useEffect(() => { warmPics(deck.map(picOf)); }, [deck]);
-  const order = useMemo(() => (["basics", "see", "find", "how"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : L.how.length)), [L, quiz]);
+  const order = useMemo(() => (["basics", "see", "find", "how", "recap"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : p==="recap" ? L.pack && L.pack.words.length>cards.length && L.pack.review.length : L.how.length)), [L, quiz]);
   const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
   const live = useRef(true), done = useRef(false);
   useEffect(() => { live.current = true; return () => { live.current = false; if (!done.current) stopSpeaking(); }; }, []);
@@ -256,7 +258,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   // (2) one new word at a time: said, then the hand asks for a touch; who only watches is taken on as well
   const item = L.items[Math.min(i, L.items.length - 1)];
   /** From the fourth stop on he also hears the word in a sentence. */
-  const sx = item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
+  const sx = !L.pack && item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
   // A tap during the recording counts once, when the word has finished.
   const heard = useRef(false), queued = useRef(false), leaving = useRef(false);
   const take = () => {
@@ -278,7 +280,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     let auto = 0, stop = () => {};
     const start = performance.now();
     const read = () => {
-      if (!picReady(picOf(item)) && performance.now() - start < 6000) {
+      if (picOf(item) && !picReady(picOf(item)) && performance.now() - start < 6000) {
         auto = window.setTimeout(read, 75); return;
       }
       stop = speak(item.es, () => {
@@ -334,7 +336,8 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (!heard.current) { pending.current ??= w; return; }
     locked.current = true;
     const right = w.id === ask.id;
-    practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
+    if(L.pack) L.pack.practice(ask,right,options.length);
+    else practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
     const advance = () => {
       if (!live.current || done.current) return;
       if (i + 1 < quiz.length) setI(i + 1); else next("find");
@@ -365,19 +368,20 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const def = GAME_BY_ID[L.id];
   useEffect(() => {
     if (phase !== "how") return; let stop = () => {}, id = 0; setLit(-1);
-    const say = (k: number) => { if (!live.current) return; if (k >= L.how.length) { setLit(99); id = window.setTimeout(finish, 900); return; } setLit(k); stop = speak(L.how[k].es, () => { id = window.setTimeout(() => say(k + 1), 240); }); };
+    const say = (k: number) => { if (!live.current) return; if (k >= L.how.length) { setLit(99); id = window.setTimeout(()=>next("how"), 900); return; } setLit(k); stop = speak(L.how[k].es, () => { id = window.setTimeout(() => say(k + 1), 240); }); };
     id = window.setTimeout(() => say(0), 420); return () => { stop(); window.clearTimeout(id); };
   }, [phase]);
 
   const big = wide ? Math.min((size.h - 88) * 0.77, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
-  const face = (w: Word, px: number) => picOf(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, english(w).length))) }}>{english(w)}</span>;
+  const face = (w: Word, px: number) => picOf(w) && !picFailed(picOf(w)) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, w.es.length))) }}>{w.es}</span>;
   return (
-    <div ref={box} data-page data-meet={phase} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+    <div ref={box} data-page data-meet={phase==="recap"?undefined:phase} data-step={phase==="find"?i:undefined} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
       {phase !== "basics" && <div aria-hidden className="pointer-events-none absolute inset-0" style={{
         background: `linear-gradient(#06153acc,#092050b8 60%,#061538e6),url("${artPic("bg/g1")?.src ?? ""}") center / cover`
       }} />}
+      {phase==="recap" && L.pack && <Backpack pack={L.pack} width={size.w} height={size.h} finish={finish} />}
       {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onStep={(word, last) => {
         if (last) S().basics = 1;
         introduce(word);
@@ -398,7 +402,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         </button>
       )}
       {phase === "find" && ask && (
-        <div key={i} className={`meet-in absolute inset-0 flex items-center justify-center gap-4 ${wide ? "pl-[60px] pr-2" : "flex-col pt-[64px] pb-[24px]"}`}>
+        <div key={i} className={`meet-deal absolute inset-0 flex items-center justify-center gap-4 ${wide ? "pl-[60px] pr-2" : "flex-col pt-[64px] pb-[24px]"}`}>
           <button className={`flex min-h-[56px] shrink-0 items-center justify-center rounded-[26px] px-3 active:scale-95 ${glass}`} onClick={repeat}><CallIcon /></button>
           <div className="grid gap-3" style={{gridTemplateColumns: `repeat(${cols}, ${edge}px)`}}>
             {options.map(w => (
@@ -423,7 +427,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       {/* what he has met so far, and the way on for whoever knows it */}
       {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2" style={{scale: Math.min(1, (size.w - 20) / (62 * L.items.length))}}>{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
       <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={exit}>✕</button>
-      {phase === "how" && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
+      {phase === "how" && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); next("how"); }}>⏭</button>}
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
     </div>
   );
@@ -478,4 +482,120 @@ export function SentenceCard({ line }: { line: string }) {
       })}
     </div>
   </dialog>;
+}
+
+
+// Keep the other five cards spatially stable while the caught one flies away.
+function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
+  const [deck]=useState(()=>{
+    const line=shuffle([...pack.review]);
+    const seats=shuffle([...line,...pack.words.filter(w=>!line.includes(w))].slice(0,6));
+    return {line,seats};
+  });
+  const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
+  const {line,seats}=deck, word=line[step], won=picked===word;
+  const count=pack.words.length-new Set(line.slice(step+Number(won))).size;
+  const full=won && count===pack.words.length;
+  const wide=width>height, cols=Math.min(wide?3:2,seats.length);
+  const rows=Math.ceil(seats.length/cols);
+  const edge=Math.floor(Math.min(212,(width-(wide?218:36))/cols-10,(height-(wide?20:160))/rows-10));
+  const bag=useRef<HTMLDivElement>(null), ready=useRef(false), pending=useRef<Word|null>(null);
+  const locked=useRef(false), timer=useRef(0), cancel=useRef(()=>{});
+  const call=()=>{
+    if(locked.current)return;
+    ready.current=false;
+    cancel.current();
+    cancel.current=speak(word.es,()=>{
+      ready.current=true;
+      if(pending.current) pick(pending.current);
+    });
+  };
+  useLayoutEffect(()=>{
+    ready.current=locked.current=false; pending.current=null;
+    timer.current=window.setTimeout(call,130);
+    return ()=>{cancel.current();window.clearTimeout(timer.current);};
+  },[step]);
+  function pick(w:Word){
+    if(locked.current)return;
+    notifyUserGesture();
+    if(!ready.current){pending.current??=w;return;}
+    locked.current=true;
+    const hit=w===word;
+    pack.practice(word,hit,seats.length);
+    if(!hit) line.push(word);
+    setPicked(w);
+    const next=()=>{
+      if(step+1===line.length){finish();return;}
+      const refill=line.slice(step+1).find(t=>!seats.includes(t)) ?? pack.words.find(t=>!seats.includes(t));
+      if(refill) seats[seats.indexOf(word)]=refill;
+      setPicked(undefined); advance(step+1);
+    };
+    if(hit){
+      sfx("coin");
+      timer.current=window.setTimeout(()=>{
+        if(step+1!==line.length){next();return;}
+        sfx("good");
+        timer.current=window.setTimeout(next,480);
+      },560);
+    } else {
+      sfx("bad");
+      timer.current=window.setTimeout(()=>{
+        cancel.current=speak(word.es,()=>{timer.current=window.setTimeout(next,520);});
+      },300);
+    }
+  }
+  const card=(w:Word,n:number)=>w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
+    <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...w.es.split(" ").map(x=>x.length)))}}>{w.es}</span>;
+  return <div data-meet="recap" data-now={word.es} data-step={step}
+    className="absolute inset-0 flex items-center justify-center gap-4" style={{flexDirection:wide?"row":"column",paddingLeft:wide?68:0,paddingTop:wide?0:52}}>
+    <style>{`
+    @keyframes packFly{40%{scale:1.08;box-shadow:0 0 35px #ffe668}100%{translate:var(--dx) var(--dy);scale:.08;rotate:22deg;opacity:.08}}
+    @keyframes packFull{0%{scale:.3;opacity:0}60%{scale:1.14;opacity:1}100%{scale:1;opacity:1}}
+    @keyframes packBloom{0%{scale:.65;opacity:.1}65%{scale:1.06}100%{scale:1}}
+    @keyframes packRay{from{opacity:1;transform:rotate(var(--turn)) translateY(-20px)}to{opacity:0;transform:rotate(var(--turn)) translateY(-99px)}}
+    @keyframes packCatch{50%{scale:1.14;rotate:6deg;filter:drop-shadow(0 0 14px gold)}}`}</style>
+    <div className="relative z-[3] flex shrink-0 items-center justify-center gap-4" style={{flexDirection:wide?"column":"row"}}>
+      <div ref={bag} style={{animation:won?"packCatch .32s .29s both":undefined}}>
+        <svg viewBox="0 0 110 98" width="102" aria-hidden>
+          <defs><linearGradient id="leather" x2="0" y2="1"><stop stopColor="#f6ae47"/><stop offset="1" stopColor="#a34315"/></linearGradient></defs>
+          <g stroke="#522232" strokeWidth="4" strokeLinejoin="round">
+            <path d="M40 21V13Q55 -4 70 13V21" fill="none" strokeWidth="8"/>
+            <rect x="7" y="44" width="96" height="44" rx="12" fill="#ad501d"/>
+            <rect x="16" y="16" width="78" height="77" rx="19" fill="url(#leather)"/>
+            <path d="M16 41Q9 14 34 14H76Q101 14 94 41Q55 65 16 41" fill="#ffc451"/>
+            <rect x="46" y="39" width="18" height="20" rx="5" fill="#fff496"/>
+          </g>
+          <path d="M25 21L25 53M85 21L85 53" stroke="#a44923" strokeWidth="7" strokeLinecap="round"/>
+          <path d="M55 41l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1Z" fill="#c87825"/>
+          <rect x="22" y="68" rx="7" width="66" height="14" fill="#42203b"/>
+          <rect x="24" y="70" rx="5" width={62*count/pack.words.length} height="10" fill="#53ffe1"/>
+        </svg>
+        {full&&<svg viewBox="0 0 60 60" aria-hidden className="absolute -right-1 -top-1 h-14 w-14" style={{animation:"packFull .35s .42s both"}}>
+          <circle cx="30" cy="30" r="26" fill="#00b68a" stroke="white" strokeWidth="4"/>
+          <path d="M17 30l9 10 17-21" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>}
+        {won&&Array.from({length:full?24:12},(_,i)=><i key={i} className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-yellow-100" style={{width:8,height:15,background:i%2?"#ffcd36":"#b5fff9",boxShadow:"0 0 9px gold",...{"--turn":i*(full?15:30)+"deg"},animation:full?"packRay .62s .3s both":"packRay .4s .2s both"}}/>)}
+      </div>
+      <button data-replay className={"flex h-14 w-24 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();call();}}><CallIcon/></button>
+    </div>
+    <div className="grid gap-[10px]" style={{gridTemplateColumns:"repeat("+cols+", "+edge+"px)"}}>
+      {seats.map(w=><button key={w.es} data-match={w.es} disabled={!!picked}
+        onClick={e=>{
+          const b=bag.current!.getBoundingClientRect(), c=e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty("--dx",b.x+b.width/2-c.x-c.width/2+"px");
+          e.currentTarget.style.setProperty("--dy",b.y+b.height/2-c.y-c.height/2+"px");
+          pick(w);
+        }}
+        className="relative flex items-center justify-center bg-white active:scale-95"
+        style={{width:edge,height:edge,borderRadius:edge*.2,boxShadow:"0 5px 0 #b6d6ef,0 10px 18px #05164066",
+          zIndex:won&&w===word?2:0,animation:won&&w===word?"packFly .52s both":picked===w?"meet-no .4s both":"packBloom .25s both"}}>
+        {card(w,edge*.89)}
+      </button>)}
+    </div>
+    {picked&&!won&&<div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60">
+      <div className="flex flex-col items-center rounded-[32px] bg-white p-3 font-black text-teal-900" style={{animation:"packBloom .3s both",boxShadow:"0 0 0 7px #63ffca,0 0 52px #00f8b0",fontSize:Math.min(32,width*1.4/word.es.length)}}>
+        {card(word,Math.min(width*.64,height*.55))}{word.emoji&&word.es}
+      </div>
+    </div>}
+  </div>;
 }

@@ -1,3 +1,4 @@
+import { gameRoom, type Pack } from "./pack";
 /**
  * Engine + Session.
  *
@@ -68,6 +69,7 @@ export interface Scene {
 }
 
 export interface GameCtx {
+  readonly pack?: Pack;
   readonly cruising: boolean;
   readonly playLeft: number;
   readonly W: number;
@@ -500,7 +502,7 @@ export class Session implements GameCtx {
   }
   private practiced = new Map<string, Practiced>();
 
-  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[]) {
+  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[], public readonly pack?: Pack) {
     const p = def.exam ? perks() : playPerks();
     this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
@@ -508,10 +510,7 @@ export class Session implements GameCtx {
     this.shield = def.exam ? 0 : p.shield;
     this.revive = def.exam ? 0 : p.revive;
     this.coinBonus = def.exam ? 1 : p.coinBonus;
-    this.goal = def.goal + (def.exam ? 0 : Math.min(def.goal, Math.floor((level - 1) / 2) * 2)); // higher levels: a few more rounds…
-    // Keep the eight-answer minimum. Later action levels increase physical
-    // difficulty without doubling the number of calls.
-    if (def.action) this.goal=def.goal;
+    this.goal = gameRoom(def,level);
     if (!def.exam) this.speed = Math.min(1.8, this.speed * (1 + 0.06 * (level - 1))); // …and faster
     engine.session = this; hushCaption();
     useKit(def.id); this.bursts();
@@ -540,6 +539,8 @@ export class Session implements GameCtx {
     return this.engine.held(d);
   }
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void {
+    if (this.pack && !this.pack.forms.has(w.es)) w=this.pack.find(w.es);
+    if(this.pack && mode==="w2e") mode=w.emoji?"w2p":"p2w";
     drawItem(g, w, mode, x, y, size, o);
   }
   sfx(k: GameSound, o?: SoundOpts): void {
@@ -558,6 +559,7 @@ export class Session implements GameCtx {
     speakSpanish(text);
   }
   setPrompt(p: Prompt): void {
+    if(this.pack && p.say && !this.pack.forms.has(p.say)) p={say:this.pack.prompt(p.say)};
     this.displayed = p.say;
     // An effect icon after a pickup must not bring back a dead speaker
     // or suggest another question during flight.
@@ -580,10 +582,11 @@ export class Session implements GameCtx {
       return ws0.length < n ? pickWords(n, from) : ws0;
     };
     const bank = asked ? pics : src;
-    let ws = draw(bank);
+    const due = [...this.returns].find(([,at])=>at<=this.correct+this.wrong);
+    let ws = this.pack ? this.pack.deal(n,avoid,this.goal-this.progress,due?.[0],o.from) : draw(bank);
     // Recall a miss with unrelated choices in between. Fixed boards can
     // already have recovered the word, in which case its ticket is gone.
-    if (this.returns.size) {
+    if (!this.pack && this.returns.size) {
       for (const [id, due] of this.returns) {
         if (due > this.correct + this.wrong) continue;
         const retry = bank.find(w => w.id === id);
@@ -596,14 +599,14 @@ export class Session implements GameCtx {
       }
     }
     // A target that has a picture is asked with pictures, at every stage and every station (owner, 24 Dec: "more pictures than words"): it gets picture-only company.
-    if (!asked && ws[0]?.emoji && n > 1) {
+    if (!this.pack && !asked && ws[0]?.emoji && n > 1) {
       const t = ws[0];
       const rest = pickWords(n - 1, pics.filter((w) => !clash(w, t)), [...avoid, t.id]);
       if (rest.length === n - 1) ws = [t, ...rest];
     }
     const allPic = ws.every((w) => w.emoji && !picFailed(w.emoji));
     const target = ws[0];
-    const st = stageOf(target.id);
+    const st = this.pack?.sentences.length ? 1 : stageOf(target.id) || (this.pack ? 1 : 0);
     const r01 = Math.random();
     // PICTURE-FIRST: new words are met as a picture + sound (no written word); then sound → picture; then picture → written
     // word; only then plain written Spanish ⇄ English. Words with no honest picture are met as word + meaning.
@@ -613,6 +616,8 @@ export class Session implements GameCtx {
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     if (!this.def.exam && !byEar(target.id)) mode = allPic ? "w2p" : "w2e";
+    // Mixed sets keep their pictures. drawItem falls back to Spanish ink per missing painting.
+    if (this.pack && !this.pack.sentences.length && !allPic) mode="w2p";
     this.cur = target; onBoard(ws.map((w) => w.es), n === 1); // (one at a time out of many: the others stay on the board)
     this.recent.push(target.id);
     this.curStage = st;
@@ -630,7 +635,9 @@ export class Session implements GameCtx {
     this.curMode = mode;
     // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
     if (o.speak !== false && mode !== "e2w") this.say(target.es);
-    ws = shuffle(ws);
+    // A market serves three customers. A circuit can have a fifth, disconnected socket.
+    const active = this.def.id==="bandejas" ? 3 : this.def.id==="conecta" ? 4 : n;
+    ws = this.pack && active<n ? [...shuffle(ws.slice(0,active)),...ws.slice(active)] : shuffle(ws);
     const round = { target, options: ws, mode };
     for (const w of ws) {
       if (w === target || this.boards.get(w)?.target !== w) this.boards.set(w, round);
@@ -640,6 +647,11 @@ export class Session implements GameCtx {
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false, choices?: number): void {
     if (this.over || this.correcting) return;
     const w = word ?? this.cur;
+    if (this.pack && (!w || !this.pack.targets.some(t=>t.es===w.es && t.id===w.id))) {
+      this.pack.outside.push(w?.es ?? "(empty)");
+      return;
+    }
+    const reviewed = !!w && this.pack?.answer(w,correct);
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
       this.hooks.prompt(null);
@@ -657,9 +669,10 @@ export class Session implements GameCtx {
       else {
         const board = this.boards.get(w as Word);
         const offered = choices ?? board?.options.length ?? 0;
-        record(w.id, correct, this.assisted, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
+        if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
+        else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
       }
-      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
+      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || reviewed, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
       if (!meet) {
         const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };

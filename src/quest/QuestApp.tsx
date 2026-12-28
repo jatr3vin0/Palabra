@@ -1,3 +1,4 @@
+import type { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "./observeSize";
 import { createPortal } from "react-dom";
@@ -35,7 +36,7 @@ import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, resultLine, touchLine } from "./spoken";
 import { Help } from "./Help";
-import { armorWord, distinct, lessonBank, roadVocabulary, lessonFor, readyPhrases, type Lesson } from "./lesson";
+import { armorWord, distinct, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { uiEn } from "./ui-en";
 import { JourneyPanel, PlayPicture } from "./JourneyPanel";
 import { Meet, SentenceCard } from "./Meet";
@@ -126,7 +127,8 @@ export function QuestApp(): ReactNode {
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
-  const [pathRun, setPathRun] = useState<{ k: number; n: number } | null>(null); // an El Camino path is being played (src/quest/paths)
+  const currentPack = useRef<Pack|undefined>(undefined);
+  const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack } | null>(null); // an El Camino path is being played (src/quest/paths)
   const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
@@ -297,15 +299,18 @@ export function QuestApp(): ReactNode {
   useEffect(() => { music(place); }, [place]);
   useEffect(() => { if (screen === "result") stay(); }, [screen]); // there is something to lose now
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
-  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, fixture = false) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, _fixture = false, opening?:Pack, replay?:Pack) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
-    if (id === "frases") readyPhrases();
-    const lesson = told || (id === "aventura" && !levelPicked.current) ? null : lessonFor(id, { focus: focus ?? focusRef.current, lost: lost.current === id });
+    if (id === "frases" && _fixture) readyPhrases();
+    const lesson = told || (id === "aventura" && !levelPicked.current) ? null : lessonFor(id, { level, replay, focus: focus ?? focusRef.current, lost: lost.current === id });
     if (lesson) {
       setDialog(null); setPicker(false); setResult(null);
       if (lesson.how.length) { S().told = { ...S().told, [id]: (S().told?.[id] ?? 0) + 1 }; commit(); }
-      setMeet({ lesson, focus: focus ?? focusRef.current, game: id, go: () => startGame(id, focus, mission, level, true) });
+      currentPack.current=lesson.pack;
+      const go = () => startGame(id,focus,mission,level,true,false,lesson.pack);
+      if (!lesson.pack?.review.length) go();
+      else setMeet({ lesson, focus: focus ?? focusRef.current, game: id, go });
       return;
     }
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
@@ -321,12 +326,13 @@ export function QuestApp(): ReactNode {
     setPathRun(null);
     openSession(id, !!def.exam);
     setCorrection(null);
+    currentPack.current=opening;
     new Session(e, def, {
       correction: setCorrection,
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => settle(id, r),
-    }, focusRef.current, level, def.exam || fixture ? undefined : lessonBank(id, focusRef.current));
+    }, focusRef.current, level, opening?.targets, opening);
   }, [openSession, settle]);
 
   /** A game of a stop, at a level. */
@@ -340,14 +346,17 @@ export function QuestApp(): ReactNode {
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
-  const startPath = useCallback((k: number, met = false) => {
+  const startPath = useCallback((k: number, met = false, opening?:Pack, replay?:Pack) => {
     const e = eng.current;
     if (!e) return;
-    const lesson = met ? null : lessonFor(pathId(k), { road: k });
-    if (lesson) {
+    setNoNew(false);
+    const lesson = opening ? null : lessonFor(pathId(k), { road: k, replay, boundary:met });
+    const pack=opening ?? lesson!.pack!;
+    currentPack.current=pack;
+    if (lesson && !met && pack.review.length) {
       roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
       loadPaths().catch(() => {});
-      setMeet({ lesson, go: () => startPath(k, true) });
+      setMeet({ lesson, go: () => startPath(k, true, pack) });
       return;
     }
     commit();
@@ -357,9 +366,9 @@ export function QuestApp(): ReactNode {
     e.session = null; e.swipe = false; e.setScene(null);
     setCurGame(pathId(k));
     setScreen("play");
-    startRoadBank(roadVocabulary(k));
+    startRoadBank(pack.words);
     openSession(pathId(k), false);
-    setPathRun((o) => ({ k, n: (o?.n ?? 0) + 1 }));
+    setPathRun((o) => ({ k, pack, n: (o?.n ?? 0) + 1 }));
   }, [openSession]);
   const startRoad = useCallback((k: number, plain = false) => {
     if (LIVE_PATHS.has(k) && !plain) { startPath(k); return; }
@@ -475,7 +484,8 @@ export function QuestApp(): ReactNode {
     } else if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
-      music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, hub: goHub, engine: e,
+      music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, pack:()=>currentPack.current, card:rec,
+      study:(id:string)=>record(id,true), hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); }, travel: (k: number) => { startRoad(k); },
@@ -662,11 +672,11 @@ export function QuestApp(): ReactNode {
           </div>
         </div>, document.body)}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
-      {screen === "play" && curGame === "frases" && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
+      {screen === "play" && curGame === "frases" && !currentPack.current && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
         <SentenceCard key={prompt.say} line={prompt.say} />}
       <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet || !!showingResult} />
       {onPath && (
-        <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
+        <PathGame pack={pathRun.pack} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
           onFail={() => startRoad(pathRun.k, true)} />
       )}
@@ -821,7 +831,7 @@ export function QuestApp(): ReactNode {
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
             {showingResult && result && (() => {
-              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); };
+              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,currentPack.current); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,currentPack.current); } };
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];

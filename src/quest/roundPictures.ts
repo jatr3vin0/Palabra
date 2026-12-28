@@ -30,6 +30,10 @@ export async function checkedWords(words: Word[], alternatives: () => Word[], fi
 }
 
 export async function checkedLesson(lesson: Lesson, focus?: Word[] | null) {
+  if(lesson.pack) {
+    await preparePics(lesson.pack.words.map(token));
+    return lesson;
+  }
   const available = () => focus && focus.length >= 5 ? focus : pool();
   // The arcade also draws reviews and distractors during play.
   const review = lesson.road == null ? pickWords(16, available().filter(w => !isNew(rec(w.id)) && isPic(w.emoji))) : [];

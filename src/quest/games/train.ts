@@ -108,7 +108,7 @@ export const frases: GameDef = mission({
       const list = phrases.filter((p) => p.es.split(" ").length <= 3 + Math.floor((level - 1) / 3) + Math.floor(c.progress / 3)),
         focus = (c as unknown as { focus?: Word[] }).focus,
         rd = c.round(3, {
-          from: focus?.length && focus.length >= 5 ? c.pool() : list.length >= 6 ? list : phrases,
+          from: c.pack ? c.pool() : focus?.length && focus.length >= 5 ? c.pool() : list.length >= 6 ? list : phrases,
           speak: false,
         });
       ph = rd.target;
