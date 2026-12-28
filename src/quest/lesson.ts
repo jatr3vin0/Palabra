@@ -10,7 +10,7 @@ import { beginPractice, lineAge, metForms, pool, rec, S, introduced, lessonRoom,
 
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
-import { ALL_WORDS, PHRASES, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
+import { ALL_WORDS, PHRASES, rarity, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
 import { orderWord, pieces } from "./gloss";
 import { hasClip } from "~/lib/voice";
 
@@ -84,6 +84,8 @@ const date=/^(el |la )?(lunes|martes|miércoles|jueves|viernes|sábado|domingo|e
 function fits(w:Word, list:Word[]) {
   return list.every(v=>v.id!==w.id && !clash(v,w) && !(date.test(w.es)&&date.test(v.es)));
 }
+/** The picture of a sentence: what it is about = its rarest word with a painting ("Mi cinturón es blanco": the belt, not the boy of "mi"; it took the first one before, 28 Dec 2026). */
+export const lineArt=(p:{es:string;emoji?:string},parts:Word[]):string=>p.emoji || parts.filter(w=>w.emoji).sort((a,b)=>rarity(b.es)-rarity(a.es))[0]?.emoji || "";
 // The train's cargo is its actual tokens, including function words. Only
 // choose whole, recorded lines that fit together inside the learning budget.
 function trainPack(room:number, allowance:number) {
@@ -110,7 +112,7 @@ function trainPack(room:number, allowance:number) {
     if(!add.length || list.length+add.length>room || fresh.length+unseen.length>allowance) continue;
     if(add.some((w,j)=>!fits(w,[...list,...add.slice(0,j)]))) continue;
     list.push(...add); fresh.push(...unseen);
-    sentences.push({line:{...p,emoji:parts.find(w=>w.emoji)?.emoji || "",cat:"phrase"},parts});
+    sentences.push({line:{...p,emoji:lineArt(p,parts),cat:"phrase"},parts});
   }
   return new Pack(room,list,fresh,sentences);
 }

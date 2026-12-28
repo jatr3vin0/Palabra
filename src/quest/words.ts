@@ -185,6 +185,9 @@ for (const p of PHRASES) p.emoji ??= pictureOf(PHRASE_PIC[p.id] ?? "");
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
 const SENT = new Map<string, { es: string; en: string }>();
 for (const r of v5 as V5[]) { const sx = (sentencesBest as Record<string, { es: string; en: string }>)[r.id]; if (sx) SENT.set(OLD_BY_ES.get(r.es.toLowerCase())?.id ?? r.id, sx); }
+/** How rare a word is in everyday Spanish (1 = the most common); 0 = not counted (forms like "es", "tengo"). In a sentence the rarest word is the one it is about. */
+const RARE = new Map((v5 as unknown as { es: string; rank?: number }[]).map((r) => [r.es.toLowerCase(), r.rank && r.rank < 99999 ? r.rank : 0]));
+export const rarity = (es: string): number => RARE.get(es.toLowerCase()) ?? 0;
 export const sentenceOf = (id: string): { es: string; en: string } | undefined => SENT.get(id);
 export const allSentences = (): string[] => [...SENT.values()].map((x) => x.es);
 export const UNITS: Unit[] = [

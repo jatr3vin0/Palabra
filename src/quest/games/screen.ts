@@ -238,7 +238,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body.testing:has(.pal-display) #toolbar{background:none;pointer-events:none;padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left))}
  body.testing:has(.pal-display) #toolbar button{pointer-events:auto;background:#07152780;color:#fff;border:1px solid #b6fcff54;border-radius:24px;font-size:13px;min-height:38px;padding:0 12px;text-shadow:0 1px 3px #00152a}
  body.testing:has(.pal-display) #playing{visibility:hidden}
- body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc(var(--h1-w) - var(--dock,0)*var(--h1-d));transform:scale(var(--h1-x),var(--h1-y));transform-origin:0 0}
+ body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc((var(--h1-w) - var(--dock,0)*var(--h1-d))/var(--fit,1));transform:translateY(calc(27px*var(--h1-y)*(1 - var(--fit,1)))) scale(calc(var(--h1-x)*var(--fit,1)),calc(var(--h1-y)*var(--fit,1)));transform-origin:0 0}
  
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
  .pal-display .pal-toast{left:var(--t-l);top:var(--t-t);translate:none;scale:none;transform:scale(var(--t-x),var(--t-y)) translateX(var(--t-a));transform-origin:0 0}

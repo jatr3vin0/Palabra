@@ -51,6 +51,7 @@ import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
 import { firstLook, lookAhead } from "./ahead";
+import { useFitRow } from "./fitRow";
 import { onFull } from "./box";
 import { copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
@@ -552,6 +553,7 @@ export function QuestApp(): ReactNode {
   }, []);
 
   // ---------------------------------------------------------------- helpers
+  const hudRow = useFitRow();
   const s = S();
   /** A chest's armor piece goes through the existing forge (armor only helps PLAY, never learning). */
   const giveGear = () => {
@@ -798,7 +800,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ PLAY HUD */}
             {screen === "play" && !pathRun && (
               <>
-                <div className="absolute left-3 right-3 top-3 flex items-center gap-2 [[data-wide]_&]:gap-1.5">
+                <div ref={hudRow} className="absolute left-3 right-3 top-3 flex items-center gap-2 [[data-wide]_&]:gap-1.5">
                   <button aria-label="Salir" className={`${BTN2} !min-h-0 !min-w-[70px] shrink-0 !px-0 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
                   {hud && !curGame.startsWith("examen") && (
                     <div className="flex h-[52px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white/80 px-3 text-[26px] font-extrabold text-rose-600 [[data-wide]_&]:gap-0.5 [[data-wide]_&]:px-2 [[data-wide]_&]:text-[23px]">
