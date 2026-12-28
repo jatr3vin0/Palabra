@@ -21,7 +21,7 @@ const voice = require("../../src/lib/voice");
     S().basics = n ? 1 : 0;
     for (const w of ALL_WORDS.slice(0,n)) {
       introduceForm(w);
-      Object.assign(rec(w.id),{right:8, streak:4, box:4, parked:false, due: Date.now()-1});
+      Object.assign(rec(w.id),{right:8, streak:4, box:4, parked:false, due: Date.now()-2*864e5}); // two days late: a pile that stops new words (a word may be late by a seventh of its time, see roomForPractice)
     }
     let checks = 0;
     for (let k=0;k<40;k++) {

@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { observeSize } from "./observeSize";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { says, type Tile } from "./paths/link";
 import { Pic } from "./PicView";
@@ -32,8 +33,8 @@ export function Strip({ tiles, wide, gold = "", hide = false, size = 1, fresh, r
       pic.style.transformOrigin = out ? "0 0" : "50% 50%"; pic.style.animation = was;
     };
     fit();
-    const watch = new ResizeObserver(fit); watch.observe(b); const bar = b.closest("[data-coach]"); if (bar) watch.observe(bar);
-    return () => watch.disconnect();
+    const bar = b.closest("[data-coach]"), offs = [b, ...(bar ? [bar] : [])].map((e) => observeSize(e, fit));
+    return () => offs.forEach((off) => off());
   }, [k, wide, size, fresh]);
   const px = (wide ? 34 : 42) * size;
   return (

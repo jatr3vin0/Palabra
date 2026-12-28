@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { observeSize } from "./observeSize";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artPic, drawArt, drawBg, drawGround } from "./art";
@@ -237,7 +238,7 @@ function CallIcon() {
 }
 export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (word: Word) => void; onDone: () => void; onExit: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
-  useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
+  useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); return observeSize(b, f); }, []);
   useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
   const cards = useMemo(() => [...L.basics, ...L.items], [L]);
   const deck = useMemo(() => L.pack ? (cards.length===1 ? [cards[0], ...L.pack.words.filter(w=>w!==cards[0]).slice(0,1)] : cards) : distinct([...cards, ...learnedPictures()], Math.max(2, cards.length)), [cards]);

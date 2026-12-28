@@ -623,7 +623,7 @@ export function kitchen(c: GameCtx, radio = false) {
         if (l.mask & (1 << i)) line(g, x - 14, y - 7, x + 14, y - 7, "#fff", 4);
       }
     if (bonus > 0) {
-      art(g, ["e-teapot", "e-fries", "w-helado"][snack], X(spot), Y(spot) - 34, 58);
+      art(g, ["w-cafe", "e-fries", "w-helado"][snack], X(spot), Y(spot) - 34, 58);
       ring(g, X(spot), Y(spot) - 34, 35, "#fff1a6", bonus / 6);
     }
     for (const a of foes) {

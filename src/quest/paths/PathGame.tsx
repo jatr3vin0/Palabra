@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { observeSize } from "../observeSize";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
@@ -92,9 +93,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   };
   useEffect(() => {
     fit.current();
-    const ro = new ResizeObserver(() => fit.current());
-    ro.observe(root.current!);
-    return () => ro.disconnect();
+    return observeSize(root.current!, () => fit.current());
   }, []);
   useEffect(() => {
     let dead = false, timer = 0, end = 0, link: Link | null = null;
