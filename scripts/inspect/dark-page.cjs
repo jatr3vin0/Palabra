@@ -1,0 +1,9 @@
+const { chromium } = require("playwright");
+(async () => { const b = await chromium.launch();
+for (const [what, re, times] of [["game file missing once", /assets\/quest-.*\.js/, 1], ["game file missing twice", /assets\/quest-.*\.js/, 2], ["style missing once", /assets\/quest-.*\.css/, 1], ["roads missing once", /road\.gen/, 1], ["nothing missing", /xxxx/, 0]]) {
+  const x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" }), p = await x.newPage(); let n = 0, loads = 0; p.on("load", () => loads++);
+  await p.route(re, (r) => n++ < times ? r.fulfill({ status: 404, body: "gone" }) : r.continue()); await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/");
+  const ok = await p.waitForFunction(() => window.__quest && document.getElementById("root").childElementCount && getComputedStyle(document.documentElement).height, null, { timeout: 30000 }).then(() => true, () => false); await p.waitForTimeout(9000);
+  const road = await p.evaluate(async () => { const q = __quest, s = q.save(); s.gender = "boy"; s.route = 1; q.learn(0); q.learn(1); q.closeAll(); q.path(1); for (let i = 0; i < 100; i++) { if (window.__path) return "road opens"; await new Promise((r) => setTimeout(r, 100)); } return "no road, session " + q.session()?.def?.id; }).catch((e) => e.message.slice(0, 90));
+  console.log(what, "| game there:", ok, "| page loads:", loads, "|", road, "| left behind:", await p.evaluate(() => sessionStorage.getItem("again"))); await x.close(); }
+await b.close(); })();

@@ -244,7 +244,7 @@ export function QuestApp(): ReactNode {
     releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
     lost.current = r.win ? null : id;
-    comeback(id, r.win);
+    if (!GAME_BY_ID[id]?.exam) comeback(id, r.win); // an exam lends no hearts
     s.coins += r.coins;
     s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
     s.plays[id] = (s.plays[id] ?? 0) + 1;
