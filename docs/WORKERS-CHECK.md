@@ -88,7 +88,7 @@ New: whoever loses a game or a road starts the next try with one more heart (two
 
 Test for the future: `STEPS=12 bash walkall.sh` (road walker with the late thumb); it belongs to every check of the roads.
 
-**Result on 28 December, all 40 roads with the late thumb:** upright 39 won, 1 lost fairly (road 23); sideways 36 won, 4 lost fairly (roads 4, 32, 33, 34). Both ways: 0 stuck, 0 errors, 16 to 22 questions on each road.
+**Result on 28 December, all 40 roads with the late thumb:** boy upright 39 won, 1 lost fairly (road 23); boy sideways 36 won, 4 lost fairly (roads 4, 32, 33, 34); girl upright 39 won, 1 lost fairly (road 26). All three: 0 stuck, 0 errors, 16 to 22 questions on each road. The girl sideways was not walked.
 
 ## Seen by eye in the pictures of all 40 roads (28 December)
 
@@ -98,12 +98,25 @@ Test for the future: `STEPS=12 bash walkall.sh` (road walker with the late thumb
 | road 1: a half-road hump of the old drawing | gone |
 | roads 21 and 30: the great wave was made of ovals on a flat box | painted wave |
 | road 39: the islands were flat green strips | island with sand and round corners |
-| road 7: flat flood | painted water; close-up still to be looked at |
-| road 36: mist piled up until half the picture was white | thinner and spread out; new picture still to be looked at |
+| road 7: flat flood | painted water with ripples, seen full size |
+| road 36: mist piled up until half the picture was white | thinner and spread out: road and trees seen on both sides all the way |
 | *la fuente* showed a fountain and said "the spring" | "the fountain" |
 | *dar la mano* | "to shake hands" |
 | 33 places with British spelling (colour, neighbour ...) | American, `scripts/vocab/build5000/american.py`, `--check` = 0 |
-| *español* shows the flag of Spain; the game is Mexican first | **open:** new painting ordered in words, not painted yet |
+| *español* showed the flag of Spain; the game is Mexican first | new painting (4 cents): the girl speaks, in her bubble Ñ and the flag of Mexico, like *inglés* |
+
+## All screen sizes (28 December, second look)
+
+New tool: `scripts/inspect/all-sizes.cjs <WxH> <folder>` shows all 55 games on one size, checks buttons, the goal, the edges and, on a computer, real keys and a real mouse. Run on 375x667 and 667x375 (iPhone SE), 820x1180 and 1180x820 (iPad), 1440x900 (computer): 55 games each. The three small changes made after those runs were looked at again on a few games and roads only.
+
+| What was wrong | Now |
+|---|---|
+| **computer: all 55 games in a narrow upright board between two empty blue sides** | the game fills the whole window, as on phone and iPad; arrow keys, space bar, mouse and buttons reach all 55 |
+| on every glass higher than 323 the note "✓ last answer" was half hidden behind the word bar | it stands clear under the bar |
+| iPhone SE sideways: the "?" lay on the goal, "1/" instead of "1/8" | readable; the tool now shouts when anything lies on the goal |
+| "¡Hora dorada!" stood behind the lightning button (upright) | above the buttons |
+| roads on iPad and computer: the word bar stayed as small as on a phone | bar, hearts and hints grow with the glass, the hero stays below the bar |
+| after a miss the next question already stood dimly behind the right answer (Laberinto, Empuja) | hidden until the right answer has been seen and heard, all 55 games |
 
 ## The games (worker 2) and the joining
 
@@ -116,12 +129,25 @@ Test for the future: `STEPS=12 bash walkall.sh` (road walker with the late thumb
 | road card covered on small sideways phones | done | 37 pages on 9 screen sizes |
 | *Calle* was lost three times in the first hour | done today | cars slower on levels 1 and 2; on levels 1 to 3 a stumble never takes the last heart, only a wrong word does |
 
-**All 550 levels (28 December):** `LEVELS=1-10 bash gc.sh p`: 55 games, 10 levels each, upright: 4,290 checks passed, 1 failed. The one: a player who only guesses won Barriles level 2. Played 150 times more he won once and was right in 25 of 100 answers, which is pure luck with four choices; worked out from the rules, a guesser wins about 1 game in 1,000. The game stays. The test now plays such a win 40 times again and fails at two wins. Sideways: running.
+**All 550 levels (28 December):** `LEVELS=1-10 bash gc.sh p`: 55 games, 10 levels each, upright: 4,290 checks passed, 1 failed. The one: a player who only guesses won Barriles level 2. Played 150 times more he won once and was right in 25 of 100 answers, which is pure luck with four choices; worked out from the rules, a guesser wins about 1 game in 1,000. The game stays. The test now plays such a win 40 times again and fails at two wins. **Sideways: 4,291 passed, 0 failed.** After the layout change sideways was run again on levels 1, 5 and 10: 1,673 passed, 0 failed.
+
+**Taught before asked** (`taught.cjs`, a child who knows nothing, levels 1, 5, 10): 165 runs, 0 faults. The test first shouted at "Yo tengo pan" in Frases although *yo, tengo, pan* had been taught; it now accepts a sentence only if every word of it was taught, and it no longer says "0 faults" when it played nothing.
+
+**The right answer after a miss:** 55 of 55 games upright and sideways, sideways all 55 cards looked at.
+
+**True pictures** after the new sheets (`true-pictures.cjs`), Chrome's engine: 4,611 cells and 4,139 words in 5 places each, upright and sideways, no wrong one. Its Safari half could not run here (Playwright's WebKit is not installed); what was seen in Safari's engine is the next line.
+
+**Safari's engine** (`safari.py`, upright, level 2): 55 games opened, 0 errors, no blank plate. In 11 games it has no plates to look at (bare pictures); photos of those 11 were looked at by eye, all pictures there. That is how the next fault was found:
+
+| What was wrong | Now |
+|---|---|
+| a game that starts straight from another one still showed the question of the last one on the bar ("God is love" in Carriles and Escalada) | the bar is empty at every start; `all-sizes.cjs` looks for it |
+
+**After all these changes:** levels 1, 5 and 10 of all 55 games again: upright 1,673 passed, 0 failed; sideways 1,673 passed, 0 failed. The runs over all ten levels were made just before the layout changes.
 
 ## Still open
 
 | Point | What it needs |
 |---|---|
 | 458 lines to record (80 sentences, 136 wrong strong syllables, new and missing lines) | the owner starts the Google notebook; until then the strict voice check is red and there is no new phone link |
-| every asked word was taught before (`taught.cjs`) on the newest build | to be run |
-| right answer after a miss, sideways; the girl; iPad and computer by eye; Safari's engine; true pictures after the new picture sheets | to be run |
+| the last word on the recordings | a native Mexican speaker |
