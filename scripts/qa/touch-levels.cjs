@@ -546,7 +546,9 @@ async function play({ id, level, view }) {
             input(["left", "up", "down", "right"][state.sockets[slot]]);
         } else if (!state.clock && !state.clear) {
           const n = scene.next();
-          if (n != null) input(["left", "up", "down", "right"][n]);
+          // Undo, restart and swapping the two workers are painted on the board.
+          if (n != null && n >= 4) tap(pos([124, 514, 320][n - 4], 803));
+          else if (n != null) input(["left", "up", "down", "right"][n]);
         }
       } else if (id === "bombas") {
         if (!state.read && !state.walk && !state.retry && !state.clear) {
@@ -943,6 +945,9 @@ async function play({ id, level, view }) {
     c.endWin &&
     c.progress >= c.goal &&
     c.correct >= c.goal &&
+    !c.wrong &&
+    !blocked &&
+    (id !== "defensor" || testedCarry) &&
     downs &&
     !c.ptr.down &&
     !engine.dpadHeld.size &&

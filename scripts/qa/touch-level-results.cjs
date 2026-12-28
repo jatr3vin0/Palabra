@@ -22,6 +22,10 @@ function outcome(r) {
   if (r.errors?.length) return "error";
   if (!r.done) return r.reason === "timeout" ? "timeout" : "interrupted";
   if (!r.win) return "loss";
+  if (r.blocked) return "blocked";
+  if (r.wrong) return "wrong";
+  if (r.id === "defensor" && !r.testedCarry) return "untested-pickup";
+  if (!r.hits?.every((t, i) => t > 0 && t <= r.seconds && (!i || t > r.hits[i - 1]))) return "clock";
   if (!(
     r.goal > 0 &&
     r.progress >= r.goal &&
@@ -37,7 +41,7 @@ function outcome(r) {
   return "win";
 }
 const fields =
-  "id level view browser outcome goal progress correct wrong lives seconds wall downs moves blocked frames p95 stalls hits history".split(
+  "id level view browser outcome goal progress correct wrong lives seconds wall downs moves blocked frames p95 stalls testedCarry hits history".split(
     " ",
   );
 const emit = (row) => console.log(fields.map((k) => row[k] ?? "").join(","));
@@ -63,7 +67,7 @@ for (const spec of cases) {
   }
   emit({
     ...spec,
-    browser: r ? "webkit" : "",
+    browser: r ? process.env.LEGACY_BROWSER || "unknown" : "",
     ...r,
     outcome: status,
     hits: r?.hits?.join(" "),
