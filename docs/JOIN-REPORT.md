@@ -436,3 +436,57 @@ BROWSER=chromium CASES=retry.json node scripts/qa/touch-levels.cjs > replay.json
 BROWSER=chromium CASES=timing.json node scripts/qa/touch-levels.cjs > timing.jsonl
 node scripts/qa/touch-level-results.cjs full.jsonl replay.jsonl timing.jsonl > results.csv
 ```
+
+## 27 December · Joined paths and one opening
+
+The merge `4780d01a` keeps both `289c767d` and the finished path branch `403bfd06` in its ancestry. I compared the incoming files against the merge, including the five shared files. All 40 paths started in the joined browser build. The playable build below is `6abdf844`, static shell `f20bd0c461`. No new spoken lines, pictures or clips. No changes to the generated course engine.
+
+**What the player gets.** One engine draw follows the player through the entire run. The separate path recap screen is gone. The old recap-board utility remains only for an offline inspector. The app asks the store for practice room, prioritizes due and missed words and keeps orders and the actual words of recorded sentences together with the rest of the pack. Exams bypass preparation. Only the selected forms can be targets. A foreign draw or prompt gets an in-pack replacement and a test failure. Foreign answers cannot earn points.
+
+New words have a voiced introduction, followed by shuffled recognition with two, three, then all the new cards. The first path also teaches the four actual controls. With old words in the mix, the next step is a six-place backpack board, or fewer places if the pack is smaller. A catch flies to the bag. A miss costs no heart, gets a large voiced correction and returns later. A missing painting uses writing. An immediate retry from the result page keeps the successes packed and asks just the misses in the opening. The level itself still requires play.
+
+The first old-word attempt is recorded before help. Repeating a corrected answer cannot promote it twice. The game puts misses first and schedules extra retrieval where space allows. When every available slot is needed for a distinct word, unique coverage takes precedence over an extra repeat. The selector needs four distinct cards to start the shared board games. A sparse old save with fewer than four usable cards can therefore get a small introduction even if otherwise in review. Four usable written cards are enough for a review-only return. In Frases, if the existing vocabulary and allowance cannot form any complete recording, the train uses its word-building fallback instead of introducing unknown sentence parts.
+
+**Evidence.** [All 820 rows, with both actual lists](BACKPACK-COVERAGE.csv). Room is capacity. New + old equals distinct opening targets and distinct answered words. Repeated practice can use spare slots. A recorded sentence counts by its constituent words. Each row reached a real win. Across 7,753 word appearances counted once per run, zero outside and zero unused. This evidence concerns the tested saves and input sequences. It cannot establish what a child remembers.
+
+|Profile|Games at 1, 5, 10|Full paths|New|Review|Outside / unused|
+|---|---:|---:|---:|---:|---:|
+|New|165|40|899|0|0 / 0|
+|Strong|165|40|894|1,398|0 / 0|
+|Struggling|165|40|0|2,281|0 / 0|
+|Back after a month|165|40|0|2,281|0 / 0|
+
+The coverage drivers accelerate the opening and use the real game sessions with scripted correct choices. For paths they replay movement against the matching prop layout, time calls by MP3 duration, steer through forks and fly to the actual exit. Counts come from the opening buttons and answer events. The driver can see correct choices. This is not a blind play test. In separate negative runs all 40 courses lost with every choice wrong. Ignoring every call for 594 simulated seconds produced no answers and no win in any course. Every first deliberate practice miss was free and every final miss on a new save cost one heart and required a successful recovery.
+
+I compared two sets of ten timed openings at 4, 5, 6, 7, 8, 10, 12, 14, 16 and 18 words, alternating portrait and landscape. The first version could move a card during a tap. I kept the hit areas still, stopped the explanation from giving away old words, and timed a bright catch and final check to the arrival at the bag. On the second pass I checked the wrong-card close-ups, refills and final catches. All ten reached play with sounds, no page errors and no off-screen or undersized tested buttons. This is browser emulation, not a physical iPhone session.
+
+**Regression.** TypeScript and the static build passed. The store simulation covered old saves, first tries, return after an absence, 550 returning launches and both 2 + 14 and 4 + 12. Browser resume passed in Chromium and WebKit at 2,500 and 5,000 records. The large-bank test checked 1,675 pairs and flights, 60 sparse schedules and 600 recovery schedules. The guard test checked first-answer credit, immediate replay, foreign draws, prompts and answers, and exam bypass. Full arcade controls and gameplay checks passed 4,259 of 4,260 on the first run, including all 550 ordinary wins. Comecocos level 9 lost one long-word stress run to a hunter after three correct answers and zero wrong answers. All three complete 70-case reruns of Comecocos passed. Difficulty and pass criteria stayed intact.
+
+**What remains.** See [earlier faults checked again and marks side by side](PATHS-TEST.md#joined-paths-and-shared-opening--second-viewing). A lights-only player can stall on twelve side courses. The old market overshoot remains unverified. The runner on 05 is still hard to pick out. Three old standalone inspectors also remain red. `road-words.cjs:18` assumes a separate six-card draw from preview flags, `road-bank.cjs:31` mandates exactly 8 or 10 reviews, and `road-lessons.cjs:19` starts without running the shared opening. These are the removed selection rules. I left those inspectors intact and tested live packs with the checks below.
+
+To reproduce, point QUEST_URL at the built game, NODE_PATH at Playwright and PATHS at the worker's checkout containing road-game/camino and the paired recordings. Use a separate output directory for each batch.
+
+```sh
+bun scripts/sim-engine.ts
+bun scripts/qa/backpack-bank.cjs
+node scripts/qa/backpack-guards.cjs
+node scripts/qa/backpack.cjs > games.jsonl
+node scripts/qa/backpack-paths.cjs > paths.jsonl
+node scripts/qa/backpack-report.cjs games.jsonl paths.jsonl > coverage.csv
+for fault in first last wrong ignore
+do
+  PROFILES=new FAULT="$fault" node scripts/qa/backpack-paths.cjs > "$fault.jsonl"
+done
+SHOTS=watch node scripts/qa/backpack-watch.cjs
+LEVELS=1-10 node scripts/qa/game-contract.cjs > contract.jsonl
+node scripts/inspect/app-resume.cjs
+HOUR=1 HANDS=1 node scripts/inspect/app-film.cjs p hour 3600
+```
+
+### First hour and preview
+
+The uninterrupted real-time portrait run lasted 3,600 seconds. It reached the sixth stop, cleared six paths and 17 games, saved 5,026 sampled frames and logged no page exceptions. It used opening taps, highlighted controls on the first two paths, the worker's movement tapes for the later platform courses, and automated choices and game solving. A lights-only rehearsal had stopped at the beginning of 03. The long run started before the last change to reserve an exit question. The final build separately passed the 160 complete path runs and 40 recovery tests.
+
+Calle lost three times at the sixth stop. I checked the [loss and retry frames](http://localhost:8169/audit/dec27/calle.jpg). Retry worked and play resumed, but the next stop was not reached within the hour. Calle passed its separate level and vocabulary checks. Human difficulty here remains a concern. Of 652 clip starts, I found no overlap longer than 65 ms. A hub announcement, *La Puerta Estrecha*, was cut short when the driver entered Carriles at about 41:14. This was a place name, not an opening target.
+
+The release course films reached all 40 exits with 679 spoken decisions in order. On the actual preview, WebKit passed Frases at all ten levels with its constituent-word check. The old-save and lock tests passed again. The Mac preview runs at http://localhost:8169/ and the same-Wi-Fi address at publication was http://192.168.1.126:8169/. I verified the HTML, both scripts, CSS, service worker and web manifest against the static build over both addresses.
