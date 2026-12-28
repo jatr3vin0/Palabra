@@ -68,6 +68,7 @@ async function run() {
               const word=document.querySelector("[data-now]").dataset.now;
               [...document.querySelectorAll("[data-find]")].find(b=>(b.dataset.find===word)!==wrong).click();
             },!i);
+            if (!i) await require("./lesson-miss.cjs")(p, state.buttons.find(w=>w!==state.word), state.word, path.join(shots,(wide?"l":"p")+n));
             await p.waitForFunction(()=>!document.querySelector("[data-meet]") || document.querySelector(".meet-yes"),null,{polling:2,timeout:6000});
             if (!i && !await p.locator(".meet-yes").count() && n>1) throw Error("No correction");
           }

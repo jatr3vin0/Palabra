@@ -27,6 +27,11 @@ const cases = [
       const viewport = wide ? { width: 741, height: 323 } : { width: 393, height: 750 };
       const p = await browser.newPage({ viewport, hasTouch: true, isMobile: true, serviceWorkers: "block" });
       const errors = [];
+      // Exercise the optional vibration API and its absence on separate phones.
+      if (wide) await p.addInitScript(() => {
+        window.pulses = [];
+        Object.defineProperty(navigator, "vibrate", { value: ms => pulses.push(ms) });
+      });
       p.on("pageerror", (e) => errors.push(e.message));
       await p.goto(process.env.QUEST_URL);
       await p.waitForFunction(() => window.__quest);
@@ -120,8 +125,9 @@ const cases = [
         await p.touchscreen.tap(...live);
         frames.push([file, Date.now() - t, tag, target.name, now.opts.length]);
         if (miss) {
-          await p.waitForTimeout(650);
-          await p.screenshot({ path: out + "/" + file + "-wrong.jpg", quality: 78 });
+          await require("./lesson-miss.cjs")(p, target.name, wrong, out + "/" + file);
+          if (wide && !await p.evaluate(() => pulses.length === 1 && pulses[0] > 0 && pulses[0] <= 100))
+            errors.push("Expected one short vibration");
         } else if (now.phase === "recap") {
           await p.waitForTimeout(285);
           await p.screenshot({ path: out + "/" + file + "-fly.jpg", quality: 78 });

@@ -40,6 +40,13 @@ const ACT: Record<string, (t: number) => Pose> = {
   baja: (t) => { const k = 1 - S2(t, 1.8); return { p: Math.floor(t * 5) % 2 ? POSES.climbA : POSES.climbB, x: 0, y: -k * 84, face: 1, thing: ["ladder", 6, 14, 250] }; },
   gira: (t) => ({ ...idle, p: [POSES.idle, { view: "front", f: 1 } as HeroPose, POSES.idle, { view: "rear", f: 8 } as HeroPose][Math.floor(t * 9) % 4], face: Math.floor(t * 9) % 4 === 2 ? -1 : 1 }),
 };
+// Leave the selected card visible for one beat before showing and saying the answer.
+const MISS_MS = 520;
+function signalMiss() {
+  sfx("bad");
+  try { navigator.vibrate?.(60); } catch { /* Optional on embedded browsers. */ }
+}
+
 const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 7px #ffffffaa,0 0 34px 8px #ffe27a;filter:brightness(1.35)}}
 .meet-lit{animation:meet-lit 1s ease-in-out infinite}@keyframes meet-lit{0%,100%{background:#ffc538;color:#10204f}50%{background:#ffe47c;color:#10204f;box-shadow:0 0 0 4px #fff,0 0 20px #ffc538}}
 .meet-deal{animation:meet-deal .23s ease-out both}@keyframes meet-deal{from{opacity:.52}}
@@ -50,11 +57,13 @@ const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-l
 .meet-speaker[data-voice=generating] svg{animation:meet-wave .45s ease-in-out infinite alternate}
 @keyframes meet-wave{0%{opacity:.28}100%{opacity:1}}
 .meet-no,.meet-yes{position:relative;z-index:1}
-.meet-no::after,.meet-yes::after{content:"";position:absolute;top:2%;right:2%;width:30%;aspect-ratio:1;border:3px solid white;border-radius:50%;box-shadow:0 3px 10px #09183670;background:#087755}
+.meet-no::after,.meet-yes::after{content:"";position:absolute;top:-2%;right:-2%;width:24%;aspect-ratio:1;border:3px solid white;border-radius:50%;box-shadow:0 3px 10px #09183670;background:#087755}
 .meet-no::after{background:#bb183a}
-.meet-yes::before,.meet-no::before{content:"";position:absolute;top:2%;right:2%;width:30%;aspect-ratio:1;z-index:1;background:white;clip-path:polygon(17% 50%,28% 39%,43% 53%,72% 24%,83% 35%,43% 76%)}
+.meet-yes::before,.meet-no::before{content:"";position:absolute;top:-2%;right:-2%;width:24%;aspect-ratio:1;z-index:1;background:white;clip-path:polygon(17% 50%,28% 39%,43% 53%,72% 24%,83% 35%,43% 76%)}
 .meet-no::before{clip-path:polygon(20% 31%,31% 20%,50% 39%,69% 20%,80% 31%,61% 50%,80% 69%,69% 80%,50% 61%,31% 80%,20% 69%,39% 50%)}
-.meet-no{animation:meet-no .4s ease both}@keyframes meet-no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.meet-no{box-shadow:0 0 0 6px #ff3455,0 0 32px #ff2349;animation:meet-no .4s ease both}
+@keyframes meet-no{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.meet-no{animation:none}}
 .meet-yes{animation:meet-yes .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes meet-yes{40%{transform:translateY(-6px) scale(1.07);box-shadow:0 0 30px #7effb4}}`;
 const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_0_18px_rgba(80,220,255,.35)]";
 /** Says it and tells when it is over; a phone that cannot speak yet never holds the lesson up. */
@@ -234,7 +243,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const previous = useRef<Word[]>([]), missed = useRef(new Set<string>()), locked = useRef(false);
   useEffect(() => { warmPics(deck.map(picOf)); }, [deck]);
   const order = useMemo(() => (["basics", "see", "find", "how", "recap"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : p==="recap" ? L.pack && L.pack.words.length>cards.length && L.pack.review.length : L.how.length)), [L, quiz]);
-  const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
+  const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [showAnswer, setShowAnswer] = useState(false), [lit, setLit] = useState(-1);
   const live = useRef(true), done = useRef(false);
   useEffect(() => { live.current = true; return () => { live.current = false; if (!done.current) stopSpeaking(); }; }, []);
   // finish/exit already stopped the lesson. A second stop on unmount would cut the game’s first call.
@@ -319,7 +328,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   useLayoutEffect(() => {
     if (phase !== "find") return;
     pending.current = null; heard.current = false;
-    locked.current = false; setMiss(null); setSlips(0); setHit(false);
+    locked.current = false; setMiss(null); setShowAnswer(false);
     previous.current = options;
     let stop = () => {};
     const id = window.setTimeout(() => {
@@ -345,13 +354,15 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (!right) {
       missed.current.add(ask.id);
       quiz.push(ask);
-      sfx("bad"); setMiss(w.id); setSlips(1);
+      setMiss(w.id); signalMiss();
       window.setTimeout(() => {
-        if (live.current && !done.current) speak(ask.es, () => window.setTimeout(advance, 650));
-      }, 260);
+        if (!live.current || done.current) return;
+        setMiss(null); setShowAnswer(true);
+        speak(ask.es, () => window.setTimeout(advance, 650));
+      }, MISS_MS);
       return;
     }
-    sfx("good"); setHit(true); window.setTimeout(advance, 700);
+    sfx("good"); setShowAnswer(true); window.setTimeout(advance, 700);
   };
   const choose = useRef(pick); choose.current = pick;
   const repeat = () => {
@@ -406,7 +417,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
           <button className={`flex min-h-[56px] shrink-0 items-center justify-center rounded-[26px] px-3 active:scale-95 ${glass}`} onClick={repeat}><CallIcon /></button>
           <div className="grid gap-3" style={{gridTemplateColumns: `repeat(${cols}, ${edge}px)`}}>
             {options.map(w => (
-              <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[22%] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[5px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "meet-yes bg-amber-100 ring-[5px] ring-amber-300" : "bg-white active:scale-95"}`} style={{width: edge, height: edge}} onClick={() => pick(w)}>{face(w, edge * .88)}</button>
+              <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[22%] shadow-xl ${showAnswer && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[5px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : "bg-white active:scale-95"}`} style={{width: edge, height: edge}} onClick={() => pick(w)}>{face(w, edge * .88)}</button>
             ))}
           </div>
         </div>
@@ -493,7 +504,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     return {line,seats};
   });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
+  const [correcting,setCorrecting]=useState(false);
   const {line,seats}=deck, word=line[step], won=picked===word;
+  const rejected=won||correcting ? undefined : picked;
   const count=pack.words.length-new Set(line.slice(step+Number(won))).size;
   const full=won && count===pack.words.length;
   const wide=width>height, cols=Math.min(wide?3:2,seats.length);
@@ -528,7 +541,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       if(step+1===line.length){finish();return;}
       const refill=line.slice(step+1).find(t=>!seats.includes(t)) ?? pack.words.find(t=>!seats.includes(t));
       if(refill) seats[seats.indexOf(word)]=refill;
-      setPicked(undefined); advance(step+1);
+      setPicked(undefined); setCorrecting(false); advance(step+1);
     };
     if(hit){
       sfx("coin");
@@ -538,10 +551,11 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
         timer.current=window.setTimeout(next,480);
       },560);
     } else {
-      sfx("bad");
+      signalMiss();
       timer.current=window.setTimeout(()=>{
+        setCorrecting(true);
         cancel.current=speak(word.es,()=>{timer.current=window.setTimeout(next,520);});
-      },300);
+      },MISS_MS);
     }
   }
   const card=(w:Word,n:number)=>w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
@@ -586,13 +600,13 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
           e.currentTarget.style.setProperty("--dy",b.y+b.height/2-c.y-c.height/2+"px");
           pick(w);
         }}
-        className="relative flex items-center justify-center bg-white active:scale-95"
-        style={{width:edge,height:edge,borderRadius:edge*.2,boxShadow:"0 5px 0 #b6d6ef,0 10px 18px #05164066",
-          zIndex:won&&w===word?2:0,animation:won&&w===word?"packFly .52s both":picked===w?"meet-no .4s both":"packBloom .25s both"}}>
+        className={"relative flex items-center justify-center bg-white active:scale-95"+(rejected===w?" meet-no":"")}
+        style={{width:edge,height:edge,borderRadius:edge*.2,boxShadow:rejected===w?undefined:"0 5px 0 #b6d6ef,0 10px 18px #05164066",
+          zIndex:won&&w===word?2:undefined,animation:won&&w===word?"packFly .52s both":picked===w?undefined:"packBloom .25s both"}}>
         {card(w,edge*.89)}
       </button>)}
     </div>
-    {picked&&!won&&<div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60">
+    {correcting&&<div data-correction={word.es} className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60">
       <div className="flex flex-col items-center rounded-[32px] bg-white p-3 font-black text-teal-900" style={{animation:"packBloom .3s both",boxShadow:"0 0 0 7px #63ffca,0 0 52px #00f8b0",fontSize:Math.min(32,width*1.4/word.es.length)}}>
         {card(word,Math.min(width*.64,height*.55))}{word.emoji&&word.es}
       </div>
