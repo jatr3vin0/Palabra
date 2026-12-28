@@ -4,6 +4,7 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
+import { phonePin, setPhonePin } from "./players";
 import { Line } from "./Told";
 import { T, sayAs } from "./spoken";
 import { speakSpanish } from "~/lib/voice";
@@ -17,7 +18,7 @@ import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, route } from "./store";
-import { E, events, flushEngage, now, saveEngage, weekKey } from "./engage/state";
+import { E, events, now, saveEngage, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
 import { craft, goldenActive, type Grant } from "./engage/rewards";
@@ -377,27 +378,31 @@ export function EraseButton({ all = false }: { all?: boolean }) {
 }
 
 // ---------------------------------------------------------------- parent panel (PIN-gated)
+/** A question a small child cannot answer: it stands before a new PIN, and it is the way back in when the PIN was forgotten (or a child made one up). */
+const sum = () => { const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 7); return { a, b, is: String(a * b) }; };
 export function ParentPanel({ onClose }: { onClose: () => void }) {
-  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
-  const has = !!e.parent.pin;
-  useEffect(() => { speakSpanish(has ? "Para padres" : "Crea un PIN"); }, []);
-
+  const e = E(), old = phonePin(e.parent.pin), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
+  const [step, go] = useState<"pin" | "sum" | "new">(old ? "pin" : "sum"), [q, ask] = useState(sum);
+  useEffect(() => { speakSpanish(step === "new" ? "Crea un PIN" : "Para padres"); }, [step]);
+  const long = step === "sum" ? q.is.length : 4;
   const key = (d: string) => {
-    const p = (pin + d).slice(0, 4); setPin(p); setMsg("");
-    if (p.length < 4) return;
-    if (!has) { e.parent.pin = p; flushEngage(); setAuthed(true); setPin(""); }
-    else if (p === e.parent.pin) { setAuthed(true); setPin(""); }
-    else { speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); setPin(""); }
+    const p = (pin + d).slice(0, long); setPin(p); setMsg("");
+    if (p.length < long) return;
+    setPin("");
+    if (step === "sum") { if (p === q.is) go("new"); else { ask(sum()); setMsg("✕"); } }
+    else if (step === "new") { setPhonePin(p); setAuthed(true); }
+    else if (p === old) setAuthed(true);
+    else { speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); }
   };
   if (!authed) {
     return (
       <Card>
-        <div className="text-center"><div className="text-[56px]">👪</div><div className="text-[34px] font-extrabold text-slate-800">{has ? "Para padres" : "Crea un PIN"}</div>
-          
-          <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{"●".repeat(pin.length)}{"○".repeat(4 - pin.length)}</div>
+        <div className="text-center"><div className="text-[56px]">👪</div><div className="text-[34px] font-extrabold text-slate-800">{step === "new" ? "Crea un PIN" : "Para padres"}</div>
+          {step === "sum" && <div data-sum className="mt-1 text-[44px] font-extrabold tabular-nums text-indigo-800">{q.a} × {q.b} =</div>}
+          <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{step === "sum" ? pin.padEnd(long, "_") : "●".repeat(pin.length) + "○".repeat(4 - pin.length)}</div>
           {msg && <div className="text-[22px] font-bold text-rose-600">{msg}</div>}
-          <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
-            <button key={i} className={`${B2} !px-0 !py-3`} onClick={() => (d === "⌫" ? setPin(pin.slice(0, -1)) : key(d))}>{d}</button>))}</div>
+          <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", step === "pin" ? "?" : "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
+            <button key={i} data-key={d} className={`${B2} !px-0 !py-3`} onClick={() => { if (d === "⌫") setPin(pin.slice(0, -1)); else if (d === "?") { setPin(""); setMsg(""); go("sum"); } else key(d); }}>{d}</button>))}</div>
           <div className="mt-3"><button className={B2} onClick={onClose}>Volver</button></div></div>
       </Card>
     );

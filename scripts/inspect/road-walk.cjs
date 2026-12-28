@@ -34,7 +34,7 @@ function play({offset,skip,slips}){
  function mistake(i){
   if(!slips)return (i+offset)%5===0
   slips=(Math.imul(slips,1664525)+1013904223)>>>0
-  return slips/4294967296<.2
+  return slips/4294967296<(window.slipRate??.2)
  }
  const memory=new Map(JSON.parse(sessionStorage.getItem('word-images')||'[]'))
  const pad=name=>document.querySelector('[aria-label="'+name+'"]')
@@ -228,4 +228,5 @@ async function trip(){
   }
  }finally{await browser.close()}
 }
-trip().catch(e=>{console.error(e);process.exitCode=1})
+if(require.main===module)trip().catch(e=>{console.error(e);process.exitCode=1})
+module.exports={thumb:play} // family-year.cjs walks with the same thumb

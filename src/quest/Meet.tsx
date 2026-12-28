@@ -539,8 +539,11 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     setPicked(w);
     const next=()=>{
       if(step+1===line.length){finish();return;}
-      const refill=line.slice(step+1).find(t=>!seats.includes(t)) ?? pack.words.find(t=>!seats.includes(t));
-      if(refill) seats[seats.indexOf(word)]=refill;
+      // The next word asked must always lie on the table. A missed word that comes back keeps its place until another asked word needs it:
+      // before, missing the LAST word took its picture away and asked for it for ever.
+      const rest=line.slice(step+1);
+      const refill=rest.find(t=>!seats.includes(t)) ?? (rest.includes(word) ? undefined : pack.words.find(t=>!seats.includes(t)));
+      if(refill && seats.includes(word)) seats[seats.indexOf(word)]=refill;
       setPicked(undefined); setCorrecting(false); advance(step+1);
     };
     if(hit){

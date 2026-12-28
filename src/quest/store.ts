@@ -7,6 +7,7 @@
 import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
 import { put } from "./keep";
+import { key } from "./players";
 export { clash } from "./clash";
 import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
@@ -59,7 +60,7 @@ const SK = "palabra.quest.save.v1";
 function read<T>(k: string, fresh: () => T): T {
   if (typeof localStorage === "undefined") return fresh();
   try {
-    const raw = localStorage.getItem(k);
+    const raw = localStorage.getItem(key(k));
     if (!raw) return fresh();
     const v = JSON.parse(raw);
     return v && typeof v === "object" ? v : fresh();

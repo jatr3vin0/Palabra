@@ -56,12 +56,14 @@ import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
-import { AlbumPanel, CardBack, ChestReveal, EraseButton, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
+import { AlbumPanel, CardBack, ChestReveal, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
 import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
-import { E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
+import { dayKey, E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
+import { PlayersPage, playAs } from "./WhoPlays";
+import { players, signOf, who } from "./players";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
@@ -142,7 +144,7 @@ export function QuestApp(): ReactNode {
   const [letter, setLetter] = useState(false);
   const [featuredNow, setFeaturedNow] = useState(false);
   const toasts = useToasts();
-  const dailyChecked = useRef(false);
+  const dailyChecked = useRef("");
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
@@ -177,7 +179,7 @@ export function QuestApp(): ReactNode {
     setStation(null);
     setBarrier(null);
     setMeet(null);
-    if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
+    if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
     returnVillage.current = null;
     setVill(null);
     setPathRun(null);
@@ -606,6 +608,23 @@ export function QuestApp(): ReactNode {
       onGo={() => { close(); if (n.kind === "end") goHub(); else doNext(n); }} />;
   };
   const exitGame = () => { stopSpeaking(); goHub(); };
+  // A phone is put down and somebody else picks it up. The page is still the old one, perhaps from yesterday: ask who plays, and greet the new day.
+  const [people, setPeople] = useState(false), back = useRef<{ left: number; ask: boolean }>({ left: 0, ask: false });
+  const calm = useRef(false); calm.current = showHubControls && !people && !chestQ.length;
+  const welcome = useCallback(() => {
+    if (!calm.current) return;
+    if (back.current.ask) { back.current.ask = false; hub.current?.setFrozen(true); setPeople(true); }
+    else if (dailyChecked.current !== dayKey()) goHub();
+  }, [goHub]);
+  useEffect(() => {
+    const seen = () => {
+      if (document.visibilityState === "hidden") { back.current.left = Date.now(); return; }
+      if (back.current.left && Math.abs(Date.now() - back.current.left) > 10 * 60e3 && players().length > 1) back.current.ask = true;
+      welcome();
+    };
+    document.addEventListener("visibilitychange", seen); return () => document.removeEventListener("visibilitychange", seen);
+  }, [welcome]);
+  useEffect(() => { if (showHubControls) welcome(); }, [showHubControls, welcome]);
 
   return (
     <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
@@ -687,7 +706,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); goHub(); doNext(nextStep()); }} />}
+            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { S().stage = 0; commit(); goHub(); doNext(nextStep()); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
@@ -737,6 +756,9 @@ export function QuestApp(): ReactNode {
               </>
             )}
 
+            {people && createPortal(<PlayersPage onGo={(id) => { if (id === who()) { setPeople(false); hub.current?.setFrozen(false); if (dailyChecked.current !== dayKey()) goHub(); } else { stopSpeaking(); playAs(id); } }}
+              onClose={() => { setPeople(false); hub.current?.setFrozen(false); }} />, document.body)}
+
             {/* ------------------------------------------------ HUB HUD */}
             {showHubControls && (
               <Joystick size={132} className="bottom-[78px] left-3" onChange={(x, y) => hub.current?.setStick(wide ? -x : y)} />
@@ -760,6 +782,7 @@ export function QuestApp(): ReactNode {
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
+                {players().length > 1 && <button aria-label="¿Quién juega?" data-who className="pointer-events-auto absolute left-3 top-[116px] grid h-[88px] w-[88px] place-items-center rounded-full bg-white/90 shadow-[0_5px_0_rgba(0,0,0,.25)] ring-4 ring-amber-300 active:translate-y-[2px]" onClick={() => { setPeople(true); hub.current?.setFrozen(true); }}><Pic e={pictureOf(signOf(who()))} px={66} /></button>}
                 <div className="absolute bottom-5 left-[152px] right-4 flex justify-end [[data-wide]_&]:left-[36%] [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
               </>
             )}
@@ -1005,7 +1028,7 @@ export function QuestApp(): ReactNode {
             {bakery && <Bakery wide={wide} say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (
-              <SettingsPanel wide={wide} refresh={re} onParents={() => { setSettings(false); setParent(true); }}
+              <SettingsPanel wide={wide} refresh={re} onPeople={() => { setSettings(false); setPeople(true); }} onParents={() => { setSettings(false); setParent(true); }}
                 onClose={() => { setSettings(false); hub.current?.setFrozen(false); }} />
             )}
           </div>
@@ -1015,7 +1038,7 @@ export function QuestApp(): ReactNode {
   );
 }
 
-function SettingsPanel({ wide, refresh, onParents, onClose }: { wide: boolean; refresh: () => void; onParents: () => void; onClose: () => void }) {
+function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: boolean; refresh: () => void; onPeople: () => void; onParents: () => void; onClose: () => void }) {
   const s = S();
   const [credits, showCredits] = useState(false);
   const change = (line: string, sample = false) => {
@@ -1069,7 +1092,7 @@ function SettingsPanel({ wide, refresh, onParents, onClose }: { wide: boolean; r
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
           <button className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onParents}><Pic e="👪" px={64} />Padres</button>
           {!wide && <HomeButton className="!px-3" />}
-          {!engageState().parent.pin && <EraseButton />}
+          <button data-people className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onPeople}><HeroPic face className="h-[64px] w-[64px] rounded-full" />¿Quién juega?</button>
         </div>
       </div>
     </JourneyPanel>
@@ -1153,7 +1176,7 @@ function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: numbe
   return <canvas ref={ref} width={220} height={440} className="min-h-0 w-full flex-1 object-contain object-bottom" />;
 }
 
-function Title({ onStart }: { onStart: () => void }) {
+function Title({ onStart, onPeople }: { onStart: () => void; /** others play on this phone already: the way back to them */ onPeople?: () => void }) {
   const [who, choose] = useState<"boy" | "girl" | null>(null), [skin, tint] = useState(S().skin);
   useEffect(() => {
     for (const path of ["bg/g1", "bg/ter-meadow", "art/star", "art/chest", "art/chestopen", "art/coin"]) artPic(path);
@@ -1166,6 +1189,7 @@ function Title({ onStart }: { onStart: () => void }) {
   };
   return (
     <div className="pal-title pointer-events-auto absolute inset-0 grid items-center text-center text-white">
+      {onPeople && <button aria-label="Volver" data-close className="absolute left-4 top-4 z-10 h-[88px] w-[88px] rounded-full bg-white text-[36px] font-black text-slate-800 shadow-[0_5px_0_rgba(0,0,0,.25)] active:translate-y-[2px]" onClick={onPeople}>◀</button>}
       <div className="pal-logo">
         <div className="font-black leading-none" onClick={() => say("Palabra")}>Palabra</div>
         <div className="pal-subtitle">

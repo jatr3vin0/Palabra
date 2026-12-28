@@ -78199,6 +78199,18 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/5d74f101627a36c11e96172b6a5de195d97691c3.mp3": {
+"text": "Jugador nuevo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8e1d59112e70c118e45074c19310c355d734ac8c.mp3": {
+"text": "¿Quién juega?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
