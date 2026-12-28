@@ -797,10 +797,7 @@ export const carrera: GameDef = mission({
             const X = lane(i) + bend(fuelY),
               w = rd.options[i];
             if (!w) continue;
-            oval(g, X + 5, fuelY + 11, 71, 68, "#0006");
-            oval(g, X, fuelY, 68, 68, ctx.hintOn && w === rd.target ? "#ffdc67" : "#22baba");
-            oval(g, X, fuelY, 60, 60, "#fff");
-            ctx.item(g, w, rd.mode, X, fuelY, 108, { box: 115 });
+            ctx.item(g, w, rd.mode, X, fuelY, 108, { box: 115, hl: +(ctx.hintOn && w === rd.target) });
           }
         }
         if (queued) ring(g, 622, 224, 25, paint);

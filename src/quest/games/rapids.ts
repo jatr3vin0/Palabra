@@ -363,9 +363,10 @@ export function rapids(c: GameCtx) {
               line(g, u + d * 24, top + 18, u, top, "#acffff", 8);
             }
           }
-          // Takeoff commits the choice. Fold the badges back into the
-          // stones as the runner crosses them. Keep the chosen rim lit.
-          if (flight < 0.1) c.item(g, w, call.mode, u, y, 117, { box: 126, hl: +(c.hintOn && w === call.target) });
+          // Keep the chosen cargo on the landing stone all the way to contact.
+          if (!flight || lane === k) {
+            c.item(g, w, call.mode, u, y, 117, { box: 126, hl: +(c.hintOn && w === call.target) });
+          }
         } else if (y < v) {
           // The upstream course becomes interactive after takeoff. Separate it
           // visually from the three landing stones until the player commits.

@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [parachute loads, landing bays]
+import { artPic } from "../art";
 import { art, floor } from "./paint";
 import { across, stage } from "../stage";
 import { navigate, chosen } from "./listening";
@@ -7,8 +8,9 @@ import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
+import { paintObject } from "../objects";
 import { clamp } from "../draw";
-import { slab, line, oval, ring, retain, type G } from "./field";
+import { actor, slab, line, oval, ring, retain, type G } from "./field";
 export const aviones: GameDef = {
   id: "aviones",
   mechanic: "vertical-shooter-planes",
@@ -73,6 +75,7 @@ function plane(g: G, x: number, y: number, size: number, col: string, bank = 0, 
 }
 export function crossing(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  if (radio) artPic("art/e-parachute");
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const flyers: Plane[] = [],
     shots: Dot[] = [],
@@ -100,6 +103,9 @@ export function crossing(c: GameCtx, radio = false) {
   const look = 3.2 * Math.max(1, c.speed);
   const bombHeight = (j: number) => Math.min(477, rescueY - 86) - j * 79;
   let stop = 0, shock = 0, salvo = 0, recharge = 0;
+  // Cargo physically transfers to a wingman. Once both are flying, each
+  // extra delivery powers a pair of outward shots during the next sortie.
+  let cargo = "", fan = 0;
   let sortie = 0,
     bombX = 0,
     rescueY = 0,
@@ -275,6 +281,8 @@ export function crossing(c: GameCtx, radio = false) {
       }
       c.answer(ok, x, y);
       if (ok) {
+        cargo = drop.mode === "w2p" ? w.emoji : "";
+        fan = escort === 2 ? 4.2 : 0;
         sortie = 1.5;
         c.sfx("jet", { vol: 0.48, pan: pan(x) });
         bombX = 125 + 235 * i;
@@ -287,6 +295,7 @@ export function crossing(c: GameCtx, radio = false) {
         hull = 3;
         escort = Math.min(2, escort + 1);
       } else {
+        fan = 0;
         smoke = 1.2;
         stop = 0.046;
         shock = 0.22;
@@ -318,6 +327,7 @@ export function crossing(c: GameCtx, radio = false) {
       return;
     }
     t += dt;
+    fan = Math.max(0,fan-dt);
     smoke -= dt;
     rescueHeart = Math.max(0, rescueHeart - dt / (1.05 * c.speed));
     flare -= dt;
@@ -461,6 +471,9 @@ export function crossing(c: GameCtx, radio = false) {
         c.sfx("zap", { vol: 0.31, pan: pan(x), pitch: -5 });
       }
       shots.push({ x, y: y - 38, vx: 0, vy: -894 });
+      if (fan && !drop && escort === 2) {
+        shots.push({ x: x-22, y: y-29, vx:-230, vy:-834 }, { x: x+22, y: y-29, vx:230, vy:-834 });
+      }
       for (let j = 0; j < escort; j++) shots.push({ x: wing(j), y, vx: 0, vy: -880 });
     }
     for (const a of flyers) {
@@ -507,6 +520,7 @@ export function crossing(c: GameCtx, radio = false) {
     }
 
     for (const s of shots) {
+      s.x += dt*s.vx;
       s.y += dt * s.vy;
       if (drop && s.y < dy + 81) {
         s.y = 0;
@@ -677,13 +691,21 @@ export function crossing(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 12, 12, "#ff5c40");
       oval(g, a.x, a.y, 6, 6, "#fffc8c");
     }
-    for (const s of shots) line(g, s.x, s.y, s.x, s.y + 26, "#faffb6", 7);
+    for (const s of shots) {
+      if (s.vx) line(g,s.x,s.y,s.x-s.vx*.04,s.y+33,"#1bbbee",13);
+      line(g, s.x, s.y, s.x-s.vx*.03, s.y + 26, s.vx ? "#bcfffe" : "#faffb6", 7);
+    }
     if (sweep > 0) {
       line(g, 0, sweep, 720, sweep, "#ef4b5e", 18);
       line(g, 0, sweep, 720, sweep, "#ffebb4", 6);
       text(g, "↻", 360, sweep + 43, 54);
     }
     for (let j = 0; j < escort; j++) plane(g, wing(j), y + 43, 0.48, "#ffe479");
+    if (cargo && sortie > .94 && escort > 0) {
+      const f = (1.5-sortie)/.56;
+      const u = bombX+(wing(escort-1)-bombX)*f, v = rescueY+(y+43-rescueY)*f-77*Math.sin(Math.PI*f);
+      paintObject(g,cargo,"cargo",u,v,95*(1-f),t,false);
+    }
     if (smoke > 0)
       for (let k = 0; k < 5; k++)
         oval(g, x + 12 * Math.sin(k + t * 18), y + 44 + k * 16, 11 + k * 3, 13 + k * 3, "#401b27ab");
@@ -700,7 +722,19 @@ export function crossing(c: GameCtx, radio = false) {
     if (drop && !landing)
       drop.options.forEach((w, i) => {
         const u = 125 + i * 235;
-        art(g, "e-parachute", u, dy - 54, 148, { rot: 0.07 * Math.sin(t * 3 + i) });
+        const sway = 7 * Math.sin(t * 3 + i);
+        // Keep the suspension lines on the canopy when the board widens.
+        actor(g,u,dy);
+        for (let side = -1; side <= 1; side += 2) {
+          line(g,u+sway+side*55,dy-65,u+side*14,dy-8,"#58381d",5);
+          line(g,u+sway+side*55,dy-65,u+side*14,dy-8,"#fff1bb",2);
+        }
+        if (!art(g, "e-parachute", u+sway, dy - 65, 148, { rot: sway*.01 })) {
+          g.beginPath(); g.arc(u+sway,dy-61,62,Math.PI,2*Math.PI);
+          g.fillStyle="#ff6441"; g.fill();
+          line(g,u+sway-61,dy-62,u+sway+61,dy-62,"#ffd669",6);
+        }
+        g.restore();
         c.item(g, w, drop!.mode, u, dy, stage.wide ? 99 : 100, { box: 130, hl: +(c.hintOn && w === drop!.target) });
       });
     slab(g, 20, 155, 680, 51, "#112e4f", 18);
@@ -775,6 +809,7 @@ export function crossing(c: GameCtx, radio = false) {
       kills,
       clears,
       escort,
+      fan,
       spin,
       loops,
       sweep,

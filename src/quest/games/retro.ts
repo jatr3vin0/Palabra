@@ -7,7 +7,7 @@ import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
-import { backdrop, card, clamp, txt } from "../draw";
+import { backdrop, clamp, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 
@@ -651,13 +651,7 @@ export const barriles: GameDef = mission({
         g.restore();
         for (const q of prizes) {
           if (q.got) continue;
-          card(g, q.x - 52, GY[q.L] - 112, 104, 104, {
-            fill: "#fff",
-            fill2: "#ffe9b0",
-            r: 16,
-            glow: ctx.hintOn && q.w.id === rd.target.id ? "#ffd93d" : undefined,
-          });
-          ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 99, { box: 100 });
+          ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 99, { box: 100, hl: +(ctx.hintOn && q.w.id === rd.target.id) });
         }
         for (const q of prizes)
           if (!q.got && q.L === P.L && !P.climbing && Math.abs(q.x - P.x) < 120)
@@ -1391,14 +1385,9 @@ export const tuberias: GameDef = mission({
           }
           g.restore();
           if (wait > 0) continue;
-          card(g, e.x - 48, e.y - 140, 96, 84, {
-            fill: "#fff",
-            fill2: "#e6f0ff",
-            r: 14,
-            alpha: e.gone > 0 ? 0.5 : 1,
-            glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined,
+          ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 92, {
+            box: 94, alpha: e.gone > 0 ? 0.5 : 1, hl: +(ctx.hintOn && e.w.id === rd.target.id),
           });
-          ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 92, { box: 94 });
           if (e.stun > 0)
             txt(g, String(Math.ceil(e.stun)), e.x, e.y, { size: 22, color: "#fff", stroke: "#173844", sw: 5 });
           if (ctx.hintOn && e.w === rd.target) ring(g, e.x, e.y, 46, "#9cffe1", 0.55);
@@ -2188,7 +2177,10 @@ export const comando: GameDef = mission({
         for (const e of rb) {
           if (e.delay > 0 || (e.dead > 0 && !(missed && e.w === rd.target))) continue;
           const y = e.y - 132;
-          card(g, e.x - 54, y - 54, 108, 108, { fill: "#fff", fill2: "#e6f0ff", r: 18 });
+          // The robot projects its own weak point. The reticle follows the robot.
+          g.fillStyle = "#60efff65";
+          g.beginPath(); g.moveTo(e.x, y + 98);
+          g.lineTo(e.x - 32, y + 21); g.lineTo(e.x + 32, y + 21); g.fill();
           ctx.item(g, e.w, rd.mode, e.x, y, 101, { box: 104, hl: +((ctx.hintOn || missed) && e.w.id === rd.target.id) });
           if (aiming && rb[focus] === e) ring(g, e.x, y, 65, "#ffe270");
         }

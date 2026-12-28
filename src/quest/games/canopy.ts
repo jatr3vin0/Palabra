@@ -925,8 +925,8 @@ export function canopy(c: GameCtx, radio = false) {
           w = signal.options[(i+3-shift)%3];
         if (reveal && w !== signal.target) continue;
         if (reveal || (aimedCrate && i === focus)) ring(g, x, v, 65, reveal ? "#78ffbe" : "#ffcf57");
-        slab(g, x - 55, v - 54, 110, 108, "#197f80");
-        line(g, x - 49, v - 52, x + 49, v - 52, "#f5cb5b", 6);
+        slab(g, x - 52, v + 38, 104, 14, "#105650", 6);
+        line(g, x - 47, v + 38, x + 47, v + 38, "#f5cb5b", 5);
         c.item(g, w, signal.mode, x, v, 98, { box: 105, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();

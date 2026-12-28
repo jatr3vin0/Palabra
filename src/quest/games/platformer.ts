@@ -1801,24 +1801,30 @@ export const aventura: GameDef = mission({
             sw: 6,
             align: "left",
           });
-        // Read the full route even before the far door scrolls into view.
+        // Tie each pickup to its actual destination. When the rest of the
+        // route is offscreen, compress the spacing at the edge in world order.
         if (gt?.active && gt.rd && !gt.solved && !vault) {
           const symbol = gt.type === "bloques" ? "↑" : gt.type === "puertas" ? "▲" : "↓";
+          let left = stage.l + 88;
           for (let i = 0; i < 3; i++) {
-            const w = gt.rd.options[i],
-              x = 166 + 194 * i;
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 269, 105, { hl: ctx.hintOn && w === gt.rd.target ? 1 : 0 });
-            marker(i, x, 348);
-            if (chosen(ctx) === w) {
-              g.strokeStyle = colors[i];
-              g.lineWidth = 6;
-              g.beginPath();
-              g.moveTo(x, 370);
-              const pos = gt.type === "bichos" ? lev.ens.find((e) => e.gate === gi && e.idx === i)?.x : doorX(gt, i);
-              g.lineTo(clamp((pos ?? 0) - cam, 24, 696), gt.type === "bloques" ? 460 : 590);
-              g.stroke();
-              txt(g, symbol, x + 45, 348, { size: 28, color: "#fff", stroke: "#172037", sw: 4 });
-            }
+            const w = gt.rd.options[i];
+            const enemy = gt.type === "bichos" ? lev.ens.find(e => e.gate === gi && e.idx === i) : undefined;
+            const dest = (enemy?.x ?? doorX(gt, i)) - cam;
+            const x = clamp(dest, left, stage.r - 88 - (2-i)*156);
+            left = x + 156;
+            const y = gt.type === "bloques" ? 280 : 332;
+            const end = gt.type === "bloques" ? 460 : gt.type === "puertas" ? GROUND_Y - 155 : (enemy?.y ?? GROUND_Y) - 90;
+            const selected = chosen(ctx) === w;
+            g.save();
+            g.globalAlpha = selected ? 1 : .64;
+            g.strokeStyle = colors[i];
+            g.lineWidth = selected ? 7 : 4;
+            g.beginPath(); g.moveTo(x, y+45);
+            g.lineTo(clamp(dest, stage.l+12, stage.r-12),end); g.stroke();
+            g.restore();
+            marker(i, x, y+72);
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, 105, { box: 137, hl: +(ctx.hintOn && w === gt.rd.target) });
+            if (selected) txt(g, symbol, x+42, y+72, { size: 28, color: "#fff", stroke: "#172037", sw: 4 });
           }
         }
       },
