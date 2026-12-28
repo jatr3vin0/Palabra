@@ -6,6 +6,7 @@ import { recover } from "./keep";
 import { become, mustAsk, who } from "./players";
 import { PlayersPage } from "./WhoPlays";
 import { QuestApp } from "./QuestApp";
+import { loadPaths } from "./paths/link";
 import { rereadStore } from "./store";
 
 const again = (): void => { rereadStore(); rereadEngage(); };
@@ -15,6 +16,8 @@ const ready = (): Promise<"who" | "go"> => (first ??= recover().catch((): string
 export function Quest() {
   const [at, go] = useState<"" | "who" | "go">("");
   useEffect(() => { void ready().then(go); }, []);
+  // The roads are a file of their own. Fetched early and quietly: an update that arrives while he plays can then not take the next road away.
+  useEffect(() => { if (at !== "go") return; const t = window.setTimeout(() => { loadPaths().catch(() => {}); }, 6000); return () => window.clearTimeout(t); }, [at]);
   if (at === "who") return <PlayersPage start onGo={(id) => { if (id !== who() && become(id, false)) again(); go("go"); }} />;
   return at ? <QuestApp /> : <div className="fixed inset-0 bg-slate-900" />;
 }
