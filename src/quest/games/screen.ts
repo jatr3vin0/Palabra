@@ -188,17 +188,13 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
   note("l", ((upright ? w * 0.855 : w * 0.46 - 40 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
+/** Every glass gets the whole picture and the buttons: phone, tablet and computer (a mouse presses them too, the keyboard goes on working).
+    Until 28 December a computer got a narrow upright board between two empty blue sides. */
 export function mobile() {
-  return (
-    typeof document !== "undefined" &&
-    (navigator.maxTouchPoints > 0 ||
-      "ontouchstart" in window ||
-      matchMedia("(pointer: coarse)").matches ||
-      Math.min(innerWidth, innerHeight) <= 500)
-  );
+  return typeof document !== "undefined";
 }
 /** Height of the strip with hearts and word, sideways, in real pixels. */
-const STRIP = 53;
+const STRIP = 56; // with two lines (word and meaning) the bar is 3 higher
 /** The little strip under the word with the last answer and the streak: its height in real pixels (both ways) and, upright, where the word bar ends when it has two lines. */
 const NOTE = 19, BAR = 122;
 /** Which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
@@ -215,7 +211,7 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
-  if (!mobile()) { const paint = scene.draw; scene.draw = (g) => { const m = g.getTransform(); paint(g); g.save(); g.setTransform(m); drawCaption(g, 380); g.restore(); }; return scene; }
+  if (!mobile()) return scene; // a test without a page
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
@@ -283,7 +279,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
         // Sideways: the action between the thumbs, in nearly its real shape; the same world goes on to all four edges.
         const [top, bottom, l, r] = (window as unknown as { __rows?: boolean }).__rows ? [] : [...(mine ?? WIDE[id]?.slice(0, 2) ?? []), ...(WIDE[id]?.slice(2) ?? [])], pad = padSize(w, h);
         const left = l ?? (pads ? 2 * pad + 14 : 0), right = r ?? (pads ? (pads.querySelector("[data-dir=act]") ? 2 : 1) * (pad + 8) + 8 : 0);
-        const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, strip = STRIP + note, uy = (h - strip) / (y1 - y0);
+        const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, strip = STRIP * Math.max(1, small) + note, uy = (h - strip) / (y1 - y0);
         Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - strip / uy, b: y1, free: y0, note: y0 - (note / 2 + 1) / uy, noteX: (w * 0.73 - left) / ux, noteK: small / uy });
       }
       glow.style.display = deck ? "" : "none";
