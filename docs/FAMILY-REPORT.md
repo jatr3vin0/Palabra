@@ -101,6 +101,14 @@ done
 
 `turn.cjs <dir> 6` and `turn.cjs <dir> 8` run the six timed rotations. `pads.cjs <dir> A` runs the control sweep, also run it with B and C. `check-grid.cjs <out>` compares the results. It expects directories pads and pads-fixed, and full contract stdout files all-p, all-l, final-p, final-l, wfinal-p and wfinal-l with matching .status files for process exit codes. These pairs are the armor, dock and final Conecta builds in that order.
 
+## Frases, found during the screenshot review
+
+On the five-year-old’s November visit, [two wagons](../scripts/inspect/family/evidence/step/before/train-journey.jpg) said the same thing. In level 1, listen to the water sentence, tap the first wagon **Yo**, then tap the capitalized **Tengo**. The lower-case **tengo** is pronounced identically. [Both options](../scripts/inspect/family/evidence/step/before/train.jpg) were legal touch targets but the capital letter [cost a heart](../scripts/inspect/family/evidence/step/before/train-penalty.jpg).
+
+[Normal-speed reproduction](../scripts/inspect/family/train-cue.cjs) uses the actual sentence plus four existing recorded alternatives starting with the same word. The first probe with a new test ID registered one wrong answer but kept three hearts under the free-first-miss rule. For the three repeat trials I used five learned slots from the direct contract bank with those phrases. These fixtures are isolated from family saves. Each first deal produced the target. All three lost one heart and advanced zero on the capitalized wagon. [Before log](../scripts/inspect/family/evidence/step/before/train.jsonl).
+
+[The wagon picker](../src/quest/games/train.ts#L135) compared raw strings. It now skips distractors differing only by punctuation, Unicode composition or case, then tries another word in the engine options. It keeps accents, original spoken and printed forms, and repeated required syllables. No change to scoring. [After](../scripts/inspect/family/evidence/step/after/train.jpg) the only matching wagon completed that step, and finishing the sentence gave one point with all three hearts in [3/3 repeats](../scripts/inspect/family/evidence/step/after/train.jsonl). Build `ff2f624934` passed the type check and both Frases commands for levels 1–10, 70/70 each. To repeat, run `node scripts/inspect/family/train-cue.cjs /tmp/train-fixed` with the server in `QUEST_URL`. Set `BEFORE=1` only against the previous game build.
+
 ## Historical record only
 
 The results below predate this merge. The retest above supersedes them.

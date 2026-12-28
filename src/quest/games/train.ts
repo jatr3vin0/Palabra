@@ -132,13 +132,23 @@ export const frases: GameDef = mission({
       direction = 1;
       c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
       c.say(ph.es);
-      const cars = words.slice(),
-        decoy = rd.options
-          .find((w) => w.id !== ph.id)
-          ?.es.split(" ")
-          .find((w) => !words.includes(w));
-      if (decoy) cars.push(decoy);
-      for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
+      // A listener cannot distinguish Tengo from tengo or a final period.
+      // Compare only distractors. Preserve sentence spelling, accents and
+      // repeated required cars, including repeated syllables.
+      const cars = words.slice();
+      const sound = (s: string) => s.normalize("NFC").toLowerCase().replace(/\p{P}/gu, "").trim();
+      const taken = new Set(words.map(sound));
+      const add = (s: string) => {
+        const key = sound(s);
+        if (!key || taken.has(key)) return false;
+        taken.add(key);
+        cars.push(s);
+        return true;
+      };
+      for (const w of rd.options) {
+        if (w.id !== ph.id && w.es.split(" ").some(add)) break;
+      }
+      for (const w of rd.options) if (cars.length < 3 && w.id !== ph.id) add(w.es);
       const paint = shuffle(PAINT.slice());
       // Carry the same painting from the spoken strip onto the freight.
       // Resolve distractors too. Function words stay intact, without borrowing
