@@ -55,6 +55,10 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 35 | all, a day without signal | the old words of a lesson were partly drawn by chance, so the phone could not know which ones to fetch (5 recordings and a picture missing at stop 40) | the most urgent words come first, equal ones in a fixed order; the phone fetches exactly these. The land of the next level and the prizes are fetched too |
 | 36 | the phone link | with two players, "¿Quién juega?" stood behind the link's own menu after opening it again: nobody could get in; a new player landed in that menu; the panels had no landscape | all three repaired and played through with two players on the link itself |
 | 37 | the voice check, seven roads | the order "Séllala" leaned on the wrong syllable in 12 of 12 recordings | the orders say "Sella la hoja / la nota / el mensaje", recorded and checked |
+| 38 | worker 1, 3 of 3 phones: slow pictures, then no signal after the first minute | the child saw the written word "casa" where the house belongs: the pictures were only fetched once he stood on the map | the pictures and recordings of the first little lesson are fetched while he still chooses his pilgrim. Worker 1's own test repeated on three sizes: 3 of 3 show the house |
+| 39 | worker 1, seen by chance | the board was black for an instant when the phone was turned upright during a game (measured: 3 of 3 turns) | the board is drawn again in the same instant; new test `scripts/inspect/turn-black.cjs` |
+| 40 | worker 1 (repaired by worker 1) | after turning the phone the help and power buttons stood outside the screen for a moment (11 games, 62 to 98 levels on each phone) | they follow the row at once: 0 warnings in 550 levels on three phones |
+| 41 | worker 1 (repaired by worker 1) | the armory showed a child at the start a goal that lies twelve stops away | it shows the next step on the map as a picture, and a tap leads there |
 
 ## Reports that were not faults of the game
 
