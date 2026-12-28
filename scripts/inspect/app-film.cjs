@@ -5,7 +5,7 @@ const fs = require('fs'), pw = require('playwright'), z = require('zlib')
 const [,, o, dir, limit='3600'] = process.argv, engine = process.env.BROWSER || 'chromium'
 // TRIP=1 records finer frames around changes, through arrival at place four.
 // Seed 24 matches the recorded road controls in the paths inspector.
-const trip=!!process.env.TRIP
+const trip=!!process.env.TRIP, hands=!!process.env.HANDS
 const land = o === 'l', viewport = land ? { width:741,height:323 } : { width:393,height:750 }
 const read = f => {
   const file = 'road-game/camino/'+f
@@ -41,26 +41,12 @@ async function film() {
     }
   })
   try{
-    if(trip)await p.addInitScript(()=>{
-      window.__pathSeed=24
-      // The market also tosses one independent coin per object pair, AFTER
-      // cloning its layout. Match the inspector's .93 for just those tosses.
-      // Leave the word selector, rewards, clock and all other randomness alone.
-      // fieldCourse captures its random function before it clones the layout.
-      const clone=window.structuredClone, original=Math.random
-      let remaining=0
-      Math.random=()=>remaining>0&&remaining-- ? .93 : original()
-      window.structuredClone=function(value,...args){
-        const copy=clone.call(window,value,...args)
-        if(copy?.id===2&&Array.isArray(copy.sections)&&copy.sections.every(s=>Array.isArray(s.words))){
-          remaining=copy.sections.reduce((n,room)=>n+room.words.length,0)
-          Math.random=original
-          queueMicrotask(()=>{remaining=0})
-          window.structuredClone=clone
-        }
-        return copy
-      }
+    if(!hands)await p.addInitScript(require('../qa/course-layout.cjs'))
+    else await p.addInitScript(()=>{
+      const original=Element.prototype.setPointerCapture
+      Element.prototype.setPointerCapture=function(id){if(id!==91&&id!==92)return original.call(this,id)}
     })
+    await p.addInitScript(seed=>window.__pathSeed=seed,trip?24:1)
     await p.goto(url); await p.waitForFunction(()=>window.__quest)
     const t0=await p.evaluate(()=>performance.now())
     const frames=[], sounds=new Map(), save=async()=>{
@@ -99,7 +85,7 @@ async function film() {
             if(!st.portal)stamp(st.fresh?'show':'task',st.word,'road '+road+' '+st.task)
           }
         }
-        const target=skip&&m&&m.querySelector('[data-skip]')|| (m ? m.dataset.meet==='basics'?m.querySelector('[aria-label="'+m.dataset.now+'"]'):m.dataset.meet==='see'?m.querySelector('[data-word]'):m.dataset.meet==='find'?m.querySelector('[data-find="'+m.dataset.now+'"]'):null :
+        const target=skip&&m&&m.querySelector('[data-skip]')|| (m ? m.dataset.meet==='basics'?m.querySelector('[aria-label="'+m.dataset.now+'"]'):m.dataset.meet==='see'?m.querySelector('[data-word]'):m.dataset.meet==='recap'?m.querySelector('[data-match="'+m.dataset.now+'"]'):m.dataset.meet==='find'?m.querySelector('[data-find="'+m.dataset.now+'"]'):null :
           stage==='chest'&&!document.querySelector('[data-stage=result]')?btns.find(x=>x.ariaLabel==='Abrir'||x.innerText.includes('Genial')) :
           document.querySelector('.pal-title')?btns.find(x=>x.matches('.pal-title button')&&(q.save().gender||document.querySelector('.pal-title .pal-next')?x.innerText.includes('Empezar'):x.innerText.includes('niña'))) :
           document.querySelector('[data-stage=result] .pal-next')||document.querySelector('.pal-next'))
@@ -116,13 +102,16 @@ async function film() {
       if(id!==prev){console.log(t.toFixed(1),id,s.route,s.wins);prev=id;since=s.now;await save()}
       if(!s.road)path=0
       if(s.road&&s.ready&&s.road!==path){
-        const k=s.road-1, rows=JSON.parse(z.gunzipSync(read('replays/'+k+'.gz'))), extra=JSON.parse(read('journeys/controls.json'))[k]
-        await p.evaluate(([rows,extra,audit,market])=>{
+        const k=s.road-1
+        let tape
+        try { tape=read('replays/paired/'+k+'.gz') } catch { tape=read('replays/'+k+'.gz') }
+        const rows=JSON.parse(z.gunzipSync(tape)), extra=JSON.parse(read('journeys/controls.json'))[k]
+        await p.evaluate(([rows,extra,audit,market,hands])=>{
           window.lastPath=__path
           const run=__path.run,d=run.debug()
           // Road 3's older input recording walks into a stone. The current game also
           // needs an Action press before pushing. Time that press on the physics tick.
-          if(market){
+          if(market&&!hands){
             const game=d.game,step=game.step
             let selected=-1
             game.step=function(...args){
@@ -149,7 +138,33 @@ async function film() {
             if(row[0]<0||row.length<=2)actions.push({at:performance.now(),tap:row[0]<0?'action':'jump'})
             return row
           };return list};return a}
-          d.script(watch(rows),watch(extra))
+          if(!hands)d.script(watch(rows),watch(extra))
+          const held={},since={},wanted={}
+          function thumb(id,name){
+            const now=performance.now()
+            if(wanted[id]!==name){wanted[id]=name;since[id]=now}
+            const age=now-since[id],cycle=name==='Saltar'?800:600
+            const down=name&&age>=350&&(id===91||(age-350)%cycle<cycle-100)
+            const send=(o,type)=>o.el.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:id,bubbles:true,cancelable:true,clientX:o.x}))
+            const previous=held[id]
+            if(previous&&(!down||previous.name!==name||!previous.el.isConnected)){
+              send(previous,'pointerup');delete held[id]
+            }
+            if(!down||held[id])return
+            const cell=document.querySelector('[data-path] [aria-label="'+name+'"].pal-lit')
+            if(!cell)return
+            const r=cell.getBoundingClientRect()
+            held[id]={name,x:r.x+r.width/2,el:id===91?cell.parentElement:cell}
+            send(held[id],'pointerdown')
+            actions.push({at:now,tap:name})
+          }
+          const host=__path.link.config.host,pair=host.pair
+          let fork,attempt=0
+          host.pair=(...args)=>{
+            const options=pair(...args)
+            fork={at:performance.now(),side:options[0]?.right?-1:1,es:args[0]}
+            return options
+          }
           let wait=false,portal,last=0,phase
           function drive(){
             if(!document.querySelector('[data-path]')||__path.run!==run)return
@@ -167,12 +182,23 @@ async function film() {
               if(portal!==po||x!==window.lane_){actions.push({at:now,tap:'lane '+(x+1)});portal=po;window.lane_=x}
               po.pointer(120+240*x,700,false)
             }
-            const w=run.state().waiting
+            if(run.state().picking&&fork&&now-fork.at>1900&&now-attempt>500){
+              attempt=now
+              run.steer(fork.side)
+              actions.push({at:now,tap:'fork '+fork.es})
+            }
+            if(hands){
+              const lit=(...a)=>a.find(name=>document.querySelector('[data-path] [aria-label="'+name+'"].pal-lit'))
+              const walk=!run.state().picking&&!po&&!run.state().busy
+              thumb(91,walk&&lit('Derecha','Izquierda','Adelante'))
+              thumb(92,walk&&lit('Saltar','Acción'))
+            }
+            const w=run.state().waiting&&!run.state().picking
             if(w!==wait){wait=w;dispatchEvent(new KeyboardEvent(w?'keydown':'keyup',{key:'ArrowRight'}));if(w)actions.push({at:now,tap:'right'})}
             requestAnimationFrame(drive)
           }
           drive()
-        },[rows,extra,!!process.env.SKIP,trip&&k===2]);path=s.road
+        },[rows,extra,!!process.env.SKIP,k===2,hands]);path=s.road
       }
       const age=s.now-since
       const detail=(s.screen.split(' ')[0])+' '+(s.beat||'')+' '+s.route+' '+s.wins

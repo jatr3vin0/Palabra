@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
+async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -102,7 +102,7 @@ async function play({ id, level, test, pack, lane = 1, floor, sameSocket = false
     asking = true;
     if (
       (!fresh && this.curStage === 0) ||
-      (["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
+      (profile && id==="frases" ? !this.pack?.sentences.some(s=>s.line===r.target && s.parts.length>=3) : ["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
       (pool && !pool.includes(r.target))
     )
       throw Error("Invalid learned fixture or options");
@@ -121,7 +121,9 @@ async function play({ id, level, test, pack, lane = 1, floor, sameSocket = false
     return r;
   };
   try {
-    if (lesson) {
+    if(profile) {
+      await window.openPack({profile,id,level});
+    } else if (lesson) {
       q.fresh(0);
       q.setRoute(level < 6 ? 0 : 39);
       q.save().muted=true;
