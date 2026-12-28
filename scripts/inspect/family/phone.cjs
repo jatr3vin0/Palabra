@@ -49,6 +49,19 @@ async function phone(age, dir, wide = false) {
       return play.apply(this, args)
     }
   }, es)
+  // A spoken order may use a painting filed under its infinitive.
+  // Read the existing picture dictionary, never the correct position.
+  const words = JSON.parse(fs.readFileSync('src/quest/data/gloss.json')).w
+  await context.addInitScript(
+    (refs) => {
+      window.familyOrderArt = refs
+    },
+    Object.fromEntries(
+      Object.entries(words)
+        .filter(([, v]) => v[2] && v[1])
+        .map(([k, v]) => [k, v[1]]),
+    ),
+  )
   const page = await context.newPage()
   return { browser, context, page, size, log, android, dir }
 }
@@ -65,37 +78,53 @@ function read() {
   const c = q?.session(),
     g = c && !c.over && !road && !m && document.body.dataset.screen === 'play' ? c : null
   const st = road && window.__path?.run?.state()
-  const buttons = [...document.querySelectorAll('button,[role=button],[data-path] [role=img]')].flatMap((b) => {
-    const r = b.getBoundingClientRect(),
-      x = Math.round(r.left + r.width / 2),
-      y = Math.round(r.top + r.height / 2)
-    if (!r.width || !r.height || b.disabled || !b.contains(document.elementFromPoint(x, y))) return []
-    const d = b.dataset
-    return [
-      {
-        x,
-        y,
-        a: b.getAttribute('aria-label') || b.innerText?.trim().split('\n')[0].slice(0, 30) || '',
-        option: d.option,
-        slot: d.slot,
-        forge: b.hasAttribute('data-forge'),
-        pil: d.pilgrim,
-        card: d.match ?? d.find,
-        see: d.word,
-        skip: d.skip,
-        next: b.matches('.pal-next'),
-        lit: b.matches('.pal-lit'),
-        upgrade: b.matches('[data-upgrade]'),
-      },
-    ]
-  })
+  const buttons = [...document.querySelectorAll('button,[role=button],[data-path] [role=img]')].flatMap(
+    (b) => {
+      const r = b.getBoundingClientRect(),
+        x = Math.round(r.left + r.width / 2),
+        y = Math.round(r.top + r.height / 2)
+      if (!r.width || !r.height || b.disabled || !b.contains(document.elementFromPoint(x, y))) return []
+      const d = b.dataset
+      return [
+        {
+          x,
+          y,
+          a: b.getAttribute('aria-label') || b.innerText?.trim().split('\n')[0].slice(0, 30) || '',
+          replay:
+            b.hasAttribute('data-replay') ||
+            (!!b.closest('[data-meet=find]') && !b.hasAttribute('data-find') && !b.ariaLabel),
+          option: d.option,
+          slot: d.slot,
+          forge: b.hasAttribute('data-forge'),
+          pil: d.pilgrim,
+          card: d.match ?? d.find,
+          see: d.word,
+          skip: d.skip,
+          next: b.matches('.pal-next'),
+          lit: b.matches('.pal-lit'),
+          upgrade: b.matches('[data-upgrade]'),
+        },
+      ]
+    },
+  )
   const sound = window.familyHeard
   const heard = sound && performance.now() - sound.time < 9000 ? sound.word : ''
   const prompt = document.querySelector('[data-ask] [data-own]:not([data-en])')?.textContent || ''
-  const word = ['simon', 'conecta'].includes(g?.def.id) ? prompt : m?.dataset.now || (st?.portal ? heard : st?.word) || g?.cur?.es
+  const word = ['simon', 'conecta'].includes(g?.def.id)
+    ? prompt
+    : m?.dataset.now || (st?.portal ? heard : st?.word) || g?.cur?.es
 
-  const img = (st || g) && word ? q.words.find((w) => w.es === word)?.emoji : undefined
   const pics = st || g ? window.familyPictures() : []
+  const artFor = (es) => {
+    const word = q.words.find((w) => w.es === es)
+    const alias = window.familyOrderArt?.[es]
+    if (alias && !word?.en?.includes('!')) {
+      const id = alias.startsWith('pic:') ? alias : q.words.find((w) => w.es === alias)?.emoji
+      if (id) return id
+    }
+    return word?.emoji
+  }
+  const img = (st || g) && word ? artFor(word) : undefined
   if (g) {
     const canvas = q.engine.g.canvas,
       r = canvas.getBoundingClientRect()
@@ -103,7 +132,7 @@ function read() {
       const x = Math.round(r.left + (o.x * r.width) / canvas.width),
         y = Math.round(r.top + (o.y * r.height) / canvas.height)
       if (document.elementFromPoint(x, y) !== canvas || !o.label) continue
-      const id = o.pic ? q.words.find((w) => w.es === o.label)?.emoji : o.label
+      const id = o.pic ? artFor(o.label) : o.label
       if (!pics.some((other) => other.id === id))
         pics.push({ id, x, y, w: (o.w * r.width) / canvas.width, ink: !o.pic })
     }
@@ -151,7 +180,9 @@ function pick(s, gender = 'girl', fail = false) {
   if (s.view === 'how') return b.find((x) => x.skip != null) || match(/Jugar/)
   if (s.view === 'road')
     return match(/^Seguir$/) || b.find((x) => x.lit && /Saltar|Acción|Adelante|Derecha|Izquierda/.test(x.a))
-  return b.find((x) => x.next) || b.find((x) => x.pil === gender) || match(/Genial|Abrir|Continuar|Seguir|Empezar/)
+  return (
+    b.find((x) => x.next) || b.find((x) => x.pil === gender) || match(/Genial|Abrir|Continuar|Seguir|Empezar/)
+  )
 }
 const tap = (p, b) => p.touchscreen.tap(b.x, b.y)
 const shot = (p, name) => p.screenshot({ path: name + '.jpg', quality: 68, timeout: 10000 })

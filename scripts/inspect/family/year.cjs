@@ -375,8 +375,9 @@ async function play() {
           // Media clocks are real even when the calendar is accelerated.
           await p.waitForTimeout(95)
           if (spent - listenAt > 1800 && (lastPlay < 0 || spent - lastPlay > 2750)) {
-            const replay = by(/^Escuchar|^Repetir/)
+            const replay = buttons.find((b) => b.replay) || by(/^Escuchar|^Repetir/)
             if (replay) {
+              log('replay', { where, date: day.date })
               await touch(replay)
               lastPlay = spent
             }
@@ -457,7 +458,11 @@ async function play() {
 
           if (pts.length) {
             log('hold', { date: day.date, points: pts.map((x) => x.a) })
-            await hold(pts, age === '5' ? 540 : 390, wait)
+            // Lift for a frame before retrying a jump. A repeated press
+            // without a release frame may act like one continuously held key.
+            const held = jump?.a === 'Acción' && spent - stuck > 1800
+            await hold(pts, held ? 1200 : age === '5' ? 540 : 390, wait)
+            if (jump) await wait(75)
             continue
           }
         }
