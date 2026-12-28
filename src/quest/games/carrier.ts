@@ -726,8 +726,8 @@ export function crossing(c: GameCtx, radio = false) {
         // Keep the suspension lines on the canopy when the board widens.
         actor(g,u,dy);
         for (let side = -1; side <= 1; side += 2) {
-          line(g,u+sway+side*55,dy-65,u+side*14,dy-8,"#58381d",5);
-          line(g,u+sway+side*55,dy-65,u+side*14,dy-8,"#fff1bb",2);
+          line(g,u+sway+side*50,dy-83,u+side*14,dy-8,"#58381d",5);
+          line(g,u+sway+side*50,dy-83,u+side*14,dy-8,"#fff1bb",2);
         }
         if (!art(g, "e-parachute", u+sway, dy - 65, 148, { rot: sway*.01 })) {
           g.beginPath(); g.arc(u+sway,dy-61,62,Math.PI,2*Math.PI);

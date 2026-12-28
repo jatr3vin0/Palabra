@@ -1559,10 +1559,24 @@ export const deletrea: GameDef = mission({
             txt(g, cargo.ch, runner, feet, { size: 36, color: "#422114" });
           }
         }
-        card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
+        // The object hangs inside the rescue winch. Each recovered letter
+        // lifts it and lights another segment of the cable around it.
+        const lifted = filled / word.length;
+        actor(g,360,332);
+        g.lineCap = "round";
+        g.strokeStyle = "#0b1839aa";
+        g.lineWidth = 16;
+        g.beginPath(); g.arc(360,332,101,0,2*Math.PI); g.stroke();
+        g.strokeStyle = ink;
+        g.lineWidth = 5;
+        for (let i=0; i<word.length; i++) {
+          const a = Math.PI*2*i/word.length - Math.PI/2;
+          g.beginPath(); g.arc(360,332,101,a-.025,a+.025); g.stroke();
+        }
+        g.restore();
         if (earned > 0) {
           art(g, finalRoom ? "chestopen" : prize, 360, 328, 134 + 22 * Math.sin(earned * 3));
-        } else ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142, { box: 280 });
+        } else ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 351 - 36*lifted, 142, { box: 184 });
         g.fillStyle = "#291832";
         g.fillRect(0, 898, 720, 102);
         g.fillStyle = flooded ? "#09bcde" : "#ff6228";
@@ -1597,12 +1611,13 @@ export const deletrea: GameDef = mission({
           g.fillStyle = "#ff6940";
           g.fillRect(bx, 963, 654 - bx, 7);
         }
+        actor(g,360,332);
         g.strokeStyle = "#32d6c5";
         g.lineWidth = 10;
         g.beginPath();
-        const m = g.getTransform();
-        g.ellipse(360, 332, 101 * Math.min(1, m.d / m.a), 101, 0, -1.57, (6.28 * filled) / word.length - 1.57);
+        g.arc(360,332,101,-Math.PI/2,2*Math.PI*lifted-Math.PI/2);
         g.stroke();
+        g.restore();
         // Retract the old rack before the next word arrives.
         g.save();
         if (wait > 0) g.globalAlpha = Math.min(1, wait / 0.38);

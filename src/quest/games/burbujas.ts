@@ -3,7 +3,8 @@ import { art, scene } from "./paint";
 import { artPic } from "../art";
 import { stage as glass } from "../stage";
 import { mission, onSurge, tier } from "./review";
-import { card, rr, txt } from "../draw";
+import { paintObject } from "../objects";
+import { rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
 const COL = ["#ff5d73", "#ffcf3f", "#3ec6ff", "#5bd66f", "#b07cff"];
@@ -755,7 +756,8 @@ export const burbujas: GameDef = mission({
           bub(g, 360, 700, loaded);
           if (charge) {
             ring(g, x, y, 29, "#fff", 3);
-            if (rd.target.emoji) ctx.item(g, rd.target, "w2p", 360, 800, 78);
+            // What the player just caught is now in the muzzle, then in flight.
+            if (rd.target.emoji) paintObject(g, rd.target.emoji, "pad", 360, 700, 43, ctx.t, false);
             if (!seals) for (let j = 0; j < 2; j++) ring(g, 446 + j * 39, 697, 10, j < 2 - (shots % 2) ? ink : "#384461", 9);
           }
         }
@@ -768,7 +770,10 @@ export const burbujas: GameDef = mission({
           g.arc(360, 700, 58, -1.57, -1.57 + 6.28 * (1 - reload / 0.79));
           g.stroke();
         }
-        if (phase === "fly") bub(g, shot.x, shot.y, shot.k);
+        if (phase === "fly") {
+          bub(g, shot.x, shot.y, shot.k);
+          if (charge && rd.target.emoji) paintObject(g, rd.target.emoji, "pad", shot.x, shot.y, 43, ctx.t, false);
+        }
         g.fillStyle = seals || opening ? "transparent" : freeze > 0 ? "#98eaff" : ceiling < 5 ? "#ff5938" : ink;
         rr(g, 34, 183, 652 * Math.min(1, ceiling / 22), 10, 5);
         g.fill();
@@ -785,12 +790,8 @@ export const burbujas: GameDef = mission({
           for (let i = 0; i < 3; i++) {
             const w = rd.options[slotOf(i)],
               x = cardX(i);
-            card(g, x - 80, CY - 77, 160, 154, {
-              r: 64,
-              fill: "#fff",
-              fill2: rail === i ? "#ffc148" : "#8cecfa",
-              glow: w === rd.target && ctx.hintOn ? "#fb3" : undefined,
-            });
+            // Three real bubble shells. The gold crescent follows the controller.
+            if (rail === i) ring(g, x, CY, 68, "#ffd75e", 6);
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, CY, 108, { box: 155, hl: +(ctx.hintOn && w === rd.target) });
           }
         if (heartUntil > ctx.t) art(g, "pwheart", 360, 790 + 85 * (heartUntil - ctx.t), 95);

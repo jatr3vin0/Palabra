@@ -1,6 +1,7 @@
 // Arma la Frase: the sentence train. Hook the word wagons in the order you hear them while the bridge
 // crumbles behind the last one. A finished sentence gives full steam and the train leaps the canyon.
 import { emoji } from "../draw";
+import { paintObject } from "../objects";
 import { pieces } from "../gloss";
 import { isPic, picWanted } from "../pictos";
 import { pictureOf } from "../words";
@@ -249,8 +250,7 @@ export const frases: GameDef = mission({
           ? Math.min(w * 0.25, h * 0.74 / Math.max(1, squeeze(g))) : 0;
         if (badge) {
           const left = x - w * 0.43;
-          slab(g, left, center - h * 0.37, badge, h * 0.74, "#fffdf7", 10);
-          emoji(g, q.picture, left + badge / 2, center, h * 0.64, false);
+          paintObject(g, q.picture, "train", left + badge / 2, center, h * .71, c.t, false);
         }
         g.font = "900 40px system-ui";
         const room = w * 0.82 - badge;

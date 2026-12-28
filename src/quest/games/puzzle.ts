@@ -1,9 +1,10 @@
+import { paintObject } from "../objects";
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
 import { art, boxed, fill, scene, squeeze } from "./paint";
 import { artPic } from "../art";
 import { mission, tier, onSurge } from "./review";
-import { card, lin, rr, txt } from "../draw";
+import { lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
 type Cell = {
@@ -1296,6 +1297,7 @@ function puzzle(v: Variant): GameDef {
         lastShift = ctx.t;
         ctx.sfx(steel ? "ratchet" : lab ? "slide" : siege ? "metalsmall" : "chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
       }
+      let loadedAt = -10;
       let rail = 1,
         called = 0;
       function load() {
@@ -1960,6 +1962,7 @@ function puzzle(v: Variant): GameDef {
           ctx.lives++;
           ctx.sfx("power", { vol: 0.55 });
         }
+        if (charged) loadedAt = ctx.t;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
           {
@@ -2353,6 +2356,15 @@ function puzzle(v: Variant): GameDef {
             for (const q of piece.cells)
               drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs, 1, halfOf(piece, piece.cells.indexOf(q)));
           }
+          // Carry the picked object to the live piece. Follow rotations and
+          // drops without delaying gravity or intercepting the next gesture.
+          if (charged && piece && phase === "place" && rd.target.emoji && ctx.t-loadedAt < .42) {
+            const f = (ctx.t-loadedAt)/.42, head = piece.cells[0];
+            const x = BX+(piece.c+head.dc+.5)*cs, y = BY+(boardRow(piece.r+head.dr)+.5)*cs;
+            const u = port(rail)+(x-port(rail))*f;
+            const h = 782+(y-782)*f;
+            paintObject(g, rd.target.emoji, "socket", u, h, 100*(1-f)+cs*f, ctx.t, false);
+          }
           const nx = 619;
           if (steel) {
             if(!rejected) art(g,kit!.hammer,93,555+12*Math.sin(ctx.t*6)*rivet,78+30*rivet,{rot:-rivet});
@@ -2430,7 +2442,19 @@ function puzzle(v: Variant): GameDef {
             for (let i = 0; i < 3; i++) {
               const w = rd.options[(i + 3 - railShift) % 3],
                 x = port(i);
-              card(g, x - 68, 715, 136, 134, { fill: i === rail && railFocus ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
+              // Feeders match the machine: steel girders, gems, capsules, prisms.
+              const tint = i === rail && railFocus ? "#ffe6a1" : steel ? "#ffc159" : siege ? "#ed8bff" : lab ? "#55ffd5" : "#80ceff";
+              g.lineWidth = 8;
+              g.strokeStyle = "#102039";
+              g.beginPath();
+              if (steel) { g.moveTo(x-59,816); g.lineTo(x-59,836); g.lineTo(x+59,836); g.lineTo(x+59,816); }
+              else if (lab) g.arc(x,782,57,.1,Math.PI-.1);
+              else {
+                g.moveTo(x-59,810); g.lineTo(x-32,835);
+                if (siege) g.lineTo(x,846);
+                g.lineTo(x+32,835); g.lineTo(x+59,810);
+              }
+              g.stroke(); g.strokeStyle = tint; g.lineWidth = 4; g.stroke();
               ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 108, { hl: +((ctx.hintOn || rejected > 0) && w === rd.target) });
               if (i === rail && railFocus && !rejected) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
