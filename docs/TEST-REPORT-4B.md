@@ -210,3 +210,26 @@ Five permanent testing improvements, in priority order
 3. Gate release on visible, reachable controls, explicit wins, the final report, reward acknowledgement and a subsequent launch. Report first attempts and retries separately. Keep solved fixtures separate from language-blind and human-readable input.
 4. Fault-test all reward sources at the moment of grant, reveal and dismissal. Vary date, player, storage, orientation and tab order. A successful payment must have one durable receipt.
 5. Record served bundle identity, real playback events, input histories and post-recovery state. Require missing cases to stay visible. Run the same seeded probes in both engines and reserve physical phone checks for cases the browser cannot reproduce.
+
+## SECOND INDEPENDENT INVESTIGATION
+
+Started 2026-12-29 06:01:55 UTC from d1329b19c9e68902fc3b43b926038d1e614b9397. Same production code cb5114313fc8811db2dae185b7e0b58c53b890fd and local build on 8215. See [second assignment](../scripts/inspect/test-4b/JOB-2.md) and [new evidence](test-evidence-4b/second/). All profiles are disposable. All browser evidence below is from Linux Playwright with touch emulation. The launch helpers check the served application bundle against disk.
+
+### Browser challenge
+
+The checks exercised the real DOM, pixels, hit testing, touch events, media playback events, transitions and local persistence in an isolated miniature game. No blind build was provided. Each engine saw 12 different defects and two good pages. The control and defective cases ran through the same observer without reading fault identifiers.
+
+| Planted defect | Evidence required |
+| --- | --- |
+| Hidden introduction, clipped key word, covered target | Visible prerequisite, full bounds inside the line, hit target at the center |
+| Wrong illustration, later substitution | Decoded rendered pixels compared to a known image and to an earlier frame |
+| Inert button, opposite outcome, missing ending | A click at the right control, phase change, explicit terminal outcome within the fixture deadline |
+| Repeated audio, assisted hit logged as independent | Count playing events and read the stored grade |
+| Changed identity, lost reward | Close the page, open a new one and check both player and wallet |
+
+The weak comparison of visible button plus decoded image accepted all 24 faulty cases. The first stronger version flagged all 24 but classified only 22 correctly. Both initial screenshots could come after a 450 ms image swap. Preserved in firstChallenges.json. Triggering the delayed change on a picture tap after the reference frame fixed the measurement. **PASS for the checks** in challenges.json, 24/24 correctly classified and zero false alarms in four controls. This does not establish canvas coverage, audible volume, or a real browser restart. Run node with second/challenge.cjs. Deadlines in the actual game remain timeouts until the ending is observed.
+
+### Initial scope extension
+
+* **4B-09 · normal storage**. Open two tabs on the same synthetic player with 10 ink. In A craft the first common card, wait more than a second, then reload idle B. On A the collected card remains visible, but shared storage returns to 10 ink and zero cards in 4/4 cases. After closing the browser and starting it again the loss persisted in 2/2 Chromium and 1/2 WebKit attempts, **INTERMITTENT** for durable loss. Both single-tab controls retained the purchase. See craft.json, crafted.webp and craftCold.webp. keep.ts:134–136 listens for save and mastery changes only. engage/state.ts:90–99 can write the entire cached engagement record on page exit. Protect this record too and verify the last accepted action on a cold launch.
+* **Rendered screen**, paint.json and paint.webp. All 55 level-one scenes were visited in Chromium at 360 × 640. A hint was active in 39 sampled frames. A fixed touch is only an interaction probe. This screen proves no wins or losses and replaces none of the first report's inconclusive outcomes.
