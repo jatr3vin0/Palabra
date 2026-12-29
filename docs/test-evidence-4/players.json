@@ -1,0 +1,126 @@
+[
+ {
+  "name": "rapid",
+  "ok": true,
+  "what": "two fingers and ten quick taps on two players: one plays, the others are untouched",
+  "more": "plays 4, who = 4, changed: "
+ },
+ {
+  "name": "newwhileopen",
+  "ok": null,
+  "what": "NOT FINISHED page.evaluate: ReferenceError: __quest is not defined"
+ },
+ {
+  "name": "afterbuy",
+  "ok": true,
+  "what": "armor bought, changed to another player at once: paid and owned",
+  "more": "coins 1900 -> 1845, tier 1 -> 2"
+ },
+ {
+  "name": "limit",
+  "ok": true,
+  "what": "20 minutes are over: the rest page comes",
+  "more": "rest page 1"
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "erasing canceled: nothing is changed",
+  "more": "coins 2014"
+ },
+ {
+  "name": "limitclosed",
+  "ok": true,
+  "what": "limit reached before the start, same day: the rest page is shown",
+  "more": "shown 1"
+ },
+ {
+  "name": "limit",
+  "ok": false,
+  "what": "the parents' limit of the phone also holds for a new player",
+  "more": "rest page at the new player: 0, his limit null"
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "player 2 erased: the other three are untouched",
+  "more": "player 2: null, others changed: "
+ },
+ {
+  "name": "midreward",
+  "ok": true,
+  "what": "an unopened chest stays with its player",
+  "more": "chest at player 1: 0, at player 2 again: 1"
+ },
+ {
+  "name": "twonew",
+  "ok": null,
+  "what": "NOT FINISHED page.waitForSelector: Timeout 20000ms exceeded."
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "the erased player is not offered any more",
+  "more": ""
+ },
+ {
+  "name": "quota",
+  "ok": false,
+  "what": "four players with the whole vocabulary fit into the first store (5 MB)",
+  "more": "1: 1673 KB; 2: 1673 KB; 3: 1673 KB; 4: 1673 KB, 2 did not fit"
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 1: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "erased",
+  "ok": false,
+  "what": "a new child in the place of an erased one is not offered the former child's progress",
+  "more": "📅 29/12 04:55 🎓 0 🗺️ 0 🪙 0 ⏪ / 📅 29/12 04:55 🎓 60 🗺️ 14 🪙 2014 ⏪"
+ },
+ {
+  "name": "both",
+  "ok": true,
+  "what": "two players at once in two windows: both keep their own",
+  "more": "coins 1013/2020, words 200/361"
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 2: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "both",
+  "ok": true,
+  "what": "and it opens again as player 1",
+  "more": ""
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 3: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "sleepers",
+  "ok": false,
+  "what": "12 changes of player: the three who sleep keep every byte",
+  "more": "3 plays, 1 changed: palabra.quest.engage.v1,palabra.quest.save.v1,palabra.quest.events.v1 / 2 plays, 3 changed: p3:palabra.quest.engage.v1,p3:palabra.quest.save.v1,p3:palabra.quest.events.v1 / 4 plays, 2 changed: p2:palabra.quest.engage.v1,p2:palabra.quest.save.v1,p2:palabra.quest.events.v1 / 1 plays, 4 changed: p4:palabra.quest.engage.v1,p4:palabra.quest.save.v1,p4:palabra.quest.events.v1"
+ },
+ {
+  "name": "sleepers",
+  "ok": true,
+  "what": "all four: look, armor, stars, road, exams, settings, camp, food as in the beginning",
+  "more": ""
+ },
+ {
+  "name": "sleepers",
+  "ok": true,
+  "what": "the four really own different armor (the test proves something)",
+  "more": "234 3456 45678 567812"
+ }
+]
