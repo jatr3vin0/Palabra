@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 35. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 41. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -51,3 +51,14 @@ All twelve fixes below were checked on the local build with the title, navigatio
 - P2 medium, fixed. Same-length captions reused the previous timer and survived subpage changes. Told resets on line identity and dismisses on pointer input. QuestApp remounts the subpage and scopes the armory caption. See units and path.
 - V1 medium and V2 low, fixed. village now targets the named object for the initial searches at pantano, puerta, palacio, castillo and montes. The overlay makes room for the key and explicit speaker replay. See castillo and montes.
 - V3 medium, fixed. City arrival previously exposed only continuation. QuestApp now offers the recommended game there too. See city and journey-end.
+
+## Listening, direction and layout · 4ae2b3d9
+
+The games suite exercised eight entries on WebKit 375×560 and 667×300 and Chromium 640×320. Evidence in repairs uses the width and game ID. Level 2 except level 8 Ahorcado. Direct fixtures force direction vocabulary where needed. The observations concern visual affordances, not measured improvements in children's accuracy.
+
+- G1 high, fixed. In brain.ts replay and the four live Conecta terminals looked the same. The prompt now names the already illuminated numbered headphone. Use the separate loudspeaker to preview the active sound, then connect it. Selecting the active source also sounds the word. The wrong-terminal rule is unchanged. Parejas shows headphones paired to a picture, with the existing first flip playing the word before choosing a mate. See 667-conecta and 375-parejas.
+- G2 medium and G5 high, fixed. An arrow could be a picture on the opposite side from its meaning. Early directional rounds in Bandejas and Piedras mark every tappable answer equally with a hand in brain.ts and rapids.ts. No correct lane, answer order, hint cost or wrong-answer rule was changed.
+- G3 medium, fixed for the four Simón targets. chimes.ts retains the coach fade but keeps four contrasting shapes visible and enlarges the active marker. White alone was indistinct against the drum so the final version has a dark backing. See simon. Generic demonstration positioning remains with the shared coach.
+- G4 medium, integration required, excluded. Worker 2 is changing the exact HUD and input implementation in ferry.ts, screen.ts, padStart.ts and delta.ts. Their reserved Calle timer row and input changes do not establish that outer traffic is clear under a thumb. Claude should test the integrated Calle in landscape at 667×300 and Aviones upright at 375×560. Keep the dock labels, route critical traffic inside the pad edges, and separate charge and word counters if they still compete. Empty free flight before the first call is intentional.
+- G8 and G9 medium, fixed for the tested layouts. classic.ts emphasizes dots remaining, retaining stage and points without leading zeros. rope.ts positions letters, flight endpoints and pointer hit tests on the same raised grid with space between slots and balloons. Device gesture clearance still needs hardware. See comecocos and ahorcado.
+- H2 follow-up, fixed. On 375×560 the speed caption plus a four-card grid crowded the bottom. Help.tsx uses a compact upright stack. All measured buttons stayed within the view on adivina. The full Help sweep predates this final spacing pass.
