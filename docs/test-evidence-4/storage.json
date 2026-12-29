@@ -1,15 +1,15 @@
 [
  {
-  "name": "latewords",
-  "ok": true,
-  "what": "the words in the second room, quick answer: all there",
-  "more": "words 400 -> 400, cards 60"
- },
- {
   "name": "fullslow",
   "ok": true,
   "what": "prepared: progress lies in the second room",
   "more": "4321 second"
+ },
+ {
+  "name": "latewords",
+  "ok": true,
+  "what": "the words in the second room, quick answer: all there",
+  "more": "words 400 -> 400, cards 60"
  },
  {
   "name": "latealbum",
@@ -25,63 +25,38 @@
  },
  {
   "name": "wipeslow",
-  "ok": false,
-  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
-  "more": "title page of a new player"
- },
- {
-  "name": "fullslow",
-  "ok": false,
-  "what": "full phone, second room answers after 2 s: the player finds his own pilgrim",
-  "more": "he is asked who he is, as if he had never played"
- },
- {
-  "name": "wipeslow",
-  "ok": false,
-  "what": "... and after the next start",
-  "more": "coins 0, copies -|2026-12-29 -|now"
- },
- {
-  "name": "twotabsfull",
-  "ok": false,
-  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
-  "more": "9000 (second) -> 4321 (second), sword 8 -> undefined"
- },
- {
-  "name": "latewords",
-  "ok": false,
-  "what": "the words in the second room, ONE late answer, one game played: all there at the next start",
-  "more": "words 400 -> 1, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds palabra.quest.mastery.v1"
- },
- {
-  "name": "engagetabs",
-  "ok": false,
-  "what": "a limit set by the parents in one window survives the older window",
-  "more": "{\"competition\":true,\"ghosts\":true,\"limitMin\":20} -> {\"competition\":true,\"ghosts\":true,\"limitMin\":null}"
- },
- {
-  "name": "fullslow",
-  "ok": false,
-  "what": "... and at the next start (quick again) the old progress is back",
-  "more": "coins 0, route 0, girl; second room holds: palabra.quest.save.v1; copies -|2026-12-29 -|now"
- },
- {
-  "name": "latealbum",
-  "ok": false,
-  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
-  "more": "milesTotal 5000 -> 12, album cards 60 -> 1, days 3 -> 1; coins 1007 -> 1007; the second room still holds palabra.quest.engage.v1"
- },
- {
-  "name": "slowonce",
   "ok": true,
-  "what": "one late answer of the big store, nothing touched, then quick starts: the progress is shown again (from the copy)",
-  "more": "before 4321 coins; starts: game, game, game; familia.more = 1; still lying in the second room: palabra.quest.save.v1"
+  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
+  "more": ""
+ },
+ {
+  "name": "fullslow",
+  "ok": true,
+  "what": "full phone, second room answers after 2 s: the player finds his own pilgrim",
+  "more": ""
  },
  {
   "name": "keyboard",
-  "ok": false,
-  "what": "keys in the older window: either it saves, or it says that it does not",
-  "more": "it shows 169 words, stored 50; coins shown 1507, stored 2000; told: false"
+  "ok": null,
+  "what": "NOT FINISHED page.evaluate: Execution context was destroyed, most likely because of a navigation"
+ },
+ {
+  "name": "latewords",
+  "ok": true,
+  "what": "the words in the second room, ONE late answer, one game played: all there at the next start",
+  "more": "words 400 -> 400, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
+ },
+ {
+  "name": "latealbum",
+  "ok": true,
+  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
+  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
+ },
+ {
+  "name": "engagetabs",
+  "ok": true,
+  "what": "a limit set by the parents in one window survives the older window",
+  "more": "{\"competition\":true,\"ghosts\":true,\"limitMin\":20} -> {\"competition\":true,\"ghosts\":true,\"limitMin\":20}"
  },
  {
   "name": "nostores",
@@ -90,15 +65,26 @@
   "more": "coins 1082"
  },
  {
+  "name": "slowonce",
+  "ok": true,
+  "what": "one late answer of the big store, nothing touched, then quick starts: the progress is shown again (from the copy)",
+  "more": "before 4321 coins; starts: game, game, game; familia.more = 01; still lying in the second room: palabra.quest.save.v1"
+ },
+ {
   "name": "eraseslow",
   "ok": false,
   "what": "erased stays erased also when the big store was late",
-  "more": "title after erasing 2, at the next start 0, coins 1007"
+  "more": "title after erasing 2, at the next start 2, coins undefined"
  },
  {
   "name": "pin",
   "ok": true,
   "what": "25 wrong PINs do not open the page",
   "more": ""
+ },
+ {
+  "name": "twotabsfull",
+  "ok": null,
+  "what": "NOT FINISHED locator.tap: Timeout 30000ms exceeded."
  }
 ]

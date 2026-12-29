@@ -7,6 +7,7 @@
 import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
 import { look } from "./box";
+import { heal, parse } from "./heal";
 import { put } from "./keep";
 import { key } from "./players";
 export { clash } from "./clash";
@@ -62,15 +63,10 @@ export type Save = {
 const MK = "palabra.quest.mastery.v1";
 const SK = "palabra.quest.save.v1";
 
+/** Every entry is looked at first (heal.ts): one impossible field used to end in a dark page at every start. */
 function read<T>(k: string, fresh: () => T): T {
-  try {
-    const raw = look(key(k));
-    if (!raw) return fresh();
-    const v = JSON.parse(raw);
-    return v && typeof v === "object" ? v : fresh();
-  } catch {
-    return fresh();
-  }
+  const raw = look(key(k)), h = raw ? heal(k, parse(raw)) : null;
+  return h ? (h.v as T) : fresh();
 }
 const write = (k: string, v: unknown): void => { put(k, v); }; // keep.ts makes room and keeps the copies
 

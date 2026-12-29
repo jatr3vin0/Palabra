@@ -4,6 +4,7 @@
  */
 import type { Grant } from "./rewards";
 import { drop, look } from "../box";
+import { heal, parse } from "../heal";
 import { put } from "../keep";
 import { key } from "../players";
 import { CFG } from "./config";
@@ -75,12 +76,8 @@ export function setClock(f: () => number): void { clock = f; }
 export const now = (): number => clock();
 export function E(): Engage {
   if (st) return st;
-  try {
-    const raw = look(key(KEY));
-    const o = raw ? (JSON.parse(raw) as Engage) : null;
-    st = o && o.v === 1 ? { ...fresh(), ...o, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh();
-  } catch { st = fresh(); }
-  return st;
+  const raw = look(key(KEY)), h = raw ? heal(KEY, parse(raw)) : null, o = h ? (h.v as Partial<Engage>) : null;
+  return (st = o ? { ...fresh(), ...o, v: 1, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh());
 }
 let timer: ReturnType<typeof setTimeout> | null = null;
 export function saveEngage(): void {
@@ -121,7 +118,7 @@ export type Ev = { t: number; k: string; a?: string; b?: string | number; c?: nu
 const log: Ev[] = [];
 let loaded = false, evTimer: ReturnType<typeof setTimeout> | null = null;
 export function events(): Ev[] {
-  if (!loaded) { loaded = true; try { const raw = look(key(EV)); if (raw) log.push(...(JSON.parse(raw) as Ev[])); } catch { /* */ } }
+  if (!loaded) { loaded = true; const raw = look(key(EV)), h = raw ? heal(EV, parse(raw)) : null; if (h) log.push(...(h.v as unknown as Ev[])); }
   return log;
 }
 /** Append one event: kind, up to two ids/strings and a number. Never free text. */

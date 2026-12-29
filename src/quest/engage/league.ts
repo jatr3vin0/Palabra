@@ -28,6 +28,7 @@ function makeGhosts(week: string, tier: number): Ghost[] {
 /** Start or roll over the weekly league. Call at every visit/session start. Returns the last week's result when a week just ended. */
 export function ensureLeague(t = now()): League["lastResult"] | null {
   const e = E(), wk = weekKey(t);
+  if (e.league && !e.league.ghosts.length) e.league.ghosts = makeGhosts(e.league.week, e.league.tier); // the rivals were damaged (heal.ts): the same ones come again
   if (e.league && e.league.week === wk) { if (e.weekPts.week !== wk) e.weekPts = { week: wk, pts: 0, last: e.weekPts.pts }; return null; }
   let result: League["lastResult"] | undefined;
   let tier = e.league?.tier ?? 0;

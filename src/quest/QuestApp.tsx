@@ -53,6 +53,7 @@ import { sound, soundLog } from "./sound";
 import { firstLook, lookAhead } from "./ahead";
 import { useFitRow } from "./fitRow";
 import { onFull } from "./box";
+import { played } from "./heal";
 import { copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
@@ -66,7 +67,7 @@ import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
 import { dayKey, E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
 import { PlayersPage, playAs } from "./WhoPlays";
-import { players, signOf, who } from "./players";
+import { players, signOf, who, confirmSign } from "./players";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
@@ -714,7 +715,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { S().stage = 0; commit(); goHub(); doNext(nextStep()); }} />}
+            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { if (!played(S())) S().stage = 0; confirmSign(); commit(); goHub(); doNext(nextStep()); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (

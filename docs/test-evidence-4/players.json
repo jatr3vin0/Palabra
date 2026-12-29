@@ -24,16 +24,16 @@
   "more": "player 2: null, others changed: "
  },
  {
-  "name": "afterbuy",
-  "ok": true,
-  "what": "armor bought, changed to another player at once: paid and owned",
-  "more": "coins 1900 -> 1845, tier 1 -> 2"
- },
- {
   "name": "newwhileopen",
   "ok": true,
   "what": "old window of player 1 next to a new child: each writes only his own",
   "more": "1: 1017 boy, 2: 5 girl"
+ },
+ {
+  "name": "afterbuy",
+  "ok": true,
+  "what": "armor bought, changed to another player at once: paid and owned",
+  "more": "coins 1900 -> 1845, tier 1 -> 2"
  },
  {
   "name": "erased",
@@ -57,13 +57,13 @@
   "name": "twonew",
   "ok": true,
   "what": "two windows, two new children: the first keeps her pilgrim",
-  "more": "tries 1,2; second window shows still the title page; player 2: girl/222 coins -> girl/222, player 3: nobody"
+  "more": "tries 1,2; second window shows still the title page; player 2: girl/222 coins -> girl/222, player 3: boy"
  },
  {
   "name": "twonew",
-  "ok": false,
+  "ok": true,
   "what": "…and her animal",
-  "more": "she chose gato, the phone says perro"
+  "more": "she chose gato, the phone says gato"
  },
  {
   "name": "midreward",
@@ -81,7 +81,7 @@
   "name": "erased",
   "ok": false,
   "what": "a new child in the place of an erased one is not offered the former child's progress",
-  "more": "📅 29/12 06:14 🎓 0 🗺️ 0 🪙 0 ⏪ / 📅 29/12 06:14 🎓 60 🗺️ 14 🪙 2014 ⏪"
+  "more": "📅 29/12 06:34 🎓 0 🗺️ 0 🪙 0 ⏪ / 📅 29/12 06:34 🎓 60 🗺️ 14 🪙 2014 ⏪"
  },
  {
   "name": "pins",
