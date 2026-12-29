@@ -42,7 +42,10 @@ export function Bakery({ wide, say, onClose }: { wide: boolean; say: (t: string,
                       mark(f.id, poor);
                       if (poor) return say("Te faltan monedas.");
                       if (buyFood(f)) { sfx("coin"); say(f.say, () => say("¡Gracias!")); }
-                    }}><Art n="coin" px={60} />{f.cost}</button>}
+                    }}><Art n="coin" px={60} />
+                    {tapped.id === f.id && tapped.short && poor ?
+                      <span data-short role="status" className="text-[26px] font-bold leading-tight text-rose-900">Faltan<br/>{f.cost - s.coins}</span> : f.cost}
+                  </button>}
               </div>
             );
           })}

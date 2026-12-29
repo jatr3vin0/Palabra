@@ -1,0 +1,134 @@
+[
+ {
+  "o": "p",
+  "level": "a1",
+  "n": 50,
+  "score": 46,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "gap-fill",
+   "verse-complete",
+   "reading-item"
+  ],
+  "ms": 5812
+ },
+ {
+  "o": "p",
+  "level": "a0",
+  "n": 41,
+  "score": 41,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "verse-complete"
+  ],
+  "ms": 12
+ },
+ {
+  "o": "p",
+  "level": "a2",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 8
+ },
+ {
+  "o": "p",
+  "level": "b1",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 307
+ },
+ {
+  "o": "p",
+  "level": "b2",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 451
+ },
+ {
+  "o": "l",
+  "level": "a1",
+  "n": 50,
+  "score": 46,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "gap-fill",
+   "verse-complete",
+   "reading-item"
+  ],
+  "ms": 4839
+ },
+ {
+  "o": "l",
+  "level": "a0",
+  "n": 41,
+  "score": 41,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "verse-complete"
+  ],
+  "ms": 7
+ },
+ {
+  "o": "l",
+  "level": "a2",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 28
+ },
+ {
+  "o": "l",
+  "level": "b1",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 131
+ },
+ {
+  "o": "l",
+  "level": "b2",
+  "n": 40,
+  "score": 40,
+  "report": false,
+  "misses": 0,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 1185
+ }
+]

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
+import { GoldenRibbon } from "../EngageUI";
 import { Guards } from "../Guards";
 import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
 import { barTile, BY_ES, broad, hush, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
@@ -62,7 +63,7 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => (
  */
 /** Hearts, word bar and hints grow on a tablet and a computer as they do in the games; on every phone this is 1. */
 const grown = (s: { w: number; h: number }) => Math.max(1, Math.min(1.7, s.w > s.h ? s.h / 480 : s.w / 500));
-export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack; k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
+export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { pack: Pack; k: number; fromStart?: boolean; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
   const [st, setSt] = useState<(PathState & { part?: number }) | null>(null);
@@ -78,6 +79,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
     const inside = own.length > 0 && tiles(line, 99).of.some((g) => g.some((t) => says(t, word, own[0].pic))), lead = inside ? [] : own;
     return { ...tiles(line, MAX, room - lead.reduce((k, t) => k + broad(t, wide), 0), wide), lead };
   };
+  const signs = useRef<Link["signs"]>([]);
   const pics = useRef<Record<string, string>>({});
   const cb = useRef({ onDone, onExit, onFail });
   cb.current = { onDone, onExit, onFail };
@@ -102,9 +104,9 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
       if (dead || !cv.current || !root.current || !eng.current) return;
       await preparePics(pack.words.map(w=>w.emoji));
       if (dead || !cv.current || !root.current || !eng.current) return;
-      const l = (link = linkPath(k,pack.words.map(w=>w.es),()=>cb.current.onExit(),m.pathWords,pack));
+      const l = (link = linkPath(k,pack.words.map(w=>w.es),()=>cb.current.onExit(),m.pathWords,pack,fromStart));
       window.clearTimeout(slow);
-      pics.current = l.pics;
+      pics.current = l.pics; signs.current = l.signs;
       const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
         end = window.setTimeout(() => { if (!dead) cb.current.onDone(l.result(r)); }, r.win ? 900 : 700); // let the last sound and picture land
@@ -157,16 +159,29 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
   /** On the first three roads a hand shows the button that is wanted now: nobody has told a beginner what a pad is. */
   const hand = (on: boolean) => on && k < 3 && <span aria-hidden className="pal-hand pointer-events-none absolute -bottom-1 right-0 leading-none" style={{ fontSize: u * 0.42 }}>👆</span>;
+  const actionTimers = useRef(new Map<Dir, number>());
+  const pulse = (d: Dir) => {
+    press(d);
+    window.clearTimeout(actionTimers.current.get(d));
+    actionTimers.current.set(d, window.setTimeout(() => release(d), 160));
+  };
+  // Keep the whole thumb area, but let the scenery above the glyph show
+  // through on short landscape views (e.g. the numeral on road 10).
+  const actionHeight = wide && st?.scene !== "secret" ? Math.max(56, tall * .61) : tall;
   const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
-    <button aria-label={name} className={`pal-pad pointer-events-auto relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: tall, fontSize: u * 0.46 }}
-      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
+    <button aria-label={name} className={`pal-pad pointer-events-auto relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: actionHeight, fontSize: u * 0.46 }}
+      onClick={e => { if (!e.detail) pulse(d); }} onPointerDown={(e) => { e.preventDefault(); window.clearTimeout(actionTimers.current.get(d)); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>
+      {actionHeight < tall && <span aria-hidden className="absolute inset-x-0 bottom-full" style={{ height: tall - actionHeight }} />}
+      {face}{hand(on)}
+    </button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
   const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
   const steering = useRef<number | null>(null);
+  const stopAt = useRef(0), started = useRef(0);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
-    if (down) steering.current = e.pointerId;
+    if (down) { window.clearTimeout(stopAt.current); stopAt.current = 0; steering.current = e.pointerId; started.current = performance.now(); }
     else if (steering.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
@@ -177,21 +192,52 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   };
   const lift = (e?: React.PointerEvent<HTMLDivElement>) => {
     if (e && steering.current !== e.pointerId) return;
-    steering.current = null; setZone(null); release("left"); release("right"); run.current?.steer(null); };
+    steering.current = null; setZone(null); release("left"); release("right");
+    window.clearTimeout(stopAt.current);
+    stopAt.current = 0;
+    // Keep a tap long enough for a visible step. A held thumb, cancellation,
+    // blur or change into a question always releases immediately.
+    const age = performance.now() - started.current;
+    const rest = e?.type === "pointerup" && age < 160 && zones === 3 && !st?.portal ? 420 - age : 0;
+    if (e?.type === "pointerup" && st?.picking && zone !== null && age < 100)
+      run.current?.steer(zone ? 1 : -1);
+    if (rest > 0) stopAt.current = window.setTimeout(() => run.current?.steer(null), rest);
+    else run.current?.steer(null);
+  };
   // An interrupted iPhone gesture may never deliver pointerup to the pad.
   useEffect(() => {
-    const releaseAll = () => { lift(); eng.current?.dpadHeld.clear(); };
+    const releaseAll = () => {
+      lift(); eng.current?.dpadHeld.clear();
+      actionTimers.current.forEach(id => window.clearTimeout(id));
+    };
     window.addEventListener("blur", releaseAll);
     document.addEventListener("visibilitychange", releaseAll);
     return () => {
+      releaseAll();
       window.removeEventListener("blur", releaseAll);
       document.removeEventListener("visibilitychange", releaseAll);
     };
   }, [eng]);
   const gate = !!st?.portal;
-  useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
+  useEffect(() => { if (zone !== null || stopAt.current) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
-    <div key={i} aria-label={name} role="img" className={`relative flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}{hand(on)}</div>
+    <button key={i} aria-label={name} aria-describedby={st?.picking ? "option-"+i : undefined}
+      onClick={e => {
+        if (e.detail || steering.current !== null) return;
+        notifyUserGesture();
+        if (st?.picking || st?.portal) run.current?.steer(zones === 3 ? i-1 : i ? 1 : -1);
+        else if (zones === 3) {
+          window.clearTimeout(stopAt.current);
+          run.current?.steer(i-1);
+          stopAt.current = window.setTimeout(() => run.current?.steer(null), 420);
+        } else pulse(i ? "right" : "left");
+      }}
+      className={`relative flex h-full min-w-0 flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>
+      {st?.picking ? <span id={"option-"+i} className="flex max-h-full max-w-full items-center justify-center rounded-2xl bg-white px-1 text-center text-sm font-bold leading-tight text-indigo-950">
+        <span className="sr-only">{signs.current[i]?.meaning}</span>
+        {signs.current[i]?.pic ? <Pic e={signs.current[i].pic!} px={Math.floor(Math.min(tall,72)*.78)} /> : "👆"}
+      </span> : <>{face}{hand(on)}</>}
+    </button>
   );
   const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
@@ -209,28 +255,29 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
       onPointerUp={e => { if (e.isPrimary && e.button === 0) again(); }}
       onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`} style={wide ? undefined : { zoom: big }}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
-      <span className={`flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
+      <span className={`relative flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊{st.picking && st.known && <span aria-label="Práctica con ayuda" className="absolute -bottom-1 -right-2 rounded-full bg-white text-sm">👁️</span>}</span>
       <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} card={word ? front(word)[0].pic : undefined} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
     </button>
   );
 
   return (
     <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{`@keyframes pal-fire{0%{scale:.3}35%{scale:2.6}100%{scale:1}}.pal-fire{animation:pal-fire 1.1s cubic-bezier(.3,1.3,.5,1) both;filter:drop-shadow(0 0 6px #ffb340)}.pal-hand{z-index:6;animation:pal-hand .55s ease-in-out infinite alternate}@keyframes pal-hand{to{transform:translate(-5px,-10px) scale(1.12)}}.pal-teach{position:relative;z-index:5;animation:pal-teach 2.2s cubic-bezier(.3,1.3,.5,1) both}@keyframes pal-teach{0%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}14%{opacity:1}14%,66%{transform:translate(var(--dx),var(--dy)) scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <style>{`@keyframes pal-fire{0%{scale:.3}35%{scale:2.6}100%{scale:1}}.pal-fire{animation:pal-fire 1.1s cubic-bezier(.3,1.3,.5,1) both;filter:drop-shadow(0 0 6px #ffb340)}.pal-hand{z-index:6;animation:pal-hand .55s ease-in-out infinite alternate}@keyframes pal-hand{to{transform:translate(-5px,-10px) scale(1.12)}}.pal-teach{position:relative;z-index:5;animation:pal-teach 2.2s cubic-bezier(.3,1.3,.5,1) both}@keyframes pal-teach{0%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}14%{opacity:1}14%,66%{transform:translate(var(--dx),var(--dy)) scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-hand,.pal-fire,.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
       <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
       <div className="pointer-events-none absolute left-3 right-3 top-[6px] flex h-[16px] items-center gap-2">
         <Art n={`st${k + 1}`} px={22} e={from.icon} />
-        <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/60 ring-1 ring-white/30">
+        <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/90 ring-2 ring-[#0a1240]/90">
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
           {/* the campfires: grey until he has earned them, then they burn and he can go on from there */}
           {st?.fires.split(" ").filter(Boolean).map((f) => { const lit = f.endsWith("+"); return (
-            <div key={f} data-fire={f} className={`absolute top-1/2 z-[2] ${lit ? "pal-fire" : "opacity-60 grayscale"}`} style={{ left: share(parseInt(f)), transform: "translate(-50%,-62%)" }}><Art n="campfire" px={lit ? 26 : 20} e="🔥" /></div>
+            <div key={f} data-fire={f} className={`absolute top-1/2 z-[2] ${lit ? "pal-fire" : "opacity-60 grayscale"}`} style={{ left: share(parseInt(f)), transform: "translate(-50%,-62%)" }}><Art n="campfire" px={lit ? 26 : 20} e="🔥" /><span className="absolute left-full top-1/2 -translate-y-1/2 rounded-full bg-indigo-950 px-1 text-xs font-bold text-white">{lit ? "✓" : "○"}</span></div>
           ); })}
           {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2 ${(st.task >= n && !st.portal) || st.task > n ? "border-white bg-amber-300" : "border-cyan-200 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
         </div>
         <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />
+        <GoldenRibbon road />
       </div>
       <div className={`pointer-events-none absolute left-2 right-2 flex items-center ${wide ? "top-[23px]" : "top-[26px]"}`} data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? big : size.w < 393 ? size.w / 393 : big }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
@@ -240,19 +287,19 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
           {st && <Guards shield={st.shield} revive={st.revive} className={wide || !(st.shield && st.revive) ? "" : "grid grid-cols-[auto_auto] !gap-x-[3px] !gap-y-0 text-[15px] leading-none"} />}
         </div>
         {wide && chip ? words : <div className="flex-1" />}
-        {!wide && more}
-        <div className={`flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
+        {(!wide || !chip) && more}
+        <div className={`relative flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
       </div>
 
       {!wide && words}
-      {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5" style={{ zoom: big }}>{more}</div>}
+      {wide && chip && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5" style={{ zoom: big }}>{more}</div>}
       {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
         <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: wide ? "57.5%" : "55%" }}><div style={{ zoom: big }} className="max-w-full rounded-[26px] bg-[#07123a]/80 px-4 py-2 ring-2 ring-white/25"><Strip tiles={of} wide={false} size={wide ? 1.45 : 1.5} /></div></div>
       ); })()}
 
       {pads && (
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.card ? 0 : st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
-          <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
+          <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: st.picking ? "100%" : u * 2.06, height: st.picking ? Math.min(tall,72) : tall }}
             onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
             {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
             {st.portal && zones === 3 ? cell(1, "Adelante", false, <Arrow turn={0} px={u * 0.46} />) : zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}

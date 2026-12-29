@@ -1,0 +1,420 @@
+[
+ {
+  "id": "36",
+  "index": 0,
+  "camp": {
+   "k": 35,
+   "n": 10,
+   "t": 66,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 35,
+   "n": 10,
+   "t": 66,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "36",
+  "index": 1,
+  "camp": {
+   "k": 35,
+   "n": 17,
+   "t": 113,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 35,
+   "n": 17,
+   "t": 113,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 368,
+   "tries": [
+    [
+     368,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 19,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "37",
+  "index": 0,
+  "camp": {
+   "k": 36,
+   "n": 10,
+   "t": 163,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -206,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 36,
+   "n": 10,
+   "t": 163,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "37",
+  "index": 1,
+  "camp": {
+   "k": 36,
+   "n": 15,
+   "t": 242,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 36,
+   "n": 15,
+   "t": 242,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 853,
+   "tries": [
+    [
+     853,
+     "sigue",
+     "Izquierda",
+     "miss"
+    ]
+   ],
+   "task": 17,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "38",
+  "index": 0,
+  "camp": {
+   "k": 37,
+   "n": 10,
+   "t": 64,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 37,
+   "n": 10,
+   "t": 64,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "38",
+  "index": 1,
+  "camp": {
+   "k": 37,
+   "n": 17,
+   "t": 110,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 37,
+   "n": 17,
+   "t": 110,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 368,
+   "tries": [
+    [
+     368,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 19,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "39",
+  "index": 0,
+  "camp": {
+   "k": 38,
+   "n": 9,
+   "t": 59,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   9,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 38,
+   "n": 9,
+   "t": 59,
+   "left": 1
+  },
+  "reenter": [
+   9,
+   0
+  ]
+ },
+ {
+  "id": "39",
+  "index": 1,
+  "camp": {
+   "k": 38,
+   "n": 16,
+   "t": 107,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   16,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 38,
+   "n": 16,
+   "t": 107,
+   "left": 1
+  },
+  "reenter": [
+   16,
+   0
+  ],
+  "probe": {
+   "frame": 390,
+   "tries": [
+    [
+     390,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 18,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "40",
+  "index": 0,
+  "camp": {
+   "k": 39,
+   "n": 10,
+   "t": 163,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 39,
+   "n": 10,
+   "t": 163,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "40",
+  "index": 1,
+  "camp": {
+   "k": 39,
+   "n": 15,
+   "t": 230,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 39,
+   "n": 15,
+   "t": 230,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 773,
+   "tries": [
+    [
+     773,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 16,
+   "hearts": 3,
+   "end": false,
+   "pair": true,
+   "later": {
+    "frame": 1664,
+    "tries": [
+     [
+      773,
+      "sigue",
+      "Derecha",
+      "miss"
+     ],
+     [
+      808,
+      "pan",
+      "Izquierda",
+      "miss"
+     ],
+     [
+      1564,
+      "árbol",
+      "Derecha",
+      "miss"
+     ],
+     [
+      1618,
+      "salta",
+      "Derecha",
+      "miss"
+     ]
+    ],
+    "task": 19,
+    "hearts": 0,
+    "end": true,
+    "pair": true
+   }
+  }
+ }
+]

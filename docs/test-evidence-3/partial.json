@@ -1,0 +1,102 @@
+[
+ {
+  "o": "p",
+  "level": "a0",
+  "n": 41,
+  "score": 37,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "verse-complete"
+  ],
+  "ms": 742
+ },
+ {
+  "o": "p",
+  "level": "a2",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 712
+ },
+ {
+  "o": "p",
+  "level": "b1",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 721
+ },
+ {
+  "o": "p",
+  "level": "b2",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 1110
+ },
+ {
+  "o": "l",
+  "level": "a0",
+  "n": 41,
+  "score": 37,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose",
+   "hear-act",
+   "verse-complete"
+  ],
+  "ms": 665
+ },
+ {
+  "o": "l",
+  "level": "a2",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 665
+ },
+ {
+  "o": "l",
+  "level": "b1",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 673
+ },
+ {
+  "o": "l",
+  "level": "b2",
+  "n": 40,
+  "score": 36,
+  "report": true,
+  "misses": 4,
+  "types": [
+   "hear-choose"
+  ],
+  "ms": 648
+ }
+]

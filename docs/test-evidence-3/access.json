@@ -1,0 +1,1729 @@
+[
+ {
+  "o": "p",
+  "name": "00-settings",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 1.979501133786848,
+  "duck": true,
+  "clips": [
+   [
+    "playing",
+    2188,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    3700,
+    1344,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    3700,
+    1344,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    4625,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "01-music",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0,
+  "seconds": 0,
+  "duck": false,
+  "clips": [
+   [
+    "pause",
+    5563,
+    936,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    5563,
+    936,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    5672,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    6683,
+    984,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    6683,
+    984,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "02-music",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0,
+  "seconds": 0,
+  "duck": true,
+  "clips": [
+   [
+    "playing",
+    7244,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "01-effects",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 1.082630385487528,
+  "duck": true,
+  "clips": [
+   [
+    "pause",
+    8348,
+    1056,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    8348,
+    1056,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    8382,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "02-effects",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 2.4119727891156453,
+  "duck": true,
+  "clips": [
+   [
+    "pause",
+    9718,
+    1320,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    9718,
+    1320,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    9781,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "01-speed",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.686167800453515,
+  "duck": true,
+  "clips": [
+   [
+    "pause",
+    11208,
+    1416,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    11208,
+    1416,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    11240,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "p",
+  "name": "conecta-a",
+  "place": "game:conecta",
+  "gain": 0.20099981129169464,
+  "source": 0.6602600812911987,
+  "seconds": 0.26412698412698354,
+  "duck": false,
+  "time": 1.1230000000000002,
+  "clips": [
+   [
+    "playing",
+    12729,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    13391,
+    552,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    13391,
+    552,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-b",
+  "place": "game:conecta",
+  "gain": 0.07023900002241135,
+  "source": 1,
+  "seconds": 1.1551927437641716,
+  "duck": true,
+  "time": 1.238,
+  "group": "conecta",
+  "clips": [
+   [
+    "playing",
+    15043,
+    1,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-c",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.4597732426303853,
+  "duck": true,
+  "time": 1.238,
+  "group": "conecta",
+  "clips": [
+   [
+    "pause",
+    15679,
+    552,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    15679,
+    552,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    15734,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    16442,
+    552,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    16442,
+    552,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    16494,
+    1,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    17222,
+    624,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    17222,
+    624,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    17454,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-d",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 4.46984126984127,
+  "duck": true,
+  "time": 1.238,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-e",
+  "place": "game:conecta",
+  "gain": 0.1535453200340271,
+  "source": 1,
+  "seconds": 5.436371882086169,
+  "duck": false,
+  "time": 2.0479999999999996,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-f",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 6.739591836734695,
+  "duck": false,
+  "time": 3.2289999999999988,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    19819,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    20652,
+    696,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    20652,
+    696,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "conecta-g",
+  "place": "game:conecta",
+  "gain": 0.07003695517778397,
+  "source": 1,
+  "seconds": 7.653877551020406,
+  "duck": true,
+  "time": 3.368999999999998,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [
+   [
+    "playing",
+    21455,
+    1,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-a",
+  "place": "game:simon",
+  "gain": 0.24920493364334106,
+  "source": 0,
+  "seconds": 0,
+  "duck": false,
+  "time": 1.0900000000000003,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-b",
+  "place": "game:simon",
+  "gain": 0.07011526077985764,
+  "source": 1,
+  "seconds": 1.0129705215419484,
+  "duck": true,
+  "time": 1.3630000000000004,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "playing",
+    25685,
+    21,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-c",
+  "place": "game:simon",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.4742857142857133,
+  "duck": true,
+  "time": 1.3630000000000004,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "pause",
+    26656,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    26656,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    26764,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    27724,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    27724,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    27794,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-d",
+  "place": "game:simon",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 4.818140589569161,
+  "duck": true,
+  "time": 1.3630000000000004,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-e",
+  "place": "game:simon",
+  "gain": 0.1553937792778015,
+  "source": 1,
+  "seconds": 5.9675283446712015,
+  "duck": false,
+  "time": 2.1750000000000003,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-f",
+  "place": "game:simon",
+  "gain": 0.2451002597808838,
+  "source": 1,
+  "seconds": 7.299773242630383,
+  "duck": false,
+  "time": 3.444999999999999,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "simon-g",
+  "place": "game:simon",
+  "gain": 0.07008159905672073,
+  "source": 1,
+  "seconds": 8.333061224489793,
+  "duck": true,
+  "time": 3.6789999999999985,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "playing",
+    33007,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-a",
+  "place": "game:piedras",
+  "gain": 0.1553937792778015,
+  "source": 0.5369040966033936,
+  "seconds": 0.21478458049886484,
+  "duck": false,
+  "time": 1.2870000000000001,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    34623,
+    4,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    35449,
+    696,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    35449,
+    696,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-b",
+  "place": "game:piedras",
+  "gain": 0.07004091888666153,
+  "source": 1,
+  "seconds": 1.262585034013604,
+  "duck": true,
+  "time": 1.51,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "playing",
+    36859,
+    1,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-c",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.631020408163266,
+  "duck": true,
+  "time": 1.51,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "pause",
+    37836,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    37836,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    37971,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    38942,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    38942,
+    816,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    39026,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-d",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 5.021315192743764,
+  "duck": true,
+  "time": 1.51,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-e",
+  "place": "game:piedras",
+  "gain": 0.15478159487247467,
+  "source": 1,
+  "seconds": 5.999455782312928,
+  "duck": false,
+  "time": 2.2469999999999994,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-f",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 7.500045351473922,
+  "duck": false,
+  "time": 3.5469999999999975,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    42520,
+    0,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "pause",
+    43366,
+    696,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    43366,
+    696,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "p",
+  "name": "piedras-g",
+  "place": "game:piedras",
+  "gain": 0.07002434134483337,
+  "source": 1,
+  "seconds": 8.515918367346941,
+  "duck": true,
+  "time": 3.7679999999999967,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "playing",
+    44209,
+    70,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "00-settings",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0.7129108905792236,
+  "seconds": 5.4450793650793585,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    46746,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "01-music",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0,
+  "seconds": 0,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "pause",
+    47868,
+    936,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    47868,
+    936,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    47952,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "02-music",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0,
+  "seconds": 0,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "pause",
+    49247,
+    984,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    49247,
+    984,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    49358,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "01-effects",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 0.638534426689148,
+  "seconds": 3.55555555555555,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "pause",
+    50707,
+    1056,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    50708,
+    1056,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    50783,
+    1,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "02-effects",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 4.771700680272112,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "pause",
+    52372,
+    1320,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "ended",
+    52372,
+    1320,
+    false,
+    1,
+    0.8
+   ],
+   [
+    "playing",
+    52427,
+    0,
+    false,
+    1,
+    0.8
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "01-speed",
+  "place": "map",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 6.11845804988662,
+  "duck": true,
+  "pace": "practice",
+  "clips": [
+   [
+    "pause",
+    54052,
+    1416,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    54052,
+    1416,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    54109,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 2
+ },
+ {
+  "o": "l",
+  "name": "conecta-a",
+  "place": "game:conecta",
+  "gain": 0.18278658390045166,
+  "source": 1,
+  "seconds": 0.5282539682539706,
+  "duck": false,
+  "time": 1.405,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    54613,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    55173,
+    552,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    55173,
+    552,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-b",
+  "place": "game:conecta",
+  "gain": 0.0700673758983612,
+  "source": 1,
+  "seconds": 1.4338321995464867,
+  "duck": true,
+  "time": 1.5389999999999997,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [
+   [
+    "playing",
+    56616,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-c",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.5758730158730145,
+  "duck": true,
+  "time": 1.5389999999999997,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [
+   [
+    "pause",
+    57171,
+    552,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    57171,
+    552,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    57222,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    57783,
+    552,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    57783,
+    552,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    57893,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    58595,
+    696,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    58595,
+    696,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    58638,
+    2,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-d",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 4.600453514739229,
+  "duck": true,
+  "time": 1.5389999999999997,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-e",
+  "place": "game:conecta",
+  "gain": 0.1529211699962616,
+  "source": 1,
+  "seconds": 5.532154195011337,
+  "duck": false,
+  "time": 2.322999999999999,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-f",
+  "place": "game:conecta",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 6.896326530612242,
+  "duck": false,
+  "time": 3.557999999999998,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    61367,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    62118,
+    696,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    62118,
+    696,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "conecta-g",
+  "place": "game:conecta",
+  "gain": 0.0700557678937912,
+  "source": 1,
+  "seconds": 7.790294784580503,
+  "duck": true,
+  "time": 3.680999999999998,
+  "pace": "practice",
+  "group": "conecta",
+  "clips": [
+   [
+    "playing",
+    63013,
+    19,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-a",
+  "place": "game:simon",
+  "gain": 0.24796195328235626,
+  "source": 0.435317724943161,
+  "seconds": 0.17414965986394293,
+  "duck": false,
+  "time": 1.4419999999999995,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-b",
+  "place": "game:simon",
+  "gain": 0.07010957598686218,
+  "source": 1,
+  "seconds": 1.155192743764161,
+  "duck": true,
+  "time": 1.6079999999999994,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "playing",
+    66676,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-c",
+  "place": "game:simon",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.654240362811791,
+  "duck": true,
+  "time": 1.6079999999999994,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "pause",
+    67496,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    67496,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    67569,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    68389,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    68389,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    68489,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    69029,
+    528,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    69029,
+    528,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    69082,
+    2,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    69082,
+    2,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-d",
+  "place": "game:simon",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 4.777505668934239,
+  "duck": true,
+  "time": 1.6079999999999994,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-e",
+  "place": "game:simon",
+  "gain": 0.15600202977657318,
+  "source": 1,
+  "seconds": 5.831111111111099,
+  "duck": false,
+  "time": 2.4019999999999984,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-f",
+  "place": "game:simon",
+  "gain": 0.24543584883213043,
+  "source": 1,
+  "seconds": 7.192380952380944,
+  "duck": false,
+  "time": 3.727999999999995,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "simon-g",
+  "place": "game:simon",
+  "gain": 0.07009430229663849,
+  "source": 1,
+  "seconds": 8.138594104308382,
+  "duck": true,
+  "time": 3.909999999999995,
+  "pace": "practice",
+  "group": "simon",
+  "clips": [
+   [
+    "playing",
+    73644,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-a",
+  "place": "game:piedras",
+  "gain": 0.16130320727825165,
+  "source": 1,
+  "seconds": 0.4673015873015913,
+  "duck": false,
+  "time": 1.422,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    75245,
+    5,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    75245,
+    5,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    75974,
+    696,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    75974,
+    696,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-b",
+  "place": "game:piedras",
+  "gain": 0.0700836181640625,
+  "source": 1,
+  "seconds": 1.4164172335600966,
+  "duck": true,
+  "time": 1.5859999999999999,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "playing",
+    77356,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-c",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 3.9735147392290315,
+  "duck": true,
+  "time": 1.5859999999999999,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "pause",
+    78231,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    78231,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    78295,
+    10,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    78295,
+    10,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    79163,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    79164,
+    816,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    79244,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    79945,
+    672,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    79945,
+    672,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    80075,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-d",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 5.360907029478469,
+  "duck": true,
+  "time": 1.5859999999999999,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-e",
+  "place": "game:piedras",
+  "gain": 0.1529211699962616,
+  "source": 1,
+  "seconds": 6.330340136054431,
+  "duck": false,
+  "time": 2.3589999999999987,
+  "pace": "practice",
+  "clips": [],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-f",
+  "place": "game:piedras",
+  "gain": 0.07000000029802322,
+  "source": 1,
+  "seconds": 7.767074829931971,
+  "duck": false,
+  "time": 3.7559999999999962,
+  "pace": "practice",
+  "clips": [
+   [
+    "playing",
+    82985,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "pause",
+    83702,
+    696,
+    false,
+    1,
+    1
+   ],
+   [
+    "ended",
+    83702,
+    696,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ },
+ {
+  "o": "l",
+  "name": "piedras-g",
+  "place": "game:piedras",
+  "gain": 0.07004950940608978,
+  "source": 1,
+  "seconds": 8.75102040816327,
+  "duck": true,
+  "time": 3.9549999999999956,
+  "pace": "practice",
+  "group": "piedras",
+  "clips": [
+   [
+    "playing",
+    84679,
+    1,
+    false,
+    1,
+    1
+   ],
+   [
+    "playing",
+    84679,
+    1,
+    false,
+    1,
+    1
+   ]
+  ],
+  "animated": 0
+ }
+]

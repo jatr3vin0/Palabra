@@ -1,0 +1,424 @@
+[
+ {
+  "id": "01",
+  "index": 0,
+  "camp": {
+   "k": 0,
+   "n": 10,
+   "t": 61,
+   "left": 2
+  },
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 0,
+   "n": 10,
+   "t": 61,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "01",
+  "index": 1,
+  "camp": {
+   "k": 0,
+   "n": 17,
+   "t": 102,
+   "left": 2
+  },
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 0,
+   "n": 17,
+   "t": 102,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ]
+ },
+ {
+  "id": "02",
+  "index": 0,
+  "camp": {
+   "k": 1,
+   "n": 10,
+   "t": 59,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 1,
+   "n": 10,
+   "t": 59,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "02",
+  "index": 1,
+  "camp": {
+   "k": 1,
+   "n": 17,
+   "t": 104,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 1,
+   "n": 17,
+   "t": 104,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 407,
+   "tries": [
+    [
+     407,
+     "pan",
+     "Izquierda",
+     "miss"
+    ]
+   ],
+   "task": 19,
+   "hearts": 3,
+   "end": false,
+   "pair": true,
+   "later": {
+    "frame": 902,
+    "tries": [
+     [
+      407,
+      "pan",
+      "Izquierda",
+      "miss"
+     ],
+     [
+      442,
+      "sigue",
+      "Derecha",
+      "miss"
+     ],
+     [
+      856,
+      "árbol",
+      "Izquierda",
+      "miss"
+     ]
+    ],
+    "task": 22,
+    "hearts": 0,
+    "end": true,
+    "pair": true
+   }
+  }
+ },
+ {
+  "id": "03",
+  "index": 0,
+  "camp": {
+   "k": 2,
+   "n": 10,
+   "t": 144,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 2,
+   "n": 10,
+   "t": 144,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "03",
+  "index": 1,
+  "camp": {
+   "k": 2,
+   "n": 15,
+   "t": 216,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 2,
+   "n": 15,
+   "t": 216,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 747,
+   "tries": [
+    [
+     747,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 17,
+   "hearts": 3,
+   "end": false,
+   "pair": true,
+   "later": {
+    "frame": 1586,
+    "tries": [
+     [
+      747,
+      "sigue",
+      "Derecha",
+      "miss"
+     ],
+     [
+      782,
+      "pan",
+      "Izquierda",
+      "miss"
+     ],
+     [
+      1540,
+      "árbol",
+      "Izquierda",
+      "miss"
+     ]
+    ],
+    "task": 19,
+    "hearts": 0,
+    "end": true,
+    "pair": true
+   }
+  }
+ },
+ {
+  "id": "04",
+  "index": 0,
+  "camp": {
+   "k": 3,
+   "n": 10,
+   "t": 168,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 3,
+   "n": 10,
+   "t": 168,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "04",
+  "index": 1,
+  "camp": {
+   "k": 3,
+   "n": 15,
+   "t": 267,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 3,
+   "n": 15,
+   "t": 267,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 1029,
+   "tries": [
+    [
+     1029,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 17,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "05",
+  "index": 0,
+  "camp": {
+   "k": 4,
+   "n": 10,
+   "t": 62,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 4,
+   "n": 10,
+   "t": 62,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "05",
+  "index": 1,
+  "camp": {
+   "k": 4,
+   "n": 17,
+   "t": 107,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 4,
+   "n": 17,
+   "t": 107,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 368,
+   "tries": [
+    [
+     368,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 20,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ }
+]

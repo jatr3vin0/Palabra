@@ -61,7 +61,7 @@ export function MissionsPanel({ wide, onClose, onGo }: { wide: boolean; onClose:
         <button data-preview={pick.id} aria-label={pick.es} className="flex min-h-[98px] items-center justify-center gap-6 text-[62px] leading-none active:scale-95"
           onClick={() => select(pick)}>
           <span key={pick.id} className="inline-flex" style={{ animation:"pal-bob 2s infinite ease-in-out" }}>{badge(pick,wide?160:194)}</span>
-          {pick.pack && <span className="flex items-center gap-3 rounded-3xl bg-white/95 px-4 py-2 text-[36px] text-indigo-950">{topicPicture(pick,82)}{pick.pack.words.length}</span>}
+          {pick.pack && <span className="flex items-center gap-3 rounded-3xl bg-white/95 px-4 py-2 text-[36px] text-indigo-950">{topicPicture(pick,72)}<span className="text-[25px] leading-tight">Palabras<br/>{pick.pack.words.length}</span></span>}
         </button>
         {details ? <button aria-label="Sin ayudas ni armadura." className="flex min-h-[106px] w-full items-center gap-5 text-[34px]" onClick={() => speakSpanish("Sin ayudas ni armadura.")}>
           <span className="relative"><Art n="bigshield" px={76} /><span className="absolute inset-x-0 top-1/2 h-[9px] -rotate-45 bg-rose-500" /></span>

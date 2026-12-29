@@ -31,7 +31,7 @@ export function ProgressPanel({ wide, hero, play, onClose }: { wide: boolean; he
   useLayoutEffect(() => {
     if(page==="units")current.current?.scrollIntoView({block:"center"});
   }, [page,wide]);
-  return <JourneyPanel page="progress" scene="castle" onClose={back} action={play}
+  return <JourneyPanel key={page} page="progress" scene="castle" onClose={back} action={play}
     line={page==="climb" ? T.path : page==="units" ? "Niveles" : "Palabras difíciles"} how={page==="climb" ? T.pathHow : undefined}
     emblem={<Art n={page==="review"?"e-rewind":page==="units"?"bookpile":"r-hillflag"} px={72} />}>
     {page==="climb" ? <div className={`mx-auto flex h-full max-w-[1460px] items-center justify-center gap-5 ${wide ? "" : "flex-col"}`}>
@@ -60,19 +60,19 @@ export function ProgressPanel({ wide, hero, play, onClose }: { wide: boolean; he
         <button data-units className={cell} onClick={()=>setPage("units")} aria-label="Niveles">
           <Art n="bookpile" px={92} />
           <span className="flex min-w-0 flex-1 flex-col gap-2 pb-2">
-            <span className="flex justify-between"><span className="text-amber-200">{now.cefr}</span><span>{now.learned} / {goal}</span></span>
+            <span className="flex justify-between"><span className="text-amber-200">{now.cefr} · Palabras</span><span>{now.learned} / {goal}</span></span>
             <Meter value={now.learned} total={goal} />
           </span>
           <span>›</span>
         </button>
         <button className={cell} aria-label="Caminos recorridos" onClick={()=>speakSpanish("Caminos recorridos")}>
           <Art n="gateopen" px={92} />
-          <span className="flex min-w-0 flex-1 flex-col gap-2 pb-2">{route()} / {STATION_COUNT-1}<Meter value={route()} total={STATION_COUNT-1} /></span>
+          <span className="flex min-w-0 flex-1 flex-col gap-2 pb-2">Camino · {route()} / {STATION_COUNT-1}<Meter value={route()} total={STATION_COUNT-1} /></span>
           <Art n="pbcastle" px={82} />
         </button>
         <div className="flex gap-4">
-          <button className={cell} aria-label="Palabras que practicaste" onClick={()=>speakSpanish("Palabras que practicaste")}><Art n="cardback" px={76} />{met}</button>
-          <button data-practice aria-label="Palabras difíciles" className={cell} onClick={()=>setPage("review")}><Art n="e-rewind" px={78} />{weak.length}<span className="ml-auto">›</span></button>
+          <button className={cell} aria-label="Palabras que practicaste" onClick={()=>speakSpanish("Palabras que practicaste")}><Art n="cardback" px={76} /><span className="text-[24px]">Práctica<br/>{met}</span></button>
+          <button data-practice aria-label="Palabras difíciles" className={cell} onClick={()=>setPage("review")}><Art n="e-rewind" px={78} /><span className="text-[24px]">Repasar<br/>{weak.length}</span><span className="ml-auto">›</span></button>
         </div>
       </div>
     </div> : page==="units" ? <div data-units-list className="mx-auto grid h-full max-w-[1440px] grid-cols-1 content-start gap-3 overflow-y-auto rounded-[40px] bg-sky-950/70 p-5 [[data-wide]_&]:grid-cols-2">
@@ -82,6 +82,7 @@ export function ProgressPanel({ wide, hero, play, onClose }: { wide: boolean; he
             onClick={()=>speakSpanish(hasClip(unit.title)?unit.title:"Niveles")}>
             {open && picture ? <Pic e={picture} px={82} /> : <Art n={open?"bookpile":"mdlock"} px={76} />}
             <span className="flex min-w-0 flex-1 flex-col gap-2 text-[30px]">
+              <span className="block truncate text-left text-[25px] leading-tight">{unit.title}</span>
               <span className="flex justify-between"><span>{unit.cefr}</span><span>{done} / {total}</span></span>
               <Meter value={done} total={total} />
             </span>

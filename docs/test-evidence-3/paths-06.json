@@ -1,0 +1,2504 @@
+[
+ {
+  "id": "06p",
+  "width": 393,
+  "height": 750,
+  "frames": [
+   {
+    "file": "06p-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 64,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06p-choice.jpg",
+    "key": "choice",
+    "F": 366,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "salta",
+    "hero": 64,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06p-road-1.jpg",
+    "key": "road-1",
+    "F": 1702,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 64,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06p-road-2.jpg",
+    "key": "road-2",
+    "F": 3230,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 64,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "06p-road-3.jpg",
+    "key": "road-3",
+    "F": 4752,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 64,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "06p-road-4.jpg",
+    "key": "road-4",
+    "F": 6166,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 64,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "06p-gate.jpg",
+    "key": "gate",
+    "F": 7266,
+    "room": 4,
+    "task": 24,
+    "press": "down left",
+    "word": "",
+    "hero": 64,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7769,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1658,
+     "road-1",
+     5
+    ],
+    [
+     3186,
+     "road-2",
+     10
+    ],
+    [
+     4708,
+     "road-3",
+     15
+    ],
+    [
+     6122,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 5,
+     "n": 10,
+     "t": 144,
+     "left": 2
+    },
+    {
+     "k": 5,
+     "n": 15,
+     "t": 215,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     368,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     409,
+     "avión",
+     "Izquierda",
+     "match"
+    ],
+    [
+     818,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     858,
+     "la cadena",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     2359,
+     "avión",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2408,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     3888,
+     "la cadena",
+     "Izquierda",
+     "match"
+    ],
+    [
+     3928,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     7286,
+     "avión",
+     "Derecha",
+     "match"
+    ],
+    [
+     7330,
+     "cruza",
+     "Izquierda",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 2,
+   "jumps": 18,
+   "events": [
+    [
+     7258,
+     "Acción"
+    ],
+    [
+     7286,
+     "Derecha"
+    ],
+    [
+     7330,
+     "Izquierda"
+    ],
+    [
+     7448,
+     "Izquierda"
+    ],
+    [
+     7498,
+     "Derecha"
+    ],
+    [
+     7548,
+     "Derecha"
+    ],
+    [
+     7608,
+     "Acción"
+    ],
+    [
+     7668,
+     "Derecha"
+    ],
+    [
+     7748,
+     "Acción"
+    ],
+    [
+     7768,
+     "Acción"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "07p",
+  "width": 393,
+  "height": 750,
+  "frames": [
+   {
+    "file": "07p-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07p-choice.jpg",
+    "key": "choice",
+    "F": 368,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "salta",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07p-road-1.jpg",
+    "key": "road-1",
+    "F": 1894,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 68,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07p-road-2.jpg",
+    "key": "road-2",
+    "F": 3357,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 79,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "07p-road-3.jpg",
+    "key": "road-3",
+    "F": 5165,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 79,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "07p-road-4.jpg",
+    "key": "road-4",
+    "F": 6492,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "07p-gate.jpg",
+    "key": "gate",
+    "F": 7312,
+    "room": 4,
+    "task": 23,
+    "press": "right",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7979,
+   "task": 23,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1850,
+     "road-1",
+     5
+    ],
+    [
+     3313,
+     "road-2",
+     10
+    ],
+    [
+     5121,
+     "road-3",
+     15
+    ],
+    [
+     6448,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 6,
+     "n": 10,
+     "t": 146,
+     "left": 2
+    },
+    {
+     "k": 6,
+     "n": 15,
+     "t": 235,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     375,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     418,
+     "la vela",
+     "Izquierda",
+     "match"
+    ],
+    [
+     818,
+     "sal",
+     "Derecha",
+     "match"
+    ],
+    [
+     858,
+     "el dragón",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     1308,
+     "la vela",
+     "Izquierda",
+     "match"
+    ],
+    [
+     1348,
+     "sal",
+     "Derecha",
+     "match"
+    ],
+    [
+     2818,
+     "el dragón",
+     "Derecha",
+     "match"
+    ],
+    [
+     2858,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     7332,
+     "la vela",
+     "Adelante",
+     "match"
+    ],
+    [
+     7376,
+     "sal",
+     "Derecha",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 4,
+   "jumps": 41,
+   "events": [
+    [
+     7528,
+     "Acción"
+    ],
+    [
+     7578,
+     "Derecha"
+    ],
+    [
+     7658,
+     "Acción"
+    ],
+    [
+     7708,
+     "Izquierda"
+    ],
+    [
+     7778,
+     "Saltar"
+    ],
+    [
+     7818,
+     "Acción"
+    ],
+    [
+     7828,
+     "Saltar"
+    ],
+    [
+     7868,
+     "Derecha"
+    ],
+    [
+     7868,
+     "Saltar"
+    ],
+    [
+     7978,
+     "Acción"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "08p",
+  "width": 393,
+  "height": 750,
+  "frames": [
+   {
+    "file": "08p-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08p-choice.jpg",
+    "key": "choice",
+    "F": 362,
+    "room": 0,
+    "task": 1,
+    "press": "",
+    "word": "pisa",
+    "hero": 72,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08p-road-1.jpg",
+    "key": "road-1",
+    "F": 1871,
+    "room": 1,
+    "task": 5,
+    "press": "right",
+    "word": "",
+    "hero": 70,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08p-road-2.jpg",
+    "key": "road-2",
+    "F": 3427,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 73,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "08p-road-3.jpg",
+    "key": "road-3",
+    "F": 5002,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 76,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "08p-road-4.jpg",
+    "key": "road-4",
+    "F": 6352,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "08p-gate.jpg",
+    "key": "gate",
+    "F": 7276,
+    "room": 4,
+    "task": 23,
+    "press": "down",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7823,
+   "task": 23,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1827,
+     "road-1",
+     5
+    ],
+    [
+     3383,
+     "road-2",
+     10
+    ],
+    [
+     4958,
+     "road-3",
+     15
+    ],
+    [
+     6308,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 7,
+     "n": 10,
+     "t": 153,
+     "left": 2
+    },
+    {
+     "k": 7,
+     "n": 15,
+     "t": 227,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     368,
+     "pisa",
+     "Izquierda",
+     "match"
+    ],
+    [
+     408,
+     "el cuadro",
+     "Izquierda",
+     "match"
+    ],
+    [
+     808,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     849,
+     "me llamo",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "pisa",
+     "Derecha",
+     "match"
+    ],
+    [
+     2368,
+     "el cuadro",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2418,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     3878,
+     "me llamo",
+     "Izquierda",
+     "match"
+    ],
+    [
+     3918,
+     "pisa",
+     "Derecha",
+     "match"
+    ],
+    [
+     7296,
+     "el cuadro",
+     "Derecha",
+     "match"
+    ],
+    [
+     7340,
+     "cruza",
+     "Izquierda",
+     "match"
+    ]
+   ],
+   "stalls": [
+    [
+     3031,
+     "cruza"
+    ],
+    [
+     7161,
+     "pisa"
+    ]
+   ],
+   "miss": 4,
+   "jumps": 43,
+   "events": [
+    [
+     7408,
+     "Acción"
+    ],
+    [
+     7458,
+     "Derecha"
+    ],
+    [
+     7548,
+     "Saltar"
+    ],
+    [
+     7558,
+     "Izquierda"
+    ],
+    [
+     7578,
+     "Saltar"
+    ],
+    [
+     7608,
+     "Saltar"
+    ],
+    [
+     7678,
+     "Derecha"
+    ],
+    [
+     7728,
+     "Saltar"
+    ],
+    [
+     7748,
+     "Derecha"
+    ],
+    [
+     7798,
+     "Derecha"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "09p",
+  "width": 393,
+  "height": 750,
+  "frames": [
+   {
+    "file": "09p-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09p-choice.jpg",
+    "key": "choice",
+    "F": 366,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "rebota",
+    "hero": 72,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09p-road-1.jpg",
+    "key": "road-1",
+    "F": 1781,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 73,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09p-road-2.jpg",
+    "key": "road-2",
+    "F": 3152,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "09p-road-3.jpg",
+    "key": "road-3",
+    "F": 4857,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "09p-road-4.jpg",
+    "key": "road-4",
+    "F": 6212,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "09p-gate.jpg",
+    "key": "gate",
+    "F": 7316,
+    "room": 4,
+    "task": 24,
+    "press": "down",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7776,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1737,
+     "road-1",
+     5
+    ],
+    [
+     3108,
+     "road-2",
+     10
+    ],
+    [
+     4813,
+     "road-3",
+     15
+    ],
+    [
+     6168,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 8,
+     "n": 10,
+     "t": 140,
+     "left": 2
+    },
+    {
+     "k": 8,
+     "n": 15,
+     "t": 220,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     368,
+     "rebota",
+     "Izquierda",
+     "match"
+    ],
+    [
+     409,
+     "jardín",
+     "Izquierda",
+     "match"
+    ],
+    [
+     816,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     858,
+     "uno",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "rebota",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2368,
+     "jardín",
+     "Derecha",
+     "match"
+    ],
+    [
+     2408,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     3868,
+     "uno",
+     "Derecha",
+     "match"
+    ],
+    [
+     3908,
+     "rebota",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7336,
+     "jardín",
+     "Adelante",
+     "match"
+    ],
+    [
+     7380,
+     "salta",
+     "Derecha",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 3,
+   "jumps": 33,
+   "events": [
+    [
+     7308,
+     "Acción"
+    ],
+    [
+     7336,
+     "Adelante"
+    ],
+    [
+     7380,
+     "Derecha"
+    ],
+    [
+     7498,
+     "Derecha"
+    ],
+    [
+     7548,
+     "Acción"
+    ],
+    [
+     7568,
+     "Acción"
+    ],
+    [
+     7618,
+     "Derecha"
+    ],
+    [
+     7648,
+     "Saltar"
+    ],
+    [
+     7678,
+     "Acción"
+    ],
+    [
+     7728,
+     "Derecha"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "10p",
+  "width": 393,
+  "height": 750,
+  "frames": [
+   {
+    "file": "10p-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10p-choice.jpg",
+    "key": "choice",
+    "F": 380,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "sube",
+    "hero": 80,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10p-road-1.jpg",
+    "key": "road-1",
+    "F": 2166,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 68,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10p-road-2.jpg",
+    "key": "road-2",
+    "F": 3549,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 80,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "10p-road-3.jpg",
+    "key": "road-3",
+    "F": 4939,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 68,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "10p-road-4.jpg",
+    "key": "road-4",
+    "F": 6452,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 69,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "10p-gate.jpg",
+    "key": "gate",
+    "F": 7496,
+    "room": 4,
+    "task": 24,
+    "press": "down",
+    "word": "",
+    "hero": 69,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7958,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     2122,
+     "road-1",
+     5
+    ],
+    [
+     3505,
+     "road-2",
+     10
+    ],
+    [
+     4895,
+     "road-3",
+     15
+    ],
+    [
+     6408,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 9,
+     "n": 10,
+     "t": 155,
+     "left": 2
+    },
+    {
+     "k": 9,
+     "n": 15,
+     "t": 224,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     387,
+     "sube",
+     "Izquierda",
+     "match"
+    ],
+    [
+     428,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     838,
+     "nada",
+     "Derecha",
+     "match"
+    ],
+    [
+     879,
+     "años",
+     "Derecha",
+     "match"
+    ],
+    [
+     928,
+     "sube",
+     "Derecha",
+     "match"
+    ],
+    [
+     1338,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     1378,
+     "nada",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2848,
+     "años",
+     "Derecha",
+     "match"
+    ],
+    [
+     2888,
+     "sube",
+     "Derecha",
+     "match"
+    ],
+    [
+     7516,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7560,
+     "nada",
+     "Derecha",
+     "match"
+    ]
+   ],
+   "stalls": [
+    [
+     5251,
+     "sube"
+    ],
+    [
+     5681,
+     "sube"
+    ]
+   ],
+   "miss": 1,
+   "jumps": 17,
+   "events": [
+    [
+     7560,
+     "Derecha"
+    ],
+    [
+     7678,
+     "Derecha"
+    ],
+    [
+     7708,
+     "Acción"
+    ],
+    [
+     7758,
+     "Derecha"
+    ],
+    [
+     7799,
+     "Izquierda"
+    ],
+    [
+     7807,
+     "Acción"
+    ],
+    [
+     7828,
+     "Acción"
+    ],
+    [
+     7878,
+     "Derecha"
+    ],
+    [
+     7918,
+     "Saltar"
+    ],
+    [
+     7929,
+     "Izquierda"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "06l",
+  "width": 741,
+  "height": 323,
+  "frames": [
+   {
+    "file": "06l-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 74,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06l-choice.jpg",
+    "key": "choice",
+    "F": 368,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "salta",
+    "hero": 74,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06l-road-1.jpg",
+    "key": "road-1",
+    "F": 1712,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 74,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "06l-road-2.jpg",
+    "key": "road-2",
+    "F": 3220,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 74,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "06l-road-3.jpg",
+    "key": "road-3",
+    "F": 4762,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 74,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "06l-road-4.jpg",
+    "key": "road-4",
+    "F": 6216,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 74,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "06l-gate.jpg",
+    "key": "gate",
+    "F": 7316,
+    "room": 4,
+    "task": 24,
+    "press": "down left",
+    "word": "",
+    "hero": 74,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7819,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1668,
+     "road-1",
+     5
+    ],
+    [
+     3176,
+     "road-2",
+     10
+    ],
+    [
+     4718,
+     "road-3",
+     15
+    ],
+    [
+     6172,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 5,
+     "n": 10,
+     "t": 143,
+     "left": 2
+    },
+    {
+     "k": 5,
+     "n": 15,
+     "t": 215,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     369,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     418,
+     "avión",
+     "Izquierda",
+     "match"
+    ],
+    [
+     818,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     858,
+     "la cadena",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "salta",
+     "Derecha",
+     "match"
+    ],
+    [
+     2368,
+     "avión",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2408,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     3878,
+     "la cadena",
+     "Izquierda",
+     "match"
+    ],
+    [
+     3918,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7336,
+     "avión",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7380,
+     "cruza",
+     "Adelante",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 2,
+   "jumps": 20,
+   "events": [
+    [
+     7308,
+     "Acción"
+    ],
+    [
+     7336,
+     "Izquierda"
+    ],
+    [
+     7380,
+     "Adelante"
+    ],
+    [
+     7498,
+     "Izquierda"
+    ],
+    [
+     7548,
+     "Derecha"
+    ],
+    [
+     7598,
+     "Derecha"
+    ],
+    [
+     7658,
+     "Acción"
+    ],
+    [
+     7718,
+     "Derecha"
+    ],
+    [
+     7798,
+     "Acción"
+    ],
+    [
+     7818,
+     "Acción"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "07l",
+  "width": 741,
+  "height": 323,
+  "frames": [
+   {
+    "file": "07l-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07l-choice.jpg",
+    "key": "choice",
+    "F": 362,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "salta",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07l-road-1.jpg",
+    "key": "road-1",
+    "F": 1914,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 81,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "07l-road-2.jpg",
+    "key": "road-2",
+    "F": 3413,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 85,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "07l-road-3.jpg",
+    "key": "road-3",
+    "F": 5235,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "07l-road-4.jpg",
+    "key": "road-4",
+    "F": 6532,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "07l-gate.jpg",
+    "key": "gate",
+    "F": 7306,
+    "room": 4,
+    "task": 23,
+    "press": "right",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7971,
+   "task": 23,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1870,
+     "road-1",
+     5
+    ],
+    [
+     3369,
+     "road-2",
+     10
+    ],
+    [
+     5191,
+     "road-3",
+     15
+    ],
+    [
+     6488,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 6,
+     "n": 10,
+     "t": 149,
+     "left": 2
+    },
+    {
+     "k": 6,
+     "n": 15,
+     "t": 239,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     368,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     408,
+     "la vela",
+     "Izquierda",
+     "match"
+    ],
+    [
+     808,
+     "sal",
+     "Derecha",
+     "match"
+    ],
+    [
+     849,
+     "el dragón",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     1308,
+     "la vela",
+     "Derecha",
+     "match"
+    ],
+    [
+     1348,
+     "sal",
+     "Derecha",
+     "match"
+    ],
+    [
+     2818,
+     "el dragón",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2858,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7326,
+     "la vela",
+     "Adelante",
+     "match"
+    ],
+    [
+     7370,
+     "sal",
+     "Izquierda",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 4,
+   "jumps": 44,
+   "events": [
+    [
+     7528,
+     "Acción"
+    ],
+    [
+     7578,
+     "Derecha"
+    ],
+    [
+     7658,
+     "Acción"
+    ],
+    [
+     7708,
+     "Izquierda"
+    ],
+    [
+     7778,
+     "Saltar"
+    ],
+    [
+     7818,
+     "Acción"
+    ],
+    [
+     7828,
+     "Saltar"
+    ],
+    [
+     7868,
+     "Derecha"
+    ],
+    [
+     7868,
+     "Saltar"
+    ],
+    [
+     7968,
+     "Acción"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "08l",
+  "width": 741,
+  "height": 323,
+  "frames": [
+   {
+    "file": "08l-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08l-choice.jpg",
+    "key": "choice",
+    "F": 366,
+    "room": 0,
+    "task": 1,
+    "press": "",
+    "word": "pisa",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08l-road-1.jpg",
+    "key": "road-1",
+    "F": 1901,
+    "room": 1,
+    "task": 5,
+    "press": "right",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "08l-road-2.jpg",
+    "key": "road-2",
+    "F": 3377,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "08l-road-3.jpg",
+    "key": "road-3",
+    "F": 5002,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "08l-road-4.jpg",
+    "key": "road-4",
+    "F": 6422,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "08l-gate.jpg",
+    "key": "gate",
+    "F": 7346,
+    "room": 4,
+    "task": 23,
+    "press": "down",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7906,
+   "task": 23,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1857,
+     "road-1",
+     5
+    ],
+    [
+     3333,
+     "road-2",
+     10
+    ],
+    [
+     4958,
+     "road-3",
+     15
+    ],
+    [
+     6378,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 7,
+     "n": 10,
+     "t": 150,
+     "left": 2
+    },
+    {
+     "k": 7,
+     "n": 15,
+     "t": 226,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     368,
+     "pisa",
+     "Izquierda",
+     "match"
+    ],
+    [
+     409,
+     "el cuadro",
+     "Derecha",
+     "match"
+    ],
+    [
+     818,
+     "cruza",
+     "Derecha",
+     "match"
+    ],
+    [
+     858,
+     "me llamo",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "pisa",
+     "Derecha",
+     "match"
+    ],
+    [
+     2378,
+     "el cuadro",
+     "Derecha",
+     "match"
+    ],
+    [
+     2418,
+     "cruza",
+     "Izquierda",
+     "match"
+    ],
+    [
+     3888,
+     "me llamo",
+     "Derecha",
+     "match"
+    ],
+    [
+     3928,
+     "pisa",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7366,
+     "el cuadro",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7410,
+     "cruza",
+     "Adelante",
+     "match"
+    ]
+   ],
+   "stalls": [
+    [
+     7231,
+     "pisa"
+    ]
+   ],
+   "miss": 3,
+   "jumps": 37,
+   "events": [
+    [
+     7410,
+     "Adelante"
+    ],
+    [
+     7528,
+     "Derecha"
+    ],
+    [
+     7628,
+     "Saltar"
+    ],
+    [
+     7639,
+     "Izquierda"
+    ],
+    [
+     7658,
+     "Saltar"
+    ],
+    [
+     7688,
+     "Saltar"
+    ],
+    [
+     7758,
+     "Derecha"
+    ],
+    [
+     7808,
+     "Saltar"
+    ],
+    [
+     7828,
+     "Derecha"
+    ],
+    [
+     7878,
+     "Derecha"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "09l",
+  "width": 741,
+  "height": 323,
+  "frames": [
+   {
+    "file": "09l-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09l-choice.jpg",
+    "key": "choice",
+    "F": 362,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "rebota",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09l-road-1.jpg",
+    "key": "road-1",
+    "F": 1726,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "09l-road-2.jpg",
+    "key": "road-2",
+    "F": 3092,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "09l-road-3.jpg",
+    "key": "road-3",
+    "F": 4792,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "09l-road-4.jpg",
+    "key": "road-4",
+    "F": 6126,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "09l-gate.jpg",
+    "key": "gate",
+    "F": 7194,
+    "room": 4,
+    "task": 24,
+    "press": "down",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7665,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     1682,
+     "road-1",
+     5
+    ],
+    [
+     3048,
+     "road-2",
+     10
+    ],
+    [
+     4748,
+     "road-3",
+     15
+    ],
+    [
+     6082,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 8,
+     "n": 10,
+     "t": 137,
+     "left": 2
+    },
+    {
+     "k": 8,
+     "n": 15,
+     "t": 217,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     366,
+     "rebota",
+     "Izquierda",
+     "match"
+    ],
+    [
+     408,
+     "jardín",
+     "Izquierda",
+     "match"
+    ],
+    [
+     808,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     849,
+     "uno",
+     "Derecha",
+     "match"
+    ],
+    [
+     898,
+     "rebota",
+     "Derecha",
+     "match"
+    ],
+    [
+     2358,
+     "jardín",
+     "Derecha",
+     "match"
+    ],
+    [
+     2398,
+     "salta",
+     "Izquierda",
+     "match"
+    ],
+    [
+     3868,
+     "uno",
+     "Derecha",
+     "match"
+    ],
+    [
+     3908,
+     "rebota",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7214,
+     "jardín",
+     "Adelante",
+     "match"
+    ],
+    [
+     7258,
+     "salta",
+     "Derecha",
+     "match"
+    ]
+   ],
+   "stalls": [],
+   "miss": 3,
+   "jumps": 33,
+   "events": [
+    [
+     7214,
+     "Adelante"
+    ],
+    [
+     7258,
+     "Derecha"
+    ],
+    [
+     7368,
+     "Derecha"
+    ],
+    [
+     7418,
+     "Acción"
+    ],
+    [
+     7438,
+     "Acción"
+    ],
+    [
+     7488,
+     "Derecha"
+    ],
+    [
+     7518,
+     "Saltar"
+    ],
+    [
+     7538,
+     "Saltar"
+    ],
+    [
+     7568,
+     "Acción"
+    ],
+    [
+     7618,
+     "Derecha"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ },
+ {
+  "id": "10l",
+  "width": 741,
+  "height": 323,
+  "frames": [
+   {
+    "file": "10l-road-0.jpg",
+    "key": "road-0",
+    "F": 23,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10l-choice.jpg",
+    "key": "choice",
+    "F": 380,
+    "room": 0,
+    "task": 0,
+    "press": "",
+    "word": "sube",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10l-road-1.jpg",
+    "key": "road-1",
+    "F": 2166,
+    "room": 1,
+    "task": 5,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10- 15-"
+   },
+   {
+    "file": "10l-road-2.jpg",
+    "key": "road-2",
+    "F": 3549,
+    "room": 2,
+    "task": 10,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15-"
+   },
+   {
+    "file": "10l-road-3.jpg",
+    "key": "road-3",
+    "F": 4939,
+    "room": 3,
+    "task": 15,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "10l-road-4.jpg",
+    "key": "road-4",
+    "F": 6452,
+    "room": 4,
+    "task": 20,
+    "press": "",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   },
+   {
+    "file": "10l-gate.jpg",
+    "key": "gate",
+    "F": 7496,
+    "room": 4,
+    "task": 24,
+    "press": "down",
+    "word": "",
+    "hero": 82,
+    "fires": "10+ 15+"
+   }
+  ],
+  "errors": [],
+  "taught": "4 of 4",
+  "result": {
+   "end": "win",
+   "F": 7958,
+   "task": 24,
+   "markers": [
+    [
+     0,
+     "road-0",
+     0
+    ],
+    [
+     2122,
+     "road-1",
+     5
+    ],
+    [
+     3505,
+     "road-2",
+     10
+    ],
+    [
+     4895,
+     "road-3",
+     15
+    ],
+    [
+     6408,
+     "road-4",
+     20
+    ]
+   ],
+   "camps": [
+    {
+     "k": 9,
+     "n": 10,
+     "t": 155,
+     "left": 2
+    },
+    {
+     "k": 9,
+     "n": 15,
+     "t": 224,
+     "left": 2
+    }
+   ],
+   "attempts": [
+    [
+     387,
+     "sube",
+     "Izquierda",
+     "match"
+    ],
+    [
+     428,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     838,
+     "nada",
+     "Derecha",
+     "match"
+    ],
+    [
+     879,
+     "años",
+     "Derecha",
+     "match"
+    ],
+    [
+     928,
+     "sube",
+     "Derecha",
+     "match"
+    ],
+    [
+     1338,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     1378,
+     "nada",
+     "Izquierda",
+     "match"
+    ],
+    [
+     2848,
+     "años",
+     "Derecha",
+     "match"
+    ],
+    [
+     2888,
+     "sube",
+     "Derecha",
+     "match"
+    ],
+    [
+     7516,
+     "español",
+     "Izquierda",
+     "match"
+    ],
+    [
+     7560,
+     "nada",
+     "Derecha",
+     "match"
+    ]
+   ],
+   "stalls": [
+    [
+     5251,
+     "sube"
+    ],
+    [
+     5681,
+     "sube"
+    ]
+   ],
+   "miss": 1,
+   "jumps": 17,
+   "events": [
+    [
+     7560,
+     "Derecha"
+    ],
+    [
+     7678,
+     "Derecha"
+    ],
+    [
+     7708,
+     "Acción"
+    ],
+    [
+     7758,
+     "Derecha"
+    ],
+    [
+     7799,
+     "Izquierda"
+    ],
+    [
+     7807,
+     "Acción"
+    ],
+    [
+     7828,
+     "Acción"
+    ],
+    [
+     7878,
+     "Derecha"
+    ],
+    [
+     7918,
+     "Saltar"
+    ],
+    [
+     7929,
+     "Izquierda"
+    ]
+   ],
+   "doves": 0,
+   "errors": []
+  }
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "pass": 1,
+  "id": "adivina",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 1,
+  "id": "ahorcado",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 1,
+  "id": "crucigrama",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 1,
+  "id": "frases",
+  "before": "practice",
+  "target": "palabra",
+  "after": "practice",
+  "middle": true
+ },
+ {
+  "pass": 2,
+  "id": "adivina",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 2,
+  "id": "ahorcado",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 2,
+  "id": "crucigrama",
+  "before": "practice",
+  "target": "learn",
+  "after": "learn",
+  "middle": true
+ },
+ {
+  "pass": 2,
+  "id": "frases",
+  "before": "practice",
+  "target": "palabra",
+  "after": "practice",
+  "middle": true
+ }
+]

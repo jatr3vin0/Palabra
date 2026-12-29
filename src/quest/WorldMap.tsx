@@ -77,10 +77,10 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
         {rt >= PALACE_STOP && <button aria-label={T.palaceP} className={`${B} relative bg-orange-100 !px-2`} onClick={onPalace}><Art n="pbcastle" px={78} />{can && <span className="absolute -right-2 -top-3 animate-bounce"><Art n="mkhammer" px={44} /></span>}</button>}
         <div className="flex min-w-0 flex-1 basis-full items-center justify-center gap-3 [[data-wide]_&]:basis-[600px]">
           {open && pick > 0 && <button aria-label="¡Correr!" className={`${B} bg-white/15 !px-2`} onClick={() => onGo(pick,true)}><Art n="mdrun" px={72} /></button>}
-          {open && <button aria-label="¡Vamos!" className={`${B} flex items-center justify-center bg-white/15 !px-3`} onClick={() => onGo(pick,false)}>
-            {stationGames(st).map(g=><Art key={g} n={`icon-${g}`} px={48} />)}
+          {open && <button aria-label="¡Vamos!" className={`${B} flex items-center justify-center !px-3 ${pick !== rt ? "bg-emerald-700 ring-4 ring-white" : "bg-white/15"}`} onClick={() => onGo(pick,false)}>
+            {pick !== rt && <span className="text-[32px]">▶</span>}{stationGames(st).map(g=><Art key={g} n={`icon-${g}`} px={48} />)}
           </button>}
-          <button data-map-next={next.kind} aria-label={game?.name.es ?? "¡Correr!"} className={`${B} pal-next flex min-w-0 flex-1 items-center justify-center gap-3 !px-2 text-[34px] text-slate-950 ${game ? "bg-amber-300" : "bg-emerald-300"}`} onClick={onNext}>
+          <button data-map-next={next.kind} aria-label={game?.name.es ?? "¡Correr!"} className={`${B} ${pick === rt ? "pal-next" : "opacity-95"} flex min-w-0 flex-1 items-center justify-center gap-3 !px-2 text-[34px] text-slate-950 ${pick !== rt ? "bg-slate-200" : game ? "bg-amber-300" : "bg-emerald-300"}`} onClick={onNext}>
             <Art n={game ? `icon-${game.id}` : "gateopen"} px={78} />
             {game ? (lamps() ? <Wins n={winsAt(rt)} size={28} /> : <Art n={`st${next.kind === "game" ? next.i + 1 : 1}`} px={76} />) : <Art n={`st${Math.min(STATION_COUNT, rt + 2)}`} px={76} />}
             <span>▶</span>

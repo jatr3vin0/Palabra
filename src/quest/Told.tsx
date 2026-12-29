@@ -37,16 +37,24 @@ export function Line({ t, wide = false }: { t: string; /** a broad place: more i
   );
 }
 
+function watchPages() {
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const title = document.querySelector<HTMLElement>("[data-journey] header [data-line]");
+  const line = title?.dataset.line;
+  return () => pages.some(p => !p.isConnected) || document.querySelectorAll("[data-page]").length !== pages.length ||
+    !!title && (!title.isConnected || title.dataset.line !== line);
+}
+
 export function Told({ quiet }: { /** a game, a road or a lesson is on: they explain themselves */ quiet: boolean }) {
   const [now, setNow] = useState<{ t: string; tiles: Tile[]; n: number } | null>(null);
   const still = useRef(quiet); still.current = quiet; // looked at when the panel is there: a result is spoken while the game is still closing
   useEffect(() => {
     let id = 0, soon = 0, n = 0;
     show = (t) => {
-      window.clearTimeout(soon); window.clearTimeout(id); setNow(null); const pages = document.querySelectorAll("[data-page]").length;
+      window.clearTimeout(soon); window.clearTimeout(id); setNow(null); const changed = watchPages();
       soon = window.setTimeout(() => { // the panel that belongs to the line is on the glass by now
         const ps = pieces(t), tiles = ps.map((p) => ({ ...p, help: help(p) }));
-        if (still.current || document.querySelectorAll("[data-page]").length > pages || !hasClip(t) || !tiles.some((x) => x.help === 2) || written(t)) return;
+        if (still.current || changed() || !hasClip(t) || !tiles.some((x) => x.help === 2) || written(t)) return;
         heardLine(ps); setNow({ t, tiles, n: ++n }); id = window.setTimeout(() => setNow(null), 1700 + t.length * 75);
       }, 140);
     };
@@ -60,9 +68,20 @@ export function Told({ quiet }: { /** a game, a road or a lesson is on: they exp
     const b = e.getBoundingClientRect(), lids = [...document.querySelectorAll<HTMLElement>("button,[data-lid]")].map((x) => ({ x, q: x.getBoundingClientRect() })).filter(({ x, q }) => { if (!q.width || q.bottom < 0 || q.top > innerHeight) return false; const t = document.elementFromPoint(q.x + q.width / 2, Math.min(innerHeight - 1, q.y + q.height / 2)); return !!t && (x.contains(t) || t.contains(x)); }).map(({ x, q }) => ({ q, k: x.dataset.place !== undefined ? 0.02 : 1 })); // the places of the big map may lie under it for a moment
     const on = (up: number) => lids.reduce((n, { q, k }) => n + k * Math.max(0, Math.min(b.right, q.right) - Math.max(b.left, q.left)) * Math.max(0, Math.min(b.bottom - up, q.bottom) - Math.max(b.top - up, q.top)), 0);
     let best = 0, least = on(0); for (let up = 6; up < innerHeight * 0.62 && least > 0; up += 6) { const n = on(up); if (n < least) { least = n; best = up; } }
-    e.style.transform = `translate(-50%, ${-best}px)`;
-    const pages = document.querySelectorAll("[data-page]").length, id = window.setInterval(() => { if (document.querySelectorAll("[data-page]").length > pages) setNow(null); }, 150); // a page opens: it belonged to the one before
-    return () => window.clearInterval(id);
+    if (innerWidth > innerHeight && document.querySelector("[data-armory]")) {
+      const x = Math.max(4, (innerWidth - b.width) / 2 - innerWidth * .16);
+      e.style.left = `${x}px`;
+      e.style.transform = "none";
+    } else e.style.transform = `translate(-50%, ${-best}px)`;
+    // A panel can replace a sibling at exactly the same depth.
+    const changed = watchPages();
+    const id = window.setInterval(() => { if (changed()) setNow(null); }, 120);
+    const dismiss = () => setNow(null);
+    document.addEventListener("pointerdown", dismiss, true);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss, true);
+      window.clearInterval(id);
+    };
   }, [now]);
   if (!now || quiet) return null;
   const wide = innerWidth > innerHeight, rows = rowsOf(now.tiles, wide);

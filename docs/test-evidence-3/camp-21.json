@@ -1,0 +1,387 @@
+[
+ {
+  "id": "21",
+  "index": 0,
+  "camp": {
+   "k": 20,
+   "n": 10,
+   "t": 64,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 20,
+   "n": 10,
+   "t": 64,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "21",
+  "index": 1,
+  "camp": {
+   "k": 20,
+   "n": 17,
+   "t": 107,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 20,
+   "n": 17,
+   "t": 107,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 391,
+   "tries": [
+    [
+     391,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 19,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "22",
+  "index": 0,
+  "camp": {
+   "k": 21,
+   "n": 10,
+   "t": 144,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 21,
+   "n": 10,
+   "t": 144,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "22",
+  "index": 1,
+  "camp": {
+   "k": 21,
+   "n": 15,
+   "t": 218,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 21,
+   "n": 15,
+   "t": 218,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 871,
+   "tries": [
+    [
+     871,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 17,
+   "hearts": 2,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "23",
+  "index": 0,
+  "camp": {
+   "k": 22,
+   "n": 10,
+   "t": 152,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 22,
+   "n": 10,
+   "t": 152,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "23",
+  "index": 1,
+  "camp": {
+   "k": 22,
+   "n": 15,
+   "t": 236,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 22,
+   "n": 15,
+   "t": 236,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 839,
+   "tries": [
+    [
+     839,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 17,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "24",
+  "index": 0,
+  "camp": {
+   "k": 23,
+   "n": 10,
+   "t": 64,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   19,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 23,
+   "n": 10,
+   "t": 64,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "24",
+  "index": 1,
+  "camp": {
+   "k": 23,
+   "n": 17,
+   "t": 106,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   17,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 23,
+   "n": 17,
+   "t": 106,
+   "left": 1
+  },
+  "reenter": [
+   17,
+   0
+  ],
+  "probe": {
+   "frame": 391,
+   "tries": [
+    [
+     391,
+     "sigue",
+     "Derecha",
+     "miss"
+    ]
+   ],
+   "task": 19,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ },
+ {
+  "id": "25",
+  "index": 0,
+  "camp": {
+   "k": 24,
+   "n": 10,
+   "t": 144,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   10,
+   1
+  ],
+  "p": [
+   "secret",
+   48,
+   2
+  ],
+  "l": [
+   "secret",
+   -212,
+   2
+  ],
+  "reload": true,
+  "saved": {
+   "k": 24,
+   "n": 10,
+   "t": 144,
+   "left": 1
+  },
+  "reenter": [
+   10,
+   0
+  ]
+ },
+ {
+  "id": "25",
+  "index": 1,
+  "camp": {
+   "k": 24,
+   "n": 15,
+   "t": 217,
+   "left": 2
+  },
+  "fast": true,
+  "start": [
+   15,
+   1
+  ],
+  "reload": true,
+  "saved": {
+   "k": 24,
+   "n": 15,
+   "t": 217,
+   "left": 1
+  },
+  "reenter": [
+   15,
+   0
+  ],
+  "probe": {
+   "frame": 981,
+   "tries": [
+    [
+     981,
+     "sigue",
+     "Izquierda",
+     "miss"
+    ]
+   ],
+   "task": 16,
+   "hearts": 3,
+   "end": false,
+   "pair": true
+  }
+ }
+]

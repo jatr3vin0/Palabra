@@ -124,7 +124,7 @@ let board: string[] = [];
 let roadBank: readonly Word[] | null = null;
 // A portal can put several words on stage but receive just one answer.
 // Keep the unscored display history separate from persistent mastery.
-const roadAttempts = new Map<string, {right: number; wrong: number}>();
+const roadAttempts = new Map<string, {right: number; wrong: number; hadHelp?: boolean}>();
 export function startRoadBank(words: Word[]): void {
   roadAttempts.clear();
   roadBank = words.filter(introduced);
@@ -166,6 +166,7 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   if (roadBank) {
     const pair = roadAttempts.get(id) ?? {right: 0, wrong: 0};
     if (correct) pair.right++; else pair.wrong++;
+    if (assisted) pair.hadHelp = true; // display only, cleared for the next road
     roadAttempts.set(id, pair);
   }
   if (assisted || (correct && choices === 1)) return;

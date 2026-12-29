@@ -1,0 +1,160 @@
+{
+ "Sp": {
+  "size": [
+   375,
+   560
+  ],
+  "samples": 129,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 1052,
+  "under44": 3,
+  "under24": 0,
+  "withSmall": 3,
+  "cropped": [],
+  "stationSmall": 0,
+  "frequent": [
+   [
+    "#3",
+    3
+   ]
+  ],
+  "smallest": 41
+ },
+ "Sl": {
+  "size": [
+   667,
+   300
+  ],
+  "samples": 127,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 1040,
+  "under44": 518,
+  "under24": 0,
+  "withSmall": 123,
+  "cropped": [
+   "Sl-try-belt",
+   "Sl-try-sword",
+   "Sl-try-shield",
+   "Sl-try-shoes",
+   "Sl-try-helmet",
+   "Sl-try-breastplate",
+   "Sl-locked"
+  ],
+  "stationSmall": 41,
+  "frequent": [
+   [
+    "#4",
+    59
+   ],
+   [
+    "#5",
+    51
+   ],
+   [
+    "Escuchar",
+    46
+   ],
+   [
+    "#1",
+    44
+   ]
+  ],
+  "smallest": 37
+ },
+ "Ap": {
+  "size": [
+   430,
+   790
+  ],
+  "samples": 134,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 1034,
+  "under44": 0,
+  "under24": 0,
+  "withSmall": 0,
+  "cropped": [],
+  "stationSmall": 0,
+  "frequent": [],
+  "smallest": 44
+ },
+ "Al": {
+  "size": [
+   860,
+   370
+  ],
+  "samples": 131,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 984,
+  "under44": 0,
+  "under24": 0,
+  "withSmall": 0,
+  "cropped": [
+   "Al-try-belt",
+   "Al-try-sword",
+   "Al-try-shield",
+   "Al-try-shoes",
+   "Al-try-helmet",
+   "Al-try-breastplate",
+   "Al-locked"
+  ],
+  "stationSmall": 0,
+  "frequent": [],
+  "smallest": 44
+ },
+ "Bp": {
+  "size": [
+   360,
+   640
+  ],
+  "samples": 134,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 984,
+  "under44": 4,
+  "under24": 0,
+  "withSmall": 4,
+  "cropped": [],
+  "stationSmall": 0,
+  "frequent": [
+   [
+    "#3",
+    4
+   ]
+  ],
+  "smallest": 39
+ },
+ "Bl": {
+  "size": [
+   640,
+   320
+  ],
+  "samples": 131,
+  "stations": 41,
+  "gameIds": 55,
+  "centerTests": 945,
+  "under44": 4,
+  "under24": 0,
+  "withSmall": 4,
+  "cropped": [
+   "Bl-try-belt",
+   "Bl-try-sword",
+   "Bl-try-shield",
+   "Bl-try-shoes",
+   "Bl-try-helmet",
+   "Bl-try-breastplate",
+   "Bl-locked"
+  ],
+  "stationSmall": 0,
+  "frequent": [
+   [
+    "#3",
+    4
+   ]
+  ],
+  "smallest": 39
+ }
+}

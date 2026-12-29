@@ -4,7 +4,7 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
-import { phonePin, setPhonePin } from "./players";
+import { phonePin, players, setPhonePin, who } from "./players";
 import { Line } from "./Told";
 import { T, sayAs } from "./spoken";
 import { speakSpanish } from "~/lib/voice";
@@ -93,7 +93,7 @@ function ToastCard({ t }: { t: Toast }) {
 
 // ---------------------------------------------------------------- golden hour ribbon
 let seenHour = 0;
-export function GoldenRibbon() {
+export function GoldenRibbon({ road = false }: { road?: boolean }) {
   const [, tick] = useState(0), born = useRef(0);
   useEffect(() => { const h = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(h); }, []);
   // Upright it stands above both rows of thumb buttons (it lay behind the lightning, 28 Dec), sideways between them.
@@ -103,6 +103,9 @@ export function GoldenRibbon() {
   if (total.current !== g) { total.current = g; born.current = g !== seenHour ? now() : 0; seenHour = g; }
   if (now() - born.current > 3500) return null;
   const left = Math.max(0, Math.ceil((E().goldenUntil - now()) / 1000));
+  // Roads have no arcade star chip. Keep the timer on the HUD rather
+  // than over the stage, including the treasure immediately after a fire.
+  if (road) return <span data-golden aria-label="Hora dorada" className="pointer-events-none shrink-0 rounded-full bg-amber-300 px-1 text-xs font-black tabular-nums text-amber-950">✨ {left}</span>;
   return (
     <div className="pointer-events-none absolute bottom-[262px] left-1/2 z-20 [[data-wide]_&]:bottom-[26px] -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
       ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
@@ -139,6 +142,9 @@ function Reward({ g }: { g: Grant }) {
       </div>
     ) : null;
   }
+  if (g.type === "ink") return <div data-ink-grant className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 text-[31px] font-extrabold text-indigo-950">
+    <Art n="r-inkpurple" px={72} /> Tinta +{g.n} → <Art n="cardback" px={64} /> Álbum
+  </div>;
   const rewards: Record<string, [string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!"], golden: ["✨", "¡Momento dorado!"], ink: ["🪶", "Tinta"], craft: ["🎴", "Carta creada"], miles: ["🥾", "Millas"] };
   const [ic, es] = rewards[g.type] ?? ["🎁", "Regalo"];
   return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}</div>;
@@ -353,13 +359,14 @@ export const limitReached = (): boolean => { const l = rules().limitMin; return 
 export function EraseButton({ all = false }: { all?: boolean }) {
   const prompt = useRef<HTMLDialogElement>(null), busy = useRef(false);
   const question = all ? "¿Seguro? Borrar" : "¿Borrar todo el progreso?";
+  const sign = players().find(p => p.id === who())?.sign;
   const [asking, ask] = useState(false);
   useEffect(() => {
     const d = prompt.current;
     if (!d || d.open) return;
     d.showModal();
     speakSpanish(sayAs(question));
-    const timer = window.setTimeout(() => d.close(), 6000);
+    const timer = window.setTimeout(() => d.close(), 15000);
     return () => window.clearTimeout(timer);
   }, [asking, question]);
   const accept = () => {
@@ -369,10 +376,15 @@ export function EraseButton({ all = false }: { all?: boolean }) {
   };
   if (!asking) return <button className={`${btn} !text-[20px] bg-rose-100 text-rose-700`} onClick={() => ask(true)}>{all ? "Borrar todo" : "Borrar progreso"}</button>;
   return (
-    <dialog ref={prompt} onClose={() => ask(false)} className="fixed inset-x-0 bottom-auto top-[10vh] mx-auto my-0 max-w-[94vw] rounded-3xl bg-white p-4 shadow-2xl backdrop:bg-slate-950/80">
-      <div className="flex flex-col gap-4">
+    <dialog aria-labelledby="erase-scope" aria-describedby="erase-impact" ref={prompt} onClose={() => ask(false)} className="fixed inset-x-0 bottom-auto top-[10vh] mx-auto my-0 max-w-[94vw] rounded-3xl bg-white p-4 shadow-2xl backdrop:bg-slate-950/80">
+      <div className="flex max-w-sm flex-col gap-3 text-center font-bold leading-tight text-slate-900">
+        <div id="erase-scope" data-own>¿Borrar el progreso de {sign || "este jugador"}?</div>
+        <div id="erase-impact" data-own>
+          {all ? "Se borran también sus copias en este dispositivo." : "Se conservan sus copias en este dispositivo."}
+          <div lang="en" className="mt-1 text-sm text-slate-700">{all ? "Delete this player’s progress and local backups." : "Reset this player’s progress. Keep local backups."}</div>
+        </div>
         <button autoFocus className="min-h-14 rounded-2xl bg-emerald-600 px-6 font-extrabold text-white" onClick={() => prompt.current?.close()}>Volver</button>
-        <button className="min-h-14 rounded-2xl bg-rose-700 px-6 font-extrabold text-white" onClick={accept}>{question}</button>
+        <button className="min-h-14 rounded-2xl bg-rose-700 px-6 font-extrabold text-white" onClick={accept} data-own>{all ? "Borrar progreso y copias" : "Borrar solo el progreso"}</button>
       </div>
     </dialog>
   );
@@ -399,7 +411,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
     const p = (pin + d).slice(0, long); setPin(p); setMsg("");
     if (p.length < long) return;
     setPin("");
-    if (step === "sum") { if (p === q.is) { rightPin(); go("new"); } else { wrongPin(); ask(sum()); setMsg("✕"); } }
+    if (step === "sum") { if (p === q.is) { rightPin(); go("new"); } else { wrongPin(); ask(sum()); setMsg(`✕ ${q.a} × ${q.b} ≠ ${p}`); } }
     else if (step === "new") { setPhonePin(p); setAuthed(true); }
     else if (p === old) { rightPin(); setAuthed(true); }
     else { wrongPin(); speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); }
@@ -410,7 +422,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
         <div className="text-center"><div className="text-[56px]">👪</div><div className="text-[34px] font-extrabold text-slate-800">{step === "new" ? "Crea un PIN" : "Para padres"}</div>
           {step === "sum" && <div data-sum className="mt-1 text-[44px] font-extrabold tabular-nums text-indigo-800">{q.a} × {q.b} =</div>}
           <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{step === "sum" ? pin.padEnd(long, "_") : "●".repeat(pin.length) + "○".repeat(4 - pin.length)}</div>
-          {msg && <div className="text-[22px] font-bold text-rose-600">{msg}</div>}
+          {msg && <div role="alert" className="text-[26px] font-bold text-rose-700">{msg}</div>}
           {left > 0 && <div data-pin-wait className="mb-2 text-[30px] font-extrabold tabular-nums text-slate-700">⏳ {left}</div>}
           <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", step === "pin" ? "?" : "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
             <button key={i} data-key={d} className={`${B2} !px-0 !py-3`} onClick={() => { if (d === "⌫") setPin(pin.slice(0, -1)); else if (d === "?") { setPin(""); setMsg(""); go("sum"); } else key(d); }}>{d}</button>))}</div>

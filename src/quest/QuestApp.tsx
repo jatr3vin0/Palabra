@@ -136,7 +136,7 @@ export function QuestApp(): ReactNode {
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
   const currentPack = useRef<Pack|undefined>(undefined);
-  const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack } | null>(null); // an El Camino path is being played (src/quest/paths)
+  const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack; fromStart: boolean } | null>(null); // an El Camino path is being played (src/quest/paths)
   const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
@@ -368,7 +368,7 @@ export function QuestApp(): ReactNode {
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
-  const startPath = useCallback((k: number, met = false, opening?:Pack, replay?:Pack) => {
+  const startPath = useCallback((k: number, met = false, opening?:Pack, replay?:Pack, fromStart = false) => {
     const e = eng.current;
     if (!e) return;
     setNoNew(false);
@@ -378,7 +378,7 @@ export function QuestApp(): ReactNode {
     if (lesson && !met && pack.review.length) {
       roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
       loadPaths().catch(() => {});
-      setMeet({ lesson, go: () => startPath(k, true, pack) });
+      setMeet({ lesson, go: () => startPath(k, true, pack, undefined, fromStart) });
       return;
     }
     commit(); setMeet(null); // never a road behind a lesson that is still open
@@ -390,7 +390,7 @@ export function QuestApp(): ReactNode {
     setScreen("play");
     startRoadBank(pack.words);
     openSession(pathId(k), false);
-    setPathRun((o) => ({ k, pack, n: (o?.n ?? 0) + 1 }));
+    setPathRun((o) => ({ k, pack, fromStart, n: (o?.n ?? 0) + 1 }));
   }, [openSession]);
   const startRoad = useCallback((k: number, plain = false) => {
     if (LIVE_PATHS.has(k) && !plain) { startPath(k); return; }
@@ -730,7 +730,7 @@ export function QuestApp(): ReactNode {
         <SentenceCard key={prompt.say} line={prompt.say} />}
       <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet || !!showingResult} />
       {onPath && (
-        <PathGame pack={pathRun.pack} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
+        <PathGame pack={pathRun.pack} fromStart={pathRun.fromStart} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
           onFail={() => startRoad(pathRun.k, true)} />
       )}
@@ -747,7 +747,6 @@ export function QuestApp(): ReactNode {
                 {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
-                  <div className="hidden [[data-wide]_&]:block [[data-wide]_&]:flex-1" />
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
@@ -764,6 +763,7 @@ export function QuestApp(): ReactNode {
                     </>
                   ) : (
                     <>
+                      <button aria-label="Escuchar" className="float-right ml-2 grid h-[94px] w-[94px] place-items-center rounded-full bg-teal-700 text-[38px] text-white" onClick={() => say(vill.v.intro.es)}>🔊</button>
                       <div className="text-[26px] font-bold leading-snug text-slate-800">{vill.v.intro.es}</div>
                       <Gloss en={vill.v.intro.en} />
                     </>
@@ -855,7 +855,7 @@ export function QuestApp(): ReactNode {
 
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && !onPath && <Toasts items={toasts} />}
-            {screen === "play" && <GoldenRibbon />}
+            {screen === "play" && !onPath && <GoldenRibbon />}
             {album && <AlbumPanel wide={wide} play={journeyPlay(() => { setAlbum(false); palace.current?.setFrozen(false); })} route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
             {league && <LeaguePanel wide={wide} hero={() => <HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} play={journeyPlay(() => setLeague(false))} say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
@@ -893,6 +893,10 @@ export function QuestApp(): ReactNode {
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
+              const road = pathOf(result.gameId);
+              if (road != null && !result.win && S().camp?.k === road && S().camp!.left > 0) {
+                doors.push({ es: "Desde el principio", art: "e-rewind", go: () => startPath(road,false,undefined,currentPack.current,true) });
+              }
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
               if (adv && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length) doors.push({ es: "Mundo siguiente", e: "🌍", go: () => { sel.world++; sel.level = 0; startGame("aventura"); } });
               const advance = !next && adv ? doors.shift() : undefined;
@@ -983,7 +987,7 @@ export function QuestApp(): ReactNode {
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
                       <Gloss en={st.en} />
                     </div>
-                    <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
+                    <button aria-label="Escuchar" className="pointer-events-auto h-[94px] w-[94px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
                   </div>
                   <div className="mt-2 flex shrink-0 items-center gap-2">
                     {i > 0 && i < STATION_COUNT - 1 && <Wins n={winsAt(i)} size={34} />}
@@ -1006,15 +1010,15 @@ export function QuestApp(): ReactNode {
                               <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
                               {S().immersion < 2 && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
                             </span>
-                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>{level}/{LEVELS} ▶</span>
+                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>
                           </button>
                           {replay.length > 0 && (
                             <details className="pointer-events-auto mt-2">
-                              <summary className="flex min-h-[88px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
+                              <summary className="flex min-h-[94px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
                                 <Art n="e-rewind" px={52} /> Otra vez
                               </summary>
                               <div className="mt-2 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-4">
-                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[88px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
+                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[94px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
                                   {lv}<div className="text-[20px] leading-none text-amber-500">{"★".repeat(stars(lv))}</div>
                                 </button>)}
                               </div>
@@ -1024,7 +1028,7 @@ export function QuestApp(): ReactNode {
                       );
                     })}
                   </div>
-                  <div className="mt-3 flex shrink-0 flex-wrap gap-2">
+                  <div className="mt-3 flex shrink-0 flex-wrap gap-2 [&_button]:min-h-[94px]">
                     {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
                     {i < STATION_COUNT - 1 && <button className={ready ? BTN1 + " pal-next" : BTN2} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>{ready ? "🏃" : "🔒"} Camino</button>}
                     <button className={BTN2} onClick={close}>Volver</button>
@@ -1044,7 +1048,7 @@ export function QuestApp(): ReactNode {
             {celeste && (
               <StagePage name="city" bg="city" floor={0.9} room={0.56} light="none" rays party roomy act={cityAct}>
                 <Says t={T.celeste} />
-                <Row><Go es="Seguir" art="pbcrown" e="👑" go={() => setCeleste(false)} /></Row>
+                <Row><NextButton go={n => { setCeleste(false); doNext(n); }} /><Go es="Seguir" art="pbcrown" e="👑" go={() => setCeleste(false)} /></Row>
               </StagePage>
             )}
 
@@ -1084,7 +1088,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
       tap: () => { s.muted = !s.muted; change(s.muted ? "Sonidos apagados" : "Sonidos activados"); } },
     { id: "music", icon: "🎵", help: musicOn() ? "Música: sí" : "Música: no", on: musicOn(), line: "Música",
       tap: () => change(musicSwitch() ? "Música: SÍ" : "Música: NO") },
-    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca",
+    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Juegos · Flechas" : "Juegos · Palanca",
       tap: () => { s.pad = s.pad === "arrows" ? "stick" : "arrows"; change(s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca"); } },
     { id: "speed", help: s.slow ? "Voz lenta: sí" : "Voz lenta: no", icon: s.slow ? "🐢" : "🐇", on: !!s.slow, line: "Voz lenta",
       tap: () => { s.slow = !s.slow; setClipRate(s.slow ? 0.8 : 1); change(s.slow ? "Voz lenta" : "Voz normal", true); } }
@@ -1112,15 +1116,15 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
         </div>
         <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-4 [[data-wide]_&]:row-span-2">
           {switches.map(item=><button key={item.id} data-option={item.id} data-voice-speed={item.id==="speed"||undefined} aria-pressed={item.on}
-            className="flex min-h-0 flex-col items-center justify-center gap-4 rounded-[42px] border-4 border-white bg-sky-50/95 p-3 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
+            className="flex min-h-0 flex-col items-center justify-center gap-1 rounded-[42px] border-4 border-white bg-sky-50/95 p-1 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
             <span className="flex items-center gap-6">
-              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:139} /></span>
+              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:Math.min(130, Math.max(60, 180 * (innerHeight / innerWidth - 1.15)))} /></span>
               {item.on===undefined ? <span className="text-[48px]">⇄</span> :
                 <span className={`flex h-[62px] w-[112px] items-center rounded-full p-2 shadow-inner ${item.on?"bg-emerald-600":"bg-slate-500"}`}>
                   <span className={`grid h-[46px] w-[46px] place-items-center rounded-full bg-white text-[32px] leading-none shadow transition-transform ${item.on?"translate-x-[50px] text-emerald-700":"text-slate-500"}`}>{item.on?"✓":"✕"}</span>
                 </span>}
             </span>
-            <span className="w-full leading-tight"><Fit text={item.line} max={31} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
+            <span className="w-full leading-tight"><Fit text={item.line} max={wide ? 31 : 28} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
           </button>)}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
@@ -1150,9 +1154,10 @@ function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival
   const hand = fire || kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
   const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
-    <button aria-label={label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+    <button aria-label={fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
       <Art n={fire ? "campfire" : kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
+      {fire && <span data-fire-left={S().camp!.left} className="text-[25px] leading-tight">×{S().camp!.left}<br/>≤ ⭐⭐</span>}
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
         : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
         : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${Math.min(STATION_COUNT, i + (kind === "arrival" ? 1 : 2))}`} px={98} /></>}
@@ -1205,7 +1210,11 @@ function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: numbe
       g.fillStyle = "rgba(5,19,43,.38)"; g.beginPath(); g.ellipse(110, 418, 87 - 24 * hop, 16, 0, 0, 7); g.fill();
       g.translate(110, 416 - 36 * hop + Math.sin(3 * cycle) * 3);
       g.scale(who === "girl" ? -2.24 : 2.24, 2.24);
-      paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t);
+      if (!paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t)) {
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.font = "100px system-ui"; g.textAlign = "center";
+        g.fillText(who === "girl" ? "👧" : "👦", 110, 255);
+      }
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);

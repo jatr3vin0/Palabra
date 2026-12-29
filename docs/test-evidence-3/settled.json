@@ -1,0 +1,258 @@
+[
+ {
+  "o": "p",
+  "errors": [],
+  "layout": [
+   {
+    "mode": 0,
+    "key": "l",
+    "ms": 200,
+    "n": 25,
+    "min": 48,
+    "covered": 16,
+    "off": 20
+   },
+   {
+    "mode": 0,
+    "key": "l",
+    "ms": 850,
+    "n": 25,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 0,
+    "key": "p",
+    "ms": 200,
+    "n": 25,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 0,
+    "key": "p",
+    "ms": 850,
+    "n": 25,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "l",
+    "ms": 200,
+    "n": 14,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "l",
+    "ms": 850,
+    "n": 14,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "p",
+    "ms": 200,
+    "n": 14,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "p",
+    "ms": 850,
+    "n": 14,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "l",
+    "ms": 200,
+    "n": 13,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "l",
+    "ms": 850,
+    "n": 13,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "p",
+    "ms": 200,
+    "n": 13,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "p",
+    "ms": 850,
+    "n": 13,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   }
+  ],
+  "album": [
+   0,
+   1
+  ],
+  "upgrade": [
+   70,
+   1
+  ],
+  "started": true,
+  "filled": [
+   false,
+   50
+  ],
+  "after": 692
+ },
+ {
+  "o": "l",
+  "errors": [],
+  "layout": [
+   {
+    "mode": 0,
+    "key": "p",
+    "ms": 200,
+    "n": 25,
+    "min": 44,
+    "covered": 14,
+    "off": 17
+   },
+   {
+    "mode": 0,
+    "key": "p",
+    "ms": 850,
+    "n": 25,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 0,
+    "key": "l",
+    "ms": 200,
+    "n": 25,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 0,
+    "key": "l",
+    "ms": 850,
+    "n": 25,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "p",
+    "ms": 200,
+    "n": 14,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "p",
+    "ms": 850,
+    "n": 14,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "l",
+    "ms": 200,
+    "n": 14,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 1,
+    "key": "l",
+    "ms": 850,
+    "n": 14,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "p",
+    "ms": 200,
+    "n": 13,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "p",
+    "ms": 850,
+    "n": 13,
+    "min": 48,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "l",
+    "ms": 200,
+    "n": 13,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   },
+   {
+    "mode": 2,
+    "key": "l",
+    "ms": 850,
+    "n": 13,
+    "min": 44,
+    "covered": 0,
+    "off": 0
+   }
+  ],
+  "album": [
+   0,
+   1
+  ],
+  "upgrade": [
+   70,
+   1
+  ],
+  "started": true,
+  "filled": [
+   true,
+   46
+  ],
+  "after": 6325
+ }
+]

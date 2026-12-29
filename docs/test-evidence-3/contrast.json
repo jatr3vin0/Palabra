@@ -1,0 +1,72 @@
+[
+ {
+  "file": "Sp-settings",
+  "pixelBox": [
+   235,
+   400,
+   310,
+   411
+  ],
+  "contrast95to05": 3.74
+ },
+ {
+  "file": "Sp-options",
+  "pixelBox": [
+   235,
+   400,
+   310,
+   411
+  ],
+  "contrast95to05": 3.74
+ },
+ {
+  "file": "Sp-reopen",
+  "pixelBox": [
+   235,
+   400,
+   310,
+   411
+  ],
+  "contrast95to05": 3.74
+ },
+ {
+  "file": "Sl-settings",
+  "pixelBox": [
+   549,
+   144,
+   604,
+   159
+  ],
+  "contrast95to05": 15.08
+ },
+ {
+  "file": "Sl-reopen",
+  "pixelBox": [
+   548,
+   254,
+   604,
+   267
+  ],
+  "contrast95to05": 15.54
+ },
+ {
+  "file": "Sp-settings",
+  "pixelBox": [
+   274,
+   175,
+   340,
+   189
+  ],
+  "contrast95to05": 10.61
+ },
+ {
+  "file": "Sp-reopen",
+  "pixelBox": [
+   18,
+   392,
+   172,
+   399
+  ],
+  "contrast95to05": 16.59
+ }
+]

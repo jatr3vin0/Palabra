@@ -1,0 +1,3044 @@
+[
+ {
+  "id": "ladrillos",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    140
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    214
+   ],
+   [
+    "puerta",
+    0,
+    true,
+    281
+   ],
+   [
+    "castillo",
+    0,
+    true,
+    347
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "calle",
+  "key": "c",
+  "words": [
+   [
+    "esquiva",
+    0,
+    true,
+    144
+   ],
+   [
+    "coche",
+    0,
+    true,
+    211
+   ],
+   [
+    "salta",
+    0,
+    true,
+    278
+   ],
+   [
+    "lleva",
+    0,
+    true,
+    342
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "serpiente",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    130
+   ],
+   [
+    "come",
+    0,
+    true,
+    205
+   ],
+   [
+    "la manzana",
+    0,
+    true,
+    280
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    354
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "empuja",
+  "key": "c",
+  "words": [
+   [
+    "empuja",
+    0,
+    true,
+    146
+   ],
+   [
+    "caja",
+    0,
+    true,
+    240
+   ],
+   [
+    "estrella",
+    0,
+    true,
+    322
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "laberinto",
+  "key": "c",
+  "words": [
+   [
+    "busca",
+    0,
+    true,
+    139
+   ],
+   [
+    "la llave",
+    0,
+    true,
+    217
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    281
+   ],
+   [
+    "la bandera",
+    0,
+    true,
+    347
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "parejas",
+  "key": "c",
+  "words": [
+   [
+    "mira",
+    0,
+    true,
+    127
+   ],
+   [
+    "toca",
+    0,
+    true,
+    195
+   ],
+   [
+    "une",
+    0,
+    true,
+    260
+   ],
+   [
+    "igual",
+    0,
+    true,
+    337
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "conecta",
+  "key": "c",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    151
+   ],
+   [
+    "palabra",
+    0,
+    true,
+    233
+   ],
+   [
+    "color",
+    0,
+    true,
+    318
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "deletrea",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    118
+   ],
+   [
+    "toca",
+    0,
+    true,
+    206
+   ],
+   [
+    "letra",
+    2,
+    true,
+    288
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bandejas",
+  "key": "c",
+  "words": [
+   [
+    "lleva",
+    0,
+    true,
+    147
+   ],
+   [
+    "comida",
+    0,
+    true,
+    229
+   ],
+   [
+    "rápido",
+    0,
+    true,
+    320
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "simon",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    149
+   ],
+   [
+    "mira",
+    0,
+    true,
+    237
+   ],
+   [
+    "toca",
+    0,
+    true,
+    319
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "frases",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    false,
+    148
+   ],
+   [
+    "toca",
+    0,
+    false,
+    236
+   ],
+   [
+    "palabra",
+    0,
+    false,
+    318
+   ]
+  ],
+  "dialog": true,
+  "again": [
+   -27,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "piedras",
+  "key": "c",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    148
+   ],
+   [
+    "salta",
+    0,
+    true,
+    238
+   ],
+   [
+    "piedra",
+    0,
+    true,
+    320
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "escalada",
+  "key": "c",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    145
+   ],
+   [
+    "sube",
+    0,
+    true,
+    227
+   ],
+   [
+    "montaña",
+    0,
+    true,
+    310
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "carriles",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    139
+   ],
+   [
+    "salta",
+    0,
+    true,
+    203
+   ],
+   [
+    "agáchate",
+    0,
+    true,
+    266
+   ],
+   [
+    "gira",
+    0,
+    true,
+    334
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "invasores",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    144
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    242
+   ],
+   [
+    "casa",
+    0,
+    true,
+    325
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "honda",
+  "key": "c",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    148
+   ],
+   [
+    "suelta",
+    0,
+    true,
+    238
+   ],
+   [
+    "el gigante",
+    0,
+    true,
+    320
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "aventura",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    152
+   ],
+   [
+    "salta",
+    0,
+    true,
+    234
+   ],
+   [
+    "la bandera",
+    0,
+    true,
+    316
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "comecocos",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    151
+   ],
+   [
+    "come",
+    0,
+    true,
+    234
+   ],
+   [
+    "fruta",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "vuelo",
+  "key": "c",
+  "words": [
+   [
+    "toca",
+    0,
+    true,
+    149
+   ],
+   [
+    "vuela",
+    0,
+    true,
+    231
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    315
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "ahorcado",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    95
+   ],
+   [
+    "toca",
+    0,
+    true,
+    163
+   ],
+   [
+    "letra",
+    0,
+    true,
+    228
+   ],
+   [
+    "el globo",
+    25,
+    true,
+    372
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   25,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "carrera",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    139
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    202
+   ],
+   [
+    "coche",
+    0,
+    true,
+    269
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    337
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "escuadron",
+  "key": "c",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    150
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    234
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    316
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "meteoros",
+  "key": "c",
+  "words": [
+   [
+    "gira",
+    0,
+    true,
+    152
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    234
+   ],
+   [
+    "roca",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "neon",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    142
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    240
+   ],
+   [
+    "puerta",
+    0,
+    true,
+    323
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bloques",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    140
+   ],
+   [
+    "gira",
+    0,
+    true,
+    238
+   ],
+   [
+    "abajo",
+    0,
+    true,
+    321
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "columnas",
+  "key": "c",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    152
+   ],
+   [
+    "tres",
+    0,
+    true,
+    234
+   ],
+   [
+    "color",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "pildoras",
+  "key": "c",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    151
+   ],
+   [
+    "cuatro",
+    0,
+    true,
+    233
+   ],
+   [
+    "color",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "gemas",
+  "key": "c",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    145
+   ],
+   [
+    "color",
+    0,
+    true,
+    228
+   ],
+   [
+    "rompe",
+    0,
+    true,
+    310
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "burbujas",
+  "key": "c",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    138
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    221
+   ],
+   [
+    "tres",
+    0,
+    true,
+    285
+   ],
+   [
+    "color",
+    0,
+    true,
+    349
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "barriles",
+  "key": "c",
+  "words": [
+   [
+    "recoge",
+    0,
+    true,
+    139
+   ],
+   [
+    "sube",
+    0,
+    true,
+    215
+   ],
+   [
+    "salta",
+    0,
+    true,
+    284
+   ],
+   [
+    "barril",
+    0,
+    true,
+    348
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "tuberias",
+  "key": "c",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    140
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    223
+   ],
+   [
+    "tortuga",
+    0,
+    true,
+    309
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "comando",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    144
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    207
+   ],
+   [
+    "robot",
+    0,
+    true,
+    271
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    337
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "aviones",
+  "key": "c",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    136
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    201
+   ],
+   [
+    "baja",
+    0,
+    true,
+    277
+   ],
+   [
+    "verde",
+    0,
+    true,
+    348
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "rayo",
+  "key": "c",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    150
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    234
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    316
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "campanas",
+  "key": "c",
+  "words": [
+   [
+    "golpea",
+    0,
+    true,
+    147
+   ],
+   [
+    "la campana",
+    0,
+    true,
+    234
+   ],
+   [
+    "búho",
+    0,
+    true,
+    321
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "modulo",
+  "key": "c",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    142
+   ],
+   [
+    "suelta",
+    0,
+    true,
+    240
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    322
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "capsulas",
+  "key": "c",
+  "words": [
+   [
+    "recoge",
+    0,
+    true,
+    148
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    234
+   ],
+   [
+    "corazón",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "defensor",
+  "key": "c",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    142
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    208
+   ],
+   [
+    "lleva",
+    0,
+    true,
+    278
+   ],
+   [
+    "casa",
+    0,
+    true,
+    343
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "tunel",
+  "key": "c",
+  "words": [
+   [
+    "gira",
+    0,
+    true,
+    148
+   ],
+   [
+    "baja",
+    0,
+    true,
+    230
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "ciempies",
+  "key": "c",
+  "words": [
+   [
+    "dispara",
+    0,
+    true,
+    151
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    233
+   ],
+   [
+    "la araña",
+    0,
+    true,
+    318
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "justa",
+  "key": "c",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    137
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    202
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    268
+   ],
+   [
+    "huevo",
+    0,
+    true,
+    344
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "piramide",
+  "key": "c",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    140
+   ],
+   [
+    "pisa",
+    0,
+    true,
+    204
+   ],
+   [
+    "color",
+    0,
+    true,
+    280
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    344
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "excava",
+  "key": "c",
+  "words": [
+   [
+    "cava",
+    0,
+    true,
+    147
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    230
+   ],
+   [
+    "sube",
+    0,
+    true,
+    321
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "hamburguesa",
+  "key": "c",
+  "words": [
+   [
+    "camina",
+    0,
+    true,
+    132
+   ],
+   [
+    "cruza",
+    0,
+    true,
+    202
+   ],
+   [
+    "sube",
+    0,
+    true,
+    267
+   ],
+   [
+    "hamburguesa",
+    0,
+    true,
+    336
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "pompas",
+  "key": "c",
+  "words": [
+   [
+    "dispara",
+    0,
+    true,
+    144
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    226
+   ],
+   [
+    "rompe",
+    0,
+    true,
+    311
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "arcoiris",
+  "key": "c",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    150
+   ],
+   [
+    "sube",
+    0,
+    true,
+    232
+   ],
+   [
+    "el arcoíris",
+    0,
+    true,
+    314
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "nieve",
+  "key": "c",
+  "words": [
+   [
+    "lanza",
+    0,
+    true,
+    146
+   ],
+   [
+    "empuja",
+    0,
+    true,
+    228
+   ],
+   [
+    "nieve",
+    0,
+    true,
+    322
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "selva",
+  "key": "c",
+  "words": [
+   [
+    "sube",
+    0,
+    true,
+    149
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    231
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    317
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "zona",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    136
+   ],
+   [
+    "apunta",
+    0,
+    true,
+    204
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    287
+   ],
+   [
+    "torre",
+    0,
+    true,
+    351
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "misiles",
+  "key": "c",
+  "words": [
+   [
+    "toca",
+    0,
+    true,
+    150
+   ],
+   [
+    "cielo",
+    0,
+    true,
+    232
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    314
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bombas",
+  "key": "c",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    148
+   ],
+   [
+    "busca",
+    0,
+    true,
+    230
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    318
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "buscaminas",
+  "key": "c",
+  "words": [
+   [
+    "número",
+    0,
+    true,
+    139
+   ],
+   [
+    "mira",
+    0,
+    true,
+    213
+   ],
+   [
+    "toca",
+    0,
+    true,
+    281
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    345
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "adivina",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    98
+   ],
+   [
+    "gira",
+    0,
+    true,
+    165
+   ],
+   [
+    "letra",
+    0,
+    true,
+    243
+   ],
+   [
+    "abre",
+    23,
+    true,
+    387
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   23,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "crucigrama",
+  "key": "c",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    97
+   ],
+   [
+    "une",
+    0,
+    true,
+    164
+   ],
+   [
+    "letra",
+    0,
+    true,
+    242
+   ],
+   [
+    "sube",
+    24,
+    true,
+    385
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   24,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "flipper",
+  "key": "c",
+  "words": [
+   [
+    "izquierda",
+    0,
+    true,
+    145
+   ],
+   [
+    "derecha",
+    0,
+    true,
+    208
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    276
+   ],
+   [
+    "pelota",
+    0,
+    true,
+    342
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "ladrillos",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    139
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    219
+   ],
+   [
+    "puerta",
+    0,
+    true,
+    290
+   ],
+   [
+    "castillo",
+    0,
+    true,
+    361
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "calle",
+  "key": "w",
+  "words": [
+   [
+    "esquiva",
+    0,
+    true,
+    141
+   ],
+   [
+    "coche",
+    0,
+    true,
+    213
+   ],
+   [
+    "salta",
+    0,
+    true,
+    287
+   ],
+   [
+    "lleva",
+    0,
+    true,
+    358
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "serpiente",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    133
+   ],
+   [
+    "come",
+    0,
+    true,
+    213
+   ],
+   [
+    "la manzana",
+    0,
+    true,
+    295
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    365
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "empuja",
+  "key": "w",
+  "words": [
+   [
+    "empuja",
+    0,
+    true,
+    145
+   ],
+   [
+    "caja",
+    0,
+    true,
+    243
+   ],
+   [
+    "estrella",
+    0,
+    true,
+    334
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "laberinto",
+  "key": "w",
+  "words": [
+   [
+    "busca",
+    0,
+    true,
+    141
+   ],
+   [
+    "la llave",
+    0,
+    true,
+    216
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    287
+   ],
+   [
+    "la bandera",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "parejas",
+  "key": "w",
+  "words": [
+   [
+    "mira",
+    0,
+    true,
+    137
+   ],
+   [
+    "toca",
+    0,
+    true,
+    208
+   ],
+   [
+    "une",
+    0,
+    true,
+    278
+   ],
+   [
+    "igual",
+    0,
+    true,
+    351
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "conecta",
+  "key": "w",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    146
+   ],
+   [
+    "palabra",
+    0,
+    true,
+    239
+   ],
+   [
+    "color",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "deletrea",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    121
+   ],
+   [
+    "toca",
+    0,
+    true,
+    219
+   ],
+   [
+    "letra",
+    0,
+    true,
+    310
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bandejas",
+  "key": "w",
+  "words": [
+   [
+    "lleva",
+    0,
+    true,
+    142
+   ],
+   [
+    "comida",
+    0,
+    true,
+    236
+   ],
+   [
+    "rápido",
+    0,
+    true,
+    334
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "simon",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    144
+   ],
+   [
+    "mira",
+    0,
+    true,
+    241
+   ],
+   [
+    "toca",
+    0,
+    true,
+    333
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "frases",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    false,
+    144
+   ],
+   [
+    "toca",
+    0,
+    false,
+    241
+   ],
+   [
+    "palabra",
+    0,
+    false,
+    333
+   ]
+  ],
+  "dialog": true,
+  "again": [
+   -32,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "piedras",
+  "key": "w",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    144
+   ],
+   [
+    "salta",
+    0,
+    true,
+    241
+   ],
+   [
+    "piedra",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "escalada",
+  "key": "w",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    141
+   ],
+   [
+    "sube",
+    0,
+    true,
+    235
+   ],
+   [
+    "montaña",
+    0,
+    true,
+    326
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "carriles",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    142
+   ],
+   [
+    "salta",
+    0,
+    true,
+    212
+   ],
+   [
+    "agáchate",
+    0,
+    true,
+    283
+   ],
+   [
+    "gira",
+    0,
+    true,
+    355
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "invasores",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    147
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    240
+   ],
+   [
+    "casa",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "honda",
+  "key": "w",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    146
+   ],
+   [
+    "suelta",
+    0,
+    true,
+    241
+   ],
+   [
+    "el gigante",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "aventura",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    148
+   ],
+   [
+    "salta",
+    0,
+    true,
+    239
+   ],
+   [
+    "la bandera",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "comecocos",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    146
+   ],
+   [
+    "come",
+    0,
+    true,
+    239
+   ],
+   [
+    "fruta",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "vuelo",
+  "key": "w",
+  "words": [
+   [
+    "toca",
+    0,
+    true,
+    145
+   ],
+   [
+    "vuela",
+    0,
+    true,
+    239
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    330
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "ahorcado",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    105
+   ],
+   [
+    "toca",
+    0,
+    true,
+    179
+   ],
+   [
+    "letra",
+    0,
+    true,
+    249
+   ],
+   [
+    "el globo",
+    8,
+    true,
+    386
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   8,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "carrera",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    140
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    212
+   ],
+   [
+    "coche",
+    0,
+    true,
+    283
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "escuadron",
+  "key": "w",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    147
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    239
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "meteoros",
+  "key": "w",
+  "words": [
+   [
+    "gira",
+    0,
+    true,
+    148
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    239
+   ],
+   [
+    "roca",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "neon",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    147
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    240
+   ],
+   [
+    "puerta",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bloques",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    147
+   ],
+   [
+    "gira",
+    0,
+    true,
+    240
+   ],
+   [
+    "abajo",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "columnas",
+  "key": "w",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    146
+   ],
+   [
+    "tres",
+    0,
+    true,
+    239
+   ],
+   [
+    "color",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "pildoras",
+  "key": "w",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    146
+   ],
+   [
+    "cuatro",
+    0,
+    true,
+    239
+   ],
+   [
+    "color",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "gemas",
+  "key": "w",
+  "words": [
+   [
+    "une",
+    0,
+    true,
+    146
+   ],
+   [
+    "color",
+    0,
+    true,
+    239
+   ],
+   [
+    "rompe",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "burbujas",
+  "key": "w",
+  "words": [
+   [
+    "apunta",
+    0,
+    true,
+    138
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    219
+   ],
+   [
+    "tres",
+    0,
+    true,
+    289
+   ],
+   [
+    "color",
+    0,
+    true,
+    360
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "barriles",
+  "key": "w",
+  "words": [
+   [
+    "recoge",
+    0,
+    true,
+    141
+   ],
+   [
+    "sube",
+    0,
+    true,
+    214
+   ],
+   [
+    "salta",
+    0,
+    true,
+    287
+   ],
+   [
+    "barril",
+    0,
+    true,
+    358
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "tuberias",
+  "key": "w",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    145
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    237
+   ],
+   [
+    "tortuga",
+    0,
+    true,
+    330
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "comando",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    142
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    213
+   ],
+   [
+    "robot",
+    0,
+    true,
+    283
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    354
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "aviones",
+  "key": "w",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    141
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    213
+   ],
+   [
+    "baja",
+    0,
+    true,
+    285
+   ],
+   [
+    "verde",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "rayo",
+  "key": "w",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    148
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    239
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "campanas",
+  "key": "w",
+  "words": [
+   [
+    "golpea",
+    0,
+    true,
+    147
+   ],
+   [
+    "la campana",
+    0,
+    true,
+    239
+   ],
+   [
+    "búho",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "modulo",
+  "key": "w",
+  "words": [
+   [
+    "mueve",
+    0,
+    true,
+    146
+   ],
+   [
+    "suelta",
+    0,
+    true,
+    240
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "capsulas",
+  "key": "w",
+  "words": [
+   [
+    "recoge",
+    0,
+    true,
+    147
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    240
+   ],
+   [
+    "corazón",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "defensor",
+  "key": "w",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    140
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    212
+   ],
+   [
+    "lleva",
+    0,
+    true,
+    287
+   ],
+   [
+    "casa",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "tunel",
+  "key": "w",
+  "words": [
+   [
+    "gira",
+    0,
+    true,
+    147
+   ],
+   [
+    "baja",
+    0,
+    true,
+    239
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    330
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "ciempies",
+  "key": "w",
+  "words": [
+   [
+    "dispara",
+    0,
+    true,
+    148
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    239
+   ],
+   [
+    "la araña",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "justa",
+  "key": "w",
+  "words": [
+   [
+    "vuela",
+    0,
+    true,
+    139
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    211
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    283
+   ],
+   [
+    "huevo",
+    0,
+    true,
+    355
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "piramide",
+  "key": "w",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    141
+   ],
+   [
+    "pisa",
+    0,
+    true,
+    213
+   ],
+   [
+    "color",
+    0,
+    true,
+    286
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "excava",
+  "key": "w",
+  "words": [
+   [
+    "cava",
+    0,
+    true,
+    148
+   ],
+   [
+    "ayuda",
+    0,
+    true,
+    239
+   ],
+   [
+    "sube",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "hamburguesa",
+  "key": "w",
+  "words": [
+   [
+    "camina",
+    0,
+    true,
+    136
+   ],
+   [
+    "cruza",
+    0,
+    true,
+    211
+   ],
+   [
+    "sube",
+    0,
+    true,
+    282
+   ],
+   [
+    "hamburguesa",
+    0,
+    true,
+    355
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "pompas",
+  "key": "w",
+  "words": [
+   [
+    "dispara",
+    0,
+    true,
+    148
+   ],
+   [
+    "atrapa",
+    0,
+    true,
+    239
+   ],
+   [
+    "rompe",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "arcoiris",
+  "key": "w",
+  "words": [
+   [
+    "salta",
+    0,
+    true,
+    148
+   ],
+   [
+    "sube",
+    0,
+    true,
+    239
+   ],
+   [
+    "el arcoíris",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "nieve",
+  "key": "w",
+  "words": [
+   [
+    "lanza",
+    0,
+    true,
+    143
+   ],
+   [
+    "empuja",
+    0,
+    true,
+    236
+   ],
+   [
+    "nieve",
+    0,
+    true,
+    334
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "selva",
+  "key": "w",
+  "words": [
+   [
+    "sube",
+    0,
+    true,
+    145
+   ],
+   [
+    "recoge",
+    0,
+    true,
+    239
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    332
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "zona",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    138
+   ],
+   [
+    "apunta",
+    0,
+    true,
+    211
+   ],
+   [
+    "dispara",
+    0,
+    true,
+    291
+   ],
+   [
+    "torre",
+    0,
+    true,
+    361
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "misiles",
+  "key": "w",
+  "words": [
+   [
+    "toca",
+    0,
+    true,
+    146
+   ],
+   [
+    "cielo",
+    0,
+    true,
+    239
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    330
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "bombas",
+  "key": "w",
+  "words": [
+   [
+    "corre",
+    0,
+    true,
+    148
+   ],
+   [
+    "busca",
+    0,
+    true,
+    239
+   ],
+   [
+    "esquiva",
+    0,
+    true,
+    331
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "buscaminas",
+  "key": "w",
+  "words": [
+   [
+    "número",
+    0,
+    true,
+    140
+   ],
+   [
+    "mira",
+    0,
+    true,
+    217
+   ],
+   [
+    "toca",
+    0,
+    true,
+    288
+   ],
+   [
+    "cuidado",
+    0,
+    true,
+    359
+   ]
+  ],
+  "dialog": false
+ },
+ {
+  "id": "adivina",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    107
+   ],
+   [
+    "gira",
+    0,
+    true,
+    181
+   ],
+   [
+    "letra",
+    0,
+    true,
+    255
+   ],
+   [
+    "abre",
+    6,
+    true,
+    391
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   6,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "crucigrama",
+  "key": "w",
+  "words": [
+   [
+    "escucha",
+    0,
+    true,
+    106
+   ],
+   [
+    "une",
+    0,
+    true,
+    180
+   ],
+   [
+    "letra",
+    0,
+    true,
+    253
+   ],
+   [
+    "sube",
+    7,
+    true,
+    390
+   ]
+  ],
+  "dialog": false,
+  "again": [
+   7,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "flipper",
+  "key": "w",
+  "words": [
+   [
+    "izquierda",
+    0,
+    true,
+    143
+   ],
+   [
+    "derecha",
+    0,
+    true,
+    214
+   ],
+   [
+    "golpea",
+    0,
+    true,
+    286
+   ],
+   [
+    "pelota",
+    0,
+    true,
+    357
+   ]
+  ],
+  "dialog": false
+ }
+]

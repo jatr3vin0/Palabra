@@ -79,7 +79,7 @@ function speak(t: string, then?: () => void): () => void {
  * "Which one was it?" is only a question when the word could be heard. No recording after three seconds, or it ended without a sound (no signal, a silent phone): the word is written beside the loudspeaker.
  * Then he reads it and finds the picture; that is no proof of hearing, so it is neither counted for him nor against him, and it is not asked again. (Before: he guessed, and every wrong guess added a question.)
  */
-const DUMB = 3200;
+const DUMB = 3200, THINK = 6000;
 const Written = ({ es, wide, px = wide ? 118 : 190 }: { es: string; wide: boolean; px?: number }) => <span data-written={es} className="block font-black leading-none text-white" style={{ width: px }}><Fit own text={es} max={wide ? 30 : 40} min={17} className="text-center font-black" /></span>;
 const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.cat === "context" ? w.emoji : w.emoji || pictureOf(w.es);
 
@@ -203,16 +203,16 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
   };
   const hand = (name: string) => !won && word.es === name && <span aria-hidden className="meet-hand pointer-events-none absolute -top-10 right-1 z-10 text-[38px]">👆</span>;
   const u = wide ? Math.max(76, Math.min(104, h * 0.29)) : Math.max(72, Math.min(112, (w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, h * 0.155), lit = (x: string) => (!won && word.es === x ? "pal-lit" : "");
-  const side = (d: number) => (e: React.PointerEvent) => {
-    e.preventDefault(); notifyUserGesture();
+  const side = (d: number, e?: React.PointerEvent) => {
+    e?.preventDefault(); notifyUserGesture();
     const s = g0.current;
     if (s.won) return;
-    if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
+    if (e?.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
     if (list[s.n].es === (d > 0 ? "derecha" : "izquierda")) s.target = d; // the step he is on NOW, not the one still painted: a double tap at the change sent him the wrong way for ever (28 Dec)
     else s.hold = d;
   }, lift = () => { g0.current.hold = 0; };
-  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 active:scale-95 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;
-  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}{hand(name)}</button>;
+  const cell = (d: number, name: string) => <button aria-label={name} onClick={e => { if (!e.detail) { side(d); lift(); } }} className={`relative flex h-full flex-1 active:scale-95 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={e => side(d, e)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</button>;
+  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onClick={e => { if (!e.detail) { notifyUserGesture(); go(); } }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}{hand(name)}</button>;
   return (
     <div data-meet="basics" data-now={word.es} className="absolute inset-0">
       <canvas ref={cv} className="absolute inset-0 touch-none" onPointerDown={reach} style={{ width: w, height: h }} />
@@ -337,10 +337,11 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const edge = Math.floor(Math.min((size.w - (wide ? 176 : 36) - (cols-1)*12)/cols, (size.h - (wide ? 32 : 166) - (rows-1)*12)/rows, 220));
   const pending = useRef<Word | null>(null);
   const [silent, setSilent] = useState(false), written = useRef(false); written.current = silent;
+  const [visual, setVisual] = useState(false), [late, setLate] = useState(false); // the eye (what is meant, as a picture) comes when he asks for the word again or thinks for a while: first he listens
   useLayoutEffect(() => {
     if (phase !== "find") return;
     pending.current = null; heard.current = false;
-    locked.current = false; setSilent(false); setMiss(null); setShowAnswer(false);
+    locked.current = false; setVisual(false); setLate(false); setSilent(false); setMiss(null); setShowAnswer(false);
     previous.current = options;
     let stop = () => {};
     const id = window.setTimeout(() => {
@@ -350,9 +351,9 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         if (pending.current) choose.current(pending.current);
       });
     }, 220);
-    const dumb = () => { if (heard.current) return; pending.current = null; heard.current = true; setSilent(true); }; // a card touched before the word was there was a guess: it does not count
-    const wait = window.setTimeout(() => { if (!lineHeard()) dumb(); }, DUMB);
-    return () => { window.clearTimeout(id); window.clearTimeout(wait); stop(); };
+    const dumb = () => { if (heard.current) return; pending.current = null; heard.current = true; setSilent(true); setLate(true); }; // a card touched before the word was there was a guess: it does not count
+    const wait = window.setTimeout(() => { if (!lineHeard()) dumb(); }, DUMB), think = window.setTimeout(() => setLate(true), THINK);
+    return () => { window.clearTimeout(id); window.clearTimeout(wait); window.clearTimeout(think); stop(); };
   }, [phase, i]);
   const pick = (w: Word) => {
     if (locked.current || done.current) return;
@@ -360,7 +361,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (!heard.current) { pending.current ??= w; return; }
     locked.current = true;
     const right = w.id === ask.id;
-    if (written.current) L.pack?.shown.add(ask.es);
+    if (visual || written.current) L.pack?.shown.add(ask.es); // guided matching is never listening evidence
     else if(L.pack) L.pack.practice(ask,right,options.length);
     else practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
     const advance = () => {
@@ -431,10 +432,14 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {phase === "find" && ask && (
         <div key={i} className={`meet-deal absolute inset-0 flex items-center justify-center gap-4 ${wide ? "pl-[60px] pr-2" : "flex-col pt-[64px] pb-[24px]"}`}>
-          <button className={`flex min-h-[56px] shrink-0 items-center justify-center rounded-[26px] px-3 ${silent ? (wide ? "flex-col gap-1 py-2" : "gap-2") : ""} active:scale-95 ${glass}`} onClick={repeat}><CallIcon />{silent && <Written es={ask.es} wide={wide} />}</button>
+          <div className={`flex shrink-0 items-center justify-center gap-2 ${wide ? "flex-col" : "flex-wrap"}`}>
+            <button aria-label="Escuchar otra vez" className={`flex min-h-[56px] items-center justify-center rounded-[26px] px-3 active:scale-95 ${glass}`} onClick={() => { setLate(true); repeat(); }}><CallIcon /></button>
+            <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center rounded-2xl bg-white text-3xl text-indigo-900 ${late || visual ? "" : "invisible"}`} onClick={() => { if (!locked.current) { pending.current = null; setVisual(true); } }}>{visual ? face(ask, 46) : "👁️"}</button>
+            {silent && !visual && <span className={wide ? "" : "flex basis-full justify-center"}><Written es={ask.es} wide={wide} /></span>}
+          </div>
           <div className="grid gap-3" style={{gridTemplateColumns: `repeat(${cols}, ${edge}px)`}}>
             {options.map(w => (
-              <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[22%] shadow-xl ${showAnswer && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[5px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : "bg-white active:scale-95"}`} style={{width: edge, height: edge}} onClick={() => pick(w)}>{face(w, edge * .88)}</button>
+              <button key={w.id} data-find={w.es} aria-label={meaning(w.en)} className={`flex items-center justify-center rounded-[22%] shadow-xl ${showAnswer && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[5px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : "bg-white active:scale-95"}`} style={{width: edge, height: edge}} onClick={() => pick(w)}>{face(w, edge * .88)}</button>
             ))}
           </div>
         </div>
@@ -521,7 +526,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     return {line,seats};
   });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
-  const [correcting,setCorrecting]=useState(false);
+  const [correcting,setCorrecting]=useState(false), [visual,setVisual]=useState(false), [late,setLate]=useState(false);
+  const guided=useRef(false);
+  const continueAfterMiss=useRef<(() => void) | null>(null);
   const [silent,setSilent]=useState(false), written=useRef(false); written.current=silent;
   const {line,seats}=deck, word=line[step], won=picked===word;
   const rejected=won||correcting ? undefined : picked;
@@ -542,12 +549,12 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       if(pending.current) pick(pending.current);
     });
   };
-  const dumb=()=>{if(ready.current)return; pending.current=null; ready.current=true; setSilent(true);};
+  const dumb=()=>{if(ready.current)return; pending.current=null; ready.current=true; setSilent(true); setLate(true);};
   useLayoutEffect(()=>{
-    ready.current=locked.current=false; pending.current=null; setSilent(false);
+    ready.current=locked.current=false; pending.current=null; guided.current=false; setVisual(false); setLate(false); setSilent(false); continueAfterMiss.current=null;
     timer.current=window.setTimeout(call,130);
-    const wait=window.setTimeout(()=>{if(!lineHeard())dumb();},DUMB);
-    return ()=>{cancel.current();window.clearTimeout(timer.current);window.clearTimeout(wait);};
+    const wait=window.setTimeout(()=>{if(!lineHeard())dumb();},DUMB), think=window.setTimeout(()=>setLate(true),THINK);
+    return ()=>{cancel.current();window.clearTimeout(timer.current);window.clearTimeout(wait);window.clearTimeout(think);};
   },[step]);
   function pick(w:Word){
     if(locked.current)return;
@@ -555,8 +562,8 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(!ready.current){pending.current??=w;return;}
     locked.current=true;
     const hit=w===word;
+    if(guided.current||written.current) pack.shown.add(word.es);
     // A completed card stays visible as a distractor but can be ruled out.
-    if(written.current) pack.shown.add(word.es);
     else pack.practice(word,hit,seats.filter(t=>line.includes(t,step)).length);
     if(!hit&&!written.current) line.push(word);
     setPicked(w);
@@ -580,7 +587,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       signalMiss();
       timer.current=window.setTimeout(()=>{
         setCorrecting(true);
-        cancel.current=speak(word.es,()=>{timer.current=window.setTimeout(next,520);});
+        // The next prompt must not steal a tap meant for this correction.
+        continueAfterMiss.current=next;
+        cancel.current=speak(word.es);
       },MISS_MS);
     }
   }
@@ -595,7 +604,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     @keyframes packRay{from{opacity:1;transform:rotate(var(--turn)) translateY(-20px)}to{opacity:0;transform:rotate(var(--turn)) translateY(-99px)}}
     @keyframes packCatch{50%{scale:1.14;rotate:6deg;filter:drop-shadow(0 0 14px gold)}}`}</style>
     <div className="relative z-[3] flex shrink-0 items-center justify-center gap-4" style={{flexDirection:wide?"column":"row"}}>
-      <div ref={bag} style={{animation:won?"packCatch .32s .29s both":undefined}}>
+      <div ref={bag} className="relative" style={{animation:won?"packCatch .32s .29s both":undefined}}>
         <svg viewBox="0 0 110 98" width="102" aria-hidden>
           <defs><linearGradient id="leather" x2="0" y2="1"><stop stopColor="#f6ae47"/><stop offset="1" stopColor="#a34315"/></linearGradient></defs>
           <g stroke="#522232" strokeWidth="4" strokeLinejoin="round">
@@ -610,35 +619,40 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
           <rect x="22" y="68" rx="7" width="66" height="14" fill="#42203b"/>
           <rect x="24" y="70" rx="5" width={62*count/pack.words.length} height="10" fill="#53ffe1"/>
         </svg>
+        <span className="absolute bottom-0 right-0 rounded-full bg-indigo-950 px-2 text-base font-bold text-white">{count}/{pack.words.length}</span>
         {full&&<svg viewBox="0 0 60 60" aria-hidden className="absolute -right-1 -top-1 h-14 w-14" style={{animation:"packFull .35s .42s both"}}>
           <circle cx="30" cy="30" r="26" fill="#00b68a" stroke="white" strokeWidth="4"/>
           <path d="M17 30l9 10 17-21" fill="none" stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>}
         {won&&Array.from({length:full?24:12},(_,i)=><i key={i} className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-yellow-100" style={{width:8,height:15,background:i%2?"#ffcd36":"#b5fff9",boxShadow:"0 0 9px gold",...{"--turn":i*(full?15:30)+"deg"},animation:full?"packRay .62s .3s both":"packRay .4s .2s both"}}/>)}
       </div>
-      <div className="flex shrink-0 flex-col items-center gap-1">
-        <button data-replay className={"flex h-14 w-24 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();call();}}><CallIcon/></button>
-        {silent&&<span className="rounded-2xl bg-[#0b1747]/65 px-1"><Written es={word.es} wide={wide} px={wide ? 118 : Math.min(190, width - 160)}/></span>}
+      <div className={`flex shrink-0 justify-center gap-2 ${wide ? "flex-col items-center" : "flex-wrap"}`} style={wide ? undefined : { maxWidth: width - 160 }}>
+        <button data-replay aria-label="Escuchar otra vez" className={"flex h-14 w-20 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();setLate(true);if(correcting)speakSpanish(word.es);else call();}}>
+          {correcting ? <span aria-live="polite" className="w-full text-center font-bold text-white"><Fit own text={word.es} max={22} min={11} /></span> : <CallIcon/>}
+        </button>
+        <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center self-center rounded-2xl bg-white text-3xl ${late || visual || correcting ? "" : "invisible"}`} onClick={()=>{if(!locked.current){pending.current=null;guided.current=true;setVisual(true);}}}>{visual || correcting ? card(word,46) : "👁️"}</button>
+        {silent&&!visual&&!correcting&&<span className="rounded-2xl bg-[#0b1747]/65 px-1"><Written es={word.es} wide={wide} px={wide ? 118 : Math.min(190, width - 160)}/></span>}
       </div>
     </div>
     <div className="grid gap-[10px]" style={{gridTemplateColumns:"repeat("+cols+", "+edge+"px)"}}>
-      {seats.map(w=><button key={w.es} data-match={w.es} disabled={!!picked}
+      {seats.map(w=><button key={w.es} data-match={w.es} aria-label={meaning(w.en)} disabled={!!picked && !correcting}
         onClick={e=>{
+          if (correcting) {
+            if (w === word) { const next = continueAfterMiss.current; continueAfterMiss.current = null; next?.(); }
+            else speakSpanish(word.es);
+            return;
+          }
           const b=bag.current!.getBoundingClientRect(), c=e.currentTarget.getBoundingClientRect();
           e.currentTarget.style.setProperty("--dx",b.x+b.width/2-c.x-c.width/2+"px");
           e.currentTarget.style.setProperty("--dy",b.y+b.height/2-c.y-c.height/2+"px");
           pick(w);
         }}
-        className={"relative flex items-center justify-center bg-white active:scale-95"+(rejected===w?" meet-no":"")}
+        className={"relative flex items-center justify-center bg-white active:scale-95"+(rejected===w?" meet-no":"")+(correcting && w===word?" ring-[6px] ring-emerald-400":"")}
         style={{width:edge,height:edge,borderRadius:edge*.2,boxShadow:rejected===w?undefined:"0 5px 0 #b6d6ef,0 10px 18px #05164066",
           zIndex:won&&w===word?2:undefined,animation:won&&w===word?"packFly .52s both":picked===w?undefined:"packBloom .25s both"}}>
         {card(w,edge*.89)}
+        {correcting && w===word && <span data-correction={word.es} aria-hidden className="meet-hand absolute bottom-0 right-0 text-4xl">👆</span>}
       </button>)}
     </div>
-    {correcting&&<div data-correction={word.es} className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60">
-      <div className="flex flex-col items-center rounded-[32px] bg-white p-3 font-black text-teal-900" style={{animation:"packBloom .3s both",boxShadow:"0 0 0 7px #63ffca,0 0 52px #00f8b0",fontSize:Math.min(32,width*1.4/word.es.length)}}>
-        {card(word,Math.min(width*.64,height*.55))}{word.es}
-      </div>
-    </div>}
   </div>;
 }

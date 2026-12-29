@@ -4,7 +4,8 @@
  * It comes by itself at the start when more than one plays here, after a longer pause, and from the map and the settings.
  * Real pixels, not the board's: upright two by two, sideways all in one row, never scrolling.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { observeSize } from "./observeSize";
 import { settled } from "./box";
 import { pilgrimLook } from "./draw";
 import { checkHeroSheets, paintHero, POSES, warmHero } from "./hero";
@@ -14,6 +15,17 @@ import { sound } from "./sound";
 import { T } from "./spoken";
 import { say } from "./Told";
 import { pictureOf } from "./words";
+
+function Animal({ sign }: { sign: string }) {
+  const slot = useRef<HTMLSpanElement>(null), [px, setPx] = useState(44);
+  useLayoutEffect(() => {
+    const el = slot.current!;
+    const fit = () => setPx(Math.min(el.clientWidth, el.clientHeight, 132));
+    fit();
+    return observeSize(el, fit);
+  }, []);
+  return <span ref={slot} className="grid min-h-0 w-full flex-1 place-items-center"><Pic e={pictureOf(sign)} px={px} /></span>;
+}
 
 function Pilgrim({ p, wave }: { p: Player; wave: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -54,8 +66,8 @@ export function PlayersPage({ onGo, onClose, start = false }: { /** this player 
         <div className="relative mx-auto grid min-h-0 w-full max-w-[1100px] flex-1 grid-cols-2 gap-3 p-4 pb-[max(20px,env(safe-area-inset-bottom))] landscape:grid-cols-4" style={{ gridAutoRows: "minmax(0,1fr)" }}>
           {free.map((a) => (
             <button key={a} data-animal={a} className={`${card} justify-center gap-1 border-white bg-sky-50/95 text-indigo-950`} onClick={() => { if (busy.current) return; const id = newPlayer(a); if (id) go(id, a); }}>
-              <Pic e={pictureOf(a)} px={Math.round(Math.min(innerWidth, innerHeight) * (innerWidth > innerHeight ? 0.18 : 0.23))} />
-              <span className="text-[clamp(18px,5vmin,30px)] font-extrabold leading-tight">{cap(a)}</span>
+              <Animal sign={a} />
+              <span className="shrink-0 text-[clamp(18px,5vmin,30px)] font-extrabold leading-tight">{cap(a)}</span>
             </button>
           ))}
         </div>

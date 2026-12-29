@@ -144,7 +144,8 @@ export function rescue(c: GameCtx) {
     const sway = zone === 1 || zone === 4 ? Math.sin(t * (0.7 + level * 0.05) + row * Math.PI)
       : zone === 2 ? Math.sin(t * 1.5 + row) : zone === 3 ? Math.sin(t * 1.1 + row) : 0;
     const amp = Math.max(0, Math.min(stage.wide ? 22 : 20, 352 - (n - 1) * gap / 2 - (stage.wide ? 24 : 55)));
-    const y = rows() === 2 ? 726 + row * 170 : 699 + row * 119;
+    // Keep paint, pointer hit tests and the keyboard cursor on one grid.
+    const y = rows() === 2 ? 700 + row * 154 : 690 + row * 108;
     return { x: home + (level >= 6 ? 0.6 * sway + 0.4 * Math.sin(gust * Math.PI) : sway) * amp, y: y + Math.sin(t * 2 + i * 1.7) * (zone === 3 ? 8 : 4) };
   }
   // A lighthouse sweeps the night levels; letters outside the beam are dim.
@@ -525,6 +526,7 @@ export function rescue(c: GameCtx) {
     c.item(g, w, w.emoji ? "w2p" : "w2e", 128, 284, 108, { box: 121 });
     g.restore();
     // word
+    const wordY = stage.wide ? 558 : 574;
     const word = letters,
       cell = Math.min(72, 690 / word.length),
       left = 360 - (cell * (word.length - 1)) / 2;
@@ -533,16 +535,16 @@ export function rescue(c: GameCtx) {
       const flying = flights.find((f) => f.to === i && f.age < 0.4),
         open = (shown(i) && !flying) || (wait > 0 && !complete),
         x = left + i * cell;
-      slab(g, x - cell * 0.45, 566, cell * 0.9, 74, "#00000055", 12);
-      slab(g, x - cell * 0.45, 562, cell * 0.9, 72, open ? (wait && !complete ? "#c0504a" : "#2fae7c") : "#fff6dc", 12);
-      if (open) text(g, k, x, 600 - (complete ? Math.abs(Math.sin(t * 8 + i)) * 12 : 0), cell * 0.66, "#fff");
-      else if (c.hintOn && unfinished() === i) text(g, k, x, 600, cell * 0.6, "#e8a63f", "#fff6dc");
-      else line(g, x - cell * 0.22, 618, x + cell * 0.22, 618, "#c9b88a", 5);
+      slab(g, x - cell * 0.45, wordY - 34, cell * 0.9, 74, "#00000055", 12);
+      slab(g, x - cell * 0.45, wordY - 38, cell * 0.9, 72, open ? (wait && !complete ? "#c0504a" : "#2fae7c") : "#fff6dc", 12);
+      if (open) text(g, k, x, wordY - (complete ? Math.abs(Math.sin(t * 8 + i)) * 12 : 0), cell * 0.66, "#fff");
+      else if (c.hintOn && unfinished() === i) text(g, k, x, wordY, cell * 0.6, "#e8a63f", "#fff6dc");
+      else line(g, x - cell * 0.22, wordY + 18, x + cell * 0.22, wordY + 18, "#c9b88a", 5);
     });
     for (const f of flights)
       if (f.age < 0.4) {
         const q = f.age / 0.4;
-        text(g, f.k, f.x + (left + f.to * cell - f.x) * q, f.y + (600 - f.y) * q - Math.sin(q * Math.PI) * 60, 58, "#ffe37a");
+        text(g, f.k, f.x + (left + f.to * cell - f.x) * q, f.y + (wordY - f.y) * q - Math.sin(q * Math.PI) * 60, 58, "#ffe37a");
       }
     bits.draw(g);
     // New letters are legible immediately and settle to full brightness.

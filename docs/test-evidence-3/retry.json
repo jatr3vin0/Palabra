@@ -1,0 +1,42 @@
+[
+ {
+  "o": "p",
+  "id": "frases",
+  "ended": false,
+  "win": false,
+  "goal": 8,
+  "progress": 0,
+  "wrong": 0,
+  "sec": 454.02600000006896
+ },
+ {
+  "o": "p",
+  "id": "ahorcado",
+  "ended": false,
+  "win": false,
+  "goal": 8,
+  "progress": 0,
+  "wrong": 0,
+  "sec": 455.61000000006936
+ },
+ {
+  "o": "l",
+  "id": "frases",
+  "ended": false,
+  "win": false,
+  "goal": 8,
+  "progress": 0,
+  "wrong": 0,
+  "sec": 454.02600000006896
+ },
+ {
+  "o": "l",
+  "id": "ahorcado",
+  "ended": false,
+  "win": false,
+  "goal": 8,
+  "progress": 0,
+  "wrong": 0,
+  "sec": 455.61000000006936
+ }
+]

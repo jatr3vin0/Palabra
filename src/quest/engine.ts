@@ -46,7 +46,7 @@ export type Round = {
 };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string; /** already answered right: the bar says so until the next word is called */ done?: boolean };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
-export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
+export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number; hadHelp?: boolean };
 export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
 export type Solution = Pick<Word, "id" | "es" | "en" | "emoji">;
 export type Hooks = { correction?(w: Solution | null): void; prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
@@ -736,7 +736,7 @@ export class Session implements GameCtx {
       this.progress++;
       this.combo++;
       this.score += 10 + Math.min(this.combo, 10) * 2;
-      this.fx.burst(x, y, "#ffd93d", 18);
+      if (!this.def.exam) this.fx.burst(x, y, "#ffd93d", 18);
       // Early on the written word appears only now, after the child has matched the sound to the picture.
       const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
@@ -749,7 +749,7 @@ export class Session implements GameCtx {
     } else {
       this.wrong++;
       this.combo = 0;
-      if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
+      if (soft) { if (!this.def.exam) this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
       if (w && !this.def.exam) {
         this.returns.set(w.id, this.correct + this.wrong + 2);
         this.correction = { word: w, age: 0, shown: false };
