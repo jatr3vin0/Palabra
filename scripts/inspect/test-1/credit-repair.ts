@@ -34,6 +34,11 @@ for(const m of [1,3,6]){
  corrected.practice(w,false,4)
  assert(corrected.answer(w,true))
  assert(!card().right)
+ const immediate=new Pack(4,[w],[])
+ immediate.practice(w,true,4)
+ assert(immediate.answer(w,true))
+ assert.equal(card().right,0,"copying a just-corrected answer")
+ now+=60001
  const clean=new Pack(4,[w],[])
  clean.practice(w,true,4)
  assert(card().ear&&card().right===1&&clean.answer(w,true))

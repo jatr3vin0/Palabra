@@ -181,7 +181,7 @@ const tests={
   assert.equal(transfer.length,475)
   for(const [id,mode,b,a] of transfer){
    const earns=['review','new','noRecap'].includes(mode)
-   assert.deepEqual([a[9],a[11],a[4]-b[4]],earns?[1,0,1]:[0,1,0],id)
+   assert.deepEqual([a[9],a[11],a[4]-b[4]],earns?[1,0,Number(mode==='review')]:[0,1,0],id)
    if(mode==='review')assert.equal(a[0],b[0],id)
   }
   const ret=read('journey').returns

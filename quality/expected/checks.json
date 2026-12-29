@@ -25,7 +25,8 @@
    "voice",
    "first-minutes",
    "lesson-cards",
-   "keep"
+   "keep",
+   "learning-evidence"
   ],
   "full": [
    "self-test-logic",
@@ -128,6 +129,11 @@
    "w2-plate-touch",
    "w2-glow",
    "w2-staged-tap",
+   "learning-scenes",
+   "independent-storage",
+   "independent-players",
+   "independent-journeys",
+   "independent-update",
    "game-ladrillos-p",
    "game-ladrillos-l",
    "game-calle-p",
@@ -317,11 +323,7 @@
    "road-39-p",
    "road-39-l",
    "road-40-p",
-   "road-40-l",
-   "independent-storage",
-   "independent-players",
-   "independent-journeys",
-   "independent-update"
+   "road-40-l"
   ],
   "deep": [
    "w2-margins-outer",
@@ -473,10 +475,18 @@
   "help-fits": 331,
   "helping-hand": 55,
   "hud-full": 1,
+  "independent-delivery": 9,
+  "independent-journeys": 12,
+  "independent-players": 8,
+  "independent-reward": 2,
+  "independent-runner": 17,
+  "independent-storage": 32,
+  "independent-update": 14,
   "inventory": 61985,
   "journeys-27": 84,
   "journeys-34": 84,
   "keep": 24,
+  "learning-evidence": 7,
   "lesson-cards": 24,
   "lessons-w1": 18,
   "little-lesson": 12,
@@ -645,14 +655,7 @@
   "w4-turned": 35,
   "way-out": 330,
   "wire-retry": 3,
-  "words": 5000,
-  "independent-delivery": 9,
-  "independent-journeys": 12,
-  "independent-players": 8,
-  "independent-reward": 2,
-  "independent-runner": 17,
-  "independent-storage": 32,
-  "independent-update": 14
+  "words": 5000
  },
  "seconds": {
   "after-the-end": 2,
@@ -797,6 +800,7 @@
   "journeys-27": 407,
   "journeys-34": 373,
   "keep": 60,
+  "learning-evidence": 13,
   "lesson-cards": 22,
   "lessons-w1": 39,
   "little-lesson": 159,

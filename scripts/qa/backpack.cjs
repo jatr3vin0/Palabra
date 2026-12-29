@@ -7,14 +7,22 @@ function install() {
     wait = window.setTimeout.bind(window),
     media = HTMLMediaElement.prototype.play;
   window.setTimeout = (f, t, ...a) => wait(f, window.study && t < 2000 ? Math.min(t, 3) : t, ...a);
+  // A deliberate simulated choice must follow the corresponding audio.
+  const request = () => {
+    const m=document.querySelector("[data-meet]")?.dataset;
+    return m && [m.meet,m.step,m.now].join("/");
+  };
+  let delivered;
   HTMLMediaElement.prototype.play = function () {
     if (!window.study || !this.src.includes("voice-clips")) return media.call(this);
+    const key=request();
     let over = false; // a word that was heard to its end: the game counts an answer only then (voice.ts, lineHeard)
     Object.defineProperty(this, "ended", { configurable: true, get: () => over });
     wait(() => {
       this.dispatchEvent(new Event("playing"));
       over = true;
       this.dispatchEvent(new Event("ended"));
+      delivered=key;
     }, 1);
     return Promise.resolve();
   };
@@ -57,6 +65,7 @@ function install() {
   window.openPack = async (spec) => {
     const before = q.session(),
       road = window.__path;
+    delivered=undefined;
     window.study = true;
     window.packed = new Set();
     window.cards = new Set();
@@ -92,6 +101,7 @@ function install() {
           m.querySelector("[data-word]")?.click();
         }
         if (["recap", "find"].includes(m.dataset.meet)) {
+          if(request()!==delivered && !m.querySelector("[data-written]")) continue;
           const opts = Array.from(m.querySelectorAll("[data-match],[data-find]"));
           if (opts.length < 2) throw Error("No foil");
           let pick = opts.find((b) => (b.dataset.match ?? b.dataset.find) === es);

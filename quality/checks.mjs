@@ -175,6 +175,9 @@ add("updates", "offline", "From the real older programs v02 to v07 to today's: n
 for (const f of ["A", "B", "C"]) add(`family-year-${f}`, "teaching", `A year with phone ${f} of the family: nobody gets stuck, words keep coming, nothing is lost`, `node ${I}/family-year.cjs ${f} 365`, { mode: "deep", limit: 28800, cases: /day (\d+)/g, fails: /^.*\bFAULT\b.*/gm, verify: (t) => (/day 36[0-5]/.test(t) ? "" : "the year did not come to its end") });
 add("wild-fingers", "engine", "Random touches on all pages for a long time: nothing breaks", `node ${I}/wild-fingers.cjs`, { mode: "deep", limit: 3000, cases: LINES, when: ["engine", "pages"] });
 add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for good", `node ${I}/road-monkey.cjs`, { mode: "deep", limit: 3000, cases: LINES, when: ["roads"] });
+// Learning faults from the second independent review (Codex B, docs/LEARNING-REPAIRS.md).
+logic("learning-evidence", "teaching", "Only an independent choice counts as learned, both waiting lines of old words get their turn, and an exam cannot be copied from the last one", "bash scripts/inspect/learning/check.sh", { uses: ["src", "assets"], when: ["teaching", "words", "roads", "saving"], cases: /^ok /gm, end: /Learning checks complete/, limit: 480 });
+add("learning-scenes", "teaching", "Help, actions, cargo, retakes and arcade controls never turn into false evidence of learning", "bash scripts/inspect/learning/scenes.sh {out}", { uses: ["program", "pictures", "sounds"], when: ["teaching", "engine", "roads"], cases: /^ok /gm, end: /Learning scenes complete/, alone: true, limit: 1800 });
 // Cross-cutting faults from the independent engineering review.
 const independent = "scripts/inspect/independent-a";
 add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });

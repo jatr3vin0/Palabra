@@ -4,6 +4,7 @@ import {ALL_WORDS,BY_ID,TWIN,SPELLED} from '../../../../src/quest/words'
 import {resetAll,beginPractice,introduceForm,metCount,metForms,record,rec,S} from '../../../../src/quest/store'
 import {lessonFor,howWords,roadPlan,orderWords} from '../../../../src/quest/lesson'
 import {GAMES} from '../../../../src/quest/games'
+import {Pack} from '../../../../src/quest/pack'
 import {Session} from '../../../../src/quest/engine'
 import {linkPath,pathId} from '../../../../src/quest/paths/link'
 import {beginGame,onAnswer} from '../../../../src/quest/engage/bridge'
@@ -46,6 +47,12 @@ for(const g of all){
  }else{
  const c=new Session({setScene(){}} as any,{...g,make:()=>({} as any)},{hud(){},prompt(){},finish(){}},null,1,p.targets,p)
  c.assisted=mode==='hint';c.answer(mode!=='miss',0,0,w,false,4)
+ }
+ if(mode==='hit'){
+  if(rec(w.id).right || !rec(w.id).prepared)throw Error("introductory practice "+w.id)
+  t+=86400000
+  beginPractice("simon",false)
+  new Pack(p.room,p.words,[]).practice(w,true,4)
  }
  rows.push([g.id,mode,w.id,slots.has(w.id),rec(w.id).right,rec(w.id).wrong,metCount(),wx(w.id).c,wx(w.id).col||0,p.outside.length])
  }

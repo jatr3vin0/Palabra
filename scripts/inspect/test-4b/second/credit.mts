@@ -34,7 +34,11 @@ for(const g of all)for(const h of ['known','mastered','golden'])for(const move o
  before(w,g.id,h);if(h!=='known')t+=7*day
  beginPractice(g.id,road);beginGame(g.id,exam)
  let p=new Pack(8,bank.slice(0,8),[])
- if(review)for(const v of p.words){introduceForm(v);p.practice(v,true,4)}
+ if(review){
+  for(const v of p.words)introduceForm(v)
+  t+=60001 // an independent check, outside the just-modelled window
+  for(const v of p.words)p.practice(v,true,4)
+ }
  if(move==='retryHit')p=p.again()
  const read=()=>[rec(w.id).right,rec(w.id).wrong,E().words[w.id].pk,E().words[w.id].c,pts(),E().milesTotal]
  const a=read()

@@ -55,6 +55,12 @@ for (const [name, P] of Object.entries(WHO)) {
       console.log(name.padEnd(6), String(day + 1).padStart(4), String(visits).padStart(5), String(st.S().route + 1).padStart(5), String(m).padStart(4), String(st.learnedCount()).padStart(6), String(cs.filter((c) => c.box >= 3).length).padStart(5), String(cs.filter((c) => c.box >= 5).length).padStart(5), " |", (100 * right / asked).toFixed(0) + "%", asked, " |", ((last.at(-1) - last[0]) / last.length * 10).toFixed(1), " |", longest);
     }
   }
+  // Report the existing state even if the final day was missed. No visit,
+  // RNG draw, new review or extra time is added.
+  if(days === 365 && before < 365) {
+    const cs = cards(), last = marks.slice(-30);
+    console.log(name, days, visits, st.S().route+1, met(), st.learnedCount(), cs.filter(c=>c.box>=3).length, cs.filter(c=>c.box>=5).length, "|", (100*right/asked).toFixed(0)+"%",asked,"|",((last.at(-1)-last[0])/last.length*10).toFixed(1),"|",longest);
+  }
   if (process.env.WHY) {
     const ws = ALL_WORDS.filter((w) => !isNew(st.rec(w.id))), by = (f) => { const o = {}; for (const w of ws) { const k = f(st.rec(w.id), w); o[k] = (o[k] ?? 0) + 1; } return JSON.stringify(o); };
     console.log("room now", st.lessonRoom(), "refresh", by((c) => c.refresh ?? "-"), "parked", by((c) => String(!!c.parked)), "active", by((c) => (c.box < 2 ? "active" : "later") + (c.streak === 0 && c.wrong ? " struggling" : "") + (c.due <= now ? " due" : "")));

@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 47 | 37 |
+| FIXED DURING FINAL REVIEW | 48 | 38 |
 | PARTIALLY FIXED | 1 | 1 |
 | STILL BROKEN | 184 | 180 |
-| NOT A DEFECT — WITH EVIDENCE | 12 | 12 |
+| NOT A DEFECT — WITH EVIDENCE | 13 | 13 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 48 | 48 |
-| **All** | **1203** | **1046** |
+| UNVERIFIED | 90 | 81 |
+| **All** | **1247** | **1081** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -29,11 +29,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 43 | 2 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Codex A | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
+| Codex B | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
 | Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 151 | 0 | 18 | 0 | 89 | 0 | 0 | 44 |
+| Final review | 153 | 0 | 19 | 0 | 89 | 1 | 0 | 44 |
 
-Findings the workers reported: **975**. Found before or during this review by Claude: **228**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1017**. Found before or during this review by Claude: **230**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -94,6 +96,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-16 | Medium | The "?" page was up to 22 pixels too high for a small phone (320x525; in the engine of the iPhone also 375x560): the green button that leads back reached over the lower edge | Help.tsx makes the whole page a little smaller when it does not fit; scripts/inspect/help-fits.cjs: 55 games on six phones, 330 pages, 0 bad (before: 4 of 8 games bad on the small phone) |
 | F-17 | Medium | When the file with the roads was lost once on the way, the road was replaced by a level of another game | paths/link.ts asks a second time by itself; scripts/inspect/dark-page.cjs, "roads missing once" |
 | F-18 | Low | Laberinto: the longest meanings ("accommodation", "representative") stood in letters of 8 pixels or lost their first letter at the edge of the glass; in Pirámide two neighbours that had no room both stepped up and covered each other ("neverthele psychological") | draw.ts: never under 9 pixels, never off the glass, neighbours step up and down in turn, in every game; new check plates-long-p and plates-long-l with the twelve longest meanings of the bank |
+| F-19 | Medium | The listening program called good recordings "lisped, like in Spain": it learned from Castilian books and writes θ for c and z out of habit (347 recordings, 90 of 258 with "-ción"). Good new takes were thrown away for it, and 8 recordings that really lisp (procesión, traicionar, dieciocho, voz, celoso …) were lost in the crowd | sounds.py lisps(): the air itself is measured; a real θ is as weak as an f, 21 dB under an s, the wrongly accused ones 1 dB. All 352 were measured; the 8 real ones are named by listen.py judge and made again |
+| F-20 | Low | "el serpiente" instead of "la serpiente" in 32 recordings of the first prototype (src/games, crossing the road) | Not part of the game that is delivered: none of these sentences is in its program (dist-quest/assets searched). The prototype stays as it was; when it is ever used again: articleFor() in src/games/templates/road-cross-word/rounds.ts |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

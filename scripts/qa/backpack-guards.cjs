@@ -26,6 +26,17 @@ const { play } = require("./game-contract.cjs"),
         }));
       };
     });
+    // Positive control. Genuine review with an independent answer still earns
+    // one grade. A just-shown return below must never receive the same credit.
+    const cold=await p.evaluate(async()=>{
+      await window.openPack({id:"aviones",level:1,test:"A",profile:"good"});
+      const rows=first.filter(t=>t.r>=14);
+      __quest.closeAll();
+      delete window.slipped;
+      return rows;
+    });
+    assert(cold.some(t=>t.r===15));
+    for(const t of cold)assert.equal(t.r,t.w||t.choices<2?14:15);
     const result = await p.evaluate(play, { id: "aviones", level: 1, test: "A", profile: "month" });
     assert.ok(result.pass);
     const data = await p.evaluate(() => {
@@ -44,7 +55,7 @@ const { play } = require("./game-contract.cjs"),
     for (const [i, t] of data.first.entries()) {
       // Only cards that are still to be asked count as a choice: a finished one can be ruled out. Who has no choice left proves nothing (choices 1: no credit).
       assert.ok(t.choices >= 1 && t.choices <= 6, `choices ${t.choices}`);
-      assert.equal(t.r, t.es === data.slipped || t.choices < 2 ? 14 : 15);
+      assert.equal(t.r, 14, "just presented on return");
       assert.equal(t.w, t.es === data.slipped ? 1 : 0);
       assert.deepEqual(data.after[i], { r: t.r, w: t.w });
     }
@@ -61,10 +72,26 @@ const { play } = require("./game-contract.cjs"),
     const replay = await p.evaluate(() => ({
       asked: [...packed],
       cards: [...cards],
-      all: __quest.pack().words.length,
+      all: __quest.pack().words.length, retry:!!__quest.pack().retry,
     }));
-    // After a month away a missed word is shown again before he is asked (lesson.ts, needsPresentation), and only that one.
-    assert.deepEqual(replay, { asked: [data.slipped], cards: [data.slipped], all: 8 });
+    // After a win use a fresh draw. A missed refresher still comes first.
+    assert(!replay.retry && replay.all===8 && replay.asked.length===8, "a win offers a new pack");
+    assert(replay.cards.includes(data.slipped));
+    const lost=await p.evaluate(async()=>{
+      __quest.closeAll();
+      delete window.slipped;
+      // On levels 1-3 collisions cannot take the last heart.
+      await window.openPack({id:"aviones",level:6,test:"A",profile:"month"});
+      const c=__quest.session();
+      for(let i=0;i<10&&!c.over;i++)c.hurt(20,20);
+      c.tick(6);
+      return {failed:c.over&&!c.endWin,es:window.slipped,n:__quest.pack().words.length};
+    });
+    assert(lost.failed);
+    await p.waitForSelector('[aria-label="Otra vez"]', {timeout:15000});
+    await p.evaluate(()=>window.openPack({replay:true}));
+    const retry=await p.evaluate(()=>({asked:[...packed],cards:[...cards],all:__quest.pack().words.length}));
+    assert.deepEqual(retry,{asked:[lost.es],cards:[lost.es],all:lost.n});
     console.log("immediate retry OK");
     const denied = await p.evaluate(() => {
       const q = __quest,

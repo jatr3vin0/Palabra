@@ -24,7 +24,7 @@ Then: `node quality/screens.cjs accept <names> --by <who> --saw "<what is new>"`
 Before every release, ten minutes, on a real iPhone, upright and sideways, with sound: open from the home screen, first lesson, first road, one game with buttons, one with dragging, a phone call in the middle, sound switch off and on, flight mode, close and open again. No computer has the real Safari, the notch, two thumbs at once or a call.
 
 ### H06 Is it fun?
-Before every release: a child plays 20 minutes without help. Where does it stop, ask, or look away? Which game does it choose again?
+Before every release: a child plays 20 minutes without help. Where does it stop, ask, or look away? Which game does it choose again? The next day, without the game: hold up a real apple or spoon and ask for its name, say "salta", say "yo tengo" and see who holds the thing. Pointing is a good answer too. No help, and stop when the child wants to stop.
 
 ## Written down
 

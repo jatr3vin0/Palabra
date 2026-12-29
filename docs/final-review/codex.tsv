@@ -1,0 +1,43 @@
+id	severity	finding	key	fix
+CA-01	High	A second open window with an old game could still write its old coins over the newer ones (71 again after they had been spent down to 15) when the save lay in the second store	overflow-revision	keep.ts: every write has its own mark; box.ts
+CA-02	High	An error in the middle of a reward saved half of it (coins without the day, or the other way round)	half-commit	keep.ts atomic(): all or nothing
+CA-03	High	The big store kept the first of two entries when the second one failed	half-commit	box.ts: the whole step is taken back
+CA-04	High	A copy from a file was announced as restored although the phone had no room; after the next start the old game was there again	restore-quota	keep.ts putBack(): the whole copy is stored first, only then the old game goes; otherwise nothing changes and he hears that there is no room
+CA-05	High	The phone was closed between two parts of a payment: the coins were back, the thing was kept	partial-journal	box.ts clearWhenStored(): the note stays until every part is safe
+CA-06	Medium	With no room for the note and a refusal of the second entry, half of an event stayed	partial-journal	box.ts bundle(): one step for all of it
+CA-07	Medium	A restoration that was interrupted left words of the game before it	restore-quota	the removal is noted and finished at the next start
+CA-08	Medium	An empty or damaged file was accepted as a copy	invalid-file	keep.ts restorable()
+CA-09	High	When the big store could not be opened for a moment at the start, a child whose game lay there seemed to have no progress	blocked-db	box.ts fill(): it waits and asks again instead of believing that there is nothing
+CA-10	High	During an unfinished upload the host answered with its error page as if it were the program: the installed game no longer opened without signal	broken-shell	scripts/pwa/sw.js usable(), entries(): the whole game from before serves on
+CA-11	Medium	An error page was kept as a recording or a picture and the word stayed silent or blank	error-media	scripts/pwa/sw.js usable()
+CA-12	Medium	A key or button pressed while the game was still loading, or behind the "?" page, counted as an answer	covered-keys	engine.ts
+CA-13	Medium	The voice of the daily gift or of the golden hour still came after he had gone on, over the next activity	departed-voice	QuestApp.tsx: taken back at the moment he leaves
+CA-14	High	Who tapped an animal at "¿Quién juega?" and closed the page at once was changed to the other child after all	late-player-selection	WhoPlays.tsx
+CA-15	Low	The name under the dove was cut on a narrow phone	late-player-selection	WhoPlays.tsx: the names break instead of being cut
+CA-16	Low	Each reading of the big store left a clock running for eight seconds	tx-timeout	box.ts deadline()
+CA-17	High	Quality system: a repeated, foreign, unfinished or lost game could be counted as a won one	case-identity	quality/checks.mjs verifyGame()
+CA-18	High	Quality system: the check "no game is ever left without words" ran a file that did nothing	silent-journey	sim-scenarios journey: 27 pairs of child and memory
+CA-19	Medium	Quality system: a finished program that was not built from these files could be tested	stale-site	quality/run.mjs compares it with a build of its own
+CA-20	Medium	Quality system: a change of the shared word pack did not wake the 55 games in QUICK	shared-selector	quality/areas.mjs
+CA-21	Medium	Quality system: a wrong lane instead of the asked one, and two parts of different builds, went through	substituted-case	quality/checks.mjs, quality/lib.mjs
+CA-22	Low	The simulated child pressed its first key while the loading picture still covered the game	paused-simulator	scripts/qa/game-contract.cjs
+CB-01	High	The backpack asked its last cards in exactly the order in which they had arrived: who only remembered places found 1,200 of 1,200	predictable-refill	backpack.ts: a drawn target among the open cards; the other cards stay in their places. Now 253 of 1,200, as by chance
+CB-02	High	A word that had just been shown, or just been corrected, counted as known when it was copied a moment later; a child that only copied after eight-day breaks had 8 of 8 "learned"	just-shown	pack.ts, store.ts: a minute of distance, and a later independent answer; now 0 of 8
+CB-03	High	The eye (the picture as help) was not written down when the child left before answering; touches before the word was said counted as answers	help-counted	Meet.tsx, pack.ts: help is noted at the moment it is given; early touches count neither for nor against
+CB-04	High	Switching games without playing them made 12 of 12 words "learned"	help-counted	store.ts: only an answer inside a game proves the use in a second place
+CB-05	High	The words that had waited longest waited up to 352 days, and up to 154 words were shown but never asked again (children of 5 and 6 with short visits)	review-debt	lesson.ts: half of a round is kept for the oldest of both lines; longest wait now 40 and 20 days, 1 and 0 words never asked
+CB-06	Medium	A child that guessed at random needed 44 decisions (at worst 89) to get through a round of eight words	endless-correction	pack.ts retryMiss: one more question, then the hand shows it; now 15 (at worst 16)
+CB-07	High	Upper exams: who remembered only the green answers of the last attempt got 40 of 40 on the next	exam-copy	examForm.ts: every answer also stands twice as a wrong one, other recordings on every second attempt, own drawing for every child; now 9 to 14 of 40
+CB-08	Medium	A brother or sister could copy an exam from the other child's phone page: same sets of answers	exam-copy	examForm.ts: the drawing belongs to the attempt and is kept with it
+CB-09	Medium	The exam page did not say which attempt it was; the first result was lost at the second	exam-history	store.ts examResults: first and latest result, seen on the page of the exam
+CB-10	High	Carrera: a car that nobody steered drove into answers, and they counted for or against the word	motion-as-word	arcade.ts: an answer needs a steering hand; without one the car waits between the lanes
+CB-11	High	Flipper and Bandejas: a slow thumb was written down as "does not know the word" (18 and 18 times in six games)	motion-as-word	pack.ts: the first deliberate choice stands; a slip of the hand still costs in the game, not in the word
+CB-12	Medium	Flipper did not show how the direct shot works	motion-as-word	table.ts: after a missed sweep the three targets are shown alike
+CB-13	Medium	Train: with only one usable sentence the whole game repeated it (9 of 24 trials)	one-sentence-train	pack.ts: the words of the sentence come between; now 0 of 24
+CB-14	Medium	Train: the sign and the length of the wagons gave the answer away (8 of 8 without listening)	one-sentence-train	train.ts: the sign comes with help or after the answer; now 5 of 9
+CB-15	Medium	Roads: the sides came three left and three right, so the last ones could be counted	arrival-order	paths/link.ts: each side is drawn by itself
+CB-16	Medium	Putting a sentence in order proved every single word in it	sentence-proves-words	pack.ts: it counts as practice of the sentence
+CB-17	Medium	hola/ola and casa/caza stood side by side when only the sound was given; in Mexico they sound the same	same-sound	clash.ts
+CB-18	Medium	"tengo" had a picture that did not say who has something	possession-picture	Meet.tsx: a gift moves to the child; no bread or water in it, so it gives nothing away
+CB-19	Medium	After a won game "Otra vez" gave the same words again	win-same-words	QuestApp.tsx: after a win a fresh round, after a lost one the same words
+CB-20	Low	The runner that shows "derecha" could stand beside the runner that shows "corre"	two-runners	Meet.tsx: arrows for the directions as soon as "corre" is in the round

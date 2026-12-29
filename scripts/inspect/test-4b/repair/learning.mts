@@ -12,7 +12,7 @@ Date.now=()=>t
 const bank=ALL_WORDS.filter(w=>w.emoji&&!TWIN[w.id]).slice(0,10)
 for(const g of GAMES){
  resetAll();resetEngage();beginPractice(g.id,false);beginGame(g.id,false)
- const pack=new Pack(10,bank,bank)
+ const pack=new Pack(10,bank,bank.slice(0,4))
  for(const w of bank){introduceForm(w);record(w.id,true)}
  const c=new Session({setScene(){}} as any,{...g,make:()=>({} as any)},{hud(){},prompt(){},finish(){}},null,1,bank,pack)
  c.manualEnd=true
@@ -26,7 +26,11 @@ for(const g of GAMES){
  c.round(3,{speak:false})
  assert(!c.hintOn && !c.assisted)
  c.answer(true,0,0,bank[3],false,4)
- assert.equal(wx(bank[3].id).c,1,g.id)
+ assert.equal(wx(bank[3].id).c,0,g.id) // just modelled
+ t+=86400000
+ pack.practice(bank[4],true,4)
+ c.answer(true,0,0,bank[4],false,4)
+ assert.equal(wx(bank[4].id).c,1,g.id) // successful independent check and application
 }
 for(const gap of [7,30,90]){
  resetAll();resetEngage();beginPractice('simon',false)

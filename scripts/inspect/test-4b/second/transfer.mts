@@ -34,7 +34,9 @@ for(const g of activities)for(const mode of ['new','review','assisted','miss','n
  init();beginPractice(g.id,'k' in g)
  const fresh=mode==='new'?bank:[]
  const p=new Pack(8,bank,fresh)
- for(const v of bank){introduceForm(v);if(mode!=='noRecap')p.practice(v,true,6)}
+ for(const v of bank)introduceForm(v)
+ if(mode==='review')t+=60001
+ if(mode!=='noRecap')for(const v of bank)p.practice(v,true,6)
  beginGame(g.id,false)
  const e=E()
  e.visitor={id:'dorada',tgt:w.id,seed:1} as any

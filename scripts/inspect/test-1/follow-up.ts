@@ -40,7 +40,7 @@ for(const seed of [4913,8007]){
   assert.equal(rec(form.id).right,prior)
   part.sentence(es,true,false,4)
   part.sentence(es,true,false,4)
-  assert.equal(rec(form.id).right,prior+1)
+  assert.equal(rec(form.id).right,prior,"sentence order alone never proves every word")
   assert.equal(rec(SPELLED.get(k)!.id).right,original)
  }
  for(const [,es,k,bad] of order(rows("gloss-conflicts"))){

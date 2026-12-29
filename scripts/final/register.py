@@ -34,6 +34,7 @@ for i, r in enumerate(art, len(eight) + 1):
 for i, r in enumerate(tsv(E1 + "repairs/audio.tsv"), 1): add("Worker 1", f"W1-R{i:02d}", r["severity"], f'Recording «{r["text"][:90]}»: {r["concern"]}', "clip:" + r["text"], *clip(r["text"]))
 for f, who in (("worker-1.tsv", "Worker 1"), ("workers-2-3-4b.tsv", None), ("worker-4.tsv", "Worker 4")):
     for r in tsv(D + f): add(who or {"W2": "Worker 2", "W3": "Worker 3", "W4": "Worker 4B"}[r["id"][:2]], r["id"], r["severity"], r["finding"], r["key"], "", r["fix"])
+for r in tsv(D + "codex.tsv") if os.path.exists(D + "codex.tsv") else []: add({"CA": "Codex A", "CB": "Codex B"}[r["id"][:2]], r["id"], r["severity"], r["finding"], r["key"], "", r["fix"])
 # the 430 word faults of worker 5
 with tempfile.NamedTemporaryFile(suffix=".tsv") as t:
     subprocess.run([sys.executable, "scripts/vocab/build5000/word_check.py", "--tsv", t.name], check=True, stdout=subprocess.DEVNULL); words = tsv(t.name)
@@ -61,7 +62,7 @@ c = collections.Counter(r["verdict"] for r in rows); src = collections.Counter(r
 for r in rows: keys[r["key"]].append(r)
 order = {v: i for i, v in enumerate(["STILL BROKEN", "UNVERIFIED", "PARTIALLY FIXED", "OUTSTANDING ASSET", "FIXED DURING FINAL REVIEW", "VERIFIED FIXED", "NOT A DEFECT — WITH EVIDENCE"])}
 k_ = collections.Counter(min((r["verdict"] for r in g), key=order.get) for g in keys.values())   # a problem is only as good as its worst finding
-workers = [s for s in src if s.startswith("Worker")]
+workers = [s for s in src if s.startswith(("Worker", "Codex"))]
 t = ["| Verdict | Findings | Underlying problems |", "|---|---:|---:|"] + [f"| {v} | {c[v]} | {k_[v]} |" for v in V] + [f"| **All** | **{len(rows)}** | **{len(keys)}** |", "", "| Found by | Findings | " + " | ".join(v.capitalize() for v in V) + " |", "|---|---:|" + "---:|" * len(V)]
 for s in src: g = collections.Counter(r["verdict"] for r in rows if r["source"] == s); t.append(f"| {s} | {src[s]} | " + " | ".join(str(g[v]) for v in V) + " |")
 t += ["", f"Findings the workers reported: **{sum(src[s] for s in workers)}**. Found before or during this review by Claude: **{len(rows) - sum(src[s] for s in workers)}**. The same fault described twice counts once under \"underlying problems\"; every original number stays in the list."]
