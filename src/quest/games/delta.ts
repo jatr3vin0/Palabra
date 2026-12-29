@@ -467,7 +467,9 @@ export function delta(c: GameCtx, radio = false) {
       dy = Number(c.held("down")) - Number(c.held("up"));
     hold = dx ? hold + dt : 0;
     if (dx && !lock && !signal && hold > 0.17) dest.x = clamp(plane.x + dx * 116, 45, 675);
-    if ((pending && guard && scroll > 1930) || (!guard && !signal && scroll > 1930)) dest.x = 360;
+    // Missing the flagship relay brings another wave. Keep steering free
+    // until the relay is clear and the plane can line up for the exit.
+    if (scroll > 1930 && ((pending && guard) || (!guard && !signal && c.progress >= quota()))) dest.x = 360;
     bank += (clamp((dest.x - plane.x) / 170, -1, 1) - bank) * Math.min(1, dt * 11);
     if (signal) dest.y = 777;
     else if (guard && scroll > 1930) dest.y = 602;

@@ -272,3 +272,11 @@ Reviewed [20 WebKit grid views](test-evidence-2/edge-before/) at 375×560, 360×
 ### Two hidden exits · input reproduction
 
 [Validated grid baseline](test-evidence-2/grid-before/check-1.jsonl) using [edge.cjs](../scripts/inspect/test-2/edge.cjs) with the live world transform, including the translated origin for landscape. Rechecked all five flagged captures. Tested 1,440 centers across 20 scenes including the two separate Empuja undo and reset keys. Twenty intercepted centers. The Up key intercepted two at 375×560 and three at 320×525 in Serpiente. The bomb and Up keys intercepted five at 375×560, seven at 320×525 and three at 360×640 in Bombas. None intercepted in Buscaminas and Empuja or at 430×790 and 741×323. Also searched the other game layouts for stacked controls over low targets. This test covers the grid, not the entire touch radius of a moving object.
+
+### Zona · steer during a missed flagship relay
+
+[Regression](../scripts/inspect/test-2/evade.cjs), [before](test-evidence-2/evade-tap/2-response.jpg) and [after](test-evidence-2/evade-after/1-response.jpg). The guard still aligns its bomb and the cleared exit still centers the aircraft. During a wrong final call, the exit now waits until the sector quota is met. Player steering remains available against the same enemy wave.
+
+* [Normal WebKit](test-evidence-2/evade-after/check.jsonl) · the two runs which reached a retry moved to 96 instead of staying at 360. In trial 2 the aircraft entered the prompt with only one heart. The intentional mistake caused defeat before the steering check. Retained that failure and queued three more trials. Targeting here is instrumented.
+* [Three consecutive late-miss diagnostic wins](test-evidence-2/evade-after/hold.jsonl), compared with three defeats. Same contract policy, one penalty, final 8/8 in all three. This tests recovery in aggregate. It does not guarantee a win for any particular flight.
+* Type check and production build succeeded. All 90/90 portrait and 90/90 landscape cases passed, level 7 instrumented WebKit taps earned three correct answers across the two orientations. Reviewed [the 20 new samples](test-evidence-2/evade-after/sheets/) and both impact sequences. Earlier concerns with written labels and the equipment overlay remain.
