@@ -80,9 +80,22 @@ async function recoverOne(id: number): Promise<string[]> {
   }
   return back;
 }
+// Daily copies deliberately replace each other. Safety copies must not, even
+// when two restores share a minute or the system clock repeats a timestamp.
+// Key allocation and insertion share the same serialized IDB transaction.
+function archive(o: IDBObjectStore, c: Copy): void {
+  const base = `${side()}|${stamp(c.at)}-${c.at}`;
+  const keys = o.getAllKeys(IDBKeyRange.bound(base, base + "~"));
+  keys.onsuccess = () => {
+    const taken = new Set(keys.result);
+    let n = 0;
+    while (taken.has(`${base}-${n}`)) n++;
+    o.add(c, `${base}-${n}`);
+  };
+}
 /** "Erase my progress": the game begins again; the copies of the last days stay in the parents' page. `all`: the copies go too. */
 export async function erase(all = false): Promise<void> {
-  const c = take(); if (!all && c) await tx("readwrite", (o) => { o.put(c, `${side()}|${stamp(c.at)}`); });
+  const c = take(); if (!all && c) await tx("readwrite", (o) => { archive(o, c); });
   closed = true;
   for (const k of names()) if (plain(k)) drop(k);
   lay(key(ERASED), "1");
@@ -102,7 +115,7 @@ async function putBack(c: Copy): Promise<boolean> {
   const before = take(); drop(RESERVE);
   for (const k of names()) if (plain(k)) drop(k);
   for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
-  window.clearTimeout(timer); timer = 0; closed = true; if (before) await tx("readwrite", (o) => { o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
+  window.clearTimeout(timer); timer = 0; closed = true; if (before) await tx("readwrite", (o) => { archive(o, before); }); return true;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 
