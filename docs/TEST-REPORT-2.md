@@ -93,3 +93,16 @@ At 741×323, level 8 [before](test-evidence-2/before/aventura-8-741-323-1.jpg), 
 [After](test-evidence-2/after/aventura-8-741-323-1.jpg), three consecutive runs put the sign at (583,140), with all three centers clear. Reproduce with `REPEAT=3 PHOTO=1 node scripts/inspect/test-2/contact.cjs aventura` against port 8212. [Across all 55](test-evidence-2/before/roster.jsonl) checked level 8 sideways 1.8 s after loading. Aventura was the only intercepted center among 47 scenes with a measurable plate. No plate yet in Carriles, Invasores, Zona, Vuelo, Escalada, Frases, Buscaminas or Defensor. Searched all game sources for stage-edge clamps on answer positions. This measures centers, not partial overlap, touch timing or later gates.
 
 TypeScript and rebuild clean. Both Chromium contracts passed (LEVELS=1-10, 70/70 per orientation). Inspected all 20 updated WebKit frames. All opening signs now clear of Jump. Existing shared helmet overlay visible at upright 10. WebKit tap-check at level 8 sideways recorded one touch and one correct answer using diagnostic targeting. [Verification files](test-evidence-2/after/).
+
+## Timing · diagnostic only
+
+The [timing table](test-evidence-2/timing.csv) and [round traces](test-evidence-2/pace.jsonl) cover 550/550 levels, once each at 393×750, Chromium with the existing game contract A driver, learned pack and simulated frames. Build 4da818a6. All 550 reached the contract goal. Use [pace.cjs](../scripts/inspect/test-2/pace.cjs) and [summary.py](../scripts/inspect/test-2/summary.py) to reproduce. No timing here is a first-time player result.
+
+| Measure | Minimum | p10 | Median | p90 | Maximum |
+|---|---:|---:|---:|---:|---:|
+| Seconds per level | 23 | 56 | 74 | 97 | 127 |
+| Round starts per minute | 2.03 | 5.17 | 6.80 | 9.91 | 22.09 |
+| Seconds between round starts | 1.53 | 4.69 | 7 | 15.20 | 29.68 |
+| Longest free stretch per level, seconds | 0.70 | 2.05 | 10.13 | 12.67 | 23.48 |
+
+Píldoras 10 (127 s), Gemas 9–10 (124 s) and Deletrea 9 (124 s) stand out. Adivina 5 reached 22.09 rounds/min with instant knowledge of the answer. Do not tune from that. Simón and matching games accept several answers within a round. Longest free stretch uses the contract's time between a resolution and a new round, including startup. In Zona 3, the longest gap (23.48 s) precedes the last relay. The source (delta.ts) requires approach, evasive movement and an attack on the flagship guard. This is active play by design. No change. The table leaves unmeasured values blank. An answer gap is not proof of inactivity. No inference of boss time, learning quality, per-mistake cost, checkpoint distance or actual player deaths from this run.
