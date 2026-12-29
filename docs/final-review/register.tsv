@@ -67,30 +67,30 @@ W1-G20	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada de geología.»: un
 W1-G21	Worker 1	High	VERIFIED FIXED	word-sense	«Sé que voy a lamentar esto.»: under "Sé" stood "be" instead of "I know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
 W1-G22	Worker 1	High	VERIFIED FIXED	word-sense	«No hay nada en el refrigerador.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
 W1-G23	Worker 1	High	VERIFIED FIXED	word-sense	«¿Cómo se llama tu perro?»: under "se llama" stood "itself call" instead of "is called"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
-W1-N01	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "biblia" was written with a small letter	
-W1-N02	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "vaticano" was written with a small letter	
-W1-N03	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "moisés" was written with a small letter	
-W1-N04	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "buda" was written with a small letter	
-W1-N05	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "hércules" was written with a small letter	
-W1-N06	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "calvario" was written with a small letter	
-W1-N07	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "nochebuena" was written with a small letter	
-W1-N08	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "venus" was written with a small letter	
-W1-N09	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "napoleón" was written with a small letter	
-W1-N10	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "escocia" was written with a small letter	
+W1-N01	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "biblia" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N02	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "vaticano" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N03	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "moisés" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N04	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "buda" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N05	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "hércules" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N06	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "calvario" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N07	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "nochebuena" was written with a small letter	Its lesson card looked at in the joined game: written with a capital letter
+W1-N08	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "venus" was written with a small letter	Written with a capital letter in the word list (it has no picture, so no lesson card)
+W1-N09	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "napoleón" was written with a small letter	Written with a capital letter in the word list (it has no picture, so no lesson card)
+W1-N10	Worker 1	Medium	VERIFIED FIXED	names-small-letter	The name "escocia" was written with a small letter	Written with a capital letter in the word list (it has no picture, so no lesson card)
 W1-S1	Worker 1	High	VERIFIED FIXED	word:carro	carro: a car with the word cart	scripts/inspect/test-1/visual-guards.ts and shortcut-repair.py pass; both pictures looked at
 W1-S2	Worker 1	High	VERIFIED FIXED	word:castano	castaño: a chestnut beside brown hair	scripts/inspect/test-1/visual-guards.ts and shortcut-repair.py pass; both pictures looked at
 W1-X1	Worker 1	High	VERIFIED FIXED	exam-old-examples	A2-28: the exam still taught «Dos opiniones son mejor que una»	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
 W1-X2	Worker 1	High	VERIFIED FIXED	exam-old-examples	A2-29: the exam sentence did not agree with the lesson	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
 W1-X3	Worker 1	High	VERIFIED FIXED	exam-old-examples	B1-6: an old example with another meaning	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
 W1-X4	Worker 1	High	VERIFIED FIXED	exam-old-examples	B2-30: hearing the verb plancha gave credit to the noun	scripts/inspect/test-1/credit-repair.ts passes: hearing the verb gives the noun nothing
-W1-P001	Worker 1	Medium	UNVERIFIED	pic:doble	Picture of "doble": taken for "ice-cream"	
-W1-P002	Worker 1	Medium	UNVERIFIED	pic:duplicar	Picture of "duplicar": taken for "bigger"	
-W1-P003	Worker 1	Medium	UNVERIFIED	pic:quinta	Picture of "quinta": taken for "first"	
-W1-P004	Worker 1	Medium	UNVERIFIED	pic:quinto	Picture of "quinto": taken for "first"	
-W1-P005	Worker 1	Medium	UNVERIFIED	pic:docena	Picture of "docena": taken for "dozen"	
-W1-P006	Worker 1	Medium	UNVERIFIED	pic:ciento	Picture of "ciento": taken for "hundred"	
-W1-P007	Worker 1	Medium	UNVERIFIED	pic:dar_la_mano	Picture of "dar la mano": taken for "rescue"	
-W1-P008	Worker 1	Medium	UNVERIFIED	pic:paga	Picture of "paga": taken for "pay"	
+W1-P001	Worker 1	Medium	VERIFIED FIXED	pic:doble	Picture of "doble": taken for "ice-cream"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P002	Worker 1	Medium	VERIFIED FIXED	pic:duplicar	Picture of "duplicar": taken for "bigger"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P003	Worker 1	Medium	VERIFIED FIXED	pic:quinta	Picture of "quinta": taken for "first"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P004	Worker 1	Medium	VERIFIED FIXED	pic:quinto	Picture of "quinto": taken for "first"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P005	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:docena	Picture of "docena": taken for "dozen"	The owner's own painting instead of worker 1's drawn one; seen on the real card at phone size, 29 Dec: 12 eggs, two rows of six, 12 written on it
+W1-P006	Worker 1	Medium	VERIFIED FIXED	pic:ciento	Picture of "ciento": taken for "hundred"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P007	Worker 1	Medium	VERIFIED FIXED	pic:dar_la_mano	Picture of "dar la mano": taken for "rescue"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-P008	Worker 1	Medium	VERIFIED FIXED	pic:paga	Picture of "paga": taken for "pay"	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
 W1-P009	Worker 1	Medium	OUTSTANDING ASSET	pic:denso	Picture of "denso": taken for "woods"; wanted: Same grove sparse then tightly packed	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
 W1-P010	Worker 1	Medium	OUTSTANDING ASSET	pic:nadie	Picture of "nadie": taken for "no-seating"; wanted: Empty chairs opposite identical occupied row without prohibition	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
 W1-P011	Worker 1	Medium	OUTSTANDING ASSET	pic:retirado	Picture of "retirado": taken for "fisherman"; wanted: Split retired worker leaving desk and fishing beside pension calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
@@ -497,6 +497,11 @@ W4B-16	Worker 4B	High	UNVERIFIED	win-lost	Win lost when he left during the celeb
 W4B-17	Worker 4B	Medium	UNVERIFIED	question-gone	Bandejas: after a mistake the question did not come back	brain.ts
 W4B-18	Worker 4B	Critical	UNVERIFIED	late-store	The store answered late, he signed up as new, all copies were lost	worker 4 (Start.tsx, keep.ts, box.ts)
 W4B-19	Worker 4B	Critical	UNVERIFIED	same-minute	Two restores in one minute: the first copy was overwritten	keep.ts
+W3-O1	Worker 3	Low	STILL BROKEN	road-33-upper-figure	Road 33, third stretch, phone sideways: the head of the figure on the upper bridge is cut by the upper edge	Seen in the pictures of worker 3; the figure stands there for the eye only, nothing has to be read or touched. Cosmetic, left for later
+W3-O2	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-2-landing	Road 2, second and third stretch: is the edge where one lands after the water clear?	Road walked to its end in both directions and looked at: planks, bank and ring of the landing are clearly brighter than the water
+W3-O3	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-28-lane	Road 28: the middle lane has no paving of its own	Road walked to its end upright and looked at: three lanes of clearly different brightness
+W3-O4	Worker 3	Medium	NOT A DEFECT — WITH EVIDENCE	bursts-over-hero	Roads 2, 4, 5, 6, 14, 18, 20, 21, 24, 25, 26, 32, 34: bursts and rings are painted over the hero	The bursts last under a second and stand where something was hit or taken; the hero keeps his bright outline. Looked at on roads 2, 28 and 33; all 40 roads are walked to the end without a fall caused by it
+W3-O5	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-scenes-taste	Road 8, third and fourth stretch: many things move at once; light, depth and size of single scenes on 14 more roads	Road 8 looked at: hero, portal and goal are clear. The rest are remarks of taste, no wrong or hidden thing among them
 W4-01	Worker 4	Critical	UNVERIFIED	late-store	Second store answers late once: 400 words become 1	Three answers (there, not there, not known) in box.ts; a game that began blind is compared at the next start, the richer one wins. Same for rewards, save, PIN, all four players
 W4-02	Worker 4	Critical	UNVERIFIED	late-store	Advanced child treated as new; copies overwritten by the empty game	A page "your progress is saved, the phone does not answer yet" instead of the title page; a much richer copy moves aside, it is never overwritten
 W4-03	Worker 4	Critical	UNVERIFIED	w4-3	One damaged field: dark page at every start	heal.ts checks every field of save, words, rewards and diary and takes only the bad part from the copy; Wait.tsx Safe around the app
