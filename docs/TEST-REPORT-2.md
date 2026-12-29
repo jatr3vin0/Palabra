@@ -432,3 +432,9 @@ All **1,980/1,980** cases passed for the 13 games, including all 260 normal wins
 3. [60 fresh portrait](test-evidence-2/release/repeats/p.jsonl) and [60 landscape](test-evidence-2/release/repeats/l.jsonl) stock B text cases, 120 wins. The exact random sequence was not recorded in the original failure. No repeated ambush or input error established. Kept the failure in the totals. No change to steering or hunters. Recommend logging the eight slots on every future release run.
 
 These are route diagnostics. The real-time touch results are separate.
+
+### Real-time retest of the 13 priority and lower-row games
+
+[Batch m](test-evidence-2/live/m/) · 39 fresh Chromium starts on production code 30864a40. Real gestures, four pages, no simulated clock. The reader uses the painted crosshair to fire, the visible door marker to exit and checks actual ink at candidate letter centers. Reviewed the 39 end images. **30 wins, two later losses** (Bloques 10 with 17 correct and Selva 10 with seven). Defensor 5 and 10 were early losses at three and two. The five timeouts made zero taps. Adivina 5 and 10 did not yield a complete recognized row. The three Parejas boards showed printed cards when the reader expected speakers. All seven are excluded pending separate replays. Both the player script and picture choices can change results across batches. These are observations, not a controlled win-rate improvement.
+
+Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 and 50.7 seconds respectively. No wrong answers. Simón 10 took 117.1 s and Selva 1 took 173 s. The latter is a long flight through a beginner stage even with correct choices. Combined index through m now has 146 distinct pairs with at least one win. The original table preserves the baseline links.

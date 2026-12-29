@@ -63,7 +63,7 @@ module.exports=function eyes(dictionary){
   arc.call(this,x,y,...rest);
   const [rx,ry,from,to]=name==='arc'?[rest[0],rest[0],rest[1],rest[2]]:[rest[0],rest[1],rest[3],rest[4]];
   if(this.canvas.isConnected&&this.globalAlpha>.65&&
-     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#78ffdb','#5ff9ef','#fff2ba','#ffea89',
+     ['#eefaff','#ffba63','#ffce84','#6dfff1','#ffda69','#ffbb46','#56ebef','#78ffdb','#5ff9ef','#fff2ba','#ffea89',
       '#9beeff99','#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
@@ -107,6 +107,17 @@ module.exports=function eyes(dictionary){
    const xy=location(g,p.x,p.y);
    if(xy&&!keys.some(k=>Math.hypot(k.x-xy.x,k.y-xy.y)<12)){
     const key={...xy,s};
+    if(id==='adivina' && (ink==='#4a2f5a'||ink==='#ffffff')){
+     // Confirm a dark or locked glyph is visible through the rolling shutter.
+     // A large O or D may have no ink at all in its center.
+     const r=window.wideInk?18:10;
+     const pixels=g.getImageData(Math.round(p.x)-r,Math.round(p.y)-r,2*r+1,2*r+1).data;
+     const rgb=[1,3,5].map(i=>parseInt(ink.slice(i,i+2),16));
+     let dots=0;
+     for(let i=0;i<pixels.length;i+=4)
+      if(Math.abs(pixels[i]-rgb[0])+Math.abs(pixels[i+1]-rgb[1])+Math.abs(pixels[i+2]-rgb[2])<35)dots++;
+     if(dots>3)key.dial=true;
+    }
     // Read only the visible ink of the tiles on the spelling wheel.
     if(id==='crucigrama'&&['#7a2a1a','#4a2f5a'].includes(ink)){
      const pixels=g.getImageData(Math.round(p.x)-12,Math.round(p.y)-12,25,25).data;

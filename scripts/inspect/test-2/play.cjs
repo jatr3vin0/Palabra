@@ -18,7 +18,20 @@ function decide(id,seen,mem,legacy){
  const pick=arr=>arr[(mem.n++)%arr.length];
  if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
  const idle=now-mem.change;
- if(!legacy&&id==='bombas'&&progress==='8/8'){
+ if(seen.focus&&id==='misiles'&&!icons.length){
+  const sight=seen.markers.find(a=>a.color==='#eefaff');
+  if(!sight||!pad.up||mem.sight&&Math.hypot(sight.x-mem.sight.x,sight.y-mem.sight.y)<16)return;
+  mem.sight=sight;
+  return [pad.up,'moving crosshair'];
+ }
+ if(seen.focus&&id==='bombas'&&(progress==='4/8'||progress==='8/8')){
+  const exit=seen.markers.find(a=>a.color==='#7dffd8');
+  if(exit){
+   if(now-(mem.door||0)<2750)return;
+   mem.door=now;return [exit,'door'];
+  }
+ }
+ if(!legacy&&!seen.focus&&id==='bombas'&&progress==='8/8'){
   const door=seen.markers.find(k=>['#7dffd8','#5cffef','#85ffd3'].includes(k.color));
   if(door&&now-(mem.travel||0)>3000){mem.travel=now;return [door,'escape']}
   if(mem.travel&&now-mem.travel<2900)return;
@@ -191,6 +204,28 @@ function decide(id,seen,mem,legacy){
  if(id==='parejas'&&seen.audible){
   const sounds=icons.filter(a=>a.word==='🔊');
   const pictures=icons.filter(a=>a.word!=='🔊');
+  // In a practiced profile the same tile can instead show a printed word.
+  // Memorize only matches actually visible together during the preview.
+  if(seen.words&&!sounds.length){
+   const pairs=pictures.map(p=>[keys.find(k=>k.s.toLowerCase()===p.word.toLowerCase()),p]).filter(a=>a[0]);
+   if(pairs.length>1&&(!mem.written||!mem.written.length)&&!mem.nextCard){
+    const layout=pairs.map(([k,p])=>[k.s,Math.round(k.x/8),Math.round(p.x/8)]).join(',');
+    if(layout!==mem.layout&&now-(mem.lastPair||0)>1800){
+     mem.layout=layout;
+     mem.written=pairs.slice();
+    }
+   }
+   if(mem.nextCard){
+    if(now-mem.firstAt<1080)return;
+    const p=mem.nextCard;mem.nextCard=null;mem.lastPair=now;
+    return [p,'preview picture'];
+   }
+   if(mem.written?.length&&now-(mem.lastPair||0)>1100){
+    const [k,p]=mem.written.shift();
+    mem.firstAt=now;mem.nextCard=p;
+    return [k,'preview word'];
+   }
+  }
   if(!mem.cards||(!mem.cards.length&&!mem.other)){
    if(!sounds.length||sounds.length!==pictures.length||now-(mem.lastPair||mem.start)<1600)return;
    mem.cards=sounds.slice();mem.paint=pictures.slice();
@@ -233,6 +268,33 @@ function decide(id,seen,mem,legacy){
     mem.clue=word;mem.prev=progress;mem.i=0;mem.used=[];mem.keyAt=0;mem.consumed=[];
    }
    if(id==='adivina'){
+    if(seen.focus){
+     if(seen.markers.some(k=>k.color==='#ffce84'))return;
+     const slots=letters.filter(k=>k.dial&&k.s.length===1);
+     const rows=slots.sort((a,b)=>a.y-b.y).reduce((rows,cell)=>{
+      const row=rows.find(a=>Math.abs(a[0].y-cell.y)<innerHeight*.034);
+      if(row)row.push(cell);else rows.push([cell]);
+      return rows;
+     },[]).filter(a=>a[0].y>innerHeight*.47&&a[0].y<innerHeight*.81);
+     const cells=rows.flatMap(a=>a.sort((p,q)=>p.x-q.x));
+     if(cells.length!==word.length){
+      // If the letters are still rolling, stop the visible wheels with
+      // the same lever. Never submit a row inferred from hidden dials.
+      if(seen.brake&&slots.length&&now-(mem.braked||0)>2600){
+       const visible=slots.map(k=>k.s+Math.round(k.y/4)).join('');
+       const motion=mem.rolling&&mem.rolling!==visible;
+       mem.rolling=visible;
+       if(motion){
+        mem.braked=now;
+        return [{x:innerWidth*.5,y:innerHeight*.89},'stop moving row'];
+       }
+      }
+      return;
+     }
+     const diff=cells.find((k,i)=>word[i]!==normalize(k.s));
+     if(diff)return [diff,'turn visible dial'];
+     return [{x:innerWidth*.5,y:innerHeight*.9},'submit completed row'];
+    }
     const dials=letters.filter(k=>k.s.length===1).sort((a,b)=>a.x-b.x);
     const row=dials.filter(k=>Math.abs(k.y-innerHeight*.635)<innerHeight*.055);
     const d=row.find((k,i)=>word[i]&&word[i]!==normalize(k.s));
@@ -348,6 +410,7 @@ async function run(b){
  let errors=[];
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
  if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
+ if(env.BRAKE)await p.addInitScript(()=>{window.wideInk=true});
  await p.addInitScript(eyes,dict);
  if(ids.includes('buscaminas')||env.RETRY)await p.addInitScript(require('./mines.cjs'));
  if(ids.includes('empuja'))await p.addInitScript(require('./crates.cjs'));
@@ -387,7 +450,11 @@ async function run(b){
    if(t<1.7)continue;
    const seen=await p.evaluate(id=>readGlass(id),id);
    if(env.HEAR)seen.audible=true;
+   if(env.FOCUS)seen.focus=true;
+   if(env.BRAKE)seen.brake=true;
+   if(env.WORDS)seen.words=true;
    if(id==='frases')seen.translated=glossary.find(([en])=>seen.ask.toLowerCase().includes(en.toLowerCase()))?.[1];
+   if(env.BRAKE&&id==='adivina'&&t<8)console.error(JSON.stringify({l,t,clue:seen.icons,cells:seen.keys.map(k=>[k.s,Math.round(k.x),Math.round(k.y),!!k.dial])}));
    if(env.TRACE&&t<10)console.error(id,t,JSON.stringify(seen).slice(0,500));
    if(!shot&&t>3&&env.PHOTO){await p.screenshot({path:name+'-open.jpg'});shot=true}
    if(!seen.progress)continue;
