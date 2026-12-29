@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 23. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 35. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -39,3 +39,15 @@ Verified on disposable browsers. [Screenshots and measurements](https://github.c
 
 - E1 high · games/exam.ts had a numeric-only condition on every bar. The first row now uses passed(), including every authored floor. E2 medium · engine.ts used the ordinary answer pop-up and bursts over rapidly advanced exam text. Exam choices retain their own colour feedback, sound and marking. Removed redundant effects specifically in exams. Verified in *-a1, a0 and b2 captures. Three devices each got the practice indicator for 46/50 (4/8 in the failed skill) and success for 40/41 and 39/40. `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs exam`. The previous prompt caption is still present on this isolated branch, superseded by Worker 1’s report transition.
 - E3 medium · Worker 1 owns manualEnd, draft restoration, clearing the last question and longer report duration. Their branch introduced this change after my local reproduction. My initial manual-end prototype showed the report in all 10 WebKit runs including perfect scores, but I omitted the overlapping prototype from the commit. E3 is excluded from my fixed count. Claude should keep their report layout and the aggregate predicate `ok = j === 0 ? passed() : n >= need` on the common line and rerun `node scripts/inspect/test-3/papers.cjs` after integration. No exam answer or threshold changes in my branch.
+
+## Map, village and progress · eb1877bf
+
+All twelve fixes below were checked on the local build with the title, navigation and town suites, WebKit 375×560 and 667×300 and Chromium 640×320. Screenshots under docs/test-evidence-3/repairs use 375- and 667- prefixes. The late journey is a diagnostic save. The original report links the corresponding before images.
+
+- B7 medium, M3 medium, fixed. WorldMap and map were advertising a gate and the global suggestion even when a different destination was selected. Only the next station pulses on first exit. A play marker belongs to the selected old stop, with the global recommendation muted. See map, old and beyond.
+- B10 low, fixed. PilgrimChoice now has a temporary identity while the portrait sprite loads. Delaying the art 1.5 s and selecting the girl preserved the choice. See loading and loaded.
+- M1 and M2 medium, fixed. Station numbers lacked meaning and 88 design units fell short of a 44 px target at landscape scale. QuestApp labels the level and uses 94 units for replay and footer actions. See station.
+- B9, P1 and P3 medium, fixed. Repeated level labels and unlabeled counters obscured the difference between a course unit, lives and words. ProgressPanel and MissionsPanel expose unit titles and name topic quantities in words. See units and topic.
+- P2 medium, fixed. Same-length captions reused the previous timer and survived subpage changes. Told resets on line identity and dismisses on pointer input. QuestApp remounts the subpage and scopes the armory caption. See units and path.
+- V1 medium and V2 low, fixed. village now targets the named object for the initial searches at pantano, puerta, palacio, castillo and montes. The overlay makes room for the key and explicit speaker replay. See castillo and montes.
+- V3 medium, fixed. City arrival previously exposed only continuation. QuestApp now offers the recommended game there too. See city and journey-end.
