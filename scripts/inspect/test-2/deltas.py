@@ -18,9 +18,18 @@ control={key(r):r for r in records('pace')}
 retry={key(r):r for r in records('recovery','more-errors')}
 extra={key(r):r for r in records('finish/controls/direct')}
 retry.update(extra)
+alternate=set()
+if '--supplement' in sys.argv:
+    for r in records('finish/final/two','serpiente'):
+        k=key(r)
+        # Keep the initial probe in mistakes.csv. Use the first successful
+        # alternative only for a game the original player did not complete.
+        if not retry[k]['ok'] and r['ok']:
+            retry[k]=r
+            alternate.add(k)
 local=[]
 deltas=[]
-with (base/'mistakes.csv').open('w') as stream:
+with (base/('mistakes-supplement.csv' if '--supplement' in sys.argv else 'mistakes.csv')).open('w') as stream:
     rows=csv.writer(stream)
     rows.writerow('game level driver outcome loss_observations wrong_to_next_resolution_game_s wall_sim_delta_s'.split())
     for k,d in control.items():
@@ -32,12 +41,13 @@ with (base/'mistakes.csv').open('w') as stream:
             delta=r['seconds']-d['seconds']
             deltas.append((delta,*k))
             a=r['answers']
-            if len(a)>3 and any(abs(t-a[2])<.06 for t in r['losses']):
-                gap=round(a[3]-a[2],2)
+            idx=1 if k in alternate and k[0] in ('parejas','conecta') else 2
+            if len(a)>idx+1 and any(abs(t-a[idx])<.06 for t in r['losses']):
+                gap=round(a[idx+1]-a[idx],2)
                 local.append(gap)
-        rows.writerow([*k,'controls' if k in extra else 'pick',status,len(r['losses']),gap,delta])
+        rows.writerow([*k,'retry' if k in alternate else 'controls' if k in extra else 'pick',status,len(r['losses']),gap,delta])
 print('attempted',len(retry),'failures',[(k,r.get('wrong')) for k,r in retry.items() if not r['ok']][:12])
 dist('one-mistake duration delta',[d[0] for d in deltas])
-dist('session time from heart loss on third resolution to next resolution',local)
+dist('session time from heart loss on injected error to next resolution',local)
 print('outliers',sorted(deltas)[:4],sorted(deltas)[-5:])
 print('with several loss observations',sum(len(r['losses'])>=2 for r in retry.values()))

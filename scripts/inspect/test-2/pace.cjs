@@ -5,7 +5,7 @@ const driver=process.env.DIRECT?require('./miss.cjs')(play):play;
 (async()=>{
  const b=await chromium.launch();
  try{
-  const p=await b.newPage({viewport:{width:393,height:750},serviceWorkers:'block'});
+  const p=await b.newPage({viewport:process.env.VIEW==='l'?{width:741,height:323}:{width:393,height:750},serviceWorkers:'block'});
   p.on('pageerror',e=>console.error(e.message));
   await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8212/');
   await p.waitForFunction(()=>window.__quest);
