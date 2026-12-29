@@ -203,7 +203,7 @@ const NOTE = 19, BAR = 122;
 /** Which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
 const WIDE: Record<string, [number?, number?, number?, number?]> = {
   adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 985], barriles: [170, 880],
-  bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
+  bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [90, 898], campanas: [160, 960],
   capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
   comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
   escalada: [130, 960], escuadron: [180, 900], examen: [188, 646], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
