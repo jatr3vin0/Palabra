@@ -1,0 +1,109 @@
+{
+  "input": [
+    {
+      "pair": "abre|abrir",
+      "samePic": false,
+      "sharedGrade": false,
+      "lookup": [
+        "pic:1300:0",
+        "pic:2002:11"
+      ]
+    },
+    {
+      "pair": "salta|saltar",
+      "samePic": false,
+      "sharedGrade": false,
+      "lookup": [
+        "pic:1100:2",
+        "pic:2104:6"
+      ]
+    },
+    {
+      "pair": "fuente|la fuente",
+      "samePic": false,
+      "sharedGrade": false,
+      "lookup": [
+        "pic:2806:5",
+        "pic:1600:10"
+      ]
+    }
+  ],
+  "matches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "dist": [
+    [
+      0,
+      122.9,
+      104.5,
+      1.5,
+      123,
+      104.5
+    ],
+    [
+      122.9,
+      0,
+      87.8,
+      122.9,
+      1.2,
+      87.9
+    ],
+    [
+      104.5,
+      87.8,
+      0,
+      104.6,
+      88,
+      1.6
+    ]
+  ],
+  "report": [
+    {
+      "kind": "exact",
+      "form": 0,
+      "n": 9,
+      "unknown": 0,
+      "expected": 9
+    },
+    {
+      "kind": "exact",
+      "form": 1,
+      "n": 9,
+      "unknown": 9,
+      "expected": 3
+    },
+    {
+      "kind": "thumbnail",
+      "form": 0,
+      "n": 9,
+      "unknown": 0,
+      "expected": 9
+    },
+    {
+      "kind": "thumbnail",
+      "form": 1,
+      "n": 9,
+      "unknown": 0,
+      "expected": 9
+    },
+    {
+      "kind": "concept",
+      "form": 0,
+      "n": 9,
+      "unknown": 0,
+      "expected": 9
+    },
+    {
+      "kind": "concept",
+      "form": 1,
+      "n": 9,
+      "unknown": 0,
+      "expected": 9
+    }
+  ]
+}

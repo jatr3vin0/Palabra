@@ -1,0 +1,77 @@
+{
+  "entry": {
+    "forms": [
+      [
+        "yo",
+        "I",
+        "pic:1800:0"
+      ],
+      [
+        "tengo",
+        "I have",
+        ""
+      ],
+      [
+        "pan",
+        "bread",
+        "pic:1200:8"
+      ],
+      [
+        "agua",
+        "water",
+        "pic:1300:8"
+      ]
+    ],
+    "lines": [
+      "Yo tengo pan",
+      "Yo tengo agua"
+    ],
+    "goal": 8
+  },
+  "seen": [
+    {
+      "phase": "see",
+      "word": "yo",
+      "text": "yo\nI\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n"
+    },
+    {
+      "phase": "see",
+      "word": "tengo",
+      "text": "I have\ntengo\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am"
+    },
+    {
+      "phase": "see",
+      "word": "pan",
+      "text": "👆\npan\nbread\nI have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una ni"
+    },
+    {
+      "phase": "see",
+      "word": "agua",
+      "text": "👆\nagua\nwater\nI have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una n"
+    },
+    {
+      "phase": "find",
+      "word": "yo",
+      "text": "I have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a gir"
+    },
+    {
+      "phase": "find",
+      "word": "tengo",
+      "text": "I have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a gir"
+    },
+    {
+      "phase": "find",
+      "word": "agua",
+      "text": "I have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a gir"
+    },
+    {
+      "phase": "find",
+      "word": "pan",
+      "text": "I have\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a gir"
+    },
+    {
+      "text": "✕\n❤️\n❤️\n❤️\n⭐\n0\n0/8\n🏁\n🔊\n👂 ▸ 👆\nI have water\n💡1\n⚡\n?",
+      "game": "frases"
+    }
+  ]
+}
