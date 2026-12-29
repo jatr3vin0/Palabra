@@ -32,8 +32,8 @@ const L=__dirname+'/local/',runs=[]
  const d=await tap(i);if(d.i===i&&!d.report)throw Error(JSON.stringify([i,d]))
  row.end=d
  }
- await p.waitForTimeout(1650);await p.screenshot({path:L+width+'s51.png'})
- await p.waitForTimeout(4000);await p.screenshot({path:L+width+'s52.png'})
+ await p.waitForTimeout(1650);await p.screenshot({path:L+width+(process.env.READING?'r':'s')+'51.png'})
+ await p.waitForTimeout(4000);await p.screenshot({path:L+width+(process.env.READING?'r':'s')+'52.png'})
  }
  console.log(row);fs.writeFileSync('docs/test-evidence-1/'+(process.env.READING?'reading':'session')+'.json',JSON.stringify(runs,null,1))
  }

@@ -36,3 +36,6 @@ with open(E/'listening.tsv','a') as f:
  for i,w in enumerate([x for x in W if re.search('cha$|^catorce$',x['es'])]):add(14+i//13,w['id'],w['es'])
  for i,x in enumerate([x for x in clips if re.search(r'\bcatorce\b|^Él hizo',x,re.I)]):add(16+i//9,'contrast',x)
  for i,x in enumerate([x for x in csv.DictReader(open(E/'questions.tsv'),delimiter='\t') if x['type']=='verse-complete']):add(25+i//4,x['id'],x['prompt'])
+with open(E/'listening.tsv','a') as f:
+ for i,x in enumerate(csv.DictReader(open(E/'questions.tsv'),delimiter='\t')):
+  add(30+i//12,x['id'],x['prompt'].replace('___','…'))

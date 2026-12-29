@@ -24,3 +24,4 @@ for a,w,h,c in [(393,158,302,6),(741,280,123,5)]:
 for a,w,h,c in [(393,180,344,5),(741,336,148,4)]:
  sheets([('A1-'+str(i),L/f'{a}s{i}.png') for i in [1,4,5,6,13,17,19,23,25,29,35,38,42,45,47,49,50,51,52] if (L/f'{a}s{i}.png').exists()],str(a)+'tap',w,h,c,20)
 sheets([(w['tile']+' '+w['es'],L/(w['sha256_premultiplied']+'.png')) for w in R if w['es'] in 'docena ciento quinta casi entero resta sumar decena menos más trozo quinto mitad número cero primero primera cuarto tercero último doce ocho once millón par doble triple centena multiplicar tenedor antena febrero enero mayo domingo viernes ayer mañana septiembre semana'.split()],'nums',112,112,6,36)
+sheets([(str(w)+' A1 '+str(i),L/f'{w}r{i}.png') for w in [393,741] for i in [51,52]],'reading',550,470,2,4)
