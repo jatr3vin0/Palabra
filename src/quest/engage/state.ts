@@ -90,8 +90,9 @@ export function E(): Engage {
  * The first time it is taken from what stood with the players, the strictest of each. The players' own entries keep a copy, so an older version of the game still finds it.
  */
 export type Rules = { competition: boolean; ghosts: boolean; limitMin: number | null };
-const RULES = "familia.rules";
-export function rules(): Rules {
+const RULES = "familia.rules"; let ruled: Rules | null = null; // looked up once per start: with four players that is a lot of reading
+export function rules(): Rules { return (ruled ??= readRules()); }
+function readRules(): Rules {
   const own = parse(look(RULES) ?? "") as Partial<Rules> | null;
   if (own && typeof own === "object" && !Array.isArray(own)) return { competition: own.competition !== false, ghosts: own.ghosts !== false, limitMin: typeof own.limitMin === "number" && own.limitMin > 0 ? own.limitMin : null };
   const out: Rules = { competition: E().parent.competition, ghosts: E().parent.ghosts, limitMin: E().parent.limitMin };
@@ -102,7 +103,7 @@ export function rules(): Rules {
   }
   return out;
 }
-export function setRules(r: Partial<Rules>): void { const n = { ...rules(), ...r }; lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
+export function setRules(r: Partial<Rules>): void { const n = (ruled = { ...rules(), ...r }); lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
 let timer: ReturnType<typeof setTimeout> | null = null;
 export function saveEngage(): void {
   if (timer) return;
@@ -113,7 +114,7 @@ export function flushEngage(): void {
   if (st) put(KEY, st);
 }
 /** Something came back from a copy (keep.ts): read it all again. */
-export function rereadEngage(): void { st = null; log.length = 0; loaded = false; }
+export function rereadEngage(): void { st = null; ruled = null; log.length = 0; loaded = false; }
 export function resetEngage(): void { st = fresh(); log.length = 0; flushEngage(); drop(key(EV)); }
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => { flushEngage(); flushEvents(); });
