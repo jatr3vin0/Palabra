@@ -46,7 +46,7 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { atFirstAnswer, canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
+import { atFirstAnswer, beginPractice, canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
@@ -72,6 +72,8 @@ import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
 import { PathGame } from "./paths/PathGame";
+import { Waiting } from "./Wait";
+import { trimArt } from "./art";
 
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village" | "palace";
@@ -91,7 +93,7 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
     void checkedLesson(props.lesson, focus).then(value => { if (live) setPrepared({ source: props.lesson, value }); });
     return () => { live = false; };
   }, [props.lesson, focus]);
-  return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : null;
+  return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
 export function QuestApp(): ReactNode {
@@ -191,7 +193,7 @@ export function QuestApp(): ReactNode {
     setBarrier(null);
     setMeet(null);
     if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } }
-    leaveSession(); atFirstAnswer(null); takeCoins();
+    leaveSession(); atFirstAnswer(null); takeCoins(); trimArt();
     if (limitReached()) setRest(true); // every time he comes back to the map, not only when the app is opened (a child who never closed it never saw it)
     returnVillage.current = null;
     setVill(null);
@@ -320,6 +322,7 @@ export function QuestApp(): ReactNode {
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, _fixture = false, opening?:Pack, replay?:Pack) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
+    if (_fixture) beginPractice(id, false); // the checks' own way in: it has no lesson, which is what ends the road that was played before
     if (id === "frases" && _fixture) readyPhrases();
     const lesson = told || (id === "aventura" && !levelPicked.current) ? null : lessonFor(id, { level, replay, focus: focus ?? focusRef.current, lost: lost.current === id });
     if (lesson) {

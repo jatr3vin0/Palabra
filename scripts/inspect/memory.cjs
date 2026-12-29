@@ -11,10 +11,12 @@ const { chromium } = require("playwright"), { execSync } = require("child_proces
   const mine = async () => { await cdp.send("HeapProfiler.enable").catch(() => {}); await cdp.send("HeapProfiler.collectGarbage").catch(() => {}); const m = Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((q) => [q.name, q.value])); const sys = await (await b.newBrowserCDPSession()).send("SystemInfo.getProcessInfo").catch(() => null); const r = sys?.processInfo.filter((q) => q.type === "renderer").map((q) => +execSync(`ps -o rss= -p ${q.id}`).toString() / 1024 | 0); return `heap ${(m.JSHeapUsedSize / 1e6).toFixed(0)} MB, nodes ${m.Nodes}, process ${r} | ${await p.evaluate(() => canv_())}`; };
   console.log("map", await mine());
   await p.evaluate(() => { const q = __quest, s = q.save(); s.gender = "boy"; s.route = 20; for (let i = 0; i <= 20; i++) q.learn(i); q.closeAll(); });
-  const ids = await p.evaluate(() => __quest.games); const N = +(process.argv[2] || 18);
+  const ids = await p.evaluate(() => __quest.games); const N = +(process.argv[2] || 18), rows = []; let threw = 0;
   for (let i = 0; i < N; i++) { const id = ids[(i * 7) % ids.length];
-    if (i % 4 === 3) { await p.evaluate((k) => { __quest.closeAll(); __quest.path(k); }, i % 40); await p.waitForTimeout(3500); }
-    else { await p.evaluate((id) => { __quest.closeAll(); id === "aventura" ? __quest.pickLevel(0, 0) : __quest.play(id); }, id).catch((e) => console.log(id, e.message.split("\n")[0])); await p.waitForTimeout(1600); }
+    if (i % 4 === 3) { await p.evaluate((k) => { __quest.closeAll(); __quest.path(k); }, i % 40); await p.waitForTimeout(3500); await p.evaluate(() => { __quest.closeAll(); __quest.hub(); }); await p.waitForTimeout(600); } // as a child does it: a game never starts straight out of a road
+    else { await p.evaluate((id) => { __quest.closeAll(); id === "aventura" ? __quest.pickLevel(0, 0) : __quest.play(id); }, id).catch((e) => { threw++; console.log(id, e.message.split("\n")[0]); }); await p.waitForTimeout(1600); }
     if (i % 5 === 4) { await p.evaluate(() => { __quest.closeAll(); __quest.hub(); }); await p.waitForTimeout(1200); }
-    if (i % 3 === 2) console.log(i + 1, await mine()); }
+    if (i % 3 === 2) { const now = await mine(); rows.push(+/heap (\d+)/.exec(now)[1]); console.log(i + 1, now); } }
+  // The first rounds fill the caches; after that a visit may not go on growing. (Until 29 Dec 2026 nothing was compared: 8 MB more every second passed.)
+  if (rows.length > 2) { const at = Math.floor((rows.length - 1) / 2), a = rows[at], z = rows.at(-1), per = (z - a) / (rows.length - 1 - at); console.log(`heap ${Math.round(a)} -> ${Math.round(z)} MB, ${per.toFixed(1)} MB more every 3 rounds; games that threw: ${threw}`); if (per > 6 || threw) process.exitCode = 1; }
   await b.close(); })();

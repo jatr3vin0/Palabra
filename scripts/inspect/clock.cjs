@@ -13,5 +13,7 @@ const { chromium } = require("playwright"), U = process.env.QUEST_URL || "http:/
   await at(400); await visit(); await p.evaluate(() => { __quest.learn(0); __quest.copyNow(); }); await p.waitForTimeout(900);
   await at(2); await visit(); const late = await p.evaluate(() => { __quest.learn(1); __quest.copyNow(); const m = JSON.parse(localStorage.getItem("palabra.quest.mastery.v1")); return Object.values(m).filter((c) => c.last > Date.now() + 864e5 || c.due > Date.now() + 200 * 864e5).length; }); say(late === 0, "words learned 400 days ahead come back in time", String(late));
   const c5 = await visit(); await p.evaluate(() => __quest.copyNow()); await at(3); const c6 = await visit(); say(c6 > c5, "the day after, the gifts go on as usual", `${c5} -> ${c6}`);
+  // Turned on three days and back, again and again: every date has one gift (29 Dec 2026: every round brought another one).
+  await at(3); let c = await visit(); await p.evaluate(() => __quest.copyNow()); let more = 0; for (let i = 0; i < 4; i++) { for (const d of [7, 3]) { await at(d); const n = await visit(); await p.evaluate(() => __quest.copyNow()); if (n > c) more++; c = n; } } say(more <= 1, "four times four days on and back: one gift at most", String(more));
   await b.close(); process.exit(bad ? 1 : 0);
 })();

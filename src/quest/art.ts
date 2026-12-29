@@ -6,7 +6,7 @@
 import artJson from "./data/art.json";
 const ART = artJson as unknown as Record<string, [number, number]>;
 const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
-const pics = new Map<string, HTMLImageElement | null>(), again = new Map<string, number>();
+let pics = new Map<string, HTMLImageElement | null>(), before = new Map<string, HTMLImageElement | null>(); const again = new Map<string, number>();
 // A phone can return a narrower bitmap. Preserve the painted aspect at the
 // destination while sampling only pixels present in the downloaded image.
 const widths = new WeakMap<HTMLImageElement, number>();
@@ -15,14 +15,25 @@ const wide: Record<string, number> = { city: 1490, cross: 1490, palace: 1491, "p
   "palgate-p": 1080, worldmap: 860, worldmapwide: 1700 };
 export function artPic(path: string): HTMLImageElement | null {
   const got = pics.get(path); if (got !== undefined) { if (!got && !hush) quiet.delete(path); return got; }
+  const kept = before.get(path); if (kept) { before.delete(path); pics.set(path, kept); return kept; }
   if (typeof Image === "undefined" || (again.get(path) ?? 0) > Date.now()) return null;
-  pics.set(path, null); const im = new Image(); im.onload = () => {
+  pics.set(path, null); const im = new Image(); im.onload = () => { im.onload = im.onerror = null;
     const name = path.slice(path.indexOf("/") + 1);
     const width = path.startsWith("bg/") ? wide[name] ?? (im.naturalHeight === 1000 ? 1792 : 0)
       : path.startsWith("art/") ? ART[name]?.[0] : 0;
     if (width && width > im.naturalWidth) widths.set(im, width);
     pics.set(path, im);
   }; im.onerror = () => { pics.delete(path); again.set(path, Date.now() + 900); }; im.src = `${base()}${path}.webp`; return null;
+}
+/**
+ * One long visit walks through many games and lands, and every painting of all of them stayed in the memory of the phone (240 MB more after 40 rounds). Called on the way back to the map: when it has become
+ * too much, what was not looked at since the last time goes; it lies in the phone's store and is there again at once.
+ */
+const MOST = 150e6;
+export function trimArt(): void {
+  let n = 0; for (const m of [pics, before]) for (const im of m.values()) if (im) n += im.naturalWidth * im.naturalHeight * 4;
+  if (n < MOST) return;
+  before = pics; pics = new Map(); grounds.clear(); for (const [p, im] of before) if (!im) { before.delete(p); pics.set(p, im); }
 }
 /** How many paintings are on their way right now. */
 export const artComing = (): number => { let n = 0; for (const [p, im] of pics) if (!im && !quiet.has(p)) n++; return n; };
@@ -31,7 +42,7 @@ const quiet = new Set<string>(), later: string[] = [];
 let busy = 0, hush = false; // hush: warmArt is asking, not the game
 export function warmArt(paths: string[]): void {
   if (typeof Image === "undefined") return;
-  for (const p of paths) if (!pics.has(p) && !later.includes(p)) later.push(p);
+  for (const p of paths) if (!pics.has(p) && !before.get(p) && !later.includes(p)) later.push(p);
   const pump = () => { while (busy < 3 && later.length) { const p = later.shift()!; if (pics.has(p)) continue; busy++; quiet.add(p); hush = true; artPic(p); hush = false; const look = () => { if (pics.get(p) || !pics.has(p)) { quiet.delete(p); busy--; pump(); } else window.setTimeout(look, 60); }; look(); } };
   pump();
 }

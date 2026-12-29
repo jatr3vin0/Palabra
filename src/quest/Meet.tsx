@@ -1,7 +1,7 @@
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "./observeSize";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
+import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artPic, drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
@@ -75,6 +75,12 @@ function speak(t: string, then?: () => void): () => void {
   const from = performance.now(), id = window.setInterval(() => { const ms = performance.now() - from; const v = voicePhase(); if ((ms > 5200 && v === "idle") || (ms > 12000 && v !== "speaking") || ms > 30000) end(); }, 300);
   stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearInterval(id); };
 }
+/**
+ * "Which one was it?" is only a question when the word could be heard. No recording after three seconds, or it ended without a sound (no signal, a silent phone): the word is written beside the loudspeaker.
+ * Then he reads it and finds the picture; that is no proof of hearing, so it is neither counted for him nor against him, and it is not asked again. (Before: he guessed, and every wrong guess added a question.)
+ */
+const DUMB = 3200;
+const Written = ({ es, wide, px = wide ? 118 : 190 }: { es: string; wide: boolean; px?: number }) => <span data-written={es} className="block font-black leading-none text-white" style={{ width: px }}><Fit own text={es} max={wide ? 30 : 40} min={17} className="text-center font-black" /></span>;
 const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
 
 /** These need room beside or above him; in the others he stands large. */
@@ -328,19 +334,23 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const rows = Math.max(1, Math.ceil(options.length / cols));
   const edge = Math.floor(Math.min((size.w - (wide ? 176 : 36) - (cols-1)*12)/cols, (size.h - (wide ? 32 : 166) - (rows-1)*12)/rows, 220));
   const pending = useRef<Word | null>(null);
+  const [silent, setSilent] = useState(false), written = useRef(false); written.current = silent;
   useLayoutEffect(() => {
     if (phase !== "find") return;
     pending.current = null; heard.current = false;
-    locked.current = false; setMiss(null); setShowAnswer(false);
+    locked.current = false; setSilent(false); setMiss(null); setShowAnswer(false);
     previous.current = options;
     let stop = () => {};
     const id = window.setTimeout(() => {
       stop = speak(ask.es, () => {
+        if (!lineHeard()) { dumb(); return; }
         heard.current = true;
         if (pending.current) choose.current(pending.current);
       });
     }, 220);
-    return () => { window.clearTimeout(id); stop(); };
+    const dumb = () => { if (heard.current) return; pending.current = null; heard.current = true; setSilent(true); }; // a card touched before the word was there was a guess: it does not count
+    const wait = window.setTimeout(() => { if (!lineHeard()) dumb(); }, DUMB);
+    return () => { window.clearTimeout(id); window.clearTimeout(wait); stop(); };
   }, [phase, i]);
   const pick = (w: Word) => {
     if (locked.current || done.current) return;
@@ -348,15 +358,15 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (!heard.current) { pending.current ??= w; return; }
     locked.current = true;
     const right = w.id === ask.id;
-    if(L.pack) L.pack.practice(ask,right,options.length);
+    if (written.current) L.pack?.shown.add(ask.es);
+    else if(L.pack) L.pack.practice(ask,right,options.length);
     else practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
     const advance = () => {
       if (!live.current || done.current) return;
       if (i + 1 < quiz.length) setI(i + 1); else next("find");
     };
     if (!right) {
-      missed.current.add(ask.id);
-      quiz.push(ask);
+      if (!written.current) { missed.current.add(ask.id); quiz.push(ask); }
       setMiss(w.id); signalMiss();
       window.setTimeout(() => {
         if (!live.current || done.current) return;
@@ -390,7 +400,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
   // A word without a painting: its card says what it MEANS, here as in all games and on the paths. Its Spanish spelling on the card would only be matched letter by letter (29 Dec 2026).
   const pictured = (w: Word) => !!picOf(w) && !picFailed(picOf(w));
-  const face = (w: Word, px: number) => pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
+  const face = (w: Word, px: number) => pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(px < 80 ? 9 : 17, px * Math.min(px < 80 ? 0.3 : 0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
   return (
     <div ref={box} data-page data-meet={phase==="recap"?undefined:phase} data-step={phase==="find"?i:undefined} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
@@ -419,7 +429,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {phase === "find" && ask && (
         <div key={i} className={`meet-deal absolute inset-0 flex items-center justify-center gap-4 ${wide ? "pl-[60px] pr-2" : "flex-col pt-[64px] pb-[24px]"}`}>
-          <button className={`flex min-h-[56px] shrink-0 items-center justify-center rounded-[26px] px-3 active:scale-95 ${glass}`} onClick={repeat}><CallIcon /></button>
+          <button className={`flex min-h-[56px] shrink-0 items-center justify-center rounded-[26px] px-3 ${silent ? (wide ? "flex-col gap-1 py-2" : "gap-2") : ""} active:scale-95 ${glass}`} onClick={repeat}><CallIcon />{silent && <Written es={ask.es} wide={wide} />}</button>
           <div className="grid gap-3" style={{gridTemplateColumns: `repeat(${cols}, ${edge}px)`}}>
             {options.map(w => (
               <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[22%] shadow-xl ${showAnswer && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[5px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : "bg-white active:scale-95"}`} style={{width: edge, height: edge}} onClick={() => pick(w)}>{face(w, edge * .88)}</button>
@@ -510,6 +520,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
   });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
   const [correcting,setCorrecting]=useState(false);
+  const [silent,setSilent]=useState(false), written=useRef(false); written.current=silent;
   const {line,seats}=deck, word=line[step], won=picked===word;
   const rejected=won||correcting ? undefined : picked;
   const count=pack.words.length-new Set(line.slice(step+Number(won))).size;
@@ -524,14 +535,17 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     ready.current=false;
     cancel.current();
     cancel.current=speak(word.es,()=>{
+      if(!lineHeard()&&!written.current){dumb();return;}
       ready.current=true;
       if(pending.current) pick(pending.current);
     });
   };
+  const dumb=()=>{if(ready.current)return; pending.current=null; ready.current=true; setSilent(true);};
   useLayoutEffect(()=>{
-    ready.current=locked.current=false; pending.current=null;
+    ready.current=locked.current=false; pending.current=null; setSilent(false);
     timer.current=window.setTimeout(call,130);
-    return ()=>{cancel.current();window.clearTimeout(timer.current);};
+    const wait=window.setTimeout(()=>{if(!lineHeard())dumb();},DUMB);
+    return ()=>{cancel.current();window.clearTimeout(timer.current);window.clearTimeout(wait);};
   },[step]);
   function pick(w:Word){
     if(locked.current)return;
@@ -539,8 +553,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(!ready.current){pending.current??=w;return;}
     locked.current=true;
     const hit=w===word;
-    pack.practice(word,hit,seats.length);
-    if(!hit) line.push(word);
+    if(written.current) pack.shown.add(word.es);
+    else pack.practice(word,hit,seats.length);
+    if(!hit&&!written.current) line.push(word);
     setPicked(w);
     const next=()=>{
       if(step+1===line.length){finish();return;}
@@ -598,7 +613,10 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
         </svg>}
         {won&&Array.from({length:full?24:12},(_,i)=><i key={i} className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-yellow-100" style={{width:8,height:15,background:i%2?"#ffcd36":"#b5fff9",boxShadow:"0 0 9px gold",...{"--turn":i*(full?15:30)+"deg"},animation:full?"packRay .62s .3s both":"packRay .4s .2s both"}}/>)}
       </div>
-      <button data-replay className={"flex h-14 w-24 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();call();}}><CallIcon/></button>
+      <div className="flex shrink-0 flex-col items-center gap-1">
+        <button data-replay className={"flex h-14 w-24 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();call();}}><CallIcon/></button>
+        {silent&&<span className="rounded-2xl bg-[#0b1747]/65 px-1"><Written es={word.es} wide={wide} px={wide ? 118 : Math.min(190, width - 160)}/></span>}
+      </div>
     </div>
     <div className="grid gap-[10px]" style={{gridTemplateColumns:"repeat("+cols+", "+edge+"px)"}}>
       {seats.map(w=><button key={w.es} data-match={w.es} disabled={!!picked}

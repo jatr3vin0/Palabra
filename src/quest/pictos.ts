@@ -48,17 +48,26 @@ type Tile = { canvas: HTMLCanvasElement; url?: string };
 type Sheet = {
   cells: Map<number, Tile>; wanted: Set<number>; rejected: Set<number>;
   grid: string; source?: HTMLImageElement[]; loading?: Promise<void>; retried: boolean;
+  /** when it was given up, and how long until it is quietly asked for again */ lost?: number; pause?: number;
 };
 const sheets = new Map<string, Sheet>();
 const listeners = new Set<() => void>();
 export function onPicture(f: () => void) { listeners.add(f); return () => { listeners.delete(f); }; }
 const notify = () => { for (const f of listeners) f(); };
-let nonce = 0;
+let nonce = 0; const SLOW = "slow";
+/** A sheet that was given up is asked for once more, in the background: the cards keep their written words until it is really there. */
+function again(key: string, s: Sheet): void {
+  if (s.loading) return;
+  for (const i of s.rejected) s.wanted.add(i);
+  s.lost = performance.now(); s.pause = Math.min(120e3, (s.pause ?? 10e3) * 2); s.retried = false; s.source = undefined;
+  s.loading = Promise.resolve().then(() => load(key, s));
+}
 function download(key: string, fresh: boolean, page: number): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const im = new Image();
-    const timeout = window.setTimeout(reject, 6000);
-    im.onload = () => { clearTimeout(timeout); resolve(im); };
+    // Nobody waits longer than six seconds, but a slow picture still comes: then it takes the place of the written word.
+    let slow = false; const timeout = window.setTimeout(() => { slow = true; reject(SLOW); }, 6000);
+    im.onload = () => { clearTimeout(timeout); resolve(im); const s = sheets.get(key); if (slow && s?.rejected.size) again(key, s); };
     im.onerror = () => { clearTimeout(timeout); reject(); };
     im.src = sheetUrl(key, page) + (fresh ? `&retry=${Date.now()}-${++nonce}` : "");
   });
@@ -91,10 +100,10 @@ async function load(key: string, sheet: Sheet) {
       sheet.source ??= await Promise.all(specs[key].hashes.map((_, page) => download(key, sheet.retried, page)));
       if (sheets.get(key) !== sheet) return;
       for (const i of sheet.wanted) if (cut(key, sheet, i)) sheet.wanted.delete(i);
-    } catch { /* timeout, network failure or unreadable canvas */ }
+    } catch (e) { if (e === SLOW) sheet.retried = true; /* timeout (asking twice would only double the wait), network failure or unreadable canvas */ }
     if (!sheet.wanted.size) break;
     if (sheet.retried) {
-      for (const i of sheet.wanted) sheet.rejected.add(i);
+      for (const i of sheet.wanted) sheet.rejected.add(i); sheet.lost = performance.now(); sheet.pause ??= 10e3;
       sheet.wanted.clear();
       break;
     }
@@ -111,7 +120,8 @@ function request(key: string, i: number) {
     s = { cells: new Map(), wanted: new Set(), rejected: new Set(), grid: atob(specs[key].grid), retried: false };
     sheets.set(key, s);
   }
-  if (s.cells.has(i) || s.rejected.has(i)) return;
+  if (s.cells.has(i)) return;
+  if (s.rejected.has(i)) { if (performance.now() - (s.lost ?? 0) > (s.pause ?? 10e3)) again(key, s); return; }
   s.wanted.add(i);
   // Coalesce requests for the same sheet, including synchronous cache hits.
   const sheet = s;
@@ -138,7 +148,7 @@ export function picHere(e: string): boolean {
 export function picFailed(e: string): boolean {
   if (!isPic(e)) return false;
   const { key, i } = locate(e);
-  return !specs[key]?.labels?.[i] || !!sheets.get(key)?.rejected.has(i);
+  return !specs[key]?.labels?.[i] || (!checkedCell(key, i) && !!sheets.get(key)?.rejected.has(i));
 }
 const asked = new Set<string>();
 export function picWanted(e: string): boolean {
@@ -161,7 +171,7 @@ export async function preparePics(list: string[]) {
 /** The address of the sheet a picture stands on (ahead.ts). */
 export const picAddress = (e: string): string => { if (!isPic(e)) return ""; const { key, i } = locate(e); return specs[key]?.labels?.[i] ? sheetUrl(key, key === "emo" ? Math.floor(i / 90) : 0) : ""; };
 // The signal is back: what could not be fetched before is asked for again.
-if (typeof window !== "undefined") window.addEventListener("online", () => { for (const s of sheets.values()) { s.rejected.clear(); s.retried = false; } notify(); });
+if (typeof window !== "undefined") window.addEventListener("online", () => { for (const [k, s] of sheets) if (s.rejected.size) again(k, s); notify(); });
 const queue = new Set<string>();
 let running = 0;
 export function warmPics(list: string[]): void {

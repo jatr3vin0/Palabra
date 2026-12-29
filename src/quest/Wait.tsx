@@ -23,9 +23,10 @@ const Go = ({ id, es, en, icon, small, go }: { id: string; es: string; en: strin
   </button>
 );
 /** Nothing at first: normally it is over before the eye has seen it. */
-export function Waiting() {
+export function Waiting({ leave }: { /** the way out while the pictures of a lesson are still coming */ leave?: () => void }) {
   const [show, on] = useState(false); useEffect(() => { const t = window.setTimeout(() => on(true), 500); return () => window.clearTimeout(t); }, []);
-  return <div data-page data-waiting={show ? 1 : 0} className={page} style={font}>{show && <Sign busy />}</div>;
+  return <div data-page data-waiting={show ? 1 : 0} className={page} style={font}>{show && <Sign busy />}
+    {show && leave && <button aria-label="Salir" onClick={leave} className="absolute left-2 top-[26px] flex h-[56px] w-[56px] items-center justify-center rounded-2xl border-2 border-cyan-100/70 bg-[#0b1747]/65 text-[24px] font-black text-white">✕</button>}</div>;
 }
 export function Stuck({ go }: { go: () => void }) {
   return (
