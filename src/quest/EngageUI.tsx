@@ -139,6 +139,9 @@ function Reward({ g }: { g: Grant }) {
       </div>
     ) : null;
   }
+  if (g.type === "ink") return <div data-ink-grant className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 text-[31px] font-extrabold text-indigo-950">
+    <Art n="r-inkpurple" px={72} /> Tinta +{g.n} → <Art n="cardback" px={64} /> Álbum
+  </div>;
   const rewards: Record<string, [string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!"], golden: ["✨", "¡Momento dorado!"], ink: ["🪶", "Tinta"], craft: ["🎴", "Carta creada"], miles: ["🥾", "Millas"] };
   const [ic, es] = rewards[g.type] ?? ["🎁", "Regalo"];
   return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}</div>;

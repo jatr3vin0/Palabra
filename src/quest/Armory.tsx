@@ -40,12 +40,12 @@ function NextPicture({ close }: { close: () => void }) {
   const won = winsAt(here);
   return (
     <button data-next-picture={art} aria-label="Volver" onClick={close}
-      className="pointer-events-auto flex min-h-[108px] w-full items-center justify-evenly gap-2 rounded-3xl border-2 border-emerald-300/60 bg-gradient-to-r from-sky-950 to-emerald-800 px-3 active:translate-y-[3px]">
+      className="pointer-events-auto flex min-h-[94px] w-full items-center justify-evenly gap-2 rounded-3xl border-2 border-emerald-300/60 bg-gradient-to-r from-sky-950 to-emerald-800 px-3 active:translate-y-[3px]">
       <Art n={`st${here + 1}`} px={78} />
       <svg aria-hidden="true" width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="#fde68a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 20h36M27 6l14 14-14 14" />
       </svg>
-      <span className="grid h-[92px] w-[104px] place-items-center rounded-3xl bg-amber-200/15 ring-4 ring-amber-300"><Art n={art} px={84} /></span>
+      <span className="grid h-[82px] w-[104px] place-items-center rounded-3xl bg-amber-200/15 ring-4 ring-amber-300"><Art n={art} px={84} /></span>
       {road ? <Art n={`st${here + 2}`} px={80} /> : (
         <span className="flex items-center gap-1">
           {Array.from({ length: GAMES_PER_STOP }, (_, i) =>
@@ -116,7 +116,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
   const head = (
     <div className="flex shrink-0 items-center gap-3">
       <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-slate-950/70 px-4 py-2 text-[28px] font-extrabold text-amber-200">🪙 {s.coins}</span>
-      <button className="pointer-events-auto min-h-[88px] min-w-0 flex-1 text-center text-[27px] font-extrabold leading-tight text-white [text-shadow:0_3px_8px_rgba(0,0,0,.8)]" onClick={() => say("La Armadura de Dios")}>La Armadura de Dios</button>
+      <button className="pointer-events-auto min-h-[88px] min-w-0 flex-1 rounded-3xl bg-slate-950/75 text-center text-[27px] font-extrabold leading-tight text-white [text-shadow:0_3px_8px_rgba(0,0,0,.8)]" onClick={() => say("La Armadura de Dios")}>La Armadura de Dios</button>
       {shut}
     </div>
   );
@@ -132,7 +132,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
         </div>
         <div className={`flex shrink-0 flex-col gap-2 ${wide ? "h-full w-[520px]" : ""}`}>
           {wide && head}
-          <div className={`flex flex-col gap-3 rounded-[30px] border-2 border-white/20 bg-slate-950/75 p-4 text-white ${wide ? "min-h-0 flex-1 justify-between" : "min-h-[404px] justify-between"}`}>
+          <div className={`flex flex-col gap-3 rounded-[30px] border-2 border-white/20 bg-slate-950/75 p-4 text-white ${wide ? "min-h-0 flex-1 justify-between !gap-1 !p-2" : "min-h-[404px] justify-between"}`}>
             <div className={`grid gap-2 ${wide ? "grid-cols-3" : "grid-cols-6"}`}>
               {GEMS.map((g) => { const a = g.val(now), b = then && g.val(then), more = b && b !== a, hot = more || fresh === g.piece; return (
                 <button key={g.piece} aria-label={PIECE_BY_ID[g.piece].perk(Math.max(1, tierOf(g.piece))).es} data-gem={a} onClick={() => { if (tierOf(g.piece)) say(PIECE_BY_ID[g.piece].perk(tierOf(g.piece)).es); else touch(g.piece); }}
@@ -143,13 +143,13 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
             </div>
             {!pick || !d || !c ? (
               <>
-                <button className="pointer-events-auto flex min-h-[88px] items-center justify-center gap-3 text-[30px] font-extrabold text-amber-200" onClick={() => say(stageLine(n))}>
+                <button aria-label={stageLine(n)} className="pointer-events-auto flex min-h-[88px] items-center justify-center gap-3 text-[30px] font-extrabold text-amber-200" onClick={() => say(stageLine(n))}>
                   {Array.from({ length: 10 }).map((_, k) => <span key={k} className={`h-[26px] w-[26px] rounded-full ${k < n ? "bg-amber-300 shadow-[0_0_12px_#fcd34d]" : "bg-white/20"}`} />)}{set > 0 && "✨"}
                 </button>
                 {s.stage < 1 ? (
                   <NextPicture close={close} />
                 ) : (
-                  <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[34px] font-extrabold active:translate-y-[3px] ${can.length ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15"}`} onClick={() => { if (smith) touch(can[0] ?? "sword"); else onPalace(); }}>
+                  <button data-forge aria-label={smith ? "Mejorar armadura" : "Ir al castillo"} className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[34px] font-extrabold active:translate-y-[3px] ${can.length ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15"}`} onClick={() => { if (smith) touch(can[0] ?? "sword"); else onPalace(); }}>
                     <Art n="mkhammer" px={78} e="🔨" />{can.slice(0, 4).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={66} />)}{!smith && <Art n="pbcastle" px={92} e="🏰" />}
                   </button>
                 )}
@@ -159,15 +159,15 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
                 <div className="flex items-center gap-3">
                   <button className="pointer-events-auto min-h-[88px] min-w-0 flex-1 text-left text-[31px] font-extrabold leading-tight" onClick={() => touch(d.id)}>{d.es}{s.immersion < 2 && <span data-en className="block text-[17px] font-semibold text-sky-200">{d.en} · {d.perk(Math.min(MAX_TIER, tier + 1)).en}</span>}</button>
                   {tier > 0 && <PieceIcon piece={d.id} tier={tier} size={82} />}
-                  {tier < MAX_TIER && <>{tier > 0 && <span className="text-[34px] text-sky-300">▶</span>}<span className="rounded-3xl bg-sky-400/25 p-1 ring-4 ring-sky-300"><PieceIcon piece={d.id} tier={tier + 1} size={96} /></span></>}
+                  {tier < MAX_TIER && <>{tier > 0 && <span className="text-[34px] text-sky-300">▶</span>}<span className="relative rounded-3xl bg-sky-400/25 p-1 ring-4 ring-sky-300"><PieceIcon piece={d.id} tier={tier + 1} size={wide ? 78 : 96} /><span aria-label="Vista previa" className="absolute -left-3 -top-1 rounded-full bg-sky-950 text-[25px]">👁️</span></span></>}
                 </div>
                 {c.reason === "max" ? <button className="pointer-events-auto min-h-[104px] text-center text-[64px]" onClick={() => say(WHY.max)}>👑</button> : (
                   <>
                     {c.reason === "cross" ? <NextPicture close={close} /> : (
                       <div className="flex items-center gap-3 text-[27px] font-extrabold"><span className="text-[42px]">{d.goal.icon}</span>{bar(c.have / Math.max(1, c.need))}<span className="whitespace-nowrap">{c.have >= c.need ? "✅" : `${c.have}/${c.need}`}</span></div>
                     )}
-                    <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[38px] font-extrabold active:translate-y-[3px] ${c.ok ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15 text-white/80"}`} onClick={() => forge(d.id)}>
-                      <Art n="mkhammer" px={78} e="🔨" /><span className={c.reason === "coins" ? "text-rose-300" : ""}>🪙 {c.cost}</span>{c.ok ? !smith && <Art n="pbcastle" px={86} e="🏰" /> : <span>🔒</span>}
+                    <button data-forge aria-label={c.ok ? `${d.es} · ${c.cost}` : WHY[c.reason!]} className={`pointer-events-auto flex min-h-[94px] items-center justify-center gap-4 rounded-3xl text-[38px] font-extrabold active:translate-y-[3px] ${c.ok ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15 text-white/80"}`} onClick={() => forge(d.id)}>
+                      {c.reason === "cross" ? <span className="text-[25px] font-bold">✝ → 🔨</span> : <Art n="mkhammer" px={78} e="🔨" />}<span className={c.reason === "coins" ? "text-rose-300" : ""}>🪙 {c.cost}</span>{c.ok ? !smith && <Art n="pbcastle" px={86} e="🏰" /> : <span>🔒</span>}
                     </button>
                   </>
                 )}
