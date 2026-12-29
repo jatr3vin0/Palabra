@@ -1,0 +1,11 @@
+// how smoothly every page runs: pictures per second, and the longest standstill
+const pw=require('playwright');(async()=>{for(const E of (process.env.ENG||'webkit,chromium').split(',')){const b=await pw[E].launch();
+for(const [w,h] of [[393,750],[741,323]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,serviceWorkers:'block',deviceScaleFactor:+(process.env.DPR||2)}),p=await c.newPage();
+ await p.goto(process.env.QUEST_URL);await p.waitForFunction(()=>window.__quest);
+ await p.evaluate(()=>{const q=__quest;q.fresh(20);Object.assign(q.save(),{gender:'girl',stage:3,basics:1});q.closeAll();q.setRoute(40)});
+ const go=async(name,css)=>{await p.evaluate(()=>{document.getElementById('xx')?.remove();__quest.closeAll()});await p.waitForTimeout(500);const t=Date.now();await p.evaluate((n)=>{if(n==='hub')__quest.hub();else __quest.engage(n)},name);if(css)await p.addStyleTag({content:css}).then(e=>e.evaluate(x=>{x.id='xx'}));
+  await p.waitForTimeout(2500);const r=await p.evaluate(()=>new Promise(ok=>{const T=[],s=performance.now();const f=t=>{T.push(performance.now());performance.now()-s<4000?requestAnimationFrame(f):ok({n:T.length,long:Math.round(Math.max(...T.slice(1).map((x,i)=>x-T[i])))})};requestAnimationFrame(f)}));
+  console.log(E,w+'x'+h,name.padEnd(9),(css?css.slice(0,60):'as it is').padEnd(62),(r.n/4).toFixed(1).padStart(5),'pictures/s, longest standstill',r.long,'ms, opened+measured in',Date.now()-t,'ms')};
+ for(const n of ['hub','camino','shop','bakery','missions','league','celeste'])await go(n).catch(e=>console.log(n,'ERR',e.message.slice(0,80)));
+ await go('world');await go('world','*{animation:none!important}');await go('world','[data-wins] *{filter:none!important}');await go('world','[data-page] *{filter:none!important}');await go('world','[data-page] *{box-shadow:none!important}');await go('world','[data-page] *{filter:none!important;box-shadow:none!important}');await go('world','.animate-pulse{animation:none!important}');await go('world','.animate-bounce{animation:none!important}');await go('world','.animate-bounce,.animate-pulse{animation:none!important}');await go('world','[data-wins]{display:none!important}');
+ await c.close()}await b.close()}})().catch(e=>{console.log('END',e.message);process.exit(1)})

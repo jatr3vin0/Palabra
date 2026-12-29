@@ -9,10 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "town1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; export WIDTHS=375,667,640; mkdir -p scripts/inspect/test-3/.work; for i in 1 2 3 4; do timeout 900 node scripts/inspect/test-3/repairs.cjs town; done"
-          - "town3|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; export WIDTHS=375,667,640; mkdir -p scripts/inspect/test-3/.work; for i in 1 2 3; do (timeout 900 node scripts/inspect/test-3/repairs.cjs town > t$i.log 2>&1; echo end $i $? >> t$i.log) & done; wait; tail -n 45 t?.log"
-          - "armory3|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; for r in 1 2 3; do for i in 1 2 3; do (timeout 600 node scripts/inspect/family/armory.cjs a$r$i > t$r$i.log 2>&1; echo end $r $i $? >> t$r$i.log) & done; wait; done; tail -n 45 t??.log"
-          - "pair6|for i in 1 2 3 4; do ONLY=pair6 timeout 1500 node scripts/inspect/test-4/combined.cjs; done"
+          - "fps|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENG=webkit node scripts/inspect/fps-trial.cjs; DPR=1 ENG=webkit node scripts/inspect/fps-trial.cjs; ENG=chromium node scripts/inspect/fps-trial.cjs"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
