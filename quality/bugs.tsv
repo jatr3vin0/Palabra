@@ -64,3 +64,7 @@ B122	backup-slot	A player switch during backup put the displaced archive in the 
 B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
 B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
 B125	early-controller same-length-recording	The update test mistook an installing worker for the active one and accepted damaged bytes of the right length	new-recording independent-recording	Engineering A round 3
+B126	buttons-tell	Who only compared the printed buttons with the green answers before them, without listening, passed 221 of 384 first exams	learning-evidence learning-scenes w1-exam-repair	Codex B round 3
+B127	helped-return	Help, practice or a correction in between was forgotten: the word still counted as remembered after 14 days	learning-evidence	Codex B round 3
+B128	lost-command cached-neighbour	A taught command that is spelled like a noun (lanza, ayuda) never came back for practice; an old comparison of two words was kept for another child or another word	learning-evidence learning-scenes	Codex B round 3
+B129	armed-flip	A shot of the flipper that was already used let the next ball fall while nobody touched the screen	learning-scenes	Codex B round 3

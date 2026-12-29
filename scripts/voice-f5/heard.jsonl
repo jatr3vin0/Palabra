@@ -7,7 +7,7 @@
 {"file": "elder/34fe37cba8799b27c9d3a21fc0caa76cf1ee7b65.mp3", "text": "Doce bellotas doradas están ocultas por toda la tierra. Tráemelas y tendrás premios reales.", "sha": "1f536934ebc0", "heard": "d o s e β e dʒ o t a s ð o ɾ a ð a s e s t a n o k u l t a s p o ɾ t o ð a l a t j e ɾ r a k ɾ a m e l a s i t e n d ɾ a s p ɾ e m j o s r e a l e s", "end": null, "cut": []}
 {"file": "elder/43b8a4f32da241355251e57c5e568048a6cb7960.mp3", "text": "Corta la hierba alta y tendrás corazones. Truco de Evangelista.", "sha": "8bdc70dcb3b0", "heard": "k o r t a l a j e r β a a l t a i t e n d r a s k o ɾ a s o n e s t r u k o ð e β a n s e l i s t a", "end": 0.994, "cut": []}
 {"file": "elder/4499466439c3c251bc8e8173b941d3f2aa9ca1b8.mp3", "text": "El sello abre la barrera. Ve al noreste: el Valle de la Humillación.", "sha": "a7981455e283", "heard": "e l s e dʒ o a β ɾ e l a β a r e ɾ a b e a l n o ɾ e s t e e l b a ʎ e ð e l a u m i ʎ a θ j o n", "end": null, "cut": []}
-{"file": "elder/48f27c4bb2ca0e3104443775281ff1668747a71c.mp3", "text": "Descansa. La Ciudad Celestial te espera. Tú llegaste.", "sha": "749565a763e0", "heard": "d e s k a n s a l a s j u ð a d s e l e s t j a l t e s p e ɾ a t u dʒ e ɡ a s", "end": 0.0, "cut": [], "quiet": 1}
+{"file": "elder/48f27c4bb2ca0e3104443775281ff1668747a71c.mp3", "text": "Descansa. La Ciudad Celestial te espera. Tú llegaste.", "sha": "304904bbf51c", "heard": "d e s k a n s a l a s j u ð a d d s e l e s t j a l t e s p e ɾ a t u dʒ e ɡ a s t e", "end": 0.99, "cut": []}
 {"file": "elder/4beb53bab45437179285edaf9e9d4725d84fd718.mp3", "text": "¡Buen trabajo, peregrino! Hay palabras nuevas en el pueblo.", "sha": "0657994f790e", "heard": "b w e n t ɾ a β a x o p e ɾ e ɡ ɾ i n o aɪ p a l a β ɾ a s n w e β a s e n e l p w e β l o", "end": 0.991, "cut": []}
 {"file": "elder/50ec7318ea615f124102ca97675548ca224393d0.mp3", "text": "Apollyon espera en su fortaleza. ¡Cree en ti! ¡Ve, valiente!", "sha": "2cbd49107301", "heard": "a p o j o n e s p e ɾ a e n s u f o r t a l e s a k ɾ e e n t i v e b a l i e n t e", "end": 0.975, "cut": []}
 {"file": "elder/5c6c4ab7dece004bbc2e6f45735f2e7a144b50c4.mp3", "text": "¡CUATRO bellotas doradas! ¡Gemas para ti, por ley de ardilla!", "sha": "57e1bf4573ca", "heard": "k w a t r o β e ʎ o t a s ð o ɾ a ð a s ʎ e m a s p a ɾ a t i p o r l e ð e a r ð i j a", "end": 0.993, "cut": []}
@@ -1186,7 +1186,7 @@
 {"file": "narrator/15ed25cccbed6bddc9986db19345cc95b281431b.mp3", "text": "tragedia", "sha": "f9d18f156c71", "heard": "t r a x eː d i a", "end": 0.946, "cut": []}
 {"file": "narrator/15f60ca30abee78fa6c7961dd5d3249202f7799d.mp3", "text": "Alcanza la oveja.", "sha": "c7dae02384d2", "heard": "a l k a n s a l a o β e x a", "end": 0.986, "cut": []}
 {"file": "narrator/160213fb97720f0f817ec43c25ecb114d516ba99.mp3", "text": "¡Muy bien! Puntos, gemas y monedas. Puntos de aprender. Gemas del mundo. Monedas de Palabra. Todo guardado.", "sha": "526ba07c8c22", "heard": "m u β j e n p u n t o s x e m a s i m o n e ð a s p u n t o s ð e a p ɾ e n d e r x e m a s ð e l m u n d o m o n e ð a s ð e p a l a β ɾ a t o ð o ɣ w a ɾ ð a ð o", "end": 0.993, "cut": []}
-{"file": "narrator/160302d2f982e25743ec9ac579d0223764bd4f9f.mp3", "text": "Él es una verdadera leyenda.", "sha": "0006a2651558", "heard": "o l e s u n a β e ɾ ð a ð e ɾ a l e dʒ ɛ n d a", "end": 0.99, "cut": [], "quiet": 1}
+{"file": "narrator/160302d2f982e25743ec9ac579d0223764bd4f9f.mp3", "text": "Él es una verdadera leyenda.", "sha": "d0417356c1c1", "heard": "e l e s u n a β e ɾ ð a ð e ɾ a l e ɣ ɛ n d a", "end": 0.991, "cut": []}
 {"file": "narrator/1603b14a7720ed332be73fc17baff0b8c0a22f68.mp3", "text": "Sal del agua.", "sha": "f2fd484fc2ef", "heard": "s a l d e l a ɡ w a", "end": 0.991, "cut": []}
 {"file": "narrator/16082d96534039e97791d57ae5ea9e74b5d3ef2a.mp3", "text": "caricia", "sha": "c7ffe65ecf32", "heard": "k a ɾ i s i a", "end": 0.963, "cut": []}
 {"file": "narrator/1609fdf9c5e09a8409fb2128295b034feab617e6.mp3", "text": "La bala dio a su objetivo.", "sha": "f395afec275e", "heard": "l a β a l a ð i o a s u o b x e t i β o", "end": 0.993, "cut": []}
@@ -1845,7 +1845,7 @@
 {"file": "narrator/235aeba55ef5805894745b349c4b9146dda56281.mp3", "text": "Los caballos y burros son diferentes.", "sha": "687f16b4440f", "heard": "l o s k a β a j o s i b u r r o s s o n d i f e ɾ e n t e s", "end": null, "cut": []}
 {"file": "narrator/2365f7145320e1a8cfc7cb88dd4f18f6b99887a0.mp3", "text": "Estoy esperando una llamada muy importante.", "sha": "ed818aaf49ab", "heard": "e s t o e s p e ɾ a n d o u n a ʎ a m a ð a m u i m p o r t a n t e", "end": 0.996, "cut": []}
 {"file": "narrator/2369cb9a0ebf0e89bac82397af4f89194f6ab225.mp3", "text": "la gratitud", "sha": "9026363d6847", "heard": "l a ɡ ɾ a t i t u ð", "end": null, "cut": []}
-{"file": "narrator/236aa39a53297556ab25cdc269763308b768ed5c.mp3", "text": "Él dijo que recortaría los impuestos.", "sha": "748c8e26d830", "heard": "i l d i x o k e r e k o r t a ɾ i a l o s i m p w e s t o s", "end": null, "cut": [], "quiet": 1}
+{"file": "narrator/236aa39a53297556ab25cdc269763308b768ed5c.mp3", "text": "Él dijo que recortaría los impuestos.", "sha": "ad22943ef9dc", "heard": "e l ð i x o k e r e k o r t a ɾ i a l o s i m p w e s t o s", "end": null, "cut": []}
 {"file": "narrator/236cdbbdbac1d64297a4781e453cbfee3dd9733e.mp3", "text": "La puerta de la casa.", "sha": "a0b991342056", "heard": "l a p w e ɾ t a ð e l a k a s a", "end": 0.984, "cut": []}
 {"file": "narrator/236f0213e9279e3c68721877ba128fc4655254b6.mp3", "text": "Ella puso su casa en venta.", "sha": "e62fee3df27e", "heard": "e ʎ a p u s s u k a s a e m b e n t a", "end": 0.913, "cut": []}
 {"file": "narrator/236f1d8f21e4724cf4a0049c721f58e113126253.mp3", "text": "conseguir", "sha": "90bee9bf13d3", "heard": "k o n s e ɡ iː r", "end": null, "cut": []}
@@ -2798,7 +2798,7 @@
 {"file": "narrator/368c060b7ac1db36c66eda6a07f4c726d837257a.mp3", "text": "Este año el circo tiene diez elefantes.", "sha": "87d3a72f35c6", "heard": "e s t e a ɲ o e l s i r k o t j e n e ð i e s e l e f a n t e", "end": null, "cut": []}
 {"file": "narrator/3690715fe841e6704da8e180955d18c794fffbba.mp3", "text": "Escucha las palabras y toca las imágenes en el mismo orden.", "sha": "f29162ca938f", "heard": "e s k u tʃ a l a s p a l a β ɾ a s i t o k a l a s i m a x e n e s e n e l m i s m o o r ð e n", "end": null, "cut": []}
 {"file": "narrator/36934ad3add07a7f18a69e166646109b415020eb.mp3", "text": "inmueble", "sha": "2c2f59a43521", "heard": "i m w e v l i", "end": 0.946, "cut": []}
-{"file": "narrator/36977613d4fd8a929ef80328a778498410901111.mp3", "text": "Él mostró interés en el plan.", "sha": "8015333f42dc", "heard": "o l m o s t ɾ o i n t e ɾ e s e n e l p l a n", "end": null, "cut": [], "quiet": 1}
+{"file": "narrator/36977613d4fd8a929ef80328a778498410901111.mp3", "text": "Él mostró interés en el plan.", "sha": "bdf1fcae9298", "heard": "e l m o s t ɾ o i n t e ɾ e s e n e l p l a n", "end": null, "cut": []}
 {"file": "narrator/369b2ffcd7f89a46107465545d341333327aa4bf.mp3", "text": "Me gusta el del cinturón blanco.", "sha": "1287e1adfd52", "heard": "m e ɡ u s t a l d e l s i n t u r o m b l a ŋ k o", "end": 0.986, "cut": []}
 {"file": "narrator/36a08eb274f7d741b677df778110c95abf524a36.mp3", "text": "La bisagra de la puerta está rota.", "sha": "34b6d226f322", "heard": "l a β i s a ɣ ɾ a ð e l a p w e ɾ t a e s t a r o t a", "end": 0.995, "cut": []}
 {"file": "narrator/36aa137caa75a187a4c05413da7b14c6964cf44a.mp3", "text": "sueño", "sha": "0625662c908e", "heard": "s w e ɲ o", "end": 0.885, "cut": []}
@@ -3659,7 +3659,7 @@
 {"file": "narrator/47620443651c25b4b6e36b533dd09e1e9d889811.mp3", "text": "ausente", "sha": "d6f0eebf9440", "heard": "aʊ s e n t i", "end": 0.924, "cut": []}
 {"file": "narrator/4762a586e52be9633948c30ba1d0e4fd6d340efd.mp3", "text": "negar", "sha": "d798486ace9f", "heard": "n e ɡ a r", "end": null, "cut": []}
 {"file": "narrator/47761145805da4d4070661735fc188b8f6202719.mp3", "text": "Sal de mi césped.", "sha": "8465e593636c", "heard": "s a l d e m iː s e s p i d", "end": null, "cut": []}
-{"file": "narrator/477639baa2bf51578d95e8ee4f1e84f8abd0341e.mp3", "text": "Último", "sha": "9603d3e5cf56", "heard": "o l t i m o", "end": 0.994, "cut": [], "quiet": 1}
+{"file": "narrator/477639baa2bf51578d95e8ee4f1e84f8abd0341e.mp3", "text": "Último", "sha": "48b864ca2eb1", "heard": "u l t i m o", "end": 0.992, "cut": []}
 {"file": "narrator/477f0834a820bd6ca8708500d66e0241fc71a2c1.mp3", "text": "socorro", "sha": "93eea9ca0ac1", "heard": "s o k o r o", "end": 0.993, "cut": []}
 {"file": "narrator/4782e7931a8abe6093b5bab2ff5d8d03416022b6.mp3", "text": "¡Lista para mejorar!", "sha": "7eeb0b8994fd", "heard": "l i s t a p a ɾ a m e x o ɾ a r", "end": null, "cut": []}
 {"file": "narrator/4782f8085dff24292fb03848f6f94bc56df67295.mp3", "text": "respetar", "sha": "e73b7ce6014d", "heard": "p r e s p e t a r", "end": null, "cut": [], "quiet": 1}
@@ -4763,7 +4763,7 @@
 {"file": "narrator/5e6fd9bdc242cf6b1f185205a2492ab34a10db73.mp3", "text": "Me corté el dedo pelando papas.", "sha": "f4034b25a460", "heard": "m e k o r t e e l d e ð o p e l a n d o p a p a s", "end": null, "cut": []}
 {"file": "narrator/5e7b104a55cb28ae2bf1c86d4eb039ec5f265f0e.mp3", "text": "¡Muy bien! Ganaste 57 monedas.", "sha": "d02a4b62b90d", "heard": "m u b j e n ɡ a n a s t e s i ŋ k w ɛ n t aɪ s j e t e m o n e ð a s", "end": null, "cut": []}
 {"file": "narrator/5e83c204ca3dc325d2a126577d8ca5293ef80e2e.mp3", "text": "activar", "sha": "735e4d6625e8", "heard": "a k t i v a r", "end": null, "cut": []}
-{"file": "narrator/5e84d727944f7bf97c7aa3a59912b4037142c1eb.mp3", "text": "Él es incapaz de hacer eso.", "sha": "76f5f6a60a20", "heard": "o l e s i n k a p a s ð e a s e ɾ e s o", "end": 0.992, "cut": [], "quiet": 1}
+{"file": "narrator/5e84d727944f7bf97c7aa3a59912b4037142c1eb.mp3", "text": "Él es incapaz de hacer eso.", "sha": "ed836ef6da1d", "heard": "e l e s i n k a p a s d e a s e ɾ e s o", "end": 0.989, "cut": []}
 {"file": "narrator/5e852d765e501e6cb65ebfb21becc6cc3f118d87.mp3", "text": "La oficina de correos está cerrada.", "sha": "4cd5a0e10dea", "heard": "l a o f i i n a ð e k o r e o s e s t a s e r r a ð a", "end": 0.995, "cut": []}
 {"file": "narrator/5e8daf023f7d66a397a1b7bcc51b1f40bb55fa06.mp3", "text": "Deja que prueben su propia medicina.", "sha": "9636d9b5cf4e", "heard": "d e x a k e p ɾ e v e n s u p r o p j a m e ð i s i n a", "end": 0.995, "cut": []}
 {"file": "narrator/5e912d4b7b8175416b544cc424077c7ea2cc0e2c.mp3", "text": "La cisterna está llena de agua.", "sha": "974034754c09", "heard": "l a s i s t e r n a e s t a ʎ e n a ð e a ɣ w a", "end": 0.99, "cut": []}
@@ -4783,13 +4783,13 @@
 {"file": "narrator/5ec66b5a0d587df03456958d3d07ef88bb5e7af2.mp3", "text": "Usa la capa para volar.", "sha": "84418d421a42", "heard": "u s a l a k a p a p a ɾ a β o l a r", "end": null, "cut": []}
 {"file": "narrator/5ed09e00a78914e8f8d91ae6b927a3cac3710b79.mp3", "text": "Ella compró un par de botas.", "sha": "2b2d28842a9d", "heard": "e ʎ a k o m p ɾ o u m p a r d e b o t a", "end": null, "cut": []}
 {"file": "narrator/5ed1f8f494f59eb3ece3f0672106e014b23b8ea3.mp3", "text": "contribuir", "sha": "5c005a7fc854", "heard": "k o n t ɹ i w iː r", "end": null, "cut": []}
-{"file": "narrator/5ed38db545d7a048ef844302f0ea1d4c7f5f38a1.mp3", "text": "Él está padeciendo de pérdida de memoria.", "sha": "41efc3da5d55", "heard": "l e s t a p a ð e s j e n d o ð e p e ɾ ð i ð a ð e m e m o ɾ i a", "end": 0.994, "cut": [], "quiet": 1}
+{"file": "narrator/5ed38db545d7a048ef844302f0ea1d4c7f5f38a1.mp3", "text": "Él está padeciendo de pérdida de memoria.", "sha": "5f85da523d9d", "heard": "e l e s t a p a ð e s j e n d o ð e p e ɾ ð i ð a ð e m e m o ɾ i a", "end": 0.991, "cut": []}
 {"file": "narrator/5ed416137d0248f41c8dc6b9f119f08688cae65a.mp3", "text": "Cuando crezca quiero ser como tú.", "sha": "9fa0214af90e", "heard": "k w a n d o k r e s k a k j e ɾ o s e r k o m o t u", "end": 0.983, "cut": []}
 {"file": "narrator/5ed41920168ffaadbdf1fdb74f5c05a42ecafbc3.mp3", "text": "El caballero lleva una espada.", "sha": "dc1892baafc4", "heard": "e l k a β a ʎ e ɾ o dʒ e β a u n a e s p a ð a", "end": 0.99, "cut": []}
 {"file": "narrator/5ed585b17ef8376f870e9d4a064d24bc413847e7.mp3", "text": "guante", "sha": "55ec804a0828", "heard": "ɡ w a n t i", "end": 0.969, "cut": []}
 {"file": "narrator/5ed626aa8e41af19c2996258e2ae4e0e2ada8ddb.mp3", "text": "Hay un cine en la esquina.", "sha": "e2a79fbd6d67", "heard": "aɪ u n s iː n e n l e s k iː n a", "end": 0.981, "cut": []}
 {"file": "narrator/5ee23112cb3a858f13ff9e8f3e382399aa21fad1.mp3", "text": "descanso", "sha": "aabedd41d0b4", "heard": "d e s k a n s o", "end": 0.985, "cut": []}
-{"file": "narrator/5ee8fe6bd15c31e5578f8a74c5d5968da60b6d72.mp3", "text": "Él siempre está leyendo cómics.", "sha": "342a831f8037", "heard": "u l s j e m p r e s t a l e ʎ e n d o k o m i k s", "end": null, "cut": [], "quiet": 1}
+{"file": "narrator/5ee8fe6bd15c31e5578f8a74c5d5968da60b6d72.mp3", "text": "Él siempre está leyendo cómics.", "sha": "c9110e5be90e", "heard": "e l s j e m p ɾ e e s t a l e ʎ e n d o k o m i k s", "end": null, "cut": []}
 {"file": "narrator/5eed37958303abcd5351a43b89c976662bea7d24.mp3", "text": "Sin tinta", "sha": "f95e1381d1db", "heard": "s i n t i n t a", "end": 0.933, "cut": []}
 {"file": "narrator/5eee60217ed564903e36d5319524b5a3645f14dd.mp3", "text": "caverna", "sha": "6e44cfdd97c8", "heard": "k a β e r n a", "end": 0.966, "cut": []}
 {"file": "narrator/5ef30f09e57f21a8b1ef82e931e1248d46a99e7b.mp3", "text": "rectangular", "sha": "92e270c3c4e7", "heard": "r e k t a ŋ ɡ u l a r", "end": null, "cut": []}
@@ -5718,7 +5718,7 @@
 {"file": "narrator/71abf20593866351c91f7bb007faba3a5375a439.mp3", "text": "Piedad. Recoge lo bueno y deja lo malo.", "sha": "ee3d8a453d45", "heard": "p j e ð a d r e k o x e l o b w e n o i ð e x a l o m a l o", "end": 0.994, "cut": []}
 {"file": "narrator/71b16a8715bf53bed6d2efe55ddbff522a29b12a.mp3", "text": "evangelio", "sha": "99a0b55e4627", "heard": "e β a n x e l j o", "end": 0.986, "cut": []}
 {"file": "narrator/71b54956606a5517d1df2c98f9a75f26565d7a15.mp3", "text": "Aquel negocio era una mina de oro.", "sha": "c1d5d4e671cf", "heard": "a k e l n e ɡ o θ j o e ɾ a u n a m i n a ð e o ɾ o", "end": 0.994, "cut": []}
-{"file": "narrator/71b6c43c7fec7e27d8e9195e503b5ec0feeba976.mp3", "text": "Él acumuló una gran fortuna.", "sha": "2f37e51518a0", "heard": "l a k u m u l o u n a ɡ r a n f o r t u n a", "end": 0.994, "cut": [], "quiet": 1}
+{"file": "narrator/71b6c43c7fec7e27d8e9195e503b5ec0feeba976.mp3", "text": "Él acumuló una gran fortuna.", "sha": "70d0f68d4e4b", "heard": "e l a k u m u l o u n a ɡ ɾ a n f o r t u n a", "end": 0.994, "cut": []}
 {"file": "narrator/71bc138b4b2a1cddf0ab922164b89196f13a9b3e.mp3", "text": "El rey siempre lleva la corona.", "sha": "6f57af0cc594", "heard": "e l r r eɪ s j e m p ɾ e j e β a l a k o ɾ o n a", "end": 0.994, "cut": []}
 {"file": "narrator/71c7075b90f00e06c99dbd34b97408b603eec5fc.mp3", "text": "Peregrino Diego", "sha": "207e9c65e317", "heard": "p e ɾ e ɡ r i n o d i e ɡ o", "end": 0.994, "cut": []}
 {"file": "narrator/71cae4a51a3ce1889aa033519daafcd4ed4dc498.mp3", "text": "Me encanta el patinaje sobre hielo.", "sha": "c6cd35f15be8", "heard": "m e n k a n t a l p a t i n a x e s o β ɾ e j e l o", "end": 0.995, "cut": []}
@@ -6041,7 +6041,7 @@
 {"file": "narrator/78d18fd1f1354bde0df49ebf31fc48bfb55074d5.mp3", "text": "Mi hijo es demasiado flaco.", "sha": "669e224d100a", "heard": "m i i x o e s d e m a s j a ð o f l a k o", "end": 0.995, "cut": []}
 {"file": "narrator/78d1c3e0439e4ff5b1ee4ac0862069c8bad0bbbb.mp3", "text": "Salta y toma el tesoro.", "sha": "7248f138a7df", "heard": "s a l t aɪ t o m a e l t e s o ɾ o", "end": 0.991, "cut": []}
 {"file": "narrator/78d43564f39e569df2858584a48301fc40fbdb26.mp3", "text": "sarape", "sha": "2397948eca15", "heard": "s a r a p e", "end": 0.97, "cut": []}
-{"file": "narrator/78d4b7030b2dd8e9590c21110be482e19e8ae937.mp3", "text": "él", "sha": "a571f08015c7", "heard": "i l", "end": null, "cut": [], "quiet": 1}
+{"file": "narrator/78d4b7030b2dd8e9590c21110be482e19e8ae937.mp3", "text": "él", "sha": "d3aed0b52945", "heard": "e l", "end": null, "cut": []}
 {"file": "narrator/78d72f3680f7c2aaadf5316ef7b94e06b59980cd.mp3", "text": "El tiburón tiene muchos dientes.", "sha": "ab43db5c8f3e", "heard": "e l t i β u ɾ o n t j e n e m u tʃ o s ð j ɛ n t e s", "end": null, "cut": []}
 {"file": "narrator/78de3d37f43f47eb88d8be699373d9f13afc9a84.mp3", "text": "líquido", "sha": "87af3b5e5d62", "heard": "l i k i ð o", "end": 0.985, "cut": []}
 {"file": "narrator/78e055c71e596c0106167ef40a9cf255ec03c90f.mp3", "text": "La celda es pequeña y oscura.", "sha": "46beb9bb86a5", "heard": "l a s e l d a e s p e k e ɲ a j o s k u ɾ a", "end": 0.995, "cut": []}
@@ -6853,7 +6853,7 @@
 {"file": "narrator/8850294be48c3e5d9363fc20dd96ade3e5b9de48.mp3", "text": "Cierra el cerrojo de la puerta.", "sha": "1305458069f0", "heard": "s j e r a a l s e ɾ r o x o ð e l a p w e ɾ t a", "end": 0.992, "cut": []}
 {"file": "narrator/8851d0831a9d54bf6a46859e8c05aa7665b7dd66.mp3", "text": "hacer caso", "sha": "727a6b4f576c", "heard": "a s e r k a s o", "end": 0.991, "cut": []}
 {"file": "narrator/886135f454752f064d000498ed383dc026de3f3e.mp3", "text": "mil", "sha": "dbc3816b61c6", "heard": "m i l", "end": null, "cut": []}
-{"file": "narrator/886ae8a2ce530fb2bc40399db50cdfaf714c4ae1.mp3", "text": "Él hizo un testamento el año pasado.", "sha": "aeb1ff9d8722", "heard": "a l i s o u n t e s t a m e n t o e l a ɲ o p a s a ð o", "end": 0.993, "cut": [], "quiet": 1}
+{"file": "narrator/886ae8a2ce530fb2bc40399db50cdfaf714c4ae1.mp3", "text": "Él hizo un testamento el año pasado.", "sha": "00024ec43dac", "heard": "e l i s u n t e s t a m e n t o e l a ɲ o p a s a ð o", "end": 0.993, "cut": []}
 {"file": "narrator/8870d687c56a7c5375ea0e8bb0ccfef5dc8e85bf.mp3", "text": "olivo", "sha": "2eaa5fd222d1", "heard": "o l i v o", "end": 0.992, "cut": []}
 {"file": "narrator/887145cac1821e136ab32a7176945c28e7e5d967.mp3", "text": "¡Un cofre del tesoro! Cinturón de la Verdad, de oro celestial.", "sha": "7977f6a99cd5", "heard": "u n k o f ɾ e ð e l t e s o ɾ o s i n t u ɾ o n d e l a β e ɾ ð a d ð e o ɾ o s e l e s t j a l", "end": null, "cut": []}
 {"file": "narrator/887335af6a4e14bf0999d3144fc94351b66aea1e.mp3", "text": "marcador", "sha": "be1d24c22794", "heard": "m a r k a ð o r", "end": null, "cut": []}
@@ -7234,7 +7234,7 @@
 {"file": "narrator/8fee0f1a8d1714669cc51f345bfcc8c7ddc723ba.mp3", "text": "Gira en la caja verde.", "sha": "8634706a40d2", "heard": "h i ɾ a e n l a k a x a β e r ð e", "end": 0.965, "cut": []}
 {"file": "narrator/8ff33fcb6a5d834996ae7d2ea65eedaf6e3efa3c.mp3", "text": "Sella la nota.", "sha": "ae9cad3276e5", "heard": "s e j a l a n o t a", "end": 0.959, "cut": []}
 {"file": "narrator/8fff3bb7d8dbb18808d7d650be820c5f741727ae.mp3", "text": "Viven en constante miedo.", "sha": "51de8c2c9ba1", "heard": "v i v e n i n k o n s t a n t e m j e ð o", "end": 0.992, "cut": []}
-{"file": "narrator/900324a70652a8142fa176a859dfef34de375407.mp3", "text": "Él es una mala influencia.", "sha": "eb6972875ae0", "heard": "w w e s u n ɐ m a l ɐ i n f l u ɛ n ts j ɐ", "end": 0.978, "cut": [], "quiet": 1}
+{"file": "narrator/900324a70652a8142fa176a859dfef34de375407.mp3", "text": "Él es una mala influencia.", "sha": "256e4d1d5bd4", "heard": "e l e s u n a m a l a i n f l ɛ n θ j a", "end": 0.981, "cut": []}
 {"file": "narrator/900337facc97c90cd1da24c43c169b77a9c762b7.mp3", "text": "aproximar", "sha": "562be0eb97f0", "heard": "a p r o k s i m a r", "end": null, "cut": []}
 {"file": "narrator/900617d4d6aac2af4d06d10aa14fe8bfd6264561.mp3", "text": "padecer", "sha": "2774ad9f4c5b", "heard": "p a ð ɨ s ɨ r", "end": null, "cut": []}
 {"file": "narrator/900dff763d1f78f9309c89a4ba92ae11842a4f2e.mp3", "text": "Golpea el doce de un salto.", "sha": "c15ed5a14102", "heard": "ɡ o l p e a l d o s e ð e u n s a l t o", "end": 0.991, "cut": []}
@@ -7589,7 +7589,7 @@
 {"file": "narrator/96e97fd838b41307b1b9522169dbb8a47196f63a.mp3", "text": "Cruza la puerta a pie.", "sha": "51d5c621d2ac", "heard": "k ɾ u s a l a p w e ɾ t a p j e", "end": 0.955, "cut": []}
 {"file": "narrator/96e9fa2f07dbec01b112fbeb3a769c93cc24271b.mp3", "text": "soja", "sha": "6667d5dfed1b", "heard": "s o x a", "end": 0.963, "cut": []}
 {"file": "narrator/96ebf87c299e9a43761eedcfe7665051089b1d2a.mp3", "text": "Repaso A0", "sha": "e51fb0a500f4", "heard": "r e p a s o a s e ɾ o", "end": 0.992, "cut": []}
-{"file": "narrator/96f1b324c6186e89e520716d8eb15672d5fb0567.mp3", "text": "Él es una persona muy egoísta.", "sha": "c436b69ac750", "heard": "o l e s u n a p e r s o n a m uː e ɡ o i s t a", "end": 0.992, "cut": [], "quiet": 1}
+{"file": "narrator/96f1b324c6186e89e520716d8eb15672d5fb0567.mp3", "text": "Él es una persona muy egoísta.", "sha": "d2a8d7c46627", "heard": "e l e s u n a p e ɾ r s o n a m u e ɡ o i s t a", "end": 0.994, "cut": []}
 {"file": "narrator/96f40a90ced4cca987d63ef587c4b8a5f380748e.mp3", "text": "Hay que aspirar aire limpio.", "sha": "91e95975f808", "heard": "aɪ k i a s p i d a r aɪ d e l i m p i o", "end": 0.964, "cut": []}
 {"file": "narrator/96f6035b51a3f03f043044519df48e76faa06cde.mp3", "text": "Dora la pirámide. Activa la runa indicada para congelar guardianes.", "sha": "e23a1c1f8675", "heard": "d o ɾ a l a p i ɾ a m i ð e a k t i β a l a r u n a i n d i k a ð a p a ɾ a k o n x e l a r ɡ w a r ð j a n e s", "end": null, "cut": []}
 {"file": "narrator/96f7409a9e578ec0e309a9db3feb7ce1fd5154bb.mp3", "text": "Tengo un billete. Recógelo.", "sha": "0d30d7e0b655", "heard": "t e ŋ ɡ a u m b i dʒ e t e r e k o x e l o", "end": 0.993, "cut": []}
@@ -8663,7 +8663,7 @@
 {"file": "narrator/ac7412a93b3af6168257bc2f18eafd198501cbb8.mp3", "text": "rincón", "sha": "b5a87bd51734", "heard": "r i ŋ k o n", "end": null, "cut": []}
 {"file": "narrator/ac7732f2f175efa24b8a09a7966a8c05c674a309.mp3", "text": "esperanza", "sha": "df3fc13ec220", "heard": "e s p e ɾ a n s a", "end": 0.985, "cut": []}
 {"file": "narrator/ac7cc3474c52719f77d192c3e0365032d75d335e.mp3", "text": "esquina", "sha": "ed26e46db672", "heard": "e s k i n a", "end": 0.986, "cut": []}
-{"file": "narrator/ac8ed9e1104acfffd408ac0223d37245c7d6988b.mp3", "text": "Él hizo que ellos lo rechazaran.", "sha": "ac3ef77434d8", "heard": "a l i s o k e e ʎ o s l o r e tʃ a s a ɾ ə n", "end": null, "cut": [], "quiet": 1}
+{"file": "narrator/ac8ed9e1104acfffd408ac0223d37245c7d6988b.mp3", "text": "Él hizo que ellos lo rechazaran.", "sha": "7d3b8a8b6270", "heard": "e l i s o k e e dʒ o s l o r e tʃ a s a ɾ a n", "end": null, "cut": []}
 {"file": "narrator/ac8f8cd97efd928d4b5f54b0b232093b5a20dab4.mp3", "text": "cuidador", "sha": "bbaff2417e98", "heard": "k w iː ð a ð oː r", "end": null, "cut": []}
 {"file": "narrator/ac946232acfd21a377d7006e87304bdc420a51c9.mp3", "text": "La guacamaya es roja, azul y amarilla.", "sha": "bd21d3924d04", "heard": "l a ɡ w a k a m a j a e s r o x a a s u l j a m a ɾ i dʒ a", "end": 0.991, "cut": []}
 {"file": "narrator/ac94ffd63a0436a2bc2ca7b5e3cb1bece962b799.mp3", "text": "canción", "sha": "c507de15dc0e", "heard": "k a n s j o n", "end": null, "cut": []}
@@ -9341,7 +9341,7 @@
 {"file": "narrator/bb2f63278d4dee35a70636d2e9265d07c15ee39f.mp3", "text": "Deja atrás el rencor. Huye del gigante.", "sha": "023b6ffbc309", "heard": "ð e x a t ɾ a s e l r e n k o r u ʎ e ð e l x i ɣ a n t e", "end": 0.852, "cut": []}
 {"file": "narrator/bb3507dae9042d31b23a6a600b50e55ca7e1f989.mp3", "text": "Hay un televisor en el cuarto.", "sha": "0e62aa7df035", "heard": "aɪ u n t e l e β i s o ɾ e n e l k w a r t o", "end": 0.994, "cut": []}
 {"file": "narrator/bb3543f5ac2d191e14eaa2ce86a028ca48213d16.mp3", "text": "cansancio", "sha": "2dade6d94135", "heard": "k a n s a n ts j o", "end": 0.904, "cut": []}
-{"file": "narrator/bb3bd7e58e727952c6b73cf66c6a041f10e3ea3d.mp3", "text": "Él es un héroe mal reconocido.", "sha": "f7dfbbc75e35", "heard": "e s u n e r o e m a l r e k o n o s i ð o", "end": 0.993, "cut": [], "quiet": 1}
+{"file": "narrator/bb3bd7e58e727952c6b73cf66c6a041f10e3ea3d.mp3", "text": "Él es un héroe mal reconocido.", "sha": "96d9cdaab3ed", "heard": "e l e s u n e ɾ o e m a l r e k o n o θ i ð o", "end": 0.993, "cut": []}
 {"file": "narrator/bb3e33a661917661bdb475b380ea59fa4bf08928.mp3", "text": "pérdida", "sha": "f4f0f7a8ccd1", "heard": "p e r d i ð a", "end": 0.994, "cut": []}
 {"file": "narrator/bb3fb5cc54d3c062cfafe485211835b28fdea8d7.mp3", "text": "sal", "sha": "6bf837cd5aca", "heard": "s a l", "end": null, "cut": []}
 {"file": "narrator/bb45db5b50c92296515779b0342f36afeb4a71ae.mp3", "text": "la cama. En la cama hay paz.", "sha": "628640dcdfdc", "heard": "l a k a m ɐ e n l a k a m a i p a s", "end": null, "cut": []}
@@ -10321,7 +10321,7 @@
 {"file": "narrator/d06bd8bd9705437639787647b9355a92aada9928.mp3", "text": "Él llevaba una bata encima de su pijama.", "sha": "a99929fd9367", "heard": "e l j e β a β a u n a β a t a e n s i m a ð e s u p i ʎ a m a", "end": 0.985, "cut": []}
 {"file": "narrator/d073382a8cf559f414d7ce3d585130d106afd498.mp3", "text": "cubierta", "sha": "cb7f1cfa9b2b", "heard": "k u b j e r t a", "end": 0.987, "cut": []}
 {"file": "narrator/d07575e143f87498dd6e85746ecec977cdd08e4d.mp3", "text": "José va … pueblo.", "sha": "dc66fc9cbdda", "heard": "x o s e v a p w e β l o", "end": 0.995, "cut": []}
-{"file": "narrator/d076882053749a393e3d554d005bb44336022a0e.mp3", "text": "Él estudió decoración de interiores.", "sha": "75d1d78e8f40", "heard": "ɡ w e l e s t u ð j o ð e k o ɾ a θ j o n d e i n t e ɾ j o ɾ e s", "end": null, "cut": [], "quiet": 1, "lisp": ["decoración"]}
+{"file": "narrator/d076882053749a393e3d554d005bb44336022a0e.mp3", "text": "Él estudió decoración de interiores.", "sha": "0d34dfbfd410", "heard": "e l e s t u ð j o d e k o ɾ a θ j o n d e i n t e ɾ j o ɾ e s", "end": null, "cut": []}
 {"file": "narrator/d0788392e227f61045fd77350dcbd100eecb6de7.mp3", "text": "Pastor Valiente. El valle es oscuro. Corre por el carril correcto.", "sha": "376f468e8be4", "heard": "p a s t o r v a l j e n t e e l b a ʎ e e s o s k u ɾ o k o r e p o ɾ e l k a r i k o r e k t o", "end": 0.987, "cut": []}
 {"file": "narrator/d07a43ba450acef2d05c797a1232e609c3f3cdcb.mp3", "text": "favorable", "sha": "d75e168ca175", "heard": "f a v o ɾ a b l i", "end": 0.968, "cut": []}
 {"file": "narrator/d07b7c7b0378c2a3de03320e90d7149f237a70a0.mp3", "text": "guacamole", "sha": "a817adf7447c", "heard": "w a k a m o l e", "end": 0.962, "cut": [], "quiet": 1}
@@ -10790,7 +10790,7 @@
 {"file": "narrator/d9659d9d5710b4a4e5ba3c7dcb728768709003a5.mp3", "text": "submarino", "sha": "a00c7806dbbf", "heard": "s u b m a ɾ i n o", "end": 0.995, "cut": []}
 {"file": "narrator/d9691817fd46915d078b929cd92f0dd6be306986.mp3", "text": "Lanza pan a los patos.", "sha": "0c9103371f9e", "heard": "l a n s a p a n a l o s p a t o s", "end": null, "cut": []}
 {"file": "narrator/d9730d84cc9299592723f565fddcdc4d50a6cffd.mp3", "text": "jardinero", "sha": "70f579e85ab4", "heard": "x a r ð i n e ɾ o", "end": 0.993, "cut": []}
-{"file": "narrator/d97377050f4608e83790425e086c97be7a82340f.mp3", "text": "Vuelo del Ángel", "sha": "41ac2bb99047", "heard": "b e l o ð e l e ŋ x e l", "end": null, "cut": []}
+{"file": "narrator/d97377050f4608e83790425e086c97be7a82340f.mp3", "text": "Vuelo del Ángel", "sha": "137a4afd07c6", "heard": "b w e l o ð e l a n x e l", "end": null, "cut": []}
 {"file": "narrator/d974f6cd75b96fc5844c71e68b3d8eac6736dfdc.mp3", "text": "La armadura ayuda a jugar. Nunca cambia lo que aprendes ni los exámenes.", "sha": "9836df0d8035", "heard": "l a a r m a ð u ɾ a j u ð a a x u ɡ a r n u n k a k a m b j a l o k e a p ɾ e n d e s n i l o s e k s a m e n e s", "end": null, "cut": []}
 {"file": "narrator/d975f982977844675f4b4747904a77810d604733.mp3", "text": "Ella describió la escena en detalle.", "sha": "7d8e8fd6a3d3", "heard": "e j a ð e s k ɾ i b j o l a e s e n a e n d e t a ʎ e", "end": 0.987, "cut": []}
 {"file": "narrator/d9789aedb3cc43fac76bbc5ba72fcbe3c2a61288.mp3", "text": "muchacho", "sha": "7a580d88e114", "heard": "m u tʃ a tʃ o", "end": 0.988, "cut": []}
@@ -12809,7 +12809,7 @@
 {"file": "villagerF/749107af8666e801925e27553030667483a49282.mp3", "text": "El pueblo es tranquilo. Hay flores y hay sol.", "sha": "9862704b9ca2", "heard": "e l p w e b l o e s t r a n k i l o aɪ f l o ɾ e s j aɪ s o l", "end": null, "cut": []}
 {"file": "villagerF/75aa1772f8ab2c73683419dd7603f13d0b5eabad.mp3", "text": "¡Dios te bendiga! «En el principio creó Dios los cielos y la tierra.» ¡Hasta mañana!", "sha": "65662b0f0bfb", "heard": "ð i o s t e β e n d i ɣ a e n e l p ɾ i n θ i p j o k ɾ e o ð j o s l o s j e l o s t e r n a a s t a m a ɲ a n a", "end": 0.99, "cut": []}
 {"file": "villagerF/77d6a1b1e37be6bbcacbc8804f66a6b079da640a.mp3", "text": "Casi. Escucha otra vez.", "sha": "5e5d1f85a5f2", "heard": "k a s i e s k u tʃ a o t ɾ a v e s", "end": null, "cut": []}
-{"file": "villagerF/77f71be0b7561cad1a0c2ae9488f9365f2198d05.mp3", "text": "¡Ánimo! Escucha de nuevo.", "sha": "e2da1276edd6", "heard": "e n i m o e s k u tʃ a ð e n w e v o", "end": 0.993, "cut": [], "quiet": 1}
+{"file": "villagerF/77f71be0b7561cad1a0c2ae9488f9365f2198d05.mp3", "text": "¡Ánimo! Escucha de nuevo.", "sha": "aba395232bf3", "heard": "a n i m o e s k u tʃ a ð e n w e v o", "end": 0.989, "cut": []}
 {"file": "villagerF/7946f1a50da8058dbab8359d83777779183acd03.mp3", "text": "¡Perfecto!", "sha": "6ab3d6aba4de", "heard": "p e r f e k t o", "end": 0.995, "cut": []}
 {"file": "villagerF/7fc259aa6d307ec2953c1a989091402d9435959b.mp3", "text": "Ven a mi casa, por favor. Yo tengo un libro. ¡Mira!", "sha": "b72c9e85cd14", "heard": "b e n a m i k a s a p o r f a β o r j o t e ŋ ɡ o u n l i b r o m i ɾ a", "end": 0.993, "cut": []}
 {"file": "villagerF/8290d613a79c842aca3b48afbbd014c007a67e9f.mp3", "text": "Repaso: el campo, la planta, el árbol y el río. ¡Muy bien!", "sha": "90d598d26183", "heard": "r e p a s o e l k a m p o l a p l a n t a e l a r b o l j e l r i o m u β j e n", "end": null, "cut": []}
@@ -13169,7 +13169,7 @@
 {"file": "villagerM/d09fa256830a5beea68ec80bd25a316e45117826.mp3", "text": "Casi: esta calle es la roca. ¡Cruza por el SUR!", "sha": "3c5821baa706", "heard": "k a s i e s t a k a j e s l a r o k a k ɾ u s a p o ɾ e l s u r", "end": null, "cut": []}
 {"file": "villagerM/d11a67abe00e119dd8d896503301da83f13bc3d5.mp3", "text": "hasta luego", "sha": "8b74836eb2f8", "heard": "a s t a l w e ɡ o", "end": 0.992, "cut": []}
 {"file": "villagerM/d17c6eb9d81a9a664f09b4eb2852b7348c7a0867.mp3", "text": "Casi: esta calle es el castillo. ¡Cruza por el NORTE!", "sha": "4375affa5594", "heard": "k a s i e s t a k a ʎ e e s e l k a s t i ʎ o k ɾ u s a p o ɾ e l n o r t e", "end": 0.996, "cut": [], "quiet": 1}
-{"file": "villagerM/d25975be8489433e102c0b69132eede841063dd7.mp3", "text": "¡Ánimo! Escucha de nuevo.", "sha": "e6d4e95aab99", "heard": "e n i m o e s k u tʃ a ð e n w e v o", "end": 0.991, "cut": [], "quiet": 1}
+{"file": "villagerM/d25975be8489433e102c0b69132eede841063dd7.mp3", "text": "¡Ánimo! Escucha de nuevo.", "sha": "aba395232bf3", "heard": "a n i m o e s k u tʃ a ð e n w e v o", "end": 0.989, "cut": []}
 {"file": "villagerM/d2afb56208b85cb42ddff85a00c0cbd990130c0d.mp3", "text": "Casi: esta calle es el campo. ¡Cruza por la PIEDRA!", "sha": "d3dc65415be8", "heard": "k a s i e s t a k a ʎ e s e l k a m p o k ɾ u s a p o r l a p i e d a", "end": 0.984, "cut": []}
 {"file": "villagerM/d2dc02798ea729ea9cbdfbf20d01d45360ced0ed.mp3", "text": "Casi: esta calle es el sur. ¡Cruza por el BARRO!", "sha": "eb0a37f7b6e4", "heard": "k a s i e s t a k a j e e s e l s u r k ɾ u s a p o ɾ e l b a r o", "end": 0.996, "cut": [], "quiet": 1}
 {"file": "villagerM/d39c775d227e0f830fda86743b8b431000d82002.mp3", "text": "¡Cruza por la PIEDRA!… piedra.", "sha": "eb17a9b367a2", "heard": "k ɾ u s a p o r l a p e ɾ i a p j e ð ɾ a", "end": 0.991, "cut": []}
@@ -13232,4 +13232,4 @@
 {"file": "villain/63fafb60451aa3b3a21d7bd33aad8aa056462ae7.mp3", "text": "el Gigante Desesperación", "sha": "be7e353b1cdb", "heard": "e l x i ɡ a n t e ð e s e s p e ɾ a θ j o n", "end": null, "cut": []}
 {"file": "villain/6ffdcc44e00da63b4650a883e9a57d0c225c02ef.mp3", "text": "Así que la espada te eligió. Mi rana me debe tres moscas.", "sha": "aa7cd52db338", "heard": "a s i k e l a e s p a ð a d e e l i x j o m i r a n a m e ð e β e t ɾ e s m o s k a s", "end": null, "cut": []}
 {"file": "villain/ad54761eca73cc162804f8f62b4d01299c44294d.mp3", "text": "Solo la luz de una linterna despierta esas piedras. Trae valor. Y calcetines secos.", "sha": "432047f1b49d", "heard": "s o l o l a l u s ð e u n a l i n t e r n a ð e s p j e r t a e s a s p j e ð ɾ a s t ɾ aɪ β a l o r k a n s e t i n e s s e k o s", "end": null, "cut": []}
-{"file": "villain/ae5d700e95585c46ed466367d7589ab3a1e0a821.mp3", "text": "Úsala con orgullo, pequeño. Ahora corta el doble.", "sha": "3b11c22e22ee", "heard": "o s a l a k o n o r ɡ u ʎ o p e k e ɲ o a o ɾ a k o r t a e l d o b l e", "end": 0.995, "cut": [], "quiet": 1}
+{"file": "villain/ae5d700e95585c46ed466367d7589ab3a1e0a821.mp3", "text": "Úsala con orgullo, pequeño. Ahora corta el doble.", "sha": "61a46ec7bb68", "heard": "u s a l a k o n o r ɡ u ʎ o p e k e ɲ o a o ɾ a k o r t a e l d o b l e", "end": 0.992, "cut": []}
