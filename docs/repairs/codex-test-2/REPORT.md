@@ -1,8 +1,8 @@
 STATUS: IN PROGRESS
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 3940c07d.
+Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 6424a15a.
 
-Total findings tracked here: 27 groups. 15 verified gameplay fixes, 10 verified design improvements, 2 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 27 groups. 16 verified gameplay fixes, 10 verified design improvements, 1 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -33,9 +33,9 @@ Evidence names below correspond to directories under the evidence root. Each row
 * High · Written rows collided on first paint. The renderer was using old positions and the ring ignored the final shift. Fixed at 22eab622. Feed draw.ts current horizontal neighbors from ascent, chimes, citadel, delta, orbit, outpost, padStart, puzzle, squadron, swarm and valley. See initial-before, labels-before, initial-candidate, initial-after and written-after. After fixing the ring, 42/42 targeted openings and 893 real-time samples cleared the width and overlap checks. See ring-check and ring-live. Preserve Worker 1’s independent text and audio changes and Worker 3’s Simón markings.
 * Medium · The large shield and helmet animations in Guards.tsx could cover three answers. Fixed at 3940c07d. Animate the spent charge in the arcade health strip and keep the existing edge effect and road display. Six device sizes and 12 spends, 16 covered plates before, zero after.
 * Medium · GoldenRibbon used a fixed offset in Justa and Misiles. Fixed at 3940c07d. Reserve a measured arcade header slot in QuestApp.tsx for EngageUI.tsx. All six golden starts clear. Preserve Worker 3’s guard for road scenes.
-* Medium · Card rewards obscured the progress chip on all six phones. Fixed at 3940c07d. Removed obsolete screen.ts offsets and reserved the revealed width from the first frame. An intermediate reveal still pushed the goal under Help at 320×525. With a five-digit score all six new card trials leave 6 px clear of Help. For all three changes see notices-before, rewards-before, rewards-check and rewards-after.
+* Medium · Card rewards obscured the progress chip on all six phones. Fixed at 3940c07d. Removed obsolete screen.ts offsets and reserved the revealed width from the first frame. An intermediate reveal still pushed the goal under Help at 320×525. With a five-digit score all six new card trials leave 6 px clear of Help. A subsequent long-word trial showed intrinsic grid overflow on the longest single word. Correction under test. For all three changes see notices-before, rewards-before, rewards-check and rewards-after.
 * High · A pilot or outer playable cell can be hidden under the stacked portrait controls. Three direct Aviones holds and additional Calle positions at 94989174. See margins-before. Open across related layouts.
-* Medium · The animated portrait underlay copies the whole game on its own timer, even when no new frame was painted. See cost-before and glow-before. Open pending a measured improvement.
+* Medium · Repeated copies of the whole game canvas in screen.ts on a separate timer. Fixed at 6424a15a. Suppress stale reads and space them across fresh draws. See glow-before, glow-direct and glow-after. Rejected the direct in-draw version. In nine six-second software WebKit portrait tests measured copies fell from 481 to 181, synchronous copy time from 1,051 to 381 ms. No overall frame rate gain established.
 
 ## Design repairs
 
