@@ -1,0 +1,38 @@
+ok	chromium	0	no journal / balance {"denied":2,"writes":1,"failures":0,"primary":[13,8],"saved":[13,8]}
+ok	chromium	0	no journal / receipt {"denied":2,"writes":1,"failures":0,"primary":[15,10],"saved":[15,10]}
+ok	chromium	0	no journal / restoredRoom {"denied":2,"writes":1,"failures":0,"primary":[0,11],"saved":[0,11]}
+ok	chromium	0	no journal / refused {"denied":4,"writes":3,"failures":2,"primary":[13,8],"saved":[13,8]}
+ok	chromium	0	no journal / localOnly {"denied":4,"writes":4,"failures":4,"primary":[0,11],"saved":[0,11]}
+ok	chromium	0	no journal / localEdit {"denied":4,"writes":4,"failures":4,"primary":[13,8],"saved":[13,8]}
+ok	chromium	0	no journal / supersededNote {"denied":2,"writes":3,"failures":2,"primary":[70,8],"saved":[70,8]}
+ok	chromium	0	no journal / queued {"denied":4,"writes":3,"failures":2,"primary":[55,1],"saved":[55,1]}
+ok	chromium	0	no journal / burst {"denied":2,"writes":1,"failures":0,"primary":[0,11],"saved":[0,11]}
+ok	chromium	0	no journal / delayed {"denied":2,"writes":2,"failures":0,"primary":[13,8],"saved":[13,8]}
+ok	chromium	0	no journal / erased {"denied":2,"writes":0,"failures":0,"primary":[null,null],"saved":[null,null]}
+ok	chromium	0	picker sees a sibling's new purchase {"picked":[3,15],"errors":[]}
+ok	chromium	0	late switch cannot spend an outdated balance {"attempted":false,"results":[15,217]}
+ok	chromium	0	backup stays with original player while switching {"wrong":[],"right":[217,913],"best":["0.0",null]}
+ok	chromium	0	reader between claim and single retry {"initial":70,"primary":15,"accepted":false,"coins":15}
+ok	chromium	0	reader between claim and group retry {"initial":70,"primary":15,"accepted":false,"coins":15}
+ok	chromium	0	pending event with next reward {"note":true,"saved":[9,9,null]}
+ok	chromium	0	pending event with later edit {"note":true,"saved":[15,10,null]}
+ok	chromium	0	pending event with newer player data {"note":true,"saved":[70,14,null]}
+ok	webkit	0	no journal / balance {"denied":2,"writes":1,"failures":0,"primary":[13,8],"saved":[13,8]}
+ok	webkit	0	no journal / receipt {"denied":2,"writes":1,"failures":0,"primary":[15,10],"saved":[15,10]}
+ok	webkit	0	no journal / restoredRoom {"denied":2,"writes":1,"failures":0,"primary":[0,11],"saved":[0,11]}
+ok	webkit	0	no journal / refused {"denied":4,"writes":3,"failures":2,"primary":[13,8],"saved":[13,8]}
+ok	webkit	0	no journal / localOnly {"denied":4,"writes":4,"failures":4,"primary":[0,11],"saved":[0,11]}
+ok	webkit	0	no journal / localEdit {"denied":4,"writes":4,"failures":4,"primary":[13,8],"saved":[13,8]}
+ok	webkit	0	no journal / supersededNote {"denied":2,"writes":3,"failures":2,"primary":[70,8],"saved":[70,8]}
+ok	webkit	0	no journal / queued {"denied":4,"writes":3,"failures":2,"primary":[55,1],"saved":[55,1]}
+ok	webkit	0	no journal / burst {"denied":2,"writes":1,"failures":0,"primary":[0,11],"saved":[0,11]}
+ok	webkit	0	no journal / delayed {"denied":2,"writes":2,"failures":0,"primary":[13,8],"saved":[13,8]}
+ok	webkit	0	no journal / erased {"denied":2,"writes":0,"failures":0,"primary":[null,null],"saved":[null,null]}
+ok	webkit	0	picker sees a sibling's new purchase {"picked":[3,15],"errors":[]}
+ok	webkit	0	late switch cannot spend an outdated balance {"attempted":false,"results":[15,217]}
+ok	webkit	0	backup stays with original player while switching {"wrong":[],"right":[217,913],"best":["0.0",null]}
+ok	webkit	0	reader between claim and single retry {"initial":70,"primary":15,"accepted":false,"coins":15}
+ok	webkit	0	reader between claim and group retry {"initial":70,"primary":15,"accepted":false,"coins":15}
+ok	webkit	0	pending event with next reward {"note":true,"saved":[9,9,null]}
+ok	webkit	0	pending event with later edit {"note":true,"saved":[15,10,null]}
+ok	webkit	0	pending event with newer player data {"note":true,"saved":[70,14,null]}

@@ -172,7 +172,18 @@ export const games = (ids, quick = false) => ids.flatMap((g) => ["p", "l"].map((
 export const roads = (n) => [...Array(n)].flatMap((_, i) => ["393x750", "741x323"].map((z) => ({ id: `road-${i + 1}-${z === "393x750" ? "p" : "l"}`, road: i + 1, area: "roads", proves: `Road ${i + 1}, ${z === "393x750" ? "upright" : "sideways"}: a child that follows the voice comes from the start to the end`, cmd: `node scripts/final/road.cjs ${i + 1} ${z} 0.15 1`, mode: "full", uses: ["program", "pictures"], limit: 400, when: ["roads", "engine"], cases: / WON /g, end: / WON /, pool: "road" })));
 
 // ---- deep: long, random, many combinations ----------------------------------------------------------------------------------------
-add("updates", "offline", "From the real older programs v02 to v07 to today's: nothing is lost, with and without signal", "bash quality/suites/updates.sh {ownsite} {out}", { mode: "deep", limit: 3000, end: / 0 faults, 0 not finished/, when: ["saving", "offline"] });
+add("updates", "offline", "From the real older programs v02 to v07 to today's: nothing is lost, with and without signal", "bash quality/suites/updates.sh {ownsite} {out}", {
+  mode: "deep", limit: 3000, end: / 0 faults, 0 not finished/, when: ["saving", "offline"], env: { PORT4: "{port}" },
+  verify: text => {
+    const saved = text.split("\n").filter(line => /^ok\s+\[save-v/.test(line));
+    for (const v of ["v02","v03","v04","v05","v06","v07"]) {
+      for (const point of ["a third of the road","one stop before the end","complete, every word"]) {
+        const label = "[save-" + v + "] " + v + ", " + point + ":";
+        if (!saved.some(line => line.includes(label))) return "Missing migration " + label;
+      }
+    }
+  },
+});
 for (const f of ["A", "B", "C"]) add(`family-year-${f}`, "teaching", `A year with phone ${f} of the family: nobody gets stuck, words keep coming, nothing is lost`, `node ${I}/family-year.cjs ${f} 365`, { mode: "deep", limit: 28800, cases: /day (\d+)/g, fails: /^.*\bFAULT\b.*/gm, verify: (t) => (/day 36[0-5]/.test(t) ? "" : "the year did not come to its end") });
 add("wild-fingers", "engine", "Random touches, turning, sleeping and going back on four phones, four minutes each: nothing breaks, nothing shrinks, there is always a way back to the map", "bash quality/suites/wild.sh {out}", { mode: "deep", limit: 1500, cases: /^\d+x\d+ seed \d+ stop \d+: 0 faults/gm, fails: /^(FAULT|CRASH|\d+x\d+ seed \d+ stop \d+: [1-9]).*/gm, when: ["engine", "pages"] });
 add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for good", `node ${I}/road-monkey.cjs`, { mode: "deep", limit: 3000, cases: /^MONKEY .* PASS/gm, fails: /^MONKEY .* FAIL.*/gm, when: ["roads"] });
@@ -210,9 +221,10 @@ add("independent-handoff", "saving", "Player picks, archives, refunds and overla
 add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
 add("independent-update", "offline", "Program updates and retries preserve working files and overlapping requests share one download per revision", `node ${independent}/update.mjs`, { verify: updateChecks, env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
+add("independent-reader", "saving", "Reading storage cannot launch an installed game or repair progress before inspection", `node ${independent}/reader.cjs`, { env: { PORT4: "{port}" }, when: ["saving","offline"], uses: ["program","sounds","pictures"], end: /offline launch still uses the installed game/ });
 add("independent-recording", "offline", "An activating worker cannot pass for its replacement and equal-length corruption is detected", `node ${independent}/recording.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline","voice"], uses: ["program","sounds"] });
 add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
-add("independent-reports", "tests", "Cached results and parallel reports agree with the tested version, plan and case minimum", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });
+add("independent-reports", "tests", "Cached results, parallel reports and browser scenarios agree with the tested version and plan", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });
 add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
 add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });
 export const checks = list;

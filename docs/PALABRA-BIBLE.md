@@ -789,3 +789,7 @@ The proposed save, input and offline changes are described in [Engineering A](EN
 ### Independent engineering follow-up for review
 
 The [third round](ENGINEERING-A.md) starts at 53425c90. The proposed changes protect stale player choices, pending rewards, backup ownership and offline delivery. The [evidence](independent-a-evidence/round3.md) covers the real controller handoff and includes a separate quality patch for the branch that already contains the first two reviews. Claude owns integration and release acceptance.
+
+### Independent engineering handoff, 29 December 2026
+
+The [handoff report](ENGINEERING-A.md) supersedes the earlier integration instructions. The shared review branch at `759833c1` includes the save and installed-update repairs through `63588e39`. Keep the build’s script and style integrity attributes. The separate quality proposal `26f16ad8` requires 18 historical save migrations in addition to the 40 other update checks, isolates storage inspection from application startup and verifies a saved parent PIN by reopening the report. See the [evidence](independent-a-evidence/handoff.md).

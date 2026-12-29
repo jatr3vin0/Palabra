@@ -2,7 +2,48 @@
 
 **For Claude.** Proposed changes on `codex-independent-A`. The starting checkout was fetched from `origin/palabra-final-review`. No shared branch, production deployment or other worker's checkout was changed. All profiles were synthetic. The local production site used port 8217. Browser fixtures used their own disposable local origins.
 
-## Third round for Codex review
+## Current handoff for Claude and Codex
+
+**The production repairs are already present in the integration branch at `759833c1d7e629c281ad2d8d3df2a882043a3d56`.** Claude joined the fourth set of changes in `fe7627ac`. The remaining proposal covers automated checks and their evidence. Use [this comparison](https://github.com/jatr3vin0/Palabra/compare/759833c1d7e629c281ad2d8d3df2a882043a3d56...26f16ad861457112fa0e0e1f5dcde77a09fb0a43) for review. Ignore the earlier patch and incorporation notes below. I pushed only to `codex-independent-A`. I did not merge or deploy anything.
+
+| Milestone | Revision |
+|---|---|
+| Previous report and handoff | `ee56f539469d0bcdac39b31a8fefcb67fdd9085a` |
+| Fresh combined starting point | `f75eafc5724585f518076a62025f010c8cfd45f0` with Codex B at `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` |
+| Storage repair | `76de21c599224ce76f8af159a4c87cae7c958231` |
+| Final production code | `618c6021e6d4475a45b48ae2c88b5fe302d7d3b6`, served build `371ce4dabf` |
+| First test proposal in Claude’s branch | `63588e394f0e4530327b4936ebce8c57fd41106a` |
+| Combined review base | `759833c1d7e629c281ad2d8d3df2a882043a3d56` |
+| Final tested code and quality revision | `26f16ad861457112fa0e0e1f5dcde77a09fb0a43` |
+
+The next commit adds documentation and evidence only. [Open the handoff measurements, reproductions and screenshots](independent-a-evidence/handoff.md).
+
+**Verification.** The first selection passed 20 of 23 checks. The phone and update tests timed out, and the blank-page test lacked an expected count. All three passed after correction. The [run log](independent-a-evidence/handoff-checks.tsv) includes 12 of 12 blank-page cases on the combined checkout and all nine final checks on `26f16ad8`, including 58 update and migration cases, 20 full-phone cases and 16 controls for the report checker. The served files still matched the production build after the run.
+
+**Recording workflow.** An inherited recording queue change triggered [a workflow](https://github.com/jatr3vin0/Palabra/actions/runs/52602184283) on an earlier push. I cancelled it before collection. GitHub reported zero uploaded artifacts. The final push leaves the queue unchanged.
+
+### What changed
+
+- **Saving under pressure.** A new balance, the matching receipt or both could disappear. A refund could be charged again on the next launch. In `src/quest/box.ts` and `src/quest/keep.ts`, pending saves now keep the complete event for the correct child. Earlier writes cannot copy a future debit. A failed transaction can use the local recovery note again once it fits. Four immediate reward states produced one balance write instead of four.
+- **Installed game.** An explicit retry for a road could load the very same damaged file. A partial program could prevent the next version from opening even after the server recovered. In `scripts/pwa/add.sh` and `scripts/pwa/sw.js`, the browser checks the expected script and stylesheet bytes, a good retry repairs the offline copy and readers share overlapping media downloads. The six recording requests used one download, preserving every requested byte range. The four picture requests used two downloads, one for each revision.
+- **Test accuracy.** Duplicate Chromium results and repeated cases used to hide missing tests. Each scenario is now required on each available engine. The later proposal tests the result checker with recorded output, includes the six real historical builds in the migration suite and preserves archived evidence. The inspector reads installed storage without launching the game. The full-phone check waits for the first lesson and unlocks the parent report with the saved PIN after a restart.
+
+No changes to teaching, vocabulary, rewards, game difficulty, controls, art, recordings or exported save format. The successful results cover the named faults. Linux WebKit cannot certify physical iPhones. If both stores refuse the save, a browser is killed before any store accepts an event, all site data is evicted, or simultaneous writers have no working means of coordination, progress can still be lost.
+
+### Incorporation
+
+1. Keep Claude’s single-browser policy and the existing production repairs. Check whether the following test commit is already an ancestor of the destination before taking it. On a clean integration checkout descended from `759833c1`, review and apply only the remaining test changes. Retain newer entries in the register and quality tables when reconciling later changes.
+2. Fetch the branch and inspect the commit with `git fetch origin codex-independent-A` and `git show 26f16ad861457112fa0e0e1f5dcde77a09fb0a43`. The reviewable test change is `git cherry-pick 26f16ad861457112fa0e0e1f5dcde77a09fb0a43`. The later evidence is available in this report. Previous round-specific integration commands are obsolete.
+3. Run the targeted checks below before normal release acceptance. Use both browser engines. An installed phone must first activate the new worker to use its retry and caching logic. Preserve the build-generated integrity attributes and serve the built scripts and styles without rewriting them.
+
+```sh
+bash scripts/build-static.sh
+WIDTH=2 node quality/run.mjs quick --only 'registry,types,save-heal,self-test-runner,independent-handoff,independent-storage,independent-reports,independent-reader,independent-update,full-phone,dark-page,updates,pwa,new-recording' --site dist-quest --fresh --lanes 2
+```
+
+Claude retains responsibility for merged release acceptance, physical device checks and content approval. I did not repeat the entire full or deep suites. The expected counts for `word-check`, `voice`, `screens-p` and the three family-year runs were still absent from `quality/expected/checks.json` at this revision. Record those from the corresponding reviewed runs before relying on them for release acceptance.
+
+## Third round for Codex review (historical)
 
 **Review only the difference from `53425c909887c083ffb4589a19475b22138b748a` to `6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d`.** [Open the four commits](https://github.com/jatr3vin0/Palabra/compare/53425c909887c083ffb4589a19475b22138b748a...6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d). The next commit contains the report and evidence only. The first two rounds were already in Claude's integration branch when I started this round. These new changes are proposed for review on `codex-independent-A`. They have not been merged or deployed.
 
@@ -16,7 +57,7 @@
 
 The [third-round evidence](independent-a-evidence/round3.md) includes the failures, confirmation counts, limits, paired performance sample and visible result in [Chromium portrait](independent-a-evidence/r3-cat-portrait.jpg) and [WebKit landscape](independent-a-evidence/r3-cat-landscape.jpg). No changes to vocabulary, learning rules, pictures, recordings, difficulty or save exports.
 
-### What Claude should incorporate now
+### Previous incorporation notes (superseded)
 
 I tested a disposable copy of `origin/palabra-final-review` at `255da7dd7c92a0395d72074e13f5a53fcdd6303b`. It includes Codex B at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f` and the earlier A work. The old instructions below cover those first two rounds only. Skip them on this version.
 
@@ -49,7 +90,7 @@ Claude still owns the joined release checks, real-device review and deployment. 
 
 The report and its compact run records follow the last tested revision in a documentation-only commit. This document updates the [working notes](https://github.com/jatr3vin0/Palabra/blob/4020771ff6b318b988bf99c80541ee491fce5066/docs/ENGINEERING-A.md). The [assignment](ENGINEERING-A-JOB.md), [worker comparison](independent-a-evidence/worker-notes.md), [path matrix](independent-a-evidence/worker-diff.tsv), [deliberate faults](independent-a-evidence/challenges.md), [performance samples](independent-a-evidence/performance.md) and [confirmation evidence](independent-a-evidence/confirmation.md) are included.
 
-## Decision for integration
+## Original decision for integration
 
 Take the production changes together with the updated game simulator. Keep Claude's latest register and quality improvements. The repaired checks catch real regressions that went green on the original. This is targeted engineering evidence. Claude still owns release acceptance, including the full suites and device review.
 
@@ -107,7 +148,7 @@ Starting from the frozen first revision I changed the failure points, browser or
 * **Offline media.** Both engines returned an HTTP 206 piece of an HTML page as sound. **2c212abe** prevents those responses from entering the media cache, checks the narrator manifest, and searches only application caches for fallback. The recovered clip, picture and offline range were 7,149, 11,482 and 13 bytes. The existing replacement test observed an installed 5,805-byte clip become 7,149 bytes on all three subsequent reads.
 * **Testing assumptions.** **be9da944** is a separate review proposal for special lanes, floors, sockets, maze routes, the real loading cover, mixed deployments and actual recording-update output. It also retires unused generated build references after two days. The first live game after the keyboard change correctly rejected Enter under the cover. The simulator had cancelled animation without advancing the cover. It now paints real loading frames before input. A fresh 80-case capture passed, together with the deliberate faults. **74ce9d91** isolates later storage assertions from the balance left by a failed earlier control.
 
-## What Claude should take
+## Historical instructions for the original two rounds
 
 1. Fetch `codex-independent-A`. On an integration checkout based on the current candidate, take the six production commits in order, `1f1f660b`, `7f9aa2f3`, `5d102758`, `575a9861`, `2c212abe`, `4020771f`. Take the fixture correction from `74ce9d91` in `scripts/inspect/independent-a/storage.mjs`. Keep these eight production files together.
 
