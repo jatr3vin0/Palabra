@@ -19,6 +19,16 @@ invasores,7,recovered,1,10.9,16
 invasores,8,recovered,1,11.11,15
 invasores,9,recovered,1,10.72,15
 invasores,10,recovered,1,10.97,17
+simon,1,no error injected,0,,
+simon,2,no error injected,0,,
+simon,3,no error injected,0,,
+simon,4,no error injected,0,,
+simon,5,no error injected,0,,
+simon,6,no error injected,0,,
+simon,7,no error injected,0,,
+simon,8,no error injected,0,,
+simon,9,no error injected,0,,
+simon,10,no error injected,0,,
 zona,1,recovered,1,11.69,14
 zona,2,recovered,1,11.67,16
 zona,3,recovered,2,11.65,14
@@ -39,6 +49,56 @@ aventura,7,recovered,1,11.55,29
 aventura,8,recovered,1,14.57,28
 aventura,9,recovered,1,14.25,31
 aventura,10,recovered,1,11.72,28
+bloques,1,recovered,1,5.74,16
+bloques,2,recovered,1,5.73,15
+bloques,3,recovered,1,5.74,15
+bloques,4,recovered,1,5.73,15
+bloques,5,recovered,1,5.74,15
+bloques,6,recovered,1,5.73,14
+bloques,7,recovered,1,5.73,15
+bloques,8,recovered,1,5.73,15
+bloques,9,recovered,1,5.74,14
+bloques,10,recovered,1,5.74,15
+columnas,1,recovered,1,5.73,15
+columnas,2,recovered,1,5.74,15
+columnas,3,recovered,1,5.74,15
+columnas,4,recovered,1,5.73,13
+columnas,5,recovered,1,5.74,15
+columnas,6,recovered,1,5.73,16
+columnas,7,recovered,1,5.74,15
+columnas,8,recovered,1,5.73,13
+columnas,9,recovered,1,5.73,15
+columnas,10,recovered,1,5.73,15
+pildoras,1,recovered,1,5.73,18
+pildoras,2,recovered,1,5.73,15
+pildoras,3,recovered,1,5.73,17
+pildoras,4,recovered,1,5.74,15
+pildoras,5,recovered,1,5.73,18
+pildoras,6,recovered,1,5.73,12
+pildoras,7,recovered,1,5.73,13
+pildoras,8,recovered,1,5.73,26
+pildoras,9,recovered,1,5.74,8
+pildoras,10,recovered,1,5.73,2
+gemas,1,recovered,1,5.74,14
+gemas,2,recovered,1,5.74,12
+gemas,3,recovered,1,5.73,15
+gemas,4,recovered,1,5.73,13
+gemas,5,recovered,1,5.73,16
+gemas,6,recovered,1,5.73,18
+gemas,7,recovered,1,5.73,16
+gemas,8,recovered,1,5.73,16
+gemas,9,recovered,1,5.73,17
+gemas,10,recovered,1,5.73,15
+burbujas,1,recovered,1,5.1,14
+burbujas,2,recovered,1,5.1,15
+burbujas,3,recovered,1,5.1,13
+burbujas,4,recovered,1,5.1,12
+burbujas,5,recovered,1,5.1,16
+burbujas,6,recovered,1,5.1,14
+burbujas,7,recovered,1,5.1,13
+burbujas,8,recovered,1,5.1,17
+burbujas,9,recovered,1,5.1,14
+burbujas,10,recovered,1,5.1,14
 vuelo,1,recovered,1,14.89,19
 vuelo,2,recovered,1,14.89,19
 vuelo,3,recovered,1,14.88,18
@@ -59,6 +119,86 @@ escalada,7,recovered,1,15.0,26
 escalada,8,recovered,1,14.97,25
 escalada,9,recovered,1,15.25,26
 escalada,10,recovered,1,15.21,25
+ahorcado,1,no error injected,0,,
+ahorcado,2,no error injected,0,,
+ahorcado,3,no error injected,0,,
+ahorcado,4,no error injected,0,,
+ahorcado,5,no error injected,0,,
+ahorcado,6,no error injected,0,,
+ahorcado,7,no error injected,0,,
+ahorcado,8,no error injected,0,,
+ahorcado,9,no error injected,0,,
+ahorcado,10,no error injected,0,,
+adivina,1,no error injected,0,,
+adivina,2,no error injected,0,,
+adivina,3,no error injected,0,,
+adivina,4,no error injected,0,,
+adivina,5,no error injected,0,,
+adivina,6,no error injected,0,,
+adivina,7,no error injected,0,,
+adivina,8,no error injected,0,,
+adivina,9,no error injected,0,,
+adivina,10,no error injected,0,,
+crucigrama,1,no error injected,0,,
+crucigrama,2,no error injected,0,,
+crucigrama,3,no error injected,0,,
+crucigrama,4,no error injected,0,,
+crucigrama,5,no error injected,0,,
+crucigrama,6,no error injected,0,,
+crucigrama,7,no error injected,0,,
+crucigrama,8,no error injected,0,,
+crucigrama,9,no error injected,0,,
+crucigrama,10,no error injected,0,,
+deletrea,1,no error injected,0,,
+deletrea,2,no error injected,0,,
+deletrea,3,no error injected,0,,
+deletrea,4,no error injected,0,,
+deletrea,5,no error injected,0,,
+deletrea,6,no error injected,0,,
+deletrea,7,no error injected,0,,
+deletrea,8,no error injected,0,,
+deletrea,9,no error injected,0,,
+deletrea,10,no error injected,0,,
+parejas,1,no error injected,0,,
+parejas,2,no error injected,0,,
+parejas,3,no error injected,0,,
+parejas,4,no error injected,0,,
+parejas,5,no error injected,0,,
+parejas,6,no error injected,0,,
+parejas,7,no error injected,0,,
+parejas,8,no error injected,0,,
+parejas,9,no error injected,0,,
+parejas,10,no error injected,0,,
+conecta,1,no error injected,0,,
+conecta,2,no error injected,0,,
+conecta,3,no error injected,0,,
+conecta,4,no error injected,0,,
+conecta,5,no error injected,0,,
+conecta,6,no error injected,0,,
+conecta,7,no error injected,0,,
+conecta,8,no error injected,0,,
+conecta,9,no error injected,0,,
+conecta,10,no error injected,0,,
+bandejas,1,no error injected,0,,
+bandejas,2,no error injected,0,,
+bandejas,3,no error injected,0,,
+bandejas,4,no error injected,0,,
+bandejas,5,no error injected,0,,
+bandejas,6,no error injected,0,,
+bandejas,7,no error injected,0,,
+bandejas,8,no error injected,0,,
+bandejas,9,no error injected,0,,
+bandejas,10,no error injected,0,,
+frases,1,no error injected,0,,
+frases,2,no error injected,0,,
+frases,3,no error injected,0,,
+frases,4,no error injected,0,,
+frases,5,no error injected,0,,
+frases,6,no error injected,0,,
+frases,7,no error injected,0,,
+frases,8,no error injected,0,,
+frases,9,no error injected,0,,
+frases,10,no error injected,0,,
 carrera,1,recovered,1,20.25,19
 carrera,2,recovered,1,17.8,16
 carrera,3,recovered,1,17.35,16
@@ -179,6 +319,16 @@ selva,7,recovered,1,13.35,13
 selva,8,recovered,1,12.98,12
 selva,9,recovered,1,12.85,10
 selva,10,recovered,1,12.75,16
+empuja,1,did not pass,0,,
+empuja,2,did not pass,0,,
+empuja,3,did not pass,0,,
+empuja,4,did not pass,0,,
+empuja,5,did not pass,0,,
+empuja,6,did not pass,0,,
+empuja,7,did not pass,0,,
+empuja,8,did not pass,0,,
+empuja,9,did not pass,0,,
+empuja,10,did not pass,0,,
 piedras,1,recovered,1,10.97,18
 piedras,2,recovered,1,10.92,17
 piedras,3,recovered,1,10.9,16
@@ -209,6 +359,16 @@ ladrillos,7,recovered,1,21.61,39
 ladrillos,8,recovered,1,17.31,0
 ladrillos,9,recovered,1,12.95,2
 ladrillos,10,recovered,1,13.48,10
+buscaminas,1,recovered,1,5.19,14
+buscaminas,2,recovered,1,4.9,13
+buscaminas,3,recovered,1,4.74,14
+buscaminas,4,recovered,1,4.55,13
+buscaminas,5,recovered,1,4.34,11
+buscaminas,6,recovered,1,4.25,13
+buscaminas,7,recovered,1,4.0,12
+buscaminas,8,recovered,1,3.96,13
+buscaminas,9,recovered,1,3.77,13
+buscaminas,10,recovered,1,3.68,14
 bombas,1,recovered,1,15.27,31
 bombas,2,recovered,1,15.53,20
 bombas,3,recovered,1,18.31,11
