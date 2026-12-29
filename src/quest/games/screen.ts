@@ -209,6 +209,13 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
   serpiente: [150, 785], simon: [125, 1000], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
 };
+// padStart scales these boards around y=160 before screen fitting.
+// Share that transform so a short phone does not pay for the pad twice.
+export function pilotScale(id: string, height: number) {
+  if (id !== "carriles" && id !== "invasores" && id !== "zona") return 1;
+  const reserve = id === "carriles" ? 156 : 88;
+  return Math.min(1, Math.max(0.48, (0.84 - reserve / height) / (id === "carriles" ? 0.67 : 0.8)));
+}
 // Last interactive edge in portrait world coordinates. Include the
 // bottom tile or the whole pictured / written answer around its center.
 const lowerTarget: Partial<Record<string, number>> = {
@@ -240,6 +247,15 @@ const lowerTarget: Partial<Record<string, number>> = {
   capsulas: 856 + 44,
   empuja: 760 + 90,
   buscaminas: 718 + 53,
+  barriles: 786,
+  tuberias: 776,
+  comando: 930 - 136, // tank tread, after the camera shift
+  neon: 691 + 40,
+  carriles: 807 + 12 + 75,
+  carrera: 800 + 84,
+  zona: 927 + 67, // exhaust at maximum thrust
+  invasores: 887 + 60, // charging ring
+  tunel: 815 + 42, // outer docking position and half the hull
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
@@ -307,15 +323,21 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       const pads = document.getElementById("arcade-controls"), upright = h > w;
       let deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
       // Fit the last target above the top key, including its safe-area offset.
-      const lastTarget = lowerTarget[id];
-      if (upright && lastTarget && pads) {
+      const edge = lowerTarget[id];
+      if (upright && edge && pads) {
+        const lastTarget = 160 + (edge - 160) * pilotScale(id, innerHeight);
         const up = pads.querySelector<HTMLElement>("[data-dir=up]");
         if (up) {
           // The first layout can run while the play controls are display:none.
           // Use their CSS dimensions even then, never a zero offsetTop.
           const key = getComputedStyle(up), pad = padSize(innerWidth, innerHeight);
           const bottom = parseFloat(key.bottom) || pad + 18;
-          const limit = innerHeight - bottom - (parseFloat(key.height) || pad) - (viewport?.getBoundingClientRect().top ?? 0) - 3;
+          // The ready animation grows about the center. Reserve its
+          // peak height before the first shot, without moving the board
+          // every time the key pulses.
+          const pulse = id === "zona" || id === "invasores" || id === "carrera";
+          const reach = (parseFloat(key.height) || pad) * (pulse ? 1.06 : 1);
+          const limit = innerHeight - bottom - reach - (viewport?.getBoundingClientRect().top ?? 0) - 3;
           const top = WIDE[id][0]!, first = (BAR + NOTE) * hudSize(w, h, true) + 7;
           // Invert the portrait mapping below for both the full stage and
           // the stage shifted down to clear the word strip.

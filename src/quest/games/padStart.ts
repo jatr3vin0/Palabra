@@ -1,7 +1,7 @@
 import { emoText } from "../emo";
 import type { Dir, GameCtx, Scene, Session } from "../engine";
 import { pace, playHelp } from "./playHelp";
-import { screen } from "./screen";
+import { pilotScale, screen } from "./screen";
 import { stage } from "../stage";
 import { mountPower, recharge } from "./surge";
 import { ring, runner, slab, type G } from "./field";
@@ -258,8 +258,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     if (id !== "simon") {
       g.fillStyle = "#0b1128";
       g.fillRect(0, 0, 720, 1000);
-      const reserve = id === "carriles" ? 156 : 88;
-      const ratio = stage.wide ? 1 : Math.min(1, Math.max(0.48, (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8)));
+      const ratio = stage.wide ? 1 : pilotScale(id, innerHeight);
       g.translate(0, 160 * (1 - ratio));
       g.scale(1, ratio);
     }

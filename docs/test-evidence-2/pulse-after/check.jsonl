@@ -1,0 +1,12 @@
+{"id":"invasores","width":375,"height":560,"keyScale":1.12,"scale":0.8535714149475098,"n":2,"first":{"x":640,"y":944,"point":[333,459],"who":"clear"},"last":{"x":360,"y":886,"point":[188,436],"who":"clear"},"blocked":[]}
+{"id":"zona","width":375,"height":560,"keyScale":1.12,"scale":0.8535714149475098,"n":2,"first":{"x":640,"y":988,"point":[333,463],"who":"clear"},"last":{"x":360,"y":777,"point":[188,381],"who":"clear"},"blocked":[]}
+{"id":"carrera","width":375,"height":560,"keyScale":1.12,"n":1,"first":{"x":600,"y":881,"point":[313,464],"who":"clear"},"last":{"x":600,"y":881,"point":[313,464],"who":"clear"},"blocked":[]}
+{"id":"invasores","width":320,"height":525,"keyScale":1.12,"scale":0.8404762148857117,"n":2,"first":{"x":640,"y":944,"point":[284,427],"who":"clear"},"last":{"x":360,"y":886,"point":[160,404],"who":"clear"},"blocked":[]}
+{"id":"zona","width":320,"height":525,"keyScale":1.12,"scale":0.8404762148857117,"n":2,"first":{"x":640,"y":988,"point":[284,433],"who":"clear"},"last":{"x":360,"y":777,"point":[160,353],"who":"clear"},"blocked":[]}
+{"id":"carrera","width":320,"height":525,"keyScale":1.12,"n":1,"first":{"x":600,"y":881,"point":[267,434],"who":"clear"},"last":{"x":600,"y":881,"point":[267,434],"who":"clear"},"blocked":[]}
+{"id":"invasores","width":360,"height":640,"keyScale":1.12,"scale":0.8781250119209291,"n":2,"first":{"x":640,"y":944,"point":[320,536],"who":"clear"},"last":{"x":360,"y":886,"point":[180,506],"who":"clear"},"blocked":[]}
+{"id":"zona","width":360,"height":640,"keyScale":1.12,"scale":0.878125011920929,"n":2,"first":{"x":640,"y":988,"point":[320,546],"who":"clear"},"last":{"x":360,"y":777,"point":[180,441],"who":"clear"},"blocked":[]}
+{"id":"carrera","width":360,"height":640,"keyScale":1.12,"n":1,"first":{"x":600,"y":881,"point":[300,547],"who":"clear"},"last":{"x":600,"y":881,"point":[300,547],"who":"clear"},"blocked":[]}
+{"id":"invasores","width":430,"height":790,"keyScale":1.12,"scale":0.9107595086097718,"n":2,"first":{"x":640,"y":944,"point":[382,677],"who":"clear"},"last":{"x":360,"y":886,"point":[215,639],"who":"clear"},"blocked":[]}
+{"id":"zona","width":430,"height":790,"keyScale":1.12,"scale":0.9107595086097716,"n":2,"first":{"x":640,"y":988,"point":[382,680],"who":"clear"},"last":{"x":360,"y":777,"point":[215,547],"who":"clear"},"blocked":[]}
+{"id":"carrera","width":430,"height":790,"keyScale":1.12,"n":1,"first":{"x":600,"y":881,"point":[358,677],"who":"clear"},"last":{"x":600,"y":881,"point":[358,677],"who":"clear"},"blocked":[]}
