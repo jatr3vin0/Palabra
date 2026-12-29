@@ -1,6 +1,6 @@
 /**
  * SAFE KEEPING of everything the player has earned. The one place that writes to the phone's storage.
- *  - A second copy lives in another store of the browser (IndexedDB): the newest one, and one for each of the last seven days.
+ *  - A second copy lives in another store of the browser (IndexedDB): the newest one ("last"; older versions wrote "now", and may still do so in an old window), and one for each of the last seven days.
  *  - `recover()` runs before the game starts: what is damaged or gone comes back from the copy by itself.
  *  - No room left: old notes make place, the progress is always written.
  *  - Several players on one phone (players.ts): every name here is the plain one; the real one carries the player. A copy holds plain names, so it fits any player and any phone.
@@ -13,7 +13,7 @@ import { drop, fill, lay, look, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
 import { expected, key, kid, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
 
-const ERASED = "palabra.quest.erased", BLIND = "familia.blind", WIN = "familia.win";
+const ERASED = "palabra.quest.erased", BLIND = "familia.blind", WIN = "familia.win", BEST = "familia.best";
 // Keep headroom even for children with no disposable event diary. Never
 // export the padding or consume it for a log write. Replenish once per launch.
 function reserve(L: Storage) {
@@ -50,17 +50,26 @@ function take(id = who()): Copy | null {
 }
 /** Far less than what the other copy holds: that is not one day's play, something went wrong. Only by length, because it happens in the middle of a game. */
 const thin = (c: Copy, was: Copy): boolean => { const n = (x: Copy) => (x.keys[MASTERY]?.length ?? 0) + (x.keys[ENGAGE]?.length ?? 0); return n(was) > 900 && n(c) < n(was) * 0.7; };
+/**
+ * How far this game had come when it was last put away: "stop.letters". If an older program (another window, an old installation) lays old progress over it, that shows at the next start without opening a
+ * single copy; only then are the copies looked at.
+ */
+const far = (id: number): [number, number] => [(parse(look(key(SAVE, id))) as { route?: number } | undefined)?.route ?? 0, (look(key(MASTERY, id))?.length ?? 0) + (look(key(ENGAGE, id))?.length ?? 0)];
+const fellBack = (id: number): boolean => { const [r, n] = (look(BEST + id) ?? "0.0").split(".").map(Number), [r1, n1] = far(id); return r1 < r || n1 < n * 0.8; };
+/** The other copy is richer: he had come further there, or had played clearly more. */
+const richer = (now: Record<string, string>, was: Record<string, string>): boolean => { const r = (k: Record<string, string>) => (parse(k[SAVE]) as { route?: number } | undefined)?.route ?? 0, a = total(now), b = total(was); return poorer(a, b) || (r(was) > r(now) && b > a * 0.95); };
 const dayOf = (t: number): string => stamp(t - 4 * 36e5).slice(0, 10); // a night owl's day ends at four
 /** The copy is made a moment after something was earned (twice a minute at most) and whenever the player leaves. A richer copy, or one of another child, is never written over: it moves aside. */
 export async function copyNow(): Promise<void> {
   window.clearTimeout(timer); timer = 0; last = Date.now(); if (old) return; const c = take(); if (!c) return;
   const s = side(), day = dayOf(c.at);
   await tx("readwrite", (o) => {
-    for (const k of [`${s}|now`, `${s}|${day}`]) {
+    for (const k of [`${s}|last`, `${s}|${day}`]) {
       const r = o.get(k) as IDBRequest<Copy | undefined>;
       r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) o.put(was, `${s}|${stamp(Number.isFinite(was.at) ? was.at : c.at)}`); o.put(c, k); };
     }
   });
+  if (!closed && !old) lay(BEST + who(), far(who()).join("."));
   // The clock of the phone may have been far ahead for a while (children turn it on). Those days are counted for themselves, so they never push out the real ones.
   const soon = dayOf(c.at + 2 * 864e5), dated = (await keysOf()).filter((k) => DATED.test(k)).sort(), date = (k: string) => k.slice(k.indexOf("|") + 1);
   const away = [dated.filter((k) => date(k) < soon), dated.filter((k) => date(k) >= soon)].flatMap((l) => l.slice(0, -DAYS));
@@ -93,18 +102,18 @@ export async function recover(anyway = false): Promise<Found> {
   }
   if (L) reserve(L);
   const blind = look(BLIND) !== null, wiped = look(key(SAVE, 1)) === null; let all = sure || (somebody && said !== "used"); // `wiped`: seen before anybody comes back
-  for (const id of ids) if (id === 1 || wiped || blind || expected(id)) { const r = await recoverOne(id, blind, sure ? 8000 : 50); back.push(...r.back); all &&= r.sure; } // where there never was a player the other store is not even opened
+  for (const id of ids) if (id === 1 || wiped || blind || expected(id)) { const r = await recoverOne(id, blind || fellBack(id), sure ? 8000 : 50); back.push(...r.back); all &&= r.sure; } // where there never was a player the other store is not even opened
   if (!all && !blind) lay(BLIND, "1"); else if (all && sure && blind) drop(BLIND);
   begin();
   return { back, stuck: false };
 }
 async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ back: string[]; sure: boolean }> {
-  const at = (n: string) => key(n, id), have = (n: string) => look(at(n)), now = `${side(id)}|now`, back: string[] = []; let sure = true; const ok: Sure = (y) => { sure &&= y; };
+  const at = (n: string) => key(n, id), have = (n: string) => look(at(n)), newest = [`${side(id)}|last`, `${side(id)}|now`], back: string[] = []; let sure = true; const ok: Sure = (y) => { sure &&= y; };
   let erased = have(ERASED);
   if (erased?.startsWith("!")) { for (const k of names()) if (plain(k, id)) drop(k); lay(at(ERASED), (erased = erased.slice(1))); } // the phone died while it was erasing
-  if (erased) { // erased on purpose: stays erased. The game has a new name since then (`kid`), so nothing of the old one fits any more; here it is only cleared away, as soon as the store answers.
+  if (erased) { drop(BEST + id); // erased on purpose: stays erased. The game has a new name since then (`kid`), so nothing of the old one fits any more; here it is only cleared away, as soon as the store answers.
     if (erased === "1") { newKid(id); lay(at(ERASED), "2"); } // by an older version
-    const away = erased === "all" ? await keysOf(id, ok, wait) : [now];
+    const away = erased === "all" ? await keysOf(id, ok, wait) : newest;
     await tx("readwrite", (o) => { for (const k of away) { const r = o.get(k) as IDBRequest<Copy | undefined>; r.onsuccess = () => { if (r.result && !fits(id, r.result)) o.delete(k); }; } }, ok, wait);
     if (sure) drop(at(ERASED));
   }
@@ -112,11 +121,11 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
   for (const k of names()) { const n = plain(k, id); if (!n.endsWith(".v1")) continue; const h = heal(n, parse(look(k))); if (!h) lost.push(n); else if (h.hurt) hurt.push(n); }
   if (!gone && ((parse(raw) as { route?: number } | undefined)?.route ?? 0) > 0) for (const n of [MASTERY, ENGAGE]) if (have(n) === null) lost.push(n); // on the road, but not one word: the words are gone
   if (!gone && !lost.length && !hurt.length && !blind) return { back, sure };
-  const ids = [now, ...(await keysOf(id, ok, wait)).filter((k) => DATED.test(k)).sort().reverse()];
+  const ids = [...newest, ...(await keysOf(id, ok, wait)).filter((k) => DATED.test(k)).sort().reverse()];
   if (gone || blind) { // everything is gone, or he had to begin without an answer: the richest copy, the newest of those
-    let best: Copy | undefined; for (const c of ids) { const copy = await get(c, ok, wait); if (copy && fits(id, copy) && whole(copy.keys[SAVE] ?? null) && (!best || poorer(total(best.keys), total(copy.keys)))) best = copy; }
+    let best: Copy | undefined; for (const c of ids) { const copy = await get(c, ok, wait); if (copy && fits(id, copy) && whole(copy.keys[SAVE] ?? null) && (!best || richer(best.keys, copy.keys))) best = copy; }
     const here = gone ? null : take(id);
-    if (best && (!here || poorer(total(here.keys), total(best.keys)))) {
+    if (best && (!here || richer(here.keys, best.keys))) {
       if (here) { await aside(id, here); for (const k of names()) if (plain(k, id)) drop(k); }
       if (kid(id) === undefined && best.kid) setKid(id, best.kid);
       for (const n of Object.keys(best.keys)) if (plain(at(n), id) && whole(best.keys[n]) && lay(at(n), best.keys[n])) back.push(n);
@@ -136,9 +145,9 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
 /** "Erase my progress": the game begins again; the copies of the last days stay in the parents' page. `all`: the copies go too. */
 export async function erase(all = false): Promise<void> {
   if (closed || !claim()) return;
-  const c = take(), id = who(), now = `${side()}|now`; closed = true; window.clearTimeout(timer); timer = 0;
-  if (c) await tx("readwrite", (o) => { if (!all) o.put(c, `${side()}|${stamp(c.at)}`); o.delete(now); }, undefined, 3000);
-  const how = all ? "all" : "2"; newKid(id); lay(key(ERASED), `!${how}`);
+  const c = take(), id = who(); closed = true; window.clearTimeout(timer); timer = 0;
+  if (c) await tx("readwrite", (o) => { if (!all) o.put(c, `${side()}|${stamp(c.at)}`); for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); }, undefined, 3000);
+  const how = all ? "all" : "2"; newKid(id); drop(BEST + id); lay(key(ERASED), `!${how}`);
   for (const k of names()) if (plain(k)) drop(k);
   lay(key(ERASED), how);
   if (all) { const ks = await keysOf(id, undefined, 3000); await tx("readwrite", (o) => { for (const k of ks) o.delete(k); }, undefined, 3000); }
@@ -155,12 +164,12 @@ export async function copies(): Promise<CopyInfo[]> {
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy, mine = false): Promise<boolean> {
   if (closed || !whole(c.keys[SAVE] ?? null) || !claim()) return false;
-  const before = take(); drop(RESERVE);
+  const before = take(); drop(RESERVE); drop(BEST + who());
   for (const k of names()) if (plain(k)) drop(k);
   if (!mine && (c.kid ?? "") !== (kid() ?? "")) setKid(who(), c.kid ?? "");
   for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
   window.clearTimeout(timer); timer = 0; closed = true;
-  if (before) await tx("readwrite", (o) => { o.delete(`${side()}|now`); o.delete(`${side()}|${dayOf(before.at)}`); o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
+  if (before) await tx("readwrite", (o) => { for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); o.delete(`${side()}|${dayOf(before.at)}`); o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 
