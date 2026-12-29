@@ -12,7 +12,7 @@ import { screen } from "./screen";
 import { allow } from "../heard";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
 import exams from "../data/exams.json";
-import { S, commit, markSeen } from "../store";
+import { S, commit } from "../store";
 import { SPELLED } from "../words";
 import { EXAM_TASKS } from "../spoken";
 
@@ -129,7 +129,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         // A quoted or transcribed answer tests recognition, not independent recall.
         const word = wordFor(it.es);
         const echo = it.type === "verse-complete" || (it.type === "hear-choose" && !it.meanings);
-        if (word && echo) markSeen(word.id);
+        // An exam teaches nothing: a word he only repeated is not "seen". (Before: whoever tried a hard exam early got "tribu" and "alergia" into his practice, never taught.)
         ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, echo ? undefined : word, true, order.length);
         answers.push(ok);
         drafts[band] = {version, ids, answers};

@@ -13,27 +13,27 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 584 | 471 |
-| FIXED DURING FINAL REVIEW | 37 | 28 |
+| VERIFIED FIXED | 631 | 509 |
+| FIXED DURING FINAL REVIEW | 40 | 30 |
 | PARTIALLY FIXED | 1 | 1 |
 | STILL BROKEN | 184 | 180 |
 | NOT A DEFECT — WITH EVIDENCE | 12 | 12 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 135 | 107 |
-| **All** | **1192** | **1038** |
+| UNVERIFIED | 88 | 68 |
+| **All** | **1195** | **1039** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Worker 1 | 407 | 125 | 14 | 0 | 19 | 6 | 239 | 4 |
-| Worker 2 | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
+| Worker 2 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
 | Worker 3 | 50 | 42 | 2 | 0 | 1 | 4 | 0 | 1 |
-| Worker 4B | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 19 |
-| Worker 4 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
+| Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Worker 4 | 40 | 29 | 0 | 0 | 0 | 0 | 0 | 11 |
 | Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 142 | 0 | 9 | 0 | 89 | 0 | 0 | 44 |
+| Final review | 144 | 0 | 11 | 0 | 89 | 0 | 0 | 44 |
 
-Findings the workers reported: **973**. Found before or during this review by Claude: **219**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **974**. Found before or during this review by Claude: **221**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:

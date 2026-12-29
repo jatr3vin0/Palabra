@@ -1,0 +1,4 @@
+// This machine has no WebKit: the tests that ask for it get Chromium at the same size. Said openly in every report: "Chromium only".
+const pw = require("playwright"); const ch = pw.chromium;
+const alt = new Proxy(pw.webkit, { get(t, k) { if (k === "launch" || k === "launchPersistentContext") return (...a) => { a = a.map(o => o && typeof o === "object" ? { ...o, executablePath: undefined } : o); return ch[k](...a); }; if (k === "name") return () => "webkit(chromium)"; const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } });
+try { Object.defineProperty(pw, "webkit", { value: alt, configurable: true, writable: true }); } catch (e) { const M = require("module"), L = M._load; M._load = function (n, ...r) { const x = L.call(this, n, ...r); return n === "playwright" ? new Proxy(x, { get: (t, k) => k === "webkit" ? alt : t[k] }) : x; }; }

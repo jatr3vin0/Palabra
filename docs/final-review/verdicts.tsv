@@ -68,3 +68,22 @@ W4-(12|13|S1)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: t
 W4-(06|14|15|23)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
 W4-22	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/transactions.cjs and more.cjs
 W4-S4	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/turned.cjs
+W4B-(01|04)	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/suite.sh (learning 2320 cases, credit, transfer)
+W4B-02	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'rollback'; worker 4's clock-rewards.cjs
+W4B-03	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: exam.mts
+W4B-05	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'earned camp'
+W4B-06	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'daily gear' and dailyGear.cjs (the test had to learn worker 4's list of days: one gift per date)
+W4B-07	VERIFIED FIXED	Joined game, 29 Dec: worker 4's transactions.cjs passes
+W4B-08	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: identity.cjs
+W4B-09	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/rollback.cjs, gate 'rollback' 5 of 5; worker 4's storage.cjs
+W4B-10	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/return.cjs (7, 30, 90 days away; the test had to learn that worker 4 brings a fuller progress back)
+W4B-14	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/through.cjs
+W4B-15	VERIFIED FIXED	scripts/final/ghost-cards.mts: 193 sentences and forms answered, 218 cards won, 0 that the album does not show
+W4B-16	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: repair/end.cjs and second/loss.cjs, gates 'end' and 'wins'
+W4B-17	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/correction.cjs
+W4B-18	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/lateStore.cjs, gate 'direct' 4 of 4
+W4B-19	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/rollback.cjs as finalRestore, gate 3 of 3
+W4-(04|05|18)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's updates.cjs with the six real older programs v02 to v07: 58 ok, 0 faults, 16 scenarios
+W4-24	VERIFIED FIXED	Joined game, 29 Dec: worker 4's performance.cjs: 11 ok, 0 faults; heap 22 to 26 MB between the 10th and the last round, 30 changes of player right
+W4B-(11|12)	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/finishSet.cjs, gates 'chest' and 'gear' 9 of 9 (red on worker 4B's branch alone, green with worker 4's account)
+W4B-13	FIXED DURING FINAL REVIEW	Came back when worker 1's exam was joined (F-11); repaired; second/placement.cjs, gate 'input' 18 of 18

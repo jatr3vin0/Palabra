@@ -433,6 +433,7 @@ W2-24	Worker 2	Medium	UNVERIFIED	design	Conecta: which cable starts now	brain.ts
 W2-25	Worker 2	Medium	UNVERIFIED	design	Justa: fly higher or strike now	roost.ts
 W2-26	Worker 2	Medium	UNVERIFIED	design	Simón: listening and answering looked alike	chimes.ts
 W2-27	Worker 2	Medium	UNVERIFIED	design	Parejas: which cards he has already tried	brain.ts
+W2-28	Worker 2	Medium	UNVERIFIED	pads-cover-answers	Carrera: the two bars that compare him with his rival were cut off sideways and lay under the buttons upright	screen.ts
 W3-B1	Worker 3	High	VERIFIED FIXED	direction-signs	A sign that says "right" stood on the left; pressing right cost a heart	repairs.cjs road fork: two buttons, each with the picture of its own side; the left one takes the left road. Looked at 375x667 and 667x300
 W3-B2	Worker 3	High	VERIFIED FIXED	short-taps	Short taps on the arrows did not move the hero on the road	repairs.cjs road and movement: one short tap moves the hero one lane (measured), three sizes
 W3-B3	Worker 3	High	FIXED DURING FINAL REVIEW	silent-question	Without sound nobody could know what the lesson asked for	repairs.cjs road uses the eye button in the lesson and in the recap; it was nearly invisible and is white now
@@ -478,59 +479,59 @@ W3-S3	Worker 3	Medium	VERIFIED FIXED	settings-words	Settings: arrows setting did
 W3-V1	Worker 3	Medium	VERIFIED FIXED	village-target	Village: too many things called at once	repairs.cjs town: villages and town page looked at in both directions
 W3-V2	Worker 3	Low	FIXED DURING FINAL REVIEW	village-target	Village: caption over the key	All nine villages looked at: sideways the counter lay on the first picture; it stands under "Salir" now
 W3-V3	Worker 3	Medium	VERIFIED FIXED	arrival-game	New town: only "go on", no game offered	repairs.cjs town: villages and town page looked at in both directions
-W4B-01	Worker 4B	High	UNVERIFIED	hint-credit	The help was still on the screen, but his answer counted as his own	engine.ts
-W4B-02	Worker 4B	Medium	UNVERIFIED	clock-gifts	Clock turned back: the same day gave its gift again	worker 4 (daily.ts)
-W4B-03	Worker 4B	Medium	UNVERIFIED	exam-report	Perfect exam: the report never came	worker 1 (games/exam.ts)
-W4B-04	Worker 4B	High	UNVERIFIED	miss-transfer	A mistake counted as "used in another game"	mastery.ts, pack.ts, link.ts
-W4B-05	Worker 4B	Medium	UNVERIFIED	camp-chest	Camp chest lost when he left the game	worker 4 (state, rewards)
-W4B-06	Worker 4B	Medium	UNVERIFIED	gear-owed	Armor of the seventh day never came	worker 4 (rewards)
-W4B-07	Worker 4B	Medium	UNVERIFIED	old-window	A sale in an old window was confirmed although it was refused	worker 4 (bag, store)
-W4B-08	Worker 4B	Medium	UNVERIFIED	old-window	Two new children at once took the same place	worker 4 (players.ts)
-W4B-09	Worker 4B	Critical	UNVERIFIED	stale-write	An old window wrote over newer progress	worker 4 (keep.ts, box.ts)
-W4B-10	Worker 4B	High	UNVERIFIED	shown-again	Back after a week: a word counted as shown although nobody had shown it	lesson.ts, Meet.tsx, pack.ts, store.ts
-W4B-11	Worker 4B	Medium	UNVERIFIED	cold-chest	First chest or first day of a new game: no card	rewards.ts
-W4B-12	Worker 4B	Medium	UNVERIFIED	gear-owed	Full set through the forge or the daily gift: no plaque, no armor	rewards.checkSet
-W4B-13	Worker 4B	High	UNVERIFIED	exam-debt	The exam put words he had never met on the learning plan	store.ts
-W4B-14	Worker 4B	Medium	UNVERIFIED	ghost-tap	The tap on the map also pressed the first answer of the game	engine.ts
-W4B-15	Worker 4B	Medium	UNVERIFIED	ghost-cards	Sentences counted as album cards that nobody can see	rewards.ts
-W4B-16	Worker 4B	High	UNVERIFIED	win-lost	Win lost when he left during the celebration	engine.ts, brain.ts, QuestApp.tsx
-W4B-17	Worker 4B	Medium	UNVERIFIED	question-gone	Bandejas: after a mistake the question did not come back	brain.ts
-W4B-18	Worker 4B	Critical	UNVERIFIED	late-store	The store answered late, he signed up as new, all copies were lost	worker 4 (Start.tsx, keep.ts, box.ts)
-W4B-19	Worker 4B	Critical	UNVERIFIED	same-minute	Two restores in one minute: the first copy was overwritten	keep.ts
+W4B-01	Worker 4B	High	VERIFIED FIXED	hint-credit	The help was still on the screen, but his answer counted as his own	Joined game, 29 Dec: worker 4B's own proof passes: repair/suite.sh (learning 2320 cases, credit, transfer)
+W4B-02	Worker 4B	Medium	VERIFIED FIXED	clock-gifts	Clock turned back: the same day gave its gift again	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'rollback'; worker 4's clock-rewards.cjs
+W4B-03	Worker 4B	Medium	VERIFIED FIXED	exam-report	Perfect exam: the report never came	Joined game, 29 Dec: worker 4B's own proof passes: exam.mts
+W4B-04	Worker 4B	High	VERIFIED FIXED	miss-transfer	A mistake counted as "used in another game"	Joined game, 29 Dec: worker 4B's own proof passes: repair/suite.sh (learning 2320 cases, credit, transfer)
+W4B-05	Worker 4B	Medium	VERIFIED FIXED	camp-chest	Camp chest lost when he left the game	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'earned camp'
+W4B-06	Worker 4B	Medium	VERIFIED FIXED	gear-owed	Armor of the seventh day never came	Joined game, 29 Dec: worker 4B's own proof passes: repair/integration.mts 'daily gear' and dailyGear.cjs (the test had to learn worker 4's list of days: one gift per date)
+W4B-07	Worker 4B	Medium	VERIFIED FIXED	old-window	A sale in an old window was confirmed although it was refused	Joined game, 29 Dec: worker 4's transactions.cjs passes
+W4B-08	Worker 4B	Medium	VERIFIED FIXED	old-window	Two new children at once took the same place	Joined game, 29 Dec: worker 4B's own proof passes: identity.cjs
+W4B-09	Worker 4B	Critical	VERIFIED FIXED	stale-write	An old window wrote over newer progress	Joined game, 29 Dec: worker 4B's own proof passes: second/rollback.cjs, gate 'rollback' 5 of 5; worker 4's storage.cjs
+W4B-10	Worker 4B	High	VERIFIED FIXED	shown-again	Back after a week: a word counted as shown although nobody had shown it	Joined game, 29 Dec: worker 4B's own proof passes: repair/return.cjs (7, 30, 90 days away; the test had to learn that worker 4 brings a fuller progress back)
+W4B-11	Worker 4B	Medium	VERIFIED FIXED	cold-chest	First chest or first day of a new game: no card	Joined game, 29 Dec: worker 4B's own proof passes: second/finishSet.cjs, gates 'chest' and 'gear' 9 of 9 (red on worker 4B's branch alone, green with worker 4's account)
+W4B-12	Worker 4B	Medium	VERIFIED FIXED	gear-owed	Full set through the forge or the daily gift: no plaque, no armor	Joined game, 29 Dec: worker 4B's own proof passes: second/finishSet.cjs, gates 'chest' and 'gear' 9 of 9 (red on worker 4B's branch alone, green with worker 4's account)
+W4B-13	Worker 4B	High	FIXED DURING FINAL REVIEW	exam-debt	The exam put words he had never met on the learning plan	Came back when worker 1's exam was joined (F-11); repaired; second/placement.cjs, gate 'input' 18 of 18
+W4B-14	Worker 4B	Medium	VERIFIED FIXED	ghost-tap	The tap on the map also pressed the first answer of the game	Joined game, 29 Dec: worker 4B's own proof passes: second/through.cjs
+W4B-15	Worker 4B	Medium	VERIFIED FIXED	ghost-cards	Sentences counted as album cards that nobody can see	scripts/final/ghost-cards.mts: 193 sentences and forms answered, 218 cards won, 0 that the album does not show
+W4B-16	Worker 4B	High	VERIFIED FIXED	win-lost	Win lost when he left during the celebration	Joined game, 29 Dec: worker 4B's own proof passes: repair/end.cjs and second/loss.cjs, gates 'end' and 'wins'
+W4B-17	Worker 4B	Medium	VERIFIED FIXED	question-gone	Bandejas: after a mistake the question did not come back	Joined game, 29 Dec: worker 4B's own proof passes: second/correction.cjs
+W4B-18	Worker 4B	Critical	VERIFIED FIXED	late-store	The store answered late, he signed up as new, all copies were lost	Joined game, 29 Dec: worker 4B's own proof passes: second/lateStore.cjs, gate 'direct' 4 of 4
+W4B-19	Worker 4B	Critical	VERIFIED FIXED	same-minute	Two restores in one minute: the first copy was overwritten	Joined game, 29 Dec: worker 4B's own proof passes: second/rollback.cjs as finalRestore, gate 3 of 3
 W3-O1	Worker 3	Low	STILL BROKEN	road-33-upper-figure	Road 33, third stretch, phone sideways: the head of the figure on the upper bridge is cut by the upper edge	Seen in the pictures of worker 3; the figure stands there for the eye only, nothing has to be read or touched. Cosmetic, left for later
 W3-O2	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-2-landing	Road 2, second and third stretch: is the edge where one lands after the water clear?	Road walked to its end in both directions and looked at: planks, bank and ring of the landing are clearly brighter than the water
 W3-O3	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-28-lane	Road 28: the middle lane has no paving of its own	Road walked to its end upright and looked at: three lanes of clearly different brightness
 W3-O4	Worker 3	Medium	NOT A DEFECT — WITH EVIDENCE	bursts-over-hero	Roads 2, 4, 5, 6, 14, 18, 20, 21, 24, 25, 26, 32, 34: bursts and rings are painted over the hero	The bursts last under a second and stand where something was hit or taken; the hero keeps his bright outline. Looked at on roads 2, 28 and 33; all 40 roads are walked to the end without a fall caused by it
 W3-O5	Worker 3	Low	NOT A DEFECT — WITH EVIDENCE	road-scenes-taste	Road 8, third and fourth stretch: many things move at once; light, depth and size of single scenes on 14 more roads	Road 8 looked at: hero, portal and goal are clear. The rest are remarks of taste, no wrong or hidden thing among them
-W4-01	Worker 4	Critical	UNVERIFIED	late-store	Second store answers late once: 400 words become 1	Three answers (there, not there, not known) in box.ts; a game that began blind is compared at the next start, the richer one wins. Same for rewards, save, PIN, all four players
-W4-02	Worker 4	Critical	UNVERIFIED	late-store	Advanced child treated as new; copies overwritten by the empty game	A page "your progress is saved, the phone does not answer yet" instead of the title page; a much richer copy moves aside, it is never overwritten
-W4-03	Worker 4	Critical	UNVERIFIED	w4-3	One damaged field: dark page at every start	heal.ts checks every field of save, words, rewards and diary and takes only the bad part from the copy; Wait.tsx Safe around the app
-W4-04	Worker 4	High	UNVERIFIED	w4-4	Update half uploaded or half loaded: dark page	sw.js never shows or keeps a page whose program is missing; quest.html shows a sign with a button and goes on trying
-W4-05	Worker 4	High	UNVERIFIED	w4-5	Old program runs again without signal, over the newer save	Own build first, then the newest
-W4-06	Worker 4	High	UNVERIFIED	stale-write	Two windows on a full phone: coins and sword lost	Each window looks before every write whether another one has written (familia.win…); covers rewards too
-W4-07	Worker 4	High	UNVERIFIED	clock-gifts	Unlimited daily gifts by turning the clock	Each date has one gift (visits)
-W4-08	Worker 4	High	UNVERIFIED	w4-8	Eight evenings with a wrong clock push out all real copies	Future dates are counted for themselves
-W4-09	Worker 4	High	UNVERIFIED	w4-9	Daily limit avoided by "new player", an older window, or never closing the app	Rules belong to the phone like the PIN; the limit is looked at on every return to the map; games he left count too; a limit set in another window counts at once
-W4-10	Worker 4	High	UNVERIFIED	w4-10	The list of recordings fails once: silent for the whole visit	Asked again after 1, 3, 10, 30 s, on reconnecting and at the next word
-W4-11	Worker 4	Medium	UNVERIFIED	w4-11	Question by ear without its recording: no way to know the word	After 3 s the word is written under the loudspeaker; not counted as hearing, no extra questions
-W4-12	Worker 4	Medium	UNVERIFIED	gear-owed	Armor from the 7th day or a full set never arrives	One account for all sources (gearDue/gearGot)
-W4-13	Worker 4	Medium	UNVERIFIED	camp-chest	Camp chest lost when he leaves the game	The chest is owed in the same write
-W4-14	Worker 4	Medium	UNVERIFIED	w4-14	Former child's copies offered to the new child as his own	Every game has a name of its own; former copies are marked with that child's animal
-W4-15	Worker 4	Medium	UNVERIFIED	w4-15	Erased progress returns	A mark is written first and honoured at the next start
-W4-16	Worker 4	Medium	UNVERIFIED	w4-16	Up to 12 s without any sign while pictures load	At most 6 s; a waiting sign and ✕ after 0.5 s; a late picture still replaces the word
-W4-17	Worker 4	Medium	UNVERIFIED	w4-17	Four players with 5,000 words do not fit	With 1 repaired the overflow is safe
-W4-18	Worker 4	Medium	UNVERIFIED	no-room-update	No room for the new cache: old program at every start	Answer first, store on the side; oldest pictures make room
-W4-19	Worker 4	Medium	UNVERIFIED	w4-19	Golden hour lasts a year; weeks in a row lost	Never longer than one golden hour; weeks come back with the real day
-W4-20	Worker 4	Medium	UNVERIFIED	w4-20	Damaged rewards or armor: pages do not open	As 3; the miles are divided
-W4-21	Worker 4	Low	UNVERIFIED	w4-21	A reward is written in steps; death in between gives half or double	atomic() in keep.ts: a note first, carried out at the next start
-W4-22	Worker 4	Low	UNVERIFIED	w4-22	Bread is gone although nothing was played	Eaten with the first answer
-W4-23	Worker 4	Low	UNVERIFIED	old-window	Older window shows old numbers; two new children share a place	The older window loads itself again; the place is taken only if still free
-W4-24	Worker 4	Low	UNVERIFIED	w4-24	Paintings of every game stay in memory	Above 150 MB, paintings not used since the last map are given back
-W4-25	Worker 4	Low	UNVERIFIED	w4-25	PIN: no pause after wrong tries	Five wrong: one minute, also after closing the game
-W4-S1	Worker 4	Low	UNVERIFIED	w4-S1	Owed chests were replaced instead of added	One owner of the list
-W4-S2	Worker 4	Low	UNVERIFIED	w4-S2	Death between the move into the second store and the removal lets the older entry win	A note says what lay there at the move
-W4-S3	Worker 4	Low	UNVERIFIED	w4-S3	A picture sheet that failed twice was given up for the visit	Asked again with a growing pause
-W4-S4	Worker 4	Low	UNVERIFIED	w4-S4	Armory opened sideways over a running road drew nothing (test hook only)	Smallest size
+W4-01	Worker 4	Critical	VERIFIED FIXED	late-store	Second store answers late once: 400 words become 1	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-02	Worker 4	Critical	VERIFIED FIXED	late-store	Advanced child treated as new; copies overwritten by the empty game	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-03	Worker 4	Critical	VERIFIED FIXED	w4-3	One damaged field: dark page at every start	Joined game, 29 Dec: worker 4's own suite passes: test-4/damaged.cjs (66 kinds of damage; cutting the save in the middle WITHOUT any copy still means starting again, as the worker wrote) and heal.ts
+W4-04	Worker 4	High	VERIFIED FIXED	w4-4	Update half uploaded or half loaded: dark page	Joined game, 29 Dec: worker 4's updates.cjs with the six real older programs v02 to v07: 58 ok, 0 faults, 16 scenarios
+W4-05	Worker 4	High	VERIFIED FIXED	w4-5	Old program runs again without signal, over the newer save	Joined game, 29 Dec: worker 4's updates.cjs with the six real older programs v02 to v07: 58 ok, 0 faults, 16 scenarios
+W4-06	Worker 4	High	VERIFIED FIXED	stale-write	Two windows on a full phone: coins and sword lost	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
+W4-07	Worker 4	High	VERIFIED FIXED	clock-gifts	Unlimited daily gifts by turning the clock	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs
+W4-08	Worker 4	High	VERIFIED FIXED	w4-8	Eight evenings with a wrong clock push out all real copies	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs
+W4-09	Worker 4	High	VERIFIED FIXED	w4-9	Daily limit avoided by "new player", an older window, or never closing the app	Joined game, 29 Dec: worker 4's own suite passes: test-4/players.cjs and more.cjs
+W4-10	Worker 4	High	VERIFIED FIXED	w4-10	The list of recordings fails once: silent for the whole visit	Joined game, 29 Dec: worker 4's own suite passes: test-4/network.cjs and first-ten.cjs
+W4-11	Worker 4	Medium	VERIFIED FIXED	w4-11	Question by ear without its recording: no way to know the word	Joined game, 29 Dec: worker 4's own suite passes: test-4/network.cjs and first-ten.cjs
+W4-12	Worker 4	Medium	VERIFIED FIXED	gear-owed	Armor from the 7th day or a full set never arrives	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs, transactions.cjs; test-4b/integration.mts
+W4-13	Worker 4	Medium	VERIFIED FIXED	camp-chest	Camp chest lost when he leaves the game	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs, transactions.cjs; test-4b/integration.mts
+W4-14	Worker 4	Medium	VERIFIED FIXED	w4-14	Former child's copies offered to the new child as his own	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
+W4-15	Worker 4	Medium	VERIFIED FIXED	w4-15	Erased progress returns	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
+W4-16	Worker 4	Medium	VERIFIED FIXED	w4-16	Up to 12 s without any sign while pictures load	Joined game, 29 Dec: worker 4's own suite passes: test-4/network.cjs and first-ten.cjs
+W4-17	Worker 4	Medium	VERIFIED FIXED	w4-17	Four players with 5,000 words do not fit	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-18	Worker 4	Medium	VERIFIED FIXED	no-room-update	No room for the new cache: old program at every start	Joined game, 29 Dec: worker 4's updates.cjs with the six real older programs v02 to v07: 58 ok, 0 faults, 16 scenarios
+W4-19	Worker 4	Medium	VERIFIED FIXED	w4-19	Golden hour lasts a year; weeks in a row lost	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs
+W4-20	Worker 4	Medium	VERIFIED FIXED	w4-20	Damaged rewards or armor: pages do not open	Joined game, 29 Dec: worker 4's own suite passes: test-4/damaged.cjs (66 kinds of damage; cutting the save in the middle WITHOUT any copy still means starting again, as the worker wrote) and heal.ts
+W4-21	Worker 4	Low	VERIFIED FIXED	w4-21	A reward is written in steps; death in between gives half or double	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-22	Worker 4	Low	VERIFIED FIXED	w4-22	Bread is gone although nothing was played	Joined game, 29 Dec: worker 4's own suite passes: test-4/transactions.cjs and more.cjs
+W4-23	Worker 4	Low	VERIFIED FIXED	old-window	Older window shows old numbers; two new children share a place	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
+W4-24	Worker 4	Low	VERIFIED FIXED	w4-24	Paintings of every game stay in memory	Joined game, 29 Dec: worker 4's performance.cjs: 11 ok, 0 faults; heap 22 to 26 MB between the 10th and the last round, 30 changes of player right
+W4-25	Worker 4	Low	VERIFIED FIXED	w4-25	PIN: no pause after wrong tries	Joined game, 29 Dec: worker 4's own suite passes: test-4/players.cjs and more.cjs
+W4-S1	Worker 4	Low	VERIFIED FIXED	w4-S1	Owed chests were replaced instead of added	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs, transactions.cjs; test-4b/integration.mts
+W4-S2	Worker 4	Low	VERIFIED FIXED	w4-S2	Death between the move into the second store and the removal lets the older entry win	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-S3	Worker 4	Low	VERIFIED FIXED	w4-S3	A picture sheet that failed twice was given up for the visit	Joined game, 29 Dec: worker 4's own suite passes: test-4/network.cjs and first-ten.cjs
+W4-S4	Worker 4	Low	VERIFIED FIXED	w4-S4	Armory opened sideways over a running road drew nothing (test hook only)	Joined game, 29 Dec: worker 4's own suite passes: test-4/turned.cjs
 W4-C01	Worker 4	Medium	UNVERIFIED	blind-check-clock.cjs	Existing check clock.cjs said "all right" when it was not: blind to unlimited gifts	four turns of the clock, one gift at most
 W4-C02	Worker 4	Medium	UNVERIFIED	blind-check-players.cjs	Existing check players.cjs said "all right" when it was not: blind to foreign armor in a save	compares armor too
 W4-C03	Worker 4	Medium	UNVERIFIED	blind-check-helping-hand.cjs	Existing check helping-hand.cjs said "all right" when it was not: blind to everything: always code 0	code 1
@@ -1058,6 +1059,8 @@ F-06	Final review	High	FIXED DURING FINAL REVIEW	recordings-not-all-heard	The ea
 F-07	Final review	Medium	FIXED DURING FINAL REVIEW	eye-button-invisible	The new eye button of the lesson (picture help without sound) was nearly invisible on the dark ground	White button, looked at on the phone sizes
 F-08	Final review	Medium	FIXED DURING FINAL REVIEW	gap-has-a-vowel	The recorder filled the hole in a sentence with a missing word ("David … pan en casa.") with a stray vowel	f5_clips.py says each side alone and puts 0.7 s of real silence between
 F-09	Final review	Medium	FIXED DURING FINAL REVIEW	village-counter-covers	Sideways, the counter "0/9" of a village lay on top of its first picture (all nine villages)	Counter stands under "Salir"; all nine villages looked at again at 741x323
+F-10	Final review	Medium	FIXED DURING FINAL REVIEW	chest-false-promise	Before the Cross a chest said in writing "¡Una pieza de armadura!" (never spoken) and gave fifteen coins; no armor ever came	The chest shows as a picture what is really given; page and giving ask the same question (armorComes). scripts/final/chest-look.cjs: coins before, armor after the Cross, both ways, 4 of 4; looked at
+F-11	Final review	High	FIXED DURING FINAL REVIEW	exam-debt	Joining fault (worker 1 + worker 4B): after three answers in a hard exam at stop 2, untaught words ("tribu", "alergia") entered his practice	games/exam.ts no longer marks a repeated word as "seen"; worker 4B's test second/placement.cjs and its gate
 F-R001	Final review	High	STILL BROKEN	clip:Descansa. La Ciudad Celestial te espera. Tú llegaste.	Recording «Descansa. La Ciudad Celestial te espera. Tú llegaste.»: the last vowel is not said (0.00)	The old recording is still installed
 F-R002	Final review	High	STILL BROKEN	clip:Falta uno: el Castillo de la Duda, al norte, tras el paso.	Recording «Falta uno: el Castillo de la Duda, al norte, tras el paso.»: the last vowel is not said (0.00)	The old recording is still installed
 F-R003	Final review	High	STILL BROKEN	clip:¡Hola! ¡Hola! ¡Tú eres nuevo! Yo soy Pip. Yo vivo aquí.	Recording «¡Hola! ¡Hola! ¡Tú eres nuevo! Yo soy Pip. Yo vivo aquí.»: the last vowel is not said (0.00)	The old recording is still installed

@@ -18,7 +18,7 @@ async function read(p){
  Object.assign(e,{days:6,chestsOpened:0,ink:10,words:{},goldenUntil:0,badges:[],setsDone:[],hist:{},milesTotal:0,miles:0,pendingChests:[]})
  delete e.revealed
  if(op==='first')e.pendingChests=[{kind:'first',type:'chest',reason:'test'}]
- if(op==='daily')e.lastDay='2026-06-01'
+ if(op==='daily'){e.lastDay='2026-06-01';e.visits=[]} // worker 4 remembers which days had their gift
  for(const id of ids)e.words[id]={e:1,c:0,m:0,g:[],h:'',lc:0,ret:0,r14:0,pk:1,col:Number(id!==ids.at(-1))}
  localStorage[k]=JSON.stringify(e);localStorage[s]=JSON.stringify(v)
  const rand=Math.random;Math.random=()=>rand()*.1

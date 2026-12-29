@@ -1,0 +1,8 @@
+// EVERY CARD HE WINS CAN BE SEEN IN THE ALBUM (W4B-15). Sentences of the train, forms and look-alikes are answered like words, but have no place in the album: they must never "win" a card.
+//   bun scripts/final/ghost-cards.mts          (worker 4B's own proof, second/rail.cjs, compares pictures of one fixed sentence and can no longer find it since the sentences were repaired)
+import { E, resetEngage } from "../../src/quest/engage/state"; import { maybeDrop, openChest, setPoolProvider, setRng } from "../../src/quest/engage/rewards";
+import { STATIONS, stationWords } from "../../src/quest/stations"; import { ALL_WORDS, BY_ID } from "../../src/quest/words";
+const album = new Set(STATIONS.flatMap((_, i) => stationWords(i).map((w) => w.id))), ids = Object.keys(BY_ID), strange = ids.filter((id) => !album.has(id)); let seed = 7, bad = 0, won = 0;
+const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296); setPoolProvider?.((() => ALL_WORDS) as never);
+for (const id of [...strange, ...ids.filter((_, i) => i % 23 === 0)]) for (const chest of [false, true]) { resetEngage(); setRng(() => rnd() * 0.3); for (const g of chest ? openChest("milestone") : [maybeDrop(id)]) if (g?.type === "card") { won++; if (!album.has(g.id)) { bad++; console.log("FAULT a card nobody can see:", g.id, "for", id); } } for (const k of Object.keys(E().words)) if (E().words[k].col && !album.has(k)) { bad++; console.log("FAULT counted, not in the album:", k); } }
+console.log(`${strange.length} sentences and forms outside the album, ${won} cards won, ${bad} that nobody can see`); process.exit(bad || !won || !strange.length ? 1 : 0);
