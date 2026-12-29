@@ -55,3 +55,31 @@ The contract runs simulated time and includes internal solutions. touch-levels u
 | arcoiris | 8 | Bridge gaps with arcs. Strong backgrounds. Early open sky and distant floating targets need a direction cue. |
 | pompas | 7 | Trap enemies in bubbles. Choice row is separate but tiny above platforms sideways. |
 | nieve | 7 | Freeze enemies across tiers. Clear warm/cool enemies, snow and player blend during early upright ice scenes. |
+| selva | 8 | Shoot and climb toward the high target. Layered scenery helps. Wide view leaves a long distance to the first objects. |
+| empuja | 7 | Push crates through tight turns. Varied floor plans. Text competes with route reading at sideways 4 and 10. |
+| piedras | 9 | Jump to the spoken stepping stone. Strong distinction between logs, ice and leaves. The landing reads immediately. |
+| honda | 8 | Sling shots at suspended targets. Great giant silhouette. Check visibility of the thin aiming guide on snow. |
+| ladrillos | 9 | Bounce through a fortress. Distinct silhouettes and paddle contrast. Sideways ball deserves close tracking. |
+| buscaminas | 6 | Reveal tiles by probing a marked spot. Starting beacon visible, rest of grid nearly uniform. No question before interaction. |
+| bombas | 7 | Blast a route through crates. Strong maze variation, competing counters. Upright 4 lower right enemy behind controls. |
+| flipper | 8 | Bounce toward a guarded target. Clear flippers and enemy. Short sideways field compresses bounce distance. |
+| misiles | 7 | Defend marked houses. Clear silhouettes but similar action icons. Golden banner brushes second house at 2. |
+| laberinto | 7 | Find chests among ghosts. Strong landmarks. At sideways 5 little separation between white clothes and ice. |
+| calle | 6 | Cross traffic and logs. At sideways 1 starting character ring cut by edge. At upright 7 a sign overlaps the upper counter. |
+| serpiente | 8 | Steer a growing tail to pictures. New hazards are easy to spot. Low contrast of green head on first field. |
+| comecocos | 8 | Trace a safe line of pellets. Layout changes read well, though corner spaces are tight on the last lava board. |
+| defensor | 7 | Rescue scattered people. Panorama and radar support pursuit. Prompts not yet shown, and some bright skies swallow the hull. |
+| aviones | 8 | Fly toward parachutes while firing. Clear silhouettes. Clouds obscure the approach around 5. |
+| capsulas | 8 | Squeeze through a winding cave and choose a gate. Vertical answers work well. Sideways targeting ring looks oval. |
+| modulo | 7 | Break through colored barriers with an orb. Contrast good, upright lower sign close to thumb and right edge. |
+| campanas | 8 | Keep a bell aloft below word clouds. Bold clouds, varied skies. At 10 the armor effect hides one answer. |
+| rayo | 6 | Line up a beam with moving signs. The left meaning runs under the center one in the upright 4 sample. |
+| tunel | 8 | Pivot between radial spokes. Strong center and new backdrops. Sideways rotation of labels deserves tracking. |
+| ciempies | 7 | Shoot through moving segments. Easy to locate answer row. Red swarm competes with lava at 9. |
+| meteoros | 8 | Turn and thrust between rocks. Strong silhouettes and wide gaps. Faint aim line over mountains. |
+| neon | 7 | Chase moving targets with a ship. Clear motion trails. At upright 4 two neighboring written borders overlap. |
+| escuadron | 8 | Fight through shifting formation waves. Balanced silhouettes, text plates touch at upright 7. |
+
+**Visual totals** · Personally reviewed all 110 sheets, 55 games × 10 levels × 2 orientations, 1,100 distinct renders. [Diagnostic log](test-evidence-2/glass.jsonl) records 1,100 play screens with fonts loaded, no page or HTTP errors, 324 long-word fixtures. The adapted luminance check flagged no blank among 3,028 sampled plate regions. It cannot establish readability. No plate measurement on 120 frames (Carriles, Vuelo, Escalada, Frases, Buscaminas, Defensor). No claim of complete gameplay or every question state from these frames. Run glass.cjs with OUT set to a fresh working folder, then sheets.py with that folder and a sheet destination. Baseline type check clean.
+
+**Shared layers** · [Justa 10](test-evidence-2/detail/justa-p-10.jpg) and [Misiles 2](test-evidence-2/detail/misiles-p-2.jpg) show the golden-hour ribbon over the field. EngageUI.tsx GoldenRibbon uses a fixed bottom offset for its first 3.5 s. [Zona 10](test-evidence-2/detail/zona-p-10.jpg) and [Parejas 10](test-evidence-2/detail/parejas-l-10.jpg) show the guard animation over an answer. Guards.tsx overlays the helmet for one second. Diagnostic launches switch inventory between levels, so this does not prove frequency in ordinary play. Recommend testing these after earning the hour and taking damage, then moving the overlays to reserved space. Invasores, Zona, Rayo, Neón and Escuadrón show touching or overlapping boards in stepped samples. Shared draw.ts roomFor smooths over real milliseconds and relies on the previous frame. Check at real speed before classifying persistence. No shared file edits.
