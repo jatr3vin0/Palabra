@@ -145,9 +145,17 @@ New tool: `scripts/inspect/all-sizes.cjs <WxH> <folder>` shows all 55 games on o
 
 **After all these changes:** levels 1, 5 and 10 of all 55 games again: upright 1,673 passed, 0 failed; sideways 1,673 passed, 0 failed. The runs over all ten levels were made just before the layout changes.
 
+## Worker 1, the family branch (29 December 2026)
+
+| What the worker did | Checked | Now |
+|---|---|---|
+| Conecta: the loudspeaker of a missed word comes back | `wire-retry.cjs`, all ten levels both ways | joined |
+| Frases: two wagons never sound alike | `train-cue.cjs`, all ten levels both ways | joined with the Spanish syllables of the main branch |
+| open point: a sign on path 3 repeated the word of the bar | followed: every word without a painting did that, in games, paths and opening lesson | repaired by the main session (family year, rows 58 to 62) |
+
 ## Still open
 
 | Point | What it needs |
 |---|---|
-| 458 lines to record (80 sentences, 136 wrong strong syllables, new and missing lines) | the owner starts the Google notebook; until then the strict voice check is red and there is no new phone link |
+| ~~458 lines to record~~ | done 28 Dec: 13,236 of 13,236 lines recorded and checked |
 | the last word on the recordings | a native Mexican speaker |
