@@ -279,7 +279,7 @@ crayola	8	A1	crayola	crayon	cra-yo-la	Dibujo con una crayola roja.		dibujo con	u
 uno	9	A0	uno	one	u-no		noExample		
 dos	9	A0	dos	two	dos	Dos cabezas saben más que una.		más que	cabezas saben una
 tres	9	A0	tres	three	tres	Tengo tres hermanos.		tengo	hermanos
-cuatro	9	A0	cuatro	four	cua-tro	Mi primo ya tiene cuatro años.	reuse,MX,later	mi primo ya tiene años	
+cuatro	9	A0	cuatro	four	cua-tro	Mi primo ya tiene cuatro años.	reuse,later	mi primo ya tiene años	
 cinco	9	A0	cinco	five	cin-co	Estará de vuelta a las cinco.	later	de vuelta a	estará las
 seis	9	A0	seis	six	seis	Tiene un perro y seis gatos.		tiene	un y gatos
 siete	9	A0	siete	seven	sie-te	Ven aquí antes de las siete.		antes de	las
@@ -387,7 +387,7 @@ rana	10	B2	rana	frog	ra-na	El príncipe fue convertido en rana.	later	el prínci
 tortuga	10	B1	tortuga	turtle, tortoise	tor-tu-ga	Nosotros encontramos una tortuga en el jardín.	later	nosotros en el	encontramos una
 elefante	10	B1	elefante	elephant	e-le-fan-te	Un elefante es un animal enorme.	later	es animal enorme	un un
 chanclas	10	A1	chanclas	flip-flops	chan-clas	Uso chanclas en la playa.		uso en	la
-carrusel	10	A1	carrusel	carousel	ca-rru-sel	Los niños suben al carrusel.	MX	al	los niños suben
+carrusel	10	A1	carrusel	carousel	ca-rru-sel	Los niños suben al carrusel.		al	los niños suben
 mecedora	10	A1	mecedora	rocking chair	me-ce-do-ra	Mi abuela está en la mecedora.	later	mi está en	la
 colador	10	A1	colador	strainer	co-la-dor	Lavo el arroz en el colador.	later	el en el	lavo
 fregadero	10	A1	fregadero	kitchen sink	fre-ga-de-ro	Los platos están en el fregadero.	later	están en el	los platos
@@ -455,13 +455,13 @@ reir	11	A2	reír	to laugh	re-ír	Algunas de las niñas se rieron.	surface	de	alg
 nadar	11	B1	nadar	to swim	na-dar	A veces nadamos en el lago.	surface,later	a en el	veces nadamos
 cocinar	11	A2	cocinar	to cook	co-ci-nar	Ella tendrá que cocinar para todos.		que para	tendrá todos
 lavar	11	B1	lavar	to wash	la-var	Ella quería lavar la ropa sucia.			quería la sucia
-subibaja	11	A1	subibaja	seesaw	su-bi-ba-ja	Los niños juegan en el subibaja.	MX	en el	los niños juegan
+subibaja	11	A1	subibaja	seesaw	su-bi-ba-ja	Los niños juegan en el subibaja.		en el	los niños juegan
 trineo	11	A1	trineo	sled	tri-ne-o	El trineo baja por la colina nevada.	later	el por nevada	la
 fleco	11	A1	fleco	bangs, fringe	fle-co	La niña tiene fleco.		tiene	la
 coleta	11	A1	coleta	ponytail	co-le-ta	Ella lleva una coleta.			una
 guayaba	11	A1	guayaba	guava	gua-ya-ba	La guayaba huele muy bien.		muy bien	la huele
-diecisiete	12	A0	diecisiete	seventeen	die-ci-sie-te	Ella tendrá diecisiete años en febrero.	MX	en	tendrá
-veinte	12	A0	veinte	twenty	vein-te	Ella tiene más de veinte años.	MX,later	tiene más de	
+diecisiete	12	A0	diecisiete	seventeen	die-ci-sie-te	Ella tendrá diecisiete años en febrero.		en	tendrá
+veinte	12	A0	veinte	twenty	vein-te	Ella tiene más de veinte años.	later	tiene más de	
 cero	12	A0	cero	zero	ce-ro		noExample		
 febrero	12	A0	febrero	February	fe-bre-ro	Aquí hace mucho frío en febrero.		mucho en	hace
 hace sol	12	A0	hace sol	the sun is out	ha-ce sol		noExample		
@@ -472,7 +472,7 @@ seco	12	A0	seco	dry	se-co	Esta ropa por fin está seca.	surface,reuse,later	esta
 primavera	12	A0	primavera	spring	pri-ma-ve-ra	Él planta girasoles en la primavera.	sameEN,reuse	en	girasoles la
 cómo	12	A0	cómo	how	có-mo	¿Cómo te llamas?			te llamas
 diciembre	12	A0	diciembre	December	di-ciem-bre		noExample		
-cuándo	12	A0	cuándo	when	cuán-do	¿Cuándo es tu cumpleaños?	sameEN,MX,later	es tu cumpleaños	
+cuándo	12	A0	cuándo	when	cuán-do	¿Cuándo es tu cumpleaños?	sameEN,later	es tu cumpleaños	
 tengo	12	A0	tengo	I have	ten-go		noExample		
 dice	12	A0	dice	says	di-ce		noExample		
 comprar	12	A2	comprar	to buy	com-prar	Al final, ¿qué zapatos te compraste?	surface,later	al final zapatos	te compraste
@@ -526,7 +526,7 @@ principe	12	B1	príncipe	prince	prín-ci-pe	El príncipe estaba perdido en el bo
 princesa	12	B1	princesa	princess	prin-ce-sa	Ella soñó que era una princesa.	reuse	que	soñó una
 soldado	12	A2	soldado	soldier	sol-da-do	Los soldados avanzaron hacia la ciudad.	surface,reuse	hacia	los soldados avanzaron la
 ladron	12	B1	ladrón	thief	la-drón	Ojo con los ladrones por aquí.	surface	con por	los ladrones
-amigo	12	A1	amigo	friend	a-mi-go	Algunos amigos míos hablan bien inglés.	sameEN,surface,reuse,MX	bien inglés	algunos amigos míos hablan
+amigo	12	A1	amigo	friend	a-mi-go	Algunos amigos míos hablan bien inglés.	sameEN,surface,reuse	bien inglés	algunos amigos míos hablan
 espantapajaros	12	A1	espantapájaros	scarecrow	es-pan-ta-pá-ja-ros	El espantapájaros cuida el maíz.		el el	cuida
 esquites	12	A1	esquites	corn in a cup	es-qui-tes	Los esquites llevan queso y limón.			los llevan y
 bolillo	12	A1	bolillo	bread roll	bo-li-llo	Compro un bolillo caliente.		compro	un
@@ -614,7 +614,7 @@ excavadora	13	A1	excavadora	excavator	ex-ca-va-do-ra	La excavadora hace un hoyo 
 motoneta	13	A1	motoneta	scooter	mo-to-ne-ta	Mi papá tiene una motoneta azul.		mi	una
 abrelatas	13	A1	abrelatas	can opener	a-bre-la-tas	¿Dónde está el abrelatas?		el	
 cucharon	13	A1	cucharón	ladle	cu-cha-rón	Sirvo la sopa con el cucharón.		con el	sirvo la
-bien	14	A1	bien	well, good	bien	Algunos amigos míos hablan bien inglés.	reuse,MX	inglés	algunos amigos míos hablan
+bien	14	A1	bien	well, good	bien	Algunos amigos míos hablan bien inglés.	reuse	inglés	algunos amigos míos hablan
 mal	14	A1	mal	bad, badly	mal		noExample		
 vamos	14	A0	vamos	let's go / we go	va-mos		noExample		
 delante	14	A1	delante	in front of	de-lan-te	Hay un jardín delante de nuestra casa.		de nuestra	un
@@ -641,7 +641,7 @@ pintar	14	B1	pintar	to paint	pin-tar	A mí también me gusta pintar.		a	mí me g
 dibujar	14	B1	dibujar	to draw	di-bu-jar	¿Has dibujado un animal alguna vez?	surface	vez	has dibujado un alguna
 viajar	14	A2	viajar	to travel	via-jar	A mucha gente le gusta viajar.		a gente	mucha le gusta
 volar	14	A2	volar	to fly	vo-lar		noExample		
-pelear	14	B1	pelear	to fight	pe-le-ar	Los niños no deben pelear.	sameEN,MX		los niños deben
+pelear	14	B1	pelear	to fight	pe-le-ar	Los niños no deben pelear.	sameEN		los niños deben
 descansar	14	A2	descansar	to rest	des-can-sar	Debes descansar después de hacer ejercicio.	sameEN,reuse	de ejercicio	debes
 orar	14	B2	orar	to pray	o-rar	Vamos a orar juntos.	sameEN	a	juntos
 semana	14	A1	semana	week	se-ma-na	Aprendí mucho este fin de semana.	reuse	fin de	aprendí
@@ -727,7 +727,7 @@ valle	15	A1	valle	valley	va-lle		noExample
 rama	15	B1	rama	branch	ra-ma	El gato se escondió entre las ramas.	surface	el	se escondió las ramas
 raiz	15	A2	raíz	root	ra-íz	El árbol tiene raíces largas.	surface	el	raíces largas
 semilla	15	B1	semilla	seed	se-mi-lla		noExample		
-arena	15	A2	arena	sand	a-re-na	Los niños juegan en la arena.	MX	en	los niños juegan la
+arena	15	A2	arena	sand	a-re-na	Los niños juegan en la arena.		en	los niños juegan la
 aire	15	A2	aire	air	ai-re	Deja entrar algo de aire fresco.	reuse,later	algo de fresco	deja
 humo	15	B1	humo	smoke	hu-mo	No hay humo sin fuego.		sin	
 sombra	15	A2	sombra	shadow, shade	som-bra	Ellos se escondieron en las sombras.	surface	en	ellos se escondieron las sombras
@@ -793,7 +793,7 @@ novia	16	A2	novia	girlfriend	no-via		noExample
 cree	16	A1	cree	believes	cre-e		noExample		
 nadie	16	A1	nadie	nobody	na-die	No hay nadie en la casa.			la
 cuántos	16	A1	cuántos	how many	cuán-tos		noExample		
-plaza	16	A1	plaza	square, plaza	pla-za	Los niños juegan en la plaza.	MX		los niños juegan la
+plaza	16	A1	plaza	square, plaza	pla-za	Los niños juegan en la plaza.			los niños juegan la
 viaje	16	A1	viaje	journey, trip	via-je	Hicieron un viaje a la capital.	reuse	capital	hicieron un la
 precio	16	A1	precio	price	pre-cio	El precio del aceite está aumentando.			del aumentando
 barato	16	A1	barato	cheap, inexpensive	ba-ra-to	Este pan es barato.			
@@ -808,7 +808,7 @@ tía	16	A1	tía	aunt	tí-a	Ella se parece a su tía.			se parece
 idea	16	A2	idea	idea	i-de-a	Creo que es una buena idea.			creo una buena
 nuestra	16	A1	nuestra	our	nues-tra		sameEN,noExample		
 amable	16	A1	amable	kind	a-ma-ble	Ella es muy amable con nosotros.	sameEN	nosotros	
-cumpleanos	16	A2	cumpleaños	birthday	cum-ple-a-ños	Hoy es mi cumpleaños.	MX		
+cumpleanos	16	A2	cumpleaños	birthday	cum-ple-a-ños	Hoy es mi cumpleaños.			
 es	16	A0	es	he / she / it is	es		noExample		
 con	16	A1	con	with	con		noExample		
 sin	16	A1	sin	without	sin	Ella no puede vivir sin él.			puede
@@ -890,7 +890,7 @@ te levantas	18	A1	te levantas	you get up	te le-van-tas		noExample
 me lavo	18	A1	me lavo	I wash myself	me la-vo		noExample		
 me despierto	18	A1	me despierto	I wake up	me des-pier-to		noExample		
 me duele	18	A1	me duele	it hurts me / I have	me due-le		noExample		
-primo	18	A1	primo	cousin	pri-mo	Mi primo ya tiene cuatro años.	sameEN,reuse,MX		
+primo	18	A1	primo	cousin	pri-mo	Mi primo ya tiene cuatro años.	sameEN,reuse		
 mis	18	A1	mis	my	mis		sameEN,noExample		
 nuestros	18	A1	nuestros	our	nues-tros		sameEN,noExample		
 generoso	18	A1	generoso	generous	ge-ne-ro-so	Son generosos con su dinero.	surface		son generosos
@@ -939,7 +939,7 @@ texto	18	A1	texto	text	tex-to	¿De qué se trata ese texto?			se trata
 metro	18	A1	metro	meter; subway	me-tro	Voy en metro.			
 siguiente	18	A1	siguiente	next, following	si-guien-te	Me bajo en la siguiente estación.		estación	me la
 comenzar	18	A1	comenzar	to begin	co-men-zar		sameEN,noExample		
-alguno	18	A1	alguno	some, any	al-gu-no	Algunos amigos míos hablan bien inglés.	surface,reuse,MX		algunos amigos míos hablan
+alguno	18	A1	alguno	some, any	al-gu-no	Algunos amigos míos hablan bien inglés.	surface,reuse		algunos amigos míos hablan
 companero	18	A1	compañero	companion, classmate	com-pa-ñe-ro	Él es mi compañero de clase.			
 momento	18	A1	momento	moment	mo-men-to	Ellos eran libres en aquel momento.	reuse	aquel	ellos eran libres
 perfecto	18	A1	perfecto	perfect	per-fec-to	Mi hermana tiene una vista perfecta.	surface		una perfecta
@@ -988,7 +988,7 @@ jefe	18	A1	jefe	boss, chief	je-fe	Es el jefe de mi departamento.
 comunidad	18	A1	comunidad	community	co-mu-ni-dad		noExample		
 consejo	18	A2	consejo	advice, council	con-se-jo	Deberías seguir el consejo del médico.	reuse		deberías del
 suerte	18	A1	suerte	luck	suer-te	Hoy es mi día de suerte.			
-menor	18	A1	menor	younger, smaller, minor	me-nor	Mi hermano menor tiene seis años.	MX		
+menor	18	A1	menor	younger, smaller, minor	me-nor	Mi hermano menor tiene seis años.			
 vista	18	A1	vista	sight, view	vis-ta	Es una buena vista desde aquí.			una buena
 andar	18	A1	andar	to walk	an-dar	A mi abuelo le gusta andar.	sameEN		le gusta
 acordeon	18	A2	acordeón	accordion	a-cor-de-ón	Mi tío toca el acordeón.		tío	
@@ -1481,7 +1481,7 @@ maquina	22	A2	máquina	machine	má-qui-na	¿Me enseñarías cómo utilizar esa m
 combate	22	B1	combate	fight, combat	com-ba-te	El combate duró una semana.			duró una
 desastre	22	B1	desastre	disaster	de-sas-tre		noExample		
 metal	22	B1	metal	metal	me-tal		sameEN,noExample		
-desaparecer	22	A2	desaparecer	to disappear	de-sa-pa-re-cer	Su hijo desapareció hace siete años.	surface,MX		desapareció hace
+desaparecer	22	A2	desaparecer	to disappear	de-sa-pa-re-cer	Su hijo desapareció hace siete años.	surface		desapareció hace
 indice	22	A2	índice	index; forefinger	ín-di-ce		noExample		
 columna	22	B1	columna	column	co-lum-na	La columna es de piedra.			la
 instrumento	22	B1	instrumento	instrument	ins-tru-men-to	¿Cuál es tu instrumento musical preferido?			preferido
@@ -1542,7 +1542,7 @@ evolucion	23	B1	evolución	evolution	e-vo-lu-ción	Él no cree en la evolución.
 anterior	23	A1	anterior	previous	an-te-rior		sameEN,noExample		
 temporal	23	B1	temporal	temporary; storm	tem-po-ral	El temporal duró dos días.			duró días
 pendiente	23	B1	pendiente	slope; pending	pen-dien-te		noExample		
-curioso	23	B1	curioso	curious	cu-rio-so	Los niños pequeños eran muy curiosos.	surface,MX		los niños pequeños eran curiosos
+curioso	23	B1	curioso	curious	cu-rio-so	Los niños pequeños eran muy curiosos.	surface		los niños pequeños eran curiosos
 significar	23	A1	significar	to mean	sig-ni-fi-car	Ella no significa nada para él.	surface		significa
 barra	23	B1	barra	bar, rod	ba-rra	Necesitamos una barra de hierro.		hierro	necesitamos una
 tension	23	B1	tensión	tension; blood pressure	ten-sión	El médico me tomó la tensión arterial.			me tomó la arterial
@@ -1571,7 +1571,7 @@ oportunidad	23	A2	oportunidad	opportunity	o-por-tu-ni-dad		noExample
 voluntario	23	B1	voluntario	volunteer; voluntary	vo-lun-ta-rio	Él se ofreció voluntario para ayudarla.			se ofreció ayudarla
 kilo	23	B1	kilo	kilo	ki-lo	El arroz se vende por kilos.	surface		se kilos
 competir	23	B1	competir	to compete	com-pe-tir	Diez equipos compitieron por el premio.	surface		equipos compitieron
-evento	23	A2	evento	event	e-ven-to	Ese evento sucedió hace quince años.	reuse,MX		sucedió hace
+evento	23	A2	evento	event	e-ven-to	Ese evento sucedió hace quince años.	reuse		sucedió hace
 album	23	B1	álbum	album	ál-bum	Aquí está su álbum de fotos.			fotos
 normal	23	A2	normal	normal	nor-mal	Solo quiero ser una persona normal.			una
 rosario	23	B1	rosario	rosary	ro-sa-rio		noExample		
@@ -1624,7 +1624,7 @@ turista	23	B1	turista	tourist	tu-ris-ta	Hay muchos turistas en la ciudad.	surfac
 elemento	23	A2	elemento	element	e-le-men-to		noExample		
 depender	23	A2	depender	to depend	de-pen-der	Depende de qué tan fuerte sea.	surface		depende sea
 comercial	23	A2	comercial	commercial	co-mer-cial		noExample		
-suceder	23	A2	suceder	to happen, to follow	su-ce-der	Ese evento sucedió hace quince años.	surface,reuse,MX		sucedió hace
+suceder	23	A2	suceder	to happen, to follow	su-ce-der	Ese evento sucedió hace quince años.	surface,reuse		sucedió hace
 calculo	23	B1	cálculo	calculation	cál-cu-lo		noExample		
 confesar	23	B1	confesar	to confess	con-fe-sar	Confesé haber robado el dinero.	surface		confesé robado
 africano	23	B1	africano	African	a-fri-ca-no		noExample		
@@ -1825,7 +1825,7 @@ ingeniero	25	A2	ingeniero	engineer	in-ge-nie-ro	Mi hermano se hizo ingeniero.			
 revelar	25	A2	revelar	to reveal	re-ve-lar	No puedo revelar mis fuentes.			puedo fuentes
 enganar	25	B1	engañar	to deceive	en-ga-ñar	A ella la engañó un amigo.	surface		la engañó un
 independiente	25	A2	independiente	independent	in-de-pen-dien-te	Mi abuela es una persona muy independiente.			una
-fabrica	25	A2	fábrica	factory	fá-bri-ca	La fábrica cerró hace diez años.	MX		la cerró hace
+fabrica	25	A2	fábrica	factory	fá-bri-ca	La fábrica cerró hace diez años.			la cerró hace
 palo	25	B1	palo	stick, pole	pa-lo	Mira aquel palo en la plaza.			la
 estadio	25	A2	estadio	stadium	es-ta-dio	El estadio estaba bastante tranquilo.			estaba
 distrito	25	A2	distrito	district	dis-tri-to		noExample		
@@ -1857,7 +1857,7 @@ tribu	25	B2	tribu	tribe	tri-bu	Una tribu vivía junto al río.			una vivía
 paseo	25	B1	paseo	walk, stroll	pa-se-o	Ahora no quiero dar un paseo.			un
 feria	25	B1	feria	fair	fe-ria	Compró dos caballos en la feria.			compró caballos la
 traje	25	B1	traje	suit	tra-je	Ella le hizo un nuevo traje.			le hizo un
-paquete	25	B1	paquete	package	pa-que-te	Cosas buenas vienen en paquetes pequeños.	surface,MX		cosas buenas vienen paquetes pequeños
+paquete	25	B1	paquete	package	pa-que-te	Cosas buenas vienen en paquetes pequeños.	surface		cosas buenas vienen paquetes pequeños
 regular	25	A2	regular	regular; to regulate	re-gu-lar		noExample		
 experto	25	A2	experto	expert	ex-per-to	Deja ese trabajo a los expertos.	surface		deja los expertos
 asiento	25	A2	asiento	seat	a-sien-to	Ella me encontró un buen asiento.	sameEN		me encontró un
@@ -2096,7 +2096,7 @@ residir	26	B2	residir	to reside	re-si-dir		noExample
 carnaval	26	B1	carnaval	carnival	car-na-val		noExample		
 juzgado	26	B1	juzgado	court	juz-ga-do		noExample		
 escrito	26	A2	escrito	written; writing	es-cri-to	Así es como lo queremos escrito.			lo queremos
-paraiso	26	B2	paraíso	paradise	pa-ra-í-so	La isla es un paraíso para los niños.	MX		la un los niños
+paraiso	26	B2	paraíso	paradise	pa-ra-í-so	La isla es un paraíso para los niños.			la un los niños
 derrota	26	B1	derrota	defeat	de-rro-ta		homograph,noExample		
 aplicar	26	A2	aplicar	to apply	a-pli-car	Hay que aplicar la crema dos veces.			la veces
 delicado	26	B1	delicado	delicate	de-li-ca-do	El vidrio es muy delicado.		vidrio	
@@ -2147,7 +2147,7 @@ examinar	27	B1	examinar	to examine	e-xa-mi-nar	El doctor comenzó a examinarla.	
 galeria	27	B1	galería	gallery	ga-le-rí-a	¿Dónde está la galería de arte más cercana?			la cercana
 necesidad	27	A2	necesidad	need	ne-ce-si-dad	No hay necesidad de tener miedo.			
 quimico	27	B1	químico	chemical	quí-mi-co		noExample		
-castigar	27	B1	castigar	to punish	cas-ti-gar	No castigue a los niños.	surface,MX		castigue los niños
+castigar	27	B1	castigar	to punish	cas-ti-gar	No castigue a los niños.	surface		castigue los niños
 intercambio	27	B1	intercambio	exchange	in-ter-cam-bio	Él es un estudiante de intercambio extranjero.			un
 salvaje	27	B1	salvaje	wild	sal-va-je	En el bosque viven animales salvajes.	sameEN,surface		viven animales salvajes
 atmosfera	27	B1	atmósfera	atmosphere	at-mós-fe-ra	La atmósfera rodea la Tierra.			la rodea la
@@ -2294,7 +2294,7 @@ simplemente	28	A2	simplemente	simply	sim-ple-men-te		noExample
 residuo	28	B2	residuo	residue	re-si-duo		noExample		
 campeonato	28	B1	campeonato	championship	cam-pe-o-na-to		noExample		
 superar	28	A2	superar	to overcome	su-pe-rar		sameEN,noExample		
-grave	28	A2	grave	serious, grave	gra-ve	Su carro resultó con graves daños.	surface,MX		resultó graves daños
+grave	28	A2	grave	serious, grave	gra-ve	Su carro resultó con graves daños.	surface		resultó graves daños
 insecto	28	B1	insecto	insect	in-sec-to	Fuimos al bosque a buscar insectos.	surface		fuimos insectos
 plazo	28	A2	plazo	deadline, term	pla-zo	El plazo acaba el lunes.			acaba
 formacion	28	A2	formación	training, formation	for-ma-ción		noExample		
@@ -2693,7 +2693,7 @@ pasear	30	B1	pasear	to go for a walk	pa-se-ar	A ella le gusta pasear conmigo.			
 cresta	30	B2	cresta	comb (of a rooster), crest	cres-ta		noExample		
 explorador	30	B2	explorador	explorer, scout	ex-plo-ra-dor	Los exploradores descubrieron un esqueleto en la cueva.	surface	esqueleto	los exploradores descubrieron un la
 apretar	30	B1	apretar	to squeeze, to tighten	a-pre-tar		noExample		
-adaptar	30	B1	adaptar	to adapt	a-dap-tar	Es difícil adaptar esta historia para niños.	sameEN,MX		niños
+adaptar	30	B1	adaptar	to adapt	a-dap-tar	Es difícil adaptar esta historia para niños.	sameEN		niños
 corredor	30	B1	corredor	runner, corridor	co-rre-dor	Algunos corredores beben agua mientras corren.	surface		algunos corredores beben corren
 amanecer	30	B1	amanecer	to dawn	a-ma-ne-cer		noExample		
 domicilio	30	B2	domicilio	address	do-mi-ci-lio		noExample		
@@ -2838,7 +2838,7 @@ arroyo	31	B1	arroyo	stream	a-rro-yo		noExample
 trozo	31	B1	trozo	piece	tro-zo	Dame un trozo de pan.	sameEN		dame un
 disenador	31	B1	diseñador	designer	di-se-ña-dor	¿Quién es tu diseñador de moda preferido?			preferido
 informativo	31	B1	informativo	news bulletin	in-for-ma-ti-vo		noExample		
-automovil	31	B1	automóvil	car	au-to-mó-vil	Su automóvil resultó con graves daños.	sameEN,MX		resultó graves daños
+automovil	31	B1	automóvil	car	au-to-mó-vil	Su automóvil resultó con graves daños.	sameEN		resultó graves daños
 criado	31	B1	criado	servant	cria-do		noExample		
 finca	31	B2	finca	farm	fin-ca	Él no tuvo dinero para comprar la finca.	sameEN		tuvo la
 micro	31	B1	micro	microphone; small bus	mi-cro	Habla por el micro.			habla
@@ -3121,7 +3121,7 @@ rayar	32	B1	rayar	to scratch	ra-yar		sameEN,noExample
 camarada	32	B2	camarada	comrade	ca-ma-ra-da		noExample		
 futbolista	32	B1	futbolista	footballer	fut-bo-lis-ta		noExample		
 maquinaria	32	B2	maquinaria	machinery	ma-qui-na-ria	Algo debe estar mal con la maquinaria.			debe la
-pinata	32	B2	piñata	piñata	pi-ña-ta	Los niños rompen la piñata.	MX		los niños rompen la
+pinata	32	B2	piñata	piñata	pi-ña-ta	Los niños rompen la piñata.			los niños rompen la
 atico	32	B2	ático	attic	á-ti-co		noExample		
 veneno	32	B1	veneno	poison	ve-ne-no	Esa planta tiene veneno.			
 vainilla	32	B2	vainilla	vanilla	vai-ni-lla	Me encanta el helado de vainilla.			me encanta
@@ -3355,7 +3355,7 @@ beisbol	33	B2	béisbol	baseball	béis-bol	A él le encanta el béisbol.			le enc
 quejarse	33	B1	quejarse	to complain	que-jar-se	Ella no hace más que quejarse.			hace
 carruaje	33	B2	carruaje	carriage	ca-rrua-je		sameEN,noExample		
 pavo	33	B2	pavo	turkey	pa-vo	Es el mejor pavo que he probado nunca.			he probado
-timido	33	B2	tímido	shy	tí-mi-do	Ella es tímida con los extraños.	surface,MX		tímida los extraños
+timido	33	B2	tímido	shy	tí-mi-do	Ella es tímida con los extraños.	surface		tímida los extraños
 institucional	33	B1	institucional	institutional	ins-ti-tu-cio-nal		noExample		
 silencioso	33	B2	silencioso	silent	si-len-cio-so		noExample		
 jubilacion	33	B1	jubilación	retirement	ju-bi-la-ción	¿Cuáles son tus planes para la jubilación?			cuáles son planes la
@@ -3606,7 +3606,7 @@ peon	35	B2	peón	pawn	pe-ón	Todos ustedes no son más que peones.	surface	usted
 espuma	35	B2	espuma	foam	es-pu-ma		noExample		
 reto	35	B1	reto	challenge	re-to	Estoy disfrutando mucho el reto.	sameEN		estoy disfrutando
 incienso	35	B2	incienso	incense	in-cien-so		noExample		
-tuberia	35	B2	tubería	pipe	tu-be-rí-a	Hubo daños a las tuberías.	sameEN,surface,MX		hubo daños las tuberías
+tuberia	35	B2	tubería	pipe	tu-be-rí-a	Hubo daños a las tuberías.	sameEN,surface		hubo daños las tuberías
 equipaje	35	B2	equipaje	luggage	e-qui-pa-je	Pon el equipaje en algún lugar.			pon algún
 etica	35	B2	ética	ethics	é-ti-ca		noExample		
 derramar	35	B2	derramar	to spill	de-rra-mar	Derramé mi café sobre la alfombra.	surface		derramé la
@@ -4097,7 +4097,7 @@ desgracia	37	B1	desgracia	misfortune	des-gra-cia		noExample
 arqueologia	37	B2	arqueología	archaeology	ar-que-o-lo-gí-a		noExample		
 calefaccion	37	B2	calefacción	heating	ca-le-fac-ción	Esta escuela no tiene calefacción.			
 contagiar	37	B2	contagiar	to infect, to spread	con-ta-giar		noExample		
-dictador	37	B2	dictador	dictator	dic-ta-dor	El dictador llegó al poder hace quince años.	MX		hace
+dictador	37	B2	dictador	dictator	dic-ta-dor	El dictador llegó al poder hace quince años.			hace
 historiador	37	B2	historiador	historian	his-to-ria-dor	Es un historiador.			un
 patricio	37	B2	patricio	patrician	pa-tri-cio		noExample		
 fragata	37	B2	fragata	frigate	fra-ga-ta		noExample		
@@ -4144,7 +4144,7 @@ depositar	37	B2	depositar	to deposit	de-po-si-tar		noExample
 envidiar	37	B2	envidiar	to envy	en-vi-diar	No debes envidiar a nadie.			debes
 nevar	37	B2	nevar	to snow	ne-var	Creo que va a nevar mañana.		va	creo
 microondas	37	B2	microondas	microwave	mi-cro-on-das	Jamás aprendí a usar un microondas.			aprendí un
-camionero	37	B2	camionero	truck driver	ca-mio-ne-ro	Su hermano llevaba treinta años siendo camionero.	MX		llevaba siendo
+camionero	37	B2	camionero	truck driver	ca-mio-ne-ro	Su hermano llevaba treinta años siendo camionero.			llevaba siendo
 abonar	37	B2	abonar	to fertilize; to pay	a-bo-nar	Esta es la mejor época para abonar los campos.			la los campos
 meseta	37	B2	meseta	plateau	me-se-ta		noExample		
 inspiracion	37	B1	inspiración	inspiration	ins-pi-ra-ción	¿Cuál es tu mayor fuente de inspiración?			
@@ -4281,7 +4281,7 @@ persistir	38	C2	persistir	to persist	per-sis-tir		noExample
 ahondar	38	C2	ahondar	to delve deeper	a-hon-dar		noExample		
 la mesura	38	C2	la mesura	moderation	la me-su-ra		noExample		
 la mansedumbre	38	C2	la mansedumbre	meekness	la man-se-dum-bre		noExample		
-siglo	38	B1	siglo	century	si-glo	Un siglo tiene cien años.	MX		un
+siglo	38	B1	siglo	century	si-glo	Un siglo tiene cien años.			un
 el desasosiego	38	C2	el desasosiego	restlessness	el de-sa-so-sie-go		noExample		
 la avaricia	38	C2	la avaricia	avarice	la a-va-ri-cia		noExample		
 pagina	38	B1	página	page	pá-gi-na	Ponga una marca en esta página.			ponga una
@@ -4595,7 +4595,7 @@ peral	40	B2	peral	pear tree	pe-ral		noExample
 cosquillas	40	B2	cosquillas	tickles	cos-qui-llas		noExample		
 brazalete	40	B2	brazalete	bracelet	bra-za-le-te		sameEN,noExample		
 regulador	40	B1	regulador	regulator	re-gu-la-dor		noExample		
-bacalao	40	B2	bacalao	cod	ba-ca-la-o	Los niños odian el aceite de hígado de bacalao.	MX		los niños odian
+bacalao	40	B2	bacalao	cod	ba-ca-la-o	Los niños odian el aceite de hígado de bacalao.			los niños odian
 sediento	40	B2	sediento	thirsty	se-dien-to	He bebido agua porque estaba sediento.			he bebido estaba
 comoda	40	B2	cómoda	chest of drawers	có-mo-da		noExample		
 interprete	40	B1	intérprete	interpreter	in-tér-pre-te	Hice de intérprete en la reunión.			hice la
@@ -4629,7 +4629,7 @@ limpiador	40	B2	limpiador	cleaner	lim-pia-dor		noExample
 pegajoso	40	B2	pegajoso	sticky	pe-ga-jo-so		noExample		
 lavadero	40	B2	lavadero	washing place	la-va-de-ro		noExample		
 garbanzo	40	B2	garbanzo	chickpea	gar-ban-zo		noExample		
-resbaladilla	40	B2	resbaladilla	playground slide	res-ba-la-di-lla	Los niños suben a la resbaladilla.	MX		los niños suben la
+resbaladilla	40	B2	resbaladilla	playground slide	res-ba-la-di-lla	Los niños suben a la resbaladilla.			los niños suben la
 barbilla	40	B2	barbilla	chin	bar-bi-lla		noExample		
 melena	40	B2	melena	mane, long hair	me-le-na	El león tiene una melena grande.			una
 monedero	40	B2	monedero	coin purse	mo-ne-de-ro	Ella encontró el monedero debajo del escritorio.			encontró del
@@ -4851,7 +4851,7 @@ maniobra	41	B2	maniobra	maneuver	ma-nio-bra		noExample
 internar	41	B2	internar	to admit, to commit	in-ter-nar	Van a internar al enfermo.			
 celo	41	B1	celo	zeal; heat (animals)	ce-lo		noExample		
 tematica	41	B2	temática	theme, subject matter	te-má-ti-ca		noExample		
-demandar	41	B1	demandar	to sue, to demand	de-man-dar	Ella lo demandó por daños.	surface,MX		lo demandó daños
+demandar	41	B1	demandar	to sue, to demand	de-man-dar	Ella lo demandó por daños.	surface		lo demandó daños
 ocasionar	41	B2	ocasionar	to cause	o-ca-sio-nar	Quiero averiguar qué ocasionó el problema.	sameEN,surface		ocasionó
 asegurado	41	B2	asegurado	insured	a-se-gu-ra-do	El equipaje está asegurado.			
 trastorno	41	B2	trastorno	disorder	tras-tor-no		sameEN,noExample		

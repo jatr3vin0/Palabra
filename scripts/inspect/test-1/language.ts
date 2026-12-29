@@ -40,7 +40,7 @@ for(const w of bank){
  if(!(' '+t.join(' ')+' ').includes(' '+tokens(k).join(' ')+' '))f.push("surface")
  if(ref[s.es]?.length>1)f.push("reuse")
  if(!s.en||s.es.normalize()!==s.es||/  |^ | $|\s[,.!?]/.test(s.es)||/\?/.test(s.es)!==/¿/.test(s.es)||/!/.test(s.es)!==/¡/.test(s.es))f.push("punct")
- if(/\b(vosotros|vosotras|vuestro|vuestra|sois|habéis|tenéis|os|coger|cogió|coge|vos|ordenador|zumo|chaqueta|bañera|vale|coche|patatas?|móvil|calcetines|ducha|autobús|setas?|conducir|platicar|corregid)\b|[áéí]is\b/iu.test(s.es))f.push("MX")
+ if(/(?<!\p{L})(vosotros|vosotras|vuestro|vuestra|sois|habéis|tenéis|os|coger|cogió|coge|vos|ordenador|zumo|chaqueta|bañera|vale|coche|patatas?|móvil|calcetines|ducha|autobús|setas?|conducir|platicar|corregid)(?!\p{L})|[áéí]is(?!\p{L})/iu.test(s.es))f.push("MX")
  if(t.length>9||s.es.length>60)f.push("long")
  later=t.filter(x=>wordsBy[x]?.every(y=>y.st>w.st))
  unmapped=t.filter(x=>!wordsBy[x])

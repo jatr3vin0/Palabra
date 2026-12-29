@@ -16,7 +16,6 @@ Starting revision `cb5114313fc8811db2dae185b7e0b58c53b890fd` on origin/path-link
 
 The existing all-pictures check tests downloads and fingerprints. pictures.cjs samples presentation modes. lesson-cards.cjs suppresses art to test textual fallback. blanked.cjs checks the speech guard. check-words checks references and counts. Prior exam-look samples formats and uses a coordinate oracle. The family and guess scripts model responses. None establishes independent comprehension in children. This inspection does not repeat the annual simulation, ordinary game wins or full technical voice verification.
 
-Progress record. Pending checks carry no pass.
 
 ## Coverage and learning experiments
 
@@ -33,35 +32,6 @@ Frozen lock install, then `bash scripts/build-static.sh` produced 14,855 files. 
 
 Learning controls in learning.json include a skipped practice, a correction, one hard overdue word, a miss and overdue backlogs at 100, 500, 1,000, 2,500 and 4,999 synthetic cards. Raw room falls to zero under large backlogs. The daily exception in store.roomNow is separate. Of 100 words guessed daily for 60 probes, nine ever received credit in the four-choice condition and zero retained it at the end. The two-choice control had zero. No actual acquisition is inferred. These are focused API calls without live scheduling. The exam-labelled API probe changes activity before its last answer.
 
-Recorded 500 blind readings and scored both orientations of all five exams
-
-Recorded 1,000 blind readings and corrected the test oracle for single-category score floors
-
-Recorded 1,500 blind readings
-
-Recorded 2,000 blind readings
-
-Recorded 2,500 blind readings
-
-Recorded 3,000 blind readings
-
-Recorded 3,500 blind readings
-
-Locked all 3,938 blind readings before revealing tile identities
-
-Graded 500 pictures at phone scale with replacement directions
-
-Graded 1,000 pictures at phone scale
-
-Graded 1,500 pictures at phone scale
-
-Graded 2,000 pictures at phone scale
-
-Graded 2,500 pictures at phone scale
-
-Graded 3,000 pictures at phone scale
-
-Graded all 3,938 unique picture cells including 269 priority redraw candidates
 
 ## Listening by ear
 
@@ -74,4 +44,22 @@ I listened to the existing recordings listed in listening.tsv via in-memory deco
 |High • A1-19, 37, 50|Batches 11, 28, 29. Listen at aquellos días (repeated días), habíase perdido (cuts off around per), habiendo trabajado (sounds like traba). A1-19 takes roughly 45 seconds to reach the missing word.|A child loses parts of the sentence or taps before hearing the cue. Likely long synthetic segments. Validate at phrase boundaries, use shorter excerpts, preserve the source text.|Three prominent dropped/repeated passages among 14 unique exam verse clips. High for 19/37, medium for 50.|
 |Medium • héroe, principalmente, rechazar, testamento|Batches 1, 7, 10, 13, 16. Héroe sounds trilled, principalmente has an extra onset and both Él hizo lines have a fused onset. Several quoted verses have a stray sound before the opening word, e.g. A0-35/37, A1-6/31/49/50.|Likely synthesis artifacts. Ask a Mexican educator to compare the tap in héroe, expected liaison in él hizo, and quotation boundaries before any replacements.|Four lexical/example concerns and six example verse starts. Medium, not counted as confirmed omissions.|
 
-Documented stratified listening and targeted recording follow-ups
+
+## Visual census and adjudication
+
+All 3,938 referenced cells were inspected in 158 sheets of 25, last 13. First I read unlabeled 90-pixel crops in nonsemantic order and locked the short impressions in blind.txt. Only then did I compare each tile with both labels at 58 CSS pixels, including every B/C/D, using a landscape lesson reference size. These are individual scale-matched tile judgments in sheets, not 3,938 separate device sessions. Some small exam options are smaller still. The 761–765 blind transcription is offset within those five positions. The correct visible sequence is wrestlers, tooth, person, sled, tug of war. Original notes remain intact. A blind impression is one reviewer's reading, not a child recognition rate.
+
+|Unit counted once|A clear|B possible confusion|C ambiguous|D wrong for cue|C + D|
+|---|---:|---:|---:|---:|---:|
+|Unique full-resolution premultiplied pixel hashes|2,248|1,421|264|5|269|
+|Conservative visual groups, worst grade in group|2,018|1,234|230|5|235|
+
+The 3,487 visual groups consolidate recodings. All 7,751,953 pairs were compared at 16×16 on cream. The 560 pairs below one RGB level RMS formed 363 multi-cell groups, with the next pair at 8.25. This perceptual proxy may merge subtle differences. Every one of the 560 is blocked by clash.ts. The only pair below 20 that passes clash is a fork and an antenna, visibly different. Identical art still cannot distinguish meanings across separate rounds, e.g. tiles 33/161/2834 for migration and 23/2281/2340/3704 for retirement. Distinguish departure and arrival, or teach the relationship in a sentence.
+
+Each row of pictures.tsv is the evidence record. Reproduce by ID or pic address via inventory.ts and sheets.py, then sheet = ceiling(tile/25), slot = 1 + (tile−1) mod 25. Compare blind with es/en. Severity D high, C medium, B advisory. D contradicts the assigned sense, C leaves the child guessing between the blind cue and the intended sense, B may need speech or detail. Likely cause is the choice or scale of the depicted cue. Confidence medium for subjective readings, high for visible contradictions. Use visualGroup to find related occurrences. Every C/D has a concrete replacement direction. Numbers, reduced legibility and previous priority flags received a further enlarged review. These revised grades supersede interim counts. See [numbers](test-evidence-1/nums0.jpg) and [enlargements](test-evidence-1/critical0.jpg) [continued](test-evidence-1/critical1.jpg).
+
+* **High • 2136** Eight eggs accompany 12. A child who counts gets conflicting evidence. Replace with two rows of six. In 2680 the numeral masks dots. Do not assert only 80 dots were drawn. In 119 the arrow appears to hit the bullseye despite *casi*. In 1853 and 1870 the runner marked 5 is leading. Both ordinal forms share art. Show an unambiguous finish order. See also 1499/1757, two scoops plus a larger cone.
+* **High • 714, 2894, 3639, 3851** The red car is Mexican *carro* but English gives cart. A child seating herself depicts *sentarse* rather than seating another. Helping someone over a ledge fails to convey the keyed handshake. Paying a cashier competes with receiving wages. Compare the Friday wages example. Each contradicts the selected gloss once. Revise the selected sense or composition as specified in the inventory.
+* **Medium • 1636** A roof tank cues *tinaco* in Mexico. Show a ground-level reservoir for *cisterna*. Confirm regional preference. In contrast, 333 does show a sailor's uniform and rope at full size, and 76 has a moon. Both remain B.
+
+Adjudicated all tile grades and collapsed visual recodings for improvement counts
