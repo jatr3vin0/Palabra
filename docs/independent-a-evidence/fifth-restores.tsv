@@ -1,0 +1,25 @@
+browser	trial	assertion	evidence
+chromium	0	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:38\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+chromium	0	last selected file wins	"📅 29/12 20:38\n🎓 0\n🗺️ 4\n🪙 171"
+chromium	0	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+chromium	0	damaged archive leaves sound copy available	["📅 29/12 20:38\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]
+chromium	1	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:38\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+chromium	1	last selected file wins	"📅 29/12 20:38\n🎓 0\n🗺️ 4\n🪙 171"
+chromium	1	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+chromium	1	damaged archive leaves sound copy available	["📅 29/12 20:38\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]
+chromium	2	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+chromium	2	last selected file wins	"📅 29/12 20:39\n🎓 0\n🗺️ 4\n🪙 171"
+chromium	2	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+chromium	2	damaged archive leaves sound copy available	["📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]
+webkit	0	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+webkit	0	last selected file wins	"📅 29/12 20:39\n🎓 0\n🗺️ 4\n🪙 171"
+webkit	0	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+webkit	0	damaged archive leaves sound copy available	["📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]
+webkit	1	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+webkit	1	last selected file wins	"📅 29/12 20:39\n🎓 0\n🗺️ 4\n🪙 171"
+webkit	1	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+webkit	1	damaged archive leaves sound copy available	["📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]
+webkit	2	restore matches the confirmed snapshot	{"before":{"coins":719,"route":3,"words":98},"preview":"📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719","after":{"coins":719,"route":3,"words":98}}
+webkit	2	last selected file wins	"📅 29/12 20:39\n🎓 0\n🗺️ 4\n🪙 171"
+webkit	2	legacy import never borrows prior words	{"before":{"coins":719,"route":3,"words":98},"after":{"coins":171,"route":4,"words":0},"again":{"coins":171,"route":4,"words":0}}
+webkit	2	damaged archive leaves sound copy available	["📅 29/12 20:39\n🎓 98\n🗺️ 3\n🪙 719\n⏪"]

@@ -47,6 +47,7 @@ try {
   }
   fs.symlinkSync(join(process.cwd(),"node_modules"),join(d,"node_modules"),"dir");
   const a=part("full --shard 1/2 --fresh"), b=part("full --shard 2/2 --fresh");
+  check(a.version.engine==="No browser checks planned","a logic run makes no unsupported browser claim",a.version.engine);
   const merge=(label,left,right,code=2)=>{
     write("first/report.json",left);write("second/report.json",right);
     const r=run("node","quality/run.mjs","merge","first","second");
@@ -65,6 +66,12 @@ try {
   }
   merge("wrong plan for returned results",a,{...b,planned:a.planned});
   merge("full and deep selected runs cannot mix",a,part("deep --only "+b.results[0].id+" --fresh"));
+  // Same commit and game, different checks on one machine.
+  const definition=fs.readFileSync(join(d,"quality/checks.mjs"),"utf8");
+  write("quality/checks.mjs",definition.replace("cases:/^ok /gm","cases:/^ok verified /gm"));
+  const otherChecks=part("full --shard 2/2 --fresh");
+  merge("different check definitions at the same commit",a,otherChecks);
+  write("quality/checks.mjs",definition);
   const cache="work/evidence/"+a.results[0].id+".json";
   write(cache,{...read(cache),cases:1});
   const rerun=part("full --shard 1/2").results[0];

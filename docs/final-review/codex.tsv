@@ -60,3 +60,16 @@ CB-24	Medium	A comparison of two words was remembered by its card number: "lanza
 CB-25	Medium	With the stricter rule an irregular teenager would have met only 607 words in a year (700 is the minimum)	slow-year	srs.ts, director.ts: up to two more new words when the first answers were clean. 719
 CB-26	Medium	Flipper: a shot that was already used let the next ball fall although nobody touched the screen (11 lost balls in 36 games)	armed-flip	table.ts: one flip, one shot. 0 in 36
 CB-27	Low	The word train read all sentences again at each departure (up to 125 ms, now 2 to 15 ms)	slow-train	lesson.ts reads them once
+CA-35	High	A parent agreed to go back to a copy with 719 coins and got another one with 833, because the copy of the day had been written anew in between	daily-preview	keep.ts copies(), KeepPanel.tsx: the very copy that was shown is put back
+CA-36	Medium	A first, slow file still replaced the file the parent chose after it	late-file	KeepPanel.tsx: the last choice counts
+CA-37	High	A journey without word history, taken in over another child's game, got the 98 words of that child	import-mix	keep.ts putBack(): the new journey begins with its own empty history
+CA-38	High	One damaged copy closed the whole page on which a parent can rescue the game	archive-page	keep.ts summary(), info(): a damaged copy is left out, the good ones stay
+CA-39	High	After three lost downloads the chosen road never opened, and a full list of times in the browser prevented a fresh question	lost-road	link.ts requestPaths(), add.sh: the page names the exact file; four tries under four addresses
+CA-40	High	Quality system: a withdrawn approval, a double one or one without a name could still be green	approval-cache	quality/approve.py, inputs of the checks
+CA-41	High	Quality system: changed test files behind a loop did not wake their check, and a result outlived a change of its test	computed-input	quality/run.mjs, inputs
+CA-42	Medium	Quality system: a partial, old or empty run could lower the expected number	reduced-floor	quality/run.mjs accept cases
+CA-43	Medium	Quality system: the same screen twice, or the wrong way round, replaced a missing one	screen-identity	quality/checks.mjs screenCoverage()
+CA-44	High	Quality system: a family year without a single game was green, because the numbers of the days were added up	empty-year	quality/checks.mjs family-year: 73 visits in order, games played, every child there, a clean end
+CA-45	Medium	Quality system: an update from an old program could be green without coins, road or a second window on the new program	unproved-upgrade	verifyUpdates()
+CA-46	Low	Quality system: two halves tested with different test files could make one green verdict; WebKit was called missing without looking	mixed-checkers	quality/run.mjs
+CA-47	Medium	The test of lost downloads was green although no download had been lost	missed-interruption	dark-page.cjs counts the losses

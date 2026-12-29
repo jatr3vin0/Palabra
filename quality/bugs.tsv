@@ -79,8 +79,21 @@ B137	replaced-history	Automatic update and transaction checks overwrote historic
 B138	inspector-launch	A supposedly empty page ran the installed game and could heal a save before the inspector saw it	independent-reader updates	Engineering A handoff
 B139	opening-walk pin-check	A late first lesson could cover the parent keypad and the check did not unlock with the saved PIN	full-phone	Engineering A handoff
 B140	unsaved-start	The armory and settings update tests compared an old balance to itself without saving or checking the intended amount	updates	Engineering A handoff
-B141	W3-G5 F-30	"derecha" stood on the left at half of all gates of all 40 roads and in most games; worker 3 had only added a pointing hand and his test printed the counts without ever failing	direction-sides sides-p sides-l	found by looking at a new child's first road
-B142	F-31	"sube" stood at the bottom and "baja" on top in the games that stack their answers	sides-up-p sides-up-l	same rule, other way
-B143	F-32	Two numbers at once beside a number word: "🎧2 cuatro" with a socket called 4 (Conecta), "cuatro ×2" (market), "×4" beside every card (Misiles)	numbers-p numbers-l	the first draft of this check was green on the broken game: it listened to the wrong drawing function
-B144	F-33	The picture of a small thing in something big: "piedra" was a large hand with a pebble while "mano" was a grey body with a tiny hand	approved-pictures H01	only a person sees that; all 3,938 pictures looked at again at card size
-B145	F-34	Three lost downloads in a row and the road gave way to another level	dark-page	seen on a slow computer of GitHub
+B141	daily-preview	A same-day backup could replace the copy between seeing it and agreeing to restore it	independent-restore	Engineering A fifth pass
+B142	late-file	A slow earlier file read replaced the parent's newer selection	independent-restore	Engineering A fifth pass
+B143	import-mix	An imported journey showing no words acquired the previous player's history on reload	independent-restore independent-storage	Engineering A fifth pass
+B144	archive-page	An object in a damaged daily record made the whole parent recovery page unusable	independent-restore	Engineering A fifth pass
+B145	approval-cache	Cached approvals survived a missing reference, or a row without a reviewer counted as approval	independent-trust independent-delivery	Engineering A fifth pass
+B146	computed-input	A changed worker in a shell loop or a test edited during execution could retain a passing verdict	independent-trust	Engineering A fifth pass
+B147	reduced-floor	A partial, old or zero-case result could weaken the recorded coverage requirement	independent-trust	Engineering A fifth pass
+B148	screen-identity	A duplicate or opposite orientation could replace an expected screen	independent-coverage screens-p screens-l	Engineering A fifth pass
+B149	empty-year	Summing day numbers hid missing visits, skipped checkpoints, zero games or an unfinished year	independent-coverage family-year-*	Engineering A fifth pass
+B150	unproved-upgrade	Updates could pass without a new window on the new build or a real starting balance, route and vocabulary	independent-coverage updates	Engineering A fifth pass
+B151	mixed-checkers	Two workers at the same game version but with different local checks could issue a joint green result	independent-reports	Engineering A fifth pass
+B152	unprobed-engine	A command with no browser checks claimed WebKit was missing without looking for it	independent-reports	Engineering A fifth pass
+B153	lost-road F-34	After three failed downloads the requested road never opened and a full timing buffer could prevent a fresh request	independent-road dark-page independent-update	Engineering A fifth pass
+B154	missed-interruption	A missing route interception or a duplicate engine transcript passed as a successful recovery	dark-page independent-coverage	Engineering A fifth pass
+B155	W3-G5 F-30	"derecha" stood on the left at half of all gates of all 40 roads and in most games; worker 3 had only added a pointing hand and his test printed the counts without ever failing	direction-sides sides-p sides-l	found by looking at a new child's first road
+B156	F-31	"sube" stood at the bottom and "baja" on top in the games that stack their answers	sides-up-p sides-up-l	same rule, other way
+B157	F-32	Two numbers at once beside a number word: "🎧2 cuatro" with a socket called 4 (Conecta), "cuatro ×2" (market), "×4" beside every card (Misiles)	numbers-p numbers-l	the first draft of this check was green on the broken game: it listened to the wrong drawing function
+B158	F-33	The picture of a small thing in something big: "piedra" was a large hand with a pebble while "mano" was a grey body with a tiny hand	approved-pictures H01	only a person sees that; all 3,938 pictures looked at again at card size

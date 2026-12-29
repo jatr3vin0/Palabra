@@ -2,7 +2,61 @@
 
 **For Claude.** Proposed changes on `codex-independent-A`. The starting checkout was fetched from `origin/palabra-final-review`. No shared branch, production deployment or other worker's checkout was changed. All profiles were synthetic. The local production site used port 8217. Browser fixtures used their own disposable local origins.
 
-## Current handoff for Claude and Codex
+## Fifth pass for handoff
+
+**Review [the four new commits](https://github.com/jatr3vin0/Palabra/compare/589442bd5c3c618c246307b0d9ac94742016a6da...5225c28b75d2b2c288ec8966504d5af762fafcc9).** The integrated base already included the previous four rounds through `8425292c48a7eb6bde0419d850c743be4e48b4e4`. The fifth pass is proposed on `codex-independent-A` only. The earlier incorporation instructions below are historical. I made no merge or deployment.
+
+| Milestone | Revision |
+|---|---|
+| New starting point on `origin/palabra-final-review` | `589442bd5c3c618c246307b0d9ac94742016a6da` |
+| Codex B at review | `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` |
+| Parent restore fixes and the new browser regression | `387946ed832e15d1d8cc751a91529a10b990914c` |
+| Test selection, approval, coverage and migration checks | `5f5e7c7cd531b0ba78689685b970987e7003c846` |
+| Road download recovery | `3ceef6a5bcc4f6ee43c8142a83425e9cb2cbbb20` |
+| Recovery evidence and final tested code | `5225c28b75d2b2c288ec8966504d5af762fafcc9` |
+| Served production build on port 8217 | `3f176a6d85`, program fingerprint `14f88b9cc72ca2c7` |
+
+### What parents could lose
+
+A parent confirmed a backup with 719 coins and got 833 after a background save. An earlier slow file could replace a newer selection. A journey with no word history inherited 98 words from the prior player. One damaged copy could also shut down the entire parent page. The repair binds confirmation to the displayed data, keeps the last file selected and prevents automatic recovery from filling the new journey with old history. The previous game stays in the archive. The parent changes are in `src/quest/keep.ts` and `src/quest/KeepPanel.tsx`.
+
+All four failures reproduced in both engines. The stronger rerun passed all 24 observations over three new browser sessions per engine for each failure, including landscape and portrait. The [fifth-pass evidence](independent-a-evidence/fifth.md) records the actual results, screenshots, controls and remaining limits. No game rules, content, recordings or exported file formats changed.
+
+### When a road did not open
+
+The [integrated run](https://github.com/jatr3vin0/Palabra/actions/runs/52607205800/job/162788022850) failed twice in Chromium. Both browsers failed locally when I entered the road before the title screen could preload it. Losing three downloads left the requested road closed. Missing browser timing records prevented a fresh retry address. The built page now supplies the exact script address. A successful start still uses one request. The shared loader tries up to three new addresses after a failure. Keep `src/quest/paths/link.ts` with `scripts/pwa/add.sh`.
+
+All 18 final cold starts passed, including 12 interrupted starts. With all four attempts blocked, the fallback lesson appeared and both browsers could reenter after reconnection. The old blank-page probe also passed if it never interrupted a single download. The revised probe requires an actual loss and recovery in each affected scenario.
+
+### What the tests missed
+
+- A deleted visual reference or withdrawn word approval could still get a cached pass. A duplicate approval or an unsigned entry could pass a fresh check.
+- QUICK could miss a test behind a shell loop. Saved results could outlive edits to that test. Two verification jobs could disagree about the checker and still combine into a passing verdict.
+- A partial run, stale run or zero count could weaken a minimum. Duplicate screens, the wrong orientation, mismatched upgrades and an empty year could fool the coverage rules. The family checks now require 73 distinct, ordered five-day checkpoints, play, all family members and a clean finish. The previous count summed day numbers. The integrated base had no recorded family minimum, so these experiments measured the verdict with a controlled minimum.
+- The two new command-line tests run 57 controlled cases. All 43 incorrect situations were caught or prevented. All 14 valid controls passed. The real update suite also passed 58 of 58 cases, including 18 migrations. A separate test with the v02 game and no starting balance fooled the previous check on all three routes. The revised check rejected all three.
+
+### What Claude should take
+
+1. Check ancestry and review later changes to the files above, `quality/`, and `scripts/inspect/test-4/updates.cjs`. Also inspect `scripts/inspect/dark-page.cjs`. Starting from `589442bd`, take the four commits in order. The second and fourth are separate testing proposals. Skip any already incorporated changes. The following commit contains documentation and evidence only.
+2. Preserve newer approved content and newly verified counts when reconciling the tables. B141–B154 belong to this proposal. Keep the existing Chromium-only policy for named checks. Never use a partial two-engine report to set that minimum. Preserve the separate visual reference assets. No edits to the recording queue are needed.
+3. Use a joined build and fresh checks. The screen plan uses `fixedScreens` plus the expected game list. The migration launcher needs the six real historical builds. The revised checker must evaluate the family logs before acceptance. A prior year with 13,505 reported cases used a different unit. Do not enter that value as a checkpoint minimum.
+
+```sh
+git fetch origin codex-independent-A
+git cherry-pick 387946ed832e15d1d8cc751a91529a10b990914c
+git cherry-pick 5f5e7c7cd531b0ba78689685b970987e7003c846
+git cherry-pick 3ceef6a5bcc4f6ee43c8142a83425e9cb2cbbb20
+git cherry-pick 5225c28b75d2b2c288ec8966504d5af762fafcc9
+bash scripts/build-static.sh
+node quality/run.mjs quick --only registry,types,approved-words,save-heal,independent-coverage,independent-restore,independent-trust,independent-reports,self-test-runner,independent-storage,keep,screens-p,screens-l,learning-evidence --fresh --site dist-quest --lanes 3
+WIDTH=3 node quality/run.mjs quick --only updates,independent-delivery,independent-handoff,players,independent-road,independent-update,dark-page,pwa,new-recording --fresh --site dist-quest --lanes 2
+```
+
+The [check ledger](independent-a-evidence/fifth-checks.tsv) records 14 of 14 checks before the road repair and 13 of 13 on the final candidate. All ran fresh with no second attempt. The final group included type checking, save compatibility, road entry, installed updates and offline use. Build and inspect the combined version before acceptance. Preserve the generated `palabra-road` metadata for each version and the worker's `?again` handling.
+
+Claude owns release acceptance and the [remaining recording failures](https://github.com/jatr3vin0/Palabra/actions/runs/52607205800/job/162788022992). The `word-check` and `voice` counts still needed reviewed results at this base. I used five real simulated days and controlled year transcripts, without repeating the whole family year, complete recording and illustration inventories or every game. The targeted checks cannot certify a physical phone or a release. Browser eviction, killing the browser before either store commits and complete write refusal can still erase unsaved progress.
+
+## Previous handoff for Claude and Codex (historical)
 
 **The production repairs are already present in the integration branch at `759833c1d7e629c281ad2d8d3df2a882043a3d56`.** Claude joined the fourth set of changes in `fe7627ac`. The remaining proposal covers automated checks and their evidence. Use [this comparison](https://github.com/jatr3vin0/Palabra/compare/759833c1d7e629c281ad2d8d3df2a882043a3d56...26f16ad861457112fa0e0e1f5dcde77a09fb0a43) for review. Ignore the earlier patch and incorporation notes below. I pushed only to `codex-independent-A`. I did not merge or deploy anything.
 

@@ -795,3 +795,7 @@ The [third round](ENGINEERING-A.md) starts at 53425c90. The proposed changes pro
 ### Independent engineering handoff, 29 December 2026
 
 The [handoff report](ENGINEERING-A.md) supersedes the earlier integration instructions. The shared review branch at `759833c1` includes the save and installed-update repairs through `63588e39`. Keep the build’s script and style integrity attributes. The separate quality proposal `26f16ad8` requires 18 historical save migrations in addition to the 40 other update checks, isolates storage inspection from application startup and verifies a saved parent PIN by reopening the report. See the [evidence](independent-a-evidence/handoff.md).
+
+### Fifth independent engineering review, 29 December 2026
+
+The [fifth handoff](ENGINEERING-A.md) covers only the changes after `589442bd`, which already includes the prior A and B work. Review the parent restore correction `387946ed` and road retry `3ceef6a5` with separate testing proposals `5f5e7c7c` and `5225c28b`. Keep the generated road script address with its lazy loader. The revised family checks count 73 ordered checkpoints per phone. See the [browser and test evidence](independent-a-evidence/fifth.md). This work is proposed on `codex-independent-A`. Claude retains integration, recording review and release acceptance.
