@@ -12,11 +12,11 @@
 import { spawn, spawnSync, execSync } from "node:child_process";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { ROOT, WORK, at, sha, readJson, git, matches, printOf, siteParts, filesOf, serve, judge } from "./lib.mjs";
-import { checks as base, games, roads } from "./checks.mjs";
+const { checks: base, games, roads } = await import(process.env.QUALITY_CHECKS ? "file://" + process.env.QUALITY_CHECKS : "./checks.mjs"); // (another list only for quality/selftest.mjs)
 import { AREAS } from "./areas.mjs";
 
 const argv = process.argv.slice(2), cmd = argv[0], opt = (n, d) => { const i = argv.indexOf("--" + n); return i < 0 ? d : argv[i + 1]; }, has = (n) => argv.includes("--" + n);
-const MODES = ["quick", "full", "deep"], EXP = at("quality/expected"), exp = () => ({ ...readJson(path.join(EXP, "things.json"), {}), ...readJson(path.join(EXP, "checks.json"), {}) });
+const MODES = ["quick", "full", "deep"], EXP = process.env.QUALITY_EXPECTED || at("quality/expected"), EXPR = path.relative(ROOT, EXP), exp = () => ({ ...readJson(path.join(EXP, "things.json"), {}), ...readJson(path.join(EXP, "checks.json"), {}) });
 const GOOD = "PASS", short = (s, n = 150) => String(s ?? "").replace(/\s+/g, " ").slice(0, n), mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const E = exp(), all = [...base, ...games(E.games ?? []), ...roads(E.roads ?? 0)];
 
@@ -90,7 +90,7 @@ const keyOf = (c, ctx) => sha(JSON.stringify([c.cmd, c.env ?? {}, String(c.cases
 const again = (c, r) => `${Object.entries(c.env ?? {}).map(([k, v]) => `${k}='${v}' `).join("")}node quality/run.mjs full --only ${c.id.replace(/-quick$/, "")} --fresh`;
 
 async function test() {
-  const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length, before = printOf(["src", "quality/expected"]);
+  const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length, before = printOf(["src", EXPR]);
   note.forEach((n) => console.log("· " + n)); if (has("plan")) { list.forEach((c) => console.log(`${c.id.padEnd(26)} ${c.area.padEnd(9)} ${c.proves}`)); console.log(list.length, "checks"); return 0; }
   const { no, env } = tools(list); if (no.length) { console.log("NOT CHECKED. This computer still needs:\n  " + no.join("\n  ")); return 2; }
   const pages = list.some((c) => c.uses.includes("program")); let site = "", server, w4b; const results = new Map(), stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-"), runDir = path.join(WORK, "runs", `${stamp}-${cmd}${opt("shard") ? "-" + opt("shard").replace("/", "of") : ""}`), save = path.join(WORK, "evidence"); fs.mkdirSync(runDir, { recursive: true }); fs.mkdirSync(save, { recursive: true });
@@ -108,7 +108,7 @@ async function test() {
   await Promise.all(Array.from({ length: lanes }, async () => { while (queue.length) { let i = queue.findIndex((c) => !c.port || !ports.has(c.port)); if (i < 0) { await new Promise((r) => setTimeout(r, 500)); continue; } const [c] = queue.splice(i, 1); if (c.port) ports.add(c.port); const x = await run(c); ports.delete(c.port); if (x.j.status !== GOOD && x.j.status !== "REVIEW" && c.uses.includes("program")) { retry.push(x); console.log(`…    ${c.id.padEnd(26)} ${x.j.status}: ${short(x.j.why, 110)}  → once more alone, at the end`); } else keep(x); } }));
   for (const c of todo.filter((c) => c.alone)) keep(await run(c));
   for (const x of retry) { fs.renameSync(x.dir, x.dir + "-first"); const y = await run(x.c); keep(y, y.j.status === GOOD ? { first: x.j.status, why: x.j.why, output: path.relative(ROOT, x.dir + "-first/output.txt") } : undefined); } // a busy computer makes slow tests red; both results are reported
-  server?.close(); w4b?.close(); const changed = printOf_fresh(["src", "quality/expected"]) !== before;
+  server?.close(); w4b?.close(); const changed = printOf_fresh(["src", EXPR]) !== before;
   const rep = { mode: cmd, shard: opt("shard"), only: opt("only"), version, note, planned: opt("shard") || cmd === "quick" ? list.map((c) => c.id) : planned, seconds: Math.round((Date.now() - t0) / 1000), results: [...results.values()], changedMeanwhile: changed }; return finish(rep, runDir);
 }
 const printOf_fresh = (paths) => JSON.parse(spawnSync("node", ["--input-type=module", "-e", `import {printOf} from ${JSON.stringify("file://" + at("quality/lib.mjs"))}; console.log(JSON.stringify(printOf(${JSON.stringify(paths)})))`], { encoding: "utf8" }).stdout || '""');
@@ -145,14 +145,14 @@ function inventory() {
 }
 function registry() {
   let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? "ok   " : "BAD  ") + t); }, ids = new Set(all.map((c) => c.id)), human = new Set([...fs.readFileSync(at("quality/HUMAN.md"), "utf8").matchAll(/^### (H\d+)/gm)].map((m) => m[1]));
-  const rows = fs.readFileSync(at("quality/bugs.tsv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).slice(1).map((l) => { const [id, pattern, what, by, source] = l.split("\t"); return { id, pats: (pattern ?? "").split(" ").filter(Boolean), what, by: (by ?? "").split(/[, ]+/).filter(Boolean), source }; }), twice = rows.map((r) => r.id).filter((x, i, a) => a.indexOf(x) !== i); say(!twice.length, `${rows.length} kinds of fault, each with its own number ${twice}`);
+  const rows = fs.readFileSync(process.env.QUALITY_BUGS || at("quality/bugs.tsv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).slice(1).map((l) => { const [id, pattern, what, by, source] = l.split("\t"); return { id, pats: (pattern ?? "").split(" ").filter(Boolean), what, by: (by ?? "").split(/[, ]+/).filter(Boolean), source }; }), twice = rows.map((r) => r.id).filter((x, i, a) => a.indexOf(x) !== i); say(!twice.length, `${rows.length} kinds of fault, each with its own number ${twice}`);
   const ghosts = rows.flatMap((r) => (r.by.length ? r.by : ["(nothing)"]).filter((b) => !(human.has(b) || [...ids].some((i) => matches(i, b)))).map((b) => `${r.id} → ${b}`)); say(!ghosts.length, `${rows.reduce((a, r) => a + r.by.length, 0)} protections named, all of them exist ${ghosts.slice(0, 8).join(", ")}`);
   const reg = fs.readFileSync(at("docs/final-review/register.tsv"), "utf8").split("\n").slice(1).filter(Boolean).map((l) => l.split("\t")), free = [...new Set(reg.filter((r) => !rows.some((b) => b.pats.some((p) => matches(r[4], p) || matches(r[0], p)))).map((r) => `${r[0]} (${r[4]})`))]; say(!free.length, `${reg.length} findings of the final review, each belongs to a kind of fault that is protected ${free.slice(0, 10).join(", ")}`);
   const fy = [...fs.readFileSync(at("docs/FAMILY-YEAR.md"), "utf8").matchAll(/^\| (\d+) \|/gm)].map((m) => "FY" + m[1]), pats = new Set(rows.flatMap((r) => r.pats)), lost = [...new Set(fy)].filter((x) => !pats.has(x)); say(!lost.length, `${new Set(fy).size} faults of the family year, each with its protection ${lost.join(", ")}`);
   const src = git("-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "src", "public", "scripts", "quality").split("\n").filter((f) => f && !Object.values(AREAS).some((a) => a.files.some((g) => matches(f, g)))); say(!src.length, `every file belongs to a part of the program (quality/areas.mjs) ${src.slice(0, 6).join(", ")}`);
   const must = [...MODES.flatMap((m) => E.checks[m])], listed = new Set(must), extra = all.filter((c) => !listed.has(c.id)).map((c) => c.id), gone = must.filter((x) => !ids.has(x)); say(!extra.length && !gone.length, `${must.length} checks expected, ${all.length} there ${extra.length ? "in no expected list: " + extra.slice(0, 8).join(", ") : ""} ${gone.length ? "GONE: " + gone.join(", ") : ""}`);
   const files = all.filter((c) => !c.cmd.split(" ").filter((w) => /^(scripts|quality)\/.*\.(cjs|mjs|mts|ts|py|sh)$/.test(w)).every((f) => fs.existsSync(at(f)))).map((c) => c.id); say(!files.length, `${all.length} checks have their file ${files.join(", ")}`);
-  const from = E.protectedSince, log = from && git("cat-file", "-t", from) ? git("log", "--format=%h%x01%s%x01%B%x02", `${from}..HEAD`).split("\x02").map((x) => x.trim().split("\x01")).filter((x) => x.length > 2) : [], naked = log.filter(([h, s, b]) => /^(fix|repair|bug)\b/i.test(s) && !/^Protected-by: \S+/m.test(b) && !/quality\/bugs\.tsv/.test(git("show", "--name-only", "--format=", h))).map(([h, s]) => `${h} ${short(s, 60)}`); say(!naked.length, `${log.length} commits since the system began: every repair names its protection ${naked.join(" · ")}`);
+  const from = E.protectedSince, here = !from || !!git("cat-file", "-t", from); say(here, `the history reaches back to the beginning of the system ${here ? "" : from + " is not here: git fetch --unshallow origin"}`); const log = from && here ? git("log", "--format=%h%x01%s%x01%B%x02", `${from}..HEAD`).split("\x02").map((x) => x.trim().split("\x01")).filter((x) => x.length > 2) : [], naked = log.filter(([h, s, b]) => /^(fix|repair|bug)\b/i.test(s) && !/^Protected-by: \S+/m.test(b) && !/quality\/bugs\.tsv/.test(git("show", "--name-only", "--format=", h))).map(([h, s]) => `${h} ${short(s, 60)}`); say(!naked.length, `${log.length} commits since the system began: every repair names its protection ${naked.join(" · ")}`);
   return bad ? 1 : 0;
 }
 function accept() {

@@ -76,7 +76,7 @@ export function judge(check, run, expected) {
   if (run.timeout) return { status: "TIMEOUT", cases, want, why: `not finished after ${check.limit} s`, bad };
   if (check.blocked && run.code === check.blocked) return { status: "BLOCKED", cases, want, why: text.trim().split("\n").pop(), bad };
   if (bad.length) return { status: "FAIL", cases, want, why: bad[0], bad, silent: run.code === 0 || undefined };
-  if (run.code !== 0) return { status: check.review && run.code === 3 ? "REVIEW" : "FAIL", cases, want, why: text.trim().split("\n").slice(-3).join(" / ").slice(-400) || `ended with ${run.code} and said nothing`, bad };
+  if (run.code !== 0) return { status: check.review && run.code === 3 ? "REVIEW" : "FAIL", cases, want, why: (check.review && run.code === 3 && text.split("\n").find((l) => /not what was approved|nobody has approved|^LOOK/.test(l))) || text.trim().split("\n").slice(-3).join(" / ").slice(-400) || `ended with ${run.code} and said nothing`, bad };
   if (check.end && !check.end.test(text)) return { status: "INCOMPLETE", cases, want, why: "ended with 0 before its last line: " + check.end, bad };
   const own = check.verify?.(text, expected); if (own) return { status: "FAIL", cases, want, why: own, bad: [own] };
   if (want === undefined) return { status: "INCOMPLETE", cases, want, why: "nobody has written down how many cases this check has: node quality/run.mjs accept cases " + check.id, bad };

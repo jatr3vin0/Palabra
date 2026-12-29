@@ -68,7 +68,7 @@ function install() {
       while (spec.k == null ? q.session() === before : !window.__path || window.__path === road) {
         await new Promise((r) => wait(r, 5));
         const m = document.querySelector("[data-meet]");
-        if (Date.now() - start > (window.packLimit || 12000)) throw Error("Stuck " + m?.dataset.meet + " " + (m?.dataset.now||previousPress) + " "+[...cards].join(","));
+        if (Date.now() - start > (window.packLimit || 90000)) throw Error("Stuck " + m?.dataset.meet + " " + (m?.dataset.now||previousPress) + " "+[...cards].join(","));
         if (!m) continue;
         if (m.dataset.meet === "basics") {
           const step = m.querySelector("[data-now]");

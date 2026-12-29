@@ -108,5 +108,6 @@
   "celeste"
  ],
  "roads": 40,
- "roadSource": "d043dc69d1af55f14393c6a8424412f42eacaece"
+ "roadSource": "d043dc69d1af55f14393c6a8424412f42eacaece",
+ "protectedSince": "dbdc33fdeee02f70909e20d02c50f6718cd065ed"
 }

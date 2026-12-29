@@ -84,6 +84,8 @@ const fresh = () => { resetEngage(); setRng(rngSeed(1)); t = new Date(2026, 11, 
 // 14 — a hint changes nothing; an exam grants nothing
 { fresh(); startSession("adivina", { available: AV, pool: ids }); const before = JSON.stringify(E().words); const r = reportWordUse(ids[3], true, { game: "adivina", assisted: true }); ok(r.grants.length === 0 && JSON.stringify(E().words) === before, "an answer after a hint changes nothing");
   const r2 = reportWordUse(ids[3], true, { game: "adivina", exam: true }); ok(!r2.grants.some((g) => g.type === "card"), "exams never drop cards"); }
+// 14b — one gift a day, however often the game is opened; and the coins that are owed are not counted twice either (found missing by quality/selftest.mjs, 29 Dec 2026)
+{ fresh(); visit(); t += DAY; const a = visit(), due = E().coinsDue ?? 0, again = [visit(), visit(), visit()]; ok(!!a && again.every((x) => !x) && (E().coinsDue ?? 0) === due && E().days === 2, "one gift a day, also when the game is opened four times", `${due} -> ${E().coinsDue}`); }
 // 15 — daily gift is fixed by learning, not by streak: same coins on day 2 and after a long break
 { fresh(); visit(); t += DAY; const a = visit(); t += 20 * DAY; const b = visit(); ok(!!a && !!b && a.coins === b.coins, "daily gift identical after a day or after 20 days away", `${a?.coins} vs ${b?.coins}`); }
 // 16 — camp bar: a typical session fills 60–90 % of it

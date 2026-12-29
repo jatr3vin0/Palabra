@@ -49,6 +49,7 @@ print(f"strong syllable: {len(off)} of {len(known)} recordings still lean on the
 sys.path.insert(0, os.path.join(root, "scripts", "voice-f5")); import listen
 new, short = listen.report()
 print(f"listened to for swallowed ends: {len(listen.expected()) - len(new)} of {len(listen.expected())} recordings, {len(short)} with a missing vowel or syllable")
+if new: text = {f: t for _, t, f in lines}; print(f"   nobody has listened to these {len(new)}: " + ", ".join(text.get(f, f)[:40] for f in new))
 for f, x, why in short[:12]: print(f"   {x[:60]!r}: {why[:110]}")
 rc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check-voice-clips.py")]).returncode
 if missing or rc or unlisted: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)

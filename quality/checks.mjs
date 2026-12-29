@@ -70,9 +70,10 @@ add("wire-retry", "games", "Conecta: after a miss the word can be heard again", 
 add("train-cue", "games", "Frases: two wagons never sound alike", `node ${I}/family/train-cue.cjs {out}`, { cases: /"wrong":0/g });
 add("pwa", "offline", "The game can be installed, plays without signal, and a better recording reaches the player", `node ${I}/pwa.cjs {ownsite} 8216`, { end: /PWA: 0 with/, uses: ["program", "pictures", "sounds"], when: ["offline", "voice"], port: 8216 });
 add("new-recording", "offline", "A recording made again reaches a phone that has the old one", `node ${I}/new-recording.cjs {site}`, { cases: "exit", when: ["offline", "voice"], port: 8238 });
+for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games and 8 roads look as a person approved them, ${v === "p" ? "upright" : "sideways"}; none is empty`, `node quality/screens.cjs check ${v}`, { cases: /^ok /gm, review: true, limit: 900, when: ["pages", "pictures", "games", "roads", "engine"] });
 add("exam-look", "pages", "The exam shows its whole question, both ways and on a small phone", `node ${I}/exam-look.cjs`, { cases: /then: result/g });
 add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { when: ["pages", "teaching"] });
-add("backpack-paths", "roads", "Before every road each word is shown, and the road asks no other", "node scripts/qa/backpack-paths.cjs", { limit: 1500, when: ["roads", "teaching"], cases: LINES });
+for (const who of ["new", "good", "struggling", "month"]) add(`backpack-paths-${who}`, "roads", `Before every one of the 40 roads each word is shown, and the road asks no other (${who === "month" ? "a child that comes back after a month" : who === "new" ? "a new child" : who + " learner"})`, `node scripts/qa/backpack-paths.cjs ${who}`, { limit: 900, when: ["roads", "teaching"], cases: /"pass":true/g });
 for (const v of ["p", "l"]) {
   add(`no-giveaway-${v}`, "games", "No game shows the answer beside the question", `node ${I}/no-giveaway.cjs`, { env: { VIEW: v }, limit: 1500, when: ["games", "engine"], cases: LINES });
   add(`plates-${v}`, "games", "Written answers in all 55 games: none covers another, none is cut", `node ${I}/plates-clear.cjs`, { env: { VIEW: v, LEVELS: "1,2,3,4,5,6,7,8,9,10" }, limit: 1500, when: ["games", "engine"], cases: LINES });

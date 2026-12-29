@@ -8,7 +8,8 @@ const { chromium } = require("playwright"),
 const root = process.env.PATHS + "/road-game/camino/";
 const names = {};
 for (const set of Object.values(require("../../public/voice-clips/manifest.json").clips))
-  for (const [line, file] of Object.entries(set)) names[file] = line;
+  for (const [line, file] of Object.entries(set)) names[file] = /^¡\p{Lu}[\p{Ll} ]*!$/u.test(line) ? line.slice(1, -1).toLowerCase() : line; // "¡Derecha!" is the word "derecha"
+const only = process.argv[2]?.split(","); // [new,good,...]
 function clock() {
   let now = 1000,
     callbacks = new Map(),
@@ -114,7 +115,7 @@ async function drive([main, controls, fault]) {
   const b = await chromium.launch();
   try {
     const controls = JSON.parse(fs.readFileSync(root + "journeys/controls.json"));
-    for (const profile of (process.env.PROFILES || "new,good,struggling,month").split(",")) {
+    for (const profile of (only ?? (process.env.PROFILES || "new,good,struggling,month").split(","))) {
       for (const number of process.env.NUMBERS?.split(",").map(Number) ?? Array.from({ length: 40 }, (_, k) => k + 1)) {
         const k = number - 1,
           spec = { profile, id: "camino-" + number, level: 1, k };

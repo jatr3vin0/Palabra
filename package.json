@@ -14,7 +14,10 @@
     "go-live": "bash ./go-live.sh",
     "format": "bun fmt .",
     "voice": "bash scripts/voice.sh",
-    "voice:check": "python3 scripts/voice-check.py --strict"
+    "voice:check": "python3 scripts/voice-check.py --strict",
+    "check:quick": "node quality/run.mjs quick",
+    "check:full": "node quality/run.mjs full",
+    "check:deep": "node quality/run.mjs deep"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.158.1",
