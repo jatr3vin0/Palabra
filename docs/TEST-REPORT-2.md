@@ -17,3 +17,41 @@ Separately launched the eight distinct level-one games for stops 1–3 using --s
 Read project guidance, Bible sections on learning, game presentation and the current checklist, family-year findings and prior game reviews. Preserve earlier fixes, especially Selva recovery, Comando timing and Simón replay. User ownership limits take precedence over older branch and Bible update instructions.
 
 The contract runs simulated time and includes internal solutions. touch-levels uses real time with scene data and trajectory planning. tap-check uses instrumented answers. phone-check can force a result. ten and size-life use simulated frames. plates-clear and no-giveaway inspect answers, with the former advancing time. turn-black probes resize paints. hud-full seeds inventory and counters. wild-fingers stresses inputs without trying to finish. safari.py drives Linux WebKitGTK and can remove the gate. None counts as a visible-only completed playthrough.
+
+## Baseline visual pass
+
+[Sheets](test-evidence-2/sheets/) read left to right then top to bottom, levels 1–10. Each pair uses 360×640 portrait and 741×323 landscape. [Details](test-evidence-2/detail/) retain original resolution for selected findings. [glass.cjs](../scripts/inspect/test-2/glass.cjs) samples an actual WebKit rendering with a stepped scene clock, the real image gate, no solver, alternating boy/girl, full equipment at 9 and 10. Levels 4, 7 and 10 request longer unpainted words except Frases. Some games are still introducing themselves or moving toward the first question. Zero plates means no measurable plate in that sample. A frame is evidence of its contents only. Animations, sound, complete levels and fairness require separate checks. Scores here judge the visible sample out of 10, not the later weighted game ranking.
+
+| Game | Visual | Hook and finding across ten levels both ways |
+|---|---:|---|
+| carriles | 8 | Steer over rapids. Bright lava at 7–8, strong route variety. Sideways pilot small. First calls still pending. |
+| invasores | 7 | Shoot through formations. Bunker lanes read well. Upright 4 crops the end of the middle label. |
+| simon | 6 | Repeat drum calls. The demo obscures live pads and compresses sideways text at 4, 7, 10. |
+| zona | 6 | Align the plane with crates. Moving scenery gives depth. At 4 the middle meaning is obscured both ways. |
+| aventura | 5 | Jump to the word gate. Strong setting changes but rightmost badges run behind jump in landscape, especially 8. |
+| bloques | 7 | Fit a falling shape and pick cargo. Projection helps. At 4 rotate grazes the right answer upright. |
+| columnas | 7 | Rotate a falling jewel stack. Bright beads stand out, but tight lower row and tiny preview sideways. |
+| pildoras | 7 | Pair colors to clear germs. Good dark playfield. The side gauges take space from the small central pieces. |
+| gemas | 7 | Drop gems against an opponent. Changing tower silhouettes help. Check spreading out the answers upright at 7. |
+| burbujas | 8 | Aim into a color cluster. The launch point is clear and the cluster patterns change. Dense late center at 8. |
+| vuelo | 7 | Time flaps through gates. Snow at 5 competes with the bird. Sideways shows useful upcoming terrain. No answer seen yet. |
+| escalada | 7 | Climb to chests. Varied platforms, aiming cue much brighter than small sideways pilgrim. First calls pending. |
+| ahorcado | 8 | Save the balloon basket by spelling. Strong danger cue. Lower letters get crowded sideways late. |
+| adivina | 6 | Set letter dials. Strong locked state, small lever and tiny sideways hero. The legend needs demonstration. |
+| crucigrama | 7 | Trace letters and climb. Wheel legible. Sideways rows change the gesture and the pale slots fade into snow. |
+| deletrea | 7 | Complete the pictured word above fire. Clear tiles. Vertical room for the hero is tight sideways. |
+| parejas | 6 | Pair sounds with pictures. Treasure and water communicate risk. Identical speaker fronts limit visual memory. |
+| conecta | 6 | Route between paired tiles. Paths read well once started. Dense late grids leave tiny sideways pictures. |
+| bandejas | 8 | Fulfil moving market orders. Delivery feedback is excellent. Ice and payment icons compete with choices near the bottom. |
+| frases | 9 | Attach spoken fragments to a train. Order and completion visible on the track. Tiny horizontal wagons sideways. |
+| carrera | 8 | Pick a lane through traffic. Road, arrows and changing cars give direction. Check the helmet over the center lane at 10. |
+| barriles | 7 | Climb past rolling hazards. Clear landings. Small numbers and tightly grouped controls sideways. |
+| tuberias | 8 | Jump between pipes and word carriers. Good silhouettes. White hero over snow needs contrast. |
+| comando | 8 | Fight across platforms toward a captive. Clear height changes. Sideways 10 the hero shrinks beside controls. |
+| piramide | 7 | Hop diagonally down the steps. Obvious progression. Closely packed lower labels and unfamiliar diagonal controls. |
+| justa | 6 | Fly between opponents and answers. Excellent silhouettes. Shared gold notification obscures middle answer at 10. |
+| excava | 8 | Dig toward targets. Topology varies substantially. Thin sideways corridors require precise turns. |
+| hamburguesa | 7 | Build food by traversing tiers. Vivid ingredients. Pilot is very small between the ladders sideways. |
+| arcoiris | 8 | Bridge gaps with arcs. Strong backgrounds. Early open sky and distant floating targets need a direction cue. |
+| pompas | 7 | Trap enemies in bubbles. Choice row is separate but tiny above platforms sideways. |
+| nieve | 7 | Freeze enemies across tiers. Clear warm/cool enemies, snow and player blend during early upright ice scenes. |
