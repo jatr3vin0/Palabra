@@ -552,7 +552,11 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
   // A pair of actions on an already familiar board. Decide once per
   // pack, independently of the target, so motion never points it out.
   const [acting]=useState(()=>{
-    const familiar=deck.seats.filter(w => ACT[w.es] && rec(w.id).cue && !rec(w.id).refresh);
+    // The hero runs to show left or right. When running is itself
+    // a possible choice, keep the arrows, even across refills.
+    const running = pack.words.some(w => w.es === "corre");
+    const familiar = deck.seats.filter(w => ACT[w.es] && rec(w.id).cue && !rec(w.id).refresh
+      && !(running && goal(w.es)));
     return new Set(familiar.length >= 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches
       ? familiar.slice(0,2) : []);
   });
