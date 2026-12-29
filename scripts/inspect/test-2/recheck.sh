@@ -7,7 +7,7 @@ export QUEST_URL="${QUEST_URL:-http://127.0.0.1:8212/}"
 root="$OUT"
 mkdir -p "$root"
 rows=(invasores rayo zona bloques columnas gemas pildoras simon escuadron neon escalada defensor meteoros)
-affected=("${rows[@]}" campanas justa nieve pompas excava comecocos laberinto ciempies hamburguesa arcoiris piramide aviones calle empuja misiles burbujas selva modulo bombas serpiente aventura)
+affected=("${rows[@]}" campanas justa nieve pompas excava comecocos laberinto ciempies hamburguesa arcoiris piramide aviones calle empuja misiles burbujas selva modulo bombas serpiente aventura capsulas buscaminas carriles barriles tuberias comando)
 failed=0
 function recordResult() {
   echo "$1=$2" | tee -a "$root/results.txt"
@@ -38,6 +38,7 @@ for round in 1 2; do
   checkGame notices
   checkGame long-card
   checkGame margins
+  checkGame reach
   LEVELS=4 checkGame first-row rayo invasores simon zona bloques escuadron neon
   PHOTO=1 checkGame contact aventura
   checkGame ferry

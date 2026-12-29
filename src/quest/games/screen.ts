@@ -234,6 +234,12 @@ const lowerTarget: Partial<Record<string, number>> = {
   arcoiris: 756,
   meteoros: 768,
   piramide: 728 + 36 + 40, // five-row diamond and its lower face
+  // Include the visible pickup ring at the crest of the terrain, the
+  // full flight envelope, and controls outside the walkable grid.
+  defensor: 787 + 46 + 17 - 26 + 44 + 3,
+  capsulas: 856 + 44,
+  empuja: 760 + 90,
+  buscaminas: 718 + 53,
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
