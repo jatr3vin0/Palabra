@@ -41,7 +41,7 @@ import { uiEn } from "./ui-en";
 import { JourneyPanel, PlayPicture } from "./JourneyPanel";
 import { Meet, SentenceCard } from "./Meet";
 import { checkedLesson } from "./roundPictures";
-import { releasePictures, warmPics } from "./pictos";
+import { releasePictures, warmPics, preparePics, picHere } from "./pictos";
 import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
@@ -496,7 +496,7 @@ export function QuestApp(): ReactNode {
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
       music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, pack:()=>currentPack.current, card:rec,
-      study:(id:string)=>record(id,true), hub: goHub, engine: e,
+      study:(id:string)=>record(id,true), lostPictures: async (list: string[]) => { await preparePics(list); const lost = list.filter((e) => !picHere(e)); releasePictures(); return lost; }, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); }, travel: (k: number) => { startRoad(k); },

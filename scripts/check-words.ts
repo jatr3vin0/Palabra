@@ -10,6 +10,8 @@ import { readFileSync } from "node:fs";
 import { SPELLED, ALL_WORDS, NUMBERS, PHRASES } from "../src/quest/words";
 import { VILLAGES } from "../src/quest/villageData";
 import man from "../public/voice-clips/manifest.json";
+import checks from "../src/quest/data/picture-checks.json";
+import { STATION_COUNT, stationWords } from "../src/quest/stations";
 
 const clips = new Set(Object.values((man as { clips: Record<string, Record<string, string>> }).clips).flatMap((d) => Object.keys(d)));
 const bad: string[] = [];
@@ -22,6 +24,12 @@ for (const w of [...ALL_WORDS, ...NUMBERS]) {
   if (!w.en) bad.push(`no English: "${w.es}"`);
   if (!clips.has(w.es) && !process.env.ALLOW_MISSING_VOICE) bad.push(`no spoken clip: "${w.es}"`);
 }
+// pictos.ts refuses a sheet it has no fingerprint of (never a wrong picture): then the word would never be asked. After build_atlas.py: python3 scripts/inspect/road-fingerprints.py
+for (const w of ALL_WORDS) { const [, sheet, at] = /^pic:(\w+):(\d+)$/.exec(w.emoji) ?? []; if (sheet && !((checks as unknown as Record<string, { labels: string[] }>)[sheet]?.labels.length > +at)) bad.push(`the picture of "${w.es}" (sheet ${sheet}) has no fingerprint: run scripts/inspect/road-fingerprints.py`); }
+// every word is taught at its own stop, and all of them somewhere
+let taught = 0;
+for (let i = 0; i < STATION_COUNT; i++) for (const w of stationWords(i)) { taught++; if ((w.st ?? 1) !== i + 1) bad.push(`"${w.es}" belongs to stop ${w.st}, is taught at stop ${i + 1}`); }
+if (taught !== ALL_WORDS.length || taught !== 5000) bad.push(`${taught} of ${ALL_WORDS.length} words are taught at a stop; it must be 5,000`);
 for (const p of PHRASES) if (!clips.has(p.es)) bad.push(`no spoken clip for phrase: "${p.es}"`);
 for (const v of VILLAGES) for (const o of v.objs) {
   // (the object itself is drawn in the village; its WORD must also have a picture — checked above through ALL_WORDS)

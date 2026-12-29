@@ -3708,3 +3708,4 @@ t24|café|a cup of steaming dark coffee on a saucer with brown coffee beans lyin
 t24|kilómetro|a long straight road seen from the side, a flag at its left end and a flag at its right end, a long double arrow along the road from flag to flag, above it a big sign 1 km
 t24|tío|a family tree with round portraits: grandparents on top, a line down to a woman on the left and a man on the right, a line going down only from the woman to a little boy below her, a yellow arrow whose tip touches the man on the right
 t25|español|the girl speaks and in her big white speech bubble stand one big yellow letter Ñ and beside it the flag of Mexico
+t26|estornudar|the boy sneezing hard, seen from the side, eyes squeezed shut, mouth wide open, head thrown forward, one hand holding a white handkerchief just below his nose, small white droplets and three white motion lines flying out of his mouth, a little pepper shaker beside him

@@ -80131,6 +80131,18 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/b965b6e75740155f64130fb0b66c6be3b99fb0b1.mp3": {
+"text": "estornudar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d6afa1a3b4a8c3c7beefce469eec904645d16483.mp3": {
+"text": "El polvo me hace estornudar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

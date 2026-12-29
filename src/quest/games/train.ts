@@ -5,6 +5,7 @@ import { paintObject } from "../objects";
 import { pieces } from "../gloss";
 import { isPic, picWanted } from "../pictos";
 import { pictureOf } from "../words";
+import { pieceUp } from "../syllables";
 import { stage } from "../stage";
 import { art, fill, floor, hasArt, scene, squeeze } from "./paint";
 import { mission, onSurge } from "./review";
@@ -115,8 +116,9 @@ export const frases: GameDef = mission({
       ph = rd.target;
       called = c.t;
       words = ph.es.split(" ");
-      if (words.length === 1 && ph.es.length > 2)
-        words = ph.es.match(new RegExp(".{1," + Math.ceil(ph.es.length / 3) + "}", "gu"))!;
+      // One word alone (a beginner who has no sentence yet): its real syllables, "re co ge dor"; a word of one syllable, its letters.
+      const cut = words.length === 1 && ph.es.length > 2;
+      if (cut) { words = pieceUp(ph.es, 3); if (words.length === 1) words = ph.es.length < 6 ? [...ph.es] : ph.es.match(/.{1,2}/gu)!; }
       while (words.length > 5) words.splice(4, 2, words[4] + " " + words[5]);
       filled = cursor = 0;
       train = [];
@@ -136,14 +138,18 @@ export const frases: GameDef = mission({
         decoy = rd.options
           .find((w) => w.id !== ph.id)
           ?.es.split(" ")
-          .find((w) => !words.includes(w));
-      if (decoy) cars.push(decoy);
-      for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
+          .find((w) => !words.includes(w)),
+        // among syllables a whole word would give itself away: the spare wagon carries a syllable too
+        spare = (n: number) => rd.options.filter((w) => w.id !== ph.id).flatMap((w) => w.es.split(" ").flatMap((x) => (n ? [...x] : pieceUp(x, 3)))).filter((x) => !ph.es.includes(x));
+      if (cut) { const x = spare(words.every((w) => w.length === 1) ? 1 : 0).sort((a, b) => Math.abs(a.length - words[0].length) - Math.abs(b.length - words[0].length))[0]; if (x) cars.push(x); }
+      else if (decoy) cars.push(decoy);
+      if (!cut) for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
       const paint = shuffle(PAINT.slice());
       // Carry the same painting from the spoken strip onto the freight.
       // Resolve distractors too. Function words stay intact, without borrowing
       // the noun's picture or disclosing which wagon is next.
       const picture = (s: string) => {
+        if (cut) return ""; // "yo" in "su-yo" is a sound, not "I"
         const part = pieces(ph.es).find(p => p.es === s || p.es.endsWith(" " + s));
         const icon = part ? part.pic : pieces(s).find(p => p.es === s)?.pic;
         if (!icon || !isPic(icon)) return "";

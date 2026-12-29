@@ -175,7 +175,7 @@ export const ALL_WORDS: Word[] = LISTED.filter((w) => {
   if (!a) { first.set(k, w); return true; }
   TWIN[w.id] = a.id; if (!a.emoji) a.emoji = w.emoji;
   return false;
-});
+}).sort((a, b) => (a.st ?? 1) - (b.st ?? 1)); // the stops cut this list by place: a word added at the end of the file must stand at its own stop (29 Dec 2026: 183 words waited at the last one)
 const PLAIN = new Map<string, string>(), plain = (es: string): string => es.toLowerCase().replace(/^(el|la|los|las|un|una) /, "").replace(/[¡!¿?.]/g, "").trim();
 for (const w of ALL_WORDS) if (w.emoji && (!PLAIN.has(plain(w.es)) || isOwn(w.emoji))) PLAIN.set(plain(w.es), w.emoji);
 /** The picture of a Spanish word wherever it is written (villages, phrases): the same painting as in the games. */
