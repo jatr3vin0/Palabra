@@ -1,0 +1,44 @@
+[
+ {
+  "name": "w0r0",
+  "ok": true,
+  "what": "0 words, stop 1: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w6r0",
+  "ok": true,
+  "what": "6 words, stop 1: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w6r1",
+  "ok": true,
+  "what": "6 words, stop 2: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w21r1",
+  "ok": true,
+  "what": "21 words, stop 2: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w60r20",
+  "ok": true,
+  "what": "60 words, stop 21: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w21r20",
+  "ok": true,
+  "what": "21 words, stop 21: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w150r20",
+  "ok": true,
+  "what": "150 words, stop 21: all 55 games start",
+  "more": "0 throw: "
+ }
+]
