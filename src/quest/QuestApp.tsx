@@ -137,7 +137,7 @@ export function QuestApp(): ReactNode {
   const [barrier, setBarrier] = useState<number | null>(null);
   const currentPack = useRef<Pack|undefined>(undefined);
   const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack; fromStart: boolean } | null>(null); // an El Camino path is being played (src/quest/paths)
-  const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
+  const [daily, showDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -151,6 +151,18 @@ export function QuestApp(): ReactNode {
   const [featuredNow, setFeaturedNow] = useState(false);
   const toasts = useToasts();
   const dailyChecked = useRef("");
+  // Cancel synchronously. A transition can keep React busy past the
+  // announcement deadline before passive-effect cleanup has run.
+  const dailyTimer = useRef(0), goldenTimer = useRef(0);
+  const setDaily = useCallback((gift: typeof daily) => {
+    window.clearTimeout(dailyTimer.current);
+    showDaily(gift);
+    if (gift) dailyTimer.current = window.setTimeout(() => say(T.daily), 400);
+  }, []);
+  useEffect(() => () => {
+    window.clearTimeout(dailyTimer.current);
+    window.clearTimeout(goldenTimer.current);
+  }, []);
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
@@ -192,7 +204,8 @@ export function QuestApp(): ReactNode {
     setStation(null);
     setBarrier(null);
     setMeet(null);
-    if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } }
+    if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); } }
+    window.clearTimeout(goldenTimer.current);
     leaveSession(); atFirstAnswer(null); takeCoins(); trimArt();
     if (limitReached()) setRest(true); // every time he comes back to the map, not only when the app is opened (a child who never closed it never saw it)
     returnVillage.current = null;
@@ -251,10 +264,12 @@ export function QuestApp(): ReactNode {
     setGames(GAMES.map((g) => g.id));
     const info = beginGame(id, exam);                // engagement layer: golden hour, featured game, surprise visitor, warm-up window
     setFeaturedNow(info.featured); setSummary(null); setChestQ([]); setVisitor(info.visitor); setVisitorOpen(false);
-    if (info.golden) window.setTimeout(() => say(T.goldenHour), 500);
+    window.clearTimeout(goldenTimer.current);
+    if (info.golden) goldenTimer.current = window.setTimeout(() => say(T.goldenHour), 500);
   }, []);
   /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
   const settle = useCallback((id: string, r: Result) => atomic(() => {
+    window.clearTimeout(goldenTimer.current);
     const s = S();
     releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
@@ -636,6 +651,7 @@ export function QuestApp(): ReactNode {
   };
   const exitGame = () => {
     eng.current?.session?.flushWin(); // a win that was already decided is paid before he goes
+    window.clearTimeout(goldenTimer.current);
     stopSpeaking(); leaveSession(); flushEngage(); const owed = engageState().pendingChests;
     if (!owed?.length) return goHub();
     const e = eng.current!; e.session = null; e.swipe = false; e.setScene(fullView(new TitleScene())); // the bar of miles was full: he leaves the game, not his chest

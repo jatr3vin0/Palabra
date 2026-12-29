@@ -284,7 +284,7 @@ export class Engine {
     on(window, "pagehide", () => this.session?.flushWin());
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
-      if (this.session?.correcting) return;
+      if (this.session?.correcting || (this.gate && !this.gate.open) || document.body.dataset.palHelp) return;
       if (e.key === "Enter" && this.scene?.listening?.()) {
         e.preventDefault();
         if (!e.repeat) this.scene.resume?.();
