@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Worker 4B's played proofs, one after the other in one folder: the "gates" at the end read what the others have written and compare it with the rules.
-#   bash quality/suites/rewards.sh <results folder>      needs the program at QUEST_URL and the same folder at 127.0.0.1:8215 (quality/run.mjs does both)
+#   bash quality/suites/rewards.sh <results folder>      needs the program at QUEST_URL and its folder in BUILD (quality/run.mjs gives both)
 set -u; cd "$(dirname "$0")/../.."; O=$(realpath -m "${1:?results folder}"); T=scripts/inspect/test-4b; mkdir -p "$O"; export OUT="$O"; bad=0
 one() { local n=$1; shift; if timeout 600 "$@" > "$O/$n.txt" 2>&1; then echo "ok   $n"; else bad=1; echo "BAD  $n (ended with $?): $(grep -m1 'Error' "$O/$n.txt" | cut -c1-200)"; fi; }
 for f in second/rollback second/through second/correction second/placement repair/return repair/end second/finishSet calendar dailyGear held identity second/loss second/rescue; do one "${f#*/}" bash $T/repair/run.sh $f.cjs; done; one exam bash $T/repair/run.sh exam.mts

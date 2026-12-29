@@ -1,5 +1,5 @@
 const {chromium,webkit}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict')
-const url='http://127.0.0.1:8215/',out='docs/test-evidence-4b/'
+const url=process.env.QUEST_URL||'http://127.0.0.1:8215/',out='docs/test-evidence-4b/'
 const sizes=[[360,640],[375,667],[430,932],[741,323]]
 const size=i=>({width:sizes[i][0],height:sizes[i][1]})
 async function visit(p){
