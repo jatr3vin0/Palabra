@@ -8,7 +8,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, txt } from "../draw";
 import { line, oval, ring, slab, runner, type G } from "./field";
 export const piedras: GameDef = {
   id: "piedras",
@@ -366,6 +366,10 @@ export function rapids(c: GameCtx) {
           // Keep the chosen cargo on the landing stone all the way to contact.
           if (!flight || lane === k) {
             c.item(g, w, call.mode, u, y, 117, { box: 126, hl: +(c.hintOn && w === call.target) });
+            // These are directly tappable. Mark all three equally when
+            // an arrow is vocabulary, independent of the correct lane.
+            if (!flight && level <= 2 && call.options.some(o => /^(izquierda|derecha)$/.test(o.es)))
+              txt(g, "👆", u+48, y+46, { size: 40 });
           }
         } else if (y < v) {
           // The upstream course becomes interactive after takeoff. Separate it

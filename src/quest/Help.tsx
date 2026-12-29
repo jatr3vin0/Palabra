@@ -31,11 +31,11 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
   const two = !wide && how.length === 4, px = wide ? Math.min(size.h * 0.27, ((size.w * 0.925 - size.h * 0.34 - 230) / how.length - 18) / 1.14) : two ? Math.min(size.w * 0.25, size.h * 0.123) : size.w * 0.23;
   const face = (w: Word): string => w.emoji || pictureOf(w.es);
   return (
-    <div ref={box} data-page data-help={id} className={`absolute inset-0 z-[60] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)] ${wide ? "gap-[2.5vw] px-[2.5vw]" : "flex-col gap-[2.4vh] px-[4vw] pt-[26px]"}`} style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+    <div ref={box} data-page data-help={id} className={`absolute inset-0 z-[60] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)] ${wide ? "gap-[2.5vw] px-[2.5vw]" : "flex-col gap-[1.4vh] px-[4vw] pt-2"}`} style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{"body[data-pal-help] :is(#pal-help,#pal-power,#arcade-controls,#pal-thumbs,#pal-coach){display:none!important}"}</style>
-      <div className={`flex min-w-0 flex-col items-center ${wide ? "flex-1 gap-[3vh]" : "w-full gap-[2vh]"}`}>
-        <div className={`flex w-full items-center justify-center ${wide ? "gap-3" : "flex-col gap-3"}`}>
-          <span className="shrink-0 leading-none drop-shadow-[0_0_30px_rgba(80,220,255,.6)]"><Art n={`icon-${id}`} px={wide ? size.h * 0.34 : size.h * (two ? 0.125 : 0.18)} e={def.icon} /></span>
+      <div className={`flex min-w-0 flex-col items-center ${wide ? "flex-1 gap-[3vh]" : "w-full gap-[1.4vh]"}`}>
+        <div className={`flex w-full items-center justify-center ${wide ? "gap-3" : "flex-col gap-1"}`}>
+          <span className="shrink-0 leading-none drop-shadow-[0_0_30px_rgba(80,220,255,.6)]"><Art n={`icon-${id}`} px={wide ? size.h * 0.34 : size.h * (two ? 0.09 : 0.15)} e={def.icon} /></span>
           <span className="grid min-w-0 max-w-full gap-2" style={{ gridTemplateColumns: `repeat(${two ? 2 : how.length},minmax(0,1fr))` }}>
             {how.map((w, k) => (
               <button key={w.id} data-how={w.es} className={`flex min-w-0 flex-col items-center rounded-[22px] px-1 pb-1 pt-2 transition-all duration-200 active:scale-95 ${lit === k ? "scale-105 bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { notifyUserGesture(); tell(k, true); }}>

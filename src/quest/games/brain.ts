@@ -58,7 +58,7 @@ export const parejas: GameDef = mission({
       // Keep enough real viewing time even on the fastest dive.
       preview = (5.6 + rank * 0.65) * ctx.speed + 0.82;
       const rd = ctx.round(pairs, { speak: false });
-      ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
+      ctx.setPrompt({ say: "", sub: "🎧 ↔ 🖼️" });
       const raw = shuffle(rd.options.flatMap(w => [{ w, pic: false }, { w, pic: true }]));
       cards = raw.map((c, i) => {
         const slot = (i + board) % raw.length;
@@ -139,7 +139,7 @@ export const parejas: GameDef = mission({
         first = c;
         return;
       }
-      ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
+      ctx.setPrompt({ say: "", sub: "🎧 ↔ 🖼️" });
       if (first.w.id === c.w.id) {
         // Both cards name the same object. It was called on the first flip.
         const a = first;
@@ -334,7 +334,7 @@ export const parejas: GameDef = mission({
             });
             // A face-up sound card speaks when turned. Before recognition
             // there is no need to read it or match two identical pictures.
-            if (c.listening) txt(g, "🔊", 0, 0, { size: 61, color: "#145069" });
+            if (c.listening) txt(g, "🎧", 0, 0, { size: 61, color: "#145069" });
             else ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#193f69", fill2: "#041b36", border: "#e6c188", r: 22, shadow: 0 });
@@ -539,7 +539,7 @@ export const conecta: GameDef = mission({
         return;
       }
       const w = rd.options[request];
-      ctx.setPrompt({ say: w.es, sub: w.es });
+      ctx.setPrompt({ say: w.es, sub: byEar(w.id) ? w.es : `🎧${request + 1}  ${w.es}` });
       ctx.say(w.es);
     }
     function start() {
@@ -820,6 +820,7 @@ export const conecta: GameDef = mission({
           live = -1;
           return;
         }
+        if (!byEar(rd.options[i].id)) ctx.say(rd.options[i].es);
         if (live >= 0 && live !== i) clear(live);
         if (paths[i].length) cut = true;
         clear(i);
@@ -1003,7 +1004,17 @@ export const conecta: GameDef = mission({
             }
             const w = rd.options[e % 4];
             if (e < 4 && !byEar(w.id)) {
-              txt(g, "🔊", x, y, { size: plate * 0.63, color: "#145069" });
+              // A cable source is not a replay button. Give each sound
+              // terminal a stable identity without drawing any answer path.
+              txt(g, "🎧", x - room * .1, y, { size: plate * 0.6, color: "#145069" });
+              const numberX = x + room * .23;
+              if (e === request) {
+                g.fillStyle = "#145069";
+                g.beginPath();
+                g.arc(numberX, y, room * .195, 0, Math.PI * 2);
+                g.fill();
+              }
+              txt(g, String(e + 1), numberX, y, { size: room * .32, color: e === request ? "#fff" : "#41260e" });
               continue;
             }
             ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, plate, { box: room * (e < 4 ? 0.79 : 0.91), bare: e < 4 && hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
@@ -2156,6 +2167,8 @@ export const bandejas: GameDef = mission({
           fill(g, dish ? "bigplate" : "tray", px - 103, py + lip, 206, dish ? 60 : 132);
           const w = wave.options[j];
           ctx.item(g, w, w.emoji ? "w2p" : "w2e", px, py, 127, { box: 169, hl: ctx.hintOn && j === active ? 1 : 0 });
+          if (level <= 2 && !cursorMoved && wave.options.some(o => /^(izquierda|derecha)$/.test(o.es)))
+            txt(g, "👆", px+70, py+45, { size: 42 });
         }
         if (parade > 0) {
           const total = level === 10 ? 4 : level === 5 ? 3.4 : 2.65;

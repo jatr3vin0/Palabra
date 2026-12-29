@@ -477,9 +477,14 @@ export function chimes(c: GameCtx) {
     dread(g, Math.max(red * 0.75, phase === "echo" && shove < -0.62 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
     // padStart owns the first 0.3s fade (0.24 on this clock). Show one
     // set of pictures at a time. All four stay readable through each call.
-    if (t >= 0.24) for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4; i++) {
       const w = round.options[i];
       const press = flash === i ? Math.sin(glow / 0.48 * Math.PI) * 14 : 0;
+      // Non-colour position cues stay put while the separate demo fades.
+      const mark = flash === i && glow > 0 ? 24 : 19;
+      oval(g, x(i) - 74, y(i) - 62, mark, mark, "#102341");
+      text(g, ["●", "■", "▲", "◆"][i], x(i) - 74, y(i) - 62, mark * 1.55, "#ffffff");
+      if (t < .24) continue;
       c.item(g, w, w.emoji ? "w2p" : "w2e", x(i), y(i) + press, 112, {
         box: stage.wide ? 118 : 152, hl: +(phase === "echo" && c.hintOn && i === seq[index]),
       });

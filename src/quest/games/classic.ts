@@ -543,9 +543,9 @@ export function chase(c: GameCtx, radio = false) {
     const land = lands[(level - 1 + (map === 1 ? 0 : 3)) % lands.length];
     floor(g, land[0], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 340, dim: 0.42 });
     slab(g, X(0) - 26, 189, X(N - 1) - X(0) + 52, 38, "#0d132cd9", 14);
-    label(g, "⚑ " + map + " / 2", 96, 209, 22);
-    label(g, String(points).padStart(6, "0"), 360, 209, 22, "#ffd271");
-    label(g, "● " + dots.size, 618, 209, 22);
+    label(g, "⚑ " + map + " / 2", 108, 209, 25);
+    label(g, "● " + dots.size, 360, 209, 31, "#ffea8a");
+    label(g, String(points), 604, 209, 22, "#ffd271");
     counts.fill(0);
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
