@@ -1,6 +1,7 @@
 // Diagnostic only. Reuse the actual game-contract player, including all assertions.
 // Observe question times and heart losses without altering the contract.
 const {play,roster}=require('../../qa/game-contract.cjs'),{chromium}=require('playwright');
+const driver=process.env.DIRECT?require('./miss.cjs')(play):play;
 (async()=>{
  const b=await chromium.launch();
  try{
@@ -34,7 +35,7 @@ const {play,roster}=require('../../qa/game-contract.cjs'),{chromium}=require('pl
   for(const id of ids)for(const level of levels)for(let attempt=1;attempt<=Number(process.env.REPEAT||1);attempt++){
    for(const test of (process.env.RECOVER?['recover']:['A'])){
     await p.evaluate(()=>window.metrics={rounds:[],answers:[],losses:[]});
-    const r=await p.evaluate(play,{id,level,test,pack:'normal'}).catch(e=>({error:e.message.slice(0,190)}));
+    const r=await p.evaluate(driver,{id,level,test,pack:'normal'}).catch(e=>({error:e.message.slice(0,190)}));
     const m=await p.evaluate(()=>metrics);
     console.log(JSON.stringify({id,level,test,attempt,ended:r.ended,win:r.win,progress:r.progress,wrong:r.wrong,penalties:r.penalties,ok:!!r.pass,seconds:r.seconds,qpm:r.qpm,free:r.longestPlay,...m,error:r.error}));
     if(!r.pass)process.exitCode=1;

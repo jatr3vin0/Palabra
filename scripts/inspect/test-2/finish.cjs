@@ -41,7 +41,7 @@ const inject=`
         continue;
       }
 `;
-const source=play.toString();
+const source=(process.env.DIRECT?require('./miss.cjs')(play,true):play).toString();
 if(!source.includes('const state = debug();')||!source.includes('c.progress === 2 && !c.wrong'))throw Error('contract changed');
 const gate=`
       if(window.trial.paint){
