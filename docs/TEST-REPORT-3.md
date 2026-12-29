@@ -279,3 +279,22 @@ Across these runs, white arrows, the pointing hand and the matching star work wi
 ### Death after a checkpoint
 
 [80 checkpoint loss traces](test-evidence-3/drop.json) • drop.cjs, Bun physics with stress.cjs canvas stub. Use each recorded task number as a starting fire, fixed 120 seconds, three hearts and no armor. Force known vocabulary, put the distractor on the left, take it at each pair and steer away from the right portal answer. This is a deliberate fault test with solver information. All 80 started at the requested task and reached zero lives one to six tasks later. In 70 runs the host saw three wrong answers. In ten runs it saw fewer. Life changes include movement damage. Do not infer that fewer than three errors alone cost three hearts. On 4 and 32 from task 10, and 10, 11, 25 and 31 from task 15, the attempt ended only one task further on. See B11 and the corresponding path sheets. The test exercises death after resuming. Persistence of the save is a separate measurement.
+
+### Small Android comparison and target measurements
+
+Chromium B. [Start p](test-evidence-3/start-Bp.jpg) · [l](test-evidence-3/start-Bl.jpg) · [stations p](test-evidence-3/places-Bp.jpg) · [l](test-evidence-3/places-Bl.jpg) · [gear p](test-evidence-3/gear-Bp.jpg) · [l](test-evidence-3/gear-Bl.jpg) · [progress p](test-evidence-3/study-Bp.jpg) · [l](test-evidence-3/study-Bl.jpg) · [travel p](test-evidence-3/travel-Bp.jpg) · [l](test-evidence-3/travel-Bl.jpg) · [parents p](test-evidence-3/adult-Bp.jpg) · [l](test-evidence-3/adult-Bl.jpg).
+
+All 41 stations fit the three large choices again. S1/S2 noticeably improve at 360 × 640, despite the narrower screen. Prioritize short usable height. R1 recurs on every piece sideways. Castle destinations match A. A red price pulse after trying to spend zero coins does little to help the child recover. In B picker, letter and rest, compare the immediate frame to the clear frame after 3.2–3.3 s. The obstructing text eventually vanishes in all three. B parent toggles change and the lock can be reopened. B uses 20 ink. At stop 41 there are no craftable slots in these frames. Do not count a tap on a missing optional control as a successful purchase.
+
+[Sizes](test-evidence-3/sizes.json) • [screen records, attempted selectors and exceptions](test-evidence-3/menus.json). With the menu open, measure the short side of visible DOM controls whose center hits the control or a descendant. Repeated measurements include reopened controls. They exclude canvas targets and controls with hidden centers. Counts are rounded CSS pixels. A 44 px design goal is useful here, distinct from the 24 px WCAG minimum with exceptions. No measured target below 24. The cropped column counts screens with a control edge outside the window. It cannot detect text overflow inside a button.
+
+|Profile|Frames|Measured|Under 44|Stations with a small target|Cropped|
+|---|---:|---:|---:|---:|---:|
+|Sp|129|1052|3|0|0|
+|Sl|127|1040|518|41|7|
+|Ap|134|1034|0|0|0|
+|Al|131|984|0|0|7|
+|Bp|134|984|4|0|0|
+|Bl|131|945|4|0|7|
+
+**Medium • R4.** Empty and fully equipped armory, all three devices both ways. Enter with no piece selected. The button made of ten stage dots lacks a text name when there is no set bonus. With a bonus the text can be just a sparkle. Tapping speaks, which helps only after discovery. At the smith, the no-selection hammer can also be illustration-only. Armory.tsx stageLine and data-forge. Name both controls, include the numeric stage and give the first eligible upgrade and cost on focus. Check with screen readers and switch access.
