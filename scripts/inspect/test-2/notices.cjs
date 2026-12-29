@@ -7,6 +7,7 @@ fs.mkdirSync(out,{recursive:true});
  const b=await webkit.launch();
  try{
   for(const [width,height,id] of [[360,640,'justa'],[741,323,'misiles'],[320,525,'zona'],[667,300,'calle'],[375,560,'aviones'],[430,790,'campanas']]){
+   if(process.argv.length>2&&!process.argv.slice(2).includes(id))continue;
    const p=await b.newPage({viewport:{width,height},hasTouch:true,isMobile:true,serviceWorkers:'block'});
    await p.addInitScript(()=>localStorage.setItem('palabra.quest.engage.v1',JSON.stringify({v:1,words:{},goldenUntil:Date.now()+90000})));
    if(process.env.BASE_HTML)await p.route(process.env.QUEST_URL,r=>r.fulfill({path:process.env.BASE_HTML,contentType:'text/html'}));
@@ -34,7 +35,9 @@ fs.mkdirSync(out,{recursive:true});
      });
      const help=rect(document.getElementById('pal-help')),clearance=(help?.left??innerWidth)-goal.right;
      const y=Math.max(goal.bottom,rect(document.querySelector('[data-guards]'))?.bottom||0);
-     return {kind,shown:!!a,box:a&&[a.left,a.top,a.right,a.bottom].map(Math.round),hud:Math.round(y),clearance:Math.round(clearance),covered:covered.map(p=>p.label),
+     const sample=window.spentAt && (kind==='shield'||kind==='helmet')?
+      {afterMs:Math.round(performance.now()-window.spentAt),trace:window.spentTrace}:undefined;
+     return {kind,sample,shown:!!a,box:a&&[a.left,a.top,a.right,a.bottom].map(Math.round),hud:Math.round(y),clearance:Math.round(clearance),covered:covered.map(p=>p.label),
       guard:document.querySelector('[data-save]')?.dataset.save,plates:q.plates().length,
       pass:clearance>=-1.5&&!!a&&a.bottom<=y+5&&a.left>=0&&a.right<=innerWidth&&a.top>=0&&!covered.length&&!hit(word)&&!hit(goal)};
     },kind);
@@ -50,6 +53,21 @@ fs.mkdirSync(out,{recursive:true});
     await p.evaluate(kind=>{
      const s=__quest.session(),key=kind==='shield'?'shield':'revive';
      if(!s[key])throw Error('No '+kind);
+     // Log attachment and expiry to distinguish missing notifications
+     // from delayed sampling. Keep the original timeout and assertion.
+     window.spentObserver?.disconnect();
+     window.spentAt=performance.now();
+     window.spentTrace=[];
+     let prev=null;
+     const observer=new MutationObserver(()=>{
+       const piece=document.querySelector('[data-save]')?.dataset.save??null;
+       if(piece!==prev){
+         window.spentTrace.push({piece,ms:Math.round(performance.now()-window.spentAt)});
+         prev=piece;
+       }
+     });
+     observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-save']});
+     window.spentObserver=observer;
      s[key]--;s.pushHud();
     },kind);
     await p.waitForTimeout(340);
