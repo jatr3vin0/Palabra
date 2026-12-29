@@ -60,3 +60,5 @@ Graded 2,000 pictures at phone scale
 Graded 2,500 pictures at phone scale
 
 Graded 3,000 pictures at phone scale
+
+Graded all 3,938 unique picture cells including 269 priority redraw candidates
