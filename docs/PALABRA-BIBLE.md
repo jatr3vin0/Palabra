@@ -58,6 +58,7 @@ Core promises, in the owner's words:
 - Spoken text lives only in `src/quest/spoken.ts` / `corpus.ts` / word + dialogue data — never inline in components.
 - Games never pick words themselves: they ask `plan()` (`src/quest/srs.ts`) via the store and report with `review()`. Re-run `bun scripts/sim-srs.ts` after changing the engine.
 - Pictures: `src/quest/data/pics.txt` (+ `pics2.txt`) → `python3 scripts/build-pics.py`. Emoji ≤ Unicode 13.
+- **Quality system (§11b):** `npm run check:quick` after every change, `check:full` green before joining or releasing. A repair begins with a test that is red because of the fault, and the fault gets its line in `quality/bugs.tsv`. New pictures, texts and screens are looked at and approved by name.
 
 **An update counts only when it is everywhere** (owner, 25 Dec: "when we do an update, I don't want it to just update one level or one game, but every level, every game, and every path"). So: (1) fix it in shared code; (2) a check that visits all 55 games x 10 levels and all 40 roads proves it (`scripts/inspect/avatars.cjs`, `paths.cjs`); (3) the photos are looked at by eye, because a check only finds what it was told to look for; (4) the roadmap (§12) is updated the same day. "Done" without these four is not done.
 
@@ -263,6 +264,17 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - **Cloudflare deploy: pending** until the owner is ready (`docs/DEPLOY-CLOUDFLARE.md`; project `palabra-quest`, build `bash scripts/build-static.sh`, output `dist-quest`; token via the secure credential form, scopes Pages Edit + Account Settings Read).
 - Network allow-list: github, huggingface (use `HF_HUB_DISABLE_XET=1`), pypi, npm, `api.arasaac.org`, `static.arasaac.org`. Blocked: fish.audio, bing/edge TTS, wikimedia, pytorch.org.
 - A Mac "Documents" folder is attached to this session (`~/Documents/Palabra` created, empty; nothing cloned). No screen-control tool exists, so the assistant cannot see or click the owner's screen.
+
+## 11b. THE QUALITY SYSTEM (owner, 29 Dec 2026: "Build lasting protection"; his order word for word: `docs/QUALITY-JOB.md`)
+
+One permanent system in `quality/` instead of audits that are forgotten. Everything about it: **`quality/README.md`**. In short:
+
+- **Three commands:** `npm run check:quick` after every change (minutes, only what the change can have broken; it widens by itself when something shared was changed) · `npm run check:full` before joining and releasing (550 levels and 40 roads both ways, all pages, words, pictures, recordings, saves, offline, all repairs of the five workers) · `npm run check:deep` before a big release (a year with the family, wild fingers, updates from six older programs). Only **0 = GREEN** counts; "not complete" counts like broken.
+- **GitHub does it for us, free:** QUICK on every push, FULL on eight computers for `palabra-final-review`, `path-link`, `master` and pull requests, DEEP on Sundays (`.github/workflows/quality.yml`; the job `verdict`).
+- **Every old fault has its guard:** `quality/bugs.tsv` ties all findings of the final review, of the family year and of the workers' check to the test, or to the line for human eyes, that protects them. A new repair needs its own guard (`Protected-by:` in the commit, or a line in `bugs.tsv`), otherwise `registry` is red.
+- **"Changed" is not "right" (the docena with 8 eggs).** A picture, a text or a screen is red until a person has looked at it and written down what is to be seen: `quality/approve.py`, `quality/screens.cjs`, `quality/HUMAN.md`, `quality/approved/`.
+- **The tests are tested:** `quality/selftest.mjs` puts real old faults into a copy; the test that has to find them must turn red.
+- `scripts/final/complete.sh` was the runner of the final review only; the system has taken over all its parts.
 
 ## 12. ROADMAP TO A FINISHED GAME (2026-12-24; the only list we follow)
 

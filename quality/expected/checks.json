@@ -325,5 +325,37 @@
    "wild-fingers",
    "road-monkey"
   ]
+ },
+ "cases": {
+  "after-the-end": 3,
+  "approved-pictures": 3938,
+  "approved-words": 5010,
+  "bank": 5,
+  "ghost-cards": 218,
+  "inventory": 61985,
+  "registry": 2097,
+  "road-bar": 33972,
+  "save-heal": 1,
+  "signs": 4556,
+  "sim-engine": 8,
+  "sim-journey": 1,
+  "types": 1,
+  "words": 5000
+ },
+ "seconds": {
+  "after-the-end": 3,
+  "approved-pictures": 9,
+  "approved-words": 1,
+  "bank": 2,
+  "ghost-cards": 1,
+  "inventory": 1,
+  "registry": 2,
+  "road-bar": 3,
+  "save-heal": 0,
+  "signs": 1,
+  "sim-engine": 44,
+  "sim-journey": 0,
+  "types": 37,
+  "words": 0
  }
 }

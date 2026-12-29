@@ -6,6 +6,8 @@
   (3) ask whether there is a simpler or more specific fix; (4) say plainly what was not tested. Only then send it, once.
 * **Voice standard (mandatory):** every spoken line must be an F5-verified clip. After adding/changing ANY spoken text, run `bun run voice`, then
   `bun run voice:check` must pass before you commit or publish. Details: `docs/VOICE.md`. Never ship a draft Kokoro clip or a missing clip.
+* **Quality system (mandatory, `quality/README.md`):** after every change `node quality/run.mjs quick`; before joining or releasing `node quality/run.mjs full`. Only "GREEN" (exit 0) counts; "NOT COMPLETE" counts like broken. Never weaken a check, lower a number in `quality/expected/` or approve a picture nobody looked at to get green.
+* **Every repair stays repaired:** first a check that is red because of the fault, then the repair. Enter the fault in `quality/bugs.tsv` and write `Protected-by: <check>` in the commit; what only eyes or ears can judge goes to `quality/HUMAN.md`. A new test belongs into `quality/checks.mjs`; a test outside of that list does not exist.
 * Spoken text lives only in `src/quest/spoken.ts` / `corpus.ts` / the word + dialogue data — never inline in components.
 * Never merge to `master` without the owner's approval; work on `palabra-rebuild`. No model identifiers in repo files or commits.
 * Teaching rule: new words are met picture-first (picture + sound), then sound-only, then picture→word, then word⇄English (see `docs/DESIGN-ROAD-AND-TEACHING.md`).
