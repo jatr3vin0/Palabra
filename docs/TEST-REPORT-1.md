@@ -42,3 +42,5 @@ Recorded 1,500 blind readings
 Recorded 2,000 blind readings
 
 Recorded 2,500 blind readings
+
+Recorded 3,000 blind readings
