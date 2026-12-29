@@ -62,3 +62,48 @@ selva,5,chromium,741,323,incomplete,156,143.6,1,0,131,0,1,4.6,26.4,273,492,b/sel
 tunel,1,chromium,375,560,win,52.3,49.5,8,0,43,0,8,5.3,30.4,185,116,b/tunel-1-375.json
 tunel,10,chromium,430,790,win,49.7,41.1,8,0,43,0,8,5.7,19.3,209,347,b/tunel-10-430.json
 tunel,5,chromium,741,323,win,49.4,44.6,8,0,42,0,8,5.4,28.1,313,174,b/tunel-5-741.json
+arcoiris,1,chromium,741,323,incomplete,156.2,143.5,2,0,139,2,2,5.2,29.9,465,494,c/arcoiris-1-741.json
+arcoiris,10,chromium,741,323,early loss,16.5,15.8,1,0,11,3,1,4.9,33.2,154,23,c/arcoiris-10-741.json
+arcoiris,5,chromium,375,560,early loss,23.5,20.9,1,0,18,3,1,4.7,23.5,276,107,c/arcoiris-5-375.json
+barriles,1,chromium,741,323,incomplete,156.3,144.4,8,0,131,0,8,2.2,27.4,492,576,c/barriles-1-741.json
+barriles,10,chromium,741,323,incomplete,156.9,147.2,8,0,134,0,8,2.2,30.5,422,448,c/barriles-10-741.json
+barriles,5,chromium,375,560,incomplete,156.2,145.4,8,0,131,0,8,1.9,27.9,627,508,c/barriles-5-375.json
+bombas,1,chromium,375,560,incomplete,156.2,147.0,4,0,210,1,4,5.8,31.9,391,380,c/bombas-1-375.json
+bombas,10,chromium,430,790,defeat,60.3,52.3,4,0,59,3,4,6.6,23.5,470,270,c/bombas-10-430.json
+bombas,5,chromium,741,323,defeat,51.5,45.5,4,0,52,3,4,5.8,25.4,437,199,c/bombas-5-741.json
+calle,1,chromium,375,560,win,80.6,74.3,8,0,52,0,16,6.0,24.0,460,319,c/calle-1-375.json
+calle,10,chromium,430,790,win,73.7,68.8,8,0,50,0,16,5.3,23.9,533,267,c/calle-10-430.json
+calle,5,chromium,741,323,win,81,74.1,8,0,51,0,17,6.2,23.9,481,340,c/calle-5-741.json
+comecocos,1,chromium,375,560,win,85.1,79.0,8,0,58,0,11,7.2,31.9,559,179,c/comecocos-1-375.json
+comecocos,10,chromium,430,790,win,74.3,60.0,8,0,54,1,9,7.2,29.6,694,210,c/comecocos-10-430.json
+comecocos,5,chromium,741,323,win,71.3,64.1,8,0,54,0,8,6.7,31.2,530,178,c/comecocos-5-741.json
+excava,1,chromium,741,323,incomplete,156.5,146.9,2,0,217,2,2,7.1,32.4,282,385,c/excava-1-741.json
+excava,10,chromium,741,323,early loss,24.7,23.8,2,0,22,3,2,7.0,35.7,134,37,c/excava-10-741.json
+excava,5,chromium,375,560,early loss,24.3,23.5,2,0,23,3,2,5.8,34.2,149,52,c/excava-5-375.json
+hamburguesa,1,chromium,375,560,incomplete,156.4,142.3,4,0,122,2,4,5.2,29.3,450,520,c/hamburguesa-1-375.json
+hamburguesa,10,chromium,430,790,defeat,36.4,32.5,4,0,23,4,4,4.6,22.8,332,151,c/hamburguesa-10-430.json
+hamburguesa,5,chromium,741,323,defeat,43.6,40.6,4,0,28,4,4,6.1,31.3,268,96,c/hamburguesa-5-741.json
+justa,1,chromium,375,560,win,128.1,120.5,8,0,188,2,8,1.8,31.6,280,332,c/justa-1-375.json
+justa,10,chromium,430,790,early loss,35.3,33.1,2,0,49,3,2,2.2,27.9,172,99,c/justa-10-430.json
+justa,5,chromium,741,323,defeat,105.3,99.5,7,0,151,3,7,2.5,33.0,262,232,c/justa-5-741.json
+laberinto,1,chromium,741,323,incomplete,156,143.6,2,0,225,2,2,2.4,30.4,349,480,c/laberinto-1-741.json
+laberinto,10,chromium,741,323,early loss,25.5,24.3,2,0,35,3,2,1.7,34.6,162,36,c/laberinto-10-741.json
+laberinto,5,chromium,375,560,early loss,40.2,38.4,2,0,53,3,2,2.4,32.9,172,82,c/laberinto-5-375.json
+misiles,1,chromium,375,560,defeat,78.8,65.2,6,3,73,3,6,9.0,25.7,379,270,c/misiles-1-375.json
+misiles,10,chromium,430,790,defeat,49.2,43.8,7,0,52,3,7,5.1,23.4,281,184,c/misiles-10-430.json
+misiles,5,chromium,741,323,defeat,67.5,59.8,8,0,71,3,8,4.7,25.8,391,247,c/misiles-5-741.json
+nieve,1,chromium,741,323,incomplete,156.3,141.9,1,0,129,2,1,6.3,28.8,400,542,c/nieve-1-741.json
+nieve,10,chromium,741,323,early loss,23.1,22.2,1,0,15,3,1,5.4,32.9,155,55,c/nieve-10-741.json
+nieve,5,chromium,375,560,early loss,29.4,27.5,1,0,20,3,1,5.5,28.6,229,89,c/nieve-5-375.json
+piramide,1,chromium,741,323,win,73.2,68.4,8,0,68,2,8,5.9,28.3,241,244,c/piramide-1-741.json
+piramide,10,chromium,741,323,early loss,26.9,24.4,3,0,25,3,3,4.2,25.5,198,98,c/piramide-10-741.json
+piramide,5,chromium,375,560,early loss,26.3,23.8,3,0,27,3,3,3.5,24.9,179,110,c/piramide-5-375.json
+pompas,1,chromium,375,560,incomplete,156.5,140.6,4,0,124,2,4,6.1,28.2,455,575,c/pompas-1-375.json
+pompas,10,chromium,430,790,early loss,22.4,17.5,1,0,13,3,1,5.6,17.1,418,134,c/pompas-10-430.json
+pompas,5,chromium,741,323,early loss,41,37.9,1,0,33,3,1,5.3,31.0,457,106,c/pompas-5-741.json
+serpiente,1,chromium,741,323,incomplete,156.7,140.0,2,0,210,2,3,5.8,29.4,569,533,c/serpiente-1-741.json
+serpiente,10,chromium,741,323,early loss,26.1,24.3,2,0,23,3,2,6.4,30.5,345,66,c/serpiente-10-741.json
+serpiente,5,chromium,375,560,early loss,20,16.9,2,0,15,3,2,6.5,21.1,228,94,c/serpiente-5-375.json
+tuberias,1,chromium,375,560,win,57.6,54.1,8,0,32,0,8,6.1,31.2,373,154,c/tuberias-1-375.json
+tuberias,10,chromium,430,790,win,49.2,45.0,8,0,30,0,8,5.3,27.2,420,147,c/tuberias-10-430.json
+tuberias,5,chromium,741,323,win,53.9,49.7,8,0,31,0,8,5.6,31.0,462,142,c/tuberias-5-741.json

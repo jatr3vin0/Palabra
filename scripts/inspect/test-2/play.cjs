@@ -15,6 +15,46 @@ function decide(id,seen,mem,legacy){
  const pick=arr=>arr[(mem.n++)%arr.length];
  if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
  const idle=now-mem.change;
+ if(!legacy&&!icons.length){
+  const marks={
+   barriles:['#5ff9ef'],laberinto:['#ffda6a'],excava:['#ffd255','#87ffdd','#ffda67','#74fffe','#a8ffda'],
+   serpiente:['#ffdf8a'],piramide:['#fff4a1','#fff693'],hamburguesa:['#ffdc64'],
+   defensor:['#ffea66','#ffdc5b','#e4a2ff','#ff3046'],justa:['#ffdb66','#ffe077'],
+   pompas:['#ff7d46','#87f9ff','#ff9253','#ff633d'],nieve:['#ffa05d','#9be4ff','#ffdf75'],
+   neon:['#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67']
+  };
+  if(id==='defensor'&&seen.markers.some(a=>a.color==='#61fff6'))return;
+  for(const color of marks[id]||[]){
+   const visible=seen.markers.filter(a=>a.color===color&&(id!=='neon'||a.r>16));
+   if(visible.length&&(id!=='barriles'||progress==='8/8'))return [visible[0],'marker'];
+  }
+ }
+ if(!legacy&&id==='barriles'&&progress==='8/8'){
+  const captive=seen.markers.find(a=>a.color==='#5ff9ef');
+  if(captive)return [captive,'rescue'];
+  return [pad.right,'approach',null,700];
+ }
+ if(!legacy&&id==='buscaminas'&&!match&&!icons.length){
+  const beacon=seen.markers.find(a=>a.color==='#6dfff1'||a.color==='#ffda69');
+  if(beacon)return [beacon,'beacon'];
+  if(!mem.began){mem.began=now;return}
+  if(now-mem.began>8000&&pad['pal-power']&&!mem.sweep){mem.sweep=1;return [pad['pal-power'],'sonar']}
+  const d=pick(['up','left','up','act','right','right','act','down','down','act']);
+  if(pad[d])return [pad[d],d];
+  return [{x:innerWidth*pick([.55,.37,.66,.28,.46]),y:innerHeight*pick([.46,.65,.56,.37])},'probe'];
+ }
+ if(!legacy&&id==='empuja'){
+  const targets=seen.markers.filter(a=>a.color==='#ffbb46'||a.color==='#56ebef');
+  if(icons.length&&targets.length)mem.docks=targets;
+  if(!icons.length&&mem.docks?.length&&idle<10000)return [pick(mem.docks),'push'];
+ }
+ if(!legacy&&['bloques','pildoras','gemas','columnas'].includes(id)&&!icons.length&&pad.down){
+  const d=pick(['down','left','left','down','right','right','down','up','down']);
+  return [pad[d],d];
+ }
+ if(!legacy&&id==='burbujas'&&!icons.length){
+  return [{x:innerWidth*pick([.5,.35,.58,.64,.29]),y:innerHeight*.42},'launch'];
+ }
  if(id==='simon'&&now-mem.start<3600)return;
  if(!legacy&&id==='conecta'){
   if(match)return [match,'route',null,1150];
@@ -39,6 +79,32 @@ function decide(id,seen,mem,legacy){
  }
  if(['deletrea','ahorcado','crucigrama','adivina','frases'].includes(id)){
   const clue=icons[0]?.word||ask, letters=keys.filter(k=>k.y>innerHeight*.38);
+  if(!legacy){
+   const normalize=s=>s.toLowerCase().replace(/[áéíóúü]/g,c=>'aeiouu'['áéíóúü'.indexOf(c)]).replace(/[^a-zñ]/g,'');
+   const word=normalize(clue);
+   if(!word||!letters.length||!icons.length)return;
+   if(mem.clue!==word||mem.prev!==progress){
+    mem.clue=word;mem.prev=progress;mem.i=0;mem.used=[];mem.keyAt=0;mem.consumed=[];
+   }
+   if(id==='adivina'){
+    const dials=letters.filter(k=>k.s.length===1).sort((a,b)=>a.x-b.x);
+    const row=dials.filter(k=>Math.abs(k.y-innerHeight*.635)<innerHeight*.055);
+    const d=row.find((k,i)=>word[i]&&word[i]!==normalize(k.s));
+    if(d&&mem.n++%6!==5)return [d,'dial'];
+    return [{x:innerWidth*.5,y:innerHeight*.89},'lever'];
+   }
+   if(!legacy&&now-mem.keyAt<(id==='deletrea'?1250:460))return;
+   const sequence=id==='crucigrama'?word.slice(-7):id==='ahorcado'?[...new Set(word)].join(''):word;
+   const free=k=>!mem.used.some(u=>u.s===k.s&&Math.hypot(u.x-k.x,u.y-k.y)<12);
+   const target=letters.find(k=>free(k)&&sequence.slice(mem.i).startsWith(normalize(k.s))&&normalize(k.s));
+   if(target){
+    mem.keyAt=now;mem.used.push(target);mem.i+=normalize(target.s).length;
+    return [target,'spell'];
+   }
+   if(now-mem.keyAt>3500&&mem.i>0){mem.i=0;mem.used=[];mem.keyAt=now}
+   if(id==='frases'&&idle>6500&&letters.length)return [pick(letters),'wagon'];
+   return;
+  }
   if(!letters.length)return;
   if(clue!==mem.clue){mem.i=0;mem.clue=clue}
   if(id==='adivina'&&mem.n%4===3){mem.n++;return [{x:innerWidth/2,y:innerHeight*.94},'lever']}
@@ -154,7 +220,7 @@ async function run(b){
    }
    if(action){
     const [k,why,second,ms]=action;
-    if(k.x>=0&&k.x<width&&k.y>=0&&k.y<height){
+    if(k&&k.x>=0&&k.x<width&&k.y>=0&&k.y<height){
      if(cd&&ms){
       const touchPoints=[k,second].filter(Boolean).map(({x,y},i)=>({id:i+1,x,y}));
       await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints});

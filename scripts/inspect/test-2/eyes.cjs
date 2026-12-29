@@ -38,6 +38,21 @@ module.exports=function eyes(dictionary){
    if(letters.length>160)letters.splice(0,80);
   }
  };
+ // Bright, painted board markers on the current frame only.
+ const arcs=[],arc=CanvasRenderingContext2D.prototype.arc;
+ CanvasRenderingContext2D.prototype.arc=function(x,y,...rest){
+  arc.call(this,x,y,...rest);
+  if(this.canvas.isConnected&&this.globalAlpha>.65&&
+     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#5ff9ef',
+      '#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
+      '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
+      '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
+      '#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
+   arcs.push({color:this.strokeStyle,g:this,p:point(this,x,y),stamp,
+    side:point(this,x+rest[0],y),base:point(this,x,y+rest[0])});
+   if(arcs.length>120)arcs.splice(0,60);
+  }
+ };
  const shown=e=>e&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&e.getBoundingClientRect().width>0;
  function location(g,x,y){
   const r=g.canvas.getBoundingClientRect();
@@ -74,6 +89,18 @@ module.exports=function eyes(dictionary){
   for(const e of document.querySelectorAll('#arcade-controls button,#pal-power'))if(shown(e)){
    const r=e.getBoundingClientRect();controls[e.dataset.dir||e.id]={x:r.left+r.width/2,y:r.top+r.height/2};
   }
-  return {ask,progress,icons,keys,controls,frames,drawings,candidates:painted.filter(recent).length};
+  const markers=arcs.filter(recent).map(({color,g,p,side,base})=>{
+   const xy=location(g,p.x,p.y);if(!xy)return;
+   const w=Math.abs(side.x-p.x),h=Math.abs(base.y-p.y);
+   if(w<1||h<1)return;
+   const ink=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+   const data=g.getImageData(Math.round(p.x-w-2),Math.round(p.y-h-2),Math.ceil(w*2+5),Math.ceil(h*2+5)).data;
+   let found=0;
+   for(let i=0;i<data.length;i+=4){
+    if(Math.abs(data[i]-ink[0])+Math.abs(data[i+1]-ink[1])+Math.abs(data[i+2]-ink[2])<54)found++;
+    if(found>6)return {color,...xy,r:Math.floor(w)};
+   }
+  }).filter(Boolean);
+  return {ask,progress,icons,keys,markers,controls,frames,drawings,candidates:painted.filter(recent).length};
  };
 }
