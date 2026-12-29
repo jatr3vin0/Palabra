@@ -1,6 +1,95 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const read=name=>JSON.parse(fs.readFileSync((process.env.OUT||'.')+'/docs/test-evidence-4b/second/'+name+'.json','utf8'))
 const tests={
+ direct(){
+  const rows=read('direct')
+  assert.equal(rows.length,4)
+  for(const x of rows){
+   assert(!x.error,x.error)
+   const before=x.saved.primary
+   assert.equal(before[15],130)
+   assert.equal(x.saved.location[0],'IDB')
+   const delivered=x.delayed.signals.find(([s])=>s==='deliver')
+   assert(delivered&&delivered[1]>=x.ms)
+   assert(!x.delayed.chooser,'offered a replacement player on slow boot')
+   for(const obs of [x.delayed,x.normal,x.again]){
+    assert(obs.selected)
+    assert.equal(obs.active[0],before[0])
+    assert.equal(obs.active[9],before[9])
+    assert.deepEqual(obs.primary.slice(14,17),before.slice(14,17))
+   }
+  }
+  return rows.length
+ },
+ wins(){
+  const rows=read('loss').rows
+  for(const mode of ['normal','native','after','free','solo','synthetic','offline'])assert.equal(rows.filter(r=>r.mode===mode).length,2)
+  for(const r of rows){
+   const a=r.earned.primary,b=r.reopened.primary
+   assert.equal(a[0],70)
+   assert([60,70].includes(b[0]))
+   assert.deepEqual(b.slice(1,4),[4,3,2])
+   assert.deepEqual(b.slice(5,17),a.slice(5,17))
+  }
+  return rows.length
+ },
+ confirmCues(){return tests.cues('wireConfirmed')},
+ cues(source='wire'){
+  const light=read('light'),wire=read(source)
+  assert.equal(light.length,3)
+  assert.equal(wire.length,1)
+  for(const r of [...light,...wire]){
+   assert(!r.error)
+   const after=r.after||r.reopen
+   const answers=r.end.play[4]
+   assert(answers>=2,'prerequisite missing, fewer than two correct hits')
+   assert(r.start.play[6]>r.end.play[6])
+   assert(answers>r.start.play[6]-r.end.play[6],'must exercise multiple answers on a single hint')
+   for(const x of [r.end,after]){
+    assert.equal(x.rights,r.start.rights)
+    assert.equal(x.learn,r.start.learn)
+   }
+  }
+  return light.length+wire.length
+ },
+ end(){
+  const rows=read('end')
+  assert.deepEqual(rows.map(r=>r.mode),['exit','rotate','reload','wait'])
+  for(const r of rows){
+   assert(!r.error&&!r.halt,r.error||r.halt)
+   assert.deepEqual(r.last.slice(0,6),[12,12,0,1,true,true])
+   assert(r.last[6]>0)
+   for(const x of [r.after,r.cold])
+    assert.deepEqual([x.coins,x.plays.bandejas,x.stars.bandejas],[40,1,3])
+  }
+  return rows.length
+ },
+ railCaption(){return tests.rail('railCaption')},
+ rail(source='railPixels'){
+  const rows=read(source)
+  assert.equal(rows.length,3)
+  for(const r of rows){
+   assert(!r.error&&!r.halt,r.error||r.halt)
+   assert.equal(r.end.score,1,'prerequisite missing, sentence did not score')
+   assert.deepEqual(r.before.cols,[])
+   assert.deepEqual(r.reopen.hidden,[])
+   assert(r.reopen.cols.length||!r.reopen.first)
+  }
+  return rows.length
+ },
+ finalRestore(){
+  const rows=read('finalRestore')
+  assert.equal(rows.length,3)
+  for(const {amount,before,first,second,reopened,error} of rows){
+   assert(!error,error)
+   assert.deepEqual(before.active,[amount,96])
+   assert.deepEqual(first.active,[23,65])
+   assert.deepEqual(second.active,[11,34])
+   assert.deepEqual(reopened.active,[11,34])
+   assert(reopened.all.some(([,m,c])=>m===amount&&c===96))
+  }
+  return rows.length
+ },
  input(){
   const taps=read('through'),answers=read('correction'),exams=read('placement')
   assert.equal(taps.length,12)
@@ -38,6 +127,9 @@ const tests={
  },
  catalog(){
   const catalog=read('catalog'),rows=read('sets').rows
+  const orders=read('orders').rows.filter(r=>r[1]==='hit')
+  assert.equal(orders.length,14)
+  for(const r of orders)assert.deepEqual([r[3],r[4],r[8]],[false,1,0])
   assert.equal(catalog.all.listed,5000)
   assert.equal(catalog.candidates.size,2495)
   assert.equal(catalog.candidates.drops,0)
@@ -125,4 +217,5 @@ const tests={
   return rows.length
  }
 }
+if(process.argv.length<3)throw Error('Specify at least one named check')
 for(const name of process.argv.slice(2))console.log(name,tests[name](),'verified cases')

@@ -1,0 +1,2236 @@
+{
+ "baseline": "5699ea27",
+ "production": "9f942bd5b8759781728649e20e656a9f5a8a919b",
+ "checks": {
+  "learning": {
+   "status": "PASS",
+   "message": "learning 2320 verified cases"
+  },
+  "catalog": {
+   "status": "PASS",
+   "message": "catalog 7690 verified cases"
+  },
+  "input": {
+   "status": "PASS",
+   "message": "input 18 verified cases"
+  },
+  "rollback": {
+   "status": "PASS",
+   "message": "rollback 5 verified cases"
+  },
+  "finalRestore": {
+   "status": "PASS",
+   "message": "finalRestore 3 verified cases"
+  },
+  "end": {
+   "status": "PASS",
+   "message": "end 4 verified cases"
+  },
+  "chest": {
+   "status": "PASS",
+   "message": "chest 9 verified cases"
+  },
+  "gear": {
+   "status": "FAIL",
+   "message": "AssertionError [ERR_ASSERTION]: craft at 1"
+  },
+  "rail": {
+   "status": "BLOCKED",
+   "message": "AssertionError [ERR_ASSERTION]: prerequisite missing, sentence did not score"
+  },
+  "railCaption": {
+   "status": "PASS",
+   "message": "railCaption 3 verified cases"
+  },
+  "cues": {
+   "status": "BLOCKED",
+   "message": "AssertionError [ERR_ASSERTION]: prerequisite missing, fewer than two correct hits"
+  },
+  "confirmCues": {
+   "status": "PASS",
+   "message": "confirmCues 4 verified cases"
+  }
+ },
+ "unmetReceiptChecks": [
+  "02 rollback 3",
+  "02 rollback 7",
+  "02 rollback 14",
+  "05 earned camp 0",
+  "06 daily gear 0",
+  "12 craft 0",
+  "12 answer 0",
+  "12 daily 0",
+  "05 earned camp 1",
+  "06 daily gear 1",
+  "12 craft 1",
+  "12 answer 1",
+  "12 daily 1",
+  "05 earned camp 2",
+  "06 daily gear 2",
+  "12 craft 2",
+  "12 answer 2",
+  "12 daily 2"
+ ],
+ "victories": {
+  "settle": [
+   {
+    "seed": 411,
+    "mode": "exit",
+    "halt": "no visible ring",
+    "taps": 2,
+    "before": 68,
+    "cold": {}
+   },
+   {
+    "seed": 581,
+    "mode": "afterWin",
+    "halt": "no visible ring",
+    "taps": 1,
+    "before": 68,
+    "cold": {}
+   },
+   {
+    "seed": 733,
+    "mode": "afterWin",
+    "halt": "no visible ring",
+    "taps": 4,
+    "before": 68,
+    "cold": {}
+   }
+  ],
+  "settleWide": [
+   {
+    "seed": 411,
+    "mode": "exit",
+    "last": [
+     "play",
+     12,
+     12,
+     false,
+     false,
+     -27182,
+     0,
+     0,
+     0,
+     true
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 68,
+     "misses": 0,
+     "learn": 0
+    }
+   },
+   {
+    "seed": 581,
+    "mode": "afterWin",
+    "last": [
+     "play",
+     12,
+     12,
+     true,
+     true,
+     500,
+     0,
+     0,
+     0,
+     true
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 68,
+     "misses": 0,
+     "learn": 0
+    }
+   },
+   {
+    "seed": 733,
+    "mode": "afterWin",
+    "halt": "no visible ring",
+    "taps": 3,
+    "before": 68,
+    "cold": {}
+   },
+   {
+    "seed": 411,
+    "mode": "afterWin",
+    "halt": "no visible ring",
+    "taps": 6,
+    "before": 68,
+    "cold": {}
+   },
+   {
+    "seed": 411,
+    "mode": "wait",
+    "last": [
+     "result",
+     12,
+     12,
+     true,
+     true,
+     -33,
+     40,
+     3,
+     1,
+     false
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 68,
+     "misses": 0,
+     "learn": 0
+    }
+   },
+   {
+    "seed": 733,
+    "mode": "reload",
+    "halt": "no visible ring",
+    "taps": 6,
+    "before": 68,
+    "cold": {}
+   }
+  ],
+  "end": [
+   {
+    "seed": 4129,
+    "mode": "exit",
+    "last": [
+     12,
+     12,
+     0,
+     1,
+     true,
+     true,
+     500
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 80,
+     "misses": 0,
+     "learn": 12
+    }
+   },
+   {
+    "seed": 581,
+    "mode": "rotate",
+    "last": [
+     12,
+     12,
+     0,
+     1,
+     true,
+     true,
+     500
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 80,
+     "misses": 0,
+     "learn": 12
+    }
+   },
+   {
+    "seed": 411,
+    "mode": "reload",
+    "last": [
+     12,
+     12,
+     0,
+     1,
+     true,
+     true,
+     483
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 80,
+     "misses": 0,
+     "learn": 12
+    }
+   },
+   {
+    "seed": 733,
+    "mode": "wait",
+    "last": [
+     12,
+     12,
+     0,
+     1,
+     true,
+     true,
+     500
+    ],
+    "taps": 12,
+    "before": 68,
+    "cold": {
+     "coins": 40,
+     "stars": {
+      "bandejas": 3
+     },
+     "plays": {
+      "bandejas": 1
+     },
+     "rights": 80,
+     "misses": 0,
+     "learn": 12
+    }
+   }
+  ]
+ },
+ "returned": [
+  {
+   "age": 7,
+   "view": 0,
+   "seed": 411,
+   "words": [
+    "casa",
+    "derecha",
+    "izquierda",
+    "sol"
+   ],
+   "presented": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 0,
+    "boxes": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "refresh": [
+     "shown",
+     "shown",
+     "shown",
+     "shown"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   },
+   "cold": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 1,
+    "boxes": [
+     4,
+     2,
+     4,
+     4
+    ],
+    "refresh": [
+     "shown",
+     "retry",
+     "shown",
+     "shown"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   }
+  },
+  {
+   "age": 30,
+   "view": 3,
+   "seed": 581,
+   "words": [
+    "casa",
+    "derecha",
+    "izquierda",
+    "sol"
+   ],
+   "presented": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 0,
+    "boxes": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "refresh": [
+     "shown",
+     "shown",
+     "shown",
+     "shown"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   },
+   "cold": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 1,
+    "boxes": [
+     2,
+     4,
+     4,
+     4
+    ],
+    "refresh": [
+     "retry",
+     "shown",
+     "shown",
+     "shown"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   }
+  },
+  {
+   "age": 90,
+   "view": 2,
+   "seed": 733,
+   "words": [
+    "casa",
+    "derecha",
+    "izquierda",
+    "sol"
+   ],
+   "presented": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 0,
+    "boxes": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "refresh": [
+     "shown",
+     "shown",
+     "shown",
+     "shown"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   },
+   "cold": {
+    "count": 4,
+    "rights": 24,
+    "wrongs": 1,
+    "boxes": [
+     4,
+     4,
+     4,
+     2
+    ],
+    "refresh": [
+     "shown",
+     "shown",
+     "shown",
+     "retry"
+    ],
+    "known": 4,
+    "mastered": 0,
+    "accepted": 20,
+    "miss": 0,
+    "points": 0,
+    "week": 0
+   }
+  }
+ ],
+ "firstCard": [
+  {
+   "op": "craft",
+   "st": 1,
+   "total": 34,
+   "beforeTap": [
+    33,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    34,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ],
+   "reopen": [
+    34,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "daily",
+   "st": 1,
+   "total": 34,
+   "beforeTap": [
+    34,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "after": [
+    34,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "reopen": [
+    34,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ]
+  },
+  {
+   "op": "first",
+   "st": 1,
+   "total": 34,
+   "beforeTap": [
+    33,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    34,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ],
+   "reopen": [
+    34,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ]
+  },
+  {
+   "op": "craft",
+   "st": 2,
+   "total": 33,
+   "beforeTap": [
+    32,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    33,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ],
+   "reopen": [
+    33,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "daily",
+   "st": 2,
+   "total": 33,
+   "beforeTap": [
+    33,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "after": [
+    33,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "reopen": [
+    33,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ]
+  },
+  {
+   "op": "first",
+   "st": 2,
+   "total": 33,
+   "beforeTap": [
+    32,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    33,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ],
+   "reopen": [
+    33,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ]
+  },
+  {
+   "op": "craft",
+   "st": 3,
+   "total": 31,
+   "beforeTap": [
+    30,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    31,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ],
+   "reopen": [
+    31,
+    1,
+    1,
+    0,
+    30,
+    30,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "daily",
+   "st": 3,
+   "total": 31,
+   "beforeTap": [
+    31,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "after": [
+    31,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ],
+   "reopen": [
+    31,
+    1,
+    1,
+    10,
+    30,
+    30,
+    0,
+    1
+   ]
+  },
+  {
+   "op": "first",
+   "st": 3,
+   "total": 31,
+   "beforeTap": [
+    30,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ],
+   "after": [
+    31,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ],
+   "reopen": [
+    31,
+    1,
+    1,
+    10,
+    30,
+    30,
+    1,
+    1
+   ]
+  }
+ ],
+ "sentences": {
+  "railPixels": [
+   {
+    "seed": 455,
+    "taps": [
+     [
+      267,
+      434
+     ],
+     [
+      91,
+      544
+     ],
+     [
+      91,
+      434
+     ]
+    ],
+    "end": {
+     "cols": [
+      "yo"
+     ],
+     "hidden": [],
+     "first": 1,
+     "pack": 2,
+     "rights": 3,
+     "score": 1,
+     "miss": 0
+    },
+    "reopen": {
+     "cols": [
+      "yo"
+     ],
+     "hidden": [],
+     "first": 1,
+     "rights": 3
+    }
+   },
+   {
+    "seed": 455,
+    "taps": [
+     [
+      267,
+      544
+     ],
+     [
+      267,
+      434
+     ],
+     [
+      91,
+      544
+     ]
+    ],
+    "end": {
+     "cols": [],
+     "hidden": [],
+     "pack": 2,
+     "rights": 0,
+     "score": 0,
+     "miss": 1
+    },
+    "reopen": {
+     "cols": [],
+     "hidden": [],
+     "rights": 0
+    }
+   },
+   {
+    "seed": 455,
+    "taps": [
+     [
+      91,
+      434
+     ],
+     [
+      91,
+      544
+     ],
+     [
+      267,
+      434
+     ]
+    ],
+    "end": {
+     "cols": [
+      "yo"
+     ],
+     "hidden": [],
+     "first": 1,
+     "pack": 2,
+     "rights": 3,
+     "score": 1,
+     "miss": 0
+    },
+    "reopen": {
+     "cols": [
+      "yo"
+     ],
+     "hidden": [],
+     "first": 1,
+     "rights": 3
+    }
+   }
+  ],
+  "railCaption": [
+   {
+    "seed": 455,
+    "taps": [
+     [
+      267,
+      434
+     ],
+     [
+      91,
+      544
+     ],
+     [
+      91,
+      434
+     ]
+    ],
+    "end": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "pack": 2,
+     "rights": 3,
+     "score": 1,
+     "miss": 0
+    },
+    "reopen": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "rights": 3
+    }
+   },
+   {
+    "seed": 455,
+    "taps": [
+     [
+      267,
+      434
+     ],
+     [
+      91,
+      544
+     ],
+     [
+      91,
+      434
+     ]
+    ],
+    "end": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "pack": 2,
+     "rights": 3,
+     "score": 1,
+     "miss": 0
+    },
+    "reopen": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "rights": 3
+    }
+   },
+   {
+    "seed": 455,
+    "taps": [
+     [
+      267,
+      434
+     ],
+     [
+      91,
+      544
+     ],
+     [
+      91,
+      434
+     ]
+    ],
+    "end": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "pack": 2,
+     "rights": 3,
+     "score": 1,
+     "miss": 0
+    },
+    "reopen": {
+     "cols": [
+      "agua"
+     ],
+     "hidden": [],
+     "first": 1,
+     "rights": 3
+    }
+   }
+  ]
+ },
+ "hints": {
+  "light": [
+   {
+    "game": "simon",
+    "l": 1,
+    "seed": 271,
+    "steps": [
+     [
+      94,
+      394,
+      64,
+      1,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      94,
+      520,
+      72,
+      2,
+      0,
+      6,
+      68,
+      0
+     ],
+     [
+      265,
+      394,
+      72,
+      3,
+      0,
+      6,
+      68,
+      0
+     ]
+    ],
+    "start": {
+     "screen": "play",
+     "play": [
+      "simon",
+      1,
+      0,
+      8,
+      0,
+      0,
+      8,
+      false,
+      false,
+      false,
+      null,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "end": {
+     "screen": "play",
+     "play": [
+      "simon",
+      1,
+      3,
+      8,
+      3,
+      0,
+      6,
+      false,
+      false,
+      false,
+      null,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "after": {
+     "screen": "hub",
+     "play": null,
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    }
+   },
+   {
+    "game": "simon",
+    "l": 5,
+    "seed": 883,
+    "steps": [
+     [
+      100,
+      409,
+      67,
+      1,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      118,
+      406,
+      54,
+      2,
+      0,
+      6,
+      68,
+      0
+     ],
+     [
+      187,
+      535,
+      71,
+      3,
+      0,
+      6,
+      68,
+      0
+     ]
+    ],
+    "start": {
+     "screen": "play",
+     "play": [
+      "simon",
+      5,
+      0,
+      12,
+      0,
+      0,
+      8,
+      false,
+      false,
+      false,
+      null,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "end": {
+     "screen": "play",
+     "play": [
+      "simon",
+      5,
+      3,
+      12,
+      3,
+      0,
+      6,
+      true,
+      true,
+      false,
+      null,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "after": {
+     "screen": "hub",
+     "play": null,
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    }
+   },
+   {
+    "game": "bandejas",
+    "l": 5,
+    "seed": 411,
+    "steps": [
+     [
+      88,
+      372,
+      71,
+      1,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      271,
+      504,
+      71,
+      1,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      271,
+      504,
+      71,
+      2,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      91,
+      504,
+      62,
+      2,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      88,
+      504,
+      64,
+      4,
+      0,
+      6,
+      68,
+      0
+     ]
+    ],
+    "start": {
+     "screen": "play",
+     "play": [
+      "bandejas",
+      5,
+      0,
+      15,
+      0,
+      0,
+      8,
+      false,
+      false,
+      false,
+      true,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "end": {
+     "screen": "play",
+     "play": [
+      "bandejas",
+      5,
+      4,
+      15,
+      4,
+      0,
+      6,
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "after": {
+     "screen": "hub",
+     "play": null,
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    }
+   }
+  ],
+  "wire": [
+   {
+    "l": 1,
+    "seed": 4129,
+    "steps": [
+     [
+      0,
+      320,
+      350,
+      2,
+      0,
+      1,
+      7,
+      68,
+      0
+     ]
+    ],
+    "start": {
+     "screen": "play",
+     "play": [
+      "conecta",
+      1,
+      0,
+      12,
+      0,
+      0,
+      8,
+      false,
+      false,
+      false,
+      true,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "end": {
+     "screen": "play",
+     "play": [
+      "conecta",
+      1,
+      0,
+      12,
+      0,
+      1,
+      7,
+      true,
+      true,
+      false,
+      false,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "reopen": {
+     "screen": "hub",
+     "play": null,
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    }
+   }
+  ],
+  "wireConfirmed": [
+   {
+    "l": 1,
+    "seed": 4129,
+    "steps": [
+     [
+      1,
+      180,
+      444,
+      7,
+      1,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      0,
+      320,
+      350,
+      6,
+      2,
+      0,
+      7,
+      68,
+      0
+     ],
+     [
+      2,
+      40,
+      537,
+      7,
+      3,
+      0,
+      7,
+      68,
+      0
+     ]
+    ],
+    "start": {
+     "screen": "play",
+     "play": [
+      "conecta",
+      1,
+      0,
+      12,
+      0,
+      0,
+      8,
+      false,
+      false,
+      false,
+      true,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "end": {
+     "screen": "play",
+     "play": [
+      "conecta",
+      1,
+      3,
+      12,
+      3,
+      0,
+      7,
+      false,
+      false,
+      false,
+      true,
+      false
+     ],
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    },
+    "reopen": {
+     "screen": "hub",
+     "play": null,
+     "coins": 0,
+     "stars": {},
+     "plays": {},
+     "gear": {
+      "belt": 8,
+      "sword": 8
+     },
+     "route": 1,
+     "rights": 68,
+     "misses": 0,
+     "learn": 0,
+     "points": 0
+    }
+   }
+  ]
+ },
+ "combinedRestores": [
+  {
+   "i": 0,
+   "gap": 0,
+   "amount": 211,
+   "reopened": {
+    "balance": 11,
+    "active": [
+     11,
+     34
+    ],
+    "all": [
+     [
+      "2026-12-27",
+      11,
+      34
+     ],
+     [
+      "2026-12-28",
+      23,
+      65
+     ],
+     [
+      "2026-12-29",
+      11,
+      34
+     ],
+     [
+      "2026-12-29T10:55-1798541702771-0",
+      211,
+      96
+     ],
+     [
+      "2026-12-29T10:55-1798541715805-0",
+      23,
+      65
+     ],
+     [
+      "now",
+      11,
+      34
+     ]
+    ],
+    "time": 1798541790380
+   }
+  },
+  {
+   "i": 1,
+   "gap": 0,
+   "amount": 218,
+   "reopened": {
+    "balance": 11,
+    "active": [
+     11,
+     34
+    ],
+    "all": [
+     [
+      "2026-12-27",
+      11,
+      34
+     ],
+     [
+      "2026-12-28",
+      23,
+      65
+     ],
+     [
+      "2026-12-29",
+      11,
+      34
+     ],
+     [
+      "2026-12-29T10:56-1798541762371-0",
+      218,
+      96
+     ],
+     [
+      "2026-12-29T10:56-1798541774053-0",
+      23,
+      65
+     ],
+     [
+      "now",
+      11,
+      34
+     ]
+    ],
+    "time": 1798541840707
+   }
+  },
+  {
+   "i": 0,
+   "gap": 1,
+   "amount": 225,
+   "reopened": {
+    "balance": 11,
+    "active": [
+     11,
+     34
+    ],
+    "all": [
+     [
+      "2026-12-27",
+      11,
+      34
+     ],
+     [
+      "2026-12-28",
+      23,
+      65
+     ],
+     [
+      "2026-12-29",
+      11,
+      34
+     ],
+     [
+      "2026-12-29T10:57-1798541821682-0",
+      225,
+      96
+     ],
+     [
+      "2026-12-29T10:58-1798541888847-0",
+      23,
+      65
+     ],
+     [
+      "now",
+      11,
+      34
+     ]
+    ],
+    "time": 1798541876266
+   }
+  }
+ ],
+ "corrections": [
+  {
+   "bad": 1,
+   "rotate": 0,
+   "late": {
+    "ask": [
+     "derecha"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     0,
+     12,
+     0,
+     1,
+     1
+    ],
+    "hits": 68,
+    "miss": 1
+   },
+   "retry": {
+    "ask": [
+     "izquierda"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     1,
+     12,
+     1,
+     1,
+     1
+    ],
+    "hits": 69,
+    "miss": 1
+   },
+   "reopen": {
+    "screen": "hub",
+    "play": null,
+    "coins": 0,
+    "stars": {},
+    "plays": {},
+    "gear": {},
+    "route": 1,
+    "rights": 69,
+    "misses": 1,
+    "learn": 1,
+    "points": 1
+   }
+  },
+  {
+   "bad": 0,
+   "rotate": 0,
+   "late": {
+    "ask": [
+     "izquierda"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     1,
+     12,
+     1,
+     0,
+     1
+    ],
+    "hits": 69,
+    "miss": 0
+   },
+   "reopen": {
+    "screen": "hub",
+    "play": null,
+    "coins": 0,
+    "stars": {},
+    "plays": {},
+    "gear": {},
+    "route": 1,
+    "rights": 69,
+    "misses": 0,
+    "learn": 1,
+    "points": 1
+   }
+  },
+  {
+   "bad": 1,
+   "rotate": 1,
+   "late": {
+    "ask": [
+     "derecha"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     0,
+     12,
+     0,
+     1,
+     1
+    ],
+    "hits": 68,
+    "miss": 1
+   },
+   "retry": {
+    "ask": [
+     "izquierda"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     1,
+     12,
+     1,
+     1,
+     1
+    ],
+    "hits": 69,
+    "miss": 1
+   },
+   "reopen": {
+    "screen": "hub",
+    "play": null,
+    "coins": 0,
+    "stars": {},
+    "plays": {},
+    "gear": {},
+    "route": 1,
+    "rights": 69,
+    "misses": 1,
+    "learn": 1,
+    "points": 1
+   }
+  },
+  {
+   "bad": 1,
+   "rotate": 0,
+   "late": {
+    "ask": [
+     "derecha"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     0,
+     12,
+     0,
+     1,
+     1
+    ],
+    "hits": 68,
+    "miss": 1
+   },
+   "retry": {
+    "ask": [
+     "izquierda"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     1,
+     12,
+     1,
+     1,
+     1
+    ],
+    "hits": 69,
+    "miss": 1
+   },
+   "reopen": {
+    "screen": "hub",
+    "play": null,
+    "coins": 0,
+    "stars": {},
+    "plays": {},
+    "gear": {},
+    "route": 1,
+    "rights": 69,
+    "misses": 1,
+    "learn": 1,
+    "points": 1
+   }
+  },
+  {
+   "bad": 0,
+   "rotate": 1,
+   "late": {
+    "ask": [
+     "izquierda"
+    ],
+    "speaker": true,
+    "bulb": true,
+    "solution": false,
+    "points": [
+     1,
+     12,
+     1,
+     0,
+     1
+    ],
+    "hits": 69,
+    "miss": 0
+   },
+   "reopen": {
+    "screen": "hub",
+    "play": null,
+    "coins": 0,
+    "stars": {},
+    "plays": {},
+    "gear": {},
+    "route": 1,
+    "rights": 69,
+    "misses": 0,
+    "learn": 1,
+    "points": 1
+   }
+  }
+ ],
+ "map": [
+  [
+   0,
+   0,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   0,
+   1,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   0,
+   2,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   0,
+   3,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   0,
+   4,
+   []
+  ],
+  [
+   0,
+   5,
+   []
+  ],
+  [
+   1,
+   0,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   1,
+   1,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   1,
+   2,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   1,
+   3,
+   [
+    "conecta",
+    "parejas",
+    "bandejas"
+   ]
+  ],
+  [
+   1,
+   4,
+   []
+  ],
+  [
+   1,
+   5,
+   []
+  ]
+ ],
+ "official": [
+  {
+   "seed": 953,
+   "mode": "three",
+   "before": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "taps": 3,
+   "graded": [
+    0,
+    3
+   ],
+   "restart": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "next": {
+    "future": [],
+    "pack": 8,
+    "fresh": 1,
+    "oldFuture": [],
+    "phase": "see",
+    "choices": 0,
+    "stars": {}
+   }
+  },
+  {
+   "seed": 953,
+   "mode": "exit",
+   "before": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "taps": 0,
+   "restart": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "next": {
+    "future": [],
+    "pack": 8,
+    "fresh": 1,
+    "oldFuture": [],
+    "phase": "see",
+    "choices": 0,
+    "stars": {}
+   }
+  },
+  {
+   "seed": 1637,
+   "mode": "three",
+   "before": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "taps": 3,
+   "graded": [
+    0,
+    3
+   ],
+   "restart": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "next": {
+    "future": [],
+    "pack": 8,
+    "fresh": 1,
+    "oldFuture": [],
+    "phase": "see",
+    "choices": 0,
+    "stars": {}
+   }
+  },
+  {
+   "seed": 3191,
+   "mode": "three",
+   "before": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "taps": 3,
+   "graded": [
+    0,
+    3
+   ],
+   "restart": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "next": {
+    "future": [],
+    "pack": 8,
+    "fresh": 1,
+    "oldFuture": [],
+    "phase": "see",
+    "choices": 0,
+    "stars": {}
+   }
+  },
+  {
+   "seed": 3191,
+   "mode": "none",
+   "before": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "restart": {
+    "future": [],
+    "choices": 0,
+    "stars": {}
+   },
+   "next": {
+    "future": [],
+    "pack": 8,
+    "fresh": 1,
+    "oldFuture": [],
+    "phase": "see",
+    "choices": 0,
+    "stars": {}
+   }
+  }
+ ],
+ "catalog": {
+  "all": {
+   "size": 5000,
+   "drops": 5000,
+   "inBook": 5000,
+   "listed": 5000
+  },
+  "candidates": {
+   "size": 2495,
+   "drops": 0,
+   "inBook": 0,
+   "listed": 0
+  },
+  "boundary": [
+   {
+    "trial": "unlisted",
+    "id": "ph-tengo-pan",
+    "first": 0,
+    "total": 99,
+    "listed": 99,
+    "titles": []
+   },
+   {
+    "trial": "normal",
+    "id": "mueve",
+    "first": 1,
+    "total": 100,
+    "listed": 100,
+    "titles": [
+     "coleccionista"
+    ]
+   },
+   {
+    "trial": "miss",
+    "id": "ph-tengo-pan",
+    "first": 0,
+    "total": 99,
+    "listed": 99,
+    "titles": []
+   },
+   {
+    "trial": "hint",
+    "id": "ph-tengo-pan",
+    "first": 0,
+    "total": 99,
+    "listed": 99,
+    "titles": []
+   }
+  ]
+ }
+}

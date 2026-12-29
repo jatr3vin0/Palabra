@@ -98,3 +98,59 @@ python $T/verify.py
 ```
 
 For controls2/3 supply PLAN as JSON from the corresponding evidence mapping each row to {game,moves:gestures}. A nonzero verifier exit indicates observed baseline defects or missing evidence.
+
+## Repair verification
+
+Use a disposable OUT directory. Browser scripts need a matching local server, Node with Playwright and sharp, Chromium and WebKit. WK_BIN can point to an installed compatible WebKit runner. Run one browser command at a time. The loader checks that the server delivered the exact local game bundle. Run from the project root.
+
+```sh
+bun install
+ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh
+python3 -m http.server 8215 --bind 127.0.0.1 --directory dist-quest
+```
+
+In another shell run these commands.
+
+```sh
+P=scripts/inspect/test-4b/repair
+export OUT=$(mktemp -d)
+export TZ=UTC
+node_modules/.bin/tsc --noEmit
+bash "$P/suite.sh"
+bash "$P/run.sh" second/rollback.cjs second/through.cjs second/correction.cjs second/placement.cjs repair/return.cjs repair/end.cjs
+PLAN='[[0,0,211],[1,0,218],[0,1,225]]' OUTPUT=finalRestore bash "$P/run.sh" second/rollback.cjs
+node "$P/visual.cjs" review
+bash "$P/run.sh" second/finishSet.cjs
+OUTPUT=railPixels PLAN='[[455,"pixels",[]],[455,"pixels",[]],[455,"pixels",[]]]' bash "$P/run.sh" second/rail.cjs
+READ_LABEL=1 OUTPUT=railCaption PLAN='[[455,"pixels",[]],[455,"pixels",[]],[455,"pixels",[]]]' bash "$P/run.sh" second/rail.cjs
+node "$P/check.cjs" rollback finalRestore input end chest railCaption
+# A pixel-only pilot can miss a changed caption. Check its prerequisites separately.
+node "$P/check.cjs" rail
+```
+
+The following compare hint strategies. WIDE widens the accepted highlight colors, without changing the device or the game. Short traces, missing rings and timeouts are incomplete. Inspect funded gear, taps, visible score, remaining hints and cold counts.
+
+```sh
+export CASES='[[411,"exit"],[581,"afterWin"],[733,"afterWin"],[411,"afterWin"],[411,"wait"],[733,"reload"]]'
+bash "$P/run.sh" second/settle.cjs
+WIDE=1 OUTPUT=settleWide bash "$P/run.sh" second/settle.cjs
+WIDE=1 THRESHOLD=47 JOBS='[["simon",1,271,8,8,10],["simon",5,883,8,8,10],["bandejas",5,411,8,8,6]]' bash "$P/run.sh" second/light.cjs
+WIRES='[[1,4129]]' bash "$P/run.sh" second/wire.cjs
+CONFIRM_WIRE=1 MAX_WIRES=3 WIRES='[[1,4129]]' OUTPUT=wireConfirmed bash "$P/run.sh" second/wire.cjs
+node "$P/check.cjs" confirmCues
+# Keep the original wire detector as a separate prerequisite check.
+node "$P/check.cjs" cues
+```
+
+Shared integration checks follow. Run each even if another fails. They require the overlapping personal branches to be integrated for a green run. Browser selectors and database observations may require adaptation if those branches change their formats. An unreached prerequisite or a missing flag must fail closed.
+
+```sh
+bun "$P/integration.mts"
+node "$P/check.cjs" gear
+bash "$P/run.sh" calendar.cjs exam.mts dailyGear.cjs held.cjs identity.cjs second/loss.cjs second/rescue.cjs
+node "$P/check.cjs" wins
+OUTPUT=direct PLANS='[[0,2340,true,165,"direct"],[0,240,true,169,"direct"],[0,2370,true,171,"direct"],[0,2400,true,178,"direct"]]' bash "$P/run.sh" second/lateStore.cjs
+node "$P/check.cjs" direct
+```
+
+The compact personal report can be regenerated from the complete repair run with python3 "$P/summarize.py". It writes docs/test-evidence-4b/repair/results.json. The central report is on codex-repair-reports under docs/repairs/codex-test-4b/REPORT.md. Do not combine multiple workers' unvalidated results.

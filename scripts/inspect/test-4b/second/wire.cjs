@@ -20,7 +20,9 @@ async function wires(buf,l){
  colors.forEach(([r,g,h],i)=>{if(Math.abs(r-pix[k])+Math.abs(g-pix[k+1])+Math.abs(h-pix[k+2])<52)votes[i]++})
  }
  const n=Math.max(...votes),i=votes.indexOf(n)
- if(n>=6)for(const node of [j,j+d])sides[i].set(node,1+(sides[i].get(node)||0))
+ // A cyan focus border can touch the next cell. Require more than one
+ // column of matching pixels and prefer a continuous multi-cell run.
+ if(n>=(process.env.CONFIRM_WIRE?15:6))for(const node of [j,j+d])sides[i].set(node,1+(sides[i].get(node)||0))
  }
  return sides.flatMap((m,color)=>{
  const ends=[...m].filter(([k,v])=>v===1).map(([j])=>{
@@ -48,6 +50,7 @@ async function one(p,s,l,seed){
  if(await hint.isEnabled())await touch(p,'[aria-label=Pista]')
  await sleep(p,490)
  const buf=await p.screenshot(),found=await wires(buf,l)
+ if(process.env.CONFIRM_WIRE)found.sort((a,b)=>b.len-a.len)
  const best=found.find(m=>!used.has(m.color)&&m.ends[1].light>460)
  if(i<4)await sharp(buf).webp().toFile('/tmp/p2-wire-'+l+'-'+i+'.webp')
  if(!best){
@@ -58,7 +61,7 @@ async function one(p,s,l,seed){
  await finger(s,p,x,y,Math.min(2600,780+best.len*120));await sleep(p,900)
  const a=await state(p)
  r.steps.push([best.color,x,y,best.len,a.play?.[2],a.play?.[5],a.play?.[6],a.rights,a.learn])
- if(a.play?.[9]||a.screen!=='play')break
+ if(a.play?.[9]||a.screen!=='play'||r.steps.length>=Number(process.env.MAX_WIRES))break
  used.add(best.color);failures=0
  if(used.size===(l===1?3:4)){used.clear();await sleep(p,2050)}
  }

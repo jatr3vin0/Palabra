@@ -506,3 +506,23 @@ Chromium portrait, synthetic local quota filled, valid IndexedDB fallback. lateS
 rollback.json. Give a synthetic player 96 cards and 81, 83 or 84 coins. Restore the 23-coin day, then the 11-coin day within the same minute through the parent buttons. Open copies and restart the persistent browser. The original balance and card count disappeared from every copy in 2/2 Chromium and 1/1 WebKit trials. Both controls with a minute between operations retained the original. keep.ts:85,105 keys the pre-operation snapshot by local minute. Opening the panel refreshes today's ordinary copy too. Give each safety snapshot a distinct key and verify the contents after restart, including the separate-minute controls. No physical phone claim.
 
 **4B-18 escalated.** direct.json delayed only the initial database opening. After the replacement signup, restart and open the parent copies list. Three of three delayed Chromium profiles (165, 171 and 178) lost both remaining day and now copies, including all 130 hits. The 240ms control retained 169 coins and all hits. This is a simulated callback delay combined with genuine local quota exhaustion. Guard the parent snapshot operation as well as signup.
+
+## REPAIR VERIFICATION
+
+The preceding report and raw baseline evidence are historical. Baseline closeout 5699ea27. No merge of other workers' production changes. Code through 9f942bd5. See the [central handoff](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-4b/REPORT.md), [replay commands](../scripts/inspect/test-4b/README.md#repair-verification) and [reduced traces](test-evidence-4b/repair/results.json). Tested in Linux Playwright Chromium and WebKit using disposable profiles. No physical device verification.
+
+| Findings | Verification on this branch |
+|---|---|
+| 19 | PASS. Five original browser sequences plus three combined-build follow-ups. Before both restores, after each and after process restart, the expected 96-card original remained available. |
+| 01 | PASS for independent credit. Two full assisted wins and a wait control kept normal play money and zero independent hits. Three hits each in Simón 1 and 5, four in Bandejas 5 and three on a single Conecta hint did not increase either learning count. Those four short checks were not full victories. |
+| 04, 10, 13 | PASS for the tested histories. 300 matched misses, 95 transfer hosts, 285 return packs and 60 exam probes with controls. Four real teaching screens preceded grading after each absence. Three official exam interruptions stayed out of ordinary review. |
+| 14, 17 | PASS. Eight taps over the town across two engines kept all choices. Five order cases including rotation restored usable controls and accurate saved counts. |
+| 16 | PASS. All three perfect unassisted interruptions plus a wait control retained one win, 40 coins and three stars after process restart. |
+| 11, 15 | PASS. All six cold chest checks found the eligible last card. In Frases all three caption-aware attempts earned a real card with no inaccessible IDs on reopen. All real IDs accepted and 2,495 synthetic preferences rejected. |
+| 12 | PASS for plaque, points and miles in nine challenges. FAIL for equipment after six craft or daily completions. Three ordinary chests delivered it. Shared gear receipt integration is required. |
+| 02, 05, 06 | FAIL on this isolated branch. The 18 unmet cross-branch receipt checks include 12. Keep Worker 4's implementation with its durable consumption logic. |
+| 03, 07, 08, 09, 18 | Confirmed on baseline. Repairs owned by other branches. NOT TESTED in combination. Do not assume data loss is resolved. |
+
+The narrow ring reader stopped early three times. With the wider color tolerance three of six reached the intended ending. The independent written and picture reader then completed four of four unaided. A pixel-only sentence pilot chose the wrong last tile once in three. A wire pilot selected the adjacent picture at the focus border and missed. The stricter wire measurement followed three correct connections. The pilot prerequisites remain BLOCKED in the results file. No claim of human understanding or retention.
+
+The second investigation took about 92 minutes before suspension. Closeout and repairs resumed at 10:30 UTC and lasted about 29 further minutes including final verification. The first investigation's time is separate.
