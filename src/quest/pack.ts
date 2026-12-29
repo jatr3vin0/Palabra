@@ -1,6 +1,6 @@
 // One run owns one vocabulary draw. Nothing here is persisted as a second save.
 import { type Word } from "./words";
-import { builtLine, introduceForm, markSeen, practiceChoice, record } from "./store";
+import { builtLine, markSeen, rec, practiceChoice, record } from "./store";
 import { shuffle } from "./draw";
 
 // One capacity calculation for both the opening and the actual session.
@@ -50,13 +50,14 @@ export class Pack {
     return this.targets.find((w) => !this.asked.has(w.es))?.es ?? this.targets[0].es;
   }
   practice(w: Word, right: boolean, choices: number) {
+    const refresh = rec(w.id).refresh;
+    if (refresh && refresh !== "shown") return;
     this.shown.add(w.es);
     if (!right) this.missed.add(w.es);
     if (this.first.has(w.es)) return;
     this.first.set(w.es, { right, choices });
     if (!this.fresh.includes(w) && !this.retry) {
       // Snapshot the first unassisted retrieval before any correction.
-      introduceForm(w);
       record(w.id, right, false, choices, true);
       this.charged.add(w.id);
     }
@@ -75,6 +76,12 @@ export class Pack {
       record(w.id, true, false, choices);
       this.charged.add(w.id);
     }
+  }
+  // A clean recap already paid the scheduler. It did not pay the game
+  // (daily word, transfer, miles). Only the first attempt can do that.
+  cleanReview(w: Pick<Word, "es" | "id">): boolean {
+    const recap = this.first.get(w.es);
+    return !this.retry && !this.asked.has(w.es) && !!recap?.right && recap.choices > 1 && !this.missed.has(w.es);
   }
   // Answering the same word just after the backpack cannot promote it twice.
   answer(w: Pick<Word, "es" | "id">, right: boolean) {

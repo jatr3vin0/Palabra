@@ -298,9 +298,10 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   // when the tunnel has three lanes. Older stores ignore argument four.
   const scoreRoad: (id: string, ok: boolean, assisted: boolean, choices: number) => void = record;
   const answered = (w: Word, ok: boolean, meet: boolean, assisted = false, choices = 2) => {
-    if(pack?.answer(w,ok)) assisted=true;
-    if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted, choices);
-    onAnswer(w.id, ok, { game, meet, assisted });
+    const clean = pack?.cleanReview(w);
+    const reviewed = !!pack?.answer(w,ok);
+    if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted || reviewed, choices);
+    onAnswer(w.id, ok, { game, meet, assisted: assisted || (reviewed && !clean) });
     if (meet) presented.add(w.id);
     else note(w, ok);
   };

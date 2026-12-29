@@ -674,6 +674,7 @@ export class Session implements GameCtx {
       this.pack.outside.push(w?.es ?? "(empty)");
       return;
     }
+    const cleanReview = !!w && this.pack?.cleanReview(w);
     const reviewed = !!w && this.pack?.answer(w,correct);
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
@@ -695,7 +696,7 @@ export class Session implements GameCtx {
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
         else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
       }
-      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || reviewed, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
+      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
       if (!meet) {
         const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
@@ -717,7 +718,9 @@ export class Session implements GameCtx {
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
       if (!rightSound(this.combo)) sfx("good");
       if (!this.scene.replay && this.curMode === "e2w" && w) this.say(w.es);
-      this.assisted = false;
+      // A single lit board can ask for several answers. The next round
+      // clears both flags together when it removes the visual cue.
+      this.assisted = this.hintOn;
       if (this.progress >= this.goal && !this.manualEnd) this.finishIn(0.9, true);
     } else {
       this.wrong++;
