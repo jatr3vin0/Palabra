@@ -156,7 +156,7 @@ export function beginPractice(id: string, onRoad: boolean): void {
   if (!last) { recent = []; warmAnswers = 0; }
 }
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
-export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false): void {
+export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false, prompted = false): void {
   if (roadBank) {
     const pair = roadAttempts.get(id) ?? {right: 0, wrong: 0};
     if (correct) pair.right++; else pair.wrong++;
@@ -180,7 +180,7 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
       }
     }
   }
-  const hard = !road && (choices ?? (board.includes(id) ? board.length : 0)) >= 4;
+  const hard = !road && !prompted && (choices ?? (board.includes(id) ? board.length : 0)) >= 4;
   // A saved word already earned without choice metadata keeps its credit.
   if (before.challenge !== undefined || !learned(before)) {
     c.challenge = !!before.challenge || (correct && hard);

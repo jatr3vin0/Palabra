@@ -4,6 +4,7 @@
  * thing added here. A few extra A0 words (colours, animals, numbers) are
  * authored below in plain, certain Spanish.
  */
+import { cues } from "./labels";
 import packs from "~/content/packs/a0-packs.json";
 import cur from "./data/curriculum.json";
 import picsJson from "./data/pics.json";
@@ -156,8 +157,9 @@ const UNCLEAR = new Set((unclear as string).split("\n"));
 const LISTED: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  const enFull = r.es === "este" ? "east" : /!$/.test(r.en) ? r.en : o?.en ?? r.en, /* an order is explained as an order: "abre" = "open!" */
-    en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
+  const enFull = r.id==="carro" ? "car" : r.id==="castano" ? "brown (hair)" :
+    r.id==="yacer" ? "to lie, to be situated" : r.id==="biblia" ? "Bible" : r.es === "este" ? "east" : /!$/.test(r.en) ? r.en : o?.en ?? r.en, /* an order is explained as an order: "abre" = "open!" */
+    en = cues[r.id] ?? shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
   const em = o?.emoji || r.emoji || "";
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : UNCLEAR.has(`${o?.es ?? r.es}|${em}`) ? "" : em, cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });

@@ -653,7 +653,7 @@ export class Session implements GameCtx {
       mode === "w2p"
         ? st === 0 ? { say: target.es, emoji: target.emoji } : st === 1 ? { say: target.es } : { say: target.es, es: target.es }
         : mode === "w2e"
-          ? { say: target.es, es: target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
+          ? { say: target.es, es: st > 0 && target.es === target.en ? undefined : target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
           : mode === "p2w"
             ? { say: target.es, emoji: target.emoji }
             : { say: target.es, sub: target.en },
@@ -694,7 +694,7 @@ export class Session implements GameCtx {
         const board = this.boards.get(w as Word);
         const offered = choices ?? board?.options.length ?? 0;
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
-        else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
+        else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id), board?.mode === "p2w");
       }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || reviewed, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);

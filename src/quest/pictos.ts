@@ -1,5 +1,6 @@
 /** All sprite sheets stop here. Neither a CSS background nor a game canvas
  * ever gets the original sheet. Rebuild with scripts/inspect/road-fingerprints.py. */
+import { layouts } from "./pictureLayouts";
 import checks from "./data/picture-checks.json";
 
 type Spec = { hashes: string[]; labels: string[]; grid: string; probes: Record<number, number[]> };
@@ -82,7 +83,17 @@ function cut(key: string, sheet: Sheet, index: number): boolean {
     canvas.width = 0;
     return false;
   }
-  sheet.cells.set(index, { canvas });
+  const layout = layouts[spec.labels[index]];
+  if (layout) {
+    const inputs = layout.sources.map(e=>{ const {key,i}=locate(e); return checkedCell(key,i); });
+    if (!inputs.every((v):v is HTMLCanvasElement=>!!v)) return false;
+    const output=document.createElement("canvas");
+    output.width=output.height=size;
+    const ctx=output.getContext("2d");
+    if(!ctx) return false;
+    layout.draw(ctx,canvas,inputs);
+    sheet.cells.set(index,{canvas:output});
+  } else sheet.cells.set(index, { canvas });
   return true;
 }
 async function load(key: string, sheet: Sheet) {
@@ -90,7 +101,14 @@ async function load(key: string, sheet: Sheet) {
     try {
       sheet.source ??= await Promise.all(specs[key].hashes.map((_, page) => download(key, sheet.retried, page)));
       if (sheets.get(key) !== sheet) return;
-      for (const i of sheet.wanted) if (cut(key, sheet, i)) sheet.wanted.delete(i);
+      for (const i of sheet.wanted) {
+        const deps=layouts[specs[key].labels[i]]?.sources;
+        if (deps?.length) {
+          await preparePics(deps);
+          if (sheets.get(key) !== sheet) return;
+        }
+        if (cut(key, sheet, i)) sheet.wanted.delete(i);
+      }
     } catch { /* timeout, network failure or unreadable canvas */ }
     if (!sheet.wanted.size) break;
     if (sheet.retried) {
@@ -160,6 +178,10 @@ export async function preparePics(list: string[]) {
 }
 /** The address of the sheet a picture stands on (ahead.ts). */
 export const picAddress = (e: string): string => { if (!isPic(e)) return ""; const { key, i } = locate(e); return specs[key]?.labels?.[i] ? sheetUrl(key, key === "emo" ? Math.floor(i / 90) : 0) : ""; };
+export function picAddresses(e: string): string[] {
+  const deps=isPic(e) ? layouts[pictureLabel(e)]?.sources : undefined;
+  return [picAddress(e), ...(deps ?? []).map(picAddress)];
+}
 // The signal is back: what could not be fetched before is asked for again.
 if (typeof window !== "undefined") window.addEventListener("online", () => { for (const s of sheets.values()) { s.rejected.clear(); s.retried = false; } notify(); });
 const queue = new Set<string>();

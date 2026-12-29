@@ -102,7 +102,7 @@ export function pieces(line: string): Piece[] {
     const said = es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim(); if (SHOWN[said]) [word, pic] = look(SHOWN[said]);
     const form = contextualForm(line,k);
     if (form) {
-      const meaning = [...en.slice(0,-1),form.en].join(" ").trim();
+      const meaning = said === "en carro" && form.en === "cart" ? "by cart" : [...en.slice(0,-1),form.en].join(" ").trim();
       out.push({ es:es.join(" "), en:meaning, pic:form.emoji, word:form, order:false, key:form.id });
       es=[]; en=[]; return;
     }

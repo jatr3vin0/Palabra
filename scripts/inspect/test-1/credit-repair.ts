@@ -42,3 +42,12 @@ for(const m of [1,3,6]){
 }
 assert(learned({...newCard(),box:5}))
 console.log("credit and recovery passed")
+for(const choices of [4,5,6]){
+ start(2)
+ for(let i=0;i<3;i++){
+  now+=day
+  st.beginPractice("mode"+i,false)
+  st.record(w.id,true,false,choices,false,true)
+ }
+ assert(!learned(card())&&!card().challenge)
+}

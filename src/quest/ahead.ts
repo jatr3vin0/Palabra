@@ -12,7 +12,7 @@ import levelArt from "./data/levelart.json";
 import { nextLevel, nextStep } from "./loop";
 import { stationGames } from "./kits";
 import { musicAddress, musicOn, piecesOf } from "./music";
-import { picAddress, sheetUrl } from "./pictos";
+import { picAddresses, sheetUrl } from "./pictos";
 import { roadPictures } from "./roadart";
 import { STATION_COUNT, STATIONS, stationWords } from "./stations";
 import { controls, mostUrgent, orderWords, roadPlan, words } from "./lesson";
@@ -23,7 +23,7 @@ import { ALL_WORDS, pictureOf, sentenceOf } from "./words";
 export function needs(i: number): string[] {
   if (i < 0 || i >= STATION_COUNT) return [];
   const mine = stationWords(i), out: string[] = [...[0, 1, 2, 3].map((p) => sheetUrl("emo", p)), sheetUrl("signs")];
-  const plan = roadPlan(i), games = stationGames(STATIONS[i]), show = (ws: { es: string; emoji: string }[]) => { for (const w of ws) out.push(picAddress(w.emoji || pictureOf(w.es)), clipAddress(w.es)); };
+  const plan = roadPlan(i), games = stationGames(STATIONS[i]), show = (ws: { es: string; emoji: string }[]) => { for (const w of ws) out.push(...picAddresses(w.emoji || pictureOf(w.es)), clipAddress(w.es)); };
   show([...orderWords(plan.orders.join(", ")), ...mine, ...words(plan.words.join(", ")), ...controls]); // controls: the orders of all games
   // The last stop has no road behind it. (It asked for a 41st one: from stop 40 on nothing was fetched for a day without signal; found by the family year, 28 Dec 2026.)
   if (i < STATION_COUNT - 1) { const road = roadPictures(i); for (const n of [...road.all, ...road.soon]) out.push(artAddress(n)); }
@@ -38,7 +38,7 @@ export function needs(i: number): string[] {
 /** What he knows and will be asked for next: the most urgent of his old words (on a new phone they were never shown yet). */
 export function old(): string[] {
   const known = mostUrgent(ALL_WORDS.filter((w) => { const c = rec(w.id); return c.right + c.wrong > 0; })).slice(0, 80);
-  return [...new Set(known.flatMap((w) => [picAddress(w.emoji), clipAddress(w.es)]).filter(Boolean))];
+  return [...new Set(known.flatMap((w) => [...picAddresses(w.emoji), clipAddress(w.es)]).filter(Boolean))];
 }
 const have = new Set<string>();
 /** The service worker keeps what is fetched. On the very first visit it takes over a moment after the page has opened. */
@@ -51,7 +51,7 @@ export async function firstLook(route: number): Promise<void> {
   if (looked || route >= STATION_COUNT) return; looked = true;
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || !(await keeper())) return;
   const plan = roadPlan(route), ws = [...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...stationWords(route)].slice(0, 30);
-  const list = [...new Set([...ws.map((w) => picAddress(w.emoji || pictureOf(w.es))), sheetUrl("signs"), ...ws.map((w) => clipAddress(w.es))].filter(Boolean))];
+  const list = [...new Set([...ws.flatMap((w) => picAddresses(w.emoji || pictureOf(w.es))), sheetUrl("signs"), ...ws.map((w) => clipAddress(w.es))].filter(Boolean))];
   await Promise.all([0, 1, 2].map(async () => { for (;;) { const u = list.shift(); if (!u || !(await get(u))) return; } }));
 }
 /** Starts (or goes on) after a moment; the returned function stops it at once. */

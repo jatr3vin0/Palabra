@@ -6,6 +6,7 @@
 import { createElement, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { Fragment, jsx as one, jsxs as many } from "react/jsx-runtime";
 import { emoBits, emoReady, emoStyle, onEmo } from "../emo";
+import { displayName } from "../labels";
 import { S } from "../store";
 import { uiEn } from "../ui-en";
 export { Fragment };
@@ -25,9 +26,10 @@ function paint(ch: ReactNode, help = true): ReactNode {
   if (Array.isArray(ch)) return ch.some((c) => typeof c === "string" && (emoBits(c) || uiEn(c))) ? ch.map((c, i) => (typeof c === "string" ? createElement(Fragment, { key: `t${i}` }, paint(c, help)) : c)) : ch; // handed on through a component: <Pill>🪙 {n}</Pill>
   if (typeof ch !== "string") return ch;
   if (help && S().immersion < 2) { const en = uiEn(ch); if (en) return both(ch, en); }
-  const list = emoBits(ch);
-  if (!list && SIGN.test(ch)) return ch.replace(SIGNS, "$1\uFE0E");
-  return list ? createElement(Fragment, null, ...list.map((b) => (typeof b === "string" ? b.replace(SIGNS, "$1\uFE0E") : createElement(Emo, b)))) : ch;
+  const displayed = displayName(ch);
+  const list = emoBits(displayed);
+  if (!list && SIGN.test(displayed)) return displayed.replace(SIGNS, "$1\uFE0E");
+  return list ? createElement(Fragment, null, ...list.map((b) => (typeof b === "string" ? b.replace(SIGNS, "$1\uFE0E") : createElement(Emo, b)))) : displayed;
 }
 const plain = new Set<unknown>(["option", "textarea", "title", "style", "script"]);
 type Props = { children?: ReactNode; /** a word that has its own English beside it: no second one */ "data-own"?: unknown };
