@@ -1805,12 +1805,15 @@ export const aventura: GameDef = mission({
         // route is offscreen, compress the spacing at the edge in world order.
         if (gt?.active && gt.rd && !gt.solved && !vault) {
           const symbol = gt.type === "bloques" ? "↑" : gt.type === "puertas" ? "▲" : "↓";
-          let left = stage.l + 88;
+          // The scrolling world extends behind the thumb buttons. Only the
+          // central 720 units are reserved for play, including tappable badges.
+          // Keep each leader anchored to the actual door, block or enemy.
+          let left = 88;
           for (let i = 0; i < 3; i++) {
             const w = gt.rd.options[i];
             const enemy = gt.type === "bichos" ? lev.ens.find(e => e.gate === gi && e.idx === i) : undefined;
             const dest = (enemy?.x ?? doorX(gt, i)) - cam;
-            const x = clamp(dest, left, stage.r - 88 - (2-i)*156);
+            const x = clamp(dest, left, 720 - 88 - (2 - i) * 156);
             left = x + 156;
             const y = gt.type === "bloques" ? 280 : 332;
             const end = gt.type === "bloques" ? 460 : gt.type === "puertas" ? GROUND_Y - 155 : (enemy?.y ?? GROUND_Y) - 90;
