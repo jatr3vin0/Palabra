@@ -34,13 +34,13 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
     <div ref={box} data-page data-help={id} className={`absolute inset-0 z-[60] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)] ${wide ? "gap-[2.5vw] px-[2.5vw]" : "flex-col gap-[2.4vh] px-[4vw] pt-[26px]"}`} style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{"body[data-pal-help] :is(#pal-help,#pal-power,#arcade-controls,#pal-thumbs,#pal-coach){display:none!important}"}</style>
       <div className={`flex min-w-0 flex-col items-center ${wide ? "flex-1 gap-[3vh]" : "w-full gap-[2vh]"}`}>
-        <div className={`flex items-center justify-center ${wide ? "gap-3" : "flex-col gap-3"}`}>
+        <div className={`flex w-full items-center justify-center ${wide ? "gap-3" : "flex-col gap-3"}`}>
           <span className="shrink-0 leading-none drop-shadow-[0_0_30px_rgba(80,220,255,.6)]"><Art n={`icon-${id}`} px={wide ? size.h * 0.34 : size.h * (two ? 0.125 : 0.18)} e={def.icon} /></span>
-          <span className="grid gap-2" style={{ gridTemplateColumns: `repeat(${two ? 2 : how.length},auto)` }}>
+          <span className="grid min-w-0 max-w-full gap-2" style={{ gridTemplateColumns: `repeat(${two ? 2 : how.length},minmax(0,1fr))` }}>
             {how.map((w, k) => (
-              <button key={w.id} data-how={w.es} className={`flex flex-col items-center rounded-[22px] px-2 pb-1 pt-2 transition-all duration-200 active:scale-95 ${lit === k ? "scale-105 bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { notifyUserGesture(); tell(k, true); }}>
-                <Pic e={face(w)} px={px} /><span data-own className="whitespace-nowrap font-black leading-tight text-slate-900" style={{ fontSize: Math.min(22, (px * 1.9) / Math.max(4, w.es.length)) }}>{w.es}</span>
-                {en && <span data-en className="whitespace-nowrap font-bold leading-tight text-slate-500" style={{ fontSize: Math.min(14, Math.max(10.5, (px * 1.9) / Math.max(6, w.en.length))) }}>{w.en}</span>}
+              <button key={w.id} data-how={w.es} className={`flex min-w-0 flex-col items-center rounded-[22px] px-1 pb-1 pt-2 transition-all duration-200 active:scale-95 ${lit === k ? "scale-105 bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { notifyUserGesture(); tell(k, true); }}>
+                <Pic e={face(w)} px={px} /><span data-own className="max-w-full break-words font-black leading-tight text-slate-900" style={{ fontSize: Math.min(22, (px * 1.9) / Math.max(4, w.es.length)) }}>{w.es}</span>
+                {en && <span data-en className="max-w-full break-words font-bold leading-tight text-slate-700" style={{ fontSize: Math.min(14, Math.max(10.5, (px * 1.9) / Math.max(6, w.en.length))) }}>{w.en}</span>}
               </button>))}
           </span>
         </div>
@@ -50,8 +50,10 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
         </button>
       </div>
       <div className={`flex shrink-0 items-center justify-center ${wide ? "flex-col gap-[3vh]" : "gap-3"}`}>
-        <div className="flex gap-2">{SPEED.map(([v, icon]) => (
-          <button key={v} aria-label={v} data-speed={v} className={`flex h-[62px] w-[62px] items-center justify-center rounded-[20px] text-[38px] leading-none active:scale-95 ${speed === v ? "bg-amber-300 ring-4 ring-amber-100" : "bg-white/20"}`} onClick={() => { sfx("pop"); document.body.dataset.palSpeed = v; setSpeed(v); }}>{icon}</button>))}</div>
+        <div className="text-center text-sm font-bold leading-tight text-white">
+          <div data-own>{en ? "Velocidad · All games" : "Velocidad de los juegos"}</div>
+          <div className="mt-1 flex gap-2">{SPEED.map(([v, icon]) => (
+          <button key={v} aria-label={v === "learn" ? "Normal" : v === "gentle" ? "Lento" : "Muy lento"} aria-pressed={speed === v} data-speed={v} className={`flex h-[62px] w-[62px] items-center justify-center rounded-[20px] text-[38px] leading-none active:scale-95 ${speed === v ? "bg-amber-300 ring-4 ring-amber-100" : "bg-white/20"}`} onClick={() => { sfx("pop"); document.body.dataset.palSpeed = v; setSpeed(v); }}>{icon}</button>))}</div></div>
         <button aria-label="Seguir" className={`flex shrink-0 items-center justify-center rounded-[28px] border-4 border-emerald-100 bg-emerald-500 text-[42px] text-white shadow-[0_0_40px_rgba(16,201,138,.7)] active:scale-95 ${wide ? "h-[92px] w-full" : "h-[84px] w-[104px]"}`} onClick={() => { notifyUserGesture(); onDone(); }}>▶</button>
       </div>
     </div>

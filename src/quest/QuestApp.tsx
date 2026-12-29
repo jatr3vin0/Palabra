@@ -1059,7 +1059,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
       tap: () => { s.muted = !s.muted; change(s.muted ? "Sonidos apagados" : "Sonidos activados"); } },
     { id: "music", icon: "🎵", help: musicOn() ? "Música: sí" : "Música: no", on: musicOn(), line: "Música",
       tap: () => change(musicSwitch() ? "Música: SÍ" : "Música: NO") },
-    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca",
+    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Juegos · Flechas" : "Juegos · Palanca",
       tap: () => { s.pad = s.pad === "arrows" ? "stick" : "arrows"; change(s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca"); } },
     { id: "speed", help: s.slow ? "Voz lenta: sí" : "Voz lenta: no", icon: s.slow ? "🐢" : "🐇", on: !!s.slow, line: "Voz lenta",
       tap: () => { s.slow = !s.slow; setClipRate(s.slow ? 0.8 : 1); change(s.slow ? "Voz lenta" : "Voz normal", true); } }
@@ -1087,15 +1087,15 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
         </div>
         <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-4 [[data-wide]_&]:row-span-2">
           {switches.map(item=><button key={item.id} data-option={item.id} data-voice-speed={item.id==="speed"||undefined} aria-pressed={item.on}
-            className="flex min-h-0 flex-col items-center justify-center gap-4 rounded-[42px] border-4 border-white bg-sky-50/95 p-3 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
+            className="flex min-h-0 flex-col items-center justify-center gap-1 rounded-[42px] border-4 border-white bg-sky-50/95 p-1 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
             <span className="flex items-center gap-6">
-              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:139} /></span>
+              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:Math.min(130, Math.max(60, 180 * (innerHeight / innerWidth - 1.15)))} /></span>
               {item.on===undefined ? <span className="text-[48px]">⇄</span> :
                 <span className={`flex h-[62px] w-[112px] items-center rounded-full p-2 shadow-inner ${item.on?"bg-emerald-600":"bg-slate-500"}`}>
                   <span className={`grid h-[46px] w-[46px] place-items-center rounded-full bg-white text-[32px] leading-none shadow transition-transform ${item.on?"translate-x-[50px] text-emerald-700":"text-slate-500"}`}>{item.on?"✓":"✕"}</span>
                 </span>}
             </span>
-            <span className="w-full leading-tight"><Fit text={item.line} max={31} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
+            <span className="w-full leading-tight"><Fit text={item.line} max={wide ? 31 : 28} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
           </button>)}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
