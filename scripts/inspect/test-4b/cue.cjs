@@ -45,7 +45,8 @@ async function run(seed,hint,control){
  return {seed,hint,before,steps,after:await read(p)}
  }finally{await c.close()}
 }
-;(async()=>{
+module.exports={rings,spots,read}
+if(require.main===module)(async()=>{
  const all=[]
  for(const seed of [411,581,612,733,817]){
  const a=await run(seed,true)
