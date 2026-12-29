@@ -1,8 +1,8 @@
 STATUS: IN PROGRESS
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit e149d7cf.
+Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 22eab622.
 
-Total findings tracked here: 27 groups. 11 verified gameplay fixes, 10 verified design improvements, 6 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 27 groups. 12 verified gameplay fixes, 10 verified design improvements, 5 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -30,7 +30,7 @@ Evidence names below correspond to directories under the evidence root. Each row
 ## Follow-up repairs
 
 * High · Empuja credited fuse repairs without counting the extra practice in the total. Fixed at e149d7cf in depot.ts. Keep lift quotas fixed and budget the fuse before posting the HUD. See live/j/hand/empuja5-39.jpg, fuse-before and fuse-after. Strict recovery improved from 0/20 to 60/60. All 140 contracts passed. Eight normal-speed WebKit touch assertions and both level 7 tap checks passed.
-* High · First-frame horizontal labels in Rayo and Invasores overlap while roomFor waits for previous frames. Open. The first-row probes at 94989174 also caught Bloques, Zona and the Simón demonstration. See written, initial-before and labels-before. Include Neón and Escuadrón in the retest.
+* High · Written rows collided on first paint. The renderer was using old positions and the ring ignored the final shift. Fixed at 22eab622. Feed draw.ts current horizontal neighbors from ascent, chimes, citadel, delta, orbit, outpost, padStart, puzzle, squadron, swarm and valley. See initial-before, labels-before, initial-candidate, initial-after and written-after. After fixing the ring, 42/42 targeted openings and 893 real-time samples cleared the width and overlap checks. See ring-check and ring-live. Preserve Worker 1’s independent text and audio changes and Worker 3’s Simón markings.
 * Medium · Equipment feedback in Guards obscures play including Campanas and Carrera. Open. See detail and sheets.
 * Medium · GoldenRibbon covers live targets in Justa and Misiles. Open. See detail.
 
@@ -65,19 +65,26 @@ All ten are medium usability findings at 76db7233. Verified the visible changes 
 
 No new dependencies. Requires locked project tooling, Playwright Chromium and WebKit and a built app served on port 8212.
 
+* src/quest/draw.ts
+* src/quest/games/ascent.ts
 * src/quest/games/brain.ts
 * src/quest/games/burbujas.ts
 * src/quest/games/chimes.ts
+* src/quest/games/citadel.ts
 * src/quest/games/codes.ts
 * src/quest/games/delta.ts
 * src/quest/games/depot.ts
 * src/quest/games/ferry.ts
+* src/quest/games/orbit.ts
+* src/quest/games/outpost.ts
 * src/quest/games/padStart.ts
 * src/quest/games/platformer.ts
 * src/quest/games/puzzle.ts
 * src/quest/games/roost.ts
 * src/quest/games/screen.ts
 * src/quest/games/skyline.ts
+* src/quest/games/squadron.ts
 * src/quest/games/survey.ts
+* src/quest/games/swarm.ts
 * src/quest/games/valley.ts
 * src/quest/games/vault.ts
