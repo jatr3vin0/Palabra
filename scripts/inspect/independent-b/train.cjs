@@ -5,7 +5,7 @@ const { chromium } = require("playwright"),
   const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/chromium" });
   const out = process.env.LEARNING_OUTPUT || "docs/independent-b-evidence/";
   try {
-    const p = await b.newPage({ viewport: { width: 393, height: 750 }, isMobile: true, hasTouch: true });
+    const p = await b.newPage({ viewport: process.env.WIDE ? {width:741,height:323} : { width: 393, height: 750 }, isMobile: true, hasTouch: true });
     await p.goto("http://127.0.0.1:8218/");
     await p.waitForFunction(() => window.__quest);
     await p.waitForTimeout(950);

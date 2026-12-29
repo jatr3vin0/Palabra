@@ -1,0 +1,134 @@
+{
+  "setup": [
+    12,
+    0,
+    true
+  ],
+  "rows": [
+    {
+      "step": 1,
+      "seat": 0,
+      "correction": -1,
+      "n": 1,
+      "es": "blanco",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 2,
+      "seat": 0,
+      "correction": 4,
+      "n": 2,
+      "es": "derecha",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 3,
+      "seat": 0,
+      "correction": -1,
+      "n": 3,
+      "es": "corre",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 4,
+      "seat": 0,
+      "correction": 4,
+      "n": 4,
+      "es": "izquierda",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 5,
+      "seat": 0,
+      "correction": 1,
+      "n": 5,
+      "es": "amarillo",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 6,
+      "seat": 0,
+      "correction": 3,
+      "n": 6,
+      "es": "barro",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 7,
+      "seat": 0,
+      "correction": 5,
+      "n": 7,
+      "es": "agáchate",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 8,
+      "seat": 4,
+      "correction": -1,
+      "n": 8,
+      "es": "mira",
+      "right": true,
+      "choices": 5,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 9,
+      "seat": 0,
+      "correction": -1,
+      "n": 9,
+      "es": "adiós",
+      "right": true,
+      "choices": 4,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 10,
+      "seat": 4,
+      "correction": 3,
+      "n": 10,
+      "es": "baja",
+      "right": false,
+      "choices": 3,
+      "challenge": false
+    },
+    {
+      "step": 11,
+      "seat": 1,
+      "correction": -1,
+      "n": 11,
+      "es": "salta",
+      "right": true,
+      "choices": 2,
+      "challenge": false,
+      "ear": true
+    },
+    {
+      "step": 12,
+      "seat": 3,
+      "correction": 2,
+      "n": 12,
+      "es": "toca",
+      "right": false,
+      "choices": 1,
+      "challenge": false
+    }
+  ]
+}

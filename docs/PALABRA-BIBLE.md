@@ -674,6 +674,8 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 
 ## 14. Docs index
 
+* [Learning repairs](LEARNING-REPAIRS.md) and [assignment](LEARNING-JOB.md). Candidate `63067745` awaits integration. Separate practice rewards from first unassisted choices, later recognition and application in play. Keep the first answer stable across retries and arcade errors. Preserve old saves. See the report for the paired experiments, assessment limits and the tested fixture changes required before acceptance.
+
 `docs/PLAN-5000.md` (word plan) · `docs/PLAN-STATIONS.md` (route, kits, build order) · `docs/DESIGN-LEARNING-ENGINE.md` · `docs/DESIGN-ROAD-AND-TEACHING.md` · `docs/ROAD-GAME-BRIEF.md` + `docs/road-game-pack/` · `docs/VOICE.md` · `docs/HERO-ART.md` · `docs/LAYERED-ART-PROMPTS.md` · `docs/DEPLOY-CLOUDFLARE.md` · `docs/CURRICULUM.md` · `docs/AUDIT-AND-PLAN.md` · `docs/PLAYTEST.md` · `colab/README.md`.
 
 ### 9g. Meaning review (done)

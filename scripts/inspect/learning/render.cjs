@@ -22,7 +22,7 @@ async function inspect({id,level,seed}){
   const old=score();
   const draw=()=>{g.save();g.resetTransform();s.draw(g);g.restore()};
   let hint=false, contacts=0;
-  for(let i=0;i<780 && !c.over && !c.correct && !c.wrong;i++){
+  for(let i=0;i<(id==="carriles"?1800:780) && !c.over && !c.correct && !c.wrong;i++){
     if(i%12===0)draw();
     if(i===30)hint=c.useHint();
     if(i>=36 && i%5===1){
@@ -38,13 +38,13 @@ async function inspect({id,level,seed}){
   return {id,level,hint,contacts,answer:c.correct+c.wrong,grade:score()-old,outside:c.pack.outside.length};
 }
 (async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/chromium"});
+ const b=await chromium.launch({executablePath:process.env.CHROME|| (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined)});
  try{
   const rows=[],errors=[];
   for(const view of ["p","l"]){
     const p=await b.newPage({viewport:view==="p"?{width:393,height:750}:{width:741,height:323},hasTouch:true,isMobile:true});
     p.on("pageerror",e=>errors.push(e.message.slice(0,130)));
-    await p.goto("http://127.0.0.1:8218/");
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
     await p.waitForFunction(()=>window.__quest);
     await p.waitForTimeout(1200);
     const games=await p.evaluate(()=>__quest.games);
@@ -63,6 +63,8 @@ async function inspect({id,level,seed}){
   fs.writeFileSync(out+"render.json",JSON.stringify({rows,errors})+"\n");
   console.log("answered",rows.filter(x=>x.answer).length,"hint",rows.filter(x=>x.hint).length,"errors",errors.slice(0,4));
   assert.equal(errors.length,0);
+  assert.equal(rows.length,process.env.FULL?93:60);
+  assert(rows.every(x=>x.hint&&x.answer),JSON.stringify(rows.filter(x=>!x.hint||!x.answer)));
   assert(rows.every(x=>!x.grade&&!x.outside),JSON.stringify(rows.filter(x=>x.grade||x.outside).slice(0,4)));
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

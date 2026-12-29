@@ -206,10 +206,10 @@ function trial({ id, level, skill, knows, seed, lag, explicit }) {
   };
 }
 (async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/chromium" });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined) });
   try {
     const p = await b.newPage({ viewport: { width: 393, height: 750 }, isMobile: true, hasTouch: true });
-    await p.goto("http://127.0.0.1:8218/");
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
     await p.waitForFunction(() => window.__quest?.engine);
     await p.waitForTimeout(1100);
     const rows = [];
@@ -237,7 +237,7 @@ function trial({ id, level, skill, knows, seed, lag, explicit }) {
             )
               continue;
             for (let i = 0; i < N; i++)
-              rows.push(await p.evaluate(trial, { id, level, knows, skill, lag, explicit, seed: 101 + i * 31 }));
+              rows.push(await p.evaluate(trial, { id, level, knows, skill, lag, explicit, seed: +(process.env.SEED||101) + i * 31 }));
             console.log(
               id,
               level,

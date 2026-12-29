@@ -1,12 +1,12 @@
 // Isolate the one-recording case with one of the two actual starter recordings.
 const {chromium}=require("playwright"),fs=require("node:fs"),assert=require("node:assert/strict");
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/chromium"});
+ const browser=await chromium.launch({executablePath:process.env.CHROME|| (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined)});
  const rows=[];
  try{
   for(const wide of [false,true]){
     const p=await browser.newPage({viewport:wide?{width:741,height:323}:{width:393,height:750},isMobile:true,hasTouch:true});
-    await p.goto("http://127.0.0.1:8218/");
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
     await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(1200);
     for(const level of [1,5,10]){
       const r=await p.evaluate(({wide,level})=>{

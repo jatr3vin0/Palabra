@@ -9,7 +9,7 @@ const out = process.env.LEARNING_OUTPUT || "docs/independent-b-evidence/";
   });
   try {
     const p = await b.newPage({ viewport: { width: 393, height: 750 }, hasTouch: true, isMobile: true });
-    p.setDefaultTimeout(12000);
+    p.setDefaultTimeout(+(process.env.DRIVER_TIMEOUT||12000));
     p.on("pageerror", (e) => console.error(e.message.slice(0, 100)));
     await p.goto("http://127.0.0.1:8218/");
     const clock = Date.now(),

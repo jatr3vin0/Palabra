@@ -10,7 +10,8 @@ const here = fileURLToPath(new URL(".", import.meta.url)),
   modules = here + "node_modules/";
 // Optional in-memory comparison, only for already fetched revisions.
 // No second working directory, staging, or changes to the application tree.
-const ref = process.argv[2];
+const staticSite = process.argv[2] === "--built";
+const ref = staticSite ? undefined : process.argv[2];
 if (ref && !/^[0-9a-f]{40}$/.test(ref)) throw Error("Expected a full local commit id");
 const git = (...args) => execFileSync("git", args, { maxBuffer: 32 * 1024 * 1024 });
 const changed = new Set(
@@ -24,7 +25,7 @@ const revision = {
     if (changed.has(path) && path.startsWith("src/")) return git("show", ref + ":" + path).toString();
   },
 };
-const built = await build({
+const built = staticSite ? { output: [] } : await build({
   configFile: false,
   publicDir: false,
   cacheDir: here + ".cache",
@@ -59,6 +60,11 @@ createServer((req, res) => {
     res.setHeader("Content-Type", mime[name.split(".").pop()] || "application/octet-stream");
     if (files.has(name)) return res.end(files.get(name));
     if (changed.has("public/" + name)) return res.end(git("show", ref + ":public/" + name));
+    if (staticSite && (name === "quest.html" || name.startsWith("assets/"))) {
+      const path = resolve("dist-quest",name);
+      if (path.startsWith(resolve("dist-quest")+sep) && statSync(path,{throwIfNoEntry:false})?.isFile())
+        return createReadStream(path).pipe(res);
+    }
     const p = resolve("public", name);
     if (!p.startsWith(resolve("public") + sep) || !statSync(p).isFile()) throw Error();
     res.setHeader("Cache-Control", "max-age=3600");

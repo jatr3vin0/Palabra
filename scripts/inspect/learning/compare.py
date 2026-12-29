@@ -31,4 +31,3 @@ for label in sys.argv[1:] or ["base", "one", "final"]:
     for name in ["green", "retake"]:
         if (root / f"{name}.json").exists():
             print(name,[(r["band"],r["total"],r["passed"]) for r in read(name) if r["attempt"]==2])
-

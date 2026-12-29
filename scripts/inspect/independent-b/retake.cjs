@@ -3,11 +3,11 @@
 const { chromium } = require("playwright"),
   fs = require("node:fs");
 (async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/chromium" });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined) });
   const out = process.env.LEARNING_OUTPUT || "docs/independent-b-evidence/";
   try {
     const p = await b.newPage({ viewport: { width: 393, height: 750 }, hasTouch: true, isMobile: true });
-    await p.goto("http://127.0.0.1:8218/");
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
     await p.waitForFunction(() => window.__quest);
     await p.waitForTimeout(900);
     const results = [],

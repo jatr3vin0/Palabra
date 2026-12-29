@@ -1,0 +1,178 @@
+[
+  [
+    8.5,
+    {
+      "options": [],
+      "text": "",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    9.7,
+    {
+      "phase": "basics",
+      "word": "derecha",
+      "options": [],
+      "text": "derecha right 👆 ✋ ✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    13.5,
+    {
+      "phase": "basics",
+      "word": "izquierda",
+      "options": [],
+      "text": "izquierda left 👆 ✋ ✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    16.6,
+    {
+      "phase": "basics",
+      "word": "salta",
+      "options": [],
+      "text": "salta jump! ✋ 👆 ✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    18.9,
+    {
+      "phase": "basics",
+      "word": "abre",
+      "options": [],
+      "text": "abre open! ✋ 👆 ✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    21.3,
+    {
+      "phase": "see",
+      "word": "gira",
+      "options": [],
+      "text": "gira spin! turn! ✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    23.9,
+    {
+      "phase": "find",
+      "word": "derecha",
+      "step": "0",
+      "options": [
+        "izquierda",
+        "derecha"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    28.7,
+    {
+      "phase": "find",
+      "word": "abre",
+      "step": "1",
+      "options": [
+        "izquierda",
+        "abre",
+        "gira"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    31.6,
+    {
+      "phase": "find",
+      "word": "izquierda",
+      "step": "2",
+      "options": [
+        "abre",
+        "gira",
+        "salta",
+        "derecha",
+        "izquierda"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    34.5,
+    {
+      "phase": "find",
+      "word": "salta",
+      "step": "3",
+      "options": [
+        "izquierda",
+        "derecha",
+        "gira",
+        "salta",
+        "abre"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    37.7,
+    {
+      "phase": "find",
+      "word": "gira",
+      "step": "4",
+      "options": [
+        "izquierda",
+        "gira",
+        "salta",
+        "derecha",
+        "abre"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    40.7,
+    {
+      "phase": "find",
+      "word": "derecha",
+      "step": "5",
+      "options": [
+        "abre",
+        "izquierda",
+        "salta",
+        "gira",
+        "derecha"
+      ],
+      "text": "✕",
+      "path": false,
+      "written": false
+    }
+  ],
+  [
+    44.8,
+    {
+      "options": [],
+      "text": "○ ○ ✕ ❤️ ❤️ ❤️ 0 👆 ✋",
+      "path": true,
+      "written": false
+    }
+  ]
+]

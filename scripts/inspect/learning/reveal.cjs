@@ -1,9 +1,9 @@
 const {chromium}=require("playwright"),fs=require("node:fs");
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/chromium"});
+ const browser=await chromium.launch({executablePath:process.env.CHROME|| (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined)});
  try{
   const p=await browser.newPage({viewport:{width:741,height:323},isMobile:true,hasTouch:true});
-  await p.goto("http://127.0.0.1:8218/");
+  await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
   await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(1200);
   await p.mouse.click(12,120);
   await p.evaluate(()=>{const q=__quest;q.fresh(2);q.save().newDay=new Date().toISOString().slice(0,10);q.launch("parejas")});
