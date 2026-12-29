@@ -32,10 +32,12 @@ export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$
 
 type Paths = typeof import("./road.gen.mjs");
 let loading: Promise<Paths> | null = null;
-/** The paths are big (1.1 MB), so they are fetched only when the player comes near one. One lost download is asked for again by itself (else the road became a level of "aventura"); after that it can be tried again. Check: scripts/inspect/dark-page.cjs */
+/** The paths are big (1.1 MB), so they are fetched only when the player comes near one. One lost download is asked for again by itself (else the road became a level of "aventura"); after that it can be tried again.
+ * Some browsers remember that a module did not come and never ask the network again for that address, so after a loss the road is asked for under a new one ("?again="). Check: scripts/inspect/dark-page.cjs */
 export function loadPaths(): Promise<Paths> {
   const get = () => import("./road.gen.mjs");
-  return (loading ??= get().catch(() => new Promise((r) => setTimeout(r, 900)).then(get)).catch((e) => { loading = null; throw e; }));
+  const anew = (): Promise<Paths> => { const u = performance.getEntriesByType("resource").map((e) => e.name.split("?")[0]).find((n) => /\/road\.gen[^/]*\.m?js$/.test(n)); return u ? import(/* @vite-ignore */ `${u}?again=${Date.now()}`) as Promise<Paths> : get(); };
+  return (loading ??= get().catch(() => new Promise((r) => setTimeout(r, 900)).then(get)).catch(anew).catch((e) => { loading = null; throw e; }));
 }
 
 // The road says fútbol. The bank uses the other Mexican stress, futbol.

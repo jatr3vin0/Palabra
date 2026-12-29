@@ -2,8 +2,10 @@
 // for each seed including the last successful step and whether hearts ran out.
 if(require.main===module){
  const {spawnSync}=require('node:child_process')
- for(const seed of (process.env.SEEDS||'1,7,23').split(',')){
-  const child=spawnSync(process.execPath,[require.resolve('./paths.cjs'),...process.argv.slice(2)],{stdio:'inherit',env:{...process.env,MONKEY:'1',SEED:seed,FRESH:'1',DPR:'.55'}})
+ // Without a road: all 40, upright and sideways in turn. (Until 29 Dec 2026 it then looked for the road "NaN" and played nothing.)
+ const all=process.argv.length<3?Array.from({length:40},(_,k)=>[[String(k),k%2?'l':'p'],[1,7,23][k%3]]):(process.env.SEEDS||'1,7,23').split(',').map(s=>[process.argv.slice(2),s])
+ for(const [args,seed] of all){
+  const child=spawnSync(process.execPath,[require.resolve('./paths.cjs'),...args],{stdio:'inherit',env:{...process.env,MONKEY:'1',SEED:String(seed),FRESH:'1',DPR:'.55'}})
   if(child.status!==0)process.exitCode=1
  }
 }

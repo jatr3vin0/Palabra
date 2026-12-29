@@ -125,7 +125,9 @@ async function check(p,key){
    return node&&node.closest('button')===b
   }))
   const cell='[data-path] button[aria-label=Izquierda]'
-  if(!await p.locator("#option-0").count()){await tap(cell);await wait(260)
+  if(!await p.locator("#option-0").count()){await tap(cell)
+  // Wait for the step itself, not for a time: a slow computer has painted one single picture after 260 ms.
+  await p.waitForFunction(x=>__path.run.debug().s.x<x,from[1],{timeout:9000}).catch(()=>{});await wait(120)
   console.log(key,from,await pos())
   assert.ok((await pos())[1]<from[1])
   await shot("step")}
