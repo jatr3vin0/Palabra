@@ -515,3 +515,13 @@ Across all builds **364 starts, 240 qualifying terminal results**, 191 wins and 
 * The 110 baseline sheets and subsequent spot checks document visible samples. They cannot establish that all answers stay clear in every frame. The two clean follow-up rounds concern the listed controls and layouts only. The full release suite retains the one failed randomized case.
 
 All changes are on the worker branch only. No merge or publication.
+
+## Repair follow-up on codex-test-2
+
+Initial review ends at 468bba0f. The results and remaining issues above describe that snapshot. [Current integration ledger](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md).
+
+### Empuja · progress after a blown fuse
+
+[Before](test-evidence-2/fuse-before/) · all 20 portrait and landscape simulated one-miss wins exceeded their goals. The original [13/12 frame](test-evidence-2/live/j/hand/empuja5-39.jpg) also came from real-time play. In depot.ts a correct answer can replace a fuse or connect the lift. Both earn credit. Only lift connections were budgeted. No other game uses this fuse mechanic. Separate the original fixed five-room lift quotas from the total answers needed. Add one answer per short before the engine publishes the HUD. The same fuse, powered push, recovery medal, word dealer, heart and score rules still apply.
+
+[After](test-evidence-2/fuse-after/) · all 60 strict one-mistake recoveries passed, three per level and orientation. The original game-contract passed 70/70 per orientation. Type check and build succeeded. Inspected both WebKit sheets and both sets of phone sequences. Normal speed [diagnostic touches](../scripts/inspect/test-2/fuse.cjs) at 360×640, 741×323 and 430×790. The first two showed 1/9 and 1/13. The double short showed 2/18 after two repairs, score 26 and zero lift connections as before. The initial two-miss driver waited without pushing. The repeat in fuse-before/again and the after run use the powered move between repairs. Eight of eight HUD and session assertions failed before and passed afterward. Neither driver counts toward visible-only play.

@@ -204,12 +204,15 @@ export function depot(c: GameCtx, radio = false) {
     cable = -1,
     flash = 0,
     stride = 0;
-  const quota = () => Math.floor(((room + 1) * c.goal) / 5);
+  // The lift has a fixed number of connections. The HUD counts all
+  // credited answers, including each extra one needed to repair a short.
+  const liftGoal = c.goal;
+  const quota = () => Math.floor(((room + 1) * liftGoal) / 5);
   function dispatch() {
     if (!radio || wired >= quota() || c.over || call) return;
     // Save the final current for the loaded elevator. The worker has
     // to dock both crates before that connection becomes available.
-    if (room === 4 && wired === c.goal - 1 && !filled(s.b)) return;
+    if (room === 4 && wired === liftGoal - 1 && !filled(s.b)) return;
     // Below row five the portrait up button and the landscape edge
     // both intrude on the down socket. Reserve it even across rotation.
     sockets = (s.m >= 35 ? [0, 1, 3] : [0, 1, 2, 3])
@@ -253,13 +256,16 @@ export function depot(c: GameCtx, radio = false) {
       c.lives++;
       c.sfx("power", { vol: 0.55 });
     }
+    if (!ok) {
+      fuses++;
+      c.goal++; // answer publishes the new total with the penalty
+    }
     c.answer(ok, X(cable), Y(cable));
     call = undefined;
     flash = 0.75;
     fork = i;
     if (!ok) {
       energy = 0;
-      fuses++;
       c.fx.burst(X(cable), Y(cable), "#ff6035", 28);
       dispatch();
       return;
@@ -631,7 +637,7 @@ export function depot(c: GameCtx, radio = false) {
         }
         if (!undos) c.extraCoins++;
         if (off === 0) c.extraCoins++;
-        if (room === 4) c.finish(c.progress >= c.goal && wired >= c.goal);
+        if (room === 4) c.finish(c.progress >= c.goal && wired >= liftGoal);
         else {
           room++;
           load();
