@@ -260,27 +260,44 @@ export async function erase(all = false): Promise<void> {
   lay(key(ERASED), how);
   if (all) { const ks = await keysOf(id, undefined, 3000); await tx("readwrite", (o) => { for (const k of ks) o.delete(k); }, undefined, 3000); }
 }
-const info = (id: string, c: Copy): CopyInfo | null => {
-  try { const s = JSON.parse(c.keys[SAVE]) as { coins?: number; route?: number }, m = JSON.parse(c.keys[MASTERY] ?? "{}") as Record<string, unknown>; return { id, at: c.at, words: Object.keys(m).length, coins: s.coins ?? 0, route: s.route ?? 0 }; } catch { return null; }
-};
+// Never hand an untrusted field to the parents' page. A bad daily copy
+// must not make every other copy (or file recovery) inaccessible.
+function summary(raw: string): { coins: number; route: number } | null {
+  const s = parse(raw) as Record<string, unknown> | undefined;
+  if (!s || typeof s !== "object" || Array.isArray(s)) return null;
+  const { coins = 0, route = 0 } = s;
+  if (typeof coins !== "number" || !Number.isFinite(coins) || coins < 0 ||
+      typeof route !== "number" || !Number.isInteger(route) || route < 0 || route > 40) return null;
+  // Legacy saves may omit v, route or gear.
+  if (!(s.gender === "boy" || s.gender === "girl" || s.coins !== undefined || s.route !== undefined ||
+        (s.stars && typeof s.stars === "object" && !Array.isArray(s.stars)))) return null;
+  return { coins, route };
+}
+function info(id: string, c: Copy): CopyInfo | null {
+  const s = summary(c.keys[SAVE]), m = parse(c.keys[MASTERY] ?? "{}");
+  if (!s || !m || typeof m !== "object" || Array.isArray(m) || !Number.isFinite(c.at) ||
+      !Number.isFinite(new Date(c.at).getTime()) || (c.kid !== undefined && typeof c.kid !== "string")) return null;
+  return { id, at: c.at, words: Object.keys(m).length, ...s };
+}
+// A dated key is overwritten throughout the day. Its name alone cannot
+// identify the copy that the parent actually saw.
+export type StoredCopy = CopyInfo & { use: () => Promise<boolean> };
 /** The copies of the last days, newest first; days that are still to come (the clock was wrong) after them, and last those of the child who had this place before. */
-export async function copies(): Promise<CopyInfo[]> {
-  const out: CopyInfo[] = [], end = Date.now() + 864e5; for (const id of (await keysOf()).filter((k) => DATED.test(k))) { const c = await get(id), i = c && info(id, c); if (i) out.push(fits(who(), c) ? i : { ...i, former: c.sign ?? "" }); }
+export async function copies(): Promise<StoredCopy[]> {
+  const out: StoredCopy[] = [], end = Date.now() + 864e5, player = who();
+  for (const id of (await keysOf(player)).filter((k) => DATED.test(k))) {
+    const c = await get(id);
+    if (!c) continue;
+    const i = info(id, c);
+    if (!i) continue;
+    if (!fits(player, c)) i.former = typeof c.sign === "string" ? c.sign : "";
+    out.push({ ...i, use: async () => player === who() && putBack(c) });
+  }
   const last = (c: CopyInfo) => (c.former !== undefined ? 2 : 0) + (c.at > end ? 1 : 0);
   return out.sort((a, b) => last(a) - last(b) || b.at - a.at);
 }
-// Validate before removing the existing player. Legacy saves may omit v,
-// route or gear. Empty records, arrays and non-string entries are not saves.
 function restorable(keys: Copy["keys"]): boolean {
-  if (Array.isArray(keys) || !Object.values(keys).every(v => typeof v === "string")) return false;
-  const s = parse(keys[SAVE]) as Record<string, unknown> | undefined;
-  if (!s || typeof s !== "object" || Array.isArray(s)) return false;
-  // A field name alone is not evidence of a player. Preview values must
-  // also be safe to render before any recovery or migration has run.
-  const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
-  if ((s.coins !== undefined && !number(s.coins)) || (s.route !== undefined && !number(s.route))) return false;
-  if (!(s.gender === "boy" || s.gender === "girl" || number(s.coins) || number(s.route) ||
-        (s.stars && typeof s.stars === "object" && !Array.isArray(s.stars)))) return false;
+  if (Array.isArray(keys) || !Object.values(keys).every(v => typeof v === "string") || !summary(keys[SAVE])) return false;
   return [MASTERY, ENGAGE].every(k => keys[k] === undefined || !!heal(k, parse(keys[k])));
 }
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
@@ -292,6 +309,18 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
   for (const k of names()) if (plain(k)) entries.set(k,null);
   if (!mine && nextKid !== (kid(id) ?? "")) entries.set(...kidEntry(id,nextKid!));
   for (const [n,v] of Object.entries(c.keys)) if (plain(key(n))) entries.set(key(n),v);
+  // On a journey, startup treats missing records as damage and searches
+  // older archives. An intentional replacement has its own empty history.
+  // Use the same field defaults as a clean load, before opening any archive.
+  const onRoad = summary(c.keys[SAVE])!.route > 0;
+  for (const n of [SAVE, MASTERY, ENGAGE]) {
+    if (c.keys[n] === undefined) {
+      if (onRoad) entries.set(key(n), n === MASTERY ? "{}" : '{"v":1,"words":{}}');
+    } else {
+      const h = heal(n, parse(c.keys[n]));
+      if (h?.hurt) entries.set(key(n), JSON.stringify(h.v));
+    }
+  }
   window.clearTimeout(timer); timer = 0; closed = true;
   const ok = await bundle(entries, { kid: nextKid, archive(o) {
     for (const n of ["last", "now"]) o.delete(s + "|" + n);
@@ -301,7 +330,6 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
   else if (!old) { closed = false; later(); }
   return ok;
 }
-export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 
 // ---- a file for another phone ----------------------------------------------------------------------------------
 type File1 = { palabra: 1; at: number; keys: Record<string, string> };
@@ -316,9 +344,10 @@ export async function giveFile(): Promise<"shared" | "saved" | ""> {
 /** Reads a file. Null: it is not one of ours, nothing was touched. */
 export async function readFile(f: Blob): Promise<{ info: CopyInfo; use: () => Promise<boolean> } | null> {
   if (f.size > 8e6) return null;
+  const player = who();
   try {
     const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !restorable(o.keys)) return null;
-    const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys }, i = info("file", c); return i && { info: i, use: () => putBack(c, true) };
+    const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys }, i = info("file", c); return i && { info: i, use: async () => player === who() && putBack(c, true) };
   } catch { return null; }
 }
 /** Asks the browser not to clear us when the phone is short of room (says yes or no without asking the player; Firefox would ask, so not there). */
