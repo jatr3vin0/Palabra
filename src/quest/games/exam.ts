@@ -12,12 +12,14 @@ import { screen } from "./screen";
 import { allow } from "../heard";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
 import exams from "../data/exams.json";
+import { S, commit, markSeen } from "../store";
 import { SPELLED } from "../words";
 import { EXAM_TASKS } from "../spoken";
 
 type Item = {
   type: "hear-choose" | "hear-act" | "gap-fill" | "verse-complete" | "reading-item";
   es?: string; en?: string; say?: string; options?: string[]; choices?: string[]; sentence?: string;
+  meanings?: string[];
   passage?: string; question?: string; answer?: string; captionSplit?: string[]; reference?: string; unit?: string;
 };
 type Exam = { title: string; pass: number; of: number; floors: Record<string, number>; items: Item[] };
@@ -54,11 +56,13 @@ function block(g: CanvasRenderingContext2D, text: string, x: number, y: number, 
 const GAP = "\u2009____\u2009";
 /** The sentence of a verse in which the word is missing (the voice reads all of it; seven verses of Luke do not fit on a phone), with what stands before it as long as it stays short. */
 function aroundGap(all: string): string {
+  if (all.indexOf("___") !== all.lastIndexOf("___")) return all.slice(0, all.indexOf("___")+3) + " …";
+  if (all.length <= 175) return all;
   const parts = all.split(/(?<=[.;:?!])\s+/), at = parts.findIndex((x) => x.includes("___"));
   let from = at, to = at, size = parts[at].length;
   while (from > 0 && size + parts[from - 1].length < 150) size += parts[--from].length + 1;
   while (to < parts.length - 1 && size + parts[to + 1].length < 150) size += parts[++to].length + 1;
-  return (from ? "… " : "") + parts.slice(from, to + 1).join(" ");
+  return (from ? "… " : "") + parts.slice(from, to + 1).join(" ") + (to < parts.length - 1 ? " …" : "");
 }
 
 function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
@@ -68,18 +72,38 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
     howto: { es: `Examen ${band}: ${ex.items.length} preguntas. Escucha, lee y elige. Sin ayudas.`, en: `${band} exam: ${ex.items.length} questions. Listen, read and choose. No help.` },
     goal: ex.items.length, theme: "castle", exam: true,
     make(ctx) {
-      let i = 0, sel = -1, wait = 0, talk = 0, card_ = -1; // card_: seconds the report card is on the board; -1 = not yet
+      ctx.manualEnd = true; // even a perfect score must show the report
+      const drafts = S().examDrafts ??= {};
+      const old = drafts[band], version = 1;
+      const valid = old?.version === version && Array.isArray(old.ids) && old.ids.length === ex.items.length &&
+        new Set(old.ids).size === old.ids.length && old.ids.every(n=>Number.isInteger(n) && !!ex.items[n]) &&
+        Array.isArray(old.answers) && old.answers.length <= old.ids.length && old.answers.every(x=>typeof x === "boolean");
+      // Shuffle within each skill. Keep the authored sequence of instructions.
+      const groups = new Map(KIND.map(([kind]) => [kind, shuffle(ex.items.flatMap((t,n)=>t.type===kind?[n]:[]))]));
+      const ids = valid ? old.ids : ex.items.map(it => groups.get(it.type)!.shift()!);
+      const items = ids.map(n=>ex.items[n]);
+      const answers = valid ? old.answers.slice() : [];
+      let i = answers.length, sel = -1, wait = 0, talk = 0, card_ = -1; // card_: seconds the report card is on the board; -1 = not yet
       const passed = () => total >= ex.pass && Object.entries(ex.floors).every(([k, f]) => (got[k] ?? 0) >= f);
       const many = (k: string) => ex.items.reduce((n, it) => n + (it.type === k ? 1 : 0), 0);
       const got: Record<string, number> = {};
       let total = 0;
+      answers.forEach((ok,n)=>{
+        if (ok) { total++; const k=items[n].type; got[k]=(got[k]??0)+1; }
+      });
+      ctx.resumeExam?.(answers);
+      const showReport = () => {
+        i=items.length-1;
+        card_=0;
+        ctx.setPrompt({say:""});
+      };
       let order: string[] = [];
       let correct = "";
       const told = new Set<string>();
       const optsOf = (it: Item) => it.options ?? it.choices ?? [];
       const wordFor = (es?: string) => { const w = es ? SPELLED.get(es) ?? SPELLED.get(es.toLowerCase()) : undefined; return w; };
       const start = () => {
-        const it = ex.items[i];
+        const it = items[i];
         correct = it.type === "reading-item" ? it.answer! : it.es!;
         order = shuffle([...optsOf(it)]);
         sel = -1;
@@ -89,7 +113,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         ctx.setPrompt({ say: heard, es: task ?? undefined });
         if (it.type !== "reading-item" && it.type !== "gap-fill") ctx.say(heard);
       };
-      start();
+      if (i === items.length) showReport(); else start();
       // Upright: the question above, the answers below. Sideways: the question on the left, the answers on the right, both as big as the phone allows (screen.ts, "examen").
       const ranges = () => {
         const n = order.length;
@@ -99,10 +123,17 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       const choose = (k: number) => {
         if (ctx.over || card_ >= 0 || wait > 0 || k < 0 || k >= order.length) return;
         sel = k;
-        const it = ex.items[i], ok = order[k] === correct;
+        const it = items[i], ok = order[k] === correct;
         if (ok) { total++; got[it.type] = (got[it.type] ?? 0) + 1; }
         stopSpeaking(); // he has answered: the rest of a long verse would talk over the next question
-        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, wordFor(it.es), true, order.length);
+        // A quoted or transcribed answer tests recognition, not independent recall.
+        const word = wordFor(it.es);
+        const echo = it.type === "verse-complete" || (it.type === "hear-choose" && !it.meanings);
+        if (word && echo) markSeen(word.id);
+        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, echo ? undefined : word, true, order.length);
+        answers.push(ok);
+        drafts[band] = {version, ids, answers};
+        commit();
         wait = ok ? 1.0 : 1.7; // time to see the right one
         if (it.type === "gap-fill" && it.sentence) { talk = 6; speakSpanish(it.sentence.replace("___", correct), undefined, () => { talk = Math.min(talk, 0.25); }); } // the whole sentence, to its end
       };
@@ -111,25 +142,26 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         const h = Math.min(130, (stage.wide ? 384 : 700) / rows.length), top = (stage.wide ? 422 : 560) - (rows.length * h) / 2;
         card(g, 30, top - 22, 660, rows.length * h + 44, { fill: "#fffdf6", fill2: "#efe6d0", r: 34, shadow: 8 });
         rows.forEach(([, e, n, all, need], j) => {
-          const y = top + h * (j + 0.5), ok = n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 158, w = 330;
+          const y = top + h * (j + 0.5), ok = n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 148, w = 242;
           emoji(g, e, 96, y, h * 0.62);
           g.fillStyle = "#d9cfb6"; g.beginPath(); g.roundRect(x, y - 19, w, 38, 19); g.fill();
           if (n) { g.fillStyle = ok ? "#36b26a" : "#f08a3c"; g.beginPath(); g.roundRect(x, y - 19, Math.max(38, (w * n * part) / all), 38, 19); g.fill(); }
           if (need) { const m = x + (w * need) / all; g.fillStyle = "#1f2a44"; g.beginPath(); g.roundRect(m - 3.5, y - 29, 7, 58, 3.5); g.fill(); }
-          txt(g, `${Math.round(n * part)}/${all}`, 560, y + 1, { size: 32, color: "#1f2a44", align: "center" });
-          if (part >= 1) emoji(g, ok ? "✅" : "💪", 646, y, h * 0.42);
+          txt(g, `${Math.round(n * part)}/${all}`, 463, y + 1, { size: 31, color: "#1f2a44", align: "center" });
+          txt(g, "≥" + need, 567, y + 1, {size: 28, color: ok ? "#285736" : "#912c1a"});
+          if (part >= 1) emoji(g, ok ? "✅" : "❌", 646, y, h * 0.42);
         });
       };
       return screen({
         update(dt: number) {
           if (ctx.over) return;
-          if (card_ >= 0) { card_ += dt; if (card_ > 5) ctx.finish(passed()); return; }
+          if (card_ >= 0) { card_ += dt; if (card_ > 12) { delete drafts[band]; commit(); ctx.finish(passed()); } return; }
           if (wait <= 0) return;
           wait -= dt; talk -= dt;
           if (wait > 0 || talk > 0) { wait = Math.max(wait, 0.001); return; }
           i++;
           if (i >= ex.items.length) {
-            i = ex.items.length - 1; card_ = 0;
+            showReport();
             return;
           }
           start();
@@ -137,7 +169,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         draw(g: CanvasRenderingContext2D) {
           backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
           if (card_ >= 0) { report(g); return; }
-          const it = ex.items[Math.min(i, ex.items.length - 1)];
+          const it = items[i];
           const side = stage.wide, C = side ? { x: 12, y: 210, w: 348, h: 424 } : { x: 30, y: 222, w: 660, h: 330 }, cx = C.x + C.w / 2, cy = C.y + C.h / 2;
           card(g, C.x, C.y, C.w, C.h, { fill: "#fffdf6", fill2: "#efe6d0", r: 30, shadow: 8 });
           // how far he is: a line along the top of the card
@@ -148,7 +180,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
           } else if (it.type === "gap-fill") {
             block(g, (it.sentence ?? "").replace("___", GAP), cx, cy + 10, C.w - 50, C.h - 70, side ? 40 : 46, "#2a2a44");
           } else if (it.type === "verse-complete") {
-            block(g, aroundGap((it.captionSplit ?? []).join(" ")).replace("___", GAP), cx, cy + 10, C.w - 50, C.h - 70, side ? 36 : 42, "#2a2a44", 800);
+            block(g, aroundGap((it.captionSplit ?? []).join(" ")).replaceAll("___", GAP), cx, cy + 10, C.w - 50, C.h - 70, side ? 36 : 42, "#2a2a44", 800);
           } else {
             block(g, it.passage ?? "", cx, C.y + C.h * 0.42, C.w - 40, C.h * 0.62, side ? 32 : 36, "#3a3a54", 600);
             block(g, it.question ?? "", cx, C.y + C.h * 0.86, C.w - 40, C.h * 0.24, 32, "#8a3a1a");
@@ -159,11 +191,16 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
             card(g, x, ys[k], wd, h, { fill: done ? (isRight ? "#c8f3d2" : mine ? "#f8c9c9" : "#ffffff") : "#ffffff", fill2: done ? (isRight ? "#8fdca0" : mine ? "#e59a9a" : "#e8ecf8") : "#dfe7ff", r: 26, shadow: 5 });
             const w = it.type === "hear-act" ? wordFor(o) : undefined;
             if (w?.emoji) emoji(g, w.emoji, x + wd / 2, ys[k] + h / 2, h * (side ? 0.78 : 0.74));
+            else if (it.meanings) {
+              const meaning = it.meanings[optsOf(it).indexOf(o)];
+              const label = done && isRight ? o + " · " + meaning : meaning;
+              block(g, label, x + wd / 2, ys[k] + h / 2, wd - 36, h - 8, 38, "#1f2a44", 800);
+            }
             else block(g, o, x + wd / 2, ys[k] + h / 2 + 2, wd - 36, h - 8, 38, "#1f2a44", 800);
           });
         },
-        down(p: Pt) { if (card_ >= 0) { if (card_ > 1.6) card_ = 9; return; } const { h, x, w, ys } = ranges(); ys.forEach((y, k) => { if (p.y >= y && p.y <= y + h && p.x >= x && p.x <= x + w) choose(k); }); },
-        dbg: () => ({ i, total, got, report: card_ >= 0, type: ex.items[Math.min(i, ex.items.length - 1)].type }),
+        down(p: Pt) { if (card_ >= 0) { if (card_ > 1.6) card_ = 13; return; } const { h, x, w, ys } = ranges(); ys.forEach((y, k) => { if (p.y >= y && p.y <= y + h && p.x >= x && p.x <= x + w) choose(k); }); },
+        dbg: () => ({ i, total, got, report: card_ >= 0, type: items[i].type }),
         solve() {
           if (wait > 0 || card_ >= 0 || ctx.over) return;
           const { h, x, w, ys } = ranges();
