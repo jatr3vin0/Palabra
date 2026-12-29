@@ -711,7 +711,7 @@ export class Session implements GameCtx {
       this.progress++;
       this.combo++;
       this.score += 10 + Math.min(this.combo, 10) * 2;
-      this.fx.burst(x, y, "#ffd93d", 18);
+      if (!this.def.exam) this.fx.burst(x, y, "#ffd93d", 18);
       // Early on the written word appears only now, after the child has matched the sound to the picture.
       const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
@@ -722,7 +722,7 @@ export class Session implements GameCtx {
     } else {
       this.wrong++;
       this.combo = 0;
-      if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
+      if (soft) { if (!this.def.exam) this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
       if (w && !this.def.exam) {
         this.returns.set(w.id, this.correct + this.wrong + 2);
         this.correction = { word: w, age: 0, shown: false };

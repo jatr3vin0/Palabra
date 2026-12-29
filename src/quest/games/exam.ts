@@ -111,7 +111,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         const h = Math.min(130, (stage.wide ? 384 : 700) / rows.length), top = (stage.wide ? 422 : 560) - (rows.length * h) / 2;
         card(g, 30, top - 22, 660, rows.length * h + 44, { fill: "#fffdf6", fill2: "#efe6d0", r: 34, shadow: 8 });
         rows.forEach(([, e, n, all, need], j) => {
-          const y = top + h * (j + 0.5), ok = n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 158, w = 330;
+          const y = top + h * (j + 0.5), ok = j === 0 ? passed() : n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 158, w = 330;
           emoji(g, e, 96, y, h * 0.62);
           g.fillStyle = "#d9cfb6"; g.beginPath(); g.roundRect(x, y - 19, w, 38, 19); g.fill();
           if (n) { g.fillStyle = ok ? "#36b26a" : "#f08a3c"; g.beginPath(); g.roundRect(x, y - 19, Math.max(38, (w * n * part) / all), 38, 19); g.fill(); }
