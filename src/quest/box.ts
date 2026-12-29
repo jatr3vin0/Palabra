@@ -42,7 +42,7 @@ export function lay(k: string, raw: string): boolean {
 //   was|<name>    what lay in the small store at that moment, and whose game it is: so the next start knows which of two is the newer one
 //   kept|<name>   an entry that would have been written over before anybody could read it
 const DB = "palabra-keep", ST = "copies", SIGN = "over|", WAS = "was|", KEPT = "kept|";
-type Was = { h: string; kid?: string };
+type Was = { h: string; kid?: string; removed?: boolean };
 let db: IDBDatabase | null = null, opening: Promise<IDBDatabase | null> | null = null;
 export const pause = (ms: number): Promise<void> => new Promise((ok) => window.setTimeout(ok, ms));
 /** The big store itself; null when this browser has none or refuses. It may take as long as it likes: who asks decides how long he waits, and a late answer still counts for the next one. */
@@ -53,7 +53,7 @@ function open(): Promise<IDBDatabase | null> {
     try {
       const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => { r.result.createObjectStore(ST); }; r.onerror = no; // blocked: it opens by itself later
       r.onsuccess = () => { db = r.result; db.onclose = () => { db = null; opening = null; }; db.onversionchange = () => { db?.close(); db = null; opening = null; }; done(db); };
-    } catch { no(); }
+    } catch { queueMicrotask(no); }
   }));
 }
 async function deadline<T, U>(task: Promise<T>, ms: number, fallback: U): Promise<T | U> {
@@ -71,9 +71,21 @@ export async function tx<T>(mode: IDBTransactionMode, f: (o: IDBObjectStore) => 
     const d = await deadline(open(), Math.max(0, end - Date.now()), none);
     if (d === none || !d) { sure?.(false); return undefined; }
     const got = await new Promise<{ v?: T } | null>((done) => {
-      const late = window.setTimeout(() => done(null), Math.max(500, end - Date.now()));
+      let t: IDBTransaction | undefined;
+      const abort = () => { try { t?.abort(); } catch { /* already ended */ } };
+      const late = window.setTimeout(() => { abort(); done(null); }, Math.max(500, end - Date.now()));
       const bad = () => { window.clearTimeout(late); done(null); };
-      try { const t = (d as IDBDatabase).transaction(ST, mode), r = f(t.objectStore(ST)); t.oncomplete = () => { window.clearTimeout(late); done({ v: r ? r.result : undefined }); }; t.onerror = t.onabort = bad; } catch { if (db === d) { db = null; opening = null; } bad(); } // the line to it was cut (iPhone): once more with a new one
+      try {
+        t = (d as IDBDatabase).transaction(ST, mode);
+        const r = f(t.objectStore(ST));
+        t.oncomplete = () => { window.clearTimeout(late); done({ v: r ? r.result : undefined }); };
+        t.onerror = t.onabort = bad;
+      } catch {
+        // A synchronous exception from a second put does not undo the first.
+        if (t) abort();
+        else if (db === d) { db.close(); db = null; opening = null; }
+        bad();
+      }
     });
     if (got) { sure?.(true); return got.v; }
     if (turn || Date.now() >= end) { sure?.(false); return undefined; }
@@ -103,6 +115,89 @@ function move(k: string, again = 0): void {
     if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.has(k)) move(k, again + 1); }, 4000 * (again + 1)); }
   });
 }
+/** Drop the recovery note only when every part is durable. A newer event
+ * can replace the note while this one waits in the storage queue. */
+export function clearWhenStored(noteKey: string, raw: string, entries: Map<string, string>): void {
+  const pending = [...entries].filter(([k]) => over.has(k));
+  const clear = () => { if (look(noteKey) === raw) drop(noteKey); };
+  if (!pending.length) { clear(); return; }
+  line = line.then(async () => {
+    let same = true;
+    await tx("readonly", o => {
+      for (const [k, v] of pending) {
+        const r = o.get(SIGN + k);
+        r.onsuccess = () => { if (r.result !== v) same = false; };
+      }
+    }, ok => { if (ok && same) clear(); });
+  });
+}
+
+/** A restoration must have a durable copy of the whole replacement AND
+ * the old game before touching any live entry. Reuse the overflow format.
+ * Where even the recovery note for an event won't fit, commit it as a unit
+ * here too. Event callers need to read their own changes immediately. */
+export function bundle(entries: Map<string, string | null>, restore?: {
+  kid: string | undefined; archive: (o: IDBObjectStore) => void;
+}, again = 0): Promise<boolean> {
+  const l = small();
+  const failed = () => {
+    if (!restore) {
+      if (full && !told) { told = true; full(); } else refused = true;
+      if (again < 5) window.setTimeout(() => {
+        if ([...entries].every(([k,v]) => over.get(k) === v && may(k))) void bundle(entries, undefined, again + 1);
+      }, 4000 * (again + 1));
+    }
+    return false;
+  };
+  if (!restore) for (const [k,v] of entries) if (v !== null) over.set(k,v);
+  const task = line.then(async () => {
+    if ([...entries.keys()].some(k => !may(k))) return false;
+    const wasEmpty = note() === "empty";
+    try { if (wasEmpty) l?.setItem(MORE, "01"); } catch { return failed(); }
+    const previous = new Map<string, string | null>();
+    let committed = false;
+    await tx("readwrite", o => {
+      restore?.archive(o);
+      for (const [k, v] of entries) {
+        const here = l?.getItem(k) ?? null;
+        previous.set(k, here);
+        if (restore) o.delete(KEPT + k);
+        if (v === null) {
+          o.delete(SIGN + k);
+          // The phone can close after commit but before local cleanup.
+          // Finish only the deletion of the exact entry we saw.
+          if (here !== null) o.put({ h: mark(here), kid: restore?.kid, removed: true }, WAS + k);
+          else o.delete(WAS + k);
+          continue;
+        }
+        o.put(v, SIGN + k);
+        o.put({ h: mark(here), kid: restore ? restore.kid : kidOf(k) }, WAS + k);
+      }
+    }, ok => { committed = ok; });
+    if (!committed) {
+      // No new overflow was created. Do not strand a local-only player
+      // at the recovery gate after a refused import.
+      if (restore && wasEmpty && !over.size && [...entries.keys()].every(may)) {
+        try { l?.setItem(MORE, "00"); } catch { /* retry recovery at start */ }
+      }
+      return failed();
+    }
+    for (const [k, v] of entries) {
+      if (restore) { if (v === null) over.delete(k); else over.set(k, v); }
+      try { if (l?.getItem(k) === previous.get(k)) l?.removeItem(k); } catch { /* was| records the old value */ }
+    }
+    // Old installations and companion readers still expect the normal
+    // local keys. Move back only after the replacement transaction commits.
+    if (restore && l) for (const [k,v] of entries) if (v !== null && may(k)) {
+      try {
+        if (l.getItem(k) === null) { l.setItem(k,v); over.delete(k); move(k); }
+      } catch { /* durable in overflow */ }
+    }
+    return true;
+  });
+  line = task;
+  return task;
+}
 /** Everything has arrived: wait for this before the page is loaded again. */
 export const settled = async (): Promise<void> => { await deadline(line, 2500, undefined); };
 /** Told once in a visit, on the map. */
@@ -113,8 +208,9 @@ export type Filled = { /** the second room was read completely */ sure: boolean;
 /** Before anything is read. `wait`: how long the big store may take. `worth`: which of two is richer. */
 export async function fill(wait: number, worth: (k: string, raw: string) => number, poorer: (now: number, was: number) => boolean): Promise<Filled> {
   const l = small(), out: Filled = { sure: true, more: false, beside: new Map() };
-  if (typeof window === "undefined" || typeof indexedDB === "undefined" || !indexedDB) { read = true; return out; }
-  if (read) return out;
+  if (read || typeof window === "undefined") return out;
+  // An inaccessible database is never evidence that a known overflow is empty.
+  // Let tx/open handle missing, blocked and throwing browser APIs alike.
   const found = new Map<string, unknown>(), end = Date.now() + wait; let ok = false;
   const all = (await tx("readonly", (o) => o.getAllKeys(), (y) => { ok = y; }, wait)) as string[] | undefined;
   if (!ok || !all) return { ...out, sure: false };
@@ -130,7 +226,10 @@ export async function fill(wait: number, worth: (k: string, raw: string) => numb
     const old = kid !== undefined && (w?.kid ?? "") !== kid;
     let best = old || typeof found.get(SIGN + k) !== "string" ? null : (found.get(SIGN + k) as string); const kept = old ? undefined : found.get(KEPT + k);
     if (typeof kept === "string") { if (best === null || poorer(worth(k, best), worth(k, kept))) { if (best !== null) out.beside.set(k, best); best = kept; } }
-    if (best === null) { away.push(SIGN + k, WAS + k, KEPT + k); continue; }
+    if (best === null) {
+      if (!old && w?.removed && here !== null && w.h === mark(here)) l?.removeItem(k);
+      away.push(SIGN + k, WAS + k, KEPT + k); continue;
+    }
     if (here !== null && !(w && w.h === mark(here)) && !poorer(worth(k, here), worth(k, best))) { away.push(SIGN + k, WAS + k, KEPT + k); continue; } // the small store is the newer one
     if (here !== null && !(w && w.h === mark(here))) out.beside.set(k, here);
     over.set(k, best); out.more = true;

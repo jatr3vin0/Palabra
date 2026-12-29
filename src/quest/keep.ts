@@ -9,9 +9,9 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { bundle, clearWhenStored, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
-import { expected, key, kid, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
+import { expected, key, kid, kidEntry, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
 
 const ERASED = "palabra.quest.erased", BLIND = "familia.blind", WIN = "familia.win", BEST = "familia.best";
 // Keep headroom even for children with no disposable event diary. Never
@@ -53,17 +53,28 @@ export function atomic(f: () => void): void {
   // Do not persist a partial event if the callback throws.
   try { f(); } finally { group = null; }
   if (g.size && !closed && claim()) {
-    const L = store(), n = BOTH + who(); let noted = false;
-    if (g.size > 1) try { L?.setItem(n, JSON.stringify([...g].map(([k, v]) => [k, mark(look(key(k))), v]))); noted = true; } catch { /* no room for the note: then as before, one after the other */ }
-    let ok = true; for (const [k, v] of g) ok = lay(key(k), v) && ok;
-    if (noted) try { L?.removeItem(n); } catch { /* */ }
+    if (g.size === 1) { for (const [k,v] of g) if (lay(key(k),v)) later(); return; }
+    const L = store(), n = BOTH + who();
+    const raw = JSON.stringify([...g].map(([k,v]) => [k,mark(look(key(k))),v]));
+    const entries = new Map([...g].map(([k,v]) => [key(k),v]));
+    let noted = false;
+    if (L) for (let i = 0; i < 2; i++) {
+      try { if (i) L.removeItem(RESERVE); L.setItem(n, raw); noted = true; break; } catch { /* try without the reserve */ }
+    }
+    if (!noted) { void bundle(entries); later(); return; }
+    let ok = true;
+    for (const [k,v] of entries) ok = lay(k,v) && ok;
+    clearWhenStored(n,raw,entries);
     if (ok) later();
   }
 }
 function finish(id: number): void {
   const n = BOTH + id, raw = look(n); if (raw === null) return;
-  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) for (const [k, , v] of l as string[][]) lay(key(k, id), v);
-  drop(n);
+  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) {
+    const entries = new Map((l as string[][]).map(([k,,v]) => [key(k,id),v]));
+    for (const [k,v] of entries) lay(k,v);
+    clearWhenStored(n,raw,entries);
+  } else drop(n);
 }
 let timer = 0, last = 0;
 function later(): void { if (typeof window === "undefined" || timer) return; timer = window.setTimeout(() => void copyNow(), Math.max(4000, 30000 - (Date.now() - last))); }
@@ -198,20 +209,32 @@ export async function copies(): Promise<CopyInfo[]> {
 // route or gear. Empty records, arrays and non-string entries are not saves.
 function restorable(keys: Copy["keys"]): boolean {
   if (Array.isArray(keys) || !Object.values(keys).every(v => typeof v === "string")) return false;
-  const s = parse(keys[SAVE]);
-  if (!s || typeof s !== "object" || Array.isArray(s) ||
-      !["gender", "stars", "coins", "route"].some(k => Object.hasOwn(s, k))) return false;
+  const s = parse(keys[SAVE]) as Record<string, unknown> | undefined;
+  if (!s || typeof s !== "object" || Array.isArray(s)) return false;
+  // A field name alone is not evidence of a player. Preview values must
+  // also be safe to render before any recovery or migration has run.
+  const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+  if ((s.coins !== undefined && !number(s.coins)) || (s.route !== undefined && !number(s.route))) return false;
+  if (!(s.gender === "boy" || s.gender === "girl" || number(s.coins) || number(s.route) ||
+        (s.stars && typeof s.stars === "object" && !Array.isArray(s.stars)))) return false;
   return [MASTERY, ENGAGE].every(k => keys[k] === undefined || !!heal(k, parse(keys[k])));
 }
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy, mine = false): Promise<boolean> {
   if (closed || !restorable(c.keys) || !claim()) return false;
-  const before = take(); drop(RESERVE); drop(BEST + who());
-  for (const k of names()) if (plain(k)) drop(k);
-  if (!mine && (c.kid ?? "") !== (kid() ?? "")) setKid(who(), c.kid ?? "");
-  for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
+  const before = take(), id = who(), s = side();
+  const nextKid = mine ? kid(id) : c.kid ?? "";
+  const entries = new Map<string,string | null>([[BEST + id,null],[BOTH + id,null]]);
+  for (const k of names()) if (plain(k)) entries.set(k,null);
+  if (!mine && nextKid !== (kid(id) ?? "")) entries.set(...kidEntry(id,nextKid!));
+  for (const [n,v] of Object.entries(c.keys)) if (plain(key(n))) entries.set(key(n),v);
   window.clearTimeout(timer); timer = 0; closed = true;
-  if (before) await tx("readwrite", (o) => { for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); o.delete(`${side()}|${dayOf(before.at)}`); archive(o, before); }); return true;
+  const ok = await bundle(entries, { kid: nextKid, archive(o) {
+    for (const n of ["last", "now"]) o.delete(s + "|" + n);
+    if (before) { o.delete(s + "|" + dayOf(before.at)); archive(o,before,id); }
+  } });
+  if (!ok && !old) { closed = false; later(); }
+  return ok;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 

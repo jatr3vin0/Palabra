@@ -22,7 +22,8 @@ const signs = (): Record<string, string> => { try { const o = JSON.parse(get(SIG
  */
 const kids = (): Record<string, string> => { try { const o = JSON.parse(get(KIDS) ?? "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } };
 export const kid = (id = me): string | undefined => { const k = kids()[id]; return typeof k === "string" ? k : undefined; };
-export const setKid = (id: number, k: string): void => { set(KIDS, JSON.stringify({ ...kids(), [id]: k })); };
+export const kidEntry = (id: number, k: string): [string, string] => [KIDS, JSON.stringify({ ...kids(), [id]: k })];
+export const setKid = (id: number, k: string): void => { set(...kidEntry(id, k)); };
 export const newKid = (id: number): void => setKid(id, Math.random().toString(36).slice(2, 8));
 
 const known = (n: number): number => (Number.isInteger(n) && n >= 1 && n <= MOST ? n : 1);
