@@ -1,11 +1,11 @@
-# STATUS: IN PROGRESS (all repairs are pushed; the final checks are running)
+# STATUS: READY FOR CLAUDE
 
 **Worker 4 · reliability, saving, updates, faults · branch `codex-test-4`**
 
 | | |
 |---|---|
 | Starting code commit | `cb5114313fc8811db2dae185b7e0b58c53b890fd` (path-link) |
-| Final code commit | `9c0155890` (production code; final checks running) |
+| Final code commit | [`823adbbf9cfaa7ab9bd541693921d932a737ab5b`](https://github.com/jatr3vin0/Palabra/commit/823adbbf9cfaa7ab9bd541693921d932a737ab5b). Production code last changed in `9c0155890` |
 | Findings | 29: 25 numbered, 4 secondary (S1–S4). Counted separately: 11 misleading existing checks |
 | Repaired and verified | 28 in full, 1 in part (18: needs this version to be installed once) |
 | Outstanding critical problems | None known. All three critical findings (1, 2, 3) are repaired and were verified in three conditions |
@@ -86,24 +86,47 @@ Each one was run against a program broken on purpose (`mislead.cjs`). Before: co
 
 ## Verification on the final commit
 
-Running now; the results follow here.
+Built app, three conditions. Upright and sideways ran on the final production code (`9c0155890`); later commits change only checks and reports. Logs: [`upright`](https://github.com/jatr3vin0/Palabra/tree/codex-test-4/docs/test-evidence-4/repairs/upright), [`sideways`](https://github.com/jatr3vin0/Palabra/tree/codex-test-4/docs/test-evidence-4/repairs/sideways), [`together`](https://github.com/jatr3vin0/Palabra/tree/codex-test-4/docs/test-evidence-4/repairs/together).
+
+| Group | Upright 393×750 | Sideways 741×323 | Small 360×640, all four branches |
+|---|---|---|---|
+| storage | 28 ok | 28 ok | 28 ok |
+| damaged | 66 ok, 1 known ¹ | 66 ok, 1 known ¹ | 66 ok, 1 known ¹ |
+| players | 25 ok | 25 ok | 25 ok |
+| updates (from two older versions and to the next one) | 58 ok | 58 ok | 58 ok |
+| clock-rewards | 19 ok | 19 ok | 19 ok |
+| transactions | 41 ok | 41 ok | 41 ok |
+| prefix | 7 ok | 7 ok | 7 ok |
+| network | 33 ok ² | 33 ok ² | 33 ok |
+| combined faults, seeds 27–40 and 50–57 | 91 ok | 85 ok | not run |
+| first-ten | 17 ok ² | not run | 17 ok |
+| more, turned, fewwords, performance | 15 ok, 35 ok, 7 ok, 11 ok | not run | not run |
+
+¹ `save-cut`: a save cut off in the middle, with no copy anywhere, leads to the title page. I made it by hand; a browser writes an entry completely or not at all.
+² In the first final round two scenarios failed, both through faults of my own checks. `lostguess` allowed 100 s; it now counts the questions really asked: 25 for a child who only guesses, 24 for one who hears everything. `againr` waited for a page that the first lesson does not have (it failed the same way before the repairs); it now interrupts the recap. Both groups were then run again completely in the final form shown here.
+
+Existing checks on the final build, all code 0: `keep`, `players`, `clock`, `dark-page`, `helping-hand`, `full-phone` (Chromium), `silent-lesson`, `no-signal`, `memory`, `pwa`; `sim-srs`, `sim-engage`, `sim-family`, `sim-guess`, `sim-journey`, `sim-scenarios`, `after-the-end`; `heal.ts` 6,026 cases; type check without an error. `app-league` and `app-rewards`: Chromium part passed, WebKit is missing here, so they end with code 1.
 
 **Looked at by hand**, built app, upright and sideways: page for a store that does not answer, page for an error, sign for a missing program (I found and removed a stray white frame there), waiting sign, written word in the lesson (also 320 px wide), PIN pause, armor from a full set, armory over a road. Pictures: [`docs/test-evidence-4/`](https://github.com/jatr3vin0/Palabra/tree/codex-test-4/docs/test-evidence-4).
 
 ### The four branches together
 
-Built without a conflict left; checks running now.
+Codex-test-4 with 2 (`dffa82c07`; his newer `30864a403` changes only games and merges without a conflict), 1 (`29023fe16`) and 3 (`eaab8ba42`), conflicts solved as described below, built and checked in the third column above. It was never pushed as a branch: merging is yours. It showed:
+
+- **Worker 3's eye button is almost invisible.** The program replaces 👁️ by its own drawing of "ojo", a dark head, on a dark button ([picture](https://github.com/jatr3vin0/Palabra/blob/codex-test-4/docs/test-evidence-4/repairs/together-eye-button-side.png)). It is so on his branch too. Suggestion: a white button (`bg-white` instead of `glass`) in both places in `Meet.tsx`.
+- **Worker 1 plays the recording "¡Derecha!" for "derecha".** Checks that compare the played word letter by letter must allow for it; mine now do.
+- `sim-engine.ts` stops at line 151 there: Worker 1's new rule wants more proof before a word counts as learned than this old check expects. The check needs his new numbers.
 
 ### My own repairs, challenged
 
-Reading the whole production diff again found four faults of mine, all repaired before the final commit: a cached copy of the parents' rules kept the old limit in a window that was already open (check `limitother` failed, now passes); the stray frame above; Worker 1's new fields (`examDrafts`, `firstSuccessAt`, `recoveryDue`) would not have been checked for damage; the armory (S4) was only documented, not repaired.
+Reading the whole production diff again found four things, all repaired before the final commit: a cached copy of the parents' rules kept the old limit in a window that was already open (check `limitother` failed, now passes); the stray frame above; Worker 1's new fields (`examDrafts`, `firstSuccessAt`, `recoveryDue`) would not have been checked for damage; the armory (S4) was only documented, not repaired.
 
 ---
 
 ## What remains
 
 - **18, from the version before this one:** if a phone has not one free byte for its cache, the *old* service worker still decides, and it cannot be changed from outside. Once this version has been installed the fault is gone.
-- **A save cut off in the middle with no copy anywhere** cannot be brought back. Every copy was tried first.
+- **A save cut off in the middle with no copy anywhere** is not brought back (words and rewards stay). Every copy is tried first.
 - **Safari and a real iPhone.** WebKit is not in this container and cannot be loaded here. `app-league.cjs`, `app-rewards.cjs`, `full-phone.cjs` and `family/*.cjs` ran only their Chromium part.
 - **`sim-engine.ts`** now runs through its first part and stops at line 171: a missed word should lead the next recap, but `lessonFor` puts overdue words first. That was so at the starting commit too, only nobody saw it. It is a rule of the learning engine (Worker 1's area), so I did not change either side. On Worker 1's branch the check still stops at its first line; my two added lines must be merged for it to run.
 - **`family/ledger.cjs`** reads only the small store; on a full phone it shows zeros. It serves other workers' scripts, so I left it. `test-4/kit.cjs` `ledger()` reads both.
