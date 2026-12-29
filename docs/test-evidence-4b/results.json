@@ -1,0 +1,655 @@
+{
+  "oracle": {
+    "rejected": 14,
+    "accepted": 14
+  },
+  "baseline": "cb5114313fc8811db2dae185b7e0b58c53b890fd",
+  "checks": {
+    "hint storage": {
+      "status": "FAIL",
+      "n": 5,
+      "minimum": 5,
+      "excluded": 1,
+      "failed": 5,
+      "first": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "calendar payment": {
+      "status": "FAIL",
+      "n": 5,
+      "minimum": 5,
+      "excluded": 0,
+      "failed": 4,
+      "first": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "report before result": {
+      "status": "FAIL",
+      "n": 20,
+      "minimum": 20,
+      "excluded": 0,
+      "failed": 5,
+      "first": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "promotion on miss": {
+      "status": "FAIL",
+      "n": 300,
+      "minimum": 300,
+      "excluded": 600,
+      "failed": 300,
+      "first": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ]
+    },
+    "hint peak guard": {
+      "status": "PASS",
+      "n": 300,
+      "minimum": 300,
+      "excluded": 600,
+      "failed": 0,
+      "first": []
+    },
+    "camp settlement": {
+      "status": "FAIL",
+      "n": 6,
+      "minimum": 6,
+      "excluded": 0,
+      "failed": 3,
+      "first": [
+        0,
+        1,
+        2
+      ]
+    },
+    "receipt after restart": {
+      "status": "PASS",
+      "n": 16,
+      "minimum": 16,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "daily gear": {
+      "status": "FAIL",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 2,
+      "failed": 3,
+      "first": [
+        1,
+        2,
+        3
+      ]
+    },
+    "visible receipt durable": {
+      "status": "FAIL",
+      "n": 9,
+      "minimum": 9,
+      "excluded": 0,
+      "failed": 3,
+      "first": [
+        3,
+        4,
+        5
+      ]
+    },
+    "assistance after lesson": {
+      "status": "FAIL",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 0,
+      "failed": 3,
+      "first": [
+        0,
+        1,
+        2
+      ]
+    },
+    "new player identity": {
+      "status": "FAIL",
+      "n": 4,
+      "minimum": 4,
+      "excluded": 0,
+      "failed": 3,
+      "first": [
+        0,
+        1,
+        2
+      ]
+    },
+    "concurrent fallback purchases": {
+      "status": "FAIL",
+      "n": 6,
+      "minimum": 6,
+      "excluded": 0,
+      "failed": 4,
+      "first": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    "exam decision": {
+      "status": "PASS",
+      "n": 320,
+      "minimum": 320,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "after exit": {
+      "status": "PASS",
+      "n": 6,
+      "minimum": 6,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "staleWin reached result": {
+      "status": "BLOCKED",
+      "n": 5,
+      "minimum": 4,
+      "excluded": 0,
+      "failed": 1,
+      "first": [
+        2
+      ]
+    },
+    "staleWin under pressure": {
+      "status": "FAIL",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 2,
+      "failed": 3,
+      "first": [
+        0,
+        1,
+        4
+      ]
+    },
+    "staleWin free space control": {
+      "status": "PASS",
+      "n": 1,
+      "minimum": 1,
+      "excluded": 4,
+      "failed": 0,
+      "first": []
+    },
+    "nativeWin reached result": {
+      "status": "BLOCKED",
+      "n": 6,
+      "minimum": 4,
+      "excluded": 0,
+      "failed": 2,
+      "first": [
+        2,
+        3
+      ]
+    },
+    "nativeWin under pressure": {
+      "status": "FAIL",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 3,
+      "failed": 3,
+      "first": [
+        0,
+        1,
+        4
+      ]
+    },
+    "nativeWin free space control": {
+      "status": "PASS",
+      "n": 1,
+      "minimum": 1,
+      "excluded": 5,
+      "failed": 0,
+      "first": []
+    },
+    "visible miss cannot promote": {
+      "status": "FAIL",
+      "n": 12,
+      "minimum": 12,
+      "excluded": 0,
+      "failed": 12,
+      "first": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "carrera no input": {
+      "status": "PASS",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "carriles no input": {
+      "status": "PASS",
+      "n": 3,
+      "minimum": 3,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "no input wait": {
+      "status": "PASS",
+      "n": 2,
+      "minimum": 2,
+      "excluded": 0,
+      "failed": 0,
+      "first": []
+    },
+    "winning backups": {
+      "status": "FAIL",
+      "n": 7,
+      "minimum": 7,
+      "excluded": 3,
+      "failed": 6,
+      "first": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9
+      ]
+    }
+  },
+  "input": {
+    "wander4501": {
+      "seed": 4501,
+      "steps": 2400,
+      "states": [
+        "title",
+        "hub/true",
+        "hub",
+        "hub/see",
+        "hub/true/recap",
+        "hub/see/true",
+        "",
+        "title/see",
+        "hub/find"
+      ],
+      "edges": 21,
+      "targets": 160,
+      "errors": [
+        [
+          1073,
+          "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+        ]
+      ],
+      "filtered": 1870,
+      "actions": {
+        "tap": 1611,
+        "two": 94,
+        "turn": 271,
+        "corner": 70,
+        "edge": 194,
+        "old": 160
+      }
+    },
+    "wander6151": {
+      "seed": 6151,
+      "steps": 350,
+      "states": [
+        "title",
+        "hub",
+        "hub/basics/basics",
+        "hub/progress",
+        "hub/see",
+        "hub/true",
+        "hub/settings",
+        "hub/album",
+        "hub/true/recap",
+        "hub/missions",
+        "hub/bakery",
+        "hub/league",
+        "title/league"
+      ],
+      "edges": 35,
+      "targets": 176,
+      "errors": [],
+      "filtered": 322,
+      "actions": {
+        "tap": 226,
+        "edge": 35,
+        "hold": 18,
+        "corner": 14,
+        "turn": 19,
+        "two": 14,
+        "old": 24
+      }
+    },
+    "wander7307": {
+      "seed": 7307,
+      "steps": 350,
+      "states": [
+        "title",
+        "hub",
+        "hub/basics/basics",
+        "hub/true",
+        "hub/see",
+        "hub/settings",
+        "hub/progress",
+        "hub/league",
+        "hub/album",
+        "hub/true/recap",
+        "hub/bakery",
+        "hub/missions"
+      ],
+      "edges": 32,
+      "targets": 153,
+      "errors": [],
+      "filtered": 319,
+      "actions": {
+        "tap": 215,
+        "turn": 40,
+        "old": 17,
+        "hold": 16,
+        "edge": 27,
+        "two": 18,
+        "corner": 17
+      }
+    }
+  },
+  "cycles": {
+    "cycle": {
+      "samples": [
+        [
+          0,
+          14783348,
+          297,
+          512,
+          0,
+          73310,
+          33.0,
+          4
+        ],
+        [
+          4,
+          18788280,
+          466,
+          590,
+          0,
+          74574,
+          17.0,
+          0
+        ],
+        [
+          8,
+          19017052,
+          466,
+          590,
+          0,
+          74997,
+          17.0,
+          0
+        ],
+        [
+          12,
+          19302500,
+          466,
+          590,
+          0,
+          75290,
+          17.0,
+          1
+        ],
+        [
+          16,
+          19397796,
+          466,
+          590,
+          0,
+          75717,
+          17.0,
+          2
+        ],
+        [
+          20,
+          19549788,
+          466,
+          590,
+          0,
+          76138,
+          17.0,
+          0
+        ],
+        [
+          24,
+          19591264,
+          466,
+          590,
+          0,
+          76493,
+          33.0,
+          6
+        ]
+      ],
+      "milliseconds": [
+        [
+          436.0,
+          640.0
+        ],
+        [
+          207.5,
+          613.5
+        ]
+      ]
+    },
+    "idle": {
+      "samples": [
+        [
+          0,
+          14776048,
+          297,
+          512,
+          0,
+          73310,
+          58.5,
+          10
+        ],
+        [
+          4,
+          18691516,
+          466,
+          590,
+          0,
+          74574,
+          17.0,
+          0
+        ],
+        [
+          8,
+          18944024,
+          466,
+          590,
+          0,
+          74997,
+          17.0,
+          0
+        ],
+        [
+          12,
+          19319284,
+          466,
+          590,
+          0,
+          75290,
+          17.0,
+          1
+        ],
+        [
+          16,
+          19390688,
+          466,
+          590,
+          0,
+          75717,
+          17.0,
+          0
+        ],
+        [
+          20,
+          19541744,
+          466,
+          590,
+          0,
+          76138,
+          17.0,
+          0
+        ],
+        [
+          24,
+          19567228,
+          466,
+          590,
+          0,
+          76493,
+          17.0,
+          0
+        ]
+      ],
+      "milliseconds": [
+        [
+          372.5,
+          719.0
+        ],
+        [
+          350.5,
+          647.5
+        ]
+      ]
+    }
+  },
+  "observed": {
+    "screenPairs": 45,
+    "threeActionSequences": 2394,
+    "distinctInputs": 1963
+  },
+  "scenes": {
+    "idle": {
+      "trials": 165,
+      "errors": 0,
+      "positiveDelta": 3,
+      "outcomes": {
+        "missing": 156,
+        "lost": 9
+      }
+    },
+    "fixed": {
+      "trials": 165,
+      "errors": 0,
+      "positiveDelta": 21,
+      "outcomes": {
+        "missing": 122,
+        "lost": 43
+      }
+    },
+    "rapid": {
+      "trials": 165,
+      "errors": 0,
+      "positiveDelta": 23,
+      "outcomes": {
+        "missing": 117,
+        "lost": 48
+      }
+    },
+    "random": {
+      "trials": 165,
+      "errors": 0,
+      "positiveDelta": 60,
+      "outcomes": {
+        "missing": 98,
+        "lost": 67
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "4B-01",
+      "severity": "P1",
+      "status": "FAIL",
+      "source": "cue.json"
+    },
+    {
+      "id": "4B-02",
+      "severity": "P2",
+      "status": "FAIL",
+      "source": "calendar.json"
+    },
+    {
+      "id": "4B-03",
+      "severity": "P3",
+      "status": "FAIL",
+      "source": "exams.json"
+    },
+    {
+      "id": "4B-04",
+      "severity": "P1",
+      "status": "FAIL",
+      "source": "promotion.json"
+    },
+    {
+      "id": "4B-05",
+      "severity": "P2",
+      "status": "FAIL",
+      "source": "hunt-exit.json"
+    },
+    {
+      "id": "4B-06",
+      "severity": "P2",
+      "status": "FAIL",
+      "source": "dailyGear.json"
+    },
+    {
+      "id": "4B-07",
+      "severity": "P2",
+      "status": "FAIL",
+      "source": "held.json"
+    },
+    {
+      "id": "4B-08",
+      "severity": "P2",
+      "status": "FAIL",
+      "source": "identity.json"
+    },
+    {
+      "id": "4B-09",
+      "severity": "P0",
+      "status": "FAIL",
+      "source": "nativeWin.json"
+    }
+  ]
+}
