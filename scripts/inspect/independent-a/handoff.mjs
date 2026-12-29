@@ -1,6 +1,7 @@
 // Two tabs share real IndexedDB. Only the writer gets quota and transaction
 // faults. The chooser is the ordinary production build on the same origin.
-import { chromium, webkit } from "playwright";
+import { createRequire } from "node:module";
+const { chromium, webkit } = createRequire(import.meta.url)("playwright");
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
@@ -70,10 +71,11 @@ try {
         const other = await writer(ctx);
         await a.evaluate(async()=>{keep.put(key,raw(15,3));await box.settled();});
         await p.waitForTimeout(40+i*47);
+        if(process.env.SNAP)await p.screenshot({path:join(process.env.SNAP,name+"-picker-"+i+".jpg")});
         await two.tap();
         await p.waitForFunction(()=>window.__quest?.save().gender);
         const picked = await p.evaluate(()=>[__quest.save().gear.belt,__quest.save().coins]);
-        check(picked[0]===3 && picked[1]>=15 && picked[1]<70 && !errors.length,
+        check(picked[0]===3 && picked[1]===15 && !errors.length,
           "picker sees a sibling's new purchase",{picked,errors});
         const attempted = await other.evaluate(async()=>{
           players.become(2,false);keep.begin();
@@ -81,8 +83,13 @@ try {
         });
         const reopened = await writer(ctx);
         const results = await reopened.evaluate(()=>[balance(),JSON.parse(box.look(key)).coins]);
-        check(!attempted && results[0]>=15 && results[0]<70 && results[1]===217,
+        check(!attempted && results[0]===15 && results[1]===217,
           "late switch cannot spend an outdated balance",{attempted,results});
+        if(process.env.SNAP){
+          await p.evaluate(()=>{__quest.hub();__quest.closeAll();});
+          await p.waitForSelector("[data-who]");
+          await p.screenshot({path:join(process.env.SNAP,name+"-reloaded-"+i+".jpg")});
+        }
         await ctx.close();
         // Switching while the daily copy is reading an older child's
         // backup must not put the displaced archive in the new slot.

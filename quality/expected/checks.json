@@ -25,7 +25,8 @@
    "voice",
    "first-minutes",
    "lesson-cards",
-   "keep"
+   "keep",
+   "independent-reports"
   ],
   "full": [
    "self-test-logic",
@@ -125,6 +126,7 @@
    "w2-glow",
    "w2-staged-tap",
    "independent-storage",
+   "independent-handoff",
    "independent-players",
    "independent-journeys",
    "independent-update",
@@ -341,12 +343,14 @@
   "exam-look": 4,
   "ghost-cards": 218,
   "independent-delivery": 9,
+  "independent-handoff": 16,
   "independent-journeys": 12,
   "independent-players": 8,
+  "independent-reports": 11,
   "independent-reward": 2,
   "independent-runner": 17,
   "independent-storage": 32,
-  "independent-update": 14,
+  "independent-update": 20,
   "inventory": 61985,
   "new-recording": 1,
   "registry": 2097,

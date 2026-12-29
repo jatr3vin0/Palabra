@@ -175,10 +175,12 @@ add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for
 // Cross-cutting faults from the independent engineering review.
 const independent = "scripts/inspect/independent-a";
 add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
+add("independent-handoff", "saving", "Player picks, backup archives, storage retries and overlapping rewards survive interruptions", `node ${independent}/handoff.mjs`, { when: ["saving","pages"], uses: ["program","src","pictures","sounds"] });
 add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
-add("independent-update", "offline", "An HTML fallback cannot replace a working app, clip, picture or manifest", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
+add("independent-update", "offline", "An empty file or host error cannot replace a working app, clip, picture or voice list", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
 add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
+add("independent-reports", "tests", "Cached results and parallel reports agree with the tested version, plan and case minimum", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });
 add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
 add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });
 export const checks = list;

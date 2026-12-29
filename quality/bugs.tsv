@@ -45,3 +45,8 @@ B096	late-player-selection	A dismissed animal could change players later	indepen
 B097	error-media	HTML was kept as a recording, manifest or picture	independent-update	Engineering A round 2
 B098	substituted-case mixed-deployment	A wrong lane and mismatched cache identifiers passed	independent-runner independent-delivery	Engineering A round 2
 B099	paused-simulator	A stopped frame clock kept the loading cover closed when simulated play sent its first key	independent-runner independent-journeys	Engineering A round 2
+B120	late-picker retry-window	An outdated player picker or a window opened before a storage retry could undo a purchase	independent-handoff	Engineering A round 3
+B121	replaced-receipt	Successive events or a later save could abandon an unfinished debit	independent-handoff	Engineering A round 3
+B122	backup-slot	A player switch during backup put the displaced archive in the next child's list	independent-handoff	Engineering A round 3
+B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
+B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
