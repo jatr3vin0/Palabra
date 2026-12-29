@@ -29,7 +29,19 @@ logic("words", "words", "5,000 words, each with a meaning, a recording and its o
 logic("word-check", "words", "The 430 faults in words, pictures and sentences that worker 5 found stay repaired", "python3 scripts/vocab/build5000/word_check.py --strict", { when: ["words", "pictures", "voice"], uses: ["src", "assets"], cases: /= (\d+) of 430/g, end: /OPEN 0/ });
 logic("sim-engine", "teaching", "Saving, hints, spacing, retries, roads and the return after 7 and 60 days bring the right words back", "bun scripts/sim-engine.ts", { when: ["always"] });
 logic("sim-engage", "teaching", "Gifts, chests, streaks and coins are given as often as promised, never twice", "bun scripts/sim-engage.ts", { when: ["always"], cases: undefined, end: /ALL PASSED/ });
-logic("sim-journey", "teaching", "No game in the whole journey is ever left without words", "bun scripts/sim-journey.ts", { cases: "exit" });
+logic("sim-journey", "teaching", "Every profile gets playable packs on both sides of the first weekly road change", "bun scripts/sim-scenarios.ts journey 8 7", {
+  cases: /^\w+ (?:exponential|power|harsh) 8 /gm,
+  verify: (text) => {
+    const missing = new Set(["steady", "quick", "slow", "age5", "guess", "fiveMin", "hour", "breaks", "sameGame"]
+      .flatMap(player => ["exponential", "power", "harsh"].map(model => player + " " + model)));
+    for (const row of text.trim().split("\n")) {
+      const [player, model, day, , met, , , , , , , , asked] = row.trim().split(/\s+/);
+      if (day !== "8") continue;
+      if (!(+met > 0 && +asked > 0) || !missing.delete(player + " " + model)) return "invalid journey: " + row;
+    }
+    return missing.size ? "missing day 8: " + [...missing].join(", ") : "";
+  }
+});
 logic("sim-srs", "teaching", "Forty questions a day teach many words that last, far more than the old way", "bun scripts/sim-srs.ts", { verify: (t) => { const n = [...t.matchAll(/│ 4 │ 365 │ (\d+) +│ (\d+)/g)].map((m) => +m[2]); return n.length < 2 ? "the table is not complete" : n[0] >= 240 && n[0] > n[1] * 4 ? "" : `after a year ${n[0]} words last (at least 240 expected), the old way ${n[1]}`; } });
 logic("sim-scenarios", "teaching", "Steady, heavy, weak and casual learners all remember most of what they met", "bun scripts/sim-scenarios.ts", { cases: /^===/gm, verify: (t) => { const g = t.split(/^===/m).slice(1).map((s) => [s.slice(0, 40).trim(), +(last(s, /│ (\d+)%/g)?.[1] ?? NaN) || 0]), first = t.split(/^===/m).slice(1).map((s) => +([...s.matchAll(/│ (\d+)% +│ (\d+)%/g)].pop()?.[1] ?? 0)), low = first.findIndex((x, i) => x < (i === 2 ? 70 : 80)); return low < 0 ? "" : `${g[low]?.[0]}: only ${first[low]} % remembered`; } });
 logic("sim-guess", "teaching", "Who only guesses gets no credit; who knows the word gets it", "bun scripts/sim-guess.ts", { verify: (t) => { const v = (n) => t.match(new RegExp(`^${n} exponential ([\\d.]+) ([\\d.]+)`, "m")); const g = v("guess"), e = v("easyOnly"), h = v("honest"); return !g || !e || !h ? "the table is not complete" : +g[1] > 1 || +g[2] > 1 ? `guessing makes ${g[2]} % of the words count as learned` : +e[2] > 0 ? "two easy cards are enough for credit" : +h[2] < 99 ? `an honest child gets only ${h[2]} %` : ""; } });
@@ -42,7 +54,7 @@ logic("bank", "teaching", "The round before a game holds every word the game wil
 logic("save-heal", "saving", "A damaged or older save is healed without losing words, coins or gear", "bun scripts/inspect/test-4/heal.ts", { when: ["saving", "teaching"] });
 logic("lessons-w1", "teaching", "Worker 1: credit only for what was asked, look-alikes apart, 45 orders with their right meaning, all 550 levels can be reached", "bash scripts/inspect/test-1/check-repairs.sh", { limit: 600, mode: "full", uses: ["src", "assets"], end: /SUITE COMPLETE/, when: ["teaching", "words"] });
 logic("rewards-w4b", "teaching", "Worker 4B: exams, album, prices, collections and credit follow their rules", `bash ${T}/repair/suite.sh`, { mode: "full", limit: 600, cases: /(\d+) verified cases/g, end: /catalog \d+ verified/, when: ["teaching"] });
-logic("rewards-join", "teaching", "Worker 4B: the same rules hold after joining all the workers", `bun ${T}/repair/integration.mts`, { mode: "full", cases: /(\d+) verified/g, when: ["teaching"] });
+logic("rewards-join", "teaching", "Worker 4B: the same rules hold after joining all the workers", `bun ${T}/repair/integration.mts`, { mode: "full", cases: / verified$/gm, when: ["teaching"] });
 logic("rules-w3", "roads", "Worker 3: directions and signs mean what they show", "bun scripts/inspect/test-3/rules.cjs", { mode: "full", when: ["roads", "words"] });
 logic("voice", "voice", "Every spoken line has a checked recording of this very text, with the right strong syllable and its whole ending", "python3 scripts/voice-check.py --strict", { when: ["voice", "words"], uses: ["src", "assets"], cases: /listened to for swallowed ends: (\d+) of/g, end: /, 0 with a missing vowel/ });
 
@@ -85,7 +97,7 @@ add("memory", "engine", "Playing one game after the other does not fill the phon
 
 // ---- worker 1, 3, 4, 4B: their proofs of the repairs ------------------------------------------------------------------------------
 for (const [f, p] of [["exam-repair", "The exam asks today's sentences and its report adds up"], ["resume", "A game that was left can be gone on with, and pays only once"], ["replay-repair", "Playing a level again never takes back a star"]]) add(`w1-${f}`, "teaching", p, `node ${I}/test-1/${f}.cjs`, { env: { CAPTURE: "1" }, cases: LINES, prepare: `mkdir -p ${I}/test-1/local`, when: ["teaching", "pages"] });
-add("w3-stress", "engine", "Quick, wild and double touches never break a page", `node ${I}/test-3/stress.cjs`, { cases: LINES, limit: 900, when: ["engine", "pages"] });
+add("w3-stress", "engine", "The road physics probes run from the start and all listed checkpoints", `node ${I}/test-3/stress.cjs`, { prepare: `mkdir -p ${I}/test-3/.work`, cases: /^\d+ /gm, end: /^40 /m, limit: 900, when: ["engine", "pages"] });
 for (const [s, a, p] of [["family", "saving", "Children on one phone are told apart"], ["title", "pages", "The title and its two buttons fit every phone"], ["town", "pages", "Villages: the asked thing can be found and touched"], ["navigation", "pages", "From the map every page opens and leads back"], ["games", "games", "The repaired games look right on small phones"], ["movement", "roads", "The pilgrim stands, jumps and turns where the thumb says"], ["review", "teaching", "Practice shows the right words again"], ["golden", "teaching", "A golden word is reached honestly"], ["loss", "games", "A lost game shows why, and its missed word"], ["exam", "teaching", "The exam cannot be passed by guessing"], ["road", "roads", "The repaired places of the roads look right"]])
   add(`w3-${s}`, a, p, `node ${I}/test-3/repairs.cjs ${s}`, { env: { WIDTHS: "375,667,640", ...(s === "road" ? { SILENT: "1" } : {}) }, cases: LINES, limit: 900, prepare: `mkdir -p ${I}/test-3/.work`, when: [a] });
 add("w3-papers", "words", "Every written paper is spoken and readable", `node ${I}/test-3/papers.cjs`, { cases: LINES, limit: 900 });
@@ -107,8 +119,39 @@ add("w2-glow", "games", "The light never lies over the answer", `node ${I}/test-
 add("w2-staged-tap", "games", "Eight games won with real touches only", `node ${I}/test-2/staged-tap.cjs defensor simon gemas burbujas`, { cases: JSONS, limit: 900, when: ["games", "engine"] });
 
 // ---- all 55 games, all 40 roads ---------------------------------------------------------------------------------------------------
-export const games = (ids) => ids.flatMap((g) => ["p", "l"].map((v) => ({ id: `game-${g}-${v}`, game: g, area: "games", proves: `${g}, ${v === "p" ? "upright" : "sideways"}: each of the ten levels can be won by answering rightly and only so; misses cost, nothing gets stuck`, cmd: `node scripts/qa/game-contract.cjs ${g}`, env: { VIEW: v, LEVELS: "1-10" }, mode: "full", uses: ["program"], limit: 900, when: ["games", "engine"], cases: /"pass":true/g, levels: 10, pool: "game",
-  verify: (t) => { const won = new Set(); for (const l of t.split("\n")) if (l.startsWith("{")) { try { const r = JSON.parse(l); if (r.pass && r.win) won.add(r.level); } catch { return "a line of the result is broken"; } } const no = [...Array(10)].map((_, i) => i + 1).filter((n) => !won.has(n)); return no.length ? `no win at level ${no.join(", ")}` : ""; } })));
+// A win in a different exercise, a replay or a summary line cannot stand
+// in for the normal level. C (blind) and D (wrong) are negative controls.
+function verifyGame(text, game, quick) {
+  const seen = new Set();
+  for (const line of text.split("\n")) {
+    if (!line.trimStart().startsWith("{")) continue;
+    let r;
+    try { r = JSON.parse(line); } catch { return "a line of the result is broken"; }
+    const { id, level, test, pack, floor, lane, sameSocket, mazeRoute } = r;
+    const key = JSON.stringify([level, test, pack, floor, lane, sameSocket, mazeRoute]);
+    if (id !== game || r.pass !== true || !Number.isInteger(level) || level < 1 || level > 10 ||
+        !["A","B","C","D","E"].includes(test)) return "invalid game result " + line.slice(0, 160);
+    if (seen.has(key)) return "duplicate game case " + key;
+    seen.add(key);
+    if (["A","B","E"].includes(test)) {
+      if (r.win !== true || r.ended !== true || !(r.goal > 0 && r.progress >= r.goal) || r.wrong !== 0)
+        return "no completed win " + key;
+    } else if (test === "D") {
+      if (r.win !== false || !r.ended || !(r.penalties > 0) || r.progress !== 0) return "wrong play did not lose " + key;
+    } else if (r.win !== false && !(r.luckyWin && r.winsIn40More < 2)) return "blind win " + key;
+  }
+  for (let level = 1; level <= 10; level++) {
+    const need = [["A","normal"]];
+    // game-contract runs normal play at every level even in QUICK.
+    if (!quick || [1,5,10].includes(level))
+      need.push(["B","long"],["B","short"],["B","text"],["C","normal"],["D","normal"],["E","normal"]);
+    for (const [test, pack] of need)
+      if (!seen.has(JSON.stringify([level,test,pack,null,null,null,null]))) return `missing ${game} level ${level} ${test} ${pack}`;
+  }
+  return "";
+}
+export const games = (ids, quick = false) => ids.flatMap((g) => ["p", "l"].map((v) => ({ id: `game-${g}-${v}`, game: g, area: "games", proves: `${g}, ${v === "p" ? "upright" : "sideways"}: each of the ten levels can be won by answering rightly and only so; misses cost, nothing gets stuck`, cmd: `node scripts/qa/game-contract.cjs ${g}`, env: { VIEW: v, LEVELS: "1-10" }, mode: "full", uses: ["program"], limit: 900, when: ["games", "engine"], cases: /"pass":true/g, levels: 10, pool: "game",
+  verify: t => verifyGame(t, g, quick) })));
 export const roads = (n) => [...Array(n)].flatMap((_, i) => ["393x750", "741x323"].map((z) => ({ id: `road-${i + 1}-${z === "393x750" ? "p" : "l"}`, road: i + 1, area: "roads", proves: `Road ${i + 1}, ${z === "393x750" ? "upright" : "sideways"}: a child that follows the voice comes from the start to the end`, cmd: `node scripts/final/road.cjs ${i + 1} ${z} 0.15 1`, mode: "full", uses: ["program", "pictures"], limit: 400, when: ["roads", "engine"], cases: / WON /g, end: / WON /, pool: "road" })));
 
 // ---- deep: long, random, many combinations ----------------------------------------------------------------------------------------
@@ -116,5 +159,13 @@ add("updates", "offline", "From the real older programs v02 to v07 to today's: n
 for (const f of ["A", "B", "C"]) add(`family-year-${f}`, "teaching", `A year with phone ${f} of the family: nobody gets stuck, words keep coming, nothing is lost`, `node ${I}/family-year.cjs ${f} 365`, { mode: "deep", limit: 28800, cases: /day (\d+)/g, fails: /^.*\bFAULT\b.*/gm, verify: (t) => (/day 36[0-5]/.test(t) ? "" : "the year did not come to its end") });
 add("wild-fingers", "engine", "Random touches on all pages for a long time: nothing breaks", `node ${I}/wild-fingers.cjs`, { mode: "deep", limit: 3000, cases: LINES, when: ["engine", "pages"] });
 add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for good", `node ${I}/road-monkey.cjs`, { mode: "deep", limit: 3000, cases: LINES, when: ["roads"] });
+// Cross-cutting faults from the independent engineering review.
+const independent = "scripts/inspect/independent-a";
+add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
+add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
+add("independent-update", "offline", "An HTML fallback for a module or page never replaces a working installation", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"] });
+add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
+add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
+add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });
 export const checks = list;
 for (const c of list) for (const a of [c.area, ...c.when]) if (a !== "always" && !AREAS[a]) throw Error(`${c.id}: there is no area ${a}`);
