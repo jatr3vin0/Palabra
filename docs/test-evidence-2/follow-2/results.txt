@@ -1,0 +1,7 @@
+contact=0
+ferry=0
+lock=0
+rails=0
+edge=0
+plate-touch=0
+evade=0

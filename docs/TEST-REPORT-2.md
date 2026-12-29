@@ -450,3 +450,9 @@ Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 a
 ### Targeted round one
 
 [WebKit checks](test-evidence-2/follow-1/) · seven scripts, all exit zero. Reviewed 26 images. Aventura 8 had three unobstructed answers sideways. All four Calle samples cleared the score and fit the ring. Zona selected the left-hand picture before ready with no penalty, and moved away from the center after the deliberate final miss at 7/8. No interception in 16 puzzle feeder checks, 20 grid checks and 32 short-screen, Android-size and sideways plate checks. No new significant finding within these tests. Fixture setup and observation use internal positions. The two Zona tests send real-clock touch events.
+
+### Targeted round two
+
+[Repeated WebKit checks](test-evidence-2/follow-2/) · the same seven scripts and another 26 images reviewed, all exit zero. Both runs covered 75 cases each. No new significant defect in the two rounds. This includes clear puzzle buttons and three separate points of contact with the answer system, namely the Aventura gate, the early Zona shot and its late retry maneuver. The tests sample specific scenes and do not certify all combinations of motion and timing.
+
+[Fresh frame samples](test-evidence-2/follow-2/frames.jsonl) · one page in Linux WebKit, five seconds per view at level 10. Portrait then landscape in fps. Defensor 10.7 and 18.7, Selva 30.5 and 20.3, Justa 14.3 and 26.4, Bombas 22.2 and 25.8. No page errors. Defensor upright still had a 156 ms p90 frame gap and peaks of 298 ms. The 388 ms peak in landscape Justa also deserves an on-device trace. Compare against the original samples above before drawing conclusions about speed.

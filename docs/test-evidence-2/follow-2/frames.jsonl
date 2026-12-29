@@ -1,0 +1,8 @@
+{"id":"defensor","width":375,"height":560,"ready":1221,"fps":10.7,"p50":81,"p90":156,"p99":219,"max":298,"delayed":50,"errors":[]}
+{"id":"defensor","width":741,"height":323,"ready":724,"fps":18.7,"p50":48,"p90":68,"p99":136,"max":220,"delayed":40,"errors":[]}
+{"id":"selva","width":375,"height":560,"ready":813,"fps":30.5,"p50":29,"p90":48,"p99":121,"max":134,"delayed":14,"errors":[]}
+{"id":"selva","width":741,"height":323,"ready":409,"fps":20.3,"p50":42,"p90":81,"p99":140,"max":190,"delayed":33,"errors":[]}
+{"id":"justa","width":375,"height":560,"ready":617,"fps":14.3,"p50":69,"p90":108,"p99":132,"max":186,"delayed":49,"errors":[]}
+{"id":"justa","width":741,"height":323,"ready":329,"fps":26.4,"p50":31,"p90":52,"p99":159,"max":388,"delayed":17,"errors":[]}
+{"id":"bombas","width":375,"height":560,"ready":854,"fps":22.2,"p50":39,"p90":71,"p99":151,"max":254,"delayed":25,"errors":[]}
+{"id":"bombas","width":741,"height":323,"ready":421,"fps":25.8,"p50":33,"p90":61,"p99":139,"max":161,"delayed":22,"errors":[]}
