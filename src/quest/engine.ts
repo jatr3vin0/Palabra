@@ -675,7 +675,7 @@ export class Session implements GameCtx {
       this.pack.outside.push(w?.es ?? "(empty)");
       return;
     }
-    const reviewed = !!w && this.pack?.answer(w,correct);
+    const reviewed = (!!w && this.pack?.answer(w,correct)) || (correct && choices === 1);
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
       this.hooks.prompt(null);

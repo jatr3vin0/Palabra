@@ -3,7 +3,7 @@ const L=__dirname+'/local/repaired/',runs=[]
 ;fs.mkdirSync(L,{recursive:true})
 ;(async()=>{
  const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
- try{for(const [width,height] of [[393,750],[741,323]]){
+ try{for(const [width,height] of [[393,750],[741,323],[360,640]]){
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
  await p.addInitScript(()=>Math.random=()=>.999999)
  const open=async()=>{await p.goto('http://127.0.0.1:8211/');await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(700)}
@@ -11,7 +11,7 @@ const L=__dirname+'/local/repaired/',runs=[]
  await p.evaluate(id=>{const q=__quest;q.closeAll();q.play(id,q.words.slice(0,40))},'examen_'+band.toLowerCase())
  await p.waitForFunction(()=>__quest.scene()?.dbg && document.body.dataset.screen==='play'); await p.waitForTimeout(420)}
  await open()
- for(const band of (['A1','A0','A2','B1','B2'])){
+ for(const band of (["A1","A0","A2","B1","B2"])){
  await play(band)
  const tap=async i=>{
  const it=X[band].items[i],n=(it.options||it.choices).length,wide=width>400
@@ -29,7 +29,7 @@ const L=__dirname+'/local/repaired/',runs=[]
  const row={width,band,before,screen,restart};runs.push(row)
  if(band==='A1'){
  for(let i=1;i<50;i++){
- if([1,4,5,6,13,17,19,23,25,29,35,38,42,45,47,49,50].includes(i+1)){
+ if([1,3,4,5,6,13,17,19,23,25,29,35,38,42,45,47,49,50].includes(i+1)){
  await p.waitForTimeout(550);await p.screenshot({path:L+width+(process.env.READING?'r':'s')+(i+1)+'.png'})}
  const d=await tap(i);if(d.i===i&&!d.report)throw Error(JSON.stringify([i,d]))
  row.end=d

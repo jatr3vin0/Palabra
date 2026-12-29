@@ -41,7 +41,6 @@ for(const m of [1,3,6]){
  assert.equal(card().right,1)
 }
 assert(learned({...newCard(),box:5}))
-console.log("credit and recovery passed")
 for(const choices of [4,5,6]){
  start(2)
  for(let i=0;i<3;i++){
@@ -51,3 +50,11 @@ for(const choices of [4,5,6]){
  }
  assert(!learned(card())&&!card().challenge)
 }
+for (const game of ["conecta","parejas","deletrea"]){
+ start(1); st.beginPractice(game,false)
+ st.record(w.id,true,false,1)
+ assert.equal(card().right,0,game+" forced choice")
+ st.record(w.id,true,false,2)
+ assert.equal(card().right,1)
+}
+console.log("credit and recovery passed")

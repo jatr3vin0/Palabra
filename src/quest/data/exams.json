@@ -300,7 +300,7 @@
     "type": "hear-act",
     "es": "plato",
     "en": "plate",
-    "say": "Toca el plato.",
+    "say": "Recoge el plato.",
     "options": [
      "plato",
      "cesta",

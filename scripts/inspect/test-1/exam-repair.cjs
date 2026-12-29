@@ -6,7 +6,7 @@ const L=__dirname+"/local/repaired/", E=L
 fs.mkdirSync(L,{recursive:true})
 const scores=[],issues=[]
 async function run(b){
- for(const [width,height] of [[393,750],[741,323]]){
+ for(const [width,height] of [[393,750],[741,323],[360,640]]){
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
  p.on("pageerror",e=>issues.push(String(e)))
  await p.addInitScript(()=>{Math.random=()=>0.99999})

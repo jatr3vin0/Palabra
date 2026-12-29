@@ -8,6 +8,8 @@ examples=read('sentences-best.json')
 words={r['es']:r for r in read('vocab5000.json')}
 clips=json.loads(Path('public/voice-clips/manifest.json').read_text())['clips']['narrator']
 def question(b,i):return bank[b]['items'][i-1]
+assert question("A0",27)["es"]=="plato" and "Recoge el plato." in clips
+question("A0",27)["say"]="Recoge el plato."
 bank['A1']['floors']['reading-item']=2
 for i,choices in [(3,['por qué','dónde','cuándo']),(43,['oró','ora','orar']),(45,['se levantan','te levantas','se levanta']),(46,['cuestan','cuesta','cuestión'])]:
  t=question('A1',i)
