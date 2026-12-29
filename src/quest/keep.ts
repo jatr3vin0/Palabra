@@ -9,7 +9,7 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { bundle, clearWhenStored, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { after, bundle, clearWhenStored, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
 import { expected, key, kid, kidEntry, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
 
@@ -137,8 +137,7 @@ export async function copyNow(): Promise<void> {
   const s = side(id), day = dayOf(c.at), moved = new Set<number>(); // ("last" and today's copy are often the same one: it moves aside once)
   await tx("readwrite", (o) => {
     for (const k of [`${s}|last`, `${s}|${day}`]) {
-      const r = o.get(k) as IDBRequest<Copy | undefined>;
-      r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) { const at = Number.isFinite(was.at) ? was.at : c.at; if (!moved.has(at)) { moved.add(at); archive(o, { ...was, at }, id); } } o.put(c, k); };
+      after(o.get(k) as IDBRequest<Copy | undefined>, (was) => { if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) { const at = Number.isFinite(was.at) ? was.at : c.at; if (!moved.has(at)) { moved.add(at); archive(o, { ...was, at }, id); } } o.put(c, k); });
     }
   });
   if (!closed && !overtaken(id)) lay(BEST + id, far(id).join("."));
@@ -158,7 +157,7 @@ const get = async (id: string, sure?: Sure, wait?: number): Promise<Copy | undef
  */
 function archive(o: IDBObjectStore, c: Copy, id: number): void {
   const base = `${side(id)}|${stamp(c.at)}-${c.at}`, keys = o.getAllKeys(IDBKeyRange.bound(base, base + "~"));
-  keys.onsuccess = () => { const taken = new Set(keys.result); let n = 0; while (taken.has(`${base}-${n}`)) n++; o.add(c, `${base}-${n}`); };
+  after(keys, (all) => { const taken = new Set(all); let n = 0; while (taken.has(`${base}-${n}`)) n++; o.add(c, `${base}-${n}`); });
 }
 const aside = async (id: number, c: Copy): Promise<void> => { await tx("readwrite", (o) => archive(o, c, id)); };
 
@@ -204,7 +203,7 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
   if (erased) { drop(BEST + id); // erased on purpose: stays erased. The game has a new name since then (`kid`), so nothing of the old one fits any more; here it is only cleared away, as soon as the store answers.
     if (erased === "1") { newKid(id); lay(at(ERASED), "2"); } // by an older version
     const away = erased === "all" ? await keysOf(id, ok, wait) : newest;
-    await tx("readwrite", (o) => { for (const k of away) { const r = o.get(k) as IDBRequest<Copy | undefined>; r.onsuccess = () => { if (r.result && !fits(id, r.result)) o.delete(k); }; } }, ok, wait);
+    await tx("readwrite", (o) => { for (const k of away) { after(o.get(k) as IDBRequest<Copy | undefined>, (was) => { if (was && !fits(id, was)) o.delete(k); }); } }, ok, wait);
     if (sure) drop(at(ERASED));
   }
   const raw = have(SAVE), gone = raw === null, lost: string[] = [], hurt: string[] = [];

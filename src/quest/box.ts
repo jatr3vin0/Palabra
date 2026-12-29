@@ -91,6 +91,11 @@ export async function tx<T>(mode: IDBTransactionMode, f: (o: IDBObjectStore) => 
     if (turn || Date.now() >= end) { sure?.(false); return undefined; }
   }
 }
+/** Reads, and goes on writing in the same step. A step that ran out of time is over, but Safari may still deliver the answer, and what is written then falls into the void with an error
+ * (seen in the iPhone's engine on a very slow computer, 29 Dec 2026). The step is given up as a whole, exactly as the browser does, only quietly: `tx` tries it again. */
+export function after<T>(r: IDBRequest<T>, go: (v: T) => void): void {
+  r.onsuccess = () => { try { go(r.result); } catch { try { r.transaction?.abort(); } catch { /* it is over already */ } } };
+}
 let line: Promise<unknown> = Promise.resolve(), full: (() => void) | null = null, refused = false, told = false;
 const queued = new Set<string>();
 /** Everything that lies in the second room has been read in this visit: only then may something there be written over without a look at it. */
@@ -112,7 +117,7 @@ function move(k: string, again = 0): void {
     await tx("readwrite", (o) => {
       if (v === undefined) { o.delete(SIGN + k); o.delete(WAS + k); return; }
       const lay = () => { o.put(v, SIGN + k); const w: Was = { h: mark(there), kid: kidOf(k) }; o.put(w, WAS + k); };
-      if (read) lay(); else { const r = o.get(SIGN + k) as IDBRequest<string | undefined>; r.onsuccess = () => { if (typeof r.result === "string" && r.result.length * 0.7 > v.length) o.put(r.result, KEPT + k); lay(); }; }
+      if (read) lay(); else { after(o.get(SIGN + k) as IDBRequest<string | undefined>, (was) => { if (typeof was === "string" && was.length * 0.7 > v.length) o.put(was, KEPT + k); lay(); }); }
     }, (y) => { ok = y; }, 20000);
     if (ok && v !== undefined) stored([k]);
     try { if (ok && v !== undefined && over.has(k)) { if (l && l.getItem(k) === there) l.removeItem(k); l?.setItem(MORE, "01"); } } catch { /* not even one letter fits: then `fill` looks anyway */ }
