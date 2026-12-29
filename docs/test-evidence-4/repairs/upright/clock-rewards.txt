@@ -1,0 +1,20 @@
+ok    [golden] a golden hour of a clock that ran a year ahead is over when the clock is right again ends in 365 days, golden on the glass: false
+ok    [return] back after 7 days coins 1007 -> 1017, words 50, due 50
+ok    [streak] weeks in a row survive a clock that was 30 days ahead for one visit today 9, ahead 1, right again 10, next week 11
+ok    [return] back after 21 days coins 1007 -> 1017, words 50, due 50
+ok    [return] back after 35 days coins 1007 -> 1017, words 50, due 50
+ok    [special] New Year gifts 1 1 0, days 7 8 8, 2027-12-31 2028-01-01, weeks 1 1
+ok    [return] back after 90 days coins 1007 -> 1017, words 50, due 50
+ok    [return] back after 365 days coins 1007 -> 1017, words 50, due 50
+ok    [special] leap day gifts 1 1 0, days 7 8 8, 2028-02-28 2028-02-29, weeks 2 2
+ok    [twodays] clock +2 days and back, six times: at most one gift gifts 1, coins 1007 -> 1017
+ok    [midnight] midnight on the map: one gift, once 0 1 0, days 5 -> 6, coins 1007 -> 1017
+ok    [copies] after a clock that ran years ahead, the copies of the three real days since are kept 3 real: 2027-01-01 2027-01-02 2027-01-03 2037-12-12 2037-12-13 2037-12-14 2037-12-15 2037-12-16 2037-12-17 2037-12-18 2037-12-19
+ok    [special] after the leap day gifts 1 1 0, days 7 8 8, 2028-02-29 2028-03-01, weeks 1 1
+ok    [backmid] clock back a year in the middle of play, then right again words 119 119, due later than 95 days: 0
+ok    [backmid] no word waits longer than its own box 0
+ok    [zones] eight changes between two time zones: one new day at most gifts 1, coins 1017 -> 1027
+ok    [ratchet] clock +3 days and back, ten times: at most one gift gifts 1, coins 1007 -> 1017, days played 5 -> 6, chests 1 -> 1, 66 s
+ok    [special] summer time begins gifts 1 1 0, days 7 8 8, 2027-03-13 2027-03-14, weeks 1 1
+ok    [special] summer time ends gifts 1 1 0, days 7 8 8, 2027-11-06 2027-11-07, weeks 1 1
+clock-rewards: 19 ok, 0 faults, 0 not finished, 10 scenarios, 80 s

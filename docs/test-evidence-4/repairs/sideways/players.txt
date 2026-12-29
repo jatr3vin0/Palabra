@@ -1,0 +1,28 @@
+ok    [rapid] two fingers and ten quick taps on two players: one plays, the others are untouched plays 4, who = 4, changed:
+ok    [afterbuy] armor bought, changed to another player at once: paid and owned coins 1900 -> 1845, tier 1 -> 2
+ok    [midreward] an unopened chest stays with its player chest at player 1: 0, at player 2 again: 1
+ok    [newwhileopen] old window of player 1 next to a new child: each writes only his own 1: 1017 boy, 2: 5 girl
+ok    [twonew] two windows, two new children: the first keeps her pilgrim tries 1,2; second window shows still the title page; player 2: girl/222 coins -> girl/222, player 3: boy
+ok    [twonew] …and her animal she chose gato, the phone says gato
+ok    [erased] erasing canceled: nothing is changed coins 2014
+ok    [limit] 20 minutes are over: the rest page comes rest page 1
+ok    [limitother] a limit set in another window counts in this one at once rest page before 0, after 1
+ok    [erased] player 2 erased: the other three are untouched player 2: null, others changed:
+ok    [erased] the erased player is not offered any more
+note  [limitclosed] limit rest page at the start 1, after "Descansar" on the map again 1, a game can be started: play
+ok    [limitclosed] limit reached before the start, same day: the rest page is shown shown 1
+ok    [erased] a new child in the place of an erased one: the former child's copies are still there for the parents, last and with his animal 📅 29/12 08:31 🎓 0 🗺️ 0 🪙 0 ⏪ / [gato] 📅 29/12 08:30 🎓 60 🗺️ 14 🪙 2014 ⏪
+ok    [limit] the parents' limit of the phone also holds for a new player: his own 20 minutes rest page after 5 minutes 0, after 21 minutes 1
+ok    [pins] player 1: the wrong PIN stays outside, the phone's PIN opens 0/1
+note  [quota] size of four players with 5,000 words 1: 1673 KB; 2: 1673 KB; 3: 1673 KB; 4: 1673 KB, 2 did not fit
+ok    [pins] player 2: the wrong PIN stays outside, the phone's PIN opens 0/1
+ok    [both] two players at once in two windows: both keep their own coins 1013/2020, words 200/361
+ok    [both] and it opens again as player 1
+ok    [pins] player 3: the wrong PIN stays outside, the phone's PIN opens 0/1
+ok    [quota] four players with the whole vocabulary, more than the first store holds: each plays and keeps everything 1: 5004 words, 1008 coins; 2: 5004 words, 2008 coins; 3: 5004 words, 3008 coins; 4: 5004 words, 4008 coins
+ok    [pinpause] five wrong PINs: the keys rest for a minute, also after closing the game; then the right one opens rest 1, inside at once 0, after a restart rest 1 inside 0, a minute later inside 1
+ok    [minutes] 19 minutes played, one more in a game he leaves: the rest page comes on the map at the start 0, on the map 1, counted 1194 s
+ok    [sleepers] 12 changes of player: those who sleep keep every byte
+ok    [sleepers] all four: look, armor, stars, road, exams, settings, camp, food as in the beginning
+ok    [sleepers] the four really own different armor (the test proves something) 234 3456 45678 567812
+players: 25 ok, 0 faults, 0 not finished, 15 scenarios, 99 s

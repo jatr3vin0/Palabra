@@ -1,0 +1,41 @@
+ok    [fullslow] prepared: progress lies in the second room 4321 second
+ok    [latealbum] miles, album and days in the second room, quick answer: all there milesTotal 5000 -> 5000, cards 60
+ok    [latewords] the words in the second room, quick answer: all there words 400 -> 400, cards 60
+ok    [fullslow] full phone, second room answers after 2 s: the player finds his own pilgrim
+ok    [latewords] the words in the second room, ONE late answer, one game played: all there at the next start words 400 -> 400, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing
+ok    [latealbum] miles, album and days in the second room, ONE late answer, one game played: all there at the next start milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing
+ok    [slowonce] one late answer of the big store, nothing touched, then quick starts: the progress is shown again (from the copy) before 4321 coins; starts: game, game, game; familia.more = 01; still lying in the second room: palabra.quest.save.v1
+ok    [wipeslow] storage cleared, the copy answers after 2 s: the progress comes back
+note  [engagetabs] album buttons with a price []
+ok    [twotabs] two windows with room: the newer progress stays 9000
+note  [engagetabs] parents page Sí
+Yes | Sí
+Yes | — | 🧳 Copias
+Copies | Borrar progreso
+Delete progress | Borrar todo
+Delete all | Listo
+Done
+ok    [keyboard] keys in the older window: either it saves, or it says that it does not it shows 169 words, stored 177; coins shown 2500, stored 2500; told: false
+ok    [engagetabs] a limit set by the parents in one window survives the older window {"competition":true,"ghosts":true,"limitMin":20} -> {"competition":true,"ghosts":true,"limitMin":20}
+ok    [broke] up: a page with a way on instead of a dark one
+ok    [broke] up: the parents reach the copies
+ok    [broke] up: loaded again: the game is there with everything
+ok    [twotabsfull] full phone, two windows: a setting changed in the old one does not lay old progress over new 9000 (second) -> 9000 (second), sword 8 -> 8
+ok    [broke] side: a page with a way on instead of a dark one
+ok    [waiting] up: a sign while the store is late, then his own game coins 4321 after 4014 ms
+ok    [broke] side: the parents reach the copies
+ok    [eraseslow] erased stays erased also when the big store was late title after erasing 2, at the next start 2, coins undefined
+ok    [broke] side: loaded again: the game is there with everything
+note  [nostores] on the glass El teléfono the telephone está is lleno. full No puedo no guardar to keep tu camino. your path 🪙 1077 🎓 A0 · 📚 51 🎯 ⬆ ⚙️ 🗺️ 📖 🏆 🥾 10 ▶︎
+note  [nostores] recordings played 1
+ok    [nostores] room again: the whole progress is written, also what was earned meanwhile coins 1082
+note  [idbquota] armory buttons Yelmo de la Salvación | Coraza de Justicia | Espada del Espíritu | Cinturón de la Verdad | Calzado de la Paz | Escudo de la Fe | La Armadura de Dios The Armor  | Volver | +1 vida en cada juego | +1 pista en cada juego | Los juegos van 5% más lentos | Perdona 1 error en cada juego | 1 segunda oportunidad al caer | ×1.1 monedas | Coraza de Justicia Breastplate | 🪙 35
+ok    [pin] 25 wrong PINs do not open the page
+note  [pin] wrong PINs without any pause 25 in 8 s
+ok    [waiting] up: the page "does not answer" fits 0 parts outside
+ok    [waiting] touched `Otra vez` when the store answers again: his own game coins 4321
+ok    [waiting] side: a sign while the store is late, then his own game coins 4321 after 3353 ms
+ok    [waiting] side: the page "does not answer" fits 0 parts outside
+ok    [waiting] played without it: at the next start the richer game is back 4321 20 boy
+ok    [waiting] … and the small one lies among the copies
+storage: 28 ok, 0 faults, 0 not finished, 15 scenarios, 87 s

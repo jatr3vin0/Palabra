@@ -6,6 +6,12 @@
   "more": "nothing {\"coins\":900,\"days\":5}, all {\"coins\":910,\"days\":6}; always one of the two"
  },
  {
+  "name": "chest",
+  "ok": true,
+  "what": "chest: killed after each of its 7 writes",
+  "more": "nothing {\"opened\":3,\"tiers\":2}, all {\"opened\":4,\"tiers\":3}; always one of the two"
+ },
+ {
   "name": "armor",
   "ok": true,
   "what": "armor: killed after each of its 2 writes",
@@ -18,16 +24,10 @@
   "more": "nothing {\"coins\":900,\"plays\":6,\"chest\":1,\"cleared\":1}, all {\"coins\":915,\"plays\":7,\"chest\":2,\"cleared\":1}; always one of the two"
  },
  {
-  "name": "chest",
+  "name": "food",
   "ok": true,
-  "what": "chest: killed after each of its 5 writes",
-  "more": "nothing {\"opened\":3,\"tiers\":2}, all {\"opened\":4,\"tiers\":3}; always one of the two"
- },
- {
-  "name": "road",
-  "ok": false,
-  "what": "road: killed after each of its 8 writes",
-  "more": "nothing {\"coins\":900,\"route\":1,\"chest\":1}, all {\"coins\":967,\"route\":2,\"chest\":2}; IN BETWEEN: after write 3 (set familia.both1@4784) {\"coins\":952,\"route\":2,\"chest\":2} | after write 4 (set palabra.quest.engage.v1@4784) {\"coins\":952,\"route\":2,\"chest\":2} | after write 5 (set palabra.quest.save.v1@4784) {\"coins\":952,\"route\":2,\"chest\":2} | after write 6 (del familia.both1@4784) {\"coins\":952,\"route\":2,\"chest\":2} | after write 7 (set palabra.quest.save.v1@4795) {\"coins\":952,\"route\":2,\"chest\":2}"
+  "what": "food: killed after each of its 1 writes",
+  "more": "nothing {\"coins\":500,\"bag\":0}, all {\"coins\":490,\"bag\":1}; always one of the two"
  },
  {
   "name": "exam",
@@ -36,9 +36,9 @@
   "more": "nothing {\"coins\":900,\"exams\":0}, all {\"coins\":959,\"exams\":1}; always one of the two"
  },
  {
-  "name": "food",
+  "name": "road",
   "ok": true,
-  "what": "food: killed after each of its 1 writes",
-  "more": "nothing {\"coins\":500,\"bag\":0}, all {\"coins\":490,\"bag\":1}; always one of the two"
+  "what": "road: killed after each of its 8 writes",
+  "more": "nothing {\"coins\":900,\"route\":1,\"chest\":1}, all {\"coins\":952,\"route\":2,\"chest\":2}; always one of the two"
  }
 ]

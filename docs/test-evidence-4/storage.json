@@ -1,15 +1,15 @@
 [
  {
-  "name": "latealbum",
-  "ok": true,
-  "what": "miles, album and days in the second room, quick answer: all there",
-  "more": "milesTotal 5000 -> 5000, cards 60"
- },
- {
   "name": "fullslow",
   "ok": true,
   "what": "prepared: progress lies in the second room",
   "more": "4321 second"
+ },
+ {
+  "name": "latealbum",
+  "ok": true,
+  "what": "miles, album and days in the second room, quick answer: all there",
+  "more": "milesTotal 5000 -> 5000, cards 60"
  },
  {
   "name": "latewords",
@@ -18,22 +18,10 @@
   "more": "words 400 -> 400, cards 60"
  },
  {
-  "name": "wipeslow",
-  "ok": true,
-  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
-  "more": ""
- },
- {
   "name": "fullslow",
   "ok": true,
   "what": "full phone, second room answers after 2 s: the player finds his own pilgrim",
   "more": ""
- },
- {
-  "name": "latealbum",
-  "ok": true,
-  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
-  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
  },
  {
   "name": "latewords",
@@ -42,10 +30,10 @@
   "more": "words 400 -> 400, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
  },
  {
-  "name": "twotabs",
+  "name": "latealbum",
   "ok": true,
-  "what": "two windows with room: the newer progress stays",
-  "more": "9000"
+  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
+  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
  },
  {
   "name": "slowonce",
@@ -54,34 +42,22 @@
   "more": "before 4321 coins; starts: game, game, game; familia.more = 01; still lying in the second room: palabra.quest.save.v1"
  },
  {
-  "name": "twotabsfull",
+  "name": "wipeslow",
   "ok": true,
-  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
-  "more": "9000 (second) -> 9000 (second), sword 8 -> 8"
+  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
+  "more": ""
+ },
+ {
+  "name": "twotabs",
+  "ok": true,
+  "what": "two windows with room: the newer progress stays",
+  "more": "9000"
  },
  {
   "name": "keyboard",
   "ok": true,
   "what": "keys in the older window: either it saves, or it says that it does not",
   "more": "it shows 169 words, stored 177; coins shown 2500, stored 2500; told: false"
- },
- {
-  "name": "broke",
-  "ok": true,
-  "what": "up: a page with a way on instead of a dark one",
-  "more": ""
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "up: a sign while the store is late, then his own game",
-  "more": "coins 4321 after 3681 ms"
- },
- {
-  "name": "broke",
-  "ok": true,
-  "what": "up: the parents reach the copies",
-  "more": ""
  },
  {
   "name": "engagetabs",
@@ -92,7 +68,43 @@
  {
   "name": "broke",
   "ok": true,
+  "what": "up: a page with a way on instead of a dark one",
+  "more": ""
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "up: the parents reach the copies",
+  "more": ""
+ },
+ {
+  "name": "broke",
+  "ok": true,
   "what": "up: loaded again: the game is there with everything",
+  "more": ""
+ },
+ {
+  "name": "twotabsfull",
+  "ok": true,
+  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
+  "more": "9000 (second) -> 9000 (second), sword 8 -> 8"
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: a page with a way on instead of a dark one",
+  "more": ""
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "up: a sign while the store is late, then his own game",
+  "more": "coins 4321 after 4014 ms"
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: the parents reach the copies",
   "more": ""
  },
  {
@@ -104,7 +116,7 @@
  {
   "name": "broke",
   "ok": true,
-  "what": "side: a page with a way on instead of a dark one",
+  "what": "side: loaded again: the game is there with everything",
   "more": ""
  },
  {
@@ -112,18 +124,6 @@
   "ok": true,
   "what": "room again: the whole progress is written, also what was earned meanwhile",
   "more": "coins 1082"
- },
- {
-  "name": "broke",
-  "ok": true,
-  "what": "side: the parents reach the copies",
-  "more": ""
- },
- {
-  "name": "broke",
-  "ok": true,
-  "what": "side: loaded again: the game is there with everything",
-  "more": ""
  },
  {
   "name": "pin",
@@ -147,7 +147,7 @@
   "name": "waiting",
   "ok": true,
   "what": "side: a sign while the store is late, then his own game",
-  "more": "coins 4321 after 3592 ms"
+  "more": "coins 4321 after 3353 ms"
  },
  {
   "name": "waiting",

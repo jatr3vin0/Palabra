@@ -6,10 +6,16 @@
   "more": "recordings played in the first lesson: 6; the list was asked for 3x; after loading the page again: 1; lesson reached true"
  },
  {
+  "name": "random",
+  "ok": true,
+  "what": "line with 33 % failures and 0 ms delay (seed 7): the first lesson is finished",
+  "more": "18 s, longest standstill 6 s, wrong answers stored 0 "
+ },
+ {
   "name": "pictures",
   "ok": true,
   "what": "all pictures are missing: the lesson goes on and no card shows the asked word itself",
-  "more": "road reached true, 18 s, texts on cards: right,jump!,open!,spin! turn!,left; given away:  "
+  "more": "road reached true, 19 s, texts on cards: right,open!,spin! turn!,jump!,left; given away:  "
  },
  {
   "name": "sounds",
@@ -24,6 +30,12 @@
   "more": "recordings played in the first lesson: 6; the list was asked for 3x; after loading the page again: 1; lesson reached true"
  },
  {
+  "name": "random",
+  "ok": true,
+  "what": "line with 33 % failures and 0 ms delay (seed 21): the first lesson is finished",
+  "more": "18 s, longest standstill 6 s, wrong answers stored 0 "
+ },
+ {
   "name": "sounds",
   "ok": true,
   "what": "simon, no recording comes: the question can be read, or it costs nothing to wait",
@@ -33,13 +45,13 @@
   "name": "pictures",
   "ok": true,
   "what": "all pictures are cut off: the lesson goes on and no card shows the asked word itself",
-  "more": "road reached true, 17 s, texts on cards: spin! turn!,left,right,jump!,open!; given away:  "
+  "more": "road reached true, 18 s, texts on cards: open!,right,jump!,spin! turn!,left; given away:  "
  },
  {
-  "name": "random",
+  "name": "cut",
   "ok": true,
-  "what": "line with 33 % failures and 0 ms delay (seed 7): the first lesson is finished",
-  "more": "17 s, longest standstill 5 s, wrong answers stored 0 "
+  "what": "signal lost before a purchase: it works to the end",
+  "more": "files in the phone 472, asked in vain for 9: pictos/s2104.webp hero/pose hero/pose hero/pose hero/pose  "
  },
  {
   "name": "sounds",
@@ -48,105 +60,134 @@
   "more": "\"◆ ↔︎ ◆\" hearts 6 -> 6"
  },
  {
-  "name": "pictures",
-  "ok": true,
-  "what": "all pictures are a web page: the lesson goes on and no card shows the asked word itself",
-  "more": "road reached true, 17 s, texts on cards: jump!,open!,right,spin! turn!,left; given away:  "
- },
- {
-  "name": "random",
-  "ok": true,
-  "what": "line with 33 % failures and 0 ms delay (seed 21): the first lesson is finished",
-  "more": "17 s, longest standstill 6 s, wrong answers stored 0 "
- },
- {
-  "name": "cut",
-  "ok": false,
-  "what": "signal lost before a purchase: it works to the end",
-  "more": "files in the phone 618, asked in vain for 9: hero/art  hero/pose hero/pose hero/pose  "
- },
- {
   "name": "cut",
   "ok": true,
   "what": "signal lost before a road: it works to the end",
-  "more": "files in the phone 675, asked in vain for 3: sw.js hero/stand hero/stand  "
+  "more": "files in the phone 356, asked in vain for 4: hero/art hero/stand hero/stand music/midnight.mp3  "
  },
  {
-  "name": "cut",
-  "ok": false,
-  "what": "signal lost in a game: it works to the end",
-  "more": "files in the phone 641, asked in vain for 3: sw.js pictos/s4709.webp voice-clips/narrator  "
+  "name": "pictures",
+  "ok": true,
+  "what": "all pictures are a web page: the lesson goes on and no card shows the asked word itself",
+  "more": "road reached true, 22 s, texts on cards: right,jump!,open!,left,spin! turn!; given away:  "
  },
  {
   "name": "cut",
   "ok": true,
-  "what": "signal lost before an exam: it works to the end",
-  "more": "files in the phone 675, asked in vain for 4: pictos/s1800.webp sw.js voice-clips/narrator hero/art  "
+  "what": "signal lost in a game: it works to the end",
+  "more": "files in the phone 331, asked in vain for 3: hero/art pictos/s4709.webp voice-clips/narrator  "
  },
  {
   "name": "random",
   "ok": true,
   "what": "line with 0 % failures and 1500 ms delay (seed 3): the first lesson is finished",
-  "more": "50 s, longest standstill 32 s, wrong answers stored 0 "
+  "more": "51 s, longest standstill 32 s, wrong answers stored 0 "
+ },
+ {
+  "name": "lostlesson",
+  "ok": true,
+  "what": "signal lost 1 s after the start, then the lesson of a road: he comes through",
+  "more": "32 s, standstill 2 s, asked in vain 96 files "
+ },
+ {
+  "name": "cut",
+  "ok": true,
+  "what": "signal lost before an exam: it works to the end",
+  "more": "files in the phone 373, asked in vain for 5: pictos/s1800.webp hero/bg voice-clips/narrator voice-clips/narrator hero/art  "
  },
  {
   "name": "cut",
   "ok": true,
   "what": "signal lost at the last destination: it works to the end",
-  "more": "files in the phone 675, asked in vain for 5: pictos/s4511.webp hero/bg hero/cast sw.js music/thaxted.mp3  "
+  "more": "files in the phone 312, asked in vain for 5: hero/cast pictos/s4511.webp hero/bg hero/cast music/thaxted.mp3  "
+ },
+ {
+  "name": "lostguess",
+  "ok": true,
+  "what": "the lesson of a road, he hears: he comes through",
+  "more": "44 s, 24 answers, standstill 2 s"
  },
  {
   "name": "cut",
   "ok": true,
   "what": "signal lost in the opened palace: it works to the end",
-  "more": "files in the phone 675, asked in vain for 27: hero/bg hero/bg hero/art hero/bg hero/art  "
+  "more": "files in the phone 350, asked in vain for 28: hero/art hero/bg hero/bg hero/art voice-clips/narrator  "
  },
  {
   "name": "random",
   "ok": true,
   "what": "line with 20 % failures and 700 ms delay (seed 5): the first lesson is finished",
-  "more": "34 s, longest standstill 13 s, wrong answers stored 0 "
+  "more": "34 s, longest standstill 14 s, wrong answers stored 0 "
  },
  {
   "name": "waiting",
   "ok": true,
   "what": "pictures need 0 ms: from starting the lesson to its first word",
-  "more": "0.8 s; 0.1 s no lesson, 0 buttons, no waiting sign > 0.8 s see, 2 buttons, no waiting sign"
+  "more": "1.6 s; 0.9 s no lesson, 8 buttons, no waiting sign > 1.4 s no lesson, 0 buttons, no waiting sign > 1.6 s see, 2 buttons, no waiting sign"
  },
  {
   "name": "waiting",
   "ok": true,
   "what": "pictures need 1000 ms: from starting the lesson to its first word",
-  "more": "2.5 s; 0.4 s no lesson, 0 buttons, no waiting sign > 1.0 s no lesson, 1 buttons, a waiting sign > 2.5 s see, 2 buttons, no waiting sign"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "pictures need 3000 ms: from starting the lesson to its first word",
-  "more": "6.6 s; 0.4 s no lesson, 0 buttons, no waiting sign > 1.0 s no lesson, 1 buttons, a waiting sign > 6.6 s see, 2 buttons, no waiting sign"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "pictures need 8000 ms: from starting the lesson to its first word",
-  "more": "6.3 s; 0.1 s no lesson, 0 buttons, no waiting sign > 0.8 s no lesson, 1 buttons, a waiting sign > 6.3 s see, 2 buttons, no waiting sign"
+  "more": "2.5 s; 0.2 s no lesson, 0 buttons, no waiting sign > 0.8 s no lesson, 1 buttons, a waiting sign > 2.5 s see, 2 buttons, no waiting sign"
  },
  {
   "name": "waiting",
   "ok": true,
   "what": "pictures need 20000 ms: from starting the lesson to its first word",
-  "more": "6.3 s; 0.1 s no lesson, 8 buttons, no waiting sign > 0.3 s no lesson, 0 buttons, no waiting sign > 0.8 s no lesson, 1 buttons, a waiting sign > 6.3 s see, 2 buttons, no waiting sign"
+  "more": "6.7 s; 0.5 s no lesson, 8 buttons, no waiting sign > 0.7 s no lesson, 0 buttons, no waiting sign > 1.2 s no lesson, 1 buttons, a waiting sign > 6.7 s see, 2 buttons, no waiting sign"
  },
  {
-  "name": "lostlesson",
-  "ok": false,
-  "what": "signal lost 1 s after the start, then the lesson of a road: he comes through",
-  "more": "100 s, standstill 8 s, asked in vain 15 files recap,,hub,false,,recap,,hub,false,perro,salta,agáchate,moneda,pisa,campo"
+  "name": "waiting",
+  "ok": true,
+  "what": "pictures need 8000 ms: from starting the lesson to its first word",
+  "more": "7.0 s; 0.9 s no lesson, 0 buttons, no waiting sign > 1.6 s no lesson, 1 buttons, a waiting sign > 7.0 s see, 2 buttons, no waiting sign"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "pictures need 3000 ms: from starting the lesson to its first word",
+  "more": "7.3 s; 1.1 s no lesson, 0 buttons, no waiting sign > 1.7 s no lesson, 1 buttons, a waiting sign > 7.3 s see, 2 buttons, no waiting sign"
+ },
+ {
+  "name": "waitsign",
+  "ok": true,
+  "what": "up: slow pictures: a sign, and its button leads out",
+  "more": ""
+ },
+ {
+  "name": "waitsign",
+  "ok": true,
+  "what": "side: slow pictures: a sign, and its button leads out",
+  "more": ""
  },
  {
   "name": "lostlesson",
   "ok": true,
   "what": "signal lost 12 s after the start, then the lesson of a road: he comes through",
-  "more": "42 s, standstill 2 s, asked in vain 8 files "
+  "more": "42 s, standstill 2 s, asked in vain 14 files "
+ },
+ {
+  "name": "written",
+  "ok": true,
+  "what": "no recording at all, up: the word is written, all inside the glass, the lesson ends, nothing is counted as heard",
+  "more": "road reached true, 28 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50"
+ },
+ {
+  "name": "written",
+  "ok": true,
+  "what": "no recording at all, side: the word is written, all inside the glass, the lesson ends, nothing is counted as heard",
+  "more": "road reached true, 26 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50"
+ },
+ {
+  "name": "written",
+  "ok": true,
+  "what": "no recording at all, small: the word is written, all inside the glass, the lesson ends, nothing is counted as heard",
+  "more": "road reached true, 26 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50"
+ },
+ {
+  "name": "lostguess",
+  "ok": null,
+  "what": "NOT FINISHED the scenario took more than 170 s"
  }
 ]

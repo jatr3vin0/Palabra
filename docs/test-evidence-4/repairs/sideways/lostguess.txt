@@ -1,0 +1,4 @@
+ok    [lostguess] the lesson of a road, he hears: he comes through 43 s, 24 answers, standstill 2 s
+ok    [lostguess] the lesson of a road, he guesses: he comes through 98 s, 25 answers, standstill 7 s
+ok    [lostguess] guesses do not make the lesson longer answers: 25, with sound 24
+network: 3 ok, 0 faults, 0 not finished, 1 scenarios, 100 s

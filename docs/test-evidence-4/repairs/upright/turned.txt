@@ -1,0 +1,36 @@
+ok    [armory568x320] armory 568x320, opened sideways from the map {"perSecond":0,"stage":[568,320],"painted":100,"forge":true}
+ok    [armory741x323] armory 741x323, opened sideways from the map {"perSecond":0,"stage":[741,323],"painted":100,"forge":true}
+ok    [armory750x393] armory 750x393, opened sideways from the map {"perSecond":0,"stage":[750,393],"painted":100,"forge":true}
+ok    [armory667x375] armory 667x375, opened sideways from the map {"perSecond":0,"stage":[667,375],"painted":100,"forge":true}
+ok    [armory844x390] armory 844x390, opened sideways from the map {"perSecond":0,"stage":[844,390],"painted":100,"forge":true}
+ok    [armory667x375] armory 667x375, one piece opened sideways {"perSecond":0,"stage":[667,375],"painted":100,"forge":true}
+ok    [armory741x323] armory 741x323, one piece opened sideways {"perSecond":0,"stage":[741,323],"painted":100,"forge":true}
+ok    [armory750x393] armory 750x393, one piece opened sideways {"perSecond":0,"stage":[750,393],"painted":100,"forge":true}
+ok    [armory568x320] armory 568x320, one piece opened sideways {"perSecond":0,"stage":[568,320],"painted":100,"forge":true}
+ok    [armory844x390] armory 844x390, one piece opened sideways {"perSecond":0,"stage":[844,390],"painted":100,"forge":true}
+ok    [armory750x393] armory 750x393, turned while it is open {"perSecond":0,"stage":[750,393],"painted":100,"forge":true}
+ok    [armory741x323] armory 741x323, turned while it is open {"perSecond":0,"stage":[741,323],"painted":100,"forge":true}
+ok    [armory568x320] armory 568x320, turned while it is open {"perSecond":0,"stage":[568,320],"painted":100,"forge":true}
+ok    [armory667x375] armory 667x375, turned while it is open {"perSecond":0,"stage":[667,375],"painted":100,"forge":true}
+ok    [armory844x390] armory 844x390, turned while it is open {"perSecond":0,"stage":[844,390],"painted":100,"forge":true}
+ok    [armory750x393] armory 750x393, turned and opened at once {"perSecond":0,"stage":[750,393],"painted":100,"forge":true}
+ok    [armory568x320] armory 568x320, turned and opened at once {"perSecond":0,"stage":[568,320],"painted":100,"forge":true}
+ok    [armory741x323] armory 741x323, turned and opened at once {"perSecond":0,"stage":[741,323],"painted":100,"forge":true}
+ok    [armory667x375] armory 667x375, turned and opened at once {"perSecond":0,"stage":[667,375],"painted":100,"forge":true}
+ok    [armory844x390] armory 844x390, turned and opened at once {"perSecond":0,"stage":[844,390],"painted":100,"forge":true}
+ok    [armory932x430] armory 932x430, opened sideways from the map {"perSecond":0,"stage":[932,430],"painted":100,"forge":true}
+ok    [armory1024x768] armory 1024x768, opened sideways from the map {"perSecond":0,"stage":[1024,768],"painted":100,"forge":true}
+ok    [armory1180x820] armory 1180x820, opened sideways from the map {"perSecond":0,"stage":[1180,820],"painted":100,"forge":true}
+ok    [overroad] armory over a running road 568x320 {"perSecond":0,"stage":[230,320],"painted":100,"forge":true}
+ok    [armory932x430] armory 932x430, one piece opened sideways {"perSecond":0,"stage":[932,430],"painted":100,"forge":true}
+ok    [armory1024x768] armory 1024x768, one piece opened sideways {"perSecond":0,"stage":[1024,768],"painted":100,"forge":true}
+ok    [armory1180x820] armory 1180x820, one piece opened sideways {"perSecond":0,"stage":[1180,820],"painted":100,"forge":true}
+ok    [overroad] armory over a running road 750x393 {"perSecond":0,"stage":[283,393],"painted":100,"forge":true}
+ok    [armory932x430] armory 932x430, turned while it is open {"perSecond":0,"stage":[932,430],"painted":100,"forge":true}
+ok    [armory1024x768] armory 1024x768, turned while it is open {"perSecond":0,"stage":[1024,768],"painted":100,"forge":true}
+ok    [armory1180x820] armory 1180x820, turned while it is open {"perSecond":0,"stage":[1180,820],"painted":100,"forge":true}
+ok    [overroad] armory over a running road 844x390 {"perSecond":0,"stage":[281,390],"painted":100,"forge":true}
+ok    [armory1024x768] armory 1024x768, turned and opened at once {"perSecond":0,"stage":[1024,768],"painted":100,"forge":true}
+ok    [armory932x430] armory 932x430, turned and opened at once {"perSecond":0,"stage":[932,430],"painted":100,"forge":true}
+ok    [armory1180x820] armory 1180x820, turned and opened at once {"perSecond":0,"stage":[1180,820],"painted":100,"forge":true}
+turned: 35 ok, 0 faults, 0 not finished, 9 scenarios, 41 s

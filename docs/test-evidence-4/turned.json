@@ -1,9 +1,9 @@
 [
  {
-  "name": "armory750x393",
+  "name": "armory568x320",
   "ok": true,
-  "what": "armory 750x393, opened sideways from the map",
-  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
+  "what": "armory 568x320, opened sideways from the map",
+  "more": "{\"perSecond\":0,\"stage\":[568,320],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory741x323",
@@ -12,10 +12,16 @@
   "more": "{\"perSecond\":0,\"stage\":[741,323],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory568x320",
+  "name": "armory750x393",
   "ok": true,
-  "what": "armory 568x320, opened sideways from the map",
-  "more": "{\"perSecond\":0,\"stage\":[568,320],\"painted\":100,\"forge\":true}"
+  "what": "armory 750x393, opened sideways from the map",
+  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
+ },
+ {
+  "name": "armory667x375",
+  "ok": true,
+  "what": "armory 667x375, opened sideways from the map",
+  "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory844x390",
@@ -26,7 +32,7 @@
  {
   "name": "armory667x375",
   "ok": true,
-  "what": "armory 667x375, opened sideways from the map",
+  "what": "armory 667x375, one piece opened sideways",
   "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
  },
  {
@@ -54,10 +60,10 @@
   "more": "{\"perSecond\":0,\"stage\":[844,390],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory667x375",
+  "name": "armory750x393",
   "ok": true,
-  "what": "armory 667x375, one piece opened sideways",
-  "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
+  "what": "armory 750x393, turned while it is open",
+  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory741x323",
@@ -72,10 +78,10 @@
   "more": "{\"perSecond\":0,\"stage\":[568,320],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory750x393",
+  "name": "armory667x375",
   "ok": true,
-  "what": "armory 750x393, turned while it is open",
-  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
+  "what": "armory 667x375, turned while it is open",
+  "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory844x390",
@@ -84,16 +90,10 @@
   "more": "{\"perSecond\":0,\"stage\":[844,390],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory667x375",
+  "name": "armory750x393",
   "ok": true,
-  "what": "armory 667x375, turned while it is open",
-  "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
- },
- {
-  "name": "armory741x323",
-  "ok": true,
-  "what": "armory 741x323, turned and opened at once",
-  "more": "{\"perSecond\":0,\"stage\":[741,323],\"painted\":100,\"forge\":true}"
+  "what": "armory 750x393, turned and opened at once",
+  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory568x320",
@@ -102,22 +102,22 @@
   "more": "{\"perSecond\":0,\"stage\":[568,320],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory750x393",
+  "name": "armory741x323",
   "ok": true,
-  "what": "armory 750x393, turned and opened at once",
-  "more": "{\"perSecond\":0,\"stage\":[750,393],\"painted\":100,\"forge\":true}"
- },
- {
-  "name": "armory844x390",
-  "ok": true,
-  "what": "armory 844x390, turned and opened at once",
-  "more": "{\"perSecond\":0,\"stage\":[844,390],\"painted\":100,\"forge\":true}"
+  "what": "armory 741x323, turned and opened at once",
+  "more": "{\"perSecond\":0,\"stage\":[741,323],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory667x375",
   "ok": true,
   "what": "armory 667x375, turned and opened at once",
   "more": "{\"perSecond\":0,\"stage\":[667,375],\"painted\":100,\"forge\":true}"
+ },
+ {
+  "name": "armory844x390",
+  "ok": true,
+  "what": "armory 844x390, turned and opened at once",
+  "more": "{\"perSecond\":0,\"stage\":[844,390],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory932x430",
@@ -138,6 +138,12 @@
   "more": "{\"perSecond\":0,\"stage\":[1180,820],\"painted\":100,\"forge\":true}"
  },
  {
+  "name": "overroad",
+  "ok": true,
+  "what": "armory over a running road 568x320",
+  "more": "{\"perSecond\":0,\"stage\":[230,320],\"painted\":100,\"forge\":true}"
+ },
+ {
   "name": "armory932x430",
   "ok": true,
   "what": "armory 932x430, one piece opened sideways",
@@ -154,6 +160,12 @@
   "ok": true,
   "what": "armory 1180x820, one piece opened sideways",
   "more": "{\"perSecond\":0,\"stage\":[1180,820],\"painted\":100,\"forge\":true}"
+ },
+ {
+  "name": "overroad",
+  "ok": true,
+  "what": "armory over a running road 750x393",
+  "more": "{\"perSecond\":0,\"stage\":[283,393],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory932x430",
@@ -174,16 +186,22 @@
   "more": "{\"perSecond\":0,\"stage\":[1180,820],\"painted\":100,\"forge\":true}"
  },
  {
-  "name": "armory932x430",
+  "name": "overroad",
   "ok": true,
-  "what": "armory 932x430, turned and opened at once",
-  "more": "{\"perSecond\":0,\"stage\":[932,430],\"painted\":100,\"forge\":true}"
+  "what": "armory over a running road 844x390",
+  "more": "{\"perSecond\":0,\"stage\":[281,390],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory1024x768",
   "ok": true,
   "what": "armory 1024x768, turned and opened at once",
   "more": "{\"perSecond\":0,\"stage\":[1024,768],\"painted\":100,\"forge\":true}"
+ },
+ {
+  "name": "armory932x430",
+  "ok": true,
+  "what": "armory 932x430, turned and opened at once",
+  "more": "{\"perSecond\":0,\"stage\":[932,430],\"painted\":100,\"forge\":true}"
  },
  {
   "name": "armory1180x820",

@@ -1,27 +1,45 @@
 [
  {
-  "name": "takenback",
-  "ok": false,
-  "what": "a write is taken back at the last moment: the older progress stays whole",
-  "more": "on the glass 1015, stored 900, words 50, told: true"
+  "name": "runs",
+  "ok": true,
+  "what": "held \"right\", nothing, finger lifted: he ran and he stands (at the first question of the road)",
+  "more": "12,167,167,167,165, asks to go on 0"
  },
  {
-  "name": "takenback",
+  "name": "runs",
   "ok": true,
-  "what": "room again: it is stored as usual",
-  "more": "900 -> 905"
+  "what": "held \"right\", hidden, finger lifted: he ran and he stands (at the first question of the road)",
+  "more": "12,167,167,167,166, asks to go on 0"
  },
  {
-  "name": "half",
+  "name": "firstroad300",
   "ok": true,
-  "what": "only one of three entries was written: nothing older is lost",
-  "more": "coins 915, words 60 -> 60, miles 100 -> 100"
+  "what": "finger lifted while the page was hidden: he does not run on by himself",
+  "more": "167 -> 167"
  },
  {
-  "name": "forbidden",
+  "name": "firstroad1200",
   "ok": true,
-  "what": "localStorage forbidden: the first lesson can be played",
-  "more": "road true "
+  "what": "finger lifted while the page was hidden: he does not run on by himself",
+  "more": "166 -> 166"
+ },
+ {
+  "name": "firstroad0",
+  "ok": true,
+  "what": "finger lifted while the page was hidden: he does not run on by himself",
+  "more": "166 -> 166"
+ },
+ {
+  "name": "runs",
+  "ok": true,
+  "what": "held \"right\", turned, finger lifted: he ran and he stands (at the first question of the road)",
+  "more": "12,167,167,167,165, asks to go on 0"
+ },
+ {
+  "name": "firstroad300",
+  "ok": true,
+  "what": "first road won, the phone dies 300 ms after the result, and once more right after the first reward",
+  "more": "road 1/1, coins 52 -> 52 -> 52, words 5 -> 5, chests owed 1 -> 0, opened 0 -> 1, back on the map true, goes on true "
  },
  {
   "name": "firstroad0",
@@ -36,10 +54,34 @@
   "more": "road 1/1, coins 52 -> 52 -> 52, words 5 -> 5, chests owed 1 -> 0, opened 0 -> 1, back on the map true, goes on true "
  },
  {
-  "name": "firstroad300",
+  "name": "takenback",
   "ok": true,
-  "what": "first road won, the phone dies 300 ms after the result, and once more right after the first reward",
-  "more": "road 1/1, coins 52 -> 52 -> 52, words 5 -> 5, chests owed 1 -> 0, opened 0 -> 1, back on the map true, goes on true "
+  "what": "a write is taken back at the last moment: the older progress stays whole",
+  "more": "on the glass 1015, stored 900, words 50, told: true"
+ },
+ {
+  "name": "half",
+  "ok": true,
+  "what": "only one of three entries was written: nothing older is lost",
+  "more": "coins 915, words 60 -> 60, miles 100 -> 100"
+ },
+ {
+  "name": "takenback",
+  "ok": true,
+  "what": "room again: it is stored as usual",
+  "more": "900 -> 905"
+ },
+ {
+  "name": "runs",
+  "ok": true,
+  "what": "held \"right\", alert, finger lifted: he ran and he stands (at the first question of the road)",
+  "more": "12,167,167,167,165, asks to go on 0"
+ },
+ {
+  "name": "forbidden",
+  "ok": true,
+  "what": "localStorage forbidden: the first lesson can be played",
+  "more": "road true "
  },
  {
   "name": "leave",

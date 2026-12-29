@@ -1,17 +1,5 @@
 [
  {
-  "name": "text-card",
-  "ok": true,
-  "what": "one card is a text",
-  "more": ""
- },
- {
-  "name": "negbox",
-  "ok": true,
-  "what": "a card in box -2",
-  "more": ""
- },
- {
   "name": "nan-card",
   "ok": true,
   "what": "a card without numbers",
@@ -30,9 +18,9 @@
   "more": ""
  },
  {
-  "name": "unknown-word",
+  "name": "text-card",
   "ok": true,
-  "what": "a word that is not in the game any more",
+  "what": "one card is a text",
   "more": ""
  },
  {
@@ -42,21 +30,21 @@
   "more": ""
  },
  {
+  "name": "negbox",
+  "ok": true,
+  "what": "a card in box -2",
+  "more": ""
+ },
+ {
+  "name": "unknown-word",
+  "ok": true,
+  "what": "a word that is not in the game any more",
+  "more": ""
+ },
+ {
   "name": "lesson-text",
   "ok": true,
   "what": "lesson is a text, not a list",
-  "more": ""
- },
- {
-  "name": "mastery-cut",
-  "ok": true,
-  "what": "the words are cut off in the middle",
-  "more": ""
- },
- {
-  "name": "lesson-num",
-  "ok": true,
-  "what": "lesson is a number",
   "more": ""
  },
  {
@@ -66,9 +54,33 @@
   "more": ""
  },
  {
+  "name": "lesson-num",
+  "ok": true,
+  "what": "lesson is a number",
+  "more": ""
+ },
+ {
+  "name": "mastery-cut",
+  "ok": true,
+  "what": "the words are cut off in the middle",
+  "more": ""
+ },
+ {
   "name": "mastery-gone",
   "ok": true,
   "what": "the words are gone, no copy",
+  "more": ""
+ },
+ {
+  "name": "coins-null",
+  "ok": true,
+  "what": "coins are null",
+  "more": ""
+ },
+ {
+  "name": "coins-text",
+  "ok": true,
+  "what": "coins are a text",
   "more": ""
  },
  {
@@ -84,9 +96,9 @@
   "more": "title page of a new player"
  },
  {
-  "name": "coins-text",
+  "name": "coins-neg",
   "ok": true,
-  "what": "coins are a text",
+  "what": "coins are negative",
   "more": ""
  },
  {
@@ -96,27 +108,9 @@
   "more": ""
  },
  {
-  "name": "coins-neg",
-  "ok": true,
-  "what": "coins are negative",
-  "more": ""
- },
- {
-  "name": "coins-null",
-  "ok": true,
-  "what": "coins are null",
-  "more": ""
- },
- {
   "name": "stars-null",
   "ok": true,
   "what": "stars are null",
-  "more": ""
- },
- {
-  "name": "plays-null",
-  "ok": true,
-  "what": "plays are null",
   "more": ""
  },
  {
@@ -126,27 +120,15 @@
   "more": ""
  },
  {
-  "name": "last-null",
-  "ok": true,
-  "what": "last is null",
-  "more": ""
- },
- {
-  "name": "gear-neg",
-  "ok": true,
-  "what": "armor of tier -1 and 2.5",
-  "more": ""
- },
- {
   "name": "gear-null",
   "ok": true,
   "what": "armor is null",
   "more": ""
  },
  {
-  "name": "gear-text",
+  "name": "plays-null",
   "ok": true,
-  "what": "armor tier is a text",
+  "what": "plays are null",
   "more": ""
  },
  {
@@ -156,15 +138,33 @@
   "more": ""
  },
  {
-  "name": "owned-missing",
+  "name": "last-null",
   "ok": true,
-  "what": "owned is a text",
+  "what": "last is null",
+  "more": ""
+ },
+ {
+  "name": "gear-text",
+  "ok": true,
+  "what": "armor tier is a text",
+  "more": ""
+ },
+ {
+  "name": "gear-neg",
+  "ok": true,
+  "what": "armor of tier -1 and 2.5",
   "more": ""
  },
  {
   "name": "owned-num",
   "ok": true,
   "what": "owned is a number",
+  "more": ""
+ },
+ {
+  "name": "owned-missing",
+  "ok": true,
+  "what": "owned is a text",
   "more": ""
  },
  {
@@ -180,15 +180,15 @@
   "more": ""
  },
  {
-  "name": "route-text",
-  "ok": true,
-  "what": "road stop is a text",
-  "more": ""
- },
- {
   "name": "route-frac",
   "ok": true,
   "what": "road stop 9.5",
+  "more": ""
+ },
+ {
+  "name": "route-text",
+  "ok": true,
+  "what": "road stop is a text",
   "more": ""
  },
  {
@@ -210,16 +210,22 @@
   "more": ""
  },
  {
+  "name": "gender-odd",
+  "ok": true,
+  "what": "gender 'x'",
+  "more": ""
+ },
+ {
+  "name": "gender-gone",
+  "ok": true,
+  "what": "gender is missing, progress is there",
+  "more": ""
+ },
+ {
   "name": "bag-text",
   "ok": true,
   "what": "the bag is a text",
   "more": ""
- },
- {
-  "name": "gender-odd",
-  "ok": false,
-  "what": "gender 'x'",
-  "more": "title page of a new player"
  },
  {
   "name": "bag-odd",
@@ -228,15 +234,15 @@
   "more": ""
  },
  {
-  "name": "gender-gone",
-  "ok": false,
-  "what": "gender is missing, progress is there",
-  "more": "title page of a new player"
- },
- {
   "name": "camp-odd",
   "ok": true,
   "what": "campfire on a road that does not exist",
+  "more": ""
+ },
+ {
+  "name": "lines-text",
+  "ok": true,
+  "what": "built sentences are a text",
   "more": ""
  },
  {
@@ -255,12 +261,6 @@
   "name": "exams-text",
   "ok": true,
   "what": "exams are a text",
-  "more": ""
- },
- {
-  "name": "lines-text",
-  "ok": true,
-  "what": "built sentences are a text",
   "more": ""
  },
  {
@@ -288,27 +288,27 @@
   "more": ""
  },
  {
-  "name": "engage-pending",
-  "ok": true,
-  "what": "owed chests are a text",
-  "more": ""
- },
- {
   "name": "engage-pending2",
   "ok": true,
   "what": "an owed chest is null",
   "more": ""
  },
  {
-  "name": "engage-revealed",
+  "name": "engage-pending",
   "ok": true,
-  "what": "an opened chest with a word that does not exist",
+  "what": "owed chests are a text",
   "more": ""
  },
  {
   "name": "engage-pending3",
   "ok": true,
   "what": "an owed chest of an unknown kind",
+  "more": ""
+ },
+ {
+  "name": "engage-revealed",
+  "ok": true,
+  "what": "an opened chest with a word that does not exist",
   "more": ""
  },
  {
@@ -324,16 +324,16 @@
   "more": ""
  },
  {
+  "name": "engage-miles-inf",
+  "ok": true,
+  "what": "miles are 1e9",
+  "more": ""
+ },
+ {
   "name": "engage-visitor",
   "ok": true,
   "what": "an unknown visitor",
   "more": ""
- },
- {
-  "name": "engage-miles-inf",
-  "ok": false,
-  "what": "miles are 1e9",
-  "more": "answers: page.evaluate: RangeError: Maximum call stack size exceeded "
  },
  {
   "name": "engage-days",
@@ -366,15 +366,21 @@
   "more": ""
  },
  {
+  "name": "events-null",
+  "ok": true,
+  "what": "the diary holds null",
+  "more": ""
+ },
+ {
   "name": "signs-odd",
   "ok": true,
   "what": "the animals are a list, who = 7",
   "more": ""
  },
  {
-  "name": "events-null",
+  "name": "who-ghost",
   "ok": true,
-  "what": "the diary holds null",
+  "what": "who = 3, but there is no third player",
   "more": ""
  },
  {
@@ -387,12 +393,6 @@
   "name": "mode-odd",
   "ok": true,
   "what": "pv-mode is not JSON",
-  "more": ""
- },
- {
-  "name": "who-ghost",
-  "ok": true,
-  "what": "who = 3, but there is no third player",
   "more": ""
  },
  {

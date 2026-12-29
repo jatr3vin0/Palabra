@@ -1,11 +1,5 @@
 [
  {
-  "name": "w0r0",
-  "ok": true,
-  "what": "0 words, stop 1: all 55 games start",
-  "more": "0 throw: "
- },
- {
   "name": "w6r0",
   "ok": true,
   "what": "6 words, stop 1: all 55 games start",
@@ -21,6 +15,12 @@
   "name": "w21r1",
   "ok": true,
   "what": "21 words, stop 2: all 55 games start",
+  "more": "0 throw: "
+ },
+ {
+  "name": "w0r0",
+  "ok": true,
+  "what": "0 words, stop 1: all 55 games start",
   "more": "0 throw: "
  },
  {

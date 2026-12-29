@@ -1,0 +1,75 @@
+ok    [save-v03] v03, a third of the road: today's program takes it over hook 24; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [save-v02] v02, a third of the road: today's program takes it over hook 22; words with an own card 272 -> 270, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [save-v06] v06, a third of the road: today's program takes it over hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [save-v05] v05, a third of the road: today's program takes it over hook 39; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [save-v04] v04, a third of the road: today's program takes it over hook 27; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [save-v02] v02, one stop before the end: today's program takes it over hook 22; words with an own card 837 -> 805, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [save-v05] v05, one stop before the end: today's program takes it over hook 39; words with an own card 4563 -> 4563, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [save-v03] v03, one stop before the end: today's program takes it over hook 24; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [save-v06] v06, one stop before the end: today's program takes it over hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [save-v04] v04, one stop before the end: today's program takes it over hook 27; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [save-v02] v02, complete, every word: today's program takes it over hook 22; words with an own card 858 -> 826, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [save-v03] v03, complete, every word: today's program takes it over hook 24; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [save-v05] v05, complete, every word: today's program takes it over hook 39; words with an own card 5000 -> 5000, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [save-v04] v04, complete, every word: today's program takes it over hook 27; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [save-v06] v06, complete, every word: today's program takes it over hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [save-v07] v07, a third of the road: today's program takes it over hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+ok    [plain] the update comes in the middle: game coins 3333 -> 3333, words 50 -> 50, first start new, second new
+ok    [save-v07] v07, one stop before the end: today's program takes it over hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+ok    [fullcache] v07: 200000 bytes free for the update's cache, the line is good: the new program runs four starts online: NEW NEW NEW NEW, in use 22013 KB
+ok    [fullcache] v07: … and without signal a whole game opens NEW
+ok    [save-v07] v07, complete, every word: today's program takes it over hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+ok    [plain] the update comes in the middle: lesson coins 3333 -> 3333, words 51 -> 51, first start new, second new
+ok    [halfback] half an upload, the game is in the phone: it opens at once, later the new one first OLD in 972 ms, then NEW
+ok    [oldagain] v07: slow line at the update, then the new program, then no signal: the new program stays slow OLD, online NEW, without signal NEW; the girl (77 coins) then plays as: girl 77; caches {"shell-f030c0d648":["/app.webmanifest","/assets/quest-BaXDFVZX.css","/assets/quest-Cu0lb08r.js","/assets/road.gen-CCCq31cf.js","/"],"used-f030c0d648":[],"shell-52f31564e0":["/app.webmanifest","/assets/quest-DVKDAFLR.js"
+ok    [fullcache] now: 1000 bytes free for the update's cache, the line is good: the new program runs four starts online: NEW NEW NEW NEW, in use 24402 KB
+ok    [fullcache] now: … and without signal a whole game opens OLD
+ok    [plain] the update comes in the middle: armory coins 1007 -> 1007, words 50 -> 50, first start new, second new
+ok    [twotabs] old window of v07 next to the new program: the newer progress stays new window NEW, coins 8888 -> 8889, road 14 -> 14
+ok    [halfway] v07: update half loaded, then no signal: the game still opens first start NEW, without signal NEW, opens true, a road opens as a level of the platformer after 36 s
+ok    [halfway] …and the road onward can be walked opens as a level of the platformer after 36 s
+ok    [plain] the update comes in the middle: exam coins 3333 -> 3333, words 50 -> 50, first start new, second new
+ok    [fullcache] now: 200000 bytes free for the update's cache, the line is good: the new program runs four starts online: NEW NEW NEW NEW, in use 24403 KB
+ok    [fullcache] now: … and without signal a whole game opens OLD
+ok    [twotabs] old window of v06 next to the new program: the newer progress stays new window NEW, coins 8888 -> 8888, road 14 -> 14
+ok    [oldagain] v06: slow line at the update, then the new program, then no signal: the new program stays slow OLD, online NEW, without signal NEW; the girl (77 coins) then plays as: girl 77; caches {"shell-c8b1c1c338":["/app.webmanifest","/assets/quest-Bqv7SiGa.css","/assets/quest-CQmjm50p.js","/assets/road.gen-B7K0Xs5x.js","/"],"used-c8b1c1c338":[],"shell-52f31564e0":["/app.webmanifest","/assets/quest-DVKDAFLR.js"
+ok    [plain] the update comes in the middle: road coins 3333 -> 3333, words 50 -> 50, first start new, second new
+ok    [halfway] v07: update half loaded, then no signal, and the browser's own cache was cleaned: the game still opens first start NEW, without signal NEW, opens true, a road opens as a level of the platformer after 16 s
+ok    [halfway] …and the road onward can be walked opens as a level of the platformer after 16 s
+ok    [twotabs] old window of now next to the new program: the newer progress stays new window NEW, coins 8888 -> 8889, road 14 -> 14
+ok    [plain] the update comes in the middle: who plays coins 1007 -> 1007, words 50 -> 50, first start new, second new
+ok    [conflict] both stores: small store newer, second room older coins 900, expected 900
+ok    [conflict] both stores: only the second room coins 700, expected 700
+ok    [conflict] both stores: only the second room, but the note says nothing is there coins 700, expected 700
+ok    [conflict] both stores: the note is missing coins 700, expected 700
+ok    [half] half an upload: the program is missing for 25 s: he gets in by himself opens true after 29 s, page asked 5 times, text on the page: "🪙 1007
+🎓 A0 · 📚 42
+🎯
+⚙️
+🗺️
+📖
+🏆
+🥾 10
+▶︎"
+ok    [noprogram] up: the program is missing: a sign and a button
+ok    [half] half an upload: the program comes after 3 s: he gets in by himself opens true after 4 s, page asked 3 times, text on the page: "🪙 1007
+🎓 A0 · 📚 42
+🎯
+⚙️
+🗺️
+📖
+🏆
+🥾 10
+▶︎"
+ok    [copyhelps] one word card is null, a whole copy of today exists: the game comes back by itself opens in three starts: 1 1 1; copies in the store: -|2026-12-29, -|last
+ok    [halfway] now: update half loaded, then no signal: the game still opens first start NEW, without signal OLD, opens true, a road opens after 6 s
+ok    [halfway] …and the road onward can be walked opens after 6 s
+ok    [noprogram] up: as soon as it is there the game opens by itself
+ok    [oldagain] now: slow line at the update, then the new program, then no signal: the new program stays slow OLD, online NEW, without signal NEW; the girl (77 coins) then plays as: girl 77; caches {"shell-52f31564e0":["/app.webmanifest","/assets/quest-DVKDAFLR.js","/assets/quest-Dqkxp88Z.css","/assets/road.gen-BSRCKdSv.js","/whole","/"],"used-52f31564e0":[],"shell-d07c6d7d9c":["/","/app.webmanifest","/assets/quest
+ok    [noprogram] up: the sign is gone then
+ok    [noprogram] side: the program is missing: a sign and a button
+ok    [halfway] now: update half loaded, then no signal, and the browser's own cache was cleaned: the game still opens first start NEW, without signal OLD, opens true, a road opens after 6 s
+ok    [halfway] …and the road onward can be walked opens after 6 s
+ok    [noprogram] side: as soon as it is there the game opens by itself
+ok    [noprogram] side: the sign is gone then
+updates: 58 ok, 0 faults, 0 not finished, 16 scenarios, 128 s

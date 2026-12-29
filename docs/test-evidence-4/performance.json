@@ -3,7 +3,7 @@
   "name": "speedfreshB",
   "ok": true,
   "what": "fresh, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
-  "more": "51 / "
+  "more": "57,56,55 / 62,59,58"
  },
  {
   "name": "speedfreshB",
@@ -12,39 +12,39 @@
   "more": ""
  },
  {
-  "name": "speedadvancedB",
+  "name": "speedadvancedA",
   "ok": true,
   "what": "advanced, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
-  "more": " / "
+  "more": "62,51 / 112,91,75"
  },
  {
-  "name": "speedadvancedB",
+  "name": "speedadvancedA",
   "ok": true,
   "what": "advanced: no errors",
   "more": ""
  },
  {
-  "name": "speedwords5000B",
+  "name": "speedfullarmorA",
   "ok": true,
-  "what": "words5000, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
-  "more": "89,76,52 / 81"
+  "what": "fullarmor, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": "92,74,69 / 85,78,66"
  },
  {
-  "name": "speedwords5000B",
+  "name": "speedfullarmorA",
   "ok": true,
-  "what": "words5000: no errors",
+  "what": "fullarmor: no errors",
   "more": ""
  },
  {
-  "name": "speedfullarmorB",
+  "name": "speedwords5000A",
   "ok": true,
-  "what": "fullarmor, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
-  "more": " / "
+  "what": "words5000, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": "80,58,58 / 104,85,72"
  },
  {
-  "name": "speedfullarmorB",
+  "name": "speedwords5000A",
   "ok": true,
-  "what": "fullarmor: no errors",
+  "what": "words5000: no errors",
   "more": ""
  },
  {
@@ -55,14 +55,14 @@
  },
  {
   "name": "long",
-  "ok": false,
+  "ok": true,
   "what": "nothing piles up between the 10th and the last round",
-  "more": "heap 21 -> 27 MB, listeners 876 -> 1399, nodes 860 -> 1130, audio 1 -> 1, canvases 74 -> 81 MB, pictures 231 -> 468 MB"
+  "more": "heap 21 -> 26 MB, listeners 266 -> 269, nodes 642 -> 749, audio 1 -> 1, canvases 74 -> 81 MB, pictures 96 -> 157 MB"
  },
  {
   "name": "switching",
   "ok": true,
   "what": "30 changes of player with a new start: always the right one, not slower",
-  "more": "first 3141,3365,2846 ms, last 1686,3300,1694 ms, wrong 0, {\"heapMB\":16,\"nodes\":532,\"listeners\":327,\"docs\":1}"
+  "more": "first 3474,3424,2748 ms, last 1727,1447,1372 ms, wrong 0, {\"heapMB\":16,\"nodes\":533,\"listeners\":284,\"docs\":1}"
  }
 ]
