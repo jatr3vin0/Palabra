@@ -14,9 +14,9 @@ Within a tier start with the first encounter. No confirmed unrecoverable progres
 |Severity|Where to look first|Why|
 |---|---|---|
 |High • opening|[B1–B5](#highest-child-impact), [five opening profiles](#five-repeat-openings-and-the-handoff-to-the-first-road), [G1](#game-inventory-at-small-phone-size), [G5](#stops-13-help-in-play-and-transitions)|Direction vs answer conflict, taps vs holds, silent guessing, correction timing and apparent perfect scores on loss.|
-|High • access and recovery|[B11–B12](#shared-checkpoint-and-accessibility-findings), [S1](#launch-settings-and-player-selection), [F1](#family-controls-and-error-recovery), [E1](#examinations-and-deeper-menu-tests)|Two invisible uses, nonvisual controls, obscured settings, scope of erasure, exam result a child cannot act on.|
+|High • access and recovery|[B11–B12](#shared-checkpoint-and-accessibility-findings), [S1](#launch-settings-and-player-selection), [F1](#family-controls-and-error-recovery), [E1](#examinations-and-deeper-menu-tests), [H2](#android-size-games-and-sideways-teaching-cards)|Two invisible uses, nonvisual controls, obscured settings, scope of erasure, exam result a child cannot act on, overlapping help controls.|
 |Medium • navigation and motivation|[B6–B9](#highest-child-impact), [M1–M3](#stations-and-route), [R1–R3](#armor-food-and-rewards), [R4](#small-android-comparison-and-target-measurements), [P1–P3](#progress-learning-statistics-mission-picker-league-rest-letter-and-album), [V1 and V3](#villages-story-and-final-destination)|Find the next town, see the next achievable reward and understand which goals are open.|
-|Medium • interaction|[Ranked roads](#ten-paths-to-improve-first), [B13](#shared-checkpoint-and-accessibility-findings), S2–S3, F2, G2–G4, G6–G7, E2|Foreground overlaps, difference between practice and test, control clarity, information density.|
+|Medium • interaction|[Ranked roads](#ten-paths-to-improve-first), [B13](#shared-checkpoint-and-accessibility-findings), S2–S3, F2, G2–G4, G6–G9, H1, E2–E3|Foreground overlaps, difference between practice and test, control clarity, information density.|
 |Low or unconfirmed|B10, V2, [optional room frames](#browser-checkpoint-and-optional-room-inspection), [movement tests](#independent-adverse-input-tests-across-the-40-routes)|Cold start and rendering delays, secondary prompts, art and motion concerns requiring human verification.|
 
 ## Highest child impact
@@ -188,7 +188,7 @@ Ten exits. Same driver, shared sources and frame legend.
 39. R1–3 water removes the solid route. R3 dark hero looks submerged upright and sideways. Highlight head and shoulders, preserve the glowing skyline. Gate before R4 is real here.
 40. R0–4 pale gold on gold makes the progress line and coins harder to read than in 13 or 17. Deepen the sky behind the line. Gate composition is a strong payoff.
 
-**Sweep reconciliation.** 40/40 exits each way. 564 tiles including five base sections for each path both ways, four mirror views, 80 first questions and 80 gates. All observed room markers had corresponding frames. Same seed means **880 matched choices, zero deliberate word misses** despite the configured sideways slip chance. Jump-omission counters 159 upright and 157 sideways. The 19 six-second cue gaps were on 3, 4, 8, 10, 13, 15. They resolved. Gaps in the cue log alone do not establish deadlocks. All 160 camp registrations logged. Reproduce aggregate with summarize.py.
+**Sweep reconciliation.** 40/40 exits each way with the diagnostic driver. 564 tiles including five base sections for each path both ways, four mirror views, 80 first questions and 80 gates. All observed room markers had corresponding frames. Same seed means **880 matched choices, zero deliberate word misses** despite the configured sideways slip chance. Jump-omission counters 159 upright and 157 sideways. The 19 six-second cue gaps were on 3, 4, 8, 10, 13, 15. They resolved. Gaps in the cue log alone do not establish deadlocks. All 160 camp registrations logged. Reproduce aggregate with summarize.py.
 
 ### Ten paths to improve first
 
@@ -445,4 +445,31 @@ In this second set the chest and stars stand out most on 6, 12 and 28. The blue 
 - **B2 and B12.** At the opening of path 1 both trials started with left illuminated. Six quick touch taps moved forward but left lateral position at exactly 0. A 1-second mouse pointer hold on the same zone moved to −1.663 and −1.666 engine units. Both times the rendered control was role img, tabIndex −1. This demonstrates a transfer problem for very quick taps. It does not determine the shortest human press that will work.
 - **S1 and S2.** At 375 × 560 the four Spanish labels measured 12 px beyond their boxes, English 25 px beyond. All seven animal names extended 4 px below the button. No corresponding lower overflow in the other three settings views. Text measurements are distances from the top and bottom edges. Ignore hidden nodes with zero rectangles.
 - **M3 and P1.** Revisit the world after route 40, choose stop 2 and tap ¡Vamos! The visible target's center was accessible in all four tests. After 5.1 s each displayed the correct stop 2 card with three choices and retained furthest route 40. Exiting the trip early or seeing an intermediate town after 950 ms does not establish a wrong destination. map.ts travelTo runs up to three simulation seconds. Repeated level labels still appear in the learning panel.
-- **Chest.** Wait for entrance, tap the center of Abrir. Genial appeared on all eight trials, including 860 × 370. The early Al failure did not persist. The celebration and three-star reveal are strengths. Keep the child in control of dismissing the reward.
+- **Chest.** Wait for entrance, tap the center of Abrir. Genial appeared on all eight trials, including 860 × 370. The early Al failure did not persist. The celebration and reward reveal are strengths. Keep the child in control of dismissing the reward.
+
+### H2 across the full Help inventory
+
+[Small Chromium](test-evidence-3/help-c.jpg) · [small WebKit](test-evidence-3/help-w.jpg) · [all 110 measurements](test-evidence-3/help.json). cards.cjs opens Help for each game immediately after direct entry. Each word record contains the displayed Spanish label, horizontal overlap in CSS px with the rabbit while their vertical bounds intersect, center-hit result and left edge. Again measures separation or overlap after 680 ms, center-hit and modal presence. With English on, affected four-card rows all contain letra with the long gloss “letter (of the alphabet)”.
+
+|Game and covered instruction|Chromium 640 × 320|WebKit 667 × 300|
+|---|---:|---:|
+|Adivina · abre|23 px|6 px|
+|Ahorcado · el globo|25 px|8 px|
+|Crucigrama · sube|24 px|7 px|
+
+The same three overlaps persisted on remeasurement. Deletrea had a further 2 px initial intersection on Chromium only, no demonstrated input loss. All three affected cards retained a usable center. The Frases modal covered the underlying controls in both immediate launches. No other center obstruction in this set. Check actual taps separately.
+
+## What to retain
+
+1. **Characters reacting immediately to a choice.** The two poses, palette and check make experimenting safe even without reading. Blind 002–004.
+2. **The opening hand, star and animated action.** A short example communicates a verb through motion. Keep it, then ask for the same gesture the road will require. Blind 006–013.
+3. **The big illustrations and check/X correction.** A novice can tell what was correct even without hearing. The album's focused picture is an especially good way to revisit a learned object. Blind 023–028 and settled A2.
+4. **Physical reward moments.** Opening the lid and watching the smith equip boots make a change evident. Settled F1–F4 and repeat chest tiles. Keep the child's control over the reveal.
+5. **Landmarks and reasons to return.** The library, distant cross, torch-lit gorge and city lights establish place on 6, 13, 17 and 39. Earlier towns and varied replay remain available after finishing.
+
+## Scope of the evidence
+
+- Captures, event counts and simulated traces are separated above. All recorded player profiles and numbers come from isolated test data. No real family, child, device owner or account was studied. No production file changes, new art or audio, real purchase or release. The sole branch for this report is codex-test-3.
+- Each road has two exit traces and images for each observed main room or section. A frame is a sample of a changing room. Optional room entry and return were checked separately. This cannot certify every moment of every animation, every wave, older alternate chapters, or every combination of simultaneous faults. Scripted inputs use knowledge a first-time learner lacks. The blind run did not reach the end of the first road. There is no end-to-end, unaided novice completion of all 40 or live listening study here.
+- The inventory covers the seven base states, current 41 stops, nine villages, 55 games, five official exams, major panels and the listed overlays. Fixtures deliberately separate learning level, game level, armor and world completion. Evidence covers representative combinations, not the full Cartesian product of screen, inventory, level, player and phone. Opening a menu or measuring a rectangle does not certify all child actions. In particular, not every replay level, every individual learning card, every mission topic's gameplay, every rare error or every optional prompt received a tap, result and reopening. No destructive family action, backup file interchange or live external account action.
+- Highest-value remaining verification is a clean iPhone Safari trial with audible speech, including a short-screen phone with browser controls, orientation during the first house and interruption by audio focus loss. Follow with a real Android handset, one-thumb and two-thumb play, VoiceOver and switch input, slow readers, color-deficient users and controlled motion/flash measurement. Verify B1, B2, B3, B4, B11, B12, S1 and H2 before expanding content. Evaluate the family wording without risking actual saves.
