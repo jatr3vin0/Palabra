@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 18. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 21. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -30,3 +30,7 @@ Verified on disposable browsers. [Screenshots and measurements](https://github.c
 - B1 verified · the first change caused the existing continuous-control walker to stall in all four first-road traces. The second commit limits buffering to an actual tap under 160 ms and restores continuous press handling. Repeated `node scripts/inspect/test-3/roads.cjs 1 2` in WebKit. All four now arrive at task 24 using visible controls, including slips. See 01p, 01l, 02p, 02l JSON and choice images in repairs. B2 also rechecked independently. The walker uses a simulated clock and picture memory.
 - B8 medium and R1 medium · Armory.tsx used an unbacked title and a fixed stack taller than the board. Bounded the wide stack, marked the preview and cross prerequisite. Verified six pieces including the final hammer at 375 / 667 / 640, see *-belt, locked. R4 medium · previously unnamed dots, empty forge and hammer controls now expose the stage, destination or reason.
 - R2 medium · Bakery.tsx used a remote colour pulse. The price control shows the shortfall at the food. All three purchases declined with local indication at zero; *-pan. R3 medium · EngageUI.tsx used the same chest for different rewards with a small feather. Now shows the album’s ink resource and card destination for ink. See 375-reward versus 667-reward (gear). No change to grant amounts. Run `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs town`. Captions and map tests follow separately.
+
+## Results and retries · 1558f6a9
+
+- B5 high · ResultPage.tsx was interpreting the number of words collected as distance to the next star. The underlying values still feed game accounting. Road losses now display actual response counts. G6 medium · unrelated rival value initially hidden behind its own flag button. B11 verified · the green retry shows two uses and at most two stars. Rewind separately starts a full run. All three layouts rendered zero correct and four errors in *-loss, two fire uses and a working full retry. Run `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs loss`. The test replaces the diagnostic completion outcome and supplies four misses and a fire, then uses actual settlement and taps the alternate action. No natural-loss claim. G7 medium · review cards already sorted by misses, added a noncolour retry badge. Follow-up pending.
