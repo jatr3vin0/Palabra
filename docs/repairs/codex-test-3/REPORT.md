@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 12. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 18. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -24,3 +24,9 @@ Verified on disposable browsers. [Screenshots and measurements](https://github.c
 - B1 high · conflicting arrows at a fork. link.ts passes shuffled pictures without correctness to native position buttons in PathGame.tsx. B13 medium · eye badge marks visible help. Further checks pending. B11 high · added remaining attempts and two-star limit in QuestApp.tsx, a separate full-run option on loss and non-colour fire marks. Checked host rules at all 80 fires including new full-run starts and preserved uses in fire-proof.json. Remaining visual verification pending.
 - Run `bun scripts/inspect/test-3/rules.cjs` after stress.cjs, `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs movement` and `SILENT=1 WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs road`. SILENT simulates speech completion without output. The earlier 28-step player timed out before the choice, a 36-poll limit ended at 14/16 and one live-audio WebKit tab crashed. The mixed-deck player now waits up to 140 polls. No generated road changes.
 - Worker 1 pushed 997526c3 during exam work, including manual exam completion, per-skill thresholds, report duration, question clearing and draft recovery. To avoid duplicating those changes, E3 is owned by Worker 1. Their Meet.tsx lookup change is independent. Retain both during integration.
+
+## Held controls and commerce · bd0e7582 and 5b4b0146
+
+- B1 verified · the first change caused the existing continuous-control walker to stall in all four first-road traces. The second commit limits buffering to an actual tap under 160 ms and restores continuous press handling. Repeated `node scripts/inspect/test-3/roads.cjs 1 2` in WebKit. All four now arrive at task 24 using visible controls, including slips. See 01p, 01l, 02p, 02l JSON and choice images in repairs. B2 also rechecked independently. The walker uses a simulated clock and picture memory.
+- B8 medium and R1 medium · Armory.tsx used an unbacked title and a fixed stack taller than the board. Bounded the wide stack, marked the preview and cross prerequisite. Verified six pieces including the final hammer at 375 / 667 / 640, see *-belt, locked. R4 medium · previously unnamed dots, empty forge and hammer controls now expose the stage, destination or reason.
+- R2 medium · Bakery.tsx used a remote colour pulse. The price control shows the shortfall at the food. All three purchases declined with local indication at zero; *-pan. R3 medium · EngageUI.tsx used the same chest for different rewards with a small feather. Now shows the album’s ink resource and card destination for ink. See 375-reward versus 667-reward (gear). No change to grant amounts. Run `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs town`. Captions and map tests follow separately.
