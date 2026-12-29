@@ -26,7 +26,7 @@ export class ArmoryStage {
   private flash = 0;
   constructor(public look: HeroLook) {}
   /** The size of the page in its own units, and where he stands on it. */
-  place(W: number, H: number, cx: number, feet: number, tall: number): void { this.W = W; this.H = H; this.cx = cx; this.feet = feet; this.k = tall / 150; }
+  place(W: number, H: number, cx: number, feet: number, tall: number): void { this.W = W; this.H = H; this.cx = cx; this.feet = feet; this.k = Math.max(60, tall) / 150; } // (a page too small for him: he stands small, but the hall is never empty)
   /** Touched: he hops, his armor flashes. */
   hop(): void { if (this.joy < 0.7 || this.show) return; this.joy = 0; sfx("jump"); }
   start(s: Show, done: () => void): void { this.pick = null; this.joy = 9; this.show = { ...s, t: 0, done }; }
