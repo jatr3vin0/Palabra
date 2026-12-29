@@ -1,14 +1,26 @@
-STATUS: IN PROGRESS
+STATUS: READY FOR CLAUDE
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6.
+Starting commit: cb5114313fc8811db2dae185b7e0b58c53b890fd on origin/path-link. The repair follow-up started at 468bba0f32ebaa999633d43b0b058e3f1c6e581e.
 
-Total findings tracked here: 29 groups. 19 verified fixes and 10 verified design improvements. Final full regression running. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Final code commit: [d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6](https://github.com/jatr3vin0/Palabra/commit/d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6). Final worker commit including evidence: [0911e8371507e06304b09331dad8fa84e367b9e8](https://github.com/jatr3vin0/Palabra/commit/0911e8371507e06304b09331dad8fa84e367b9e8).
+
+Total findings and verified repairs: **29 groups addressed and verified**. Ten initial defects, nine follow-up defects and ten usability improvements. Multiple games affected by one shared cause are grouped together. The separate risk observations and other workers’ fixes below are outside that count.
+
+Outstanding critical problems: None confirmed. Native Apple performance, browser chrome, safe areas, actual simultaneous gestures and audio interruptions still need device testing.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
-ACTION REQUIRED FROM CLAUDE: Review only codex-test-2 for these fixes. Preserve Worker 3’s independent brain, chimes and title work. Run a native Apple performance and audio check. This checkout runs Linux WebKit and Chromium.
+ACTION REQUIRED FROM CLAUDE: Review codex-test-2. Integrate the shared layout changes alongside the language, title and road changes listed below. Preserve Worker 1’s picture installation. Check audio interruptions, gestures, safe areas and frame pacing on an Apple device. This checkout used Linux Playwright WebKit and Chromium.
 
 [Full audit, visual scores, comparative frames and commands](https://github.com/jatr3vin0/Palabra/blob/codex-test-2/docs/TEST-REPORT-2.md) · [Evidence root](https://github.com/jatr3vin0/Palabra/tree/codex-test-2/docs/test-evidence-2) · [Test drivers](https://github.com/jatr3vin0/Palabra/tree/codex-test-2/scripts/inspect/test-2)
+
+## Final verification
+
+* [Raw final checks](https://github.com/jatr3vin0/Palabra/tree/codex-test-2/docs/test-evidence-2/guard-release) on d56c968f. TypeScript and Vite passed. 8,582/8,582 simulated contract cases passed, 4,291 in each orientation. All 550 distinct levels won both ways. The extra fixed Comecocos 9 route won twice. All 330 full headers passed.
+* Three consecutive rounds passed the new armor checks, 36 synchronized arcade spends, 12 full-size road flashes and 72 notice checks. Seven extra Justa trials passed 28/28. The last two rounds found no new significant defect in those scenarios.
+* Personally inspected six additional WebKit sheets on the final build. All 60 sampled frames loaded with 180 measured answer plates and no flags. Six stock tap probes and eight probes with the actual action sequence recorded 26 correct and zero wrong answers. They are short, instrumented tests. The original 165 real-time sessions and two full visual sweeps are documented separately by version. There was no new 165-session matrix on d56c968f.
+* Reviewed the 26-file production diff and checked the list below against Git. The only production changes after the 7411b7d3 sweep are Carrera camera extents and the timing of charge feedback. No evidence of a rule, persistence or content regression. Recovery after every distinct boss attack, checkpoint distances, player engagement gaps and physical device behavior remain incompletely measured.
+* Showcase Piedras, Ladrillos, Frases, Honda and Flipper. The design section lists all ten lowest-scoring games. Baseline grades and the individual 55-game assessments are in the full audit.
 
 ## Gameplay repairs
 
@@ -42,7 +54,7 @@ Evidence names below correspond to directories under the evidence root. Each row
 
 ## Design repairs
 
-All ten are medium usability findings at 76db7233. Verified the visible changes at 30864a40. See focus-before, focus-after, focus-final and the creative comparison in the full audit. Scores describe the original builds. No claim of a change in player preference.
+All ten are medium usability findings scored at 76db7233. Implemented and verified the visible changes at 30864a40. See focus-before, focus-after, focus-final and the creative comparison in the full audit. Scores describe the original builds. No claim of a change in player preference.
 
 * **Adivina** (codes.ts) In 9/36 samples the pending or recovering lever now has a visible wait arc instead of an actionable pair of keys. The handle has a stronger outline. Both penalty runs finished 8/8 in 38 s.
 * **Buscaminas** (survey.ts) A selected open number brackets unopened neighbors. One captured example on the left of board 2. The marks use only public cell state and do not identify mines. The open cells differ in this pair.
@@ -57,7 +69,7 @@ All ten are medium usability findings at 76db7233. Verified the visible changes 
 
 ## Secondary observations and boundaries
 
-* Medium · First-visit portraits were blank while sprites loaded. Worker 3 already reports B10 fixed. Preserve PilgrimChoice there. Their G3 shape contrast and our Simón timing cues are complementary. Recheck both after integration.
+* Medium · First-visit portraits were blank while sprites loaded. Worker 3 reports [B10 fixed](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-3/REPORT.md) on their branch at eaab8ba4. No duplicate edit here. Preserve PilgrimChoice there. Their G3 shape contrast and our Simón timing cues are complementary. Recheck both after integration.
 * Medium · Defensor, Selva and Justa were slow on software WebKit. Reduced terrain strokes for Defensor, no stable device speedup proven. See frames.jsonl and follow-2. Native Safari, audio interruptions and actual device safe areas remain unmeasured.
 * Medium · Comecocos 7 had one random late loss among 8,582 initial release checks. 120 retries passed. Six difficult seeded routes reproduced on both builds. Laberinto 8 and Nieve 10 can lose after a deliberate pause. The former recovered 7/10 using the existing power. No deterministic lock or rule error shown. See release and finish.
 * Low · Adivina 10 took 186.7 seconds with the brake and all 16 answers correct. Selva 1 took 173 seconds in a shared browser run. These are inclusive automation times. Keep practice and challenge pending device data. First-visit speaker-only recall, matching identical card backs and spelling require sound or reading by design.
@@ -126,7 +138,14 @@ for n in 1 2 3; do
 done
 OUT="$D/race" node scripts/inspect/test-2/race.cjs
 OUT="$D/staged" node scripts/inspect/test-2/staged-tap.cjs defensor simon gemas burbujas
+mkdir -p "$D/header"
+OUT="$D/header" node scripts/inspect/hud-full.cjs
+for v in p l; do
+  BROWSER=webkit JOBS=1 VIEW="$v" LEVELS=7 node scripts/qa/tap-check.cjs justa misiles zona
+done
 OUT="$D/checks" bash scripts/inspect/test-2/recheck.sh
 ```
+
+Check the individual exit codes in checks/results.txt. The unmodified stock tap driver in recheck.sh may exit 1 even with only correct answers. For any launch short of quota, compare the actions in staged-tap.cjs and preserve both results. A wrong answer is a failure.
 
 For this audit, Vite used the same configuration with an isolated output directory and copied the HTML and hashed assets onto the existing static resources. Service workers were blocked in the WebKit probes to isolate build versions. The full contract uses simulated time and internal game decisions. Recheck combines HUD geometry, accelerated text probes, instrumented taps and two rounds of control and layout checks. These are separate from the first review’s real-time visible and playback-based sessions.
