@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 41. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 43. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -62,3 +62,10 @@ The games suite exercised eight entries on WebKit 375×560 and 667×300 and Chro
 - G4 medium, integration required, excluded. Worker 2 is changing the exact HUD and input implementation in ferry.ts, screen.ts, padStart.ts and delta.ts. Their reserved Calle timer row and input changes do not establish that outer traffic is clear under a thumb. Claude should test the integrated Calle in landscape at 667×300 and Aviones upright at 375×560. Keep the dock labels, route critical traffic inside the pad edges, and separate charge and word counters if they still compete. Empty free flight before the first call is intentional.
 - G8 and G9 medium, fixed for the tested layouts. classic.ts emphasizes dots remaining, retaining stage and points without leading zeros. rope.ts positions letters, flight endpoints and pointer hit tests on the same raised grid with space between slots and balloons. Device gesture clearance still needs hardware. See comecocos and ahorcado.
 - H2 follow-up, fixed. On 375×560 the speed caption plus a four-card grid crowded the bottom. Help.tsx uses a compact upright stack. All measured buttons stayed within the view on adivina. The full Help sweep predates this final spacing pass.
+
+## Assisted versus independent attempts · c7ae071e
+
+- B13 medium, fixed with a32db917 and c7ae071e. The transient route review counter dropped the existing assistance flag. store.ts retains whether a word had any assisted attempt until the next road bank, engine.ts carries the optional display bit and ResultPage.tsx shows an eye for that history. It does not imply that all attempts used help. The eye in the word strip marks visible assistance. A correct independent attempt retains its existing score. No changes to persisted fields, choice count, mastery thresholds or the assisted early return. Recheck this boundary when integrating Worker 1's record changes.
+- G7 medium, fixed with 1558f6a9 and c7ae071e. Misses retain the existing first position with a separate orange retry glyph. Review stays complete and replayable. The 18-item fixture verifies both markers on a single item and a separate assisted item. The loss fixture uses host practice and actual result settlement to verify guided attempts and 0/4 on three layouts. See *-review and *-loss.
+- B4 follow-up, fixed. During correction the replay control keeps the Spanish word and repeats it. The silent diagnostic completed recap with the same target held for 2.4 seconds on both WebKit views and Chromium. See *-correct. The rules probe passed all 80 checkpoints plus comparisons of mastery before and after assisted hits and misses and a bank reset.
+- Checks in scripts/inspect/test-3 are very specific. Use `bun scripts/inspect/test-3/rules.cjs` after stress, and the review and loss arguments to repairs.cjs. The combined browser runner follows in the road evidence commit.
