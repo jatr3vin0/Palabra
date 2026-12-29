@@ -81,7 +81,7 @@ add("slow-pictures", "offline", "Slow pictures never become the written word", `
 add("wire-retry", "games", "Conecta: after a miss the word can be heard again", `node ${I}/family/wire-retry.cjs {out}`, { cases: /"pass":true/g });
 add("train-cue", "games", "Frases: two wagons never sound alike", `node ${I}/family/train-cue.cjs {out}`, { cases: /"wrong":0/g });
 add("pwa", "offline", "The game can be installed, plays without signal, and a better recording reaches the player", `node ${I}/pwa.cjs {ownsite} 8216`, { end: /PWA: 0 with/, uses: ["program", "pictures", "sounds"], when: ["offline", "voice"], port: 8216 });
-add("new-recording", "offline", "A recording made again reaches a phone that has the old one", `node ${I}/new-recording.cjs {site}`, { cases: "exit", when: ["offline", "voice"], port: 8238 });
+add("new-recording", "offline", "A recording made again reaches a phone that has the old one", `node ${I}/new-recording.cjs {site}`, { cases: /^ok \{/gm, end: /installed: true,\s+updated: true,[\s\S]*after: \[ \d+, \d+, \d+ \]/, when: ["offline", "voice"], port: 8238, uses: ["program","sounds"] });
 for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games and 8 roads look as a person approved them, ${v === "p" ? "upright" : "sideways"}; none is empty`, `node quality/screens.cjs check ${v}`, { cases: /^ok /gm, review: true, limit: 900, when: ["pages", "pictures", "games", "roads", "engine"] });
 add("exam-look", "pages", "The exam shows its whole question, both ways and on a small phone", `node ${I}/exam-look.cjs`, { cases: /then: result/g });
 add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { when: ["pages", "teaching"] });
@@ -138,15 +138,28 @@ function verifyGame(text, game, quick) {
         return "no completed win " + key;
     } else if (test === "D") {
       if (r.win !== false || !r.ended || !(r.penalties > 0) || r.progress !== 0) return "wrong play did not lose " + key;
-    } else if (r.win !== false && !(r.luckyWin && r.winsIn40More < 2)) return "blind win " + key;
+    } else if (!(r.rounds > 0) || (r.win !== false && !(r.luckyWin === true && Number.isInteger(r.winsIn40More) && r.winsIn40More >= 0 && r.winsIn40More < 2))) return "unplayed or winning blind case " + key;
   }
   for (let level = 1; level <= 10; level++) {
+    // Independent inventory of the special cases in game-contract.cjs.
+    // The same total can otherwise conceal a missing floor, lane or maze.
     const need = [["A","normal"]];
-    // game-contract runs normal play at every level even in QUICK.
-    if (!quick || [1,5,10].includes(level))
+    if (game === "comecocos" && level === 9) need.push(["A","normal",null,null,null,"1222"]);
+    if (!quick || [1,5,10].includes(level)) {
       need.push(["B","long"],["B","short"],["B","text"],["C","normal"],["D","normal"],["E","normal"]);
-    for (const [test, pack] of need)
-      if (!seen.has(JSON.stringify([level,test,pack,null,null,null,null]))) return `missing ${game} level ${level} ${test} ${pack}`;
+      if (["justa","invasores","neon","campanas","escuadron"].includes(game))
+        for (const f of [0,1,2]) need.push(["C","normal",f]);
+      if (["neon","invasores"].includes(game))
+        for (const f of [0,1,2]) need.push(["C","normal",f,null,true]);
+      if (["laberinto","selva","barriles"].includes(game))
+        for (const f of game === "barriles" ? [1,2,3,4] : [1,2]) need.push(["C","normal",f]);
+      if (["zona","carrera","escalada","bloques","columnas","pildoras","gemas","conecta"].includes(game))
+        for (const lane of game === "conecta" ? [2] : [0,2]) need.push(["C","normal",null,lane]);
+    }
+    for (const [test, pack, floor, lane, socket, route] of need) {
+      const key = JSON.stringify([level,test,pack,floor,lane,socket,route]);
+      if (!seen.has(key)) return "missing " + game + " case " + key;
+    }
   }
   return "";
 }
@@ -162,8 +175,9 @@ add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for
 // Cross-cutting faults from the independent engineering review.
 const independent = "scripts/inspect/independent-a";
 add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
+add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
-add("independent-update", "offline", "An HTML fallback for a module or page never replaces a working installation", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"] });
+add("independent-update", "offline", "An HTML fallback cannot replace a working app, clip, picture or manifest", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
 add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
 add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
 add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });

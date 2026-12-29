@@ -69,7 +69,11 @@ function tools(list) { // what this computer needs; said in one go, with the way
 }
 function build() { // the finished program of exactly these files; built once per version
   const key = printOf(["src", "public", "scripts/pwa", "scripts/build-static.sh", "package.json", "bun.lock", "quest.html", "vite.quest.config.ts", "tsconfig.json"]), dir = path.join(WORK, "sites", key), proof = dir + ".json";
-  if (fs.existsSync(path.join(dir, "index.html")) && JSON.stringify(readJson(proof)) === JSON.stringify(siteParts(dir))) return dir;
+  if (fs.existsSync(path.join(dir, "index.html")) && JSON.stringify(readJson(proof)) === JSON.stringify(siteParts(dir))) {
+    const now = new Date();
+    fs.utimesSync(proof, now, now);
+    return dir;
+  }
   fs.mkdirSync(at(".quality"), { recursive: true });
   console.log("building the program …");
   const r = spawnSync("bash", ["scripts/build-static.sh", "--quality"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
@@ -84,6 +88,18 @@ function build() { // the finished program of exactly these files; built once pe
     fs.rmSync(at(built), { recursive: true, force: true });
   }
   fs.writeFileSync(proof, JSON.stringify(siteParts(dir)));
+  // A program is about 308 MB here. Reclaim only this runner's old
+  // generated copies. Other runs may still be serving recent versions.
+  for (const name of fs.readdirSync(path.dirname(dir))) {
+    if (!/^[0-9a-f]{16}\.json$/.test(name)) continue;
+    const marker = path.join(path.dirname(dir), name), old = marker.slice(0,-5);
+    if (old === dir || (opt("site") && path.resolve(opt("site")) === old)) continue;
+    try {
+      if (Date.now() - fs.statSync(marker).mtimeMs < 2 * 864e5 || !readJson(marker)?.program) continue;
+      fs.rmSync(old, { recursive:true, force:true });
+      fs.rmSync(marker, { force:true });
+    } catch { /* a concurrent run may already have pruned it */ }
+  }
   return dir;
 }
 /** A copy of the site for a test that changes it. Pictures and sounds are only linked (200 MB); everything that is written in place is really copied: pwa.cjs once rewrote the index.html of the program all the others were testing. */

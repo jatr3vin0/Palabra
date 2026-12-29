@@ -42,8 +42,13 @@ try {
   expected.cases["screens-p"]=1;
   write("quality/expected/checks.json",JSON.stringify(expected));
   const cli=()=>tool("quality/run.mjs full --only screens-p --site site");
+  const expired=join(d,"out/sites/abc1234567890def");
+  fs.mkdirSync(expired,{recursive:true});
+  fs.writeFileSync(expired+".json",JSON.stringify({program:"obsolete"}));
+  fs.utimesSync(expired+".json",1,1);
   const control=tool("quality/run.mjs full --only screens-p");
   if(control.code!==0)throw Error(control.text);
+  expect("expired generated build reclaimed",!fs.existsSync(expired)&&!fs.existsSync(expired+".json"),"after fresh build");
   const sites=join(d,"out/sites"), built=fs.readdirSync(sites).find(x=>!x.endsWith(".json"));
   fs.cpSync(join(sites,built),site,{recursive:true});
   let r=cli();
@@ -52,6 +57,10 @@ try {
   write("quality/approved/screens.tsv",table.replace(/^title-p\t.*$/m,""));
   r=cli();expect("withdrawn approval",r.code===3&&/REVIEW/.test(r.text),r.text.trim().slice(0,155));
   write("quality/approved/screens.tsv",table);
+  const page=fs.readFileSync(join(site,"index.html"),"utf8");
+  write("site/index.html",page.replace(/shell-[0-9a-f]{10}/,"shell-a1b2c3d4e5"));
+  r=cli();expect("mixed deployment",r.code!==0&&/build|site|version/i.test(r.text),r.text.trim().slice(0,170));
+  write("site/index.html",page);
   const file=fs.readFileSync(join(site,"index.html"),"utf8").match(/\/assets\/quest-[\w-]+\.js/)[0];
   fs.appendFileSync(join(site,file),"\nwindow.__staleBuild=1;\n");
   r=cli();expect("mismatched program",r.code!==0&&/build|site|version/i.test(r.text),r.text.trim().slice(0,170));
