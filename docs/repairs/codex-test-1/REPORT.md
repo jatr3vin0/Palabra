@@ -13,3 +13,12 @@ See the original pictures.tsv and listening.tsv. Existing art and recordings are
 ACTION REQUIRED FROM CLAUDE
 
 Hold integration until verification. Check shared production files against other workers before integration.
+
+## 8336bc50 • meaning and availability
+
+Verified using bun scripts/inspect/test-1/associations.ts and bun scripts/inspect/test-1/access.ts. Baselines and exact IDs in the original report's train-conflicts, gloss-conflicts, routes and rotation evidence. High confidence for these cases. No claim of general Spanish parsing.
+
+* High • 45 links in 42 Frases sentences used spelling alone. context.ts, lesson.ts and Meet.tsx now teach distinct identities without inheriting a homograph's picture or progress. All 135 level/case tests passed.
+* High • 23 misleading chunks in 19 examples. gloss.ts uses contextual senses and idioms. No flagged pairing recurred. Additional 15 contrast checks passed. Three incorrect bare picture aliases in words.ts now resolve exact spelling first.
+* High • 941 IDs excluded by the fresh card filter. lesson.ts uses the unlocked picture/text queue in games, retaining the opening picture stops. All IDs admitted under focus in simon, parejas and deletrea after orders were taught. This proves eligibility, not an elapsed time to learn.
+* High • 139 of 322 lines starved when the last 150 crowded out history. store.ts keeps distinct line recency, pack.ts advances only on independent success. 322/322 after 240 packs at levels 1, 5 and 10. No save reset. Previously misdirected historical credits cannot be distinguished from earned ones.
