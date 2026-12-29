@@ -1,0 +1,16 @@
+{"id":"gemas","width":375,"height":560,"label":"condition","board":1386,"text":463,"x":263,"y":410,"font":23,"top":388,"left":288}
+{"id":"pildoras","width":375,"height":560,"label":"something","board":1503,"text":484,"x":265,"y":410,"font":21,"top":388,"left":288}
+{"id":"bloques","width":375,"height":560,"label":"development","board":1458,"text":463,"x":265,"y":412,"font":18,"top":388,"left":288}
+{"id":"columnas","width":375,"height":560,"label":"condition","board":1386,"text":463,"x":263,"y":410,"font":23,"top":388,"left":288}
+{"id":"gemas","width":360,"height":640,"label":"opportunity","board":506,"text":76,"x":254,"y":472,"font":18,"top":474,"left":276}
+{"id":"pildoras","width":360,"height":640,"label":"perdition","board":378,"text":36,"x":251,"y":472,"font":22,"top":474,"left":276}
+{"id":"bloques","width":360,"height":640,"label":"beginning","board":584,"text":144,"x":254,"y":475,"font":21,"top":474,"left":276}
+{"id":"columnas","width":360,"height":640,"label":"beginning","board":506,"text":84,"x":254,"y":472,"font":21,"top":474,"left":276}
+{"id":"gemas","width":430,"height":790,"label":"important","board":227,"text":0,"x":304,"y":581,"font":25,"top":596,"left":332}
+{"id":"pildoras","width":430,"height":790,"label":"beginning","board":227,"text":0,"x":304,"y":581,"font":26,"top":596,"left":332}
+{"id":"bloques","width":430,"height":790,"label":"experience","board":344,"text":0,"x":304,"y":584,"font":24,"top":596,"left":332}
+{"id":"columnas","width":430,"height":790,"label":"development","board":227,"text":0,"x":304,"y":581,"font":20,"top":596,"left":332}
+{"id":"gemas","width":741,"height":323,"label":"experience","board":0,"text":0,"x":487,"y":294,"font":18,"top":131,"left":644}
+{"id":"pildoras","width":741,"height":323,"label":"important","board":0,"text":0,"x":482,"y":291,"font":18,"top":131,"left":644}
+{"id":"bloques","width":741,"height":323,"label":"beginning","board":0,"text":0,"x":481,"y":293,"font":18,"top":131,"left":644}
+{"id":"columnas","width":741,"height":323,"label":"opportunity","board":0,"text":0,"x":491,"y":292,"font":18,"top":131,"left":644}

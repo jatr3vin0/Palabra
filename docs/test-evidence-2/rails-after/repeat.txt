@@ -1,0 +1,6 @@
+ok    gemas@7 taps 5 answers true,true
+run1=0
+ok    gemas@7 taps 5 answers true
+run2=1
+ok    gemas@7 taps 4 answers true
+run3=1

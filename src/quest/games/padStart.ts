@@ -20,6 +20,8 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   const root = document.createElement("div");
   root.id = "arcade-controls";
   root.dataset.game = id;
+  // A stacked rotate key covers the third feed rail on short portrait phones.
+  if (["bloques", "columnas", "gemas", "pildoras"].includes(id)) root.dataset.rails = "";
   const action: Record<string, string> = {
     bombas: "✦",
     piramide: "◆",
@@ -60,6 +62,13 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     @keyframes arcade-ready{to{transform:scale(1.12)}}
     body:has(#arcade-controls) #pal-power{top:auto;right:calc((100vw - 3*var(--pad) - 80px)/2 + var(--pad) + 10px);bottom:calc(var(--low) + (var(--pad) - 60px)/2);min-width:60px;height:60px;font-size:28px;animation:none}
     @media(orientation:landscape){body:has(#arcade-controls) #pal-power{right:auto;left:calc(10px + var(--pad)/2 + var(--pad)/2 - 30px);bottom:calc(var(--low) + var(--pad) + 12px)}}
+    @media(orientation:portrait){
+      /* Four keys share the bottom row with the 60px power key. Keep their full height. */
+      body:has(#arcade-controls[data-rails]){--pad:clamp(44px,25vw - 28px,96px);--rail-height:clamp(72px,20.5vw,96px)}
+      #arcade-controls[data-rails] button{height:var(--rail-height)}
+      #arcade-controls[data-rails] [data-dir=up]{right:calc(max(10px,env(safe-area-inset-right)) + var(--pad) + 8px)!important;bottom:var(--low)!important}
+      body:has(#arcade-controls[data-rails]) #pal-power{right:calc(50vw - 30px);bottom:calc(var(--low) + (var(--rail-height) - 60px)/2)}
+    }
     body:has(#arcade-controls[data-game=simon]) #pal-power{left:auto;right:max(10px,env(safe-area-inset-right));transform:none}
   `;
   root.append(style);

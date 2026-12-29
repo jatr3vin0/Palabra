@@ -1,0 +1,16 @@
+{"id":"gemas","width":375,"height":560,"label":"important","board":0,"text":0,"x":265,"y":410,"font":22,"top":473,"left":226}
+{"id":"pildoras","width":375,"height":560,"label":"attention","board":0,"text":0,"x":262,"y":410,"font":23,"top":473,"left":226}
+{"id":"bloques","width":375,"height":560,"label":"beginning","board":0,"text":0,"x":264,"y":412,"font":22,"top":473,"left":226}
+{"id":"columnas","width":375,"height":560,"label":"development","board":0,"text":0,"x":265,"y":410,"font":18,"top":473,"left":226}
+{"id":"gemas","width":360,"height":640,"label":"situation","board":0,"text":0,"x":249,"y":472,"font":22,"top":556,"left":218}
+{"id":"pildoras","width":360,"height":640,"label":"situation","board":0,"text":0,"x":249,"y":472,"font":22,"top":556,"left":218}
+{"id":"bloques","width":360,"height":640,"label":"condition","board":0,"text":0,"x":253,"y":475,"font":22,"top":556,"left":218}
+{"id":"columnas","width":360,"height":640,"label":"attention","board":0,"text":0,"x":251,"y":472,"font":22,"top":556,"left":218}
+{"id":"gemas","width":430,"height":790,"label":"beginning","board":0,"text":0,"x":304,"y":581,"font":26,"top":692,"left":253}
+{"id":"pildoras","width":430,"height":790,"label":"something","board":0,"text":0,"x":304,"y":581,"font":24,"top":692,"left":253}
+{"id":"bloques","width":430,"height":790,"label":"opportunity","board":0,"text":0,"x":304,"y":584,"font":22,"top":692,"left":253}
+{"id":"columnas","width":430,"height":790,"label":"something","board":0,"text":0,"x":304,"y":581,"font":24,"top":692,"left":253}
+{"id":"gemas","width":741,"height":323,"label":"something","board":0,"text":0,"x":486,"y":294,"font":18,"top":131,"left":644}
+{"id":"pildoras","width":741,"height":323,"label":"beginning","board":0,"text":0,"x":482,"y":291,"font":18,"top":131,"left":644}
+{"id":"bloques","width":741,"height":323,"label":"necessary","board":0,"text":0,"x":481,"y":293,"font":18,"top":131,"left":644}
+{"id":"columnas","width":741,"height":323,"label":"sometimes","board":0,"text":0,"x":487,"y":292,"font":18,"top":131,"left":644}
