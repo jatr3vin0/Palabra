@@ -23,7 +23,7 @@ W3-F\d	VERIFIED FIXED	repairs.cjs family: animal, what is kept, the wrong sum st
 W3-G1	VERIFIED FIXED	Conecta and Parejas looked at: sound cards with headphones, the loudspeaker stays round and green
 W3-G2	VERIFIED FIXED	Bandejas and Piedras looked at: every answer has the hand
 W3-G3	VERIFIED FIXED	Simón looked at: square, triangle, circle, diamond stay beside the four drums
-W3-G5	VERIFIED FIXED	directions.cjs rule in brain.ts; Bandejas and Piedras looked at with izquierda/derecha
+W3-G5	FIXED DURING FINAL REVIEW	Reported as repaired, but only a pointing hand had been added; the arrows stood on the wrong side in half of the draws. Repaired in shared code (F-30), checks direction-sides, sides-p, sides-l
 W3-G6	VERIFIED FIXED	Result page looked at in both directions
 W3-G7	VERIFIED FIXED	repairs.cjs review: the missed word carries the orange sign
 W3-G8	VERIFIED FIXED	Comecocos looked at: 118 dots left stands above the maze

@@ -6,7 +6,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, isNumber, sidedSpots } from "../draw";
 import { glass, line, oval, ring, slab, retain, type G } from "./field";
 export const misiles: GameDef = {
   id: "misiles",
@@ -134,6 +134,7 @@ export function skyline(c: GameCtx, radio = false) {
         [pads[other], pads[covered]] = [pads[covered], pads[other]];
       }
     }
+    pads = sidedSpots(pads, center, call.options.map((w) => w.es));
     read = 3.8;
   }
   function activate() {
@@ -603,7 +604,8 @@ export function skyline(c: GameCtx, radio = false) {
       const w = call?.options[pads.indexOf(j)];
       if (w && call) c.item(g, w, call.mode, x - 24, 746, 94, { box: 98, hl: +(c.hintOn && call.target === w) });
       // Keep city health inside the pad, above the right thumb.
-      label(g, "×" + ammo[j], x + 59, 728, 26);
+      if (call?.options.some(isNumber)) for (let n = 0; n < ammo[j]; n++) oval(g, x + 47 + (n % 3) * 13, 722 + Math.floor(n / 3) * 13, 4, 4, "#ffda78"); // no "×4" beside the card "2"
+      else label(g, "×" + ammo[j], x + 59, 728, 26);
       label(g, ["×", "◆", "◆◆"][cities[j]], x + 59, 768, 26, cities[j] ? "#ffda78" : "#ff645c");
       line(g, x - 83, 694, x + 83, 694, colors[j], 5);
       if (!w) {

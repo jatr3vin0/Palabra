@@ -1,3 +1,4 @@
+import { sidedSpots } from "../draw";
 import { vista, closeWalker } from "./distance";
 import { stage as glass, surround } from "../stage";
 import { art, fill, floor as soil } from "./paint";
@@ -134,6 +135,7 @@ export function garden(c: GameCtx, radio = false) {
     const { options, target } = call;
     const at = options.indexOf(target);
     [options[at], options[slot]] = [options[slot], target];
+    if (call.sides) chests.splice(0, 3, ...sidedSpots(chests.slice(0, 3), X, options.map(w => w.es)));
     read = 3.2 * c.speed;
     tools[keys] = chests[call.options.indexOf(call.target)];
   }

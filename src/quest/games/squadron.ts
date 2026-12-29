@@ -353,7 +353,7 @@ export function mission(c: GameCtx, radio = false) {
   function pickup() {
     targetLane = -1;
     rd = c.round(3);
-    shift = repeats >= 2 && previous === rd.options.indexOf(rd.target) ? (tagged % 2) + 1 : 0;
+    shift = !rd.sides && repeats >= 2 && previous === rd.options.indexOf(rd.target) ? (tagged % 2) + 1 : 0;
     shots.length = 0;
     railX = 0;
     railClock = 0;

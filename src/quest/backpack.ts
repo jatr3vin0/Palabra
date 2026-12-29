@@ -1,4 +1,4 @@
-import { shuffle } from "./draw";
+import { shuffle, sided } from "./draw";
 import type { Pack } from "./pack";
 import type { Word } from "./words";
 
@@ -10,10 +10,10 @@ export class BackpackDeck {
   private readonly firstPass: number;
   choices: number;
 
-  constructor(private pack: Pack) {
+  constructor(private pack: Pack, cols = 3) {
     this.line = shuffle([...pack.review]);
     this.firstPass = this.line.length;
-    this.seats = shuffle([...this.line, ...pack.words.filter(w => !this.line.includes(w))].slice(0, 6));
+    this.seats = sided(shuffle([...this.line, ...pack.words.filter(w => !this.line.includes(w))].slice(0, 6)), w => w.es, cols);
     this.choices = Math.min(this.firstPass, this.seats.length);
   }
 

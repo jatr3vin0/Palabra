@@ -24,6 +24,38 @@ export function rng(seed: number): () => number {
   let s = seed >>> 0 || 1;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
+/** "DERECHA" STANDS ON THE RIGHT, "IZQUIERDA" ON THE LEFT, wherever answers lie side by side (29 Dec 2026): who hears "derecha" and steers to the right is right.
+ *  One rule for the 55 games, the lessons and the 40 roads; `cols` = plates in one row. Guarded by scripts/inspect/sides.cjs. */
+const RIGHT = ["derecha", "este"], LEFT = ["izquierda", "oeste", "izquierdo"], UP = ["arriba", "sube", "subir", "encima", "norte"], DOWN = ["abajo", "baja", "bajar", "debajo", "sur"]; // the strongest first: it gets the outermost place
+/** `tall`: the answers stand one above the other, so "sube" and "arriba" come first (on top), "baja" and "abajo" last. */
+export const isSide = (es: string, tall = false): -1 | 0 | 1 => ((tall ? DOWN : RIGHT).includes(es) ? 1 : (tall ? UP : LEFT).includes(es) ? -1 : 0);
+const strongest = (es: string[], d: number, tall: boolean): number => { for (const w of d < 0 ? (tall ? UP : LEFT) : tall ? DOWN : RIGHT) { const i = es.indexOf(w); if (i >= 0) return i; } return -1; };
+export function sided<T>(list: T[], es: (t: T) => string, cols = list.length, tall = false): T[] {
+  if (cols >= list.length) { // one row, or one pile
+    const rank = (t: T) => { const w = es(t), d = isSide(w, tall); return d && d * (100 - (d < 0 ? (tall ? UP : LEFT) : tall ? DOWN : RIGHT).indexOf(w)); };
+    return [...list].sort((a, b) => rank(a) - rank(b)); // (keeps the order of the others)
+  }
+  const r = [...list];
+  for (const d of [-1, 1]) {
+    const i = strongest(r.map(es), d, tall); if (i < 0) continue;
+    let from = i - (i % cols); if (r.length - from < 2) from = 0; // alone in its row: up to the first one
+    const j = d < 0 ? from : Math.min(from + cols, r.length) - 1; [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+/** A number word: no other digits may stand on or beside its card. */
+export const isNumber = (w: { es: string }): boolean => NUMBERS.has(w.es);
+const NUMBERS = new Set("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintidós cien ciento trescientos cuatrocientos mil docena decena primero segundo tercero quinto quinta par doble mitad medio tercio".split(" "));
+/** The same rule where the plates lie about on a board: `spots[i]` belongs to `es[i]`. */
+export function sidedSpots<T>(spots: T[], x: (t: T) => number, es: string[], tall = false): T[] {
+  const r = [...spots];
+  for (const d of [-1, 1]) {
+    const i = strongest(es, d, tall); if (i < 0 || i >= r.length) continue;
+    let j = i; for (let k = 0; k < Math.min(r.length, es.length); k++) if (d * (x(r[k]) - x(r[j])) > 0) j = k;
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
 export function shuffle<T>(a: T[]): T[] {
   const r = [...a];
   for (let i = r.length - 1; i > 0; i--) {

@@ -5,7 +5,7 @@ A machine finds a missing picture. It does not see that a picture is ugly, that 
 Who looks writes it down (name, day, what was seen). Without that line the checks stay red (`REVIEW`).
 
 ### H01 Pictures of words
-When: `approved-pictures` says REVIEW. How: `node quality/look.cjs <words>` shows them on a real card. Does a child who does not know the word say this word? Is an amount right (count it)? Does the arrow touch the right thing? No letters in the painting, no stains, no blurred edge.
+When: `approved-pictures` says REVIEW. How: `node quality/look.cjs <words>` shows them on a real card. Does a child who does not know the word say this word? Is the thing that is meant the biggest thing in the picture ("piedra" was once a hand with a pebble)? Is an amount right (count it)? Does the arrow touch the right thing? No letters in the painting, no stains, no blurred edge.
 Then: `python3 quality/approve.py add pictures <words> --by <who> --saw "<what is to be seen>"`
 
 ### H02 Spanish
@@ -31,6 +31,7 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 | Day | What | Who | What was seen or heard |
 |---|---|---|---|
 | 29 Dec 2026 | H01 all 3,938 pictures | worker 1 without knowing the words, final review the criticised and the new ones | quality/approved/pictures.tsv |
+| 29 Dec 2026 | H01 all 3,938 pictures once more, small as on the card | final review | "piedra" and "mano" changed, nothing else found |
 | 29 Dec 2026 | H02 all 5,010 words | worker 5, worker 1, final review the changed ones | quality/approved/words.tsv |
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |

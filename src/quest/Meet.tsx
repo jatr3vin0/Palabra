@@ -6,7 +6,7 @@ import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stop
 import { artPic, drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
-import { meaning, shuffle } from "./draw";
+import { meaning, shuffle, sided } from "./draw";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
 import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
@@ -348,14 +348,15 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   }, [phase, i]);
   // (3) which one is it?
   const ask = quiz[Math.min(i, quiz.length - 1)];
+  const grid = (n: number) => Math.min(n || 1, wide && n !== 4 ? 3 : 2);
   const options = useMemo(() => {
     if (phase !== "find") return [];
     const count = Math.min(deck.length, i < 2 ? i + 2 : deck.length);
     const group = shuffle([ask, ...shuffle(deck.filter(w => w !== ask)).slice(0, count - 1)]);
     if (group.every((w, j) => w === previous.current[j])) group.push(group.shift()!);
-    return group;
+    return sided(group, w => w.es, grid(count));
   }, [phase, i, deck, ask]);
-  const cols = Math.min(options.length || 1, wide && options.length !== 4 ? 3 : 2);
+  const cols = grid(options.length);
   const rows = Math.max(1, Math.ceil(options.length / cols));
   const edge = Math.floor(Math.min((size.w - (wide ? 176 : 36) - (cols-1)*12)/cols, (size.h - (wide ? 32 : 166) - (rows-1)*12)/rows, 220));
   const pending = useRef<Word | null>(null), called = useRef(false), early = useRef(false);
@@ -548,7 +549,7 @@ export function SentenceCard({ line }: { line: string }) {
 
 // Keep the other five cards spatially stable while the caught one flies away.
 function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
-  const [deck]=useState(()=>new BackpackDeck(pack));
+  const [deck]=useState(()=>new BackpackDeck(pack, width>height?3:2));
   // A pair of actions on an already familiar board. Decide once per
   // pack, independently of the target, so motion never points it out.
   const [acting]=useState(()=>{

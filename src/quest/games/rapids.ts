@@ -117,7 +117,7 @@ export function rapids(c: GameCtx) {
     call = c.round(3);
     // A channel closes after two successful launches there. Rotate the
     // three paintings together, never changing the lesson or marking a stone.
-    shift = sameBank >= 2 && call.options.indexOf(call.target) === lastLanding
+    shift = !call.sides && sameBank >= 2 && call.options.indexOf(call.target) === lastLanding
       ? (Math.random() < 0.5 ? 1 : 2) : 0;
     reading(c, 0);
   }

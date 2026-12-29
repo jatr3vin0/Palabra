@@ -136,7 +136,7 @@ export function table(c: GameCtx) {
     missedSweeps = 0;
     // Change the physical feed after two successes from one tunnel, even
     // across misses. Keep the engine's options and their order untouched.
-    shift = repeats >= 2 && call.options.indexOf(call.target) === lastHit ? 1 + Math.floor(Math.random()*2) : 0;
+    shift = !call.sides && repeats >= 2 && call.options.indexOf(call.target) === lastHit ? 1 + Math.floor(Math.random()*2) : 0;
     hold = level <= 2 ? 2.35 : 1.8;
     armed = false;
     banked = false;

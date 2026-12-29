@@ -3,7 +3,7 @@ import { actor } from "./field";
 import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
-import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
+import { person, pilgrimLook, card, clamp, isNumber, rr, shuffle, sided, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S, byEar } from "../store";
 import type { Word } from "../words";
@@ -554,14 +554,14 @@ export const conecta: GameDef = mission({
         return;
       }
       const w = rd.options[request];
-      ctx.setPrompt({ say: w.es, sub: byEar(w.id) ? w.es : `🎧${request + 1}  ${w.es}` });
+      ctx.setPrompt({ say: w.es, sub: byEar(w.id) ? w.es : rd.options.some(isNumber) ? `🎧  ${w.es}` : `🎧${request + 1}  ${w.es}` });
       ctx.say(w.es);
     }
     function start() {
       show = 0; // whatever was shown belongs to the last board: a new board never starts with its answers drawn
       rd = ctx.round(level >= 6 ? 5 : links, { speak: false });
       // A fifth decoy may never take the actual target off the playable board.
-      if (rd.options.indexOf(rd.target) === 4) {
+      if (rd.options.indexOf(rd.target) === 4 && !rd.sides) {
         const options = rd.options.slice();
         [options[0], options[4]] = [options[4], options[0]];
         rd = { ...rd, options };
@@ -1026,6 +1026,10 @@ export const conecta: GameDef = mission({
               continue;
             }
             const w = rd.options[e % 4];
+            if (e < 4 && !byEar(w.id) && rd.options.some(isNumber)) { // the words are numbers: a socket called 4 beside the word "uno" is a riddle, so it only wears the headphones
+              txt(g, "🎧", x, y, { size: plate * 0.7, color: "#145069" });
+              continue;
+            }
             if (e < 4 && !byEar(w.id)) {
               // A cable source is not a replay button. Give each sound
               // terminal a stable identity without drawing any answer path.
@@ -1892,9 +1896,11 @@ export const bandejas: GameDef = mission({
       }
       wave = { ...round, options };
       firstCustomer = options.indexOf(round.target);
-      order.splice(0, order.length, ...shuffle(options.map((_, i) => i)));
+      // Which plate lies where. A direction keeps its own side of the counter (sides.cjs).
+      const place = sided(shuffle(options.map((_, i) => i)), i => options[i].es, options.length === 5 && level !== 8 ? 3 : 2);
+      order.splice(0, order.length, ...options.map((_, i) => place.indexOf(i)));
       for (let i = 0; i < 3; i++) {
-        qty[i] = level === 1 || inspector ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
+        qty[i] = level === 1 || inspector || isNumber(options[i]) /* "cuatro ×2" is two numbers at once */ ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
         timer[i] = 1;
       }
       for (let j = 0; j < order.length; j++) {
@@ -2108,7 +2114,7 @@ export const bandejas: GameDef = mission({
             if (held >= 0) art(g, "bell", bellX(i), 246, zone ? 80 : 62, { rot: Math.sin(t * 7) * 0.14 });
             else {
               art(g, warning ? "e-hourglass" : "e-sound", X - 37, wide ? 236 : 246, (wide ? 82 : 55) + bob * 0.6);
-              txt(g, "×" + qty[i], X + 47, wide ? 238 : 249, { size: wide ? 50 : 37, color: "#41252d" });
+              if (!isNumber(wave.options[i])) txt(g, "×" + qty[i], X + 47, wide ? 238 : 249, { size: wide ? 50 : 37, color: "#41252d" });
             }
             g.fillStyle = warning ? "#f54025" : "#10dfc0";
             g.fillRect(X - 90, 286, 180 * timer[i], 8);

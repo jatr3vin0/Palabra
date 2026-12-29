@@ -247,7 +247,7 @@ export function chime(c: GameCtx, radio = false) {
     if (radio && c.progress < c.goal) {
       call = c.round(3);
       // Move the whole rack after two successful catches at one station.
-      shift = same >= 2 && call.options.indexOf(call.target) === last ? (count % 2) + 1 : 0;
+      shift = !call.sides && same >= 2 && call.options.indexOf(call.target) === last ? (count % 2) + 1 : 0;
     }
   }
   function update(dt: number) {

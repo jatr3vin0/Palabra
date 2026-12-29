@@ -337,7 +337,7 @@
 "cuerpo": "own_cuerpo",
 "ojo": "own_body_ojo",
 "boca": "own_body_boca",
-"mano": "own_body_mano",
+"mano": "own_mano",
 "brazo": "own_body_brazo",
 "pierna": "own_body_pierna",
 "pie": "own_body_pie",

@@ -147,7 +147,7 @@ export function ravine(c: GameCtx, radio = false) {
     c.say(call.target.es);
     // Vary physical exits after two successful identical turns, even across misses.
     const home = call.options.indexOf(call.target);
-    shift = run >= 2 && home - 1 === previous ? 1 + Math.floor(Math.random() * 2) : 0;
+    shift = !call.sides && run >= 2 && home - 1 === previous ? 1 + Math.floor(Math.random() * 2) : 0;
     fork.lane = (home + shift) % 3 - 1;
   }
   const speed = () => 90 + Math.min(12, z * 0.003) + level * 0.8;

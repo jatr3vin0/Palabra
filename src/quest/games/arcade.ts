@@ -429,7 +429,7 @@ export const carrera: GameDef = mission({
             const round = ctx.round(3);
             // Never let the same fuel lane carry a driver through the race.
             const options = round.options.slice();
-            if (sameLane >= 2 && options[lastFuel] === round.target) {
+            if (!round.sides && sameLane >= 2 && options[lastFuel] === round.target) {
               const other = (lastFuel + 1 + Math.floor(Math.random() * 2)) % 3;
               [options[lastFuel], options[other]] = [options[other], options[lastFuel]];
             }

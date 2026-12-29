@@ -150,7 +150,7 @@ export function prism(c: GameCtx, radio = false) {
     jump = step = tap = 0;
     cache = c.round(3);
     // Rotate the whole rack. Keep the supplied words and their order intact.
-    shift = sameGem >= 2 && cache.options.indexOf(cache.target) === lastGem
+    shift = !cache.sides && sameGem >= 2 && cache.options.indexOf(cache.target) === lastGem
       ? 1 + Math.floor(Math.random() * 2) : 0;
 
   }

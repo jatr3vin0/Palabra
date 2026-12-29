@@ -209,7 +209,7 @@ export function survey(c: GameCtx, radio = false) {
     markers.sort((a, b) => a - b);
     read = 3.2;
     report = c.round(3);
-    shift = run >= 2 && report.options.indexOf(report.target) === last ? 1 + Math.floor(Math.random() * 2) : 0;
+    shift = !report.sides && run >= 2 && report.options.indexOf(report.target) === last ? 1 + Math.floor(Math.random() * 2) : 0;
   }
   function surveyTile(i: number) {
     if (!report || !markers.includes(i)) return false;
