@@ -50,8 +50,8 @@ module.exports=function eyes(dictionary){
  };
  CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...rest){
   write.call(this,s,x,y,...rest);
-  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[↑↓→⇣⇧↔⋔━♨»✦←](\s+[0-4]\/4)?$/.test(s))){
-   letters.push({s,g:this,p:point(this,x,y),stamp});
+  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[1-8◎⇐⇒⇓↻↑↓→⇣⇧↔⋔━♨»✦←](\s+[0-4]\/4)?$/.test(s))){
+   letters.push({s,ink:this.fillStyle,g:this,p:point(this,x,y),stamp});
    if(letters.length>160)letters.splice(0,80);
   }
  };
@@ -67,7 +67,7 @@ module.exports=function eyes(dictionary){
       '#9beeff99','#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
-      '#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
+      '#7dffd8','#ffea87','#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
    arcs.push({color:this.strokeStyle,sweep:Math.abs(to-from),g:this,p:point(this,x,y),stamp,
     side:point(this,x+rx,y),base:point(this,x,y+ry)});
    if(arcs.length>120)arcs.splice(0,60);
@@ -103,9 +103,21 @@ module.exports=function eyes(dictionary){
    }
    if(word)icons.push({...xy,word});
   }
-  for(const {g,s,p} of letters.filter(recent).reverse()){
+  for(const {g,s,p,ink} of letters.filter(recent).reverse()){
    const xy=location(g,p.x,p.y);
-   if(xy&&!keys.some(k=>Math.hypot(k.x-xy.x,k.y-xy.y)<12))keys.push({...xy,s});
+   if(xy&&!keys.some(k=>Math.hypot(k.x-xy.x,k.y-xy.y)<12)){
+    const key={...xy,s};
+    // Read only the visible ink of the tiles on the spelling wheel.
+    if(id==='crucigrama'&&['#7a2a1a','#4a2f5a'].includes(ink)){
+     const pixels=g.getImageData(Math.round(p.x)-12,Math.round(p.y)-12,25,25).data;
+     const rgb=[1,3,5].map(i=>parseInt(ink.slice(i,i+2),16));
+     for(let i=0;i<pixels.length;i+=4)
+      if(Math.abs(pixels[i]-rgb[0])+Math.abs(pixels[i+1]-rgb[1])+Math.abs(pixels[i+2]-rgb[2])<36){
+       key.wheel=true;key.on=ink==='#7a2a1a';break;
+      }
+    }
+    keys.push(key);
+   }
   }
   for(const e of document.querySelectorAll('#arcade-controls button,#pal-power'))if(shown(e)){
    const r=e.getBoundingClientRect();controls[e.dataset.dir||e.id]={x:r.left+r.width/2,y:r.top+r.height/2};

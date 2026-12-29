@@ -236,3 +236,27 @@ serpiente,5,chromium,375,560,win,56.9,50.7,8,0,57,0,8,5.5,24.0,249,234,f/serpien
 vuelo,1,chromium,375,560,win,109.9,101.1,8,0,74,0,16,3.2,38.0,502,271,f/vuelo-1-375.json
 vuelo,10,chromium,430,790,early loss,22.5,19.5,1,0,18,4,2,3.1,30.2,394,74,f/vuelo-10-430.json
 vuelo,5,chromium,741,323,early loss,13.9,11.0,0,0,10,3,0,2.0,23.5,503,71,f/vuelo-5-741.json
+bandejas,1,chromium,741,323,win,21.5,19.1,12,0,22,0,12,2.0,36.4,382,60,g/bandejas-1-741.json
+bandejas,10,chromium,741,323,defeat,51.9,40.0,15,3,29,3,15,5.4,35.8,595,144,g/bandejas-10-741.json
+bandejas,5,chromium,375,560,win,37.7,35.1,15,0,30,0,17,3.4,40.3,400,87,g/bandejas-5-375.json
+burbujas,1,chromium,375,560,win,39.4,35.3,12,0,53,0,12,1.8,25.4,313,167,g/burbujas-1-375.json
+burbujas,10,chromium,430,790,win,52.6,45.4,20,0,68,0,20,2.2,22.5,372,294,g/burbujas-10-430.json
+burbujas,5,chromium,741,323,win,43.2,38.2,16,0,58,0,16,1.7,25.1,221,192,g/burbujas-5-741.json
+buscaminas,1,chromium,741,323,incomplete,185.6,160.2,2,0,257,2,2,2.2,24.8,612,855,g/buscaminas-1-741.json
+buscaminas,10,chromium,741,323,defeat,29.8,25.3,4,0,35,3,4,1.9,24.2,293,150,g/buscaminas-10-741.json
+buscaminas,5,chromium,375,560,early loss,27.1,24.6,3,0,34,3,3,2.3,27.9,236,82,g/buscaminas-5-375.json
+crucigrama,1,chromium,375,560,win,54.4,47.9,8,0,66,0,0,1.8,36.5,506,169,g/crucigrama-1-375.json
+crucigrama,10,chromium,430,790,early loss,72.3,59.6,1,3,57,3,0,6.1,32.4,329,246,g/crucigrama-10-430.json
+crucigrama,5,chromium,741,323,early loss,97.2,80.8,3,3,81,3,0,5.1,33.5,453,331,g/crucigrama-5-741.json
+empuja,1,chromium,375,560,incomplete,185.5,162.3,4,0,128,0,4,4.5,26.3,615,650,g/empuja-1-375.json
+empuja,10,chromium,430,790,incomplete,185.6,160.3,6,0,124,0,6,3.8,27.6,634,547,g/empuja-10-430.json
+empuja,5,chromium,741,323,incomplete,185.5,162.6,4,0,114,0,4,3.8,26.7,638,592,g/empuja-5-741.json
+frases,1,chromium,375,560,win,66.7,49.3,8,0,48,0,0,4.5,41.4,879,155,g/frases-1-375.json
+frases,10,chromium,430,790,defeat,43.6,23.5,4,3,24,3,0,6.4,37.6,835,99,g/frases-10-430.json
+frases,5,chromium,741,323,win,97.7,73.2,12,0,72,0,0,5.1,41.0,660,236,g/frases-5-741.json
+parejas,1,chromium,375,560,defeat,60.3,52.1,10,3,35,3,3,3.9,48.4,491,67,g/parejas-1-375.json
+parejas,10,chromium,430,790,win,86.6,80.8,24,0,53,0,4,5.1,48.2,587,121,g/parejas-10-430.json
+parejas,5,chromium,741,323,win,59.1,56.9,16,0,36,0,3,4.2,50.3,726,72,g/parejas-5-741.json
+pildoras,1,chromium,741,323,incomplete,185.1,165.4,8,0,124,2,8,2.6,29.5,378,796,g/pildoras-1-741.json
+pildoras,10,chromium,741,323,incomplete,186.4,166.9,15,0,128,2,15,2.3,28.3,348,820,g/pildoras-10-741.json
+pildoras,5,chromium,375,560,defeat,174.9,158.7,12,0,119,3,12,2.7,29.2,425,620,g/pildoras-5-375.json

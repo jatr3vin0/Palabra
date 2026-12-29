@@ -48,6 +48,7 @@ function decide(id,seen,mem,legacy){
    if(id==='arcoiris'){
     const target=keys.find(k=>k.s==='↓');
     if(target)return [target,'aim at guard'];
+    if(idle>10500&&mem.n++%2)return [pad.down,'sink bridge'];
     const beam=seen.markers.find(k=>k.color==='#fef7a5');
     if(beam)return;
     return [{x:innerWidth*pick([.55,.43,.62,.38]),y:innerHeight*.46},'cast'];
@@ -63,6 +64,11 @@ function decide(id,seen,mem,legacy){
    }
   }
   if(id==='bombas'){
+   const open=seen.markers.find(k=>k.color==='#7dffd8'||k.color==='#5cffef');
+   if(open){
+    if(now-(mem.door||0)<2500)return;
+    mem.door=now;return [open,'escape'];
+   }
    const fuse=seen.markers.find(k=>k.color==='#ff7637'||k.color==='#ffef92');
    if(fuse)return [pad[pick(['right','down','left','up'])],'evade'];
    if(mem.n++%4===0&&pad.act)return [pad.act,'plant'];
@@ -83,19 +89,27 @@ function decide(id,seen,mem,legacy){
   if(id==='defensor'&&seen.markers.some(a=>a.color==='#61fff6'))return;
   for(const color of marks[id]||[]){
    const visible=seen.markers.filter(a=>a.color===color&&(id!=='neon'||(a.r>10&&a.sweep>6.2)));
+   if(id==='barriles'&&color==='#5ff9ef'&&visible.length)mem.cage=visible[0];
    if(visible.length&&(id!=='barriles'||progress==='8/8'))return [visible[0],'marker'];
   }
  }
  if(!legacy&&id==='barriles'&&progress==='8/8'){
   const captive=seen.markers.find(a=>a.color==='#5ff9ef');
   if(captive)return [captive,'rescue'];
-  return [pad.right,'approach',null,700];
+  if(mem.cage)return [mem.cage,'rescue traveler'];
+  // The top-right platform stays visible after the cage ring is gone.
+  const right=innerWidth>innerHeight?.646:.862;
+  return [{x:innerWidth*right,y:innerHeight*.355},'top platform'];
  }
  if(!legacy&&id==='buscaminas'&&!match&&!icons.length){
   const echo=seen.markers.find(a=>a.color==='#76ffe4');
   if(echo)return [echo,'safe echo'];
   const beacon=seen.markers.find(a=>a.color==='#6dfff1'||a.color==='#ffda69');
   if(beacon)return [beacon,'beacon'];
+  if(window.readMines){
+   const choices=readMines(keys);
+   if(choices?.length&&keys.some(k=>k.s==='◎'))return [pick(choices),'count neighbors'];
+  }
   if(!mem.began){mem.began=now;return}
   if(now-mem.began>8000&&pad['pal-power']&&!mem.sweep){mem.sweep=1;return [pad['pal-power'],'sonar']}
   const pos=(mem.n++*13)%36;
@@ -133,6 +147,13 @@ function decide(id,seen,mem,legacy){
   }
  }
  if(!legacy&&id==='pildoras'&&!icons.length&&ask.includes('↓')){
+  const signal=keys.find(k=>['⇐','⇒','⇓','↔','↻'].includes(k.s));
+  if(signal){
+   let dir={'⇐':'left','⇒':'right','⇓':'down','↔':'left','↻':'up'}[signal.s];
+   mem.turns=dir==='up'?(mem.turns||0)+1:0;
+   if(mem.turns>=4){mem.turns=0;dir='down'}
+   return [pad[dir],'dose '+dir];
+  }
   const stop=pick([.3,.3,.68,.3,.52,.6,.45,.4]);
   return [{x:innerWidth*.5,y:innerHeight*.415},'drag', {x:innerWidth*stop,y:innerHeight*.415},215];
  }
@@ -193,7 +214,7 @@ function decide(id,seen,mem,legacy){
  }
  if(['deletrea','ahorcado','crucigrama','adivina','frases'].includes(id)){
   const clue=id==='frases'?seen.translated:icons[0]?.word||ask;
-  const letters=keys.filter(k=>k.y>innerHeight*.38&&/^[a-záéíóúüñ]+$/i.test(k.s));
+  const letters=keys.filter(k=>k.y>innerHeight*(id==='frases'?.55:.38)&&/^[a-záéíóúüñ]+$/i.test(k.s));
   if(!legacy){
    const normalize=s=>s.toLowerCase().replace(/[áéíóúü]/g,c=>'aeiouu'['áéíóúü'.indexOf(c)]).replace(/[^a-zñ]/g,'');
    const word=normalize(clue||'');
@@ -210,6 +231,13 @@ function decide(id,seen,mem,legacy){
    }
    if(now-mem.keyAt<(id==='deletrea'?1250:460))return;
    const sequence=id==='crucigrama'?word.slice(-7):id==='ahorcado'?[...new Set(word)].join(''):word;
+   if(id==='crucigrama'){
+    const tiles=letters.filter(k=>k.wheel);
+    const next=sequence[tiles.filter(k=>k.on).length];
+    const tap=tiles.find(k=>!k.on&&next===normalize(k.s));
+    if(!tap)return;
+    mem.keyAt=now;return [tap,'wheel'];
+   }
    const free=k=>!mem.used.some(u=>u.s===k.s&&Math.hypot(u.x-k.x,u.y-k.y)<12);
    const target=letters.find(k=>free(k)&&sequence.slice(mem.i).startsWith(normalize(k.s))&&normalize(k.s));
    if(target){
@@ -311,6 +339,7 @@ async function run(b){
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
  if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
  await p.addInitScript(eyes,dict);
+ if(ids.includes('buscaminas')||env.RETRY)await p.addInitScript(require('./mines.cjs'));
  if(ids.includes('empuja'))await p.addInitScript(require('./crates.cjs'));
  await p.goto(env.QUEST_URL||'http://127.0.0.1:8212/');
  await p.waitForFunction(()=>window.__quest);
