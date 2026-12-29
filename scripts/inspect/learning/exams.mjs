@@ -8,11 +8,20 @@ for(const [b,ex] of Object.entries(EXAMS)){
   const ctx={say(){},setPrompt(){},finish(win){passed=win},answer(ok,x,y,w){if(w)graded++},resumeExam(a){restored=a.length}};
   let scene=game.make(ctx);
   const seed=st.S().examDrafts[b].seed;
-  const first=examForm(b,1,seed);
+  const first=examForm(b,1,seed,3,st.S().examDrafts[b].ids);
   scene.down(scene.solve());
   scene=game.make(ctx);
   assert.equal(restored,1);
-  assert.deepEqual(examForm(b,1,st.S().examDrafts[b].seed),first);
+  const draft=st.S().examDrafts[b];
+  assert.equal(draft.version,3);
+  assert.deepEqual(examForm(b,1,draft.seed,draft.version,draft.ids),first);
+  st.S().examDrafts[b]={...draft,version:2};
+  scene=game.make(ctx);
+  assert.equal(st.S().examDrafts[b].version,2);
+  assert.equal(scene.dbg().i,1);
+  scene.down(scene.solve());
+  assert.equal(st.S().examDrafts[b].version,2);
+  assert.deepEqual(st.S().examDrafts[b].answers,[true,true]);
   assert.equal(scene.dbg().i,1);
   const ids=ex.items.map((_,i)=>i);
   // Complete a legacy draft. The saved marks and previous trophies must stand.

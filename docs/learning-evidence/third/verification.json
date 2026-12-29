@@ -1,0 +1,564 @@
+{
+  "candidate": "71cf6f9f2c207b5e27097cebb23f3dd9c49d1dd3",
+  "builds": [
+    "tsc -p . --noEmit",
+    "vite build -c vite.quest.config.ts",
+    "bun run build"
+  ],
+  "scopedQuality": {
+    "application": "a577eae5669932c746ea482dcded3123999d1e09",
+    "registry": "f8a0b7df3a5527eac05e7c33566f6988a32348bd",
+    "simEngineAndFamilyFixtures": "2dd63d8307ad25ea04813b57e270555ead82a66f",
+    "counts_actual_minimum": {
+      "sim-scenarios": [
+        6,
+        6
+      ],
+      "sim-family": [
+        41,
+        40
+      ],
+      "after-the-end": [
+        3,
+        3
+      ],
+      "rewards-join": [
+        18,
+        18
+      ],
+      "sim-engage": [
+        41,
+        41
+      ],
+      "sim-guess": [
+        14,
+        14
+      ],
+      "road-bar": [
+        33972,
+        33972
+      ],
+      "bank": [
+        5,
+        5
+      ],
+      "words": [
+        5000,
+        5000
+      ],
+      "sim-engine": [
+        9,
+        9
+      ],
+      "sim-srs": [
+        20,
+        20
+      ],
+      "sim-journey": [
+        27,
+        27
+      ],
+      "signs": [
+        4556,
+        4556
+      ],
+      "save-heal": [
+        1,
+        1
+      ]
+    },
+    "route365": {
+      "five": {
+        "visits": 200,
+        "stop": 41,
+        "met": 260,
+        "box3": 245
+      },
+      "six": {
+        "visits": 225,
+        "stop": 41,
+        "met": 466,
+        "box3": 445
+      },
+      "eight": {
+        "visits": 263,
+        "stop": 41,
+        "met": 1137,
+        "box3": 1121
+      },
+      "teen": {
+        "visits": 145,
+        "stop": 41,
+        "met": 719,
+        "box3": 690
+      },
+      "adult": {
+        "visits": 321,
+        "stop": 41,
+        "met": 1536,
+        "box3": 1523
+      }
+    }
+  },
+  "logic": [
+    "deck",
+    "evidence",
+    "scheduling",
+    "all",
+    "forms",
+    "exams",
+    "challenge",
+    "return",
+    "probes",
+    "inference"
+  ],
+  "coverage": [
+    "PASS 55 games 1",
+    "PASS 55 games 5",
+    "PASS 55 games 10",
+    "PASS 40 roads { places: 205, asked: 1578, supported: 165 }",
+    "PASS A0 64 current forms and 64 legacy draws",
+    "PASS A1 64 current forms and 64 legacy draws",
+    "PASS A2 64 current forms and 64 legacy draws",
+    "PASS B1 64 current forms and 64 legacy draws",
+    "PASS B2 64 current forms and 64 legacy draws",
+    "verified listening items 11648",
+    "PASS A0 resume, retake, skill floors, historical progress",
+    "PASS A1 resume, retake, skill floors, historical progress",
+    "PASS A2 resume, retake, skill floors, historical progress",
+    "PASS B1 resume, retake, skill floors, historical progress",
+    "PASS B2 resume, retake, skill floors, historical progress"
+  ],
+  "learningChecksOnPrivateOverlay": "2dd63d8307ad25ea04813b57e270555ead82a66f",
+  "worker1": [
+    "credit and recovery passed",
+    "4913 5000 45 211 pass",
+    "8007 5000 45 211 pass",
+    "bad links 0 []",
+    "bad glosses 0",
+    "bad aliases 0",
+    "1 322 0 []",
+    "5 322 0 []",
+    "10 322 0 []"
+  ],
+  "worker4b": [
+    "learning 2320 verified cases",
+    "catalog 7690 verified cases"
+  ],
+  "firstFreezeScenes": {
+    "rows": 93,
+    "errors": [],
+    "views": {
+      "p": 63,
+      "l": 30
+    },
+    "games": 55,
+    "hint": 93,
+    "answer": 93,
+    "outside": 0,
+    "grade": 0
+  },
+  "finalFlipperScenes": {
+    "rows": 6,
+    "errors": [],
+    "views": {
+      "p": 3,
+      "l": 3
+    },
+    "games": 1,
+    "hint": 6,
+    "answer": 6,
+    "outside": 0,
+    "grade": 0
+  },
+  "early": {
+    "attempts": 12,
+    "corrections": 11,
+    "rows": [
+      [
+        "derecha",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "adiós",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "amarillo",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "barro",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "campo",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "casa",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "castillo",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "ciudad",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "colina",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "corona",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "corre",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "escucha",
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "reveal": {
+    "before": {
+      "word": "bosque",
+      "right": 2,
+      "wrong": 0,
+      "shownAt": null,
+      "shown": false
+    },
+    "after": {
+      "word": "bosque",
+      "right": 2,
+      "wrong": 0,
+      "shownAt": 1798570872171,
+      "shown": true
+    },
+    "marked": true
+  },
+  "cues": [
+    {
+      "familiar": true,
+      "reduced": false,
+      "moving": [
+        "corre",
+        "salta"
+      ]
+    },
+    {
+      "familiar": false,
+      "reduced": false,
+      "moving": []
+    },
+    {
+      "familiar": true,
+      "reduced": true,
+      "moving": []
+    }
+  ],
+  "cargo": [
+    {
+      "wide": false,
+      "level": 1,
+      "goal": 8,
+      "right": 8,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    },
+    {
+      "wide": false,
+      "level": 5,
+      "goal": 12,
+      "right": 12,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    },
+    {
+      "wide": false,
+      "level": 10,
+      "goal": 16,
+      "right": 16,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    },
+    {
+      "wide": true,
+      "level": 1,
+      "goal": 8,
+      "right": 8,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    },
+    {
+      "wide": true,
+      "level": 5,
+      "goal": 12,
+      "right": 12,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    },
+    {
+      "wide": true,
+      "level": 10,
+      "goal": 16,
+      "right": 16,
+      "wrong": 0,
+      "outside": 0,
+      "minWagons": 3
+    }
+  ],
+  "motor": {
+    "bandejas/6/fast": {
+      "win": 6,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 90,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 276,
+      "n": 6
+    },
+    "bandejas/6/slip": {
+      "win": 0,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 16,
+      "wrong": 18,
+      "untouched": 0,
+      "recovery": 5,
+      "coins": 32,
+      "n": 6
+    },
+    "bandejas/10/slip": {
+      "win": 1,
+      "over": 3,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 38,
+      "wrong": 12,
+      "untouched": 0,
+      "recovery": 10,
+      "coins": 93,
+      "n": 3
+    },
+    "carrera/6/fast": {
+      "win": 6,
+      "over": 6,
+      "hurts": 10,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 151,
+      "n": 6
+    },
+    "carrera/6/late": {
+      "win": 6,
+      "over": 6,
+      "hurts": 1,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 173,
+      "n": 6
+    },
+    "carrera/10/fast": {
+      "win": 3,
+      "over": 3,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 24,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 93,
+      "n": 3
+    },
+    "flipper/1/cue": {
+      "win": 3,
+      "over": 3,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 24,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 89,
+      "n": 3
+    },
+    "flipper/6/cue": {
+      "win": 3,
+      "over": 3,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 24,
+      "wrong": 1,
+      "untouched": 0,
+      "recovery": 1,
+      "coins": 94,
+      "n": 3
+    },
+    "flipper/6/fast": {
+      "win": 6,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 214,
+      "n": 6
+    },
+    "flipper/6/late": {
+      "win": 0,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 0,
+      "wrong": 18,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 0,
+      "n": 6
+    },
+    "flipper/6/tap": {
+      "win": 6,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 210,
+      "n": 6
+    },
+    "flipper/10/cue": {
+      "win": 3,
+      "over": 3,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 24,
+      "wrong": 3,
+      "untouched": 0,
+      "recovery": 3,
+      "coins": 97,
+      "n": 3
+    }
+  },
+  "finalRegisteredCheck": {
+    "registry": "2dd63d8307ad25ea04813b57e270555ead82a66f",
+    "learning-evidence": [
+      10,
+      7
+    ]
+  },
+  "privateOverlayRecheck": {
+    "integration": "b98bf814c46081ac2e0ac102933bc4ad8af4e9de",
+    "checks": [
+      "PASS 55 games 1",
+      "PASS 55 games 5",
+      "PASS 55 games 10",
+      "PASS 40 roads { places: 205, asked: 1578, supported: 165 }",
+      "return identical to third"
+    ]
+  },
+  "fastFlipper6": {
+    "view": {
+      "win": 6,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 207,
+      "n": 6,
+      "perMinute": 7.508,
+      "meanLongestSeconds": 14.805
+    },
+    "flip": {
+      "win": 6,
+      "over": 6,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 48,
+      "wrong": 0,
+      "untouched": 0,
+      "recovery": 0,
+      "coins": 214,
+      "n": 6,
+      "perMinute": 7.465,
+      "meanLongestSeconds": 14.37
+    }
+  }
+}

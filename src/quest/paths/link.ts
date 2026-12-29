@@ -303,7 +303,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     const practice = !!pack && (!ok || !pack.independent(w));
     const reviewed = !!pack?.answer(w,ok,assisted || meet);
     if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted || reviewed, choices);
-    onAnswer(w.id, ok, { game, meet, practice, assisted: assisted || (reviewed && !clean) });
+    onAnswer(w.id, ok, { game, meet, practice, recallGap: pack?.recallGap(w.id), assisted: assisted || (reviewed && !clean) });
     if (meet) presented.add(w.id);
     else note(w, ok);
   };

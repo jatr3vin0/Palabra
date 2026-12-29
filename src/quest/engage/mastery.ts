@@ -53,12 +53,18 @@ export function seen(id: string): Change | null {
   return from < x.pk ? { id, from, to: x.pk } : null;
 }
 /** One scored use of a word in play. Returns a state change if the ladder moved up. */
-export function use(id: string, correct: boolean, gameId: string, t = now()): Change | null {
+export function use(id: string, correct: boolean, gameId: string, t = now(), recallGap = Infinity): Change | null {
   const x = own(id), from = x.pk, M = CFG.mastery;
   x.e++;
   if (correct) {
     x.c++;
-    if (x.lc) { const gap = t - x.lc; if (gap >= M.masteredGapDays * DAY) x.ret++; if (gap >= M.goldenGapDays * DAY) x.r14++; }
+    if (x.lc) {
+      // An intervening hint, correction or exposure shortens the interval
+      // even if the previous successful game was weeks ago.
+      const gap = Math.min(t - x.lc, recallGap);
+      if (gap >= M.masteredGapDays * DAY) x.ret++;
+      if (gap >= M.goldenGapDays * DAY) x.r14++;
+    }
     x.lc = t;
   } else x.m++;
   // Only successful retrievals establish transfer between activities.

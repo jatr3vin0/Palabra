@@ -99,6 +99,8 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 
 ## 4. The learning engine (`srs.ts`)
 
+**Learning review, 29 Dec 2026.** The first two rounds through `c81f7a1c` have joined the integration branch, superseding the earlier pending status. The [third pass and evidence](LEARNING-REPAIRS.md#third-pass-requested-by-the-owner) at `71cf6f9f2` are ready for review. Retain the precise action a child was taught. Count the gap since the last exposure before the pack, including intervening help. Let rapid retries earn game progress without stacking independent grades. Preserve old exam drafts and use the new order-aware alternatives for new attempts. Consume a completed Flipper input before free play. Keep `learning-evidence` and `learning-scenes` in the quality system.
+
 - Per-word card, boxes 0–7, gaps `[1m, 10m, 1d, 3d, 7d, 16d, 35d, 90d]`, mastered at box 5. Box 0 needs 2 correct. Assisted (hinted) answers never count. Promotion only when due.
 - **Wrong:** drops 2 boxes, returns in ~1 min, lapses++ (keeps coming until passed repeatedly).
 - **Stages:** 0 new (picture + sound, no text) → 1 listen → 2 picture+word → 3 word⇄English. "Meet" answers at stage 0 don't score, they only `markSeen`.

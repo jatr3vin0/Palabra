@@ -1,0 +1,1168 @@
+{
+  "previous": "c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f",
+  "candidate": "71cf6f9f2c207b5e27097cebb23f3dd9c49d1dd3",
+  "labels": {
+    "checks": "ms between four uses → progress, SRS right, game correct, peak",
+    "gaps": "game then road → game correct, peak, 7-day and 14-day counts",
+    "times": "host, history size, median ms of eleven lesson calls after three warmups, last pack",
+    "inference": "128 or 1024 sittings per band, pass at 32/40. Means split ties. Pass counts use one actual tie break per choice."
+  },
+  "return": {
+    "previous": {
+      "checks": {
+        "0": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "15000": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "59999": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "60000": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "60001": [
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "gaps": {
+        "control": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "eye": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "bag": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "miss": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "retry": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "game": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ]
+      },
+      "forms": 72,
+      "special": 27,
+      "missing": {
+        "introduced": [
+          "come",
+          "lanza",
+          "rebota",
+          "explota",
+          "pasa",
+          "dale",
+          "planta",
+          "bucea",
+          "avanza",
+          "llega",
+          "aterriza",
+          "da",
+          "guía",
+          "enciende",
+          "tira",
+          "coloca",
+          "repara",
+          "sal",
+          "quédate",
+          "entrega",
+          "ponla",
+          "nada",
+          "frena",
+          "usa",
+          "imita",
+          "suma",
+          "huye",
+          "ponte",
+          "prepárate",
+          "paga",
+          "cura",
+          "activa",
+          "acompaña",
+          "lee",
+          "cuenta"
+        ],
+        "missed": [
+          "come",
+          "lanza",
+          "rebota",
+          "explota",
+          "pasa",
+          "dale",
+          "planta",
+          "bucea",
+          "avanza",
+          "llega",
+          "aterriza",
+          "da",
+          "guía",
+          "enciende",
+          "tira",
+          "coloca",
+          "repara",
+          "sal",
+          "quédate",
+          "entrega",
+          "ponla",
+          "nada",
+          "frena",
+          "usa",
+          "imita",
+          "suma",
+          "huye",
+          "ponte",
+          "prepárate",
+          "paga",
+          "cura",
+          "activa",
+          "acompaña",
+          "lee",
+          "cuenta"
+        ],
+        "holiday": [
+          "come",
+          "ayuda",
+          "lanza",
+          "rebota",
+          "explota",
+          "pasa",
+          "dale",
+          "planta",
+          "bucea",
+          "avanza",
+          "llega",
+          "aterriza",
+          "da",
+          "guía",
+          "enciende",
+          "tira",
+          "coloca",
+          "repara",
+          "sal",
+          "quédate",
+          "entrega",
+          "ponla",
+          "nada",
+          "frena",
+          "usa",
+          "imita",
+          "suma",
+          "huye",
+          "ponte",
+          "prepárate",
+          "paga",
+          "cura",
+          "activa",
+          "acompaña",
+          "lee",
+          "cuenta"
+        ]
+      }
+    },
+    "third": {
+      "checks": {
+        "0": [
+          4,
+          1,
+          1,
+          2
+        ],
+        "15000": [
+          4,
+          1,
+          1,
+          2
+        ],
+        "59999": [
+          4,
+          1,
+          1,
+          2
+        ],
+        "60000": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "60001": [
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "gaps": {
+        "control": [
+          [
+            5,
+            4,
+            1,
+            1
+          ],
+          [
+            5,
+            4,
+            1,
+            1
+          ]
+        ],
+        "eye": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0
+          ]
+        ],
+        "bag": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0
+          ]
+        ],
+        "miss": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0
+          ]
+        ],
+        "retry": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0
+          ]
+        ],
+        "game": [
+          [
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "forms": 72,
+      "special": 27,
+      "missing": {
+        "introduced": [],
+        "missed": [],
+        "holiday": []
+      }
+    }
+  },
+  "exam": {
+    "previous": {
+      "A2": {
+        "runs": 128,
+        "ignoreGreen": 24.25,
+        "intersections": 31.96,
+        "singleCorrect": 26.57,
+        "passes": 74,
+        "frequent": 28.79,
+        "frequentPasses": 19
+      },
+      "B1": {
+        "runs": 128,
+        "ignoreGreen": 24.46,
+        "intersections": 32.01,
+        "singleCorrect": 26.69,
+        "passes": 69,
+        "frequent": 28.51,
+        "frequentPasses": 13
+      },
+      "B2": {
+        "runs": 128,
+        "ignoreGreen": 24.38,
+        "intersections": 32,
+        "singleCorrect": 26.66,
+        "passes": 78,
+        "frequent": 28.67,
+        "frequentPasses": 11
+      }
+    },
+    "rejectedPairLimit": {
+      "A2": {
+        "runs": 128,
+        "ignoreGreen": 24.43,
+        "intersections": 24.95,
+        "singleCorrect": 16.39,
+        "passes": 1,
+        "frequent": 25.96,
+        "frequentPasses": 2
+      },
+      "B1": {
+        "runs": 128,
+        "ignoreGreen": 24.47,
+        "intersections": 25.02,
+        "singleCorrect": 16.48,
+        "passes": 1,
+        "frequent": 25.77,
+        "frequentPasses": 1
+      },
+      "B2": {
+        "runs": 128,
+        "ignoreGreen": 24.41,
+        "intersections": 25.01,
+        "singleCorrect": 16.65,
+        "passes": 0,
+        "frequent": 25.93,
+        "frequentPasses": 2
+      }
+    },
+    "third": {
+      "A2": {
+        "runs": 128,
+        "ignoreGreen": 19.64,
+        "intersections": 19.52,
+        "singleCorrect": 9.84,
+        "passes": 0,
+        "frequent": 20.68,
+        "frequentPasses": 0
+      },
+      "B1": {
+        "runs": 128,
+        "ignoreGreen": 19.65,
+        "intersections": 19.54,
+        "singleCorrect": 9.84,
+        "passes": 0,
+        "frequent": 20.61,
+        "frequentPasses": 0
+      },
+      "B2": {
+        "runs": 128,
+        "ignoreGreen": 19.74,
+        "intersections": 19.94,
+        "singleCorrect": 10.17,
+        "passes": 0,
+        "frequent": 20.85,
+        "frequentPasses": 0
+      }
+    },
+    "extended": {
+      "A2": {
+        "runs": 1024,
+        "ignoreGreen": 19.69,
+        "intersections": 19.77,
+        "singleCorrect": 10.04,
+        "passes": 0,
+        "frequent": 20.83,
+        "frequentPasses": 0
+      },
+      "B1": {
+        "runs": 1024,
+        "ignoreGreen": 19.65,
+        "intersections": 19.75,
+        "singleCorrect": 10.04,
+        "passes": 0,
+        "frequent": 20.73,
+        "frequentPasses": 0
+      },
+      "B2": {
+        "runs": 1024,
+        "ignoreGreen": 19.68,
+        "intersections": 19.78,
+        "singleCorrect": 10.04,
+        "passes": 0,
+        "frequent": 20.87,
+        "frequentPasses": 0
+      }
+    }
+  },
+  "renderedExam": {
+    "previousOverlap": [
+      {
+        "band": "B2",
+        "attempt": 1,
+        "total": 32,
+        "passed": true
+      },
+      {
+        "band": "B2",
+        "attempt": 2,
+        "total": 34,
+        "passed": true
+      },
+      {
+        "band": "A2",
+        "attempt": 1,
+        "total": 29,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 2,
+        "total": 32,
+        "passed": true
+      },
+      {
+        "band": "B1",
+        "attempt": 1,
+        "total": 31,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 2,
+        "total": 31,
+        "passed": false
+      }
+    ],
+    "thirdOverlap": [
+      {
+        "band": "B2",
+        "attempt": 1,
+        "total": 20,
+        "passed": false
+      },
+      {
+        "band": "B2",
+        "attempt": 2,
+        "total": 17,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 1,
+        "total": 12,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 2,
+        "total": 21,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 1,
+        "total": 21,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 2,
+        "total": 22,
+        "passed": false
+      }
+    ],
+    "green": [
+      {
+        "band": "B2",
+        "attempt": 1,
+        "total": 15,
+        "passed": false
+      },
+      {
+        "band": "B2",
+        "attempt": 2,
+        "total": 13,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 1,
+        "total": 8,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 2,
+        "total": 14,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 1,
+        "total": 9,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 2,
+        "total": 10,
+        "passed": false
+      }
+    ],
+    "sets": [
+      {
+        "band": "B2",
+        "attempt": 1,
+        "total": 13,
+        "passed": false
+      },
+      {
+        "band": "B2",
+        "attempt": 2,
+        "total": 15,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 1,
+        "total": 15,
+        "passed": false
+      },
+      {
+        "band": "A2",
+        "attempt": 2,
+        "total": 18,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 1,
+        "total": 13,
+        "passed": false
+      },
+      {
+        "band": "B1",
+        "attempt": 2,
+        "total": 9,
+        "passed": false
+      }
+    ]
+  },
+  "probes": {
+    "prior_a": {
+      "collisions": [
+        [
+          "lanza",
+          "throw!",
+          "spear",
+          false
+        ],
+        [
+          "nada",
+          "swim!",
+          "nothing",
+          false
+        ],
+        [
+          "cura",
+          "heal!",
+          "cure; priest",
+          false
+        ]
+      ],
+      "pooled": [
+        [
+          "salpicar",
+          "salpicar",
+          "salpicar"
+        ],
+        [
+          "haba",
+          "salpicar",
+          "salpicar"
+        ]
+      ],
+      "times": [
+        [
+          "aviones",
+          0,
+          8.22,
+          "vuela recoge baja verde"
+        ],
+        [
+          "frases",
+          0,
+          80.69,
+          "yo tengo pan agua"
+        ],
+        [
+          "aviones",
+          400,
+          18.48,
+          "está baja recoge verde vuela Dios abajo abre"
+        ],
+        [
+          "frases",
+          400,
+          109.63,
+          "yo tengo pan agua sí quiero"
+        ]
+      ]
+    },
+    "final_a": {
+      "collisions": [],
+      "pooled": [
+        [
+          "salpicar",
+          "salpicar",
+          "salpicar"
+        ],
+        [
+          "haba",
+          "haba",
+          "haba"
+        ]
+      ],
+      "times": [
+        [
+          "aviones",
+          0,
+          0.09,
+          "vuela recoge baja verde"
+        ],
+        [
+          "frases",
+          0,
+          6.24,
+          "yo tengo pan agua"
+        ],
+        [
+          "aviones",
+          400,
+          6.3,
+          "está baja recoge verde vuela Dios abajo abre"
+        ],
+        [
+          "frases",
+          400,
+          14.84,
+          "yo tengo pan agua sí quiero"
+        ]
+      ]
+    },
+    "final_b": {
+      "collisions": [],
+      "pooled": [
+        [
+          "salpicar",
+          "salpicar",
+          "salpicar"
+        ],
+        [
+          "haba",
+          "haba",
+          "haba"
+        ]
+      ],
+      "times": [
+        [
+          "aviones",
+          0,
+          0.05,
+          "vuela recoge baja verde"
+        ],
+        [
+          "frases",
+          0,
+          1.19,
+          "yo tengo pan agua"
+        ],
+        [
+          "aviones",
+          400,
+          1.23,
+          "está baja recoge verde vuela Dios abajo abre"
+        ],
+        [
+          "frases",
+          400,
+          2.22,
+          "yo tengo pan agua sí quiero"
+        ]
+      ]
+    },
+    "prior_b": {
+      "collisions": [
+        [
+          "lanza",
+          "throw!",
+          "spear",
+          false
+        ],
+        [
+          "nada",
+          "swim!",
+          "nothing",
+          false
+        ],
+        [
+          "cura",
+          "heal!",
+          "cure; priest",
+          false
+        ]
+      ],
+      "pooled": [
+        [
+          "salpicar",
+          "salpicar",
+          "salpicar"
+        ],
+        [
+          "haba",
+          "salpicar",
+          "salpicar"
+        ]
+      ],
+      "times": [
+        [
+          "aviones",
+          0,
+          6.71,
+          "vuela recoge baja verde"
+        ],
+        [
+          "frases",
+          0,
+          39.99,
+          "yo tengo pan agua"
+        ],
+        [
+          "aviones",
+          400,
+          43.34,
+          "está baja recoge verde vuela Dios abajo abre"
+        ],
+        [
+          "frases",
+          400,
+          124.62,
+          "yo tengo pan agua sí quiero"
+        ]
+      ]
+    }
+  },
+  "commands": [
+    {
+      "host": "nieve",
+      "es": "lanza",
+      "width": 393,
+      "id": "lanzar",
+      "gloss": "throw!",
+      "art": "pic:3102:10",
+      "returned": true,
+      "fresh": 0,
+      "label": "throw!"
+    },
+    {
+      "host": "comando",
+      "es": "ayuda",
+      "width": 741,
+      "id": "ord-ayuda",
+      "gloss": "help!",
+      "art": "pic:1402:5",
+      "returned": true,
+      "fresh": 0,
+      "label": "help!"
+    }
+  ],
+  "fixedBank": {
+    "A": {
+      "wins": 3,
+      "learned": 0,
+      "coins": 336
+    },
+    "B": {
+      "wins": 6,
+      "learned": 0,
+      "coins": 561
+    },
+    "C": {
+      "wins": 150,
+      "learned": 40,
+      "coins": 2094
+    },
+    "D": {
+      "wins": 150,
+      "learned": 0,
+      "coins": 2250
+    },
+    "E": {
+      "wins": 150,
+      "learned": 40,
+      "coins": 2250
+    },
+    "F": {
+      "wins": 13,
+      "learned": 0,
+      "coins": 526
+    }
+  },
+  "hour": [
+    {
+      "roadMinutes": 6,
+      "gameMinutes": 2,
+      "find": 24,
+      "recap": 167,
+      "slots": 217
+    },
+    {
+      "roadMinutes": 8,
+      "gameMinutes": 4,
+      "find": 18,
+      "recap": 91,
+      "slots": 126
+    }
+  ],
+  "transfer": {
+    "items": 39,
+    "multipleHosts": 39,
+    "multiplePictures": 0
+  },
+  "freePlay": {
+    "seeds": "6703 + 31*i for i = 0..35. Wall time can alter sound throttling and trajectories.",
+    "before": {
+      "win": 36,
+      "over": 36,
+      "hurts": 11,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 288,
+      "wrong": 36,
+      "untouched": 0,
+      "recovery": 36,
+      "coins": 1350,
+      "n": 36
+    },
+    "after": {
+      "win": 36,
+      "over": 36,
+      "hurts": 0,
+      "errors": 0,
+      "lostBox": 0,
+      "correct": 288,
+      "wrong": 37,
+      "untouched": 0,
+      "recovery": 37,
+      "coins": 1372,
+      "n": 36
+    },
+    "exampleBefore": [
+      [
+        0,
+        "ready",
+        "la manzana",
+        false,
+        0,
+        0
+      ],
+      [
+        0.03,
+        "fly",
+        "la manzana",
+        false,
+        0,
+        0
+      ],
+      [
+        0.15,
+        "roll",
+        "la manzana",
+        false,
+        0,
+        0
+      ],
+      [
+        3,
+        "manual",
+        "roll",
+        1,
+        2
+      ],
+      [
+        3.02,
+        "shot",
+        "la manzana",
+        false,
+        0,
+        0
+      ],
+      [
+        3.22,
+        "fly",
+        "la manzana",
+        false,
+        0,
+        0
+      ],
+      [
+        4.6,
+        "roll",
+        "derecha",
+        true,
+        1,
+        0
+      ],
+      [
+        5.07,
+        "tap",
+        "roll",
+        -1,
+        1
+      ],
+      [
+        5.82,
+        "shot",
+        "derecha",
+        false,
+        1,
+        1
+      ],
+      [
+        6.02,
+        "tube",
+        "derecha",
+        false,
+        1,
+        1
+      ],
+      [
+        6.38,
+        "fly",
+        "derecha",
+        false,
+        1,
+        1
+      ],
+      [
+        7.23,
+        "roll",
+        "casa",
+        false,
+        0,
+        0
+      ],
+      [
+        8.15,
+        "tap",
+        "roll",
+        -1,
+        1
+      ],
+      [
+        8.9,
+        "shot",
+        "casa",
+        false,
+        0,
+        1
+      ],
+      [
+        9.1,
+        "tube",
+        "casa",
+        false,
+        0,
+        1
+      ],
+      [
+        9.47,
+        "fly",
+        "casa",
+        false,
+        0,
+        1
+      ],
+      [
+        10.93,
+        "roll",
+        "casa",
+        false,
+        1,
+        1
+      ],
+      [
+        11,
+        "roll",
+        "casa",
+        false,
+        1,
+        1
+      ],
+      [
+        16.17,
+        "lost",
+        "casa",
+        false,
+        1,
+        1
+      ],
+      [
+        16.65,
+        "ready",
+        "casa",
+        false,
+        1,
+        1
+      ],
+      [
+        20.35,
+        "tap",
+        "ready",
+        -1,
+        1
+      ],
+      [
+        20.37,
+        "fly",
+        "la manzana",
+        false,
+        1,
+        1
+      ],
+      [
+        20.48,
+        "roll",
+        "la manzana",
+        false,
+        0,
+        1
+      ]
+    ],
+    "firstStall": {
+      "id": "flipper",
+      "level": 10,
+      "skill": "cue",
+      "knows": 1,
+      "seed": 6765,
+      "lag": 1.1,
+      "win": 0,
+      "over": 0,
+      "correct": 2,
+      "wrong": 1,
+      "hurts": 1,
+      "untouched": 0,
+      "untouchedWrong": 0,
+      "cues": 3,
+      "correctionSeconds": 9,
+      "uniqueTargets": 3,
+      "longestPlay": 4.13,
+      "recovery": 1,
+      "late": 1,
+      "slides": 0,
+      "sec": 251,
+      "coins": 0,
+      "score": 26,
+      "lostBox": 0,
+      "errors": 0,
+      "firstLabel": "izquierda",
+      "firstIntent": "izquierda"
+    }
+  }
+}

@@ -52,11 +52,16 @@ const COVERS: Record<string, string[]> = {
 };
 const COV = new Set([...Object.entries(COVERS), ...(seen as [string, string][]).map(([a, b]): [string, string[]] => [bare(a), [bare(b)]])].flatMap(([a, bs]) => bs.flatMap((b) => [a + "|" + b, b + "|" + a])));
 
-const memo = new Map<string, boolean>();
+// One learning card can have different spoken forms. The result for
+// lanzar / lanza (spear) cannot decide lanza! / lanza on another board.
+const memo = new WeakMap<Word, WeakMap<Word, boolean>>();
 export function clash(a: Word, b: Word): boolean {
-  const k = a.id < b.id ? a.id + "|" + b.id : b.id + "|" + a.id;
-  let v = memo.get(k);
-  if (v === undefined) memo.set(k, (v = test(a, b)));
+  if (a.id === b.id) return true;
+  if (a.id > b.id) [a,b] = [b,a];
+  let row = memo.get(a);
+  if (!row) memo.set(a, row = new WeakMap());
+  let v = row.get(b);
+  if (v === undefined) row.set(b, v = test(a, b));
   return v;
 }
 function test(a: Word, b: Word): boolean {

@@ -8,7 +8,9 @@ const git=(...x)=>execFileSync("git",x,{encoding:"utf8",maxBuffer:8*1024*1024});
 const at=rel=>git("show",ref+":"+rel);
 const old=!git("ls-tree","--name-only",ref,"src/quest/examForm.ts").trim();
 const changed=new Set(git("diff","--name-only",ref,"--","src","scripts/inspect/independent-b").trim().split("\n"));
-const file=path.join(__dirname,"challenge.mjs");
+const suite=process.argv[3]||"challenge";
+if(!["challenge","inference","probes","return","scheduling"].includes(suite))throw Error("Unknown learning suite");
+const file=path.join(__dirname,suite+".mjs");
 process.env.TZ="UTC";
 esbuild.build({
   entryPoints:[file],bundle:true,format:"cjs",write:false,platform:"node",alias:{"~":path.resolve("src")},logLevel:"error",
