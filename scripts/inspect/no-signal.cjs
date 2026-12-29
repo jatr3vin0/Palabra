@@ -2,6 +2,8 @@
 // BUILD=<dist-quest> node scripts/inspect/no-signal.cjs [stop 0..40; 39 and 40 are the end of the journey]
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
 const D = path.resolve(process.env.BUILD || "dist-quest"), stop = +(process.argv[2] || 0), TYPE = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2" };
+// words that own a painting; the others (también, causa ...) show their meaning, with and without signal
+const DATA = require("node:path").join(__dirname, "../../src/quest/data/"), ATLAS = require(DATA + "pictos-atlas.json"), OWN = new Set(require(DATA + "vocab5000.json").filter((w) => ATLAS[w.id]).map((w) => w.es));
 (async () => {
   const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]), f = path.join(D, u === "/" ? "index.html" : u); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { "Content-Type": TYPE[f.split(".").pop()] || "application/octet-stream" }); r.end(b); } }); });
   await new Promise((d) => srv.listen(0, "127.0.0.1", d)); const U = `http://127.0.0.1:${srv.address().port}/`;
@@ -25,7 +27,7 @@ const D = path.resolve(process.env.BUILD || "dist-quest"), stop = +(process.argv
         const painted = kind === "basics" || [...el.querySelectorAll("*")].some((e) => /data:image/.test(getComputedStyle(e).backgroundImage) || e.tagName === "CANVAS"), r = el.getBoundingClientRect(); return { k: kind + ">" + n, painted, x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
       if (s === "road") break; if (s) { if (s.k.match(/^(see|recap|find)>./)) seen[s.k] = seen[s.k] || s.painted; await p.touchscreen.tap(s.x, s.y); } await p.waitForTimeout(450);
     }
-    const road = await p.evaluate(() => !!window.__path && window.__path !== window.__was), blind = Object.entries(seen).filter(([, y]) => !y).map(([w]) => w); if (!road || blind.length) bad++;
+    const road = await p.evaluate(() => !!window.__path && window.__path !== window.__was), blind = Object.entries(seen).filter(([w, y]) => !y && OWN.has(w.split(">")[1])).map(([w]) => w); if (!road || blind.length) bad++;
     console.log(!road || blind.length ? "FAULT" : "ok   ", "stop", k + 1, "| pictures in the lesson:", Object.keys(seen).length, "| without a picture:", blind.join(", ") || "none", "| the road opens:", road); await p.waitForTimeout(3000);
   }
   if (lost.size) { bad++; console.log("FAULT asked for and not there:", lost.size, [...lost].slice(0, 12).join("  ")); } else console.log("ok    nothing was asked for that the phone did not have");
