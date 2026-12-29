@@ -15,7 +15,7 @@ import { musicAddress, musicOn, piecesOf } from "./music";
 import { picAddresses, sheetUrl } from "./pictos";
 import { roadPictures } from "./roadart";
 import { STATION_COUNT, STATIONS, stationWords } from "./stations";
-import { controls, mostUrgent, reviewWords, orderWords, roadPlan, words } from "./lesson";
+import { controls, howWords, longWaiting, mostUrgent, reviewWords, orderWords, roadPlan, trainAhead, words } from "./lesson";
 import { S } from "./store";
 import { pictureOf, sentenceOf } from "./words";
 
@@ -32,12 +32,19 @@ export function needs(i: number): string[] {
   for (const n of ["star", "chest", "chestopen", "coin"]) out.push(artAddress(`art/${n}`));
   if (S().gender) out.push(artAddress(`stand/${S().gender}-r`)); // he himself, on the page after a game
   if (musicOn()) for (const n of [...piecesOf(`road:${i}`), ...piecesOf("map")]) out.push(musicAddress(n));
+  if (games.includes("frases")) for (const { line, parts } of trainAhead(nextLevel(i, "frases"))) { out.push(clipAddress(line.es)); show([line, ...parts]); } // the train chooses whole sentences by itself
   for (const w of mine) { const s = sentenceOf(w.id); if (s) out.push(clipAddress(s.es)); }
   return [...new Set(out.filter(Boolean))];
 }
-/** What he knows and will be asked for next: the most urgent of his old words (on a new phone they were never shown yet). */
-export function old(): string[] {
-  const known = mostUrgent(reviewWords()).slice(0, 80);
+/** What he knows and will be asked for next. First the words of this very place, in the form in which he knows them: a road that orders "da", "cierra" or "cae" lets the backpack ask for "dar", "cerrar" and "caer"
+ *  (only "da" was fetched, and without signal the backpack asked for "dar" without a voice; 29 Dec 2026). Then the most urgent of his old words (on a new phone they were never shown yet),
+ *  and those that wait the longest: after two weeks away the lesson keeps places for them.
+ *  Urgent now, and urgent in a quarter of an hour: a word he has just missed rests for ten minutes and then stands in front. */
+export function old(i: number): string[] {
+  const plan = roadPlan(i), place = i < STATION_COUNT ? [...stationWords(i), ...stationGames(STATIONS[i]).flatMap(howWords)] : [];
+  const here = new Set([...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...controls, ...place].map((w) => w.id)), all = reviewWords();
+  const urgent = mostUrgent(all), { overdue, waiting } = longWaiting(urgent);
+  const known = [...all.filter((w) => here.has(w.id)), ...urgent.slice(0, 80), ...mostUrgent(all, Date.now() + 15 * 60000).slice(0, 80), ...overdue.slice(0, 40), ...waiting.slice(0, 40)];
   return [...new Set(known.flatMap((w) => [...picAddresses(w.emoji), clipAddress(w.es)]).filter(Boolean))];
 }
 const have = new Set<string>();
@@ -61,7 +68,7 @@ export function lookAhead(route: number): () => void {
   const run = async (): Promise<void> => {
     if (!(await keeper())) return;
     const n = nextStep(), next = n.kind === "game" && n.i !== route ? needs(n.i) : []; // after the last stop the big button leads back to the level with the fewest stars
-    for (const u of [...next, ...needs(route), ...old(), ...needs(route + 1)]) {
+    for (const u of [...next, ...needs(route), ...old(route), ...needs(route + 1), ...old(route + 1)]) {
       if (!on || !line.onLine || !(await get(u))) return; // the signal is gone: next time
     }
   };

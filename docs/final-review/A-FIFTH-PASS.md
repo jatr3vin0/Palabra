@@ -5,7 +5,8 @@ Method: read the whole difference; put down in writing what could be wrong; then
 
 ## Verdict
 
-{A5VERDICT}
+**Safe to integrate, and integrated** into `palabra-final-review`. A's central claims are true: on the old program my own attacks broke the page of safety copies, gave a new journey the 60 words of another child, left roads closed after three lost downloads, and got a green from the test system with 7 of 25 tricks. On A's version all of that is gone.
+Two gaps were left; both are repaired (below). No regression and no lost or mixed journey was found, in the engine of Android (Chromium) nor in that of the iPhone (WebKit).
 
 ## What A says, and what an independent attack found
 
@@ -19,7 +20,7 @@ Method: read the whole difference; put down in writing what could be wrong; then
 | Only this child is changed | A brother with a game of his own on the same phone | unchanged | unchanged, letter for letter |
 | An old window cannot write over it | A second, older window writes 5,000 coins after the return | refused | refused |
 | No endless wait | The big store answers but never finishes | n/a | after 8 seconds the page says it did not work; today's game is whole |
-| A road opens after three lost downloads (CA-39) | 404, line cut, error 500, an error page sent as a road, an empty file, half a file; once and three times; with and without the installed game: 24 cases | **Broken** after three losses (404, 500, error page) | 22 of 24. The two with the empty file did **not** open: repaired, now 24 of 24 |
+| A road opens after three lost downloads (CA-39) | 404, line cut, error 500, an error page sent as a road, an empty file, half a file; once and three times; with and without the installed game: 24 cases | **Broken** after three losses (404, 500, error page) | 22 of 24. The two with the empty file did **not** open: repaired, now 24 of 24 in Chromium and 24 of 24 in WebKit |
 | An update never leaves half a game | Last week's version installed, today's on the site; road file 10 s late, missing, empty or cut; program 10 s late; four starts each | n/a | whole at every start: the old game with its roads, or the new one with its roads |
 | Nothing unchecked can be green (CA-40 to CA-46) | 25 tricks of my own on a copy of the test system: false numbers, a fault behind good lines, killed at the end, missing files, forged and damaged results, missing, doubled and mixed parts | **7 of 25 tricks got a green** | 1 of 25; that one is repaired, now 0 of 25 |
 
@@ -35,8 +36,14 @@ Method: read the whole difference; put down in writing what could be wrong; then
 The new line in the page that names the road file makes the installed helper wait for that file too (1.1 MB) before it shows a new version. On a slow line the first start after an update can take up to eight seconds and still shows the old game.
 I built the same program once with and once without that line. Without it the new game appeared at once, but when the upload was only half there **its roads did not open at two starts in a row**. With it the child keeps last week's whole game. So the line stays, and `scripts/pwa/add.sh` says why.
 
+## Two false alarms of my own tests, and what they were
+
+- "A mixture: 940 coins and no words" after a kill, only on a busy computer. The restore goes into the big store in one step and moves back into the normal one afterwards; my test read only the normal one. Asked of the game itself, at once and again after a new start, with twelve programs hogging the computer: 10 of 10 whole.
+- "Load failed" in the engine of the iPhone. The new page was asked itself: it complained of nothing in 24 of 24. The message comes, late, from the page that was left in the middle of a download.
+
 ## What stays open
 
+- The stricter rules for the family year, the screens and the updates (CA-43, CA-44, CA-45) were read and run with A's own 39 controls, not attacked with new ones. The proof is the real run that has to pass through them (`docs/FINAL-REVIEW.md`, section 5).
 - Both browser engines run on Linux. No test here replaces a real iPhone (`quality/HUMAN.md`).
 - When both stores of a phone refuse to write and the app is killed in that moment, what was earned since the last write is lost. A says so too.
 

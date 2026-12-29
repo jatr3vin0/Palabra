@@ -89,6 +89,7 @@ add("dark-page", "offline", "A file that does not arrive never leaves a dark pag
   },
 });
 add("silent-lesson", "teaching", "Without any sound the first lesson still comes to its end", `node ${I}/silent-lesson.cjs`, { limit: 600 });
+logic("ahead-complete", "offline", "Everything the next roads and games can ask at any of the 41 stops is fetched while he looks at the map: after two minutes, a day and two weeks", "bun scripts/inspect/ahead-complete.ts", { when: ["offline", "teaching", "words"], cases: /^ok +stop/gm, end: /41 stops, \d+ words asked, 0 faults/ });
 for (const k of [0, 14, 30, 39, 40]) add(`no-signal-${k}`, "offline", `Stop ${k + 1} works without signal once it was visited`, `node ${I}/no-signal.cjs ${k}`, { when: ["offline", "pictures"] });
 for (const k of [1, 20, 40]) add(`campfire-${k}`, "roads", `Road ${k}: who lost goes on at the last campfire`, `node ${I}/campfire.cjs ${k}`, { end: /FAULTS 0/, when: ["roads", "saving"] });
 add("armory-step", "pages", "The armory shows a new child the next step it can really take", `node ${I}/family/armory.cjs {out}`, { cases: /^PASS/gm });

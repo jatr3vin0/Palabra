@@ -1367,7 +1367,6 @@ El cuarto mes se llama abril.
 El cuarto tiene una ventana.
 El cubo tiene seis lados.
 El cura me dio su bendición.
-El cámara de allí ¿de qué nacionalidad es?
 El círculo
 El cóctel de frutas lleva hielo.
 El código no es correcto.
@@ -2222,6 +2221,7 @@ Es un vicio.
 Es un viejo manuscrito.
 Es una buena vista desde aquí.
 Es una canción infantil.
+Es una sensación muy bonita.
 Es una señal de los tiempos.
 Es una ópera en cinco actos.
 Esa camisa se te ve bien.
@@ -2516,6 +2516,7 @@ Estoy tomando un curso de danza.
 Estoy vendiendo mi coche con pérdida.
 Estrecho
 Estrellas ganadas
+Estudiamos la evolución de la música.
 Estudio de las ocho a las once.
 Estuve allá un par de veces.
 Estuvimos todos presentes en la reunión.
@@ -2995,6 +2996,7 @@ La chica era consciente del peligro.
 La chimenea de malla
 La chimenea del maíz
 La cirugía es la mejor solución.
+La cisterna está llena de agua.
 La ciudad estaba envuelta en niebla.
 La ciudad y el camino
 La colina es muy alta. ¡Sube con valor!
@@ -5186,7 +5188,6 @@ Tenemos una responsabilidad moral de actuar.
 Tengo algo en el horno.
 Tengo coraje y fuerza de voluntad.
 Tengo la certeza de que vendrá.
-Tengo la sensación de que lleva razón.
 Tengo los labios secos.
 Tengo mucha hambre.
 Tengo muchos discos.
@@ -11524,6 +11525,7 @@ zócalo
 ¿Cómo se llama usted?
 ¿Cómo te llamas?
 ¿De qué es esta mancha púrpura?
+¿De qué nacionalidad es ese camarógrafo?
 ¿De qué se trata ese texto?
 ¿Debería hacer que me extraigan el diente?
 ¿Dónde Está?: El Palacio Hermoso
@@ -11713,7 +11715,6 @@ zócalo
 Él me supera en todas las asignaturas.
 Él mostró interés en el plan.
 Él no acabó el maratón.
-Él no cree en la evolución.
 Él no especificó cuándo regresaría.
 Él no será un buen jugador.
 Él no tuvo dinero para comprar la finca.

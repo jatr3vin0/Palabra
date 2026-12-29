@@ -13,29 +13,29 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 671 | 528 |
-| FIXED DURING FINAL REVIEW | 64 | 51 |
+| VERIFIED FIXED | 672 | 529 |
+| FIXED DURING FINAL REVIEW | 297 | 280 |
 | PARTIALLY FIXED | 0 | 0 |
-| STILL BROKEN | 185 | 181 |
-| NOT A DEFECT — WITH EVIDENCE | 13 | 13 |
+| STILL BROKEN | 2 | 2 |
+| NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 123 | 114 |
-| **All** | **1295** | **1126** |
+| UNVERIFIED | 75 | 66 |
+| **All** | **1296** | **1127** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Worker 1 | 407 | 125 | 14 | 0 | 19 | 6 | 239 | 4 |
+| Worker 1 | 407 | 125 | 39 | 0 | 0 | 4 | 239 | 0 |
 | Worker 2 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex A | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 47 |
 | Codex B | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
-| Worker 5 | 430 | 417 | 12 | 0 | 1 | 0 | 0 | 0 |
-| Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 169 | 0 | 34 | 0 | 89 | 1 | 0 | 45 |
+| Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
+| Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
+| Final review | 170 | 0 | 167 | 0 | 1 | 1 | 0 | 1 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **246**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **247**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -55,7 +55,7 @@ A verdict means:
 | Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
 | Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
 | Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
-| Codex A | `codex-independent-A` `8425292c48a7eb6bde0419d850c743be4e48b4e4` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase |
+| Codex A (five passes) | `codex-independent-A` `9e74bb742087580f21215027a679644f6e752095` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase; the safety copy a parent agrees to is the one that comes back; a road opens after three lost downloads. The fifth pass was attacked independently before it was joined: `docs/final-review/A-FIFTH-PASS.md` |
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
@@ -116,6 +116,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-34 | Low | After three lost downloads in a row a road was replaced by another level | Found by Codex A at the same time (CA-39); that better repair is in: four tries under four addresses |
 | F-35 | Medium | A road file that arrived empty (an answer without a body) was taken for a road: no error, nobody asked again, and after 25 seconds the road was given up | link.ts looks whether the file really holds the roads and asks again; scripts/final/restore-road.mjs road: six kinds of loss, once and three times, with and without the installed game |
 | F-36 | Low | Quality system: a slip of the pen in the name of an input would have protected nothing, and the check stayed green | quality/run.mjs says BLOCKED; scripts/final/challenge-runner.mjs tries this and 24 other tricks, none works |
+| F-37 | High | Conecta from level 6 on: "derecha" or "izquierda" could be asked for without a socket on the board, so the round could not be solved. My own repair F-30 had made it | games/brain.ts: the word that is asked for always changes places with a neighbour that has a socket; all ten levels played both ways, 160 of 160 |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
