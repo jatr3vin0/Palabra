@@ -311,3 +311,5 @@ empuja,5,chromium,375,560,win,130,116.1,13,1,127,1,14,10.9,45.0,739,175,j/empuja
 vuelo,10,chromium,375,560,win,94.8,91.0,8,0,60,1,16,4.4,45.9,289,163,j/vuelo-10-375.json
 bombas,1,chromium,375,560,incomplete,233.3,227.4,4,0,382,2,4,3.2,51.5,476,187,k/bombas-1-375.json
 serpiente,1,chromium,375,560,win,69.7,67.5,8,0,79,0,10,5.7,41.1,180,95,k/serpiente-1-375.json
+bombas,1,chromium,375,560,win,162.1,152.9,8,0,52,1,10,74.8,43.2,597,299,l/bombas-1-375.json
+serpiente,1,chromium,375,560,win,64,59.4,8,0,62,0,8,6.6,34.2,636,157,l/serpiente-1-375.json
