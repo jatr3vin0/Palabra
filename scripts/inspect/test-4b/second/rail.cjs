@@ -40,7 +40,8 @@ async function match(p){
  }
  return Math.round(total/9603)
  }
- const choices=[3,1,0].map(i=>grid.map(v=>[difference(grid[i],v),v]).sort((x,y)=>x[0]-y[0])[0])
+ const water=process.env.READ_LABEL&&await p.locator('[data-ask]').first().innerText().then(t=>t.includes('water'))
+ const choices=[3,1,water?2:0].map(i=>grid.map(v=>[difference(grid[i],v),v]).sort((x,y)=>x[0]-y[0])[0])
  if(new Set(choices.map(a=>a[1])).size!==3||choices.some(a=>a[0]>24))return []
  return choices.map(a=>a[1])
 }

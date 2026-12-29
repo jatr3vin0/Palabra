@@ -18,11 +18,11 @@ function aim(i,cam,screen,gate){
  window.events4?.push([type,e.target.tagName,b?.dataset.game??b?.dataset.next??(b?'button':'-'),!!document.querySelector('[data-station-id]')])
  },true)
  })
- for(const screen of [0,2,3]){
+ for(const screen of (process.env.EXTRA?[2,3]:[0,2,3])){
  await p.setViewportSize(size(screen));await sleep(p,650)
  for(const i of screen?[0,1,2,9,21,36,40]:Array.from({length:41},(_,i)=>i)){
  for(const gate of i<40&&!screen?[false,true]:[false]){
- const r={stop:i+1,screen,gate}
+ const r={stop:i+1,device:screen,gate}
  try{
  await p.evaluate(()=>__quest.closeAll())
  await fixture(p,i,0)
@@ -30,14 +30,14 @@ function aim(i,cam,screen,gate){
  const {cam,at}=await p.evaluate(()=>{window.events4=[];return __quest.scene().dbg()})
  if(i!==at||!Number.isFinite(cam))throw Error('town fixture not reached')
  r.xy=aim(i,cam,screen,gate)
- if(!i&&!gate)await shot(p,'beforeTown'+screen)
+ if(!i&&!gate&&!process.env.EXTRA)await shot(p,'beforeTown'+screen)
  await p.touchscreen.tap(...r.xy);await sleep(p,1140)
  const obs=await p.evaluate(()=>({events:events4,station:document.querySelector('[data-station-id]')?.dataset.stationId,road:!!document.querySelector('[data-lid] [data-close]'),phase:document.querySelector('[data-meet]')?.dataset.meet,screen:document.body.dataset.screen,buttons:document.querySelectorAll('[data-game]').length}))
  Object.assign(r,obs)
- if(!i&&!gate)await shot(p,'afterTown'+screen)
- if(i===40&&!screen){await reload(p);const v=await state(p);r.reopen=[v.screen,v.coins,v.route]}
+ if(!i&&!gate&&!process.env.EXTRA)await shot(p,'afterTown'+screen)
+ if(i===40&&screen===3){await reload(p);const v=await state(p);r.reopen=[v.screen,v.coins,v.route]}
  }catch(e){r.error=e.message.slice(0,120)}
- rows.push(r);save('townAll',rows)
+ rows.push(r);save(process.env.EXTRA?'townExtra':'townAll',rows)
  if(rows.length%8===0||r.error)console.log(rows.length,r.error,r.xy,r.events?.at(-1),r.phase)
  if(rows.filter(r=>r.error).length>=3)return
  }

@@ -32,8 +32,8 @@ async function one(p,strategy,seed,prior=[]){
  let last=-1,rand=seed+12
  const start=Date.now(),obs=[]
  for(let j=0;j<24;j++){
- if(!process.env.FINISH&&!await p.locator('[aria-label=Pista]').isVisible())break
- if(process.env.FINISH){
+ if(!process.env.RESUME&&!process.env.FINISH&&!await p.locator('[aria-label=Pista]').isVisible())break
+ if(process.env.FINISH&&!process.env.RESUME){
  // The correction also hides Pista. Wait for play to resume or a real ending.
  let action=false
  for(let t=0;t<32;t++){
@@ -43,11 +43,22 @@ async function one(p,strategy,seed,prior=[]){
  }
  if(!action){r.pause='end or no input within deadline';break}
  }
+ if(process.env.RESUME){
+ if(await p.locator('body[data-screen=result]').count())break
+ if(!await p.locator('[aria-label=Salir]').isVisible()){r.halt='exit and result both absent';break}
+ }
  if(await p.locator('[data-solution]').isVisible()){
  await p.locator('[data-solution]').waitFor({state:'hidden',timeout:7000})
  await sleep(p,550)
  }
  let k=0
+ if(process.env.RESUME){
+ const ask=await p.locator('[data-ask]').isVisible()
+ ;(r.prompts??=[]).push(ask)
+ if(!ask&&strategy==='first'&&seed===411&&!r.hadGap){
+ r.hadGap=true;await shot(p,'missingPrompt')
+ }
+ }
  const a=await readBoard(p)
  if(strategy==='fixed')k=1
  if(strategy==='random')k=((rand=Math.imul(rand,1664525)+1013904223>>>0)>>>12)%3
@@ -69,7 +80,7 @@ async function one(p,strategy,seed,prior=[]){
  }
  r.visible=obs
  await sleep(p,3900);r.ms=Date.now()-start;r.end=await state(p)
- if(strategy==='first'&&seed===411)await shot(p,process.env.FINISH?'blindFullEnd':'blindEnd')
+ if(strategy==='first'&&seed===411)await shot(p,process.env.RESUME?'blindSettled':process.env.FINISH?'blindFullEnd':'blindEnd')
  await reload(p);r.reopen=await state(p)
  return r
 }

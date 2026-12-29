@@ -7,6 +7,20 @@ const {performance}=require('perf_hooks')
 async function inspect(p,s){
  await sleep(p,1100)
  await s.send('HeapProfiler.collectGarbage')
+ const extra={}
+ if(process.env.DETAIL){
+ try{
+ const list=(await s.send('DOM.getDetachedDomNodes')).detachedNodes
+ const hist={}
+ for(const n of list){
+ const k=n.treeNode.nodeName
+ hist[k]=(hist[k]||0)+1
+ }
+ extra.detached=hist
+ }catch(e){extra.note=e.message.slice(0,86)}
+ extra.dom=await s.send('Memory.getDOMCounters')
+ extra.live=await p.evaluate(()=>({nodes:document.querySelectorAll('*').length,canvas:document.querySelectorAll('canvas').length,media:live4.map(s=>s.filter(w=>w.deref()).length),faults:bad4.splice(0).slice(0,2)}))
+ }
  const m=Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]))
  const ui=await p.evaluate(async()=>{
  const frames=[]
@@ -14,7 +28,7 @@ async function inspect(p,s){
  const t=performance.now();await __quest.copyNow();const save=performance.now()-t
  return {frames:frames.slice(1).map((v,n)=>Math.round(v-frames[n])),audio:document.querySelectorAll('audio').length,size:JSON.stringify(localStorage).length,save:Math.round(save),timers:counts4(),screen:document.body.dataset.screen,controls:document.querySelectorAll('#arcade-controls').length}
  })
- return {heap:m.JSHeapUsedSize,nodes:m.Nodes,documents:m.Documents,listeners:m.JSEventListeners,...ui}
+ return {...extra,heap:m.JSHeapUsedSize,nodes:m.Nodes,documents:m.Documents,listeners:m.JSEventListeners,...ui}
 }
 async function lesson(p){
  await p.evaluate(()=>{__quest.closeAll();__quest.engage('practice','2')})
@@ -54,8 +68,26 @@ async function trial(n,rows){
  }
  window.counts4=()=>counts.map(s=>s.size)
  })
+ if(process.env.DETAIL)await c.addInitScript(()=>{
+ window.bad4=[];window.live4=[[],[],[],[]]
+ const f=CanvasRenderingContext2D.prototype.createRadialGradient
+ CanvasRenderingContext2D.prototype.createRadialGradient=function(...args){
+ if(args[2]<0||args[5]<0){
+ const arm=this.canvas.closest('[data-armory]'),mid=arm?.querySelector('[data-slot]')?.parentElement?.parentElement
+ bad4.push([arm?.offsetWidth,arm?.offsetHeight,mid?.clientWidth,mid?.offsetHeight,Number(args[2].toFixed(2)),document.body.dataset.screen])
+ }
+ return f.apply(this,args)
+ }
+ const make=document.createElement.bind(document)
+ document.createElement=function(tag,...args){
+ const node=make(tag,...args),k=['img','canvas','audio','button'].indexOf(tag)
+ if(k>=0)live4[k].push(new WeakRef(node))
+ return node
+ }
+ })
  const p=await visit(c.pages()[0]),s=await c.newCDPSession(p)
  await s.send('Performance.enable')
+ if(process.env.DETAIL)await s.send('DOM.enable')
  const requests=new Set()
  p.on('request',r=>requests.add(r))
  for(const e of ['requestfailed','requestfinished'])p.on(e,r=>requests.delete(r))
@@ -110,7 +142,13 @@ async function trial(n,rows){
  await sleep(p,960)
  await p.locator('[data-stage=chest] button').filter({hasText:'Genial'}).tap({timeout:2700});r.chest=true
  }
- if(!win){await hub();await boot(p,game,1,1700+i);r.restarted=true}
+ if(!win){await hub();await boot(p,game,1,1700+i);r.restarted=true
+ if(process.env.CLEAN){
+ await p.locator('[aria-label=Salir]').tap()
+ await p.waitForFunction(()=>document.body.dataset.screen==='hub',null,{timeout:4800})
+ r.leftRetry=true
+ }
+ }
  }else{
  await p.locator('[aria-label=Salir]').tap()
  await p.waitForFunction(()=>document.body.dataset.screen==='hub',null,{timeout:5000});r.exit=true
@@ -124,6 +162,7 @@ async function trial(n,rows){
  if((i+1)%6===0)await checkpoint(i+1)
  }
  await hub()
+ if(process.env.DETAIL){await sleep(p,5500);a.idle=await inspect(p,s)}
  for(const who of [2,1]){
  const start=Date.now();await switchTo(p,who)
  a.switches.push([who,Date.now()-start,await p.evaluate(()=>__quest.save().coins)])
