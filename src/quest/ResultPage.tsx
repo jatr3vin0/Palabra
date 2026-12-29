@@ -7,6 +7,7 @@ import { E } from "./engage/state";
 import { HOOK } from "./engage/lines";
 import type { Summary } from "./engage/director";
 import type { Practiced } from "./engine";
+import { pathOf } from "./paths/link";
 import { Fit } from "./Fit";
 import { Art, Pic } from "./PicView";
 import { landOf } from "./roadart";
@@ -70,7 +71,8 @@ function Review({ answers, wide, say }: { answers: Practiced[]; wide: boolean; s
     }}>
       {words.map(w => (
         <button data-own data-result-word={w.es} key={w.es} onClick={() => say(w.es)}
-          className={`flex min-h-0 min-w-0 items-center justify-center rounded-[18px] bg-white px-1.5 shadow ring-4 active:scale-95 ${side ? "gap-1" : "flex-col"} ${w.wrong ? "ring-orange-400" : "ring-emerald-400"}`}>
+          className={`relative flex min-h-0 min-w-0 items-center justify-center rounded-[18px] bg-white px-1.5 shadow ring-4 active:scale-95 ${side ? "gap-1" : "flex-col"} ${w.wrong ? "ring-orange-400" : "ring-emerald-400"}`}>
+          {w.wrong > 0 && <span aria-label="Repasar" className="absolute -right-1 -top-1 grid h-8 w-8 place-items-center rounded-full bg-orange-800 text-[22px] font-bold text-white">↻</span>}
           <Pic e={w.emoji} px={px} />
           <span className={`w-full min-w-0 ${side ? "flex-1" : ""}`}>
             <Fit own text={w.es} max={cell.h < 85 ? 21 : 27} min={10} className="text-center font-extrabold leading-[1.1] text-slate-800" />
@@ -82,8 +84,10 @@ function Review({ answers, wide, say }: { answers: Practiced[]; wide: boolean; s
   );
 }
 
-export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: { wide: boolean; r: { win: boolean; stars: number; coins: number; goal?: number; progress?: number; practiced: Practiced[] }; said: string; summary: Summary | null; /** a smith's or a guest's button */ extra?: ReactNode; main: ReactNode; doors: Door[]; say: (t: string) => void }) {
+export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: { wide: boolean; r: { gameId: string; correct: number; wrong: number; win: boolean; stars: number; coins: number; goal?: number; progress?: number; practiced: Practiced[] }; said: string; summary: Summary | null; /** a smith's or a guest's button */ extra?: ReactNode; main: ReactNode; doors: Door[]; say: (t: string) => void }) {
   const act = useMemo(() => starsAct(r.stars, r.win), [r.stars, r.win]), bar = CFG.miles.campBar, h = summary?.nextHook;
+  const road = pathOf(r.gameId) != null, exam = r.gameId.startsWith("examen_");
+  const [details, expand] = useState(false);
   const short = !r.win && (r.goal ?? 0) > 0;
   const praise = <Line key={said} t={said} wide={wide} />;
   const belowStars = wide && said.length < 18;
@@ -92,9 +96,13 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
         {!belowStars && praise}
         <div className="flex items-center gap-3 text-white">
           <button data-coins onClick={() => say(r.win && r.stars >= 2 && hasClip(winLine(r.coins)) ? winLine(r.coins) : said)} className="flex min-h-[90px] shrink-0 items-center gap-1 rounded-full bg-amber-300 py-1 pl-2 pr-4 text-[32px] font-extrabold tabular-nums text-amber-950 shadow active:scale-95"><Art n="coin" px={52} e="🪙" />+{r.coins}</button>
-          {short ? <Bar from={null} to={<Art n="star" px={46} e="⭐" />} share={(r.progress ?? 0) / r.goal!} n={`${r.progress ?? 0} / ${r.goal}`} colour="bg-gradient-to-r from-amber-300 to-orange-400" />
+          {!r.win && (road || exam) ?
+            <span data-attempts className="flex flex-1 justify-center gap-4 rounded-full bg-indigo-950 px-3 text-[31px] font-bold tabular-nums text-white">
+              <span aria-label="Aciertos">✓ {r.correct}</span><span aria-label="Errores">✕ {r.wrong}</span>
+            </span> : short ? <Bar from={null} to={<Art n="star" px={46} e="⭐" />} share={(r.progress ?? 0) / r.goal!} n={`${r.progress ?? 0} / ${r.goal}`} colour="bg-gradient-to-r from-amber-300 to-orange-400" />
             : <Bar from={null} to={<Art n="chest" px={52} e="🎁" />} share={(bar - milesToChest()) / bar} n={`${Math.round(E().miles)} / ${bar}`} colour="bg-gradient-to-r from-emerald-300 to-teal-400" />}
-          {h && h.type === "rival_close" && <button aria-label={HOOK[h.type][1]} onClick={() => say(HOOK[h.type][1])} className="flex min-h-[84px] shrink-0 items-center gap-1 rounded-full border-2 border-cyan-100/50 bg-[#10204f] pl-2 pr-4 text-[28px] font-extrabold tabular-nums"><Art n="e-finish" px={44} e="🏁" />{h.n}</button>}
+          {h && h.type === "rival_close" && !details && <button aria-label="Liga" className="min-h-[90px] min-w-[90px] rounded-full bg-indigo-950 text-[34px]" onClick={() => expand(true)}>🏁</button>}
+          {details && h && h.type === "rival_close" && <button aria-label={HOOK[h.type][1]} onClick={() => { say(HOOK[h.type][1]); expand(false); }} className="flex min-h-[84px] shrink-0 items-center gap-1 rounded-full border-2 border-cyan-100/50 bg-[#10204f] pl-2 pr-4 text-[28px] font-extrabold tabular-nums"><Art n="e-finish" px={44} e="🏁" />{h.n}</button>}
           {summary?.rankChange != null && summary.rankChange > 0 && <div className="shrink-0 rounded-full bg-emerald-400 px-3 py-1 text-[28px] font-extrabold tabular-nums text-emerald-950">⬆ {summary.rankChange}</div>}
         </div>
         <Review answers={r.practiced} wide={wide} say={say} />

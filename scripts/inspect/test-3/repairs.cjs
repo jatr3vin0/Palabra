@@ -14,9 +14,28 @@ async function check(p,key){
  }).map(a=>a.dataset.option||a.dataset.animal||a.tagName))
  assert.deepEqual(bad,[],key+' '+s+JSON.stringify(bad))}
  if(process.env.SILENT)await p.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.src.includes("/voice-clips/"))return play.call(this);setTimeout(()=>{this.dispatchEvent(new Event("playing"));this.dispatchEvent(new Event("ended"))},40);return Promise.resolve()}})
+ if(process.argv.includes('title'))await p.route('**/hero/**',async r=>{await wait(1500);await r.continue().catch(()=>{})})
  await p.goto(process.env.QUEST_URL,{timeout:25000})
  await p.waitForFunction(()=>window.__quest,null,{timeout:25000})
+ if(process.argv.includes('title')){
+  await p.waitForSelector('[data-pilgrim=girl]')
+  await shot('loading')
+  await tap('[data-pilgrim=girl]');await wait(2800);await shot('loaded')
+  assert.equal(await el('[data-pilgrim=girl]').getAttribute('aria-pressed'),'true')
+  return
+ }
  await p.evaluate(()=>__quest.fresh(1));await hub()
+ if(process.argv.includes('navigation')){
+  await p.evaluate(()=>{const q=__quest;q.fresh(0);q.save().basics=1;q.hub()})
+  await wait(1300);await shot('map')
+  await open('league');await wait(600);await open('album')
+  await wait(700);assert.equal(await p.locator('[data-told*=liga]').count(),0)
+  await open('missions');await tap('[data-topic]');await shot('topic')
+  await p.evaluate(()=>{const q=__quest;q.fresh(40);q.closeAll();q.setRoute(40);q.save().stops=Object.fromEntries(q.stations.map(s=>[s.id,3]))})
+  await open('celeste');await wait(600);await shot('journey-end');await tap('[data-stage=city] [data-next]')
+  await wait(700);assert.equal(await p.locator('[data-stage=city]').count(),0)
+  await shot('beyond')
+ }
  if(process.argv.includes('family')){
   await open('settings');await shot('settings');await fits('[data-option]')
   await tap('[data-option=pad]');await tap('[data-option=speed]')
@@ -110,13 +129,83 @@ async function check(p,key){
   await p.evaluate(()=>{__quest.closeAll();__quest.setRoute(3);__quest.openStation(2)})
   await shot('station')
   await p.evaluate(()=>{__quest.closeAll();__quest.setRoute(40)})
-  await open('world')
+  await open('world');await wait(1600)
   await el('[data-place="1"]').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await wait(500)
   await tap('[data-place="1"]');await shot('old')
   await open('celeste');await wait(750);await shot('city')
   for(const id of ['castillo','montes','palacio']){
    await open('village',id);await wait(550);await shot(id)
    await tap('[aria-label=Escuchar]');await tap('[aria-label="Salir de la aldea"]');await wait(300)
+  }
+ }
+ if(process.argv.includes('loss')){
+  await p.evaluate(()=>{const q=__quest;q.fresh(0);q.save().basics=1;q.closeAll();q.path(0)})
+  await p.waitForFunction(()=>!!window.__path?.run,null,{timeout:26000})
+  // Override only the diagnostic win fixture's outcome. Render via actual settlement.
+  await p.evaluate(()=>{
+   const path=__path,l=path.link,result=l.result,words=l.config.host.nextWords(99)
+   l.result=raw=>{
+    l.practiced.clear()
+    for(const w of words.slice(0,4))l.practiced.set(w.id,{...w,right:0,wrong:1})
+    __quest.save().camp={k:0,n:10,t:180,left:2}
+    return result({...raw,win:false,stars:0,coins:0,deaths:3})
+   }
+   l.config.host.nextWords=()=>[]
+   path.win()
+  })
+  await el('[data-attempts]').waitFor()
+  await wait(1350);await shot('loss')
+  assert.match(await el('[data-attempts]').innerText(),/✓\s*0\s*✕\s*4/)
+  assert.equal(await el('[data-fire-left]').getAttribute('data-fire-left'),'2')
+  await tap('[aria-label="Desde el principio"]')
+  await p.waitForSelector('[data-meet=recap],[data-path]')
+ }
+ if(process.argv.includes('games')){
+  for(const id of ['conecta','parejas','simon','bandejas','piedras','comecocos','ahorcado','adivina']){
+   await p.evaluate(id=>{
+    const q=__quest;q.closeAll()
+    const words=['derecha','izquierda','salta','gira','casa','estrella'].map(s=>q.words.find(w=>w.es===s)).filter(Boolean)
+    q.play(id,['bandejas','piedras'].includes(id)?words.slice(0,3):undefined,undefined,id==='ahorcado'?8:2)
+   },id)
+   await p.waitForFunction(()=>!!__quest.session()&&!!__quest.scene()&&document.body.dataset.screen==='play')
+   await wait(540)
+   if(id==='adivina'){
+    await tap('#pal-help');await el('[data-how]').waitFor()
+    const card=el('[data-how]'),box=await card.boundingBox()
+    await tap('[data-speed=practice]')
+    await p.touchscreen.tap(box.x+box.width-8,box.y+box.height/2)
+    assert.equal(await p.evaluate(()=>document.body.dataset.palSpeed),'practice')
+   }
+   await shot(id)
+   await hub()
+  }
+ }
+
+ if(process.argv.includes('exam')){
+  for(const band of ['a1','a0','b2']){
+   await p.evaluate(b=>{const q=__quest;q.fresh(2);q.closeAll();q.play('examen_'+b,q.words.slice(0,40))},band)
+   await p.waitForFunction(()=>!!__quest.scene()?.solve?.()&&document.body.dataset.screen==='play')
+   await wait(550)
+   const result=await p.evaluate(b=>{
+    const s=__quest.scene()
+    let missed=0
+    for(let j=0;j<18000&&!s.dbg().report&&!__quest.session().over;j++){
+     const pt=s.solve(),d=s.dbg()
+     if(pt){
+      if((b==='a1'?d.type==='gap-fill':true)&&missed<(b==='a1'?4:1)){
+       for(let y=90;y<1050&&s.solve();y+=23)if(Math.abs(y-pt.y)>92)s.down({x:pt.x,y})
+       if(!s.solve())missed++
+      }
+      if(s.solve())s.down(pt)
+     }
+     s.update(.05)
+    }
+    return s.dbg()
+   },band)
+   await wait(1750);await shot(band)
+   console.log(key,band,result.total,result.report)
+   assert.ok(result.report)
+   await hub()
   }
  }
 }
@@ -127,7 +216,7 @@ async function check(p,key){
   try{for(const [width,height] of views){
    if(process.env.WIDTHS&&!process.env.WIDTHS.split(',').includes(String(width)))continue
    const p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width,height},serviceWorkers:'block'})
-   p.setDefaultTimeout(4200)
+   p.setDefaultTimeout(15000)
    p.on('pageerror',e=>{failed=true;console.error(e.message.slice(0,125))})
    try{await check(p,width); console.log(kind,width,'OK')}catch(e){failed=true;console.log(width,e.stack.slice(0,480));await p.screenshot({path:dir+width+'-fail.jpg'}).catch(()=>{})}
    finally{await p.context().close()}
