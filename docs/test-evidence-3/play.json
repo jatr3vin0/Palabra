@@ -1,0 +1,2901 @@
+{
+ "errors": [],
+ "log": [
+  {
+   "name": "p-first-adv-0",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "p-first-adv-3",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "p-first-adv-15",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "p-first-adv-32",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "l-first-adv-0",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "l-first-adv-3",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "l-first-adv-15",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "l-first-adv-32",
+   "state": [
+    "hub",
+    null,
+    null,
+    32,
+    [
+     "Volver"
+    ]
+   ]
+  },
+  {
+   "name": "p-ladrillos",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-ladrillos",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-calle",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-calle",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-serpiente",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-serpiente",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-empuja",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-empuja",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-laberinto",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-laberinto",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-parejas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-parejas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-conecta",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-conecta",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-deletrea",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-deletrea",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-bandejas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-bandejas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-simon",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-simon",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-frases",
+   "state": [
+    "play",
+    null,
+    "sentence",
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-frases",
+   "state": [
+    "play",
+    null,
+    "sentence",
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-piedras",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-piedras",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-escalada",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-escalada",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-carriles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-carriles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-invasores",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-invasores",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-honda",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-honda",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-aventura",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-aventura",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-comecocos",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-comecocos",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-vuelo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-vuelo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-ahorcado",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-ahorcado",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-carrera",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-carrera",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-escuadron",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-escuadron",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-meteoros",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-meteoros",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-neon",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-neon",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-bloques",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-bloques",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-columnas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-columnas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-pildoras",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-pildoras",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-gemas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-gemas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-burbujas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-burbujas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-barriles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-barriles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-tuberias",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-tuberias",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-comando",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-comando",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-aviones",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-aviones",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-rayo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-rayo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-campanas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-campanas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-modulo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-modulo",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-capsulas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-capsulas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-defensor",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-defensor",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-tunel",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-tunel",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-ciempies",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-ciempies",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-justa",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-justa",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-piramide",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-piramide",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-excava",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-excava",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-hamburguesa",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-hamburguesa",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-pompas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-pompas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-arcoiris",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-arcoiris",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-nieve",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-nieve",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-selva",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-selva",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-zona",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-zona",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-misiles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-misiles",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-bombas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-bombas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Acción",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-buscaminas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-buscaminas",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-adivina",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-adivina",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-crucigrama",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-crucigrama",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-flipper",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-flipper",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-sound",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-hint",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-out",
+   "state": [
+    "result",
+    "chest",
+    null,
+    0,
+    [
+     "Abrir"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-loot0",
+   "state": [
+    "result",
+    "chest",
+    null,
+    0,
+    []
+   ]
+  },
+  {
+   "name": "p-first1-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otra vez",
+     "Otro juego",
+     "Al camino"
+    ]
+   ]
+  },
+  {
+   "name": "p-first1-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    []
+   ]
+  },
+  {
+   "name": "p-first1-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-out",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otro juego",
+     "Al camino",
+     "Otra vez",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otro juego",
+     "Al camino",
+     "Otra vez",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    [
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "p-first2-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-sound",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-hint",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-out",
+   "state": [
+    "result",
+    "chest",
+    null,
+    0,
+    [
+     "Abrir",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-loot0",
+   "state": [
+    "result",
+    "chest",
+    null,
+    0,
+    [
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otra vez",
+     "Otro juego",
+     "Al camino",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    [
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "p-first3-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-sound",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-hint",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-out",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otra vez",
+     "Otro juego",
+     "Al camino"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "Otra vez",
+     "Otro juego",
+     "Al camino"
+    ]
+   ]
+  },
+  {
+   "name": "l-first1-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    []
+   ]
+  },
+  {
+   "name": "l-first1-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-out",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "El Mensajero",
+     "Otro juego",
+     "Al camino",
+     "Otra vez",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "El Mensajero",
+     "Otro juego",
+     "Al camino",
+     "Otra vez",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    [
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "l-first2-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Arriba",
+     "Abajo"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-menu",
+   "state": [
+    "hub",
+    null,
+    null,
+    0,
+    [
+     "Escuchar"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-entry",
+   "state": [
+    "hub",
+    null,
+    "see",
+    0,
+    [
+     "Salir"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-game",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-sound",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-hint",
+   "state": [
+    "play",
+    null,
+    null,
+    0,
+    [
+     "Salir",
+     "Escuchar",
+     "Pista",
+     "Izquierda",
+     "Derecha",
+     "Salta",
+     "Energía",
+     "Ayuda"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-out",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "La Tormenta",
+     "Otra vez",
+     "Otro juego",
+     "Al camino",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-result",
+   "state": [
+    "result",
+    "result",
+    null,
+    0,
+    [
+     "puntos para pasar a tu rival",
+     "La Tormenta",
+     "Otra vez",
+     "Otro juego",
+     "Al camino",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-pick",
+   "state": [
+    "result",
+    null,
+    null,
+    0,
+    [
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  },
+  {
+   "name": "l-first3-launch",
+   "state": [
+    "result",
+    null,
+    "see",
+    0,
+    [
+     "Salir",
+     "Izquierda",
+     "Derecha",
+     "Salta"
+    ]
+   ]
+  }
+ ]
+}
