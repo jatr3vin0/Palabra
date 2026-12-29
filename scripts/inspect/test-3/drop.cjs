@@ -31,7 +31,7 @@ function test(cases){
    const a=run.state()
    if(a.picking||a.portal){
     I.setJump(false);I.setDown(false);I.setLeft(false);I.setRight(false)
-    run.steer(a.picking?-1:run.solvePortal()===0?1:-1)
+    run.steer(a.picking?-1:run.solvePortal()===-1?1:-1)
    }else{
     const x=a.waiting?1:a.press.includes('left')?-1:a.press.includes('right')?1:a.steer?0:null
     if(a.steer)run.steer(x)
