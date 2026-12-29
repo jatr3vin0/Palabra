@@ -120,14 +120,14 @@ function decide(id,seen,mem,legacy){
  }
  if(!legacy&&id==='empuja'){
   if(window.observeDepot&&!icons.length&&ask.includes('▣')){
-   const board=observeDepot();
+   const board=observeDepot(keys);
    if(board){
-    if(keys.some(k=>k.s==='←'&&k.y>innerHeight*.63))return [board.undo,'undo'];
+
     const key=JSON.stringify(board);
     if(mem.map===key)mem.still++;else mem.still=0;
     mem.map=key;
     if(mem.still>4){mem.still=0;return [board.reset,'restart room']}
-    if(mem.stars&&mem.starGoal===progress&&board.stars.length<2)board.stars=mem.stars;
+    if(mem.stars&&mem.starGoal===progress&&board.stars.length<2&&mem.stars.includes(board.me))board.stars=mem.stars;
     if(board.stars.length===2){mem.stars=board.stars;mem.starGoal=progress}
     const move=crateMove(board);
     if(move)return [pad[move],'route '+move];

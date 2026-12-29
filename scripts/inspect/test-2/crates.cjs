@@ -12,7 +12,7 @@ module.exports=function crates(){
   if(w<=0||h/w<1.12||h/w>1.32)return;
   pilgrim={g:this,p:this.getTransform().transformPoint({x:x+w/2,y:y+h*.97}),at:Date.now()};
  };
- window.observeDepot=()=>{
+ window.observeDepot=(keys)=>{
   if(!pilgrim||Date.now()-pilgrim.at>250)return;
   const {g,p}=pilgrim,cv=g.canvas,r=cv.getBoundingClientRect();
   const cal={375:[43,181,48,40],430:[50,222,55,62],741:[241,107,57.3,33]}[innerWidth];
@@ -30,13 +30,16 @@ module.exports=function crates(){
    for(let j=0;j<rgb.length;j+=4)for(let t=0;t<3;t++)out[t]+=rgb[j+t]/(k*k);
    return out;
   };
-  const wall=tile(0),boxes=[],stars=[],walls=[];
+  const wall=tile(5),boxes=[],stars=[],walls=[];
   for(let i=0;i<49;i++){
    if(i%7===0||i%7===6||i<7||i>=42){walls.push(i);continue}
    if(i===me)continue;
    const color=tile(i),[red,green,blue]=color;
    if(color.every((v,k)=>Math.abs(wall[k]-v)<14))walls.push(i);
-   else if(red-green>34&&green-blue>14&&red>100&&red<180)boxes.push(i);
+   else if(keys.some(k=>k.s==='✓'&&Math.hypot(k.x-xy(i).x,k.y-xy(i).y)<18)){
+    boxes.push(i);stars.push(i);
+   }
+   else if(red-green>27&&red-green<71&&green-blue>14&&red>106&&red<167&&blue<88)boxes.push(i);
    else if(red>133&&red<173&&green>116&&green<153&&red-green>8&&red-green<26&&blue<131)stars.push(i);
   }
   const undo={x:left+dx*.43,y:top+dy*6};

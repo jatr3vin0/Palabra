@@ -50,7 +50,7 @@ module.exports=function eyes(dictionary){
  };
  CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...rest){
   write.call(this,s,x,y,...rest);
-  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[1-8◎⇐⇒⇓↻↑↓→⇣⇧↔⋔━♨»✦←](\s+[0-4]\/4)?$/.test(s))){
+  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[1-8✓◎⇐⇒⇓↻↑↓→⇣⇧↔⋔━♨»✦←](\s+[0-4]\/4)?$/.test(s))){
    letters.push({s,ink:this.fillStyle,g:this,p:point(this,x,y),stamp});
    if(letters.length>160)letters.splice(0,80);
   }
