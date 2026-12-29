@@ -63,6 +63,11 @@ const inject=`
       if(!liveBoss&&m.inFight){m.phases.at(-1).push(marker());m.inFight=false;}
       if(m.phases.length&&m.prior&&c.lives<m.prior)m.hits.push(marker());
       m.prior=c.lives;
+      if(m.usePower&&id==='laberinto'&&m.hits.length&&!state.dead&&!state.wait){
+        const key=document.querySelector('#pal-power:enabled');
+        if(!m.used&&key){key.click();m.used=[frames,state.me,state.duel];}
+        if(state.me!==m.route.at(-1)?.[1])m.route.push([frames,state.me,state.duel]);
+      }
       if(c.wrong&&!m.miss)m.miss=marker();
       if(m.mode==='pause'&&liveBoss&&m.hits.length===0&&m.idle<60*(m.extended?32:10)){
         if(!m.idle&&m.paint){
@@ -103,8 +108,9 @@ const driver=eval('('+source.replace("const debug = () => scene.dbg();",gate+"co
   const ids=process.argv.slice(2);
   for(const id of ids)for(const level of (process.env.LEVELS||(id==='aventura'?'4,8,10':'5,10')).split(',').map(Number)){
    for(const mode of (process.env.MODE||'pause,miss').split(',')){
-    await p.evaluate(([mode,paint,extra])=>window.trial={mode,idle:0,hits:[],phases:[],paint,
-      ...(extra?{extended:true,revision:extra==='2',armor:[],inside:[],active:0}:{})},[mode,!!process.env.PAINT,process.env.EXPOSURE]);
+    await p.evaluate(([mode,paint,extra,power])=>window.trial={mode,idle:0,hits:[],phases:[],paint,
+      ...(power?{usePower:true,route:[]}:{}),
+      ...(extra?{extended:true,revision:extra==='2',armor:[],inside:[],active:0}:{})},[mode,!!process.env.PAINT,process.env.EXPOSURE,!!process.env.POWER]);
     const r=await p.evaluate(driver,{id,level,test:mode==='miss'?'recover':'A',pack:'normal'}).catch(e=>({error:e.message.slice(0,240)}));
     const {image,...m}=await p.evaluate(()=>trial);
     if(image&&level>=8)fs.writeFileSync(out+'/'+id+'-'+level+'.jpg',Buffer.from(image,'base64'));

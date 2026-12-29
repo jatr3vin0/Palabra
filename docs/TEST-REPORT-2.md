@@ -485,3 +485,11 @@ Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 a
 ### Reader rechecks
 
 [Batch n](test-evidence-2/live/n/) · seven same-size retries. Defensor 5 and 10 both reached a loss after five correct. Parejas 5 and 10 also reached later defeats, with four and 19 correct respectively. Parejas 1 stalled after three correct. Both Adivina attempts recognized the [pictured arrow and letter positions](test-evidence-2/live/n/letters.jsonl), but the warm lamp changed the dark letter color enough to fail the center pixel check on the lit wheel. No input there. Preserved all three incomplete runs. The player has a separate LAMP option to check for the tinted visible ink. No game behavior changes.
+
+### Encounter rechecks
+
+[58 follow-up cases](test-evidence-2/finish/recheck/windows.csv) · EXPOSURE=2, same game code and player. Nieve now uses the ice platform height. Bombas watches surviving guards in the second room without requiring a seventh answer. All 12 ordinary controls won. The Nieve pause spent the shield and cost a heart at all ten levels. Nine recovered. Nieve 10 lost with one correct after the deliberate hold. Both Bombas guard windows were reached but neither pause damaged the player. Six additional trials each on Campanas, Rayo, Cápsulas and Comecocos gave 24 wins. Four spent armor in Campanas and Rayo. No heart loss was observed inside these windows.
+
+**Laberinto 8** · [ten more final-duel pauses](test-evidence-2/finish/recheck/maze.jsonl). Ten observed heart drops, four wins and six losses. Stopping after the first crystal spends the protection from that crystal. In garden.ts the character returns to the entrance with the keys retained. Home grants a resting period that ends on the first step and a short shield. The route may cross alarms before the next crystal. These are meaningful late losses. The stock route does not spend its stored surge after respawn. Testing that tactic separately. No hazard or time limit was weakened.
+
+For completeness the empty [first Zona log](test-evidence-2/evade-before/check.jsonl) accompanies the failed locator trace and contributes no passes.
