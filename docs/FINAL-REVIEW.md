@@ -62,7 +62,7 @@ All of it lies on the branch `palabra-final-review`. No worker's branch was chan
 | Point | What was done | Proof |
 |---|---|---|
 | Worker 3, E3: exam report after a perfect exam | Worker 1's way of ending an exam and worker 3's first row (`passed()`) are both in `games/exam.ts` | `test-3/repairs.cjs exam` (A0, A1, B2; three sizes), `test-1/exam-repair.cjs`, `test-4b/exam.mts` |
-| Worker 3, G4: cars and planes under the thumbs | Needs worker 2's button work | {G4} |
+| Worker 3, G4: cars and planes under the thumbs | Needs worker 2's button work | Looked at in the joined game: Calle 667x300 and Aviones 375x560, levels 1 and 6. Every answer and every place where the hero can stand is clear of the buttons; cars only drive in and out under the see-through buttons at the edge |
 | Worker 4A, 18: a phone without room for the new version | Answer first, store afterwards, oldest pictures make room. It works from the first start of this version on | `test-4/updates.cjs` |
 | Worker 4B, 02 05 06 07 08 09 12 18 | Worker 4A's safeguards were taken as they are; the full set of armor asks the same account for its piece (`rewards.checkSet`) | `test-4b/integration.mts` and the gates of `test-4b` that were red alone, green on the joined game |
 | Worker 4B, 03 | see E3 | `test-4b/exam.mts` |
@@ -93,7 +93,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-15 | Medium | A test (pwa.cjs) rewrote the very program the other tests were playing; the first push of a new branch counted as "nothing changed" | quality/run.mjs works on real copies, compares the fingerprint of the program at the end, and an unknown beginning means everything; three examples in quality/selftest.mjs |
 | F-16 | Medium | The "?" page was up to 22 pixels too high for a small phone (320x525; in the engine of the iPhone also 375x560): the green button that leads back reached over the lower edge | Help.tsx makes the whole page a little smaller when it does not fit; scripts/inspect/help-fits.cjs: 55 games on six phones, 330 pages, 0 bad (before: 4 of 8 games bad on the small phone) |
 | F-17 | Medium | When the file with the roads was lost once on the way, the road was replaced by a level of another game | paths/link.ts asks a second time by itself; scripts/inspect/dark-page.cjs, "roads missing once" |
-| F-18 | Low | Laberinto: the longest meanings ("accommodation", "representative") stood in letters of 8 pixels or lost their first letter at the edge of the glass | draw.ts: never under 9 pixels, never off the glass, in every game; new check plates-long-p and plates-long-l with the twelve longest meanings of the bank |
+| F-18 | Low | Laberinto: the longest meanings ("accommodation", "representative") stood in letters of 8 pixels or lost their first letter at the edge of the glass; in Pirámide two neighbours that had no room both stepped up and covered each other ("neverthele psychological") | draw.ts: never under 9 pixels, never off the glass, neighbours step up and down in turn, in every game; new check plates-long-p and plates-long-l with the twelve longest meanings of the bank |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

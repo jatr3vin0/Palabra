@@ -139,17 +139,17 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
 /** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
 export const meaning = (en: string): string => en.split(/[,;(]|(?<!\s)\/(?!\s)/)[0].replace(/\s+/g, " ").trim() || en;
 /** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
-export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number; /** the light board under them: half its width and half its height */ board?: [number, number]; /** where its thing stands, before the board was moved into its room */ mid?: number };
+export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number; /** the light board under them: half its width and half its height */ board?: [number, number]; /** where its thing stands, before the board was moved into its room */ mid?: number; /** the height of its row, when the word had to step out of it */ row?: number };
 let plates: Plate[] = [], shown: Plate[] = [];
 export const platesNow = (): Plate[] => shown;
-function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number, object?: ObjectKind): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { object, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) } as Plate, under = boards[boards.length - 1]; if (!pic && under && Math.abs(under.x - p.x) < 1 && Math.abs(under.y - p.y) < 1) p.board = [under.w, under.h]; if (!pic && stands !== undefined) { p.mid = stands; stands = undefined; } plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number, object?: ObjectKind): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { object, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) } as Plate, under = boards[boards.length - 1]; if (!pic && under && Math.abs(under.x - p.x) < 1 && Math.abs(under.y - p.y) < 1) p.board = [under.w, under.h]; if (!pic && stands !== undefined) { p.mid = stands; stands = undefined; } if (!pic && stepped !== undefined) p.row = stepped; stepped = undefined; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
 /** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
 const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
 /**
  * EVERY WRITTEN ANSWER KEEPS TO ITS OWN ROOM (29 Dec 2026, seen in Gemas: "to dedicate" lay half under "reason"). The board of a word may reach to the middle between it and its neighbour
  * of the last picture, and to the edge of the glass, never further. Glass pixels: how far to the left and to the right of its middle. The room changes softly, so nothing jumps when things fly past each other.
  */
-let stands: number | undefined;
+let stands: number | undefined, stepped: number | undefined;
 const rooms = new Map<string, { l: number; r: number; at: number; x: number; y: number }>();
 function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: number, half: number, row?: { centers: readonly number[]; scale: number; rim: number }): [number, number] {
   const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, H = half * Math.hypot(m.c, m.d), W = g.canvas.width, gap = 0.006 * W, now = performance.now(); stands = X;
@@ -171,8 +171,8 @@ function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: numbe
     return [Math.max(0, l) / k, Math.max(0, r) / k];
   }
   for (const o of shown) {
-    const d = (o.mid ?? o.x) - X, high = o.pic ? o.h / 2 : (o.board?.[1] ?? o.h / 2);
-    if ((o.label === label && Math.hypot(d, o.y - Y) < 0.12 * W) || Math.abs(d) < 0.03 * W || Math.abs(o.y - Y) > H + high) continue; // itself, a pile, or another row
+    const d = (o.mid ?? o.x) - X, oy = o.row ?? o.y, high = o.pic ? o.h / 2 : (o.board?.[1] ?? o.h / 2); // who stepped out of the row still belongs to it: else both would come back at once and tremble
+    if ((o.label === label && Math.hypot(d, oy - Y) < 0.12 * W) || Math.abs(d) < 0.03 * W || Math.abs(oy - Y) > H + high) continue; // itself, a pile, or another row
     const free = o.pic ? Math.abs(d) - o.w * 0.62 - gap : Math.abs(d) / 2 - gap / 2;
     if (d > 0) r = Math.min(r, free); else l = Math.min(l, free);
   }
@@ -185,6 +185,12 @@ function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: numbe
 function onGlass(g: CanvasRenderingContext2D, x: number, y: number, half: number): number {
   const m = g.getTransform(), k = Math.hypot(m.a, m.b), X = m.a * x + m.c * y + m.e, W = g.canvas.width, h = half * k + 3;
   return X < 0 || X > W || h * 2 > W || Math.abs(m.b) > 0.05 * k ? x : x + (Math.max(0, h - X) - Math.max(0, X + h - W)) / k;
+}
+/** Where a word goes that is too long for its room: one step up, or down when a neighbour of this very picture already went up (both went up in the pyramid: "neverthele psychological"). */
+function stepAside(g: CanvasRenderingContext2D, x: number, y: number, broad: number, tall: number): number {
+  const m = g.getTransform(), kx = Math.hypot(m.a, m.b), ky = Math.hypot(m.c, m.d), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f; stepped = Y;
+  for (const d of [-1, 1, -2]) if (!plates.some((o) => !o.pic && Math.abs(o.x - X) < (broad * kx) / 2 + (o.board?.[0] ?? o.w / 2) && Math.abs(o.y - Y - d * tall * ky) < (tall * ky) / 2 + (o.board?.[1] ?? o.h / 2) - 2)) return d * tall;
+  return -tall;
 }
 /** The words in at most three lines, in the biggest letters that fit. Whole words, never cut. */
 function fitLines(g: CanvasRenderingContext2D, label: string, width: number, high: number, most: number): { lines: string[]; font: number; wide: number } {
@@ -294,7 +300,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (broad > l + r) { // more lines or smaller letters, down to what can still be read
           const f = fitLines(g, label, (l + r) * 0.92, Math.max(tall, high), font); font = Math.max(f.font, least * 0.86); lines.splice(0, 9, ...f.lines); g.font = `800 ${font}px ${FONT}`; broadest = Math.max(...lines.map((s) => g.measureText(s).width)); [broad, tall] = plank(); broad = Math.max(broadest + font * 0.4, Math.min(broad, l + r));
         }
-        if (broad > (l + r) * 1.03) y -= tall; // five long words side by side: this one stands a step higher
+        if (broad > (l + r) * 1.03) y += stepAside(g, x, y, broad, tall); // five long words side by side: this one stands a step higher
         if (l < 1e5) x = onGlass(g, Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2), y, broad / 2);
       }
       if (!o.bare) noteBoard(g, x, y, broad, tall, row && stands);
@@ -318,7 +324,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       const f = fitLines(g, label, (l + r) * 0.9, size * 0.95, fs); lines = f.lines; font = Math.max(f.font, readable(g) * 0.86); g.font = `800 ${font}px ${FONT}`;
       ww = Math.max(Math.max(...lines.map((s) => g.measureText(s).width)) + font * 0.4, Math.min(ww, l + r)); tall = Math.max(tall, lines.length * font * 1.08 + font * 0.5);
     }
-    if (ww > (l + r) * 1.03) y -= tall;
+    if (ww > (l + r) * 1.03) y += stepAside(g, x, y, ww, tall);
     if (l < 1e5) x = onGlass(g, Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2), y, ww / 2);
     noteBoard(g, x, y, ww, tall, row && stands);
     card(g, x - ww / 2, y - tall / 2, ww, tall, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });

@@ -82,7 +82,7 @@ for (const v of ["p", "l"]) {
 }
 add("turn-black", "engine", "Turning the phone never leaves a black board", `node ${I}/turn-black.cjs {games}`, { limit: 1500, when: ["engine"], cases: LINES });
 add("help-fits", "pages", "The \"?\" page of all 55 games fits six phones: every button on the glass, none over another", `node ${I}/help-fits.cjs`, { limit: 1200, when: ["pages", "words"], cases: LINES });
-add("hud-full", "engine", "With full armor and many coins no part of the row covers another", `node ${I}/hud-full.cjs`, { limit: 1500, when: ["engine", "pages"], cases: LINES });
+add("hud-full", "engine", "With full armor and many coins no part of the row covers another", `node ${I}/hud-full.cjs`, { limit: 1500, when: ["engine", "pages"], cases: /^(\d+) rows/gm });
 add("blanked", "words", "What cannot be heard is not written, and nothing that is needed is wiped", `node ${I}/blanked.cjs`, { limit: 1700, when: ["words", "engine"], cases: LINES });
 add("memory", "engine", "Playing one game after the other does not fill the phone", `node ${I}/memory.cjs`, { limit: 900, when: ["engine"], cases: LINES, alone: true });
 
