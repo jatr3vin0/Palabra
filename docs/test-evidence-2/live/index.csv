@@ -352,3 +352,10 @@ selva,5,chromium,375,560,win,127.1,113.9,8,0,86,2,8,5.0,30.8,449,438,m/selva-5-3
 simon,1,chromium,375,560,win,47.3,46.1,8,0,40,0,14,3.8,37.7,208,75,m/simon-1-375.json
 simon,10,chromium,430,790,win,117.1,105.7,16,0,79,0,37,3.7,33.6,513,309,m/simon-10-430.json
 simon,5,chromium,741,323,win,79.3,73.3,12,0,61,0,24,3.7,37.0,524,147,m/simon-5-741.json
+adivina,10,chromium,430,790,incomplete,200.7,196.7,0,0,0,0,0,200.7,53.3,193,155,n/adivina-10-430.json
+adivina,5,chromium,741,323,incomplete,200.6,196.4,0,0,0,0,0,200.6,53.8,231,163,n/adivina-5-741.json
+defensor,10,chromium,741,323,defeat,58.5,56.8,5,0,36,4,6,2.9,52.8,424,40,n/defensor-10-741.json
+defensor,5,chromium,375,560,defeat,69.4,67.3,5,0,43,3,6,3.2,50.7,411,55,n/defensor-5-375.json
+parejas,1,chromium,741,323,incomplete,200.4,190.0,3,1,13,1,1,179.6,53.1,489,164,n/parejas-1-741.json
+parejas,10,chromium,741,323,defeat,87.1,77.0,19,3,55,3,2,3.7,49.1,280,83,n/parejas-10-741.json
+parejas,5,chromium,375,560,defeat,87.9,80.3,4,2,17,3,1,59.6,51.6,288,81,n/parejas-5-375.json

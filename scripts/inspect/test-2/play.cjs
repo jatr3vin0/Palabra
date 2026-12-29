@@ -410,6 +410,7 @@ async function run(b){
  let errors=[];
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
  if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
+ if(env.LAMP)await p.addInitScript(()=>{window.litInk=true});
  if(env.BRAKE)await p.addInitScript(()=>{window.wideInk=true});
  await p.addInitScript(eyes,dict);
  if(ids.includes('buscaminas')||env.RETRY)await p.addInitScript(require('./mines.cjs'));

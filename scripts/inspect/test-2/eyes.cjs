@@ -113,9 +113,15 @@ module.exports=function eyes(dictionary){
      const r=window.wideInk?18:10;
      const pixels=g.getImageData(Math.round(p.x)-r,Math.round(p.y)-r,2*r+1,2*r+1).data;
      const rgb=[1,3,5].map(i=>parseInt(ink.slice(i,i+2),16));
+     // The moving lamp gives visible dark letters a warm tint. Test
+     // the same pixels against a small range of lit ink samples.
+     const colors=[rgb];
+     if(window.litInk&&ink==='#4a2f5a')
+      for(const a of [.06,.12,.18])
+       colors.push(rgb.map((v,i)=>v*(1-a)+[255,233,160][i]*a));
      let dots=0;
-     for(let i=0;i<pixels.length;i+=4)
-      if(Math.abs(pixels[i]-rgb[0])+Math.abs(pixels[i+1]-rgb[1])+Math.abs(pixels[i+2]-rgb[2])<35)dots++;
+     for(let i=0;i<pixels.length&&dots<4;i+=4)
+      if(colors.some(c=>Math.abs(pixels[i]-c[0])+Math.abs(pixels[i+1]-c[1])+Math.abs(pixels[i+2]-c[2])<35))dots++;
      if(dots>3)key.dial=true;
     }
     // Read only the visible ink of the tiles on the spelling wheel.

@@ -1,6 +1,31 @@
 # Worker 2 · Palabra
 
-In progress on `codex-test-2`. Fetched `origin/path-link` at **cb5114313fc8811db2dae185b7e0b58c53b890fd** into an isolated checkout. No existing worker branch. Locked Bun install and static production build succeeded (5,000 words checked, 14,855 files, build 9fa8f4a79d). Preserved the baseline separately. Local server on 8212. Debian Linux, Playwright WebKit 26.5. No native Safari, Simulator, physical phone or measurements of iOS browser chrome or notches.
+Worker branch `codex-test-2`. Fetched `origin/path-link` at **cb5114313fc8811db2dae185b7e0b58c53b890fd** into an isolated checkout. No existing worker branch. Locked Bun install and static production build succeeded (5,000 words checked, 14,855 files, build 9fa8f4a79d). Preserved the baseline separately. Local server on 8212. Debian Linux, Playwright WebKit 26.5. No native Safari, Simulator, physical phone or measurements of iOS browser chrome or notches.
+
+
+## Findings at a glance
+
+The last game changes are in **30864a40**. All later commits contain only tests, evidence or this report. No engine, vocabulary, recorded content, picture, path, persistence or shared screen changes.
+
+* Reviewed 110 baseline WebKit contact sheets, all **1,100** game, level and orientation combinations. See [the visual table](#baseline-visual-pass), [all game assessments](test-evidence-2/assessment.csv) and [scores](test-evidence-2/grades.csv). Each sample shows one moment. Later targeted frames cover a subset of game states.
+* [Baseline real-time touch](#objective-review-checkpoint) reached the result screen for every one of the **165** requested game and level pairs. Chromium, scripted touch with rendered text, visible art or playback matching and some manual decisions. 136 best wins and 29 later losses through batch l. Retries cannot increase that coverage count. [Full run index](test-evidence-2/live/index.csv).
+* [Final contract](test-evidence-2/release/) **8,581 of 8,582** cases passed. All 1,100 normal cases won. One Comecocos 7 portrait text-pack defeat remained in the results after 120 fresh wins. No reproducible regression. Two follow-up rounds, [first](test-evidence-2/follow-1/) and [second](test-evidence-2/follow-2/), found no new significant issue within the tested scenarios.
+* The [ten lowest baseline scores](#ten-priorities) led to [ten retained improvements](#creative-comparison) in 30864a40. Show Piedras, Ladrillos, Frases, Honda and Flipper first. No human preference study or native Apple signoff.
+
+### Ten most important repairs
+
+| Game | Consequence addressed | Commit and regression |
+|---|---|---|
+| Misiles | The right picture could fire the middle launcher and lose a heart. | a44d95c7 · [station](../scripts/inspect/test-2/station.cjs) |
+| Zona | Premature fire could override the correct picture before arming finished. | f0a98648 · [lock](../scripts/inspect/test-2/lock.cjs) |
+| Zona | The plane steered back to center during a missed final relay, preventing lateral escape. | 2465496f · [evade](../scripts/inspect/test-2/evade.cjs) |
+| Aventura | Jump intercepted a landscape gate choice. | 4da818a6 · [contact](../scripts/inspect/test-2/contact.cjs) |
+| Bloques, Columnas, Gemas, Píldoras | Rotate covered the right answer in portrait. | 0376fd03 · [rails](../scripts/inspect/test-2/rails.cjs) |
+| Bombas and Serpiente | Up covered the last tile or exit, including on cold launches. | 8e26eda4 · [edge](../scripts/inspect/test-2/edge.cjs) |
+| Selva | The lowest word overlapped both Up and the action button. | 024875ba · [crate edge](../scripts/inspect/test-2/bubble.cjs) |
+| Módulo | Up steered away from the correct lower port. | 024875ba · [port](../scripts/inspect/test-2/port.cjs) |
+| Burbujas | A thumb key took taps and tall labels extended past the canvas selection area. | 024875ba · [label edge](../scripts/inspect/test-2/bubble.cjs) |
+| Calle | Docks covered the counter and the bottom edge cut off the starting ring. | 1413d575 · [ferry](../scripts/inspect/test-2/ferry.cjs) |
 
 ## First visit
 
@@ -456,3 +481,7 @@ Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 a
 [Repeated WebKit checks](test-evidence-2/follow-2/) · the same seven scripts and another 26 images reviewed, all exit zero. Both runs covered 75 cases each. No new significant defect in the two rounds. This includes clear puzzle buttons and three separate points of contact with the answer system, namely the Aventura gate, the early Zona shot and its late retry maneuver. The tests sample specific scenes and do not certify all combinations of motion and timing.
 
 [Fresh frame samples](test-evidence-2/follow-2/frames.jsonl) · one page in Linux WebKit, five seconds per view at level 10. Portrait then landscape in fps. Defensor 10.7 and 18.7, Selva 30.5 and 20.3, Justa 14.3 and 26.4, Bombas 22.2 and 25.8. No page errors. Defensor upright still had a 156 ms p90 frame gap and peaks of 298 ms. The 388 ms peak in landscape Justa also deserves an on-device trace. Compare against the original samples above before drawing conclusions about speed.
+
+### Reader rechecks
+
+[Batch n](test-evidence-2/live/n/) · seven same-size retries. Defensor 5 and 10 both reached a loss after five correct. Parejas 5 and 10 also reached later defeats, with four and 19 correct respectively. Parejas 1 stalled after three correct. Both Adivina attempts recognized the [pictured arrow and letter positions](test-evidence-2/live/n/letters.jsonl), but the warm lamp changed the dark letter color enough to fail the center pixel check on the lit wheel. No input there. Preserved all three incomplete runs. The player has a separate LAMP option to check for the tinted visible ink. No game behavior changes.
