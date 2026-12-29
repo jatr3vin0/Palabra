@@ -22,9 +22,19 @@ const fs=require('node:fs'),readline=require('node:readline/promises')
  if(i===0)await p.screenshot({path:out+'reader.png'})
  const j=Number(await io.question('Tray '+i+'? '))
  if(!spots[j])break
- await p.touchscreen.tap(...spots[j]);await p.waitForTimeout(1550)
+ let [x,y]=spots[j]
+ if(j===2&&!process.env.FIXED){
+ const pix=await require('sharp')(await p.screenshot()).removeAlpha().raw().toBuffer()
+ const tray=[]
+ for(let i=12;i<348;i++)for(let h=480;h<530;h++){
+ const k=(h*360+i)*3
+ if(pix[k+2]>135&&pix[k+1]>125)tray.push(i)
+ }
+ if(tray.length)x=tray[Math.floor(tray.length/2)]
+ }
+ await p.touchscreen.tap(x,y);await p.waitForTimeout(1550)
  const s=await read(p)
- actions.push([j,Date.now()-start,s.progress,s.wrong,s.rights])
+ actions.push([j,Date.now()-start,s.progress,s.wrong,s.rights,x])
  if(s.progress===12||s.progress===undefined||s.wrong>=3)break
  }
  await p.waitForTimeout(5500)
@@ -32,6 +42,6 @@ const fs=require('node:fs'),readline=require('node:readline/promises')
  await p.reload();await p.waitForFunction(()=>window.__quest)
  const result=await p.evaluate(()=>{const s=__quest.save();return [s.coins,s.stars,s.stops,s.plays]})
  console.log(elapsed,result)
- fs.writeFileSync(out+'reader.json',JSON.stringify({elapsed,result,actions}))
+ fs.writeFileSync(out+(process.env.FIXED?'reader-first.json':'reader.json'),JSON.stringify({elapsed,result,actions}))
  }finally{io.close();await c.close()}
 })()

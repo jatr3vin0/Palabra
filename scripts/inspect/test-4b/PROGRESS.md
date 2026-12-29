@@ -7,3 +7,5 @@ Before live testing, independent expectations
 Setup coverage NOT TESTED until observations recorded.
 
 05:10 UTC · first two commits pushed then b2c26f44. See report for first five findings (01–05). Additional scripts in this folder and output in docs/test-evidence-4b. Live sequences queue one per lane, never over two workers. Run verify.cjs last and retain nonzero exit for proven regressions. Do not count repeated title taps as coverage. Branch codex-test-4b only. No new production commits.
+
+05:28 UTC · Follow-ups 6151 and 7307 finished. The real pregame lesson reproduced assisted hits in all three seeds. The written reader reached a perfect score without hints. Two incomplete signups collided in three contexts. With synthetic quota refusal the fallback store lost the first of two separately confirmed purchases in all four browser cases. The live scripts staleWin and native quota are checking progress loss. No change of baseline.
