@@ -98,6 +98,7 @@ def clipped(text, heard):
         elif head >= 2 and any(E[k][0] in "aeiou" for k in P[:head]): o.append((name, "beginning"))
     return o
 VOWEL = 0.5   # calibrated 29 Dec 2026: of 3,334 words 77 lie below it, nearly all of them below 0.2; the clear ones above 0.9
+HISS = 26   # dB of air between 3.5 and 11 kHz (clips are all made equally loud): s 32 to 42, f and a real θ 13 to 21
 class Ear:
     """facebook/wav2vec2-xlsr-53-espeak-cv-ft: writes down the sounds of a clip. About 0.5 s per clip on a CPU."""
     REPO = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
@@ -114,6 +115,18 @@ class Ear:
         with self.torch.no_grad(): self.P = self.model(x[None].to(self.dev)).logits[0].softmax(-1).cpu()
         q = self.P.argmax(-1).tolist(); self.at = [j for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i)]
         return " ".join(self.names[q[j]] for j in self.at)
+    def lisps(self, path):
+        """after hear(): the seconds at which the clip REALLY lisps ("corathon"). The ear writes θ for c and z out of habit (it learned from Castilian books): 347 of our clips, 90 of 258 with "-ción". The air itself tells:
+        a real θ is as weak as an f, 21 dB under an s; what the ear called θ was 1 dB under the s of the same clip (120 clips measured, 29 Dec 2026). Good takes had been thrown away for it."""
+        import numpy as np, soundfile as sf
+        x, sr = sf.read(path); x = x if x.ndim == 1 else x.mean(1); o = []
+        for j in self.at:
+            if self.names[int(self.P[j].argmax())][0] != "θ": continue
+            t = j * .02 + .0125; y = x[max(0, int((t - .03) * sr)):int((t + .03) * sr)]
+            if len(y) < 200: continue
+            f = np.abs(np.fft.rfft(y * np.hanning(len(y)), 2048)) ** 2; h = np.fft.rfftfreq(2048, 1 / sr)
+            if 10 * np.log10(f[(h > 3500) & (h < 11000)].sum() + 1e-12) < HISS: o.append(round(t, 2))
+        return o
     def ending(self, text):
         """after hear(): how sure the ear is that the line ENDS in its vowel: "derecha", not "derech" (0 to 1; None: the line does not end in a vowel). Whisper cannot tell: it writes "derecha" for both."""
         last = re.findall(r"[a-záéíóúüñ]+", text.lower())

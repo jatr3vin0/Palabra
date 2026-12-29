@@ -104,3 +104,14 @@ W2-(18|19|20|21|22|23|24|25|26|27)	VERIFIED FIXED	Joined game, 29 Dec: looked at
 W2-28	VERIFIED FIXED	Joined game, 29 Dec: worker 2's race.cjs: both bars whole and clear of the buttons, six phones
 W3-G4	VERIFIED FIXED	Looked at in the joined game, Calle 667x300 and Aviones 375x560, levels 1 and 6: every answer and every place where he can stand is clear of the buttons. Cars still drive in and out under the outer buttons, which let them shine through; they can touch him only in the clear middle
 W2-29	VERIFIED FIXED	Joined game, 29 Dec: worker 2's guard-frame.cjs: the spent piece flashes in the frame it is spent
+W4-C01	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - clock: a program that gives the gift twice is refused
+W4-C02	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - players: a program that puts foreign armor in a save is refused
+W4-C03	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - help: a program with a silent helping hand is refused
+W4-C04	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - dark page: a program that stays dark is refused
+W4-C05	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - memory: a program that grows without end is refused
+W4-C07	VERIFIED FIXED	self-test-w4 (GitHub run 52575218505, 7 of 7 broken programs found) - voice: a program without a voice is refused
+W4-C06	VERIFIED FIXED	29 Dec, tried with a broken copy: with a worker that keeps nothing, pwa.cjs ends with code 1
+W4-C08	VERIFIED FIXED	29 Dec: a browser that is not installed is named NOT CHECKED and counted as a fault when it was asked for; GitHub tests both engines
+W4-C09	VERIFIED FIXED	sim-engine runs whole in every QUICK and FULL (8 cases counted), and finds the broken programs of the self-test
+W4-C10	VERIFIED FIXED	family/network.cjs sets code 1 when the game does not open without signal or a word is missing (lines 103 to 116); check slow-pictures
+W4-C11	VERIFIED FIXED	family/earned.cjs sets code 1 when a won stop is gone or nothing was proven (lines 97, 152, 161)

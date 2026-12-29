@@ -14,11 +14,11 @@ if sys.argv[1] == "list":
             if t in want: out.setdefault(v, {})[t] = f
     lost = want - {t for d in out.values() for t in d}; json.dump({"clips": out}, open(sys.argv[2], "w"), ensure_ascii=False, indent=0); print(len(new), "never listened to;", len(bad), "at fault;", {v: len(d) for v, d in out.items()}, "to record again;", "not in the manifest: " + "; ".join(lost) if lost else "")
 else:
-    from sounds import Ear, _match, clipped, faults
+    from sounds import Ear, _match, clipped, faults, front
     ear = Ear(); D = sys.argv[2]; rows = []
     def judge(p, t):
         x = ear.hear(p); x = x or ""; e = ear.ending(t); Ex, words, got = _match(t, x); near = len(got) / max(1, len(Ex)); extra = max(0, len(x.split()) - len(got))
-        f = ear.swallowed(t, x) if not re.search(r"\d|…", t) else ("" if e is None or e >= .5 else "last vowel"); f2 = [f"{w} {l}={h}" for l, w, h in faults(t, x)]; return x, ("; ".join(([f] if f else []) + f2)), round(near, 3), extra
+        f = ear.swallowed(t, x) if not re.search(r"\d|…", t) else ("" if e is None or e >= .5 else "last vowel"); f2 = [f"{w} {l}={h}" for l, w, h in faults(t, x) if l != "s" or ear.lisps(p)]; f3 = front(t, x) and front(t, ear.hear(p, .4)); return x, ("; ".join(([f] if f else []) + f2 + ([f3] if f3 else []))), round(near, 3), extra
     found = {}
     for p in sorted(glob.glob(os.path.join(D, "results*.jsonl"))): # one per computer that recorded; a good take is never pushed aside by a failed one
         for l in map(json.loads, open(p, encoding="utf8")):

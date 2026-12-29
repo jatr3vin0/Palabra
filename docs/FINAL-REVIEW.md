@@ -13,13 +13,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 661 | 518 |
+| VERIFIED FIXED | 672 | 529 |
 | FIXED DURING FINAL REVIEW | 47 | 37 |
 | PARTIALLY FIXED | 1 | 1 |
 | STILL BROKEN | 184 | 180 |
 | NOT A DEFECT — WITH EVIDENCE | 12 | 12 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 59 | 59 |
+| UNVERIFIED | 48 | 48 |
 | **All** | **1203** | **1046** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
@@ -28,7 +28,7 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 2 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 3 | 50 | 43 | 2 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Worker 4 | 40 | 29 | 0 | 0 | 0 | 0 | 0 | 11 |
+| Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
 | Final review | 151 | 0 | 18 | 0 | 89 | 0 | 0 | 44 |
