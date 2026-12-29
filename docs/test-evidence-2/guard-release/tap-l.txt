@@ -1,0 +1,3 @@
+ok    justa@7 taps 1 answers true
+ok    misiles@7 taps 2 answers true,true
+ok    zona@7 taps 2 answers true,true

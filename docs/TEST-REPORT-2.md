@@ -3,6 +3,8 @@
 Worker branch `codex-test-2`. Fetched `origin/path-link` at **cb5114313fc8811db2dae185b7e0b58c53b890fd** into an isolated checkout. No existing worker branch. Locked Bun install and static production build succeeded (5,000 words checked, 14,855 files, build 9fa8f4a79d). Preserved the baseline separately. Local server on 8212. Debian Linux, Playwright WebKit 26.5. No native Safari, Simulator, physical phone or measurements of iOS browser chrome or notches.
 
 
+**Final repair status** · [Combined production verification](#final-production-version-d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6) · [Central repair report](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md). All 8,582 final cases passed. Earlier audit results below are retained for comparison.
+
 ## Original audit at a glance
 
 The first audit used production code through **30864a40**. See the [repair follow-up](#repair-follow-up-on-codex-test-2) for subsequent changes including shared drawing and arcade notices. No engine, vocabulary, recorded content, picture, path or persistence edits.
@@ -637,3 +639,11 @@ Start the existing spent-charge effect in a React layout effect, before the brow
 ## Final production version d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6
 
 Rebuilt after the last change. The [combined release](test-evidence-2/guard-release/all-summary.jsonl) passed **8,582/8,582** contract cases. [Raw results](test-evidence-2/guard-release/contract/) · 4,291/4,291 per view. Independently grouped the successful normal cases by game and level. All **1,100 distinct** level and orientation combinations won, with two additional winning runs for Comecocos 9 on the fixed route 1222. The extra runs are excluded from the coverage total. These checks use game state and accelerated time. Earlier normal-speed sessions remain identified by their build.
+
+[Final header](test-evidence-2/guard-release/hud/check.txt) · all 330 passed. Reviewed all six new [WebKit sheets](test-evidence-2/guard-release/sheets/) for Justa, Misiles and Zona with [closer views](test-evidence-2/guard-release/details/) of longer labels. All 60 play frames loaded, 180 measurable plates and zero flags. The [staged recheck](test-evidence-2/guard-release/staged/) again met all eight quotas with 16 correct answers. The six stock WebKit checks at level 7 in the three armor probe games had 10 correct answers, zero incorrect. See [upright](test-evidence-2/guard-release/tap-p.txt) and [sideways](test-evidence-2/guard-release/tap-l.txt).
+
+Reviewed the complete source diff against cb511431. The 26 source files in the central report match the diff. No new dependency. Keep the other workers’ language, title and road changes when integrating shared rendering. The [central ledger](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md) accounts for **29 groups**, including **19 verified repairs and 10 verified design improvements**. The expanded control and row findings count once per cause. The late comparison gauge crop and the one-frame charge delay have separate reproductions and fixes.
+
+### Remaining verification
+
+No known critical progression or learning fault remains in these changes. The earlier unrepeatable losses are retained as risk observations. Software WebKit performance does not establish native phone speed. Native Safari, Simulator, physical iPhone, safe areas with actual browser chrome, hands-on simultaneous gestures and interrupted output audio remain unverified. The baseline normal-speed matrix used scripted visual and playback matching on Chromium. This final build received targeted touch rechecks and the full simulated regression. There was no second matrix of 165 complete visible-only sessions on this build. The attack-by-attack failures, every checkpoint distance and human engagement intervals described under the original limits remain incompletely measured.
