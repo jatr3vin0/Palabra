@@ -23,16 +23,48 @@ function encounter(id,s,c){
   default:return c.progress===c.goal-1;
  }
 }
+// Separate exposure trials. A loss of armor is tracked independently
+// from a heart, which can be restored by the next clean streak.
+function protection(id,s){
+ switch(id){
+  case 'rayo': return s.hull;
+  case 'capsulas': return s.armor;
+  case 'nieve':case 'campanas': return Number(s.shield);
+  default: return null;
+ }
+}
+function extended(id,s,c){
+ switch(id){
+  case 'aventura': return s.guardian&&s.x>=s.lair-260;
+  case 'pompas': return s.hp>0;
+  case 'invasores': return s.shellCount>0&&!s.loading;
+  case 'arcoiris': return !s.cache&&s.crabs.some(a=>a.guard&&!a.dead&&Math.abs(a.bar.h-s.hero.h)<100);
+  case 'nieve': return !s.supply&&s.foes.some(a=>a.max===6&&!a.gone&&Math.abs(a.y-s.hero.y)<120);
+  case 'neon': return !s.live&&!s.unlocked&&c.progress===c.goal-1;
+  case 'bombas':return !s.call&&s.masks.length>0&&c.progress>=c.goal-1;
+  case 'ciempies':return !s.live&&c.progress===c.goal-1;
+  case 'comecocos':return !s.fruit.length&&c.progress===c.goal-1;
+  default: return undefined;
+ }
+}
 const inject=`
-      const m=window.trial, liveBoss=(${encounter.toString()})(id,state,c);
+      const m=window.trial, ordinary=(${encounter.toString()})(id,state,c);
+      const liveBoss=m.extended?((${extended.toString()})(id,state,c)??ordinary):ordinary;
       const marker=()=>[+(frames/60).toFixed(2),c.progress,c.lives,c.wrong,
         Math.round(state.hero?.x??state.x??state.plane?.x??0),Math.round(state.hero?.y??state.y??state.plane?.y??0)];
+      if(m.extended){
+        const n=(${protection.toString()})(id,state);
+        if(m.inFight&&m.prior&&c.lives<m.prior)m.inside.push(marker());
+        if(m.inFight&&n!==null&&m.previousArmor>n)m.armor.push([marker(),m.previousArmor,n]);
+        m.previousArmor=n;
+        if(liveBoss)m.active++;
+      }
       if(liveBoss&&!m.inFight){m.inFight=true;m.phases.push([marker()]);}
       if(!liveBoss&&m.inFight){m.phases.at(-1).push(marker());m.inFight=false;}
       if(m.phases.length&&m.prior&&c.lives<m.prior)m.hits.push(marker());
       m.prior=c.lives;
       if(c.wrong&&!m.miss)m.miss=marker();
-      if(m.mode==='pause'&&liveBoss&&m.hits.length===0&&m.idle<60*10){
+      if(m.mode==='pause'&&liveBoss&&m.hits.length===0&&m.idle<60*(m.extended?32:10)){
         if(!m.idle&&m.paint){
           for(let i=0;i<3;i++){engine.paint(performance.now());await new Promise(r=>setTimeout(r,45));}
           engine.paint(performance.now());m.image=engine.g.canvas.toDataURL('image/jpeg',.85).split(',')[1];}
@@ -71,7 +103,8 @@ const driver=eval('('+source.replace("const debug = () => scene.dbg();",gate+"co
   const ids=process.argv.slice(2);
   for(const id of ids)for(const level of (process.env.LEVELS||(id==='aventura'?'4,8,10':'5,10')).split(',').map(Number)){
    for(const mode of (process.env.MODE||'pause,miss').split(',')){
-    await p.evaluate(([mode,paint])=>window.trial={mode,idle:0,hits:[],phases:[],paint},[mode,!!process.env.PAINT]);
+    await p.evaluate(([mode,paint,extra])=>window.trial={mode,idle:0,hits:[],phases:[],paint,
+      ...(extra?{extended:true,armor:[],inside:[],active:0}:{})},[mode,!!process.env.PAINT,!!process.env.EXPOSURE]);
     const r=await p.evaluate(driver,{id,level,test:mode==='miss'?'recover':'A',pack:'normal'}).catch(e=>({error:e.message.slice(0,240)}));
     const {image,...m}=await p.evaluate(()=>trial);
     if(image&&level>=8)fs.writeFileSync(out+'/'+id+'-'+level+'.jpg',Buffer.from(image,'base64'));
