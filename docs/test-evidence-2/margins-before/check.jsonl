@@ -1,0 +1,12 @@
+{"id":"aviones","width":375,"height":560,"n":7,"live":{"x":640.6920000000001,"y":785,"point":[334,412],"who":"up"},"blocked":[{"x":640.6920000000001,"y":785,"point":[334,412],"who":"up"},{"x":651,"y":785,"point":[339,412],"who":"up"},{"x":651,"y":842,"point":[339,436],"who":"up"}]}
+{"id":"calle","width":375,"height":560,"n":18,"live":{"x":28,"y":298,"point":[15,225],"who":"clear"},"blocked":[{"x":692,"y":767,"point":[360,412],"who":"up"},{"x":692,"y":834,"point":[360,438],"who":"up"}]}
+{"id":"aviones","width":667,"height":300,"n":7,"live":{"x":642.0479999999997,"y":785,"point":[527,265],"who":"clear"},"blocked":[]}
+{"id":"calle","width":667,"height":300,"n":18,"live":{"x":28,"y":298,"point":[191,132],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":360,"height":640,"n":7,"live":{"x":647.9239999999998,"y":785,"point":[324,474],"who":"up"},"blocked":[{"x":647.9239999999998,"y":785,"point":[324,474],"who":"up"},{"x":651,"y":785,"point":[326,474],"who":"up"},{"x":651,"y":842,"point":[326,505],"who":"up"}]}
+{"id":"calle","width":360,"height":640,"n":18,"live":{"x":28,"y":298,"point":[14,240],"who":"clear"},"blocked":[{"x":692,"y":834,"point":[346,508],"who":"up"}]}
+{"id":"aviones","width":320,"height":525,"n":7,"live":{"x":643.8560000000001,"y":785,"point":[286,388],"who":"up"},"blocked":[{"x":643.8560000000001,"y":785,"point":[286,388],"who":"up"},{"x":651,"y":785,"point":[289,388],"who":"up"},{"x":651,"y":842,"point":[289,412],"who":"up"}]}
+{"id":"calle","width":320,"height":525,"n":18,"live":{"x":28,"y":298,"point":[12,203],"who":"clear"},"blocked":[{"x":692,"y":767,"point":[308,388],"who":"up"},{"x":692,"y":834,"point":[308,414],"who":"up"}]}
+{"id":"aviones","width":430,"height":790,"n":7,"live":{"x":640.6919999999998,"y":785,"point":[383,583],"who":"clear"},"blocked":[{"x":651,"y":842,"point":[389,622],"who":"up"}]}
+{"id":"calle","width":430,"height":790,"n":18,"live":{"x":28,"y":298,"point":[17,291],"who":"clear"},"blocked":[{"x":692,"y":834,"point":[413,625],"who":"up"}]}
+{"id":"aviones","width":741,"height":323,"n":7,"live":{"x":647.0199999999996,"y":785,"point":[592,284],"who":"clear"},"blocked":[]}
+{"id":"calle","width":741,"height":323,"n":18,"live":{"x":28,"y":298,"point":[206,139],"who":"clear"},"blocked":[]}
