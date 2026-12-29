@@ -4,7 +4,7 @@ STATUS: IN PROGRESS
 
 Starting production commit cb5114313fc8811db2dae185b7e0b58c53b890fd. First report d1329b19c9e68902fc3b43b926038d1e614b9397. Final code pending.
 
-Total findings 19. Verified repairs here 5 at the module or browser level so far.
+Total findings 19. Verified repairs here 7 so far, further checks running.
 
 Outstanding critical problems 09 and 18. Safeguard original child data before any restoration.
 
@@ -33,3 +33,12 @@ Code commit b9f544dc. D=scripts/inspect/test-4b, P=$D/repair. Run bun "$P/learni
 * 04 P1 · engage/mastery.ts, pack.ts, paths/link.ts, engine.ts. A miss contributed activity diversity and could trigger rescue. Require success for transfer, rescue and promotion above exposure. Separate the scheduler receipt from the first clean in-game use after successful recap. No promotions or points on 300 matched misses. A clean review paid the word-of-day and released the visitor once across 95 hosts while keeping the original scheduler count. Preserve peak titles, including those saved before the change. Do not reconstruct past success from old game lists. Retain Worker 1's separate choice-count and corrected-recall guards when combining engine.answer.
 * 10 P1 · lesson.ts, Meet.tsx, pack.ts, store.ts. An answer could mark a waiting word as already demonstrated. Include waiting and retry cards in the teaching sequence, outside the small fresh quiz, and require the presentation callback to release grading. Six-, seven- and thirty-day probes across 95 hosts and three explicit retry histories. Check the return after a month and an interruption in a real browser too.
 * 13 P1 · store.ts. An official exam could start an ordinary schedule for an unknown word. Keep exam result scoring but leave untouched cards outside the scheduler and do not clear pending refreshers. All 60 branches across five exams and three seeds retained zero untaught review debt. Prior unmarked legacy answers cannot be reliably classified as exams. Never delete them automatically.
+
+## Input, correction and victory
+
+Commit 9566567a. Run bun "$P/victory.mts", node "$P/visual.cjs" review, bash "$P/run.sh" second/through.cjs second/correction.cjs second/placement.cjs then node "$P/check.cjs" input. Measured in Linux headless mobile viewports with actual browser touch. No physical device claim.
+
+* 14 P2 · VERIFIED. engine.ts. The compatibility click from a map touch reached a newly mounted game button. Capture the original primary touch target and suppress the cross-target click. Preserve the next physical press and keyboard actions. Six original failure positions and two neighboring controls in Chromium and WebKit left all three choices available.
+* 17 P2 · VERIFIED. games/brain.ts. A Bandejas miss cleared the prompt and failed to restore it when the correction ended. Restore the current order after arm time, without resetting the timer. All three misses including rotation regained both controls and all five trials kept the expected score after reload. Inspected the map and correction before and after at 360×640 and 741×323.
+* 16 P1 · engine.ts, games/brain.ts, QuestApp.tsx. Settle a decided win once at exit, hiding or pagehide. Also flag the completed board during the longer victory pauses of Parejas, Conecta and Bandejas. Never infer a win from the goal alone. 360 session-level exercises cover pending, unresolved boss, decided loss, decided win, elapsed win and celebration. Exit during parade and the final half-second retained 40 coins, one play, three stars and no independent hits in the two fully assisted challenges. The wait control agreed. Further controls below.
+* 13 follow-up. All three interrupted three-answer official exams and two controls reopened to initial teaching with no unintroduced test material among old words.
