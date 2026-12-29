@@ -16,7 +16,7 @@ print('Completed contract samples',len(good),'of',len(data))
 for key in ['seconds','qpm','free']:
     describe(key,[x[key] for x in good])
 describe('round spacing',[n for x in good for n in gaps(x['rounds'])])
-cost={(r['id'],r['level']):r['seconds'] for r in read('recovery')+read('more-errors') if r['ok']}
+cost={(r['id'],r['level']):r['seconds'] for r in read('recovery')+read('more-errors')+read('finish/controls/direct') if r['ok']}
 with (base/'timing.csv').open('w') as stream:
     writer=csv.writer(stream)
     writer.writerow(['game','level','completed','seconds','rounds_per_min','median_round_gap_s','max_round_gap_s','max_answer_gap_s','longest_free_s','life_drops','one_error_run_delta_s'])

@@ -16,11 +16,13 @@ def dist(label,values):
     if a:print(label,len(a),[round(a[round((len(a)-1)*q)],2) for q in [0,.1,.5,.9,1]])
 control={key(r):r for r in records('pace')}
 retry={key(r):r for r in records('recovery','more-errors')}
+extra={key(r):r for r in records('finish/controls/direct')}
+retry.update(extra)
 local=[]
 deltas=[]
 with (base/'mistakes.csv').open('w') as stream:
     rows=csv.writer(stream)
-    rows.writerow('game level outcome loss_observations wrong_to_next_resolution_game_s wall_sim_delta_s'.split())
+    rows.writerow('game level driver outcome loss_observations wrong_to_next_resolution_game_s wall_sim_delta_s'.split())
     for k,d in control.items():
         if k not in retry:continue
         r=retry[k]
@@ -33,7 +35,7 @@ with (base/'mistakes.csv').open('w') as stream:
             if len(a)>3 and any(abs(t-a[2])<.06 for t in r['losses']):
                 gap=round(a[3]-a[2],2)
                 local.append(gap)
-        rows.writerow([*k,status,len(r['losses']),gap,delta])
+        rows.writerow([*k,'controls' if k in extra else 'pick',status,len(r['losses']),gap,delta])
 print('attempted',len(retry),'failures',[(k,r.get('wrong')) for k,r in retry.items() if not r['ok']][:12])
 dist('one-mistake duration delta',[d[0] for d in deltas])
 dist('session time from heart loss on third resolution to next resolution',local)
