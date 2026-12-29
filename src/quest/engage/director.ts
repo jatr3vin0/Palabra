@@ -6,12 +6,10 @@
 import { CFG } from "./config";
 import { E, dayKey, now, saveEngage, track } from "./state";
 import { derive, seen, use, rarityOf, countAtLeast, type Change } from "./mastery";
-import { addMiles, collect, goldenActive, maybeDrop, milesToChest, openChest, rollGoldenHour, setPoolProvider, type Grant } from "./rewards";
+import { addMiles, checkSet, setProgress, cardCount, collect, goldenActive, maybeDrop, milesToChest, openChest, rollGoldenHour, setPoolProvider, type Grant } from "./rewards";
 import { featured, isFeatured, noteLearned, wordOfDay, wordOfDayDone } from "./daily";
 import { checkTitles, earn, ensureLeague, view } from "./league";
 import { maybeVisitor, type VisitorId } from "./surprise";
-import { BY_ID } from "../words";
-import { stationWords } from "../stations";
 
 export type HookType = "chest_almost" | "almost_set" | "rival_close" | "next_stop" | "chest_bar";
 export type Hook = { type: HookType; n: number };
@@ -69,28 +67,12 @@ export function reportWordUse(wordId: string, correct: boolean, o: WordUseOpts, 
     if (change.to >= 4 && change.from < 4) ctx.pts += earn("mastered", 1, t);
     if (change.to >= 5 && change.from < 5) ctx.pts += earn("golden", 1, t);
   }
-  for (const g of grants) if (g.type === "card") { const done = checkSet(g.id); if (done) grants.push(...done); }
+  for (const g of grants) if (g.type === "card") { const done = checkSet(g.id, points => { ctx.pts += points; }); if (done) grants.push(...done); }
   ctx.grants.push(...grants);
   return { grants, change };
 }
 
-/** A station's set (all its words' cards) completed → plaque + bonus miles + league points. */
-export function setProgress(station: number): { have: number; total: number } {
-  const ws = stationWords(station);
-  let have = 0; for (const w of ws) if (E().words[w.id]?.col) have++;
-  return { have, total: ws.length };
-}
-function checkSet(wordId: string): Grant[] | null {
-  const st = BY_ID[wordId]?.st; if (!st) return null;
-  const e = E(), id = `set-${st}`;
-  if (e.setsDone.includes(id)) return null;
-  const p = setProgress(st - 1);
-  if (p.total === 0 || p.have < p.total) return null;
-  e.setsDone.push(id); e.badges.push(id);
-  ctx.pts += earn("set", 1);
-  track("set", id);
-  return [...addMiles(30, "set"), { type: "gear", reason: "set-complete" } as Grant];
-}
+export { setProgress } from "./rewards";
 
 export type Milestone = { kind: "level_complete" | "boss_beaten" | "personal_best"; game: string; level?: number; score: number; win: boolean; stars: number };
 /** A finished game. Engine decides: miles, the first-clear chest, a personal best. */
@@ -115,9 +97,7 @@ export function reportMilestone(m: Milestone, t = now()): Grant[] {
 }
 /** The player opened a chest granted above (UI calls this on the reveal tap) → its contents. */
 export function openGrantedChest(g: Extract<Grant, { type: "chest" }>, t = now()): Grant[] {
-  const out = openChest(g.kind, t);
-  for (const x of out) if (x.type === "card") { const d = checkSet(x.id); if (d) out.push(...d); }
-  return out;
+  return openChest(g.kind, t);
 }
 
 export type Summary = { rewards: Grant[]; rankChange: number | null; milesToChest: number; wordsToGo: number | null; nextHook: Hook; points: number; learned: number; nearMiss: number | null };
@@ -137,7 +117,7 @@ export function endSession(o: { stationGo: number | null; setStation: number | n
     else if (o.stationGo && o.stationGo > 0) hook = { type: "next_stop", n: o.stationGo };
   } else if (v.rival?.ahead && v.rival.gap <= 40) hook = { type: "rival_close", n: v.rival.gap + 1 };
   else if (o.stationGo && o.stationGo > 0) hook = { type: "next_stop", n: o.stationGo };
-  const titles = checkTitles({ known: countAtLeast(3), cards: Object.values(e.words).filter((x) => x.col).length, storm: !!e.flags.storm, days: e.days });
+  const titles = checkTitles({ known: countAtLeast(3), cards: cardCount(), storm: !!e.flags.storm, days: e.days });
   void titles;
   const rankChange = ctx.rank0 != null && v.rank != null ? ctx.rank0 - v.rank : null;
   track("session-end", ctx.game, ctx.grants.length, Math.round((t - ctx.start) / 1000));

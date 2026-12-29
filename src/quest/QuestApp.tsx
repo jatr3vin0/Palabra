@@ -60,7 +60,7 @@ import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
 import { AlbumPanel, CardBack, ChestReveal, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
-import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
+import { engageInit, beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
@@ -489,6 +489,7 @@ export function QuestApp(): ReactNode {
     eng.current = e;
     e.setScale(0.6);
     e.start();
+    engageInit(); // daily and saved chests can be opened before any game
     const pending = engageState().pendingChests;
     if (S().gender && Array.isArray(pending) && pending.length) {
       setChestQ(pending); setScreen("result");

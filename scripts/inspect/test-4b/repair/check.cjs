@@ -1,6 +1,82 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const read=name=>JSON.parse(fs.readFileSync((process.env.OUT||'.')+'/docs/test-evidence-4b/second/'+name+'.json','utf8'))
 const tests={
+ input(){
+  const taps=read('through'),answers=read('correction'),exams=read('placement')
+  assert.equal(taps.length,12)
+  for(const engine of [0,1]){
+   const trials=taps.filter(x=>x.engine===engine&&x.j<4)
+   assert.equal(trials.length,4)
+   for(const r of trials){
+    assert.equal(r.tap[0][0][1],'CANVAS')
+    assert.deepEqual(r.tap[2],['conecta','parejas','bandejas'])
+    assert.equal(r.after.screen,'hub')
+   }
+  }
+  assert.equal(answers.length,5)
+  assert.equal(answers.filter(r=>r.bad).length,3)
+  for(const r of answers){
+   assert(!r.error,r.error)
+   assert(r.late.speaker&&r.late.bulb&&!r.late.solution)
+   if(r.bad){
+    assert.deepEqual(r.late.ask,r.start.ask)
+    assert.equal(r.retry.points[0],1)
+   }
+   assert.equal(r.reopen.rights,r.start.hits+1)
+   assert.equal(r.reopen.misses,r.start.miss+r.bad)
+  }
+  assert.equal(exams.length,5)
+  assert.equal(exams.filter(r=>r.mode==='three').length,3)
+  for(const r of exams){
+   assert(!r.error,r.error)
+   if(r.mode==='three')assert.equal(r.graded[0]+r.graded[1],3)
+   assert.equal(r.next.phase,'see')
+   assert.deepEqual(r.next.oldFuture,[])
+   assert.deepEqual(r.restart.future,[])
+  }
+  return 8+5+5
+ },
+ catalog(){
+  const catalog=read('catalog'),rows=read('sets').rows
+  assert.equal(catalog.all.listed,5000)
+  assert.equal(catalog.candidates.size,2495)
+  assert.equal(catalog.candidates.drops,0)
+  for(const r of catalog.boundary){
+   assert.equal(r.total,r.listed)
+   assert.equal(r.total,r.trial==='normal'?100:99)
+   assert.equal(!!r.titles.length,r.trial==='normal')
+  }
+  assert.equal(rows.length,195)
+  for(const r of rows){
+   const ok=r.op!=='noInk'&&(r.op!=='craft'||r.rarity==='common')
+   assert.equal(r.end.award,+ok)
+   if(ok){
+    assert.equal(r.end.have,r.total)
+    assert(r.end.miles>=30&&r.end.points>=30)
+    assert.equal(r.later.award,1)
+    assert.equal(r.later.miles,r.end.miles)
+   }else assert.deepEqual(r.end,r.start)
+  }
+  return rows.length+catalog.all.size+catalog.candidates.size
+ },
+ chest(){
+  const rows=read('lastCard')
+  assert.equal(rows.length,9)
+  for(const r of rows){
+   assert(!r.error,r.error)
+   assert.deepEqual(r.reopen.slice(0,3),[r.total,1,1])
+   assert.equal(r.reopen[4],30)
+   assert(r.reopen[5]>=30)
+  }
+  return rows.length
+ },
+ gear(){
+  // Requires the shared gear receipt. Fail visibly until integration.
+  const rows=read('lastCard')
+  assert.equal(rows.length,9)
+  for(const r of rows)assert.equal(r.reopen[6],1,r.op+' at '+r.st)
+  return rows.length
+ },
  learning(){
   const rows=read('credit').rows
   assert.equal(rows.length,1500)
