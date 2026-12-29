@@ -338,7 +338,7 @@ export class MapScene implements Scene {
     const st = STATIONS[i], reached = i <= this.route, cur = i === this.route;
     const sh = this.shake?.i === i ? Math.sin(this.shake.t * 50) * 8 * (1 - this.shake.t * 2) : 0;
     g.save(); g.translate(x + sh, sy);
-    if (cur) { const k = 1 + Math.sin(this.t * 3) * 0.06; const gr = g.createRadialGradient(0, 0, 40, 0, 0, 120 * k); gr.addColorStop(0, "rgba(255,230,120,.75)"); gr.addColorStop(1, "rgba(255,230,120,0)"); g.fillStyle = gr; g.fillRect(-140, -140, 280, 280); }
+    if (cur && (i === STATION_COUNT - 1 || !canTravelOn(i))) { const k = 1 + Math.sin(this.t * 3) * 0.06; const gr = g.createRadialGradient(0, 0, 40, 0, 0, 120 * k); gr.addColorStop(0, "rgba(255,230,120,.75)"); gr.addColorStop(1, "rgba(255,230,120,0)"); g.fillStyle = gr; g.fillRect(-140, -140, 280, 280); }
     // the ring on the ground under the landmark: words learned here
     const [l, tot] = this.prog[i] ?? [0, 1], RX = 100, RY = 46;
     g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(0, 44, RX + 8, RY + 6, 0, 0, 6.283); g.fill();

@@ -29,6 +29,19 @@ export class VillageScene implements Scene {
   private inPool = false;
   held: (d: Dir) => boolean = () => false;
 
+  // Match the order in the recorded introductions. Object order also
+  // determines placement, so moving the objects would change the scene.
+  private nextObject() {
+    const named: Record<string,string[]> = {
+      pantano: ["el barro"], puerta: ["la puerta"], castillo: ["la llave"],
+      palacio: ["el escudo","el piano","la biblioteca"], montes: ["el girasol","el cordero","el telescopio"]
+    };
+    for (const word of named[this.v.id] ?? []) {
+      const o = this.v.objs.find(o => o.es === word && !this.touched.has(word));
+      if (o) return o;
+    }
+    return this.v.objs.find(o => !this.touched.has(o.es));
+  }
   constructor(public v: Village, private hooks: VHooks) {
     this.touched = new Set(S().villages?.[v.id] ?? []);
     this.anim = v.objs.map(() => -1);
@@ -218,7 +231,7 @@ export class VillageScene implements Scene {
       },
     });
     th.sort((a, b) => a.y - b.y).forEach((o) => o.f());
-    const hint = v.objs.find((o) => !this.touched.has(o.es));
+    const hint = this.nextObject();
     if (hint) {
       const pulse = Math.sin(this.t * 4), r = Math.min(69, hint.size * 0.57) + pulse * 5;
       g.save();
@@ -236,7 +249,7 @@ export class VillageScene implements Scene {
   }
   /** QA: the next untouched thing (a click point). */
   solve(): Pt | void {
-    const i = this.v.objs.findIndex((o) => !this.touched.has(o.es));
+    const next = this.nextObject(), i = next ? this.v.objs.indexOf(next) : -1;
     if (i >= 0 && this.pending < 0 && Math.hypot(this.tx - this.px, this.ty - this.py) < 14) return { x: this.v.objs[i].x, y: this.v.objs[i].y };
   }
   dbg() { return { found: this.found, total: this.total, sink: +this.sink.toFixed(2) }; }

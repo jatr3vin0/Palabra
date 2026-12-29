@@ -722,7 +722,6 @@ export function QuestApp(): ReactNode {
                 {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
-                  <div className="hidden [[data-wide]_&]:block [[data-wide]_&]:flex-1" />
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
@@ -739,6 +738,7 @@ export function QuestApp(): ReactNode {
                     </>
                   ) : (
                     <>
+                      <button aria-label="Escuchar" className="float-right ml-2 grid h-[94px] w-[94px] place-items-center rounded-full bg-teal-700 text-[38px] text-white" onClick={() => say(vill.v.intro.es)}>🔊</button>
                       <div className="text-[26px] font-bold leading-snug text-slate-800">{vill.v.intro.es}</div>
                       <Gloss en={vill.v.intro.en} />
                     </>
@@ -962,7 +962,7 @@ export function QuestApp(): ReactNode {
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
                       <Gloss en={st.en} />
                     </div>
-                    <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
+                    <button aria-label="Escuchar" className="pointer-events-auto h-[94px] w-[94px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
                   </div>
                   <div className="mt-2 flex shrink-0 items-center gap-2">
                     {i > 0 && i < STATION_COUNT - 1 && <Wins n={winsAt(i)} size={34} />}
@@ -985,15 +985,15 @@ export function QuestApp(): ReactNode {
                               <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
                               {S().immersion < 2 && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
                             </span>
-                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>{level}/{LEVELS} ▶</span>
+                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>
                           </button>
                           {replay.length > 0 && (
                             <details className="pointer-events-auto mt-2">
-                              <summary className="flex min-h-[88px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
+                              <summary className="flex min-h-[94px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
                                 <Art n="e-rewind" px={52} /> Otra vez
                               </summary>
                               <div className="mt-2 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-4">
-                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[88px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
+                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[94px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
                                   {lv}<div className="text-[20px] leading-none text-amber-500">{"★".repeat(stars(lv))}</div>
                                 </button>)}
                               </div>
@@ -1003,7 +1003,7 @@ export function QuestApp(): ReactNode {
                       );
                     })}
                   </div>
-                  <div className="mt-3 flex shrink-0 flex-wrap gap-2">
+                  <div className="mt-3 flex shrink-0 flex-wrap gap-2 [&_button]:min-h-[94px]">
                     {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
                     {i < STATION_COUNT - 1 && <button className={ready ? BTN1 + " pal-next" : BTN2} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>{ready ? "🏃" : "🔒"} Camino</button>}
                     <button className={BTN2} onClick={close}>Volver</button>
@@ -1023,7 +1023,7 @@ export function QuestApp(): ReactNode {
             {celeste && (
               <StagePage name="city" bg="city" floor={0.9} room={0.56} light="none" rays party roomy act={cityAct}>
                 <Says t={T.celeste} />
-                <Row><Go es="Seguir" art="pbcrown" e="👑" go={() => setCeleste(false)} /></Row>
+                <Row><NextButton go={n => { setCeleste(false); doNext(n); }} /><Go es="Seguir" art="pbcrown" e="👑" go={() => setCeleste(false)} /></Row>
               </StagePage>
             )}
 
@@ -1185,7 +1185,11 @@ function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: numbe
       g.fillStyle = "rgba(5,19,43,.38)"; g.beginPath(); g.ellipse(110, 418, 87 - 24 * hop, 16, 0, 0, 7); g.fill();
       g.translate(110, 416 - 36 * hop + Math.sin(3 * cycle) * 3);
       g.scale(who === "girl" ? -2.24 : 2.24, 2.24);
-      paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t);
+      if (!paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t)) {
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.font = "100px system-ui"; g.textAlign = "center";
+        g.fillText(who === "girl" ? "👧" : "👦", 110, 255);
+      }
       frame = requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
