@@ -362,3 +362,4 @@ parejas,5,chromium,375,560,defeat,87.9,80.3,4,2,17,3,1,59.6,51.6,288,81,n/pareja
 adivina,10,chromium,430,790,early loss,106.9,93.4,0,3,145,3,0,2.5,44.6,471,149,o/adivina-10-430.json
 adivina,5,chromium,741,323,win,116.2,107.9,12,0,143,0,0,3.9,47.6,430,155,o/adivina-5-741.json
 parejas,1,chromium,741,323,win,44.6,42.6,12,0,28,0,3,5.0,50.7,280,46,o/parejas-1-741.json
+adivina,10,chromium,430,790,win,186.7,183.1,16,0,146,0,0,4.0,54.8,276,110,p/adivina-10-430.json
