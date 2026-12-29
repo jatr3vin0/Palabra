@@ -8,12 +8,13 @@ physical=set('aventura zona rayo capsulas modulo comando ladrillos escuadron sel
 with (base/'events.csv').open('w') as f:
     rows=csv.writer(f)
     rows.writerow('file line game level trial selector windows closed_windows closed_window_s idle_s hearts_dropped missed_observed win first_hit_to_phase_exit_s net_x net_y'.split())
-    for fn in ('first','second/redo','second/repeat','controls/more'):
+    for fn in ('first','second/redo','second/repeat','controls/more','final/near','final/last','final/letters'):
         raw=base/(fn+'.jsonl')
         if not raw.exists():continue
         traces=list(map(json.loads,raw.read_text().splitlines()))
         for i,r in enumerate(traces):
             kind='encounter' if r['id'] in physical else 'last prompt'
+            if fn=='final/near':kind='penultimate error'
             if fn=='first' and r['id']=='zona':kind='guard including waves'
             closed=[p for p in r['phases'] if len(p)==2]
             elapsed=round(sum(p[1][0]-p[0][0] for p in closed),2) if closed else ''
