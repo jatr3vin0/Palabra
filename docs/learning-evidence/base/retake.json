@@ -1,0 +1,113 @@
+[
+  {
+    "band": "B2",
+    "attempt": 1,
+    "total": 11,
+    "report": true,
+    "recognized": 0,
+    "positions": 0,
+    "sample": {
+      "labels": [
+        "cochera",
+        "quesadilla",
+        "válido"
+      ],
+      "selected": "cochera",
+      "feedback": "quesadilla"
+    },
+    "passed": false
+  },
+  {
+    "band": "B2",
+    "attempt": 2,
+    "total": 40,
+    "report": true,
+    "recognized": 40,
+    "positions": 26,
+    "sample": {
+      "labels": [
+        "to lose weight",
+        "to quit smoking",
+        "to get rest"
+      ],
+      "selected": "to lose weight",
+      "feedback": "to lose weight"
+    },
+    "passed": true,
+    "orderChanged": 40
+  },
+  {
+    "band": "A2",
+    "attempt": 1,
+    "total": 7,
+    "report": true,
+    "recognized": 0,
+    "positions": 0,
+    "sample": {
+      "labels": [
+        "brand",
+        "price",
+        "style"
+      ],
+      "selected": "brand",
+      "feedback": "brand"
+    },
+    "passed": false
+  },
+  {
+    "band": "A2",
+    "attempt": 2,
+    "total": 40,
+    "report": true,
+    "recognized": 40,
+    "positions": 28,
+    "sample": {
+      "labels": [
+        "griego",
+        "activo",
+        "jamás"
+      ],
+      "selected": "griego",
+      "feedback": "griego"
+    },
+    "passed": true,
+    "orderChanged": 39
+  },
+  {
+    "band": "B1",
+    "attempt": 1,
+    "total": 11,
+    "report": true,
+    "recognized": 0,
+    "positions": 0,
+    "sample": {
+      "labels": [
+        "axis or axle",
+        "brake",
+        "belt"
+      ],
+      "selected": "axis or axle",
+      "feedback": "axis or axle"
+    },
+    "passed": false
+  },
+  {
+    "band": "B1",
+    "attempt": 2,
+    "total": 40,
+    "report": true,
+    "recognized": 40,
+    "positions": 28,
+    "sample": {
+      "labels": [
+        "paciencia",
+        "cerdo",
+        "incómodo"
+      ],
+      "selected": "paciencia",
+      "feedback": "paciencia"
+    },
+    "passed": true,
+    "orderChanged": 37
+  }
+]

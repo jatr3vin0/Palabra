@@ -1,0 +1,13 @@
+# Learning repairs
+
+## Baseline in progress
+
+Isolated branch `codex-learning-repairs` starts at c52b60efd9057f15f7d7619898546cec12e30450. The investigation and historical evidence remain at c4cf0f2a9b2ceb972868271df58099db3dd313de on `codex-independent-B`, testing 89e9aadae7d0c805518129e42e02b81b56262c6e. Playback and recordings changed since then. Remeasuring with the original policies before edits on port 8218.
+
+
+Six model outputs (players, recall, credit, hour, transfer, exam) matched the archived investigation as parsed JSON. New runs in `docs/learning-evidence/base` include seven calendar profiles at 7/30/90/365 days, both visible retake attacks, the first lesson, backpack, train, 60 Hz arcade input and jitter. Run `python3 scripts/inspect/learning/compare.py base`. The scripts in `scripts/inspect/independent-b` are a working copy for the repair comparisons. Historical scripts and definitions remain in the original branch.
+
+* Remembering green labels passed 3/3 upper retakes at 40/40. Wagon shapes plus the sign scored 8/8 and four hard credits. The lag-six strategy found every late target in twelve-card packs.
+* At day 365 the five/six/struggling profiles had oldest debts of 352/349/349 days and 67/154/84 ungraded introductions. The eight-year profile had 35 days and zero ungraded.
+* Six matched level-six runs with strong Spanish generated 18 contacts without steering (nine wrong), 18 flipper timing errors and 18 market slips charged to vocabulary. With fast controls, correct runs delivered 48/48 each in Flipper and Carrera, ~7 answers/minute, mean longest gaps 14.42/16.16 s and 238/145 coins total. Timing separates active simulated session time from correction freezes. Inter-answer gaps include movement and decisions, so they are an upper bound on uninterrupted action. Opening trace includes waiting, demonstration and scripted reaction time. These are proxies for pacing, not observations of enjoyment.
+

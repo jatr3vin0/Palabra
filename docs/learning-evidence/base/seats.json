@@ -1,0 +1,136 @@
+{
+  "setup": [
+    12,
+    0,
+    true
+  ],
+  "rows": [
+    {
+      "step": 1,
+      "seat": 0,
+      "correction": 3,
+      "n": 1,
+      "es": "campo",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 2,
+      "seat": 0,
+      "correction": 5,
+      "n": 2,
+      "es": "mira",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 3,
+      "seat": 0,
+      "correction": 1,
+      "n": 3,
+      "es": "bosque",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 4,
+      "seat": 0,
+      "correction": 2,
+      "n": 4,
+      "es": "adiós",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 5,
+      "seat": 0,
+      "correction": -1,
+      "n": 5,
+      "es": "barro",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 6,
+      "seat": 0,
+      "correction": 4,
+      "n": 6,
+      "es": "buenos días",
+      "right": false,
+      "choices": 6,
+      "challenge": false
+    },
+    {
+      "step": 7,
+      "seat": 3,
+      "correction": -1,
+      "n": 7,
+      "es": "blanco",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 8,
+      "seat": 5,
+      "correction": -1,
+      "n": 8,
+      "es": "agáchate",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 9,
+      "seat": 1,
+      "correction": -1,
+      "n": 9,
+      "es": "baja",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 10,
+      "seat": 2,
+      "correction": -1,
+      "n": 10,
+      "es": "caballo",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 11,
+      "seat": 0,
+      "correction": -1,
+      "n": 11,
+      "es": "toca",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    },
+    {
+      "step": 12,
+      "seat": 4,
+      "correction": -1,
+      "n": 12,
+      "es": "amarillo",
+      "right": true,
+      "choices": 6,
+      "challenge": true,
+      "ear": true
+    }
+  ]
+}
