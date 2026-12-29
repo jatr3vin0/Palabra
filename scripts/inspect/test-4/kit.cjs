@@ -2,6 +2,7 @@
 //  - every origin has its own build, its own faults (offline, slow, a file that fails) and its own storage; several can run side by side.
 //  - ledger(): what is REALLY stored for every player, read from a page of the origin on which the game does not run.
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
+const [WW, HH] = (process.env.SIZE || "393x750").split("x").map(Number); // SIZE=750x393: the same checks sideways or on a small phone
 const PORT = 8214, ROOT = path.resolve(__dirname, "../../.."), DIST = process.env.BUILD || path.join(ROOT, "dist-quest"), EVID = path.join(ROOT, "docs/test-evidence-4");
 const TYPE = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2", bin: "application/octet-stream" };
 const SK = "palabra.quest.save.v1", MK = "palabra.quest.mastery.v1", EK = "palabra.quest.engage.v1";
@@ -30,7 +31,7 @@ const clock = () => { const R = Date; let off = +(/(?:^|; )t4=(-?\d+)/.exec(docu
   window.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(R.now() + off); } static now() { return R.now() + off; } }; };
 const watch = () => { window.__errs = []; addEventListener("error", (e) => { if (e.message) __errs.push(e.message); }); addEventListener("unhandledrejection", (e) => { const m = String(e.reason?.message ?? e.reason); if (!/NotAllowed|abort|play\(\)|interrupted/i.test(m)) __errs.push("promise: " + m); }); };
 async function phone(s, o = {}) {
-  const b = await launch(), x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: "block", ...o }); await x.addInitScript(clock); await x.addInitScript(watch); if (o.init) await x.addInitScript(o.init);
+  const b = await launch(), x = await b.newContext({ viewport: { width: WW, height: HH }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: "block", ...o }); await x.addInitScript(clock); await x.addInitScript(watch); if (o.init) await x.addInitScript(o.init);
   x.setDefaultTimeout(30000); x.site = s; return x;
 }
 /** Opens the app like a person does; ends when the game or "¿Quién juega?" is there. */

@@ -6,52 +6,16 @@
   "more": "plays 4, who = 4, changed: "
  },
  {
-  "name": "erased",
-  "ok": true,
-  "what": "erasing canceled: nothing is changed",
-  "more": "coins 2014"
- },
- {
-  "name": "limit",
-  "ok": true,
-  "what": "20 minutes are over: the rest page comes",
-  "more": "rest page 1"
- },
- {
-  "name": "erased",
-  "ok": true,
-  "what": "player 2 erased: the other three are untouched",
-  "more": "player 2: null, others changed: "
- },
- {
-  "name": "newwhileopen",
-  "ok": true,
-  "what": "old window of player 1 next to a new child: each writes only his own",
-  "more": "1: 1017 boy, 2: 5 girl"
- },
- {
   "name": "afterbuy",
   "ok": true,
   "what": "armor bought, changed to another player at once: paid and owned",
   "more": "coins 1900 -> 1845, tier 1 -> 2"
  },
  {
-  "name": "erased",
+  "name": "midreward",
   "ok": true,
-  "what": "the erased player is not offered any more",
-  "more": ""
- },
- {
-  "name": "limit",
-  "ok": false,
-  "what": "the parents' limit of the phone also holds for a new player",
-  "more": "rest page at the new player: 0, his limit null"
- },
- {
-  "name": "limitclosed",
-  "ok": true,
-  "what": "limit reached before the start, same day: the rest page is shown",
-  "more": "shown 1"
+  "what": "an unopened chest stays with its player",
+  "more": "chest at player 1: 0, at player 2 again: 1"
  },
  {
   "name": "twonew",
@@ -66,69 +30,67 @@
   "more": "she chose gato, the phone says gato"
  },
  {
-  "name": "midreward",
+  "name": "newwhileopen",
   "ok": true,
-  "what": "an unopened chest stays with its player",
-  "more": "chest at player 1: 0, at player 2 again: 1"
+  "what": "old window of player 1 next to a new child: each writes only his own",
+  "more": "1: 1017 boy, 2: 5 girl"
  },
  {
-  "name": "quota",
-  "ok": false,
-  "what": "four players with the whole vocabulary fit into the first store (5 MB)",
-  "more": "1: 1673 KB; 2: 1673 KB; 3: 1673 KB; 4: 1673 KB, 2 did not fit"
+  "name": "limit",
+  "ok": true,
+  "what": "20 minutes are over: the rest page comes",
+  "more": "rest page 1"
  },
  {
   "name": "erased",
-  "ok": false,
-  "what": "a new child in the place of an erased one is not offered the former child's progress",
-  "more": "📅 29/12 06:34 🎓 0 🗺️ 0 🪙 0 ⏪ / 📅 29/12 06:34 🎓 60 🗺️ 14 🪙 2014 ⏪"
+  "ok": true,
+  "what": "erasing canceled: nothing is changed",
+  "more": "coins 2014"
  },
  {
-  "name": "pins",
+  "name": "limitclosed",
   "ok": true,
-  "what": "player 1: the wrong PIN stays outside, the phone's PIN opens",
-  "more": "0/1"
- },
- {
-  "name": "both",
-  "ok": true,
-  "what": "two players at once in two windows: both keep their own",
-  "more": "coins 1013/2020, words 200/361"
- },
- {
-  "name": "pins",
-  "ok": true,
-  "what": "player 2: the wrong PIN stays outside, the phone's PIN opens",
-  "more": "0/1"
+  "what": "limit reached before the start, same day: the rest page is shown",
+  "more": "shown 1"
  },
  {
   "name": "both",
-  "ok": true,
-  "what": "and it opens again as player 1",
-  "more": ""
+  "ok": null,
+  "what": "NOT FINISHED page.waitForSelector: Target page, context or browser has been closed"
  },
  {
   "name": "pins",
-  "ok": true,
-  "what": "player 3: the wrong PIN stays outside, the phone's PIN opens",
-  "more": "0/1"
+  "ok": null,
+  "what": "NOT FINISHED page.waitForFunction: Target page, context or browser has been closed"
  },
  {
   "name": "sleepers",
-  "ok": true,
-  "what": "12 changes of player: those who sleep keep every byte",
-  "more": ""
+  "ok": null,
+  "what": "NOT FINISHED page.waitForSelector: Target page, context or browser has been closed"
  },
  {
-  "name": "sleepers",
-  "ok": true,
-  "what": "all four: look, armor, stars, road, exams, settings, camp, food as in the beginning",
-  "more": ""
+  "name": "quota",
+  "ok": null,
+  "what": "NOT FINISHED browser.newContext: Protocol error (Target.createBrowserContext): Failed to create browser context."
  },
  {
-  "name": "sleepers",
-  "ok": true,
-  "what": "the four really own different armor (the test proves something)",
-  "more": "234 3456 45678 567812"
+  "name": "pinpause",
+  "ok": null,
+  "what": "NOT FINISHED browser.newContext: Protocol error (Target.createBrowserContext): Failed to create browser context."
+ },
+ {
+  "name": "minutes",
+  "ok": null,
+  "what": "NOT FINISHED browser.newContext: Protocol error (Target.createBrowserContext): Failed to create browser context."
+ },
+ {
+  "name": "limit",
+  "ok": null,
+  "what": "NOT FINISHED locator.tap: Target page, context or browser has been closed"
+ },
+ {
+  "name": "erased",
+  "ok": null,
+  "what": "NOT FINISHED browserContext.newPage: Target page, context or browser has been closed"
  }
 ]

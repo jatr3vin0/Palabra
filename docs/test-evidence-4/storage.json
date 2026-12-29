@@ -1,5 +1,11 @@
 [
  {
+  "name": "fullslow",
+  "ok": true,
+  "what": "prepared: progress lies in the second room",
+  "more": "4321 second"
+ },
+ {
   "name": "latealbum",
   "ok": true,
   "what": "miles, album and days in the second room, quick answer: all there",
@@ -10,12 +16,6 @@
   "ok": true,
   "what": "the words in the second room, quick answer: all there",
   "more": "words 400 -> 400, cards 60"
- },
- {
-  "name": "fullslow",
-  "ok": true,
-  "what": "prepared: progress lies in the second room",
-  "more": "4321 second"
  },
  {
   "name": "wipeslow",
@@ -36,16 +36,16 @@
   "more": "words 400 -> 400, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
  },
  {
-  "name": "latealbum",
-  "ok": true,
-  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
-  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
- },
- {
   "name": "twotabs",
   "ok": true,
   "what": "two windows with room: the newer progress stays",
   "more": "9000"
+ },
+ {
+  "name": "latealbum",
+  "ok": true,
+  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
+  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
  },
  {
   "name": "slowonce",
@@ -54,16 +54,16 @@
   "more": "before 4321 coins; starts: game, game, game; familia.more = 01; still lying in the second room: palabra.quest.save.v1"
  },
  {
-  "name": "keyboard",
-  "ok": true,
-  "what": "keys in the older window: either it saves, or it says that it does not",
-  "more": "it shows 169 words, stored 177; coins shown 2500, stored 2500; told: false"
- },
- {
   "name": "twotabsfull",
   "ok": true,
   "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
   "more": "9000 (second) -> 9000 (second), sword 8 -> 8"
+ },
+ {
+  "name": "keyboard",
+  "ok": true,
+  "what": "keys in the older window: either it saves, or it says that it does not",
+  "more": "it shows 169 words, stored 177; coins shown 2500, stored 2500; told: false"
  },
  {
   "name": "broke",
@@ -72,38 +72,99 @@
   "more": ""
  },
  {
-  "name": "waiting",
-  "ok": null,
-  "what": "NOT FINISHED page.waitForFunction: Target page, context or browser has been closed"
- },
- {
-  "name": "idbquota",
-  "ok": null,
-  "what": "NOT FINISHED browser.newContext: Target page, context or browser has been closed"
- },
- {
-  "name": "pin",
-  "ok": null,
-  "what": "NOT FINISHED browser.newContext: Target page, context or browser has been closed"
- },
- {
   "name": "broke",
-  "ok": null,
-  "what": "NOT FINISHED locator.tap: Target page, context or browser has been closed"
+  "ok": true,
+  "what": "up: the parents reach the copies",
+  "more": ""
  },
  {
   "name": "engagetabs",
-  "ok": null,
-  "what": "NOT FINISHED browserContext.newPage: Target page, context or browser has been closed"
+  "ok": true,
+  "what": "a limit set by the parents in one window survives the older window",
+  "more": "{\"competition\":true,\"ghosts\":true,\"limitMin\":20} -> {\"competition\":true,\"ghosts\":true,\"limitMin\":20}"
  },
  {
-  "name": "nostores",
-  "ok": null,
-  "what": "NOT FINISHED page.evaluate: Target page, context or browser has been closed"
+  "name": "broke",
+  "ok": true,
+  "what": "up: loaded again: the game is there with everything",
+  "more": ""
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "up: a sign while the store is late, then his own game",
+  "more": "coins 4321 after 3706 ms"
  },
  {
   "name": "eraseslow",
-  "ok": null,
-  "what": "NOT FINISHED locator.count: Target page, context or browser has been closed"
+  "ok": true,
+  "what": "erased stays erased also when the big store was late",
+  "more": "title after erasing 2, at the next start 2, coins undefined"
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: a page with a way on instead of a dark one",
+  "more": ""
+ },
+ {
+  "name": "nostores",
+  "ok": true,
+  "what": "room again: the whole progress is written, also what was earned meanwhile",
+  "more": "coins 1082"
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: the parents reach the copies",
+  "more": ""
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: loaded again: the game is there with everything",
+  "more": ""
+ },
+ {
+  "name": "pin",
+  "ok": true,
+  "what": "25 wrong PINs do not open the page",
+  "more": ""
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "up: the page \"does not answer\" fits",
+  "more": "0 parts outside"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "touched `Otra vez` when the store answers again: his own game",
+  "more": "coins 4321"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "side: a sign while the store is late, then his own game",
+  "more": "coins 4321 after 3329 ms"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "side: the page \"does not answer\" fits",
+  "more": "0 parts outside"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "played without it: at the next start the richer game is back",
+  "more": "4321 20 boy"
+ },
+ {
+  "name": "waiting",
+  "ok": true,
+  "what": "… and the small one lies among the copies",
+  "more": ""
  }
 ]

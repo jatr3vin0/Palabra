@@ -58,6 +58,7 @@ function save(o: O, from?: O): boolean {
   for (const k of ["day", "newDay"]) m.fix(k, str); for (const k of ["chests", "streak", "pn", "basics", "gearGot", "coinsGot"]) m.count(k);
   m.fix("muted", yes, false); for (const k of ["music", "slow"]) m.fix(k, yes); m.fix("pad", (v) => v === "stick" || v === "arrows");
   m.fix("camp", (v) => obj(v) && ["k", "n", "t", "left"].every((k) => pos(v[k])));
+  m.parts("examDrafts", false, (v) => obj(v) && num(v.version) && Array.isArray(v.ids) && v.ids.every(pos) && Array.isArray(v.answers) && v.answers.every(yes)); // (an exam left halfway: worker 1's field)
   return m.hurt;
 }
 /** Somebody has really played with this save. */
@@ -78,7 +79,7 @@ function card(c: O, from?: O): boolean {
   m.fix("due", num, 0); // without it: a card of the first system, which the store changes by itself
   for (const k of ["lapses", "streak"]) m.count(k, 0, c.due !== undefined);
   m.parts("lesson", true, str); m.fix("refresh", (v) => v === "waiting" || v === "shown" || v === "retry");
-  for (const k of ["practiceChoices", "printMisses", "easy", "recovering", "s"]) m.count(k); m.fix("firstDay", num); m.fix("firstGame", str);
+  for (const k of ["practiceChoices", "printMisses", "easy", "recovering", "s"]) m.count(k); for (const k of ["firstDay", "firstSuccessAt", "recoveryDue"]) m.fix(k, num); m.fix("firstGame", str);
   for (const k of ["ear", "parked", "otherDay", "otherGame", "challenge"]) m.fix(k, yes);
   return m.hurt;
 }
