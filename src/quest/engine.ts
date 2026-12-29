@@ -699,7 +699,8 @@ export class Session implements GameCtx {
     }
     const forced = correct && choices === 1; // the last one left: nothing was recalled
     const cleanReview = !!w && !forced && !!this.pack?.cleanReview(w);
-    const reviewed = (!!w && !!this.pack?.answer(w,correct)) || forced;
+    const practice = !!this.pack && (!w || !this.pack.independent(w) || !!this.pack.sentences.length);
+    const reviewed = (!!w && !!this.pack?.answer(w,correct,this.assisted || forced)) || forced;
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
       this.hooks.prompt(null);
@@ -720,7 +721,7 @@ export class Session implements GameCtx {
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
         else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id), board?.mode === "p2w");
       }
-      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
+      onAnswer(w.id, correct, { game: this.def.id, practice: practice || (!correct && reviewed), assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
       if (!meet) {
         const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };

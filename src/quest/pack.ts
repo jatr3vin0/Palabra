@@ -1,6 +1,7 @@
 // One run owns one vocabulary draw. Nothing here is persisted as a second save.
 import { type Word } from "./words";
-import { builtLine, markSeen, rec, practiceChoice, record } from "./store";
+import { GAP, type Cue } from "./srs";
+import { applied, prepared, supported, builtLine, markSeen, rec, practiceChoice, record } from "./store";
 import { shuffle } from "./draw";
 
 // One capacity calculation for both the opening and the actual session.
@@ -14,6 +15,17 @@ export class Pack {
   readonly missed = new Set<string>();
   readonly outside: string[] = [];
   readonly first = new Map<string, { right: boolean; choices: number }>();
+  private readonly corrections = new Set<string>();
+  // Repeat a missed call once. On another miss the hand-guided correct
+  // action itself finishes that card. Its original error stays recorded.
+  retryMiss(w: Word, phase: "recap" | "find") {
+    const key = phase + "/" + w.es;
+    if (this.corrections.has(key)) return false;
+    this.corrections.add(key);
+    return true;
+  }
+  private readonly ready = new Set<string>();
+  private readonly guided = new Set<string>();
   private readonly charged = new Set<string>();
   private readonly repeats = new Set<string>();
   readonly targets: Word[];
@@ -25,7 +37,10 @@ export class Pack {
     readonly sentences: { line: Word; parts: Word[] }[] = [],
     readonly retry?: Set<string>,
   ) {
-    this.targets = sentences.length ? sentences.map((p) => p.line) : words;
+    // A single record would repeat for the entire track. Reuse its
+    // real cargo between crossings, including its recorded sound and art.
+    this.targets = sentences.length === 1 ? [sentences[0].line, ...words]
+      : sentences.length ? sentences.map((p) => p.line) : words;
     for (const w of words) this.forms.set(w.es, [w]);
     for (const p of sentences) this.forms.set(p.line.es, p.parts);
   }
@@ -49,36 +64,40 @@ export class Pack {
     this.outside.push(es);
     return this.targets.find((w) => !this.asked.has(w.es))?.es ?? this.targets[0].es;
   }
-  practice(w: Word, right: boolean, choices: number) {
-    const refresh = rec(w.id).refresh;
-    if (refresh && refresh !== "shown") return;
+  help(w: Word) {
+    this.shown.add(w.es);
+    this.guided.add(w.id);
+    this.charged.add(w.id);
+    supported(w.id);
+  }
+  practice(w: Word, right: boolean, choices: number, cue: Cue = w.emoji ? "picture" : "meaning") {
+    const c = rec(w.id);
+    if (c.refresh && c.refresh !== "shown") return;
     this.shown.add(w.es);
     if (!right) this.missed.add(w.es);
-    if (this.first.has(w.es)) return;
+    if (this.first.has(w.es) || this.guided.has(w.id) || this.retry) return;
     this.first.set(w.es, { right, choices });
-    if (right && choices < 2) return; // forced by elimination
-    if (!this.fresh.includes(w) && !this.retry) {
-      // Snapshot the first unassisted retrieval before any correction.
-      record(w.id, right, false, choices, !!w.emoji);
+    const fresh = this.fresh.includes(w);
+    const warm = fresh || !!c.refresh || (c.shownAt !== undefined && Date.now() - c.shownAt < GAP[0]);
+    if (fresh && right && choices > 1) this.ready.add(w.id);
+    if (right && (choices < 2 || warm)) {
+      // Accept the choice and keep play rewards. Never count a newly shown
+      // answer, or the last possibility, as an independent test.
+      this.help(w);
+    } else if (!fresh) {
+      record(w.id, right, false, choices, !!w.emoji, false, cue);
       this.charged.add(w.id);
     }
-    practiceChoice(w.id, choices, right && !this.missed.has(w.es) && !!w.emoji);
-    if (!right && this.fresh.includes(w)) markSeen(w.id);
+    if (choices > 1) practiceChoice(w.id, choices, right && !this.missed.has(w.es) && !!w.emoji);
+    if (!right && fresh) { markSeen(w.id); this.help(w); }
   }
-  // A phrase is one game move. Award at most one successful retrieval
-  // to each of its real words, never to an unrelated synthetic phrase id.
-  // A sentence built wrong costs its heart, but it does not say WHICH word he did not know: it takes nothing from the words
-  // (before, one wrong order pushed three to six known words back to the start and stopped every new word).
-  sentence(es: string, correct: boolean, assisted: boolean, choices: number) {
-    if (!this.forms.has(es)) return;
-    // Rotate even after a miss. Recency never grants mastery.
-    builtLine(es);
-    if (assisted || !correct || choices === 1) return;
-    for (const w of new Set(this.forms.get(es))) {
-      if (this.charged.has(w.id) || this.missed.has(w.es)) continue;
-      record(w.id, true, false, choices);
-      this.charged.add(w.id);
-    }
+  // Order is evidence about a whole phrase. Its individual words can
+  // receive independent credit in a later word-level check.
+  sentence(es: string, _correct: boolean, _assisted: boolean, _choices: number) {
+    if (this.sentences.some(p=>p.line.es === es)) builtLine(es);
+  }
+  independent(w: Pick<Word, "es" | "id">) {
+    return this.cleanReview(w) && !this.guided.has(w.id);
   }
   // A clean recap already paid the scheduler. It did not pay the game
   // (daily word, transfer, miles). Only the first attempt can do that.
@@ -87,13 +106,19 @@ export class Pack {
     return !this.retry && !this.asked.has(w.es) && !!recap?.right && recap.choices > 1 && !this.missed.has(w.es);
   }
   // Answering the same word just after the backpack cannot promote it twice.
-  answer(w: Pick<Word, "es" | "id">, right: boolean) {
+  answer(w: Pick<Word, "es" | "id">, right: boolean, assisted = false) {
+    if (!this.sentences.length && right && !assisted && this.cleanReview(w)) {
+      if (this.ready.has(w.id)) prepared(w.id);
+      else if (this.independent(w)) applied(w.id);
+    }
     const parts = this.forms.get(w.es) ?? [this.find(w.es)];
     for (const part of parts) {
       this.asked.add(part.es);
       if (!right) this.missed.add(part.es);
     }
-    return right && (this.charged.has(w.id) || this.missed.has(w.es));
+    // A second observation amid movement, collisions or timing cannot
+    // overrule the deliberate first choice, in either direction.
+    return this.charged.has(w.id) || (right && this.missed.has(w.es));
   }
   deal(n: number, recent: string[], remaining: number, recall?: string, from?: Word[]) {
     const missing = (w: Word) => this.forms.get(w.es)!.some((p) => !this.asked.has(p.es));
@@ -108,10 +133,16 @@ export class Pack {
     const due = pool.find((w) => w.id === recall);
     const again = remaining > open.length ? (due ?? repeat) : undefined;
     if (again) this.repeats.add(again.es);
+    const cargo = this.sentences.length === 1;
+    const full = cargo ? pool.find(w => w === this.sentences[0].line) : undefined;
     const target =
+      (full && (!this.asked.size || !recent.slice(-2).includes(full.id)) ? full : undefined) ??
       again ??
       open.find(priority) ??
       open[0] ??
+      // Two starter recordings should not teach ABAB. Draw either,
+      // but never play one three times in succession.
+      (this.sentences.length === 2 && recent.at(-1) !== recent.at(-2) ? pool[0] : undefined) ??
       pool.find((w) => !recent.includes(w.id)) ??
       pool.find((w) => w.id !== recent.at(-1)) ??
       pool[0];

@@ -1,0 +1,251 @@
+{
+  "production": "63067745e29407a3cd992449d4d55638430c3785",
+  "scope": "Targeted evidence with unchanged components reused. Not a complete integration run. See LEARNING-REPAIRS.md for revisions, fixture changes and limitations.",
+  "directExit": {
+    "tsc-final": 0,
+    "quest-final": 0,
+    "build-final": 0,
+    "latest-engine": 0,
+    "check-words.ts": 0,
+    "visual-guards.ts": 0,
+    "shortcut": 0,
+    "access.ts": 0,
+    "associations.ts": 0,
+    "learning": 0,
+    "4bintegration": 0,
+    "logic": 0,
+    "cues-final": 0,
+    "opening-repeat": 0,
+    "early-final": 0,
+    "reveal-final": 0,
+    "guards-final": 0,
+    "render": 0,
+    "motor": 0,
+    "additional": 0,
+    "retake": 0,
+    "green": 0,
+    "seats": 0,
+    "train": 0,
+    "year-teen": 0,
+    "year-six": 0,
+    "credit-repair-proposal": 0,
+    "follow-up-proposal": 0,
+    "revised-rewards": 0,
+    "revised-orders": 0,
+    "verified-rewards": 0
+  },
+  "engine": [
+    "Passed save migration, proof, hints, spacing, road, retry, journey and return checks; 540 fresh word boards",
+    "Passed partial credit, board redraw, exam, 30-hour, 7-day and 60-day return checks",
+    "Passed listening before reading, three misses, persistence and exam isolation",
+    "Passed 40 path lesson budgets and shared draws",
+    "Passed 550 returning launches with previously scored, preview-only and introduced forms",
+    "16-word opening 5 new 11 old",
+    "16-word opening 3 new 13 old",
+    "Written-only return stays review-only",
+    "OK looking round 40 words takes none of the 6 places for new words"
+  ],
+  "logic": [
+    "{ runs: 11520, decisions: 213379, lag: 14400, hits: 2433 }",
+    "ok deck",
+    "PASS eye 0 0 0 0",
+    "PASS hint 8 0 0 0",
+    "PASS bag 8 0 0 0",
+    "PASS last 0 0 0 0",
+    "PASS miss 0 8 0 0",
+    "PASS game 8 0 8 3",
+    "PASS copy 1 0 0 2",
+    "PASS changed cue and historical card",
+    "ok evidence",
+    "PASS oldest overdue, first check, rest, new card 601",
+    "PASS oldest overdue, first check, rest, new card 2631",
+    "PASS oldest overdue, first check, rest, new card 9801",
+    "ok scheduling",
+    "PASS 55 games 1",
+    "PASS 55 games 5",
+    "PASS 55 games 10",
+    "PASS 40 roads { places: 205, asked: 1578, supported: 165 }",
+    "ok all",
+    "A0 new audio 16",
+    "PASS A0 64 forms",
+    "A1 new audio 8",
+    "PASS A1 64 forms",
+    "A2 new audio 40",
+    "PASS A2 64 forms",
+    "B1 new audio 40",
+    "PASS B1 64 forms",
+    "B2 new audio 40",
+    "PASS B2 64 forms",
+    "verified listening items 11648",
+    "ok forms",
+    "PASS A0 resume, retake, skill floors, historical progress",
+    "PASS A1 resume, retake, skill floors, historical progress",
+    "PASS A2 resume, retake, skill floors, historical progress",
+    "PASS B1 resume, retake, skill floors, historical progress",
+    "PASS B2 resume, retake, skill floors, historical progress",
+    "ok exams",
+    "ok challenge",
+    "Learning checks complete"
+  ],
+  "originalConflicts": [
+    "sim-engine:78 overload (repaired in production)",
+    "test-1/credit-repair.ts:39 immediate grade",
+    "test-1/follow-up.ts:43 automatic sentence credit",
+    "test-4b/repair/learning.mts:29 modelled word",
+    "test-4b/repair/check.cjs:178 transfer and :132 order",
+    "qa/backpack-guards.cjs:40 before audio, then month and replay contract",
+    "sim-family: last two profiles missing the final observation on an absence (six and teen)",
+    "rules-w3: missing count at c52b60ef, present in b98c6aa4"
+  ],
+  "proposalOnly": [
+    "credit-repair-proposal",
+    "follow-up-proposal",
+    "revised-rewards",
+    "revised-orders",
+    "verified-rewards",
+    "year-teen",
+    "year-six",
+    "guards-final"
+  ],
+  "scoring": "Local judge applied to individual job outputs using b98c6aa4 expected counts. rewards-w4b and backpack-guards use the proposed test patch. sim-engine uses the newly extended upstream script. sim-family.revised includes the same histories with two missing end rows printed. Last two lines of family.txt come from those diagnostic runs. No expectation files changed.",
+  "scored": [
+    {
+      "id": "sim-engine",
+      "result": "PASS",
+      "cases": 9,
+      "want": 8
+    },
+    {
+      "id": "sim-engage",
+      "result": "PASS",
+      "cases": 41,
+      "want": 41
+    },
+    {
+      "id": "sim-journey",
+      "result": "PASS",
+      "cases": 1,
+      "want": 1
+    },
+    {
+      "id": "sim-srs",
+      "result": "PASS",
+      "cases": 20,
+      "want": 20
+    },
+    {
+      "id": "sim-scenarios",
+      "result": "PASS",
+      "cases": 6,
+      "want": 6
+    },
+    {
+      "id": "sim-guess",
+      "result": "PASS",
+      "cases": 14,
+      "want": 14
+    },
+    {
+      "id": "sim-family",
+      "result": "FAIL",
+      "cases": 39,
+      "want": 40,
+      "why": "teen met only 550 words",
+      "revised": {
+        "status": "PASS",
+        "cases": 41,
+        "want": 40,
+        "bad": []
+      }
+    },
+    {
+      "id": "after-the-end",
+      "result": "PASS",
+      "cases": 3,
+      "want": 3
+    },
+    {
+      "id": "signs",
+      "result": "PASS",
+      "cases": 4556,
+      "want": 4556
+    },
+    {
+      "id": "road-bar",
+      "result": "PASS",
+      "cases": 33972,
+      "want": 33972
+    },
+    {
+      "id": "ghost-cards",
+      "result": "PASS",
+      "cases": 218,
+      "want": 218
+    },
+    {
+      "id": "bank",
+      "result": "PASS",
+      "cases": 5,
+      "want": 5
+    },
+    {
+      "id": "save-heal",
+      "result": "PASS",
+      "cases": 1,
+      "want": 1
+    },
+    {
+      "id": "rewards-w4b",
+      "result": "PASS",
+      "cases": 10010,
+      "want": 10010
+    },
+    {
+      "id": "rewards-join",
+      "result": "PASS",
+      "cases": 39,
+      "want": 39
+    },
+    {
+      "id": "rules-w3",
+      "result": "PASS",
+      "cases": 1,
+      "want": 1
+    },
+    {
+      "id": "backpack-guards",
+      "result": "PASS",
+      "cases": 4,
+      "want": 4
+    }
+  ],
+  "guard": [
+    "old word, miss, reminder, single credit, priority OK",
+    "immediate retry OK",
+    "forbidden round, prompt and answer caught OK",
+    "exam bypass OK"
+  ],
+  "worker1": [
+    "5000 words · 3938 with a picture · 0 pictures shared by 2+ words (never shown together) · 0 early words wait for a new drawing · 0 problems",
+    "credit and recovery passed",
+    "guards passed 25 road uses 8 layouts",
+    "4913 5000 45 211 pass",
+    "8007 5000 45 211 pass",
+    "simon 0 []",
+    "parejas 0 []",
+    "deletrea 0 []",
+    "bad links 0 []",
+    "bad glosses 0",
+    "bad aliases 0",
+    "1 322 0 []",
+    "5 322 0 []",
+    "10 322 0 []"
+  ],
+  "worker4b": [
+    "60 shared session definitions, six end conditions each",
+    "55 multi-answer boards and three refresher histories verified",
+    "Three set sources, duplicate handling, pending first drops and legacy compensation",
+    "learning 2320 verified cases",
+    "catalog 7690 verified cases"
+  ]
+}

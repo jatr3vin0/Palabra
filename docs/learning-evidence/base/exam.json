@@ -1,0 +1,425 @@
+{
+  "A0": {
+    "pass": 33,
+    "floors": {
+      "hear-choose": 12,
+      "hear-act": 9,
+      "verse-complete": 8
+    },
+    "types": {
+      "hear-choose": 18,
+      "hear-act": 12,
+      "verse-complete": 11
+    },
+    "units": {
+      "-": 41
+    },
+    "tags": {
+      "pictured": 40,
+      "text": 1
+    },
+    "same": 0,
+    "failureCeiling": {
+      "hear-choose": 34,
+      "hear-act": 37,
+      "verse-complete": 37
+    },
+    "balanced": null,
+    "greenOnly": [
+      25.75,
+      0.00053135
+    ],
+    "oneChangePairs": [
+      36.333,
+      0.5154
+    ],
+    "oneChangeGreen": [
+      30.028,
+      0.038852
+    ],
+    "random": [
+      12.75,
+      5.5211e-11
+    ],
+    "long": [
+      11.5,
+      0
+    ],
+    "short": [
+      10.5,
+      0
+    ],
+    "sets": 38,
+    "conflicts": 3,
+    "silentRetake": [
+      38,
+      0.65625
+    ],
+    "partialRetake": [
+      30.425,
+      0.1223
+    ],
+    "firstTwo": [
+      36.833,
+      0.31771
+    ],
+    "example": {
+      "set": [
+        "adiós",
+        "gracias",
+        "hola"
+      ],
+      "feedback": "hola"
+    },
+    "unseenSet": [
+      12.75,
+      5.5211e-11
+    ]
+  },
+  "A1": {
+    "pass": 40,
+    "floors": {
+      "hear-choose": 20,
+      "hear-act": 6,
+      "gap-fill": 6,
+      "verse-complete": 6,
+      "reading-item": 2
+    },
+    "types": {
+      "hear-choose": 24,
+      "hear-act": 8,
+      "gap-fill": 8,
+      "verse-complete": 7,
+      "reading-item": 3
+    },
+    "units": {
+      "a1-u01": 6,
+      "a1-u02": 7,
+      "a1-u03": 6,
+      "a1-u04": 6,
+      "a1-u05": 6,
+      "a1-u06": 7,
+      "a1-u07": 5,
+      "a1-u08": 7
+    },
+    "tags": {
+      "text": 10,
+      "pictured": 37,
+      "unmapped": 3
+    },
+    "same": 0,
+    "failureCeiling": {
+      "hear-choose": 45,
+      "hear-act": 47,
+      "gap-fill": 47,
+      "verse-complete": 48,
+      "reading-item": 48
+    },
+    "balanced": null,
+    "greenOnly": [
+      45,
+      0.84766
+    ],
+    "oneChangePairs": [
+      50,
+      1
+    ],
+    "oneChangeGreen": [
+      47.5,
+      0.98341
+    ],
+    "random": [
+      16.083,
+      8.9278e-14
+    ],
+    "long": [
+      21.5,
+      0
+    ],
+    "short": [
+      13,
+      0
+    ],
+    "sets": 50,
+    "conflicts": 0,
+    "silentRetake": [
+      50,
+      1
+    ],
+    "partialRetake": [
+      39.825,
+      0.13325
+    ],
+    "firstTwo": [
+      41.667,
+      0.0050975
+    ],
+    "example": {
+      "set": [
+        "no",
+        "nunca",
+        "tampoco"
+      ],
+      "feedback": "nunca"
+    },
+    "unseenSet": [
+      16.083,
+      8.9278e-14
+    ]
+  },
+  "A2": {
+    "pass": 32,
+    "floors": {
+      "hear-choose": 32
+    },
+    "types": {
+      "hear-choose": 18,
+      "hear-choose-EN": 22
+    },
+    "units": {
+      "s11": 6,
+      "s7": 6,
+      "s12": 5,
+      "s8": 6,
+      "s10": 6,
+      "s9": 6,
+      "s13": 5
+    },
+    "tags": {
+      "text": 15,
+      "pictured": 25
+    },
+    "same": 38,
+    "failureCeiling": {
+      "hear-choose": 31
+    },
+    "balanced": [
+      13.333,
+      1.8377e-9
+    ],
+    "greenOnly": [
+      39.5,
+      1
+    ],
+    "oneChangePairs": [
+      40,
+      1
+    ],
+    "oneChangeGreen": [
+      39.75,
+      1
+    ],
+    "random": [
+      13.333,
+      1.8377e-9
+    ],
+    "long": [
+      14.5,
+      0
+    ],
+    "short": [
+      11.5,
+      0
+    ],
+    "sets": 40,
+    "conflicts": 0,
+    "silentRetake": [
+      40,
+      1
+    ],
+    "partialRetake": [
+      32,
+      0.59313
+    ],
+    "firstTwo": [
+      40,
+      1
+    ],
+    "example": {
+      "set": [
+        "capacidad",
+        "pantalla",
+        "término"
+      ],
+      "feedback": "capacidad"
+    },
+    "unseenSet": [
+      13.333,
+      1.8377e-9
+    ]
+  },
+  "B1": {
+    "pass": 32,
+    "floors": {
+      "hear-choose": 32
+    },
+    "types": {
+      "hear-choose": 16,
+      "hear-choose-EN": 24
+    },
+    "units": {
+      "s18": 4,
+      "s21": 4,
+      "s14": 4,
+      "s16": 4,
+      "s20": 4,
+      "s24": 3,
+      "s22": 3,
+      "s15": 4,
+      "s19": 4,
+      "s25": 3,
+      "s23": 3
+    },
+    "tags": {
+      "pictured": 32,
+      "text": 8
+    },
+    "same": 39,
+    "failureCeiling": {
+      "hear-choose": 31
+    },
+    "balanced": [
+      13.333,
+      1.8377e-9
+    ],
+    "greenOnly": [
+      40,
+      1
+    ],
+    "oneChangePairs": [
+      40,
+      1
+    ],
+    "oneChangeGreen": [
+      40,
+      1
+    ],
+    "random": [
+      13.333,
+      1.8377e-9
+    ],
+    "long": [
+      22.333,
+      0
+    ],
+    "short": [
+      8.833,
+      0
+    ],
+    "sets": 40,
+    "conflicts": 0,
+    "silentRetake": [
+      40,
+      1
+    ],
+    "partialRetake": [
+      32,
+      0.59313
+    ],
+    "firstTwo": [
+      40,
+      1
+    ],
+    "example": {
+      "set": [
+        "intercambio",
+        "lujo",
+        "privacidad"
+      ],
+      "feedback": "lujo"
+    },
+    "unseenSet": [
+      13.333,
+      1.8377e-9
+    ]
+  },
+  "B2": {
+    "pass": 32,
+    "floors": {
+      "hear-choose": 32
+    },
+    "types": {
+      "hear-choose": 17,
+      "hear-choose-EN": 23
+    },
+    "units": {
+      "s29": 3,
+      "s32": 3,
+      "s34": 3,
+      "s31": 3,
+      "s26": 3,
+      "s27": 3,
+      "s35": 3,
+      "s41": 2,
+      "s33": 3,
+      "s37": 2,
+      "s40": 2,
+      "s36": 2,
+      "s30": 3,
+      "s38": 2,
+      "s28": 3
+    },
+    "tags": {
+      "pictured": 38,
+      "text": 2
+    },
+    "same": 39,
+    "failureCeiling": {
+      "hear-choose": 31
+    },
+    "balanced": [
+      13.333,
+      1.8377e-9
+    ],
+    "greenOnly": [
+      40,
+      1
+    ],
+    "oneChangePairs": [
+      40,
+      1
+    ],
+    "oneChangeGreen": [
+      40,
+      1
+    ],
+    "random": [
+      13.333,
+      1.8377e-9
+    ],
+    "long": [
+      12.5,
+      0
+    ],
+    "short": [
+      14,
+      0
+    ],
+    "sets": 40,
+    "conflicts": 0,
+    "silentRetake": [
+      40,
+      1
+    ],
+    "partialRetake": [
+      32,
+      0.59313
+    ],
+    "firstTwo": [
+      40,
+      1
+    ],
+    "example": {
+      "set": [
+        "conservatorio",
+        "esquí",
+        "pizca"
+      ],
+      "feedback": "esquí"
+    },
+    "unseenSet": [
+      13.333,
+      1.8377e-9
+    ]
+  }
+}

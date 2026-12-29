@@ -11,21 +11,14 @@ import { stage } from "../stage";
 import { screen } from "./screen";
 import { allow } from "../heard";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
-import exams from "../data/exams.json";
+import { EXAMS, examForm, type Item } from "../examForm";
 import { S, commit } from "../store";
 import { SPELLED } from "../words";
 import { EXAM_TASKS } from "../spoken";
 
-type Item = {
-  type: "hear-choose" | "hear-act" | "gap-fill" | "verse-complete" | "reading-item";
-  es?: string; en?: string; say?: string; options?: string[]; choices?: string[]; sentence?: string;
-  meanings?: string[];
-  passage?: string; question?: string; answer?: string; captionSplit?: string[]; reference?: string; unit?: string;
-};
-type Exam = { title: string; pass: number; of: number; floors: Record<string, number>; items: Item[] };
 /** The picture of each kind of question on the report card. */
 const KIND: [Item["type"], string][] = [["hear-choose", "👂"], ["hear-act", "👆"], ["gap-fill", "📝"], ["verse-complete", "📜"], ["reading-item", "📖"]];
-const EXAMS = exams as unknown as Record<string, Exam>;
+
 
 function wrap(g: CanvasRenderingContext2D, text: string, maxW: number, size: number): string[] {
   g.font = `700 ${size}px sans-serif`;
@@ -74,15 +67,26 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
     make(ctx) {
       ctx.manualEnd = true; // even a perfect score must show the report
       const drafts = S().examDrafts ??= {};
-      const old = drafts[band], version = 1;
-      const valid = old?.version === version && Array.isArray(old.ids) && old.ids.length === ex.items.length &&
+      const old = drafts[band], version = 2;
+      const history = S().examResults?.[band];
+      const prior = history?.count ?? (S().exams?.includes(band) ? 1 : 0);
+      const attempt = prior + 1;
+      const valid = (old?.version === version || old?.version === 1) && Array.isArray(old.ids) && old.ids.length === ex.items.length &&
         new Set(old.ids).size === old.ids.length && old.ids.every(n=>Number.isInteger(n) && !!ex.items[n]) &&
         Array.isArray(old.answers) && old.answers.length <= old.ids.length && old.answers.every(x=>typeof x === "boolean");
       // Shuffle within each skill. Keep the authored sequence of instructions.
       const groups = new Map(KIND.map(([kind]) => [kind, shuffle(ex.items.flatMap((t,n)=>t.type===kind?[n]:[]))]));
       const ids = valid ? old.ids : ex.items.map(it => groups.get(it.type)!.shift()!);
-      const items = ids.map(n=>ex.items[n]);
+      // Each new sitting gets its own combinations, including the first
+      // sitting on a sibling profile. Save before displaying question one.
+      const seed = valid && Number.isSafeInteger(old.seed) ? old.seed! : Math.floor(Math.random() * 0x100000000);
+      const form = examForm(band,attempt,seed);
+      const items = ids.map(n=>form[n]);
       const answers = valid ? old.answers.slice() : [];
+      if (!valid || old.seed !== seed) {
+        drafts[band] = {version, ids, answers, seed};
+        commit();
+      }
       let i = answers.length, sel = -1, wait = 0, talk = 0, card_ = -1; // card_: seconds the report card is on the board; -1 = not yet
       const passed = () => total >= ex.pass && Object.entries(ex.floors).every(([k, f]) => (got[k] ?? 0) >= f);
       const many = (k: string) => ex.items.reduce((n, it) => n + (it.type === k ? 1 : 0), 0);
@@ -130,9 +134,9 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         const word = wordFor(it.es);
         const echo = it.type === "verse-complete" || (it.type === "hear-choose" && !it.meanings);
         // An exam teaches nothing: a word he only repeated is not "seen". (Before: whoever tried a hard exam early got "tribu" and "alergia" into his practice, never taught.)
-        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, echo ? undefined : word, true, order.length);
+        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, echo || prior ? undefined : word, true, order.length);
         answers.push(ok);
-        drafts[band] = {version, ids, answers};
+        drafts[band] = {version, ids, answers, seed};
         commit();
         wait = ok ? 1.0 : 1.7; // time to see the right one
         if (it.type === "gap-fill" && it.sentence) { talk = 6; speakSpanish(it.sentence.replace("___", correct), undefined, () => { talk = Math.min(talk, 0.25); }); } // the whole sentence, to its end
@@ -143,7 +147,10 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         card(g, 30, top - 22, 660, rows.length * h + 44, { fill: "#fffdf6", fill2: "#efe6d0", r: 34, shadow: 8 });
         rows.forEach(([, e, n, all, need], j) => {
           const y = top + h * (j + 0.5), ok = j === 0 ? passed() : n >= need, part = Math.min(1, Math.max(0, card_ * 1.6 - j * 0.18)), x = 148, w = 242;
-          emoji(g, e, 96, y, h * 0.62);
+          if (!j && prior) {
+            emoji(g, "🔁", 92, y - 16, 29);
+            txt(g, String(attempt), 92, y + 14, {size: 23,color:"#1f2a44"});
+          } else emoji(g, e, 96, y, h * 0.62);
           g.fillStyle = "#d9cfb6"; g.beginPath(); g.roundRect(x, y - 19, w, 38, 19); g.fill();
           if (n) { g.fillStyle = ok ? "#36b26a" : "#f08a3c"; g.beginPath(); g.roundRect(x, y - 19, Math.max(38, (w * n * part) / all), 38, 19); g.fill(); }
           if (need) { const m = x + (w * need) / all; g.fillStyle = "#1f2a44"; g.beginPath(); g.roundRect(m - 3.5, y - 29, 7, 58, 3.5); g.fill(); }
@@ -155,7 +162,16 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       return screen({
         update(dt: number) {
           if (ctx.over) return;
-          if (card_ >= 0) { card_ += dt; if (card_ > 12) { delete drafts[band]; commit(); ctx.finish(passed()); } return; }
+          if (card_ >= 0) {
+            card_ += dt;
+            if (card_ <= 12) return;
+            const results = S().examResults ??= {};
+            results[band] = { count: attempt, first: prior ? history?.first : total, last: total };
+            delete drafts[band];
+            commit();
+            ctx.finish(passed());
+            return;
+          }
           if (wait <= 0) return;
           wait -= dt; talk -= dt;
           if (wait > 0 || talk > 0) { wait = Math.max(wait, 0.001); return; }
@@ -200,7 +216,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
           });
         },
         down(p: Pt) { if (card_ >= 0) { if (card_ > 1.6) card_ = 13; return; } const { h, x, w, ys } = ranges(); ys.forEach((y, k) => { if (p.y >= y && p.y <= y + h && p.x >= x && p.x <= x + w) choose(k); }); },
-        dbg: () => ({ i, total, got, report: card_ >= 0, type: items[i].type }),
+        dbg: () => ({ i, total, got, attempt, report: card_ >= 0, type: items[i].type }),
         solve() {
           if (wait > 0 || card_ >= 0 || ctx.over) return;
           const { h, x, w, ys } = ranges();

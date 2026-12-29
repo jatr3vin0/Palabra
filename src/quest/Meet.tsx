@@ -1,5 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "./observeSize";
+import { BackpackDeck } from "./backpack";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artPic, drawArt, drawBg, drawGround } from "./art";
@@ -15,8 +16,8 @@ import { distinct, learnedPictures, type Lesson } from "./lesson";
 import { Art, Pic } from "./PicView";
 import { help, pieces } from "./gloss";
 import { Strip } from "./Strip";
-import { pictureOf, sentenceOf, type Word } from "./words";
-import { rec, route, S, practiceChoice } from "./store";
+import { pictureOf, sentenceOf, SPELLED, type Word } from "./words";
+import { rec, route, S, practiceChoice, introduced } from "./store";
 
 /**
  * THE STANDARD MEETING, before every game, every level and every road: (1) the very first time his own thumbs try out right, left, jump and open; (2) every new word large, with its
@@ -102,6 +103,19 @@ function Demo({ es, px }: { es: string; px: number }) {
     draw(); return () => cancelAnimationFrame(raf);
   }, [es, px]);
   return <canvas ref={cv} style={{ width: px, height: px }} />;
+}
+
+/** Yo tengo. Move a neutral prop to the speaker. Neither possible
+ * cargo is shown until the child has chosen it on the train. */
+function Possession({px}: {px: number}) {
+  return <span data-possession className="relative inline-block" style={{width:px,height:px}}>
+    <style>{`@keyframes palReceive{0%,14%{transform:translate(75%,-90%) scale(.76)}
+      52%,90%{transform:translate(0,0) scale(1)}100%{opacity:0}}
+      @media(prefers-reduced-motion:no-preference){[data-receive]{animation:palReceive 2.8s ease-in-out infinite}}`}</style>
+    <span className="absolute bottom-0 left-0"><Pic e={pictureOf("yo")} px={px*.8}/></span>
+    <span className="absolute right-0 top-0"><Pic e={pictureOf("tú")} px={px*.38}/></span>
+    <span data-receive className="absolute bottom-0 left-[34%] rounded-full bg-white"><Pic e={pictureOf("regalo")} px={px*.46}/></span>
+  </span>;
 }
 
 /** A step that is walked to a place (the others happen where he stands). */
@@ -278,7 +292,16 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   // (2) one new word at a time: said, then the hand asks for a touch; who only watches is taken on as well
   const item = L.items[Math.min(i, L.items.length - 1)];
   /** From the fourth stop on he also hears the word in a sentence. */
-  const sx = !L.pack && item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
+  // A returning child sees the picture first, with a chance to name it.
+  // Keep the voice, image and ordinary tap timing. If they stay for the
+  // repeat, a short recorded example can reuse already introduced words.
+  const returning = !!item && !!L.pack && !L.pack.fresh.includes(item);
+  const example = item && route() >= 3 ? sentenceOf(item.id) : undefined;
+  const sx = !L.pack || (returning && example?.es.toLowerCase().match(/\p{L}+/gu)?.every(token => {
+    const w = SPELLED.get(token);
+    return token === item.es || (!!w && introduced(w));
+  })) ? example : undefined;
+  const use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
   // A tap during the recording counts once, when the word has finished.
   const heard = useRef(false), queued = useRef(false), leaving = useRef(false);
   const take = () => {
@@ -335,16 +358,17 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const cols = Math.min(options.length || 1, wide && options.length !== 4 ? 3 : 2);
   const rows = Math.max(1, Math.ceil(options.length / cols));
   const edge = Math.floor(Math.min((size.w - (wide ? 176 : 36) - (cols-1)*12)/cols, (size.h - (wide ? 32 : 166) - (rows-1)*12)/rows, 220));
-  const pending = useRef<Word | null>(null);
+  const pending = useRef<Word | null>(null), called = useRef(false), early = useRef(false);
   const [silent, setSilent] = useState(false), written = useRef(false); written.current = silent;
   const [visual, setVisual] = useState(false), [late, setLate] = useState(false); // the eye (what is meant, as a picture) comes when he asks for the word again or thinks for a while: first he listens
   useLayoutEffect(() => {
     if (phase !== "find") return;
-    pending.current = null; heard.current = false;
+    pending.current = null; called.current = early.current = heard.current = false;
     locked.current = false; setVisual(false); setLate(false); setSilent(false); setMiss(null); setShowAnswer(false);
     previous.current = options;
     let stop = () => {};
     const id = window.setTimeout(() => {
+      called.current = true;
       stop = speak(ask.es, () => {
         if (!lineHeard()) { dumb(); return; }
         heard.current = true;
@@ -358,10 +382,14 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const pick = (w: Word) => {
     if (locked.current || done.current) return;
     notifyUserGesture();
-    if (!heard.current) { pending.current ??= w; return; }
+    if (!heard.current) {
+      if (!pending.current) early.current = !called.current || !lineHeard();
+      pending.current ??= w;
+      return;
+    }
     locked.current = true;
     const right = w.id === ask.id;
-    if (visual || written.current) L.pack?.shown.add(ask.es); // guided matching is never listening evidence
+    if (early.current || visual || written.current) L.pack?.help(ask); // guided matching is never listening evidence
     else if(L.pack) L.pack.practice(ask,right,options.length);
     else practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
     const advance = () => {
@@ -369,7 +397,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       if (i + 1 < quiz.length) setI(i + 1); else next("find");
     };
     if (!right) {
-      if (!written.current) { missed.current.add(ask.id); quiz.push(ask); }
+      if (!written.current) { missed.current.add(ask.id); if (!L.pack || L.pack.retryMiss(ask,"find")) quiz.push(ask); }
       setMiss(w.id); signalMiss();
       window.setTimeout(() => {
         if (!live.current || done.current) return;
@@ -403,7 +431,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
   // A word without a painting: its card says what it MEANS, here as in all games and on the paths. Its Spanish spelling on the card would only be matched letter by letter (29 Dec 2026).
   const pictured = (w: Word) => !!picOf(w) && !picFailed(picOf(w));
-  const face = (w: Word, px: number) => pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(px < 80 ? 9 : 17, px * Math.min(px < 80 ? 0.3 : 0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
+  const face = (w: Word, px: number) => w.es==="tengo" ? <Possession px={px}/> : pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(px < 80 ? 9 : 17, px * Math.min(px < 80 ? 0.3 : 0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
   return (
     <div ref={box} data-page data-meet={phase==="recap"?undefined:phase} data-step={phase==="find"?i:undefined} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
@@ -423,7 +451,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
             {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
-          <span className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
+          <span style={{visibility:returning && !spoken && pictured(item) ? "hidden" : undefined}} className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
             <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
             {en && pictured(item) && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
@@ -434,7 +462,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         <div key={i} className={`meet-deal absolute inset-0 flex items-center justify-center gap-4 ${wide ? "pl-[60px] pr-2" : "flex-col pt-[64px] pb-[24px]"}`}>
           <div className={`flex shrink-0 items-center justify-center gap-2 ${wide ? "flex-col" : "flex-wrap"}`}>
             <button aria-label="Escuchar otra vez" className={`flex min-h-[56px] items-center justify-center rounded-[26px] px-3 active:scale-95 ${glass}`} onClick={() => { setLate(true); repeat(); }}><CallIcon /></button>
-            <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center rounded-2xl bg-white text-3xl text-indigo-900 ${late || visual ? "" : "invisible"}`} onClick={() => { if (!locked.current) { pending.current = null; setVisual(true); } }}>{visual ? face(ask, 46) : "👁️"}</button>
+            <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center rounded-2xl bg-white text-3xl text-indigo-900 ${late || visual ? "" : "invisible"}`} onClick={() => { if (!locked.current) { pending.current = null; L.pack?.help(ask); setVisual(true); } }}>{visual ? face(ask, 46) : "👁️"}</button>
             {silent && !visual && <span className={wide ? "" : "flex basis-full justify-center"}><Written es={ask.es} wide={wide} /></span>}
           </div>
           <div className="grid gap-3" style={{gridTemplateColumns: `repeat(${cols}, ${edge}px)`}}>
@@ -505,7 +533,7 @@ export function SentenceCard({ line }: { line: string }) {
         const pic = part.pic || part.word?.emoji;
         return <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-[3vmin] text-center" style={{maxWidth:"55vh",animation:`pal-bob 2.2s ${i*.12}s ease-in-out infinite`}}>
           <div className="grid aspect-square w-full max-w-[44vh] place-items-center overflow-hidden rounded-[6vmin] bg-white shadow-xl">
-            {pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
+            {part.es==="tengo" ? <Possession px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))}/> : pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
           </div>
           <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
             <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
@@ -520,14 +548,21 @@ export function SentenceCard({ line }: { line: string }) {
 
 // Keep the other five cards spatially stable while the caught one flies away.
 function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
-  const [deck]=useState(()=>{
-    const line=shuffle([...pack.review]);
-    const seats=shuffle([...line,...pack.words.filter(w=>!line.includes(w))].slice(0,6));
-    return {line,seats};
+  const [deck]=useState(()=>new BackpackDeck(pack));
+  // A pair of actions on an already familiar board. Decide once per
+  // pack, independently of the target, so motion never points it out.
+  const [acting]=useState(()=>{
+    // The hero runs to show left or right. When running is itself
+    // a possible choice, keep the arrows, even across refills.
+    const running = pack.words.some(w => w.es === "corre");
+    const familiar = deck.seats.filter(w => ACT[w.es] && rec(w.id).cue && !rec(w.id).refresh
+      && !(running && goal(w.es)));
+    return new Set(familiar.length >= 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? familiar.slice(0,2) : []);
   });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
   const [correcting,setCorrecting]=useState(false), [visual,setVisual]=useState(false), [late,setLate]=useState(false);
-  const guided=useRef(false);
+  const guided=useRef(false), called=useRef(false);
   const continueAfterMiss=useRef<(() => void) | null>(null);
   const [silent,setSilent]=useState(false), written=useRef(false); written.current=silent;
   const {line,seats}=deck, word=line[step], won=picked===word;
@@ -543,6 +578,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(locked.current)return;
     ready.current=false;
     cancel.current();
+    called.current=true;
     cancel.current=speak(word.es,()=>{
       if(!lineHeard()&&!written.current){dumb();return;}
       ready.current=true;
@@ -551,7 +587,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
   };
   const dumb=()=>{if(ready.current)return; pending.current=null; ready.current=true; setSilent(true); setLate(true);};
   useLayoutEffect(()=>{
-    ready.current=locked.current=false; pending.current=null; guided.current=false; setVisual(false); setLate(false); setSilent(false); continueAfterMiss.current=null;
+    ready.current=locked.current=called.current=false; pending.current=null; guided.current=false; setVisual(false); setLate(false); setSilent(false); continueAfterMiss.current=null;
     timer.current=window.setTimeout(call,130);
     const wait=window.setTimeout(()=>{if(!lineHeard())dumb();},DUMB), think=window.setTimeout(()=>setLate(true),THINK);
     return ()=>{cancel.current();window.clearTimeout(timer.current);window.clearTimeout(wait);window.clearTimeout(think);};
@@ -559,21 +595,21 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
   function pick(w:Word){
     if(locked.current)return;
     notifyUserGesture();
-    if(!ready.current){pending.current??=w;return;}
+    if(!ready.current){
+      if(!pending.current && (!called.current || !lineHeard())) guided.current=true;
+      pending.current??=w;
+      return;
+    }
     locked.current=true;
     const hit=w===word;
-    if(guided.current||written.current) pack.shown.add(word.es);
+    if(guided.current||written.current) pack.help(word);
     // A completed card stays visible as a distractor but can be ruled out.
-    else pack.practice(word,hit,seats.filter(t=>line.includes(t,step)).length);
-    if(!hit&&!written.current) line.push(word);
+    else pack.practice(word,hit,deck.choices,acting.has(word)?"action":undefined);
+    if(!hit&&!written.current&&pack.retryMiss(word,"recap")) line.push(word);
     setPicked(w);
     const next=()=>{
       if(step+1===line.length){finish();return;}
-      // The next word asked must always lie on the table. A missed word that comes back keeps its place until another asked word needs it:
-      // before, missing the LAST word took its picture away and asked for it for ever.
-      const rest=line.slice(step+1);
-      const refill=rest.find(t=>!seats.includes(t)) ?? (rest.includes(word) ? undefined : pack.words.find(t=>!seats.includes(t)));
-      if(refill && seats.includes(word)) seats[seats.indexOf(word)]=refill;
+      deck.advance(step);
       setPicked(undefined); setCorrecting(false); advance(step+1);
     };
     if(hit){
@@ -593,7 +629,8 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       },MISS_MS);
     }
   }
-  const card=(w:Word,n:number)=>w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
+  const card=(w:Word,n:number)=>acting.has(w)?<Demo es={w.es} px={n}/>:
+    w.es==="tengo"?<Possession px={n}/>:w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
     <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...meaning(w.en).split(" ").map(x=>x.length)))}}>{meaning(w.en)}</span>;
   return <div data-meet="recap" data-now={word.es} data-step={step}
     className="absolute inset-0 flex items-center justify-center gap-4" style={{flexDirection:wide?"row":"column",paddingLeft:wide?68:0,paddingTop:wide?0:52}}>
@@ -630,7 +667,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
         <button data-replay aria-label="Escuchar otra vez" className={"flex h-14 w-20 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();setLate(true);if(correcting)speakSpanish(word.es);else call();}}>
           {correcting ? <span aria-live="polite" className="w-full text-center font-bold text-white"><Fit own text={word.es} max={22} min={11} /></span> : <CallIcon/>}
         </button>
-        <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center self-center rounded-2xl bg-white text-3xl ${late || visual || correcting ? "" : "invisible"}`} onClick={()=>{if(!locked.current){pending.current=null;guided.current=true;setVisual(true);}}}>{visual || correcting ? card(word,46) : "👁️"}</button>
+        <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center self-center rounded-2xl bg-white text-3xl ${late || visual || correcting ? "" : "invisible"}`} onClick={()=>{if(!locked.current){pending.current=null;guided.current=true;pack.help(word);setVisual(true);}}}>{visual || correcting ? card(word,46) : "👁️"}</button>
         {silent&&!visual&&!correcting&&<span className="rounded-2xl bg-[#0b1747]/65 px-1"><Written es={word.es} wide={wide} px={wide ? 118 : Math.min(190, width - 160)}/></span>}
       </div>
     </div>

@@ -6,7 +6,17 @@
  * three separate occasions spread over weeks. A mistake drops the card two boxes and brings it back within a minute; a word that keeps failing
  * keeps its priority in EVERY game until it passes again.
  */
+export type Cue = "picture" | "action" | "meaning";
 export type Card = {
+  prepared?: boolean; // modelled, then recognised again in play
+  introducedAt?: number; // beginning of the wait for a first check
+  shownAt?: number; // a presentation, correction or guided response
+  checkedAt?: number; // last independent first choice (either result)
+  cue?: Cue; // first independent recognition in the backpack
+  changedCue?: boolean; // successful later check with another kind of cue
+  applied?: boolean; // used in play after a clean first choice
+  delayed?: boolean; // returned independently after an overnight gap
+
   box: number; // 0 new / relearning · 1..7 learned, gap grows with the box
   due: number; // ms timestamp when the next review is due
   last: number; // ms timestamp of the last answer
@@ -46,7 +56,7 @@ export function review(card: Card, correct: boolean, now: number, assisted = fal
     c.right++; c.streak++;
     if (c.box === 0) {
       // learning / relearning: two right in a row (within the session) to graduate to box 1
-      if (c.streak >= 2) { c.box = 1; c.due = now + GAP[1]; } else c.due = now + GAP[0];
+      if (c.streak >= 2 || (card.prepared && card.right + card.wrong === 0)) { c.box = 1; c.due = now + GAP[1]; } else c.due = now + GAP[0];
     } else if (now >= c.due - (card.streak ? GAP[c.box] * 0.2 : 0)) {
       // answered when due (or nearly): promote. Answering EARLY (massed practice) does not promote — spacing is what builds memory.
       c.box = Math.min(7, c.box + 1); c.due = now + GAP[c.box];
@@ -142,6 +152,9 @@ export function plan(o: PlanOptions): string[] {
 export function learned(c: Card): boolean {
   if (c.box < 2 || c.recovering) return false;
   if (c.firstDay === undefined) return c.challenge === undefined;
+  // Old cards retain their earned evidence. New pack-based evidence needs
+  // independent recognition on return and actual use outside the recap.
+  if (c.checkedAt !== undefined && (!c.delayed || !c.applied)) return false;
   if (!c.otherDay || !c.otherGame || c.right < 3) return false;
   if (c.challenge === undefined) return true; // earned under the old save format
   // One road success plus two independent challenges still takes three turns.

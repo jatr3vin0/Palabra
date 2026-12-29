@@ -23,7 +23,8 @@ const COVERS: Record<string, string[]> = {
   docena: ["huevo","doce"], quinto: ["quinta","niño","cinco"], quinta: ["niña","cinco"],
   duplicar: ["doble","helado"], doble: ["helado"], terrible: ["horrible"],
   gracias: ["muchas gracias"], perdón: ["lo siento", "disculpe", "pedir perdón"], "lo siento": ["disculpe"], adiós: ["hasta luego", "hasta mañana"], "hasta luego": ["hasta mañana"],
-  hola: ["buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
+  // Silent h and Mexican seseo. A sound-only cue cannot pick between these.
+  hola: ["ola", "buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
  
   ganó: ["ganador", "primero", "podio", "victoria", "premio", "campeón"],
   hermano: ["niño", "niños", "amigos", "amigo", "hermana", "hermanos"],
@@ -40,7 +41,7 @@ const COVERS: Record<string, string[]> = {
   gente: ["familia", "grupo", "amigos", "amigo", "amiga", "comunidad", "multitud", "vecindario", "pueblo"], familia: ["madre", "padre", "hijo", "hija", "mamá", "papá", "hermano", "hermana", "padres"],
   persona: ["hombre", "mujer", "niño", "niña", "gente", "señor", "señora", "joven", "adulto"], hombre: ["padre", "abuelo", "señor", "rey", "hijo", "hermano", "tío", "amigo", "vecino"], mujer: ["madre", "abuela", "señora", "reina", "hija", "hermana", "tía", "amiga", "vecina"],
   niño: ["hijo", "hermano", "chico", "bebé", "muchacho"], niña: ["hija", "hermana", "chica", "muchacha"],
-  casa: ["edificio", "habitación", "cabaña", "pueblo", "vivo", "vive", "piso", "condominio", "techo"], edificio: ["casa", "iglesia", "hotel", "escuela", "hospital", "piso", "universidad", "palacio", "castillo"], ciudad: ["edificio", "calle", "pueblo", "barrio"], pueblo: ["aldea", "barrio", "ciudad"],
+  casa: ["caza", "edificio", "habitación", "cabaña", "pueblo", "vivo", "vive", "piso", "condominio", "techo"], edificio: ["casa", "iglesia", "hotel", "escuela", "hospital", "piso", "universidad", "palacio", "castillo"], ciudad: ["edificio", "calle", "pueblo", "barrio"], pueblo: ["aldea", "barrio", "ciudad"],
   lámpara: ["linterna", "foco"], /* half of Mexico says lámpara for the flashlight too */
   agua: ["río", "mar", "lago", "lluvia", "llueve", "gota", "fuente", "ola", "sudor", "arroyo", "mojado"], río: ["arroyo", "puente", "canal"], mar: ["ola", "playa", "costa", "océano", "isla", "barco", "puerto"], playa: ["mar", "verano", "costa", "isla", "arena"],
   árbol: ["bosque", "pino", "olivo", "planta", "rama", "palmera"], bosque: ["árbol", "selva", "pino"], planta: ["hierba", "flor", "árbol", "hoja", "sembrar", "crece", "crecer"], flor: ["jardín", "rosa", "girasol", "primavera", "bonita", "margarita", "ramo"], campo: ["hierba", "trigo", "granja", "pasto", "cultivo"],

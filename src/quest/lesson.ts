@@ -49,7 +49,17 @@ export const roadPlan = (k: number): RoadPlan => ROADS[k] ?? { orders: [], words
 
 /** The old words in the order in which lessons take them. Equal ones: the longest waiting first, never by chance, so that ahead.ts can fetch exactly these words for a day without signal. */
 export function mostUrgent(ws: Word[], now = Date.now(), here = new Set<string>()): Word[] {
-  const rank = (w: Word) => { const c = rec(w.id); return (c.refresh === "retry" ? 2e6 : c.refresh ? 1e6 : 0) + (c.wrong && !c.streak ? 1e5 : 0) + (c.due <= now ? 1e4 : 0) + (here.has(w.id) ? 1000 : 0) + priority(c, now, 0); };
+  const rank = (w: Word) => {
+    const c = rec(w.id);
+    // Keep a missed refresher in front. Otherwise, give a struggling
+    // card time to rest before putting it above the next due one.
+    const due = c.due <= now;
+    const resting = !!c.wrong && !c.streak && now - c.last < 10 * 60000;
+    const unchecked = !c.right && !c.wrong && now - (c.shownAt ?? c.last) >= 60000;
+    return (c.refresh === "retry" ? 2e6 : c.refresh ? 1e6 : 0)
+      + (unchecked ? 2e5 : resting ? -1e5 : due && c.wrong && !c.streak ? 1e5 : 0) + (due ? 1e4 : 0)
+      + (here.has(w.id) ? 1000 : 0) + priority(c, now, 0);
+  };
   return ws.map((w) => ({ w, r: rank(w), due: rec(w.id).due })).sort((a, b) => b.r - a.r || a.due - b.due || (a.w.id < b.w.id ? -1 : 1)).map((x) => x.w);
 }
 export type Lesson = { pack?: Pack; id: string; road?: number; /** the four things his thumbs do, tried out one after the other */ basics: Word[]; /** met now, for the first time (or once more, `again`) */ items: Word[]; again: boolean; /** how the game is played, in pictures */ how: Word[] };
@@ -105,7 +115,7 @@ function trainPack(room:number, allowance:number) {
   for(const p of candidates) {
     if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
     const names=tokens(p.es);
-    if(names.length<3||names.length>6||sentences.some(s=>s.line.es===p.es)) continue;
+    if(names.length<3||names.length>6||sentences.some(s=>tokens(s.line.es).join(" ")===names.join(" "))) continue;
     const parts=names.map(name=>contextualForm(p.es,name) ?? SPELLED.get(name)).filter((w):w is Word=>!!w && usable(w));
     if(parts.length!==names.length || parts.some((w,i)=>w.es.toLowerCase()!==names[i])) continue;
     // A pack indexes played forms by spelling. Never put both senses on one board.
@@ -175,6 +185,35 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     if(fresh.length>=allowance) break;
     if((!w.emoji && !orders.includes(w) && (road || !unlocked.has(w)))||known(w)||!usable(w)||!fits(w,list)|| (viable.length<4&&!fits(w,viable))) continue;
     fresh.push(w);list.push(w);
+  }
+  // Leave the front of the queue to the local lesson and recovery.
+  // Reserve existing places for BOTH debts, in cyclic oldest-first order.
+  // A never-tested card has no due date. Use its first presentation.
+  const overdue: Word[] = [], waiting: Word[] = [];
+  const age = (w: Word) => {
+    const c = rec(w.id);
+    return c.right || c.wrong ? c.due : c.introducedAt ?? c.last;
+  };
+  for (const {w} of reviews) {
+    const c = rec(w.id);
+    if (!c.refresh && now - age(w) >= 7 * 86400e3) {
+      (c.right || c.wrong ? overdue : waiting).push(w);
+    }
+  }
+  const slots = Math.min(Math.floor(room / 2), room - list.length);
+  if (slots && (overdue.length || waiting.length)) {
+    const oldest = (a: Word, b: Word) => age(a) - age(b);
+    overdue.sort(oldest);
+    waiting.sort(oldest);
+    for (const {w} of reviews) {
+      if (list.length >= room - slots) break;
+      if (fits(w, list)) list.push(w);
+    }
+    for (let i=0; i<slots; i++) {
+      const a = i % 2 ? waiting : overdue, b = i % 2 ? overdue : waiting;
+      const w = a.find(v=>fits(v,list)) ?? b.find(v=>fits(v,list));
+      if (w) list.push(w);
+    }
   }
   for(const {w} of reviews) {
     if(list.length>=room) break;

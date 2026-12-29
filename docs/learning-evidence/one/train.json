@@ -1,0 +1,80 @@
+{
+  "entry": {
+    "forms": [
+      [
+        "yo",
+        "I",
+        "pic:1800:0"
+      ],
+      [
+        "tengo",
+        "I have",
+        ""
+      ],
+      [
+        "pan",
+        "bread",
+        "pic:1200:8"
+      ],
+      [
+        "agua",
+        "water",
+        "pic:1300:8"
+      ]
+    ],
+    "lines": [
+      "Yo tengo pan",
+      "Yo tengo agua"
+    ],
+    "goal": 8
+  },
+  "seen": [
+    {
+      "text": "◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n¿Quién "
+    },
+    {
+      "phase": "see",
+      "word": "yo",
+      "text": "yo\nI\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n"
+    },
+    {
+      "phase": "see",
+      "word": "tengo",
+      "text": "tengo\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl"
+    },
+    {
+      "phase": "see",
+      "word": "pan",
+      "text": "👆\npan\nbread\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am"
+    },
+    {
+      "phase": "see",
+      "word": "agua",
+      "text": "👆\nagua\nwater\n✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI a"
+    },
+    {
+      "phase": "find",
+      "word": "pan",
+      "text": "✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n¿Quié"
+    },
+    {
+      "phase": "find",
+      "word": "agua",
+      "text": "✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n¿Quié"
+    },
+    {
+      "phase": "find",
+      "word": "tengo",
+      "text": "✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n¿Quié"
+    },
+    {
+      "phase": "find",
+      "word": "yo",
+      "text": "✕\n◀︎\nPalabra\nEl Camino del Peregrino\nLearn Spanish by playing\nSoy un niño\nI am a boy\nSoy una niña\nI am a girl\n¿Quié"
+    },
+    {
+      "text": "✕\n❤️\n❤️\n❤️\n⭐\n0\n0/8\n🏁\n🔊\n👂 ▸ 👆\n💡1\n⚡\n?",
+      "game": "frases"
+    }
+  ]
+}

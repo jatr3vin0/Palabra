@@ -11,7 +11,7 @@ import { heal, parse } from "./heal";
 import { put } from "./keep";
 import { key } from "./players";
 export { clash } from "./clash";
-import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, struggling, stageOf as cardStage, type Card } from "./srs";
+import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, struggling, stageOf as cardStage, type Card, type Cue } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
@@ -56,7 +56,8 @@ export type Save = {
   bag?: string[]; // food from the palace, eaten by the next game or road (bag.ts)
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
-  examDrafts?: Record<string, { version: number; ids: number[]; answers: boolean[] }>;
+  examResults?: Record<string, { count: number; first?: number; last: number }>;
+  examDrafts?: Record<string, { version: number; seed?: number; ids: number[]; answers: boolean[] }>;
   exams?: string[]; // bands passed
   palace?: 1; // he has met the two lions (the way up to the gate is short from then on)
   camp?: { /** road */ k: number; /** task */ n: number; /** seconds played until there */ t: number; /** how often he may still go on from here */ left: number }; // the last campfire he earned on the road he has not finished yet
@@ -99,6 +100,9 @@ function M(): Record<string, Rec> {
     c.due -= shift;
     if (c.firstSuccessAt !== undefined) c.firstSuccessAt -= shift;
     if (c.recoveryDue !== undefined) c.recoveryDue -= shift;
+    if (c.checkedAt !== undefined) c.checkedAt -= shift;
+    if (c.shownAt !== undefined) c.shownAt -= shift;
+    if (c.introducedAt !== undefined) c.introducedAt -= shift;
     if (c.firstDay !== undefined && c.firstDay > now) c.firstDay -= Math.ceil(shift/864e5)*864e5;
     c.last = now;
   }
@@ -161,8 +165,37 @@ export function beginPractice(id: string, onRoad: boolean): void {
   }
   if (!last) { recent = []; warmAnswers = 0; }
 }
+/** Record support without advancing the interval, recovering a lapse or
+ * manufacturing a later success. Clear a completed refresher, even if the
+ * last remaining choice was forced. Keep any existing due debt. */
+export function supported(id: string): void {
+  const key = TWIN[id] ?? id, c = rec(key);
+  if (c.refresh && c.refresh !== "shown") return;
+  const next = { ...c, shownAt: Date.now() };
+  if (next.refresh === "shown") {
+    next.last = Date.now();
+    delete next.refresh;
+    if (warmAnswers) warmAnswers--;
+  }
+  M()[key] = next;
+  saveMastery();
+}
+export function prepared(id: string): void {
+  const key = TWIN[id] ?? id, c = rec(key);
+  // A clean find plus an unassisted use in play can shorten the
+  // introductory stage. The first real check is still outstanding.
+  if (c.right || c.wrong || c.prepared) return;
+  M()[key] = { ...c, prepared: true };
+  saveMastery();
+}
+export function applied(id: string): void {
+  const key = TWIN[id] ?? id, c = rec(key);
+  if (c.applied || !c.cue) return;
+  M()[key] = { ...c, applied: true, otherGame: true };
+  saveMastery();
+}
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
-export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false, prompted = false): void {
+export function record(id: string, correct: boolean, assisted = false, choices?: number, byEar = false, prompted = false, cue?: Cue): void {
   if (roadBank) {
     const pair = roadAttempts.get(id) ?? {right: 0, wrong: 0};
     if (correct) pair.right++; else pair.wrong++;
@@ -178,6 +211,19 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   if (exam && !before.lesson?.length && !before.right && !before.wrong) return;
   if (before.refresh && before.refresh !== "shown") return;
   const c = review(before, correct, now);
+  // Only the first unsupported choice in a pack can establish these facts.
+  // A newly assigned host, by itself, says nothing about the evidence.
+  if (cue && (before.checkedAt !== undefined || !learned(before))) {
+    c.checkedAt = now;
+    if (correct) {
+      const gap = now - Math.max(before.last || 0, before.shownAt || 0);
+      if (before.cue && gap >= 12 * 3600e3) {
+        c.delayed = true;
+        if (before.cue !== cue) c.changedCue = true;
+      }
+      c.cue ??= cue;
+    } else c.shownAt = now;
+  }
   if (!exam && !road) {
     if (correct) {
       if (byEar) c.ear = true;
@@ -225,7 +271,7 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
     c.firstDay ??= day;
     if (activity) c.firstGame ??= activity;
     if (day > c.firstDay && now - c.firstSuccessAt >= 12 * 3600e3) c.otherDay = true;
-    if (activity && activity !== c.firstGame) c.otherGame = true;
+    if (!cue && activity && activity !== c.firstGame) c.otherGame = true;
   }
   m[id] = c;
   recent = [...recent.slice(-19), id];
@@ -255,7 +301,7 @@ export function introduceForm(w: Word): void {
   if (introduced(w)) return;
   const c = rec(w.id);
   if (!c.right && !c.wrong && !c.lesson?.length) { S().newDay = dayKey(new Date(Date.now())); commit(); }
-  M()[TWIN[w.id] ?? w.id] = { ...c, lesson: [...(c.lesson ?? []), w.es] };
+  M()[TWIN[w.id] ?? w.id] = { ...c, introducedAt: c.introducedAt ?? Date.now(), shownAt: Date.now(), lesson: [...(c.lesson ?? []), w.es] };
   saveMastery();
 }
 /**
@@ -275,20 +321,28 @@ export function lessonRoom(): number {
 /**
  * How many new words fit in now. NEVER A DAY WITHOUT A NEW WORD (the family of five, 28 Dec 2026): with only the brakes (one word he fails, eight words due, one word still to be
  * met again after a holiday) a teenager stood still at 124 words from March to December, because a single word that never came up held every other one back. The pile may make
- * new words slow, never stop them: the first lesson of a day brings one, unless he is failing three words at once.
+ * new words slow, never stop them: allow one on a new day, less often during a run of failures.
  * A word that was only looked at (sword, shield, belt in the armory) holds no place: no lesson had it, so nobody asks it, and after one look round the armory
  * four of the six places were gone for ever.
  */
 function roomNow(cards: ReturnType<typeof rec>[]): number {
   const room = Math.max(0, roomForPractice(cards, Date.now()) - cards.filter(c => c.parked && (c.right || c.wrong || c.lesson?.length)).length);
-  return room || (S().newDay !== dayKey(new Date(Date.now())) && struggling(cards) < 3 ? 1 : 0);
+  if (room) return room;
+  // A backlog of old lapses must not suppress discovery indefinitely.
+  // Keep only one new card per active day while the learner catches up.
+  const waiting = cards.filter(c => c.lesson?.length && !c.right && !c.wrong).length;
+  const today = new Date(Date.now()), yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  const last = S().newDay;
+  return last !== dayKey(today) && (struggling(cards) < 3 ||
+    (waiting < 3 && last !== dayKey(yesterday) && (!!last || cards.some(c => c.lesson?.length)))) ? 1 : 0;
 }
 export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string, presented = false): void {
   const m = M(); id = TWIN[id] ?? id;
   if (m[id]) {
-    if (presented && m[id].refresh) { m[id].refresh = "shown"; saveMastery(); }
+    if (presented && m[id].refresh) { m[id].refresh = "shown"; m[id].shownAt = Date.now(); saveMastery(); }
     return;
   }
   m[id] = { ...newCard(), s: 1, parked: true, last: Date.now() };
@@ -353,9 +407,9 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
 export function learnedCount(): number {
   return Object.keys(M()).filter((id) => BY_ID[id] && learned(rec(id))).length; // ids from an older word list are ignored
 }
-/** Words the player has met and answered right at least once: the number that grows with every road and every game (HUD). */
+/** Successful practice includes a prepared introduction. Independent evidence has its own count. */
 export function metCount(): number {
-  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).right > 0).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && (rec(id).right > 0 || rec(id).prepared)).length;
 }
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {

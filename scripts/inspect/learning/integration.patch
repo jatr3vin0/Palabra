@@ -1,0 +1,193 @@
+--- a/scripts/inspect/test-1/credit-repair.ts
++++ b/scripts/inspect/test-1/credit-repair.ts
+@@ -35,4 +35,9 @@
+  assert(corrected.answer(w,true))
+  assert(!card().right)
++ const immediate=new Pack(4,[w],[])
++ immediate.practice(w,true,4)
++ assert(immediate.answer(w,true))
++ assert.equal(card().right,0,"copying a just-corrected answer")
++ now+=60001
+  const clean=new Pack(4,[w],[])
+  clean.practice(w,true,4)
+--- a/scripts/inspect/test-1/follow-up.ts
++++ b/scripts/inspect/test-1/follow-up.ts
+@@ -41,5 +41,5 @@
+   part.sentence(es,true,false,4)
+   part.sentence(es,true,false,4)
+-  assert.equal(rec(form.id).right,prior+1)
++  assert.equal(rec(form.id).right,prior,"sentence order alone never proves every word")
+   assert.equal(rec(SPELLED.get(k)!.id).right,original)
+  }
+--- a/scripts/inspect/test-4b/repair/learning.mts
++++ b/scripts/inspect/test-4b/repair/learning.mts
+@@ -13,5 +13,5 @@
+ for(const g of GAMES){
+  resetAll();resetEngage();beginPractice(g.id,false);beginGame(g.id,false)
+- const pack=new Pack(10,bank,bank)
++ const pack=new Pack(10,bank,bank.slice(0,4))
+  for(const w of bank){introduceForm(w);record(w.id,true)}
+  const c=new Session({setScene(){}} as any,{...g,make:()=>({} as any)},{hud(){},prompt(){},finish(){}},null,1,bank,pack)
+@@ -27,5 +27,9 @@
+  assert(!c.hintOn && !c.assisted)
+  c.answer(true,0,0,bank[3],false,4)
+- assert.equal(wx(bank[3].id).c,1,g.id)
++ assert.equal(wx(bank[3].id).c,0,g.id) // just modelled
++ t+=86400000
++ pack.practice(bank[4],true,4)
++ c.answer(true,0,0,bank[4],false,4)
++ assert.equal(wx(bank[4].id).c,1,g.id) // successful independent check and application
+ }
+ for(const gap of [7,30,90]){
+--- a/scripts/inspect/test-4b/second/credit.mts
++++ b/scripts/inspect/test-4b/second/credit.mts
+@@ -35,5 +35,9 @@
+  beginPractice(g.id,road);beginGame(g.id,exam)
+  let p=new Pack(8,bank.slice(0,8),[])
+- if(review)for(const v of p.words){introduceForm(v);p.practice(v,true,4)}
++ if(review){
++  for(const v of p.words)introduceForm(v)
++  t+=60001 // an independent check, outside the just-modelled window
++  for(const v of p.words)p.practice(v,true,4)
++ }
+  if(move==='retryHit')p=p.again()
+  const read=()=>[rec(w.id).right,rec(w.id).wrong,E().words[w.id].pk,E().words[w.id].c,pts(),E().milesTotal]
+--- a/scripts/inspect/test-4b/second/transfer.mts
++++ b/scripts/inspect/test-4b/second/transfer.mts
+@@ -35,5 +35,7 @@
+  const fresh=mode==='new'?bank:[]
+  const p=new Pack(8,bank,fresh)
+- for(const v of bank){introduceForm(v);if(mode!=='noRecap')p.practice(v,true,6)}
++ for(const v of bank)introduceForm(v)
++ if(mode==='review')t+=60001
++ if(mode!=='noRecap')for(const v of bank)p.practice(v,true,6)
+  beginGame(g.id,false)
+  const e=E()
+--- a/scripts/inspect/test-4b/repair/check.cjs
++++ b/scripts/inspect/test-4b/repair/check.cjs
+@@ -182,5 +182,5 @@
+   for(const [id,mode,b,a] of transfer){
+    const earns=['review','new','noRecap'].includes(mode)
+-   assert.deepEqual([a[9],a[11],a[4]-b[4]],earns?[1,0,1]:[0,1,0],id)
++   assert.deepEqual([a[9],a[11],a[4]-b[4]],earns?[1,0,Number(mode==='review')]:[0,1,0],id)
+    if(mode==='review')assert.equal(a[0],b[0],id)
+   }
+--- a/scripts/inspect/test-4b/second/orders.mts
++++ b/scripts/inspect/test-4b/second/orders.mts
+@@ -5,4 +5,5 @@
+ import {lessonFor,howWords,roadPlan,orderWords} from '../../../../src/quest/lesson'
+ import {GAMES} from '../../../../src/quest/games'
++import {Pack} from '../../../../src/quest/pack'
+ import {Session} from '../../../../src/quest/engine'
+ import {linkPath,pathId} from '../../../../src/quest/paths/link'
+@@ -48,4 +49,10 @@
+  c.assisted=mode==='hint';c.answer(mode!=='miss',0,0,w,false,4)
+  }
++ if(mode==='hit'){
++  if(rec(w.id).right || !rec(w.id).prepared)throw Error("introductory practice "+w.id)
++  t+=86400000
++  beginPractice("simon",false)
++  new Pack(p.room,p.words,[]).practice(w,true,4)
++ }
+  rows.push([g.id,mode,w.id,slots.has(w.id),rec(w.id).right,rec(w.id).wrong,metCount(),wx(w.id).c,wx(w.id).col||0,p.outside.length])
+  }
+--- a/scripts/qa/backpack.cjs
++++ b/scripts/qa/backpack.cjs
+@@ -8,6 +8,13 @@
+     media = HTMLMediaElement.prototype.play;
+   window.setTimeout = (f, t, ...a) => wait(f, window.study && t < 2000 ? Math.min(t, 3) : t, ...a);
++  // A deliberate simulated choice must follow the corresponding audio.
++  const request = () => {
++    const m=document.querySelector("[data-meet]")?.dataset;
++    return m && [m.meet,m.step,m.now].join("/");
++  };
++  let delivered;
+   HTMLMediaElement.prototype.play = function () {
+     if (!window.study || !this.src.includes("voice-clips")) return media.call(this);
++    const key=request();
+     let over = false; // a word that was heard to its end: the game counts an answer only then (voice.ts, lineHeard)
+     Object.defineProperty(this, "ended", { configurable: true, get: () => over });
+@@ -16,4 +23,5 @@
+       over = true;
+       this.dispatchEvent(new Event("ended"));
++      delivered=key;
+     }, 1);
+     return Promise.resolve();
+@@ -58,4 +66,5 @@
+     const before = q.session(),
+       road = window.__path;
++    delivered=undefined;
+     window.study = true;
+     window.packed = new Set();
+@@ -93,4 +102,5 @@
+         }
+         if (["recap", "find"].includes(m.dataset.meet)) {
++          if(request()!==delivered && !m.querySelector("[data-written]")) continue;
+           const opts = Array.from(m.querySelectorAll("[data-match],[data-find]"));
+           if (opts.length < 2) throw Error("No foil");
+--- a/scripts/qa/backpack-guards.cjs
++++ b/scripts/qa/backpack-guards.cjs
+@@ -27,4 +27,15 @@
+       };
+     });
++    // Positive control. Genuine review with an independent answer still earns
++    // one grade. A just-shown return below must never receive the same credit.
++    const cold=await p.evaluate(async()=>{
++      await window.openPack({id:"aviones",level:1,test:"A",profile:"good"});
++      const rows=first.filter(t=>t.r>=14);
++      __quest.closeAll();
++      delete window.slipped;
++      return rows;
++    });
++    assert(cold.some(t=>t.r===15));
++    for(const t of cold)assert.equal(t.r,t.w||t.choices<2?14:15);
+     const result = await p.evaluate(play, { id: "aviones", level: 1, test: "A", profile: "month" });
+     assert.ok(result.pass);
+@@ -45,5 +56,5 @@
+       // Only cards that are still to be asked count as a choice: a finished one can be ruled out. Who has no choice left proves nothing (choices 1: no credit).
+       assert.ok(t.choices >= 1 && t.choices <= 6, `choices ${t.choices}`);
+-      assert.equal(t.r, t.es === data.slipped || t.choices < 2 ? 14 : 15);
++      assert.equal(t.r, 14, "just presented on return");
+       assert.equal(t.w, t.es === data.slipped ? 1 : 0);
+       assert.deepEqual(data.after[i], { r: t.r, w: t.w });
+@@ -62,8 +73,24 @@
+       asked: [...packed],
+       cards: [...cards],
+-      all: __quest.pack().words.length,
++      all: __quest.pack().words.length, retry:!!__quest.pack().retry,
+     }));
+-    // After a month away a missed word is shown again before he is asked (lesson.ts, needsPresentation), and only that one.
+-    assert.deepEqual(replay, { asked: [data.slipped], cards: [data.slipped], all: 8 });
++    // After a win use a fresh draw. A missed refresher still comes first.
++    assert(!replay.retry && replay.all===8 && replay.asked.length===8, "a win offers a new pack");
++    assert(replay.cards.includes(data.slipped));
++    const lost=await p.evaluate(async()=>{
++      __quest.closeAll();
++      delete window.slipped;
++      // On levels 1-3 collisions cannot take the last heart.
++      await window.openPack({id:"aviones",level:6,test:"A",profile:"month"});
++      const c=__quest.session();
++      for(let i=0;i<10&&!c.over;i++)c.hurt(20,20);
++      c.tick(6);
++      return {failed:c.over&&!c.endWin,es:window.slipped,n:__quest.pack().words.length};
++    });
++    assert(lost.failed);
++    await p.waitForSelector('[aria-label="Otra vez"]', {timeout:15000});
++    await p.evaluate(()=>window.openPack({replay:true}));
++    const retry=await p.evaluate(()=>({asked:[...packed],cards:[...cards],all:__quest.pack().words.length}));
++    assert.deepEqual(retry,{asked:[lost.es],cards:[lost.es],all:lost.n});
+     console.log("immediate retry OK");
+     const denied = await p.evaluate(() => {
+--- a/scripts/sim-family.ts
++++ b/scripts/sim-family.ts
+@@ -56,4 +56,10 @@
+     }
+   }
++  // Report the existing state even if the final day was missed. No visit,
++  // RNG draw, new review or extra time is added.
++  if(days === 365 && before < 365) {
++    const cs = cards(), last = marks.slice(-30);
++    console.log(name, days, visits, st.S().route+1, met(), st.learnedCount(), cs.filter(c=>c.box>=3).length, cs.filter(c=>c.box>=5).length, "|", (100*right/asked).toFixed(0)+"%",asked,"|",((last.at(-1)-last[0])/last.length*10).toFixed(1),"|",longest);
++  }
+   if (process.env.WHY) {
+     const ws = ALL_WORDS.filter((w) => !isNew(st.rec(w.id))), by = (f) => { const o = {}; for (const w of ws) { const k = f(st.rec(w.id), w); o[k] = (o[k] ?? 0) + 1; } return JSON.stringify(o); };

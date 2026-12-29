@@ -1,0 +1,334 @@
+{
+  "retries": [
+    {
+      "run": 1,
+      "review": 8,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": false,
+      "right": 0,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 0,
+      "open": false,
+      "paid": 0
+    },
+    {
+      "run": 2,
+      "review": 0,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 4,
+      "won": true,
+      "right": 8,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 1,
+      "open": false,
+      "paid": 15
+    },
+    {
+      "run": 3,
+      "review": 0,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": true,
+      "right": 8,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 2,
+      "open": false,
+      "paid": 15
+    },
+    {
+      "run": 4,
+      "review": 0,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": true,
+      "right": 8,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 3,
+      "open": true,
+      "paid": 15
+    }
+  ],
+  "redraws": [
+    {
+      "run": 1,
+      "review": 8,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": false,
+      "right": 0,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 0,
+      "open": false,
+      "paid": 0
+    },
+    {
+      "run": 2,
+      "review": 8,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 4,
+      "won": true,
+      "right": 8,
+      "totalRights": 0,
+      "totalErrors": 0,
+      "lamps": 1,
+      "open": false,
+      "paid": 15
+    },
+    {
+      "run": 3,
+      "review": 8,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": true,
+      "right": 8,
+      "totalRights": 7,
+      "totalErrors": 0,
+      "lamps": 2,
+      "open": false,
+      "paid": 15
+    },
+    {
+      "run": 4,
+      "review": 8,
+      "deck": [
+        "abre",
+        "casa",
+        "derecha",
+        "izquierda",
+        "la manzana",
+        "pan",
+        "rojo",
+        "salta"
+      ],
+      "lives": 3,
+      "won": true,
+      "right": 8,
+      "totalRights": 14,
+      "totalErrors": 0,
+      "lamps": 3,
+      "open": true,
+      "paid": 15
+    }
+  ],
+  "assistance": [
+    {
+      "condition": "clean",
+      "es": "la manzana",
+      "mode": "w2p",
+      "prior": {
+        "right": 0,
+        "wrong": 0,
+        "ear": true,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "after": {
+        "right": 0,
+        "wrong": 0,
+        "ear": true,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 1
+      },
+      "progress": 1,
+      "points": 12
+    },
+    {
+      "condition": "missed",
+      "es": "la manzana",
+      "mode": "w2p",
+      "prior": {
+        "right": 0,
+        "wrong": 1,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "after": {
+        "right": 0,
+        "wrong": 1,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "progress": 1,
+      "points": 12
+    },
+    {
+      "condition": "eye",
+      "es": "la manzana",
+      "mode": "w2p",
+      "prior": {
+        "right": 0,
+        "wrong": 0,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "after": {
+        "right": 0,
+        "wrong": 0,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "progress": 1,
+      "points": 12
+    },
+    {
+      "condition": "eye+light",
+      "es": "la manzana",
+      "mode": "w2p",
+      "prior": {
+        "right": 0,
+        "wrong": 0,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "after": {
+        "right": 0,
+        "wrong": 0,
+        "ear": false,
+        "challenge": false,
+        "box": 0,
+        "gameCorrect": 0,
+        "peak": 0
+      },
+      "progress": 1,
+      "points": 12
+    }
+  ],
+  "warm": [
+    {
+      "days": 6,
+      "history": [
+        {
+          "visit": 1,
+          "presented": 8,
+          "learned": 0,
+          "strong": 0,
+          "peak4": 0
+        }
+      ]
+    },
+    {
+      "days": 8,
+      "history": [
+        {
+          "visit": 1,
+          "presented": 8,
+          "learned": 0,
+          "strong": 0,
+          "peak4": 0
+        }
+      ]
+    },
+    {
+      "days": 15,
+      "history": [
+        {
+          "visit": 1,
+          "presented": 8,
+          "learned": 0,
+          "strong": 0,
+          "peak4": 0
+        }
+      ]
+    },
+    {
+      "days": 100,
+      "history": [
+        {
+          "visit": 1,
+          "presented": 8,
+          "learned": 0,
+          "strong": 0,
+          "peak4": 0
+        }
+      ]
+    }
+  ]
+}
