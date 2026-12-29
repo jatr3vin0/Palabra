@@ -186,9 +186,6 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
     const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
     set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
-  // The note "you won a card": in its true shape, over the way to the flag, upright and sideways: never on the hearts, the word, an answer or a thumb button.
-  const z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
-  note("l", ((upright ? w * 0.855 : w * 0.46 - 40 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
 /** Every glass gets the whole picture and the buttons: phone, tablet and computer (a mouse presses them too, the keyboard goes on working).
@@ -250,7 +247,6 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc((var(--h1-w) - var(--dock,0)*var(--h1-d))/var(--fit,1));transform:translateY(calc(27px*var(--h1-y)*(1 - var(--fit,1)))) scale(calc(var(--h1-x)*var(--fit,1)),calc(var(--h1-y)*var(--fit,1)));transform-origin:0 0}
  
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
- .pal-display .pal-toast{left:var(--t-l);top:var(--t-t);translate:none;scale:none;transform:scale(var(--t-x),var(--t-y)) translateX(var(--t-a));transform-origin:0 0}
  @media(orientation:portrait){
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}

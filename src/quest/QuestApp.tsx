@@ -805,9 +805,10 @@ export function QuestApp(): ReactNode {
                   {hud && !curGame.startsWith("examen") && (
                     <div className="flex h-[52px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white/80 px-3 text-[26px] font-extrabold text-rose-600 [[data-wide]_&]:gap-0.5 [[data-wide]_&]:px-2 [[data-wide]_&]:text-[23px]">
                       {hud.maxLives > 3 ? <span>❤️{hud.lives}</span> : Array.from({ length: hud.maxLives }).map((_, i) => <span key={i} className={i < hud.lives ? "" : "opacity-25 grayscale"}>❤️</span>)}
-                      <Guards key={curGame} shield={hud.shield} revive={hud.revive} className="text-sky-800" />
+                      <Guards arcade key={curGame} shield={hud.shield} revive={hud.revive} className="text-sky-800" />
                     </div>
                   )}
+                  <div data-arcade-notices className="pointer-events-none flex shrink-0 items-center gap-1 empty:hidden" />
                   {/* the coins, and behind them how far it is to the flag: the plate fills up with every right answer */}
                   <div data-goal className={`relative flex h-[52px] min-w-fit flex-1 items-center overflow-hidden whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-800"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}><span className={`absolute inset-y-0 left-0 transition-all duration-500 ${featuredNow ? "bg-fuchsia-300/50" : "bg-gradient-to-r from-amber-300 to-emerald-300"}`} style={{ width: `${hud?.progress ? 8 + (hud.progress / hud.goal) * 92 : 0}%` }} /><span className="relative flex items-center">{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</span><span className="relative ml-auto flex items-center pl-1 text-[clamp(14px,4vw,19px)] tabular-nums">{hud && <>{hud.progress}/{hud.goal}</>}<Art n="e-flag" px={25} e="🏁" /></span></div>
                 </div>
