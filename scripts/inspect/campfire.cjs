@@ -5,21 +5,25 @@
  */
 const { chromium } = require("playwright"), F = require("./family-year.cjs"), fs = require("fs");
 const [W, H] = (process.env.SIZE || "393x750").split("x").map(Number); // SIZE=741x323: sideways
-const K = +(process.argv[2] || 1), OUT = process.argv[3], k = K - 1, U = process.env.QUEST_URL; let bad = 0;
+const K = +(process.argv[2] || 1), OUT = process.argv[3], k = K - 1, U = process.env.QUEST_URL; let bad = 0, taught = "";
 const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok  " : "BAD ", what, more); };
 (async () => {
   const b = await chromium.launch(), x = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, deviceScaleFactor: 2 }); await x.addInitScript(F.hands, F.VOICES); const p = await x.newPage(), errors = []; p.on("pageerror", (e) => errors.push(e.message));
   if (OUT) fs.mkdirSync(OUT, { recursive: true }); const shot = (n) => OUT && p.screenshot({ path: `${OUT}/${K}-${n}.png` });
   await p.goto(U + "favicon.png"); await p.evaluate(() => { sessionStorage.T0 = String(Date.UTC(2027, 0, 9, 16)); sessionStorage.seed = "5"; }); await p.goto(U); for (let i = 0; i < 200 && !(await p.evaluate(() => !!window.__quest)); i++) await p.waitForTimeout(100);
   await p.evaluate((k) => { const q = __quest, s = q.save(); s.gender = "girl"; s.route = k; q.closeAll(); for (let i = 0; i < k; i++) q.learn(i); q.closeAll(); }, k);
-  const begin = async () => { await p.evaluate((k) => { __quest.closeAll(); window.__path = undefined; __quest.path(k); }, k); for (let i = 0; i < 200 && !(await p.evaluate(() => fam.where() === "road" && !!window.__path?.run)); i++) await p.evaluate(() => fam.run(300)); };
+  const begin = async () => { await p.evaluate((k) => { __quest.closeAll(); window.__path = undefined; __quest.path(k); }, k); for (let i = 0; i < 200 && !(await p.evaluate(() => fam.where() === "road" && !!window.__path?.run)); i++) await p.evaluate(() => fam.run(300)); taught = await lesson(); };
   /** walks with this many wrong answers until the test of the page is true or the road is over */
   const walk = async (err, seed, until) => { await p.evaluate(F.fair, { policy: "walk", seed }); await p.evaluate(F.thumb, { offset: seed % 5, skip: seed % 10, slips: seed }); await p.evaluate((u) => { window.enough = u ? new Function("return " + u) : null; window.trap = (d) => { if (window.enough?.()) window.quit = true; }; }, until); return p.evaluate(F.road, { err, seed, stop: Infinity }); };
   const st = () => p.evaluate(() => { const r = window.__path?.run.state(); return { fires: r?.fires, task: r?.task, lives: r?.lives, max: r?.maxLives, camp: __quest.save().camp ?? null }; });
-  // First the tester learns the pictures of this road (he skipped the lesson): two walks with hearts that never end. What he has seen big stays in his memory.
-  await p.evaluate(() => { window.immortal = true; }); for (const seed of [11, 12, 13, 14, 15]) { await begin(); await p.evaluate(F.fair, { policy: "walk", seed }); await p.evaluate(F.thumb, { offset: 1, skip: 2, slips: seed }); const w = await p.evaluate(F.road, { err: 0, seed, stop: Infinity }); console.log("     learning:", w.asked, "asked,", w.wrong, "not known"); await p.evaluate(() => fam.run(3000)); if (w.wrong < 2) break; } // the tester learns the words of this road first
+  // The opening lesson: a player has seen the picture of every word of his backpack just before the road. The tester gets the same: what the right sign of each word looks like, before every try.
+  // (Until 29 Dec it only learned by walking, met the new words of road 40 unprepared and lost there by chance.)
+  const lesson = () => p.evaluate(() => { const { link } = window.__path, own = Object.keys(link.pics), seen = new Map(JSON.parse(sessionStorage.getItem("word-images") || "[]")); let n = 0;
+    const sig = (url) => { const d = url.match(/data:image[^")]+/)?.[0] || ""; let h = 2166136261; for (let i = 0; i < d.length; i++) h = Math.imul(h ^ d.charCodeAt(i), 16777619); return String(h); };
+    for (const es of own) { const right = link.config.host.pair(es, "", own).find((o) => o.right); if (!right || right.label) continue; let img = null; const pen = new Proxy({}, { get: (_, k) => k === "drawImage" ? (i) => { img ??= i; } : k === "measureText" ? () => ({ width: 9 }) : k === "getTransform" ? () => new DOMMatrix() : () => {}, set: () => true }); right.paint(pen, 0, 0, 100); if (img?.toDataURL) { seen.set(es, sig(img.toDataURL())); n++; } }
+    sessionStorage.setItem("word-images", JSON.stringify([...seen])); return n + " of " + own.length; });
   await p.evaluate(() => { window.immortal = false; delete __quest.save().camp; __quest.save().fell = {}; });
-  await begin(); const a = await st(), fires = a.fires.split(" "); say(fires.length === 2 && fires.every((f) => f.endsWith("-")) && a.task === 0, "a new road: two grey fires, first step", JSON.stringify(a)); await p.evaluate(() => fam.run(1500)); await shot("1-new");
+  await begin(); console.log("     the lesson showed", taught); const a = await st(), fires = a.fires.split(" "); say(fires.length === 2 && fires.every((f) => f.endsWith("-")) && a.task === 0, "a new road: two grey fires, first step", JSON.stringify(a)); await p.evaluate(() => fam.run(1500)); await shot("1-new");
   const first = parseInt(fires[0]);
   // walks well until he has the first fire, then loses all hearts by wrong answers
   await p.evaluate(() => { window.lost = false; window.trap = null; });
