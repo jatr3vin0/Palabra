@@ -891,7 +891,7 @@ export function QuestApp(): ReactNode {
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
             {showingResult && result && (() => {
-              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,currentPack.current); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,currentPack.current); } };
+              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const retry = result.win ? undefined : currentPack.current, k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,retry); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,retry); } };
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];

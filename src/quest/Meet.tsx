@@ -105,6 +105,19 @@ function Demo({ es, px }: { es: string; px: number }) {
   return <canvas ref={cv} style={{ width: px, height: px }} />;
 }
 
+/** Yo tengo. Move a neutral prop to the speaker. Neither possible
+ * cargo is shown until the child has chosen it on the train. */
+function Possession({px}: {px: number}) {
+  return <span data-possession className="relative inline-block" style={{width:px,height:px}}>
+    <style>{`@keyframes palReceive{0%,14%{transform:translate(75%,-90%) scale(.76)}
+      52%,90%{transform:translate(0,0) scale(1)}100%{opacity:0}}
+      @media(prefers-reduced-motion:no-preference){[data-receive]{animation:palReceive 2.8s ease-in-out infinite}}`}</style>
+    <span className="absolute bottom-0 left-0"><Pic e={pictureOf("yo")} px={px*.8}/></span>
+    <span className="absolute right-0 top-0"><Pic e={pictureOf("tú")} px={px*.38}/></span>
+    <span data-receive className="absolute bottom-0 left-[34%] rounded-full bg-white"><Pic e={pictureOf("regalo")} px={px*.46}/></span>
+  </span>;
+}
+
 /** A step that is walked to a place (the others happen where he stands). */
 const goal = (act: string) => act === "derecha" || act === "izquierda";
 const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} height={px} viewBox="0 0 48 48" style={{ transform: `rotate(${turn}deg)` }}><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg>;
@@ -362,7 +375,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     if (!heard.current) { pending.current ??= w; return; }
     locked.current = true;
     const right = w.id === ask.id;
-    if (visual || written.current) L.pack?.shown.add(ask.es); // guided matching is never listening evidence
+    if (visual || written.current) L.pack?.help(ask); // guided matching is never listening evidence
     else if(L.pack) L.pack.practice(ask,right,options.length);
     else practiceChoice(ask.id, options.length, right && !missed.current.has(ask.id));
     const advance = () => {
@@ -404,7 +417,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
   // A word without a painting: its card says what it MEANS, here as in all games and on the paths. Its Spanish spelling on the card would only be matched letter by letter (29 Dec 2026).
   const pictured = (w: Word) => !!picOf(w) && !picFailed(picOf(w));
-  const face = (w: Word, px: number) => pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(px < 80 ? 9 : 17, px * Math.min(px < 80 ? 0.3 : 0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
+  const face = (w: Word, px: number) => w.es==="tengo" ? <Possession px={px}/> : pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(px < 80 ? 9 : 17, px * Math.min(px < 80 ? 0.3 : 0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
   return (
     <div ref={box} data-page data-meet={phase==="recap"?undefined:phase} data-step={phase==="find"?i:undefined} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
@@ -506,7 +519,7 @@ export function SentenceCard({ line }: { line: string }) {
         const pic = part.pic || part.word?.emoji;
         return <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-[3vmin] text-center" style={{maxWidth:"55vh",animation:`pal-bob 2.2s ${i*.12}s ease-in-out infinite`}}>
           <div className="grid aspect-square w-full max-w-[44vh] place-items-center overflow-hidden rounded-[6vmin] bg-white shadow-xl">
-            {pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
+            {part.es==="tengo" ? <Possession px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))}/> : pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
           </div>
           <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
             <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
@@ -522,6 +535,13 @@ export function SentenceCard({ line }: { line: string }) {
 // Keep the other five cards spatially stable while the caught one flies away.
 function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
   const [deck]=useState(()=>new BackpackDeck(pack));
+  // A pair of actions on an already familiar board. Decide once per
+  // pack, independently of the target, so motion never points it out.
+  const [acting]=useState(()=>{
+    const familiar=deck.seats.filter(w => ACT[w.es] && rec(w.id).cue && !rec(w.id).refresh);
+    return new Set(familiar.length >= 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? familiar.slice(0,2) : []);
+  });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
   const [correcting,setCorrecting]=useState(false), [visual,setVisual]=useState(false), [late,setLate]=useState(false);
   const guided=useRef(false);
@@ -559,9 +579,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(!ready.current){pending.current??=w;return;}
     locked.current=true;
     const hit=w===word;
-    if(guided.current||written.current) pack.shown.add(word.es);
+    if(guided.current||written.current) pack.help(word);
     // A completed card stays visible as a distractor but can be ruled out.
-    else pack.practice(word,hit,deck.choices);
+    else pack.practice(word,hit,deck.choices,acting.has(word)?"action":undefined);
     if(!hit&&!written.current) line.push(word);
     setPicked(w);
     const next=()=>{
@@ -586,7 +606,8 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       },MISS_MS);
     }
   }
-  const card=(w:Word,n:number)=>w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
+  const card=(w:Word,n:number)=>acting.has(w)?<Demo es={w.es} px={n}/>:
+    w.es==="tengo"?<Possession px={n}/>:w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
     <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...meaning(w.en).split(" ").map(x=>x.length)))}}>{meaning(w.en)}</span>;
   return <div data-meet="recap" data-now={word.es} data-step={step}
     className="absolute inset-0 flex items-center justify-center gap-4" style={{flexDirection:wide?"row":"column",paddingLeft:wide?68:0,paddingTop:wide?0:52}}>

@@ -297,9 +297,10 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   const scoreRoad: (id: string, ok: boolean, assisted: boolean, choices: number) => void = record;
   const answered = (w: Word, ok: boolean, meet: boolean, assisted = false, choices = 2) => {
     const clean = pack?.cleanReview(w);
-    const reviewed = !!pack?.answer(w,ok);
+    const practice = !!pack && (!ok || !pack.independent(w));
+    const reviewed = !!pack?.answer(w,ok,assisted || meet);
     if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted || reviewed, choices);
-    onAnswer(w.id, ok, { game, meet, assisted: assisted || (reviewed && !clean) });
+    onAnswer(w.id, ok, { game, meet, practice, assisted: assisted || (reviewed && !clean) });
     if (meet) presented.add(w.id);
     else note(w, ok);
   };
@@ -417,7 +418,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
         const w=byId.get(id) ?? pack?.find(id);
         if(!w) return;
         // A guided move belongs in the result history, never in mastery.
-        pack?.answer(w,ok);
+        pack?.answer(w,ok,true);
         record(w.id,ok,true,2);
         note(w,ok);
         tried.add(w.id);

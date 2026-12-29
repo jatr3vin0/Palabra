@@ -84,7 +84,7 @@ export function practice(pack, respond, randomNext = false) {
     if (opts.every((v, j) => v === prev[j])) opts.push(opts.shift());
     prev = opts;
     const { ok, guided } = respond("find", w, opts, n, i);
-    if (guided) pack.shown.add(w.es);
+    if (guided) pack.help(w);
     else pack.practice(w, ok, n);
     if (!ok) quiz.push(w);
   }
@@ -96,7 +96,7 @@ export function practice(pack, respond, randomNext = false) {
     const w = line[i], n = deckState.choices;
     assert(seats.includes(w));
     const { ok, guided } = respond("recap", w, [...seats], n, i);
-    if (guided) pack.shown.add(w.es);
+    if (guided) pack.help(w);
     else pack.practice(w, ok, n);
     if (!ok) line.push(w);
     deckState.advance(i);

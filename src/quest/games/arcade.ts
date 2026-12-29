@@ -222,7 +222,9 @@ export const carrera: GameDef = mission({
       ctx.sfx("jump");
       ctx.fx.burst(x, 828, paint, 34);
     }
+    let steered = false;
     function barricades() {
+      steered = false;
       picked = -1;
       approach = lead;
       slip = 0;
@@ -257,6 +259,7 @@ export const carrera: GameDef = mission({
       // Picking a fuel lane ends the preview, keeping time to draft past traffic.
       approach = Math.min(approach, 0.75);
       picked = lane;
+      steered = true;
       if (barY >= 750 || blast > 0) aim = lane;
       else if (approach > 0.46 && barY < 620) aim = block;
       else if (second >= 0) aim = 3 - block - second;
@@ -374,7 +377,8 @@ export const carrera: GameDef = mission({
         blast = Math.max(0, blast - dt);
         trail[Math.floor(time * 15)] = Math.round(x);
         jump -= dt;
-        if (!ctx.cruising) clock -= dt;
+        const choosing = gap <= 0 && !steered && y >= 705;
+        if (!ctx.cruising && !choosing) clock -= dt;
         spin -= dt;
         guard -= dt;
         boost -= dt;
@@ -396,7 +400,7 @@ export const carrera: GameDef = mission({
         const speed = (spin > 0 ? 0.52 : boost > 0 ? 1.28 : 1);
         road += dt * 420 * speed;
         distance += dt * 210 * speed;
-        if (!ctx.cruising) fuel -= dt * (boost > 0 ? 1.5 : 3.7);
+        if (!ctx.cruising && !choosing) fuel -= dt * (boost > 0 ? 1.5 : 3.7);
         behind += dt * (1.025 - speed - 0.09 * behind);
         rival = Math.min(1, (split + Math.max(0, (y - 195) / 590) + behind / 4) / ctx.goal);
         const step = dt * (107 + ctx.level * 1.6) * Math.min(1.12, speed);
@@ -523,6 +527,10 @@ export const carrera: GameDef = mission({
             ctx.extraCoins++;
           }
         }
+        // Starting the engine or holding a finger across the previous
+        // finish line is not a fuel choice. Keep the car, clock and rival
+        // running. A picture, steering input or down arrow picks a lane.
+        if (!steered && y >= 705) { y = 705; return; }
         // A last-second touch must finish its lane change before fuel contact.
         if (y >= 785 && picked >= 0 && Math.abs(x - lane(picked)) >= 75) {
           y = 784;
@@ -797,6 +805,7 @@ export const carrera: GameDef = mission({
             const X = lane(i) + bend(fuelY),
               w = rd.options[i];
             if (!w) continue;
+            if (!steered && y >= 705) ring(g, X, fuelY, 85 + 5 * Math.sin(ctx.t * 5), "#67f5ff");
             ctx.item(g, w, rd.mode, X, fuelY, 108, { box: 115, hl: +(ctx.hintOn && w === rd.target) });
           }
         }
@@ -805,11 +814,16 @@ export const carrera: GameDef = mission({
         line(g, 230, 930, 230 + 260 * rival, 930, "#fb5859", 9);
       },
       down(p) {
+        if (gap <= 0 && (p.y < 930 || Math.floor(p.x / 240) !== aim)) steered = true;
         picked = -1;
         aim = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
       },
       move(p) {
-        if (picked < 0 && ctx.ptr.down) aim = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
+        if (picked < 0 && ctx.ptr.down) {
+          const next = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
+          if (gap <= 0 && next !== aim) steered = true;
+          aim = next;
+        }
       },
       act() {
         ignite();
@@ -818,6 +832,7 @@ export const carrera: GameDef = mission({
         if (d === "up") {
           ignite();
         }
+        if (gap <= 0 && d !== "up") steered = true;
         if (d === "left" || d === "right") picked = -1;
         if (d === "left") aim = Math.max(0, aim - 1);
         if (d === "right") aim = Math.min(2, aim + 1);
@@ -825,9 +840,10 @@ export const carrera: GameDef = mission({
       hint() {
         ctx.sfx("flip");
       },
-      dbg: () => ({ fuelLanes: rd.options, aim, x, y, barY, rival, boost, split, block, second, gap, finish }),
+      dbg: () => ({ steered, fuelLanes: rd.options, aim, x, y, barY, rival, boost, split, block, second, gap, finish }),
       solve() {
         if (gap > 0) return;
+        steered = true;
         let i = rd.options.indexOf(rd.target);
         if (barY < 750) {
           if (second >= 0) i = 3 - block - second;

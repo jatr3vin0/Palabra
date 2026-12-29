@@ -132,7 +132,9 @@ export const frases: GameDef = mission({
       roll = 0; // every word starts in view
       swap = 3.4;
       direction = 1;
-      c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
+      // The cargo is the listening decision. Show the translation
+      // and the sign during the leap, or whenever help is requested.
+      c.setPrompt({ say: ph.es, en: /^yo tengo /i.test(ph.es) ? undefined : ph.en });
       c.say(ph.es);
       // A listener cannot tell Tengo from tengo, a final period, "cómo" from "como" or, in Mexico, "va" from "ba" and "ce" from "se": such a wagon is never the wrong one.
       // Only the spare wagons are compared. The sentence keeps its spelling, its accents and every required wagon, also one that comes twice.
@@ -163,6 +165,10 @@ export const frases: GameDef = mission({
       // the noun's picture or disclosing which wagon is next.
       const picture = (s: string) => {
         if (cut) return ""; // "yo" in "su-yo" is a sound, not "I"
+        if (s === "tengo") {
+          picWanted(pictureOf("regalo"));
+          return pictureOf("yo");
+        }
         const part = pieces(ph.es).find(p => p.es === s || p.es.endsWith(" " + s));
         const icon = part ? part.pic : pieces(s).find(p => p.es === s)?.pic;
         if (!icon || !isPic(icon)) return "";
@@ -270,6 +276,7 @@ export const frases: GameDef = mission({
         if (badge) {
           const left = x - w * 0.43;
           paintObject(g, q.picture, "train", left + badge / 2, center, h * .71, c.t, false);
+          if (q.s === "tengo") paintObject(g, pictureOf("regalo"), "train", left + badge*.78, center + h*.18, h*.45, c.t, false);
         }
         g.font = "900 40px system-ui";
         const room = w * 0.82 - badge;
@@ -547,7 +554,7 @@ export const frases: GameDef = mission({
           art(g, bell ? "e-gold" : "bell", x, y, 168);
         }
         g.restore();
-        if (ph.emoji && !wait) {
+        if (ph.emoji && (wait > 0 || c.hintOn || !c.pack?.sentences.length)) {
           const y = stage.wide ? stage.free + 64 : 160; // sideways under the word bar, which has two lines here
           const q = Math.max(1, squeeze(g)), w = 112 / q; // a square sign on every glass
           slab(g, 644 - w / 2, y, w, 112, "#6b452b", 16 / q);

@@ -90,6 +90,7 @@ export function table(c: GameCtx) {
     trail: Pt[] = [],
     coins: (Pt & { got: number })[] = [],
     embers: (Pt & { i: number })[] = [];
+  let calledAt = 0, missedSweeps = 0;
   let call: Round | undefined, gone: { i: number; age: number; ok: boolean } | undefined;
   const pace = () => (0.176 + level * 0.006) * (slow > 0 ? 0.72 : 1);
   function gate(i: number, when = t): Pt {
@@ -131,6 +132,8 @@ export function table(c: GameCtx) {
       cue("growl", 360, 0.76);
     }
     call = c.round(3);
+    calledAt = t;
+    missedSweeps = 0;
     // Change the physical feed after two successes from one tunnel, even
     // across misses. Keep the engine's options and their order untouched.
     shift = repeats >= 2 && call.options.indexOf(call.target) === lastHit ? 1 + Math.floor(Math.random()*2) : 0;
@@ -209,11 +212,13 @@ export function table(c: GameCtx) {
     const i = shot;
     shot = -1;
     if (i < 0) {
+      missedSweeps++;
       banked = true;
       cue("rim", to.x);
       return rebound(to.x, to.y);
     }
     if (swept(to.x)) {
+      missedSweeps++;
       cue("whip", to.x);
       c.fx.burst(to.x, to.y + 40, look.hide, 18);
       shake = 0.2;
@@ -502,6 +507,10 @@ export function table(c: GameCtx) {
         oval(g, p.x + Math.sin(i * 9 + t * 7) * f * 190, p.y + 20 + f * 400, 14 + f * 34, 14 + f * 34, i % 2 ? "#ff7a2a66" : "#ffd23c66");
       }
   }
+  // Demonstrate the existing tap-to-reserve control after missed sweeps.
+  // Every tunnel gets the same gesture. The dragon and timing still run.
+  const tapCue = () => !!call && !gone && !chosen(c) && !c.over &&
+    (missedSweeps >= 2 || t - calledAt >= 12);
   let dawn = 0;
   function draw(g: G) {
     g.save();
@@ -668,6 +677,12 @@ export function table(c: GameCtx) {
       ring(g, x, y, 39 + 8 * Math.sin(c.t * 6), "#fff4a8");
       ring(g, x, y, 49 + 8 * Math.sin(c.t * 6), "#ffdb6577");
     }
+    if (tapCue() && Math.sin(t * 3) > -0.5) {
+      for (let i = 0; i < 3; i++) {
+        const p = gate(i, t);
+        text(g, "👆", p.x, p.y + 69 + 6 * Math.sin(t * 6), 36, "#fff", "#203552");
+      }
+    }
     if (mode !== "won") dread(g, Math.max(red * 0.75, mode === "roll" && u > 0.9 ? 0.35 : 0));
     g.restore();
   }
@@ -702,7 +717,7 @@ export function table(c: GameCtx) {
       mode,
       side,
       u,
-      siege, shift,
+      siege, shift, tapCue: tapCue(),
       hp,
       ready: mode === "ready",
       lock: mode === "roll" ? lock() : -1,

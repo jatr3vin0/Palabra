@@ -42,7 +42,7 @@ function test(condition) {
       p.practice(w, false, 6);
       p.practice(w, true, 6);
     } else if (condition === "clean") p.practice(w, true, 6);
-    else p.shown.add(w.es); // actual eye handling in Meet.tsx
+    else p.help(w); // actual eye handling in Meet.tsx
   }
   tick(3600);
   const { s } = session(hosts[0], p);

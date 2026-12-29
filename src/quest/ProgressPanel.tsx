@@ -60,7 +60,7 @@ export function ProgressPanel({ wide, hero, play, onClose }: { wide: boolean; he
         <button data-units className={cell} onClick={()=>setPage("units")} aria-label="Niveles">
           <Art n="bookpile" px={92} />
           <span className="flex min-w-0 flex-1 flex-col gap-2 pb-2">
-            <span className="flex justify-between"><span className="text-amber-200">{now.cefr} · Palabras</span><span>{now.learned} / {goal}</span></span>
+            <span className="flex justify-between"><span className="text-amber-200">🎮 {now.cefr} · Palabras</span><span>{now.learned} / {goal}</span></span>
             <Meter value={now.learned} total={goal} />
           </span>
           <span>›</span>
