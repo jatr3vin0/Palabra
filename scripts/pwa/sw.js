@@ -10,6 +10,8 @@ const keep = async (name, url, r) => { try { await (await caches.open(name)).put
 const usable = (file, response) => {
   if (!response || response.status !== 200) return false;
   const type = response.headers.get("content-type") || "";
+  // Never save an HTML error page as a picture, recording or manifest.
+  if (file !== "/" && /(?:text\/html|application\/xhtml)/i.test(type)) return false;
   return file.endsWith(".js") ? /(?:java|ecma)script/i.test(type)
     : file.endsWith(".css") ? /^text\/css\b/i.test(type) : true;
 };
@@ -49,12 +51,23 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 /** What is kept of this address: this build's own copy, then the newest of the others. */
 async function kept(url) {
   const names = await caches.keys(), order = [SHELL, USED, ...names.filter((n) => n !== SHELL && n !== USED).reverse()];
-  for (const n of order) if (names.includes(n)) { const hit = await (await caches.open(n)).match(url); if (hit) return hit; }
+  for (const n of order) if (names.includes(n) && (n === AHEAD || /^(shell-|used-)/.test(n))) {
+    const hit = await (await caches.open(n)).match(url);
+    if (hit && (url === location.origin + "/" || usable(url, hit))) return hit;
+  }
 }
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
 const full = (url, cache = "default") => fetch(new Request(url, { credentials: "same-origin", cache })); // never a piece of a file: only whole files are kept
 async function first(url) { // network first: the list of recordings
-  const net = full(url).then((r) => { if (r.ok) void keep(SHELL, url, r.clone()); return r; });
+  const net = full(url, "no-cache").then(async (r) => {
+    if (usable(url, r)) {
+      try {
+        const data = await r.clone().json();
+        if (data?.clips?.narrator) { void keep(SHELL, url, r.clone()); return r; }
+      } catch (e) { /* incomplete delivery */ }
+    }
+    return r.ok ? new Response(null, { status: 502 }) : r;
+  });
   try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url)) || r; } catch (e) { return (await kept(url)) || net; }
 }
 async function page() { // the page: also network first, but only together with its program
@@ -66,10 +79,14 @@ async function page() { // the page: also network first, but only together with 
   try { await inTime(Promise.all(files.map(async (f) => { if (usable(f, await kept(f))) return; const a = await full(f); if (!usable(f, a)) throw new Error("not there"); const b = a.clone(); await a.arrayBuffer(); await keep(AHEAD, f, b); })), 8000); return r; } catch (e) { return mine; }
 }
 async function used(url) {
-  const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (hit) return hit;
+  const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (usable(url, hit)) return hit;
   // "no-cache": the site is asked whether this file changed. A recording keeps its name when it is made again, and without the question the browser handed out its own old copy, which then stayed for the whole build
   // (scripts/inspect/new-recording.cjs, 29 Dec 2026). The same file costs only a short answer (304).
-  try { const r = await full(url, "no-cache"); if (r.ok && r.status === 200) void keep(USED, url, r.clone()); return r.ok ? r : (await kept(url)) || r; } catch (e) { const old = await kept(url); if (old) return old; throw e; }
+  try {
+    const r = await full(url, "no-cache");
+    if (usable(url, r)) { void keep(USED, url, r.clone()); return r; }
+    return (await kept(url)) || (r.ok ? new Response(null, { status: 502 }) : r);
+  } catch (e) { const old = await kept(url); if (old) return old; throw e; }
 }
 /** An iPhone asks for sound piece by piece ("Range") and stays silent if it gets anything but that piece. */
 async function piece(req, r) {
