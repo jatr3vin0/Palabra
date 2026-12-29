@@ -55,7 +55,7 @@ A verdict means:
 | Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
 | Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
 | Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
-| Codex A | `codex-independent-A` `ee56f539469d0bcdac39b31a8fefcb67fdd9085a` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase |
+| Codex A | `codex-independent-A` `8425292c48a7eb6bde0419d850c743be4e48b4e4` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase |
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 

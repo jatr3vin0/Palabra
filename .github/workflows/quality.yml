@@ -54,8 +54,8 @@ jobs:
         with: { path: "~/.bun/install/cache", key: "bun-${{ hashFiles('bun.lock') }}" }
       - uses: actions/cache@v4
         with: { path: "~/.cache/ms-playwright", key: "browsers-1.63" }
-      - uses: actions/cache@v4
-        with: { path: .quality/evidence, key: "evidence-${{ matrix.shard }}-${{ github.sha }}", restore-keys: "evidence-${{ matrix.shard }}-" }
+      - uses: actions/cache/restore@v4
+        with: { path: .quality/evidence, key: "evidence-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_attempt }}", restore-keys: "evidence-${{ matrix.shard }}-" }
       - run: bun install --frozen-lockfile
       - run: python3 -m pip install --quiet pillow numpy
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
@@ -67,6 +67,9 @@ jobs:
         run: |
           if [ "${{ needs.plan.outputs.mode }}" = quick ]; then node quality/run.mjs quick ${{ github.event.before && '--since' || '' }} ${{ github.event.before }}
           else node quality/run.mjs ${{ needs.plan.outputs.mode }} --shard ${{ matrix.shard }}; fi
+      - uses: actions/cache/save@v4 # also when one check of this part was red: the green ones need not be played again while their program, pictures, sounds and test stay the same
+        if: always()
+        with: { path: .quality/evidence, key: "evidence-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_attempt }}" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "report-${{ steps.n.outputs.n }}", path: ".quality/runs/**\n!.quality/runs/**/site/**", include-hidden-files: true, retention-days: 14, if-no-files-found: ignore }

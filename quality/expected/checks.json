@@ -675,7 +675,8 @@
   "way-out": 330,
   "wild-fingers": 4,
   "wire-retry": 3,
-  "words": 5000
+  "words": 5000,
+  "screens-p": 85
  },
  "seconds": {
   "after-the-end": 2,
