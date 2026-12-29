@@ -4,7 +4,7 @@ STATUS: IN PROGRESS
 
 Starting production commit cb5114313fc8811db2dae185b7e0b58c53b890fd. First report d1329b19c9e68902fc3b43b926038d1e614b9397. Final code pending.
 
-Total findings 19. Verified repairs here 7 so far, further checks running.
+Total findings 19. Verified repairs here 9 so far, one partial, further checks running.
 
 Outstanding critical problems 09 and 18. Safeguard original child data before any restoration.
 
@@ -42,3 +42,13 @@ Commit 9566567a. Run bun "$P/victory.mts", node "$P/visual.cjs" review, bash "$P
 * 17 P2 · VERIFIED. games/brain.ts. A Bandejas miss cleared the prompt and failed to restore it when the correction ended. Restore the current order after arm time, without resetting the timer. All three misses including rotation regained both controls and all five trials kept the expected score after reload. Inspected the map and correction before and after at 360×640 and 741×323.
 * 16 P1 · engine.ts, games/brain.ts, QuestApp.tsx. Settle a decided win once at exit, hiding or pagehide. Also flag the completed board during the longer victory pauses of Parejas, Conecta and Bandejas. Never infer a win from the goal alone. 360 session-level exercises cover pending, unresolved boss, decided loss, decided win, elapsed win and celebration. Exit during parade and the final half-second retained 40 coins, one play, three stars and no independent hits in the two fully assisted challenges. The wait control agreed. Further controls below.
 * 13 follow-up. All three interrupted three-answer official exams and two controls reopened to initial teaching with no unintroduced test material among old words.
+
+## Album and reward repair
+
+9f942bd5 · engage/rewards.ts, engage/director.ts, engage/bridge.ts, QuestApp.tsx, EngageUI.tsx. Run bun "$P/album.mts", bash "$P/run.sh" second/sets.mts second/catalog.mts second/orders.mts second/finishSet.cjs, node "$P/check.cjs" catalog chest. Preserve both the shared receipt code and the card eligibility changes. Specifically move Worker 4's oweGear() call from director.checkSet into rewards.checkSet after the set marker is inserted, once. Keep Worker 4's addMiles with owed camp chests. Do not add a second gear credit at the call sites.
+
+* 11 P2 · Initialize the reward pool before processing saved chests or daily visits. Previously only gameplay wired it. Validate the same eligible missing slot in a cold daily and cold first chest.
+* 12 P2 · PARTIAL. Craft and daily bypassed set completion. The shared check now awards the plaque, points and miles exactly once across six craftable and 39 nonempty sets. All 39 first chests and 39 answer-drop controls kept their award. Missing equipment on craft, daily and direct drops still requires the shared gear delivery path above. Run bun "$P/integration.mts" and node "$P/check.cjs" gear. Keep these checks red on the isolated branch. 18 failed integration assertions cover 02, 05, 06 and 12, including ordinary unassisted earnings at the camp threshold.
+* 15 P2 · Sentence and order IDs could consume the first drop and count toward a title without any album slot. Validate both preferred and fallback IDs against the actual vocabulary. Leave an undeliverable guaranteed drop pending. Convert an existing inaccessible ph- or ord- card to the price of one craft once, retaining learning records and titles. No real card is removed. 5,000 real IDs accepted, 2,495 sentence candidates produced zero synthetic cards. At 99 cards only a genuine hundredth card earned the title. Fixtures check repeated migration and duplicate handling.
+
+Further proof for 10 and 16 on the combined build. Return after 7, 30 or 90 days showed all four pictures before the first question. Then one wrong answer left three box-four cards and exactly one box-two card marked retry after reload. Inspected upright and sideways. All three no-hint perfect runs kept 40 coins, three stars and one play after browser restart. Challenges were immediate exit, exit then rotation, and reload 483 ms before scheduled payment.
