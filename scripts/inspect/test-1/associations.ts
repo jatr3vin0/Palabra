@@ -36,9 +36,23 @@ for(const level of [1,5,10]){
  st.S().lines=[]
  const first=lessonFor("frases",{level})!.pack!
  const es=first.sentences[0].line.es
+ const before=first.words.map(w=>st.rec(w.id).right)
  first.sentence(es,true,true,4)
  first.sentence(es,false,false,4)
- assert.equal(st.S().lines!.length,0)
+ assert.deepEqual(st.S().lines,[es])
+ assert.deepEqual(first.words.map(w=>st.rec(w.id).right),before)
+ for(const outcome of ["miss","hint","forced"]) {
+  st.S().lines=[]
+  const starts=new Set<string>()
+  for(let n=0;n<8;n++){
+   const pack=lessonFor("frases",{level})!.pack!
+   starts.add(pack.sentences[0].line.es)
+   for(const {line} of pack.sentences)pack.sentence(line.es,outcome!=="miss",outcome==="hint",outcome==="forced"?1:4)
+  }
+  assert.equal(starts.size,8)
+ }
+ assert.deepEqual(first.words.map(w=>st.rec(w.id).right),before)
+ st.S().lines=[]
  for(let i=0;i<240;i++){
   for(const {line} of lessonFor("frases",{level})!.pack!.sentences)st.builtLine(line.es)
  }

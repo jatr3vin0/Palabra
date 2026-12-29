@@ -30,7 +30,7 @@ export type Save = {
   day?: string; // last local calendar day played (YYYY-MM-DD)
   streak?: number; // consecutive days played
   newDay?: string; // the last calendar day on which he met a new word
-  lines?: string[]; // sentences of the train he has built, the latest last
+  lines?: string[]; // train attempts in recency order, not evidence of credit
   road?: number; // (old free-walk road, unused)
   route?: number; // furthest station reached on the 41-station journey (0-based); words are unlocked up to here
   stops?: Record<string, number>; // station id → games won there (three open the road onward)
@@ -263,7 +263,7 @@ export function introduceForm(w: Word): void {
 export function metForms(): { id: string; es: string }[] {
   return Object.keys(M()).filter(id => BY_ID[id] && !isNew(rec(id))).flatMap(id => (M()[id].lesson ?? []).map(es => ({ id, es })));
 }
-/** The sentences of the train: the ones built longest ago come first, so it is not the same five for a year. */
+/** The sentences of the train: the ones attempted longest ago come first, so it is not the same five for a year. */
 export const lineAge = (es: string): number => (S().lines ?? []).indexOf(es);
 export function builtLine(es: string): void { S().lines = [...(S().lines ?? []).filter(x => x !== es), es]; commit(); }
 export function lessonRoom(): number {

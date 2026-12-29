@@ -99,7 +99,7 @@ function trainPack(room:number, allowance:number) {
     const line=sentenceOf(w.id);
     return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
   })];
-  // Sentences he has not built yet come first, then the ones he built longest ago.
+  // Unattempted lines come first, then the least recently attempted.
   const age=new Map((S().lines ?? []).map((es,i)=>[es,i]));
   candidates.sort((a,b)=>(age.get(a.es)??-1)-(age.get(b.es)??-1));
   for(const p of candidates) {

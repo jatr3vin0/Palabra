@@ -69,8 +69,10 @@ export class Pack {
   // A sentence built wrong costs its heart, but it does not say WHICH word he did not know: it takes nothing from the words
   // (before, one wrong order pushed three to six known words back to the start and stopped every new word).
   sentence(es: string, correct: boolean, assisted: boolean, choices: number) {
-    if (assisted || !correct || !this.forms.has(es)) return;
+    if (!this.forms.has(es)) return;
+    // Rotate even after a miss. Recency never grants mastery.
     builtLine(es);
+    if (assisted || !correct || choices === 1) return;
     for (const w of new Set(this.forms.get(es))) {
       if (this.charged.has(w.id) || this.missed.has(w.es)) continue;
       record(w.id, true, false, choices);
