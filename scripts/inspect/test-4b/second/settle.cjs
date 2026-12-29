@@ -4,6 +4,21 @@ const {launch,visit,fixture,boot,save,state,shot,reload,sleep,size}=require('./c
 const {equip,locate}=require('./light.cjs')
 const {touch}=require('./observe.cjs')
 const fs=require('fs')
+const engine=process.env.WEBKIT?1:0,replay=!!process.env.REPLAY
+const prefix=process.env.OUTPUT||'settle'
+async function replayAim(p,i){
+ const a=require('../../../../docs/test-evidence-4b/reader.json').actions[i][0]
+ let [x,y]=require('../cue.cjs').spots[a]
+ if(a===2){
+ const buf=await require('sharp')(await p.screenshot()).removeAlpha().raw().toBuffer(),tray=[]
+ for(let j=12;j<348;j++)for(let h=480;h<530;h++){
+ const k=(h*360+j)*3
+ if(buf[k+2]>135&&buf[k+1]>125)tray.push(j)
+ }
+ if(tray.length)x=tray[Math.floor(tray.length/2)]
+ }
+ return [a,x,y]
+}
 async function live(p){
  return p.evaluate(()=>{
  const c=__quest.session(),s=__quest.save()
@@ -12,15 +27,21 @@ async function live(p){
 }
 async function run(seed,mode){
  const path=fs.mkdtempSync('/tmp/p2-settle-')
- let c=await launch(0,0,path)
- const r={seed,mode,steps:[]}
+ let c=await launch(engine,0,path)
+ const r={seed,mode,replay,engine,steps:[]}
  try{
  let p=await visit(c.pages()[0])
- const s=await c.newCDPSession(p)
+ const s=engine?null:await c.newCDPSession(p)
  await fixture(p,1,0);await equip(p,5,0)
  await boot(p,'bandejas',1,seed);await sleep(p,1150)
  r.start=await state(p)
  for(let i=0;i<12;i++){
+ if(replay){
+ const a=await replayAim(p,i)
+ await p.touchscreen.tap(a[1],a[2]);r.steps.push(a)
+ if(i<11)await sleep(p,1680)
+ continue
+ }
  const hint=p.locator('[aria-label=Pista]')
  if(await hint.isVisible()&&await hint.isEnabled())await touch(p,'[aria-label=Pista]')
  let aim=[]
@@ -43,9 +64,10 @@ async function run(seed,mode){
  // has marked the session won. Do not use this to choose a game answer.
  await p.waitForFunction(()=>__quest.session()?.over,null,{timeout:9500})
  }
- if(seed===411&&mode==='exit')await shot(p,'settleLast')
+ if(seed===411&&mode==='exit')await shot(p,prefix+'Last')
+ if(mode==='wait')await p.waitForFunction(()=>document.body.dataset.screen==='result',null,{timeout:13000})
  r.last=await live(p)
- if(mode==='exit'||mode==='afterWin'){await p.touchscreen.tap(35,25);await sleep(p,230);await p.setViewportSize(size(3))}
+ if(mode==='exit'||mode==='afterWin'){await p.touchscreen.tap(35,25);await sleep(p,230);if(!process.env.STILL)await p.setViewportSize(size(3))}
  if(mode==='reload'){await reload(p)}
  if(mode==='freeze'){
  await s.send('Page.setWebLifecycleState',{state:'frozen'});await new Promise(f=>setTimeout(f,2500))
@@ -54,8 +76,8 @@ async function run(seed,mode){
  }
  r.early=await live(p)
  await sleep(p,3950);r.end=await state(p)
- if(seed===411)await shot(p,'settle-'+mode)
- await c.close();c=await launch(0,0,path);p=await visit(c.pages()[0])
+ if(seed===411&&prefix==="settle")await shot(p,prefix+'-'+mode)
+ await c.close();c=await launch(engine,0,path);p=await visit(c.pages()[0])
  await sleep(p,930);r.cold=await state(p)
  }catch(e){r.error=e.message.slice(0,146)}
  finally{await c.close();fs.rmSync(path,{recursive:true,force:true})}
