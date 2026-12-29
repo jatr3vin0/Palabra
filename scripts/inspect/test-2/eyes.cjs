@@ -4,7 +4,7 @@
 module.exports=function eyes(dictionary){
  const draw=CanvasRenderingContext2D.prototype.drawImage;
  const write=CanvasRenderingContext2D.prototype.fillText;
- const templates=[];
+ const templates=[],sprites=[];
  let drawings=0, frames=0, painted=[], letters=[], stamp=0;
  function next(t){stamp=t;frames++;requestAnimationFrame(next)}
  requestAnimationFrame(next);
@@ -27,6 +27,16 @@ module.exports=function eyes(dictionary){
  const point=(g,x,y)=>g.getTransform().transformPoint({x,y});
  CanvasRenderingContext2D.prototype.drawImage=function(im,...a){
   draw.call(this,im,...a);
+  if(this.canvas.isConnected&&this.globalAlpha>.8&&im instanceof HTMLImageElement){
+   // Edges of painted pipe caps and the centers of figures standing on a
+   // platform. No sprite name, source URL, hidden hitbox or game data.
+   const [x,y,w,h]=a.slice(-4);
+   if((a.length===8&&y===0)||(a.length===4&&Math.abs(y+h)<.01)){
+    sprites.push({stamp,g:this,edge:a.length===8,at:point(this,x+w/2,y),
+     foot:point(this,x+w/2,y+h),mid:point(this,x+w/2,y+h/2)});
+    if(sprites.length>180)sprites.splice(0,90);
+   }
+  }
   if(this.canvas.isConnected&&im instanceof HTMLCanvasElement&&([216,192].includes(im.width)||(im.width===128&&window.learningAudio))&&a.length===4&&this.globalAlpha>.55){
    drawings++;
    const [x,y,w,h]=a, inset=im.width===216?1/18:0;
@@ -37,7 +47,7 @@ module.exports=function eyes(dictionary){
  };
  CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...rest){
   write.call(this,s,x,y,...rest);
-  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[↑↓→⇣⋔━♨»](\s+[0-4]\/4)?$/.test(s))){
+  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[↑↓→⇣⇧↔⋔━♨»✦←](\s+[0-4]\/4)?$/.test(s))){
    letters.push({s,g:this,p:point(this,x,y),stamp});
    if(letters.length>160)letters.splice(0,80);
   }
@@ -51,8 +61,8 @@ module.exports=function eyes(dictionary){
       '#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
-      '#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
-   arcs.push({color:this.strokeStyle,g:this,p:point(this,x,y),stamp,
+      '#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
+   arcs.push({color:this.strokeStyle,sweep:Math.abs(rest[2]-rest[1]),g:this,p:point(this,x,y),stamp,
     side:point(this,x+rest[0],y),base:point(this,x,y+rest[0])});
    if(arcs.length>120)arcs.splice(0,60);
   }
@@ -63,7 +73,7 @@ module.exports=function eyes(dictionary){
   x=Math.round(r.left+x*r.width/g.canvas.width);y=Math.round(r.top+y*r.height/g.canvas.height);
   if(document.elementFromPoint(x,y)===g.canvas)return {x,y};
  }
- window.readGlass=()=>{
+ window.readGlass=(id)=>{
   const prompt=document.querySelector('[data-ask]'),goal=document.querySelector('[data-goal]');
   const ask=shown(prompt)?prompt.innerText.trim():'';
   const progress=shown(goal)?goal.innerText.match(/\d+\/\d+/)?.[0]:'';
@@ -93,7 +103,7 @@ module.exports=function eyes(dictionary){
   for(const e of document.querySelectorAll('#arcade-controls button,#pal-power'))if(shown(e)){
    const r=e.getBoundingClientRect();controls[e.dataset.dir||e.id]={x:r.left+r.width/2,y:r.top+r.height/2};
   }
-  const markers=arcs.filter(recent).map(({color,g,p,side,base})=>{
+  const markers=arcs.filter(recent).map(({color,g,p,side,base,sweep})=>{
    const xy=location(g,p.x,p.y);if(!xy)return;
    const w=Math.abs(side.x-p.x),h=Math.abs(base.y-p.y);
    if(w<1||h<1)return;
@@ -102,9 +112,21 @@ module.exports=function eyes(dictionary){
    let found=0;
    for(let i=0;i<data.length;i+=4){
     if(Math.abs(data[i]-ink[0])+Math.abs(data[i+1]-ink[1])+Math.abs(data[i+2]-ink[2])<54)found++;
-    if(found>6)return {color,...xy,r:Math.floor(w)};
+    if(found>6)return {color,...xy,r:Math.floor(w),sweep};
    }
   }).filter(Boolean);
-  return {ask,progress,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
+  const shapes=[];
+  if(['vuelo','nieve','pompas'].includes(id))
+   for(const {edge,at,foot,mid,g} of sprites.filter(recent)){
+    const pos=edge?at:mid,xy=location(g,pos.x,pos.y);
+    if(!xy||edge!==(id==='vuelo'))continue;
+    const pixels=g.getImageData(Math.round(mid.x)-4,Math.round(mid.y)-4,9,9).data;
+    let light=0,dark=255;
+    for(let i=0;i<pixels.length;i+=4){
+     light=Math.max(light,pixels[i]);dark=Math.min(dark,pixels[i]);
+    }
+    if(light-dark>=13)shapes.push({...xy,size:(foot.y-at.y)*g.canvas.getBoundingClientRect().height/g.canvas.height});
+   }
+  return {ask,progress,shapes,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
  };
 }

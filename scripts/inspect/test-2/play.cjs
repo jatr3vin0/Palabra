@@ -25,21 +25,55 @@ function decide(id,seen,mem,legacy){
    return;
   }
   if(id==='vuelo'){
+   const gaps=[];
+   for(const top of seen.shapes.filter(k=>k.size<0)){
+    const bottom=seen.shapes.find(k=>k.x===top.x&&k.size>0&&k.y>top.y);
+    if(bottom)gaps.push({x:top.x,y:(top.y+bottom.y)/2});
+   }
+   const gap=gaps.filter(k=>k.x>innerWidth*.20).sort((a,b)=>a.x-b.x)[0];
+   if(gap){
+    if(mem.gap&&gap.x<mem.gap.x+18&&now-mem.gap.at<1450)return;
+    mem.gap={...gap,at:now};return [gap,'through opening'];
+   }
    const ring=seen.markers.filter(k=>k.color==='#fff2ba'&&k.x>innerWidth*.19).sort((a,b)=>a.x-b.x)[0];
    if(ring&&(!mem.ring||now-mem.ring>740)){mem.ring=now;return [ring,'fly to ring']}
    if(mem.ring&&now-mem.ring<1680)return;
    mem.ring=now;return [{x:innerWidth*.4,y:innerHeight*.5},'flap'];
   }
+  if(id==='arcoiris'||id==='laberinto'){
+   const up=keys.find(k=>k.s==='⇧');
+   if(up)return [up,'ascend'];
+   if(id==='arcoiris'){
+    const beam=seen.markers.find(k=>k.color==='#fef7a5');
+    if(beam)return;
+    return [{x:innerWidth*pick([.55,.43,.62,.38]),y:innerHeight*.46},'cast'];
+   }
+  }
+  if(id==='nieve'||id==='pompas'){
+   const frozen=keys.find(k=>k.s==='↔');
+   if(frozen)return [frozen,'roll'];
+   const creature=seen.shapes.filter(k=>k.y>innerHeight*.26&&k.size>innerHeight*.04&&k.size<innerHeight*.18);
+   if(creature.length&&!seen.markers.some(k=>['#87f9ff','#ff7d46'].includes(k.color))){
+    if(now-(mem.hunt||0)<2300)return;
+    mem.hunt=now;return [pick(creature),'pursue figure'];
+   }
+  }
+  if(id==='bombas'){
+   const fuse=seen.markers.find(k=>k.color==='#ff7637'||k.color==='#ffef92');
+   if(fuse)return [pad[pick(['right','down','left','up'])],'evade'];
+   if(mem.n++%4===0&&pad.act)return [pad.act,'plant'];
+   return [{x:innerWidth*pick([.49,.63,.32,.46]),y:innerHeight*pick([.39,.57,.66])},'seek cover'];
+  }
   const marks={
    barriles:['#5ff9ef'],laberinto:['#ffda6a'],excava:['#ffd255','#87ffdd','#ffda67','#74fffe','#a8ffda'],
    serpiente:['#ffdf8a'],piramide:['#fff4a1','#fff693'],hamburguesa:['#ffdc64'],
-   defensor:['#ffea66','#ffdc5b','#e4a2ff','#ff3046'],justa:['#ffdb66','#ffe077'],
+   defensor:['#ffea66','#ffdc5b','#e4a2ff','#ff3046'],justa:['#ffdf54','#ff8e67','#ffdb66','#ffe077'],
    pompas:['#ff7d46','#87f9ff','#ff9253','#ff633d'],nieve:['#ffa05d','#9be4ff','#ffdf75'],
    neon:['#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67']
   };
   if(id==='defensor'&&seen.markers.some(a=>a.color==='#61fff6'))return;
   for(const color of marks[id]||[]){
-   const visible=seen.markers.filter(a=>a.color===color&&(id!=='neon'||a.r>16));
+   const visible=seen.markers.filter(a=>a.color===color&&(id!=='neon'||(a.r>10&&a.sweep>6.2)));
    if(visible.length&&(id!=='barriles'||progress==='8/8'))return [visible[0],'marker'];
   }
  }
@@ -49,18 +83,53 @@ function decide(id,seen,mem,legacy){
   return [pad.right,'approach',null,700];
  }
  if(!legacy&&id==='buscaminas'&&!match&&!icons.length){
+  const echo=seen.markers.find(a=>a.color==='#76ffe4');
+  if(echo)return [echo,'safe echo'];
   const beacon=seen.markers.find(a=>a.color==='#6dfff1'||a.color==='#ffda69');
   if(beacon)return [beacon,'beacon'];
   if(!mem.began){mem.began=now;return}
   if(now-mem.began>8000&&pad['pal-power']&&!mem.sweep){mem.sweep=1;return [pad['pal-power'],'sonar']}
-  const d=pick(['up','left','up','act','right','right','act','down','down','act']);
-  if(pad[d])return [pad[d],d];
-  return [{x:innerWidth*pick([.55,.37,.66,.28,.46]),y:innerHeight*pick([.46,.65,.56,.37])},'probe'];
+  const pos=(mem.n++*13)%36;
+  const portrait=innerWidth<innerHeight;
+  const x=portrait?innerWidth*(.132+pos%6*.1472):innerWidth*(.334+pos%6*.089);
+  const y=portrait?innerHeight*(.329+Math.floor(pos/6)*.07):innerHeight*(.35+Math.floor(pos/6)*.107);
+  return [{x,y},'probe'];
  }
  if(!legacy&&id==='empuja'){
+  if(window.observeDepot&&!icons.length&&ask.includes('▣')){
+   const board=observeDepot();
+   if(board){
+    if(keys.some(k=>k.s==='←'&&k.y>innerHeight*.63))return [board.undo,'undo'];
+    const key=JSON.stringify(board);
+    if(mem.map===key)mem.still++;else mem.still=0;
+    mem.map=key;
+    if(mem.still>4){mem.still=0;return [board.reset,'restart room']}
+    if(mem.stars&&mem.starGoal===progress&&board.stars.length<2)board.stars=mem.stars;
+    if(board.stars.length===2){mem.stars=board.stars;mem.starGoal=progress}
+    const move=crateMove(board);
+    if(move)return [pad[move],'route '+move];
+   }
+  }
   const targets=seen.markers.filter(a=>a.color==='#ffbb46'||a.color==='#56ebef');
   if(icons.length&&targets.length)mem.docks=targets;
-  if(!icons.length&&mem.docks?.length&&idle<10000)return [pick(mem.docks),'push'];
+  if(!icons.length&&mem.docks?.length){
+   const land=seen.markers.find(a=>a.color==='#008f7f');
+   if(land)return [land,'push to arrow'];
+   const undo=keys.find(k=>k.s==='←'&&k.y>innerHeight*.6);
+   if(undo)return [pad.act,'undo'];
+   if(now-(mem.push||0)<1350)return;
+   mem.push=now;
+   if(idle<19000)return [mem.docks[Math.floor(mem.n++/3)%mem.docks.length],'push'];
+   return [pad[pick(['left','up','right','up','left','down','right','act'])],'walk'];
+  }
+ }
+ if(!legacy&&id==='pildoras'&&!icons.length&&ask.includes('↓')){
+  const stop=pick([.3,.3,.68,.3,.52,.6,.45,.4]);
+  return [{x:innerWidth*.5,y:innerHeight*.415},'drag', {x:innerWidth*stop,y:innerHeight*.415},215];
+ }
+ if(!legacy&&id==='burbujas'){
+  const star=keys.find(k=>k.s==='✦'&&k.y<innerHeight*.7);
+  if(star&&(ask.includes('\n')||!icons.length||icons.length===1))return [star,'break seal'];
  }
  if(!legacy&&['bloques','pildoras','gemas','columnas'].includes(id)&&!icons.length&&pad.down){
   const d=pick(['down','left','left','down','right','right','down','up','down']);
@@ -225,6 +294,7 @@ async function run(b){
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
  if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
  await p.addInitScript(eyes,dict);
+ if(ids.includes('empuja'))await p.addInitScript(require('./crates.cjs'));
  await p.goto(env.QUEST_URL||'http://127.0.0.1:8212/');
  await p.waitForFunction(()=>window.__quest);
  await p.evaluate(async()=>{await reference();if(window.learningAudio)await learningAudio();__quest.closeAll();__quest.learn(0)});
@@ -255,11 +325,11 @@ async function run(b){
   let terminal=false,shot=false,lastProgress='',lastTap=0;
   const saved=new Set();
   while(Date.now()-start<+(env.SECONDS||160)*1000){
-   await p.waitForTimeout(550);
+   await p.waitForTimeout(id==='vuelo'?230:550);
    if(await p.evaluate(()=>document.body.dataset.screen==='result')){terminal=true;break}
    const t=+(0.001*(Date.now()-start)).toFixed(2);
    if(t<1.7)continue;
-   const seen=await p.evaluate(()=>readGlass());
+   const seen=await p.evaluate(id=>readGlass(id),id);
    if(env.HEAR)seen.audible=true;
    if(id==='frases')seen.translated=glossary.find(([en])=>seen.ask.toLowerCase().includes(en.toLowerCase()))?.[1];
    if(env.TRACE&&t<10)console.error(id,t,JSON.stringify(seen).slice(0,500));
@@ -280,9 +350,14 @@ async function run(b){
     const [k,why,second,ms]=action;
     if(k&&k.x>=0&&k.x<width&&k.y>=0&&k.y<height){
      if(cd&&ms){
-      const touchPoints=[k,second].filter(Boolean).map(({x,y},i)=>({id:i+1,x,y}));
+      const touchPoints=(why==='drag'?[k]:[k,second]).filter(Boolean).map(({x,y},i)=>({id:i+1,x,y}));
       await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints});
-      await p.waitForTimeout(ms);
+      if(why==='drag'){
+       for(let i=1;i<=6;i++){
+        await p.waitForTimeout(ms/6);
+        await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:k.x+(second.x-k.x)*i/6,y:k.y}]});
+       }
+      }else await p.waitForTimeout(ms);
       await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
      }else await p.touchscreen.tap(k.x,k.y);
      lastTap=t;
