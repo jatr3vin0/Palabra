@@ -105,9 +105,12 @@ class Ear:
         import json, torch; from huggingface_hub import hf_hub_download; from transformers import Wav2Vec2ForCTC
         self.torch = torch; v = json.load(open(hf_hub_download(self.REPO, "vocab.json"))); self.pad = v["<pad>"]; self.names = {i: p for p, i in v.items()}
         self.dev = device; self.model = Wav2Vec2ForCTC.from_pretrained(self.REPO).eval().to(device)
-    def hear(self, path):
+    def hear(self, path, quiet=0.0):
+        """the sounds of the clip; quiet: so many seconds of near silence before and after it (a sound at the very edge of a file is easily missed: "engo" for "tengo")"""
         import soundfile as sf, torchaudio.functional as AF
-        x, sr = sf.read(path); x = self.torch.tensor(x.mean(1) if x.ndim > 1 else x, dtype=self.torch.float32); x = AF.resample(x, sr, 16000); x = (x - x.mean()) / (x.std() + 1e-7)
+        x, sr = sf.read(path); x = self.torch.tensor(x.mean(1) if x.ndim > 1 else x, dtype=self.torch.float32); x = AF.resample(x, sr, 16000)
+        if quiet: g = self.torch.Generator().manual_seed(0); q = self.torch.randn(int(quiet * 16000), generator=g) * 1e-4; x = self.torch.cat([q, x, q])
+        x = (x - x.mean()) / (x.std() + 1e-7)
         with self.torch.no_grad(): self.P = self.model(x[None].to(self.dev)).logits[0].softmax(-1).cpu()
         q = self.P.argmax(-1).tolist(); self.at = [j for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i)]
         return " ".join(self.names[q[j]] for j in self.at)
@@ -124,6 +127,9 @@ class Ear:
         """after hear(): "" or what is missing of the line: its last vowel, or the end or beginning of a word"""
         e = self.ending(text); o = [f"the last vowel is not said ({e:.2f})"] if e is not None and e < VOWEL else []
         return "; ".join(o + [f"the {b} of {w} is missing" for w, b in clipped(text, heard)])
+    def edges(self, path, text):
+        """"" or what is wrong at the beginning or the end of the clip, heard with quiet around it"""
+        h = self.hear(path, .4); return "; ".join(x for x in (self.swallowed(text, h), front(text, h)) if x)
     def places(self, text, heard):
         """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
         two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
@@ -155,3 +161,17 @@ class Ear:
             k += 1
         seen = {c for c in got}
         return o + [("ch", words[w], "-") for c, (kind, _, w) in enumerate(E) if kind == "tʃ" and c not in seen]
+
+def front(text, heard):
+    """"" or what is wrong at the very beginning of the line: a sound that does not belong there ("es bueno ¿Cómo se juega?": the end of the voice sample ran into the line) or a first consonant that is
+    missing ("engo sed"). (Worker 1, 29 Dec 2026: "unclear opening", "stray onset".) Natural things are left out: a rolled r begins with a little knock, psicólogo has no p, guacamole begins like "wa", aunque like "on"."""
+    if re.search(r"\d", text): return ""
+    E, words, got = _match(text, heard); H = heard.split()
+    if not E or not got: return "nothing was heard" if E else ""
+    f = min(got); k = next((i for i, x in enumerate(H) if x[0] == got[f][0]), 0)
+    if f == 0:
+        s = [x for x in H[:k] if x[0] not in "ʔhɦ"]
+        return "" if not s or (E[0][0] == "r" and len(s) == 1 and s[0][0] in "pbtdkɡɾɹr") else "before the first word something else is said: " + " ".join(s)
+    lost = "".join(e[1] for e in E[:f]); w = words[E[0][2]]
+    if w.startswith(("ps", "ts", "gua", "hua", "hue", "aun", "aún", "mmm", "je")) or (f < len(E) and lost == E[f][1]): return ""
+    return f"the {lost!r} at the beginning of {w!r} is not said"
