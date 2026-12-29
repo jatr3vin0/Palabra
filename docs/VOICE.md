@@ -15,6 +15,13 @@ This is enforced by `scripts/voice-check.py --strict` (also `bun run voice:check
 3. Fix any `fallback` lines it lists (reword, or spell the word differently for pronunciation), rerun, commit the new clips + state file.
    `python3 scripts/voice-check.py --asr 50` re-verifies a random sample of what is actually shipped.
 
+## Recording without a special computer (GitHub, free; since 29 Dec 2026)
+1. Write the lines to be recorded into `scripts/voice-f5/to-record.json`: new lines with `python3 scripts/voice-f5/make_batch.py scripts/voice-f5/to-record.json`, recordings with a fault with `python3 scripts/voice-f5/again.py list scripts/voice-f5/to-record.json`.
+2. Commit and push. `.github/workflows/voice.yml` records them on ten computers with the same voice and checks each one with Whisper (about 40 seconds a line, 120 lines in a quarter of an hour).
+3. The takes come on a branch of their own: `git fetch origin voice-takes && git worktree add /tmp/takes origin/voice-takes`.
+4. `python scripts/voice-f5/again.py choose /tmp/takes --install` (in the F5 environment, `scripts/voice-f5/setup.sh`) listens to the old and the new take and keeps the better one. New lines: `python3 scripts/voice-f5/f5_install.py --out /tmp/takes`.
+5. `python scripts/voice-f5/listen.py measure && python scripts/voice-f5/listen.py join`, then `python3 scripts/voice-check.py --strict` must be green. A recording nobody listened to, or whose last vowel or first sound is missing, is red.
+
 ## Facts to know
 * Model: `jpgallegoar/F5-Spanish` — **CC-BY-NC 4.0 (non-commercial)**. Fine for a free app; if Palabra is ever sold, swap the engine before shipping
   (the pipeline is isolated in `scripts/voice-f5/`).

@@ -58,7 +58,7 @@ A test must not learn from the program what is right. The number of the games co
 
 ## On GitHub
 
-`.github/workflows/quality.yml`: QUICK on every push, FULL on eight computers for pull requests and for the lines `palabra-final-review`, `path-link` and `master`, DEEP every Sunday. The job **verdict** is red when a part is missing or came from another version. Pictures and output of the faults hang on the run as `report-…` for 14 days. In *Settings → Branches* the owner can make `verdict` a condition for joining. The Sunday run begins once this file is on the main line.
+`.github/workflows/quality.yml`: QUICK on every push, FULL on eight computers for pull requests and for the lines `palabra-final-review`, `path-link` and `master`, DEEP every Sunday on fourteen computers. `[full]` or `[deep]` in a commit message starts that mode on any line of work. The job **verdict** is red when a part is missing or came from another version. Pictures and output of the faults hang on the run as `report-…` for 14 days. In *Settings → Branches* the owner can make `verdict` a condition for joining. The Sunday run begins once this file is on the main line.
 
 ## What it cannot do
 

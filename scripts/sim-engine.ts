@@ -302,3 +302,14 @@ const writtenRecap=lessonFor("simon")!.pack!;
 assert.equal(writtenRecap.fresh.length,0);
 assert.deepEqual(new Set(writtenRecap.words.map(w=>w.es)),new Set(ink.map(w=>w.es)));
 console.log("Written-only return stays review-only");
+
+// Looking round a village, the armory or the album shows many words without asking one. They wait (parked) and must not take the places
+// of the new words: one look round the armory once stopped every new word for ever (family year, finding 7).
+{
+  st.resetAll(); st.setNoNew(false); st.beginPractice("simon",false); st.S().basics=1;
+  const before=st.lessonRoom();
+  for(const w of distinct(ALL_WORDS,60).slice(10,50)) st.markSeen(w.id);
+  assert(before>=4,"a beginner has room for new words");
+  assert(st.lessonRoom()>=before,`words that were only looked at take the places of the new words: ${before} before, ${st.lessonRoom()} after`);
+  console.log("OK looking round 40 words takes none of the",before,"places for new words");
+}

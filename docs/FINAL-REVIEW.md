@@ -46,7 +46,14 @@ A verdict means:
 
 | Part | Branch and commit | What it brought |
 |---|---|---|
-{WORKERS}
+| Before | `path-link` `cb5114313fc8811db2dae185b7e0b58c53b890fd` | The game of 28 December: 55 games, 41 stops, 5,010 words, worker 5's 430 word faults already repaired |
+| Worker 1 | `codex-test-1` `29023fe168cbd3e5dd8226de5af5e968b0dc5feb` | Every picture graded without its word; meanings, orders, exams; what may count as "learned"; four levels nobody could reach |
+| Worker 2 | `codex-test-2` `0911e8371507e06304b09331dad8fa84e367b9e8` | The 55 games in the hand: nothing under the thumb buttons, notices never over an answer, clearer goals in eleven games |
+| Worker 3 | `codex-test-3` `eaab8ba424134662a9cdffd9bdf10a7eaea875b3` | The 40 roads and all pages as seen on small, large and sideways phones |
+| Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
+| Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
+| Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
+| The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
 All of it lies on the branch `palabra-final-review`. No worker's branch was changed, nothing was forced, nothing went to `master`, nothing was released.
 

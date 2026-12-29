@@ -22,6 +22,7 @@ logic("approved-words", "words", "Every word, meaning and example sentence is th
 logic("self-test-runner", "tests", "The runner itself: a test that crashes, hangs, stops halfway, hides its faults or belongs to another build is never green", "node quality/selftest.mjs runner", { when: ["always"], uses: ["src"] , cases: undefined, limit: 120 });
 add("self-test-logic", "tests", "Old real faults put into a copy of the source are found by the checks without a browser", "node quality/selftest.mjs logic", { uses: ["src", "assets"], cases: undefined, limit: 900 });
 add("self-test-pages", "tests", "Old real faults put into a copy of the finished program are found by the checks that play it", "node quality/selftest.mjs pages", { cases: undefined, limit: 1500, when: ["tests"] });
+add("self-test-w4", "tests", "Worker 4: seven checks that once said \"all right\" to a broken program say so now (clock, second store, players, voice, help, memory, dark page)", `node ${I}/test-4/mislead.cjs`, { env: { PORT4: "{port}" }, cases: /^notices/gm, fails: /^(MISLEADING|UNDONE)\b.*/gm, limit: 1800, when: ["tests"] });
 
 // ---- teaching, words, rewards: no browser -----------------------------------------------------------------------------------------
 logic("types", "engine", "The program is free of type faults", "node_modules/.bin/tsc -p . --noEmit", { when: ["always"], cases: "exit" });

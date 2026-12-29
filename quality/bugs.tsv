@@ -34,4 +34,4 @@ B061	design road-scenes-taste	Games look or feel the same, dull or unclear	scree
 B062	eye-button-invisible	A thing that must be found cannot be seen	screens-* w3-town w3-games w2-first-row H04	
 B070	FY2 FY3 FY4 FY5 FY13 FY26 FY27 FY28 FY29 FY30 WC:roads road-2-landing road-28-lane	On a road a child is held for good, or falls back again and again	road-*-p road-*-l road-monkey family-year-*	
 B071	road-33-upper-figure village-target	A figure or thing on a road or in a village stands wrongly or is asked wrongly	w3-road w3-movement w3-town H04	
-B080	blind-check-* W4-C* check-in-no-list w1-0 tests-deaf WC:again	A test that is always green: it cannot turn red, is in no list, looks at nothing, or hears nothing	self-test-runner self-test-logic self-test-pages registry inventory	
+B080	blind-check-* W4-C* check-in-no-list w1-0 tests-deaf WC:again	A test that is always green: it cannot turn red, is in no list, looks at nothing, or hears nothing	self-test-runner self-test-logic self-test-pages self-test-w4 registry inventory	

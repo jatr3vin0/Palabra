@@ -30,6 +30,7 @@
   "full": [
    "self-test-logic",
    "self-test-pages",
+   "self-test-w4",
    "lessons-w1",
    "rewards-w4b",
    "rewards-join",
@@ -356,6 +357,13 @@
   "sim-engine": 44,
   "sim-journey": 0,
   "types": 37,
-  "words": 0
+  "words": 0,
+  "family-year-A": 9000,
+  "family-year-B": 9000,
+  "family-year-C": 9000,
+  "updates": 1500,
+  "self-test-pages": 700,
+  "self-test-logic": 500,
+  "self-test-w4": 700
  }
 }
