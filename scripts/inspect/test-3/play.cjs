@@ -28,6 +28,14 @@ const views={p:{width:375,height:560},l:{width:667,height:300}}
   await p.goto(process.env.QUEST_URL,{timeout:25000});await p.waitForFunction(()=>window.__quest,null,{timeout:15000})
   await p.evaluate(()=>__quest.fresh(3));await hub()
   const ids=await p.evaluate(()=>__quest.games)
+  for(const o of 'pl'){
+   await p.setViewportSize(views[o])
+   for(const n of [0,3,15,32]){
+    await p.evaluate(n=>{__quest.save().lv=Object.fromEntries(Array.from({length:n},(_,i)=>[Math.floor(i/4)+'-'+i%4,2]));__quest.launch('aventura')},n)
+    await shot(o+'-first-adv-'+n,550);await p.evaluate(()=>__quest.closeAll());await wait(110)
+   }
+  }
+  await p.setViewportSize(views.p)
   for(const id of ids){
     try{
      await visit(id)
@@ -50,7 +58,7 @@ const views={p:{width:375,height:560},l:{width:667,height:300}}
        await tap('[data-game]');await shot(key+'-entry',680)
        await hub();await visit(game);await shot(key+'-game',1250)
        if(await tap('[aria-label=Escuchar]'))await shot(key+'-sound')
-       if(await tap('[aria-label=Pista]'))await shot(key+'-hint')
+       if(await p.locator('[aria-label=Pista]:enabled').count()&&await tap('[aria-label=Pista]'))await shot(key+'-hint')
        await p.evaluate(win=>{const c=__quest.session();if(!c)return;if(win)c.progress=c.goal;c.finish(win)},i!==1)
        await shot(key+'-out',1850)
        for(let j=0;j<3;j++){
