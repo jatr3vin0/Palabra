@@ -251,20 +251,14 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   const lookup=(es:string)=>own.find(w=>w.es===es);
   const resolve=(es:string)=>pack ? pack.find(es) : lookup(es);
   warmPics(own.map(w=>w.emoji));
-  // Draw graded positions without replacement. Safe practice has its
-  // own draw so a lucky streak there cannot leave all the tests on one side.
-  const sides: number[] = [];
-  const side = () => {
-    if (!sides.length) sides.push(0, 0, 0, 1, 1, 1);
-    return sides.splice(Math.floor(Math.random() * sides.length), 1)[0];
-  };
-  const practiceSide = () => Math.floor(Math.random() * 2);
+  // An independently drawn side cannot be inferred by counting previous landings.
+  const side = () => Math.floor(Math.random() * 2);
   // Mirror the painted choices in their shuffled order, without exposing the answer.
   const signs: Sign[] = [], captions = new WeakMap<object, Sign>();
   const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
     const target = resolve(es);
     if (!target) return [];
-    const position = tried.has(target.id) || attempted(target) ? side : practiceSide;
+    const position = side;
     if (!isPic(target.emoji) || picFailed(target.emoji)) return written(target, position,own);
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && !picFailed(w.emoji) && distinctPictures(target, w);
     const prop = lookup(roadWord(other) || other.replace(/^@/, ""));

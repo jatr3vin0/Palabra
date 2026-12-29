@@ -11,3 +11,8 @@ Six model outputs (players, recall, credit, hour, transfer, exam) matched the ar
 * At day 365 the five/six/struggling profiles had oldest debts of 352/349/349 days and 67/154/84 ungraded introductions. The eight-year profile had 35 days and zero ungraded.
 * Six matched level-six runs with strong Spanish generated 18 contacts without steering (nine wrong), 18 flipper timing errors and 18 market slips charged to vocabulary. With fast controls, correct runs delivered 48/48 each in Flipper and Carrera, ~7 answers/minute, mean longest gaps 14.42/16.16 s and 238/145 coins total. Timing separates active simulated session time from correction freezes. Inter-answer gaps include movement and decisions, so they are an upper bound on uninterrupted action. Opening trace includes waiting, demonstration and scripted reaction time. These are proxies for pacing, not observations of enjoyment.
 
+
+## First pass
+
+Randomized the next visible unsolved target while leaving the other seats fixed. Exclude corrected and settled cards from the first-pass denominator. The original 12-card arrival strategy fell from 1,200/1,200 to 253/1,200 late hits. The new deck stress test completed 11,520 runs and 213,379 decisions including partial packs and final retries. Independent two-way road draws replace the countable 3+3 bag. Separate *hola/ola* and *casa/caza* in spoken choices.
+

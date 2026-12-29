@@ -68,6 +68,7 @@ export { st, Pack, lessonFor, assert };
 
 // Port of Meet.tsx:249–256,327–332,360–379,524–525,559–577.
 // The caller scores a response and returns {ok,guided?}; order and feedback are live.
+import { BackpackDeck } from "~/quest/backpack";
 import { shuffle } from "~/quest/draw";
 export function practice(pack, respond, randomNext = false) {
   const cards = pack.fresh;
@@ -88,31 +89,17 @@ export function practice(pack, respond, randomNext = false) {
     if (!ok) quiz.push(w);
   }
   if (pack.words.length <= cards.length) return;
-  const line = shuffle([...pack.review]),
-    seats = shuffle([...line, ...pack.words.filter((w) => !line.includes(w))].slice(0, 6));
+  const deckState = new BackpackDeck(pack);
+  const { line, seats } = deckState;
   for (let i = 0; i < line.length; i++) {
     assert(i < 2000);
-    if (randomNext) {
-      // experimental: shuffle future prompts within the window currently on screen
-      const j = pick(
-        line.flatMap((t, k) =>
-          k >= i && (i >= pack.review.length || k < pack.review.length) && seats.includes(t) ? [k] : [],
-        ),
-      );
-      [line[i], line[j]] = [line[j], line[i]];
-    }
-    const w = line[i],
-      n = seats.filter((t) => line.includes(t, i)).length;
+    const w = line[i], n = deckState.choices;
     assert(seats.includes(w));
     const { ok, guided } = respond("recap", w, [...seats], n, i);
     if (guided) pack.shown.add(w.es);
     else pack.practice(w, ok, n);
     if (!ok) line.push(w);
-    const rest = line.slice(i + 1);
-    const refill =
-      rest.find((t) => !seats.includes(t)) ??
-      (rest.includes(w) ? undefined : pack.words.find((t) => !seats.includes(t)));
-    if (refill) seats[seats.indexOf(w)] = refill;
+    deckState.advance(i);
   }
 }
 export const hosts = ["aviones", "escuadron", "vuelo", "misiles"];

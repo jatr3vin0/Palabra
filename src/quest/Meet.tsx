@@ -1,5 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "./observeSize";
+import { BackpackDeck } from "./backpack";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artPic, drawArt, drawBg, drawGround } from "./art";
@@ -520,11 +521,7 @@ export function SentenceCard({ line }: { line: string }) {
 
 // Keep the other five cards spatially stable while the caught one flies away.
 function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
-  const [deck]=useState(()=>{
-    const line=shuffle([...pack.review]);
-    const seats=shuffle([...line,...pack.words.filter(w=>!line.includes(w))].slice(0,6));
-    return {line,seats};
-  });
+  const [deck]=useState(()=>new BackpackDeck(pack));
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
   const [correcting,setCorrecting]=useState(false), [visual,setVisual]=useState(false), [late,setLate]=useState(false);
   const guided=useRef(false);
@@ -564,16 +561,12 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     const hit=w===word;
     if(guided.current||written.current) pack.shown.add(word.es);
     // A completed card stays visible as a distractor but can be ruled out.
-    else pack.practice(word,hit,seats.filter(t=>line.includes(t,step)).length);
+    else pack.practice(word,hit,deck.choices);
     if(!hit&&!written.current) line.push(word);
     setPicked(w);
     const next=()=>{
       if(step+1===line.length){finish();return;}
-      // The next word asked must always lie on the table. A missed word that comes back keeps its place until another asked word needs it:
-      // before, missing the LAST word took its picture away and asked for it for ever.
-      const rest=line.slice(step+1);
-      const refill=rest.find(t=>!seats.includes(t)) ?? (rest.includes(word) ? undefined : pack.words.find(t=>!seats.includes(t)));
-      if(refill && seats.includes(word)) seats[seats.indexOf(word)]=refill;
+      deck.advance(step);
       setPicked(undefined); setCorrecting(false); advance(step+1);
     };
     if(hit){
