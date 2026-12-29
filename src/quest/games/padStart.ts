@@ -20,8 +20,9 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   const root = document.createElement("div");
   root.id = "arcade-controls";
   root.dataset.game = id;
-  // A stacked rotate key covers the third feed rail on short portrait phones.
-  if (["bloques", "columnas", "gemas", "pildoras"].includes(id)) root.dataset.rails = "";
+  // A stacked action key covers the third feed rail or missile station
+  // on short portrait phones. Keep both actions in the bottom row.
+  if (["bloques", "columnas", "gemas", "pildoras", "misiles"].includes(id)) root.dataset.rails = "";
   const action: Record<string, string> = {
     bombas: "✦",
     piramide: "◆",

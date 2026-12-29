@@ -382,3 +382,9 @@ The short Simón trial stopped at one correct in each orientation. On the same h
 * Burbujas 8, three CSS pixels inside a tall label. Two right-side hits charged the bubble. One left-side hit went to the Right key and gave no credit. The key obscures part of the last line.
 * Selva 8, after the reading pause. The right edge of the lowest correct label sent 3/3 taps to Up. No score or correction. The other end of that same label also touches the action key.
 * Módulo 8, two pixels inside the bottom picture. Up intercepted 3/3. The ship went toward the middle instead of the pictured port. No credit by nine seconds of play on each trial.
+
+### Misiles · verified repair
+
+[Before](test-evidence-2/plate-original/station7.jsonl) · [after](test-evidence-2/plate-fixed/station.jsonl) · [regression](../scripts/inspect/test-2/station.cjs). The stacked fire button fired from the preselected middle station. At level 7, 375×560, three taps at (300, 395) on the correct picture lost one heart each. The prompts were derecha, izquierda and salta. With fire beside cycle, the same three requests at the same point gave three correct answers with all hearts intact. Rechecked the failure on the saved pre-repair production build. Retained the inconclusive level 8 selection attempt separately. It supplied no qualifying opening in 45 launches. Both comparison runs use level 7.
+
+[Five phone sizes](test-evidence-2/plate-fixed/pad.jsonl) · no intercepted answer content in 30/30 new WebKit scenes. [All ten levels twice](test-evidence-2/station-final/) · reviewed 20 renders, portrait and landscape level 7 WebKit tap-check both passed, 140/140 Chromium contract cases passed. Type check and production build passed. Only the portrait controls changed. Activation, word selection and rewards are unchanged.

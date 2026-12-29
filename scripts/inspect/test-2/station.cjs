@@ -8,6 +8,8 @@ fs.mkdirSync(out,{recursive:true});
  const b=await webkit.launch();
  try{
   const p=await b.newPage({viewport:{width:375,height:560},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  if(process.env.BASE_HTML)await p.route(process.env.QUEST_URL,r=>r.fulfill({path:process.env.BASE_HTML,contentType:'text/html'}));
+  const level=Number(process.env.LEVEL||7);
   await p.goto(process.env.QUEST_URL);
   await p.waitForFunction(()=>window.__quest);
   await p.evaluate(()=>{
@@ -16,10 +18,10 @@ fs.mkdirSync(out,{recursive:true});
   });
   let runs=0;
   for(let j=0;j<45&&runs<3;j++){
-   await p.evaluate(()=>{
+   await p.evaluate(level=>{
     const q=__quest;q.closeAll();window.recipient=null;
-    q.play('misiles',q.words.filter(w=>w.emoji).slice(0,36),undefined,8);
-   });
+    q.play('misiles',q.words.filter(w=>w.emoji).slice(0,36),undefined,level);
+   },level);
    await p.waitForFunction(()=>__quest.ready()&&__quest.plates().length===3&&__quest.session().scene.dbg().call);
    const right=await p.evaluate(()=>{
     const s=__quest.session().scene.dbg();
@@ -41,7 +43,7 @@ fs.mkdirSync(out,{recursive:true});
     const c=__quest.session();return {recipient:window.recipient,correct:c.correct,wrong:c.wrong,lives:c.lives};
    });
    await shot('result');
-   console.log(JSON.stringify({runs,launch:j+1,...visible,...result}));
+   console.log(JSON.stringify({level,runs,launch:j+1,...visible,...result}));
    if(result.recipient!=='CANVAS'||result.wrong||result.correct!==1)process.exitCode=1;
   }
   if(runs!==3)throw Error('Not enough right calls');
