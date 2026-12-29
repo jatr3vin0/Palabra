@@ -180,6 +180,9 @@ def front(text, heard):
     missing ("engo sed"). (Worker 1, 29 Dec 2026: "unclear opening", "stray onset".) Natural things are left out: a rolled r begins with a little knock, psicólogo has no p, guacamole begins like "wa", aunque like "on"."""
     if re.search(r"\d", text): return ""
     E, words, got = _match(text, heard); H = heard.split()
+    # THE FIRST VOWEL, when the line begins with one ("Él es" came out as "ol es", "empuja" as "impuja", "Ayuda" as "eyuda"; 170 lines, 29 Dec 2026). Left out: "aunque" sounds like "on", and hielo, hueso begin like ye, we.
+    a = re.search(r"\w+", text); a = a.group(0) if a else ""; c = a.lower().lstrip("h").translate(str.maketrans("áéíóú", "aeiou")); v = c[:1] if c[:1] in tuple("aeiou") and not re.match(r"au[n]|[iu][aeo]", c) else ""
+    if v and H and next((x[0] for x in H if x[0] not in "ʔhɦ"), "") not in tuple({"a": "aɐʌɑæə", "e": "eɛə", "i": "iɪj", "o": "oɔ", "u": "uʊw"}[v]): return f"the {v!r} at the beginning of {a!r} is not said (heard {' '.join(H[:4])!r})"
     if not E or not got: return "nothing was heard" if E else ""
     f = min(got); k = next((i for i, x in enumerate(H) if x[0] == got[f][0]), 0)
     if f == 0:
