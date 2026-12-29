@@ -102,7 +102,7 @@ try {
         const sliced=piece.join()==="206,audio/mpeg,13";
         console.log(sliced?"ok":"BAD",name,i,"offline range",piece.join());
         if(!sliced)process.exitCode=1;
-        for(mode of ["ok","partial","zero","portal","cut","complete","offline","ok"]){
+        for(mode of ["ok","partial","zero","portal","cut","complete","offline","reconnected"]){
           await p.goto(url,{waitUntil:"domcontentloaded"});
           const actual=await p.evaluate(()=>document.querySelector('script[type="module"]')?.getAttribute("src")||document.title);
           let coins=0;

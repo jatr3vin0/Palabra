@@ -88,8 +88,17 @@ try {
         check(!attempted && results[0]===15 && results[1]===217,
           "late switch cannot spend an outdated balance",{attempted,results});
         if(process.env.SNAP){
+          await p.bringToFront();
           await p.evaluate(()=>{__quest.hub();__quest.closeAll();});
           await p.waitForSelector("[data-who]");
+          // WebKit can paint the controls while the map's tab is still
+          // in the background. Capture the first actual painted scene.
+          await p.waitForFunction(()=>{
+            const canvas=[...document.querySelectorAll("canvas")].sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+            if(!canvas?.width || !canvas.height)return false;
+            const row=canvas.getContext("2d").getImageData(0,Math.floor(canvas.height/2),canvas.width,1);
+            return new Set(new Uint32Array(row.data.buffer)).size>12;
+          });
           await p.screenshot({path:join(process.env.SNAP,name+"-reloaded-"+i+".jpg")});
         }
         await ctx.close();

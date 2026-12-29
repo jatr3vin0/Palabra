@@ -68,3 +68,9 @@ B126	buttons-tell	Who only compared the printed buttons with the green answers b
 B127	helped-return	Help, practice or a correction in between was forgotten: the word still counted as remembered after 14 days	learning-evidence	Codex B round 3
 B128	lost-command cached-neighbour	A taught command that is spelled like a noun (lanza, ayuda) never came back for practice; an old comparison of two words was kept for another child or another word	learning-evidence learning-scenes	Codex B round 3
 B129	armed-flip	A shot of the flipper that was already used let the next ball fall while nobody touched the screen	learning-scenes	Codex B round 3
+B130	pending-group local-recovery	A small edit could outlive only half of a reward while its recovery note could not fit	independent-handoff independent-storage	Engineering A handoff
+B131	refund-replay	A superseded recovery note could charge a refunded purchase again on the next opening	independent-handoff	Engineering A handoff
+B132	installed-road	The installed worker stripped the road loader's new retry address and served the same broken program	independent-update dark-page	Engineering A handoff
+B133	partial-shell	Nonempty damaged code could replace an installation or keep the next page blank even after repair	independent-update updates pwa	Engineering A handoff
+B134	media-overlap	Simultaneous ranges and picture requests downloaded the same file repeatedly	independent-update	Engineering A handoff
+B135	doubled-browser	Another run of one engine or a repeated result could stand in for missing browser coverage	independent-handoff independent-update	Engineering A handoff
