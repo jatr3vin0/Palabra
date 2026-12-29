@@ -5,6 +5,7 @@
 //   when     the areas whose change makes it necessary in QUICK (default: its own area). "always" = in every QUICK run
 //   mode     quick < full < deep: the first mode in which it always runs
 //   uses     what it depends on, for reusing an old result: src (source), program / pictures / sounds (the finished build), assets (recordings and paintings as files), roads (source of the 40 roads)
+//   inputs   additional files or directories read through computed names or shell loops
 //   cases    how its cases are counted in the output (default: the lines "ok"); the number it must reach stands in quality/expected/checks.json
 //   end      what must stand in the output when it came to its end          fails  what counts as a fault, also when it ends with 0
 //   verify   (text, expected) => what is wrong ("" = nothing)                alone  it measures time: nothing else runs beside it
@@ -17,9 +18,9 @@ const last = (text, re) => { let r = null; for (const m of text.matchAll(re)) r 
 // ---- the system itself, and what must exist --------------------------------------------------------------------------------------
 logic("inventory", "words", "Every game, level, road, stop, exam, word, spoken line and recording that must exist exists, exactly once", "node quality/run.mjs own inventory", { when: ["always"], uses: ["src", "assets"], cases: /^ok .*?(\d+) of/gm });
 logic("registry", "tests", "Every old fault has a permanent check or a line for a person's eyes, and every check it names exists", "node quality/run.mjs own registry", { when: ["always"], cases: /^ok .*?(\d+)/gm });
-logic("approved-pictures", "pictures", "Every picture of a word is the very painting somebody has looked at, and the picture sheet shows that painting", "python3 quality/approve.py check pictures", { when: ["always"], uses: ["src", "assets"], cases: /^ok .*?(\d+)/gm, review: true });
+logic("approved-pictures", "pictures", "Every picture of a word is the very painting somebody has looked at, and the picture sheet shows that painting", "python3 quality/approve.py check pictures", { inputs: ["quality/approved/pictures.tsv"], when: ["always"], uses: ["src", "assets"], cases: /^ok .*?(\d+)/gm, review: true });
 logic("picture-prints", "pictures", "Every sheet of word pictures, small signs and road signs is one the game accepts", "python3 scripts/inspect/road-fingerprints.py --check", { when: ["always"], uses: ["src", "assets"], cases: /^ok (\d+) sheets/gm });
-logic("approved-words", "words", "Every word, meaning and example sentence is the one somebody has read", "python3 quality/approve.py check words", { when: ["always"], cases: /^ok .*?(\d+)/gm, review: true });
+logic("approved-words", "words", "Every word, meaning and example sentence is the one somebody has read", "python3 quality/approve.py check words", { inputs: ["quality/approved/words.tsv"], when: ["always"], cases: /^ok .*?(\d+)/gm, review: true });
 logic("self-test-runner", "tests", "The runner itself: a test that crashes, hangs, stops halfway, hides its faults or belongs to another build is never green", "node quality/selftest.mjs runner", { when: ["always"], uses: ["src"] , cases: undefined, limit: 120 });
 add("self-test-logic", "tests", "Old real faults put into a copy of the source are found by the checks without a browser", "node quality/selftest.mjs logic", { uses: ["src", "assets"], cases: undefined, limit: 3000 });
 add("self-test-pages", "tests", "Old real faults put into a copy of the finished program are found by the checks that play it", "node quality/selftest.mjs pages", { cases: undefined, limit: 1500, when: ["tests"] });
@@ -55,7 +56,7 @@ logic("ghost-cards", "teaching", "No chest gives a card that the album cannot sh
 logic("bank", "teaching", "The round before a game holds every word the game will ask", "bun scripts/qa/backpack-bank.cjs", {});
 logic("save-heal", "saving", "A damaged or older save is healed without losing words, coins or gear", "bun scripts/inspect/test-4/heal.ts", { when: ["saving", "teaching"] });
 logic("lessons-w1", "teaching", "Worker 1: credit only for what was asked, look-alikes apart, 45 orders with their right meaning, all 550 levels can be reached", "bash scripts/inspect/test-1/check-repairs.sh", { limit: 600, mode: "full", uses: ["src", "assets"], end: /SUITE COMPLETE/, when: ["teaching", "words"] });
-logic("rewards-w4b", "teaching", "Worker 4B: exams, album, prices, collections and credit follow their rules", `bash ${T}/repair/suite.sh`, { mode: "full", limit: 600, cases: /(\d+) verified cases/g, end: /catalog \d+ verified/, when: ["teaching"] });
+logic("rewards-w4b", "teaching", "Worker 4B: exams, album, prices, collections and credit follow their rules", `bash ${T}/repair/suite.sh`, { inputs: [T], mode: "full", limit: 600, cases: /(\d+) verified cases/g, end: /catalog \d+ verified/, when: ["teaching"] });
 logic("rewards-join", "teaching", "Worker 4B: the same rules hold after joining all the workers", `bun ${T}/repair/integration.mts`, { mode: "full", cases: / verified$/gm, when: ["teaching"] });
 logic("rules-w3", "roads", "Worker 3: directions and signs mean what they show", "bun scripts/inspect/test-3/rules.cjs", { mode: "full", when: ["roads", "words"] });
 logic("voice", "voice", "Every spoken line has a checked recording of this very text, with the right strong syllable and its whole ending", "python3 scripts/voice-check.py --strict", { when: ["voice", "words"], uses: ["src", "assets"], cases: /listened to for swallowed ends: (\d+) of/g, end: /, 0 with a missing vowel/, limit: 900 });
@@ -84,7 +85,16 @@ add("wire-retry", "games", "Conecta: after a miss the word can be heard again", 
 add("train-cue", "games", "Frases: two wagons never sound alike", `node ${I}/family/train-cue.cjs {out}`, { cases: /"wrong":0/g });
 add("pwa", "offline", "The game can be installed, plays without signal, and a better recording reaches the player", `node ${I}/pwa.cjs {ownsite} 8216`, { end: /PWA: 0 with/, uses: ["program", "pictures", "sounds"], when: ["offline", "voice"], port: 8216 });
 add("new-recording", "offline", "A recording made again reaches a phone that has the old one", `node ${I}/new-recording.cjs {site}`, { cases: /^ok \{/gm, end: /installed: true,\s+updated: true,[\s\S]*after: \[ \d+, \d+, \d+ \]/, when: ["offline", "voice"], port: 8238, uses: ["program","sounds"] });
-for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games and 8 roads look as a person approved them, ${v === "p" ? "upright" : "sideways"}; none is empty`, `node quality/screens.cjs check ${v}`, { cases: /^ok /gm, review: true, limit: 900, when: ["pages", "pictures", "games", "roads", "engine"] });
+// A duplicated screenshot cannot replace a screen of the other size.
+const screenCoverage = orientation => (text, expected) => {
+  const missing = new Set([...expected.fixedScreens, ...expected.games.map(id=>"game-"+id)]
+    .map(name=>name+"-"+orientation));
+  for (const [,name] of text.matchAll(/^ok +([^ ]+) /gm)) {
+    if (!missing.delete(name.replace(":","-"))) return "Unexpected or duplicate screen "+name;
+  }
+  if (missing.size) return "Missing screens "+[...missing].join(", ");
+};
+for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games and 8 roads look as a person approved them, ${v === "p" ? "upright" : "sideways"}; none is empty`, `node quality/screens.cjs check ${v}`, { verify: screenCoverage(v), inputs: ["quality/approved/screens.tsv", "quality/approved/screens", "quality/expected/things.json", "quality/fonts.conf"], cases: /^ok /gm, review: true, limit: 900, when: ["pages", "pictures", "games", "roads", "engine"] });
 add("exam-look", "pages", "The exam shows its whole question, both ways and on a small phone", `node ${I}/exam-look.cjs`, { cases: /then: result/g });
 add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { when: ["pages", "teaching"] });
 for (const who of ["new", "good", "struggling", "month"]) add(`backpack-paths-${who}`, "roads", `Before every one of the 40 roads each word is shown, and the road asks no other (${who === "month" ? "a child that comes back after a month" : who === "new" ? "a new child" : who + " learner"})`, `node scripts/qa/backpack-paths.cjs ${who}`, { limit: 900, when: ["roads", "teaching"], cases: /"pass":true/g });
@@ -108,7 +118,7 @@ add("w3-papers", "words", "Every written paper is spoken and readable", `node ${
 for (const [f, a, p] of [["storage", "saving", "The save survives a full, broken or blocked store"], ["damaged", "saving", "67 kinds of damage: the fullest copy comes back"], ["players", "saving", "Fifteen ways to mix up children: none works"], ["clock-rewards", "saving", "The clock cannot be used for gifts"], ["transactions", "saving", "Buying and winning count exactly once, also when the app is closed in the middle"], ["prefix", "saving", "Test builds and the real game never share a save"], ["network", "offline", "Slow, broken and missing network"], ["more", "saving", "Two windows, private mode, old programs"], ["turned", "engine", "Turning the phone in every page"], ["fewwords", "teaching", "Every game can be played with only a few known words"], ["performance", "engine", "Starts and plays quickly enough"]])
   add(`w4-${f}`, a, p, `node ${I}/test-4/${f}.cjs`, { env: { PORT4: "{port}" }, end: / 0 faults, 0 not finished/, limit: 900, when: [a, ...(f === "transactions" ? ["teaching"] : [])], alone: f === "performance" });
 for (const s of [27, 34]) add(`journeys-${s}`, "saving", "Mixed journeys: exam, switch of player, loss of signal, second window, wrong clock, in one go", `node ${I}/test-4/combined.cjs`, { env: { SEEDS: `${s}-${s + 6}`, LEN: "40", PORT4: "{port}" }, end: / 0 faults, 0 not finished/, limit: 1500, when: ["saving", "teaching"] });
-add("rewards-pages", "teaching", "Worker 4B: rollback, return, exam, collections, gifts, identity, rescue and late store, played on the pages", "bash quality/suites/rewards.sh {out}", { limit: 1800, when: ["teaching", "saving"], uses: ["program", "pictures", "src"] });
+add("rewards-pages", "teaching", "Worker 4B: rollback, return, exam, collections, gifts, identity, rescue and late store, played on the pages", "bash quality/suites/rewards.sh {out}", { inputs: [T], limit: 1800, when: ["teaching", "saving"], uses: ["program", "pictures", "src"] });
 
 // ---- worker 2: what the thumbs and eyes need --------------------------------------------------------------------------------------
 const W2 = [["fuse", "Empuja: the fuse gives the time it shows"], ["notices", "A notice never covers an answer"], ["long-card", "Long words fit their card"], ["margins", "Nothing that must be read lies under the thumb buttons"], ["reach", "Every answer can be reached"], ["ferry", "The raft lands where it is painted"], ["lock", "A caught answer stays caught"], ["rails", "Barriles: the rails lead where they are painted"], ["guard-frame", "The spent piece of armor flashes in the first frame"], ["road-guard", "The same on the roads"], ["race", "Carrera: both bars tell the truth"], ["evade", "The enemies can be avoided"]];
@@ -172,24 +182,72 @@ export const games = (ids, quick = false) => ids.flatMap((g) => ["p", "l"].map((
 export const roads = (n) => [...Array(n)].flatMap((_, i) => ["393x750", "741x323"].map((z) => ({ id: `road-${i + 1}-${z === "393x750" ? "p" : "l"}`, road: i + 1, area: "roads", proves: `Road ${i + 1}, ${z === "393x750" ? "upright" : "sideways"}: a child that follows the voice comes from the start to the end`, cmd: `node scripts/final/road.cjs ${i + 1} ${z} 0.15 1`, mode: "full", uses: ["program", "pictures"], limit: 400, when: ["roads", "engine"], cases: / WON /g, end: / WON /, pool: "road" })));
 
 // ---- deep: long, random, many combinations ----------------------------------------------------------------------------------------
-add("updates", "offline", "From the real older programs v02 to v07 to today's: nothing is lost, with and without signal", "bash quality/suites/updates.sh {ownsite} {out}", {
-  mode: "deep", limit: 3000, end: / 0 faults, 0 not finished/, when: ["saving", "offline"], env: { PORT4: "{port}" },
-  verify: text => {
-    const saved = text.split("\n").filter(line => /^ok\s+\[save-v/.test(line));
-    for (const v of ["v02","v03","v04","v05","v06","v07"]) {
-      for (const point of ["a third of the road","one stop before the end","complete, every word"]) {
-        const label = "[save-" + v + "] " + v + ", " + point + ":";
-        if (!saved.some(line => line.includes(label))) return "Missing migration " + label;
-      }
+// A console line per migration is insufficient if the requested journey
+// was never saved, or the second window still runs the old program.
+function verifyUpdates(text) {
+  const rows = text.split("\n").filter(s=>/^ok\s+\[/.test(s)).map(s=>s.replace(/^ok\s+/,"").trim());
+  const count = prefix => rows.filter(s=>s.startsWith(prefix)).length;
+  for (const v of ["v02","v03","v04","v05","v06","v07"]) {
+    for (const [point,route] of [["a third of the road",12],["one stop before the end",39],["complete, every word",40]]) {
+      const label = "[save-" + v + "] " + v + ", " + point + ":";
+      const row = rows.find(s=>s.startsWith(label));
+      if (count(label)!==1) return "Missing or repeated migration " + label;
+      if (!/own card [1-9]\d* -> [1-9]\d*, words forgotten 0, coins 4321 -> \d+/.test(row) ||
+          !row.includes("road "+route+" -> "+route+", armor 10 -> ")) return "Invalid migration state " + label;
     }
-  },
+  }
+  for (const name of ["game","lesson","armory","exam","road","who plays"]) {
+    const label = "[plain] the update comes in the middle: "+name+" coins 3333 -> ";
+    if (count(label)!==1 || !rows.find(s=>s.startsWith(label)).endsWith("second new")) return "Missing stable update for "+name;
+  }
+  for (const v of ["v07","v06","now"]) {
+    if (count("[twotabs] old window of "+v+" next to the new program: the newer progress stays new window NEW,")!==1 ||
+        count("[oldagain] "+v+":")!==1) return "Missing update version "+v;
+  }
+  for (const v of ["v07","now"]) {
+    const start = "[halfway] "+v+": update half loaded, then no signal";
+    if (count(start+":")!==1 || count(start+", and the browser's own cache was cleaned:")!==1 ||
+        count("[fullcache] "+v+": 200000 bytes")!==1 ||
+        count("[fullcache] "+v+": … and without signal")!==(v==="now"?2:1)) return "Missing offline update "+v;
+  }
+  if (count("[halfway] …and the road onward can be walked opens")!==4 ||
+      count("[fullcache] now: 1000 bytes")!==1) return "Missing road or cache recovery";
+  const once = ["[halfback]", "[copyhelps]", "[half] half an upload: the program is missing",
+    "[half] half an upload: the program comes after",
+    ...["up","side"].flatMap(v=>["the program is missing","as soon as","the sign is gone"].map(s=>"[noprogram] "+v+": "+s)),
+    ...["small store newer","only the second room coins","only the second room,","the note is missing"].map(s=>"[conflict] both stores: "+s)];
+  for (const prefix of once) if (count(prefix)!==1) return "Missing or repeated "+prefix;
+}
+add("updates", "offline", "From the real older programs v02 to v07 to today's: nothing is lost, with and without signal", "bash quality/suites/updates.sh {ownsite} {out}", {
+  inputs: ["scripts/inspect/test-4"], mode: "deep", limit: 3000, end: / 0 faults, 0 not finished/, when: ["saving", "offline"], env: { PORT4: "{port}" },
+  verify: verifyUpdates,
 });
-for (const f of ["A", "B", "C"]) add(`family-year-${f}`, "teaching", `A year with phone ${f} of the family: nobody gets stuck, words keep coming, nothing is lost`, `node ${I}/family-year.cjs ${f} 365`, { mode: "deep", limit: 28800, cases: /day (\d+)/g, fails: /^.*\bFAULT\b.*/gm, verify: (t) => (/day 36[0-5]/.test(t) ? "" : "the year did not come to its end") });
+
+// Count five-day checkpoints, not the sum 5 + 10 + ... + 365. The
+// simulator can advance the calendar even when a filter excludes everyone.
+const families = { A:["five","adult"], B:["six","teen"], C:["eight"] };
+for (const [phone,players] of Object.entries(families)) add("family-year-"+phone, "teaching",
+  "A year with phone "+phone+" of the family: nobody gets stuck, words keep coming, nothing is lost",
+  "node "+I+"/family-year.cjs "+phone+" 365", {
+    mode:"deep", limit:28800, cases:/^[ABC] day \d+ /gm, fails:/^.*\bFAULT\b.*/gm,
+    verify: text => {
+      const rows=text.trim().split("\n").map(s=>s.trim()).filter(s=>/^[ABC] (day |END )/.test(s));
+      if (rows.length!==74 || rows.at(-1)!==phone+" END []") return "Missing or unclean end of year for "+phone;
+      let total=0;
+      for (let i=0;i<73;i++) {
+        const prefix=phone+" day "+(i+1)*5+" ", games=/ (\d+) games \d+ s$/.exec(rows[i]);
+        if (!rows[i].startsWith(prefix) || !games || Number(games[1])<total) return "Missing or out of order: "+prefix;
+        total=Number(games[1]);
+      }
+      if (!total) return "No games played on "+phone;
+      for (const player of players) if (!rows[72].includes(player+": stop ")) return "Missing family member "+player;
+    }
+  });
 add("wild-fingers", "engine", "Random touches, turning, sleeping and going back on four phones, four minutes each: nothing breaks, nothing shrinks, there is always a way back to the map", "bash quality/suites/wild.sh {out}", { mode: "deep", limit: 1500, cases: /^\d+x\d+ seed \d+ stop \d+: 0 faults/gm, fails: /^(FAULT|CRASH|\d+x\d+ seed \d+ stop \d+: [1-9]).*/gm, when: ["engine", "pages"] });
 add("road-monkey", "roads", "Random thumbs on the roads: nobody is ever held for good", `node ${I}/road-monkey.cjs`, { mode: "deep", limit: 3000, cases: /^MONKEY .* PASS/gm, fails: /^MONKEY .* FAIL.*/gm, when: ["roads"] });
 // Learning faults from the second independent review (Codex B, docs/LEARNING-REPAIRS.md).
-logic("learning-evidence", "teaching", "Only an independent choice counts as learned, both waiting lines of old words get their turn, and an exam cannot be copied from the last one", "bash scripts/inspect/learning/check.sh", { uses: ["src", "assets"], when: ["teaching", "words", "roads", "saving"], cases: /^ok /gm, end: /Learning checks complete/, limit: 480 });
-add("learning-scenes", "teaching", "Help, actions, cargo, retakes and arcade controls never turn into false evidence of learning", "bash scripts/inspect/learning/scenes.sh {out}", { uses: ["program", "pictures", "sounds"], when: ["teaching", "engine", "roads"], cases: /^ok /gm, end: /Learning scenes complete/, alone: true, limit: 1800 });
+logic("learning-evidence", "teaching", "Only an independent choice counts as learned, both waiting lines of old words get their turn, and an exam cannot be copied from the last one", "bash scripts/inspect/learning/check.sh", { inputs: ["scripts/inspect/learning", "scripts/inspect/independent-b"], uses: ["src", "assets"], when: ["teaching", "words", "roads", "saving"], cases: /^ok /gm, end: /Learning checks complete/, limit: 480 });
+add("learning-scenes", "teaching", "Help, actions, cargo, retakes and arcade controls never turn into false evidence of learning", "bash scripts/inspect/learning/scenes.sh {out}", { inputs: ["scripts/inspect/learning", "scripts/inspect/independent-b"], uses: ["program", "pictures", "sounds"], when: ["teaching", "engine", "roads"], cases: /^ok /gm, end: /Learning scenes complete/, alone: true, limit: 1800 });
 // Cross-cutting faults from the independent engineering review.
 const independent = "scripts/inspect/independent-a";
 // Count each required scenario once in each engine. A second Chromium
@@ -218,6 +276,10 @@ const updateChecks = bothBrowsers([
 ]);
 add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
 add("independent-handoff", "saving", "Player picks, archives, refunds and overlapping rewards survive storage pressure and interruptions", `node ${independent}/handoff.mjs`, { verify: handoffChecks, when: ["saving","pages"], uses: ["program","src","pictures","sounds"] });
+add("independent-restore", "saving", "The parent restores the exact copy selected, with its own history and a usable archive", `node ${independent}/restore.mjs`, {
+  verify: bothBrowsers(["restore matches the confirmed snapshot","last selected file wins","legacy import never borrows prior words","damaged archive leaves sound copy available"]),
+  when: ["saving","pages"], uses: ["program","pictures","sounds"]
+});
 add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
 add("independent-update", "offline", "Program updates and retries preserve working files and overlapping requests share one download per revision", `node ${independent}/update.mjs`, { verify: updateChecks, env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
@@ -225,7 +287,14 @@ add("independent-reader", "saving", "Reading storage cannot launch an installed 
 add("independent-recording", "offline", "An activating worker cannot pass for its replacement and equal-length corruption is detected", `node ${independent}/recording.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline","voice"], uses: ["program","sounds"] });
 add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
 add("independent-reports", "tests", "Cached results, parallel reports and browser scenarios agree with the tested version and plan", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });
-add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
+add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { inputs: ["quality/approved/screens/title-p.webp","quality/approved/screens.tsv","quality/expected"], mode: "deep", limit: 900 });
 add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });
+logic("independent-trust", "tests", "Withdrawn approvals, altered workers and incomplete runs cannot authorize reuse or lower coverage", `node ${independent}/trust.mjs`, {
+  inputs: ["quality/approved/words.tsv", "quality/expected/checks.json", "quality/approve.py", "quality/inventory.ts", "scripts/inspect/learning/check.sh"],
+  cases: /^ok /gm, when: ["tests","words"]
+});
+logic("independent-coverage", "tests", "Screen, family and migration reports must prove each named case", `node ${independent}/coverage.mjs`, {
+  inputs: ["quality/approved/screens.tsv", "quality/expected", `${independent}/updates.tsv`], cases: /^ok /gm, when: ["tests"]
+});
 export const checks = list;
 for (const c of list) for (const a of [c.area, ...c.when]) if (a !== "always" && !AREAS[a]) throw Error(`${c.id}: there is no area ${a}`);

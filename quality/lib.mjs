@@ -85,6 +85,8 @@ export function judge(check, run, expected) {
   if (check.end && !check.end.test(text)) return { status: "INCOMPLETE", cases, want, why: "ended with 0 before its last line: " + check.end, bad };
   const own = check.verify?.(text, expected); if (own) return { status: "FAIL", cases, want, why: own, bad: [own] };
   if (want === undefined) return { status: "INCOMPLETE", cases, want, why: "nobody has written down how many cases this check has: node quality/run.mjs accept cases " + check.id, bad };
+  if (!Number.isSafeInteger(want) || want <= 0 || !Number.isSafeInteger(cases))
+    return { status: "INCOMPLETE", cases, want, why: "case counts must be positive whole numbers", bad };
   if (cases < want) return { status: "INCOMPLETE", cases, want, why: `${cases} cases done, ${want} expected`, bad };
   return { status: "PASS", cases, want, bad };
 }

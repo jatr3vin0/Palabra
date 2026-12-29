@@ -20,7 +20,19 @@ def pictures():
 def words(): return {w["id"]: hashlib.sha256(f'{w["es"]}|{w["en"]}|{w["sentence"]}'.encode()).hexdigest()[:16] for w in now()}
 KIND = {"pictures": pictures, "words": words}
 def table(kind):
-    p = f"quality/approved/{kind}.tsv"; return {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in open(p, encoding="utf8") if not l.startswith("#")} if os.path.exists(p) else {}
+    p = f"quality/approved/{kind}.tsv"
+    rows = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf8") as source:
+            for line in source:
+                if not line.strip() or line.startswith("#"): continue
+                fields = line.rstrip("\n").split("\t")
+                name = fields[0]
+                if name in rows or len(fields) < 5 or not all(f.strip() for f in fields[:5]):
+                    print(f"LOOK {kind}: incomplete or duplicate approval for {name}")
+                    sys.exit(3)
+                rows[name] = fields
+    return rows
 def write(kind, t):
     os.makedirs("quality/approved", exist_ok=True); open(f"quality/approved/{kind}.tsv", "w", encoding="utf8").write("#word\tfingerprint\tday\twho\twhat was seen\n" + "".join("\t".join(t[k]) + "\n" for k in sorted(t)))
 def sheet(ids):   # the pictures that wait for a pair of eyes, large and on the white of the card, with the word

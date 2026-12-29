@@ -29,11 +29,11 @@ Useful: `--plan` only shows what would run. `--only game-calle-*,keep` runs a fe
 
 ## Why green can be believed
 
-- **It counts.** `quality/expected/` holds, apart from the program, what must exist: games, levels, exams, stops, roads, each of the words and recordings by name, each check by name, and how many cases each check has. A check that does less than that is `INCOMPLETE`, also when it says "all fine".
+- **It counts.** `quality/expected/` holds, apart from the program, what must exist: games, levels, exams, stops, roads, each of the words and recordings by name, each check by name, and how many cases each check has. A family year has 73 ordered five-day checkpoints, with the expected family members, games and a clean end at day 365. The day numbers themselves are labels. A check that does less than expected is `INCOMPLETE`, also when it says "all fine".
 - **The words a test prints count, not only its end.** `BAD` in the output is a fault, even when the test ends with 0.
 - **A test that hangs, crashes or stops halfway is never green.** A red browser check is repeated once, alone, at the end, because a busy computer makes slow tests red. Both results stand in the report.
 - **Every result belongs to one version.** It carries the fingerprints of program, pictures, sounds and of the test itself. It is used again only if all of them are the same. If the source changes during the test, the result counts for nothing.
-- **"Changed" is not "right".** Pictures, words and screens carry the name of the person who looked and what was seen (`quality/approved/`). A new painting is red until somebody has looked at it.
+- **"Changed" is not "right".** Pictures, words and screens carry the name of the person who looked and what was seen (`quality/approved/`). Changing an approval table or reference image invalidates its saved result. Each entry needs a unique name, date, reviewer and observation. A new painting is red until somebody has looked at it.
 - **The tests are tested** (`quality/selftest.mjs`). Real old faults are put into a copy: the dozen with 8 eggs, "derecha" without its last a, a wrong answer that counts as right, an exam that puts untaught words into practice, a gift every hour, a lost save, two children in one save, a button outside of the screen, a dead touch. The check that has to find it must turn red and name it, and a crash does not count as finding it.
 
 ## The rule for every repair
@@ -51,6 +51,10 @@ node quality/run.mjs accept checks            the list of names that may never g
 node quality/run.mjs full --only <name>       says "nobody has written down how many cases"
 node quality/run.mjs accept cases <name>      after looking at the output: this number, from now on
 ```
+
+When a script computes paths or loops over file names, declare the input directories or files in the check’s `inputs` list. This lets QUICK select the check after an edit and prevents reuse of its previous result. Keep generated output outside these inputs.
+
+The `accept cases` command skips partial, empty or lower counts. A result with no baseline can supply the first count only after its other checks pass. For a check that runs fewer cases without WebKit, review the named cases on each engine and record the separate `chromiumOnly` minimum in the expected table. Missing half the results does not establish which engine ran.
 
 New words, games, roads or recordings: `node quality/run.mjs accept inventory`, then read `git diff quality/expected`. What is gone there is gone from the game.
 

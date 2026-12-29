@@ -79,3 +79,15 @@ B137	replaced-history	Automatic update and transaction checks overwrote historic
 B138	inspector-launch	A supposedly empty page ran the installed game and could heal a save before the inspector saw it	independent-reader updates	Engineering A handoff
 B139	opening-walk pin-check	A late first lesson could cover the parent keypad and the check did not unlock with the saved PIN	full-phone	Engineering A handoff
 B140	unsaved-start	The armory and settings update tests compared an old balance to itself without saving or checking the intended amount	updates	Engineering A handoff
+B141	daily-preview	A same-day backup could replace the copy between seeing it and agreeing to restore it	independent-restore	Engineering A fifth pass
+B142	late-file	A slow earlier file read replaced the parent's newer selection	independent-restore	Engineering A fifth pass
+B143	import-mix	An imported journey showing no words acquired the previous player's history on reload	independent-restore independent-storage	Engineering A fifth pass
+B144	archive-page	An object in a damaged daily record made the whole parent recovery page unusable	independent-restore	Engineering A fifth pass
+B145	approval-cache	Cached approvals survived a missing reference, or a row without a reviewer counted as approval	independent-trust independent-delivery	Engineering A fifth pass
+B146	computed-input	A changed worker in a shell loop or a test edited during execution could retain a passing verdict	independent-trust	Engineering A fifth pass
+B147	reduced-floor	A partial, old or zero-case result could weaken the recorded coverage requirement	independent-trust	Engineering A fifth pass
+B148	screen-identity	A duplicate or opposite orientation could replace an expected screen	independent-coverage screens-p screens-l	Engineering A fifth pass
+B149	empty-year	Summing day numbers hid missing visits, skipped checkpoints, zero games or an unfinished year	independent-coverage family-year-*	Engineering A fifth pass
+B150	unproved-upgrade	Updates could pass without a new window on the new build or a real starting balance, route and vocabulary	independent-coverage updates	Engineering A fifth pass
+B151	mixed-checkers	Two workers at the same game version but with different local checks could issue a joint green result	independent-reports	Engineering A fifth pass
+B152	unprobed-engine	A command with no browser checks claimed WebKit was missing without looking for it	independent-reports	Engineering A fifth pass
