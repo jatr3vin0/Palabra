@@ -261,6 +261,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (broad > l + r) { // more lines or smaller letters, down to what can still be read
           const f = fitLines(g, label, (l + r) * 0.92, Math.max(tall, high), font); font = Math.max(f.font, least * 0.86); lines.splice(0, 9, ...f.lines); g.font = `800 ${font}px ${FONT}`; broadest = Math.max(...lines.map((s) => g.measureText(s).width)); [broad, tall] = plank(); broad = Math.max(broadest + font * 0.4, Math.min(broad, l + r));
         }
+        if (broad > (l + r) * 1.03) y -= tall; // five long words side by side: this one stands a step higher
         if (l < 1e5) x = Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2);
       }
       if (!o.bare) noteBoard(g, x, y, broad, tall);
@@ -284,6 +285,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       const f = fitLines(g, label, (l + r) * 0.9, size * 0.95, fs); lines = f.lines; font = Math.max(f.font, readable(g) * 0.86); g.font = `800 ${font}px ${FONT}`;
       ww = Math.max(Math.max(...lines.map((s) => g.measureText(s).width)) + font * 0.4, Math.min(ww, l + r)); tall = Math.max(tall, lines.length * font * 1.08 + font * 0.5);
     }
+    if (ww > (l + r) * 1.03) y -= tall;
     if (l < 1e5) x = Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2);
     noteBoard(g, x, y, ww, tall);
     card(g, x - ww / 2, y - tall / 2, ww, tall, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });

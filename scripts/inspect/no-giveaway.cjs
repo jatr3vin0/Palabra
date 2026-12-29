@@ -23,8 +23,8 @@ const size = V === "l" ? { width: 741, height: 323 } : { width: 393, height: 750
       await p.waitForTimeout(350);
       const r = await p.evaluate(() => { const q = __quest, s = q.session(); return { plates: (q.plates?.() ?? []).map((x) => [x.pic, x.label]), asked: s?.cur?.es, bar: s?.displayed }; });
       if (r.asked !== about[0]) { if (seen.size) break; continue; }
-      const text = [...new Set(r.plates.filter((x) => !x[0]).map((x) => x[1]))], pics = new Set(r.plates.filter((x) => x[0]).map((x) => x[1])); const key = JSON.stringify([text, pics.size]); seen.set(key, (seen.get(key) || 0) + 1);
-      if (text.includes(about[0]) && !["parejas", "conecta"].includes(g)) faults.add("the Spanish word itself stands on a plate");
+      /* ("personal", "crisis": English writes it the same) */ const text = [...new Set(r.plates.filter((x) => !x[0]).map((x) => x[1]))], pics = new Set(r.plates.filter((x) => x[0]).map((x) => x[1])); const key = JSON.stringify([text, pics.size]); seen.set(key, (seen.get(key) || 0) + 1);
+      if (text.includes(about[0]) && !["parejas", "conecta"].includes(g) && !about[1].toLowerCase().split(/[,;(]/)[0].includes(about[0].toLowerCase())) faults.add("the Spanish word itself stands on a plate");
       if (text.length === 1 && pics.size) faults.add("one written plate among " + pics.size + " paintings");
     }
     looked++; if (OUT) await p.screenshot({ path: `${OUT}/${g}-${known}.png` }); const most = [...seen].sort((a, b) => b[1] - a[1])[0]?.[0] || "no plate seen";

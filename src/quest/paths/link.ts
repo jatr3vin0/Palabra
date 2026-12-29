@@ -145,7 +145,6 @@ export function contrasted(a: Word, b: Word) {
   return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
 }
 function written(target: Word, side: () => number, own:Word[]): PortalGate["options"] {
-  const day = target.es === "sábado" || target.es === "miércoles";
   // The sign shows what the word MEANS, as in the games: its spelling stands in the bar above, and matching letters is not Spanish (29 Dec 2026, worker 1's "tengo / yo").
   const says=(w:Word)=>meaning(w.en);
   const distinct=own.filter(w=>w.id!==target.id && w.es!==target.es && says(w).toLowerCase()!==says(target).toLowerCase() && !clash(target,w));
@@ -156,14 +155,16 @@ function written(target: Word, side: () => number, own:Word[]): PortalGate["opti
   const from = close.length ? close : pool;
   const foil = from[Math.floor(Math.random() * from.length)];
   if (!foil) return [];
+  const date = (w: Word) => w.es === "sábado" || w.es === "miércoles", day = date(target) && date(foil); // two calendar pages, or two plain signs
   const pair = [target, foil].map(w => ({
     right: w === target, label: says(w), day,
     paint(c: CanvasRenderingContext2D, x: number, y: number, width: number) {
       c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#2a1830";
-      c.font = "900 30px 'Nunito', sans-serif";
-      const px = Math.min(30, width * 30 / c.measureText(says(w)).width);
-      c.font = `900 ${px}px 'Nunito', sans-serif`;
-      c.fillText(says(w), x, y + (day ? 7 : 1), width);
+      const font = (px: number) => { c.font = `900 ${px}px 'Nunito', sans-serif`; }, broad = (s: string) => { font(30); return c.measureText(s).width / 30; };
+      // One line, or two when that gives bigger letters ("to use for the first time").
+      const words = says(w).split(" "), one = Math.min(30, width / broad(says(w))); let lines = [says(w)], px = one;
+      for (let i = 1; i < words.length; i++) { const two = [words.slice(0, i).join(" "), words.slice(i).join(" ")], size = Math.min(19, width / Math.max(...two.map(broad))); if (size > px * 1.12) { px = size; lines = two; } }
+      font(px); lines.forEach((s, i) => c.fillText(s, x, y + (day ? 7 : 1) + (i - (lines.length - 1) / 2) * px * 1.08, width));
     },
   }));
   return side() === 0 ? pair : pair.reverse();

@@ -5,7 +5,7 @@ import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, v
 import { artPic, drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
-import { shuffle } from "./draw";
+import { meaning, shuffle } from "./draw";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
 import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
@@ -388,7 +388,9 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
 
   const big = wide ? Math.min((size.h - 88) * 0.77, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
-  const face = (w: Word, px: number) => picOf(w) && !picFailed(picOf(w)) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, w.es.length))) }}>{w.es}</span>;
+  // A word without a painting: its card says what it MEANS, here as in all games and on the paths. Its Spanish spelling on the card would only be matched letter by letter (29 Dec 2026).
+  const pictured = (w: Word) => !!picOf(w) && !picFailed(picOf(w));
+  const face = (w: Word, px: number) => pictured(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, ...meaning(w.en).split(" ").map((s) => s.length)))) }}>{meaning(w.en)}</span>;
   return (
     <div ref={box} data-page data-meet={phase==="recap"?undefined:phase} data-step={phase==="find"?i:undefined} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
@@ -410,7 +412,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
           </span>
           <span className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
             <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
-            {en && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
+            {en && pictured(item) && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
           </span>
         </button>
@@ -565,7 +567,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     }
   }
   const card=(w:Word,n:number)=>w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
-    <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...w.es.split(" ").map(x=>x.length)))}}>{w.es}</span>;
+    <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...meaning(w.en).split(" ").map(x=>x.length)))}}>{meaning(w.en)}</span>;
   return <div data-meet="recap" data-now={word.es} data-step={step}
     className="absolute inset-0 flex items-center justify-center gap-4" style={{flexDirection:wide?"row":"column",paddingLeft:wide?68:0,paddingTop:wide?0:52}}>
     <style>{`
@@ -614,7 +616,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     </div>
     {correcting&&<div data-correction={word.es} className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/60">
       <div className="flex flex-col items-center rounded-[32px] bg-white p-3 font-black text-teal-900" style={{animation:"packBloom .3s both",boxShadow:"0 0 0 7px #63ffca,0 0 52px #00f8b0",fontSize:Math.min(32,width*1.4/word.es.length)}}>
-        {card(word,Math.min(width*.64,height*.55))}{word.emoji&&word.es}
+        {card(word,Math.min(width*.64,height*.55))}{word.es}
       </div>
     </div>}
   </div>;
