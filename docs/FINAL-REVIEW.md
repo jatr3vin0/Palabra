@@ -13,27 +13,27 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 631 | 509 |
-| FIXED DURING FINAL REVIEW | 40 | 30 |
+| VERIFIED FIXED | 632 | 510 |
+| FIXED DURING FINAL REVIEW | 41 | 31 |
 | PARTIALLY FIXED | 1 | 1 |
 | STILL BROKEN | 184 | 180 |
 | NOT A DEFECT — WITH EVIDENCE | 12 | 12 |
 | OUTSTANDING ASSET | 239 | 239 |
 | UNVERIFIED | 88 | 68 |
-| **All** | **1195** | **1039** |
+| **All** | **1197** | **1041** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Worker 1 | 407 | 125 | 14 | 0 | 19 | 6 | 239 | 4 |
-| Worker 2 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| Worker 2 | 29 | 1 | 0 | 0 | 0 | 0 | 0 | 28 |
 | Worker 3 | 50 | 42 | 2 | 0 | 1 | 4 | 0 | 1 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 29 | 0 | 0 | 0 | 0 | 0 | 11 |
 | Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 144 | 0 | 11 | 0 | 89 | 0 | 0 | 44 |
+| Final review | 145 | 0 | 12 | 0 | 89 | 0 | 0 | 44 |
 
-Findings the workers reported: **974**. Found before or during this review by Claude: **221**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **975**. Found before or during this review by Claude: **222**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -72,7 +72,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-01 | High | A phone with the game installed kept playing the OLD recording after an update: a recording keeps its name when it is made again, and the browser handed out its own old copy, which then stayed for the whole build. Repaired recordings would not have reached the players | scripts/pwa/sw.js asks the site whether the file changed. scripts/inspect/new-recording.cjs: old program fails, new one passes |
 | F-02 | High | "Arma la Frase": the English under the pieces of a sentence was often false ("va" = he, "hecho" = fact, "a menudo" = to small, "No quiero" = no I want, "Dos por siete" = two through seven) | All 322 sentences read; 217 sentences, 307 pieces corrected by hand in scripts/link/frases.txt; scripts/link/frases.py fails when a sentence is cut in another way |
 | F-03 | High | "Arma la Frase": 34 pictures showed another meaning (a pickaxe over "el pico", the peak; a girl who wants ice cream over "No quiero"; a shirt button over "pulsar el botón") | All 322 sentences looked at with their pictures; the 34 removed or exchanged; 17 more forms got a sense of their own in context.ts |
-| F-04 | Medium | scripts/sim-engine.ts, the test of the teaching engine, had been failing since 28 Dec and stood in no list of checks | Rules of today written in, passes; scripts/final/complete.sh is now the one list of all checks |
+| F-04 | Medium | scripts/sim-engine.ts, the test of the teaching engine, had been failing since 28 Dec and stood in no list of checks | Rules of today written in, passes; quality/checks.mjs is now the one list of all checks |
 | F-05 | High | word_check.py called a picture repaired when only its file had CHANGED. So the 8-egg docena was reported as fixed | A picture counts only when somebody looked at exactly this painting (scripts/pics/looked.tsv keeps its fingerprint) |
 | F-06 | High | The earlier hearing test of all recordings ran in four lanes that overlapped: 1,064 recordings were heard twice and as many never | listen.py works on a fixed sorted list; "join" fails when one recording is missing or listed twice |
 | F-07 | Medium | The new eye button of the lesson (picture help without sound) was nearly invisible on the dark ground | White button, looked at on the phone sizes |
@@ -80,6 +80,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-09 | Medium | Sideways, the counter "0/9" of a village lay on top of its first picture (all nine villages) | Counter stands under "Salir"; all nine villages looked at again at 741x323 |
 | F-10 | Medium | Before the Cross a chest said in writing "¡Una pieza de armadura!" (never spoken) and gave fifteen coins; no armor ever came | The chest shows as a picture what is really given; page and giving ask the same question (armorComes). scripts/final/chest-look.cjs: coins before, armor after the Cross, both ways, 4 of 4; looked at |
 | F-11 | High | Joining fault (worker 1 + worker 4B): after three answers in a hard exam at stop 2, untaught words ("tribu", "alergia") entered his practice | games/exam.ts no longer marks a repeated word as "seen"; worker 4B's test second/placement.cjs and its gate |
+| F-12 | Medium | The fake sound of seven tests said "finished" without having played: since the rule "an answer counts only when the word could be heard" they would have simulated children who hear nothing | stretch, family-year, ten, paths, taught, peek, backpack: the fake sound now ends like a real one; backpack-guards.cjs and six days of family-year.cjs pass |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
