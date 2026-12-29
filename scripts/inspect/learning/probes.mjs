@@ -54,4 +54,7 @@ console.log(JSON.stringify({ collisions, pooled, times }));
 if (process.env.CHECK) {
   assert.deepEqual(collisions, []);
   for (const [w, p, q] of pooled) assert(w === p && w === q);
+  // A lesson begins at once: with 400 words known the word train once needed 125 ms, now 2 to 15. The limit is wide so that a busy computer is not blamed.
+  assert.equal(times.length, 4);
+  for (const [id, n, ms] of times) assert(ms < 60, `${id} with ${n} words needs ${ms} ms to begin`);
 }

@@ -54,6 +54,14 @@ for r in rows:
     for pat, v, proof in ver:
         if re.fullmatch(pat, r["id"]): r["verdict"], r["proof"] = v, proof; break
     if r["verdict"] not in V: r["verdict"] = "UNVERIFIED"
+# Codex A and B: every finding has permanent checks (quality/bugs.tsv). Its verdict is what those checks said in the last complete run (final-run.tsv, written by run-results.py from the logs of GitHub)
+RUN = {r["check"]: r for r in tsv(D + "final-run.tsv")} if os.path.exists(D + "final-run.tsv") else {}; import fnmatch
+BUG = [l.rstrip("\n").split("\t") for l in open("quality/bugs.tsv", encoding="utf8") if l.strip() and l[0] != "#"][1:]
+for r in rows:
+    if r["verdict"] != "UNVERIFIED" or not r["source"].startswith("Codex"): continue
+    names = sorted({c for b in BUG if {r["id"], r["key"]} & set(b[1].split()) for n in b[3].split() for c in (fnmatch.filter(RUN, n) or [n])}); checks = [n for n in names if not re.fullmatch(r"H\d+", n)]
+    if checks and all(RUN.get(n, {}).get("result") == "ok" for n in checks): r["verdict"], r["proof"] = "VERIFIED FIXED", f'{r["proof"]}. Green in the complete run of {RUN[checks[0]]["commit"]}: ' + ", ".join(f'{n} ({RUN[n]["cases"]})' for n in checks[:4])
+    elif any(RUN.get(n, {}).get("result") not in (None, "ok") for n in checks): r["verdict"] = "STILL BROKEN"
 ids = [r["id"] for r in rows]; assert len(ids) == len(set(ids)), [k for k, c in collections.Counter(ids).items() if c > 1]
 with open(D + "register.tsv", "w", encoding="utf8") as o:
     o.write("id\tfound by\tseverity\tverdict\tunderlying problem\tfinding\tproof\n")

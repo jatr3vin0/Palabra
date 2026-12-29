@@ -31,7 +31,8 @@
    "learning-evidence",
    "independent-reports",
    "independent-trust",
-   "independent-coverage"
+   "independent-coverage",
+   "second-runner"
   ],
   "full": [
    "self-test-logic",
@@ -150,6 +151,8 @@
    "independent-update",
    "independent-reader",
    "independent-recording",
+   "second-restore",
+   "second-road",
    "game-ladrillos-p",
    "game-ladrillos-l",
    "game-calle-p",

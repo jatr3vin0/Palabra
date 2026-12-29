@@ -13,29 +13,29 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 56 | 46 |
+| VERIFIED FIXED | 671 | 528 |
+| FIXED DURING FINAL REVIEW | 64 | 51 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 185 | 181 |
 | NOT A DEFECT — WITH EVIDENCE | 13 | 13 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 97 | 88 |
-| **All** | **1262** | **1096** |
+| UNVERIFIED | 123 | 114 |
+| **All** | **1295** | **1126** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Worker 1 | 407 | 125 | 14 | 0 | 19 | 6 | 239 | 4 |
 | Worker 2 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Worker 3 | 50 | 43 | 2 | 0 | 1 | 4 | 0 | 0 |
+| Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
-| Codex B | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
+| Codex A | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 47 |
+| Codex B | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
 | Worker 5 | 430 | 417 | 12 | 0 | 1 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 162 | 0 | 27 | 0 | 89 | 1 | 0 | 45 |
+| Final review | 169 | 0 | 34 | 0 | 89 | 1 | 0 | 45 |
 
-Findings the workers reported: **1023**. Found before or during this review by Claude: **239**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **246**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -109,6 +109,13 @@ These were found by none of the five workers. They were found by reading the joi
 | F-27 | Low | Five tests asked too early and were right or wrong by luck: they took a promise for an answer, or pressed a key while the train still showed its sentence | The registry check refuses such a wait in every test file; game-frases 70 of 70 |
 | F-28 | Medium | The test "random thumbs on the roads" played no road at all (it looked for the road NaN), and "wild fingers" played one phone for one minute | road-monkey plays all 40 roads, wild-fingers four phones for four minutes each; both count what they really played |
 | F-29 | Low | The voice check took 6 minutes on GitHub instead of 8 seconds because it measured all 13,000 unchanged clips each time; the self-test then ran out of time | scripts/voice-f5/loudness.json: measured once per clip, tied to the fingerprint of its bytes |
+| F-30 | High | "derecha" stood on the left side at half of all gates (all 40 roads) and in most games: a child who hears "derecha" and steers to the right was told he was wrong | One rule in shared code (draw.ts sided, sidedSpots) for games, lessons and roads; 0 of 40 roads right before, 40 of 40 after; positions measured on the glass in all games, both ways |
+| F-31 | Medium | "sube" and "arriba" stood below "baja" and "abajo" in Cápsulas, Módulo, Selva and Barriles | Same rule for stacked answers; measured both ways |
+| F-32 | Medium | A second number stood beside a number word in Conecta, the market and Misiles ("cuatro ×2") | numbers-alone.cjs: red on the old game in all three, green now in all games |
+| F-33 | High | "piedra" was a large hand with a pebble, "mano" a grey body with a tiny hand: who hears "mano" picks the stone | Hand and stones from our own paintings; both looked at on the real card; all 3,938 pictures looked at again in card size, no third one found |
+| F-34 | Low | After three lost downloads in a row a road was replaced by another level | Found by Codex A at the same time (CA-39); that better repair is in: four tries under four addresses |
+| F-35 | Medium | A road file that arrived empty (an answer without a body) was taken for a road: no error, nobody asked again, and after 25 seconds the road was given up | link.ts looks whether the file really holds the roads and asks again; scripts/final/restore-road.mjs road: six kinds of loss, once and three times, with and without the installed game |
+| F-36 | Low | Quality system: a slip of the pen in the name of an input would have protected nothing, and the check stayed green | quality/run.mjs says BLOCKED; scripts/final/challenge-runner.mjs tries this and 24 other tricks, none works |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
