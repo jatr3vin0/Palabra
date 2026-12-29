@@ -73,4 +73,9 @@ B131	refund-replay	A superseded recovery note could charge a refunded purchase a
 B132	installed-road	The installed worker stripped the road loader's new retry address and served the same broken program	independent-update dark-page	Engineering A handoff
 B133	partial-shell	Nonempty damaged code could replace an installation or keep the next page blank even after repair	independent-update updates pwa	Engineering A handoff
 B134	media-overlap	Simultaneous ranges and picture requests downloaded the same file repeatedly	independent-update	Engineering A handoff
-B135	doubled-browser	Another run of one engine or a repeated result could stand in for missing browser coverage	independent-handoff independent-update	Engineering A handoff
+B135	doubled-browser	Another run of one engine or a repeated result could stand in for missing browser coverage	independent-handoff independent-update independent-reports	Engineering A handoff
+B136	missing-migrations	The launcher built six earlier programs but ran no save migrations and still met its case count	updates	Engineering A handoff
+B137	replaced-history	Automatic update and transaction checks overwrote historical screenshots and ledgers instead of keeping evidence per run	updates w4-transactions	Engineering A handoff
+B138	inspector-launch	A supposedly empty page ran the installed game and could heal a save before the inspector saw it	independent-reader updates	Engineering A handoff
+B139	opening-walk pin-check	A late first lesson could cover the parent keypad and the check did not unlock with the saved PIN	full-phone	Engineering A handoff
+B140	unsaved-start	The armory and settings update tests compared an old balance to itself without saving or checking the intended amount	updates	Engineering A handoff

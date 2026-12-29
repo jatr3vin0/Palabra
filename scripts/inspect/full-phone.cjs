@@ -4,7 +4,11 @@ const { chromium, webkit } = require("playwright");
 const U = process.env.QUEST_URL || "http://127.0.0.1:8160/";
 const stuff = () => { let n = 0; for (let size = 1 << 20; size >= 1; size = size >> 1) for (;;) { try { localStorage.setItem("foreign" + n, "x".repeat(size)); n++; } catch { break; } } return n; };
 const open = async (p) => { await p.goto(U); await p.waitForFunction(() => window.__quest || document.querySelector("[data-players]"), null, { timeout: 60000 }); await p.waitForTimeout(500); };
-const start = async (p, girl) => { await p.getByText(girl ? "Soy una niña" : "Soy un niño").first().tap(); await p.waitForTimeout(500); await p.getByText("¡Empezar el camino!").first().tap(); await p.waitForTimeout(1500); };
+const start = async (p, girl) => { await p.getByText(girl ? "Soy una niña" : "Soy un niño").first().tap(); await p.waitForTimeout(500); await p.getByText("¡Empezar el camino!").first().tap();
+  // On a busy phone the opening walk can take more than 1.5 seconds.
+  // Let the lesson actually open before the scenario closes it.
+  await p.locator("[data-meet]").first().waitFor({state:"visible"});
+};
 (async () => {
   let bad = 0; const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok   " : "FAULT", what, more); };
   for (const [engine, kind] of [["chromium", chromium], ["webkit", webkit]]) {
@@ -37,9 +41,27 @@ const start = async (p, girl) => { await p.getByText(girl ? "Soy una niña" : "S
     }
     { // 3. the parents' PIN on a full phone
       const { x, p } = await fresh(); await open(p); await start(p, false); await p.evaluate(() => __quest.closeAll()); await p.evaluate(stuff);
-      const panel = async () => { await p.evaluate(() => { __quest.closeAll(); __quest.engage("parent"); }); await p.waitForTimeout(900); }, type = async (t) => { for (const d of t) { await p.locator(`button:text-is("${d}")`).first().tap(); await p.waitForTimeout(160); } };
-      await panel(); const q = await p.evaluate(() => { const m = document.body.innerText.match(/(\d+)\s*[×x·]\s*(\d+)/); return m ? String(m[1] * m[2]) : ""; }); await type(q); await p.waitForTimeout(500); await type("2580"); await p.waitForTimeout(1200);
-      await open(p); await panel(); const again = await p.evaluate(() => /\d+\s*[×x·]\s*\d+/.test(document.body.innerText) && !/PIN/.test(document.body.innerText)), text = await p.evaluate(() => document.body.innerText.replace(/\s+/g, " ").slice(-160)); say(!!q && !again, `${engine}: the PIN is still there`, q ? "" : text); await x.close();
+      const panel = async () => {
+        await p.evaluate(() => { __quest.closeAll(); __quest.engage("parent"); });
+        await p.locator('[data-key="0"]').waitFor();
+      };
+      const type = async digits => { for (const d of digits) await p.locator(`[data-key="${d}"]`).tap(); };
+      const report = p.getByText("Esta semana", {exact:true});
+      await panel();
+      const sum = (await p.locator("[data-sum]").innerText()).match(/(\d+)\s*×\s*(\d+)/);
+      if (!sum) throw Error("No parent question");
+      await type(String(Number(sum[1]) * Number(sum[2])));
+      await p.getByText("Crea un PIN", {exact:true}).waitFor();
+      await type("2580");
+      await report.waitFor();
+      await open(p); await panel();
+      // A missing panel or forgotten PIN must not pass by the absence
+      // of a multiplication question. Unlock with the actual saved PIN.
+      await p.locator('[data-key="?"]').waitFor();
+      await type("2580");
+      await report.waitFor();
+      say(await report.isVisible() && !await p.locator("[data-sum]").count(), `${engine}: the PIN still unlocks the parent report`);
+      await x.close();
     }
     await b.close();
   }

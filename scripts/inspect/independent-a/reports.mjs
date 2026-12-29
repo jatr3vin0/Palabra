@@ -75,4 +75,34 @@ try {
   const edited=part("full --shard 2/2 --fresh");
   if(a.version.commit!==edited.version.commit || a.version.source===edited.version.source)throw Error("bad version fixture");
   merge("different source trees at the same commit",a,edited);
+  // Feed a previously complete save check through the real command and
+  // verdict. Keep the count constant while substituting one case or engine.
+  const id="independent-handoff";
+  const rows=fs.readFileSync("scripts/inspect/independent-a/handoff.tsv","utf8").trim().split("\n").map(row=>row.replaceAll("\t"," "));
+  const floors=JSON.parse(fs.readFileSync("quality/expected/checks.json"));
+  const chromium=rows.filter(row=>row.startsWith("ok chromium "));
+  for(const [label,evidence,missing,single=false] of [
+    ["complete browser pair",rows,null],
+    ["repeated Chromium instead of WebKit",chromium.concat(chromium),"webkit"],
+    ["duplicate case instead of the last WebKit result",rows.slice(0,-1).concat(rows.at(-2)),"webkit"],
+    ["complete Chromium-only capture",chromium,null,true],
+    ["duplicate case on a Chromium-only machine",chromium.slice(0,-1).concat(chromium.at(-2)),"chromium",true],
+  ]){
+    const wanted=(single?floors.chromiumOnly:floors.cases)[id];
+    if(evidence.length!==wanted)throw Error("unbalanced capture");
+    // Replaying a log needs no browser. The capture's machine, not this
+    // script-only fixture, determines which browsers must be in the log.
+    const engines=single?["chromium"]:["chromium","webkit"];
+    write("quality/checks.mjs",`import { checks as actual } from ${JSON.stringify(new URL("../../../quality/checks.mjs",import.meta.url).href)};
+      export const games=()=>[],roads=()=>[];
+      const saved=actual.find(c=>c.id==="${id}");
+      export const checks=[{...saved,cmd:"node replay.cjs",uses:["src"],
+        verify:(text,expected)=>saved.verify(text,{...expected,engines:${JSON.stringify(engines)}})}];`);
+    write("quality/expected/checks.json",{games:[],roads:0,checks:{quick:[id],full:[],deep:[]},cases:{[id]:wanted}});
+    write("replay.cjs",'process.stdout.write(require("fs").readFileSync("evidence.txt"))');
+    write("evidence.txt",evidence.join("\n")+"\n");
+    const verdict=run("node","quality/run.mjs","quick","--only",id,"--fresh");
+    check(missing ? verdict.status===1 && verdict.stdout.includes("Missing "+missing+" case") :
+      verdict.status===0 && verdict.stdout.includes("GREEN"),label,verdict.status);
+  }
 } finally { fs.rmSync(d,{recursive:true,force:true}); }
