@@ -1,0 +1,404 @@
+[
+ {
+  "name": "empty-card",
+  "ok": true,
+  "what": "one card is {}",
+  "more": ""
+ },
+ {
+  "name": "negbox",
+  "ok": true,
+  "what": "a card in box -2",
+  "more": ""
+ },
+ {
+  "name": "text-card",
+  "ok": true,
+  "what": "one card is a text",
+  "more": ""
+ },
+ {
+  "name": "unknown-word",
+  "ok": true,
+  "what": "a word that is not in the game any more",
+  "more": ""
+ },
+ {
+  "name": "nan-card",
+  "ok": true,
+  "what": "a card without numbers",
+  "more": ""
+ },
+ {
+  "name": "bigbox",
+  "ok": true,
+  "what": "a card in box 99",
+  "more": ""
+ },
+ {
+  "name": "null-card",
+  "ok": false,
+  "what": "one card is null",
+  "more": "the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'last')"
+ },
+ {
+  "name": "lesson-text",
+  "ok": true,
+  "what": "lesson is a text, not a list",
+  "more": ""
+ },
+ {
+  "name": "mastery-cut",
+  "ok": true,
+  "what": "the words are cut off in the middle",
+  "more": ""
+ },
+ {
+  "name": "lesson-num",
+  "ok": true,
+  "what": "lesson is a number",
+  "more": ""
+ },
+ {
+  "name": "mastery-list",
+  "ok": true,
+  "what": "the words are a list []",
+  "more": ""
+ },
+ {
+  "name": "mastery-gone",
+  "ok": true,
+  "what": "the words are gone, no copy",
+  "more": ""
+ },
+ {
+  "name": "save-list",
+  "ok": true,
+  "what": "the save is a list []",
+  "more": ""
+ },
+ {
+  "name": "save-cut",
+  "ok": false,
+  "what": "the save is cut off, no copy",
+  "more": "title page of a new player"
+ },
+ {
+  "name": "coins-null",
+  "ok": true,
+  "what": "coins are null",
+  "more": ""
+ },
+ {
+  "name": "coins-max",
+  "ok": true,
+  "what": "coins are 1e21",
+  "more": ""
+ },
+ {
+  "name": "coins-neg",
+  "ok": true,
+  "what": "coins are negative",
+  "more": ""
+ },
+ {
+  "name": "coins-text",
+  "ok": false,
+  "what": "coins are a text",
+  "more": "coins stored as \"1500\""
+ },
+ {
+  "name": "stars-null",
+  "ok": false,
+  "what": "stars are null",
+  "more": "errors: Uncaught TypeError: Cannot read properties of null (reading 'camino-11')"
+ },
+ {
+  "name": "plays-missing",
+  "ok": true,
+  "what": "plays, last, stars are missing",
+  "more": ""
+ },
+ {
+  "name": "gear-neg",
+  "ok": false,
+  "what": "armor of tier -1 and 2.5",
+  "more": "armory: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed')"
+ },
+ {
+  "name": "plays-null",
+  "ok": true,
+  "what": "plays are null",
+  "more": ""
+ },
+ {
+  "name": "gear-99",
+  "ok": false,
+  "what": "armor of tier 99",
+  "more": "armory: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed')"
+ },
+ {
+  "name": "gear-null",
+  "ok": true,
+  "what": "armor is null",
+  "more": ""
+ },
+ {
+  "name": "gear-text",
+  "ok": true,
+  "what": "armor tier is a text",
+  "more": ""
+ },
+ {
+  "name": "owned-missing",
+  "ok": true,
+  "what": "owned is a text",
+  "more": ""
+ },
+ {
+  "name": "owned-num",
+  "ok": false,
+  "what": "owned is a number",
+  "more": "errors: Uncaught TypeError: number 3 is not iterable (cannot read property Symbol(Symbol.iterator))"
+ },
+ {
+  "name": "route-neg",
+  "ok": true,
+  "what": "road stop -3",
+  "more": ""
+ },
+ {
+  "name": "route-99",
+  "ok": true,
+  "what": "road stop 99",
+  "more": ""
+ },
+ {
+  "name": "route-text",
+  "ok": true,
+  "what": "road stop is a text",
+  "more": ""
+ },
+ {
+  "name": "last-null",
+  "ok": false,
+  "what": "last is null",
+  "more": "the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'calle')"
+ },
+ {
+  "name": "skin-99",
+  "ok": true,
+  "what": "skin 99",
+  "more": ""
+ },
+ {
+  "name": "stage-9",
+  "ok": true,
+  "what": "stage 9",
+  "more": ""
+ },
+ {
+  "name": "stage-missing",
+  "ok": true,
+  "what": "stage is missing",
+  "more": ""
+ },
+ {
+  "name": "gender-odd",
+  "ok": true,
+  "what": "gender 'x'",
+  "more": ""
+ },
+ {
+  "name": "bag-text",
+  "ok": true,
+  "what": "the bag is a text",
+  "more": ""
+ },
+ {
+  "name": "route-frac",
+  "ok": false,
+  "what": "road stop 9.5",
+  "more": "the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'id')"
+ },
+ {
+  "name": "gender-gone",
+  "ok": false,
+  "what": "gender is missing, progress is there",
+  "more": "title page of a new player"
+ },
+ {
+  "name": "bag-odd",
+  "ok": true,
+  "what": "unknown food in the bag",
+  "more": ""
+ },
+ {
+  "name": "camp-odd",
+  "ok": true,
+  "what": "campfire on a road that does not exist",
+  "more": ""
+ },
+ {
+  "name": "camp-null",
+  "ok": true,
+  "what": "campfire without numbers",
+  "more": ""
+ },
+ {
+  "name": "stops-null",
+  "ok": true,
+  "what": "stops null, cleared null",
+  "more": ""
+ },
+ {
+  "name": "lines-text",
+  "ok": true,
+  "what": "built sentences are a text",
+  "more": ""
+ },
+ {
+  "name": "exams-text",
+  "ok": true,
+  "what": "exams are a text",
+  "more": ""
+ },
+ {
+  "name": "engage-list",
+  "ok": true,
+  "what": "rewards are a list",
+  "more": ""
+ },
+ {
+  "name": "engage-words-null",
+  "ok": false,
+  "what": "the album is null",
+  "more": "answers: page.evaluate: TypeError: Cannot read properties of null (reading 'derecha')  | album: empty page Uncaught TypeError: Cannot read properties of null (reading 'otra_vez') | errors: Uncaught TypeError: Cannot read properties of null (reading 'otra_vez')"
+ },
+ {
+  "name": "engage-pending2",
+  "ok": false,
+  "what": "an owed chest is null",
+  "more": "the game does not open (elements 0) | map: empty page Uncaught TypeError: Cannot read properties of null (reading 'kind') | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'kind')"
+ },
+ {
+  "name": "engage-word-odd",
+  "ok": false,
+  "what": "one album entry is null",
+  "more": "album: empty page Uncaught TypeError: Cannot read properties of null (reading 'col') | errors: Uncaught TypeError: Cannot read properties of null (reading 'col')"
+ },
+ {
+  "name": "engage-g",
+  "ok": true,
+  "what": "an album entry without its lists",
+  "more": ""
+ },
+ {
+  "name": "engage-pending",
+  "ok": true,
+  "what": "owed chests are a text",
+  "more": ""
+ },
+ {
+  "name": "engage-pending3",
+  "ok": true,
+  "what": "an owed chest of an unknown kind",
+  "more": ""
+ },
+ {
+  "name": "engage-revealed",
+  "ok": true,
+  "what": "an opened chest with a word that does not exist",
+  "more": ""
+ },
+ {
+  "name": "engage-miles",
+  "ok": true,
+  "what": "miles are null",
+  "more": ""
+ },
+ {
+  "name": "engage-days",
+  "ok": false,
+  "what": "days and week are odd",
+  "more": "the game does not open (elements 0) | map: empty page Uncaught TypeError: Cannot read properties of null (reading 'n') | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'n')"
+ },
+ {
+  "name": "engage-miles-inf",
+  "ok": false,
+  "what": "miles are 1e9",
+  "more": "answers: page.evaluate: RangeError: Maximum call stack size exceeded "
+ },
+ {
+  "name": "engage-league",
+  "ok": false,
+  "what": "a league without rivals",
+  "more": "game: page.evaluate: TypeError: Cannot read properties of undefined (reading 'map')  | answers: page.evaluate: TypeError: Cannot read properties of null (reading 'progress')  | league: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'map') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'map')"
+ },
+ {
+  "name": "engage-visitor",
+  "ok": true,
+  "what": "an unknown visitor",
+  "more": ""
+ },
+ {
+  "name": "engage-pb",
+  "ok": false,
+  "what": "records, badges, sets null",
+  "more": "answers: page.evaluate: TypeError: Cannot read properties of null (reading 'includes') "
+ },
+ {
+  "name": "engage-v2",
+  "ok": true,
+  "what": "rewards of an unknown version",
+  "more": ""
+ },
+ {
+  "name": "events-odd",
+  "ok": true,
+  "what": "the diary is an object",
+  "more": ""
+ },
+ {
+  "name": "engage-cut",
+  "ok": true,
+  "what": "rewards cut off",
+  "more": ""
+ },
+ {
+  "name": "events-null",
+  "ok": true,
+  "what": "the diary holds null",
+  "more": ""
+ },
+ {
+  "name": "signs-odd",
+  "ok": true,
+  "what": "the animals are a list, who = 7",
+  "more": ""
+ },
+ {
+  "name": "who-ghost",
+  "ok": true,
+  "what": "who = 3, but there is no third player",
+  "more": ""
+ },
+ {
+  "name": "old-owned",
+  "ok": true,
+  "what": "the oldest shape: armor only in `owned`, no route, old boxes",
+  "more": ""
+ },
+ {
+  "name": "mode-odd",
+  "ok": true,
+  "what": "pv-mode is not JSON",
+  "more": ""
+ },
+ {
+  "name": "empty-all",
+  "ok": true,
+  "what": "{} in all three",
+  "more": ""
+ }
+]

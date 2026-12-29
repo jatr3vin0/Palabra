@@ -83,7 +83,7 @@ Unless another size is given: Chromium, 393×750, touch. "Every run" means each 
 ### 3. One damaged entry gives a dark page for good (critical, blocked)
 
 - **A real child:** he opens the game and sees nothing but dark blue, every day, although his whole progress lies in yesterday's copy.
-- **Steps:** one of these in an otherwise whole save: a word card `null`; `last: null`; an owed chest `null`; the weeks or days of the rewards `null`. Open.
+- **Steps:** one of these in an otherwise whole save: a word card `null`; `last: null`; an owed chest `null`; the weeks or days of the rewards `null`; a road number that is not whole (9.5). Open.
 - **Result:** the page stays empty, also at the next starts (`copyhelps`: 0 of 3 starts recover although a whole copy exists).
 - **Frequency:** every run, for each of these values. I damaged the entries on purpose; how often a phone does this by itself is not known. **Evidence:** `null-card-dark-page.png`, `damaged-null-card.png`, `damaged-last-null.png`, `damaged-engage-pending2.png`, `damaged-engage-days.png`.
 - **Where:** `src/quest/store.ts` `M()` (`c.last` of a null card), `loop.ts:35`, `map.ts`, `hub.ts`; `keep.ts` `recoverOne()` calls an entry whole when it parses and is an object. There is no error boundary anywhere in `src`.
@@ -112,6 +112,7 @@ Unless another size is given: Chromium, 393×750, touch. "Every run" means each 
 
 - **Steps:** full small store; window A buys and wins (coins 9000, sword); window B, opened earlier, saves. **After:** coins 9000 → 4321, sword gone. With room in the small store: ok.
 - **Frequency:** every run. **Where:** `store.ts`/`keep.ts`: the protection listens to the `storage` event, which does not exist for IndexedDB, and covers only the save and the words, not the rewards (`engagetabs`, finding 9).
+- **Related, not repairable afterwards:** a window still open from the version before several players (v06) next to today's program: coins 8888 → 1008, road 14 → 13 (`updates: twotabs`). That old program has no protection. With v07 it is ok.
 - **Repair:** a counter in every entry, compared before writing, plus a `BroadcastChannel` message for both stores; or one writing window at a time (`navigator.locks`).
 - **Permanent test:** `players.cjs`-like, with a full store and with rewards.
 
@@ -194,7 +195,7 @@ Unless another size is given: Chromium, 393×750, touch. "Every run" means each 
 
 ### 20. Damaged rewards or armor: parts do not open (medium)
 
-The page opens, but: `stars: null` → error; armor tier 99, −1 or 2.5 → armory page empty; `album: null` or a null in it → album empty and answers fail; league without rivals → no game can be started; badges or records `null` → answers fail; miles of 1e9 → stack overflow in `addMiles` (`rewards.ts:104`, a `while` that takes 90 at a time). About 48 of 65 damaged saves are fine. **Evidence:** `damaged-*.png`. Repair and test as in 3.
+The page opens, but: `stars: null` → error; armor tier 99, −1 or 2.5 → armory page empty; `album: null` or a null in it → album empty and answers fail; league without rivals → no game can be started; badges or records `null` → answers fail; miles of 1e9 → stack overflow in `addMiles` (`rewards.ts:104`, a `while` that takes 90 at a time). A save without its pilgrim (gender) leads to the title page of a new player. 50 checks of damaged saves are fine, 17 are not (3 and 20 together; one of them, a save cut off with no copy anywhere, cannot be helped). **Evidence:** `damaged-*.png`. Repair and test as in 3.
 
 ### 21. Rewards are written in several steps (low)
 
@@ -264,7 +265,7 @@ By reading, not run:
 
 ## 5. The two follow-up rounds
 
-(being run)
+(round 1 stopped half-way when the order to repair came: clock-rewards, damaged, players, storage, transactions and updates ran a second time with the same result, see `docs/test-evidence-4/before/`; round 2 is the run on the repaired version)
 
 ---
 

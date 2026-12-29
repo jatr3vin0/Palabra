@@ -1,0 +1,6 @@
+FAULT [food] bread, the game is opened and the phone dies half a second later: the bread is not lost bag [], coins 490
+FAULT [dailygear] the chest of the 7th day holds armor: he gets it chests opened 1 -> 2, armor tiers 9 -> 9, cards 0 -> 0, ink 1 -> 1
+FAULT [camp] the camp bar fills in a game, he leaves by the cross: the chest is still his miles 88.5 -> 2.5, chest shown: 0, owed in the storage: 0
+FAULT [camp] the camp bar fills in a game, he phone dies: the chest is still his miles 88.5 -> 2.5, chest shown: 0, owed in the storage: 0
+FAULT [setgear] all cards of a stop collected: the armor of the set arrives sets ["set-1"], armor tiers 9 -> 9, miles 31
+transactions: 31 ok, 5 faults, 0 not finished, 12 scenarios, 56 s

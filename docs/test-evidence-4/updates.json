@@ -1,0 +1,236 @@
+[
+ {
+  "name": "save-v04",
+  "ok": true,
+  "what": "v04, a third of the road: today's program takes it over",
+  "more": "hook 27; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v02",
+  "ok": true,
+  "what": "v02, a third of the road: today's program takes it over",
+  "more": "hook 22; words with an own card 272 -> 270, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v06",
+  "ok": true,
+  "what": "v06, a third of the road: today's program takes it over",
+  "more": "hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v05",
+  "ok": true,
+  "what": "v05, a third of the road: today's program takes it over",
+  "more": "hook 39; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v03",
+  "ok": true,
+  "what": "v03, a third of the road: today's program takes it over",
+  "more": "hook 24; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v07",
+  "ok": true,
+  "what": "v07, a third of the road: today's program takes it over",
+  "more": "hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10"
+ },
+ {
+  "name": "save-v04",
+  "ok": true,
+  "what": "v04, one stop before the end: today's program takes it over",
+  "more": "hook 27; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "save-v02",
+  "ok": true,
+  "what": "v02, one stop before the end: today's program takes it over",
+  "more": "hook 22; words with an own card 837 -> 805, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "save-v06",
+  "ok": true,
+  "what": "v06, one stop before the end: today's program takes it over",
+  "more": "hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "save-v05",
+  "ok": true,
+  "what": "v05, one stop before the end: today's program takes it over",
+  "more": "hook 39; words with an own card 4563 -> 4563, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "save-v07",
+  "ok": true,
+  "what": "v07, one stop before the end: today's program takes it over",
+  "more": "hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: game",
+  "more": "coins 3333 -> 3333, words 50 -> 50, first start new, second new"
+ },
+ {
+  "name": "save-v03",
+  "ok": true,
+  "what": "v03, one stop before the end: today's program takes it over",
+  "more": "hook 24; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10"
+ },
+ {
+  "name": "save-v04",
+  "ok": true,
+  "what": "v04, complete, every word: today's program takes it over",
+  "more": "hook 27; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "save-v02",
+  "ok": true,
+  "what": "v02, complete, every word: today's program takes it over",
+  "more": "hook 22; words with an own card 858 -> 826, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "save-v03",
+  "ok": true,
+  "what": "v03, complete, every word: today's program takes it over",
+  "more": "hook 24; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "save-v05",
+  "ok": true,
+  "what": "v05, complete, every word: today's program takes it over",
+  "more": "hook 39; words with an own card 5000 -> 5000, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "save-v06",
+  "ok": true,
+  "what": "v06, complete, every word: today's program takes it over",
+  "more": "hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "save-v07",
+  "ok": true,
+  "what": "v07, complete, every word: today's program takes it over",
+  "more": "hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10"
+ },
+ {
+  "name": "conflict",
+  "ok": true,
+  "what": "both stores: small store newer, second room older",
+  "more": "coins 900, expected 900"
+ },
+ {
+  "name": "conflict",
+  "ok": true,
+  "what": "both stores: only the second room",
+  "more": "coins 700, expected 700"
+ },
+ {
+  "name": "conflict",
+  "ok": false,
+  "what": "both stores: only the second room, but the note says nothing is there",
+  "more": "coins 0, expected 700"
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: lesson",
+  "more": "coins 3333 -> 3333, words 51 -> 51, first start new, second new"
+ },
+ {
+  "name": "conflict",
+  "ok": true,
+  "what": "both stores: the note is missing",
+  "more": "coins 700, expected 700"
+ },
+ {
+  "name": "twotabs",
+  "ok": true,
+  "what": "old window of v07 next to the new program: the newer progress stays",
+  "more": "new window NEW, coins 8888 -> 8889, road 14 -> 14"
+ },
+ {
+  "name": "fullcache",
+  "ok": false,
+  "what": "no room for the update's cache, the line is good: today's program still runs",
+  "more": "four starts online: OLD OLD OLD OLD, in use 19234 KB"
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: armory",
+  "more": "coins 1007 -> 1007, words 50 -> 50, first start new, second new"
+ },
+ {
+  "name": "oldagain",
+  "ok": false,
+  "what": "v07: slow line at the update, then the new program, then no signal: the new program stays",
+  "more": "slow OLD, online NEW, without signal OLD; the girl (77 coins) then plays as: girl 77; caches {\"shell-f030c0d648\":[\"/app.webmanifest\",\"/assets/quest-BaXDFVZX.css\",\"/assets/quest-Cu0lb08r.js\",\"/assets/road.gen-CCCq31cf.js\",\"/\"],\"used-f030c0d648\":[],\"shell-14d92a681a\":[\"/app.webmanifest\",\"/assets/quest-CVR7LAk8.js\",\"/assets/quest-GWovgjtZ.css\",\"/assets/road.gen-BSRCKdSv.js\",\"/\"],\"used-14d92a681a\":[]}"
+ },
+ {
+  "name": "copyhelps",
+  "ok": false,
+  "what": "one word card is null, a whole copy of today exists: the game comes back by itself",
+  "more": "opens in three starts: 0 0 0; copies in the store: -|2026-12-29, -|now"
+ },
+ {
+  "name": "twotabs",
+  "ok": false,
+  "what": "old window of v06 next to the new program: the newer progress stays",
+  "more": "new window NEW, coins 8888 -> 1008, road 14 -> 13"
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: exam",
+  "more": "coins 3333 -> 3333, words 50 -> 50, first start new, second new"
+ },
+ {
+  "name": "half",
+  "ok": false,
+  "what": "half an upload: the program is missing for 25 s: he gets in by himself",
+  "more": "opens false after 37 s, page asked 4 times, text on the page: \"\""
+ },
+ {
+  "name": "halfway",
+  "ok": true,
+  "what": "update half loaded, then no signal: the game still opens",
+  "more": "first start NEW, without signal NEW, opens true, a road does not open: pleased to meet you 👆 mucho gusto the flag goodbye ✕ 🏘️ ⛰️ ✕ 0 ⛰️"
+ },
+ {
+  "name": "halfway",
+  "ok": false,
+  "what": "…and a road can be walked",
+  "more": "does not open: pleased to meet you 👆 mucho gusto the flag goodbye ✕ 🏘️ ⛰️ ✕ 0 ⛰️"
+ },
+ {
+  "name": "half",
+  "ok": true,
+  "what": "half an upload: the program comes after 3 s: he gets in by himself",
+  "more": "opens true after 4 s, page asked 3 times, text on the page: \"🪙 1007\n🎓 A0 · 📚 42\n🎯\n⚙️\n🗺️\n📖\n🏆\n🥾 10\n▶︎\""
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: road",
+  "more": "coins 3333 -> 3333, words 50 -> 50, first start new, second new"
+ },
+ {
+  "name": "oldagain",
+  "ok": false,
+  "what": "v06: slow line at the update, then the new program, then no signal: the new program stays",
+  "more": "slow OLD, online NEW, without signal OLD; the girl (77 coins) then plays as: boy 5555; caches {\"shell-c8b1c1c338\":[\"/app.webmanifest\",\"/assets/quest-Bqv7SiGa.css\",\"/assets/quest-CQmjm50p.js\",\"/assets/road.gen-B7K0Xs5x.js\",\"/\"],\"used-c8b1c1c338\":[],\"shell-14d92a681a\":[\"/app.webmanifest\",\"/assets/quest-CVR7LAk8.js\",\"/assets/quest-GWovgjtZ.css\",\"/assets/road.gen-BSRCKdSv.js\",\"/\"],\"used-14d92a681a\":[]}"
+ },
+ {
+  "name": "plain",
+  "ok": true,
+  "what": "the update comes in the middle: who plays",
+  "more": "coins 1007 -> 1007, words 50 -> 50, first start new, second new"
+ },
+ {
+  "name": "halfway",
+  "ok": false,
+  "what": "update half loaded, then no signal, and the browser's own cache was cleaned: the game still opens",
+  "more": "first start NEW, without signal NEW, opens false, a road -"
+ }
+]

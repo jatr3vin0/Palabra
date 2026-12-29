@@ -1,0 +1,18 @@
+FAULT [null-card] one card is null the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'last')
+FAULT [save-cut] the save is cut off, no copy title page of a new player
+FAULT [coins-text] coins are a text coins stored as "1500"
+FAULT [stars-null] stars are null errors: Uncaught TypeError: Cannot read properties of null (reading 'camino-11')
+FAULT [gear-neg] armor of tier -1 and 2.5 armory: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed')
+FAULT [gear-99] armor of tier 99 armory: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'toFixed')
+FAULT [owned-num] owned is a number errors: Uncaught TypeError: number 3 is not iterable (cannot read property Symbol(Symbol.iterator))
+FAULT [last-null] last is null the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'calle')
+FAULT [route-frac] road stop 9.5 the game does not open (elements 0) | the next start fails too | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'id')
+FAULT [gender-gone] gender is missing, progress is there title page of a new player
+FAULT [engage-words-null] the album is null answers: page.evaluate: TypeError: Cannot read properties of null (reading 'derecha')  | album: empty page Uncaught TypeError: Cannot read properties of null (reading 'otra_vez') | errors: Uncaught TypeError: Cannot read properties of null (reading 'otra_vez')
+FAULT [engage-pending2] an owed chest is null the game does not open (elements 0) | map: empty page Uncaught TypeError: Cannot read properties of null (reading 'kind') | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'kind')
+FAULT [engage-word-odd] one album entry is null album: empty page Uncaught TypeError: Cannot read properties of null (reading 'col') | errors: Uncaught TypeError: Cannot read properties of null (reading 'col')
+FAULT [engage-days] days and week are odd the game does not open (elements 0) | map: empty page Uncaught TypeError: Cannot read properties of null (reading 'n') | the next start fails too | errors: Uncaught TypeError: Cannot read properties of null (reading 'n')
+FAULT [engage-miles-inf] miles are 1e9 answers: page.evaluate: RangeError: Maximum call stack size exceeded 
+FAULT [engage-league] a league without rivals game: page.evaluate: TypeError: Cannot read properties of undefined (reading 'map')  | answers: page.evaluate: TypeError: Cannot read properties of null (reading 'progress')  | league: empty page Uncaught TypeError: Cannot read properties of undefined (reading 'map') | errors: Uncaught TypeError: Cannot read properties of undefined (reading 'map')
+FAULT [engage-pb] records, badges, sets null answers: page.evaluate: TypeError: Cannot read properties of null (reading 'includes') 
+damaged: 50 ok, 17 faults, 0 not finished, 67 scenarios, 119 s
