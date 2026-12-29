@@ -90,3 +90,15 @@ Ten exits. Same driver and shared files. See landscape especially.
 18. R1–4 repeated gold bursts sit at shoe height, obscuring the next lane, even under the first question. Make the hit expand upward behind the player.
 19. R0–4 ivory palace, tiny red props stand out, but look like rewards regardless of function. Use the same action glyph as the lit pad over usable items.
 20. R1 shield, R2–4 impact stars and R4 fireworks. The gate has excellent silhouettes. Limit competing bursts and darken the play lane.
+
+### Paths 21–25
+
+[Upright](test-evidence-3/paths-21p.jpg) · [Sideways](test-evidence-3/paths-21l.jpg) · [Trace](test-evidence-3/paths-21.json)
+
+Ten exits. Same driver, timestamped frame IDs and sources.
+
+21. R0–4 excellent atmosphere, fog hides the horizon and mutes lane edges. Preserve a bright near edge. R3 burst over the player.
+22. R2 sideways upper shelf the small objective shares space with the key. R0–4 blue cave gives a warm avatar good contrast. Move the key to the score row.
+23. [First choice](test-evidence-3/detail/23l-choice.jpg) salta. The up-arrow distractor reads as jump. A tiny copy of the jump picture in the top bar can resolve this without listening. Useful in teaching. Keep independent recall separate from matching. See paths/link.ts and PathGame.tsx across roads. R4 shield hides the figure.
+24. R0–4 balloon, awning and rail repeat in close red values. R2 hit covers hero, R4 pad has changed from key to coin. Give action changes a brief shape cue.
+25. R1 star covers face and R4 gold ring on brass is hard to distinguish in portrait. Outline rings in navy. Strong balance-scale landmark.
