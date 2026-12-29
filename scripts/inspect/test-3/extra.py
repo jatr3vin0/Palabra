@@ -8,9 +8,9 @@ for key in sys.argv[1:]:
         for letter in 'pl':
             print(letter,sorted(set(r[letter][0]for r in data if letter in r)))
             show(key+'-'+letter,[(f,f.stem)for f in sorted(d.glob('??'+letter+'.jpg'))],letter=='l')
-    if key=='matrix':
+    if key in ['matrix','android']:
         print(len(data['events']),data['errors'][:6])
-        for letter in 'azbwh':
+        for letter in ('azbwh' if key=='matrix' else 'bwh'):
             rows=[r for r in data['events'] if r[1]==letter]
             print(letter,len(rows),[r for r in rows if r[0]!=r[3 if letter=='h' else 2]][:6])
-            show(key+'-'+letter,[(f,f.stem)for f in sorted(d.glob(letter+'-*.jpg'))],letter in 'zw')
+            show(key+'-'+letter,[(f,f.stem)for f in sorted(d.glob(letter+'-*.jpg'))],letter in 'zw' or key=='android' and letter=='h')
