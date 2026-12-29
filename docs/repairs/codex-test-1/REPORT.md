@@ -52,3 +52,9 @@ Ten C/D assignments addressed on the actual application. [Before and after conta
 
 * High • derecha standalone had no audible final vowel. src/lib/voice.ts chooses the same narrator's existing ¡Derecha! for this cue, including the offline address. Medium • A0-27 had a clipped Toca. The existing Recoge el plato. now asks for the same plate with the same distractors. I heard both replacements and all seven changed upper exam sentences. replay-repair.cjs confirmed both replacement files start and end at widths 393, 741 and 360. Zero new recordings or manifest changes. All 3,938 picture references passed the built fingerprint sweep.
 * High • the same elimination risk as Backpack extended to explicitly one-option gameplay. The regression reproduced a right count of one for a forced action before repair. store.ts and engine.ts now skip such success credit. Three activities pass the one-versus-two control. A clock rollback also shifts new spacing timestamps alongside existing due times. Static build 82afe3d338 and quest type check passed.
+
+## 3400ee4b • correction to the earlier rotation entry
+
+In the first repair, only an independent success advanced the line history. Eight consecutive unsuccessful attempts opened on Yo tengo pan eight times. That caused avoidable repetition. History now means recency of an attempt, including an incorrect or assisted one. Word credit is separate. At levels 1, 5 and 10 the three controls (miss, hint, forced) each opened with eight different sentences in eight packs and granted zero word credit. Coverage remains 322/322. The change supersedes the success-only history described under 8336bc50. No changes to saved mastery IDs.
+
+Follow-up seeds 4913 and 8007 passed both traversal orders for the 5,000 identities, 45 sense links, 23 gloss checks and 211 item structures. These focused passes found no further significant issues. The combined browser run is in progress.
