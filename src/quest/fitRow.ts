@@ -13,7 +13,7 @@ function fit(row: HTMLElement): void {
   row.style.setProperty("--fit", "1"); goal.style.flex = "0 0 auto"; // the goal plate normally takes what is left: now its own size counts
   const need = last.offsetLeft + last.offsetWidth - first.offsetLeft, have = row.clientWidth;
   goal.style.flex = "";
-  const k = have > 0 && need > have ? Math.max(0.6, have / need) : 1, now = k.toFixed(3);
+  const k = have > 0 && need > have ? Math.max(0.5, have / need) : 1, now = k.toFixed(3);
   row.style.setProperty("--fit", now === old ? old : now);
 }
 export function useFitRow(): (el: HTMLDivElement | null) => void {

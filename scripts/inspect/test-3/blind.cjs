@@ -17,7 +17,7 @@ fs.mkdirSync(folder,{recursive:true})
     fs.appendFileSync(folder+'/timeline.tsv',line+'\n')
     console.log('FRAME '+line)
   }
-  await p.goto('http://127.0.0.1:8213/',{waitUntil:'domcontentloaded'})
+  await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8213/',{waitUntil:'domcontentloaded'})
   await p.waitForTimeout(1300)
   await capture('open')
   for await(const line of require('readline').createInterface({input:process.stdin})){

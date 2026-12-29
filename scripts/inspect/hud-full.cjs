@@ -3,7 +3,7 @@
 const { chromium } = require("playwright"); const OUT = process.env.OUT || "/tmp";
 (async () => { const b = await chromium.launch(); let bad = 0, n = 0, least = 1;
   for (const [w, h] of [[741, 323], [640, 320], [667, 331], [896, 380], [393, 750], [360, 560]]) {
-    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }), p = await c.newPage(); await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/"); await p.waitForFunction(() => !!window.__quest); await p.waitForTimeout(900);
+    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true }), p = await c.newPage(); if (w < 700) await p.addInitScript(() => localStorage.setItem("palabra.quest.engage.v1", JSON.stringify({ v: 1, words: {}, goldenUntil: Date.now() + 175000 }))); /* the golden hour writes its name into the same row */ await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/"); await p.waitForFunction(() => !!window.__quest); await p.waitForTimeout(900);
     await p.evaluate(() => { const s = window.__quest.save(); s.gender = "girl"; s.stage = 3; s.gear = Object.fromEntries(["helmet", "breastplate", "sword", "belt", "shoes", "shield"].map((g) => [g, 8])); });
     const games = process.argv.slice(2).length ? process.argv.slice(2) : await p.evaluate(() => window.__quest.games);
     for (const g of games) {

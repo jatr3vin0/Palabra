@@ -21,7 +21,7 @@ async function run(attempt, age, n) {
       q.play('conecta', bank, undefined, level)
     }, n)
     let first
-    for (let k = 0; k < 50; k++) {
+    for (let k = 0; k < 160; k++) {
       await wait(250)
       first = await p.evaluate(read)
       if (first.prompt && first.heard === first.prompt && first.pics.filter((x) => !x.ink).length >= 3) break

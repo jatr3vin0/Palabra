@@ -9,7 +9,7 @@ async function run(b){
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
  p.on("pageerror",e=>issues.push(String(e)))
  await p.addInitScript(()=>{Math.random=()=>0.99999})
- const open=async()=>{await p.goto('http://127.0.0.1:8211/');await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(750)}
+ const open=async()=>{await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8211/');await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(750)}
  await open()
  for(const [band,ex] of Object.entries(exams)){
  const items=ex.items, n=items.length, kinds=Object.keys(ex.floors)

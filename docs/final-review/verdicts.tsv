@@ -87,3 +87,20 @@ W4-(04|05|18)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's updates.cjs with th
 W4-24	VERIFIED FIXED	Joined game, 29 Dec: worker 4's performance.cjs: 11 ok, 0 faults; heap 22 to 26 MB between the 10th and the last round, 30 changes of player right
 W4B-(11|12)	VERIFIED FIXED	Joined game, 29 Dec: worker 4B's own proof passes: second/finishSet.cjs, gates 'chest' and 'gear' 9 of 9 (red on worker 4B's branch alone, green with worker 4's account)
 W4B-13	FIXED DURING FINAL REVIEW	Came back when worker 1's exam was joined (F-11); repaired; second/placement.cjs, gate 'input' 18 of 18
+W2-01	VERIFIED FIXED	Joined game, 29 Dec: worker 2's reach.cjs and plate-touch.cjs (Misiles, four phone sizes): the touched picture is the one that counts
+W2-(02|03)	VERIFIED FIXED	Joined game, 29 Dec: worker 2's evade.cjs: the plane answers the first touch after a missed relay; game-contract for Zona, ten levels both ways
+W2-04	VERIFIED FIXED	Joined game, 29 Dec: worker 2's contact.cjs (Aventura): what looks like a hit is a hit
+W2-05	VERIFIED FIXED	Joined game, 29 Dec: worker 2's rails.cjs: no overlap in Bloques, Columnas, Píldoras, Gemas
+W2-06	VERIFIED FIXED	Joined game, 29 Dec: worker 2's edge.cjs: Serpiente, Bombas, Buscaminas, Empuja
+W2-(07|08|09)	VERIFIED FIXED	Joined game, 29 Dec: worker 2's plate-touch.cjs: Burbujas, Selva, Módulo in four phone sizes
+W2-10	VERIFIED FIXED	Joined game, 29 Dec: worker 2's ferry.cjs; Calle looked at in 667x300 and 741x323
+W2-11	VERIFIED FIXED	Joined game, 29 Dec: worker 2's fuse.cjs; game-contract for Empuja, ten levels both ways
+W2-12	VERIFIED FIXED	Joined game, 29 Dec: worker 2's first-row.cjs and long-card.cjs; plates-clear.cjs: written answers of all 55 games, ten levels, both ways, none covers another
+W2-(13|14)	VERIFIED FIXED	Joined game, 29 Dec: worker 2's notices.cjs on six phones: no notice over an answer
+W2-15	VERIFIED FIXED	worker 2's notices.cjs on six phones. On the smallest phone sideways with 12,888 points the counter still slid 5 pixels under the "?" in WebKit: repaired in fitRow.ts (F-13)
+W2-16	VERIFIED FIXED	Joined game, 29 Dec: worker 2's margins.cjs
+W2-17	VERIFIED FIXED	Joined game, 29 Dec: worker 2's glow.cjs; worker 4's performance.cjs
+W2-(18|19|20|21|22|23|24|25|26|27)	VERIFIED FIXED	Joined game, 29 Dec: looked at in the approved pictures of all 55 games (quality/approved/screens) and won in ten levels both ways by game-contract.cjs. If it is clearer for a child, only children can say
+W2-28	VERIFIED FIXED	Joined game, 29 Dec: worker 2's race.cjs: both bars whole and clear of the buttons, six phones
+W3-G4	VERIFIED FIXED	Looked at in the joined game, Calle 667x300 and Aviones 375x560, levels 1 and 6: every answer and every place where he can stand is clear of the buttons. Cars still drive in and out under the outer buttons, which let them shine through; they can touch him only in the clear middle
+W2-29	VERIFIED FIXED	Joined game, 29 Dec: worker 2's guard-frame.cjs: the spent piece flashes in the frame it is spent

@@ -5,7 +5,7 @@ const L=__dirname+'/local/',runs=[]
  try{for(const [width,height] of [[393,750],[741,323]]){
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
  await p.addInitScript(()=>Math.random=()=>.999999)
- const open=async()=>{await p.goto('http://127.0.0.1:8211/');await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(700)}
+ const open=async()=>{await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8211/');await p.waitForFunction(()=>window.__quest);await p.waitForTimeout(700)}
  const play=async band=>{
  await p.evaluate(id=>{const q=__quest;q.closeAll();q.play(id,q.words.slice(0,40))},'examen_'+band.toLowerCase())
  await p.waitForFunction(()=>__quest.scene()?.dbg && document.body.dataset.screen==='play'); await p.waitForTimeout(420)}

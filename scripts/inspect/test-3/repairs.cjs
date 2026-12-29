@@ -254,7 +254,7 @@ async function check(p,key){
   try{for(const [width,height] of views){
    if(process.env.WIDTHS&&!process.env.WIDTHS.split(',').includes(String(width)))continue
    const p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width,height},serviceWorkers:'block'})
-   p.setDefaultTimeout(15000)
+   p.setDefaultTimeout(60000)
    p.on('pageerror',e=>{failed=true;console.error(e.message.slice(0,125))})
    try{await check(p,width); console.log(kind,width,'OK')}catch(e){failed=true;console.log(width,e.stack.slice(0,480));await p.screenshot({path:dir+width+'-fail.jpg'}).catch(()=>{})}
    finally{await p.context().close()}

@@ -596,3 +596,9 @@ Do not verify that enough tests ran.
 Verify that every required case was covered.
 
 The final product is what matters.
+
+---
+
+# ADDITION BY THE OWNER, 29 December 2026 (word for word)
+
+Codex A and B are independently investigating and implementing additional improvements on codex-independent-A and codex-learning-repairs. A owns technical reliability, hidden engineering defects and challenges to the permanent testing system. B owns educational effectiveness and learning-engine improvements. Continue your existing work without waiting for them. Before final release acceptance, fetch both completed branches, review their reports, incorporate their verified improvements without overwriting newer work, and test the combined result. Avoid duplicating their investigations.

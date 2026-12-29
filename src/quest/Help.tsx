@@ -18,6 +18,12 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, def = GAME_BY_ID[id], how = howWords(id), en = S().immersion < 2;
   const [lit, setLit] = useState(-1), [speed, setSpeed] = useState(() => document.body.dataset.palSpeed || "learn"), turn = useRef(0);
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); return observeSize(b, f); }, []);
+  // The page always fits: on a small phone, or with a line more than thought, everything becomes a little smaller together, so the way back is never pushed off the edge. Check: scripts/inspect/help-fits.cjs
+  useLayoutEffect(() => {
+    const b = box.current!, parts = [...b.children].filter((e): e is HTMLElement => e.tagName === "DIV");
+    const fit = () => { b.style.setProperty("--z", "1"); const r = parts.map((e) => e.getBoundingClientRect()), need = wide ? Math.max(...r.map((x) => x.height)) : Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top)), z = Math.max(0.7, Math.min(1, (b.clientHeight - 22) / need)).toFixed(3); b.style.setProperty("--z", z); };
+    fit(); void document.fonts?.ready.then(() => { if (b.isConnected) fit(); }); b.addEventListener("load", fit, true); return () => b.removeEventListener("load", fit, true);
+  }, [size.w, size.h, wide]);
   /** Says the words one by one from `k` on, then the sentence. A touch on something else begins there. */
   const tell = (k: number, only = false) => {
     const me = ++turn.current, go = (j: number) => { if (me !== turn.current) return; if (j > how.length) { setLit(-1); return; } setLit(j);
@@ -32,7 +38,7 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
   const face = (w: Word): string => w.emoji || pictureOf(w.es);
   return (
     <div ref={box} data-page data-help={id} className={`absolute inset-0 z-[60] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)] ${wide ? "gap-[2.5vw] px-[2.5vw]" : "flex-col gap-[1.4vh] px-[4vw] pt-2"}`} style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{"body[data-pal-help] :is(#pal-help,#pal-power,#arcade-controls,#pal-thumbs,#pal-coach){display:none!important}"}</style>
+      <style>{"body[data-pal-help] :is(#pal-help,#pal-power,#arcade-controls,#pal-thumbs,#pal-coach){display:none!important} [data-help]>div{zoom:var(--z,1)}"}</style>
       <div className={`flex min-w-0 flex-col items-center ${wide ? "flex-1 gap-[3vh]" : "w-full gap-[1.4vh]"}`}>
         <div className={`flex w-full items-center justify-center ${wide ? "gap-3" : "flex-col gap-1"}`}>
           <span className="shrink-0 leading-none drop-shadow-[0_0_30px_rgba(80,220,255,.6)]"><Art n={`icon-${id}`} px={wide ? size.h * 0.34 : size.h * (two ? 0.09 : 0.15)} e={def.icon} /></span>

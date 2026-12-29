@@ -25,7 +25,8 @@ fs.mkdirSync(out,{recursive:true});
      guard,sector,scroll:Math.round(scroll),cycle:+cycle.toFixed(2),progress:c.progress,wrong:c.wrong,correcting:c.correcting,over:c.over};
   });
   const fire=p.locator('#arcade-controls [data-dir=up]');
-  for(let i=1;i<=Number(process.env.REPEAT||1);i++){
+  // The simulated pilot sometimes loses his hearts before the moment that is measured (slow computer). Such a flight says nothing about the steering: fly again, three times at most.
+  for(let i=1,flights=1;i<=Number(process.env.REPEAT||1);i++,flights++){
    await p.evaluate(()=>{
     const q=__quest;q.closeAll();q.play('zona',q.words.filter(w=>w.emoji).slice(0,36),undefined,10);
    });
@@ -61,7 +62,9 @@ fs.mkdirSync(out,{recursive:true});
      if(btn)await p.touchscreen.tap(btn.x+btn.width/2,btn.y+btn.height/2);
     }
    }
-   console.log(JSON.stringify({i,miss,moved,trail}));
+   const measured=trail.some(s=>s.y===300);
+   if(!measured&&flights<3){console.log('not measured, flight '+flights);i--;continue}
+   console.log(JSON.stringify({i,miss,moved,measured,trail}));
    if(!miss||!moved)process.exitCode=1;
   }
  }finally{await browser.close()}

@@ -181,6 +181,11 @@ function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: numbe
   rooms.set(key, { l, r, at: now, x: X, y: Y });
   const k = Math.hypot(m.a, m.b); return [Math.max(0, l) / k, Math.max(0, r) / k];
 }
+/** A long word that has no room between its neighbours may cover the empty ground beside it, but never leaves the glass ("understanding" lost its first letter in the maze). */
+function onGlass(g: CanvasRenderingContext2D, x: number, y: number, half: number): number {
+  const m = g.getTransform(), k = Math.hypot(m.a, m.b), X = m.a * x + m.c * y + m.e, W = g.canvas.width, h = half * k + 3;
+  return X < 0 || X > W || h * 2 > W || Math.abs(m.b) > 0.05 * k ? x : x + (Math.max(0, h - X) - Math.max(0, X + h - W)) / k;
+}
 /** The words in at most three lines, in the biggest letters that fit. Whole words, never cut. */
 function fitLines(g: CanvasRenderingContext2D, label: string, width: number, high: number, most: number): { lines: string[]; font: number; wide: number } {
   const words = label.trim().split(/\s+/); let best = { lines: [label], font: 0, wide: 0 }; g.font = `800 100px ${FONT}`; const size = (s: string) => g.measureText(s).width / 100;
@@ -279,6 +284,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         const broadest = Math.max(...lines.map((l) => g.measureText(l).width));
         font = Math.min(least, font * Math.max(1, (o.bare ? width * 0.97 : Math.max(width * 1.3, Math.min(width * 2.2, (l + r) * 0.86))) / broadest), Math.max(font, (high * 1.15) / (lines.length * 1.08))); g.font = `800 ${font}px ${FONT}`;
       }
+      if (!o.bare) font = Math.max(font, least * 0.86); // under this nothing can be read: the board grows, or fitLines divides it
       // Dark letters always lie on their own light board: the same in every game, on every ground.
       g.font = `800 ${font}px ${FONT}`;
       let broadest = Math.max(...lines.map((l) => g.measureText(l).width));
@@ -289,7 +295,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
           const f = fitLines(g, label, (l + r) * 0.92, Math.max(tall, high), font); font = Math.max(f.font, least * 0.86); lines.splice(0, 9, ...f.lines); g.font = `800 ${font}px ${FONT}`; broadest = Math.max(...lines.map((s) => g.measureText(s).width)); [broad, tall] = plank(); broad = Math.max(broadest + font * 0.4, Math.min(broad, l + r));
         }
         if (broad > (l + r) * 1.03) y -= tall; // five long words side by side: this one stands a step higher
-        if (l < 1e5) x = Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2);
+        if (l < 1e5) x = onGlass(g, Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2), y, broad / 2);
       }
       if (!o.bare) noteBoard(g, x, y, broad, tall, row && stands);
       if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
@@ -304,7 +310,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     }
     g.font = `800 ${size * 0.4}px ${FONT}`;
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
-    const most0 = size * 2.3 * L, fs0 = tw > most0 ? size * 0.4 * (most0 / tw) : size * 0.4, fs = Math.max(fs0, Math.min(readable(g), size * 0.5, fs0 * 1.35)), most = most0 * Math.max(1, fs / fs0);
+    const most0 = size * 2.3 * L, fs0 = tw > most0 ? size * 0.4 * (most0 / tw) : size * 0.4, fs = Math.max(fs0, Math.min(readable(g), size * 0.5, fs0 * 1.35), readable(g) * 0.86 /* "representative" in the maze stood at 8 px */), most = most0 * Math.max(1, fs / fs0);
     g.font = `800 ${fs}px ${FONT}`;
     const [l, r] = roomFor(g, label, x, y, size * 0.34, row);
     let ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45)), tall = size * 0.68, lines = [label], font = fs;
@@ -313,7 +319,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       ww = Math.max(Math.max(...lines.map((s) => g.measureText(s).width)) + font * 0.4, Math.min(ww, l + r)); tall = Math.max(tall, lines.length * font * 1.08 + font * 0.5);
     }
     if (ww > (l + r) * 1.03) y -= tall;
-    if (l < 1e5) x = Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2);
+    if (l < 1e5) x = onGlass(g, Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2), y, ww / 2);
     noteBoard(g, x, y, ww, tall, row && stands);
     card(g, x - ww / 2, y - tall / 2, ww, tall, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; const write = writer(g);

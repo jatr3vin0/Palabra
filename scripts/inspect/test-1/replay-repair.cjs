@@ -6,7 +6,7 @@ const questions=require('../../../src/quest/data/exams.json')
  try{for (const [width,height] of [[393,750],[741,323],[360,640]]){
    const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
    await p.addInitScript(()=>{window.__palabraQA=true;Math.random=()=>.999999})
-   await p.goto('http://127.0.0.1:8211/')
+   await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8211/')
    await p.waitForFunction(()=>window.__quest); await p.waitForTimeout(650)
    await p.touchscreen.tap(9,9)
    const waitClip=async file=>{

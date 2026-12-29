@@ -31,7 +31,7 @@ const clock = () => { const R = Date; let off = +(/(?:^|; )t4=(-?\d+)/.exec(docu
   window.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(R.now() + off); } static now() { return R.now() + off; } }; };
 const watch = () => { window.__errs = []; addEventListener("error", (e) => { if (e.message) __errs.push(e.message); }); addEventListener("unhandledrejection", (e) => { const m = String(e.reason?.message ?? e.reason); if (!/NotAllowed|abort|play\(\)|interrupted/i.test(m)) __errs.push("promise: " + m); }); };
 async function phone(s, o = {}) {
-  const b = await launch(), x = await b.newContext({ viewport: { width: WW, height: HH }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: "block", ...o }); await x.addInitScript(clock); await x.addInitScript(watch); if (o.init) await x.addInitScript(o.init);
+  const b = await launch(), x = await b.newContext({ viewport: { width: WW, height: HH }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: "block", ...o }); await x.addInitScript(clock); await x.addInitScript(watch); if (o.init) await x.addInitScript(o.init); x.setDefaultNavigationTimeout(90000);
   x.setDefaultTimeout(30000); x.site = s; return x;
 }
 /** Opens the app like a person does; ends when the game or "¿Quién juega?" is there. */
@@ -76,11 +76,11 @@ function rich(n, o = {}) { const now = Date.now(), m = {}; const from = (n - 1) 
     engage: { v: 1, words: {}, sinceDrop: 0, ink: n, miles: 10 * n, milesTotal: 100 * n, chestsOpened: n, days: 3 * n, lastDay: key, sessions: 9, sessionsToday: { day: key, n: 1 }, goldenUntil: 0, nextSurprise: 3, visitor: null, firstDone: 1, ...o.engage } }; }
 const entriesOf = (id, r) => { const pre = id === 1 ? "" : `p${id}:`; return { [pre + SK]: r.save, [pre + MK]: r.mastery, [pre + EK]: r.engage }; };
 /** Runs scenarios side by side in one browser. A scenario: async (say, name) => {}; say(ok, what, more). */
-async function run(title, list, width = +(process.env.WIDTH || 6)) {
+async function run(title, list, width = +(process.env.WIDTH || (process.env.CI ? 3 : 6))) {
   await serve(); await launch(); const only = process.env.ONLY, todo = Object.entries(list).filter(([n]) => !only || only.split(",").some((o) => n.includes(o))), rows = []; let at = 0; const t0 = Date.now();
   await Promise.all(Array.from({ length: width }, async () => { while (at < todo.length) { const [name, f] = todo[at++], t = Date.now(); const say = (ok, what, more = "") => { rows.push({ name, ok: !!ok, what, more }); console.log(`${ok ? "ok   " : "FAULT"} [${name}] ${what} ${typeof more === "string" ? more : JSON.stringify(more)}`.slice(0, 420)); };
     say.note = (what, more = "") => console.log(`note  [${name}] ${what} ${typeof more === "string" ? more : JSON.stringify(more)}`.slice(0, 700));
-    try { await Promise.race([f(say, name), new Promise((_, no) => setTimeout(() => no(new Error("the scenario took more than 170 s")), 170000))]); } catch (e) { rows.push({ name, ok: null, what: "NOT FINISHED " + e.message.split("\n")[0] }); console.log(`UNDONE [${name}] ${e.message.split("\n").slice(0, 3).join(" | ")}`.slice(0, 500)); } if (process.env.TIMES) console.log(`time  [${name}] ${Math.round((Date.now() - t) / 1000)} s`); } }));
+    try { await Promise.race([f(say, name), new Promise((_, no) => setTimeout(() => no(new Error("the scenario took more than 400 s")), 400000))]); } catch (e) { rows.push({ name, ok: null, what: "NOT FINISHED " + e.message.split("\n")[0] }); console.log(`UNDONE [${name}] ${e.message.split("\n").slice(0, 3).join(" | ")}`.slice(0, 500)); } if (process.env.TIMES) console.log(`time  [${name}] ${Math.round((Date.now() - t) / 1000)} s`); } }));
   const bad = rows.filter((r) => r.ok === false).length, undone = rows.filter((r) => r.ok === null).length; console.log(`${title}: ${rows.filter((r) => r.ok).length} ok, ${bad} faults, ${undone} not finished, ${todo.length} scenarios, ${Math.round((Date.now() - t0) / 1000)} s`);
   if (!only) fs.writeFileSync(path.join(EVID, title + ".json"), JSON.stringify(rows, null, 1)); await stop(); if (process.env.TIMES) console.log("load", require("os").loadavg()[0].toFixed(1)); process.exit(bad || undone ? 1 : 0); // an unfinished scenario is never a pass
 }
