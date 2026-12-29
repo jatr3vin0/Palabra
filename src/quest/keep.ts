@@ -87,11 +87,11 @@ const dayOf = (t: number): string => stamp(t - 4 * 36e5).slice(0, 10); // a nigh
 /** The copy is made a moment after something was earned (twice a minute at most) and whenever the player leaves. A richer copy, or one of another child, is never written over: it moves aside. */
 export async function copyNow(): Promise<void> {
   window.clearTimeout(timer); timer = 0; last = Date.now(); if (old) return; const c = take(); if (!c) return;
-  const s = side(), day = dayOf(c.at);
+  const s = side(), day = dayOf(c.at), moved = new Set<number>(); // ("last" and today's copy are often the same one: it moves aside once)
   await tx("readwrite", (o) => {
     for (const k of [`${s}|last`, `${s}|${day}`]) {
       const r = o.get(k) as IDBRequest<Copy | undefined>;
-      r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) o.put(was, `${s}|${stamp(Number.isFinite(was.at) ? was.at : c.at)}`); o.put(c, k); };
+      r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) { const at = Number.isFinite(was.at) ? was.at : c.at; if (!moved.has(at)) { moved.add(at); archive(o, { ...was, at }); } } o.put(c, k); };
     }
   });
   if (!closed && !old) lay(BEST + who(), far(who()).join("."));
@@ -105,7 +105,15 @@ export async function copyNow(): Promise<void> {
 type Sure = (ok: boolean) => void;
 const keysOf = async (id = who(), sure?: Sure, wait?: number): Promise<string[]> => ((await tx("readonly", (o) => o.getAllKeys(), sure, wait)) as string[] | undefined ?? []).map(String).filter((k) => k.startsWith(`${side(id)}|`));
 const get = async (id: string, sure?: Sure, wait?: number): Promise<Copy | undefined> => { const c = await tx("readonly", (o) => o.get(id) as IDBRequest<Copy>, sure, wait); return c && c.keys && typeof c.keys === "object" ? c : undefined; };
-const aside = async (id: number, c: Copy): Promise<void> => { await tx("readwrite", (o) => { o.put(c, `${side(id)}|${stamp(c.at)}`); }); };
+/**
+ * Daily copies replace each other on purpose. SAFETY copies never do, not even when two are made in the same minute or the clock of the phone repeats a time:
+ * the name is looked for and taken inside one transaction, so nothing can come in between.
+ */
+function archive(o: IDBObjectStore, c: Copy, id = who()): void {
+  const base = `${side(id)}|${stamp(c.at)}-${c.at}`, keys = o.getAllKeys(IDBKeyRange.bound(base, base + "~"));
+  keys.onsuccess = () => { const taken = new Set(keys.result); let n = 0; while (taken.has(`${base}-${n}`)) n++; o.add(c, `${base}-${n}`); };
+}
+const aside = async (id: number, c: Copy): Promise<void> => { await tx("readwrite", (o) => archive(o, c, id)); };
 
 // ---- coming back -----------------------------------------------------------------------------------------------
 /** `back`: what was brought back. `stuck`: his progress lies in the big store, and that one does not answer; nothing was touched, ask again. */
@@ -172,7 +180,7 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
 export async function erase(all = false): Promise<void> {
   if (closed || !claim()) return;
   const c = take(), id = who(); closed = true; window.clearTimeout(timer); timer = 0;
-  if (c) await tx("readwrite", (o) => { if (!all) o.put(c, `${side()}|${stamp(c.at)}`); for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); }, undefined, 3000);
+  if (c) await tx("readwrite", (o) => { if (!all) archive(o, c); for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); }, undefined, 3000);
   const how = all ? "all" : "2"; newKid(id); drop(BEST + id); lay(key(ERASED), `!${how}`);
   for (const k of names()) if (plain(k)) drop(k);
   lay(key(ERASED), how);
@@ -195,7 +203,7 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
   if (!mine && (c.kid ?? "") !== (kid() ?? "")) setKid(who(), c.kid ?? "");
   for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
   window.clearTimeout(timer); timer = 0; closed = true;
-  if (before) await tx("readwrite", (o) => { for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); o.delete(`${side()}|${dayOf(before.at)}`); o.put(before, `${side()}|${stamp(before.at)}`); }); return true;
+  if (before) await tx("readwrite", (o) => { for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); o.delete(`${side()}|${dayOf(before.at)}`); archive(o, before); }); return true;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 

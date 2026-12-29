@@ -1,0 +1,1 @@
+[{"seed":3301,"basics":[[125,579],[48,579],[48,579],[311,579],[223,579]],"town":{"screen":"hub","play":null,"coins":0,"stars":{},"plays":{},"gear":{},"rights":0,"misses":0,"learn":0,"points":0},"map":[249,455],"error":"locator.waitFor: Timeout 3200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-game=bandejas][data-level=\"1\"]') to be visible\u001b[22m\n"}]

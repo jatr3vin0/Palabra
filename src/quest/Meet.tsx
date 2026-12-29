@@ -246,7 +246,9 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); return observeSize(b, f); }, []);
   useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
-  const cards = useMemo(() => [...L.basics, ...L.items], [L]);
+  // Refresher pictures are taught in "see", then tested in "recap".
+  // Keep them out of the new-word quiz (a return pack can have many).
+  const cards = useMemo(() => [...L.basics, ...L.items.filter(w => !L.pack || L.pack.fresh.includes(w))], [L]);
   const deck = useMemo(() => L.pack ? (cards.length===1 ? [cards[0], ...L.pack.words.filter(w=>w!==cards[0]).slice(0,1)] : cards) : distinct([...cards, ...learnedPictures()], Math.max(2, cards.length)), [cards]);
   const quiz = useMemo(() => deck.length >= 2 ? shuffle([...cards]) : [], [deck]);
   const previous = useRef<Word[]>([]), missed = useRef(new Set<string>()), locked = useRef(false);

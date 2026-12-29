@@ -5,7 +5,7 @@
 import { firstAnswer, pool, route } from "../store";
 import { STATIONS, STATION_COUNT } from "../stations";
 import { init, endSession, reportMilestone, reportWordUse, startSession, setProgress, type Summary, type SessionInfo, type WordUseOpts } from "./director";
-import type { Grant } from "./rewards";
+import { reconcileAlbum, type Grant } from "./rewards";
 import { rarityOf, type Change } from "./mastery";
 import { E, now } from "./state";
 
@@ -19,6 +19,7 @@ export function engageInit(): void {
   if (started) return;
   started = true;
   init(() => pool().map((w) => w.id));
+  reconcileAlbum();
 }
 let games: string[] = [];
 /** QuestApp tells the layer which games exist (kept out of this file so it does not import the game registry — that would be a cycle through engine.ts). */

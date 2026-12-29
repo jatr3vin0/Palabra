@@ -22,7 +22,7 @@ import { S, route } from "./store";
 import { dayKey, E, events, now, rules, saveEngage, setRules, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
-import { craft, goldenActive, type Grant } from "./engage/rewards";
+import { cardCount, craft, goldenActive, type Grant } from "./engage/rewards";
 import { setProgress } from "./engage/director";
 import { RAR_ES, STATE_ES, VIS } from "./engage/lines";
 import { subscribe } from "./engage/bridge";
@@ -159,7 +159,7 @@ export function AlbumPanel({ route, onClose, say, play, wide }: { play: ReactNod
   const canCraft = e.ink >= CFG.ink.inkPerCard;
   // Keep the original slot under the finger when a card is made.
   const slots = useMemo(() => words.slice().sort((a, b) => Number(!!e.words[b.id]?.col) - Number(!!e.words[a.id]?.col)), [words, e]);
-  const cards = Object.values(e.words).filter((x) => x.col).length;
+  const cards = cardCount();
   const available = slots.filter(w=>e.words[w.id]?.col || (canCraft && rarityOf(w.id)==="common"));
   const perPage = wide ? 4 : 6;
   const start = Math.floor(Math.min(offset,Math.max(0,available.length-1))/perPage)*perPage;

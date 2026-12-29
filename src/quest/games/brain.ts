@@ -173,6 +173,7 @@ export const parejas: GameDef = mission({
           ctx.fx.confetti(720);
         }
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w, undefined, pairs - recovered + 1);
+        if (recovered === cards.length / 2 && ctx.progress >= ctx.goal) ctx.celebrating = true;
       } else {
         const a = first;
         if (c.listening) ctx.say(c.w.es);
@@ -766,6 +767,7 @@ export const conecta: GameDef = mission({
             ctx.extraCoins += 3;
             ctx.fx.burst(360, 520, "#ffd85a", 42);
           }
+          ctx.celebrating = ctx.progress >= ctx.goal;
           celebration = ctx.progress >= ctx.goal ? 3.15 * ctx.speed : 1.7;
           wait = celebration;
           if (festival || ctx.progress >= ctx.goal) ctx.sfx("train", { vol: 0.55 });
@@ -1936,6 +1938,7 @@ export const bandejas: GameDef = mission({
         ctx.extraCoins += Math.floor(receipt / 3);
         if (chain % 4 === 0) freeze = 4;
         if (ctx.progress >= ctx.goal) {
+          ctx.celebrating = true;
           parade = level === 10 ? 4 : level === 5 ? 3.4 : 2.65;
           ctx.sfx(level === 5 ? "train" : level === 10 ? "harp" : "cheer", { vol: 0.53 });
         }
@@ -1970,6 +1973,12 @@ export const bandejas: GameDef = mission({
         }
         if (arm > 0) {
           if ((arm -= dt) <= 0) {
+            // A miss cleared the question for the correction. Restore the
+            // same order without restarting its timer or repeating its audio.
+            if (served < 0 && active >= 0 && !ctx.over) {
+              const w = wave.options[active];
+              ctx.setPrompt({ say: w.es, es: w.es });
+            }
             served = -1;
             if (!qty.some(Boolean) && ctx.progress < ctx.goal) deal();
           }

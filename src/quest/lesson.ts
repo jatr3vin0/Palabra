@@ -121,11 +121,20 @@ const met=():Word[]=>metForms().flatMap(({id,es})=>{
   const w=SPELLED.get(es) ?? orderWord(es);
   return w && (w.id===id || TWIN[w.id]===id) ? [w] : [];
 });
+// A due picture after a week away needs its own presentation, even on
+// a rematch. It stays in recap, separate from the small new-word quiz.
+function needsPresentation(w: Word): boolean {
+  const refresh = rec(w.id).refresh;
+  return refresh === "waiting" || refresh === "retry";
+}
 export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number; level?:number; boundary?: boolean; lost?: boolean; replay?:Pack } = {}): Lesson | null {
   const road = o.road != null;
   beginPractice(id,road);
   if(GAME_BY_ID[id]?.exam) return null;
-  if(o.replay) return {id,road:o.road,basics:[],items:[],how:[],again:true,pack:o.replay.again()};
+  if(o.replay) {
+    const pack = o.replay.again();
+    return {id,road:o.road,basics:[],items:pack.review.filter(needsPresentation),how:[],again:true,pack};
+  }
   const room=levelRoom(id,o.level??1,o.road);
   const plan=road ? roadPlan(o.road!) : undefined;
   const orders=plan ? orderWords(plan.orders.join(", ")) : howWords(id);
@@ -178,7 +187,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     if(train.sentences.length) pack=train;
   }
   const basics=first.every(w=>pack.fresh.includes(w)) ? first : [];
-  const items=pack.fresh.filter(w=>!basics.includes(w));
+  const items=[...pack.fresh.filter(w=>!basics.includes(w)), ...pack.words.filter(w=>!pack.fresh.includes(w) && needsPresentation(w))];
   const how=!road && !S().told?.[id] ? orders.filter(w=>pack.fresh.some(v=>w.es===v.es)) : [];
   return {id,road:o.road,basics,items,how,again:false,pack};
 }

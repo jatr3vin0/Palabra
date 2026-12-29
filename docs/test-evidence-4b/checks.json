@@ -1,0 +1,282 @@
+{
+  "hint storage": {
+    "status": "FAIL",
+    "n": 5,
+    "minimum": 5,
+    "excluded": 1,
+    "failed": 5,
+    "first": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "calendar payment": {
+    "status": "FAIL",
+    "n": 5,
+    "minimum": 5,
+    "excluded": 0,
+    "failed": 4,
+    "first": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "report before result": {
+    "status": "FAIL",
+    "n": 20,
+    "minimum": 20,
+    "excluded": 0,
+    "failed": 5,
+    "first": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "promotion on miss": {
+    "status": "FAIL",
+    "n": 300,
+    "minimum": 300,
+    "excluded": 600,
+    "failed": 300,
+    "first": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21
+    ]
+  },
+  "hint peak guard": {
+    "status": "PASS",
+    "n": 300,
+    "minimum": 300,
+    "excluded": 600,
+    "failed": 0,
+    "first": []
+  },
+  "camp settlement": {
+    "status": "FAIL",
+    "n": 6,
+    "minimum": 6,
+    "excluded": 0,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      2
+    ]
+  },
+  "receipt after restart": {
+    "status": "PASS",
+    "n": 16,
+    "minimum": 16,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "daily gear": {
+    "status": "FAIL",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 2,
+    "failed": 3,
+    "first": [
+      1,
+      2,
+      3
+    ]
+  },
+  "visible receipt durable": {
+    "status": "FAIL",
+    "n": 9,
+    "minimum": 9,
+    "excluded": 0,
+    "failed": 3,
+    "first": [
+      3,
+      4,
+      5
+    ]
+  },
+  "assistance after lesson": {
+    "status": "FAIL",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 0,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      2
+    ]
+  },
+  "new player identity": {
+    "status": "FAIL",
+    "n": 4,
+    "minimum": 4,
+    "excluded": 0,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      2
+    ]
+  },
+  "concurrent fallback purchases": {
+    "status": "FAIL",
+    "n": 6,
+    "minimum": 6,
+    "excluded": 0,
+    "failed": 4,
+    "first": [
+      0,
+      1,
+      2,
+      5
+    ]
+  },
+  "exam decision": {
+    "status": "PASS",
+    "n": 320,
+    "minimum": 320,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "after exit": {
+    "status": "PASS",
+    "n": 6,
+    "minimum": 6,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "staleWin reached result": {
+    "status": "BLOCKED",
+    "n": 5,
+    "minimum": 4,
+    "excluded": 0,
+    "failed": 1,
+    "first": [
+      2
+    ]
+  },
+  "staleWin under pressure": {
+    "status": "FAIL",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 2,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      4
+    ]
+  },
+  "staleWin free space control": {
+    "status": "PASS",
+    "n": 1,
+    "minimum": 1,
+    "excluded": 4,
+    "failed": 0,
+    "first": []
+  },
+  "nativeWin reached result": {
+    "status": "BLOCKED",
+    "n": 6,
+    "minimum": 4,
+    "excluded": 0,
+    "failed": 2,
+    "first": [
+      2,
+      3
+    ]
+  },
+  "nativeWin under pressure": {
+    "status": "FAIL",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 3,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      4
+    ]
+  },
+  "nativeWin free space control": {
+    "status": "PASS",
+    "n": 1,
+    "minimum": 1,
+    "excluded": 5,
+    "failed": 0,
+    "first": []
+  },
+  "visible miss cannot promote": {
+    "status": "FAIL",
+    "n": 12,
+    "minimum": 12,
+    "excluded": 0,
+    "failed": 12,
+    "first": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "carrera no input": {
+    "status": "PASS",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "carriles no input": {
+    "status": "PASS",
+    "n": 3,
+    "minimum": 3,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "no input wait": {
+    "status": "PASS",
+    "n": 2,
+    "minimum": 2,
+    "excluded": 0,
+    "failed": 0,
+    "first": []
+  },
+  "winning backups": {
+    "status": "FAIL",
+    "n": 7,
+    "minimum": 7,
+    "excluded": 3,
+    "failed": 6,
+    "first": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9
+    ]
+  }
+}

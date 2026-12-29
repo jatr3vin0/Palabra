@@ -61,10 +61,12 @@ export function use(id: string, correct: boolean, gameId: string, t = now()): Ch
     if (x.lc) { const gap = t - x.lc; if (gap >= M.masteredGapDays * DAY) x.ret++; if (gap >= M.goldenGapDays * DAY) x.r14++; }
     x.lc = t;
   } else x.m++;
-  if (!x.g.includes(gameId)) x.g.push(gameId);
+  // Only successful retrievals establish transfer between activities.
+  if (correct && !x.g.includes(gameId)) x.g.push(gameId);
   x.h = (x.h + (correct ? "1" : "0")).slice(-10);
-  if (x.m >= M.rescueMisses && derive(x) >= 3) x.resc = 1;
-  const d = derive(x);
+  if (correct && x.m >= M.rescueMisses && derive(x) >= 3) x.resc = 1;
+  // A miss is an exposure, never proof of recall or a rescue.
+  const d = correct ? derive(x) : Math.min(2, derive(x));
   if (d > x.pk) x.pk = d;
   saveEngage();
   if (x.pk > from) { track("state", id, STATES[x.pk], x.pk); return { id, from, to: x.pk }; }

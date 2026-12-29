@@ -61,7 +61,7 @@ import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
 import { AlbumPanel, CardBack, ChestReveal, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
-import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
+import { engageInit, beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, leaveSession, openGrantedChest, playing, type Summary } from "./engage/director";
@@ -499,6 +499,7 @@ export function QuestApp(): ReactNode {
     eng.current = e;
     e.setScale(0.6);
     e.start();
+    engageInit(); // daily and saved chests can be opened before any game
     const pending = engageState().pendingChests;
     if (S().gender && Array.isArray(pending) && pending.length) {
       setChestQ(pending); setScreen("result");
@@ -634,6 +635,7 @@ export function QuestApp(): ReactNode {
       onGo={() => { close(); doNext(n); }} />;
   };
   const exitGame = () => {
+    eng.current?.session?.flushWin(); // a win that was already decided is paid before he goes
     stopSpeaking(); leaveSession(); flushEngage(); const owed = engageState().pendingChests;
     if (!owed?.length) return goHub();
     const e = eng.current!; e.session = null; e.swipe = false; e.setScene(fullView(new TitleScene())); // the bar of miles was full: he leaves the game, not his chest

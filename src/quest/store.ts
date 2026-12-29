@@ -163,7 +163,10 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   const m = M(); id = TWIN[id] ?? id;
   const before = rec(id), now = Date.now();
   const exam = activity.startsWith("examen_");
-  if (before.refresh && before.refresh !== "shown" && !exam) return;
+  // An assessment is not a lesson. Score its own result, but do not start
+  // a review schedule for an untaught word or discharge a pending refresher.
+  if (exam && !before.lesson?.length && !before.right && !before.wrong) return;
+  if (before.refresh && before.refresh !== "shown") return;
   const c = review(before, correct, now);
   if (!exam && !road) {
     if (correct) {
@@ -230,7 +233,7 @@ export function introduced(w: {id: string; es: string}): boolean {
   return !!M()[TWIN[w.id] ?? w.id]?.lesson?.includes(w.es);
 }
 export function introduceForm(w: Word): void {
-  markSeen(w.id);
+  markSeen(w.id, true);
   if (introduced(w)) return;
   const c = rec(w.id);
   if (!c.right && !c.wrong && !c.lesson?.length) { S().newDay = dayKey(new Date(Date.now())); commit(); }
@@ -264,10 +267,10 @@ function roomNow(cards: ReturnType<typeof rec>[]): number {
 }
 export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
-export function markSeen(id: string): void {
+export function markSeen(id: string, presented = false): void {
   const m = M(); id = TWIN[id] ?? id;
   if (m[id]) {
-    if (m[id].refresh) { m[id].refresh = "shown"; saveMastery(); }
+    if (presented && m[id].refresh) { m[id].refresh = "shown"; saveMastery(); }
     return;
   }
   m[id] = { ...newCard(), s: 1, parked: true, last: Date.now() };
