@@ -36,6 +36,27 @@ Numbers below link to the [blind timeline](test-evidence-3/blind/timeline.tsv). 
 |B9 Medium|[Progress](test-evidence-3/blind/104.jpg), [levels](test-evidence-3/blind/106.jpg), [review](test-evidence-3/blind/112.jpg). Stop 1|Tap A0 after two runs. 0%, 0/300, 0/40, 0 and 5 are difficult to reconcile. Rewind opens hard words. A floating explanation intrudes on a card. `ProgressPanel.tsx`, `Told.tsx`.|Show the five familiar pictures and next achievable task first, move totals behind details.|Label counters with short spoken captions. Or animate one familiar word into its correct bar.|
 |B10 Low|[Empty arches](test-evidence-3/blind/001.jpg) → [portraits](test-evidence-3/blind/002.jpg), [fish](test-evidence-3/blind/183.jpg). Launch|Open cold or choose a new animal. Empty shadows appeared at 1.9 s, photos filled by 5.8 s. An early tap after switching did not select. Timing varies by machine. `QuestApp.tsx` Title, `WhoPlays.tsx`.|Show portraits and choices together after both decode.|Use an existing idle pose while loading. Or retain the animal until the first frame is ready.|
 
+## The first ten minutes, in order
+
+See the [timestamped frame index](test-evidence-3/blind/index.md) for the unedited reactions and all frames. This table interprets them after reading the design. Times below start at the first frame of each step. The room is path 1 R0 until the player leaves it. The only station visible as a current destination in these ten minutes is stop 1.
+
+|Elapsed and frame|What the beginner sees|Next action, discoverability and recovery|
+|---|---|---|
+|00:02 · 001|Two dim arches become two children. Color chips may be paint.|Choose either hero and play. Poses and check marks invite experimenting. Switch before Play without loss.|
+|00:23 · 006|Hand, arrows, stars, chest. A tap earns a burst.|Copy the motion. Works without reading, even by touching the goal. Easy to repeat, poor preparation for holding.|
+|00:58 · 015|Speaker then changing pictures. No target without sound.|Listen, find the picture. Replay is visible. A wrong guess gets a clear X and a check on the desired picture at 01:32. No independent way to learn what is being requested in silence.|
+|01:54 · 029|The road starts itself and gives coins. A house seems to block the requested lane.|Hold left. Taps and touching the house fail to teach the distinction. After repeated taps the signs look like an unrelated second activity. First urge to leave by 02:53.|
+|03:15 · 048|X returns to a map, coins appear to be missing. Barrier and town compete.|Touch barrier or green start. The card provides context to a reader. The large green action is sufficient to get back.|
+|03:54 · 052|Illustrated house, then a bag above six pictures.|Tap through the word, listen and fill the bag. The bag itself looks tappable. Each correction changes the task before the last answer can be tried again.|
+|05:18 · 076|Progress by trial and error, satisfying gold sparkle.|Complete the bag and automatically return. No clear connection between its contents and the next road choice.|
+|05:46 · 085|Same house and same two coins. Waiting brings more signs.|Match the image when offered. Tapping the picture works. Exit again because movement remains stuck.|
+|06:46 · 098|Dim path, person, lock and A0.|Tap lock for a clue. A0 opens another castle and counters. Rewind retrieves recognizable pictures. X reliably restores the previous view.|
+|07:58 · 118|Tapping the portrait opens a dress-up room.|Try every slot. Changes are immediate and fun. An upgrade is locked and previews vanish on close. No current purchase goal within sight.|
+|08:38 · 131|The gear offers arrows and a turtle.|Change both, expecting easier controls. Green start again. The road still uses its own arrows.|
+|09:01 · 136 to 10:00.5 · 153|The backpack again. The earlier order fails.|Repeat by guessing and watching the marks. The next fill succeeds. End of ten minutes, still no completed road or actual loot chest.|
+
+At 11:40 the last heart went, at 11:47 the loss page appeared and at 12:04 the green action reopened the pack. At 12:24 another profile became the escape. This is why the independently reached first station game, chest, reward, arrival and stop 2–3 inspections below have their own evidence labels. They should not be counted as blind discoveries.
+
 ## Intent and evidence boundaries
 
 The first ten minutes are frames 001–153. The observations continue through first loss, restart and a second profile. These are expert role-play reactions, not a study with children. The child can ignore the pad entirely by tapping stars (188–193). The lessons show the meaning by motion beautifully. That permissiveness weakens the transfer to a held pad. Automatic correction is generous in Find (023–024) but visually indistinct in recap. Reading order happened to work once (076–084) and failed on reopening (136–149). No claim of a predictable answer order.
