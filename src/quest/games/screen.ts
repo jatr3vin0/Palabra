@@ -212,6 +212,15 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
   serpiente: [150, 785], simon: [125, 1000], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
 };
+// Last interactive edge in portrait world coordinates. Include the
+// bottom tile or the whole pictured / written answer around its center.
+const lowerTarget: Partial<Record<string, number>> = {
+  serpiente: 784,
+  bombas: 831,
+  burbujas: 807 + 93,
+  selva: 711 + 97,
+  modulo: 697 + 87,
+};
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
   if (!mobile()) return scene; // a test without a page
@@ -266,10 +275,9 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       // Upright, big thumb buttons get their own strip under the board, so they cover no more of the game than small ones did.
       const pads = document.getElementById("arcade-controls"), upright = h > w;
       let deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
-      // These grids can put the exit in the last square under Up. Fit the
-      // whole last tile above the key, including its actual safe-area offset.
-      const lastTile = id === "serpiente" ? 784 : id === "bombas" ? 831 : 0;
-      if (upright && lastTile && pads) {
+      // Fit the last target above the top key, including its safe-area offset.
+      const lastTarget = lowerTarget[id];
+      if (upright && lastTarget && pads) {
         const up = pads.querySelector<HTMLElement>("[data-dir=up]");
         if (up) {
           // The first layout can run while the play controls are display:none.
@@ -280,8 +288,8 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
           const top = WIDE[id][0]!, first = (BAR + NOTE) * hudSize(w, h, true) + 7;
           // Invert the portrait mapping below for both the full stage and
           // the stage shifted down to clear the word strip.
-          const height = first + (limit - first) * (1000 - top) / (lastTile - top);
-          if (limit > first) deck = Math.max(deck, h - Math.min(height, limit * 1000 / lastTile));
+          const height = first + (limit - first) * (1000 - top) / (lastTarget - top);
+          if (limit > first) deck = Math.max(deck, h - Math.min(height, limit * 1000 / lastTarget));
         }
       }
       scaleY = (h - deck) / (s * 1000);

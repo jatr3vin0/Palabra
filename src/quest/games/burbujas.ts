@@ -823,9 +823,11 @@ export const burbujas: GameDef = mission({
           return;
         }
         if (!charge) {
-          if (Math.abs(p.y - CY) <= 77)
+          // A three-line label can extend past the 155-unit box. Allow
+          // its padding too. Adjacent centers are 178 units apart.
+          if (Math.abs(p.y - CY) <= 93)
             for (let i = 0; i < 3; i++)
-              if (Math.abs(p.x - cardX(i)) < 80) {
+              if (Math.abs(p.x - cardX(i)) < 89) {
                 select(i);
                 dragLoad = !!charge;
                 aiming = dragLoad;
