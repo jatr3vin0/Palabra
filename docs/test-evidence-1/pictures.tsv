@@ -499,3 +499,503 @@ tile	sha256_premultiplied	ids	cells	blind	es	en	grade	concern_or_replacement
 498	1f27bcfb4d2a015f31d493eb892988a408380756d884bd24a8a4c923be5a405d	acero	pic:3905:7	steel	acero	steel	B	Competing reading or partial cue (see blind column)
 499	1f3d18bc520f8be72bddf577df5e84bb13ce6c4e42f49e2ab4ada08782ceda76	aterrizar	pic:4408:2	landing	aterrizar	to land	A	
 500	1f4032a326c4c4ba52e834fc53996914001da50817ca75fdb43e24f422b48623	cocodrilo	pic:2501:1	crocodile	cocodrilo	crocodile	A	
+501	1f43849ac45ced9d5d9b5e92dd57977054ec403590f6461624ac0134b41fa7a7	bibliotecario	pic:4809:11	library	bibliotecario	librarian	B	Competing reading or partial cue (see blind column)
+502	1f4640be851e25508ef5ef35c6d72731dcf07944f3e7ca406d78b5b4c268714e	yate	pic:4603:5	yacht	yate	yacht	A	
+503	1f4b2f8fd6b42b9302505b298a5fdc30b2cfe066fb6a297498dcd0db755d5f92	flexible	pic:3901:6	flexible	flexible	flexible	A	
+504	1f62e2b36bff0fa71c95e163fb679a475fa74a0854ef64b0829cb9019a2be1a4	barranca	pic:4214:5	canyon	barranca	ravine, canyon	A	
+505	1f71d16b675d89b93d99e44002722e2fdea98e893e232236fd97d648bf787cca	desmontar	pic:4710:10	disassemble	desmontar	to take apart	A	
+506	1f779c4cb6b298e8ee2121550f13c77796298d908b1ee1f5968d0b09fb76b12f	respetar	pic:3003:9	bow	respetar	to respect	B	Competing reading or partial cue (see blind column)
+507	1f808cab50299fce365da15d6f55f6f1fc69284fb45daa57350a367d9500c04e	gratuito	pic:3503:7	sell	gratuito	free of charge	C	Vendor rejecting coins while handing out treats
+508	1f83000af2e0ecb24f73748f3b16c7ad94124c3e32cfad58143ae0849ead803c	la nube	pic:1501:4	cloud	la nube	the cloud	A	
+509	1f8b9a3b7af040cb46e211dcaafb9461011ad695e1b7f9aad4271a0cab43d810	asiento	pic:3504:3	seat	asiento	seat	A	
+510	1fae4c463f519c02f8980f33f544f948160993f48086b40cf7dffd5dbfe9d4a6	catorce	pic:2100:1	fourteen	catorce	fourteen	A	
+511	1faeaaedbc6ec9d46fff643e04c9af96c32cbfe01df87709238c9bbf88b613ab	euro	pic:3105:5	money	euro	euro	C	Enlarge euro symbol on actual coin face
+512	1fb23b990f9a1e6acfd2a177e50e53f1ca9db8d21203f6fb9d0b385a9d437530	retirar	pic:3404:5	remove-cap	retirar	to withdraw, to remove	A	
+513	1fc13f8de1192517c76a090fe9ef1c110ab381840b133739cafc990dac42cbfa	colina	pic:1101:11	hill	colina	hill	A	
+514	1fc597db4760c32363eaef082affbc9fadd25326db49e74034cabfc5d3e5517b	nopal	pic:4303:3	cactus	nopal	prickly pear cactus	A	
+515	204ddafa1a8d6d11dd34f57c7c8ed5f8400d75700780fb3f0ebc43753a0811b0	frenar	pic:4013:2	carwash	frenar	to brake	C	Brake pedal pressed beside car stopping before line
+516	206ea82da7b27a27a7407580272d6e87918c58e54e00c7521c2dac5f947a798f	rata	pic:3502:10	rat	rata	rat	A	
+517	20892357774ac44878084949a35fa9580ea4c5fea7a1b81b34cbb05845a69b20	dentro	pic:1800:5	inside	dentro	inside	A	
+518	20a3ffec5a0039f629142639d1635d2987bd84f250aefc5198f4e0d832a20fa7	rabia	pic:3604:1	angry	rabia	rage, anger	A	
+519	20a5e113901f3528cf60e7dbb829bd97e9b6b84db0e42dae3f13a221b5dea6ab	escenario	pic:3404:3	stage	escenario	stage, scenery	A	
+520	20b6b60a059a6a14925e9a903cd2f88da5f7d83b792f1fa7a6d7c5c4606d11c1	sagrado	pic:3509:6	bible	sagrado	sacred	B	Competing reading or partial cue (see blind column)
+521	20c4e5c4e8d7f4668c379d84bb18cb53deb9fb92522da2c9f8a20fa1b8f42f18	verguenza	pic:3502:8	lonely	vergüenza	shame, embarrassment	B	Competing reading or partial cue (see blind column)
+522	20de57f34233715cb4aeb79bc93b4e0323d546e614cf41f61600eb4e17b18262	television	pic:2100:6	tv	televisión	television	A	
+523	20e478c38f5aebbde01c64abab5df495791d6bff5b5f654bb92d1350619c4cf9	pensar	pic:2303:3	think	pensar	to think	A	
+524	210d760eeccaf07f4aafd632717eac33133f8082458d3b84000e4f6f44af1560	amable	pic:2601:9	help	amable	kind	B	Competing reading or partial cue (see blind column)
+525	2121c1a9269553132ac91585afc6e5e881e3f553b4151f064b8fcdd08087ca4a	moco	pic:4602:11	cold	moco	mucus	B	Competing reading or partial cue (see blind column)
+526	2129801b19e2ac983fff54085e4e42619ac8e253f13bfaa98303bec8b1d09d1c	ayudar	pic:2303:4	help	ayudar	to help	A	
+527	212d83ab25365637c2a80e4acb5894b4308a6589ab23935541e184d876758310	estirar	pic:4608:6	stretch	estirar	to stretch	A	
+528	212faaed314e8240cf7fca63ded743d9e2e2913b2394a333901f9693e5ac5aa3	mío	pic:2500:10	hug	mío	mine	C	Child pointing to self then own named schoolbag beside others
+529	21337b41a2049e8f51d0b97306b680be8e696a9590bbb448e67f23ad931bf85e	curriculum	pic:4209:7	application	currículum	curriculum vitae	B	Competing reading or partial cue (see blind column)
+530	2145c2b79f55dce252ed9d045236b445f7c2f178ab2245015f99c1c84817c129	pulpo	pic:4701:11	octopus	pulpo	octopus	A	
+531	214c67b49d3e14b9e98461a6a41b91e8056f0e7b2314bee897acb85e9093b738	brotar	pic:4710:11	seed	brotar	to sprout	B	Competing reading or partial cue (see blind column)
+532	21b0e862e5024a42315f5adf5abfab7b23ada9288835426bcd0febaab054677a	soga	pic:4609:10	knot	soga	rope	B	Competing reading or partial cue (see blind column)
+533	21bf407f5de1a8bee38910b41e6bc5f10297bc054c6f58aefd9dca2d7b2485e1	orilla	pic:3911:8	beach	orilla	shore, bank	B	Competing reading or partial cue (see blind column)
+534	21c89e91a34ed22dd8abd89dc1f542652b0f1e3187ba2176e4c438e83ebce312	petalo	pic:4206:2	petal	pétalo	petal	A	
+535	21cb3d5747df02c935a5b7fca24257fa4f8e1cc70d0d1e2028db9c24c875eacc	colchon	pic:4411:0	mattress	colchón	mattress	A	
+536	21cf6610a04d3433e0727fd9d4aa1c6dcc64ca5b568be5ddcb6600b81d60d79d	calor	pic:3700:7	hot	calor	heat	A	
+537	21f4867a89c2ebc8131734d632b22aa61bf8a49b22ba57daa13112d13626e41a	rebelde	pic:3305:3	angry	rebelde	rebel	C	Child openly defying posted rule and adult instruction
+538	2209dae97ddb4bcd1d83b2d03977f924325da1c0749263fcbf1c5976af5333f9	cucharon	pic:2306:0	soup	cucharón	ladle	B	Competing reading or partial cue (see blind column)
+539	220f41c07abb45924a02b6068158d60b17e908a22277065891fca9c808012907	el tambor	pic:1502:0	drum	el tambor	the drum	A	
+540	2221b1e6f033510c3a19e4f299e1e27d3d04ee8968a1072295eaca26c89d6985	quesadilla	pic:4405:4	quesadilla	quesadilla	quesadilla	A	
+541	223c8b639b107e51ab551d9cb6484de9387bab5e1e6008ed02aef7394b843f71	chocar	pic:4008:8	crash	chocar	to crash, to collide	A	
+542	223cbb044c4f101f4522aadb368e7a03804ee6cf644af45ef98505a1001fa62f	abierto	pic:2404:7	open	abierto	open	A	
+543	22442a393705d680251e4e1d948eb20aaba807232040c7eab7cb9fe94cb320b0	gallinero	pic:5014:0	coop	gallinero	henhouse	A	
+544	225c627c0e48dee41f232b150e90cf42153438faaa62014d8ca6e8af1f047d0d	aprende	pic:2600:6	school	aprende	learns	B	Competing reading or partial cue (see blind column)
+545	226e97c111dc8ad2fd20b919266645ec004b01b362d07029ffc6d5eed9ae2866	peligro	pic:3201:10	danger	peligro	danger	B	Competing reading or partial cue (see blind column)
+546	2274bec77623656cb8cc97a9f694b2bf656859b664537d2f860c5e88a2e1f2b8	abismo	pic:4412:8	ravine	abismo	abyss	A	
+547	227a09c00e6b4c092fb9f23326553e161974d4e59e2de486f419beb0e2785fd6	vivero	pic:4708:8	garden	vivero	nursery (plants)	B	Competing reading or partial cue (see blind column)
+548	22886dfd6bb5d1caff250cdb86e8ac066e6d31589e7eb4269915051fb5e7d35c	tomar	pic:2304:5	take	tomar	to take, to drink	B	Competing reading or partial cue (see blind column)
+549	229374b24ce44125939230fd7c905440d6b0635ac4176dea04f0a8c0f553e16a	mandibula	pic:4510:11	jaw	mandíbula	jaw	A	
+550	22c511964512f39072cfa430df9a4dc0a8ffad82ac319358201bc15bf0d5de2f	pariente	pic:4007:7	ancestors	pariente	relative	B	Competing reading or partial cue (see blind column)
+551	22e038fa4eb764eb3a92a9076532d70dcb62bb36f1ed3c5393693ddfe6259e50	flaco	pic:2403:11	thin	flaco	skinny	A	
+552	23095bff03754dbf0762f4b9134a50bca6fefe468d771b6bc21c0b45884ce43c	opinion	pic:2801:4	opinions	opinión	opinion	B	Competing reading or partial cue (see blind column)
+553	231aea8d00da73bfdfce2898a076ee412dbc9379e93299055cb8834f40e737bb	parche	pic:3907:11	patch	parche	patch	A	
+554	231b7255308e710fd49d055e0833e66bc73af043bc86adef9b22ee1413b6158f	comienzo	pic:3206:5	start	comienzo	beginning	B	Competing reading or partial cue (see blind column)
+555	231d50b4f2f6719d93e886472a5b8a8914ba72bdc798f00045d5f8ae36f194b4	criar	pic:4109:8	hen	criar	to raise, to breed	B	Competing reading or partial cue (see blind column)
+556	231fbdb3d4a0b3d67a2fa09eeff499762b1cec526769ae23118c88a163d120c7	la niebla	pic:1102:7	fog	la niebla	the fog	A	
+557	235f4d64af7a3a621485aa843dffb718a30cd38485c46b61e86cc5c4cd241a09	paquete	pic:3504:2	package	paquete	package	A	
+558	236614c59dcd9f35f021d76afbd0db4b713532c0e2a121d68ef532895b7ed51a	trombon	pic:2807:6	trombone	trombón	trombone	A	
+559	236d0db7a659c1ef2e5e8c6a72acfab684cab8c7fe6b17555fd7bfa8c8dd976a	delta	pic:3810:2	river	delta	delta	A	
+560	236da4b4f2b27c6aef0e5083addbfd057a6a9bb7ec1270fcada1e8da6ac7c16c	honesto	pic:3501:2	greet	honesto	honest	C	Return found wallet intact to grateful owner
+561	237eb361c263b531c1dad66faf8397d7980e61c71e43c4d46ca28d94f02e9ecf	banquero	pic:4502:8	cash	banquero	banker	B	Competing reading or partial cue (see blind column)
+562	2393d884fdc2f1abaff8bb68987caddf9c7524e3662d12733e53a34db7d87d46	vejez	pic:4604:10	old	vejez	old age	B	Competing reading or partial cue (see blind column)
+563	23c1d97cea78dea46bcab1de52917126240e200c50a91bc2686da8b6779dcd56	caviar	pic:4413:3	caviar	caviar	caviar	A	
+564	23dd91dea99d84fd9089f07cab7a1771882816fdc001d5241dcd6af8cf8f9858	camison	pic:3007:3	nightgown	camisón	nightgown	A	
+565	240e6f9451c73c4f526eb2af477c74696934ae4a60b8eb13efdd7f5047b5c11d	cuatrocientos	pic:5013:1	four-hundred	cuatrocientos	four hundred	A	
+566	244442482586b5858389d3c067a18933058176dbfdb1987430905f8486741dbd	vida	pic:1300:6	baby	vida	life	C	Show tree life cycle seedling to full growth
+567	2446b57d8eb45d82cfb3160d2be2a9e36678aad6850dba38a31cb18f794baa4d	abogado	pic:3104:3	trial	abogado	lawyer	B	Competing reading or partial cue (see blind column)
+568	2454a3b52ccd8a96a3e1db519b0bd8242ca42b9561d5bc158d8f90e6753e56ca	bala	pic:3607:3	bullet	bala	bullet	A	
+569	24669c4607ff41b3de03d273273339706180b7311701a37cc56cdd6f2098b5d7	fabricante	pic:4204:6	factory	fabricante	manufacturer	C	Toymaker assembling toys at factory bench
+570	2470deb25c304f5dcdfbfa7078de5bf85461e5e273e604535798f6f459792549	coro	pic:4006:0	choir	coro	choir	A	
+571	2487d1c5e6e38de5f3c940eb98d0d641d38fb012fc07eaaa703801d39aa818ec	morral	pic:4114:5	bag	morral	woven bag	A	
+572	2490787eac1490f8d7d701fda73256445f6b7bc07068ef04654e3a034dd0a60e	cargar	pic:3207:6	carry	cargar	to carry, to load	A	
+573	24b13df3cbd095888fd99c28499e80c9c6590a96d36cbe7adea638bd0a0dc4a3	solucion	pic:2903:11	unlock	solución	solution	C	Final puzzle piece snapping into difficult puzzle
+574	24c448702196a56fcbb5babb7d65cfd185de7fda21ac7925bf63fa3a438f88ed	lapida	pic:4710:6	grave	lápida	gravestone	A	
+575	24c845fb7d0ecf8558ed2e8528e2cdabd4c2cfc2a948cdab5b816e99b01fe0aa	la avaricia	pic:4801:7	greed	la avaricia	avarice	B	Competing reading or partial cue (see blind column)
+576	24d9faa90c35d4caf1fd6afccd0735d32878826eeae2cfaa4c429b56158f81d8	blando	pic:4308:9	soft	blando	soft	A	
+577	24dcbee98c4f1448d6bccf821921fdbc4c1b3f7c68466027f3be3cd5f7e26411	pila	pic:3906:0	battery	pila	battery; pile	A	
+578	24e725a95e5f4fe0b396a34a94de844d0805e7af7709e3d18dd43266d720d9ff	anoche	pic:3508:0	night	anoche	last night	C	Today marker one square after moon on calendar
+579	24f50d23a39c60e9aaf87bf3de360eb5911792655634384fd3c01d6033da33a7	perseguir	pic:3501:10	chase	perseguir	to chase	A	
+580	251351edb0fdc056f95cdec1eaed7cd6895693b4dec73f559e6e0f55cf68a695	fortaleza	pic:4003:11	island	fortaleza	fortress	B	Competing reading or partial cue (see blind column)
+581	251d642b8fafe3f94d89677db5dda453e8eb4e73ebec2b6acbc8b71ff0cf7de6	vigilar	pic:4002:7	lookout	vigilar	to watch over, to guard	B	Competing reading or partial cue (see blind column)
+582	252e9e58071623be7122739e94960d9d0fc6020a34a49394394f06b3d1de5224	micro	pic:4104:2	microphone	micro	microphone; small bus	A	
+583	253f778c29785a63b5f1c9c911a79667c6d455dde26c2b03744bbdff41ec178c	crecer	pic:4100:8	grow	crecer	to grow	A	
+584	25476518e428613f915e5f2ebc8bb9390bca16c94ca2e5e48886f8acf00899e7	vina	pic:4209:9	vineyard	viña	vineyard	A	
+585	254e66caedc0d16bd4bd03b27a7702736afcd3b68679f3e8e34656a694a08c54	seguridad	pic:2806:1	security	seguridad	safety, security	A	
+586	25537e07af8f602b1d70be01c566e8ec28a113f54856643338fbeb003feadf93	compra	pic:3102:8	groceries	compra	purchase	B	Competing reading or partial cue (see blind column)
+587	255938c10382f4f2db410a9e4a4819f0a39986f7efa8d0eab4c214b3b817aaac	barra	pic:3303:1	hang	barra	bar, rod	B	Competing reading or partial cue (see blind column)
+588	256787e319b21809801110fcad2f83c4ea6e371b3bce94c1dfdfdd52200e3e0d	patron	pic:3409:3	judge	patrón	boss	C	Manager assigning tasks to employees in shop
+589	2578ddec3541511402e5aaceba1e4048e74e92556fed7fabf336d8128ae8fd63	melon	pic:4110:3	melon	melón	melon	A	
+590	257eaff9428c10f0075cc77167c01f08a5be71a05ea7e752d94c411b3c236eff	escucharon	pic:3300:10	story	escucharon	they listened	B	Competing reading or partial cue (see blind column)
+591	258b1301b2135b7dee1487648aee687ff05e1693b7171f45f663ddd29c2dd560	mercurio	pic:3905:6	mercury	mercurio	mercury	A	
+592	259f2d69d69871266cc238547419155556f7a652b8348c6f552e055cab658f9f	trenza	pic:5009:8	braid	trenza	braid	A	
+593	25d5bc88798b6c9f3b1d76f7f33ee82c4561663d68c489d0221d2ac1f0cd84ff	correspondencia	pic:4604:2	mail	correspondencia	mail, correspondence	A	
+594	25d7009cf618fd77ad8de5b678b9888b4c44ac12611ff55f34ca9ff6851b1f7f	trayecto	pic:4404:11	map	trayecto	route, journey	B	Competing reading or partial cue (see blind column)
+595	25ec6553dd9295201838c149d1379e19546720eff035c2abc9a147fdbe57c314	avergonzar	pic:4414:0	hide	avergonzar	to embarrass, to shame	C	Pointing crowd making child blush
+596	2607d6fadc29c36dda57aa72da47979b68efe1034324a3f06b83fbd46baae02d	excesivo	pic:3702:1	excessive	excesivo	excessive	A	
+597	260a8fb7154c65f395d52fdf3e93683a2f08be7dbf11c373447f7276159229cb	ojala	pic:3401:8	wish	ojalá	I hope, if only	B	Competing reading or partial cue (see blind column)
+598	263ab8e77cceefbba92854adc4e426aa7cd51424793f1e586ac3e49a00a84a97	viernes	pic:2100:5	friday	viernes	Friday	A	
+599	2646a2932b596a1d9f036a289431839d4f63238d8d6d96af545b543db1d3f4c5	torre	pic:4300:0	tower	torre	tower	A	
+600	264710e355cd08b3240abd15ab0a4b63ca91d88ab23a88918ebf93983fb0ddc5	robot	pic:3509:9	robot	robot	robot	A	
+601	2659a907f1151e4ef957ae65c0c36ee17e050a81d71ba0460191a768c2aefb6d	pescar	pic:4506:0	fish	pescar	to fish	A	
+602	26786f9fe813b9494256ef3cf5902e571c1a258f1183a955e4f677b2dffafff8	monstruo	pic:3702:2	monster	monstruo	monster	A	
+603	267d541a3bbf1a1a82aa2dd5aa8ad312ce624ca079fac539d9e19442173eb469	disenar	pic:3404:7	design	diseñar	to design	A	
+604	2682392df77b93bbd9ba98e7000b4071bf61f41950a9d8e5e9c04da4d43c5368	ocho	pic:1900:7	eight	ocho	eight	A	
+605	269919c665da30905160e3cc16fabf12ef6a2282a7ffc71be0e5c20bb118c560	plateado	pic:4804:7	silver	plateado	silver	A	
+606	26ac7809eea2cbd0217a597e9919059c99cc44874a400e944ec37e291e28cb75	gritó	pic:3400:4	shout	gritó	shouted	B	Competing reading or partial cue (see blind column)
+607	26b68eb4859abd9aacb55d98935467b89116f1bea4902fcec2ea3941c0d76965	zapato	pic:1700:7	shoe	zapato	shoe	A	
+608	26bd252bd4b9cf7d53dc2519d64f2fb3a34dd19dc4be071100f7a4ca2f81baa1	conductor	pic:3602:10	driver	conductor	driver	A	
+609	26cdc903a89c061a661304f4ab18e30698bf1afef6d74e90ed4bcee11ff35db8	calvo	pic:4309:2	bald	calvo	bald	A	
+610	26fa053a6f01593dc11c755eee18a45a5e2b3a728fc94f3f80efd444adb8dcbf	chicharo	pic:4105:2	peas	chícharo	pea	A	
+611	271bf693505212fd1dcf6a02c728fb34fabf488a815d0c34dcf9c1045e6e3012	envidiar	pic:4706:4	unfair	envidiar	to envy	B	Competing reading or partial cue (see blind column)
+612	271cfc55f1aaa73257bf0ead281e871ea14806ae93c0190c42f9e8b18dc49ca6	medicion	pic:4402:3	measure	medición	measurement	A	
+613	271dd4a4972072c85a1d18c58f7b5fe9d367c23920e92e303f9001245a153365	pagar	pic:2401:6	pay	pagar	to pay	A	
+614	272a07697faa907b943bfe2153f7e6ec974b17c14968e7e2531542cccda1c8de	confesion	pic:3804:3	jail	confesión	confession	C	Clearly show priest and penitent in church confessional
+615	2734010efe99e2a2e6a4c6b914b806fc2192bb32e0f8424c798c08dad06b32d0	reconciliar	pic:4501:2	friends	reconciliar	to reconcile	C	Same friends quarrelling then shaking hands
+616	27591a04e75cbab4fd7bd753d4a3198b3b0f745b104c423b88e68355550acc3a	ascender	pic:4006:5	climb	ascender	to climb, to be promoted	A	
+617	275e8bf9b1e99cd1b834ac7f999e5023f559457329a53c78f840800b410aef1d	viola	pic:3808:3	violin	viola	viola	C	Viola beside smaller violin with lowest string identified in lesson
+618	275f9184cd24f674828333da256e772decda6059da7e2d275232c3c8609b9512	agricultura	pic:3305:4	tractor	agricultura	agriculture	B	Competing reading or partial cue (see blind column)
+619	2771218c2083dab88cbb7f378b25e23b1c7e0bec163d300aa68168f862b8193f	playera	pic:3608:2	shirt	playera	T-shirt	A	
+620	27810d7e758fc05d524392d1391a5669dccc2ac1aed6735ab8b931edaead903d	septiembre	pic:1902:0	september	septiembre	September	A	
+621	278413296d1f51757ce63fdb09b2527b6699042fc8e6ff0c42caf8a69593f668	torreon	pic:4709:8	tower	torreón	large tower	B	Competing reading or partial cue (see blind column)
+622	278941bf7ec79b9bc0ed1bece1426e666714545172e724b9bd9f578d94936159	desastre	pic:3208:9	flood	desastre	disaster	B	Competing reading or partial cue (see blind column)
+623	278b24b02096b4d70f8cae752f84aee05eded282351234102222d709725b7b4e	justo	pic:2902:11	judge	justo	fair, just	B	Competing reading or partial cue (see blind column)
+624	278f800752bd2f01e2b7d9512b4efee57dd7a1eb5c7dac8b8efe985a64345c18	transferencia	pic:3709:3	transfer	transferencia	transfer	A	
+625	279de239f4fb31393cd6db48b5d3a86ed78091523ff754d033ef6b90c850fc48	viudo	pic:4511:4	mourn	viudo	widower	B	Competing reading or partial cue (see blind column)
+626	27b20862f9a80317a5d16fbc39c4ad07c50dee7dfe27f627f16a842f79801157	afeitar	pic:5010:4	shave	afeitar	to shave	A	
+627	27b2a2f9323b9492ee3c0519090ffe55c0f949cf71da1b53083d2271087396e5	sustituir	pic:3712:2	replace	sustituir	to replace	A	
+628	27cc2e496948c5d7adad432a8a6aae18ef3073862d144edccd61a27de892f955	musico	pic:3606:4	sing	músico	musician	B	Competing reading or partial cue (see blind column)
+629	27e143e789c5cbf9b8bc3aad26e8bc0c8cb873718f1dd900ec9d27713c5970c0	el gigante	pic:1702:1	giant	el gigante	the giant	A	
+630	27ea6f428e4f16f43bf0ccb831153f217e04fbce02cdd8d8b12a765c599b9aba	gis	pic:4610:5	chalk	el gis	chalk	A	
+631	27fd64263f3330987748581fe26e0d42bbb3aca6f777a5d80fc536540f38691b	pisar	pic:4201:7	mud	pisar	to step on	B	Competing reading or partial cue (see blind column)
+632	280d08f196781cbac5dcb1434e8c4d372f80db3dfb3924ac844c87be5b43aca6	remolino	pic:4315:0	whirlpool	remolino	whirlpool	A	
+633	2838900db29685f50ab1b304365e55eb9353b95fa46fb507c05f04e4f3032f33	atmosfera	pic:3703:8	earth	atmósfera	atmosphere	B	Competing reading or partial cue (see blind column)
+634	286167f30c514bb9f058839d4ef1943ae573f29ac2fcdde5dfbd6652448af48e	mirada	pic:3206:1	watch	mirada	look, gaze	B	Competing reading or partial cue (see blind column)
+635	286619c670c35f494549aa3a5801a59451509a46951239398038577ba9dfa5f0	charca	pic:5008:4	swamp	charca	pond	B	Competing reading or partial cue (see blind column)
+636	286c744e71eca73d34c6293a8ca9f13ff14f8e4d98e16ef4c39bd6b656a72874	baraja	pic:4610:11	cards	baraja	deck of cards	A	
+637	286d366a244283881825ead4092c9e927424deede71b2512f6976686f031a6e1	tension	pic:3303:2	pressure	tensión	tension; blood pressure	B	Competing reading or partial cue (see blind column)
+638	287466b00701020694d5b664b2969c889ba7495b76dba6547bea80b5273e54d7	el reloj	pic:1701:11	alarm	el reloj	the clock	A	
+639	2883f457ef2a746b14ed6a582d3c53b2074e21b57769aa7f82164c51e59069a1	vende	pic:3000:0	market	vende	he / she sells	C	Seller handing goods across counter for coins
+640	2891f57eb280f43205ad0fa88beb348c0b32dfcddea786c229aeb9a400b92809	engranaje	pic:5001:0	gears	engranaje	gear	A	
+641	28930cd4845d9fd500a81a5e0c7d6bea48c4aa76db11eb66606109a1c126fd08	nudo	pic:4212:4	knot	nudo	knot	A	
+642	2893242dc4fbef26b04287e57efea45518e4812c77bd0b6cae976ed74f736e11	roto	pic:3609:11	broken	roto	broken	A	
+643	2899deb5ef1dbe88424ac22a289511ade2468b1cb5f4d582071431abf4e6c234	el resplandor	pic:4700:2	sunshine	el resplandor	the radiance	B	Competing reading or partial cue (see blind column)
+644	28b171c7dd15c160de0d4087f0200fe7ca3a6536745ed905bc4cef985f49d640	la bota	pic:1202:8	boot	la bota	the boot	A	
+645	28d13ceda805b3c80a300fcf62ff9304160df3606d6525a7706318ead8ed8300	romantico	pic:3307:8	date	romántico	romantic	A	
+646	28e1d00a4afb4689b7f33f25c8d414477625930da1671a9148a39d419939d688	sarape	pic:5003:9	blanket	sarape	striped blanket, sarape	A	
+647	28f1cec1208d283eadea8f190d57165e0a6941e6dae261e86b3bda0e89df275f	comodo	pic:3601:8	relax	cómodo	comfortable	B	Competing reading or partial cue (see blind column)
+648	28fa4d4a15eaf0440767fbf2ccebac87a5f488990cec0f1b10004b5e0df0c8a3	cebolla	pic:2102:4	onion	cebolla	onion	A	
+649	2906d54a74482fb7e92822a0614e89189fbb3a7a0784f0d21fe2c23018ab93f0	belen	pic:4405:7	nativity	belén	nativity scene	A	
+650	2909b4c7d39b67d0b990f168a717c9c1ffb408e4466695c0459f073910056c08	ceniza	pic:4112:3	ashes	ceniza	ash	A	
+651	2909b94e5537a5580e92c104f839b3c902ffb546dcfedc5255c10ec255860024	obrero	pic:3506:3	worker	obrero	worker	A	
+652	2926c0f7fd7faa10b8d22c5e48792b8b908b1d640042fbc12106aa1b7822653e	inauguracion	pic:4304:11	inauguration	inauguración	opening	A	
+653	29359ccf050babf84616066debf0594b25468d22adc8bbaa3f4a58110889a1f0	el aceite	pic:1701:5	olive-oil	el aceite	the oil	A	
+654	294027d07be1bf183d35d86ee9f562d49cc297b55fdbaa34a5f3816f4b8fc9f5	pantera	pic:4301:8	panther	pantera	panther	A	
+655	2940e588f3ef3c172d3721c4ab7eb9eadabf10f91ce14dcc52463f7dcf285a7a	huir	pic:3402:10	chase	huir	to flee	B	Competing reading or partial cue (see blind column)
+656	294220ba93568e087ff9c78c32323c9cf166711944f6b0c85d09f954c8130f9d	monumento	pic:3306:9	statue	monumento	monument	B	Competing reading or partial cue (see blind column)
+657	295cc64b96c17166d4afa6da640213f77ea6cbe1b56fb68064f984c8974fb2f1	nariz	pic:1903:7	nose	nariz	nose	A	
+658	295ce62297d0098f02560818173bb0cc15e106386f4718b05e8caedbf315f746	granado	pic:4711:3	pomegranate	granado	pomegranate tree	A	
+659	298c0b147afd590ea2a5d9914d1406093dff17c1aec06971ea976f8e14a80cca	microscopio	pic:4505:5	microscope	microscopio	microscope	A	
+660	299b2535e4e4e2fd13e9e42a221ecf5133033cd777b54553fe89fdcf10ed7684	rota	pic:4514:2	broken	rota	broken	A	
+661	29a9046d30f8088baf677c67851bc8dba41400d8a2f69eda92e685dfd9b4cfc5	sueter	pic:4411:1	sweater	suéter	sweater	A	
+662	29b242d598ac2ea3289260b74aba7c0f0da8b49b3c879919574e553b28c1b71f	detrás	pic:2300:8	hide	detrás	behind	A	
+663	29c44411d52fdf2e787ac4447a141c7b6f6f5f15261eec1f1ae495904bc2a6e4	brillo	pic:4301:10	shiny	brillo	brightness	B	Competing reading or partial cue (see blind column)
+664	29cfbee8595797ae74d1018b27ebd16f8a9cc83edaa56957aaa42041cb79d487	perro	pic:1400:8	puppy	perro	dog	B	Competing reading or partial cue (see blind column)
+665	2a102202f68f2cd264f4bd7c5f54e4cb0b66a62877b062fe6afb43973bad35c9	casero	pic:4009:7	bake	casero	homemade; landlord	C	Home kitchen family cooking from scratch
+666	2a3a04ff09809adb367dd9d7629c14dd109c3bb2b773552632abbf0923e281e7	granjero	pic:2204:10	farmer	granjero	farmer	A	
+667	2a4e57d0ddaaf13637cae5b87fd493b109fc92b341bad55b920a3b8f4e37161b	votante	pic:3706:11	vote	votante	voter	B	Competing reading or partial cue (see blind column)
+668	2a572b1002c02a1f9deba9f9c82afe13e1f1de3d561516217458229babfdedcc	presentacion	pic:3101:5	presentation	presentación	presentation	A	
+669	2a62ae6e998f1df2366e5bb955bb63419c74e2fe8ba6bb5e07e374e982de5780	pueblo	pic:2202:10	village	pueblo	town, village	A	
+670	2a640891d4b5262ff5317133761ff566181f9ae440c1277e0f2ba59ac0339c0b	trayectoria	pic:4113:2	basket	trayectoria	path, career	B	Competing reading or partial cue (see blind column)
+671	2a6677c4101d703c213aba5ed52c0d2fa44b97e988067269be27bed991c8b7ed	cepillo	pic:4605:7	brushes	cepillo	brush	A	
+672	2a7c6828f4fd1c415d85229546904a61460dbd4faaefb9a745d010bdf675bfc5	vino	pic:2504:8	wine	vino	wine	A	
+673	2a7ee066679d7c198c0030dc4b3379e73a925f9a1ca967ab9785078e9ebe803a	desierto	pic:1401:9	desert	desierto	desert	A	
+674	2a8e52baf8945b4f57f1f938eed0b3c97ce6f866a7aed7daf271a2b59028a588	confuso	pic:3805:3	confused	confuso	confusing, confused	A	
+675	2a9a7872f50b943b0b7a6407e5bf8c628cbcdca15639fc877e45f16d88fdb4d4	ahi	pic:2801:8	far	ahí	there	B	Competing reading or partial cue (see blind column)
+676	2aa414141c19e0fbcfc166cb1697c5a368e7d2754f8554242b07bdb052f2ddec	libelula	pic:4814:5	dragonfly	libélula	dragonfly	A	
+677	2aafc5678a30416cbffa532fb9f6eb60002ad1f7313821b748aa1699b6ebde42	educacion	pic:2800:10	tutor	educación	education, manners	B	Competing reading or partial cue (see blind column)
+678	2ab375f247a93675beadce6c04d82ae975b9e70fb612c1d08ec9ddef66587969	pulsera	pic:4514:0	bracelet	pulsera	bracelet	A	
+679	2ab9573a0ec2c778892aae46be76a5b014dc7dacafdf341d2332914f037915ba	agregar	pic:3205:1	add	agregar	to add	A	
+680	2ac8c43f03757c98e0c1f3ce202831aa59ef6eac0b14cb9ebd09aab3b9b94868	ganó	pic:3100:6	winner	ganó	won	B	Competing reading or partial cue (see blind column)
+681	2acf9108dd2e052b58d87dca0e6e2f541e935549c3802bbb950088f7c3b979bc	rubia	pic:4107:1	blonde	rubia	blonde	A	
+682	2af6156f7f606ee4389cd7310db3c9bb185b0234099720915ea2b27f50ce6219	horca	pic:5002:4	pitchfork	horca	pitchfork; gallows	A	
+683	2afffb49b6b343e34641770215b8552dfb2a16ba20b04ee5f9c66b2092a182e4	elefante	pic:2004:5	elephant	elefante	elephant	A	
+684	2b1680edb917a1216dd2c265b5f2d3b082536c9bf8d09b969dde94d03ffa469e	sudeste	pic:4404:2	southeast	sudeste	south-east	A	
+685	2b243fa518e038bdf9bae4489bb9af07a91e507f004f8af0b77eb595273cdb4c	cohete	pic:4212:2	rocket	cohete	rocket	A	
+686	2b35a98fa6e0409434b2fa43078c156edddbb58841e23ff331167676b81c3efc	grillo	pic:4707:0	cricket	grillo	cricket	A	
+687	2b455bf7e795e401218ca672366b8b990c9cd32a33fe5c4247acb648e59da3dc	seguro	pic:3201:1	climber	seguro	safe	B	Competing reading or partial cue (see blind column)
+688	2b46cf95e52a14a2a7284c7cf8ec940314fd6e10a355d53689e590aa0b3204e3	pasta	pic:3505:7	spaghetti	pasta	pasta	A	
+689	2b4d8f144cfe90220c4b033e9556d3861eaa272cae35ffc42892810b8bf6e019	parte	pic:2602:1	slice	parte	part	A	
+690	2b546b17b1eac47efaddfed8f7b058250603c73ea29ad74e8a416be527c82a58	cable	pic:3207:2	cord	cable	cable	A	
+691	2b5e40d8ac0216af983eeb085e5e9aefedffff526c9565ffc45a9df5d6470ea5	gasolinera	pic:4801:11	gas-station	gasolinera	gas station	A	
+692	2b674ff3b433775d4e9ab2fbb90273fc07b7e18715c702b1b7cfc95f0107a142	el siervo	pic:4200:1	wash-feet	el siervo	the servant	B	Competing reading or partial cue (see blind column)
+693	2b73045da2bcc190468b078848e7549dae10f9d79a8f8b362db9f570e7e007d0	roedor	pic:4811:0	animals	roedor	rodent	B	Competing reading or partial cue (see blind column)
+694	2b748ed13c8ceed644df0c154bdce73f60f2ac2f6ba1a77d0f176d630d4d1229	cayó	pic:3400:3	slip	cayó	fell	B	Competing reading or partial cue (see blind column)
+695	2b7de0b82ad5c839d23ec11fde855098e16b105937e608956b2fabefaab8ac7c	esqueleto	pic:4508:9	skeleton	esqueleto	skeleton	A	
+696	2b8b2ebc09a1178dedfe250177375d8a3d84e2730315aa7b165093fcfbbfe452	modesto	pic:3805:10	teach	modesto	modest	C	Child downplaying applause and sharing praise with peers
+697	2b9f090ea3875e2284a14dc82b3075f1187ca5f7a9eebe231141b45aafc87ae1	jaguar	pic:3806:11	jaguar	jaguar	jaguar	A	
+698	2ba7fdf5ec5caa84e88b4dd307cbc9fa66b06e6ac449d3b6b9adc1cbba0d7e40	adorno	pic:4404:3	ornament	adorno	ornament	B	Competing reading or partial cue (see blind column)
+699	2bad8355d7ef570c2a9cd632142863a7e665dba6f95ba35761f74cadb621ce6f	campamento	pic:4007:10	tent	campamento	camp	B	Competing reading or partial cue (see blind column)
+700	2bda5d69025c86c3700ccf5267a0d94d898ec2ef1ae816ccf51b2e09ee3a75f4	carrusel	pic:2004:7	carousel	carrusel	carousel	A	
+701	2be9decb6b9d50531c3eac87687031919da5448b5ddc10a3a0e3fa1d9951c0fa	florecer	pic:3203:6	grow	florecer	to bloom	B	Competing reading or partial cue (see blind column)
+702	2bf49ab388df41006da0cb117088644ca79af4593b6d8b4545f1e50fb34fdb04	escuchar	pic:2305:1	listen	escuchar	to listen	A	
+703	2c024424be58a7c712ffb8c27f5cc6f7f6c2b156b4ac66e64235bee23f6cc7b9	sombrero	pic:1903:0	hat	sombrero	hat	A	
+704	2c089a24a6d479577510bcd9b3e56aa070caceeaad38877ada801e4883abadc0	escritor	pic:3107:9	writer	escritor	writer	A	
+705	2c305edb33df772b97d48e114cba2ea48d8e798d4638c9af82674be5fd25eac6	parado	pic:3906:4	standing	parado	standing; stopped	B	Competing reading or partial cue (see blind column)
+706	2c48cf8e95bc26e83dcd8183054e17771f0af7535cc983351f848bc417dae2f6	envase	pic:4504:1	containers	envase	container, packaging	A	
+707	2c56035459d854334511ff2664b009ada6111b5a3c47d0a44500b8f9bfb8e8e0	africano	pic:3307:2	Africa	africano	African	B	Competing reading or partial cue (see blind column)
+708	2c613455dd29056ecd27ea5e9717f870f0a5770721ea3585c76c5bfbc7d02a19	rezar	pic:3904:0	pray	rezar	to pray	A	
+709	2c70484b099f690c5c914f348ac5754dd317c19018f916c41b2ca46100b97a40	la mariposa	pic:1601:10	butterfly	la mariposa	the butterfly	A	
+710	2c7f01301505d25bc50fbf7bb32f4a93d4e8a3ea334db4fe92cf6960065f844e	busto	pic:3904:5	bust	busto	bust	A	
+711	2c857da35e5ab5b17e9ff34194ef230dcb8cf93811e9f83b29e06afdd10506a8	lento	pic:1500:8	slow	lento	slow	A	
+712	2cac9ec52075b86dd3b7825d644b98b891b8c8ff4c5ddc89cbaa7fefc62658a5	salmo	pic:4011:0	psalms	salmo	psalm	B	Competing reading or partial cue (see blind column)
+713	2cced328102301a8793e97009e770534152fd198e3b101475a7d8ac5f227120f	almendra	pic:4700:9	almonds	almendra	almond	A	
+714	2ce21d12f45660715b9322a7dbad8072fe3c107f272d5a2e21cea83d545fc6c7	carro	pic:2202:11	car	carro	cart	D	Use handcart with handles for cart or teach car
+715	2ce5dfb2b9dd945eb0328c09de4d3143366c93faabe8254978426f16a5260f71	sesenta	pic:4212:9	sixty	sesenta	60	A	
+716	2cf1073ded9d4590552e3e6e8fcd50fe844d93527367cc80c17aceef4b41561c	corre	pic:1100:3	run	corre	run!	B	Competing reading or partial cue (see blind column)
+717	2d093775330ed4215874b7e237c554c587e91e6872c8ae787e846b9b903505a8	lagartija	pic:5013:5	lizard	lagartija	lizard	A	
+718	2d0e292b1a46bdbde6a62ba524af54ef4ad6a054580109320cd7830d2c1a05f6	suerte	pic:2807:0	luck	suerte	luck	A	
+719	2d48227e4be690ab3f07156bbf6b27b251575a7726dcd568829918de295bf7c8	compro	pic:2900:0	buy	compro	I buy	B	Competing reading or partial cue (see blind column)
+720	2d4b9577478a69a41b63977b8dc17195dbf20e1d8d908c6f8b51113abb78b7d7	aventurero	pic:4204:8	swing	aventurero	adventurer, adventurous	B	Competing reading or partial cue (see blind column)
+721	2d682ed49a21817ff7598cb970773b9bd4ed79c3ae026e23e29dfceb4f3fb7ad	te levantas	pic:2800:1	wake	te levantas	you get up	B	Competing reading or partial cue (see blind column)
+722	2d695e5f44941e7276f806f6306842206fe3452560960bf509b50b99dedb7d30	hembra	pic:4201:11	lioness	hembra	female	B	Competing reading or partial cue (see blind column)
+723	2d87fb198dee00aa1ac79cc8d3f8274515dfc0d608584212e02d1cd85b510f71	mundo	pic:2502:10	earth	mundo	world	A	
+724	2d9650891a4257bca3c34e6f2d6794082a5b13265c8b4a9b478c7f3180430991	mostrar	pic:2806:6	butterfly	mostrar	to show	B	Competing reading or partial cue (see blind column)
+725	2da1f13f46753c898587f104b2f484e2f1036fd640b1307f0f4a4f72b87087e8	turismo	pic:3207:9	pyramid	turismo	tourism	B	Competing reading or partial cue (see blind column)
+726	2dc41284ce4162dd3f50a1c7a7ad1caf7411d767c18f653f1bb223b3e22b66f9	famoso	pic:2905:7	famous	famoso	famous	A	
+727	2dc9bcd8ca662bad75598682f1a6f080501ea2a61328ad1b34afae3b7033033e	el murciélago	pic:1601:6	bat	el murciélago	the bat	A	
+728	2e0adc35d636a22f968c010d8fb35cd014c625d41917f8ff3cad8f7702cc7869	muchacha	pic:4209:11	schoolgirl	muchacha	girl	B	Competing reading or partial cue (see blind column)
+729	2e32e16cfe4ded16a6a3f70c13b356a4e52f9fbcc3fefbb3b639225b3eab5643	suspiro	pic:4412:7	sigh	suspiro	sigh	A	
+730	2e3659258be79b63824ea0d9e459d849485857d637e3711ca8ba988e983522e3	pulga	pic:4703:3	flea	pulga	flea	A	
+731	2e3f8cf20c77f836633b35814b1a68e65aa3f59907b243f13aca19340ebc693d	bufalo	pic:4401:6	buffalo	búfalo	buffalo	A	
+732	2e6184597d9af1fa74a1052d76af5fc96d4212cb0912b26f3806ab457f5f69c1	agachate	pic:1200:0	duck	agáchate	duck!	A	
+733	2e7ce4de6df547e8fccb094428820233b73006e0e56150e7b50591497c258b8c	mojar	pic:4113:7	splash	mojar	to wet	B	Competing reading or partial cue (see blind column)
+734	2e870dafe0214eeb77c01200b11cce1219f6c4cb271d4b175ca430b09241f08e	eliminar	pic:3001:3	erase	eliminar	to eliminate	B	Competing reading or partial cue (see blind column)
+735	2ec173f9949162d2bcf47b2e7170b41cc41ebe9ec428021d83e92b653490ae7b	patada	pic:4111:7	kick	patada	kick	A	
+736	2ecfb28a592f0c8ee2ecdd4bd1d39001bb519aecb17a3f8144a87a1685b3d8e9	tubo	pic:3505:6	pipe	tubo	tube	A	
+737	2ee8a85683ea1afbb13af1c869fed31e4e73cfd221c93ed2ef67a753067333a4	mapache	pic:2507:4	raccoon	mapache	raccoon	A	
+738	2ee9dcb970f56354e43d5243b115dd6fdcfbbe0a64bdf5f547d511a91fa25c1a	tronco	pic:4302:1	log	tronco	trunk	B	Competing reading or partial cue (see blind column)
+739	2f1885dc84ff3d95ee0142066c7b487f360659c02a05f2278de4266a0ec8d57c	hallar	pic:3206:2	key	hallar	to find	B	Competing reading or partial cue (see blind column)
+740	2f1eb4d6735c9fbd5963cbc5a936c22e1a2624e504c1d1765b1594da22846b5d	termometro	pic:4503:1	temperature	termómetro	thermometer	A	
+741	2f62c9acef656e563c6e824c53c79bdf29a64b38bc1a1716283e4e666200e16b	establecimiento	pic:3401:10	shop	establecimiento	establishment, shop	A	
+742	2f6f751939c536e77228ccdc707cd1ba2b60466962f0f16b257cc6521042319b	cisne	pic:4609:9	swan	cisne	swan	A	
+743	2fcd118685cd3ac0c108e9adb6a4e30e25f8a74a78757f3d32c9fd6cc054523c	alto	pic:2103:4	tall	alto	tall, high	A	
+744	2fec82126b5d52cc52f0991b52ada838941ed976df409babbfb80cf8b3e9186e	jarra	pic:4704:8	pitcher	jarra	pitcher, jug	A	
+745	2ff199211cf546a6879e5923e92da623a49fc33b7ed6757635074cf9f56628be	super	pic:3602:0	supermarket	súper	supermarket	A	
+746	2ff32689cbd4edcec25c5a2b789d88af4501abeef7a2815fefda222c9878fe21	liso	pic:4605:11	table	liso	smooth, flat	B	Competing reading or partial cue (see blind column)
+747	2ff818bcb955f91a2cb61590c79357c64c7f0e88219fa22e22b005d8371a0bdb	mojado	pic:2001:7	wet	mojado	wet	A	
+748	30017106091b86635573f07a689dbc67db24574085cbb906b96f07366c43b60c	comunidad	pic:2806:10	community	comunidad	community	A	
+749	302658e38028ac48f382bf83d0e6d8052339e2963336ceca850225ffb484b44d	echar de menos	pic:5101:0	grief	echar de menos	to miss	B	Competing reading or partial cue (see blind column)
+750	303a8d626b53e19a02aa2ce218e53aa5d48d546d9d87da4f743d064194cdd8d8	tío	pic:3000:2	father	tío	uncle	C	Mother beside brother connected to child through family tree
+751	304658821c219918f5b9c23f069d18655cbd1e33601ccf87f6f5226c1d132589	muslo	pic:4509:4	pocket	muslo	thigh	C	Expose thigh and highlight area from hip to knee
+752	305217bc051b2f0f0191ff84a1b5085fb77375c7d3f397688d4b82955c674486	establo	pic:4311:3	stable	establo	stable	A	
+753	305e9ac13792942ac0e02cb0fa921680879ecd1f10b0cef5b6a2a9ec99ffd66b	mayor	pic:2603:10	older	mayor	older, bigger, greater	B	Competing reading or partial cue (see blind column)
+754	3068e0d8022090e3281694964173ff8014012dea3126b9aac243e1e667534192	la codicia	pic:4800:8	greed	la codicia	greed	A	
+755	307698db3c63cec89763ecfb4e4189f9e173da6e7f448c753c1e0792e8f6b0b3	atras	pic:2000:3	left	atrás	behind, back	C	Child facing right stepping backwards along footprints
+756	3076d4db681a2f6620a751d0bde5cb5e1f11e3bbeb5ea8dd6feb21a49461b479	huella	pic:3705:1	footprints	huella	footprint, fingerprint	A	
+757	307a16192037e00a37a53de9959e479d16692b3c06466a2f91a2b982ea48b0fc	caminar	pic:2104:5	walk	caminar	to walk	A	
+758	30814a30ddb9429fa6644bc0e7a543a3029ce3499973aa4ca4b50580fb17b80b	injusticia	pic:3712:0	serve	injusticia	injustice	B	Competing reading or partial cue (see blind column)
+759	308e5008cb525f5ce311aab1f4756f3bdd2fb32c8984726f5ddfc294074a1a20	leer	pic:2003:2	read	leer	to read	A	
+760	3094cd89946ac14ebf6b5706538ce486d88ca92ba0938abd7ed1a09658bca6f5	garganta	pic:4107:0	shout	garganta	throat	B	Competing reading or partial cue (see blind column)
+761	30974192da5042f16eb0c9f6ff2bf58bd7d49545b5cbe20924d9b57414850446	lucha	pic:2903:6	tooth	lucha	fight, struggle	B	Competing reading or partial cue (see blind column)
+762	30b1862453536e4fc7f9f7d6f1382534e7e0ba8db685b93c43dbfc8fcaea06f1	muela	pic:4514:8	one	muela	molar	B	Competing reading or partial cue (see blind column)
+763	30b63bcda07df511ebffb79cb854ebe28afd8ffd3ab3549c7628b364c0d3bf4a	persona	pic:2602:2	sled	persona	person	B	Competing reading or partial cue (see blind column)
+764	30b770865f69aab0b1c50dfa9a1bbd690dc9c7ca67623a31ed194908e659fbc2	deslizar	pic:4608:8	tug	deslizar	to slide	B	Competing reading or partial cue (see blind column)
+765	30bebdd52d5ebf8279618352d437c2e099c888bd1276a2c957f2ac33d87c43a2	disputa	pic:3606:11	fight	disputa	dispute	B	Competing reading or partial cue (see blind column)
+766	30c5df23067415b2acc2485b708d7d0ba157519df39b8490c1622b4346867cbb	perezoso	pic:4710:3	sloth	perezoso	sloth; lazy	A	
+767	30fa937e69c2b4c1b58be5000947cb71a5e3a648d962f84cd10839dcbdebca82	partir	pic:2900:10	passengers	partir	to leave, to split	B	Competing reading or partial cue (see blind column)
+768	31090170d604096f82b920b213e08b3cd082a7c9da05c4cf474744e6ce49d9ee	equivocarse	pic:3801:7	missing	equivocarse	to be mistaken	C	Child placing wrong shape into sorter then noticing mismatch
+769	3112b6376cf001745d5be538e82c291f7531f3fb9af6b169ae2ce356fd52b3e8	payaso	pic:4203:3	clown	payaso	clown	A	
+770	3146e7181eb5ace5bddae3afded2de188009303e46da1286ae8efba420175fb8	monitor	pic:3803:2	monitor	monitor	monitor, screen	A	
+771	314a105ec972d93292299a142d8ca13ae9286971a8c0e3540775bc07382f1588	listo	pic:2000:1	ready	listo	ready, smart	B	Competing reading or partial cue (see blind column)
+772	315e403b6477ed6454e129b9ba4c0d85d2098a6976db0ef050a8be64ecfbb239	oler	pic:3609:0	smell	oler	to smell	A	
+773	318a34405b454eb25a9f3a87f97f24b46365f94ee9ef8eec7e3cbcb60c42defc	veintidos	pic:5012:2	twenty-two	veintidós	twenty-two	A	
+774	318bda8bd4d4ea7ea8a5f6412b89dd12be58f4f24a321be8b1c8d74bbcbb1d85	testigo	pic:3403:3	witness	testigo	witness	A	
+775	31a4a38a2b3dd7be7e0acdac9dac38e27eab2d489369314bd8a086c2faf366ef	coyote	pic:4306:6	howl	coyote	coyote	B	Competing reading or partial cue (see blind column)
+776	31c9a38389d20a5990cb10b67a196ca4c0fa73c09355271d043cf72fca4d8c91	molestar	pic:3204:2	noise	molestar	to bother	B	Competing reading or partial cue (see blind column)
+777	31e4a8dc72d44cb5e19e55cb394796d6a5950a039bfd742a21339fc8f78e0a92	reflejo	pic:4102:5	reflection	reflejo	reflection	A	
+778	3234e71a2b15477eca6033407a1c5857499479271331a45a1a263c78e422e17b	ceramica	pic:3903:2	pottery	cerámica	ceramics	A	
+779	325733de94da13d59c7d6a34bf1400b8d5c852ede9667de36c2e3e7feb5f3a46	oeste	pic:1400:11	west	oeste	west	A	
+780	32681a26b5e8791d6d36711399278056ab4e3c72295dc1a270949149c888fcaf	aspero	pic:4708:5	sandpaper	áspero	rough	B	Competing reading or partial cue (see blind column)
+781	327d714d3ffb6e2791499b37da3913e72dfb000c671ecc7c1a709c2f6edcdfa4	cazuela	pic:3308:0	stew	cazuela	clay cooking pot	B	Competing reading or partial cue (see blind column)
+782	327e68bb5d36d4e5c7c5639657e88b34645c72cc57fa4e17af6fa6d385b74197	fiel	pic:3400:0	visit	fiel	faithful	B	Competing reading or partial cue (see blind column)
+783	32a1473eb5ce2eb57d8ac44fae3d4cc8131dd38fb70ec749ac495edec9858339	inmobiliaria	pic:4508:11	realtor	inmobiliaria	real estate agency	B	Competing reading or partial cue (see blind column)
+784	32addbf8caf9d3808b5fbc5b3cd44d11937591e30e1975b6823685abaa83ddd8	ancla	pic:4704:5	anchor	ancla	anchor	A	
+785	32b1d6bb48eb57d9b958503d18482f7fa0199430d2d7f12fd94d335793eed137	saludo	pic:3104:1	greet	saludo	greeting	A	
+786	32b81afa87b9b92bb3b74f9588a85aa441bcf2683bf67b0b47512bd42bce77d1	vampiro	pic:3807:10	vampire	vampiro	vampire	A	
+787	32c28ea4761942a11594123142501eb0132b2eacaf828b2e605cd8c74b904f35	yogur	pic:4007:5	yogurt	yogur	yogurt	A	
+788	32cd3e380f66eccd1712ee9a051bd2682290600b43ec28c5aeea8b6123be81c8	lanzamiento	pic:3702:8	launch	lanzamiento	launch; throw	A	
+789	32d10c083cbb788da22a72408676a75749a6d4a05afd712ae996b666ffcf3257	comer	pic:1803:0	bite	comer	to eat	A	
+790	32eb7132a926a8c9f73123949480cbf9d2da9517963cd24d5acbb1c7806708df	indice	pic:3209:0	finger	índice	index; forefinger	B	Competing reading or partial cue (see blind column)
+791	32fccf05269fbd9fcb0bbab7f94cca67844b36e1f8e1030a1dde7e54c0b456bd	la fuente	pic:1600:10	fountain	la fuente	the fountain	A	
+792	33042bd83dba0319cf270c0346a5eb15191c6005243493c1b46044a28992e9aa	recoger	pic:3204:1	clean	recoger	to pick up, to collect	B	Competing reading or partial cue (see blind column)
+793	331c6863610d05b8ec3f9ad9fa808a4f94e94fe15e73ba273a8d71d56780a51e	menu	pic:3807:8	menu	menú	menu	A	
+794	33271056a5d70b32ed54825004b67399ab89dcd6101277462fb457b3bc3be730	izquierdo	pic:4105:1	left	izquierdo	left	A	
+795	3337cc985c3ea1f86b9491046cd32d5acfd23bb6e2053d0ee602083613894771	desarmador	pic:2406:6	screw	desarmador	screwdriver	B	Competing reading or partial cue (see blind column)
+796	333ca7f550667a40a5782097074293b29cf6cf5f464fe511012590b65ec1fc15	historia	pic:2604:9	story	historia	story, history	B	Competing reading or partial cue (see blind column)
+797	33466b2c76189fcc9f3c9fadfbd0f9c2d558c99e6018e437aed6f59f6fd6b60a	yema	pic:4703:5	yolk	yema	yolk	A	
+798	3349c04cdbdb9f5522e3b1f28712ead64e7e1035a6d12e3004e66e73a7e88fb9	fabricar	pic:3604:0	factory	fabricar	to make, to manufacture	B	Competing reading or partial cue (see blind column)
+799	335271e8d443535021c3b7852d0d517735592d39f9a64b9f627939242000dae1	mecanico	pic:3306:8	mechanic	mecánico	mechanic; mechanical	A	
+800	3362cb0b8278a1cb8b76723a225c95acf75acaf68d36876320d49c13b192d6b6	sexto	pic:3603:11	sixth	sexto	sixth	A	
+801	3368592ff772d057a4ef340ed2279bde2858781bb83a4aa91a6e5188d43ab3b8	raton	pic:1903:4	mouse	ratón	mouse	A	
+802	337e52ff5b98ac57cdbdf5e33bc09f82e649f7759eff0164d163252f2eba6e9a	mejilla	pic:4403:5	cheek	mejilla	cheek	A	
+803	3383f43d1a64093be96f60445adffaf71e9124f78b7e38df09221b467ba6ed61	aviso	pic:3408:10	alert	aviso	notice, warning	B	Competing reading or partial cue (see blind column)
+804	338cb3ee8337632f8f443dcb0bced4d2e56e00235d3d3c35e9177636b9ba8613	muro	pic:2600:5	wall	muro	wall	A	
+805	33a8c9c55d9cfa5a98e98020765d77ca458ef369a15c12b6f64e42528d662926	desorden	pic:3806:5	messy	desorden	disorder	A	
+806	33b6f88d402198622369aefddeb48189b508393f31a52e57cc5aa67cebba82d0	mendigo	pic:4610:2	beg	mendigo	beggar	A	
+807	33b96e6c7fa1f97aaa8c793807bae4694b9b1054a8059f7a2e538ef9ad7bb994	cuervo	pic:4404:4	crow	cuervo	raven	B	Competing reading or partial cue (see blind column)
+808	33c3eba3c8bb06408a9f884c81962e96659da8474fff0cee38e1e24d763432b2	le duele	pic:3000:7	hurt	le duele	it hurts him / her	B	Competing reading or partial cue (see blind column)
+809	33cbacbf6b3bac1c070326e85dc8fcd39f05055cc1a733354718a3694e691f06	fijar	pic:3203:0	pin	fijar	to fix, to set	B	Competing reading or partial cue (see blind column)
+810	33cd2bec45bc71448561ea1ab2a422175687aa12f293ca10b205be2419ae49fc	leche	pic:1101:1	milk	leche	milk	A	
+811	33e14d9bb216040329032bc9c0597c00c1bbf4a4c3dedf395808cb38b8f2d961	mandarina	pic:4503:7	orange	mandarina	mandarin	C	Small flattened mandarin with loose peel and segments beside orange
+812	33f4708f874a78517f7f202674a043033f5222f658ae94d2930ffc30c22c2b1f	renta	pic:3502:9	sell	renta	rent (money)	C	Monthly calendar and repeated key payment for same apartment
+813	33fab0d75989b2a24263100716d213729c8446c562d8e12b3eca105a78115a31	suroeste	pic:4604:9	southwest	suroeste	south-west	B	Competing reading or partial cue (see blind column)
+814	3404e87334e584346afb5e00cd313ae0ba595cc6f5b860177c59ea50d6a6b154	carretilla	pic:4804:0	wheelbarrow	carretilla	wheelbarrow	A	
+815	3405e3379cbe1ba7216b6749a7da644cfe4896d26953f14d3aa985bd82434bdd	orquesta	pic:4210:2	orchestra	orquesta	orchestra	A	
+816	3413d79a90092b99bf806414fc51200be0e5bc8364447df676351aae7f76484c	este	pic:1302:0	east	este	east	A	
+817	3424db579357b12b7537fee7a9b2546161f2808abdde6a1bad32809259e5f1a5	nucleo	pic:3906:11	core	núcleo	core, nucleus	A	
+818	345811fd3d4d4b63071a29e33f30d03cb58afb2d110d2262048b4c438264087f	prisionero	pic:3306:1	prisoner	prisionero	prisoner	A	
+819	345a1b4ba132bb4f83898f8b14cffea9446bff9469fa417037d63a44b52d8f0c	secar	pic:4112:4	dry	secar	to dry	A	
+820	3465376ef93d0fd5e4ed18f8907de85524aa18da2807473c365bbae0b26020ad	me despierto	pic:2800:3	wake	me despierto	I wake up	B	Competing reading or partial cue (see blind column)
+821	346cbe7a0199b487652184b72278c92c710ff19f091e294097115910d148a6be	chillar	pic:5002:1	fear	chillar	to scream, to shriek	B	Competing reading or partial cue (see blind column)
+822	3473212e85f8cf2e995158d872c1346d17bfd35b3dd3871e66d219db3980da5f	herencia	pic:4012:9	watch	herencia	inheritance	C	Family keepsake passing from deceased grandparent portrait to child
+823	348a1d3f170645171b7718c1a6afb54f3d14657984630f9aeb84b00a7290a4ee	sucio	pic:2103:8	dirty	sucio	dirty	A	
+824	34907f7cd5c3bab9678574948507a05175a4f8c301e70751d90fe7c59ab304dc	policia	pic:2101:2	police	policía	police officer	A	
+825	34a08bdb798c4dc7eacf4cb09a460ad2ae59468d9832de3fa14c0242a698e306	el girasol	pic:1502:1	sunflower	el girasol	the sunflower	A	
+826	34c07e617d3a1725541f346e5c89f3fde9b01c57630d37f041363e52600bbead	el sudor	pic:1801:3	sweat	el sudor	the sweat	A	
+827	35241094a243133648e213a4086251d064b1a46301b414db1bb992b56f43156a	demoler	pic:4803:10	demolish	demoler	to demolish	A	
+828	352c89b9f2e65617e06e4f08a2814eb34076ab04031c488eb8c061ed9e54e1b7	subterraneo	pic:4309:9	subway	subterráneo	underground	B	Competing reading or partial cue (see blind column)
+829	354340dea58c073683d5eca9c091cc114826ea04b48c918ebb434e5c18adb22a	la traición	pic:4300:10	deal	la traición	the betrayal	B	Competing reading or partial cue (see blind column)
+830	354816e3b9cb8575398f755f30702fd200c63599dd7383e24df35246d624afaa	furioso	pic:3711:6	angry	furioso	furious	A	
+831	354cc6525684db827a4d1de1c685fa38ba27a3797ea74f5a494c554d2633c08c	merienda	pic:4810:11	snack	merienda	afternoon snack	B	Competing reading or partial cue (see blind column)
+832	354d843c3d9716acc33012e985047973a7fd187c40fea44ceadf35c85476e8ee	peluca	pic:4703:6	wig	peluca	wig	A	
+833	354f09dfab4147e94b5538846d5c092d6df62120b8c1184e0cb71c872fac30b5	corona	pic:1102:5	crown	corona	crown	A	
+834	356f85fea1edecba2abab1199a45d38e94a31ec63313a48d7e549e372c73dddf	guapo	pic:3506:10	vanity	guapo	good-looking	C	Neatly groomed smiling face with admiring peers without mirror
+835	357fffb51a040631b877cd0331a11d83778e98b904c05a5040debfcc1ebe1c6d	intentar	pic:4201:3	climb	intentar	to try	B	Competing reading or partial cue (see blind column)
+836	3584489572e8b557e104f63491e3d24ae418eb7ad2ad5c4f6df728e011adad39	limpio	pic:2101:4	clean	limpio	clean	A	
+837	3596fa9b765a6706e030fb45d5a87780f91adb84ccfe11e93ab8dd764ab56c97	variado	pic:3806:1	chocolates	variado	varied	C	Same food in several contrasting sizes shapes and colors
+838	35a779737c4297e332416c0f848f05366aa0f2cdb856a9527b8fcbab9fa24fdd	climatico	pic:3704:5	weather	climático	climatic	B	Competing reading or partial cue (see blind column)
+839	3600e19c4bf8b24bc42f3c0136a2baf3e9caddac100b2eeffe76d0618136f83b	toro	pic:2501:4	bull	toro	bull	A	
+840	3622a8ef355b42903e078daad7762acdf928803787d2f3c32a121cb94be522a2	la ley	pic:4400:2	law	la ley	the law	B	Competing reading or partial cue (see blind column)
+841	363263a45c3bccdaa3fc68845bc265260572ce96f81b38474bf6d41108e75daf	piramide	pic:3901:5	Egypt	pirámide	pyramid	A	
+842	3634a7e10ea9a25666cf410c0bd1f11f79e90e0434d8db65785fcb87d03c221e	tener hambre	pic:3600:2	hungry	tener hambre	to be hungry	A	
+843	363f1bced616321865e1f64514ce57af6cc996f44967645ec3732dddd32e52cb	campeonato	pic:3802:0	first	campeonato	championship	B	Competing reading or partial cue (see blind column)
+844	3647a2497356d9e0c00fa0dc93d6fec4573b9336724c6a084d557146729ba359	vitrina	pic:4811:10	trophies	vitrina	display case	B	Competing reading or partial cue (see blind column)
+845	364ad2ff444bd508390c50e0abf42deaf00839e30cfcfd5f1df37764e6fc83de	vitral	pic:4813:8	stained-glass	vitral	stained glass window	A	
+846	36511095b25cc2800e6bff0db71e035195b2fca3040699258ae8fe8fd4770558	no	pic:1100:8	refuse	no	no, not	A	
+847	3652d2990675a0970c7dd818af5aebbb937978026dea626006d99490a764a00a	catarata	pic:4608:7	waterfall	catarata	waterfall; cataract	A	
+848	366960dbe128de737421b804816764aa0cc8db4fb8510f037150f13f363edb08	poco	pic:2403:3	little	poco	little, few	B	Competing reading or partial cue (see blind column)
+849	36cb9dc6997d6474f6941af8cad87d4144bdd45014843a29540ad815268b8f61	rey	pic:2204:11	king	rey	king	A	
+850	36cd795c34754a7c822696764a61f5d92e9c13bcb3d97dcef713196b501043d0	cara	pic:2002:3	face	cara	face	A	
+851	36d49754ead68c560216a99f254ad6ac75d14d1fa5bd81e0263fc411e791e662	sucesor	pic:3804:8	race	sucesor	successor	C	Outgoing captain handing armband to next captain
+852	36d8c7a2ade1445b19bfa8e9685a34e03c27967dd7415b590a2b0fc7e8e84acf	ballena	pic:2406:4	whale	ballena	whale	A	
+853	36db5649c0e7f388ef699814ef7896970f050a77d750cf962b086f9237ba5204	el arcoíris	pic:1702:2	rainbow	el arcoíris	the rainbow	A	
+854	36e063e96ad2a0d5ba18e5dd5a284e0f05b5fdd01b31a610b03cd4465716367a	espacio	pic:2901:3	space	espacio	space	A	
+855	36e4fa08f2dc70047779c67cf50b5b1d797f4fa8cf5f14c5b637cafa47bbc8dd	las joyas	pic:1701:9	treasure	las joyas	the jewels	B	Competing reading or partial cue (see blind column)
+856	36f9c8ac5985bed1f68aebf0787bb2f1edf1f7ce2d603cce6a688c724f303774	camina	pic:1700:0	walk	camina	walk!	B	Competing reading or partial cue (see blind column)
+857	371e80f468ea3aa0cb3cc38f63f2e8f2886e45f3237d755b98be12533ffa6d1c	marioneta	pic:4702:0	puppet	marioneta	puppet	A	
+858	3720bbe874b645ffacc0294cf1151947fe50d70b7b547aad07f571184ffa174b	craneo	pic:4310:11	skull	cráneo	skull	A	
+859	374e498f1ccafd2ebcb9dab1f1b4d0367b5915fdd05a9b5919e9cd0aad53815a	manejar	pic:3203:10	drive	manejar	to handle, to drive	A	
+860	375b042f9e376fcbe52a2109b5b52c18e644078423f99152c4b868c4ab0cffe9	el relámpago	pic:3900:11	lightning	el relámpago	the lightning	A	
+861	3775aef89037435728435d98749192ec0035dfff5274dc5c0221204b1e360d57	hormiguero	pic:5014:11	anthill	hormiguero	anthill	A	
+862	377a5e922d9d0b6784725c8ed90e628d6205311674b8f28b0fb92ec5f056f938	monton	pic:3403:10	rake	montón	pile, heap	B	Competing reading or partial cue (see blind column)
+863	3786e455c9699e7bb3bd8d7aa6e0ad48a524e21fffef01785abb794d052679ae	postal	pic:4108:6	mail	postal	postcard	B	Competing reading or partial cue (see blind column)
+864	379ad7ac13f04e6f71b41e932c5875803d12bdd36672af4c1bd6be0e2806533e	raro	pic:3006:7	weird	raro	strange, rare	A	
+865	37d4a7765fdb865e9b211dcdf2de33d74ddd1a89c2e64bcb4db84d82a3d203d1	aficionado	pic:4105:3	cheer	aficionado	fan; amateur	B	Competing reading or partial cue (see blind column)
+866	37ec826821f5448ef9c9784a2989b9acec15c2a66ee3e44557e490d3ff06ccfa	dar	pic:2303:1	gift	dar	to give	B	Competing reading or partial cue (see blind column)
+867	3810bfc7a2a9c4d8135cbfe8e81599a8b7b45d525391d6a4cb32b0b07adc38b1	tienen	pic:2400:11	balloons	tienen	they have	C	Group each holding own toy close
+868	3818b90b457a98d382a03ac7a46b2140db76057ff79539a5e666c235786d0566	robo	pic:3405:6	thief	robo	theft	B	Competing reading or partial cue (see blind column)
+869	381adaec3cbaec2c948f2a57488bd1bb7ab4feb8cfd1730955463230619c6b09	peculiar	pic:3810:9	weird	peculiar	peculiar	B	Competing reading or partial cue (see blind column)
+870	381c89f2853be5ae270a7cfe5b2571c18cca7409d7032d581a7836f5be231286	guardar	pic:3204:7	unlock	guardar	to keep, to save	B	Competing reading or partial cue (see blind column)
+871	38474ee8d3599c7266ef8a6d550240a5b018e56c2af0ed8f1233eacb283de81d	educar	pic:3603:1	tutor	educar	to educate	B	Competing reading or partial cue (see blind column)
+872	386b66560d666dcb69e0d2ffa1701cbf517301962221c9257fe3426d3d4773f0	tatuaje	pic:4207:3	tattoo	tatuaje	tattoo	A	
+873	386cc97505a6857e6bb77d0e72ab363ec3d66d421dcb5b17c3cb00dbf2ce198c	hijo	pic:1502:4	between	hijo	son	B	Competing reading or partial cue (see blind column)
+874	3871586e2b54289d00d93924b486883fb77505ce14f0f63888676a6826a57f3f	investigar	pic:3005:10	clues	investigar	to investigate	B	Competing reading or partial cue (see blind column)
+875	388cb7097402b1ab050c4a52b5a397a06cc17cdb1ca470edb76c990d2296998b	horizonte	pic:3803:5	sunrise	horizonte	horizon	C	Arrow at exact boundary of sea and sky away from sun
+876	38c8e14bcd17d7de056b73c45213fd1a5faebe68d843e79e07d3854cbbfcef1b	vago	pic:4112:10	lazy	vago	lazy	A	
+877	38cbaacb58119904103ee928a34cafb86f4d1256defa0e4c161a6176e0b14a71	fotografia	pic:3301:11	photo	fotografía	photograph	A	
+878	38d2cb538ba31796e7f4546f8a6204a666a9efc5cdcb4ff5a6a66cf39affaa04	molesto	pic:4102:7	insomnia	molesto	annoying	C	Show bothersome buzzing fly beside annoyed awake child
+879	38d72798209ea1210caf03c30e121c4a9e49ead751600901de003e448e00ac5e	remover	pic:4311:7	stir	remover	to stir	A	
+880	390eb2cd159dd7521cb35630d7f33f620e5e4589b1a6bf1461dfbda5d754e9a7	beisbol	pic:4313:7	baseball	béisbol	baseball	A	
+881	39243c2160ad23370efce41881df6817581667c3c30abb802da52097f1c9b4fe	selva	pic:2502:0	jungle	selva	jungle	A	
+882	393720e21b3d7e481181dd5046cbd5dec8500213197cd1fe8d5e78f555958c71	opera	pic:3806:8	opera	ópera	opera	A	
+883	3937229ac5e2f04c84d91ea504a3ccff71aafe8f92644dc75ef7c9d4ee1d0618	ruta	pic:3301:3	map	ruta	route	A	
+884	3948f13669a50a113e79110cd129d28658814bacd56925af766ffb0096b45ec1	amigo	pic:2205:5	friendship	amigo	friend	B	Competing reading or partial cue (see blind column)
+885	394b795a6fcb3808dc78618ba2bbfc5ad1f9907d41bc9fe8e65f6952395f4dcf	sillon	pic:2202:5	chair	sillón	armchair	A	
+886	395a4e91e29615bbb774ad4758f4280f3418743b2d8a29b13ceb392afecf5b72	trono	pic:3610:6	throne	trono	throne	A	
+887	396311889e9034b1a8fa54c7bd6d64c42008214d3d1a090c578bbf4b535515df	plumero	pic:3210:8	dust	plumero	feather duster	B	Competing reading or partial cue (see blind column)
+888	39913985e2eae3c4c8e14b3f1efd27773d40b1fb4b5dd66240f665c6139d0e37	puesto	pic:2804:2	stand	puesto	stall, stand	A	
+889	39ab15d22c8d5a9192bd6cb4a283c03631847bbf9b912df001750ec6fa1ccd8a	pasada	pic:4302:5	return	pasada	past	C	Highlight previous week beside today on calendar
+890	39bf4f6f649665876314b84c954f2f3f11ccb32fe7cc5aa7af36cd7b34439d2f	rehilete	pic:4806:1	blow	el rehilete	pinwheel	B	Competing reading or partial cue (see blind column)
+891	39d4d5b1460cf63909c9922d9824a04de1f5238a9d75b8a8cb923695b6d1729d	leal	pic:4005:9	sick	leal	loyal	B	Competing reading or partial cue (see blind column)
+892	39dd373bfa6d7039e0ddcd8433ce1f6436ea140c163e6549eefacc8ded289e35	subió	pic:3400:6	ascend	subió	went up	B	Competing reading or partial cue (see blind column)
+893	39dd8ee1bfcc4b09ff15ce2bc416799b04406e0c53e68c871785a5b80aef1040	monarca	pic:3806:4	king	monarca	monarch	A	
+894	39e7174ae030d195c536e0a5543366733047e44ee70d5d03d2722f9a06929968	vomitar	pic:3904:11	nausea	vomitar	to vomit	B	Competing reading or partial cue (see blind column)
+895	3a00ab991a10aaa910b2c820600cbc2a8200a72ac44e383ce2aeb75ebd67b7e4	lluvia	pic:2203:3	rain	lluvia	rain	A	
+896	3a11f7b09e530f1f9aa2f512e0974c6b82e57607c4e328b21aa88c359ce0b446	quimico	pic:3703:4	science	químico	chemical	B	Competing reading or partial cue (see blind column)
+897	3a33dc50d6771c93439d16cef35bbd9a0d845799b481a852804ac2e28aba9a19	trabajar	pic:2303:5	jobs	trabajar	to work	C	Workers actively cooking repairing and treating patient
+898	3a43ab3ad69d240a1cc7ec6fd4015204f6e0e6d114c32f16d66aaf0a086e6280	nochebuena	pic:5013:9	Christmas	nochebuena	Christmas Eve	B	Competing reading or partial cue (see blind column)
+899	3a46759402f9ea0935a67df9d502407ff8bc0ad4f2f19ed1267244a71fe6ca13	fruto	pic:3209:10	apple	fruto	fruit (result)	B	Competing reading or partial cue (see blind column)
+900	3a80911c6aecbbfb0ba8ab861560c3318c3d7c1783655036515341f6923691cd	vertical	pic:3710:6	vertical	vertical	vertical	A	
+901	3a84d4e798ae515f12e7151693460e8f0a237bbc22793f59de79b40c2ab71591	pinza	pic:4505:10	tweezers	pinza	tweezers; clip	A	
+902	3aa2f7c242d2d66810f8679c65cad37d1d77aabb40ba51a9bb05a94bc18977a9	minimo	pic:2906:9	low	mínimo	minimum	B	Competing reading or partial cue (see blind column)
+903	3aa35f5d8dc04bc8938d4361cac7bdea9fcb94d5015704042d7ba81f61fe0a1c	arruinar	pic:4003:8	spill	arruinar	to ruin	B	Competing reading or partial cue (see blind column)
+904	3aa45a1dfcb2c9cb179d20fe9d815c94e38eb331a300ccc2b073b4bb245f6c46	oso	pic:2004:2	bear	oso	bear	A	
+905	3ab4e5e34c788c4f63ece9d6a192d915558f72a58a566f7b8723d8ea5e6be7c7	mano	pic:1802:7	hand	mano	hand	A	
+906	3ac049a34a647babc8f1282a7b97a3e95980599a9b75f45691b45d6d3950d038	enfriamiento	pic:5014:9	ice	enfriamiento	cooling; chill	B	Competing reading or partial cue (see blind column)
+907	3ac526c66c81c509e80b192ab77706c558c2d783c07f95a7e1e910ce2b30b3ff	colmena	pic:4808:6	hive	colmena	hive	A	
+908	3ac6941393b57ad2184c945806d8bd93d6452249b16cbecec97c6a377a391421	abrigo	pic:2003:11	coat	abrigo	coat	A	
+909	3ac81097d9af43bd838fd4fd1640c5be21ffbd166a34d600f8690fbec3423c6f	silencioso	pic:4314:0	quiet	silencioso	silent	B	Competing reading or partial cue (see blind column)
+910	3af985f4e344033a2d9547ef40df51b2710c640b91d7a67efaa74befb5c21845	trailer	pic:4108:3	truck	tráiler	trailer; semi-truck	A	
+911	3afe9507946534d67f34d797e185376dd1b57997e57eebb5bd89563d44af0d01	gobernante	pic:4008:1	lead	gobernante	ruler, leader	C	Official presiding over public council
+912	3b0f05cdf3d7936a0254d9cfef9627d13b606b8627236123f4cd047d08cb8338	rescatar	pic:3708:4	rescue	rescatar	to rescue	A	
+913	3b26c30497cae5bea4a4e94b1e183a16a395b32fc3d7a150ec8e058ff5dbe54f	loro	pic:4507:1	parrot	loro	parrot	A	
+914	3b30823686c26ae30983ea65305b4d4ad7785eee6b67b9636d1d1546ae932ff1	sangre	pic:2301:9	blood	sangre	blood	A	
+915	3b3df09e4e96fbc13b3dc6c2800ffd92303f3054dd0711453d70c596a717e7ec	fotografo	pic:4106:9	photograph	fotógrafo	photographer	B	Competing reading or partial cue (see blind column)
+916	3b45f86a952f37ec5a2010f4a7b31fd78ce17740544a9e32ffecc2569f8d7510	orgulloso	pic:3000:10	proud	orgulloso	proud	A	
+917	3b63ca40d9f36388a8deeaac7c5e7e83b5d276c0c4b76069f0b9e7d6a1a256b7	canica	pic:4611:7	marbles	canica	marble (toy)	A	
+918	3b8705cd512c63d7aa391f022d30e116770e950b922c5d2ea274d120edd256a3	victoria	pic:2906:0	team	victoria	victory	B	Competing reading or partial cue (see blind column)
+919	3b8aed1625cd9108d5da94d075738f994c73f8473f9f52c331896c08f533bade	profesional	pic:2805:0	businesswoman	profesional	professional	C	Trained worker performing specialist task with credentials
+920	3b8b37b694f82f227fab19709b2f90e86605d73dfb220c94bf253f12128de91e	nada	pic:2403:5	empty	nada	nothing	B	Competing reading or partial cue (see blind column)
+921	3b94ae513bea16ed5a3c3277f8e763e55908fca508cc421306fc0fc610b3c3ef	cartera	pic:4012:3	wallet	cartera	wallet	A	
+922	3b9bd4b44f83ba27e9e9da4035a032281fa2d68d6be4c2c50a9aeae0e3e597f7	hombre	pic:1802:4	man	hombre	man, human being	A	
+923	3bddbcbf9e61b49bffc16991873dd2240869d7556da5a98e74e2996c9e7a6714	acusado	pic:3505:8	blame	acusado	accused	B	Competing reading or partial cue (see blind column)
+924	3be5c9fdd008d7391f0e1eb875f3cd42c96a6c4e3a26be14e2e221c6b41bade1	aleta	pic:4505:7	fin	aleta	fin	A	
+925	3bec454d3ca6f75f95025985d77f3bdbb7c0f9c1ee9e6f6ee2ca1a763efedcda	bugambilia	pic:4515:3	flowers	bugambilia	bougainvillea	B	Competing reading or partial cue (see blind column)
+926	3c02e8e7563acd0dd098acd87b86c92cfd88ebf712fbb35a6775930c3cf828cb	poster	pic:4312:10	room	póster	poster	C	Zoom poster edge and thumbtacks while reducing room
+927	3c20f83ca170db4ddb6ccc9ddd8b56c454f9093c3a472e1778084cbbacd31335	imposible	pic:2906:4	strong	imposible	impossible	C	Rigid square that cannot enter round opening
+928	3c24764caf5b6e57545cedbe86837682162b12add430f05e50eeac2c38c79c4c	cardenal	pic:3708:6	cardinal	cardenal	cardinal; bruise	B	Competing reading or partial cue (see blind column)
+929	3c3cf103b8c3a4264f7b2cbe3bf62e3b1ce644fdb55511c3791fb50f6624ae10	hinchar	pic:4311:4	inflate	hinchar	to inflate, to swell	A	
+930	3c5597b2d71b28c4fdddb097a6f08c475dd909972bb2b1796de2cdedb3ae23cb	despedirse	pic:4813:0	train	despedirse	say good-bye	B	Competing reading or partial cue (see blind column)
+931	3c59341f3e24afd4354bc64341d115b726df014eec66033d82747ad6b66d9c7d	construccion	pic:2905:9	construction	construcción	construction	A	
+932	3c73d88f181ae8ec162ddd79f44aeffda0da54e97b9075b2154f4bdc10247e08	rural	pic:3104:11	field	rural	rural	B	Competing reading or partial cue (see blind column)
+933	3c7829ed09da97e23d474f8d83e874746fe380aae383ec923bdfde6bbbaa255a	firma	pic:3202:10	signature	firma	signature	A	
+934	3c9e2b9686b37ae58e2aa12de80311cdd6de19e51793d3d559bb56c29d4b7778	preocupar	pic:3101:7	worry	preocupar	to worry	A	
+935	3ca681573df666a731a3616b25ed6c27203ec57eb7564f0da664112e3d5ef691	tomatillo	pic:3611:11	tomatillos	tomatillo	green husk tomato	A	
+936	3caffc802bad77b9b06048a4d3f23d97fc08291a478fd32701f4399c34f5dc96	incienso	pic:4502:3	plunger	incienso	incense	C	Burning incense stick with trailing smoke beside censer
+937	3cb1586b9acbc33900c0bdd9c8da0f88662c714f486a47933c4b0f1cbe2b154c	peleó	pic:3300:7	fight	peleó	fought	B	Competing reading or partial cue (see blind column)
+938	3cb2e315edddd5ef7567554f66e6f611cf9a44ec37163c762d93a4ad74280ff4	choque	pic:4010:8	crash	choque	crash, clash	A	
+939	3cb5edfdca25ede148490d8f1a4a93585d9dd585765676ae46f5a5010a4383f7	bahia	pic:4008:9	bay	bahía	bay	A	
+940	3cb90e8c446874fee772397938c51b76060684ed47ad1622708f72cd27ff3fb8	duelo	pic:4004:9	widow	duelo	grief, mourning; duel	B	Competing reading or partial cue (see blind column)
+941	3cc27f0ace92d377ab6d3599360c76c77456b2dd37edfa87d541cef1ab9b27e7	mimo	pic:4107:3	mime	mimo	mime	A	
+942	3cc6053e2ee1a517f140354cec7b999aa71abfdbc76fcdaedda326d968406952	la bendición	pic:3800:9	bless	la bendición	the blessing	B	Competing reading or partial cue (see blind column)
+943	3cd21443fa56089fc1e41671cb5d3edd1c62c6ef94fdb3d64489ef5f30bf8812	caiman	pic:4805:4	crocodile	caimán	alligator	C	Show wide U-shaped snout beside narrow crocodile snout
+944	3ce9ba5c5b2ee2639f07e083f348e8728cc88e555556252163f0576eeb8f7d66	anadir	pic:3202:9	add	añadir	to add	B	Competing reading or partial cue (see blind column)
+945	3cfd0547257150af8587662b57af6fb8b57fda069348ab66dec49be6eb62e714	pasaporte	pic:3705:4	passport	pasaporte	passport	A	
+946	3d0040af410f12e5ab2e90ea8b9e8746e0e06e07c6ea9bfc93e034537961b2ba	estalactita	pic:4314:11	drip	estalactita	stalactite	B	Competing reading or partial cue (see blind column)
+947	3d065c7f624cf23b838a5ffb9f6f4b075c9c74b01672dc8b7c9df6ff37273558	recluso	pic:4805:0	prison	recluso	prisoner, inmate	B	Competing reading or partial cue (see blind column)
+948	3d0d73f7adc1eea81ad0f6137c2782f61d9fe65986f79586dc98337812771243	lealtad	pic:4108:1	visit	lealtad	loyalty	B	Competing reading or partial cue (see blind column)
+949	3d2098948d19208311ee455692e742b5d3472a1e6bd3591e3e25c9fabe6e5470	recibo	pic:4003:6	receipt	recibo	receipt	A	
+950	3d21324fd89df1fd10f7f3b5dc091bd22aa895be01c485d75536b45775dedcbd	sellar	pic:4502:9	stamp	sellar	to seal	A	
+951	3d26b778bc6735f793446f6756f5d1bccc10ab12935f38b84741b45373b56492	tortilla	pic:2504:2	tortilla	tortilla	tortilla	A	
+952	3d2d885e9eb6a86638a6cc1b5e5b404894233305ce5fa788fe801b3cdb782016	chiste	pic:3507:0	clown	chiste	joke	B	Competing reading or partial cue (see blind column)
+953	3d3dd015cf68b7fc304b4a2a79273babf8a4186c70cb4d6b47b90a314276a5c1	manchar	pic:4402:8	stain	manchar	to stain	A	
+954	3d4763915a83817222cbe7a4d7e513f11a9b8b96ee219b766eb80affc2b41dda	burla	pic:4012:0	mock	burla	mockery	A	
+955	3d5f4e89c4fcbf829b27895cc859492fb76ad4bb475744212e449030ba881ca8	pesebre	pic:2401:1	manger	pesebre	manger	A	
+956	3d79b9036bc308216fe2b5e94e92674a5934eab8f14315a86fd70b90a01c5cea	herida	pic:3407:8	injury	herida	wound	A	
+957	3d8ec23bd26c9ff580ca5cf96a67e725b5c4218691eec9ebc3a6aabb7a87a5c4	visitante	pic:3704:7	welcome	visitante	visitor	B	Competing reading or partial cue (see blind column)
+958	3d9440354bfd3c530bc86acf39ae98044ff903a43a61391ddf807b1fb7c0deb0	enojado	pic:2104:0	angry	enojado	angry	A	
+959	3d96aba6fa09bc9d7f021c9ecf87017b8a79eb6a4cc2ff8507fabb62d256dccb	desconectar	pic:4004:11	unplug	desconectar	to disconnect	A	
+960	3d98542c19baefc582b58c2d3f2712cdba643d00bcfe1430e54e7eace8442316	evacuacion	pic:4011:1	exit	evacuación	evacuation	B	Competing reading or partial cue (see blind column)
+961	3d9a6282f2cb5cfd1eecc123079c459a08372425a739d4f0f5ad0fc9e3c38c49	ausente	pic:3805:8	empty	ausente	absent	B	Competing reading or partial cue (see blind column)
+962	3da5c36bfc62dd98d472c341a989bd5d5b0121d2229f5559e481713720dab99f	coraza	pic:1200:7	armor	coraza	breastplate	A	
+963	3daada3553499a7395b63cb90ee51fe0f685a8f42719fd6dd47462d8aee95ea1	feo	pic:2103:2	ugly	feo	ugly	B	Competing reading or partial cue (see blind column)
+964	3db90ce980702be923c1c2ed203fbd9aedcc92218e0a86c670263cda5ca89a5a	abre	pic:1300:0	knock	abre	open!	B	Competing reading or partial cue (see blind column)
+965	3dc15016a868727bf575e4755713d0945a34091cc3870abfe30e485c2da0a339	microbus	pic:4807:3	bus	microbús	minibus	A	
+966	3df322c74e0f307224d245b260545146951dbb25f6d529d7c19809a0eaede740	tribu	pic:3503:10	village	tribu	tribe	A	
+967	3df72028ddc84b6c87ee8558e526cbd4270f1883544f9af3882992e2b8c9e5dd	descansar	pic:2402:2	relax	descansar	to rest	A	
+968	3e006fc0da888b29ec22e206a3b3c91503966d07aac050e3f25ae58125a16073	castor	pic:4806:10	beaver	castor	beaver	A	
+969	3e1cfe6fbc86abb0136672b6cf71fb8179c5a79ed8f1c38cfe03ed6ee9299c1a	varita	pic:5009:4	wand	varita	wand	A	
+970	3e64ded0d014abc783e0105e8fc80d55c178d5e60384923031fbf99ce708b435	remo	pic:4510:7	paddle	remo	oar, rowing	A	
+971	3e66aaca3bc84704e4648729a1780d10c4209c4139e68cca0fdecd797bdc7551	catastrofe	pic:3908:8	flood	catástrofe	catastrophe	B	Competing reading or partial cue (see blind column)
+972	3e69c18440a160472dbe052af7dc19d74b734cdf9f0f9a921565bef8e8f524fc	pie	pic:1802:11	foot	pie	foot	A	
+973	3e6e8886573d5aedf4b975e0bb691b134117aad99e7b351ccf3142c0794264ff	trompo	pic:4701:5	top	trompo	spinning top	A	
+974	3e816997b05d0c49d807e8f5c461dccc736a4da235795a86ed90134edb0851db	volcan	pic:3802:7	volcano	volcán	volcano	A	
+975	3ef118387c968969eb0c7fbec2cec7628b44a069d326c79bfa2444c900ee0612	fiebre	pic:3200:11	fever	fiebre	fever	A	
+976	3f019caa49dfd49c9ba1ed7d349d652bd61ad56d1e4cfb72254455e1253d32ac	helada	pic:4503:10	frost	helada	frost	A	
+977	3f031db49051a0950d7cb80314b1c907b915aeca4375977c8f88740d94f8aac1	revista	pic:4800:10	magazine	revista	magazine	A	
+978	3f1f7fd976faba77ccf979b975179ba851e671b6758316c58b215986560a58d6	tunel	pic:3704:9	cave	túnel	tunnel	B	Competing reading or partial cue (see blind column)
+979	3f3909708c3c040bf9e61a60392a37126144a1dba401c4e5182754ab5bd619b6	companero	pic:2804:0	friends	compañero	companion, classmate	B	Competing reading or partial cue (see blind column)
+980	3f3b2903d0bd05222eee700a2fd8fe49b4e4c24f0b570155de31c86970725da7	caramelo	pic:4407:1	candy	caramelo	candy	B	Competing reading or partial cue (see blind column)
+981	3f49e79d73b3a6dfc1aeff4e03c4c6699d57561c43a242dd547c217ffeb644fb	agujeta	pic:3007:6	laces	agujeta	shoelace	A	
+982	3f4b736bf37e92eb4fa848d5fbf23802dbf2d620e0a06fac8a433303916b9170	cama	pic:1401:3	bed	cama	bed	A	
+983	3f55730d19767f83c7f389f54fb4479498cd6fc15f2ea15071337452f56f3a98	guacamaya	pic:4308:4	parrot	guacamaya	macaw	A	
+984	3f6b3aafa444c3585fad69c15637acec68b394283370873cefef4823ce0377ec	torta	pic:3709:5	sandwich	torta	torta (sandwich on a roll)	A	
+985	3f71a062329705740b5bc4754f496a19d086368dde35ed3213b2a004bf8e7361	peninsula	pic:3711:0	peninsula	península	peninsula	A	
+986	3f7591870ead305f6dd47ae72dcbcf61436c512b42527b8ac61791f938f71f71	detergente	pic:4507:3	detergent	detergente	detergent	A	
+987	3f9f66e1cdcf5c4ffe88f745b935f7070b45822876d0e716a49ef0c9922c751b	termo	pic:4213:10	thermos	termo	thermos	A	
+988	3fa040b0342c5b3694a308dfd17490fc0eaf26ccf11056a0d490ed9b2258eacb	pena	pic:2901:9	cry	pena	sorrow, pity, penalty	B	Competing reading or partial cue (see blind column)
+989	3fb5ef69f7efe10001d10e381ed98cf193aa9d99d7893ca6e1b10ec1d218b2dd	campo	pic:1101:4	field	campo	field, country	A	
+990	3fbe649a9cce149d16816faa31038ab7bd4cc3815b2f19f7e72ee1184e0de44c	dictado	pic:4103:0	teach	dictado	dictation	B	Competing reading or partial cue (see blind column)
+991	3fcd58d2592a3821964ca27c252cf0a075d0c9f02ff109000468f90e03477083	estudiante	pic:1901:1	carry	estudiante	student	B	Competing reading or partial cue (see blind column)
+992	3fe2309897548bf82790026b20ca5e75418bf2b90d274707d12800272f8f3f0a	jirafa	pic:2501:2	giraffe	jirafa	giraffe	A	
+993	4031caf1f4ec1b25949539678a1c20e38d9be9b2649476a21c034ddc57c5bc03	barco	pic:1402:3	sail	barco	boat	A	
+994	40384a0ebeedaffe078de74ae47881321e96f688d533649c113f81f85b313190	tenis	pic:3607:8	tennis	tenis	tennis; sneakers	A	
+995	4046df1b4f604ef4d68253d59feaf84f155ad7eb806abb606905ab626a0b3c52	probar	pic:3800:11	chef	probar	to taste	A	
+996	404720ab8de7a889d53ce8c2604b27939dd4fbb5a8ceb81c132e9e86b1c29705	ahogar	pic:4302:11	drowning	ahogar	to drown	A	
+997	406c4dec057077b54ec52c1c98bc1d5f60a523dfcf10850f45e008176c9bbea8	enamorado	pic:3605:7	love	enamorado	in love	A	
+998	40932f0cb0eb56ff5303542afea94f88f44a7b1230a464f965758425754338e5	chimenea	pic:4002:10	chimney	chimenea	chimney, fireplace	A	
+999	40bf28ecec1b6b5c7eb21cf935dff763e8349f1820b174404a2cc8297bfaf070	boleta	pic:4603:9	ratings	boleta	report card; ballot	B	Competing reading or partial cue (see blind column)
+1000	40c0fc1665e8c5d9873e9fd711f5ba5b002d460dbb113a8c1745a09cc98b0146	enriquecer	pic:4402:1	invest	enriquecer	to enrich	C	Person adding resources to visibly improve a poor household

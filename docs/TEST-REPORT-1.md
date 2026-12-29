@@ -50,3 +50,5 @@ Recorded 3,500 blind readings
 Locked all 3,938 blind readings before revealing tile identities
 
 Graded 500 pictures at phone scale with replacement directions
+
+Graded 1,000 pictures at phone scale
