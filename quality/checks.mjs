@@ -181,11 +181,34 @@ logic("learning-evidence", "teaching", "Only an independent choice counts as lea
 add("learning-scenes", "teaching", "Help, actions, cargo, retakes and arcade controls never turn into false evidence of learning", "bash scripts/inspect/learning/scenes.sh {out}", { uses: ["program", "pictures", "sounds"], when: ["teaching", "engine", "roads"], cases: /^ok /gm, end: /Learning scenes complete/, alone: true, limit: 1800 });
 // Cross-cutting faults from the independent engineering review.
 const independent = "scripts/inspect/independent-a";
+// Count each required scenario once in each engine. A second Chromium
+// trial cannot replace a missing WebKit trial, even with the same total.
+const bothBrowsers = labels => text => {
+  const names = [...labels].sort((a,b) => b.length - a.length); // "offline range" before "offline"
+  for (const browser of ["chromium", "webkit"]) {
+    const prefix = "ok " + browser + " 0 ";
+    const seen = new Set(text.split("\n").filter(row => row.startsWith(prefix))
+      .map(row => names.find(label => row.startsWith(prefix + label + " "))));
+    for (const label of labels) if (!seen.has(label)) return "Missing " + browser + " case " + label;
+  }
+};
+const handoffChecks = bothBrowsers([
+  ...["balance","receipt","restoredRoom","refused","localOnly","localEdit","supersededNote","queued","burst","delayed","erased"].map(s => "no journal / " + s),
+  "picker sees a sibling's new purchase", "late switch cannot spend an outdated balance", "backup stays with original player while switching",
+  "reader between claim and single retry", "reader between claim and group retry",
+  "pending event with next reward", "pending event with later edit", "pending event with newer player data",
+]);
+const updateChecks = bothBrowsers([
+  "overlapping audio ranges", "separate picture revisions", "empty narrator list online and offline", "empty recording and JSON picture recover",
+  "recover media after HTML fallback", "offline range", "ok", "partial", "zero", "portal", "cut", "complete", "offline", "reconnected",
+  "bad road retry preserves working script", "truncated road retry preserves working script",
+  "installed road retries and repairs the offline copy", "wrong same-size script blocks update",
+]);
 add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
-add("independent-handoff", "saving", "Player picks, backup archives, storage retries and overlapping rewards survive interruptions", `node ${independent}/handoff.mjs`, { when: ["saving","pages"], uses: ["program","src","pictures","sounds"] });
+add("independent-handoff", "saving", "Player picks, archives, refunds and overlapping rewards survive storage pressure and interruptions", `node ${independent}/handoff.mjs`, { verify: handoffChecks, when: ["saving","pages"], uses: ["program","src","pictures","sounds"] });
 add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
-add("independent-update", "offline", "An empty file or host error cannot replace a working app, clip, picture or voice list", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
+add("independent-update", "offline", "Program updates and retries preserve working files and overlapping requests share one download per revision", `node ${independent}/update.mjs`, { verify: updateChecks, env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
 add("independent-recording", "offline", "An activating worker cannot pass for its replacement and equal-length corruption is detected", `node ${independent}/recording.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline","voice"], uses: ["program","sounds"] });
 add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
 add("independent-reports", "tests", "Cached results and parallel reports agree with the tested version, plan and case minimum", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });

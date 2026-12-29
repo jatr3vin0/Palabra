@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
+import { pendingEvents } from "./pending.mjs";
 const tmp = mkdtempSync(join(tmpdir(), "pal-handoff-"));
 const entry = join(tmp, "fixture.ts"), script = join(tmp, "storage.js");
 const app = process.env.QUEST_URL || "http://127.0.0.1:8217/";
@@ -22,7 +23,7 @@ async function writer(ctx) {
     window.day = "palabra.quest.engage.v1";
     window.raw = (coins,belt=1) => ({gender:"girl",stars:{},plays:{},last:{},stage:1,route:0,coins,gear:{belt}});
     Storage.prototype.setItem = function(k,v) {
-      if (k.endsWith(key)) throw new DOMException("full","QuotaExceededError");
+      if (!window.room && k.endsWith(key)) throw new DOMException("full","QuotaExceededError");
       return orig.call(this,k,v);
     };
     await keep.recover();
@@ -54,6 +55,7 @@ try {
           console.log(ok?"ok":"BAD",name,i,label,JSON.stringify(actual));
           if(!ok)process.exitCode=1;
         };
+        await pendingEvents(fresh,writer,check);
         const ctx = await fresh();
         const a = await writer(ctx);
         await a.evaluate(async()=>{
@@ -86,8 +88,17 @@ try {
         check(!attempted && results[0]===15 && results[1]===217,
           "late switch cannot spend an outdated balance",{attempted,results});
         if(process.env.SNAP){
+          await p.bringToFront();
           await p.evaluate(()=>{__quest.hub();__quest.closeAll();});
           await p.waitForSelector("[data-who]");
+          // WebKit can paint the controls while the map's tab is still
+          // in the background. Capture the first actual painted scene.
+          await p.waitForFunction(()=>{
+            const canvas=[...document.querySelectorAll("canvas")].sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+            if(!canvas?.width || !canvas.height)return false;
+            const row=canvas.getContext("2d").getImageData(0,Math.floor(canvas.height/2),canvas.width,1);
+            return new Set(new Uint32Array(row.data.buffer)).size>12;
+          });
           await p.screenshot({path:join(process.env.SNAP,name+"-reloaded-"+i+".jpg")});
         }
         await ctx.close();

@@ -4,6 +4,7 @@
 //  Three rules (worker 4, 29 Dec 2026): 1. A page and its program belong together: a page whose program cannot be had is never shown and never kept; the whole game from before serves until the new one is
 //  whole. 2. Without signal this build's own files come first, then the newest ones: an old program never runs again over a newer game. 3. No room to keep something is no reason not to give it out.
 const BUILD = "@@BUILD", SHELL = "shell-" + BUILD, USED = "used-" + BUILD, AHEAD = "ahead", WHOLE = "/whole", FILES = @@FILES;
+const INTEGRITY = @@INTEGRITY;
 const keep = async (name, url, r) => { try { await (await caches.open(name)).put(url, r); } catch (e) { /* no room */ } };
 // A host can send its HTML fallback (status 200) for missing JS/CSS, or a
 // temporary login/error page for /. Neither belongs in a working installation.
@@ -33,17 +34,18 @@ async function nonempty(r) {
   try { return !(await reader.read()).done; }
   finally { void reader.cancel().catch(() => {}); }
 }
-async function entries(response) {
+async function entries(response, integrity = {}) {
   if (!response || response.status !== 200) return [];
   const html = await response.clone().text();
   if (!/<script\b[^>]*\bsrc=["']\/assets\/quest-[\w.-]+\.js["']/i.test(html) || !/<\/html>/i.test(html)) return [];
+  for (const [, hash, file] of html.matchAll(/integrity="(sha256-[\w+/=]+)" (?:src|href)="(\/assets\/[\w.-]+)"/g)) integrity[file] = hash;
   return [...new Set(html.match(/\/assets\/[\w.-]+\.(?:js|css)/g) || [])];
 }
 async function install() {
   const all = async () => {
     const c = await caches.open(SHELL);
     try {
-      await c.addAll(FILES);
+      await c.addAll(FILES.map(f => INTEGRITY[f] ? new Request(f, { integrity: INTEGRITY[f], cache: "no-cache" }) : f));
       const files = await entries(await c.match("/"));
       if (!files.length || !files.every(f => FILES.includes(f))) throw Error("inconsistent page");
       for (const f of FILES) {
@@ -78,7 +80,7 @@ async function kept(url, validate) {
   }
 }
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
-const full = (url, cache = "default") => fetch(new Request(url, { credentials: "same-origin", cache })); // never a piece of a file: only whole files are kept
+const full = (url, cache = "default", integrity) => fetch(new Request(url, { credentials: "same-origin", cache, integrity })); // never a piece of a file: only whole files are kept
 async function voiceList(r) {
   try {
     const narrator = (await r.clone().json())?.clips?.narrator;
@@ -95,15 +97,55 @@ async function first(url) { // network first: the list of recordings
   try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url, voiceList)) || r; } catch (e) { return (await kept(url, voiceList)) || net; }
 }
 async function page() { // the page: also network first, but only together with its program
-  const url = location.origin + "/", net = full(url).then(async (r) => ({ r, files: await entries(r) }));
+  const url = location.origin + "/", incoming = {}, net = full(url).then(async (r) => ({ r, files: await entries(r, incoming) }));
   let got; try { got = await inTime(net, 2500); } catch (e) { return (await kept(url)) || (await net).r; }
   const { r, files } = got; if (!files.length) return (await kept(url)) || r;
+  // A page from the next upload knows the expected bytes of its files.
+  // A different program under the very same name cannot safely coexist.
+  if (files.some(f => INTEGRITY[f] && incoming[f] && INTEGRITY[f] !== incoming[f])) return (await kept(url)) || r;
   if (files.every((f) => FILES.includes(f))) { void keep(SHELL, url, r.clone()); return r; }
   const mine = await kept(url); if (!mine) return r; // a newer build. Is its program there already (half an upload), and does it come in time? If not: the game from before, which is whole; the new one comes at the next start
-  try { await inTime(Promise.all(files.map(async (f) => { if (usable(f, await kept(f))) return; const a = await full(f); if (!usable(f, a)) throw new Error("not there"); const b = a.clone(); if (!(await a.arrayBuffer()).byteLength) throw new Error("empty module"); await keep(AHEAD, f, b); })), 8000); return r; } catch (e) { return mine; }
+  try {
+    await inTime(Promise.all(files.map(async f => {
+      if ((!incoming[f] || INTEGRITY[f] === incoming[f]) && usable(f, await kept(f))) return;
+      const a = await full(f, "no-cache", incoming[f]);
+      if (!usable(f, a)) throw new Error("not there");
+      const b = a.clone();
+      if (!(await a.arrayBuffer()).byteLength) throw new Error("empty module");
+      await keep(AHEAD, f, b);
+    })), 8000);
+    return r;
+  } catch (e) { return mine; }
 }
+// The path loader asks again at a fresh address after an import fails.
+// A cache hit on the original address can be the very file that failed.
+async function retryAsset(u, path) {
+  const integrity = INTEGRITY[u.pathname];
+  try {
+    const r = await full(u.href, "reload", integrity);
+    if (usable(path, r) && await nonempty(r)) {
+      if (integrity) await keep(SHELL, path, r.clone());
+      return r;
+    }
+    return (await kept(path)) || (r.ok ? new Response(null, { status: 502 }) : r);
+  } catch (e) { const old = await kept(path); if (old) return old; throw e; }
+}
+// A sound can be requested in several ranges before the first byte
+// arrives. Share only overlapping downloads of the exact cache key.
+// Give each reader a separate body, leaving the original to the last.
+const downloads = new Map();
 async function used(url) {
   const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (usable(url, hit)) return hit;
+  let job = downloads.get(url);
+  if (!job) {
+    job = { readers: 0, result: download(url).finally(() => downloads.delete(url)) };
+    downloads.set(url, job);
+  }
+  job.readers++;
+  const r = await job.result;
+  return --job.readers ? r.clone() : r;
+}
+async function download(url) {
   // "no-cache": the site is asked whether this file changed. A recording keeps its name when it is made again, and without the question the browser handed out its own old copy, which then stayed for the whole build
   // (scripts/inspect/new-recording.cjs, 29 Dec 2026). The same file costs only a short answer (304).
   try {
@@ -124,7 +166,8 @@ self.addEventListener("fetch", (e) => {
   const path = u.origin + u.pathname;
   if (e.request.mode === "navigate") e.respondWith(page());
   else if (u.pathname === "/voice-clips/manifest.json") e.respondWith(first(path));
-  else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(kept(path).then((h) => usable(path, h) ? h : full(path)));
+  else if (u.pathname.startsWith("/assets/") && u.searchParams.has("again")) e.respondWith(retryAsset(u, path));
+  else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(kept(path).then((h) => usable(path, h) ? h : full(path, "default", INTEGRITY[u.pathname])));
   // Keep the content version in the offline cache key. A failed check must
   // really go to the network, even when the old sheet is available offline.
   else if (/^\/(hero|pictos)\//.test(u.pathname) && u.searchParams.has("v"))
