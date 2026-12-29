@@ -321,7 +321,7 @@ export function lessonRoom(): number {
 /**
  * How many new words fit in now. NEVER A DAY WITHOUT A NEW WORD (the family of five, 28 Dec 2026): with only the brakes (one word he fails, eight words due, one word still to be
  * met again after a holiday) a teenager stood still at 124 words from March to December, because a single word that never came up held every other one back. The pile may make
- * new words slow, never stop them: the first lesson of a day brings one, unless he is failing three words at once.
+ * new words slow, never stop them: allow one on a new day, less often during a run of failures.
  * A word that was only looked at (sword, shield, belt in the armory) holds no place: no lesson had it, so nobody asks it, and after one look round the armory
  * four of the six places were gone for ever.
  */
@@ -335,7 +335,7 @@ function roomNow(cards: ReturnType<typeof rec>[]): number {
   yesterday.setDate(today.getDate() - 1);
   const last = S().newDay;
   return last !== dayKey(today) && (struggling(cards) < 3 ||
-    (waiting < 3 && last !== dayKey(yesterday))) ? 1 : 0;
+    (waiting < 3 && last !== dayKey(yesterday) && (!!last || cards.some(c => c.lesson?.length)))) ? 1 : 0;
 }
 export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */

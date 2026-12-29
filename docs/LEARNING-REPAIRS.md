@@ -50,3 +50,8 @@ Froze application `4fa3e0ff3bead43e8e3195a0437dcc4fc95ca4ad` before investigatin
 * With only one usable sentence, the train alternates it with constituent word cargo. Zero of the same 24 banks had one repeated target. One-sentence Chromium fixtures delivered 72/72 goals across both orientations and levels 1, 5 and 10 with at least three wagons. No sentence-to-token grades.
 * Draw a fresh exam seed for each new attempt, persist it before the first choice and keep a compatible path for old saves. A second profile copying the first profile’s right labels across identical alternative sets fell from 40/40 to about 13/40 on each upper band in the model. Historical passes, coins and the belt survived the save and retake trials.
 
+
+## Final confirmation
+
+The existing sim-engine overload guard failed in the first acceptance run. After 60 misses in a profile with no lesson, a new word would enter the round. Limited the catch-up exception to a previous teaching day or a legacy taught card. The same simulation then passed the original overload assertion, 540 opening boards, 550 returning launches, four dozen-plus spacing, path and return assertions including the 40 budgets, and the text-only return. The two-queue check also verifies that a genuine backlog still has a discovery opportunity.
+
