@@ -142,3 +142,17 @@ Ten exits. Same driver, shared sources and per-frame repro.
 **High • B12 • nonvisual play.** [Lesson](test-evidence-3/blind/006.jpg), [Find](test-evidence-3/blind/016.jpg), [road](test-evidence-3/blind/034.jpg), [question](test-evidence-3/detail/23l-choice.jpg), same viewport keys as B1 and path 23. Attempt to focus and activate replay and arrows without pointing. In Meet.tsx the Find replay glyph is aria-hidden inside an unnamed button. Basic direction divs have button roles and no tab stop. In paths/PathGame.tsx the slide zones are images, and action uses pointer down and up. The engine accepts separate keyboard commands, but assistive activation of a labeled image cannot express a held direction. This applies to all 40. Add focusable semantic controls with a discrete lane input, named replay and optional spoken choice exploration, including a deliberate confirmation before grading. Source inspection and rendered controls, no VoiceOver result claimed.
 
 **Medium • B13 • assisted practice is easy to misread.** Path 23 choice and the shared word strip. A supplied thumbnail plus a picture answer is a welcome scaffold. Strip takes a knowledge flag. Guided practice and actual mastery have separate accounting in link.ts. Do not infer a scoring bug from a matching thumbnail. Visually distinguish demonstration, assisted retry and independent listening, including on the result page.
+
+### Paths 36–40
+
+[Upright](test-evidence-3/paths-36p.jpg) · [Sideways](test-evidence-3/paths-36l.jpg) · [Trace](test-evidence-3/paths-36.json)
+
+Ten exits. Same driver, shared sources and frame legend.
+
+36. R1–4 pale stripe in the center and dark edges help steering, but the action pad cycles small pictures. Make the current item and consuming it visibly related.
+37. R1–4 gold and green greenhouse, lovely depth. R4 sideways pot sits in the HUD corner. Move props bearing instructions into the central two thirds of the viewport.
+38. R1–4 right white path competes with yellow coins. R1 and R2 upright water meets the feet as the lane changes. Darken coin edges, make the walkable border unbroken.
+39. R1–3 water removes the solid route. R3 dark hero looks submerged upright and sideways. Highlight head and shoulders, preserve the glowing skyline. Gate before R4 is real here.
+40. R0–4 pale gold on gold makes the progress line and coins harder to read than in 13 or 17. Deepen the sky behind the line. Gate composition is a strong payoff.
+
+**Sweep reconciliation.** 40/40 exits each way. 564 tiles including five base sections for each path both ways, four mirror views, 80 first questions and 80 gates. All observed room markers had corresponding frames. Same seed means **880 matched choices, zero deliberate word misses** despite the configured sideways slip chance. Jump-omission counters 159 upright and 157 sideways. The 19 six-second cue gaps were on 3, 4, 8, 10, 13, 15. They resolved. Gaps in the cue log alone do not establish deadlocks. All 160 camp registrations logged. Reproduce aggregate with summarize.py.
