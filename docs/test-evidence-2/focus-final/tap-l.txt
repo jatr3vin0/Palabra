@@ -1,0 +1,10 @@
+ok    adivina@7 taps 11 answers true
+ok    buscaminas@7 taps 3 answers true,true,true
+ok    misiles@7 taps 2 answers true,true
+ok    defensor@7 taps 1 answers true
+ok    bloques@7 taps 5 answers true,true
+ok    bombas@7 taps 4 answers true,true
+ok    conecta@7 taps 3 answers true
+ok    justa@7 taps 1 answers true
+ok    simon@7 taps 2 answers true,true
+none  parejas@7 taps 2 answers 
