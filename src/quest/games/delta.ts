@@ -219,8 +219,13 @@ export function delta(c: GameCtx, radio = false) {
       group(1.6);
     } else nextSignal = c.t + 1;
   }
-  function commit(a: Relay) {
-    if (lock || a.off) return;
+  // A fire press can straddle the change from free flight to a call.
+  // While the sight charges, let the first actual tower tap replace that
+  // provisional aim. Never redirect a chosen tower or a shot in flight.
+  let queuedFire = false;
+  function commit(a: Relay, direct = false) {
+    if (a.off || (lock && !(direct && queuedFire && !armed()))) return;
+    queuedFire = !direct && !armed();
     lock = a;
     cue("tick", a.x);
   }
@@ -783,7 +788,7 @@ export function delta(c: GameCtx, radio = false) {
     down(p: Pt) {
       releasing = !signal && !(guard && scroll > 1930);
       const a = signal && relays.find((r) => Math.abs(r.x - p.x) < 80 && Math.abs(mapY(r.m) - p.y) < 130);
-      if (a) commit(a);
+      if (a) commit(a, true);
       else if (!signal && guard && scroll > 1930 && Math.abs(p.x - 360) < 180 && Math.abs(p.y - 410) < 130) mark();
       else if (!lock) steer(p);
     },
