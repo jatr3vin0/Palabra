@@ -1,0 +1,12 @@
+{"id":"aviones","width":375,"height":560,"n":7,"first":{"x":640.6919999999998,"y":785,"point":[334,347],"who":"clear"},"blocked":[]}
+{"id":"calle","width":375,"height":560,"n":18,"first":{"x":28,"y":298,"point":[15,206],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":667,"height":300,"n":7,"first":{"x":649.2799999999997,"y":785,"point":[531,265],"who":"clear"},"blocked":[]}
+{"id":"calle","width":667,"height":300,"n":18,"first":{"x":28,"y":298,"point":[191,132],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":360,"height":640,"n":7,"first":{"x":643.4040000000001,"y":785,"point":[322,419],"who":"clear"},"blocked":[]}
+{"id":"calle","width":360,"height":640,"n":18,"first":{"x":28,"y":298,"point":[14,225],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":320,"height":525,"n":7,"first":{"x":643.8559999999999,"y":785,"point":[286,323],"who":"clear"},"blocked":[]}
+{"id":"calle","width":320,"height":525,"n":18,"first":{"x":28,"y":298,"point":[12,185],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":430,"height":790,"n":7,"first":{"x":651,"y":785,"point":[389,526],"who":"clear"},"blocked":[]}
+{"id":"calle","width":430,"height":790,"n":18,"first":{"x":28,"y":298,"point":[17,275],"who":"clear"},"blocked":[]}
+{"id":"aviones","width":741,"height":323,"n":7,"first":{"x":643.4039999999999,"y":785,"point":[590,284],"who":"clear"},"blocked":[]}
+{"id":"calle","width":741,"height":323,"n":18,"first":{"x":28,"y":298,"point":[206,139],"who":"clear"},"blocked":[]}

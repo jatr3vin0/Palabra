@@ -563,3 +563,9 @@ The screen.ts underlay now skips a copy when there has been no draw. On slow scr
 | [Deferred](test-evidence-2/glow-after/) | 181 | 381 ms | 121 ms | 13.9 | 16.9 |
 
 The direct version forced a synchronous flush in WebKit. Discarded before commit. Reviewed all three sets of captures. The retained version cuts measured synchronous work by 64%. No copy in any landscape control. The independent frame rates vary even without the strip. No overall speedup or device frame rate inferred.
+
+### Full travel and stacked controls
+
+[Original extended sample](test-evidence-2/travel-verified/) · 25 of 60 projected positions blocked by a thumb control. This uses the corrected world heights. Rayo, Campanas, Justa, Nieve, Pompas, Excava, Comecocos, Laberinto, Ciempiés, Arcoíris and Meteoros each had an affected size. Escuadrón and Pirámide have clear centers with artwork extending below. Hamburguesa and Neón cleared the checks without an adjustment.
+
+[After](test-evidence-2/margins-after/) · 150/150 Aviones and Calle probes clear, including all six active Right holds. [First extended correction](test-evidence-2/travel-after/) · 60/60 center probes clear. At 375×560 the painted lower face of the last cube in Pirámide was still covered. The [added check](test-evidence-2/tile-before/) caught that at 320, 360 and 375 px. Included its 40-unit face from jade.ts in the existing inversion for screen.ts. [Final extension](test-evidence-2/travel-final/) · 64/64 clear. Only portrait fields that compete with the top key shrink. No input speed, collision or enemy changes. These projected test points complement the active holds. They are not live movement trials in every game.

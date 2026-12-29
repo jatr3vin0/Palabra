@@ -217,6 +217,23 @@ const lowerTarget: Partial<Record<string, number>> = {
   burbujas: 807 + 93,
   selva: 711 + 97,
   modulo: 697 + 87,
+  // Also protect the pilot at full travel and the outermost playable
+  // tile. The board extends behind the pad only below these positions.
+  aviones: 842 + 58,
+  calle: 834 + 43,
+  rayo: 781 + 55,
+  campanas: 802 + 48,
+  escuadron: 712 + 52,
+  justa: 859 + 40,
+  nieve: 65 + .89 * 843,
+  pompas: 188 + .68 * 853,
+  excava: 804 + 31,
+  comecocos: 738 + 20,
+  laberinto: 759 + 27,
+  ciempies: 205 + (942 - 195) * .729 + 24,
+  arcoiris: 756,
+  meteoros: 768,
+  piramide: 728 + 36 + 40, // five-row diamond and its lower face
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };

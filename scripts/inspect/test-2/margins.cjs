@@ -31,6 +31,7 @@ fs.mkdirSync(out,{recursive:true});
   for(const [width,height] of process.env.EXTENDED?[[375,560],[320,525],[360,640],[430,790]]:[[375,560],[667,300],[360,640],[320,525],[430,790],[741,323]]){
    await p.setViewportSize({width,height});
    for(const id of process.env.EXTENDED?Object.keys(bounds):['aviones','calle']){
+    if(process.argv.length>2&&!process.argv.slice(2).includes(id))continue;
     await p.evaluate(id=>{
      const q=__quest;q.closeAll();window.boardMatrix=null;
      window.lowerEdge=innerWidth>innerHeight?(id==='calle'?898:900):1000;
@@ -53,7 +54,12 @@ fs.mkdirSync(out,{recursive:true});
       return {x,y,point:[Math.round(a),Math.round(b)],who};
      };
      const points=[];
-     if(corner){points.push(probe(...corner))}
+     if(corner){
+      points.push(probe(...corner));
+      // The bottom diamonds were clear but their painted cube faces
+      // reached another 40 game units. Include the deepest visible tip.
+      if(id==='piramide')points.push(probe(360+2*672/5,728+.26*672/5+40));
+     }
      else if(id==='calle'){
       for(let i=1;i<=9;i++)for(const x of [28,692])points.push(probe(x,231+i*67));
      }else{
