@@ -1,0 +1,2 @@
+ok    serpiente@7 taps 4 answers true,true
+ok    bombas@7 taps 2 answers true,true

@@ -265,7 +265,25 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       if (!(s > 0)) return;
       // Upright, big thumb buttons get their own strip under the board, so they cover no more of the game than small ones did.
       const pads = document.getElementById("arcade-controls"), upright = h > w;
-      const deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
+      let deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
+      // These grids can put the exit in the last square under Up. Fit the
+      // whole last tile above the key, including its actual safe-area offset.
+      const lastTile = id === "serpiente" ? 784 : id === "bombas" ? 831 : 0;
+      if (upright && lastTile && pads) {
+        const up = pads.querySelector<HTMLElement>("[data-dir=up]");
+        if (up) {
+          // The first layout can run while the play controls are display:none.
+          // Use their CSS dimensions even then, never a zero offsetTop.
+          const key = getComputedStyle(up), pad = padSize(innerWidth, innerHeight);
+          const bottom = parseFloat(key.bottom) || pad + 18;
+          const limit = innerHeight - bottom - (parseFloat(key.height) || pad) - (viewport?.getBoundingClientRect().top ?? 0) - 3;
+          const top = WIDE[id][0]!, first = (BAR + NOTE) * hudSize(w, h, true) + 7;
+          // Invert the portrait mapping below for both the full stage and
+          // the stage shifted down to clear the word strip.
+          const height = first + (limit - first) * (1000 - top) / (lastTile - top);
+          if (limit > first) deck = Math.max(deck, h - Math.min(height, limit * 1000 / lastTile));
+        }
+      }
       scaleY = (h - deck) / (s * 1000);
       const full = w / (s * 720);
       scaleX = full;
