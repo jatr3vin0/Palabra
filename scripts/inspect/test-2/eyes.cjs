@@ -8,12 +8,16 @@ module.exports=function eyes(dictionary){
  let drawings=0, frames=0, painted=[], letters=[], stamp=0;
  function next(t){stamp=t;frames++;requestAnimationFrame(next)}
  requestAnimationFrame(next);
- function signature(im,x=0,y=0){
+ function signature(im,x=0,y=0,size=192){
   const cv=document.createElement('canvas');cv.width=cv.height=12;
-  const g=cv.getContext('2d');draw.call(g,im,x,y,192,192,0,0,12,12);
+  const g=cv.getContext('2d');draw.call(g,im,x,y,size,size,0,0,12,12);
   return g.getImageData(0,0,12,12).data;
  }
  window.reference=async()=>{
+  if(window.learningAudio){
+   const sp=new Image();sp.src='/hero/emo.webp';await sp.decode();
+   templates.push({word:'🔊',sig:signature(sp,0,128,128)});
+  }
   const pages=[...new Set(dictionary.map(w=>w[1]))];
   await Promise.all(pages.map(async page=>{
    const im=new Image();im.src='/pictos/s'+page+'.webp';await im.decode();
@@ -23,7 +27,7 @@ module.exports=function eyes(dictionary){
  const point=(g,x,y)=>g.getTransform().transformPoint({x,y});
  CanvasRenderingContext2D.prototype.drawImage=function(im,...a){
   draw.call(this,im,...a);
-  if(this.canvas.isConnected&&im instanceof HTMLCanvasElement&&[216,192].includes(im.width)&&a.length===4&&this.globalAlpha>.55){
+  if(this.canvas.isConnected&&im instanceof HTMLCanvasElement&&([216,192].includes(im.width)||(im.width===128&&window.learningAudio))&&a.length===4&&this.globalAlpha>.55){
    drawings++;
    const [x,y,w,h]=a, inset=im.width===216?1/18:0;
    const tl=point(this,x+w*inset,y+h*inset),br=point(this,x+w*(1-inset),y+h*(1-inset));
@@ -101,6 +105,6 @@ module.exports=function eyes(dictionary){
     if(found>6)return {color,...xy,r:Math.floor(w)};
    }
   }).filter(Boolean);
-  return {ask,progress,icons,keys,markers,controls,frames,drawings,candidates:painted.filter(recent).length};
+  return {ask,progress,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
  };
 }

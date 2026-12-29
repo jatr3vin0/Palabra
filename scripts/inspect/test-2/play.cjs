@@ -5,6 +5,9 @@ const {[browser]:driver}=require('playwright'),fs=require('node:fs'),eyes=requir
 const atlas=require('../../../src/quest/data/pictos-atlas.json');
 const words=require('../../../src/quest/data/vocab5000.json');
 const dict=words.filter(w=>atlas[w.id]).slice(0,80).map(w=>[w.es,...atlas[w.id]]);
+// Ordinary bilingual dictionary for interpreting visible English prompts.
+const glossary=[...fs.readFileSync(require.resolve('../../../src/quest/words.ts'),'utf8')
+ .matchAll(/id: "ph-[^"]+", es: "([^"]+)", en: "([^"]+)"/g)].map(([,es,en])=>[en,es]);
 const env=process.env, out=env.OUT||'docs/test-evidence-2/live';
 fs.mkdirSync(out,{recursive:true});
 const ids=process.argv.slice(2), levels=(env.LEVELS||'1,5,10').split(',').map(Number);
@@ -76,6 +79,28 @@ function decide(id,seen,mem,legacy){
   mem.last=now;return [match,'picture'];
  }
  if(legacy&&id==='conecta'&&idle>4200&&icons.length)return [pick(icons),'try route'];
+ if(id==='parejas'&&seen.audible){
+  const sounds=icons.filter(a=>a.word==='🔊');
+  const pictures=icons.filter(a=>a.word!=='🔊');
+  if(!mem.cards||(!mem.cards.length&&!mem.other)){
+   if(!sounds.length||sounds.length!==pictures.length||now-(mem.lastPair||mem.start)<1600)return;
+   mem.cards=sounds.slice();mem.paint=pictures.slice();
+  }
+  if(mem.other){
+   const heard=seen.heard;
+   if(!heard||heard.at<=mem.speaker){
+    if(now-mem.speaker<3300)return;
+   }
+   const dest=mem.paint.find(k=>k.word===heard?.word)||mem.paint[0];
+   if(!dest)return;
+   mem.paint=mem.paint.filter(k=>k!==dest);
+   mem.lastPair=now;mem.other=false;
+   return [dest,heard?.word===dest.word?'heard':'try pair'];
+  }
+  if(now-(mem.lastPair||0)<1400)return;
+  const pos=mem.cards.shift();mem.other=true;mem.speaker=now;
+  return [pos,'listen'];
+ }
  if(id==='parejas'){
   // Alternate speaker and image. Try different pairs when sound is unavailable.
   if(!icons.length&&idle<8500)return;
@@ -89,11 +114,12 @@ function decide(id,seen,mem,legacy){
   }
  }
  if(['deletrea','ahorcado','crucigrama','adivina','frases'].includes(id)){
-  const clue=icons[0]?.word||ask, letters=keys.filter(k=>k.y>innerHeight*.38);
+  const clue=id==='frases'?seen.translated:icons[0]?.word||ask;
+  const letters=keys.filter(k=>k.y>innerHeight*.38&&/^[a-záéíóúüñ]+$/i.test(k.s));
   if(!legacy){
    const normalize=s=>s.toLowerCase().replace(/[áéíóúü]/g,c=>'aeiouu'['áéíóúü'.indexOf(c)]).replace(/[^a-zñ]/g,'');
-   const word=normalize(clue);
-   if(!word||!letters.length||!icons.length)return;
+   const word=normalize(clue||'');
+   if(!word||!letters.length||(!icons.length&&id!=='frases'))return;
    if(mem.clue!==word||mem.prev!==progress){
     mem.clue=word;mem.prev=progress;mem.i=0;mem.used=[];mem.keyAt=0;mem.consumed=[];
    }
@@ -104,7 +130,7 @@ function decide(id,seen,mem,legacy){
     if(d&&mem.n++%6!==5)return [d,'dial'];
     return [{x:innerWidth*.5,y:innerHeight*.89},'lever'];
    }
-   if(!legacy&&now-mem.keyAt<(id==='deletrea'?1250:460))return;
+   if(now-mem.keyAt<(id==='deletrea'?1250:460))return;
    const sequence=id==='crucigrama'?word.slice(-7):id==='ahorcado'?[...new Set(word)].join(''):word;
    const free=k=>!mem.used.some(u=>u.s===k.s&&Math.hypot(u.x-k.x,u.y-k.y)<12);
    const target=letters.find(k=>free(k)&&sequence.slice(mem.i).startsWith(normalize(k.s))&&normalize(k.s));
@@ -197,10 +223,11 @@ async function run(b){
  const cd=browser==='chromium'?await p.context().newCDPSession(p):null;
  let errors=[];
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
+ if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
  await p.addInitScript(eyes,dict);
  await p.goto(env.QUEST_URL||'http://127.0.0.1:8212/');
  await p.waitForFunction(()=>window.__quest);
- await p.evaluate(async()=>{await reference();__quest.closeAll();__quest.learn(0)});
+ await p.evaluate(async()=>{await reference();if(window.learningAudio)await learningAudio();__quest.closeAll();__quest.learn(0)});
  while(queue.length){
   const {id,l,size}=queue.shift(),[width,height]=env.SIZE?env.SIZE.split('x').map(Number):[[375,560],[741,323],[430,790]][size];
   const name=out+'/'+id+'-'+l+'-'+width;
@@ -233,6 +260,8 @@ async function run(b){
    const t=+(0.001*(Date.now()-start)).toFixed(2);
    if(t<1.7)continue;
    const seen=await p.evaluate(()=>readGlass());
+   if(env.HEAR)seen.audible=true;
+   if(id==='frases')seen.translated=glossary.find(([en])=>seen.ask.toLowerCase().includes(en.toLowerCase()))?.[1];
    if(env.TRACE&&t<10)console.error(id,t,JSON.stringify(seen).slice(0,500));
    if(!shot&&t>3&&env.PHOTO){await p.screenshot({path:name+'-open.jpg'});shot=true}
    if(!seen.progress)continue;
