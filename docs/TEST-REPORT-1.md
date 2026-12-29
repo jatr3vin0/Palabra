@@ -46,3 +46,5 @@ Recorded 2,500 blind readings
 Recorded 3,000 blind readings
 
 Recorded 3,500 blind readings
+
+Locked all 3,938 blind readings before revealing tile identities
