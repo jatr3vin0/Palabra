@@ -1,6 +1,6 @@
 # Test report 4: reliability, saving, updates, faults
 
-Report only. No production file, existing test, shared report or recording was changed. Everything made here is in `scripts/inspect/test-4/`, `docs/test-evidence-4/` and this file.
+**Repaired.** Sections 1 to 6 describe the program as it was at the starting commit, before the repairs. What was done about each finding, with commits, checks and conflicts, is in the repair report: branch `codex-repair-reports`, [`docs/repairs/codex-test-4/REPORT.md`](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-4/REPORT.md). All 25 findings and the four secondary ones are repaired; 18 only from this version on. The checks of section 4 now fail when something is wrong. Logs of the final runs: `docs/test-evidence-4/repairs/`.
 
 | | |
 |---|---|
@@ -263,9 +263,9 @@ By reading, not run:
 
 ---
 
-## 5. The two follow-up rounds
+## 5. The runs
 
-(round 1 stopped half-way when the order to repair came: clock-rewards, damaged, players, storage, transactions and updates ran a second time with the same result, see `docs/test-evidence-4/before/`; round 2 is the run on the repaired version)
+Before the repairs: one whole round, and a second one of clock-rewards, damaged, players, storage, transactions and updates with the same result (`docs/test-evidence-4/before/`). After the repairs: upright (393×750), sideways (741×323) and on a small phone (360×640) together with the changes of the other three workers; see the repair report.
 
 ---
 
