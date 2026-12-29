@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 48 | 38 |
+| FIXED DURING FINAL REVIEW | 50 | 40 |
 | PARTIALLY FIXED | 1 | 1 |
 | STILL BROKEN | 184 | 180 |
 | NOT A DEFECT — WITH EVIDENCE | 13 | 13 |
 | OUTSTANDING ASSET | 239 | 239 |
 | UNVERIFIED | 90 | 81 |
-| **All** | **1247** | **1081** |
+| **All** | **1249** | **1083** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,9 +33,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
 | Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 153 | 0 | 19 | 0 | 89 | 1 | 0 | 44 |
+| Final review | 155 | 0 | 21 | 0 | 89 | 1 | 0 | 44 |
 
-Findings the workers reported: **1017**. Found before or during this review by Claude: **230**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1017**. Found before or during this review by Claude: **232**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -55,6 +55,8 @@ A verdict means:
 | Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
 | Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
 | Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
+| Codex A | `codex-independent-A` {A} | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system |
+| Codex B | `codex-learning-repairs` {B} | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
 All of it lies on the branch `palabra-final-review`. No worker's branch was changed, nothing was forced, nothing went to `master`, nothing was released.
@@ -98,6 +100,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-18 | Low | Laberinto: the longest meanings ("accommodation", "representative") stood in letters of 8 pixels or lost their first letter at the edge of the glass; in Pirámide two neighbours that had no room both stepped up and covered each other ("neverthele psychological") | draw.ts: never under 9 pixels, never off the glass, neighbours step up and down in turn, in every game; new check plates-long-p and plates-long-l with the twelve longest meanings of the bank |
 | F-19 | Medium | The listening program called good recordings "lisped, like in Spain": it learned from Castilian books and writes θ for c and z out of habit (347 recordings, 90 of 258 with "-ción"). Good new takes were thrown away for it, and 8 recordings that really lisp (procesión, traicionar, dieciocho, voz, celoso …) were lost in the crowd | sounds.py lisps(): the air itself is measured; a real θ is as weak as an f, 21 dB under an s, the wrongly accused ones 1 dB. All 352 were measured; the 8 real ones are named by listen.py judge and made again |
 | F-20 | Low | "el serpiente" instead of "la serpiente" in 32 recordings of the first prototype (src/games, crossing the road) | Not part of the game that is delivered: none of these sentences is in its program (dist-quest/assets searched). The prototype stays as it was; when it is ever used again: articleFor() in src/games/templates/road-cross-word/rounds.ts |
+| F-21 | Medium | The eye button of the lesson (help with a picture) and the ear in "listen, then touch" above most games were the word cards of "ojo" and "oreja": a grey head with an arrow. In the size of a button it looked like a duck | Our own clear eye and ear in the sheet of small signs (scripts/art/emo.txt); looked at on the lesson and the exam |
+| F-22 | Low | Nothing noticed when the sheet of small signs was painted anew without new fingerprints; the game then shows the emoji of the phone | New check picture-prints in every run; example old-prints in the self-test |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
