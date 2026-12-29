@@ -1,0 +1,13 @@
+game,level,browser,width,height,outcome,wall_s,session_s,correct,errors,touches,hearts_lost,matching_taps,max_input_gap_s,frames_per_wall_s,worst_frame_ms,frames_over_50ms,file
+aventura,1,chromium,741,323,win,207.1,203.1,8,0,300,3,9,3.4,43.4,293,199,a/aventura-1-741.json
+aventura,10,chromium,741,323,early loss,60.6,59.3,3,0,86,4,3,2.4,42.4,188,52,a/aventura-10-741.json
+aventura,5,chromium,375,560,early loss,62.2,61.3,3,0,89,5,3,2.9,43.9,188,33,a/aventura-5-375.json
+aviones,1,chromium,375,560,win,51.9,51.3,8,0,56,0,11,4.6,44.3,140,32,a/aviones-1-375.json
+aviones,10,chromium,430,790,win,48,44.8,8,1,54,1,13,4.6,40.7,208,74,a/aviones-10-430.json
+aviones,5,chromium,741,323,win,50.5,49.6,8,0,55,0,11,4.6,44.3,206,39,a/aviones-5-741.json
+conecta,1,chromium,741,323,win,76.9,73.2,12,1,50,1,26,3.6,46.5,261,84,a/conecta-1-741.json
+conecta,10,chromium,741,323,early loss,27.3,20.6,0,3,10,3,6,3.6,49.7,115,10,a/conecta-10-741.json
+conecta,5,chromium,375,560,early loss,26.8,20.3,0,3,10,3,6,3.6,49.7,109,12,a/conecta-5-375.json
+piedras,1,chromium,375,560,win,72.4,71.0,8,0,104,2,8,2.2,38.4,326,68,a/piedras-1-375.json
+piedras,10,chromium,430,790,win,53.2,51.5,8,0,77,0,8,1.7,36.7,445,65,a/piedras-10-430.json
+piedras,5,chromium,741,323,win,62,60.2,8,0,87,1,8,1.7,36.8,204,85,a/piedras-5-741.json

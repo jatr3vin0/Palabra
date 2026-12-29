@@ -1,0 +1,165 @@
+// Direct launch, then stock clocks and native touchscreen taps from eyes.cjs.
+// Optional diagnostic observer records results only. Never feeds the player.
+const browser=process.env.BROWSER||'webkit';
+const {[browser]:driver}=require('playwright'),fs=require('node:fs'),eyes=require('./eyes.cjs');
+const atlas=require('../../../src/quest/data/pictos-atlas.json');
+const words=require('../../../src/quest/data/vocab5000.json');
+const dict=words.filter(w=>atlas[w.id]).slice(0,80).map(w=>[w.es,...atlas[w.id]]);
+const env=process.env, out=env.OUT||'docs/test-evidence-2/live';
+fs.mkdirSync(out,{recursive:true});
+const ids=process.argv.slice(2), levels=(env.LEVELS||'1,5,10').split(',').map(Number);
+const queue=ids.flatMap((id,i)=>levels.map(l=>({id,l,size:({1:i%2?1:0,5:i%2?0:1,10:i%2?1:2})[l]||0})));
+function decide(id,seen,mem,legacy){
+ const {ask,icons,keys,controls:pad,progress}=seen, now=Date.now();
+ const match=icons.find(k=>ask.split('\n').includes(k.word));
+ const pick=arr=>arr[(mem.n++)%arr.length];
+ if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
+ const idle=now-mem.change;
+ if(id==='simon'&&now-mem.start<3600)return;
+ if(!legacy&&match&&['ahorcado','crucigrama','adivina','deletrea'].includes(id)){}else
+ if(match&&(!mem.last||now-mem.last>2900)){
+  mem.last=now;return [match,'picture'];
+ }
+ if(id==='conecta'&&idle>4200&&icons.length)return [pick(icons),'try route'];
+ if(id==='parejas'){
+  // Alternate speaker and image. Try different pairs when sound is unavailable.
+  if(!icons.length&&idle<8500)return;
+  if(mem.other){const k=mem.other;mem.other=null;return [k,'pair']}
+  if(icons.length){
+   mem.other=pick(icons);
+   const first=icons[0], p=icons.find(a=>Math.abs(a.x-first.x)>16);
+   const dx=p?Math.abs(first.x-p.x):innerWidth/3;
+   const slot=pick([0,1,2,3,4,5]);
+   return [{x:innerWidth*((slot%3)+.5)/3,y:Math.min(...icons.map(k=>k.y))+Math.floor(slot/3)*Math.min(86,dx)},'try card'];
+  }
+ }
+ if(['deletrea','ahorcado','crucigrama','adivina','frases'].includes(id)){
+  const clue=icons[0]?.word||ask, letters=keys.filter(k=>k.y>innerHeight*.38);
+  if(!letters.length)return;
+  if(clue!==mem.clue){mem.i=0;mem.clue=clue}
+  if(id==='adivina'&&mem.n%4===3){mem.n++;return [{x:innerWidth/2,y:innerHeight*.94},'lever']}
+  const word=clue.toLowerCase().replace(/[^a-zñáéíóúü]/g,'');
+  if(!mem.i||mem.i>=word.length)mem.i=0;
+  const want=letters.find(k=>word.slice(mem.i).startsWith(k.s.toLowerCase()));
+  if(want){mem.i+=want.s.length;return [want,'spell']}
+  return [pick(letters),'try letter'];
+ }
+ if(!legacy){
+  // Give an already selected picture time to arrive without steering away.
+  if(match&&idle<11000)return;
+  const travel=(x,y)=>({x:Math.round(innerWidth*x),y:Math.round(innerHeight*y)});
+  const playing=!/[a-záéíóúüñ]/i.test(ask)||idle>3800;
+  if(!playing)return;
+  if(!match&&!icons.length){
+   if(['aventura','comando','selva','tuberias','barriles','arcoiris','pompas','nieve','hamburguesa'].includes(id)&&pad.right&&pad.up){
+    const d=pick(id==='aventura'?['right','right','right','right','right']:['right','right','up','right','left','left','up','left']);
+    const other=pad[d]===pad.up?null:(mem.n%4===0?pad.act||pad.down||pad.up:pad.up);
+    return [pad[d],'hold',other,420];
+   }
+   if(['rayo','capsulas','modulo','campanas','escuadron','aviones','defensor','neon'].includes(id))
+    return [travel(pick([.46,.58,.69,.5,.32,.4]),.63),'steer'];
+   if(id==='zona')return [travel(.5,.48),'core'];
+   if(['calle','piramide'].includes(id)&&pad.up)return [pad.up,'advance'];
+   if(id==='ladrillos'||id==='honda')return [travel(pick([.5,.37,.52,.66]),.42),'aim'];
+   if(id==='flipper')return [travel(pick([.32,.68]),.84),'flip'];
+   if(id==='vuelo')return [travel(.55,.52),'flap'];
+   if(id==='misiles')return [travel(pick([.35,.55,.65,.23]),.53),'intercept'];
+  }
+ }
+ if(!match&&icons.length&&idle>3200&&(!mem.last||now-mem.last>2700)){
+  mem.last=now;return [pick(icons),'try picture'];
+ }
+ if(/[a-záéíóúüñ]/i.test(ask)&&idle<4300)return;
+ if(id==='piedras'&&ask.includes('◆'))return [pad.up,'leap'];
+ if((id==='aventura'||id==='comando')&&!match&&pad.right){
+  const d=pick(['right','up','right','down']);return [pad[d],d];
+ }
+ if(!match||idle>5200){
+  const options=['right','up','right','act','left','up','down','pal-power'].filter(k=>pad[k]);
+  if(options.length){
+   const d=pick(options);return [pad[d],d];
+  }
+  if(!icons.length&&idle>2800)return [{x:innerWidth*(.28+.22*(mem.n++%3)),y:innerHeight*.64},'tap board'];
+ }
+}
+async function run(b){
+ const p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width:375,height:560},serviceWorkers:'block'});
+ const cd=browser==='chromium'?await p.context().newCDPSession(p):null;
+ let errors=[];
+ p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
+ await p.addInitScript(eyes,dict);
+ await p.goto(env.QUEST_URL||'http://127.0.0.1:8212/');
+ await p.waitForFunction(()=>window.__quest);
+ await p.evaluate(async()=>{await reference();__quest.closeAll();__quest.learn(0)});
+ while(queue.length){
+  const {id,l,size}=queue.shift(),[width,height]=env.SIZE?env.SIZE.split('x').map(Number):[[375,560],[741,323],[430,790]][size];
+  const name=out+'/'+id+'-'+l+'-'+width;
+  await p.setViewportSize({width,height});
+  await p.evaluate(([id,l])=>{
+   const q=__quest;q.closeAll();q.save().gender=l===5?'girl':'boy';
+   if(id==='aventura')q.pickLevel(Math.floor((l-1)/4),(l-1)%4);
+   else q.play(id,undefined,undefined,l);
+   const c=q.session(),log=[];
+   let frames=0, maxFrameMs=0, prev=performance.now(),late=0;
+   window.reportRun=()=>({frames,maxFrameMs,late,won:c.endWin,time:c.t,score:c.progress,goal:c.goal,correct:c.correct,wrong:c.wrong,log});
+   let last;
+   const watch=()=>{
+    if(q.session()!==c)return;
+    const now=performance.now(),gap=now-prev;
+    frames++;maxFrameMs=Math.max(maxFrameMs,Math.round(gap));if(gap>50)late++;prev=now;
+    const counts=[c.lives,c.progress,c.correct,c.wrong,c.correcting?1:0];
+    if(last!==counts.join()){last=counts.join();log.push([+c.t.toFixed(2),...counts])}
+    if(!c.over)requestAnimationFrame(watch);
+   };
+   watch();
+  },[id,l]);
+  await p.waitForFunction(()=>document.body.dataset.screen==='play');
+  const start=Date.now(),actions=[];
+  let terminal=false,shot=false,lastProgress='',lastTap=0;
+  const saved=new Set();
+  while(Date.now()-start<+(env.SECONDS||160)*1000){
+   await p.waitForTimeout(550);
+   if(await p.evaluate(()=>document.body.dataset.screen==='result')){terminal=true;break}
+   const t=+(0.001*(Date.now()-start)).toFixed(2);
+   if(t<1.7)continue;
+   const seen=await p.evaluate(()=>readGlass());
+   if(env.TRACE&&t<10)console.error(id,t,JSON.stringify(seen).slice(0,500));
+   if(!shot&&t>3&&env.PHOTO){await p.screenshot({path:name+'-open.jpg'});shot=true}
+   if(!seen.progress)continue;
+   const action=await p.evaluate(decideForPage,{seen,id,start,legacy:!!env.LEGACY_A});
+   if(!env.LEGACY_A){
+    const stamp=seen.progress!==lastProgress&&lastProgress?'advance':seen.ask==='↶'?'recover':t>35&&!seen.icons.length?'travel':'';
+    if(stamp&&!saved.has(stamp)&&l===10&&env.MOMENTS){
+     saved.add(stamp);await p.screenshot({path:name+'-'+stamp+'.jpg',quality:80});
+    }
+    lastProgress=seen.progress;
+    if(t-lastTap>24&&!saved.has('stalled')){
+     saved.add('stalled');await p.screenshot({path:name+'-stalled.jpg'});
+    }
+   }
+   if(action){
+    const [k,why,second,ms]=action;
+    if(k.x>=0&&k.x<width&&k.y>=0&&k.y<height){
+     if(cd&&ms){
+      const touchPoints=[k,second].filter(Boolean).map(({x,y},i)=>({id:i+1,x,y}));
+      await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints});
+      await p.waitForTimeout(ms);
+      await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     }else await p.touchscreen.tap(k.x,k.y);
+     lastTap=t;
+     actions.push([t,why,k.word||k.s||'',k.x,k.y,seen.ask,seen.progress,...(ms&&cd?[second,ms]:[])]);
+    }
+   }
+  }
+  const data=await p.evaluate(()=>reportRun());
+  const result={browser,id,l,width,height,terminal,seconds:+((Date.now()-start)/1000).toFixed(1),...data,errors:errors.splice(0),taps:actions.length};
+  if(!terminal||env.PHOTO||env.END)await p.screenshot({path:name+'-end.jpg'});
+  fs.writeFileSync(name+'.json',JSON.stringify({...result,actions}));
+  console.log(JSON.stringify(result));
+ }
+ await p.context().close();
+}
+const decideForPage=new Function('{id,seen,start,legacy}', 'if(window.hand?.start!==start)window.hand={n:0,start,change:start};return ('+decide.toString()+')(id,seen,hand,legacy)');
+(async()=>{const b=await driver.launch();
+ try{await Promise.all(Array.from({length:+(env.JOBS||1)},()=>run(b)))}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
