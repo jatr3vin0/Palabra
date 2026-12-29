@@ -1,8 +1,8 @@
 STATUS: IN PROGRESS
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit b335aa1bfdf34add5405281969ff8a8584ce6639.
+Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6.
 
-Total findings tracked here: 29 groups. 18 verified fixes and 10 verified design improvements. One delayed armor animation under investigation. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 29 groups. 19 verified fixes and 10 verified design improvements. Final full regression running. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -38,7 +38,7 @@ Evidence names below correspond to directories under the evidence root. Each row
 * Medium · Repeated copies of the whole game canvas in screen.ts on a separate timer. Fixed at 6424a15a. Suppress stale reads and space them across fresh draws. See glow-before, glow-direct and glow-after. Rejected the direct in-draw version. In nine six-second software WebKit portrait tests measured copies fell from 481 to 181, synchronous copy time from 1,051 to 381 ms. No overall frame rate gain established.
 
 * Medium · Carrera’s comparison bars were clipped on both short landscape views. The second one lies below the camera and the controls cover both on all four upright phones. See race-before. The old portrait bound stopped at the car and the landscape stage ended ten units above the rival. Fixed in screen.ts at b335aa1b. Checked six views three times. Both bars visible 18/18. See race-after-1 through 3 and race-release. Passed 180 contracts, 20 WebKit views and both level 7 touch checks.
-* Medium · Armor feedback in Guards.tsx sometimes trails the change in charge count. In seven repeated Justa trials the icon missed three shield samples and one helmet sample. See shield-sample-1 through 7. Investigating the first changed frame.
+* Medium · Armor feedback in Guards.tsx sometimes trails the change in charge count. In seven repeated Justa trials the icon missed three shield samples and one helmet sample. See shield-sample-1 through 7. The React effect allowed a paint between updating the count and launching the animation. In guard-frame-before 6/12 first changed frames had no effect. Fixed at d56c968f by starting the existing effect before paint. All 36 first-frame, 12 path and 100 notification checks passed in guard-release. This includes a separate seven repeats of the Justa failure and the last charge in all three camera trials. Verified the full-size path reward before and after using road-guard-before and guard-release/road-1 through 3. Confirmed no other worker changed Guards.tsx.
 
 ## Design repairs
 
@@ -119,6 +119,11 @@ OUT="$D/extended" EXTENDED=1 node scripts/inspect/test-2/margins.cjs
 OUT="$D/outer" EXTENDED=1 OUTER=1 node scripts/inspect/test-2/margins.cjs
 OUT="$D/pulse" EXTENDED=1 OUTER=1 PULSE=1 node scripts/inspect/test-2/margins.cjs carrera zona invasores
 OUT="$D/glow" node scripts/inspect/test-2/glow.cjs defensor justa selva
+for n in 1 2 3; do
+  OUT="$D/frame-$n" node scripts/inspect/test-2/guard-frame.cjs
+  OUT="$D/road-$n" node scripts/inspect/test-2/road-guard.cjs
+  OUT="$D/notices-$n" node scripts/inspect/test-2/notices.cjs
+done
 OUT="$D/race" node scripts/inspect/test-2/race.cjs
 OUT="$D/staged" node scripts/inspect/test-2/staged-tap.cjs defensor simon gemas burbujas
 OUT="$D/checks" bash scripts/inspect/test-2/recheck.sh
