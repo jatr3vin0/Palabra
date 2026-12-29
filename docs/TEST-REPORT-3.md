@@ -78,3 +78,15 @@ Ten exits. Same frame key, files and driver as 1–5.
 13. R0–4 best visual hierarchy, cross against soft hills, generous gaps, persistent destination. R1 sideways grapes behind left pad, lift their silhouettes slightly.
 14. Night willow separates gold, blue and ground well, including R1M. Sideways R4 shield burst completely hides the figure in the sampled moment. Preserve a dark silhouette.
 15. R2 cave makes a memorable change. R1 and R3 the coin trail crosses the high shelf rather than defining a clear landing. Break the arc at the safe ledge.
+
+### Paths 16–20
+
+[Upright](test-evidence-3/paths-16p.jpg) · [Sideways](test-evidence-3/paths-16l.jpg) · [Trace](test-evidence-3/paths-16.json)
+
+Ten exits. Same driver and shared files. See landscape especially.
+
+16. R2 upper shelf, the black direction pill butts into the small figure. Anchor it to the open sky on the opposite side.
+17. R0 the two camera positions still overlap at 1.1 s. R1–4 the blue shadows and amber torches work well. Hold the player in focus during the opening dissolve.
+18. R1–4 repeated gold bursts sit at shoe height, obscuring the next lane, even under the first question. Make the hit expand upward behind the player.
+19. R0–4 ivory palace, tiny red props stand out, but look like rewards regardless of function. Use the same action glyph as the lit pad over usable items.
+20. R1 shield, R2–4 impact stars and R4 fireworks. The gate has excellent silhouettes. Limit competing bursts and darken the play lane.
