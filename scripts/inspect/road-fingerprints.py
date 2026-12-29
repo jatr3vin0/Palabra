@@ -1,7 +1,8 @@
-"""Run from the repository root after building the word, emoji and sign sheets."""
+"""Run from the repository root after building the word, emoji and sign sheets. With --check it writes nothing and names every sheet whose fingerprints are old: the game refuses such a sheet and shows written words or the emoji of the phone."""
 import base64
 import hashlib
 import json
+import sys
 from pathlib import Path
 from PIL import Image, ImageChops
 
@@ -64,5 +65,9 @@ for key, names in labels.items():
                     labels=[names[n] for n in range(count)],
                     grid=base64.b64encode(b"".join(grids)).decode(), probes=probes)
 
+if "--check" in sys.argv:
+    kept = read("picture-checks"); old = sorted(k for k in out.keys() | kept.keys() if json.loads(json.dumps(out.get(k))) != kept.get(k))
+    for k in old: print(f"BAD sheet {k}: painted anew without new fingerprints, the game will refuse it (python3 scripts/inspect/road-fingerprints.py)")
+    print(f"ok {len(out) - len(old)} sheets of pictures and small signs are accepted by the game"); sys.exit(1 if old else 0)
 (DATA / "picture-checks.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
 print(len(out), "sheets,", sum(len(v["labels"]) for v in out.values()), "cells")

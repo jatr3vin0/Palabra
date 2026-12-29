@@ -1,5 +1,5 @@
 // Run production persistence modules in fresh browser realms. No app timers, personal profiles or mock IndexedDB.
-import { chromium, webkit } from "playwright";
+import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";

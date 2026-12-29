@@ -1,5 +1,5 @@
 // Comparative diagnostics only. Timings are machine/load dependent.
-import { chromium } from "playwright";
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright");
 const browser=await chromium.launch();
 try {
   const p=await browser.newPage({viewport:{width:393,height:750},serviceWorkers:"block"});

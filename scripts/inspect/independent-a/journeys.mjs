@@ -1,5 +1,5 @@
 // Exercise the built app and its normal listeners. Instrument calls without replacing their behavior.
-import { chromium, webkit } from "playwright";
+import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
 import { execFileSync } from "node:child_process";
 const url = process.env.QUEST_URL || "http://127.0.0.1:8217/";
 const seed = +process.env.SEED || 47;

@@ -61,7 +61,7 @@ async function proof(name, i, age) {
     if (name === 'full') {
       await p.goto(url + 'app.webmanifest').catch(() => {})
       if (!p.url().startsWith(url))
-        await p.goto(url + 'assets/' + fs.readdirSync('dist-quest/assets').find((f) => f.endsWith('.css')))
+        await p.goto(url + 'assets/' + fs.readdirSync((process.env.BUILD || 'dist-quest') + '/assets').find((f) => f.endsWith('.css')))
       const bytes = await fill(p)
       log('fill', { bytes })
       await go(p)

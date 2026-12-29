@@ -13,7 +13,7 @@ async function match(buf,word,areas=[[90,373,21],[270,373,21],[180,503,108]]){
  if(!refs.has(word)){
  const {s,i}=entry,parts=[]
  for(const size of [48,52,56,58,62,64,68,70,76]){
- const ref=await sharp('dist-quest/pictos/s'+s+'.webp').extract({left:i%3*192,top:Math.floor(i/3)*192,width:192,height:192}).resize(size,size).ensureAlpha().raw().toBuffer()
+ const ref=await sharp((process.env.BUILD||'dist-quest')+'/pictos/s'+s+'.webp').extract({left:i%3*192,top:Math.floor(i/3)*192,width:192,height:192}).resize(size,size).ensureAlpha().raw().toBuffer()
  const tile=[]
  for(let x=2;x<size-2;x+=3)for(let y=2;y<size-2;y+=3){
  const t=(x+size*y)*4

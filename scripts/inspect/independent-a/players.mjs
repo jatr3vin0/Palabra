@@ -1,5 +1,5 @@
 // Four real profiles. Dismiss the chooser between the tap and the animal's delayed voice callback.
-import { chromium, webkit } from "playwright";
+import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
 const url=process.env.QUEST_URL||"http://127.0.0.1:8217/";
 for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
   const b=await ({chromium,webkit})[name].launch();

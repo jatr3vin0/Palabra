@@ -10,6 +10,7 @@ for r in open(f"{R}/scripts/art/emo.txt"):
     if not r or r[0] == "#": continue
     e, v = r.split("="); k = e.replace("\ufe0f", "")
     if v.startswith("art:c:") or v.startswith("ui:"): continue
+    if v.startswith("raw:"): out[k] = v; continue                                     # a painting of its own for the small signs: the word cards of "ojo" and "oreja" (grey head + arrow) looked like a duck on a button
     if v.startswith("art:"):
         n = v[4:].split(":")[0]
         if n in art: out[k] = v
@@ -28,6 +29,7 @@ sheet = Image.new("RGBA", (C * COLS, C * -(-len(cells) // COLS)))
 for src, n in cells.items():
     if src.startswith("pic:"):
         _, st, i = src.split(":"); im = Image.open(f"{R}/public/pictos/s{st}.webp").convert("RGBA"); i = int(i); im = im.crop((i % 3 * 192, i // 3 * 192, i % 3 * 192 + 192, i // 3 * 192 + 192))
+    elif src.startswith("raw:"): im = Image.open(f"{R}/data-src/pictos-raw/{src[4:]}.webp").convert("RGBA")
     else: im = Image.open(f"{R}/public/hero/art/{src[4:]}.webp").convert("RGBA")
     b = im.getchannel("A").point(lambda a: 255 * (a > 30)).getbbox(); im = im.crop(b); k = (C - 6) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     sheet.paste(im, (n % COLS * C + (C - im.width) // 2, n // COLS * C + (C - im.height) // 2))

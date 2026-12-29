@@ -8,7 +8,7 @@ async function visit(p){
  const bundle=p.waitForResponse(r=>/assets\/quest-.*js$/.test(r.url()))
  await p.goto(url)
  const response=await bundle
- assert.ok((await response.body()).equals(fs.readFileSync('dist-quest'+new URL(response.url()).pathname)))
+ assert.ok((await response.body()).equals(fs.readFileSync((process.env.BUILD||'dist-quest')+new URL(response.url()).pathname)))
  await p.waitForFunction(()=>window.__quest)
  return p
 }

@@ -4,7 +4,7 @@ const {launch,visit,fixture,boot,sleep,save,shot,state,reload}=require('./core.c
 const {act}=require('./player.cjs')
 const {media}=require('./race.cjs')
 const sharp=require('sharp')
-const vocab=require('../../../../dist-quest/voice-clips/manifest.json').clips.narrator
+const vocab=require(require('path').resolve(process.env.BUILD||'dist-quest','voice-clips/manifest.json')).clips.narrator
 const plans={
  conecta:'180 444 2100',bandejas:'90 373',frases:'264 546,w 580,92 438,w 580,267 438',deletrea:'208 469,w 380,67 406,w 380,123 406,w 380,151 469,w 380,181 406,w 380,96 469,w 380,291 406',
  empuja:'tap [data-dir=up]',bloques:'233 473',carrera:'w 6200',aventura:'315 197',laberinto:'tap [data-dir=down],w 300,tap [data-dir=right],w 300,tap [data-dir=right],w 300,tap [data-dir=right],w 300,tap [data-dir=up],w 300,tap [data-dir=up]',

@@ -37,7 +37,7 @@ async function one(p,r,events){
  events.length=0
  await p.touchscreen.tap(180,181);await sleep(p,1750)
  r.extraPlays=events.filter(e=>e[0]==='playing').map(e=>e[2])
- r.called=require('../../../../dist-quest/voice-clips/manifest.json').clips.narrator.derecha?.split('/').pop().slice(0,12)
+ r.called=require(require('path').resolve(process.env.BUILD||'dist-quest','voice-clips/manifest.json')).clips.narrator.derecha?.split('/').pop().slice(0,12)
  }
  await p.touchscreen.tap(...spots[0]);await sleep(p,1400)
  r.first=await read(p)

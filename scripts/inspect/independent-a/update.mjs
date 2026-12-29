@@ -1,5 +1,5 @@
 // Serve real builds to disposable service workers, including a host's HTML fallback for a missing module.
-import { chromium, webkit } from "playwright";
+import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
 import http from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";

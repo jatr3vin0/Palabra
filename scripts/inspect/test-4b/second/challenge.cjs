@@ -3,7 +3,7 @@ const {url,launch,save,sleep,shot}=require('./core.cjs')
 const {reach,touch,inside,pixels,distance,observe,settle}=require('./observe.cjs')
 const fs=require('fs'),assert=require('assert/strict')
 const a='/hero/art/icon-bandejas.webp',b='/hero/art/icon-aventura.webp'
-const clip='/voice-clips/narrator/'+fs.readdirSync('dist-quest/voice-clips/narrator').find(x=>x.startsWith('0e83d088ac11'))
+const clip='/voice-clips/narrator/'+fs.readdirSync((process.env.BUILD||'dist-quest')+'/voice-clips/narrator').find(x=>x.startsWith('0e83d088ac11'))
 // A real tap drives a small state machine. The observer below never reads the defect switch.
 function page(fault){return `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>
 body{margin:20px;font:18px sans-serif}button{min-width:80px;height:50px}img{width:95px;height:95px;background:white}section{overflow:hidden;white-space:nowrap;width:${fault==='clipped'?65:270}px}#veil{position:absolute;inset:0;z-index:10;background:#ddd}
@@ -70,7 +70,7 @@ async function inspect(p,reference){
  try{
  let fault=''
  await c.route(url+'trial',r=>r.fulfill({contentType:'text/html',body:page(fault)}))
- await c.route(url+'expected.webp',r=>r.fulfill({contentType:'image/webp',path:'dist-quest'+(fault==='picture'?b:a)}))
+ await c.route(url+'expected.webp',r=>r.fulfill({contentType:'image/webp',path:(process.env.BUILD||'dist-quest')+(fault==='picture'?b:a)}))
  let p=c.pages()[0];await observe(p)
  await p.goto(url+'trial');const reference=await pixels(p,'#picture')
  for(const name of ['control','intro','clipped','cover','inert','picture','late','defeat','unfinished','echo','assistance','identity','reward','control2']){

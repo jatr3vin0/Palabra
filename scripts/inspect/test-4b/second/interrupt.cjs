@@ -2,7 +2,7 @@
 // presentation/grade with the matching clip's actual playing and ended events.
 const {launch,visit,fixture,sleep,size,boot,save,shot,reload}=require('./core.cjs')
 const {media}=require('./race.cjs')
-const clips=require('../../../../dist-quest/voice-clips/manifest.json').clips.narrator
+const clips=require(require('path').resolve(process.env.BUILD||'dist-quest','voice-clips/manifest.json')).clips.narrator
 async function observe(p,word){
  return p.evaluate(word=>{
  const a=document.querySelector('[data-meet]'),s=Object.values(JSON.parse(localStorage['palabra.quest.mastery.v1']||'{}'))

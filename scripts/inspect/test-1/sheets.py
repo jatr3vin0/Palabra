@@ -14,7 +14,7 @@ if 'extract' in sys.argv:
     if k=='emo':
         n,c,p=128,5,'hero/emo'+(str(t//90+1) if t>=90 else '')
         t%=90
-    im=Image.open('dist-quest/'+p+'.webp').convert('RGBA')
+    im=Image.open(__import__('os').environ.get('BUILD','dist-quest')+'/'+p+'.webp').convert('RGBA')
     x,y=t%c*n,t//c*n
     cell=im.crop((x,y,x+n,y+n))
     key=hashlib.sha256(cell.convert('RGBa').tobytes()).hexdigest()
