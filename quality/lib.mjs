@@ -27,14 +27,14 @@ export function printOf(paths) {
   const r = h.digest("hex").slice(0, 16); seen.set(key, r); return r;
 }
 
-/** The finished program in three parts, so that a new recording does not send all 550 levels round again: program (code, page, data), pictures, sounds.
+/** The finished program in three parts, so that a new recording does not send all 550 levels round again: program (code, page, data), pictures, sounds (with the list that says which recording belongs to which line).
  *  The number of the build in index.html and sw.js is left out: two builds of the same source are the same program. */
 export function siteParts(site) {
   const parts = { program: createHash("sha1"), pictures: createHash("sha1"), sounds: createHash("sha1") }; let files = 0;
   for (const f of walk(site).sort()) {
     const rel = path.relative(site, f); let body = fs.readFileSync(f); files++;
     if (rel === "index.html" || rel === "sw.js") body = body.toString().replace(/const BUILD = "[^"]*"/g, "BUILD").replace(/shell-[0-9a-f]{6,}/g, "shell");
-    parts[/\.(webp|png|jpg|svg)$/.test(rel) ? "pictures" : /\.(mp3|bin|ogg|m4a)$/.test(rel) ? "sounds" : "program"].update(rel + "\0" + sha(body) + "\n");
+    parts[/\.(webp|png|jpg|svg)$/.test(rel) ? "pictures" : /\.(mp3|bin|ogg|m4a)$|^voice-clips\/.*\.json$/.test(rel) ? "sounds" : "program"].update(rel + "\0" + sha(body) + "\n");
   }
   return { ...Object.fromEntries(Object.entries(parts).map(([k, h]) => [k, h.digest("hex").slice(0, 16)])), files };
 }
