@@ -1,4 +1,5 @@
 import { vista, closeWalker } from "./distance";
+import { sidedSpots } from "../draw";
 import { stage as glass, surround } from "../stage";
 import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
@@ -177,6 +178,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     if (fit) {
       call = c.round(places);
+      slots = sidedSpots(slots, X, call.options.map((w) => w.es));
       read = 3.2;
       aim = -1;
     } else slots = [];

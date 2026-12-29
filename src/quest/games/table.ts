@@ -136,7 +136,7 @@ export function table(c: GameCtx) {
     missedSweeps = 0;
     // Change the physical feed after two successes from one tunnel, even
     // across misses. Keep the engine's options and their order untouched.
-    shift = repeats >= 2 && call.options.indexOf(call.target) === lastHit ? 1 + Math.floor(Math.random()*2) : 0;
+    shift = !call.sides && repeats >= 2 && call.options.indexOf(call.target) === lastHit ? 1 + Math.floor(Math.random()*2) : 0;
     hold = level <= 2 ? 2.35 : 1.8;
     armed = false;
     banked = false;
@@ -229,6 +229,9 @@ export function table(c: GameCtx) {
     // A late manual flip may reach the wrong tunnel before a second
     // sweep is possible. Offer the direct control on the next call.
     suggestTap = !ok && !chosen(c);
+    // This flip is spent. After every third answer free play delays
+    // next(), so carrying the old input would drain an untouched ball.
+    armed = false;
     gone = { i, age: 0, ok };
     c.answer(ok, to.x, to.y);
     if (ok) {

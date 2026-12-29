@@ -148,7 +148,7 @@ export function delta(c: GameCtx, radio = false) {
     // A stationary aircraft cannot clear the sector. Keep the exact same
     // learning round, but move a third consecutive hit to another tower.
     const options = round.options.slice();
-    if (consecutive >= 2 && options[lastLane] === round.target) {
+    if (!round.sides && consecutive >= 2 && options[lastLane] === round.target) {
       const alternate = (lastLane + 1 + Math.floor(Math.random() * 2)) % 3;
       [options[lastLane], options[alternate]] = [options[alternate], options[lastLane]];
     }

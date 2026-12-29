@@ -53,3 +53,47 @@ B104	motion-as-word one-sentence-train	A slow thumb, or a car nobody steered, wa
 B105	same-sound possession-picture two-runners	Two choices that sound the same (hola/ola) or look the same (two running heroes), or a picture that does not say what the word means (tengo)	learning-evidence learning-scenes H02 H06	Codex B; whether a child understands "tengo" from the gift needs a child
 B106	small-sign-grey-head	The small eye and ear on buttons were the word cards of "ojo" and "oreja" (a grey head with an arrow); as small as a button they looked like a duck	H04 self-test-logic	emo.txt: raw:own_ojo, raw:own_la_oreja. A person has to look at a button in its real size
 B107	old-prints	A sheet painted anew without new fingerprints: the game refuses all of it and shows the emoji of the phone	picture-prints self-test-logic	Found while repairing B106, before anybody played it
+B108	promise-as-yes empty-test slow-check key-under-card fixed-260-ms	A test asked too early and passed or failed by luck: it took a promise for an answer, pressed a key while the sentence card was still open, or waited a fixed time on a slow computer	registry new-recording pwa game-frases-p w3-road	GitHub's slow computers, 29 Dec 2026; no waitForFunction with a promise is allowed any more
+B109	coins-without-words	The phone dies on the result: coins and chest were kept, the words of the last half second were not	w4-transactions	settle() writes the words first
+B110	late-answer	A saving step that ran out of time got its answer late (iPhone engine) and wrote into a closed step with an error	w3-town independent-storage	box.ts after()
+B111	road-never-again	A road whose file was lost on the way could not be opened any more: some browsers never ask again for the same address	dark-page	link.ts asks under a new address; in Chromium and WebKit
+B112	blurred-vowel	A line begins with another vowel than it should: ol es (Él es), impuja (empuja), eyuda (ayuda)	voice	sounds.py front(): the first vowel is listened to in every recording
+B120	late-picker retry-window	An outdated player picker or a window opened before a storage retry could undo a purchase	independent-handoff	Engineering A round 3
+B121	replaced-receipt	Successive events or a later save could abandon an unfinished debit	independent-handoff	Engineering A round 3
+B122	backup-slot	A player switch during backup put the displaced archive in the next child's list	independent-handoff	Engineering A round 3
+B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
+B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
+B125	early-controller same-length-recording	The update test mistook an installing worker for the active one and accepted damaged bytes of the right length	new-recording independent-recording	Engineering A round 3
+B126	buttons-tell	Who only compared the printed buttons with the green answers before them, without listening, passed 221 of 384 first exams	learning-evidence learning-scenes w1-exam-repair	Codex B round 3
+B127	helped-return	Help, practice or a correction in between was forgotten: the word still counted as remembered after 14 days	learning-evidence	Codex B round 3
+B128	lost-command cached-neighbour	A taught command that is spelled like a noun (lanza, ayuda) never came back for practice; an old comparison of two words was kept for another child or another word	learning-evidence learning-scenes	Codex B round 3
+B129	armed-flip	A shot of the flipper that was already used let the next ball fall while nobody touched the screen	learning-scenes	Codex B round 3
+B130	pending-group local-recovery	A small edit could outlive only half of a reward while its recovery note could not fit	independent-handoff independent-storage	Engineering A handoff
+B131	refund-replay	A superseded recovery note could charge a refunded purchase again on the next opening	independent-handoff	Engineering A handoff
+B132	installed-road	The installed worker stripped the road loader's new retry address and served the same broken program	independent-update dark-page	Engineering A handoff
+B133	partial-shell	Nonempty damaged code could replace an installation or keep the next page blank even after repair	independent-update updates pwa	Engineering A handoff
+B134	media-overlap	Simultaneous ranges and picture requests downloaded the same file repeatedly	independent-update	Engineering A handoff
+B135	doubled-browser	Another run of one engine or a repeated result could stand in for missing browser coverage	independent-handoff independent-update independent-reports	Engineering A handoff
+B136	missing-migrations	The launcher built six earlier programs but ran no save migrations and still met its case count	updates	Engineering A handoff
+B137	replaced-history	Automatic update and transaction checks overwrote historical screenshots and ledgers instead of keeping evidence per run	updates w4-transactions	Engineering A handoff
+B138	inspector-launch	A supposedly empty page ran the installed game and could heal a save before the inspector saw it	independent-reader updates	Engineering A handoff
+B139	opening-walk pin-check	A late first lesson could cover the parent keypad and the check did not unlock with the saved PIN	full-phone	Engineering A handoff
+B140	unsaved-start	The armory and settings update tests compared an old balance to itself without saving or checking the intended amount	updates	Engineering A handoff
+B141	daily-preview	A same-day backup could replace the copy between seeing it and agreeing to restore it	independent-restore	Engineering A fifth pass
+B142	late-file	A slow earlier file read replaced the parent's newer selection	independent-restore	Engineering A fifth pass
+B143	import-mix	An imported journey showing no words acquired the previous player's history on reload	independent-restore independent-storage	Engineering A fifth pass
+B144	archive-page	An object in a damaged daily record made the whole parent recovery page unusable	independent-restore	Engineering A fifth pass
+B145	approval-cache	Cached approvals survived a missing reference, or a row without a reviewer counted as approval	independent-trust independent-delivery	Engineering A fifth pass
+B146	computed-input	A changed worker in a shell loop or a test edited during execution could retain a passing verdict	independent-trust	Engineering A fifth pass
+B147	reduced-floor	A partial, old or zero-case result could weaken the recorded coverage requirement	independent-trust	Engineering A fifth pass
+B148	screen-identity	A duplicate or opposite orientation could replace an expected screen	independent-coverage screens-p screens-l	Engineering A fifth pass
+B149	empty-year	Summing day numbers hid missing visits, skipped checkpoints, zero games or an unfinished year	independent-coverage family-year-*	Engineering A fifth pass
+B150	unproved-upgrade	Updates could pass without a new window on the new build or a real starting balance, route and vocabulary	independent-coverage updates	Engineering A fifth pass
+B151	mixed-checkers	Two workers at the same game version but with different local checks could issue a joint green result	independent-reports	Engineering A fifth pass
+B152	unprobed-engine	A command with no browser checks claimed WebKit was missing without looking for it	independent-reports	Engineering A fifth pass
+B153	lost-road F-34	After three failed downloads the requested road never opened and a full timing buffer could prevent a fresh request	independent-road dark-page independent-update	Engineering A fifth pass
+B154	missed-interruption	A missing route interception or a duplicate engine transcript passed as a successful recovery	dark-page independent-coverage	Engineering A fifth pass
+B155	W3-G5 F-30	"derecha" stood on the left at half of all gates of all 40 roads and in most games; worker 3 had only added a pointing hand and his test printed the counts without ever failing	direction-sides sides-p sides-l	found by looking at a new child's first road
+B156	F-31	"sube" stood at the bottom and "baja" on top in the games that stack their answers	sides-up-p sides-up-l	same rule, other way
+B157	F-32	Two numbers at once beside a number word: "🎧2 cuatro" with a socket called 4 (Conecta), "cuatro ×2" (market), "×4" beside every card (Misiles)	numbers-p numbers-l	the first draft of this check was green on the broken game: it listened to the wrong drawing function
+B158	F-33	The picture of a small thing in something big: "piedra" was a large hand with a pebble while "mano" was a grey body with a tiny hand	approved-pictures H01	only a person sees that; all 3,938 pictures looked at again at card size

@@ -42,7 +42,12 @@ function plan() {
     const ch = changes(), wide = ch.strange.length > 0, shared = [...ch.areas].some((a) => AREAS[a].shared); note.push(`changed since ${short(ch.since, 9)}: ${ch.files.length} files in: ${[...ch.areas].join(", ") || "nothing"}`); if (wide) note.push("belongs to no part, so everything of QUICK runs: " + ch.strange.slice(0, 5).join(", "));
     const hit = (c) => c.when.includes("always") || wide || c.when.some((a) => ch.areas.has(a)); const gs = gamesOf(ch.files), tests = new Set(ch.files.filter((f) => /^scripts\//.test(f)).map((f) => at(f)));
     const RISK = [1, 3, 10, 15, 25, 29, 33, 40]; // roads that broke most often
-    list = base.filter((c) => c.mode === "quick" ? hit(c) : c.mode === "full" && (wide || shared ? hit(c) : c.when.some((a) => a !== "engine" && ch.areas.has(a)) && c.limit <= 900) || (tests.size && filesOf(c.cmd).some((f) => tests.has(f)) && c.mode !== "deep"));
+    // A change to a check itself must also select it, including QUICK
+    // checks and workers dispatched by a shell loop.
+    const edited = c => c.inputs?.some(p => ch.files.some(f => f === p || f.startsWith(p + "/"))) ||
+      (tests.size && filesOf(c.cmd).some(f => tests.has(f)));
+    list = base.filter(c => c.mode !== "deep" && (edited(c) || (c.mode === "quick"
+      ? hit(c) : wide || shared ? hit(c) : c.when.some(a => a !== "engine" && ch.areas.has(a)) && c.limit <= 900)));
     if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, cases: c.cases, atLeast: 28 }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
     else if (gs?.size) list.push(...games([...gs]));
     if (wide || shared || ch.areas.has("roads")) { list.push(...roads(E.roads).filter((c) => RISK.includes(c.road) && (c.road % 2 ? /p$/ : /l$/).test(c.id))); note.push(`roads: ${RISK.length} of ${E.roads}, those that broke most often. Run FULL before joining.`); }
@@ -120,13 +125,41 @@ function go(c, ctx, dir) {
     const clock = setTimeout(() => { timeout = true; kill(p); }, c.limit * 1000 * (ctx.slow || 1)); p.on("close", (code) => { clearTimeout(clock); kill(p); if (own) fs.rmSync(own, { recursive: true, force: true }); fs.writeFileSync(path.join(dir, "output.txt"), text); done({ code, text, timeout, seconds: Math.round((Date.now() - t0) / 1000), line, env: c.env }); });
   });
 }
-const keyOf = (c, ctx) => sha(JSON.stringify([c.cmd, c.env ?? {}, E.cases?.[c.id], printOf(["quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs"]), String(c.cases), String(c.end), String(c.fails), String(c.verify), c.uses.map((u) => u === "src" ? printOf(["src", "tsconfig.json"]) : u === "assets" ? printOf(["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"]) : u === "roads" ? E.roadSource : ctx.parts?.[u]), filesOf(c.cmd).map((f) => path.relative(ROOT, f) + printOf([path.relative(ROOT, f)])), c.id === "registry" || c.id === "inventory" ? printOf(["quality", "docs/final-review/register.tsv"]) : "", ctx.env?.webkit ?? false]));
+const assets = ["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"];
+const checker = ["quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs", "quality/areas.mjs"];
+const dependencies = c => [...(c.inputs ?? []), ...filesOf(c.cmd).map(f => path.relative(ROOT, f))];
+const keyOf = (c, ctx) => sha(JSON.stringify([
+  c.id, c.cmd, c.env ?? {}, E.cases?.[c.id], printOf(checker), printOf(dependencies(c)),
+  String(c.cases), String(c.end), String(c.fails), String(c.verify),
+  c.uses.map(u => u === "src" ? printOf(["src", "tsconfig.json"]) : u === "assets" ? printOf(assets)
+    : u === "roads" ? E.roadSource : ctx.parts?.[u]),
+  c.id === "inventory" ? printOf([EXPR]) : "", ctx.env?.webkit ?? false
+]));
+// Check the inputs again after the last process exits, before writing
+// evidence. The finished site is checked separately below.
+function inputsOf(list) {
+  const checks = list.filter(c => !c.gone);
+  const paths = new Set(["src", "tsconfig.json", EXPR, ...checker, ...checks.flatMap(dependencies)]);
+  if (checks.some(c => c.uses.includes("assets"))) for (const f of assets) paths.add(f);
+  if (checks.some(c => c.id === "registry"))
+    for (const f of ["quality", "docs/final-review/register.tsv", "docs/FAMILY-YEAR.md"]) paths.add(f);
+  return [...paths];
+}
+// A matching cache key says which code ran. It does not prove that the
+// saved verdict is complete, or that its reported minimum is still valid.
+function completePass(r, minimum) {
+  return r.status === GOOD && !r.bad?.length && !r.silent &&
+    Number.isSafeInteger(minimum) && minimum > 0 &&
+    Number.isSafeInteger(r.cases) && r.cases >= minimum &&
+    (r.want === undefined || (Number.isSafeInteger(r.want) && r.cases >= r.want));
+}
 const again = (c, r) => `${Object.entries(c.env ?? {}).map(([k, v]) => `${k}='${v}' `).join("")}node quality/run.mjs full --only ${c.id.replace(/-quick$/, "")} --fresh`;
 
 async function test() {
-  const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length, before = printOf(["src", EXPR]);
+  const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length;
   note.forEach((n) => console.log("· " + n)); if (has("plan")) { list.forEach((c) => console.log(`${c.id.padEnd(26)} ${c.area.padEnd(9)} ${c.proves}`)); console.log(list.length, "checks"); return 0; }
   const { no, env } = tools(list); if (no.length) { console.log("NOT CHECKED. This computer still needs:\n  " + no.join("\n  ")); return 2; }
+  const inputs = inputsOf(list), before = printOf(inputs);
   const pages = list.some((c) => c.uses.includes("program")); let site = "", server; const pending = [], results = new Map(), stamp = new Date().toISOString().replace(/[:T]/g, "-") + "-" + process.pid, runDir = path.join(WORK, "runs", `${stamp}-${cmd}${opt("shard") ? "-" + opt("shard").replace("/", "of") : ""}`), save = path.join(WORK, "evidence"); fs.mkdirSync(runDir, { recursive: true }); fs.mkdirSync(save, { recursive: true });
   const record = (c, r) => { results.set(c.id, { id: c.id, area: c.area, proves: c.proves, repeat: again(c), ...r }); const mark = r.status === GOOD ? "ok  " : r.status.padEnd(4); console.log(`${mark} ${c.id.padEnd(26)} ${r.reused ? "same version, checked " + r.when.slice(0, 16) : r.seconds + " s"}  ${r.cases ?? 0}${r.want ? " of " + r.want : ""} cases${r.second ? "  (only alone, at the second try)" : ""}${r.status === GOOD ? "" : "  → " + short(r.why)}`); };
   if (pages) { site = opt("site") ? path.resolve(opt("site")) : build(); if (!site) list.filter((c) => c.uses.includes("program")).forEach((c) => record(c, { status: "BLOCKED", why: "the program cannot be built", seconds: 0 })); else { server = await serve(site, 0); } }
@@ -139,18 +172,19 @@ async function test() {
       return 2;
     }
   }
-  const version = { commit, changedNotCommitted: dirty, ...ctx.parts, source: printOf(["src"]), sounds_: printOf(["public/voice-clips"]), engine: env.webkit ? "Chromium and WebKit" : "Chromium only (no WebKit on this computer)", machine: `${os.cpus().length} processors, ${os.platform()}`, started: new Date(t0).toISOString() };
+  const version = { commit, changedNotCommitted: dirty, ...ctx.parts, source: printOf(["src"]), suite: printOf(["quality", "scripts", EXPR]), sounds_: printOf(["public/voice-clips"]), engine: !pages ? "No browser checks planned" : env.webkit ? "Chromium and WebKit" : "Chromium only (no WebKit on this computer)", machine: `${os.cpus().length} processors, ${os.platform()}`, started: new Date(t0).toISOString() };
   console.log(`version ${commit.slice(0, 9)}${dirty ? ` + ${dirty} files not committed` : ""}${ctx.parts ? ` · program ${ctx.parts.program}` : ""} · ${list.length} checks · ${version.engine}`);
-  const todo = []; for (const c of list) { if (results.has(c.id)) continue; if (c.gone) { record(c, { status: "INCOMPLETE", why: "the check itself is missing from quality/checks.mjs", seconds: 0 }); continue; } if (c.uses.includes("roads") && !ctx.roads) { record(c, { status: "BLOCKED", why: `the source of the roads (${E.roadSource}) could not be fetched; or set PATHS=<checkout of that commit>`, seconds: 0 }); continue; }
-    const key = keyOf(c, ctx), old = readJson(path.join(save, c.id + ".json")); if (!has("fresh") && old?.key === key && old.status === GOOD) record(c, { ...old, reused: true }); else todo.push({ ...c, key }); }
-  const WANT = env.webkit ? E : { ...E, cases: { ...E.cases, ...E.chromiumOnly } }; // tests that play in both browsers do fewer cases on a computer without WebKit
+  const WANT = env.webkit ? { ...E, engines: ["chromium", "webkit"] } : { ...E, engines: ["chromium"], cases: { ...E.cases, ...E.chromiumOnly } }; // tests that play in both browsers do fewer cases on a computer without WebKit
+  const todo = []; for (const c of list) { if (results.has(c.id)) continue; if (c.gone) { record(c, { status: "INCOMPLETE", why: "the check itself is missing from quality/checks.mjs", seconds: 0 }); continue; } { const lost = dependencies(c).filter((p) => !fs.existsSync(at(p))); if (lost.length) { record(c, { status: "BLOCKED", why: "it names an input that does not exist, so a change there would go unseen: " + lost.join(", "), seconds: 0 }); continue; } }
+    if (c.uses.includes("roads") && !ctx.roads) { record(c, { status: "BLOCKED", why: `the source of the roads (${E.roadSource}) could not be fetched; or set PATHS=<checkout of that commit>`, seconds: 0 }); continue; }
+    const key = keyOf(c, ctx), old = readJson(path.join(save, c.id + ".json")); if (c.id !== "registry" && !has("fresh") && !old?.second && old?.key === key && completePass(old, c.atLeast ?? WANT.cases?.[c.id])) record(c, { ...old, reused: true }); else todo.push({ ...c, key }); }
   const lanes = +(opt("lanes") ?? Math.max(1, Math.min(4, Math.floor(os.cpus().length * 0.75)))), run = async (c) => { const dir = path.join(runDir, c.id), r = await go(c, ctx, dir), j = judge(c.atLeast ? { ...c } : c, r, c.atLeast ? { cases: { [c.id]: c.atLeast } } : WANT); return { c, dir, r, j }; };
   const keep = ({ c, dir, r, j }, second) => { const o = { key: c.key, status: j.status, cases: j.cases, want: j.want, why: j.why, bad: j.bad?.slice(0, 30), silent: j.silent, second, seconds: r.seconds, when: new Date().toISOString(), version: { commit, dirty, webkit: !!env.webkit, ...ctx.parts }, command: r.line, env: c.env, output: path.relative(ROOT, path.join(dir, "output.txt")) }; if (j.status === GOOD) { for (const f of fs.readdirSync(dir)) if (f !== "output.txt") fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } if (!c.atLeast) pending.push([c.id, o]); record(c, o); };
   const queue = todo.filter((c) => !c.alone).sort((a, b) => (a.uses.includes("program") ? 1 : 0) - (b.uses.includes("program") ? 1 : 0) || (E.seconds?.[b.id] ?? 60) - (E.seconds?.[a.id] ?? 60)), retry = [], ports = new Set();
   await Promise.all(Array.from({ length: lanes }, async () => { while (queue.length) { let i = queue.findIndex((c) => !c.port || !ports.has(c.port)); if (i < 0) { await new Promise((r) => setTimeout(r, 500)); continue; } const [c] = queue.splice(i, 1); if (c.port) ports.add(c.port); const x = await run(c); ports.delete(c.port); if (x.j.status !== GOOD && x.j.status !== "REVIEW" && !/^nobody has written down/.test(x.j.why ?? "") && c.uses.includes("program")) { retry.push(x); console.log(`…    ${c.id.padEnd(26)} ${x.j.status}: ${short(x.j.why, 110)}  → once more alone, at the end`); } else keep(x); } }));
   for (const c of todo.filter((c) => c.alone)) keep(await run(c));
   for (const x of retry) { fs.renameSync(x.dir, x.dir + "-first"); const y = await run(x.c); keep(y, y.j.status === GOOD ? { first: x.j.status, why: x.j.why, output: path.relative(ROOT, x.dir + "-first/output.txt") } : undefined); } // a busy computer makes slow tests red; both results are reported
-  server?.close(); const changed = printOf_fresh(["src", EXPR]) !== before || (site && JSON.stringify(siteParts(site)) !== JSON.stringify(ctx.parts) && "site");
+  server?.close(); const changed = printOf_fresh(inputs) !== before || (site && JSON.stringify(siteParts(site)) !== JSON.stringify(ctx.parts) && "site");
   if (!changed) for (const [id, o] of pending) fs.writeFileSync(path.join(save, id + ".json"), JSON.stringify(o, null, 1));
   const rep = { mode: cmd, shard: opt("shard"), only: opt("only"), version, note, planned: opt("shard") || cmd === "quick" ? list.map((c) => c.id) : planned, seconds: Math.round((Date.now() - t0) / 1000), results: [...results.values()], changedMeanwhile: changed }; return finish(rep, runDir);
 }
@@ -161,7 +195,7 @@ const printOf_fresh = (paths) => JSON.parse(spawnSync("node", ["--input-type=mod
 const showOutputs = (rep) => { if (!process.env.CI) return; for (const r of rep.results.filter((r) => r.status !== GOOD && r.output && !/^nobody has written down/.test(r.why ?? ""))) for (const f of [r.output, r.output.replace(/\/output\.txt$/, "-first/output.txt")]) { const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue; const l = fs.readFileSync(p, "utf8").split("\n").filter((x) => x.trim()).map((x) => x.slice(0, 300)); console.log(`::group::${r.status} ${r.id}: ${f}`); console.log([...l.slice(0, 12), ...(l.length > 60 ? [`… ${l.length - 60} lines …`] : []), ...l.slice(12).slice(-48)].join("\n")); console.log("::endgroup::"); } };
 function finish(rep, dir) {
   showOutputs(rep);
-  const by = new Map(rep.results.map((r) => [r.id, r])), missing = rep.planned.filter((id) => !by.has(id)), n = (s) => rep.results.filter((r) => r.status === s).length, red = rep.results.filter((r) => ["FAIL", "TIMEOUT"].includes(r.status)), open = rep.results.filter((r) => ["INCOMPLETE", "BLOCKED"].includes(r.status)), look = rep.results.filter((r) => r.status === "REVIEW"), second = rep.results.filter((r) => r.second);
+  const by = new Map(rep.results.map((r) => [r.id, r])), missing = rep.planned.filter((id) => !by.has(id)), n = (s) => rep.results.filter((r) => r.status === s).length, red = rep.results.filter((r) => ["FAIL", "TIMEOUT"].includes(r.status)), open = rep.results.filter((r) => ![GOOD, "FAIL", "TIMEOUT", "REVIEW"].includes(r.status)), look = rep.results.filter((r) => r.status === "REVIEW"), second = rep.results.filter((r) => r.second);
   const code = red.length ? 1 : missing.length || open.length || rep.changedMeanwhile ? 2 : look.length ? 3 : 0, word = ["GREEN: every planned check ran to its end and found nothing", "BROKEN: do not join, do not release", "NOT COMPLETE: something was not checked, so nobody knows", "A PERSON HAS TO LOOK, then approve (quality/HUMAN.md)"][code];
   const v = rep.version, md = [`# Quality check: ${rep.mode.toUpperCase()}${rep.only ? ` (only ${rep.only})` : ""}`, "", `**${word}**`, "", `Version ${v.commit}${v.changedNotCommitted ? ` + ${v.changedNotCommitted} files that are not committed` : ""} · program \`${v.program ?? "not built"}\` · pictures \`${v.pictures ?? ""}\` · sounds \`${v.sounds ?? ""}\` · ${v.engine} · ${v.machine} · ${v.started}`, "",
     `| Planned | Done | Green | Broken | Not finished or blocked | To be looked at | Same version, reused | Only green at the second try | Time |`, "|---:|---:|---:|---:|---:|---:|---:|---:|---:|", `| ${rep.planned.length} | ${rep.results.length} | ${n(GOOD)} | ${red.length} | ${open.length + missing.length} | ${look.length} | ${rep.results.filter((r) => r.reused).length} | ${second.length} | ${mmss(rep.seconds)} |`, "", `Cases: ${rep.results.reduce((a, r) => a + (r.cases ?? 0), 0).toLocaleString("en")}.`, ""];
@@ -174,8 +208,34 @@ function finish(rep, dir) {
 }
 function merge() { // the parts of several computers: all must be of the same version, and together they must be the whole plan
   const dirs = argv.slice(1).filter((a) => !a.startsWith("--")), reps = dirs.map((d) => readJson(path.join(d, "report.json"))); if (!reps.length || reps.some((r) => !r)) { console.log("NOT COMPLETE: a part has no report:", dirs.filter((_, i) => !reps[i]).join(", ")); return 2; }
-  const same = new Set(reps.map((r) => r.version.commit + r.version.program + r.version.pictures + r.version.sounds)), mode = reps[0].mode, results = reps.flatMap((r) => r.results), ids = results.map((r) => r.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i), must = MODES.slice(0, MODES.indexOf(mode) + 1).flatMap((m) => E.checks[m]);
-  if (same.size > 1 || twice.length) { console.log(same.size > 1 ? "NOT COMPLETE: the parts are of different versions" : "NOT COMPLETE: done twice: " + twice.join(", ")); return 2; }
+  const incomplete = why => { console.log("NOT COMPLETE: " + why); return 2; };
+  const mode = reps[0].mode;
+  if (!MODES.includes(mode) || reps.some(r => r.mode !== mode)) return incomplete("different or unknown modes");
+  if (reps.some(r => !r.version?.commit || !Array.isArray(r.planned) || !Array.isArray(r.results) ||
+      r.results.some(row => !row?.id))) return incomplete("malformed report");
+  const same = new Set(reps.map(({version:v}) =>
+    JSON.stringify([v.commit, v.source, v.suite, v.program, v.pictures, v.sounds, v.sounds_, v.engine])));
+  if (same.size > 1) return incomplete("the parts are of different versions");
+  const results = reps.flatMap(r => r.results), ids = results.map(r => r.id);
+  const twice = ids.filter((x,i) => ids.indexOf(x) !== i);
+  if (twice.length) return incomplete("done twice: " + twice.join(", "));
+  if (reps.some(r => r.shard)) {
+    const expected = new Set(reps.map((_,i) => (i+1) + "/" + reps.length));
+    if (reps.some(r => !expected.delete(r.shard))) return incomplete("missing or inconsistent shards");
+  }
+  const must = MODES.slice(0, MODES.indexOf(mode) + 1).flatMap(m => E.checks[m]);
+  for (const rep of reps) {
+    const planned = new Set(rep.planned);
+    if (rep.planned.length !== rep.results.length || rep.results.some(r => !planned.delete(r.id)))
+      return incomplete("the results of a part do not match its plan");
+    for (const r of rep.results) {
+      if (!must.includes(r.id)) return incomplete("unexpected check: " + r.id);
+      const minimum = r.version?.webkit === false && rep.version.engine?.startsWith("Chromium only")
+        ? E.chromiumOnly?.[r.id] ?? E.cases?.[r.id] : E.cases?.[r.id];
+      if (r.status === GOOD && !completePass(r, minimum))
+        return incomplete("inconsistent passing evidence for " + r.id);
+    }
+  }
   return finish({ ...reps[0], shard: undefined, planned: must, results, seconds: Math.max(...reps.map((r) => r.seconds)), changedMeanwhile: reps.some((r) => r.changedMeanwhile) }, path.join(WORK, "runs", "merged-" + mode));
 }
 
@@ -198,6 +258,8 @@ function registry() {
   const src = git("-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "src", "public", "scripts", "quality").split("\n").filter((f) => f && !Object.values(AREAS).some((a) => a.files.some((g) => matches(f, g)))); say(!src.length, `every file belongs to a part of the program (quality/areas.mjs) ${src.slice(0, 6).join(", ")}`);
   const must = [...MODES.flatMap((m) => E.checks[m])], listed = new Set(must), extra = all.filter((c) => !listed.has(c.id)).map((c) => c.id), gone = must.filter((x) => !ids.has(x)); say(!extra.length && !gone.length, `${must.length} checks expected, ${all.length} there ${extra.length ? "in no expected list: " + extra.slice(0, 8).join(", ") : ""} ${gone.length ? "GONE: " + gone.join(", ") : ""}`);
   const files = all.filter((c) => !c.cmd.split(" ").filter((w) => /^(scripts|quality)\/.*\.(cjs|mjs|mts|ts|py|sh)$/.test(w)).every((f) => fs.existsSync(at(f)))).map((c) => c.id); say(!files.length, `${all.length} checks have their file ${files.join(", ")}`);
+  const first = (s) => { let d = 0, i = 0; for (; i < s.length; i++) { if ("([{".includes(s[i])) d++; else if (")]}".includes(s[i])) { if (!d--) break; } else if (s[i] === "," && !d) break; } return s.slice(0, i); }; // the first thing that is handed over
+  const wait = git("ls-files", "-co", "--exclude-standard", "scripts", "quality").split("\n").filter((f) => /\.(cjs|mjs|js|ts)$/.test(f) && f !== "quality/run.mjs" && fs.existsSync(at(f))).filter((f) => fs.readFileSync(at(f), "utf8").split("waitForFunction(").slice(1).some((s) => /^\s*async\b|\.then\(|=>\s*(caches|fetch|navigator\.storage)\b/.test(first(s)))); say(!wait.length, `no test waits with a promise: the browser tool takes the promise itself as a yes and goes on at once (new-recording, 29 Dec 2026) ${wait.join(", ")}`);
   const from = E.protectedSince, here = !from || !!git("cat-file", "-t", from); say(here, `the history reaches back to the beginning of the system ${here ? "" : from + " is not here: git fetch --unshallow origin"}`); const log = from && here ? git("log", "--format=%h%x01%s%x01%B%x02", `${from}..HEAD`).split("\x02").map((x) => x.trim().split("\x01")).filter((x) => x.length > 2) : [], naked = log.filter(([h, s, b]) => /^(fix|repair|bug)\b/i.test(s) && !/^Protected-by: \S+/m.test(b) && !/quality\/bugs\.tsv/.test(git("show", "--name-only", "--format=", h))).map(([h, s]) => `${h} ${short(s, 60)}`); say(!naked.length, `${log.length} commits since the system began: every repair names its protection ${naked.join(" · ")}`);
   return bad ? 1 : 0;
 }
@@ -208,10 +270,22 @@ function accept() {
   if (what === "cases") { // from the results of this computer, or --from <folder with report.json> [...] (GitHub's parts)
     const o = readJson(C, {}), from = argv.indexOf("--from"), pats = argv[2] && !argv[2].startsWith("--") ? argv[2].split(",") : null, ev = path.join(WORK, "evidence"), fits = (id) => !pats || pats.some((p) => matches(id, p)); o.cases ??= {}; o.seconds ??= {}; o.chromiumOnly ??= {}; let n = 0;
     const log = argv.indexOf("--log"), fromLog = (f) => { const t = fs.readFileSync(f, "utf8"), webkit = /Chromium and WebKit/.test(t); return [...t.matchAll(/(?:^|Z )(ok|INCOMPLETE) +(\S+) +(\d+) s +(\d+)(?: of \d+)? cases(.*)$/gm)].map((m) => ({ id: m[2], r: { status: m[1] === "ok" ? GOOD : "INCOMPLETE", seconds: +m[3], cases: +m[4], why: m[5].replace(/^ *→ */, ""), version: { webkit } } })); }; // what stands in a log of GitHub:  gh api repos/<owner>/<repo>/actions/jobs/<number>/logs
-    const rows = log > 0 ? argv.slice(log + 1).flatMap(fromLog) : from > 0 ? argv.slice(from + 1).flatMap((d) => readJson(path.join(d, "report.json"), { results: [] }).results.map((r) => ({ id: r.id, r }))) : fs.readdirSync(ev).map((f) => ({ id: f.slice(0, -5), r: readJson(path.join(ev, f)), f: path.join(ev, f) }));
-    for (const { id, r, f } of rows) { const first = r.status === "INCOMPLETE" && !r.bad?.length && r.cases > 0 && /nobody has written down/.test(r.why); if (!fits(id) || !(r.status === GOOD || first) || !all.some((c) => c.id === id)) continue;
-      if (o.cases[id] > r.cases && uses(id).includes("program") && r.version && !r.version.webkit) { o.chromiumOnly[id] = r.cases; n++; if (first && f) fs.writeFileSync(f, JSON.stringify({ ...r, status: GOOD, want: r.cases, why: undefined }, null, 1)); continue; }
-      if (o.cases[id] !== undefined && r.cases < o.cases[id]) console.log(`${id}: ${o.cases[id]} -> ${r.cases}, fewer than before. Say why in the commit.`); o.cases[id] = r.cases; o.seconds[id] = r.seconds; n++; if (first && f) fs.writeFileSync(f, JSON.stringify({ ...r, status: GOOD, want: r.cases, why: undefined, note: "its first run; the number was written down after looking at this result" }, null, 1)); }
+    const rows = log > 0 ? argv.slice(log + 1).flatMap(fromLog) : from > 0 ? argv.slice(from + 1).flatMap((d) => { const rep=readJson(path.join(d,"report.json")); return rep && !rep.changedMeanwhile ? rep.results.map(r => ({id:r.id,r})) : []; }) : fs.readdirSync(ev).map((f) => ({ id: f.slice(0, -5), r: readJson(path.join(ev, f)), f: path.join(ev, f) }));
+    for (const { id, r, f } of rows) {
+      if (!r || !fits(id) || !all.some(c => c.id === id) || r.bad?.length || r.silent ||
+          !Number.isSafeInteger(r.cases) || r.cases <= 0) continue;
+      // A partial run is not a measurement of a different browser plan.
+      // Only the missing baseline verdict is eligible for first recording.
+      const first = r.status === "INCOMPLETE" && /^nobody has written down/.test(r.why ?? "") && o.cases[id] === undefined;
+      if (!first && (r.status !== GOOD || (r.want !== undefined && r.cases < r.want))) continue;
+      const single = r.version?.webkit === false && o.chromiumOnly[id] !== undefined;
+      const targets = single ? o.chromiumOnly : o.cases;
+      if (targets[id] > r.cases) continue;
+      targets[id] = r.cases;
+      if (!single) o.seconds[id] = r.seconds;
+      n++;
+      if (first && f) fs.writeFileSync(f, JSON.stringify({ ...r, status: GOOD, want: r.cases, why: undefined, note: "its first run; the number was written down after looking at this result" }, null, 1));
+    }
     const sort = (x) => Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))); o.cases = sort(o.cases); o.chromiumOnly = sort(o.chromiumOnly); o.seconds = sort(o.seconds); put(C, o); console.log(n, "numbers written"); return 0; }
   console.log("accept inventory | checks | cases [ids]"); return 2;
 }

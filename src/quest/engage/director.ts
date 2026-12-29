@@ -48,7 +48,7 @@ export function startSession(game: string, o: { exam?: boolean; available: strin
 /** True during the first minute of a game session — the word picker serves only confidence + new words. */
 export const warm = (t = now()): boolean => ctx.start > 0 && t < ctx.start + CFG.warm.seconds * 1000;
 
-export type WordUseOpts = { game: string; practice?: boolean; assisted?: boolean; exam?: boolean; meet?: boolean };
+export type WordUseOpts = { game: string; recallGap?: number; practice?: boolean; assisted?: boolean; exam?: boolean; meet?: boolean };
 /**
  * One word met or answered. `meet` = its first meeting (picture + sound, not scored). Returns the grants to animate, in reveal order.
  * Every grant is cue-then-reveal: the UI shakes/glows first, then shows.
@@ -60,7 +60,7 @@ export function reportWordUse(wordId: string, correct: boolean, o: WordUseOpts, 
   if (o.meet) { change = seen(wordId); track("meet", wordId); }
   else {
     if (o.assisted) { track("assisted", wordId); return { grants, change }; }   // a hint changes nothing
-    change = o.practice ? seen(wordId) : use(wordId, correct, o.game, t);
+    change = o.practice ? seen(wordId) : use(wordId, correct, o.game, t, o.recallGap);
     track(correct ? "ok" : "miss", wordId, o.game);
     if (correct && !o.exam) {
       const g = maybeDrop(wordId); if (g) grants.push(g);

@@ -4,14 +4,14 @@
  * lessonFor() says what this player meets now, Meet.tsx shows it: up to six on roads and four in games, an order he will hear (salta, agáchate) before a name, always with its picture.
  */
 import { contextualForm } from "./context";
-import { priority } from "./srs";
+import { GAP, priority, recallGap } from "./srs";
 import { gameRoom, Pack } from "./pack";
 import { GAME_BY_ID } from "./games";
 import { beginPractice, metForms, introQueue, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
-import { ALL_WORDS, PHRASES, rarity, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
+import { ALL_WORDS, BY_ID, PHRASES, rarity, sentenceOf, setPhrases, SPELLED, TWIN, type Word } from "./words";
 import { orderWord, pieces } from "./gloss";
 import { hasClip } from "~/lib/voice";
 
@@ -55,7 +55,8 @@ export function mostUrgent(ws: Word[], now = Date.now(), here = new Set<string>(
     // card time to rest before putting it above the next due one.
     const due = c.due <= now;
     const resting = !!c.wrong && !c.streak && now - c.last < 10 * 60000;
-    const unchecked = !c.right && !c.wrong && now - (c.shownAt ?? c.last) >= 60000;
+    if (!c.refresh && recallGap(c,now) < GAP[0]) return -3e5 + priority(c,now,0);
+    const unchecked = !c.right && !c.wrong;
     return (c.refresh === "retry" ? 2e6 : c.refresh ? 1e6 : 0)
       + (unchecked ? 2e5 : resting ? -1e5 : due && c.wrong && !c.streak ? 1e5 : 0) + (due ? 1e4 : 0)
       + (here.has(w.id) ? 1000 : 0) + priority(c, now, 0);
@@ -99,8 +100,9 @@ function fits(w:Word, list:Word[]) {
 export const lineArt=(p:{es:string;emoji?:string},parts:Word[]):string=>p.emoji || parts.filter(w=>w.emoji).sort((a,b)=>rarity(b.es)-rarity(a.es))[0]?.emoji || "";
 // The train's cargo is its actual tokens, including function words. Only
 // choose whole, recorded lines that fit together inside the learning budget.
-function trainPack(room:number, allowance:number) {
-  const list:Word[]=[], fresh:Word[]=[], sentences:Pack["sentences"]=[];
+// Compile only the static language. Clip availability, history and
+// remaining room always come from this visit and this learner.
+function trainMaterial() {
   const tokens=(line: string)=>line.toLowerCase().replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/);
   // Prefer related recordings when a small bank can cover two whole sentences.
   const overlap=(es:string)=>Math.max(...FIRST.filter(p=>p.es!==es).map(p=>
@@ -109,31 +111,54 @@ function trainPack(room:number, allowance:number) {
     const line=sentenceOf(w.id);
     return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
   })];
-  // Unattempted lines come first, then the least recently attempted.
-  const age=new Map((S().lines ?? []).map((es,i)=>[es,i]));
-  candidates.sort((a,b)=>(age.get(a.es)??-1)-(age.get(b.es)??-1));
-  for(const p of candidates) {
-    if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
+  return candidates.flatMap(p=>{
     const names=tokens(p.es);
-    if(names.length<3||names.length>6||sentences.some(s=>tokens(s.line.es).join(" ")===names.join(" "))) continue;
-    const parts=names.map(name=>contextualForm(p.es,name) ?? SPELLED.get(name)).filter((w):w is Word=>!!w && usable(w));
-    if(parts.length!==names.length || parts.some((w,i)=>w.es.toLowerCase()!==names[i])) continue;
+    if(names.length<3 || names.length>6) return [];
+    const parts=names.map(name=>contextualForm(p.es,name) ?? SPELLED.get(name)).filter((w):w is Word=>!!w);
+    if(parts.length!==names.length || parts.some((w,i)=>w.es.toLowerCase()!==names[i])) return [];
+    return [{p,parts,key:names.join(" ")}];
+  });
+}
+let material: ReturnType<typeof trainMaterial> | undefined;
+function trainPack(room:number, allowance:number) {
+  const list:Word[]=[], fresh:Word[]=[], sentences:Pack["sentences"]=[];
+  const used=new Set<string>();
+  const age=new Map((S().lines ?? []).map((es,i)=>[es,i]));
+  const candidates=material ??= trainMaterial();
+  // Unattempted lines come first, then the least recently attempted.
+  const ordered=age.size ? candidates.slice().sort((a,b)=>(age.get(a.p.es)??-1)-(age.get(b.p.es)??-1)) : candidates;
+  for(const {p,parts,key} of ordered) {
+    if(list.length>=room || sentences.length>=room) break;
+    if(used.has(key) || (hasClip("hola")&&!hasClip(p.es)) || !parts.every(usable)) continue;
     // A pack indexes played forms by spelling. Never put both senses on one board.
     if(parts.some(w=>list.some(v=>w.es===v.es && w.id!==v.id))) continue;
     const add=forms(parts).filter(w=>!list.includes(w));
     const unseen=add.filter(w=>!known(w));
     if(!add.length || list.length+add.length>room || fresh.length+unseen.length>allowance) continue;
     if(add.some((w,j)=>!fits(w,[...list,...add.slice(0,j)]))) continue;
+    used.add(key);
     list.push(...add); fresh.push(...unseen);
     sentences.push({line:{...p,emoji:lineArt(p,parts),cat:"phrase"},parts});
   }
   return new Pack(room,list,fresh,sentences);
 }
-/** Every form he has met, also those no list names ("cae" of caer): what was taught once can always come back. */
-const met=():Word[]=>metForms().flatMap(({id,es})=>{
-  const w=SPELLED.get(es) ?? orderWord(es);
-  return w && (w.id===id || TWIN[w.id]===id) ? [w] : [];
-});
+/** Look up the saved form AND sense. A dictionary entry can share the
+ * spelling of a command without having its meaning. Keep both eligible
+ * for review, and let fits() keep them off the same board. */
+export function reviewWords(): Word[] {
+  const out: Word[] = [];
+  for (const {id, es} of metForms(true)) {
+    const match = (w?: Word) => w && w.es === es && (w.id === id || TWIN[w.id] === id);
+    let w = BY_ID[id];
+    if (!match(w)) {
+      const other = orderWord(es);
+      if (!other || !match(other)) continue;
+      w = other;
+    }
+    out.push(w);
+  }
+  return out;
+}
 // A due picture after a week away needs its own presentation, even on
 // a rematch. It stays in recap, separate from the small new-word quiz.
 function needsPresentation(w: Word): boolean {
@@ -155,9 +180,16 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const first=plan && !S().basics && !o.boundary ? words(BASICS.join(", ")) : [];
   const available=road ? pool() : introQueue();
   const unlocked=new Set(available);
-  const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS,...met()]);
+  // Scan the collection only as far as necessary for a new word.
+  // Review comes from the learner's actual cards, including old saves.
+  function* candidates() {
+    const used = new Set<string>();
+    for (const group of [first, orders, local, available, controls, ALL_WORDS]) {
+      for (const w of group) if (!used.has(w.es)) { used.add(w.es); yield w; }
+    }
+  }
   const count=o.boundary ? 0 : lessonRoom();
-  const old=all.filter(w=>known(w)&&usable(w));
+  const old=reviewWords().filter(usable);
   // A path-only replay starts *after* the lesson, with its own stored cards.
   // Never discard a card already introduced there because another resembles
   // it. The fork and flight choose their foils separately with distinctPictures.
@@ -178,10 +210,18 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const fresh:Word[]=[], list:Word[]=[];
   const localIDs=new Set([...local,...orders].map(w=>w.id));
   const now=Date.now();
-  const reviews=mostUrgent(old,now,localIDs).map(w=>({w}));
+  const reviews=mostUrgent(old,now,localIDs);
   // Interleave commands with the objects of this particular place.
-  const freshPool=plan ? [...first,...orders.flatMap((w,i)=>[w,...local.slice(i,i+1)]),...local,...available,...all] : all;
-  for(const w of freshPool) {
+  function* newWords() {
+    if (plan) {
+      yield* first;
+      yield* orders.flatMap((w,i)=>[w,...local.slice(i,i+1)]);
+      yield* local;
+      yield* available;
+    }
+    yield* candidates();
+  }
+  for(const w of newWords()) {
     if(fresh.length>=allowance) break;
     if((!w.emoji && !orders.includes(w) && (road || !unlocked.has(w)))||known(w)||!usable(w)||!fits(w,list)|| (viable.length<4&&!fits(w,viable))) continue;
     fresh.push(w);list.push(w);
@@ -194,9 +234,9 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     const c = rec(w.id);
     return c.right || c.wrong ? c.due : c.introducedAt ?? c.last;
   };
-  for (const {w} of reviews) {
+  for (const w of reviews) {
     const c = rec(w.id);
-    if (!c.refresh && now - age(w) >= 7 * 86400e3) {
+    if (!c.refresh && recallGap(c,now) >= GAP[0] && now - age(w) >= 7 * 86400e3) {
       (c.right || c.wrong ? overdue : waiting).push(w);
     }
   }
@@ -205,7 +245,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     const oldest = (a: Word, b: Word) => age(a) - age(b);
     overdue.sort(oldest);
     waiting.sort(oldest);
-    for (const {w} of reviews) {
+    for (const w of reviews) {
       if (list.length >= room - slots) break;
       if (fits(w, list)) list.push(w);
     }
@@ -215,12 +255,12 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
       if (w) list.push(w);
     }
   }
-  for(const {w} of reviews) {
+  for(const w of reviews) {
     if(list.length>=room) break;
     if(fits(w,list)) list.push(w);
   }
   // A partial legacy vocabulary may contain only a few incompatible pictures.
-  for(const w of all) {
+  for(const w of candidates()) {
     if(list.length>=4) break;
     if(w.emoji && usable(w)&&fits(w,list)){list.push(w);if(!known(w))fresh.push(w);}
   }

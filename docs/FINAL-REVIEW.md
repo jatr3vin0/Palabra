@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 50 | 40 |
-| PARTIALLY FIXED | 1 | 1 |
-| STILL BROKEN | 184 | 180 |
+| FIXED DURING FINAL REVIEW | 56 | 46 |
+| PARTIALLY FIXED | 0 | 0 |
+| STILL BROKEN | 185 | 181 |
 | NOT A DEFECT — WITH EVIDENCE | 13 | 13 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 90 | 81 |
-| **All** | **1249** | **1083** |
+| UNVERIFIED | 97 | 88 |
+| **All** | **1262** | **1096** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -29,13 +29,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 43 | 2 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 22 |
+| Codex A | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
 | Codex B | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
-| Worker 5 | 430 | 417 | 12 | 1 | 0 | 0 | 0 | 0 |
+| Worker 5 | 430 | 417 | 12 | 0 | 1 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 0 | 0 | 75 | 2 | 0 | 0 |
-| Final review | 155 | 0 | 21 | 0 | 89 | 1 | 0 | 44 |
+| Final review | 162 | 0 | 27 | 0 | 89 | 1 | 0 | 45 |
 
-Findings the workers reported: **1017**. Found before or during this review by Claude: **232**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1023**. Found before or during this review by Claude: **239**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -55,8 +55,8 @@ A verdict means:
 | Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
 | Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
 | Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
-| Codex A | `codex-independent-A` {A} | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system |
-| Codex B | `codex-learning-repairs` {B} | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake |
+| Codex A | `codex-independent-A` `8425292c48a7eb6bde0419d850c743be4e48b4e4` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase |
+| Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
 All of it lies on the branch `palabra-final-review`. No worker's branch was changed, nothing was forced, nothing went to `master`, nothing was released.
@@ -102,6 +102,13 @@ These were found by none of the five workers. They were found by reading the joi
 | F-20 | Low | "el serpiente" instead of "la serpiente" in 32 recordings of the first prototype (src/games, crossing the road) | Not part of the game that is delivered: none of these sentences is in its program (dist-quest/assets searched). The prototype stays as it was; when it is ever used again: articleFor() in src/games/templates/road-cross-word/rounds.ts |
 | F-21 | Medium | The eye button of the lesson (help with a picture) and the ear in "listen, then touch" above most games were the word cards of "ojo" and "oreja": a grey head with an arrow. In the size of a button it looked like a duck | Our own clear eye and ear in the sheet of small signs (scripts/art/emo.txt); looked at on the lesson and the exam |
 | F-22 | Low | Nothing noticed when the sheet of small signs was painted anew without new fingerprints; the game then shows the emoji of the phone | New check picture-prints in every run; example old-prints in the self-test |
+| F-23 | Low | A won game is kept with its coins and its chest at once, the words of the last half second only 0.6 s later: a phone that dies exactly on the result forgot them | QuestApp.tsx settle(): the words are written first; w4-transactions win, killed 0 ms after the result |
+| F-24 | Low | In the iPhone's browser engine a saving step that had run out of time got its answer late and tried to write into the closed step (an error in the log; the step is repeated, nothing was lost) | box.ts after(), used at all four places; w3-town in WebKit on GitHub |
+| F-25 | Medium | When the file with the 40 roads was lost on the way, some browsers never ask again for the same address: no road could be opened until the game was started again | link.ts asks again under a new address; dark-page with the file missing once and three times, Chromium and WebKit |
+| F-26 | Medium | 167 recordings begin with another vowel than they should ("ol es" for "Él es", "impuja" for "empuja", "eyuda" for "ayuda") | {F26P} |
+| F-27 | Low | Five tests asked too early and were right or wrong by luck: they took a promise for an answer, or pressed a key while the train still showed its sentence | The registry check refuses such a wait in every test file; game-frases 70 of 70 |
+| F-28 | Medium | The test "random thumbs on the roads" played no road at all (it looked for the road NaN), and "wild fingers" played one phone for one minute | road-monkey plays all 40 roads, wild-fingers four phones for four minutes each; both count what they really played |
+| F-29 | Low | The voice check took 6 minutes on GitHub instead of 8 seconds because it measured all 13,000 unchanged clips each time; the self-test then ran out of time | scripts/voice-f5/loudness.json: measured once per clip, tied to the fingerprint of its bytes |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

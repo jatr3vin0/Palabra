@@ -113,7 +113,7 @@ export const burbujas: GameDef = mission({
       rail = 1;
       rd = ctx.round(3);
       // Keep the engine's round intact. Move the physical loader after two same-port hits.
-      shift = repeated >= 2 && rd.options.indexOf(rd.target) === last ? 1 + Math.floor(Math.random() * 2) : 0;
+      shift = !rd.sides && repeated >= 2 && rd.options.indexOf(rd.target) === last ? 1 + Math.floor(Math.random() * 2) : 0;
     };
     const stamps = COL.map((col) => {
       const canvas = document.createElement("canvas");

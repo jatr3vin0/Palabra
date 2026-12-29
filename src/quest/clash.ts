@@ -45,18 +45,23 @@ const COVERS: Record<string, string[]> = {
   lámpara: ["linterna", "foco"], /* half of Mexico says lámpara for the flashlight too */
   agua: ["río", "mar", "lago", "lluvia", "llueve", "gota", "fuente", "ola", "sudor", "arroyo", "mojado"], río: ["arroyo", "puente", "canal"], mar: ["ola", "playa", "costa", "océano", "isla", "barco", "puerto"], playa: ["mar", "verano", "costa", "isla", "arena"],
   árbol: ["bosque", "pino", "olivo", "planta", "rama", "palmera"], bosque: ["árbol", "selva", "pino"], planta: ["hierba", "flor", "árbol", "hoja", "sembrar", "crece", "crecer"], flor: ["jardín", "rosa", "girasol", "primavera", "bonita", "margarita", "ramo"], campo: ["hierba", "trigo", "granja", "pasto", "cultivo"],
-  montaña: ["colina", "cumbre", "cima", "monte", "volcán", "valle", "cordillera"], colina: ["monte", "cima", "cumbre"], piedra: ["roca"], camino: ["calle", "sendero", "carretera", "senda", "vía", "ruta", "avenida"], calle: ["carretera", "avenida"],
+  montaña: ["colina", "cumbre", "cima", "monte", "volcán", "valle", "cordillera"], colina: ["monte", "cima", "cumbre"], piedra: ["roca", "rocas"], mano: ["semilla", "palma", "dedo", "la mano", "toca"], camino: ["calle", "sendero", "carretera", "senda", "vía", "ruta", "avenida"], calle: ["carretera", "avenida"],
   cielo: ["nube", "sol", "estrella", "luna", "nublado", "tiempo"], noche: ["luna", "estrella", "oscuro", "tinieblas", "oscuridad", "buenas noches"], día: ["sol", "mañana", "buenos días", "hace sol", "amanecer"], sol: ["verano", "calor", "caliente", "hace sol", "hace calor"], nieve: ["invierno", "frío", "hielo", "hace frío"], "buenos días": ["sol", "amanecer", "mañana"], "buenas noches": ["luna", "dormir", "duermo", "me acuesto"],
   cuerpo: ["brazo", "pierna", "mano", "pie", "cabeza", "espalda", "hombre", "persona"], cara: ["ojo", "boca", "nariz", "feliz", "contento", "cabeza"], cama: ["dormir", "duermo", "habitación", "recámara", "me acuesto", "descansar"],
   libro: ["leer", "lee", "biblioteca", "página", "biblia", "cuento", "estudiar"], tienda: ["mercado", "compro", "comprar", "vende", "vender", "supermercado"], dinero: ["moneda", "rico", "precio", "pagar", "compro", "billete", "gastar"], feliz: ["alegría", "reír", "contento", "alegre", "sonrisa", "sano", "alegrarse"], triste: ["llorar", "tristeza"], enojado: ["enojo", "furioso", "ira"], barco: ["mar", "bote", "buque", "barca", "navegar", "puerto"], coche: ["carro", "conducir", "auto", "taxi", "vehículo", "automóvil"], música: ["canción", "cantar", "piano", "violín", "guitarra", "tambor"], fuego: ["llama", "incendio", "calor", "caliente", "fogata", "quemar"], enfermo: ["fiebre", "dolor", "medicina", "gripe"], médico: ["hospital", "enfermo", "doctor", "enfermero", "curar"],
 };
 const COV = new Set([...Object.entries(COVERS), ...(seen as [string, string][]).map(([a, b]): [string, string[]] => [bare(a), [bare(b)]])].flatMap(([a, bs]) => bs.flatMap((b) => [a + "|" + b, b + "|" + a])));
 
-const memo = new Map<string, boolean>();
+// One learning card can have different spoken forms. The result for
+// lanzar / lanza (spear) cannot decide lanza! / lanza on another board.
+const memo = new WeakMap<Word, WeakMap<Word, boolean>>();
 export function clash(a: Word, b: Word): boolean {
-  const k = a.id < b.id ? a.id + "|" + b.id : b.id + "|" + a.id;
-  let v = memo.get(k);
-  if (v === undefined) memo.set(k, (v = test(a, b)));
+  if (a.id === b.id) return true;
+  if (a.id > b.id) [a,b] = [b,a];
+  let row = memo.get(a);
+  if (!row) memo.set(a, row = new WeakMap());
+  let v = row.get(b);
+  if (v === undefined) row.set(b, v = test(a, b));
   return v;
 }
 function test(a: Word, b: Word): boolean {

@@ -317,7 +317,7 @@ export function canopy(c: GameCtx, radio = false) {
       anchor = undefined;
       hold = 0;
       signal = c.round(3);
-      shift = repeats >= 2 && signal.options.indexOf(signal.target) === lastSlot ? 1 + box % 2 : 0;
+      shift = !signal.sides && repeats >= 2 && signal.options.indexOf(signal.target) === lastSlot ? 1 + box % 2 : 0;
       read = 3.2;
       focus = 0;
       aimedCrate = false;

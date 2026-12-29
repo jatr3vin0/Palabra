@@ -268,7 +268,7 @@ export function QuestApp(): ReactNode {
     if (info.golden) goldenTimer.current = window.setTimeout(() => say(T.goldenHour), 500);
   }, []);
   /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
-  const settle = useCallback((id: string, r: Result) => atomic(() => {
+  const settle = useCallback((id: string, r: Result) => { flushMastery(); atomic(() => {   // the words of the last moment first (they are saved up to 0.6 s later): a phone that dies on the result must not keep the coins and forget the words
     window.clearTimeout(goldenTimer.current);
     const s = S();
     releasePictures(); // The result keeps only the pictures it actually uses.
@@ -313,7 +313,7 @@ export function QuestApp(): ReactNode {
       commit();
     }
     say(chests.length ? T.chestFound : said);
-  }), []);
+  }); }, []);
 
   /** THE STANDARD MEETING before every game, level and road (lesson.ts, Meet.tsx): new words and orders first, each with its picture, then the play. */
   /** The "?" of the games (playHelp.ts): the game whose help page is open. */

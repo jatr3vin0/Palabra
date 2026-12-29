@@ -7,7 +7,7 @@ import { lessonFor, levelRoom } from "../lesson";
  *  - only recorded clips are ever spoken (never the phone's robot voice);
  *  - portals ask words chosen by the engine, so a word missed in any game can come back on the road, and the other way round.
  */
-import { meaning, SKINS, shuffle } from "../draw";
+import { meaning, SKINS, shuffle, sided } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
 import { paintStanding, standing } from "../stand";
 import { roadPainter, roadWord, revealProp } from "../roadart";
@@ -32,10 +32,36 @@ export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$
 
 type Paths = typeof import("./road.gen.mjs");
 let loading: Promise<Paths> | null = null;
-/** The paths are big (1.1 MB), so they are fetched only when the player comes near one. One lost download is asked for again by itself (else the road became a level of "aventura"); after that it can be tried again. Check: scripts/inspect/dark-page.cjs */
+let retryId = 0;
+// A failed import can be remembered for the life of the page. Use the
+// address of this build's lazy chunk even when the timing buffer is full.
+function roadURL(): string | undefined {
+  const asset = document.querySelector<HTMLMetaElement>('meta[name="palabra-road"]')?.content;
+  if (asset && /^\/assets\/road\.gen-[\w-]+\.js$/.test(asset)) return asset;
+  // Development and older hosts may lack the static build's hint.
+  return performance.getEntriesByType?.("resource").map(e => e.name.split("?")[0])
+    .find(n => n.startsWith(location.origin + "/") && /\/road\.gen[^/]*\.m?js$/.test(n));
+}
+
+async function requestPaths(): Promise<Paths> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const url = attempt && roadURL();
+      const road = url ? await import(/* @vite-ignore */ `${url}?again=${Date.now()}-${++retryId}`) as Paths : await import("./road.gen.mjs");
+      // An empty answer (HTTP 200 without a body) is a valid module without anything in it: no error, and the child waited 25 seconds.
+      if (typeof road?.createRoadGame !== "function") throw new Error("the road file came empty");
+      return road;
+    } catch (error) {
+      if (attempt >= 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, 900));
+    }
+  }
+}
+
+/** Share a single download between preloading and play. If all four
+ * attempts fail, let PathGame offer its fallback and allow a later visit. */
 export function loadPaths(): Promise<Paths> {
-  const get = () => import("./road.gen.mjs");
-  return (loading ??= get().catch(() => new Promise((r) => setTimeout(r, 900)).then(get)).catch((e) => { loading = null; throw e; }));
+  return (loading ??= requestPaths().catch(error => { loading = null; throw error; }));
 }
 
 // The road says fútbol. The bank uses the other Mexican stress, futbol.
@@ -166,7 +192,7 @@ function written(target: Word, side: () => number, own:Word[]): PortalGate["opti
   const foil = from[Math.floor(Math.random() * from.length)];
   if (!foil) return [];
   const date = (w: Word) => w.es === "sábado" || w.es === "miércoles", day = date(target) && date(foil); // two calendar pages, or two plain signs
-  const pair = [target, foil].map(w => ({
+  const pair = sided(side() === 0 ? [target, foil] : [foil, target], w => w.es).map(w => ({
     right: w === target, label: says(w), day,
     paint(c: CanvasRenderingContext2D, x: number, y: number, width: number) {
       c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#2a1830";
@@ -177,7 +203,7 @@ function written(target: Word, side: () => number, own:Word[]): PortalGate["opti
       font(px); lines.forEach((s, i) => c.fillText(s, x, y + (day ? 7 : 1) + (i - (lines.length - 1) / 2) * px * 1.08, width));
     },
   }));
-  return side() === 0 ? pair : pair.reverse();
+  return pair;
 }
 // Compatibility for offline inspectors. The app passes the actual opening, never draws twice.
 export function lessonWords(k:number, _words:string[], _pathWords?: Paths["pathWords"]) {
@@ -272,15 +298,16 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
         ?? own.find(w => different(w) && available(w))
         ?? past[0] ?? own.find(different);
     if (!foil) return written(target,position,own);
-    const options = [target, foil].map(w => ({
+    const order = sided(position() === 0 ? [target, foil] : [foil, target], w => w.es); // "derecha" always stands on the right
+    const options = order.map(w => ({
       right: w === target,
       ready: () => picWanted(w.emoji),
       failed: () => picReady(w.emoji) && !picWanted(w.emoji),
       paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => drawPic(c, w.emoji, x, y, size),
       turn: (c: CanvasRenderingContext2D, art: string, size: number) => revealProp(c, art, size),
     }));
-    [target, foil].forEach((w, i) => captions.set(options[i], { pic: w.emoji, meaning: meaning(w.en) }));
-    return position() === 0 ? options : options.reverse();
+    order.forEach((w, i) => captions.set(options[i], { pic: w.emoji, meaning: meaning(w.en) }));
+    return options;
   };
   const practiced = new Map<string, Practiced>();
   const tried = new Set<string>();
@@ -301,7 +328,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     const practice = !!pack && (!ok || !pack.independent(w));
     const reviewed = !!pack?.answer(w,ok,assisted || meet);
     if (meet) markSeen(w.id); else scoreRoad(w.id, ok, assisted || reviewed, choices);
-    onAnswer(w.id, ok, { game, meet, practice, assisted: assisted || (reviewed && !clean) });
+    onAnswer(w.id, ok, { game, meet, practice, recallGap: pack?.recallGap(w.id), assisted: assisted || (reviewed && !clean) });
     if (meet) presented.add(w.id);
     else note(w, ok);
   };
@@ -336,14 +363,14 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
       }
       // Missing or visually ambiguous art cannot silently remove a landing.
       if (choices.length < 2) return signs();
-      const options = choices.map(w => ({ w, draw: Math.random() })).sort((a,b) => a.draw-b.draw).map(({ w }) => ({
+      if (!lanes.length) lanes.push(0, 1, 2);
+      const lane = choices.length===2 ? side() : lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
+      const order = shuffle(choices.slice(1));
+      order.splice(lane, 0, target);
+      const options = sided(order, w => w.es).map(w => ({
         right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
         paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
       }));
-      if (!lanes.length) lanes.push(0, 1, 2);
-      const lane = choices.length===2 ? side() : lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0];
-      const [answer] = options.splice(options.findIndex(option => option.right), 1);
-      options.splice(lane, 0, answer);
       return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false,false,options.length)}];
     });
   };

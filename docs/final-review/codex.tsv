@@ -21,6 +21,18 @@ CA-19	Medium	Quality system: a finished program that was not built from these fi
 CA-20	Medium	Quality system: a change of the shared word pack did not wake the 55 games in QUICK	shared-selector	quality/areas.mjs
 CA-21	Medium	Quality system: a wrong lane instead of the asked one, and two parts of different builds, went through	substituted-case	quality/checks.mjs, quality/lib.mjs
 CA-22	Low	The simulated child pressed its first key while the loading picture still covered the game	paused-simulator	scripts/qa/game-contract.cjs
+CA-23	High	The page "¿Quién juega?" that was left open, or a second window, still knew the old number of coins: a bought belt was undone and 15 coins became 70 again	late-picker	keep.ts: every window remembers what each child had when it was read; an old choice reads again
+CA-24	High	A second event while the first was still being written lost the first one's payment (70 coins instead of 9)	replaced-receipt	keep.ts writeEvent(): what is unfinished stays in the note until both parts are safe
+CA-25	High	Changing children while a safety copy was being made put the first child's old copy into the second child's list	backup-slot	keep.ts copyNow(): the copy belongs to the child who was playing when it began
+CA-26	Medium	An empty program file, an empty list of recordings, a silent clip or an error page took the place of working files when playing without signal	empty-update	scripts/pwa/sw.js: nothing empty and no error page is kept
+CA-27	Medium	Quality system: a result with only part of its cases, or parts from different states of the files, could still count as green	partial-evidence	quality/run.mjs completePass(), merge()
+CA-28	Low	The test of new recordings asked before the new version was in charge, and only compared the length of the clip	early-controller	controller.cjs asks the worker itself; every byte is compared
+CA-29	High	A very full phone: after a won game with reward, a small later change could be kept while half of the reward was lost	pending-group	keep.ts, box.ts: the whole reward is remembered per child until one of the two stores has all of it
+CA-30	High	A purchase that had been given back could be charged again at the next start	refund-replay	keep.ts: the old note is taken away in the same step
+CA-31	Medium	Joining fault, found by Codex A in Claude's repair: on an installed game the second question for a lost road file was answered with the same broken copy	installed-road	sw.js retryAsset(): fetches it anew, checks it and repairs the kept copy
+CA-32	High	A program file that arrived cut off (not empty) could take the place of the working game, and the page stayed white	partial-shell	add.sh, sw.js: the fingerprint of every program file is checked by the browser before it is used or kept
+CA-33	Low	One recording or picture asked for in several pieces at once was downloaded several times	media-overlap	sw.js: one download, many listeners
+CA-34	Medium	Quality system: two runs in one browser could pass for one run in each of two browsers	doubled-browser	quality/checks.mjs names every scenario for every browser
 CB-01	High	The backpack asked its last cards in exactly the order in which they had arrived: who only remembered places found 1,200 of 1,200	predictable-refill	backpack.ts: a drawn target among the open cards; the other cards stay in their places. Now 253 of 1,200, as by chance
 CB-02	High	A word that had just been shown, or just been corrected, counted as known when it was copied a moment later; a child that only copied after eight-day breaks had 8 of 8 "learned"	just-shown	pack.ts, store.ts: a minute of distance, and a later independent answer; now 0 of 8
 CB-03	High	The eye (the picture as help) was not written down when the child left before answering; touches before the word was said counted as answers	help-counted	Meet.tsx, pack.ts: help is noted at the moment it is given; early touches count neither for nor against
@@ -41,3 +53,23 @@ CB-17	Medium	hola/ola and casa/caza stood side by side when only the sound was g
 CB-18	Medium	"tengo" had a picture that did not say who has something	possession-picture	Meet.tsx: a gift moves to the child; no bread or water in it, so it gives nothing away
 CB-19	Medium	After a won game "Otra vez" gave the same words again	win-same-words	QuestApp.tsx: after a win a fresh round, after a lost one the same words
 CB-20	Low	The runner that shows "derecha" could stand beside the runner that shows "corre"	two-runners	Meet.tsx: arrows for the directions as soon as "corre" is in the round
+CB-21	High	A first exam could be passed without listening: comparing the printed buttons with the green answers seen before them passed 221 of 384 sittings, choosing the most frequent label 43 of 384	buttons-tell	examForm.ts version 3: other neighbours for every question. 0 of 384 and 0 of 3,072; exams already begun keep their buttons
+CB-22	High	Four right answers within a minute counted as four proofs of memory, and help or a correction in between was forgotten (a 14-day return earned in 10 of 10 trials)	helped-return	mastery.ts, store.ts, pack.ts recallGap: only the real gap since the last exposure counts. 0 of 10; a true gap still earns it, 2 of 2
+CB-23	High	Taught commands that are spelled like a noun (lanza, ayuda) did not come back for practice after a miss (37 of 72 did)	lost-command	store.ts reviewWords, lesson.ts, ahead.ts: 72 of 72, with their own picture
+CB-24	Medium	A comparison of two words was remembered by its card number: "lanza" could stand beside the spear that sounds the same; lists of one child served another	cached-neighbour	clash.ts, lesson.ts: the words themselves are compared, lists are thrown away when the child changes
+CB-25	Medium	With the stricter rule an irregular teenager would have met only 607 words in a year (700 is the minimum)	slow-year	srs.ts, director.ts: up to two more new words when the first answers were clean. 719
+CB-26	Medium	Flipper: a shot that was already used let the next ball fall although nobody touched the screen (11 lost balls in 36 games)	armed-flip	table.ts: one flip, one shot. 0 in 36
+CB-27	Low	The word train read all sentences again at each departure (up to 125 ms, now 2 to 15 ms)	slow-train	lesson.ts reads them once
+CA-35	High	A parent agreed to go back to a copy with 719 coins and got another one with 833, because the copy of the day had been written anew in between	daily-preview	keep.ts copies(), KeepPanel.tsx: the very copy that was shown is put back
+CA-36	Medium	A first, slow file still replaced the file the parent chose after it	late-file	KeepPanel.tsx: the last choice counts
+CA-37	High	A journey without word history, taken in over another child's game, got the 98 words of that child	import-mix	keep.ts putBack(): the new journey begins with its own empty history
+CA-38	High	One damaged copy closed the whole page on which a parent can rescue the game	archive-page	keep.ts summary(), info(): a damaged copy is left out, the good ones stay
+CA-39	High	After three lost downloads the chosen road never opened, and a full list of times in the browser prevented a fresh question	lost-road	link.ts requestPaths(), add.sh: the page names the exact file; four tries under four addresses
+CA-40	High	Quality system: a withdrawn approval, a double one or one without a name could still be green	approval-cache	quality/approve.py, inputs of the checks
+CA-41	High	Quality system: changed test files behind a loop did not wake their check, and a result outlived a change of its test	computed-input	quality/run.mjs, inputs
+CA-42	Medium	Quality system: a partial, old or empty run could lower the expected number	reduced-floor	quality/run.mjs accept cases
+CA-43	Medium	Quality system: the same screen twice, or the wrong way round, replaced a missing one	screen-identity	quality/checks.mjs screenCoverage()
+CA-44	High	Quality system: a family year without a single game was green, because the numbers of the days were added up	empty-year	quality/checks.mjs family-year: 73 visits in order, games played, every child there, a clean end
+CA-45	Medium	Quality system: an update from an old program could be green without coins, road or a second window on the new program	unproved-upgrade	verifyUpdates()
+CA-46	Low	Quality system: two halves tested with different test files could make one green verdict; WebKit was called missing without looking	mixed-checkers	quality/run.mjs
+CA-47	Medium	The test of lost downloads was green although no download had been lost	missed-interruption	dark-page.cjs counts the losses

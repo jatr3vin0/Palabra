@@ -163,7 +163,7 @@ export function ascent(c: GameCtx, radio = false) {
     kit = c.round(3);
     committed = false;
     const index = kit.options.indexOf(kit.target);
-    offset = index === lastLane && repeats >= 2 ? 1 + (n + level) % 2 : 0;
+    offset = !kit.sides && index === lastLane && repeats >= 2 ? 1 + (n + level) % 2 : 0;
     called = c.t;
   }
   const hearts = c.lives;

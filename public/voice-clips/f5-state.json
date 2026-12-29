@@ -80143,6 +80143,30 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/68921e31b11a56f45b2f2e0eb1edd1818a4269c0.mp3": {
+"text": "Estudiamos la evolución de la música.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/72e0c341c319e963d216d22022a1c037a496171d.mp3": {
+"text": "¿De qué nacionalidad es ese camarógrafo?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b9e6c3d420e3c07e80ae82876c31cc793a2039ec.mp3": {
+"text": "Es una sensación muy bonita.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/5e912d4b7b8175416b544cc424077c7ea2cc0e2c.mp3": {
+"text": "La cisterna está llena de agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

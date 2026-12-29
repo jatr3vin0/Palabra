@@ -67,11 +67,11 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
     make(ctx) {
       ctx.manualEnd = true; // even a perfect score must show the report
       const drafts = S().examDrafts ??= {};
-      const old = drafts[band], version = 2;
+      const old = drafts[band];
       const history = S().examResults?.[band];
       const prior = history?.count ?? (S().exams?.includes(band) ? 1 : 0);
       const attempt = prior + 1;
-      const valid = (old?.version === version || old?.version === 1) && Array.isArray(old.ids) && old.ids.length === ex.items.length &&
+      const valid = (old?.version === 3 || old?.version === 2 || old?.version === 1) && Array.isArray(old.ids) && old.ids.length === ex.items.length &&
         new Set(old.ids).size === old.ids.length && old.ids.every(n=>Number.isInteger(n) && !!ex.items[n]) &&
         Array.isArray(old.answers) && old.answers.length <= old.ids.length && old.answers.every(x=>typeof x === "boolean");
       // Shuffle within each skill. Keep the authored sequence of instructions.
@@ -80,7 +80,8 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       // Each new sitting gets its own combinations, including the first
       // sitting on a sibling profile. Save before displaying question one.
       const seed = valid && Number.isSafeInteger(old.seed) ? old.seed! : Math.floor(Math.random() * 0x100000000);
-      const form = examForm(band,attempt,seed);
+      const version = valid && old.version === 2 ? 2 : 3;
+      const form = examForm(band,attempt,seed,version,ids);
       const items = ids.map(n=>form[n]);
       const answers = valid ? old.answers.slice() : [];
       if (!valid || old.seed !== seed) {

@@ -1,12 +1,103 @@
 # Learning repairs
 
-**Candidate for integration.** The final tested application commit is `63067745e29407a3cd992449d4d55638430c3785` on `codex-learning-repairs`. The remaining delivery commit contains tests, documentation and evidence only. No merge or release. The [comparison table](#comparative-results), [regression evidence](learning-evidence/final/acceptance.json) and [integration instructions](#integration-instructions-for-claude) are the quickest way to check the results.
+## Third pass requested by the owner
+
+**Review candidate** [71cf6f9f2](https://github.com/jatr3vin0/Palabra/commit/71cf6f9f2c207b5e27097cebb23f3dd9c49d1dd3) on `codex-learning-repairs`. The [review range](https://github.com/jatr3vin0/Palabra/compare/c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f...71cf6f9f2c207b5e27097cebb23f3dd9c49d1dd3) starts after the two earlier rounds. The most important new finding was a way to pass on a **first sitting without listening**. Another was losing the action a child had been taught when its spelling was also a noun. The fixes add no screens, questions, controls, waits or recordings.
+
+[Measurements](learning-evidence/third/results.json) · [Calendar histories](learning-evidence/third/schedule.tsv) · [Quality checks](learning-evidence/third/verification.json) · [Current handoff](#current-handoff)
+
+### What a learner could get credit for
+
+|Controlled comparison|Previous repair at c81f7a1c|Third pass|
+|---|---:|---:|
+|Upper exams passed by matching overlapping buttons and past green feedback in the same sitting|221/384|0/384|
+|Upper exams passed by choosing the most frequently seen remaining label|43/384|0/384|
+|Button overlap alone in Chromium, two sittings per band, memory cleared each time|3/6|0/6|
+|Independent right answers on four successful uses 15 seconds apart|4|1|
+|Game progress units in those four uses|4|4|
+|Four successful checks a minute apart, grades retained|4|4|
+|Intervening help, practice or correction still earned a 14-day return on a game or road|10/10|0/10|
+|True long interval earned retention on a game or road|2/2|2/2|
+|Taught command returned with its exact meaning and picture in a different game after a miss|37/72|72/72|
+|Tested spelling collisions allowed after priming the cache with an infinitive|3|0|
+
+**Exams.** Two neighbouring labels in a ring often survived together on the next board. For example, after a green A on A/B/C, seeing B/C/D made D a poor bet. Combining several such observations effectively disclosed the sequence. The player saw only shuffled visible alternatives and feedback, never the answer key before a choice. Both attacks got the same question and option shuffles, with separate policies for breaking ties. There were 128 sittings each at A2, B1 and B2, split evenly between the two forms. The threshold remained 32/40.
+
+Simply choosing unrelated compatible pairs with a repetition limit still allowed two overlap passes and five frequency passes. The selected draw also gives a label five times the sampling weight until the test has revealed it. This reduces the value of eliminating known green choices. Eligibility stays inside the test's own answer pool and skill. The weight is a design choice. No human learning constant is assumed. The recorded order, version and seed determine the questions, regardless of a player's answers. Questions, cut scores, feedback and section floors are unchanged. Interrupted version-two exams keep the original alternatives and their original weakness until completion. Old marks, passes, gear and currency stay intact.
+
+The expanded experiment (1,024 seeds per band, including the original 128) gave zero passes in 3,072 sittings **per policy**. Matching still averaged 19.75–19.78/40 and frequency 20.73–20.87/40. Both outperform blind guessing. In Chromium the overlap policy scored 20/17 at B2, 12/21 at A2 and 21/22 at B1. Earlier green labels or exact combination memory alone also failed on all six upper retakes. Two versions still allow learning content by repetition. Early-band openings and authored reading items are more reusable. Keep the assessment framed as an internal game check.
+
+**Evidence and rewards.** The progress ladder measured time since the last successful game. It overlooked intervening reviews, eyes, misses and retries. A word already known on day four could become mastered on day nineteen two minutes after the player requested its picture. The pack now captures the gap before the recap and carries it into both the road and the game. Later responses update the exposure time without moving the due date. Only the original independent response counts within the existing one-minute practice window. A retry can still earn play progress. Older achievements remain. The test does not turn a one-minute success into evidence of lasting memory.
+
+### Keeping the right word in play
+
+* A printed word used to displace its instruction, or the command had no dictionary slot. The review list now comes from saved taught forms resolved by both spelling and identity. Previously graded legacy cards without a lesson still have a way back. The offline preparation list uses the same forms. Special commands do not create extra album slots. This tests the opportunity to review. Offline cache delivery was outside the trial.
+* For each of 72 distinct action forms drawn from the 55 games and 40 roads, we isolated the card from competing debt. We checked introduction alone, a missed card, and a return after eight days with presentation for illustrated forms. All 216 checks passed. This includes 27 special command IDs. In the rendered tests [lanza](learning-evidence/third/lanza.jpg) still showed throwing a ball, and [ayuda](learning-evidence/third/ayuda.jpg) showed helping another child. Both returned in Parejas.
+* Caching by card ID alone let an earlier comparison involving *lanzar* decide whether *lanza* could share a board with the identically pronounced spear. It also failed on *nada* and *cura*. The comparison now uses the actual word objects. A separate cache could preserve *salpicar* when a replacement profile had *haba* and the same number of cards. Reset and reload invalidate the vocabulary pools.
+* Lesson selection considers saved cards for review and stops scanning new candidates once it has enough. The train parses the static language once. Suitability, available clips and each player's history are checked on each visit. See the timing sample in the measurements. It times lesson construction inside Node, excluding download, sound, drawing and user input. Exact times depend on machine load.
+
+### Pacing and costs
+
+With the stricter time check alone the regular-adult calendar fell from 975 to 843 introductions. A recently answered card could consume a slot again while it was too recent for an independent grade. Putting it behind eligible reviews restored 975. In a separate route simulation the irregular teen then saw 607 words. Limiting extra room to one discovery reached 653, below the project's 700 minimum. Ignoring ordinary successful play when recording exposure gave 614 and missed a real cue. We kept exposure accounting. Every two clean, applied, challenging initial successes awaiting the ten-minute follow-up can free one place, at most two, inside the same lesson limits. Existing safeguards for heavy debt, errors and the early stage remain. The route simulation reached 719 for the teen with 690 in box three or higher. These histories use a common seed but the route simulator also uses its random stream for attendance. The change in totals includes a change in visits. The controlled calendars below keep attendance fixed.
+
+|Day 365, seed 77|Introductions before → after|Delayed opportunities|Oldest debt in days|Most presentations of one item|
+|---|---:|---:|---:|---:|
+|Five|145 → 145|1,063 → 1,063|40 → 40|196 → 196|
+|Six|168 → 171|2,360 → 2,498|20 → 19|393 → 334|
+|Struggling|172 → 170|2,381 → 2,443|21 → 21|369 → 452|
+|Eight|500 → 529|3,423 → 3,478|10 → 12|110 → 105|
+|Adult|975 → 975|5,476 → 5,384|7 → 7|76 → 112|
+|Teen|418 → 416|2,664 → 2,698|13 → 12|107 → 122|
+|Returning|331 → 347|3,334 → 3,348|14 → 16|70 → 62|
+
+The benefit varies. No ungraded introduction had waited 30 days in any of these seven histories. Very short visits still leave a backlog. A few individual commands recurred more often, especially *recoge* in the struggling profile. Its 95th percentile dropped from 271 to 244. We did not hide waiting or difficult words to improve the maximum. This remains a reason to observe voluntary replay and frustration. The two opening-hour budgets still produced 191 and 109 teaching prompts, with 217 and 126 game decisions respectively. The fixed eight-word experiment retained the same wins, learned counts and coin totals for all six policies. Stable picture recognition and meaning still both scored 40/40 learned. A real child acting on *lanza* with a different object, without seeing the familiar picture and again tomorrow, is a stronger check. Use the [parent protocol](#still-requires-people). No learner was recruited or tested.
+
+### What happened to the ball
+
+On the final controller run, level-ten Flipper once stopped progressing at two correct and one wrong answer (seed 6765, 251 active simulated seconds). The same input script later completed the level. A trace showed a separate reproducible fault. After a shot, the table kept the previous input armed until the next question. Every third answer leaves room for free play. A returning ball could drain in that interval even when the player made no further move. This can cost treasure. The trace for seed 6734 shows a lost ball at 16.17 seconds before the next tap at 20.35 seconds. The new assertion failed on that seed even though the player won.
+
+The table now consumes the flip when its shot resolves. An intentional new flip still works. No automatic aiming, pause or change in the number of answers. At level ten the same 36 seeds with a 1.1-second reaction and adoption of the demonstrated tap gave **11 → 0** drain events, 288 → 288 correct choices, 36 → 37 wrong tunnel contacts and zero recorded vocabulary errors either way. All 36 finished on each side of this comparison. The separate stalled run is preserved in the measurements. The precise stall was intermittent, so the trace proves the stale input problem and cannot establish that every possible stall is gone.
+
+The final 42 matched and 15 additional controller runs met the original success, collision and vocabulary conditions plus the new guard. All nine gesture-following runs across levels 1, 6 and 10 finished. In six fast level-six Flipper runs on either side of this last change, correct decisions stayed at 48/48, decisions per simulated minute went from 7.51 to 7.47, mean longest gap from 14.81 to 14.37 seconds and coins from 207 to 214. These timings include decisions. Wall-clock sound throttling and the physics can vary between runs.
+
+### Verification of the third pass
+
+* **Timing.** Two measurements in each build, run in the order previous, revised, revised, previous. Each discards three warmups and takes the median of eleven calls. With 400 introductions, Aviones went from 18.48–43.34 ms to 1.23–6.30 ms and Frases from 109.63–124.62 ms to 2.22–14.84 ms. The four sampled final hands matched their controls. These numbers support avoiding repeated work. They do not predict a particular phone's frame rate.
+* **Learning checks.** The registered learning-evidence check passed all ten groups fresh on `71cf6f9f2` with the `2dd63d830` registry. The fixtures include 11,520 backpack histories, 55 games × three levels, 40 paths, 1,578 game responses, 165 hints, 320 current and 320 legacy forms, and 11,648 current listening items. Replayed the six original models on `1fc3ca13a`. After the final scheduling change the four affected outputs (credit, opening hour, transfer and recall) were byte-identical. The shared game and schedule checks also passed. The saved calendar uses the selected formula immediately before a local variable rename and comment cleanup. Its `newIDs` counts introductions in the model. The album's `met` counter has a different scope. The original 39-word panel crossed games for all 39, with no second picture.
+* **Rendered checks.** On `1fc3ca13a`, 63 portrait and 30 landscape scenes reached a hinted answer with zero vocabulary grades, outside words or page errors. Twelve early taps drew eleven corrections and zero grades. The eye was saved on reveal. Train fixtures delivered 72/72 goals with at least three wagons. Retakes, action cues and reduced motion passed. Rechecked both illustrated commands on `a577eae56`. After the Flipper change repeated all six relevant portrait and landscape starts and the controllers. The 11 scene groups are reported across these targeted runs. No unrelated browser family year was repeated.
+* **Compatibility.** Type checking and both production builds passed on the final code. Large-chunk warnings remain. Worker 1's credit, follow-up and association checks passed including seeds 4913 and 8007 and 322 train banks at each tested level. The private Worker 4B fixtures passed 2,320 learning and 7,690 catalog cases. No rewards, old marks, word inventory, recordings, artwork, shared tests or approval baselines were rewritten.
+* **Scope of the green result.** At `a577eae56`, 14/14 selected quality checks passed fresh. This older branch used isolated registry and expected files from `f8a0b7df3a`. Only the two simulator commands were redirected to private copies of the current engine and family fixtures, verified byte-for-byte against `2dd63d830`. This includes the extra engine assertion and the last-day report without adding a visit. No minimum was reduced. All five route histories reached stop 41. This is a targeted educational check. The full release gate, a physical phone, perceived enjoyment, comprehension and delayed recall remain outside this evidence.
+
+### Current handoff
+
+1. The integrated branch inspected at `b98bf814c46081ac2e0ac102933bc4ad8af4e9de` already includes `c81f7a1c`, the shared fixture updates and both learning registrations. **Skip the old integration patch and registration instructions below.** Review only the newer branch range. Bring in `1fc3ca13a`, `a577eae56`, `71cf6f9f2` and the following evidence commit in order after review. Preserve the integrated playback guards, newer voice takes, first-answer saves and download retry. Keep the Bible entries additive. No merge, publication or edits to the integration branch were made here.
+2. The code and tests applied cleanly in a private copy of that integration revision. The ten logic groups passed against `2dd63d830` before the final Flipper change. Claude then changed the road download retry in `b98bf814c`. With that change and the complete third pass in the private copy, I rechecked all 55 games at levels 1, 5 and 10, 40 roads, the return intervals and command forms. All passed. The browser measurements are from the isolated repair branch. For the independent review, focus on order-sensitive exam generation and old drafts, timing of `recallGap` around assisted choices, exact command identity on reload, the backlog cutoffs and the transition to free play.
+3. Update the central bug register for assisted return inflation, unreachable commands, cross-profile and same-spelling cache collisions, same-sitting feedback inference and stale Flipper input. Extend B101–B105 or give distinct failures new IDs. Keep both registered check names. Run `node quality/run.mjs full --fresh --only learning-evidence,learning-scenes` on the combined build. Inspect ten logic and eleven browser groups (up from seven and nine), then use `node quality/run.mjs accept cases learning-evidence` and `node quality/run.mjs accept cases learning-scenes` for the reviewed increases. Preserve all existing thresholds. Run the integrated quality gate before release.
+4. Changed production files under `src/quest/` are `ahead.ts`, `clash.ts`, `lesson.ts`, `store.ts`, `srs.ts`, `pack.ts`, `engine.ts`, `paths/link.ts`, `engage/director.ts`, `engage/mastery.ts`, `examForm.ts`, `games/exam.ts` and `games/table.ts`. The additional test drivers are in `scripts/inspect/learning` with the visible feedback policy in `scripts/inspect/independent-b/retake.cjs`.
+
+For the paired comparisons use the same scripts from the new branch and the prior local commit. Leave `CHECK` unset for the deliberately failing old behaviors. Run the scene driver against an isolated static Quest build on 8218 as described in the historical reproduction commands.
+
+```bash
+T=scripts/inspect/learning
+D=scripts/inspect/independent-b
+OLD=c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f
+for probe in inference return probes; do node "$T/snapshot.cjs" "$OLD" "$probe"; done
+bash "$T/check.sh"
+RUNS=1024 node "$D/run.cjs" ../learning/inference
+node "$D/run.cjs" schedule --detail {teen,adult,eight,return,six,struggle,five}:1:77
+# With the local build running and a new destination for receipts
+LEARNING_OUTPUT="$(mktemp -d)/" CELLS='^flipper/10/1/cue$' SEED=6703 node "$D/motor.cjs" 36 --explicit
+```
+
+## Previous two rounds
+
+**Historical candidate.** The earlier tested application commit was `63067745e29407a3cd992449d4d55638430c3785` on `codex-learning-repairs`. The delivery commit included tests, documentation and evidence. The following sections preserve the earlier measurements and instructions as they stood before integration. No merge or release. The [comparison table](#comparative-results), [regression evidence](learning-evidence/final/acceptance.json) and [integration instructions](#integration-instructions-for-claude) are the quickest way to check the results.
 
 Children could win by following refills, matching a sign, recalling old exam feedback or simply being carried into a lane. The game also treated an answer still on display as evidence of memory. It now rewards help and recovery in play while keeping a separate record of independent recognition. A previously successful child can earn evidence in one favorite game. A review board on its own cannot certify a whole word.
 
 The most important second discovery was how long a struggling child could spend on the way into play. In the eight-word random-choice intervention the first repair made it worse, from 44 to 48 decisions at the median. The final version takes 15. The second pass also caught pre-audio guesses, copying between profiles, an unrecorded reveal and a whole train repeating one sentence.
 
-**Release status.** Both builds, type checking, the new educational checks and the proposed compatibility fixtures passed. The unchanged shared checks still contain conflicting expectations. Use the supplied fixture patch and run the integrated quality system before joining. No human study was run. The strongest supported claim is improved access to practice and better separation of evidence. Children’s enjoyment, delayed learning and transfer to new meanings remain open.
+**Status at the end of round two.** Both builds, type checking, the new educational checks and the proposed compatibility fixtures passed. The unchanged shared checks still contain conflicting expectations. Use the supplied fixture patch and run the integrated quality system before joining. No human study was run. The strongest supported claim is improved access to practice and better separation of evidence. Children’s enjoyment, delayed learning and transfer to new meanings remain open.
 
 ## Original baseline
 
@@ -164,7 +255,7 @@ The final scene check exposed one new ambiguity. A runner demonstrating *derecha
 
 ## Verification and handoff
 
-**What was frozen.** Baseline receipt `97b7a299` follows the unchanged application at `c52b60ef`. First repair freeze `4fa3e0ff` precedes the independent investigation at `19f48a92`. Second-round changes are at `766b0cf8`. The overload check produced `be806562` and the visual check produced `63067745`. Final application SHA is at the top of this document. No vocabulary, recording, art, economy, content bank, shared test or quality registry file changed in this working tree.
+**What was frozen.** Baseline receipt `97b7a299` follows the unchanged application at `c52b60ef`. First repair freeze `4fa3e0ff` precedes the independent investigation at `19f48a92`. Second-round changes are at `766b0cf8`. The overload check produced `be806562` and the visual check produced `63067745`. The second-round application commit was `63067745`. No vocabulary, recording, art, economy, content bank, shared test or quality registry file changed in this working tree.
 
 **Scope of final verification.** Used the same profiles, clocks, budgets and scoring rules. Replayed all six original educational models and the selected calendars. Ran the combined verification once across the candidate, then repeated the affected checks after the two small confirmation fixes. No browser family year. The results folder includes retained measurements where the tested code was unchanged. The first few model replays and preliminary build predate the added overload guard. Those models do not enter the previously untaught 60-miss branch. The calendar, overload check and the later builds include the guard. The only subsequent application change filters which actions can be demonstrated together on a familiar board. The final static build supplied the revised action, accessibility, opening, eye, rapid-tap and backpack contract checks. We did not repeat dozens of unaffected games just to refresh their timestamps.
 
@@ -187,6 +278,8 @@ All paths are under `src/quest/`.
 |Exams and family-facing progress|`examForm.ts`, `games/exam.ts`, `QuestApp.tsx`, `MissionsPanel.tsx`, `ProgressPanel.tsx`|
 
 ### Integration instructions for Claude
+
+> **Historical instructions already applied.** Use the [current handoff](#current-handoff) for the new work. Do not reapply the patch or register the checks twice.
 
 1. Fetch `codex-learning-repairs` in an isolated integration worktree. Review the branch range from `c52b60ef` through the handoff commit, including the tests in the last commit. The last integration head inspected was `b98c6aa405bd051cd3ec55c38cfe56806edbcabd`. Keep its help, long-label layout and `loadPaths()` download retry. The shared file `paths/link.ts` has separate edits much farther down for independent sign draws and learning evidence. Keep both. Preserve any newer quality registry and the added preview-only test at the end of `sim-engine.ts`, which passed against this candidate. Resolve the Bible index additively. No integration merge has been made here.
 2. Review [the proposed test-only patch](../scripts/inspect/learning/integration.patch). From that integration worktree run `git apply --check scripts/inspect/learning/integration.patch` then `git apply scripts/inspect/learning/integration.patch` after review. There are ten fixture files. It keeps the original thresholds, adds immediate and later controls, requires audio delivery in the accelerated driver, and distinguishes practice rewards from knowledge. If a fixture has changed upstream, port its expectations manually. Keep the independent positive controls. In particular, the first cold word response still has to earn credit.

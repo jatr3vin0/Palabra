@@ -39,6 +39,9 @@ try {
   // files outside src, so an otherwise good external site may differ here.
   fs.rmSync(site,{recursive:true});
   const expected=JSON.parse(fs.readFileSync(join(d,"quality/expected/checks.json")));
+  // This fixture deliberately captures just the title.
+  const things=JSON.parse(fs.readFileSync(join(d,"quality/expected/things.json")));
+  write("quality/expected/things.json",JSON.stringify({...things,games:[],fixedScreens:["title"]}));
   expected.cases["screens-p"]=1;
   write("quality/expected/checks.json",JSON.stringify(expected));
   const cli=()=>tool("quality/run.mjs full --only screens-p --site site");
@@ -56,6 +59,15 @@ try {
   const table=fs.readFileSync(join(d,"quality/approved/screens.tsv"),"utf8");
   write("quality/approved/screens.tsv",table.replace(/^title-p\t.*$/m,""));
   r=cli();expect("withdrawn approval",r.code===3&&/REVIEW/.test(r.text),r.text.trim().slice(0,155));
+  write("quality/approved/screens.tsv",table);
+  r=cli();expect("restored screen approval",r.code===0,r.text.trim().slice(0,155));
+  const approved=join(d,"quality/approved/screens/title-p.webp");
+  const original=fs.readFileSync(approved);
+  fs.unlinkSync(approved);
+  r=cli();expect("removed approved image",r.code===3&&/REVIEW/.test(r.text),r.text.trim().slice(0,155));
+  fs.writeFileSync(approved,original);
+  write("quality/approved/screens.tsv",table.replace(/^title-p\t.*$/m,row=>row+"\n"+row));
+  r=cli();expect("ambiguous screen approval",r.code===3&&/REVIEW/.test(r.text),r.text.trim().slice(0,155));
   write("quality/approved/screens.tsv",table);
   const page=fs.readFileSync(join(site,"index.html"),"utf8");
   write("site/index.html",page.replace(/shell-[0-9a-f]{10}/,"shell-a1b2c3d4e5"));

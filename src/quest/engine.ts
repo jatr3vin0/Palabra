@@ -16,7 +16,7 @@ import { heroComing, steer } from "./hero";
 import { picFailed, picHere, picsComing, warmPics } from "./pictos";
 import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
-import { FX, shuffle, type Look } from "./draw";
+import { FX, isSide, shuffle, sided, type Look } from "./draw";
 import { objectKind, type ObjectKind } from "./objects";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
@@ -43,6 +43,8 @@ export type Round = {
   target: Word; options: Word[]; mode: Mode;
   /** THE PLATES OF ONE QUESTION LOOK ALIKE: the word that is asked has no painting, so every plate shows its meaning (item()). Otherwise the only written plate among paintings is the answer. */
   ink?: boolean;
+  /** "derecha" or "izquierda" lies on this board and stands on its own side: the game must not turn the plates round. */
+  sides?: boolean;
 };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string; /** already answered right: the bar says so until the next word is called */ done?: boolean };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
@@ -469,6 +471,9 @@ export function sfx(k: string, o?: SoundOpts): void {
 // ---------------------------------------------------------------- session
 /** How often a word that has a picture is answered with pictures once it is known (new words: always). Owner: more pictures than words. */
 const PICTURES = 0.85;
+const spelt = (w: Word) => w.es;
+/** Games whose answers stand one above the other: there "arriba" lies on top (sided). */
+const TALL = new Set(["capsulas", "modulo", "selva"]); // (Selva counts its branches from the ground up)
 export class Session implements GameCtx {
   readonly W = DW;
   readonly H = DH;
@@ -683,8 +688,9 @@ export class Session implements GameCtx {
     this.curMode = mode;
     // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
     if (o.speak !== false && mode !== "e2w") this.say(target.es);
-    ws = this.pack && active<n ? [...shuffle(ws.slice(0,active)),...ws.slice(active)] : shuffle(ws);
-    const round: Round = { target, options: ws, mode, ink };
+    ws = this.pack && active<n ? [...sided(shuffle(ws.slice(0,active)),spelt),...ws.slice(active)] : sided(shuffle(ws),spelt,ws.length,TALL.has(this.def.id));
+    if (this.def.id === "selva") ws.reverse();
+    const round: Round = { target, options: ws, mode, ink, sides: ws.some((w) => isSide(w.es, TALL.has(this.def.id))) };
     for (const w of ws) {
       if (w === target || this.boards.get(w)?.target !== w) this.boards.set(w, round);
     }
@@ -721,7 +727,7 @@ export class Session implements GameCtx {
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
         else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id), board?.mode === "p2w");
       }
-      onAnswer(w.id, correct, { game: this.def.id, practice: practice || (!correct && reviewed), assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
+      onAnswer(w.id, correct, { game: this.def.id, recallGap: this.pack?.recallGap(w.id), practice: practice || (!correct && reviewed), assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
       if (!meet) {
         const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };

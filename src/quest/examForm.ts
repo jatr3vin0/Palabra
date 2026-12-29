@@ -60,11 +60,36 @@ function compatible(a: Item, b: Item) {
     && !(wa && wb && clash(wa, wb));
 }
 
-/** Every listening label must work as both an answer and a distractor.
- * A circular order supplies exactly two appearances as foil. The order
- * is drawn once per start, independently of the learner’s answers.
- * Resume reuses it, so reopening a question cannot eliminate a foil. */
-export function examForm(band: string, attempt: number, seed: number): Item[] {
+// Only the language compatibility of candidate pairs is static. Which
+// pairs appear together depends on the saved order and seed of this sitting.
+type Pair = { a: number; b: number; key: number };
+const tables = new Map<string, Map<number, Pair[]>>();
+function pairTable(key: string, items: Item[], groups: Map<string, number[]>) {
+  const cached = tables.get(key);
+  if (cached) return cached;
+  const table = new Map<number, Pair[]>(), n = items.length;
+  for (const ids of groups.values()) {
+    const ok = new Map(ids.map(i => [i,new Set(ids.filter(j => j !== i && compatible(items[i],items[j])))]));
+    for (const i of ids) {
+      const pairs: Pair[] = [];
+      for (const a of ok.get(i)!) for (const b of ok.get(i)!) {
+        if (a >= b || !ok.get(a)!.has(b)) continue;
+        const [x,y,z] = [i,a,b].sort((l,r) => l-r);
+        pairs.push({a,b,key:(x*n+y)*n+z});
+      }
+      table.set(i,pairs);
+    }
+  }
+  tables.set(key,table);
+  return table;
+}
+
+/** Two consecutive neighbours in a ring let a child identify the answer
+ * from earlier feedback. Draw unrelated compatible pairs instead. Restrict
+ * foils to labels that are also correct in this very skill and sitting, so
+ * remembering the previous form's green labels cannot isolate the answer.
+ * Keep the old draw only for resuming a saved version-two sitting. */
+export function examForm(band: string, attempt: number, seed: number, version = 3, order?: readonly number[]): Item[] {
   const bank = EXAMS[band].items;
   const items = attempt % 2 === 0 ? parallel(band, bank) : [...bank];
   const groups = new Map<string, number[]>();
@@ -76,6 +101,38 @@ export function examForm(band: string, attempt: number, seed: number): Item[] {
   });
   let state = seed;
   const next = (n: number) => Math.floor(((state = (Math.imul(1664525,state)+1013904223)>>>0)/4294967296)*n);
+  if (version >= 3) {
+    const table = pairTable(band + "/" + (attempt % 2), items, groups);
+    const used = new Set<number>(), shown = new Set<number>(), count = items.map(()=>0);
+    const original = [...items];
+    for (const i of order ?? table.keys()) {
+      const pairs = table.get(i);
+      if (!pairs) continue;
+      // The correction shows a green label even after a miss. Prefer
+      // foils whose answers have yet to be revealed. Keep the whole group
+      // possible, without a predictable last appearance or repeated board.
+      let total = 0, selected: Pair | undefined;
+      const weight = (j: number) => (shown.has(j) ? 1 : 5) * (count[j] < 4 ? 1 : 0);
+      for (const pair of pairs) {
+        if (used.has(pair.key)) continue;
+        const w = weight(pair.a) * weight(pair.b);
+        if (!w) continue;
+        total += w;
+        if (next(total) < w) selected = pair;
+      }
+      // If every compatible peer reached the limit, keep the recorded
+      // question and its peers. Never replace the rest of a parallel form.
+      selected ??= pairs.find(pair => !used.has(pair.key)) ?? pairs[0];
+      if (!selected) return [...bank];
+      const {a,b,key} = selected, it = original[i], row = [it,original[a],original[b]];
+      used.add(key);
+      shown.add(i);
+      count[a]++;
+      count[b]++;
+      items[i] = { ...it, options: row.map(t=>t.es!), meanings: it.meanings ? row.map(label) : undefined };
+    }
+    return items;
+  }
   for (const ids of groups.values()) {
     const source = ids.map(i=>items[i]);
     let found = false;

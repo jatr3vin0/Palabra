@@ -5,7 +5,21 @@
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path"), F = require("../scripts/inspect/family-year.cjs"), { createHash } = require("crypto");
 const R = path.join(__dirname, "approved/screens"), T = path.join(__dirname, "approved/screens.tsv"), W = path.join(process.env.QUALITY_DIR || path.join(__dirname, "../.quality"), "review/screens"), U = process.env.QUEST_URL || "http://127.0.0.1:8150/", E = JSON.parse(fs.readFileSync(path.join(__dirname, "expected/things.json"), "utf8"));
 const PAGES = ["title", "map:0", "map:20", "map:40", "settings", "album", "missions", "shop", "forge", "daily", "world", "teach", "letter", "league", "parent", "chest:camp", "visitor:mercader", "village:0", "village:2", "palace", "station:0", "station:12"], ROADS = [1, 5, 10, 15, 22, 30, 33, 40], NAMES = [...PAGES, ...E.games.map((g) => "game:" + g), ...ROADS.map((k) => "road:" + k)];
-const SIZE = { p: [393, 750], l: [741, 323] }, [, , cmd, what, ...rest] = process.argv, table = () => new Map((fs.existsSync(T) ? fs.readFileSync(T, "utf8").split("\n") : []).filter((l) => l && l[0] !== "#").map((l) => [l.split("\t")[0], l.split("\t")])), file = (n) => n.replace(":", "-") + ".webp", mark = (f) => createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 12);
+const SIZE = { p: [393, 750], l: [741, 323] }, [, , cmd, what, ...rest] = process.argv, file = (n) => n.replace(":", "-") + ".webp", mark = (f) => createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 12);
+
+function table() {
+  const rows = new Map();
+  for (const line of (fs.existsSync(T) ? fs.readFileSync(T,"utf8") : "").split("\n")) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const fields = line.split("\t"), id = fields[0];
+    if (rows.has(id) || fields.length < 5 || fields.slice(0,5).some(s => !s.trim())) {
+      console.log("LOOK incomplete or duplicate approval for",id);
+      process.exit(3);
+    }
+    rows.set(id, fields);
+  }
+  return rows;
+}
 
 async function open(p, name, wait = 4200) { // the page as a child meets it; all time is made by hand
   const [k, v] = name.split(":"); await p.goto(U + "favicon.png"); await p.evaluate(() => { sessionStorage.T0 = String(Date.UTC(2027, 0, 9, 16)); sessionStorage.seed = "7"; localStorage.clear(); }); await p.goto(U); for (let i = 0; i < 300 && !(await p.evaluate(() => !!window.__quest)); i++) await p.waitForTimeout(50);
@@ -30,7 +44,7 @@ const compare = async ([a, z]) => { // two pictures as a grid of 1,000 soft spot
   if (cmd === "accept") { const by = rest[rest.indexOf("--by") + 1], saw = rest[rest.indexOf("--saw") + 1]; if (!rest.includes("--by") || !rest.includes("--saw") || !by || !saw) { console.log("say who looked (--by) and what was seen (--saw)"); process.exit(2); }
     const t = table(), list = what === "all" ? fs.readdirSync(W).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5)) : what.split(",").map((n) => n.replace(":", "-")); fs.mkdirSync(R, { recursive: true }); for (const n of list) { const f = path.join(W, n + ".webp"); if (!fs.existsSync(f)) { console.log("there is no new picture of", n); process.exit(2); } fs.copyFileSync(f, path.join(R, n + ".webp")); t.set(n, [n, mark(f), new Date().toISOString().slice(0, 10), by, saw]); }
     fs.writeFileSync(T, "#screen\tfingerprint\tday\twho\twhat was seen\n" + [...t.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((r) => r.join("\t")).join("\n") + "\n"); console.log(list.length, "approved"); return; }
-  const v = what === "l" ? "l" : "p", names = process.env.NAMES ? process.env.NAMES.split(",") : NAMES, { b, out } = await shoot(v, names), p = await b.newPage(), t = table(); let bad = 0; const look = [];
+  const t = table(), v = what === "l" ? "l" : "p", names = process.env.NAMES ? process.env.NAMES.split(",") : NAMES, { b, out } = await shoot(v, names), p = await b.newPage(); let bad = 0; const look = [];
   const refOf = (id) => { const f = path.join(R, file(id)); return fs.existsSync(f) && t.get(id.replace(":", "-"))?.[1] === mark(f) ? "data:image/webp;base64," + fs.readFileSync(f).toString("base64") : null; }, MOST = +(process.env.MOST || 0.2);
   // the little demonstration at the start of a game comes and goes: a picture taken just when it leaves looks different. Such a game is taken twice more, a moment earlier and a moment later, and the most similar one counts
   for (const wait of [3600, 5000]) { const again = []; for (const n of names.filter((n) => n.startsWith("game:"))) { const r = out.get(n), old = refOf(`${n}-${v}`); if (r?.png && !r.err && old) { r.off ??= (await p.evaluate(compare, [old, "data:image/png;base64," + r.png])).off; if (r.off > MOST) again.push(n); } }

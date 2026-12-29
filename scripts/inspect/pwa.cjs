@@ -1,6 +1,7 @@
 // THE INSPECTOR for the app on the home screen: is it installable, does it start and play without signal, does a better recording reach a player who has the old one?
 //   node scripts/inspect/pwa.cjs <folder of a built site with scripts/pwa/add.sh> [port]
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"); const D = path.resolve(process.argv[2]), PORT = +(process.argv[3] || 8190);
+const { identify, controlled, buildId } = require("./independent-a/controller.cjs");
 const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".webp": "image/webp", ".png": "image/png", ".mp3": "audio/mpeg" };
 const srv = http.createServer((q, r) => { let f = path.join(D, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html"; fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": type[path.extname(f)] || "application/octet-stream", "Cache-Control": "no-cache" }); r.end(b); }); }).listen(PORT);
 let bad = 0; const say = (n, ok, x = "") => { if (!ok) bad++; console.log(`${ok ? "ok  " : "BAD "} ${n} ${x}`); };
@@ -20,8 +21,14 @@ let bad = 0; const say = (n, ok, x = "") => { if (!ok) bad++; console.log(`${ok 
   await p.evaluate(() => { __quest.closeAll(); __quest.play("selva", undefined, undefined, 3); }); await wait(4000); say("a game never opened before does not break without signal", !errs.length, errs[0] ?? "");
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
   // a better recording, a new build
-  const f = path.join(D, "voice-clips", clip), old = fs.readFileSync(f), file = (q, r) => { let g = path.join(D, decodeURIComponent(q.url.split("?")[0])); if (g.endsWith("/")) g += "index.html"; fs.readFile(g, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": type[path.extname(g)] || "application/octet-stream", "Cache-Control": "no-cache" }); r.end(b); }); };
-  fs.unlinkSync(f); fs.writeFileSync(f, Buffer.concat([old, Buffer.from("NEW")])); execFileSync("bash", [path.join(__dirname, "../pwa/add.sh"), D]); down = false; srv.removeAllListeners("request"); srv.on("request", file); await x.setOffline(false);
-  await p.reload(); await up(); await p.waitForFunction(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); return !r.installing && !r.waiting; }, null, { timeout: 15000 }); await wait(800); await p.reload(); await up(); const n = await p.evaluate(async (f) => (await (await fetch("/voice-clips/" + f)).arrayBuffer()).byteLength, clip); say("a better recording reaches the player", n === old.length + 3, `${old.length} → ${n}`); fs.unlinkSync(f); fs.writeFileSync(f, old);
+  const f = path.join(D, "voice-clips", clip), old = fs.readFileSync(f), file = (q, r) => { let g = path.join(D, decodeURIComponent(q.url.split("?")[0])); if (g.endsWith("/")) g += "index.html"; fs.readFile(g, (e, b) => { if (e) { r.writeHead(404); return r.end(); } if (g === path.join(D, "sw.js")) b = identify(b); r.writeHead(200, { "Content-Type": type[path.extname(g)] || "application/octet-stream", "Cache-Control": "no-cache" }); r.end(b); }); };
+  const replacement = Buffer.concat([old, Buffer.from("NEW")]);
+  fs.unlinkSync(f); fs.writeFileSync(f, replacement); execFileSync("bash", [path.join(__dirname, "../pwa/add.sh"), D]); down = false; srv.removeAllListeners("request"); srv.on("request", file); await x.setOffline(false);
+  await p.reload(); await up(); await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+  await controlled(p, buildId(fs.readFileSync(path.join(D, "sw.js"))));
+  await p.reload(); await up();
+  const received = Buffer.from(await p.evaluate(async f => Array.from(new Uint8Array(await (await fetch("/voice-clips/" + f)).arrayBuffer())), clip));
+  say("a better recording reaches the player", received.equals(replacement), `${old.length} → ${received.length}`);
+  fs.unlinkSync(f); fs.writeFileSync(f, old);
   say("no errors on the way", !errs.length, errs.slice(0, 2).join(" | ")); console.log(`PWA: ${bad} with something to look at`); await b.close(); srv.close(); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log("BROKE", String(e).slice(0, 500)); process.exit(1); });

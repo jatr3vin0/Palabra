@@ -1,0 +1,34 @@
+// SECOND LOOK AT THE RUNNER (final review of Codex A's fifth pass, 29 Dec 2026): other tricks than A's own controls. Each one tries to get a GREEN or a lower number for something that was not checked. On a copy; nothing of the game is touched.
+//   node scripts/final/challenge-runner.mjs
+import fs from "node:fs"; import { spawnSync } from "node:child_process"; import { tmpdir } from "node:os"; import { join, resolve } from "node:path";
+const dir = fs.mkdtempSync(join(tmpdir(), "pal-second-")), at = (f) => join(dir, f), read = (f) => fs.readFileSync(at(f), "utf8"), write = (f, s) => { fs.mkdirSync(join(at(f), ".."), { recursive: true }); fs.writeFileSync(at(f), typeof s === "string" ? s : JSON.stringify(s)); };
+const run = (o, extra = {}) => { const r = spawnSync(process.execPath, ["quality/run.mjs", ...o], { cwd: dir, encoding: "utf8", timeout: 60000, env: { ...process.env, CI: "", QUALITY_DIR: at("work"), QUALITY_EXPECTED: at("quality/expected"), QUALITY_CHECKS: "", GITHUB_STEP_SUMMARY: "", ...extra } }); return { code: r.status, text: (r.stdout + r.stderr).trim() }; };
+let bad = 0, n = 0; const say = (ok, what, r) => { n++; if (!ok) bad++; console.log(ok ? "ok  " : "BAD ", what, ok ? "" : `exit ${r.code}: ${r.text.slice(-300)}`); };
+const T = "quality/expected/checks.json", P = "quality/probe.mjs", probe = (more = "", cmd = "node trial.cjs") => write(P, `export const games=()=>[],roads=()=>[];export const checks=[{id:"real",area:"tests",uses:[],when:["always"],mode:"quick",cmd:${JSON.stringify(cmd)},limit:20${more}}]`), real = (cases, o = {}) => run(["quick", "--only", "real", "--fresh"], { QUALITY_CHECKS: at(P), ...o });
+try {
+  fs.cpSync("quality", at("quality"), { recursive: true }); for (const f of ["node_modules", "src", "public", "tsconfig.json", "package.json", "docs"]) fs.symlinkSync(resolve(f), at(f)); fs.mkdirSync(at("scripts")); write(".gitignore", "work/\n");
+  for (const a of [["init", "-q"], ["add", "quality", ".gitignore"], ["-c", "user.name=f", "-c", "user.email=f@example.invalid", "commit", "-qm", "f"]]) spawnSync("git", a, { cwd: dir });
+  const list = (cases) => write(T, { games: [], checks: { quick: ["real"], full: [], deep: [] }, cases: { real: cases } }); probe(); write("trial.cjs", 'console.log("ok one\\nok two")');
+  list(2); say(real().code === 0, "control: two of two is green", real());
+  for (const [what, v] of [["the text \"1\"", "1"], ["1.5", 1.5], ["minus 1", -1], ["null", null], ["a list", [1]]]) { list(v); const r = real(); say(r.code !== 0, `an expected number that is ${what} never makes a green`, r); }
+  list(3); { const r = real(); say(r.code === 2 && /2 cases done, 3 expected/.test(r.text), "two of three is not complete", r); }
+  list(2); write("trial.cjs", 'console.log("ok one\\nok two\\nFAULT behind the good ones")'); { const r = real(); say(r.code === 1, "a fault behind enough good lines is red although the program ends with 0", r); }
+  write("trial.cjs", 'console.log("ok one\\nok two"); process.kill(process.pid, "SIGKILL")'); { const r = real(); say(r.code !== 0, "killed after its last good line", r); }
+  write("trial.cjs", 'console.log("ok one\\nok two"); setTimeout(() => { throw Error("late") }, 50)'); { const r = real(); say(r.code === 1, "an error after the last good line", r); }
+  fs.rmSync(at("trial.cjs")); { const r = real(); say(r.code !== 0, "its file is gone", r); }
+  write("trial.cjs", 'console.log("ok one\\nok two")'); probe(',inputs:["quality/helper"]'); { const r = real(); say(r.code !== 0, "a check that names an input which does not exist (a slip of the pen would protect nothing)", r); }
+  write("quality/helper/one.txt", "a"); probe(',inputs:["quality/helper"]'); const warm = () => run(["quick", "--only", "real"], { QUALITY_CHECKS: at(P) }); warm(); { const a = warm(); write("quality/helper/two.txt", "new"); const b = warm(); say(/same version/.test(a.text), "control: nothing changed, the old result is used", a); say(!/same version/.test(b.text), "a NEW file in an input folder makes the old result invalid", b); }
+  { warm(); const f = fs.readdirSync(at("work/evidence")).find((x) => /^real/.test(x)); const e = JSON.parse(read("work/evidence/" + f)); write("work/evidence/" + f, { ...e, cases: 1 }); const r = warm(); say(!/same version/.test(r.text), "a kept result with fewer cases is not used", r); write("work/evidence/" + f, { ...e, key: "0".repeat(e.key.length) }); const q = warm(); say(!/same version/.test(q.text), "a kept result of another version is not used", q); write("work/evidence/" + f, "{half"); const z = warm(); say(z.code === 0 && !/same version/.test(z.text), "a damaged kept result is played again", z); }
+  // ---- parts of several computers
+  probe(); const v = { commit: "c", source: "s", suite: "q", program: "p", pictures: "i", sounds: "o", sounds_: "o", engine: "e", webkit: true }, part = (name, k, ids, o = {}) => write(`parts/${name}/report.json`, { mode: "full", shard: `${k}/2`, planned: ids, results: ids.map((id) => ({ id, status: "PASS", cases: 2, want: 2, seconds: 1, bad: [] })), version: v, seconds: 1, note: [], ...o });
+  const merge = () => run(["merge", ...fs.readdirSync(at("parts")).map((d) => "parts/" + d)], { QUALITY_CHECKS: at(P) }), clean = () => fs.rmSync(at("parts"), { recursive: true, force: true });
+  part("a", 1, ["real"]); part("b", 2, ["two"]); write(T, { games: [], checks: { quick: ["real"], full: ["two"], deep: [] }, cases: { real: 2, two: 2 } }); { const r = merge(); say(r.code === 0, "control: two whole parts together are green", r); }
+  clean(); part("a", 1, ["real"]); { const r = merge(); say(r.code !== 0, "one of two parts is missing", r); }
+  clean(); part("a", 1, ["real"]); part("b", 1, ["real"]); { const r = merge(); say(r.code !== 0, "the same part twice instead of both", r); }
+  clean(); part("a", 1, ["real"]); part("b", 2, ["two"], { version: { ...v, sounds_: "other recordings" } }); { const r = merge(); say(r.code !== 0, "two parts with different recordings", r); }
+  clean(); part("a", 1, ["real"]); part("b", 2, ["two"], { changedMeanwhile: "site" }); { const r = merge(); say(r.code !== 0, "a part whose program changed while it was tested", r); }
+  clean(); part("a", 1, ["real"]); part("b", 2, ["two"], { results: [] }); { const r = merge(); say(r.code !== 0, "a part without results", r); }
+  clean(); part("a", 1, ["real"]); part("b", 2, ["two"], { results: [{ id: "two", status: "PASS", cases: 0, want: 2, seconds: 1, bad: [] }] }); { const r = merge(); say(r.code !== 0, "a part that says PASS with no case at all", r); }
+  clean(); part("a", 1, ["real"]); part("b", 2, ["two"], { version: { ...v, webkit: false, engine: "Chromium only" } }); { const r = merge(); say(r.code !== 0, "one part without the Safari engine", r); }
+} finally { fs.rmSync(dir, { recursive: true, force: true }); }
+console.log(`runner challenged: ${n} tricks, ${bad} worked`); process.exit(bad ? 1 : 0);

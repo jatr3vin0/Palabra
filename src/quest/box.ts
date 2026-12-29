@@ -91,28 +91,41 @@ export async function tx<T>(mode: IDBTransactionMode, f: (o: IDBObjectStore) => 
     if (turn || Date.now() >= end) { sure?.(false); return undefined; }
   }
 }
+/** Reads, and goes on writing in the same step. A step that ran out of time is over, but Safari may still deliver the answer, and what is written then falls into the void with an error
+ * (seen in the iPhone's engine on a very slow computer, 29 Dec 2026). The step is given up as a whole, exactly as the browser does, only quietly: `tx` tries it again. */
+export function after<T>(r: IDBRequest<T>, go: (v: T) => void): void {
+  r.onsuccess = () => { try { go(r.result); } catch { try { r.transaction?.abort(); } catch { /* it is over already */ } } };
+}
 let line: Promise<unknown> = Promise.resolve(), full: (() => void) | null = null, refused = false, told = false;
-const queued = new Set<string>();
+// A queued single-key move must never pick up one part of a later group.
+const queued = new Map<string, { value: string | undefined }>();
 /** Everything that lies in the second room has been read in this visit: only then may something there be written over without a look at it. */
 let read = false;
 /** Short and good enough to tell two entries apart. */
 export const mark = (s: string | null): string => { if (s === null) return ""; let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; } return `${s.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`; };
 /** Whose game an entry belongs to (keep.ts sets it): what an erased game left behind is never used again. And whether this window may still write. */
 let kidOf: (k: string) => string | undefined = () => undefined, may: (k: string) => boolean = () => true;
-export function rules(kid: typeof kidOf, ok: typeof may): void { kidOf = kid; may = ok; }
+let stored: (keys: Iterable<string>) => void = () => {};
+export function rules(kid: typeof kidOf, ok: typeof may, committed: typeof stored): void {
+  kidOf = kid; may = ok; stored = committed;
+}
 /** Brings the second room up to date with `over`; several changes of one entry in a row are one step. */
 function move(k: string, again = 0): void {
-  if (queued.has(k)) return; queued.add(k);
+  const prior = queued.get(k);
+  if (prior) { prior.value = over.get(k); return; }
+  const edit = { value: over.get(k) };
+  queued.set(k, edit);
   line = line.then(async () => {
-    queued.delete(k); const v = over.get(k), l = small(); let ok = false, there: string | null = null; try { there = l?.getItem(k) ?? null; } catch { /* */ }
-    if (v !== undefined && !may(k)) return; // another window has gone on with this game
+    queued.delete(k); const v = edit.value, l = small(); let ok = false, there: string | null = null; try { there = l?.getItem(k) ?? null; } catch { /* */ }
+    if (!may(k)) return; // another window has gone on with this game
     await tx("readwrite", (o) => {
       if (v === undefined) { o.delete(SIGN + k); o.delete(WAS + k); return; }
       const lay = () => { o.put(v, SIGN + k); const w: Was = { h: mark(there), kid: kidOf(k) }; o.put(w, WAS + k); };
-      if (read) lay(); else { const r = o.get(SIGN + k) as IDBRequest<string | undefined>; r.onsuccess = () => { if (typeof r.result === "string" && r.result.length * 0.7 > v.length) o.put(r.result, KEPT + k); lay(); }; }
+      if (read) lay(); else { after(o.get(SIGN + k) as IDBRequest<string | undefined>, (was) => { if (typeof was === "string" && was.length * 0.7 > v.length) o.put(was, KEPT + k); lay(); }); }
     }, (y) => { ok = y; }, 20000);
+    if (ok && v !== undefined) stored([k]);
     try { if (ok && v !== undefined && over.has(k)) { if (l && l.getItem(k) === there) l.removeItem(k); l?.setItem(MORE, "01"); } } catch { /* not even one letter fits: then `fill` looks anyway */ }
-    if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.has(k)) move(k, again + 1); }, 4000 * (again + 1)); }
+    if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.get(k) === v) move(k, again + 1); }, 4000 * (again + 1)); }
   });
 }
 /** Drop the recovery note only when every part is durable. A newer event
@@ -138,20 +151,26 @@ export function clearWhenStored(noteKey: string, raw: string, entries: Map<strin
  * here too. Event callers need to read their own changes immediately. */
 export function bundle(entries: Map<string, string | null>, restore?: {
   kid: string | undefined; archive: (o: IDBObjectStore) => void;
+}, event?: {
+  current: () => boolean; finish: () => void; retryLocal: () => boolean;
 }, again = 0): Promise<boolean> {
   const l = small();
+  const current = () => (!event || event.current()) && [...entries.keys()].every(may);
   const failed = () => {
-    if (!restore) {
+    if (!restore && current()) {
+      // The local recovery note may fit again, even while the database
+      // is still unavailable. Retry it only after the transaction aborts.
+      if (event?.retryLocal()) { stored(entries.keys()); return true; }
       if (full && !told) { told = true; full(); } else refused = true;
       if (again < 5) window.setTimeout(() => {
-        if ([...entries].every(([k,v]) => over.get(k) === v && may(k))) void bundle(entries, undefined, again + 1);
+        if (current()) void bundle(entries, undefined, event, again + 1);
       }, 4000 * (again + 1));
     }
     return false;
   };
   if (!restore) for (const [k,v] of entries) if (v !== null) over.set(k,v);
   const task = line.then(async () => {
-    if ([...entries.keys()].some(k => !may(k))) return false;
+    if (!current()) return false;
     const wasEmpty = note() === "empty";
     try { if (wasEmpty) l?.setItem(MORE, "01"); } catch { return failed(); }
     const previous = new Map<string, string | null>();
@@ -182,6 +201,8 @@ export function bundle(entries: Map<string, string | null>, restore?: {
       }
       return failed();
     }
+    event?.finish();
+    stored(entries.keys());
     for (const [k, v] of entries) {
       if (restore) { if (v === null) over.delete(k); else over.set(k, v); }
       try { if (l?.getItem(k) === previous.get(k)) l?.removeItem(k); } catch { /* was| records the old value */ }

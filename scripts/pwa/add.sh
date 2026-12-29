@@ -4,9 +4,23 @@ set -euo pipefail; H="$(cd "$(dirname "$0")" && pwd)"; D="$1"; cp "$H/app.webman
 node - "$H" "$D" <<'N'
 const fs=require("fs"),path=require("path"),[,,H,D]=process.argv,crypto=require("crypto");
 const files=["/","/app.webmanifest","/icons/icon-192.png",...fs.readdirSync(path.join(D,"assets")).map(f=>"/assets/"+f)];
+// Let the browser verify complete scripts and styles on installation and
+// on explicit retries. A partial JS response can still be a nonempty 200.
+const integrity=Object.fromEntries(files.filter(f=>/\.(?:js|css)$/.test(f)).map(f=>
+  [f,"sha256-"+crypto.createHash("sha256").update(fs.readFileSync(path.join(D,f))).digest("base64")]));
 const build=crypto.createHash("sha1").update(files.join()+fs.readFileSync(path.join(D,"voice-clips/manifest.json"))+Date.now()).digest("hex").slice(0,10);
-fs.writeFileSync(path.join(D,"sw.js"),fs.readFileSync(path.join(H,"sw.js"),"utf8").replace("@@BUILD",build).replace("@@FILES",JSON.stringify(files)));
+fs.writeFileSync(path.join(D,"sw.js"),fs.readFileSync(path.join(H,"sw.js"),"utf8").replace("@@BUILD",build).replace("@@FILES",JSON.stringify(files)).replace("@@INTEGRITY",JSON.stringify(integrity)));
 const p=path.join(D,"index.html");let h=fs.readFileSync(p,"utf8").replace(/<link rel="manifest"[^>]*>/,"").replace("/icons/icon-192.png\" />","/icons/apple-180.png\" />");
-h=h.replace("</head>",'  <link rel="manifest" href="/app.webmanifest" />\n    <script>/* The page keeps its own program at once: if the signal goes before the rest of an update has arrived, what he is playing now still opens. */if("serviceWorker" in navigator)addEventListener("load",()=>{const s=navigator.serviceWorker;s.register("/sw.js").catch(()=>{});if(s.controller)caches.open("shell-@@B").then(c=>document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(t=>c.match(t.src||t.href).then(h=>h||c.add(t.src||t.href)).catch(()=>{}))).catch(()=>{})})</script>\n  </head>'.replace("@@B",build));fs.writeFileSync(p,h);
+// Give retries the exact lazy module URL without preloading it or depending on resource timings.
+// Keep the whole address "/assets/..." here: sw.js counts every /assets file named in the page as part of the program. So a new page is shown only when the road file has arrived too, and an upload that is
+// only half there leaves the child the whole old game (with the bare name the new game opened and its roads did not: scripts/final/restore-road.mjs update, 29 Dec 2026).
+const road=files.find(f=>/^\/assets\/road\.gen-[\w-]+\.js$/.test(f));
+h=h.replace(/<meta name="palabra-road"[^>]*>/g,"");
+if(road)h=h.replace("</head>",'<meta name="palabra-road" content="'+road+'" />\n  </head>');
+// The previous worker sees this page before the new worker activates.
+// Keep the digest next to its URL even when rebuilding an existing site.
+h=h.replace(/(?:integrity="sha256-[^"]+" )?((?:src|href)="(\/assets\/[\w.-]+)")/g,
+  (all,attr,url)=>integrity[url]?'integrity="'+integrity[url]+'" '+attr:all);
+h=h.replace("</head>",'  <link rel="manifest" href="/app.webmanifest" />\n    <script>/* The page keeps its own program at once: if the signal goes before the rest of an update has arrived, what he is playing now still opens. */if("serviceWorker" in navigator)addEventListener("load",()=>{const s=navigator.serviceWorker;s.register("/sw.js").catch(()=>{});if(s.controller)caches.open("shell-@@B").then(c=>document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(t=>c.match(t.src||t.href).then(h=>h||c.add(new Request(t.src||t.href,{integrity:t.integrity}))).catch(()=>{}))).catch(()=>{})})</script>\n  </head>'.replace("@@B",build));fs.writeFileSync(p,h);
 console.log("app: build",build,files.length,"files in the shell");
 N

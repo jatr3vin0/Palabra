@@ -99,6 +99,8 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 
 ## 4. The learning engine (`srs.ts`)
 
+**Learning review, 29 Dec 2026** (all three rounds joined, [report](LEARNING-REPAIRS.md#third-pass-requested-by-the-owner)). Rules: the action a child was taught comes back as exactly this action. Time counts since the last exposure of any kind, help and corrections included. Fast repetitions earn play progress, never a second proof of memory. An exam already begun keeps its buttons; a new one draws neighbours whose answers were not shown yet. A flip that was used is used up. Checks: `learning-evidence`, `learning-scenes`.
+
 - Per-word card, boxes 0–7, gaps `[1m, 10m, 1d, 3d, 7d, 16d, 35d, 90d]`, mastered at box 5. Box 0 needs 2 correct. Assisted (hinted) answers never count. Promotion only when due.
 - **Wrong:** drops 2 boxes, returns in ~1 min, lapses++ (keeps coming until passed repeatedly).
 - **Stages:** 0 new (picture + sound, no text) → 1 listen → 2 picture+word → 3 word⇄English. "Meet" answers at stage 0 don't score, they only `markSeen`.
@@ -603,6 +605,8 @@ The whole job: `docs/CODEX-PATHS.md` on `codex-paths-app`; the text the owner pa
 What we know since then (rules, do not lose them):
 - **A finding is done only when somebody has looked at the result.** "Docena" had been painted again and was ticked, but the new carton had eight eggs. Every picture that is painted again gets its line in `scripts/pics/looked.tsv`; `word_check.py --strict` counts a changed picture without that line as not done.
 - **Every recording is listened to from the first to the last sound** (`scripts/voice-f5/listen.py`; what was heard is kept in `heard.jsonl`, new or changed recordings are listened to again by themselves). It finds a swallowed last vowel ("derech"), a missing first consonant ("engo") and a leftover sound before the first word. Whisper alone writes the whole word and hears nothing wrong. The file edge itself can hide a sound: before anything is called wrong it is heard a second time with silence around it. To be made again: `again.py`, `trim_front.py`.
+- **The first vowel of a line is listened to as well** (29 Dec 2026, about 180 lines). F5 stumbles over a capital with an accent and over a lone "Y": "Él es" came out as "ol es", "Y pasando" as "o pasando", "empuja" as "impuja". `f5_clips.py` `say()` gives F5 "El", "último", "i" instead (for the voice only, never on the screen); `sounds.py` `front()` names every line that begins with another vowel.
+- **The loudness of a recording is measured once** and kept with the fingerprint of its bytes (`scripts/voice-f5/loudness.json`, written by `scripts/check-voice-clips.py`; commit it together with new recordings).
 - **A sentence with a gap ("David … pan en casa.") is recorded as two pieces with 0.7 s of real silence between them;** F5 fills a written "…" with a stray vowel.
 - **A recording keeps its name when it is made again**, so an installed game must ask the site whether the file has changed; the browser alone hands out its own old copy (`scripts/pwa/sw.js`, test `scripts/inspect/new-recording.cjs`).
 - **Arma la Frase:** the English under a piece is the piece in this sentence, not the first meaning of the word ("No hay" = there is no). The hand-written ones: `scripts/link/frases.txt`, checked by `frases.py`.
@@ -615,7 +619,13 @@ What we know since then (rules, do not lose them):
 - **Written answers (`draw.ts`).** Letters never under 9 real pixels, a word never off the glass, and where two neighbours have no room one steps up and the other down; who stepped out still belongs to its row, else both tremble. Prove it with the longest meanings of the bank (`plates-long-p`, `plates-long-l`), not only with a mixture.
 - **Pages that can become a line longer measure themselves** (`fitRow.ts`, `Help.tsx`): letters are a little wider in the engine of the iPhone than in Chromium, so a page that fits "exactly" does not fit there.
 - **A download that is lost once is asked for again by itself** (`paths/link.ts`), before another game takes the place of the road.
+- **A lost program part is asked for under a new address** (`?again=`): some browsers never ask a second time for a module that failed.
+- **What is won and what was learned are saved in one go, the words first** (`QuestApp.tsx` `settle()`): a phone that dies on the result must not forget the words.
+- **The second store may answer late.** After every wait `box.ts` `after()` looks whether the step is still open before it writes.
+- **A test waits for an answer, never for a promise.** `waitForFunction(async …)` or one that returns a promise is always "yes"; the registry check refuses it. A simulated player must do what a child would do: tap again when the finger is shown again.
 - **Two windows, a full phone, a store that refuses** (`docs/ENGINEERING-A.md`): every write has its own mark, so an old window never puts old coins back; a restore is only called done when it was really written; what is said on one page stops when he leaves it.
+- **What the word says and where it stands must agree** (29 Dec 2026, `draw.ts` `sided`, `sidedSpots`, `isNumber`). "derecha" stands on the right and "izquierda" on the left wherever answers lie side by side; "sube" and "arriba" on top where they are stacked; beside a number word stands no other number. A game that places its plates itself uses `sidedSpots`, a game that turns its plates round asks `round.sides` first. Checks: `direction-sides`, `sides-*`, `numbers-*`.
+- **The thing that is meant is the biggest thing in the picture** ("piedra" was a hand with a pebble). Before a picture is approved: what would a child of five call it, at the size of the card?
 - **Small signs are not word cards.** The word card of "ojo" is a grey head with an arrow; as small as a button it looked like a duck. Signs for buttons are chosen in `scripts/art/emo.txt` (`raw:own_ojo` = a painting of its own) and looked at in the size of the button. After `emo.py` always `scripts/inspect/road-fingerprints.py`, otherwise the game refuses the sheet and shows the emoji of the phone (`picture-prints` watches it).
 - **Tests on all computers alike:** the same letters (`quality/fonts.conf`), the speed test measures the computer first, and a check talks only to the program under test (`QUEST_URL`, `BUILD`), never to a fixed port.
 - **Checks.** One list of everything: `quality/checks.mjs`, run by `node quality/run.mjs full` (§11b); a check that did not run is never called good. A check must end with code 1 when something is wrong; prove it with `scripts/inspect/test-4/mislead.cjs`.
@@ -777,3 +787,15 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 ### Independent engineering branch, 29 December 2026
 
 The proposed save, input and offline changes are described in [Engineering A](ENGINEERING-A.md). Keep the two quality proposals separate for review. When taking the loading guard, also take the simulator change in scripts/qa/game-contract.cjs, which advances the loading cover with the frame clock stopped. Claude owns integration and release acceptance.
+
+### Independent engineering follow-up for review
+
+The [third round](ENGINEERING-A.md) starts at 53425c90. The proposed changes protect stale player choices, pending rewards, backup ownership and offline delivery. The [evidence](independent-a-evidence/round3.md) covers the real controller handoff and includes a separate quality patch for the branch that already contains the first two reviews. Claude owns integration and release acceptance.
+
+### Independent engineering handoff, 29 December 2026
+
+The [handoff report](ENGINEERING-A.md) supersedes the earlier integration instructions. The shared review branch at `759833c1` includes the save and installed-update repairs through `63588e39`. Keep the build’s script and style integrity attributes. The separate quality proposal `26f16ad8` requires 18 historical save migrations in addition to the 40 other update checks, isolates storage inspection from application startup and verifies a saved parent PIN by reopening the report. See the [evidence](independent-a-evidence/handoff.md).
+
+### Fifth independent engineering review, 29 December 2026
+
+The [fifth handoff](ENGINEERING-A.md) covers only the changes after `589442bd`, which already includes the prior A and B work. Review the parent restore correction `387946ed` and road retry `3ceef6a5` with separate testing proposals `5f5e7c7c` and `5225c28b`. Keep the generated road script address with its lazy loader. The revised family checks count 73 ordered checkpoints per phone. See the [browser and test evidence](independent-a-evidence/fifth.md). This work is proposed on `codex-independent-A`. Claude retains integration, recording review and release acceptance.

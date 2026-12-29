@@ -7,7 +7,7 @@ import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
-import { backdrop, clamp, txt } from "../draw";
+import { backdrop, clamp, sidedSpots, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 
@@ -148,6 +148,7 @@ export const barriles: GameDef = mission({
         const other = (target + 1 + Math.floor(Math.random() * (lv.length - 1))) % lv.length;
         [lv[target], lv[other]] = [lv[other], lv[target]];
       }
+      lv.splice(0, lv.length, ...sidedSpots(lv, (l) => GY[l], rd.options.map((w: Word) => w.es), true)); // "sube" and "arriba" on the highest floor
       prizes = rd.options.map((w: Word, i: number) => ({
         w,
         L: lv[i],
@@ -1583,7 +1584,7 @@ export const comando: GameDef = mission({
       missed = false;
       rd = ctx.round(level === 1 ? 3 : 4);
       // Change the physical patrol order, leaving the engine round intact.
-      shift = repeats >= 2 && rd.options.indexOf(rd.target) === lastSlot
+      shift = !rd.sides && repeats >= 2 && rd.options.indexOf(rd.target) === lastSlot
         ? 1 + Math.floor(Math.random() * (rd.options.length - 1)) : 0;
       queued = false;
       read = 3.2;

@@ -201,6 +201,11 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         }
       }
     }
+    // The train first shows and says its sentence on a card (Meet.tsx, SentenceCard). No key counts until it closes by itself.
+    for (let n = 0; !realtime && !window.fam?.run && document.body.dataset.palHelp === "sentence"; n++) {
+      if (n > 300) throw Error("The sentence card never closes " + id);
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
     draw();
     let expected;
     let penalties = 0,

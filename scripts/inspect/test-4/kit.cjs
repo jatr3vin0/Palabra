@@ -3,7 +3,7 @@
 //  - ledger(): what is REALLY stored for every player, read from a page of the origin on which the game does not run.
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
 const [WW, HH] = (process.env.SIZE || "393x750").split("x").map(Number); // SIZE=750x393: the same checks sideways or on a small phone
-const PORT = +(process.env.PORT4 || 8214), ROOT = path.resolve(__dirname, "../../.."), DIST = process.env.BUILD || path.join(ROOT, "dist-quest"), EVID = path.join(ROOT, "docs/test-evidence-4");
+const PORT = +(process.env.PORT4 || 8214), ROOT = path.resolve(__dirname, "../../.."), DIST = process.env.BUILD || path.join(ROOT, "dist-quest"), EVID = process.env.SHOTS || path.join(ROOT, "docs/test-evidence-4");
 const TYPE = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2", bin: "application/octet-stream" };
 const SK = "palabra.quest.save.v1", MK = "palabra.quest.mastery.v1", EK = "palabra.quest.engage.v1";
 /** The same rules as dist-quest/_headers (written by scripts/build-static.sh for the released site). */
@@ -32,7 +32,7 @@ const clock = () => { const R = Date; let off = +(/(?:^|; )t4=(-?\d+)/.exec(docu
 const watch = () => { window.__errs = []; addEventListener("error", (e) => { if (e.message) __errs.push(e.message); }); addEventListener("unhandledrejection", (e) => { const m = String(e.reason?.message ?? e.reason); if (!/NotAllowed|abort|play\(\)|interrupted/i.test(m)) __errs.push("promise: " + m); }); };
 async function phone(s, o = {}) {
   const b = await launch(), x = await b.newContext({ viewport: { width: WW, height: HH }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: "block", ...o }); await x.addInitScript(clock); await x.addInitScript(watch); if (o.init) await x.addInitScript(o.init); x.setDefaultNavigationTimeout(90000);
-  x.setDefaultTimeout(30000); x.site = s; return x;
+  x.setDefaultTimeout(30000); x.site = s; x.withWorker = o.serviceWorkers === "allow"; return x;
 }
 /** Opens the app like a person does; ends when the game or "¿Quién juega?" is there. */
 async function open(x, p) { p ??= await x.newPage(); await p.goto(x.site.url); await ready(p); return p; }
@@ -41,7 +41,20 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Title: chooses a pilgrim with the finger. */
 async function begin(p, who = "boy") { await p.locator(`[data-pilgrim=${who}]`).tap(); await p.locator(".pal-start .pal-next").tap(); await p.waitForFunction(() => !document.querySelector("[data-pilgrim]")); }
 /** A bare page of the origin (no game): for reading and preparing the storage. */
-async function bare(x) { const p = await x.newPage(); await p.goto(x.site.url + "favicon.png"); return p; }
+async function bare(x) {
+  const p = await x.newPage(), url = x.site.url + "favicon.png";
+  if (x.withWorker) {
+    // Every navigation, even /favicon.png, can launch the installed
+    // game and repair the very save we want to examine. Bypass only on
+    // this inspector page. Real game tabs keep their installed worker.
+    const cdp = await x.newCDPSession(p);
+    await p.route(url, r => r.fulfill({ contentType: "text/html", body: "<!doctype html><title>Storage</title>" }));
+    await cdp.send("Network.enable");
+    await cdp.send("Network.setBypassServiceWorker", { bypass: true });
+  }
+  await p.goto(url);
+  return p;
+}
 /** Everything that is stored, for every player. A name in localStorage counts before the same name in the second room (the documented rule of box.ts). Own reading, own sums. */
 const dump = () => new Promise((done) => {
   const small = {}, over = {}, copies = []; for (let i = 0; i < localStorage.length; i++) small[localStorage.key(i)] = localStorage.getItem(localStorage.key(i));
