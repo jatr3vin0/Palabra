@@ -374,3 +374,11 @@ Across builds every one of the 55 games now has a late mistake and recovery on b
 [Timing trace](test-evidence-2/hands/check.jsonl) · [eight comparison images](test-evidence-2/hands/) · [hands.cjs](../scripts/inspect/test-2/hands.cjs). Real time and the same instrumented targeting as tap-check, phone profile and thresholds. Trial zero used the stock wall-clock waits. Both Parejas taps went to the correct canvas while the image gate was closed, session time zero, on both orientations. Six separate retries waited for readiness and kept the same 160 ms gap. Three matches in a row in each orientation. No changes to card timing or buffering.
 
 The short Simón trial stopped at one correct in each orientation. On the same host, waiting for readiness then observing the same echo phase every 1.2 s until three correct or 32 observations gave 3/3 consecutive successes per orientation. Wall time to the third answer measured 26.1–35.4 s upright and 19.4–20.2 s sideways. The original failures remain real test failures. The timing evidence points to a fixed test deadline and poor frame delivery on this host. The player's waiting time is also a concern. No change to playback, early input or turn order.
+
+### Lower answer edges · original WebKit input
+
+[Recorded contacts and pictures](test-evidence-2/low-before/) · [word test](../scripts/inspect/test-2/bubble.cjs) · [picture test](../scripts/inspect/test-2/port.cjs). The 55-game search above led to three more real-time failures on a 375×560 viewport. These are diagnostic taps with the target selected by instrumentation. Each tap is inside the label or picture. Observed the recipient, score and visible motion. I reviewed all 18 frames and all 20 additional layout images. Five of those 20 layouts reported an obstruction.
+
+* Burbujas 8, three CSS pixels inside a tall label. Two right-side hits charged the bubble. One left-side hit went to the Right key and gave no credit. The key obscures part of the last line.
+* Selva 8, after the reading pause. The right edge of the lowest correct label sent 3/3 taps to Up. No score or correction. The other end of that same label also touches the action key.
+* Módulo 8, two pixels inside the bottom picture. Up intercepted 3/3. The ship went toward the middle instead of the pictured port. No credit by nine seconds of play on each trial.
