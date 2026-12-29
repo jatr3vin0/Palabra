@@ -5,7 +5,7 @@ const dir=__dirname+'/.work/people/'
 fs.mkdirSync(dir,{recursive:true})
 const people={five:['webkit',375,560,'girl'],six:['chromium',360,640,'boy'],eight:['webkit',741,323,'girl'],teen:['webkit',860,370,'boy'],adult:['webkit',430,790,'girl']}
 async function probe(name){
- const [kit,width,height,hero]=people[name]
+ const [kit,width,height,hero]=people[name.replace('again','')]
  const b=await pw[kit].launch(kit==='chromium'?{executablePath:'/usr/bin/chromium'}:{})
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block'})
  const log={name,kit,width,height,hero,shots:[],actions:[]},sleep=t=>p.waitForTimeout(t)
@@ -77,13 +77,13 @@ async function probe(name){
   else {last=id;stale=0}
   if(!seen[stage]||stage==='basics'||stage==='find'&&step==='3')await snap(stage)
   seen[stage]=true
-  if(name==='teen'&&!out&&await p.locator('[aria-label=Salir]').count()){
+  if(name.startsWith('teen')&&!out&&await p.locator('[aria-label=Salir]').count()){
     await touch('[aria-label=Salir]');out=true;await snap('left',640);continue
   }
   const n=name==='six'?4:1
-  if(stage==='basics'){await touch('[aria-label="'+word+'"]',n);continue}
-  if(stage==='see'){if(name!=='adult')await touch('[data-word]',n);continue}
-  if(stage==='how'){await touch(name==='teen'?'[data-skip]':'[aria-label=Jugar]');continue}
+  if(stage==='basics'){if(!await p.locator('[data-meet=basics][data-now="'+word+'"]').count())continue;await touch('[aria-label="'+word+'"]',n);continue}
+  if(stage==='see'){if(name!=='adult'&&await p.locator('[data-word]').count())await touch('[data-word]',n);continue}
+  if(stage==='how'){await touch(name.startsWith('teen')?'[data-skip]':'[aria-label=Jugar]');continue}
   if(stage==='find'||stage==='recap'){
    const key=stage==='find'?'data-find':'data-match'
    if(name==='adult'&&!repeat++){await touch(stage==='find'?'[data-meet=find] button':'[data-replay]')}

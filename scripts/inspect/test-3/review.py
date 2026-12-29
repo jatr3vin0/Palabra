@@ -6,9 +6,10 @@ for group in sys.argv[1:]:
     d=root/group
     if group=='people':
         rows=[]
-        for name in ['five','six','eight','teen','adult']:
+        for name in ['five','six','eight','teen','adult','teenagain','adultanew']:
             if not (d/(name+'.json')).exists():continue
-            r=json.loads((d/(name+'.json')).read_text());rows.append(r)
+            r=json.loads((d/(name+'.json')).read_text());rows.append(r);
+            if 'error' in r:r['error']=r['error'].splitlines()[0]
             print(name,'played',r.get('played'),r.get('error'),len(r.get('media',[])))
             show(name,[(d/(s+'.jpg'),s) for s in r['shots']],r['width']>r['height'])
         emit('people',rows)
