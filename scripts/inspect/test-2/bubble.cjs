@@ -8,6 +8,7 @@ fs.mkdirSync(out,{recursive:true});
  const b=await webkit.launch();
  try{
   const p=await b.newPage({viewport:{width:375,height:560},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  if(process.env.BASE_HTML)await p.route(process.env.QUEST_URL,r=>r.fulfill({path:process.env.BASE_HTML,contentType:'text/html'}));
   await p.goto(process.env.QUEST_URL);
   await p.waitForFunction(()=>window.__quest);
   await p.evaluate(()=>{
@@ -22,7 +23,7 @@ fs.mkdirSync(out,{recursive:true});
    document.addEventListener('pointerdown',e=>window.recipient=e.target.closest('button')?.dataset.dir||e.target.tagName,true);
   });
   let runs=0;
-  for(let j=0;j<32&&runs<3;j++){
+  for(let j=0;j<(process.env.REPLAY_LABELS?112:32)&&runs<3;j++){
    await p.evaluate(id=>{
     const q=__quest;q.closeAll();window.recipient=null;
     q.launch(id,window.set,undefined,8,true,false,q.backpack(window.set,30));
@@ -38,7 +39,13 @@ fs.mkdirSync(out,{recursive:true});
     return {label:a.label,x:r.left+r.width*a.x/cv.width+shift,y:r.top+r.height*(a.y+a.board[1])/cv.height-3,
      height:2*r.height*a.board[1]/cv.height,center:r.top+r.height*a.y/cv.height};
    },id);
-   if(!data||data.x>130&&data.x<245||data.height<(id==='selva'?49:62))continue;
+   if(!data||data.x>130&&data.x<245)continue;
+   // Optional replay of the original labels. Keep the same edge inset,
+   // scoring assertions and original height-based run as separate trials.
+   if(process.env.REPLAY_LABELS){
+    const labels=fs.readFileSync(process.env.REPLAY_LABELS,'utf8').trim().split('\n').map(row=>JSON.parse(row).label);
+    if(!labels.includes(data.label))continue;
+   }else if(data.height<(id==='selva'?49:62))continue;
    if(id==='selva')await p.waitForFunction(()=>__quest.session().scene.dbg().read<=0,null,{timeout:28000});
    runs++;
    const shot=phase=>p.screenshot({path:out+'/'+id+'-card-'+runs+'-'+phase+'.jpg',quality:91});

@@ -1,0 +1,3 @@
+{"runs":1,"launch":1,"x":311.9791666666667,"y":366.2399156742317,"target":"derecha","label":"derecha","pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"yGoal":697,"t":2.1359999999999992}
+{"runs":2,"launch":4,"x":311.9791666666667,"y":366.2399156742317,"target":"izquierda","label":"izquierda","pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"yGoal":426.6157862223441,"t":2.507999999999998}
+{"runs":3,"launch":5,"x":311.9791666666667,"y":366.2399156742317,"target":"salta","label":"salta","pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"yGoal":697,"t":2.1969999999999983}

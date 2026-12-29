@@ -1,0 +1,2 @@
+Error: Insufficient three-line outer cards
+    at /workspace/Palabra-2/scripts/inspect/test-2/bubble.cjs:56:21
