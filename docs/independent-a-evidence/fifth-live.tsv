@@ -1,0 +1,31 @@
+check	case	observed
+dark-page	chromium game file missing once	game there: true | page loads: 2 | requests: 2 | road opens | left behind: null
+dark-page	chromium game file missing twice	game there: true | page loads: 3 | requests: 3 | road opens | left behind: null
+dark-page	chromium style missing once	game there: true | page loads: 2 | requests: 2 | road opens | left behind: null
+dark-page	chromium roads missing once	game there: true | page loads: 1 | requests: 2 | road opens | left behind: null
+dark-page	chromium roads missing three times	game there: true | page loads: 1 | requests: 4 | road opens | left behind: null
+dark-page	chromium nothing missing	game there: true | page loads: 1 | requests: 0 | road opens | left behind: null
+dark-page	webkit game file missing once	game there: true | page loads: 2 | requests: 2 | road opens | left behind: null
+dark-page	webkit game file missing twice	game there: true | page loads: 3 | requests: 3 | road opens | left behind: null
+dark-page	webkit style missing once	game there: true | page loads: 2 | requests: 2 | road opens | left behind: null
+dark-page	webkit roads missing once	game there: true | page loads: 1 | requests: 2 | road opens | left behind: null
+dark-page	webkit roads missing three times	game there: true | page loads: 1 | requests: 4 | road opens | left behind: null
+dark-page	webkit nothing missing	game there: true | page loads: 1 | requests: 0 | road opens | left behind: null
+updates	save-v02	v02, a third of the road: today's program takes it over hook 23; words with an own card 272 -> 270, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v04	v04, a third of the road: today's program takes it over hook 27; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v03	v03, a third of the road: today's program takes it over hook 24; words with an own card 1672 -> 1593, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v02	v02, one stop before the end: today's program takes it over hook 23; words with an own card 837 -> 805, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v04	v04, one stop before the end: today's program takes it over hook 27; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v03	v03, one stop before the end: today's program takes it over hook 24; words with an own card 4871 -> 4702, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v02	v02, complete, every word: today's program takes it over hook 23; words with an own card 858 -> 826, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+updates	save-v04	v04, complete, every word: today's program takes it over hook 27; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+updates	save-v03	v03, complete, every word: today's program takes it over hook 24; words with an own card 5000 -> 4817, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+updates	save-v05	v05, a third of the road: today's program takes it over hook 39; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v06	v06, a third of the road: today's program takes it over hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v07	v07, a third of the road: today's program takes it over hook 42; words with an own card 580 -> 580, words forgotten 0, coins 4321 -> 4321, road 12 -> 12, armor 10 -> 10
+updates	save-v05	v05, one stop before the end: today's program takes it over hook 39; words with an own card 4563 -> 4563, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v06	v06, one stop before the end: today's program takes it over hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v07	v07, one stop before the end: today's program takes it over hook 42; words with an own card 4562 -> 4562, words forgotten 0, coins 4321 -> 4321, road 39 -> 39, armor 10 -> 10
+updates	save-v05	v05, complete, every word: today's program takes it over hook 39; words with an own card 5000 -> 5000, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+updates	save-v06	v06, complete, every word: today's program takes it over hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10
+updates	save-v07	v07, complete, every word: today's program takes it over hook 42; words with an own card 4999 -> 4999, words forgotten 0, coins 4321 -> 4321, road 40 -> 40, armor 10 -> 10

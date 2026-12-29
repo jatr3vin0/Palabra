@@ -1,0 +1,25 @@
+phase	browser	trial	scenario	result	requests	distinct_addresses	timings	page_errors	ms
+before	chromium	0	cold road	ok	1	1	1	0	1662
+before	chromium	0	three interruptions	BAD	4	2	4	0	12676
+before	chromium	0	no timing history	BAD	4	1	0	0	12734
+before	webkit	0	cold road	ok	1	1	1	0	3466
+before	webkit	0	three interruptions	BAD	4	2	4	0	12776
+before	webkit	0	no timing history	BAD	4	1	0	0	12808
+after	chromium	0	cold road	ok	1	1	1	0	1423
+after	chromium	0	three interruptions	ok	4	4	4	0	3851
+after	chromium	0	no timing history	ok	4	4	0	0	3798
+after	chromium	1	cold road	ok	1	1	1	0	1424
+after	chromium	1	three interruptions	ok	4	4	4	0	3892
+after	chromium	1	no timing history	ok	4	4	0	0	4071
+after	chromium	2	cold road	ok	1	1	1	0	1325
+after	chromium	2	three interruptions	ok	4	4	4	0	4006
+after	chromium	2	no timing history	ok	4	4	0	0	3960
+after	webkit	0	cold road	ok	1	1	1	0	1775
+after	webkit	0	three interruptions	ok	4	4	4	0	4496
+after	webkit	0	no timing history	ok	4	4	0	0	3986
+after	webkit	1	cold road	ok	1	1	1	0	1703
+after	webkit	1	three interruptions	ok	4	4	4	0	4201
+after	webkit	1	no timing history	ok	4	4	0	0	4086
+after	webkit	2	cold road	ok	1	1	1	0	2364
+after	webkit	2	three interruptions	ok	4	4	4	0	4262
+after	webkit	2	no timing history	ok	4	4	0	0	4549

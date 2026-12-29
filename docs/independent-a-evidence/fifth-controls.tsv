@@ -1,0 +1,58 @@
+fixture	scenario	before	after	prior_expectation_met	repaired_expectation_met
+trust	original approvals	exit 0	exit 0	ok	ok
+trust	unchanged approvals reuse evidence	exit 0	exit 0	ok	ok
+trust	withdrawn approval invalidates a warm result	exit 0	exit 3	BAD	ok
+trust	a fingerprint without a reviewer is not approval	exit 0	exit 3	BAD	ok
+trust	duplicate approval is ambiguous	exit 0	exit 3	BAD	ok
+trust	reinstated approval	exit 0	exit 0	ok	ok
+trust	clean planner leaves the learning suite out	exit 0	exit 0	ok	ok
+trust	shell selection control	exit 0	exit 0	ok	ok
+trust	planner follows a worker behind a loop	exit 0	exit 0	BAD	ok
+trust	changed worker behind a loop invalidates evidence	exit 0	exit 1	BAD	ok
+trust	edited during execution	exit 0	exit 2	BAD	ok
+trust	unchanged trial	exit 0	exit 0	ok	ok
+trust	a zero minimum cannot pass a silent command	exit 0	exit 2	BAD	ok
+trust	missing final line cannot set a new browser floor	exit 0	exit 0	BAD	ok
+trust	older passing totals cannot reduce the minimum	exit 0	exit 0	BAD	ok
+trust	zero-result report cannot disable an assertion	exit 0	exit 0	BAD	ok
+trust	results invalidated during the run cannot change a floor	exit 0	exit 0	BAD	ok
+trust	a complete report can still be recorded	exit 0	exit 0	ok	ok
+coverage	screens-p-all	PASS 85	PASS 85	ok	ok
+coverage	screens-p-repeat	PASS 85	FAIL 85	BAD	ok
+coverage	screens-p-rotated	PASS 85	FAIL 85	BAD	ok
+coverage	screens-l-all	PASS 85	PASS 85	ok	ok
+coverage	screens-l-repeat	PASS 85	FAIL 85	BAD	ok
+coverage	screens-l-rotated	PASS 85	FAIL 85	BAD	ok
+coverage	family-year-A-complete	PASS 13505	PASS 73	ok	ok
+coverage	family-year-A-360	PASS 13140	FAIL 72	BAD	ok
+coverage	family-year-A-repeat	PASS 13500	FAIL 73	BAD	ok
+coverage	family-year-A-wrong-phone	PASS 13505	FAIL 0	BAD	ok
+coverage	family-year-A-end-fault	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-A-no-games	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-A-absent	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-B-complete	PASS 13505	PASS 73	ok	ok
+coverage	family-year-B-360	PASS 13140	FAIL 72	BAD	ok
+coverage	family-year-B-repeat	PASS 13500	FAIL 73	BAD	ok
+coverage	family-year-B-wrong-phone	PASS 13505	FAIL 0	BAD	ok
+coverage	family-year-B-end-fault	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-B-no-games	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-B-absent	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-C-complete	PASS 13505	PASS 73	ok	ok
+coverage	family-year-C-360	PASS 13140	FAIL 72	BAD	ok
+coverage	family-year-C-repeat	PASS 13500	FAIL 73	BAD	ok
+coverage	family-year-C-wrong-phone	PASS 13505	FAIL 0	BAD	ok
+coverage	family-year-C-end-fault	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-C-no-games	PASS 13505	FAIL 73	BAD	ok
+coverage	family-year-C-absent	PASS 13505	FAIL 73	BAD	ok
+coverage	all-updates	PASS 58	PASS 58	ok	ok
+coverage	no-new-tab	PASS 58	FAIL 58	BAD	ok
+coverage	wrong-road	PASS 58	FAIL 58	BAD	ok
+coverage	no-balance	PASS 58	FAIL 58	BAD	ok
+coverage	no-words	PASS 58	FAIL 58	BAD	ok
+coverage	undid-update	PASS 58	FAIL 58	BAD	ok
+coverage	missing-armory	PASS 58	FAIL 58	BAD	ok
+coverage	missing-landscape	PASS 58	FAIL 58	BAD	ok
+coverage	missing-offline	PASS 58	FAIL 58	BAD	ok
+coverage	recovery-complete	PASS 12	PASS 12	ok	ok
+coverage	no-interception	PASS 12	FAIL 12	BAD	ok
+coverage	skipped-recovery	PASS 12	FAIL 12	BAD	ok
