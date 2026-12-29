@@ -742,8 +742,15 @@ export function patrol(c: GameCtx, radio = false) {
     const soil = floor(g, soilName, stage.l - margin - 12, 690, stage.r - stage.l + 2 * margin + 24, stage.b - 670, { size: 300, ox: -x });
     if (soil) { const shade = g.createLinearGradient(0, 760, 0, 1000); shade.addColorStop(0, "#0000"); shade.addColorStop(1, "#0a0c2299"); g.fillStyle = shade; g.fillRect(stage.l - margin - 12, 690, stage.r - stage.l + 2 * margin + 24, stage.b - 670); }
     g.restore();
-    if (soil) for (let i = stage.l - margin; i < stage.r + margin; i += 10) line(g, i, land(x + i - 360), i + 10, land(x + i - 350), ["#5f9a3c", "#ff8a4a", "#c98d4e", "#8fa0e8", "#ffffff"][valley], 6);
-    else for (let i = stage.l - margin; i < stage.r + margin; i += 10) {
+    if (soil) {
+      // Keep the same sample spacing but stroke the contour once.
+      g.strokeStyle = ["#5f9a3c", "#ff8a4a", "#c98d4e", "#8fa0e8", "#ffffff"][valley];
+      g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(stage.l - margin, land(x + stage.l - margin - 360));
+      for (let i = stage.l - margin; i < stage.r + margin; i += 10) g.lineTo(i + 10, land(x + i - 350));
+      g.stroke();
+    } else for (let i = stage.l - margin; i < stage.r + margin; i += 10) {
       const Y = land(x + i - 360);
       slab(g, i, Y, 11, 1000 - Y, "#15192e", 0);
       line(g, i, Y, i + 10, land(x + i - 350), "#ef9a76", 4);
@@ -766,9 +773,13 @@ export function patrol(c: GameCtx, radio = false) {
         text(g, String(i + 1), X, Y - 144, 25);
       } else if (bonus > 0 && i === lastPort) ring(g, X, Y - 30, 53, "#8affe8");
     }
+    // Warm the cast during the image gate. Once flying, skip only fully
+    // offscreen sprites. The radar still draws every traveler and raider.
+    const offscreen = (X: number) => c.t > 0 && (X < stage.l - margin - 144 || X > stage.r + margin + 144);
     for (const p of people)
       if (p.status === "ground" || p.status === "lifted" || p.status === "fall") {
         const X = sx(p.x);
+        if (offscreen(X)) continue;
         g.save();
         g.translate(X, p.y);
         if (!dispatch && !win) {
@@ -785,6 +796,7 @@ export function patrol(c: GameCtx, radio = false) {
     for (const a of raiders) {
       const X = sx(a.x),
         Y = a.y;
+      if (offscreen(X)) continue;
       if (a.cool <= .9) ring(g, X, Y, 38 + 21 * a.cool, "#ff9d50", 1 - a.cool / .9);
       if (a.mode === "lifting") line(g, X, Y, X, Y + 48, "#ff80bc99", 31);
       if (a.swarm) {
@@ -840,6 +852,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (respawn <= 0) {
       g.save();
       g.translate(360, y);
+      oval(g, 0, 7, 56, 20, "#09163085");
       line(g, -46 * face, 0, (-72 - 9 * Math.sin(time * 40)) * face, 0, "#61f4ff", 10);
       if (!art(g, "shipside", 0, 0, 124, { wide: true, flip: face < 0, rot: vy * 0.0007 * face })) {
       g.rotate((face * Math.PI) / 2 + vy * 0.0007 * face);

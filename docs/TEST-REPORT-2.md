@@ -412,3 +412,9 @@ The original Selva probe found no eligible boards in 32 launches at its 49 px mi
 ### Lower edges · verified repair
 
 The final portrait calculation in screen.ts keeps the answer row above the measured controls in three more games. For Burbujas the input handler also accepts padding on longer boards, without crossing into another column. No change to shot timing, inventory, learning or score. Both production rebuilds passed the type check. On the second build the complete two-view Chromium contract passed **460/460** for these three games. Per orientation the totals were Burbujas 70, Selva 90 and Módulo 70. All included normal levels 1 through 10. Raw cases are the first 230 entries of each focus log in the final regression.
+
+### Final regression · priority games
+
+[Both orientations](test-evidence-2/release/focus-summary.jsonl) · [raw portrait](test-evidence-2/release/focus/p.jsonl) · [raw landscape](test-evidence-2/release/focus/l.jsonl) · [contract launcher](../scripts/inspect/test-2/release.cjs). One Chromium process, one page per view, stock game-contract player, cases and assertions, LEVELS=1-10, 393×750 and 741×323. This is simulated and instrumented. The launcher returns the existing CLI promise and redirects output to separate logs. It also checks the count of normal level completions.
+
+All **1,980/1,980** cases passed for the 13 games, including all 260 normal wins. Of these, 1,520 cases cover the ten creative changes. Kept all ten cues in the comparison above. The changes clarify the current action or visible consequence. They do not change Spanish, timing, success conditions or power. This verifies contract compatibility, not a measured change in human preference.

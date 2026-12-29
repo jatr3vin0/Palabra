@@ -775,6 +775,10 @@ export function vault(c: GameCtx, radio = false) {
       if (k % 5 === 0) slab(g, x - 17, y - 21, 34, 26, "#ffd66c");
       else slab(g, x - 17, y - 21, 34, 26, "#59648f");
     }, 0.42);
+    // The last correct tool opens the crate. If guards remain, pulse the
+    // locked door and the guards together until it is safe to leave.
+    const guarded = !retry && !clear && !call && !wall[exit] && c.progress >= quota() && masks.length > 0;
+    const pulse = 3 * Math.sin(time * 5);
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
@@ -799,6 +803,15 @@ export function vault(c: GameCtx, radio = false) {
       } else if (i === exit) {
         if (art(g, unlocked() ? "exitdoor" : "lockdoor", x, y + 32, 74, { at: 1 })) { if (unlocked()) ring(g, x, y, 38 + 3 * Math.sin(time * 6), "#7dffd8"); }
         else slab(g, x - 28, y - 31, 56, 62, unlocked() ? "#16b997" : "#82455b");
+        if (guarded) ring(g, x, y, 32 + pulse, "#ffba63");
+        else if (escaping && !retry && !clear && !glow[i]) {
+          // Draw attention back to the door when the last guard falls.
+          const rise = 6 * Math.sin(time * 5);
+          for (const d of [-1, 1]) {
+            line(g, x + d * 16, y - 53 + rise, x, y - 40 + rise, "#0c342e", 12);
+            line(g, x + d * 16, y - 53 + rise, x, y - 40 + rise, "#74ffd4", 6);
+          }
+        }
         if (!painted) label(g, unlocked() ? "➜" : "▥", x, y, 36);
       } else if (prize[i]) art(g, pickups[prize[i]], x, y, 54);
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
@@ -852,7 +865,8 @@ export function vault(c: GameCtx, radio = false) {
     for (const a of masks) {
       const x = X(a.pos) + (X(a.prev) - X(a.pos)) * a.slide,
         y = Y(a.pos) + (Y(a.prev) - Y(a.pos)) * a.slide;
-      if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
+      if (guarded) ring(g, x, y, 32 + pulse, "#ffba63");
+      else if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
       if (frozen) ring(g, x, y, 35, "#8bfcff");
       if (art(g, a.kind && level <= 2 ? "horned3" : sentry, x, y + 30, 64, { at: 1, flip: X(a.prev) > X(a.pos) })) continue;
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");

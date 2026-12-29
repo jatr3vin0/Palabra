@@ -2343,6 +2343,19 @@ function puzzle(v: Variant): GameDef {
                 }
               }
             }
+            if (steel && !dropping) {
+              // Mark a guaranteed full span at the ghost position. Do not
+              // assume a hard drop, a weld or a bonus from the next word.
+              const p = piece;
+              for (let i = 0; i < p.cells.length; i++) {
+                const dr = p.cells[i].dr, r = gr + dr;
+                if (r < 0 || p.cells.some((a, j) => j < i && a.dr === dr)) continue;
+                if (!grid[r].every((cell, col) => cell || p.cells.some(a => a.dr === dr && p.c + a.dc === col))) continue;
+                g.strokeStyle = "#75ffda";
+                g.lineWidth = 4;
+                g.strokeRect(BX + 2, BY + boardRow(r) * cs + 2, C * cs - 4, cs - 4);
+              }
+            }
             if (prism) {
               const tip = piece.cells[piece.cells.length - 1],
                 y = gr + tip.dr,
