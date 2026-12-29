@@ -26,6 +26,11 @@ async function sheets() {
           row('settings-1', ['01-off', '02-music', '03-reopened']),
         ],
       }
+      // A and B each hold two players. Keep their months separate.
+      const phone = { 5: 'A', adult: 'A', 6: 'B', 14: 'B' }[player]
+      const shared = phone && fs.existsSync(path.join(dir, phone))
+      const base = path.join(dir, shared ? phone : player)
+      const include = (e) => e.endsWith('.jpg') && (!shared || e.split('-')[3] === player)
       const refs =
         groups[player] ||
         (player === 'proofs'
@@ -39,17 +44,16 @@ async function sheets() {
           : [
               ...new Set(
                 fs
-                  .readdirSync(dir + '/' + player)
-                  .filter((e) => e.endsWith('.jpg'))
+                  .readdirSync(base)
+                  .filter(include)
                   .map((e) => e.slice(0, 7)),
               ),
             ]
               .sort()
               .map((month) => {
-                const base = dir + '/' + player
                 const a = fs
                   .readdirSync(base)
-                  .filter((e) => e.startsWith(month) && e.endsWith('.jpg'))
+                  .filter((e) => e.startsWith(month) && include(e))
                   .map((e) => base + '/' + e)
                 const tags = [
                   'stall',

@@ -354,6 +354,20 @@ async function play() {
         await wait(480)
         continue
       }
+      if (s.g?.id === 'laberinto' && process.env.READER && !s.pics.length) {
+        // The gold arrow is a visible control. Give the walker time
+        // to reach the door before touching the pad again.
+        const arrow = await p.evaluate(() => window.familyLetters().find((v) => v.w === '⇧'))
+        if (arrow) {
+          await touch(arrow)
+          notes.walk = spent
+          log('door', { date: day.date, x: arrow.x, y: arrow.y })
+        }
+        if (arrow || spent - (notes.walk ?? -5000) < 3900) {
+          await wait(400)
+          continue
+        }
+      }
       const hearing =
         !process.env.BLIND &&
         s.word &&
@@ -375,8 +389,9 @@ async function play() {
           // Media clocks are real even when the calendar is accelerated.
           await p.waitForTimeout(95)
           if (spent - listenAt > 1800 && (lastPlay < 0 || spent - lastPlay > 2750)) {
-            const replay = by(/^Escuchar|^Repetir/)
+            const replay = buttons.find((b) => b.replay) || by(/^Escuchar|^Repetir/)
             if (replay) {
+              log('replay', { where, date: day.date })
               await touch(replay)
               lastPlay = spent
             }
@@ -403,6 +418,42 @@ async function play() {
         (await reader({ s, p, notes, touch, wait, log, spent, fail, by }))
       )
         continue
+      if (process.env.READER && age === '5' && s.g?.id === 'frases') {
+        // Don't chase the stationary sample painting at the top of the screen.
+        // Only the lower wagons can be coupled. Use the gold hint if available.
+        const key = [s.word, s.g.n, s.g.h].join('/')
+        if (notes.train !== key) {
+          notes.train = key
+          notes.listening = false
+        }
+        if (s.word && s.heard === s.word) notes.listening = true
+        const replay = by(/^Escuchar$/)
+        if (!notes.listening) {
+          if (replay && spent - listenAt > 1700 && spent - lastPlay > 2500) {
+            await touch(replay)
+            lastPlay = spent
+          }
+          await p.waitForTimeout(90)
+          await wait(400)
+          continue
+        }
+        const { cars, gold } = await p.evaluate(() => {
+          const cars = window
+            .familyLetters()
+            .filter((b) => b.y > innerHeight / 2 && b.color === '#4a2430')
+            .map(({ x, y }) => ({ x, y }))
+          return { cars, gold: window.familyRing() }
+        })
+        const hint = by(/^Pista$/)
+        if (cars.length) {
+          const pic = s.pics.find((b) => !b.ink && b.id === s.img && b.y > size(wide).height / 2)
+          const car = gold || pic || hint || cars[Math.floor(rand() * cars.length)]
+          log('wagon', { gold: !!gold, pic: !!pic, askHint: car === hint, n: s.g.n })
+          await touch(car)
+          await wait(930)
+        } else await wait(350)
+        continue
+      }
       if (await sequence({ s, notes, fail, touch, wait, log })) continue
       if (st || s.g) {
         const pics = s.pics.filter((x) => x.w > 27 && (age !== '5' || !x.ink)),
@@ -434,7 +485,7 @@ async function play() {
             where,
             x: obj.x,
             y: obj.y,
-            match: obj.id === s.img,
+            match: obj.id === s.img || (!!obj.ink && obj.id === s.word),
             n: pics.length,
           })
           await touch(obj, age === '6' && rand() < 0.15 ? 10 : 1)
@@ -457,7 +508,11 @@ async function play() {
 
           if (pts.length) {
             log('hold', { date: day.date, points: pts.map((x) => x.a) })
-            await hold(pts, age === '5' ? 540 : 390, wait)
+            // Lift for a frame before retrying a jump. A repeated press
+            // without a release frame may act like one continuously held key.
+            const held = jump?.a === 'Acción' && spent - stuck > 1800
+            await hold(pts, held ? 1200 : age === '5' ? 540 : 390, wait)
+            if (jump) await wait(75)
             continue
           }
         }

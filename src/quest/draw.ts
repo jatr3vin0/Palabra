@@ -134,17 +134,49 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
 /** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
 export const meaning = (en: string): string => en.split(/[,;(]|(?<!\s)\/(?!\s)/)[0].replace(/\s+/g, " ").trim() || en;
 /** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
-export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number };
+export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number; /** the light board under them: half its width and half its height */ board?: [number, number]; /** where its thing stands, before the board was moved into its room */ mid?: number };
 let plates: Plate[] = [], shown: Plate[] = [];
 export const platesNow = (): Plate[] => shown;
-function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number, object?: ObjectKind): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { object, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number, object?: ObjectKind): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { object, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) } as Plate, under = boards[boards.length - 1]; if (!pic && under && Math.abs(under.x - p.x) < 1 && Math.abs(under.y - p.y) < 1) p.board = [under.w, under.h]; if (!pic && stands !== undefined) { p.mid = stands; stands = undefined; } plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
 /** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
 const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
+/**
+ * EVERY WRITTEN ANSWER KEEPS TO ITS OWN ROOM (29 Dec 2026, seen in Gemas: "to dedicate" lay half under "reason"). The board of a word may reach to the middle between it and its neighbour
+ * of the last picture, and to the edge of the glass, never further. Glass pixels: how far to the left and to the right of its middle. The room changes softly, so nothing jumps when things fly past each other.
+ */
+let stands: number | undefined;
+const rooms = new Map<string, { l: number; r: number; at: number; x: number; y: number }>();
+function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: number, half: number): [number, number] {
+  const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, H = half * Math.hypot(m.c, m.d), W = g.canvas.width, gap = 0.006 * W, now = performance.now(); stands = X;
+  if (X < 0 || X > W || Math.abs(m.b) > 0.05 * Math.hypot(m.a, m.b)) return [1e6, 1e6]; // still outside, or it turns
+  let l = X - gap, r = W - X - gap;
+  for (const o of shown) {
+    const d = (o.mid ?? o.x) - X, high = o.pic ? o.h / 2 : (o.board?.[1] ?? o.h / 2);
+    if ((o.label === label && Math.hypot(d, o.y - Y) < 0.12 * W) || Math.abs(d) < 0.03 * W || Math.abs(o.y - Y) > H + high) continue; // itself, a pile, or another row
+    const free = o.pic ? Math.abs(d) - o.w * 0.62 - gap : Math.abs(d) / 2 - gap / 2;
+    if (d > 0) r = Math.min(r, free); else l = Math.min(l, free);
+  }
+  const key = label, was = rooms.get(key); if (rooms.size > 90) rooms.clear();
+  if (was && now - was.at < 250 && Math.hypot(was.x - X, was.y - Y) < 0.12 * W) { const k = Math.min(1, (now - was.at) / 130); l = was.l + (l - was.l) * k; r = was.r + (r - was.r) * k; }
+  rooms.set(key, { l, r, at: now, x: X, y: Y });
+  const k = Math.hypot(m.a, m.b); return [Math.max(0, l) / k, Math.max(0, r) / k];
+}
+/** The words in at most three lines, in the biggest letters that fit. Whole words, never cut. */
+function fitLines(g: CanvasRenderingContext2D, label: string, width: number, high: number, most: number): { lines: string[]; font: number; wide: number } {
+  const words = label.trim().split(/\s+/); let best = { lines: [label], font: 0, wide: 0 }; g.font = `800 100px ${FONT}`; const size = (s: string) => g.measureText(s).width / 100;
+  for (let n = 1; n <= Math.min(3, words.length); n++) {
+    let lines: string[] = []; // the most even division into n lines
+    const cut = (from: number, left: number, done: string[]): void => { if (left === 1) { const l = [...done, words.slice(from).join(" ")]; if (!lines.length || Math.max(...l.map(size)) < Math.max(...lines.map(size))) lines = l; return; } for (let i = from + 1; i <= words.length - left + 1; i++) cut(i, left - 1, [...done, words.slice(from, i).join(" ")]); };
+    cut(0, n, []); const wide = Math.max(...lines.map(size)), font = Math.min(most, width / wide, high / (n * 1.08 + 0.5));
+    if (font > best.font * 1.04) best = { lines, font, wide: wide * font };
+  }
+  return best;
+}
 /** Letters under 10.5 real pixels cannot be read on a phone: this is that height in the units of the drawing. A long word may then stand out a little over its plate. */
-const ratio = { c: null as HTMLCanvasElement | null, at: 0, k: 1 };
+const ratio = { c: null as HTMLCanvasElement | null, h: 0, at: 0, k: 1 };
 function readable(g: CanvasRenderingContext2D): number {
   const c = g.canvas, now = performance.now();
-  if (ratio.c !== c || now - ratio.at > 700) { ratio.c = c; ratio.at = now; ratio.k = (c.getBoundingClientRect().height || c.height) / Math.max(1, c.height); }
+  if (ratio.c !== c || ratio.h !== c.height || now - ratio.at > 700) { ratio.c = c; ratio.h = c.height; ratio.at = now; ratio.k = (c.getBoundingClientRect().height || c.height) / Math.max(1, c.height); }
   const m = g.getTransform(); return 10.5 / Math.max(1e-3, Math.hypot(m.c, m.d) * ratio.k);
 }
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
@@ -214,14 +246,23 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (fits && lines.length * font * 1.08 <= high * .94) break;
         font *= .91;
       }
-      const least = readable(g);
+      const least = readable(g), [l, r] = o.bare ? [1e6, 1e6] : roomFor(g, label, x, y, Math.max(high * 0.5, font));
       if (font < least) { // as big as it must be to be read, as long as it does not run into its neighbours
         g.font = `800 ${font}px ${FONT}`;
         const broadest = Math.max(...lines.map((l) => g.measureText(l).width));
-        font = Math.min(least, font * Math.max(1, (width * (o.bare ? 0.97 : 1.3)) / broadest), Math.max(font, (high * 1.15) / (lines.length * 1.08))); g.font = `800 ${font}px ${FONT}`;
+        font = Math.min(least, font * Math.max(1, (o.bare ? width * 0.97 : Math.max(width * 1.3, Math.min(width * 2.2, (l + r) * 0.86))) / broadest), Math.max(font, (high * 1.15) / (lines.length * 1.08))); g.font = `800 ${font}px ${FONT}`;
       }
       // Dark letters always lie on their own light board: the same in every game, on every ground.
-      const tall = lines.length * font * 1.08 + font * 0.5, broad = Math.min(Math.max(width * 1.08, Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.5), Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.9);
+      g.font = `800 ${font}px ${FONT}`;
+      let broadest = Math.max(...lines.map((l) => g.measureText(l).width));
+      const plank = (): [number, number] => [Math.min(Math.max(width * 1.08, broadest + font * 0.5), broadest + font * 0.9), lines.length * font * 1.08 + font * 0.5];
+      let [broad, tall] = plank();
+      if (!o.bare) {
+        if (broad > l + r) { // more lines or smaller letters, down to what can still be read
+          const f = fitLines(g, label, (l + r) * 0.92, Math.max(tall, high), font); font = Math.max(f.font, least * 0.86); lines.splice(0, 9, ...f.lines); g.font = `800 ${font}px ${FONT}`; broadest = Math.max(...lines.map((s) => g.measureText(s).width)); [broad, tall] = plank(); broad = Math.max(broadest + font * 0.4, Math.min(broad, l + r));
+        }
+        if (l < 1e5) x = Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2);
+      }
       if (!o.bare) noteBoard(g, x, y, broad, tall);
       if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
       g.textAlign = "center";
@@ -237,10 +278,18 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
     const most0 = size * 2.3 * L, fs0 = tw > most0 ? size * 0.4 * (most0 / tw) : size * 0.4, fs = Math.max(fs0, Math.min(readable(g), size * 0.5, fs0 * 1.35)), most = most0 * Math.max(1, fs / fs0);
     g.font = `800 ${fs}px ${FONT}`;
-    const ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
-    noteBoard(g, x, y, ww, size * 0.68);
-    card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
-    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; writer(g)(label, x, y + 1); notePlate(g, x, y, g.measureText(label).width, fs, false, label, fs);
+    const [l, r] = roomFor(g, label, x, y, size * 0.34);
+    let ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45)), tall = size * 0.68, lines = [label], font = fs;
+    if (ww > l + r) {
+      const f = fitLines(g, label, (l + r) * 0.9, size * 0.95, fs); lines = f.lines; font = Math.max(f.font, readable(g) * 0.86); g.font = `800 ${font}px ${FONT}`;
+      ww = Math.max(Math.max(...lines.map((s) => g.measureText(s).width)) + font * 0.4, Math.min(ww, l + r)); tall = Math.max(tall, lines.length * font * 1.08 + font * 0.5);
+    }
+    if (l < 1e5) x = Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2);
+    noteBoard(g, x, y, ww, tall);
+    card(g, x - ww / 2, y - tall / 2, ww, tall, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; const write = writer(g);
+    lines.forEach((s, i) => write(s, x, y + 1 + (i - (lines.length - 1) / 2) * font * 1.08));
+    notePlate(g, x, y, Math.max(...lines.map((s) => g.measureText(s).width)), lines.length * font, false, label, font);
   }
   g.restore();
 }

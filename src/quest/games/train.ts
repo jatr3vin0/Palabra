@@ -134,16 +134,29 @@ export const frases: GameDef = mission({
       direction = 1;
       c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
       c.say(ph.es);
-      const cars = words.slice(),
-        decoy = rd.options
-          .find((w) => w.id !== ph.id)
-          ?.es.split(" ")
-          .find((w) => !words.includes(w)),
-        // among syllables a whole word would give itself away: the spare wagon carries a syllable too
-        spare = (n: number) => rd.options.filter((w) => w.id !== ph.id).flatMap((w) => w.es.split(" ").flatMap((x) => (n ? [...x] : pieceUp(x, 3)))).filter((x) => !ph.es.includes(x));
-      if (cut) { const x = spare(words.every((w) => w.length === 1) ? 1 : 0).sort((a, b) => Math.abs(a.length - words[0].length) - Math.abs(b.length - words[0].length))[0]; if (x) cars.push(x); }
-      else if (decoy) cars.push(decoy);
-      if (!cut) for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
+      // A listener cannot tell Tengo from tengo, a final period, "cómo" from "como" or, in Mexico, "va" from "ba" and "ce" from "se": such a wagon is never the wrong one.
+      // Only the spare wagons are compared. The sentence keeps its spelling, its accents and every required wagon, also one that comes twice.
+      const cars = words.slice();
+      const sound = (s: string) => s.normalize("NFC").toLowerCase().replace(/\p{P}/gu, "").trim().replace(/[áéíóú]/g, (v) => "aeiou"["áéíóú".indexOf(v)])
+        .replace(/ll/g, "y").replace(/v/g, "b").replace(/z|c(?=[ei])/g, "s").replace(/g(?=[ei])/g, "j").replace(/(^|[^c])h/g, "$1").replace(/qu(?=[ei])|c(?!h)/g, "k");
+      const taken = new Set(words.map(sound));
+      const add = (s: string) => {
+        const key = sound(s);
+        if (!key || taken.has(key)) return false;
+        taken.add(key);
+        cars.push(s);
+        return true;
+      };
+      const others = rd.options.filter((w) => w.id !== ph.id);
+      if (cut) {
+        // Among syllables a whole word would give itself away: the spare wagon carries a syllable too, as long as the real ones.
+        const letters = words.every((w) => w.length === 1), whole = sound(ph.es);
+        others.flatMap((w) => w.es.split(" ").flatMap((x) => (letters ? [...x] : pieceUp(x, 3)))).filter((x) => !whole.includes(sound(x)))
+          .sort((a, b) => Math.abs(a.length - words[0].length) - Math.abs(b.length - words[0].length)).some(add);
+      } else {
+        for (const w of others) if (w.es.split(" ").some(add)) break;
+        for (const w of others) if (cars.length < 3) add(w.es);
+      }
       const paint = shuffle(PAINT.slice());
       // Carry the same painting from the spoken strip onto the freight.
       // Resolve distractors too. Function words stay intact, without borrowing

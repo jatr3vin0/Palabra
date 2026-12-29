@@ -1,0 +1,1066 @@
+[
+  {
+    "age": "8",
+    "phone": "C",
+    "visits": 24,
+    "months": 12,
+    "minutes": 166,
+    "route": 2,
+    "coins": 552,
+    "right": 629,
+    "wrong": 18,
+    "met": 42,
+    "learned": 14,
+    "heard": 1060,
+    "arrows": 4886,
+    "pictures": 1242,
+    "matchingCue": 1242,
+    "differentChoice": 14,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        8,
+        8
+      ],
+      "ahorcado": [
+        8,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 35,
+    "mistakenPicture": 14,
+    "lanes": 30,
+    "drum": 8,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1",
+      "ahorcado/1"
+    ],
+    "roads": [
+      "path1",
+      "path2",
+      "path3"
+    ],
+    "stalls": 15,
+    "stoppedAt": [
+      "path3"
+    ],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "path3",
+    "lastDay": "2028-11-30",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        1,
+        20,
+        1,
+        94
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        49,
+        3,
+        150
+      ],
+      [
+        "2027-12-04",
+        "budget",
+        2,
+        66,
+        3,
+        245
+      ],
+      [
+        "2027-12-05",
+        "budget",
+        2,
+        94,
+        5,
+        352
+      ],
+      [
+        "2027-12-06",
+        "budget",
+        2,
+        112,
+        5,
+        362
+      ],
+      [
+        "2027-12-07",
+        "budget",
+        2,
+        130,
+        5,
+        372
+      ],
+      [
+        "2027-12-08",
+        "budget",
+        2,
+        147,
+        6,
+        382
+      ],
+      [
+        "2027-12-31",
+        "budget",
+        2,
+        165,
+        6,
+        392
+      ],
+      [
+        "2028-01-01",
+        "budget",
+        2,
+        183,
+        6,
+        402
+      ],
+      [
+        "2028-01-14",
+        "budget",
+        2,
+        200,
+        7,
+        412
+      ],
+      [
+        "2028-02-14",
+        "budget",
+        2,
+        218,
+        7,
+        422
+      ],
+      [
+        "2028-02-29",
+        "no-change",
+        2,
+        255,
+        8,
+        432
+      ],
+      [
+        "2028-03-12",
+        "no-change",
+        2,
+        289,
+        9,
+        442
+      ],
+      [
+        "2028-03-14",
+        "budget",
+        2,
+        326,
+        9,
+        452
+      ],
+      [
+        "2028-04-14",
+        "budget",
+        2,
+        360,
+        11,
+        462
+      ],
+      [
+        "2028-05-14",
+        "budget",
+        2,
+        395,
+        11,
+        472
+      ],
+      [
+        "2028-06-14",
+        "budget",
+        2,
+        429,
+        13,
+        482
+      ],
+      [
+        "2028-07-14",
+        "budget",
+        2,
+        463,
+        15,
+        492
+      ],
+      [
+        "2028-08-14",
+        "budget",
+        2,
+        481,
+        16,
+        502
+      ],
+      [
+        "2028-09-14",
+        "budget",
+        2,
+        512,
+        16,
+        512
+      ],
+      [
+        "2028-10-14",
+        "budget",
+        2,
+        530,
+        16,
+        522
+      ],
+      [
+        "2028-11-05",
+        "budget",
+        2,
+        561,
+        16,
+        532
+      ],
+      [
+        "2028-11-14",
+        "budget",
+        2,
+        595,
+        17,
+        542
+      ],
+      [
+        "2028-11-30",
+        "budget",
+        2,
+        629,
+        18,
+        552
+      ]
+    ]
+  },
+  {
+    "age": "5",
+    "phone": "A",
+    "visits": 16,
+    "months": 12,
+    "minutes": 65,
+    "route": 2,
+    "coins": 396,
+    "right": 236,
+    "wrong": 33,
+    "met": 27,
+    "learned": 14,
+    "heard": 467,
+    "arrows": 677,
+    "pictures": 364,
+    "matchingCue": 228,
+    "differentChoice": 12,
+    "withoutConfirmedCue": 136,
+    "unconfirmedGames": [
+      "frases"
+    ],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        0,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 27,
+    "mistakenPicture": 12,
+    "lanes": 27,
+    "drum": 21,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1"
+    ],
+    "roads": [
+      "path1",
+      "path2"
+    ],
+    "stalls": 15,
+    "stoppedAt": [
+      "piedras",
+      "frases"
+    ],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "frases",
+    "lastDay": "2028-11-30",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "walk-away",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        4,
+        4,
+        85
+      ],
+      [
+        "2027-12-31",
+        "budget",
+        1,
+        20,
+        8,
+        128
+      ],
+      [
+        "2028-01-01",
+        "budget",
+        1,
+        41,
+        10,
+        160
+      ],
+      [
+        "2028-01-22",
+        "budget",
+        1,
+        57,
+        14,
+        182
+      ],
+      [
+        "2028-02-29",
+        "budget",
+        2,
+        69,
+        14,
+        263
+      ],
+      [
+        "2028-03-12",
+        "budget",
+        2,
+        92,
+        19,
+        273
+      ],
+      [
+        "2028-04-14",
+        "budget",
+        2,
+        113,
+        21,
+        316
+      ],
+      [
+        "2028-05-14",
+        "no-change",
+        2,
+        122,
+        21,
+        326
+      ],
+      [
+        "2028-06-14",
+        "no-change",
+        2,
+        134,
+        24,
+        336
+      ],
+      [
+        "2028-07-14",
+        "budget",
+        2,
+        150,
+        24,
+        346
+      ],
+      [
+        "2028-08-14",
+        "no-change",
+        2,
+        163,
+        25,
+        356
+      ],
+      [
+        "2028-09-14",
+        "budget",
+        2,
+        188,
+        28,
+        366
+      ],
+      [
+        "2028-10-14",
+        "no-change",
+        2,
+        201,
+        29,
+        376
+      ],
+      [
+        "2028-11-05",
+        "budget",
+        2,
+        216,
+        32,
+        386
+      ],
+      [
+        "2028-11-30",
+        "no-change",
+        2,
+        236,
+        33,
+        396
+      ]
+    ]
+  },
+  {
+    "age": "adult",
+    "phone": "A",
+    "visits": 16,
+    "months": 12,
+    "minutes": 94,
+    "route": 3,
+    "coins": 611,
+    "right": 369,
+    "wrong": 11,
+    "met": 40,
+    "learned": 20,
+    "heard": 636,
+    "arrows": 1735,
+    "pictures": 485,
+    "matchingCue": 485,
+    "differentChoice": 5,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        8,
+        8
+      ],
+      "ahorcado": [
+        8,
+        8
+      ],
+      "conecta": [
+        12,
+        12
+      ],
+      "laberinto": [
+        7,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 29,
+    "mistakenPicture": 5,
+    "lanes": 47,
+    "drum": 11,
+    "wire": 12,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1",
+      "ahorcado/1",
+      "conecta/1",
+      "laberinto/1"
+    ],
+    "roads": [
+      "path1",
+      "path2",
+      "path3"
+    ],
+    "stalls": 29,
+    "stoppedAt": [
+      "frases",
+      "path3",
+      "laberinto"
+    ],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "laberinto",
+    "lastDay": "2028-11-30",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        2,
+        48,
+        1,
+        217
+      ],
+      [
+        "2027-12-03",
+        "no-change",
+        2,
+        62,
+        1,
+        265
+      ],
+      [
+        "2027-12-31",
+        "no-change",
+        2,
+        105,
+        4,
+        376
+      ],
+      [
+        "2028-01-01",
+        "budget",
+        3,
+        148,
+        4,
+        460
+      ],
+      [
+        "2028-01-22",
+        "no-change",
+        3,
+        174,
+        4,
+        501
+      ],
+      [
+        "2028-02-29",
+        "no-change",
+        3,
+        199,
+        5,
+        511
+      ],
+      [
+        "2028-03-12",
+        "no-change",
+        3,
+        213,
+        5,
+        521
+      ],
+      [
+        "2028-04-14",
+        "no-change",
+        3,
+        228,
+        5,
+        531
+      ],
+      [
+        "2028-05-14",
+        "no-change",
+        3,
+        249,
+        7,
+        541
+      ],
+      [
+        "2028-06-14",
+        "no-change",
+        3,
+        263,
+        8,
+        551
+      ],
+      [
+        "2028-07-14",
+        "no-change",
+        3,
+        278,
+        8,
+        561
+      ],
+      [
+        "2028-08-14",
+        "no-change",
+        3,
+        302,
+        8,
+        571
+      ],
+      [
+        "2028-09-14",
+        "no-change",
+        3,
+        317,
+        10,
+        581
+      ],
+      [
+        "2028-10-14",
+        "no-change",
+        3,
+        332,
+        10,
+        591
+      ],
+      [
+        "2028-11-05",
+        "no-change",
+        3,
+        354,
+        11,
+        601
+      ],
+      [
+        "2028-11-30",
+        "no-change",
+        3,
+        369,
+        11,
+        611
+      ]
+    ]
+  },
+  {
+    "age": "6",
+    "phone": "B",
+    "visits": 16,
+    "months": 12,
+    "minutes": 102,
+    "route": 2,
+    "coins": 483,
+    "right": 277,
+    "wrong": 33,
+    "met": 24,
+    "learned": 8,
+    "heard": 607,
+    "arrows": 3337,
+    "pictures": 910,
+    "matchingCue": 910,
+    "differentChoice": 25,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        8,
+        8
+      ],
+      "ahorcado": [
+        8,
+        8
+      ]
+    },
+    "turns": 422,
+    "opens": 30,
+    "mistakenPicture": 25,
+    "lanes": 32,
+    "drum": 8,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1",
+      "ahorcado/1"
+    ],
+    "roads": [
+      "path1",
+      "path2",
+      "path3"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "path3",
+    "lastDay": "2028-11-30",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "budget",
+        1,
+        13,
+        2,
+        71
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        1,
+        27,
+        5,
+        113
+      ],
+      [
+        "2027-12-31",
+        "budget",
+        1,
+        58,
+        7,
+        194
+      ],
+      [
+        "2028-01-01",
+        "budget",
+        2,
+        74,
+        9,
+        260
+      ],
+      [
+        "2028-01-22",
+        "budget",
+        2,
+        97,
+        13,
+        373
+      ],
+      [
+        "2028-02-29",
+        "budget",
+        2,
+        116,
+        14,
+        383
+      ],
+      [
+        "2028-03-12",
+        "budget",
+        2,
+        131,
+        17,
+        393
+      ],
+      [
+        "2028-04-14",
+        "budget",
+        2,
+        148,
+        18,
+        403
+      ],
+      [
+        "2028-05-14",
+        "budget",
+        2,
+        163,
+        21,
+        413
+      ],
+      [
+        "2028-06-14",
+        "budget",
+        2,
+        178,
+        24,
+        423
+      ],
+      [
+        "2028-07-14",
+        "budget",
+        2,
+        195,
+        25,
+        433
+      ],
+      [
+        "2028-08-14",
+        "budget",
+        2,
+        213,
+        25,
+        443
+      ],
+      [
+        "2028-09-14",
+        "budget",
+        2,
+        230,
+        26,
+        453
+      ],
+      [
+        "2028-10-14",
+        "budget",
+        2,
+        245,
+        29,
+        463
+      ],
+      [
+        "2028-11-05",
+        "budget",
+        2,
+        262,
+        30,
+        473
+      ],
+      [
+        "2028-11-30",
+        "budget",
+        2,
+        277,
+        33,
+        483
+      ]
+    ]
+  },
+  {
+    "age": "14",
+    "phone": "B",
+    "visits": 16,
+    "months": 12,
+    "minutes": 73,
+    "route": 2,
+    "coins": 487,
+    "right": 268,
+    "wrong": 20,
+    "met": 31,
+    "learned": 18,
+    "heard": 504,
+    "arrows": 2194,
+    "pictures": 534,
+    "matchingCue": 534,
+    "differentChoice": 8,
+    "withoutConfirmedCue": 0,
+    "unconfirmedGames": [],
+    "bestObserved": {
+      "aviones": [
+        8,
+        8
+      ],
+      "piedras": [
+        8,
+        8
+      ],
+      "simon": [
+        8,
+        8
+      ],
+      "frases": [
+        8,
+        8
+      ],
+      "ahorcado": [
+        8,
+        8
+      ]
+    },
+    "turns": 0,
+    "opens": 25,
+    "mistakenPicture": 8,
+    "lanes": 53,
+    "drum": 8,
+    "wire": 0,
+    "games": [
+      "aviones/1",
+      "piedras/1",
+      "simon/1",
+      "frases/1",
+      "ahorcado/1"
+    ],
+    "roads": [
+      "path1",
+      "path2",
+      "path3"
+    ],
+    "stalls": 0,
+    "stoppedAt": [],
+    "bothWays": true,
+    "errors": 0,
+    "exceptions": 0,
+    "seen": "path3",
+    "lastDay": "2028-11-30",
+    "visitsByDay": [
+      [
+        "2027-12-02",
+        "walk-away",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "2027-12-03",
+        "budget",
+        0,
+        5,
+        0,
+        10
+      ],
+      [
+        "2027-12-31",
+        "budget",
+        1,
+        20,
+        4,
+        94
+      ],
+      [
+        "2028-01-01",
+        "budget",
+        1,
+        43,
+        4,
+        179
+      ],
+      [
+        "2028-01-22",
+        "budget",
+        1,
+        61,
+        7,
+        204
+      ],
+      [
+        "2028-02-29",
+        "walk-away",
+        1,
+        74,
+        8,
+        214
+      ],
+      [
+        "2028-03-12",
+        "budget",
+        1,
+        92,
+        9,
+        224
+      ],
+      [
+        "2028-04-14",
+        "budget",
+        2,
+        108,
+        11,
+        301
+      ],
+      [
+        "2028-05-14",
+        "budget",
+        2,
+        131,
+        14,
+        362
+      ],
+      [
+        "2028-06-14",
+        "budget",
+        2,
+        163,
+        16,
+        427
+      ],
+      [
+        "2028-07-14",
+        "walk-away",
+        2,
+        182,
+        16,
+        437
+      ],
+      [
+        "2028-08-14",
+        "budget",
+        2,
+        200,
+        16,
+        447
+      ],
+      [
+        "2028-09-14",
+        "budget",
+        2,
+        217,
+        17,
+        457
+      ],
+      [
+        "2028-10-14",
+        "budget",
+        2,
+        234,
+        18,
+        467
+      ],
+      [
+        "2028-11-05",
+        "budget",
+        2,
+        251,
+        19,
+        477
+      ],
+      [
+        "2028-11-30",
+        "walk-away",
+        2,
+        268,
+        20,
+        487
+      ]
+    ]
+  }
+]
