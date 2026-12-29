@@ -802,7 +802,7 @@ export function QuestApp(): ReactNode {
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
                   <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); }}>
-                    🎓 {cefrNow().cefr} · 📚 {metCount()}
+                    🎮 {cefrNow().cefr} · 📚 {metCount()}
                   </button>
                   <div className="flex-1" />
                   {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); }}>🎯</button>}

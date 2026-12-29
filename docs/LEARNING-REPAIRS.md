@@ -42,3 +42,11 @@ Froze application `4fa3e0ff3bead43e8e3195a0437dcc4fc95ca4ad` before investigatin
 * **Review, retention.** A genuinely successful visit followed by ten eight-day returns produced 80 supported choices and no further cold opportunity. No false learned cards, but the returning learner needs room to anticipate the answer. Keep the mandatory refresher. Test a cue before its label within the existing presentation and avoid counting private responses.
 * **Progression and assessment.** The first repair stopped a child replaying the same exam immediately. A second profile watching the first profile could still reproduce every right answer using the visible sets alone. The order was shuffled, but each profile got the same combinations. Challenge the revision with fresh profiles and check resume equivalence. Previously attempted verses, reading and gaps still have fixed authored choices.
 
+
+## Second repairs
+
+* The backpack records the eye at reveal, even when leaving without submitting. Choices before the audio call are play and help. The repeat observer logged 12 such taps, nine corrections, zero positive and zero negative grades. A second miss on a word completes the guided correction. First mistakes still count once. Eight review words now take a median 15 decisions (maximum 16). Eight new ones also take 15 (maximum 16).
+* For returning pictures, give the spoken cue room before the caption. Where an existing recorded sentence uses only introduced words, offer it within the same visit. Keep the refresher supported. No additional standalone question. The level icon is a game controller. Count the introductory practice pair as having met the word.
+* With only one usable sentence, the train alternates it with constituent word cargo. Zero of the same 24 banks had one repeated target. One-sentence Chromium fixtures delivered 72/72 goals across both orientations and levels 1, 5 and 10 with at least three wagons. No sentence-to-token grades.
+* Draw a fresh exam seed for each new attempt, persist it before the first choice and keep a compatible path for old saves. A second profile copying the first profile’s right labels across identical alternative sets fell from 40/40 to about 13/40 on each upper band in the model. Historical passes, coins and the belt survived the save and retake trials.
+

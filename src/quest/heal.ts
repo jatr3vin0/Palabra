@@ -80,8 +80,9 @@ function card(c: O, from?: O): boolean {
   m.fix("due", num, 0); // without it: a card of the first system, which the store changes by itself
   for (const k of ["lapses", "streak"]) m.count(k, 0, c.due !== undefined);
   m.parts("lesson", true, str); m.fix("refresh", (v) => v === "waiting" || v === "shown" || v === "retry");
-  for (const k of ["practiceChoices", "printMisses", "easy", "recovering", "s"]) m.count(k); for (const k of ["firstDay", "firstSuccessAt", "recoveryDue"]) m.fix(k, num); m.fix("firstGame", str);
-  for (const k of ["ear", "parked", "otherDay", "otherGame", "challenge"]) m.fix(k, yes);
+  for (const k of ["practiceChoices", "printMisses", "easy", "recovering", "s"]) m.count(k); for (const k of ["firstDay", "firstSuccessAt", "recoveryDue", "introducedAt", "shownAt", "checkedAt"]) m.fix(k, num); m.fix("firstGame", str);
+  m.fix("cue", v=>v==="picture" || v==="action" || v==="meaning");
+  for (const k of ["ear", "parked", "otherDay", "otherGame", "challenge", "prepared", "changedCue", "applied", "delayed"]) m.fix(k, yes);
   return m.hurt;
 }
 

@@ -38,7 +38,7 @@ function stats(items, pass, floors, prob) {
 const obj = {};
 for (const [band, ex] of Object.entries(exams)) {
   const { pass, floors } = ex;
-  const make = n => examForm(band,n).map((it) => {
+  const make = n => examForm(band,n,n).map((it) => {
     const raw = it.options ?? it.choices;
     const picture = it.type === "hear-act";
     const labels = it.meanings ?? (picture ? raw.map((o) => SPELLED.get(o)?.emoji || o) : raw);

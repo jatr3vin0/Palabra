@@ -110,14 +110,15 @@ export const frases: GameDef = mission({
       const list = phrases.filter((p) => p.es.split(" ").length <= 3 + Math.floor((level - 1) / 3) + Math.floor(c.progress / 3)),
         focus = (c as unknown as { focus?: Word[] }).focus,
         rd = c.round(3, {
-          from: c.pack ? c.pool() : focus?.length && focus.length >= 5 ? c.pool() : list.length >= 6 ? list : phrases,
+          from: c.pack ? c.pack.targets : focus?.length && focus.length >= 5 ? c.pool() : list.length >= 6 ? list : phrases,
           speak: false,
         });
       ph = rd.target;
       called = c.t;
       words = ph.es.split(" ");
       // One word alone (a beginner who has no sentence yet): its real syllables, "re co ge dor"; a word of one syllable, its letters.
-      const cut = words.length === 1 && ph.es.length > 2;
+      const cargo = c.pack?.sentences.length === 1 && c.pack.words.includes(ph);
+      const cut = !cargo && words.length === 1 && ph.es.length > 2;
       if (cut) { words = pieceUp(ph.es, 3); if (words.length === 1) words = ph.es.length < 6 ? [...ph.es] : ph.es.match(/.{1,2}/gu)!; }
       while (words.length > 5) words.splice(4, 2, words[4] + " " + words[5]);
       filled = cursor = 0;
@@ -150,7 +151,11 @@ export const frases: GameDef = mission({
         return true;
       };
       const others = rd.options.filter((w) => w.id !== ph.id);
-      if (cut) {
+      if (cargo) {
+        // Hear one part and hook it. The train motion, bridge, hints and
+        // rewards continue. Never borrow a new noun to make up the set.
+        for (const w of shuffle([...c.pack!.words])) if (cars.length<3) add(w.es);
+      } else if (cut) {
         // Among syllables a whole word would give itself away: the spare wagon carries a syllable too, as long as the real ones.
         const letters = words.every((w) => w.length === 1), whole = sound(ph.es);
         others.flatMap((w) => w.es.split(" ").flatMap((x) => (letters ? [...x] : pieceUp(x, 3)))).filter((x) => !whole.includes(sound(x)))
@@ -164,6 +169,10 @@ export const frases: GameDef = mission({
       // Resolve distractors too. Function words stay intact, without borrowing
       // the noun's picture or disclosing which wagon is next.
       const picture = (s: string) => {
+        if (cargo && s !== "tengo") {
+          const icon = c.pack?.words.find(w=>w.es===s)?.emoji;
+          if (icon) return icon;
+        }
         if (cut) return ""; // "yo" in "su-yo" is a sound, not "I"
         if (s === "tengo") {
           picWanted(pictureOf("regalo"));

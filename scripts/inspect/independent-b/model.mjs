@@ -86,7 +86,7 @@ export function practice(pack, respond, randomNext = false) {
     const { ok, guided } = respond("find", w, opts, n, i);
     if (guided) pack.help(w);
     else pack.practice(w, ok, n);
-    if (!ok) quiz.push(w);
+    if (!ok && pack.retryMiss(w, "find")) quiz.push(w);
   }
   if (pack.words.length <= cards.length) return;
   const deckState = new BackpackDeck(pack);
@@ -98,7 +98,7 @@ export function practice(pack, respond, randomNext = false) {
     const { ok, guided } = respond("recap", w, [...seats], n, i);
     if (guided) pack.help(w);
     else pack.practice(w, ok, n);
-    if (!ok) line.push(w);
+    if (!ok && pack.retryMiss(w, "recap")) line.push(w);
     deckState.advance(i);
   }
 }

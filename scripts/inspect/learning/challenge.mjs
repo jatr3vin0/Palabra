@@ -119,7 +119,7 @@ function sentenceBanks(){
     const p=lessonFor("frases",{level}).pack, seq=[];
     const {s}=session("frases",p,level);
     while(!s.over){
-      const r=s.round(3,{from:s.pool(),speak:false});
+      const r=s.round(3,{from:p.targets,speak:false});
       seq.push(r.target.es);s.answer(true,0,0);s.tick(10);
     }
     rows.push([n,level,p.sentences.length,new Set(seq).size,seq.length,seq[0]]);

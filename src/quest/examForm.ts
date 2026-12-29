@@ -62,9 +62,9 @@ function compatible(a: Item, b: Item) {
 
 /** Every listening label must work as both an answer and a distractor.
  * A circular order supplies exactly two appearances as foil. The order
- * depends on the attempt, not on question order or the learner's answers.
+ * is drawn once per start, independently of the learner’s answers.
  * Resume reuses it, so reopening a question cannot eliminate a foil. */
-export function examForm(band: string, attempt: number): Item[] {
+export function examForm(band: string, attempt: number, seed: number): Item[] {
   const bank = EXAMS[band].items;
   const items = attempt % 2 === 0 ? parallel(band, bank) : [...bank];
   const groups = new Map<string, number[]>();
@@ -74,7 +74,7 @@ export function examForm(band: string, attempt: number): Item[] {
     if (!groups.has(k)) groups.set(k,[]);
     groups.get(k)!.push(i);
   });
-  let state = attempt;
+  let state = seed;
   const next = (n: number) => Math.floor(((state = (Math.imul(1664525,state)+1013904223)>>>0)/4294967296)*n);
   for (const ids of groups.values()) {
     const source = ids.map(i=>items[i]);

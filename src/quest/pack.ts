@@ -15,6 +15,15 @@ export class Pack {
   readonly missed = new Set<string>();
   readonly outside: string[] = [];
   readonly first = new Map<string, { right: boolean; choices: number }>();
+  private readonly corrections = new Set<string>();
+  // Repeat a missed call once. On another miss the hand-guided correct
+  // action itself finishes that card. Its original error stays recorded.
+  retryMiss(w: Word, phase: "recap" | "find") {
+    const key = phase + "/" + w.es;
+    if (this.corrections.has(key)) return false;
+    this.corrections.add(key);
+    return true;
+  }
   private readonly ready = new Set<string>();
   private readonly guided = new Set<string>();
   private readonly charged = new Set<string>();
@@ -28,7 +37,10 @@ export class Pack {
     readonly sentences: { line: Word; parts: Word[] }[] = [],
     readonly retry?: Set<string>,
   ) {
-    this.targets = sentences.length ? sentences.map((p) => p.line) : words;
+    // A single record would repeat for the entire track. Reuse its
+    // real cargo between crossings, including its recorded sound and art.
+    this.targets = sentences.length === 1 ? [sentences[0].line, ...words]
+      : sentences.length ? sentences.map((p) => p.line) : words;
     for (const w of words) this.forms.set(w.es, [w]);
     for (const p of sentences) this.forms.set(p.line.es, p.parts);
   }
@@ -82,7 +94,7 @@ export class Pack {
   // Order is evidence about a whole phrase. Its individual words can
   // receive independent credit in a later word-level check.
   sentence(es: string, _correct: boolean, _assisted: boolean, _choices: number) {
-    if (this.forms.has(es)) builtLine(es);
+    if (this.sentences.some(p=>p.line.es === es)) builtLine(es);
   }
   independent(w: Pick<Word, "es" | "id">) {
     return this.cleanReview(w) && !this.guided.has(w.id);
@@ -95,7 +107,7 @@ export class Pack {
   }
   // Answering the same word just after the backpack cannot promote it twice.
   answer(w: Pick<Word, "es" | "id">, right: boolean, assisted = false) {
-    if (right && !assisted && this.cleanReview(w)) {
+    if (!this.sentences.length && right && !assisted && this.cleanReview(w)) {
       if (this.ready.has(w.id)) prepared(w.id);
       else if (this.independent(w)) applied(w.id);
     }
@@ -121,7 +133,10 @@ export class Pack {
     const due = pool.find((w) => w.id === recall);
     const again = remaining > open.length ? (due ?? repeat) : undefined;
     if (again) this.repeats.add(again.es);
+    const cargo = this.sentences.length === 1;
+    const full = cargo ? pool.find(w => w === this.sentences[0].line) : undefined;
     const target =
+      (full && (!this.asked.size || !recent.slice(-2).includes(full.id)) ? full : undefined) ??
       again ??
       open.find(priority) ??
       open[0] ??

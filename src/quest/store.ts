@@ -57,7 +57,7 @@ export type Save = {
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
   examResults?: Record<string, { count: number; first?: number; last: number }>;
-  examDrafts?: Record<string, { version: number; ids: number[]; answers: boolean[] }>;
+  examDrafts?: Record<string, { version: number; seed?: number; ids: number[]; answers: boolean[] }>;
   exams?: string[]; // bands passed
   palace?: 1; // he has met the two lions (the way up to the gate is short from then on)
   camp?: { /** road */ k: number; /** task */ n: number; /** seconds played until there */ t: number; /** how often he may still go on from here */ left: number }; // the last campfire he earned on the road he has not finished yet
@@ -100,6 +100,9 @@ function M(): Record<string, Rec> {
     c.due -= shift;
     if (c.firstSuccessAt !== undefined) c.firstSuccessAt -= shift;
     if (c.recoveryDue !== undefined) c.recoveryDue -= shift;
+    if (c.checkedAt !== undefined) c.checkedAt -= shift;
+    if (c.shownAt !== undefined) c.shownAt -= shift;
+    if (c.introducedAt !== undefined) c.introducedAt -= shift;
     if (c.firstDay !== undefined && c.firstDay > now) c.firstDay -= Math.ceil(shift/864e5)*864e5;
     c.last = now;
   }
@@ -404,9 +407,9 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
 export function learnedCount(): number {
   return Object.keys(M()).filter((id) => BY_ID[id] && learned(rec(id))).length; // ids from an older word list are ignored
 }
-/** Words the player has met and answered right at least once: the number that grows with every road and every game (HUD). */
+/** Successful practice includes a prepared introduction. Independent evidence has its own count. */
 export function metCount(): number {
-  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).right > 0).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && (rec(id).right > 0 || rec(id).prepared)).length;
 }
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {

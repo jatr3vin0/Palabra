@@ -7,7 +7,7 @@ let rounds=0;
 for(const [band,ex] of Object.entries(EXAMS)) {
   const original=new Set(ex.items.map(w=>w.say));
   for(let attempt=1;attempt<=64;attempt++) {
-    const items=examForm(band,attempt);
+    const items=examForm(band,attempt,attempt);
     const seen=new Map(), responses=new Set();
     assert.deepEqual(items.map(w=>w.type),ex.items.map(w=>w.type));
     if(attempt===2){

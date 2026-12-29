@@ -77,9 +77,16 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       // Shuffle within each skill. Keep the authored sequence of instructions.
       const groups = new Map(KIND.map(([kind]) => [kind, shuffle(ex.items.flatMap((t,n)=>t.type===kind?[n]:[]))]));
       const ids = valid ? old.ids : ex.items.map(it => groups.get(it.type)!.shift()!);
-      const form = examForm(band,attempt);
+      // Each new sitting gets its own combinations, including the first
+      // sitting on a sibling profile. Save before displaying question one.
+      const seed = valid && Number.isSafeInteger(old.seed) ? old.seed! : Math.floor(Math.random() * 0x100000000);
+      const form = examForm(band,attempt,seed);
       const items = ids.map(n=>form[n]);
       const answers = valid ? old.answers.slice() : [];
+      if (!valid || old.seed !== seed) {
+        drafts[band] = {version, ids, answers, seed};
+        commit();
+      }
       let i = answers.length, sel = -1, wait = 0, talk = 0, card_ = -1; // card_: seconds the report card is on the board; -1 = not yet
       const passed = () => total >= ex.pass && Object.entries(ex.floors).every(([k, f]) => (got[k] ?? 0) >= f);
       const many = (k: string) => ex.items.reduce((n, it) => n + (it.type === k ? 1 : 0), 0);
@@ -129,7 +136,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         // An exam teaches nothing: a word he only repeated is not "seen". (Before: whoever tried a hard exam early got "tribu" and "alergia" into his practice, never taught.)
         ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, echo || prior ? undefined : word, true, order.length);
         answers.push(ok);
-        drafts[band] = {version, ids, answers};
+        drafts[band] = {version, ids, answers, seed};
         commit();
         wait = ok ? 1.0 : 1.7; // time to see the right one
         if (it.type === "gap-fill" && it.sentence) { talk = 6; speakSpanish(it.sentence.replace("___", correct), undefined, () => { talk = Math.min(talk, 0.25); }); } // the whole sentence, to its end
@@ -155,13 +162,16 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       return screen({
         update(dt: number) {
           if (ctx.over) return;
-          if (card_ >= 0) { card_ += dt; if (card_ > 12) {
+          if (card_ >= 0) {
+            card_ += dt;
+            if (card_ <= 12) return;
             const results = S().examResults ??= {};
             results[band] = { count: attempt, first: prior ? history?.first : total, last: total };
             delete drafts[band];
             commit();
             ctx.finish(passed());
-          } return; }
+            return;
+          }
           if (wait <= 0) return;
           wait -= dt; talk -= dt;
           if (wait > 0 || talk > 0) { wait = Math.max(wait, 0.001); return; }
