@@ -50,3 +50,4 @@ B121	replaced-receipt	Successive events or a later save could abandon an unfinis
 B122	backup-slot	A player switch during backup put the displaced archive in the next child's list	independent-handoff	Engineering A round 3
 B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
 B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
+B125	early-controller same-length-recording	The update test mistook an installing worker for the active one and accepted damaged bytes of the right length	new-recording independent-recording	Engineering A round 3

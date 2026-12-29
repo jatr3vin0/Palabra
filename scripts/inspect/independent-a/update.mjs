@@ -1,6 +1,7 @@
 // Serve real builds to disposable service workers, including a host's HTML fallback for a missing module.
 import { chromium, webkit } from "playwright";
 import http from "node:http";
+import controller from "./controller.cjs";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 const dir=process.env.BUILD || "dist-quest";
@@ -57,7 +58,7 @@ try {
         })),[manifest,clip,picture]);
         // Wait for a controlled load of the manifest, already present in working installations.
         await p.evaluate(async u=>{await (await fetch(u)).arrayBuffer();},manifest);
-        await p.waitForFunction(async u=>!!(await caches.match(u)),manifest);
+        await controller.until(p,async u=>!!(await caches.match(u)),manifest,"cached recording list");
         mode="assets";
         const bad=await media();
         mode="broken";
