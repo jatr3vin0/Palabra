@@ -30,12 +30,13 @@ const {play,roster}=require('../../qa/game-contract.cjs'),{chromium}=require('pl
    }
   });
   const ids=process.argv.length>2?process.argv.slice(2):roster;
-  for(const id of ids)for(let level=1;level<=10;level++){
+  const levels=(process.env.LEVELS||'1,2,3,4,5,6,7,8,9,10').split(',').map(Number);
+  for(const id of ids)for(const level of levels)for(let attempt=1;attempt<=Number(process.env.REPEAT||1);attempt++){
    for(const test of (process.env.RECOVER?['recover']:['A'])){
     await p.evaluate(()=>window.metrics={rounds:[],answers:[],losses:[]});
     const r=await p.evaluate(play,{id,level,test,pack:'normal'}).catch(e=>({error:e.message.slice(0,190)}));
     const m=await p.evaluate(()=>metrics);
-    console.log(JSON.stringify({id,level,test,ok:!!r.pass,seconds:r.seconds,qpm:r.qpm,free:r.longestPlay,...m,error:r.error}));
+    console.log(JSON.stringify({id,level,test,attempt,ended:r.ended,win:r.win,progress:r.progress,wrong:r.wrong,penalties:r.penalties,ok:!!r.pass,seconds:r.seconds,qpm:r.qpm,free:r.longestPlay,...m,error:r.error}));
     if(!r.pass)process.exitCode=1;
    }
   }
