@@ -38,6 +38,14 @@ try {
     pair(id,id+"-no-games",[...days.map(r=>r.replace(/\d+ games/,"0 games")),end]);
     pair(id,id+"-absent",[...days.map(r=>r.replace(players[0]+": stop 2, words 50/10, coins 719",players[0]+": -")),end]);
   }
+  // Keep the previous success markers even when a route stopped intercepting
+  // downloads or one run was duplicated to stand in for the other engine.
+  const launches=["game file missing once","game file missing twice","style missing once","roads missing once","roads missing three times","nothing missing"];
+  const recovery=["chromium","webkit"].flatMap(engine=>launches.map((name,i)=>
+    engine+" "+name+" | game there: true | page loads: "+[2,3,2,1,1,1][i]+" | requests: "+[2,3,2,2,4,0][i]+" | road opens | left behind: null"));
+  pair("dark-page","recovery-complete",recovery,true);
+  pair("dark-page","no-interception",recovery.with(4,recovery[4].replace("requests: 4","requests: 0")));
+  pair("dark-page","skipped-recovery",recovery.with(10,recovery[4]));
   // Successful update output from build 371ce4dabf, without multiline page text.
   const updates=read(new URL("./updates.tsv",import.meta.url)).split("\n").map(r=>"ok    "+r.replace("\t"," "));
   updates.push("updates: 58 ok, 0 faults, 0 not finished, 16 scenarios, 212 s");

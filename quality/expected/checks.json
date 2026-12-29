@@ -139,6 +139,7 @@
    "independent-restore",
    "independent-players",
    "independent-journeys",
+   "independent-road",
    "independent-update",
    "independent-recording",
    "independent-reader",
@@ -487,7 +488,7 @@
   "family-year-A": 73,
   "family-year-B": 73,
   "family-year-C": 73,
-  "independent-coverage": 36,
+  "independent-coverage": 39,
   "independent-delivery": 12,
   "independent-restore": 8,
   "independent-trust": 18,
@@ -500,6 +501,7 @@
   "independent-reward": 2,
   "independent-runner": 17,
   "independent-storage": 32,
+  "independent-road": 6,
   "independent-update": 36,
   "inventory": 61985,
   "journeys-27": 84,
@@ -1018,6 +1020,7 @@
   "independent-journeys": 6,
   "independent-players": 4,
   "independent-storage": 16,
+  "independent-road": 3,
   "independent-update": 18
  }
 }

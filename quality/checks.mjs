@@ -75,7 +75,18 @@ add("players", "saving", "Several players on one phone never mix", `node ${I}/pl
 add("full-phone", "saving", "A full phone loses nothing", `node ${I}/full-phone.cjs`, {});
 add("clock", "saving", "A wrong clock gives no second gift and loses no word", `node ${I}/clock.cjs`, {});
 add("helping-hand", "games", "All 55 games help who does nothing", `node ${I}/helping-hand.cjs`, { cases: /(\d+) games, 0 without the help/g, when: ["games", "engine"] });
-add("dark-page", "offline", "A file that does not arrive never leaves a dark page", `node ${I}/dark-page.cjs`, { cases: /road opens \| left behind: null/g });
+add("dark-page", "offline", "A file that does not arrive never leaves a dark page", `node ${I}/dark-page.cjs`, {
+  cases: /road opens \| left behind: null/g,
+  verify(text) {
+    const scenarios = {"game file missing once":1, "game file missing twice":2, "style missing once":1, "roads missing once":1, "roads missing three times":3, "nothing missing":0};
+    const rows = [...text.matchAll(/^(chromium|webkit) (.+?) \| game there: true \| page loads: \d+ \| requests: (\d+) \| road opens \| left behind: null$/gm)];
+    for (const engine of ["chromium","webkit"]) for (const [name,losses] of Object.entries(scenarios)) {
+      const matches = rows.filter(([,e,what]) => e === engine && what === name);
+      if (matches.length !== 1 || (losses ? +matches[0][3] <= losses : +matches[0][3] !== 0))
+        return "Missing recovery evidence for " + engine + " " + name;
+    }
+  },
+});
 add("silent-lesson", "teaching", "Without any sound the first lesson still comes to its end", `node ${I}/silent-lesson.cjs`, { limit: 600 });
 for (const k of [0, 14, 30, 39, 40]) add(`no-signal-${k}`, "offline", `Stop ${k + 1} works without signal once it was visited`, `node ${I}/no-signal.cjs ${k}`, { when: ["offline", "pictures"] });
 for (const k of [1, 20, 40]) add(`campfire-${k}`, "roads", `Road ${k}: who lost goes on at the last campfire`, `node ${I}/campfire.cjs ${k}`, { end: /FAULTS 0/, when: ["roads", "saving"] });
@@ -282,6 +293,10 @@ add("independent-restore", "saving", "The parent restores the exact copy selecte
 });
 add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
 add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
+add("independent-road", "roads", "A cold road opens after three interruptions even with no resource timing history", `node ${independent}/road.mjs`, {
+  verify: bothBrowsers(["cold road","three interruptions","no timing history"]),
+  when: ["roads","offline","engine"], uses: ["program","pictures","sounds"],
+});
 add("independent-update", "offline", "Program updates and retries preserve working files and overlapping requests share one download per revision", `node ${independent}/update.mjs`, { verify: updateChecks, env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
 add("independent-reader", "saving", "Reading storage cannot launch an installed game or repair progress before inspection", `node ${independent}/reader.cjs`, { env: { PORT4: "{port}" }, when: ["saving","offline"], uses: ["program","sounds","pictures"], end: /offline launch still uses the installed game/ });
 add("independent-recording", "offline", "An activating worker cannot pass for its replacement and equal-length corruption is detected", `node ${independent}/recording.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline","voice"], uses: ["program","sounds"] });

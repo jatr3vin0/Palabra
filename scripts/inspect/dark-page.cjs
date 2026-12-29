@@ -6,8 +6,13 @@ for (const [what, re, times] of [["game file missing once", /assets\/quest-.*\.j
   const x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" }), p = await x.newPage(); let n = 0, loads = 0; const said = []; p.on("load", () => loads++); p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) said.push(m.text().slice(0, 120)); });
   await p.route(re, (r) => n++ < times ? r.fulfill({ status: 404, body: "gone" }) : r.continue()); await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/");
   const ok = await p.waitForFunction(() => window.__quest && document.getElementById("root").childElementCount && getComputedStyle(document.documentElement).height, null, { timeout: 30000 }).then(() => true, () => false); await p.waitForTimeout(9000);
-  const road = await p.evaluate(async () => { const q = __quest, s = q.save(); s.gender = "boy"; s.route = 1; q.learn(0); q.learn(1); q.closeAll(); q.path(1); for (let i = 0; i < 400; i++) { if (window.__path) return "road opens"; await new Promise((r) => setTimeout(r, 100)); } return "no road, session " + q.session()?.def?.id; }).catch((e) => e.message.slice(0, 90));
-  if (ok !== true || !/^road opens$/.test(road)) bad++;
-  if (!/^road opens$/.test(road)) console.log("asked", n, "times;", said.slice(-3).join(" / "));
-  console.log(engine, what, "| game there:", ok, "| page loads:", loads, "|", road, "| left behind:", await p.evaluate(() => sessionStorage.getItem("again"))); await x.close(); }
+  const road = await p.evaluate(async () => { const q = __quest, s = q.save(); s.gender = "boy"; s.route = 1; q.learn(0); q.learn(1); q.closeAll(); q.path(1); for (let i = 0; i < 400; i++) { if (window.__path?.run && document.querySelector('[data-path="2"]')) return "road opens"; await new Promise((r) => setTimeout(r, 100)); } return "no road, session " + q.session()?.def?.id; }).catch((e) => e.message.slice(0, 90));
+  const left = await p.evaluate(() => sessionStorage.getItem("again"));
+  // A renamed file can make the route miss every request. Require all
+  // deliberate losses and at least one more request for recovery.
+  if (!ok || road !== "road opens" || left !== null || (times ? n <= times : n !== 0)) {
+    bad++;
+    console.log("BAD", engine, what, "expected losses", times, "saw requests", n, said.slice(-3).join(" / "));
+  }
+  console.log(engine, what, "| game there:", ok, "| page loads:", loads, "| requests:", n, "|", road, "| left behind:", left); await x.close(); }
 await b.close(); } process.exit(bad ? 1 : 0); })();

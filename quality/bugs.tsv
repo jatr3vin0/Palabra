@@ -91,3 +91,5 @@ B149	empty-year	Summing day numbers hid missing visits, skipped checkpoints, zer
 B150	unproved-upgrade	Updates could pass without a new window on the new build or a real starting balance, route and vocabulary	independent-coverage updates	Engineering A fifth pass
 B151	mixed-checkers	Two workers at the same game version but with different local checks could issue a joint green result	independent-reports	Engineering A fifth pass
 B152	unprobed-engine	A command with no browser checks claimed WebKit was missing without looking for it	independent-reports	Engineering A fifth pass
+B153	lost-road	After three failed downloads the requested road never opened and a full timing buffer could prevent a fresh request	independent-road dark-page independent-update	Engineering A fifth pass
+B154	missed-interruption	A missing route interception or a duplicate engine transcript passed as a successful recovery	dark-page independent-coverage	Engineering A fifth pass
