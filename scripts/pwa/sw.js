@@ -8,13 +8,31 @@ const keep = async (name, url, r) => { try { await (await caches.open(name)).put
 // A host can send its HTML fallback (status 200) for missing JS/CSS, or a
 // temporary login/error page for /. Neither belongs in a working installation.
 const usable = (file, response) => {
-  if (!response || response.status !== 200) return false;
+  if (!response || response.status !== 200 || response.headers.get("content-length") === "0") return false;
   const type = response.headers.get("content-type") || "";
   // Never save an HTML error page as a picture, recording or manifest.
   if (file !== "/" && /(?:text\/html|application\/xhtml)/i.test(type)) return false;
-  return file.endsWith(".js") ? /(?:java|ecma)script/i.test(type)
-    : file.endsWith(".css") ? /^text\/css\b/i.test(type) : true;
+  const path = file.split("?")[0];
+  // Some hosts use a generic binary type for valid media. Reject a
+  // declared error document or the wrong kind of media, including URLs
+  // with a picture revision in the query.
+  if (/\.(?:mp3|ogg|m4a|wav|webp|png|jpe?g)$/i.test(path)) {
+    if (/^(?:text\/|application\/(?:[\w.-]+\+)?(?:json|xml)\b)/i.test(type)) return false;
+    if (/^image\//i.test(type) && /\.(?:mp3|ogg|m4a|wav)$/i.test(path)) return false;
+    if (/^audio\//i.test(type) && /\.(?:webp|png|jpe?g)$/i.test(path)) return false;
+  }
+  return path.endsWith(".js") ? /(?:java|ecma)script/i.test(type)
+    : path.endsWith(".css") ? /^text\/css\b/i.test(type) : true;
 };
+// For a chunked response, look only at the first chunk. Do not buffer
+// a whole song or image just to detect an empty HTTP 200.
+async function nonempty(r) {
+  if (r.headers.has("content-length")) return Number(r.headers.get("content-length")) > 0;
+  if (!r.body) return false;
+  const reader = r.clone().body.getReader();
+  try { return !(await reader.read()).done; }
+  finally { void reader.cancel().catch(() => {}); }
+}
 async function entries(response) {
   if (!response || response.status !== 200) return [];
   const html = await response.clone().text();
@@ -28,7 +46,10 @@ async function install() {
       await c.addAll(FILES);
       const files = await entries(await c.match("/"));
       if (!files.length || !files.every(f => FILES.includes(f))) throw Error("inconsistent page");
-      for (const f of FILES) if (!usable(f, await c.match(f))) throw Error("incomplete shell: " + f);
+      for (const f of FILES) {
+        const response = await c.match(f);
+        if (!usable(f, response) || !await nonempty(response)) throw Error("incomplete shell: " + f);
+      }
       await c.put(WHOLE, new Response("1"));
     } catch (e) { await caches.delete(SHELL); throw e; }
   };
@@ -49,26 +70,29 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 /** What is kept of this address: this build's own copy, then the newest of the others. */
-async function kept(url) {
+async function kept(url, validate) {
   const names = await caches.keys(), order = [SHELL, USED, ...names.filter((n) => n !== SHELL && n !== USED).reverse()];
   for (const n of order) if (names.includes(n) && (n === AHEAD || /^(shell-|used-)/.test(n))) {
     const hit = await (await caches.open(n)).match(url);
-    if (hit && (url === location.origin + "/" || usable(url, hit))) return hit;
+    if (hit && (url === location.origin + "/" || usable(url, hit)) && (!validate || await validate(hit))) return hit;
   }
 }
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
 const full = (url, cache = "default") => fetch(new Request(url, { credentials: "same-origin", cache })); // never a piece of a file: only whole files are kept
+async function voiceList(r) {
+  try {
+    const narrator = (await r.clone().json())?.clips?.narrator;
+    if (!narrator || typeof narrator !== "object" || Array.isArray(narrator)) return false;
+    const files = Object.values(narrator);
+    return files.length > 0 && files.every(f => typeof f === "string" && f.length > 0);
+  } catch (e) { return false; }
+}
 async function first(url) { // network first: the list of recordings
   const net = full(url, "no-cache").then(async (r) => {
-    if (usable(url, r)) {
-      try {
-        const data = await r.clone().json();
-        if (data?.clips?.narrator) { void keep(SHELL, url, r.clone()); return r; }
-      } catch (e) { /* incomplete delivery */ }
-    }
+    if (usable(url, r) && await voiceList(r)) { void keep(SHELL, url, r.clone()); return r; }
     return r.ok ? new Response(null, { status: 502 }) : r;
   });
-  try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url)) || r; } catch (e) { return (await kept(url)) || net; }
+  try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url, voiceList)) || r; } catch (e) { return (await kept(url, voiceList)) || net; }
 }
 async function page() { // the page: also network first, but only together with its program
   const url = location.origin + "/", net = full(url).then(async (r) => ({ r, files: await entries(r) }));
@@ -76,7 +100,7 @@ async function page() { // the page: also network first, but only together with 
   const { r, files } = got; if (!files.length) return (await kept(url)) || r;
   if (files.every((f) => FILES.includes(f))) { void keep(SHELL, url, r.clone()); return r; }
   const mine = await kept(url); if (!mine) return r; // a newer build. Is its program there already (half an upload), and does it come in time? If not: the game from before, which is whole; the new one comes at the next start
-  try { await inTime(Promise.all(files.map(async (f) => { if (usable(f, await kept(f))) return; const a = await full(f); if (!usable(f, a)) throw new Error("not there"); const b = a.clone(); await a.arrayBuffer(); await keep(AHEAD, f, b); })), 8000); return r; } catch (e) { return mine; }
+  try { await inTime(Promise.all(files.map(async (f) => { if (usable(f, await kept(f))) return; const a = await full(f); if (!usable(f, a)) throw new Error("not there"); const b = a.clone(); if (!(await a.arrayBuffer()).byteLength) throw new Error("empty module"); await keep(AHEAD, f, b); })), 8000); return r; } catch (e) { return mine; }
 }
 async function used(url) {
   const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (usable(url, hit)) return hit;
@@ -84,7 +108,7 @@ async function used(url) {
   // (scripts/inspect/new-recording.cjs, 29 Dec 2026). The same file costs only a short answer (304).
   try {
     const r = await full(url, "no-cache");
-    if (usable(url, r)) { void keep(USED, url, r.clone()); return r; }
+    if (usable(url, r) && await nonempty(r)) { void keep(USED, url, r.clone()); return r; }
     return (await kept(url)) || (r.ok ? new Response(null, { status: 502 }) : r);
   } catch (e) { const old = await kept(url); if (old) return old; throw e; }
 }

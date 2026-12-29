@@ -11,16 +11,25 @@ const files={html:"text/html",js:"text/javascript",css:"text/css",webmanifest:"a
 const manifest="/voice-clips/manifest.json";
 const clip="/voice-clips/"+JSON.parse(readFileSync(join(dir,manifest))).clips.narrator["izquierda"];
 const picture="/hero/bg/ter-wood.webp?v=independent";
-let mode="ok";
+const sizes=[manifest,clip,picture].map(u=>readFileSync(join(dir,u.split("?")[0])).length);
+let mode="ok", chunked=false;
 const server=http.createServer((q,r)=>{
   const u=q.url.split("?")[0], f=join(dir,u==="/"?"/index.html":u);
   if (mode==="offline") return q.socket.destroy();
   r.setHeader("Cache-Control","no-store");
+  if (u==="/assets/quest-zero.js" || (mode==="broken" && u===clip)){
+    r.writeHead(200,{"Content-Type":u===clip?"audio/mpeg":"text/javascript",...(chunked?{"Transfer-Encoding":"chunked"}:{"Content-Length":"0"})});return r.end();
+  }
+  if(mode==="broken" && (u===manifest || q.url===picture)){
+    r.setHeader("Content-Type","application/json");
+    return r.end(u===manifest?'{"clips":{"narrator":{}}}':'{"error":"unavailable"}');
+  }
   if((mode==="assets" && [manifest,clip,picture].includes(q.url)) || u==="/assets/quest-next.js" || (u==="/" && mode==="portal")){
     r.setHeader("Content-Type","text/html"); return r.end("<!doctype html><title>Temporarily unavailable</title>");
   }
   if(!existsSync(f) || u.includes("..")) {r.writeHead(404); return r.end();}
   r.setHeader("Content-Type",files[f.split(".").pop()] || "application/octet-stream");
+  if(u==="/" && mode==="zero")return r.end(html.replace(bundle,"/assets/quest-zero.js"));
   if(u==="/" && mode==="partial")return r.end(html.replace(bundle,"/assets/quest-next.js"));
   r.end(readFileSync(f));
 });
@@ -31,8 +40,8 @@ try {
     const b=await ({chromium,webkit})[name].launch();
     try {
       for(let i=0;i<+(process.env.REPEAT||1);i++){
-        mode="ok";
-        const p=await b.newPage({viewport:{width:393,height:750}});
+        mode="ok";chunked=i%2===1;
+        const p=await b.newPage({viewport:chunked?{width:750,height:393}:{width:393,height:750}});
         p.setDefaultTimeout(20000);
         await p.goto(url);
         await p.waitForFunction(()=>window.__quest && navigator.serviceWorker.controller);
@@ -51,8 +60,22 @@ try {
         await p.waitForFunction(async u=>!!(await caches.match(u)),manifest);
         mode="assets";
         const bad=await media();
+        mode="broken";
+        const broken=await media();
+        // A parseable but empty voice map must not replace the last
+        // complete one. Force a network failure before the next good load.
+        await p.waitForTimeout(150);
+        mode="offline";
+        const length=await p.evaluate(async u=>(await (await fetch(u)).arrayBuffer()).byteLength,manifest);
+        const protectedMap=broken[0][2]===sizes[0] && length===sizes[0];
+        console.log(protectedMap?"ok":"BAD",name,i,"empty narrator list online and offline",broken[0][2],length,sizes[0]);
+        if(!protectedMap)process.exitCode=1;
         mode="ok";await p.waitForTimeout(150);
         const good=await media();
+        const complete=good.every((r,j)=>r[0]===200 && r[2]===sizes[j]) &&
+          broken.slice(1).every((r,j)=>r[0]>=400 || r[2]===sizes[j+1]);
+        console.log(complete?"ok":"BAD",name,i,"empty recording and JSON picture recover",JSON.stringify({broken,good}));
+        if(!complete)process.exitCode=1;
         const saved=bad[0][1]==="application/json" && good.every((r,j)=>r[1]===["application/json","audio/mpeg","image/webp"][j]);
         console.log(saved?"ok":"BAD",name,i,"recover media after HTML fallback",JSON.stringify({bad,good}));
         if(!saved)process.exitCode=1;
@@ -64,7 +87,7 @@ try {
         const sliced=piece.join()==="206,audio/mpeg,13";
         console.log(sliced?"ok":"BAD",name,i,"offline range",piece.join());
         if(!sliced)process.exitCode=1;
-        for(mode of ["ok","partial","portal","offline","ok"]){
+        for(mode of ["ok","partial","zero","portal","offline","ok"]){
           await p.goto(url,{waitUntil:"domcontentloaded"});
           const actual=await p.evaluate(()=>document.querySelector('script[type="module"]')?.getAttribute("src")||document.title);
           let coins=0;
