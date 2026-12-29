@@ -1,0 +1,4 @@
+ok    gemas@7 taps 5 answers true,true
+ok    bloques@7 taps 5 answers true,true
+ok    columnas@7 taps 5 answers true,true
+ok    pildoras@7 taps 5 answers true,true

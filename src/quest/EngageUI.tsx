@@ -14,7 +14,8 @@ import { KeepPanel } from "./KeepPanel";
 import { drop, lay, look as lookUp, settled } from "./box";
 import { erase } from "./keep";
 import { JourneyPanel, Meter } from "./JourneyPanel";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
@@ -59,11 +60,23 @@ export function useToasts(): Toast[] {
   }, []);
   return items;
 }
+// The play HUD measures its children together. Mount the reward there so
+// neither long card names nor a new golden hour cover the next choice.
+function ArcadeNotice({ children, fallback = null }: { children: ReactNode; fallback?: ReactNode }) {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => { setSlot(document.querySelector<HTMLElement>("[data-arcade-notices]")); }, []);
+  return slot ? createPortal(children, slot) : fallback;
+}
 export function Toasts({ items }: { items: Toast[] }) {
+  if (!items.length) return null;
+  const t = items[items.length - 1];
+  const long = BY_ID[t.word]?.es.length > 12;
   return (
-    <div className="pal-toast pointer-events-none absolute w-max left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
-      {items.slice(-1).map((t) => <ToastCard key={t.id} t={t} />)}
-    </div>
+    <ArcadeNotice>
+      {/* Reserve the reveal width from the first frame. The card back is
+          narrower than the word, so sizing to it can push the goal under Help. */}
+      <div className={`pal-toast grid grid-cols-1 h-[52px] place-items-center ${long ? "w-[158px]" : "w-[124px]"}`}><ToastCard key={t.id} t={t} /></div>
+    </ArcadeNotice>
   );
 }
 /** our own card, seen from the back: the same on every phone (a phone's 🎴 is a Japanese flower card) */
@@ -79,15 +92,15 @@ function ToastCard({ t }: { t: Toast }) {
   useEffect(() => { const h = window.setTimeout(() => setOpen(true), 550); return () => window.clearTimeout(h); }, []);
   const w = BY_ID[t.word];
   if (!w) return null;
-  if (!open) return <div className="mt-[6px] w-fit [animation:palabra-pop_.5s_ease-out] drop-shadow-lg"><CardBack px={74} /></div>;      // the cue: anticipation is the reward
-  return t.kind === "card" ? (
-    <div className={`flex w-fit items-center gap-2 rounded-2xl px-3 py-2 shadow-xl ring-2 ring-white ${RAR[t.rarity ?? "common"]}`}>
-      <Pic e={w.emoji} px={40} />
-      <div className="leading-tight"><div className="text-[26px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{t.dup ? "🪶 +1" : <CardBack px={24} />}</div></div>
-    </div>
-  ) : (
-    <div className="flex w-fit items-center gap-2 rounded-2xl bg-emerald-100 px-3 py-2 text-emerald-900 shadow-xl">
-      <span className="text-[28px]">{STATE_ICON[t.to ?? 3]}</span><div className="text-[24px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{STATE_ES[t.to ?? 3]}</div>
+  if (!open) return <div className="[animation:palabra-pop_.5s_ease-out] drop-shadow-lg"><CardBack px={46} /></div>;
+  const card = t.kind === "card";
+  return (
+    <div className={`flex h-full w-full items-center gap-1 rounded-xl px-1 shadow-lg ${card ? RAR[t.rarity ?? "common"] + " ring-2 ring-white" : "bg-emerald-100 text-emerald-900"}`}>
+      {card ? <Pic e={w.emoji} px={30} /> : <span className="text-[22px]">{STATE_ICON[t.to ?? 3]}</span>}
+      <div className="min-w-0 flex-1 text-center font-extrabold leading-none">
+        <Fit text={w.es} own max={20} min={10} className="[overflow-wrap:anywhere]" />
+        <div className="text-[14px]">{card ? t.dup ? "🪶 +1" : <CardBack px={16} /> : STATE_ES[t.to ?? 3]}</div>
+      </div>
     </div>
   );
 }
@@ -97,8 +110,7 @@ let seenHour = 0;
 export function GoldenRibbon({ road = false }: { road?: boolean }) {
   const [, tick] = useState(0), born = useRef(0);
   useEffect(() => { const h = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(h); }, []);
-  // Upright it stands above both rows of thumb buttons (it lay behind the lightning, 28 Dec), sideways between them.
-  // In a game the star chip glows instead: a ribbon at the bottom lay over letters and buttons (25 Dec). It shows once, for the first seconds of the hour.
+  // Show the timed announcement once. The star chip continues to glow.
   const total = useRef(0), g = E().goldenUntil;
   if (!goldenActive()) return null;
   if (total.current !== g) { total.current = g; born.current = g !== seenHour ? now() : 0; seenHour = g; }
@@ -108,9 +120,15 @@ export function GoldenRibbon({ road = false }: { road?: boolean }) {
   // than over the stage, including the treasure immediately after a fire.
   if (road) return <span data-golden aria-label="Hora dorada" className="pointer-events-none shrink-0 rounded-full bg-amber-300 px-1 text-xs font-black tabular-nums text-amber-950">✨ {left}</span>;
   return (
-    <div className="pointer-events-none absolute bottom-[262px] left-1/2 z-20 [[data-wide]_&]:bottom-[26px] -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
-      ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
-    </div>
+    <ArcadeNotice fallback={
+        <div className="pointer-events-none absolute bottom-[262px] left-1/2 z-20 [[data-wide]_&]:bottom-[26px] -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
+          ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
+        </div>
+    }>
+      <div className="rounded-xl bg-amber-300 px-2 text-center text-[16px] font-extrabold leading-tight text-amber-950">
+        ¡Hora dorada!<br />✨ <span className="tabular-nums">{left}</span>
+      </div>
+    </ArcadeNotice>
   );
 }
 

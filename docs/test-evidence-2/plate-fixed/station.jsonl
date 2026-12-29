@@ -1,0 +1,3 @@
+{"level":7,"runs":1,"launch":1,"x":300,"y":394.91760562079025,"target":"derecha","label":"derecha","chosen":1,"pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"lives":3}
+{"level":7,"runs":2,"launch":3,"x":300,"y":394.91760562079025,"target":"izquierda","label":"izquierda","chosen":1,"pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"lives":3}
+{"level":7,"runs":3,"launch":10,"x":300,"y":394.91760562079025,"target":"salta","label":"salta","chosen":1,"pic":true,"recipient":"CANVAS","correct":1,"wrong":0,"lives":3}

@@ -5,7 +5,7 @@ import { onSurge } from "./surge";
 import { padStart } from "./padStart";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { oval, ring, slab, line, retain, type G } from "./field";
 export const zona: GameDef = {
   id: "zona",
@@ -219,8 +219,13 @@ export function delta(c: GameCtx, radio = false) {
       group(1.6);
     } else nextSignal = c.t + 1;
   }
-  function commit(a: Relay) {
-    if (lock || a.off) return;
+  // A fire press can straddle the change from free flight to a call.
+  // While the sight charges, let the first actual tower tap replace that
+  // provisional aim. Never redirect a chosen tower or a shot in flight.
+  let queuedFire = false;
+  function commit(a: Relay, direct = false) {
+    if (a.off || (lock && !(direct && queuedFire && !armed()))) return;
+    queuedFire = !direct && !armed();
     lock = a;
     cue("tick", a.x);
   }
@@ -462,7 +467,9 @@ export function delta(c: GameCtx, radio = false) {
       dy = Number(c.held("down")) - Number(c.held("up"));
     hold = dx ? hold + dt : 0;
     if (dx && !lock && !signal && hold > 0.17) dest.x = clamp(plane.x + dx * 116, 45, 675);
-    if ((pending && guard && scroll > 1930) || (!guard && !signal && scroll > 1930)) dest.x = 360;
+    // Missing the flagship relay brings another wave. Keep steering free
+    // until the relay is clear and the plane can line up for the exit.
+    if (scroll > 1930 && ((pending && guard) || (!guard && !signal && c.progress >= quota()))) dest.x = 360;
     bank += (clamp((dest.x - plane.x) / 170, -1, 1) - bank) * Math.min(1, dt * 11);
     if (signal) dest.y = 777;
     else if (guard && scroll > 1930) dest.y = 602;
@@ -673,6 +680,7 @@ export function delta(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 14, 14, "#ff7f3a");
       oval(g, a.x, a.y, 7, 7, "#fff7a5");
     }
+    const centers = signal && relays.map(a => a.x);
     for (const a of relays) {
       const x = a.x,
         y = mapY(a.m);
@@ -696,8 +704,8 @@ export function delta(c: GameCtx, radio = false) {
         oval(g, x, y, 17, 17, "#6b3347");
         const i = relays.indexOf(a),
           w = signal?.options[i];
-        if (signal && w)
-          c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, 110, { hl: +(c.hintOn && signal.target === w) });
+        if (signal && centers && w)
+          c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, 110, rowCard(centers, c.hintOn && signal.target === w));
         ring(g, x, y, 67, armed() ? "#88fff3" : "#ffcc6d", Math.min(1, (c.t - askedAt) / 1.2));
       } else if (a.verdict) say(g, a.verdict, x, y, 45);
     }
@@ -783,7 +791,7 @@ export function delta(c: GameCtx, radio = false) {
     down(p: Pt) {
       releasing = !signal && !(guard && scroll > 1930);
       const a = signal && relays.find((r) => Math.abs(r.x - p.x) < 80 && Math.abs(mapY(r.m) - p.y) < 130);
-      if (a) commit(a);
+      if (a) commit(a, true);
       else if (!signal && guard && scroll > 1930 && Math.abs(p.x - 360) < 180 && Math.abs(p.y - 410) < 130) mark();
       else if (!lock) steer(p);
     },

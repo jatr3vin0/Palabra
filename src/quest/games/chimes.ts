@@ -8,7 +8,7 @@ import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
-import { clamp, shuffle } from "../draw";
+import { clamp, shuffle, rowCard } from "../draw";
 import { stageOf } from "../store";
 
 export const simon: GameDef = {
@@ -464,7 +464,25 @@ export function chimes(c: GameCtx) {
       art(g, magic, X, Y, 67 + 28 * f, { rot: f * 0.7 });
     }
     bits.draw(g);
-    // beats of this list
+    // The same beat strip goes from listening (gold waves) to
+    // playing (mint downbeats). This never encodes which drum to hit.
+    if (phase === "listen" || phase === "echo") {
+      const hearing = phase === "listen", half = seq.length * 23 + 12;
+      const tint = hearing ? "#ffc865" : "#65f9ce";
+      slab(g, 360 - half, 472, half * 2, 43, "#151634", 18);
+      for (const d of [-1, 1]) {
+        const x = 360 + d * (half + 23);
+        if (hearing) {
+          for (let k = -1; k <= 1; k++) {
+            const h = 7 + 8 * (1 + Math.sin(t * 8 + k * 2));
+            line(g, x + 11 * k, 493 - h / 2, x + 11 * k, 493 + h / 2, tint, 6);
+          }
+        } else {
+          const y = 497 + 4 * Math.sin(t * 6);
+          for (const side of [-1, 1]) line(g, x, y, x + side * 13, y - 12, tint, 7);
+        }
+      }
+    }
     for (let j = 0; j < seq.length; j++) {
       const u = 360 + (j - (seq.length - 1) / 2) * 46,
         on = j < index,
@@ -514,9 +532,9 @@ export function chimes(c: GameCtx) {
     solve() {
       if (phase === "echo" && !glow) strike(seq[index]);
     },
-    preview(g: G, i: number, x: number, y: number) {
+    preview(g: G, i: number, x: number, y: number, row: readonly number[]) {
       const word = round.options[i];
-      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51, { box: 115 });
+      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51, rowCard(row, false, 115));
     },
     dbg: () => ({ seq, phase, index, spoken, layout: drums.flatMap((p) => [p.x, p.y]), lag, shove }),
   };

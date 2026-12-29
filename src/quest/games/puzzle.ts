@@ -4,7 +4,7 @@ import { setPiece } from "./scenery";
 import { art, boxed, fill, scene, squeeze } from "./paint";
 import { artPic } from "../art";
 import { mission, tier, onSurge } from "./review";
-import { lin, rr, txt } from "../draw";
+import { lin, rr, txt, rowCard } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
 type Cell = {
@@ -1291,6 +1291,7 @@ function puzzle(v: Variant): GameDef {
       // Three feed rails. Steer the suspended piece to its matching socket, then release.
       // Leave the bottom-right rotate control a full gutter, including the card rim.
       const port = (i: number) => 138 + 163 * i;
+      const ports = [0, 1, 2].map(port);
       let lastShift = -Infinity;
       function slide() {
         if ((!prism && !lab && !steel && !siege) || !piece || ctx.t - lastShift < 0.14) return;
@@ -2343,6 +2344,19 @@ function puzzle(v: Variant): GameDef {
                 }
               }
             }
+            if (steel && !dropping) {
+              // Mark a guaranteed full span at the ghost position. Do not
+              // assume a hard drop, a weld or a bonus from the next word.
+              const p = piece;
+              for (let i = 0; i < p.cells.length; i++) {
+                const dr = p.cells[i].dr, r = gr + dr;
+                if (r < 0 || p.cells.some((a, j) => j < i && a.dr === dr)) continue;
+                if (!grid[r].every((cell, col) => cell || p.cells.some(a => a.dr === dr && p.c + a.dc === col))) continue;
+                g.strokeStyle = "#75ffda";
+                g.lineWidth = 4;
+                g.strokeRect(BX + 2, BY + boardRow(r) * cs + 2, C * cs - 4, cs - 4);
+              }
+            }
             if (prism) {
               const tip = piece.cells[piece.cells.length - 1],
                 y = gr + tip.dr,
@@ -2455,7 +2469,7 @@ function puzzle(v: Variant): GameDef {
                 g.lineTo(x+32,835); g.lineTo(x+59,810);
               }
               g.stroke(); g.strokeStyle = tint; g.lineWidth = 4; g.stroke();
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 108, { hl: +((ctx.hintOn || rejected > 0) && w === rd.target) });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 108, rowCard(ports, (ctx.hintOn || rejected > 0) && w === rd.target));
               if (i === rail && railFocus && !rejected) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {

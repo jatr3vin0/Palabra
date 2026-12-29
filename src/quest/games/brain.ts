@@ -344,6 +344,20 @@ export const parejas: GameDef = mission({
             } else {
               fill(g, "cardback", -W / 2 + 5, -H / 2 + 6, W - 10, H - 12);
             }
+            // A wet corner remembers a previous mismatch. Same mark on
+            // every explored back, independent of its word or partner.
+            if (c.met) {
+              const x = W / 2 - 24, y = H / 2 - 24;
+              g.fillStyle = "#07344e";
+              g.beginPath();
+              g.arc(x, y, 18, 0, Math.PI * 2);
+              g.fill();
+              g.strokeStyle = "#79f4e1";
+              g.lineWidth = 5;
+              g.beginPath();
+              g.arc(x, y, 11, 0, Math.PI * 2);
+              g.stroke();
+            }
           }
           g.restore();
           if (buffered.includes(c)) {
@@ -988,16 +1002,23 @@ export const conecta: GameDef = mission({
             txt(g, d === 1 ? "→" : d === -1 ? "←" : d > 0 ? "↓" : "↑", x, y, { size: side * 0.55, color: "#ffed98", stroke: "#40221a", sw: 5 });
           }
           if (e >= 0) {
-            if (e === request || (request < 0 && e === guide)) {
-              g.strokeStyle = "#4bf9e1";
-              g.lineWidth = 6 + 2 * Math.sin(ctx.t * 7);
-              rr(g, x - unit * 0.48, y - dy * 0.48, unit * 0.96, dy * 0.96, 15);
-              g.stroke();
-            }
             if (e < 4 && !fill(g, "tile", x - unit * 0.47, y - dy * 0.47, unit * 0.94, dy * 0.94)) {
             g.fillStyle = e < 4 ? (request === e ? "#86ffe6" : "#ffdc8c") : "#e2f4ff";
             rr(g, x - unit * 0.46, y - dy * 0.46, unit * 0.92, dy * 0.92, 14);
             g.fill();
+            }
+            // Keep the starting socket above the painted tile, including
+            // on narrow boards. Never highlight the matching destination.
+            if (e < 4 && (e === request || (request < 0 && e === guide))) {
+              const edge = Math.min(unit, dy);
+              const width = Math.min(8, edge * 0.075);
+              rr(g, x - unit * 0.45, y - dy * 0.45, unit * 0.9, dy * 0.9, 14);
+              g.strokeStyle = "#063343";
+              g.lineWidth = width + 4;
+              g.stroke();
+              g.strokeStyle = "#53ffe4";
+              g.lineWidth = width * (0.85 + 0.15 * Math.sin(ctx.t * 7));
+              g.stroke();
             }
             if (e >= 4 && paid[e - 4] && request >= 0 && (pulse !== e - 4 || train <= 0)) {
               fill(g, skyline, x - unit * 0.4, y - dy * 0.38, unit * 0.8, dy * 0.76);

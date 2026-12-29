@@ -1,0 +1,11 @@
+game,policy,frames_before,frames_after,events_before,events_after,median_strokes_before,median_strokes_after,examples
+adivina,error,36,36,0,9,2.0,2.0,6
+buscaminas,A,54,53,0,1,11,11,1350
+misiles,A,95,95,0,20,17,17,4170
+defensor,A,85,88,85,85,101,30,30
+bloques,A,62,62,0,4,38.0,38.0,30
+bombas,A10,71,67,0,4,15,15,1830
+conecta,A,64,64,0,54,43.0,43.0,30
+justa,A10,81,82,0,3,12,12,930
+simon,A,29,29,0,22,14,11,30 570
+parejas,error,111,111,0,4,8,8,690

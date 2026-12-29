@@ -505,17 +505,24 @@ export function codes(c: GameCtx) {
       g.fillRect(0, 430, 720, 340);
     }
     // lever
-    const ready = !wait && dials.every((d) => !d.spin),
+    // The brake and the ratchet have different states. After a pull, keep
+    // the handle dark until the mechanism can really take another input.
+    const resetting = !wait && (next > 0 || pending),
+      ready = !wait && !resetting && dials.every((d) => !d.spin),
       pullY = Math.sin(Math.min(1, lever) * Math.PI) * 66;
     slab(g, 190, 838, 340, 112, "#00000066", 34);
-    slab(g, 194, 832, 332, 108, ready ? "#148260" : wait ? "#6b4a4a" : "#265494", 32);
+    slab(g, 194, 832, 332, 108, ready ? "#148260" : wait || resetting ? "#6b4a4a" : "#265494", 32);
     slab(g, 330, 846, 60, 80, "#2b1a20", 20);
     line(g, 360, 886, 360, 838 + pullY - 20, "#c9d4e8", 14);
-    oval(g, 360, 822 + pullY, 27, 27, ready ? "#ffd23c" : "#a08a5a");
+    oval(g, 360, 822 + pullY, 35, 35, "#341e34");
+    oval(g, 360, 822 + pullY, 30, 30, ready ? "#ffd23c" : "#a08a5a");
     oval(g, 352, 813 + pullY, 8, 8, "#ffffffaa");
     if (!wait) for (const k of [-1, 1]) {
       const x = 360 + k * 96;
-      if (ready) art(g, "key", x, 884 + 6 * Math.sin(t * 5), 74);
+      if (resetting) {
+        const f = pending ? (c.t - dealt) / 0.35 : 1 - next / 0.55;
+        ring(g, x, 884, 27, "#ffce84", clamp(f, 0, 1));
+      } else if (ready) art(g, "key", x, 884 + 6 * Math.sin(t * 5), 74);
       else for (const side of [-1, 1]) slab(g, x + side * 12 - 7, 860, 14, 48, "#efffff", 4);
     }
     bits.draw(g);

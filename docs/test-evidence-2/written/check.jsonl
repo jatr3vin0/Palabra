@@ -1,0 +1,12 @@
+{"id":"zona","l":4,"width":360,"n":35,"first":4496,"over":0,"cut":0,"low":0,"maxShift":14,"peak":{"elapsed":4496,"f":0,"cut":0,"shift":13.543920593261703,"small":16.44125707283185}}
+{"id":"rayo","l":4,"width":360,"n":61,"first":967,"over":5,"cut":0,"low":0,"maxShift":12,"peak":{"elapsed":967,"f":0.14411662114830606,"cut":0,"shift":10.055010990991377,"small":14.043391806447067,"by":["his / her / your","he / she has"]}}
+{"id":"invasores","l":4,"width":360,"n":33,"first":4899,"over":3,"cut":0,"low":0,"maxShift":4,"peak":{"elapsed":4899,"f":0.036384693891269915,"cut":0,"shift":0,"small":16.151117242134816,"by":["his / her / your","important"]}}
+{"id":"neon","l":4,"width":360,"n":63,"first":1687,"over":0,"cut":0,"low":0,"maxShift":3,"peak":{"elapsed":1687,"f":0,"cut":0,"shift":0.9099999999999966,"small":17.19219991056455}}
+{"id":"escuadron","l":7,"width":360,"n":64,"first":1543,"over":0,"cut":0,"low":0,"maxShift":2,"peak":{"elapsed":1543,"f":0,"cut":0,"shift":2.2589936828613233,"small":20.288929551070478}}
+{"id":"gemas","l":7,"width":360,"n":80,"first":0,"over":0,"cut":0,"low":0,"maxShift":22,"peak":{"elapsed":0,"f":0,"cut":0,"shift":22.42999999999998,"small":15.144446322361715}}
+{"id":"zona","l":4,"width":741,"n":45,"first":3646,"over":0,"cut":0,"low":0,"maxShift":11,"peak":{"elapsed":3646,"f":0,"cut":0,"shift":0,"small":16.470944050722903}}
+{"id":"rayo","l":4,"width":741,"n":76,"first":877,"over":0,"cut":0,"low":0,"maxShift":1,"peak":{"elapsed":877,"f":0,"cut":0,"shift":0,"small":15.443027640677789}}
+{"id":"invasores","l":4,"width":741,"n":46,"first":3721,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":3721,"f":0,"cut":0,"shift":0,"small":16.368000650405882}}
+{"id":"neon","l":4,"width":741,"n":64,"first":1699,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":1699,"f":0,"cut":0,"shift":0,"small":20.460000813007355}}
+{"id":"escuadron","l":7,"width":741,"n":71,"first":1436,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":1436,"f":0,"cut":0,"shift":0,"small":17.856000709533692}}
+{"id":"gemas","l":7,"width":741,"n":82,"first":1,"over":0,"cut":0,"low":0,"maxShift":5,"peak":{"elapsed":1,"f":0,"cut":0,"shift":4.973609260018179,"small":18.36617215837751}}

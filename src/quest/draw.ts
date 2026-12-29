@@ -120,16 +120,19 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 // WORD BOARDS AND THEIR RINGS. A ring that marks a choice is a circle around a picture; around a written word it follows the word's board, or it would run across the letters. The boards of this picture and of the last one, on the glass:
-type Board = { x: number; y: number; w: number; h: number };
+type Board = { x: number; y: number; w: number; h: number; anchor?: number };
 let boards: Board[] = [], older: Board[] = [];
 export const newFrame = (): void => { older = boards; boards = []; shown = plates; plates = []; };
-function boardAt(g: CanvasRenderingContext2D, x: number, y: number): Board | undefined { const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, near = (b: Board) => Math.abs(b.x - X) < b.h && Math.abs(b.y - Y) < b.h * 0.6; return boards.find(near) ?? older.find(near); }
-function noteBoard(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void { const m = g.getTransform(); boards.push({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: (w / 2) * Math.hypot(m.a, m.b), h: (h / 2) * Math.hypot(m.c, m.d) }); }
+function boardAt(g: CanvasRenderingContext2D, x: number, y: number): Board | undefined { const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, near = (b: Board) => Math.abs((b.anchor ?? b.x) - X) < b.h && Math.abs(b.y - Y) < b.h * 0.6; return boards.find(near) ?? older.find(near); }
+function noteBoard(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, anchor?: number): void { const m = g.getTransform(); boards.push({ anchor, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: (w / 2) * Math.hypot(m.a, m.b), h: (h / 2) * Math.hypot(m.c, m.d) }); }
 /** Strokes the ring (x, y, r) around the word board that lies there, in the colour and width already set; `frac` = how much of it. False: no word there, or the ring is wide enough: draw the circle. */
 export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: number, frac = 1): boolean {
   const b = r < 115 ? boardAt(g, x, y) : undefined; if (!b) return false;
   const m = g.getTransform(), kx = Math.hypot(m.a, m.b), ky = Math.hypot(m.c, m.d); if (r * Math.min(kx, ky) > b.w + 3 * ky) return false;
   if (Math.abs(m.b) > 0.02 * kx) return true; // a turning ring: not around a word
+  // The plate can shift inward at an edge. Follow its offset while the
+  // target moves instead of drawing the ring through the end of the word.
+  if (b.anchor != null) x += (b.x - b.anchor) / m.a;
   const w = b.w / ky + 7, h = b.h / ky + 7, k = Math.min(h, 24), round = 4 * (w + h) - 8 * k + 2 * Math.PI * k;
   g.save(); g.translate(x, y); g.scale(ky / kx, 1); if (frac < 1) g.setLineDash([Math.max(0, frac) * round, round]); rr(g, -w, -h, w * 2, h * 2, k); g.stroke(); g.restore(); return true;
 }
@@ -148,10 +151,25 @@ const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number)
  */
 let stands: number | undefined;
 const rooms = new Map<string, { l: number; r: number; at: number; x: number; y: number }>();
-function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: number, half: number): [number, number] {
+function roomFor(g: CanvasRenderingContext2D, label: string, x: number, y: number, half: number, row?: { centers: readonly number[]; scale: number; rim: number }): [number, number] {
   const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, H = half * Math.hypot(m.c, m.d), W = g.canvas.width, gap = 0.006 * W, now = performance.now(); stands = X;
   if (X < 0 || X > W || Math.abs(m.b) > 0.05 * Math.hypot(m.a, m.b)) return [1e6, 1e6]; // still outside, or it turns
   let l = X - gap, r = W - X - gap;
+  // A row knows all its centres even on the first frame. Use their live
+  // midpoints, including the horizontal scale removed for upright letters.
+  // A previous frame or interpolation would let an incoming card cover ink.
+  if (row) {
+    const k = Math.hypot(m.a, m.b);
+    l -= row.rim;
+    r -= row.rim;
+    for (const center of row.centers) {
+      const d = (center - x) * row.scale;
+      const free = (Math.abs(d) - gap) / 2 - row.rim;
+      if (d < 0) l = Math.min(l, free);
+      if (d > 0) r = Math.min(r, free);
+    }
+    return [Math.max(0, l) / k, Math.max(0, r) / k];
+  }
   for (const o of shown) {
     const d = (o.mid ?? o.x) - X, high = o.pic ? o.h / 2 : (o.board?.[1] ?? o.h / 2);
     if ((o.label === label && Math.hypot(d, o.y - Y) < 0.12 * W) || Math.abs(d) < 0.03 * W || Math.abs(o.y - Y) > H + high) continue; // itself, a pile, or another row
@@ -181,8 +199,12 @@ function readable(g: CanvasRenderingContext2D): number {
   if (ratio.c !== c || ratio.h !== c.height || now - ratio.at > 700) { ratio.c = c; ratio.h = c.height; ratio.at = now; ratio.k = (c.getBoundingClientRect().height || c.height) / Math.max(1, c.height); }
   const m = g.getTransform(); return 10.5 / Math.max(1e-3, Math.hypot(m.c, m.d) * ratio.k);
 }
+type ItemStyle = { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean; row?: readonly number[] };
+/** GameCtx.item forwards the drawing style after choosing picture or meaning. */
+export const rowCard = (row: readonly number[], highlight = false, box?: number): ItemStyle => ({ row, hl: +highlight, box });
+
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}, kind?: ObjectKind, time = 0): void {
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: ItemStyle = {}, kind?: ObjectKind, time = 0): void {
   if (mode === "w2p" && (!w.emoji || !picWanted(w.emoji))) mode = "w2e"; // its picture is still on the way: its meaning, never an empty ball and never the answer itself
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
@@ -222,6 +244,9 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     emoji(g, w.emoji, x, y, size * (isOwn(w.emoji) ? 0.95 : 0.7));
     notePlate(g, x, y, size * 0.76, size * 0.76, true, w.es);
   } else {
+    // Measure before correcting the letter aspect ratio. A row's focus
+    // ring is seven units outside the plate with a six-unit stroke.
+    const row = o.row && { centers: o.row, scale: Math.hypot(m.a, m.b), rim: 10 * Math.hypot(m.c, m.d) };
     // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
     const label = mode === "w2e" ? meaning(w.en) : displayName(w.es);
     // A compact board cell has no room for the usual double-width word chip.
@@ -248,7 +273,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (fits && lines.length * font * 1.08 <= high * .94) break;
         font *= .91;
       }
-      const least = readable(g), [l, r] = o.bare ? [1e6, 1e6] : roomFor(g, label, x, y, Math.max(high * 0.5, font));
+      const least = readable(g), [l, r] = o.bare ? [1e6, 1e6] : roomFor(g, label, x, y, Math.max(high * 0.5, font), row);
       if (font < least) { // as big as it must be to be read, as long as it does not run into its neighbours
         g.font = `800 ${font}px ${FONT}`;
         const broadest = Math.max(...lines.map((l) => g.measureText(l).width));
@@ -266,7 +291,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (broad > (l + r) * 1.03) y -= tall; // five long words side by side: this one stands a step higher
         if (l < 1e5) x = Math.min(Math.max(x, x - l + broad / 2), x + r - broad / 2);
       }
-      if (!o.bare) noteBoard(g, x, y, broad, tall);
+      if (!o.bare) noteBoard(g, x, y, broad, tall, row && stands);
       if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
       g.textAlign = "center";
       g.textBaseline = "middle";
@@ -281,7 +306,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
     const most0 = size * 2.3 * L, fs0 = tw > most0 ? size * 0.4 * (most0 / tw) : size * 0.4, fs = Math.max(fs0, Math.min(readable(g), size * 0.5, fs0 * 1.35)), most = most0 * Math.max(1, fs / fs0);
     g.font = `800 ${fs}px ${FONT}`;
-    const [l, r] = roomFor(g, label, x, y, size * 0.34);
+    const [l, r] = roomFor(g, label, x, y, size * 0.34, row);
     let ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45)), tall = size * 0.68, lines = [label], font = fs;
     if (ww > l + r) {
       const f = fitLines(g, label, (l + r) * 0.9, size * 0.95, fs); lines = f.lines; font = Math.max(f.font, readable(g) * 0.86); g.font = `800 ${font}px ${FONT}`;
@@ -289,7 +314,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     }
     if (ww > (l + r) * 1.03) y -= tall;
     if (l < 1e5) x = Math.min(Math.max(x, x - l + ww / 2), x + r - ww / 2);
-    noteBoard(g, x, y, ww, tall);
+    noteBoard(g, x, y, ww, tall, row && stands);
     card(g, x - ww / 2, y - tall / 2, ww, tall, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; const write = writer(g);
     lines.forEach((s, i) => write(s, x, y + 1 + (i - (lines.length - 1) / 2) * font * 1.08));

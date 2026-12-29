@@ -186,9 +186,6 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
     const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
     set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
-  // The note "you won a card": in its true shape, over the way to the flag, upright and sideways: never on the hearts, the word, an answer or a thumb button.
-  const z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
-  note("l", ((upright ? w * 0.855 : w * 0.46 - 40 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
 /** Every glass gets the whole picture and the buttons: phone, tablet and computer (a mouse presses them too, the keyboard goes on working).
@@ -203,8 +200,8 @@ const NOTE = 19, BAR = 122;
 /** Which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
 const WIDE: Record<string, [number?, number?, number?, number?]> = {
   adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 985], barriles: [170, 880],
-  bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
-  capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
+  bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [90, 898], campanas: [160, 960],
+  capsulas: [175, 905], carrera: [190, 944], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
   comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
   escalada: [130, 960], escuadron: [180, 900], examen: [188, 646], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
   hamburguesa: [160, 780], honda: [150, 985], invasores: [150, 950], justa: [180, 920], laberinto: [145, 800], ladrillos: [150, 970],
@@ -212,12 +209,61 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
   serpiente: [150, 785], simon: [125, 1000], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
 };
+// padStart scales these boards around y=160 before screen fitting.
+// Share that transform so a short phone does not pay for the pad twice.
+export function pilotScale(id: string, height: number) {
+  if (id !== "carriles" && id !== "invasores" && id !== "zona") return 1;
+  const reserve = id === "carriles" ? 156 : 88;
+  return Math.min(1, Math.max(0.48, (0.84 - reserve / height) / (id === "carriles" ? 0.67 : 0.8)));
+}
+// Last playable edge or gauge in portrait world coordinates. Include the
+// bottom tile or the whole pictured / written answer around its center.
+const lowerTarget: Partial<Record<string, number>> = {
+  serpiente: 784,
+  bombas: 831,
+  burbujas: 807 + 93,
+  selva: 711 + 97,
+  modulo: 697 + 87,
+  // Also protect the pilot at full travel and the outermost playable
+  // tile. The board extends behind the pad only below these positions.
+  aviones: 842 + 58,
+  calle: 834 + 43,
+  rayo: 781 + 55,
+  campanas: 802 + 48,
+  escuadron: 712 + 52,
+  justa: 859 + 40,
+  nieve: 65 + .89 * 843,
+  pompas: 188 + .68 * 853,
+  excava: 804 + 31,
+  comecocos: 738 + 20,
+  laberinto: 759 + 27,
+  ciempies: 205 + (942 - 195) * .729 + 24,
+  arcoiris: 756,
+  meteoros: 768,
+  piramide: 728 + 36 + 40, // five-row diamond and its lower face
+  // Include the visible pickup ring at the crest of the terrain, the
+  // full flight envelope, and controls outside the walkable grid.
+  defensor: 787 + 46 + 17 - 26 + 44 + 3,
+  capsulas: 856 + 44,
+  empuja: 760 + 90,
+  buscaminas: 718 + 53,
+  barriles: 786,
+  tuberias: 776,
+  comando: 930 - 136, // tank tread, after the camera shift
+  neon: 691 + 40,
+  carriles: 807 + 12 + 75,
+  carrera: 930 + 5, // rival bar below the car, including the stroke
+  zona: 927 + 67, // exhaust at maximum thrust
+  invasores: 887 + 60, // charging ring
+  tunel: 815 + 42, // outer docking position and half the hull
+};
 export function screen<S extends Scene>(scene: S, id = ""): S {
   const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
   if (!mobile()) return scene; // a test without a page
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
+  let painted = 0;
   let scaleX = 1,
     scaleY = 1;
   // Taken at once: the game before this one is only cleaned up later.
@@ -241,7 +287,6 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc((var(--h1-w) - var(--dock,0)*var(--h1-d))/var(--fit,1));transform:translateY(calc(27px*var(--h1-y)*(1 - var(--fit,1)))) scale(calc(var(--h1-x)*var(--fit,1)),calc(var(--h1-y)*var(--fit,1)));transform-origin:0 0}
  
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
- .pal-display .pal-toast{left:var(--t-l);top:var(--t-t);translate:none;scale:none;transform:scale(var(--t-x),var(--t-y)) translateX(var(--t-a));transform-origin:0 0}
  @media(orientation:portrait){
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
@@ -256,7 +301,18 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     glow.style.cssText = "position:absolute;inset:-6%;width:112%;height:112%;filter:blur(16px) brightness(.62) saturate(1.25);pointer-events:none";
     const around = shell.parentElement?.parentElement;
     around?.prepend(glow);
-    const lamp = window.setInterval(() => { if (glow.style.display !== "none" && canvas.width) light?.drawImage(canvas, 0, canvas.height * 0.2, canvas.width, canvas.height * 0.8, 0, 0, 36, 24); }, 90);
+    // Reading the canvas from inside draw() stalls WebKit until the
+    // frame is flushed. Keep the copy deferred. If paint is slow, share
+    // its cost across four frames, with a short cap for slow scenes.
+    let sampled = -Infinity;
+    const lamp = window.setInterval(() => {
+      if (!painted || glow.style.display === "none" || !canvas.width || !canvas.height) return;
+      const now = performance.now();
+      if (painted < 4 && now - sampled < 320) return;
+      sampled = now;
+      painted = 0;
+      light?.drawImage(canvas, 0, canvas.height * 0.2, canvas.width, canvas.height * 0.8, 0, 0, 36, 24);
+    }, 90);
     function layout() {
       const viewport = shell!.parentElement?.parentElement;
       const w = viewport?.clientWidth || innerWidth,
@@ -265,7 +321,30 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       if (!(s > 0)) return;
       // Upright, big thumb buttons get their own strip under the board, so they cover no more of the game than small ones did.
       const pads = document.getElementById("arcade-controls"), upright = h > w;
-      const deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
+      let deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
+      // Fit the last target above the top key, including its safe-area offset.
+      const edge = lowerTarget[id];
+      if (upright && edge && pads) {
+        const lastTarget = 160 + (edge - 160) * pilotScale(id, innerHeight);
+        const up = pads.querySelector<HTMLElement>("[data-dir=up]");
+        if (up) {
+          // The first layout can run while the play controls are display:none.
+          // Use their CSS dimensions even then, never a zero offsetTop.
+          const key = getComputedStyle(up), pad = padSize(innerWidth, innerHeight);
+          const bottom = parseFloat(key.bottom) || pad + 18;
+          // The ready animation grows about the center. Reserve its
+          // peak height before the first shot, without moving the board
+          // every time the key pulses.
+          const pulse = id === "zona" || id === "invasores" || id === "carrera";
+          const reach = (parseFloat(key.height) || pad) * (pulse ? 1.06 : 1);
+          const limit = innerHeight - bottom - reach - (viewport?.getBoundingClientRect().top ?? 0) - 3;
+          const top = WIDE[id][0]!, first = (BAR + NOTE) * hudSize(w, h, true) + 7;
+          // Invert the portrait mapping below for both the full stage and
+          // the stage shifted down to clear the word strip.
+          const height = first + (limit - first) * (1000 - top) / (lastTarget - top);
+          if (limit > first) deck = Math.max(deck, h - Math.min(height, limit * 1000 / lastTarget));
+        }
+      }
       scaleY = (h - deck) / (s * 1000);
       const full = w / (s * 720);
       scaleX = full;
@@ -326,6 +405,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     onStage(surface);
     const at = g.getTransform();
     draw(surface);
+    painted++;
     if (id !== "examen") { g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore(); } // an exam never prints what it asks him to hear
   };
   scene.destroy = () => {

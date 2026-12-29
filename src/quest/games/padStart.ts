@@ -1,7 +1,7 @@
 import { emoText } from "../emo";
 import type { Dir, GameCtx, Scene, Session } from "../engine";
 import { pace, playHelp } from "./playHelp";
-import { screen } from "./screen";
+import { pilotScale, screen } from "./screen";
 import { stage } from "../stage";
 import { mountPower, recharge } from "./surge";
 import { ring, runner, slab, type G } from "./field";
@@ -20,6 +20,9 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   const root = document.createElement("div");
   root.id = "arcade-controls";
   root.dataset.game = id;
+  // A stacked action key covers the third feed rail or missile station
+  // on short portrait phones. Keep both actions in the bottom row.
+  if (["bloques", "columnas", "gemas", "pildoras", "misiles"].includes(id)) root.dataset.rails = "";
   const action: Record<string, string> = {
     bombas: "✦",
     piramide: "◆",
@@ -60,6 +63,13 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     @keyframes arcade-ready{to{transform:scale(1.12)}}
     body:has(#arcade-controls) #pal-power{top:auto;right:calc((100vw - 3*var(--pad) - 80px)/2 + var(--pad) + 10px);bottom:calc(var(--low) + (var(--pad) - 60px)/2);min-width:60px;height:60px;font-size:28px;animation:none}
     @media(orientation:landscape){body:has(#arcade-controls) #pal-power{right:auto;left:calc(10px + var(--pad)/2 + var(--pad)/2 - 30px);bottom:calc(var(--low) + var(--pad) + 12px)}}
+    @media(orientation:portrait){
+      /* Four keys share the bottom row with the 60px power key. Keep their full height. */
+      body:has(#arcade-controls[data-rails]){--pad:clamp(44px,25vw - 28px,96px);--rail-height:clamp(72px,20.5vw,96px)}
+      #arcade-controls[data-rails] button{height:var(--rail-height)}
+      #arcade-controls[data-rails] [data-dir=up]{right:calc(max(10px,env(safe-area-inset-right)) + var(--pad) + 8px)!important;bottom:var(--low)!important}
+      body:has(#arcade-controls[data-rails]) #pal-power{right:calc(50vw - 30px);bottom:calc(var(--low) + (var(--rail-height) - 60px)/2)}
+    }
     body:has(#arcade-controls[data-game=simon]) #pal-power{left:auto;right:max(10px,env(safe-area-inset-right));transform:none}
   `;
   root.append(style);
@@ -151,11 +161,17 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   };
 }
 
-type Preview = (g: G, i: number, x: number, y: number) => void;
+type Preview = (g: G, i: number, x: number, y: number, row: readonly number[]) => void;
+const drumRow = (spacing: number) => [-1.5, -0.5, 0.5, 1.5].map(i => 360 + i * spacing);
+const shortRow = drumRow(134), wideRow = drumRow(228);
 
 function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   const t = (elapsed % 3.6) / 3.6;
-  slab(g, 62, 295, 596, 412, "#09162bf5", 48);
+  // The demo uses an isotropic scale. On short phones the original four
+  // columns left less than 40 CSS pixels per meaning, even with the sides empty.
+  const drums = id === "simon" && stage.wide ? wideRow : shortRow;
+  const width = drums[3] - drums[0] + (drums[1] - drums[0]) + 60;
+  slab(g, 360 - width / 2, 295, width, 412, "#09162bf5", 48);
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.font = "bold 52px system-ui";
@@ -167,13 +183,12 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   );
   if (id === "simon") {
     for (let i = 0; i < 4; i++) {
-      const x = 159 + i * 134;
-      preview?.(g, i, x, 492);
+      preview?.(g, i, drums[i], 492, drums);
     }
     const current = t < 0.5 ? 1 : 3;
-    ring(g, 159 + current * 134, 492, 58, "#72eed7");
+    ring(g, drums[current], 492, 58, "#72eed7");
     g.fillStyle = "#fff";
-    g.fillText("👆", t < 0.5 ? 293 : 561, 572);
+    g.fillText("👆", drums[current], 572);
   } else {
     const ship = id === "invasores" || id === "zona";
     const x = 180 + Math.min(1, t * 1.8) * 350;
@@ -243,8 +258,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     if (id !== "simon") {
       g.fillStyle = "#0b1128";
       g.fillRect(0, 0, 720, 1000);
-      const reserve = id === "carriles" ? 156 : 88;
-      const ratio = stage.wide ? 1 : Math.min(1, Math.max(0.48, (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8)));
+      const ratio = stage.wide ? 1 : pilotScale(id, innerHeight);
       g.translate(0, 160 * (1 - ratio));
       g.scale(1, ratio);
     }

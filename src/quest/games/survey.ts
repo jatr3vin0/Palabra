@@ -570,6 +570,18 @@ export function survey(c: GameCtx, radio = false) {
 
       if (!extraction && (i === cursor || i === fail)) ring(g, x, y, 43, i === fail ? "#ff6153" : "#d3ffe5");
     }
+    // Bracket only unopened neighbors of the selected number. Count the
+    // same eight cells as reveal(), without using any hidden neighbor clue.
+    if (started && !scanning() && !clear && !retry && visible[cursor] === 1 &&
+        clue[cursor] > 0 && !(mist > 0 && near[smoke].includes(cursor))) {
+      for (const i of near[cursor]) {
+        if (visible[i] || echo[i] || ripple[i]) continue;
+        const x = X(i), y = Y(i);
+        for (const d of [-1, 1]) {
+          line(g, x + d * 43, y - 29, x + d * 43, y + 29, "#ffe79a", 6);
+        }
+      }
+    }
     if (started && !scanning() && !clear && !retry) {
       const x = toggleX(), y = toggleY();
       slab(g, x - 53, y - (stage.wide ? 64 : 52), 106, stage.wide ? 128 : 102, mark ? "#93712d" : "#163c58", 18);

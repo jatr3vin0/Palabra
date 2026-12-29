@@ -1,0 +1,24 @@
+{"width":360,"height":640,"id":"justa","kind":"hour","shown":true,"box":[111,408,249,436],"hud":47,"covered":[],"plates":0,"pass":false}
+{"width":360,"height":640,"id":"justa","kind":"shield","shown":true,"box":[88,128,272,312],"hud":47,"covered":[],"guard":"shield","plates":3,"pass":false}
+{"width":360,"height":640,"id":"justa","kind":"helmet","shown":true,"box":[110,150,250,290],"hud":47,"covered":[],"guard":"helmet","plates":3,"pass":false}
+{"width":360,"height":640,"id":"justa","kind":"card","shown":true,"box":[226,6,308,41],"hud":44,"covered":[],"plates":3,"pass":false}
+{"width":741,"height":323,"id":"misiles","kind":"hour","shown":true,"box":[306,299,435,315],"hud":49,"covered":[],"plates":3,"pass":false}
+{"width":741,"height":323,"id":"misiles","kind":"shield","shown":true,"box":[528,65,684,221],"hud":49,"covered":[],"guard":"shield","plates":3,"pass":false}
+{"width":741,"height":323,"id":"misiles","kind":"helmet","shown":true,"box":[541,78,671,208],"hud":49,"covered":[],"guard":"helmet","plates":3,"pass":false}
+{"width":741,"height":323,"id":"misiles","kind":"card","shown":true,"box":[212,3,301,41],"hud":46,"covered":[],"plates":3,"pass":false}
+{"width":320,"height":525,"id":"zona","kind":"hour","shown":true,"box":[98,352,222,376],"hud":42,"covered":[],"plates":0,"pass":false}
+{"width":320,"height":525,"id":"zona","kind":"shield","shown":true,"box":[76,136,244,304],"hud":42,"covered":["he / she has","important","his / her / your"],"guard":"shield","plates":3,"pass":false}
+{"width":320,"height":525,"id":"zona","kind":"helmet","shown":true,"box":[76,136,244,304],"hud":42,"covered":["he / she has","important","his / her / your"],"guard":"helmet","plates":3,"pass":false}
+{"width":320,"height":525,"id":"zona","kind":"card","shown":true,"box":[201,6,273,37],"hud":40,"covered":[],"plates":3,"pass":false}
+{"width":667,"height":300,"id":"calle","kind":"hour","shown":true,"box":[273,278,394,292],"hud":45,"covered":[],"plates":5,"pass":false}
+{"width":667,"height":300,"id":"calle","kind":"shield","shown":true,"box":[512,123,552,163],"hud":45,"covered":[],"guard":"shield","plates":5,"pass":false}
+{"width":667,"height":300,"id":"calle","kind":"helmet","shown":true,"box":[467,78,597,208],"hud":45,"covered":["important","perdition"],"guard":"helmet","plates":5,"pass":false}
+{"width":667,"height":300,"id":"calle","kind":"card","shown":true,"box":[187,3,269,39],"hud":43,"covered":[],"plates":5,"pass":false}
+{"width":375,"height":560,"id":"aviones","kind":"hour","shown":true,"box":[115,349,260,373],"hud":48,"covered":[],"plates":0,"pass":false}
+{"width":375,"height":560,"id":"aviones","kind":"shield","shown":true,"box":[114,146,261,294],"hud":48,"covered":["there is / there are"],"guard":"shield","plates":3,"pass":false}
+{"width":375,"height":560,"id":"aviones","kind":"helmet","shown":true,"box":[113,146,262,294],"hud":48,"covered":["there is / there are"],"guard":"helmet","plates":3,"pass":false}
+{"width":375,"height":560,"id":"aviones","kind":"card","shown":true,"box":[236,6,320,43],"hud":46,"covered":[],"plates":3,"pass":false}
+{"width":430,"height":790,"id":"campanas","kind":"hour","shown":true,"box":[132,504,298,538],"hud":55,"covered":[],"plates":0,"pass":false}
+{"width":430,"height":790,"id":"campanas","kind":"shield","shown":true,"box":[131,136,299,304],"hud":55,"covered":["important","there is / there are","to be able to"],"guard":"shield","plates":3,"pass":false}
+{"width":430,"height":790,"id":"campanas","kind":"helmet","shown":true,"box":[131,136,299,304],"hud":55,"covered":["important","there is / there are","to be able to"],"guard":"helmet","plates":3,"pass":false}
+{"width":430,"height":790,"id":"campanas","kind":"card","shown":true,"box":[270,6,367,48],"hud":52,"covered":[],"plates":3,"pass":false}

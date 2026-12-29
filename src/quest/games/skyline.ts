@@ -487,7 +487,7 @@ export function skyline(c: GameCtx, radio = false) {
       if (index >= 0) pad = index;
       if (pad < 0) return;
       const t = Math.hypot(center(pad) - a.x, base - 48 - a.y) / (610 + a.vy) + 0.18;
-      return { pad, x: a.x + t * a.vx, y: a.y + t * a.vy };
+      return { pad, x: a.x + t * a.vx, y: a.y + t * a.vy, threat: a };
     }
     if (call && sent === count && !stars.length) return { pad: index < 0 ? chosen : index, x: 360, y: 325 };
   }
@@ -579,6 +579,16 @@ export function skyline(c: GameCtx, radio = false) {
     if (mark && !targeted) {
       aim.x = clamp(mark.x, 25, 695);
       aim.y = clamp(mark.y, 240, 635);
+      // Show the lead to the same sight used by fire. Drop the trace when
+      // the player aims manually or the prediction has left the firing area.
+      if (mark.threat && aim.x === mark.x && aim.y === mark.y) {
+        const dx = aim.x - mark.threat.x, dy = aim.y - mark.threat.y;
+        const distance = Math.hypot(dx, dy);
+        for (let d = 34; d < distance - 20; d += 16) {
+          const f = d / distance;
+          oval(g, mark.threat.x + dx * f, mark.threat.y + dy * f, 4, 4, "#91f5ff");
+        }
+      }
     }
     ring(g, aim.x, aim.y, 21, "#eefaff", 0.85);
     line(g, aim.x - 30, aim.y, aim.x + 30, aim.y, "#cbfffc", 3);

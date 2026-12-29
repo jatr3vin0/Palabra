@@ -1,0 +1,27 @@
+ok    p invasores     4 | looks 9 | plates 24 | 0 |
+ok    p invasores     7 | looks 3 | plates 9 | 0 |
+ok    p rayo          4 | looks 30 | plates 24 | 0 |
+ok    p rayo          7 | looks 26 | plates 24 | 0 |
+ok    p zona          4 | looks 10 | plates 24 | 0 |
+ok    p zona          7 | looks 11 | plates 24 | 0 |
+ok    p bloques       4 | looks 49 | plates 36 | 0 |
+ok    p bloques       7 | looks 64 | plates 48 | 0 |
+ok    p columnas      4 | looks 50 | plates 36 | 0 |
+ok    p columnas      7 | looks 64 | plates 48 | 0 |
+ok    p gemas         4 | looks 49 | plates 36 | 0 |
+ok    p gemas         7 | looks 65 | plates 48 | 0 |
+ok    p pildoras      4 | looks 48 | plates 36 | 0 |
+ok    p pildoras      7 | looks 65 | plates 48 | 0 |
+ok    p simon         4 | looks 34 | plates 16 | 0 |
+ok    p simon         7 | looks 47 | plates 20 | 0 |
+ok    p escuadron     4 | looks 33 | plates 24 | 0 |
+ok    p escuadron     7 | looks 32 | plates 24 | 0 |
+ok    p neon          4 | looks 13 | plates 24 | 0 |
+ok    p neon          7 | looks 10 | plates 21 | 0 |
+ok    p escalada      4 | looks 35 | plates 24 | 0 |
+ok    p escalada      7 | looks 35 | plates 24 | 0 |
+ok    p defensor      4 | looks 40 | plates 24 | 0 |
+ok    p defensor      7 | looks 41 | plates 24 | 0 |
+ok    p meteoros      4 | looks 27 | plates 24 | 0 |
+ok    p meteoros      7 | looks 28 | plates 24 | 0 |
+26 games played, to look at: 0 []

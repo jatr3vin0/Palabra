@@ -1,0 +1,3 @@
+ok    burbujas@7 taps 1 answers true
+ok    selva@7 taps 1 answers true
+ok    modulo@7 taps 3 answers true,true,true

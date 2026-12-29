@@ -494,8 +494,11 @@ export function ferry(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#102b39";
     g.fillRect(0, 0, 720, 1000);
-    slab(g, 140, 167, 440, 18, "#36525f");
-    slab(g, 140, 167, 440 * Math.max(0.01, Math.min(1, clock / budget())), 18, clock < 6 ? "#fd856d" : "#ffd975");
+    // Reserve a row above the docks. A three-line translation at either
+    // outer lily pad must not share its space with a counter or the timer.
+    const hudY = 116;
+    slab(g, 140, hudY - 9, 440, 18, "#36525f");
+    slab(g, 140, hudY - 9, 440 * Math.max(0.01, Math.min(1, clock / budget())), 18, clock < 6 ? "#fd856d" : "#ffd975");
     for (let r = 0; r < 10; r++) {
       const y = Y(r),
         wet = r < 4;
@@ -670,11 +673,8 @@ export function ferry(c: GameCtx, radio = false) {
       line(g, x - 8, y + 6, x + 8, y + 6, "#287356", 4);
       }
     } else if (!art(g, "frogleap", x, y, 66, { alpha: 0.65, rot: t * 7 })) text(g, loss, x, y, 56);
-    const hud = stage.wide ? [136, 584, 212] : [64, 640, 177]; // sideways on the grass between the doors, not behind them
-    for (const [s, X] of [[bank + " / 2", hud[0]], ["⚑ " + convoy + "/" + berthCount(), hud[1]]] as const) {
-      if (stage.wide) slab(g, X - 34, hud[2] - 17, 68, 34, "#102b39cc", 12);
-      text(g, s, X, hud[2], 23);
-    }
+    text(g, bank + " / 2", 68, hudY, 23);
+    text(g, "⚑ " + convoy + "/" + berthCount(), 646, hudY, 23);
   }
   onSurge(c, () => {
     if (delay > 0) bonus += 8;

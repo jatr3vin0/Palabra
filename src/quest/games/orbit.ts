@@ -6,7 +6,7 @@ import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { oval, line, ring, retain, type G } from "./field";
 export const meteoros: GameDef = {
   id: "meteoros",
@@ -768,7 +768,8 @@ export function orbit(c: GameCtx, radio = false) {
       }
     }
     if (mend) art(g,"pwheart",ship.x,clamp(ship.y-90,42,H-42),52);
-    if (call)
+    if (call) {
+      const centers = crystals.map(p => p.x);
       call.options.forEach((w, i) => {
         const p = crystals[i];
         ring(g, p.x, p.y, 61, "#ffce61", 1 - Math.max(0, warm) / (3.8*c.speed));
@@ -776,8 +777,9 @@ export function orbit(c: GameCtx, radio = false) {
           line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
           ring(g,p.x,p.y,59,"#ffdf67",chosen>=0 ? lock/0.28 : 1);
         }
-        c.item(g, w, call!.mode, p.x, p.y, 98, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, p.x, p.y, 98, rowCard(centers, c.hintOn && w === call!.target));
       });
+    }
     if (clear || dead) text(g, clear ? "✓" : "✹", 360, H / 2, 74);
     if (!shooting) text(g, "Ⅱ", ship.x, ship.y - 50, 36);
     g.restore();

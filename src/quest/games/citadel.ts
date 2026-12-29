@@ -7,7 +7,7 @@ import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { line, oval, slab, ring, retain, type G } from "./field";
 function label(g: G, s: string, x: number, y: number, n = 28, color = "#fff") {
   g.textAlign = "center";
@@ -578,15 +578,17 @@ export function siege(c: GameCtx, radio = false) {
     for (let j = 0; j < 3; j++) slab(g, 59 + j * 40, 178, 34, 18, j < hull ? glow : "#40446e", 6);
     label(g, (beam ? "↑" : "↗") + " ×" + (rank + 1), 360, 188);
     label(g, t >= arrival ? "✦ " + hp.filter(Boolean).length : "⚑ " + Math.ceil(arrival - t), 605, 188);
-    if (crate)
+    if (crate) {
+      const lenses = crate.options.map((_, i) => lens(i));
       crate.options.forEach((w, i) => {
-        const a = lens(i);
+        const a = lenses[i];
         if (tapped === i) line(g, x, y - 42, a, 533, "#66fff4", 14);
         ring(g, a, 465, 62, focus === i ? glow : "#ffdb79");
         if (locked === i && beam) ring(g, a, 465, 71, "white", Math.min(1, lock / (tapped >= 0 ? 0.13 : 0.48)));
-        c.item(g, w, crate!.mode, a, 465, 96, { hl: +(c.hintOn && crate!.target === w) });
+        c.item(g, w, crate!.mode, a, 465, 96, rowCard(lenses, c.hintOn && crate!.target === w));
         if (focus === i) label(g, "↑", a, 552 + Math.sin(t*7)*6, 40, "#fff");
       });
+    }
     label(g, "◎ " + charges, 360, 834, 28);
   }
   onSurge(c, () => {

@@ -1,0 +1,3 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Error: Not enough right calls
+    at /workspace/Palabra-2/scripts/inspect/test-2/station.cjs:47:21

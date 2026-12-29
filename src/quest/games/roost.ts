@@ -7,7 +7,7 @@ import { effect, guided } from "./coach";
 
 
 import { clamp } from "../draw";
-import { oval, slab, ring, rider, runner, retain, type G } from "./field";
+import { line, oval, slab, ring, rider, runner, retain, type G } from "./field";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 export const justa: GameDef = {
   id: "justa",
@@ -663,11 +663,27 @@ export function roost(c: GameCtx, radio = false) {
     }
   }
   function wrappedWing(g: G, p: Flyer, ally: boolean) {
-    wing(g, p, ally);
+    const drawWing = () => {
+      wing(g, p, ally);
+      // Match the height thresholds in the collision test. A locked
+      // swoop always wins and has its own targeting ring.
+      if (ally || wind || won || lastDive || respawn > 0 || p.safe > 0 ||
+          (swoop > 0 && lock === p) || Math.abs(gap(hero.x, p.x)) > 210 ||
+          Math.abs(hero.y - p.y) > 155) return;
+      const height = p.y - hero.y;
+      const color = height > 12 ? "#76ffcb" : height < 4 ? "#ff794e" : "#ffdf88";
+      // Point up to gain altitude, down for a winning approach.
+      const tip = height > 12 ? 10 : height < 4 ? -10 : 0;
+      for (const d of [-1, 1]) {
+        line(g, p.x + d * 23, p.y + 21, p.x, p.y + 21 + tip, "#26172e", 12);
+        line(g, p.x + d * 23, p.y + 21, p.x, p.y + 21 + tip, color, 7);
+      }
+    };
+    drawWing();
     if (p.x < stage.l + 68 || p.x > stage.r - 68) {
       g.save();
       g.translate(p.x < stage.l + 68 ? stage.r - stage.l : stage.l - stage.r, 0);
-      wing(g, p, ally);
+      drawWing();
       g.restore();
     }
   }

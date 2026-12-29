@@ -6,7 +6,7 @@ import { onSurge } from "./surge";
 
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { line, slab, oval, ring, retain, type G } from "./field";
 export const invasores: GameDef = {
   id: "invasores",
@@ -31,6 +31,7 @@ function text(g: G, t: string, x: number, y: number, size = 27, col = "#fff9ce")
   g.fillText(t, x, y);
 }
 const depot = (i: number) => 133 + i * 227;
+const depots = [0, 1, 2].map(depot);
 export function outpost(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
@@ -802,7 +803,7 @@ export function outpost(c: GameCtx, radio = false) {
         const u = depot(i);
         const tip = 716 + Math.sin(clock * 6) * 7;
         for (const sign of [-1, 1]) line(g, u + sign * 16, tip - 11, u, tip, "#fff199", 6);
-        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 630, 110, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 630, 110, rowCard(depots, c.hintOn && w === call!.target));
         if (i === selected) ring(g, u, 630, 68, "#ffda63", hover / 0.68);
       });
     fireButton ??= document.querySelector("#arcade-controls[data-game=invasores] button[data-dir=up]");

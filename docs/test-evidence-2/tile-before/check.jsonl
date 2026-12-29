@@ -1,0 +1,4 @@
+{"id":"piramide","width":375,"height":560,"n":2,"first":{"x":640,"y":728,"point":[333,370],"who":"clear"},"blocked":[{"x":628.8,"y":802.944,"point":[328,401],"who":"up"}]}
+{"id":"piramide","width":320,"height":525,"n":2,"first":{"x":640,"y":728,"point":[284,345],"who":"clear"},"blocked":[{"x":628.8,"y":802.944,"point":[279,376],"who":"up"}]}
+{"id":"piramide","width":360,"height":640,"n":2,"first":{"x":640,"y":728,"point":[320,441],"who":"clear"},"blocked":[{"x":628.8,"y":802.944,"point":[314,482],"who":"up"}]}
+{"id":"piramide","width":430,"height":790,"n":2,"first":{"x":640,"y":728,"point":[382,542],"who":"clear"},"blocked":[]}

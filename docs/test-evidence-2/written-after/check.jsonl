@@ -1,0 +1,16 @@
+{"id":"zona","l":4,"width":360,"n":13,"first":6591,"over":0,"cut":0,"low":0,"maxShift":22,"peak":{"elapsed":6591,"f":0,"cut":0,"shift":22.20999999999998,"small":16.44125707283185}}
+{"id":"rayo","l":4,"width":360,"n":62,"first":1457,"over":0,"cut":0,"low":0,"maxShift":12,"peak":{"elapsed":1457,"f":0,"cut":0,"shift":11.867090713605982,"small":15.92710693410224}}
+{"id":"invasores","l":4,"width":360,"n":17,"first":6367,"over":0,"cut":0,"low":0,"maxShift":4,"peak":{"elapsed":6367,"f":0,"cut":0,"shift":4.335000000000001,"small":15.918304393152775}}
+{"id":"neon","l":4,"width":360,"n":55,"first":2456,"over":0,"cut":0,"low":0,"maxShift":3,"peak":{"elapsed":2456,"f":0,"cut":0,"shift":2.835000000000001,"small":15.629520649786674}}
+{"id":"escuadron","l":7,"width":360,"n":62,"first":1482,"over":0,"cut":0,"low":0,"maxShift":1,"peak":{"elapsed":1482,"f":0,"cut":0,"shift":0.5399999999999991,"small":15.595738876926681}}
+{"id":"gemas","l":7,"width":360,"n":57,"first":0,"over":0,"cut":0,"low":0,"maxShift":22,"peak":{"elapsed":0,"f":0,"cut":0,"shift":22.42999999999998,"small":15.218684465843864}}
+{"id":"simon","l":4,"width":360,"n":55,"first":0,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":0,"f":0,"cut":0,"shift":0,"small":10.496624673525192}}
+{"id":"bloques","l":4,"width":360,"n":68,"first":0,"over":0,"cut":0,"low":0,"maxShift":17,"peak":{"elapsed":0,"f":0,"cut":0,"shift":17.211555938720693,"small":16.88369015497202}}
+{"id":"zona","l":4,"width":741,"n":33,"first":4388,"over":0,"cut":0,"low":0,"maxShift":19,"peak":{"elapsed":4388,"f":0,"cut":0,"shift":18.6195998682972,"small":15.912402554868319}}
+{"id":"rayo","l":4,"width":741,"n":65,"first":934,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":934,"f":0,"cut":0,"shift":0,"small":15.443027640677789}}
+{"id":"invasores","l":4,"width":741,"n":39,"first":4328,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":4328,"f":0,"cut":0,"shift":0,"small":16.368000650405882}}
+{"id":"neon","l":4,"width":741,"n":62,"first":1813,"over":0,"cut":0,"low":0,"maxShift":9,"peak":{"elapsed":1813,"f":0,"cut":0,"shift":9.0883748068361,"small":19.792418367346105}}
+{"id":"escuadron","l":7,"width":741,"n":68,"first":1605,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":1605,"f":0,"cut":0,"shift":0,"small":17.856000709533692}}
+{"id":"gemas","l":7,"width":741,"n":81,"first":0,"over":0,"cut":0,"low":0,"maxShift":5,"peak":{"elapsed":0,"f":0,"cut":0,"shift":5.276571153660598,"small":18.36617215837751}}
+{"id":"simon","l":4,"width":741,"n":62,"first":0,"over":0,"cut":0,"low":0,"maxShift":0,"peak":{"elapsed":0,"f":0,"cut":0,"shift":0,"small":10.3577778925795}}
+{"id":"bloques","l":4,"width":741,"n":80,"first":0,"over":0,"cut":0,"low":0,"maxShift":10,"peak":{"elapsed":0,"f":0,"cut":0,"shift":10.428600765295414,"small":16.64280864629874}}
