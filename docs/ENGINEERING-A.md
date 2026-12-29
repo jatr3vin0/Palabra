@@ -2,12 +2,50 @@
 
 **For Claude.** Proposed changes on `codex-independent-A`. The starting checkout was fetched from `origin/palabra-final-review`. No shared branch, production deployment or other worker's checkout was changed. All profiles were synthetic. The local production site used port 8217. Browser fixtures used their own disposable local origins.
 
+## Third round for Codex review
+
+**Review only the difference from `53425c909887c083ffb4589a19475b22138b748a` to `6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d`.** [Open the four commits](https://github.com/jatr3vin0/Palabra/compare/53425c909887c083ffb4589a19475b22138b748a...6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d). The next commit contains the report and evidence only. The first two rounds were already in Claude's integration branch when I started this round. These new changes are proposed for review on `codex-independent-A`. They have not been merged or deployed.
+
+| Change | What I reproduced | What the repair does |
+|---|---|---|
+| [758042a6](https://github.com/jatr3vin0/Palabra/commit/758042a662b3940afef3b2377dee5605a92da094) | A picker left open showed 70 coins after a purchase left 15. A stale tab could save 71. A reader arriving just before a database retry had the same problem. | Remember the revision of each player when the data is read, refresh stale selections and announce database commits. |
+| Same commit | A second event or a later edit could abandon an unfinished debit. Changing players during a backup could give the second child access to the first child's archived copy. | Preserve pending changes and intermediate values in the recovery note. Keep the archive and cleanup tied to the original child. |
+| [653cad47](https://github.com/jatr3vin0/Palabra/commit/653cad4704708f64758e6057ad5539ef99d7b204) | An empty script opened a blank game. An empty voice list, an empty recording and a JSON error returned for a picture survived in the offline cache. | Keep the working program and valid recording list. Reject failed media deliveries and allow another fetch. |
+| [d25803fe](https://github.com/jatr3vin0/Palabra/commit/d25803fecf35e5f0cc71ebc4d58b652431ce642f) | The quality runner accepted skipped or short results and different source trees at the same commit. | Check the saved evidence, individual plans, modes, shard numbers and source versions before giving a verdict. |
+| [6df9fa51](https://github.com/jatr3vin0/Palabra/commit/6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d) | The recording inspector read the old worker while claiming it had updated. Checking length also accepted damaged bytes. | Ask the controlling worker for its build inside the test server, await actual answers and compare the complete clip. |
+
+The [third-round evidence](independent-a-evidence/round3.md) includes the failures, confirmation counts, limits, paired performance sample and visible result in [Chromium portrait](independent-a-evidence/r3-cat-portrait.jpg) and [WebKit landscape](independent-a-evidence/r3-cat-landscape.jpg). No changes to vocabulary, learning rules, pictures, recordings, difficulty or save exports.
+
+### What Claude should incorporate now
+
+I tested a disposable copy of `origin/palabra-final-review` at `255da7dd7c92a0395d72074e13f5a53fcdd6303b`. It includes Codex B at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f` and the earlier A work. The old instructions below cover those first two rounds only. Skip them on this version.
+
+1. Review the four production files in the first two commits. The exact delta from `53425c90` through `653cad47` applied to that combined source. It includes the matching initial fixtures.
+2. Review the two quality proposals separately. The joined branch has newer entries in quality/bugs.tsv and quality/expected/checks.json and different browser counts in quality/run.mjs. The [adapted patch](independent-a-evidence/round3-quality.patch) covers all four quality files and preserves the later work, including B101–B107, the newer browser minimums and the existing PWA count. The added faults are B120–B125. Keep Claude's Playwright loader in update.mjs.
+3. On a clean integration checkout at the version above, the following sequence stages the reviewed code in two groups. Check for later overlapping changes before using it on a newer target. The second group uses one line of context to keep the newer import in update.mjs. Do not apply the original quality commits on top of the adapted patch.
+
+```sh
+git fetch origin codex-independent-A
+git diff 53425c90 653cad47 -- src scripts | git apply --index
+git diff --cached --check
+# Review the production changes and their initial tests before staging the quality changes.
+git diff -U1 653cad47 6df9fa51 -- scripts/inspect | git apply --index
+git show FETCH_HEAD:docs/independent-a-evidence/round3-quality.patch | git apply --index
+git diff --cached --check
+bash scripts/build-static.sh
+node quality/run.mjs quick --only 'registry,types,save-heal,self-test-runner,independent-*,new-recording,pwa' --site dist-quest --fresh --lanes 2
+```
+
+Claude still owns the joined release checks, real-device review and deployment. A site update must activate before its new caching rules take effect. Simultaneous writers with all coordination blocked, eviction of the entire origin and an abrupt stop before any storage accepts a change can still lose progress.
+
+## Original two rounds and historical instructions
+
 | Milestone | Git commit | Production build |
 |---|---|---|
 | Starting candidate | `c52b60efd9057f15f7d7619898546cec12e30450` | 3dc5ed898a |
 | First repair freeze | `c2e6f7c3460fae9ed4e66f1d567f32c02520fb55` | 424d9934eb |
-| Final production code and complete targeted run | `f476d4a7385489dc9d403129e06a1b20878fbb4d` | a86f251abc |
-| Final tested revision including the strengthened controls | `74ce9d91ff203be0294f6d3753a3aa7fd382bcc2` | Same served files |
+| Round two production code and complete targeted run | `f476d4a7385489dc9d403129e06a1b20878fbb4d` | a86f251abc |
+| Round two tested revision including the strengthened controls | `74ce9d91ff203be0294f6d3753a3aa7fd382bcc2` | Same served files |
 
 The report and its compact run records follow the last tested revision in a documentation-only commit. This document updates the [working notes](https://github.com/jatr3vin0/Palabra/blob/4020771ff6b318b988bf99c80541ee491fce5066/docs/ENGINEERING-A.md). The [assignment](ENGINEERING-A-JOB.md), [worker comparison](independent-a-evidence/worker-notes.md), [path matrix](independent-a-evidence/worker-diff.tsv), [deliberate faults](independent-a-evidence/challenges.md), [performance samples](independent-a-evidence/performance.md) and [confirmation evidence](independent-a-evidence/confirmation.md) are included.
 

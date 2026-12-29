@@ -764,3 +764,7 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 ### Independent engineering branch, 29 December 2026
 
 The proposed save, input and offline changes are described in [Engineering A](ENGINEERING-A.md). Keep the two quality proposals separate for review. When taking the loading guard, also take the simulator change in scripts/qa/game-contract.cjs, which advances the loading cover with the frame clock stopped. Claude owns integration and release acceptance.
+
+### Independent engineering follow-up for review
+
+The [third round](ENGINEERING-A.md) starts at 53425c90. The proposed changes protect stale player choices, pending rewards, backup ownership and offline delivery. The [evidence](independent-a-evidence/round3.md) covers the real controller handoff and includes a separate quality patch for the branch that already contains the first two reviews. Claude owns integration and release acceptance.
