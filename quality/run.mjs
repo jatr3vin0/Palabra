@@ -23,8 +23,9 @@ const E = exp(), all = [...base, ...games(E.games ?? []), ...roads(E.roads ?? 0)
 // ---- what runs --------------------------------------------------------------------------------------------------------------------
 /** The files that were changed, and the parts of the program they belong to. */
 function changes() {
-  let since = opt("since"); if (!since) { const up = ["origin/path-link", "origin/master"].map((b) => git("merge-base", "HEAD", b)).filter(Boolean); since = up.find((c) => c !== git("rev-parse", "HEAD") && +git("rev-list", "--count", `${c}..HEAD`) < 40) || git("rev-parse", "HEAD~1"); }
-  const files = [...new Set([...git("-c", "core.quotepath=off", "diff", "--name-only", since || "HEAD").split("\n"), ...git("-c", "core.quotepath=off", "ls-files", "-o", "--exclude-standard").split("\n")])].filter(Boolean), areas = new Set(), strange = [];
+  // a commit nobody knows (the first push of a new line of work says 000000…) must not mean "nothing was changed": then everything of QUICK runs
+  let since = opt("since"); const lost = since && !/^[0-9a-f]{40}$/.test(git("rev-parse", "-q", "--verify", `${since}^{commit}`)) ? since : ""; if (lost) since = ""; if (!since) { const up = ["origin/path-link", "origin/master"].map((b) => git("merge-base", "HEAD", b)).filter(Boolean); since = up.find((c) => c !== git("rev-parse", "HEAD") && +git("rev-list", "--count", `${c}..HEAD`) < 40) || git("rev-parse", "HEAD~1"); }
+  const files = [...new Set([...git("-c", "core.quotepath=off", "diff", "--name-only", since || "HEAD").split("\n"), ...git("-c", "core.quotepath=off", "ls-files", "-o", "--exclude-standard").split("\n")])].filter(Boolean), areas = new Set(), strange = lost ? [`the commit ${short(lost, 12)} to compare with is not here`] : [];
   for (const f of files) { const a = Object.keys(AREAS).filter((k) => AREAS[k].files.some((g) => matches(f, g))); if (!a.length) strange.push(f); (a.some((k) => k !== "papers") ? a.filter((k) => k !== "papers") : a).forEach((k) => areas.add(k)); }
   return { since, files, areas, strange };
 }
@@ -173,4 +174,4 @@ function accept() {
   console.log("accept inventory | checks | cases [ids]"); return 2;
 }
 const code = cmd === "own" ? (argv[1] === "inventory" ? inventory() : registry()) : cmd === "accept" ? accept() : cmd === "merge" ? merge() : MODES.includes(cmd) ? await test() : (console.log(fs.readFileSync(at("quality/run.mjs"), "utf8").split("\n").slice(1, 14).map((l) => l.replace(/^\/\/ ?/, "")).join("\n")), 2);
-process.exit(code);
+process.stdout.write("", () => process.exit(code)); // only after the last line has really gone out: a long report was cut off when another program read it
