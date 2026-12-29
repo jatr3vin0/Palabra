@@ -40,3 +40,5 @@ Recorded 1,000 blind readings and corrected the test oracle for single-category 
 Recorded 1,500 blind readings
 
 Recorded 2,000 blind readings
+
+Recorded 2,500 blind readings
