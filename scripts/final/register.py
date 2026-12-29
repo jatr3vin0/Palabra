@@ -67,4 +67,7 @@ for s in src: g = collections.Counter(r["verdict"] for r in rows if r["source"] 
 t += ["", f"Findings the workers reported: **{sum(src[s] for s in workers)}**. Found before or during this review by Claude: **{len(rows) - sum(src[s] for s in workers)}**. The same fault described twice counts once under \"underlying problems\"; every original number stays in the list."]
 P = "docs/FINAL-REVIEW.md"
 if os.path.exists(P): s = open(P, encoding="utf8").read(); a, b = "<!-- numbers -->", "<!-- /numbers -->"; s = s[: s.index(a) + len(a)] + "\n" + "\n".join(t) + "\n" + s[s.index(b):]; open(P, "w", encoding="utf8").write(s)
+if os.path.exists(P):
+    s = open(P, encoding="utf8").read(); a, b = "<!-- missed -->", "<!-- /missed -->"   # section 3: what nobody had seen, from own.tsv
+    if a in s: own = [l.rstrip("\n").split("\t") for l in open("docs/final-review/own.tsv", encoding="utf8")][1:]; m = ["| No. | Weight | What was wrong | Repaired |", "|---|---|---|---|"] + [f"| {r[0]} | {r[1]} | {r[2]} | {r[5]} |" for r in own]; s = s[: s.index(a) + len(a)] + "\n" + "\n".join(m) + "\n" + s[s.index(b):]; open(P, "w", encoding="utf8").write(s)
 print("\n".join(t)); un = [r["id"] for r in rows if r["verdict"] in ("UNVERIFIED", "STILL BROKEN")]; print(len(un), "without a good verdict:", " ".join(un[:60]), "…" if len(un) > 60 else "")

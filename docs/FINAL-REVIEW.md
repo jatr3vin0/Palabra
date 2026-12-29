@@ -64,7 +64,28 @@ All of it lies on the branch `palabra-final-review`. No worker's branch was chan
 
 ## 3. What the workers did not see
 
-{MISSED}
+These were found by none of the five workers. They were found by reading the joined code, by looking at the pages as a new child sees them, and by running every worker's checks on the joined game.
+
+<!-- missed -->
+| No. | Weight | What was wrong | Repaired |
+|---|---|---|---|
+| F-01 | High | A phone with the game installed kept playing the OLD recording after an update: a recording keeps its name when it is made again, and the browser handed out its own old copy, which then stayed for the whole build. Repaired recordings would not have reached the players | scripts/pwa/sw.js asks the site whether the file changed. scripts/inspect/new-recording.cjs: old program fails, new one passes |
+| F-02 | High | "Arma la Frase": the English under the pieces of a sentence was often false ("va" = he, "hecho" = fact, "a menudo" = to small, "No quiero" = no I want, "Dos por siete" = two through seven) | All 322 sentences read; 217 sentences, 307 pieces corrected by hand in scripts/link/frases.txt; scripts/link/frases.py fails when a sentence is cut in another way |
+| F-03 | High | "Arma la Frase": 34 pictures showed another meaning (a pickaxe over "el pico", the peak; a girl who wants ice cream over "No quiero"; a shirt button over "pulsar el botón") | All 322 sentences looked at with their pictures; the 34 removed or exchanged; 17 more forms got a sense of their own in context.ts |
+| F-04 | Medium | scripts/sim-engine.ts, the test of the teaching engine, had been failing since 28 Dec and stood in no list of checks | Rules of today written in, passes; scripts/final/complete.sh is now the one list of all checks |
+| F-05 | High | word_check.py called a picture repaired when only its file had CHANGED. So the 8-egg docena was reported as fixed | A picture counts only when somebody looked at exactly this painting (scripts/pics/looked.tsv keeps its fingerprint) |
+| F-06 | High | The earlier hearing test of all recordings ran in four lanes that overlapped: 1,064 recordings were heard twice and as many never | listen.py works on a fixed sorted list; "join" fails when one recording is missing or listed twice |
+| F-07 | Medium | The new eye button of the lesson (picture help without sound) was nearly invisible on the dark ground | White button, looked at on the phone sizes |
+| F-08 | Medium | The recorder filled the hole in a sentence with a missing word ("David … pan en casa.") with a stray vowel | f5_clips.py says each side alone and puts 0.7 s of real silence between |
+| F-09 | Medium | Sideways, the counter "0/9" of a village lay on top of its first picture (all nine villages) | Counter stands under "Salir"; all nine villages looked at again at 741x323 |
+| F-10 | Medium | Before the Cross a chest said in writing "¡Una pieza de armadura!" (never spoken) and gave fifteen coins; no armor ever came | The chest shows as a picture what is really given; page and giving ask the same question (armorComes). scripts/final/chest-look.cjs: coins before, armor after the Cross, both ways, 4 of 4; looked at |
+| F-11 | High | Joining fault (worker 1 + worker 4B): after three answers in a hard exam at stop 2, untaught words ("tribu", "alergia") entered his practice | games/exam.ts no longer marks a repeated word as "seen"; worker 4B's test second/placement.cjs and its gate |
+<!-- /missed -->
+
+Two things exist only when the repairs are joined. Every worker's branch was right by itself:
+
+- worker 1's exam explained a word and noted it as "seen"; worker 4B's rule says an exam must not touch the learning plan (F-11);
+- worker 4's safeguard brings a fuller progress back; three of worker 4B's tests put a smaller progress in by hand and were red for that reason. The tests were taught the rule, the rule stayed.
 
 ## 4. Recordings
 

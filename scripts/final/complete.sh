@@ -6,6 +6,7 @@
 #   PATHS=<checkout of the road branch> for the two checks that read the road source.
 set -u; cd "$(dirname "$0")/../.."; R=$(realpath -m "${1:?results folder}"); shift; mkdir -p "$R"; P=${QUEST_PORT:-8162}; export TZ=UTC NODE_PATH=${NODE_PATH:-$(npm root -g)} QUEST_URL=http://127.0.0.1:$P/ CHROMIUM=1 ENGINES=chromium CHROME=${CHROME:-/usr/bin/chromium}
 [ -d "$R/site" ] || cp -r dist-quest "$R/site"; export BUILD="$R/site"
+cmp -s dist-quest/index.html "$R/site/index.html" || { echo "$R holds the results of ANOTHER build: take a new folder"; exit 2; }
 curl -sf -o /dev/null "$QUEST_URL" || { (cd "$R/site" && exec python3 -m http.server "$P" --bind 127.0.0.1 >/dev/null 2>&1) & sleep 1; }
 curl -sf -o /dev/null http://127.0.0.1:8215/ || { (cd dist-quest && exec python3 -m http.server 8215 --bind 127.0.0.1 >/dev/null 2>&1) & sleep 1; } # worker 4B's proofs compare the served program with dist-quest
 say() { echo "$*" >> "$R/log"; }; one() { local n=$1; shift; mkdir -p "$R/$n"; SHOTS="$R/$n" OUT="${OUTDIR:-$R/$n}" timeout "${LIMIT:-900}" "$@" > "$R/$n.txt" 2>&1; say "$n exit $?"; }
