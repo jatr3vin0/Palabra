@@ -4,6 +4,7 @@ require('../road-picture-store.cjs')()
 const {linkPath}=require('../../../src/quest/paths/link'),{pathWords}=require('../../../src/quest/paths/road.gen.mjs')
 const {S}=require('../../../src/quest/store')
 const pool=['izquierda','derecha','salta','abre','gira','casa']
+const assert=require('node:assert/strict')
 const flags=[]
 const result=(r,win)=>r.result({win,stars:win?3:0,coins:50,shards:0,deaths:win?0:3,seconds:180,wordsHeard:[]})
 for(let k=0;k<40;k++){
@@ -25,7 +26,18 @@ for(let k=0;k<40;k++){
    const retry=[0,1,2].map(()=>{const l=start();const f=l.config.from?.n;result(l,false);return f||0})
    S().camp={k,n,t:180,left:2}
    const stars=result(start(),true).stars
-   rows.push({n,powers,wrong,correct,progress,goal,retry,stars})
+   assert.deepEqual(powers,[false,false,true,true,false])
+   assert.deepEqual(retry,[n,n,0])
+   assert.equal(stars,2)
+   S().camp={k,n,t:180,left:2}
+   const full=linkPath(k,pool,()=>{},pathWords,undefined,true)
+   assert.equal(full.config.from,undefined)
+   result(full,false)
+   assert.equal(S().camp.left,2)
+   const earned=result(linkPath(k,pool,()=>{},pathWords,undefined,true),true)
+   assert.equal(earned.stars,3)
+   assert.equal(S().camp,undefined)
+   rows.push({n,powers,wrong,correct,progress,goal,retry,stars,full:earned.stars})
  }
  flags.push({path:k+1,rows})
 }

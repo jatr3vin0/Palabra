@@ -136,7 +136,8 @@ export function tiles(line: string, max = 3, room = 9999, wide = false): { at: n
   return { at, of };
 }
 
-export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
+export type Sign = { pic?: string; meaning: string };
+export type Link = { signs: Sign[]; pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
 const sound = (es: string) => es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(el|la|los|las) /, "").replace(/[h ]/g, "").replace(/z|c(?=[ie])/g, "s").replace(/v/g, "b").replace(/ll/g, "y");
 // A date or time drawn on a tiny page or dial should never be the only difference.
 const dates = new Set("lunes martes miércoles jueves viernes sábado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre hoy ayer mañana calendario fecha semana mes día año reloj hora minuto segundo".split(" "));
@@ -239,7 +240,7 @@ export function questionRuns(k: number, words: string[], reserve = false): strin
   return groups;
 }
 
-export function linkPath(k: number, words: string[], leave: () => void, _pathWords: Paths["pathWords"], pack?:Pack): Link {
+export function linkPath(k: number, words: string[], leave: () => void, _pathWords: Paths["pathWords"], pack?:Pack, fromStart = false): Link {
   readyRoad(k);
   // Keep the road's exact spoken spelling as the lookup key, but report the
   // canonical id (e.g. vestido and el vestido share one learning record).
@@ -258,6 +259,8 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     return sides.splice(Math.floor(Math.random() * sides.length), 1)[0];
   };
   const practiceSide = () => Math.floor(Math.random() * 2);
+  // Mirror the painted choices in their shuffled order, without exposing the answer.
+  const signs: Sign[] = [], captions = new WeakMap<object, Sign>();
   const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
     const target = resolve(es);
     if (!target) return [];
@@ -281,6 +284,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
       paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => drawPic(c, w.emoji, x, y, size),
       turn: (c: CanvasRenderingContext2D, art: string, size: number) => revealProp(c, art, size),
     }));
+    [target, foil].forEach((w, i) => captions.set(options[i], { pic: w.emoji, meaning: meaning(w.en) }));
     return position() === 0 ? options : options.reverse();
   };
   const practiced = new Map<string, Practiced>();
@@ -382,7 +386,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
   }
   // THE CAMPFIRE (host.ts): a lost or broken off road goes on from the last fire. A fire burns only for one who answers three of four words
   // right, and it burns down after two more tries: guessing must never carry anybody through a road (simulated: who guesses gains almost nothing).
-  const fire = s.camp?.k === k && s.camp.left > 0 ? { ...s.camp } : undefined;
+  const fire = !fromStart && s.camp?.k === k && s.camp.left > 0 ? { ...s.camp } : undefined;
   if (fire) { s.camp!.left--; p.lives = Math.max(1, p.lives - helping(pathId(k))); commit(); } // the fire or the extra hearts after a loss (bag.ts), never both
   const config: PathConfig = {
     from: fire && { n: fire.n, t: fire.t },
@@ -428,7 +432,11 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
         const w=lookup(es);
         if (w && stageOf(w.id) === 0) { markSeen(w.id); onAnswer(w.id, true, { game, meet: true }); }
       },
-      pair, recall,
+      pair(es, other, met) {
+        const options = pair(es, other, met);
+        signs.splice(0, signs.length, ...options.map(o => captions.get(o) ?? { meaning: o.label ?? "" }));
+        return options;
+      }, recall,
       knows: (es) => { const w = lookup(es); return !!w && attempted(w); },
       gates: met => recall(met.slice(-3),true),
       leave,
@@ -441,7 +449,7 @@ export function linkPath(k: number, words: string[], leave: () => void, _pathWor
     },
   };
   return {
-    config, practiced, pics: Object.fromEntries(own.map((w) => [w.es, w.emoji])),
+    config, practiced, signs, pics: Object.fromEntries(own.map((w) => [w.es, w.emoji])),
     result: (r) => {
       const all = [...practiced.values()];
       for (const id of tried) {

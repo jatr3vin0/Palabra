@@ -133,7 +133,7 @@ export function QuestApp(): ReactNode {
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
   const currentPack = useRef<Pack|undefined>(undefined);
-  const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack } | null>(null); // an El Camino path is being played (src/quest/paths)
+  const [pathRun, setPathRun] = useState<{ k: number; n: number; pack:Pack; fromStart: boolean } | null>(null); // an El Camino path is being played (src/quest/paths)
   const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
@@ -358,7 +358,7 @@ export function QuestApp(): ReactNode {
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
-  const startPath = useCallback((k: number, met = false, opening?:Pack, replay?:Pack) => {
+  const startPath = useCallback((k: number, met = false, opening?:Pack, replay?:Pack, fromStart = false) => {
     const e = eng.current;
     if (!e) return;
     setNoNew(false);
@@ -368,7 +368,7 @@ export function QuestApp(): ReactNode {
     if (lesson && !met && pack.review.length) {
       roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
       loadPaths().catch(() => {});
-      setMeet({ lesson, go: () => startPath(k, true, pack) });
+      setMeet({ lesson, go: () => startPath(k, true, pack, undefined, fromStart) });
       return;
     }
     commit(); setMeet(null); // never a road behind a lesson that is still open
@@ -380,7 +380,7 @@ export function QuestApp(): ReactNode {
     setScreen("play");
     startRoadBank(pack.words);
     openSession(pathId(k), false);
-    setPathRun((o) => ({ k, pack, n: (o?.n ?? 0) + 1 }));
+    setPathRun((o) => ({ k, pack, fromStart, n: (o?.n ?? 0) + 1 }));
   }, [openSession]);
   const startRoad = useCallback((k: number, plain = false) => {
     if (LIVE_PATHS.has(k) && !plain) { startPath(k); return; }
@@ -705,7 +705,7 @@ export function QuestApp(): ReactNode {
         <SentenceCard key={prompt.say} line={prompt.say} />}
       <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet || !!showingResult} />
       {onPath && (
-        <PathGame pack={pathRun.pack} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
+        <PathGame pack={pathRun.pack} fromStart={pathRun.fromStart} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
           onFail={() => startRoad(pathRun.k, true)} />
       )}
@@ -868,6 +868,10 @@ export function QuestApp(): ReactNode {
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
+              const road = pathOf(result.gameId);
+              if (road != null && !result.win && S().camp?.k === road && S().camp!.left > 0) {
+                doors.push({ es: "Desde el principio", art: "e-rewind", go: () => startPath(road,false,undefined,currentPack.current,true) });
+              }
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
               if (adv && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length) doors.push({ es: "Mundo siguiente", e: "🌍", go: () => { sel.world++; sel.level = 0; startGame("aventura"); } });
               const advance = !next && adv ? doors.shift() : undefined;
@@ -1125,9 +1129,10 @@ function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival
   const hand = fire || kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
   const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
-    <button aria-label={label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+    <button aria-label={fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
       <Art n={fire ? "campfire" : kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
+      {fire && <span data-fire-left={S().camp!.left} className="text-[25px] leading-tight">×{S().camp!.left}<br/>≤ ⭐⭐</span>}
       {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
         : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
         : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${Math.min(STATION_COUNT, i + (kind === "arrival" ? 1 : 2))}`} px={98} /></>}
