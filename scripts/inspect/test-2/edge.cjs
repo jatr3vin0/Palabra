@@ -1,6 +1,6 @@
 // Project every legal square center via the live board transform. Check the
 // actual DOM hit recipient. No answer or random seed manipulation.
-const {webkit}=require('playwright'),fs=require('node:fs');
+const {[process.env.BROWSER||'webkit']:webkit}=require('playwright'),fs=require('node:fs');
 const out=process.env.OUT;fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const b=await webkit.launch();
@@ -21,7 +21,7 @@ const out=process.env.OUT;fs.mkdirSync(out,{recursive:true});
   await p.goto(process.env.QUEST_URL);await p.waitForFunction(()=>window.__quest);
   await p.evaluate(()=>{__quest.closeAll();__quest.learn(0)});
   const ids=process.argv.slice(2);
-  for(const [width,height] of [[375,560],[360,640],[320,525],[430,790],[741,323]]){
+  for(const [width,height] of process.env.FIRST?[[375,560]]:[[375,560],[360,640],[320,525],[430,790],[741,323]]){
    await p.setViewportSize({width,height});
    for(const id of ids){
     await p.evaluate(id=>{

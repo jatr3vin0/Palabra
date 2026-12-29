@@ -378,7 +378,7 @@ async function run(b){
   },[id,l]);
   await p.waitForFunction(()=>document.body.dataset.screen==='play');
   const start=Date.now(),actions=[];
-  let terminal=false,shot=false,lastProgress='',lastTap=0;
+  let windowStamp=0,terminal=false,shot=false,lastProgress='',lastTap=0;
   const saved=new Set();
   while(Date.now()-start<+(env.SECONDS||160)*1000){
    await p.waitForTimeout(id==='vuelo'?130:id==='aventura'?145:id==='empuja'?325:id==='defensor'?280:510);
@@ -394,13 +394,18 @@ async function run(b){
    let action=await p.evaluate(decideForPage,{seen,id,start,legacy:!!env.LEGACY_A});
    // An optional manual sequence is entered only after viewing the current
    // screen. Leave the scene running and continue recognizing vocabulary.
-   if(env.HAND&&id==='empuja'&&seen.ask.includes('▣')&&!seen.icons.length){
+   if(env.MONITOR&&t-(windowStamp||0)>3){
+    await p.screenshot({path:env.MONITOR+'/'+id+'.jpg',quality:92});
+    fs.writeFileSync(env.MONITOR+'/'+id+'.json',JSON.stringify({t,seen,actions:actions.slice(-3)}));windowStamp=t;
+   }
+   if(env.HAND&&((id==='empuja'&&seen.ask.includes('▣')&&!seen.icons.length)||
+      (['bombas','serpiente'].includes(id)&&seen.icons.length<2&&seen.progress!=='0/8'))){
     const file=env.HAND+'/'+id+l;
     const queue=fs.existsSync(file+'.txt')?fs.readFileSync(file+'.txt','utf8').trim():'';
-    if(!saved.has('human')&&(seen.keys.some(k=>k.s==='↔')||queue.startsWith('!')))saved.add('human');
+    if(!saved.has('human')&&((id==='empuja'&&seen.keys.some(k=>k.s==='↔'))||queue.startsWith('!')))saved.add('human');
     if(saved.has('human')){
      const i=actions.filter(a=>a[1]==='manual').length;
-     const next=queue.replace(/^!/,'').split(/ +/)[i];
+     const next=queue.replace(/^!/,'').trim().split(/ +/)[i];
      if(!saved.has('step'+i)){
       await p.screenshot({path:file+'-'+i+'.jpg'});
       fs.writeFileSync(file+'.view',JSON.stringify({i,seen}));
