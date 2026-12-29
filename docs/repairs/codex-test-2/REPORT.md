@@ -2,7 +2,7 @@ STATUS: IN PROGRESS
 
 Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 3d429c94.
 
-Total findings tracked here: 27 groups. 16 verified gameplay fixes, 10 verified design improvements, 1 open repair. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 27 groups. 17 verified gameplay fixes and 10 verified design improvements. Final combined regression in progress. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -90,3 +90,30 @@ No new dependencies. Requires locked project tooling, Playwright Chromium and We
 * src/quest/games/swarm.ts
 * src/quest/games/valley.ts
 * src/quest/games/vault.ts
+
+## Integration and verification
+
+* Production revision 3d429c94e0187c6b99032ea136680dac5deec93f. The follow-up authorization covers shared arcade rendering. There are no changes to engine.ts, language content, path logic, saved data, unlock rules, scoring, purchase code or binary assets.
+* Worker 1 at 29023fe1 also touches draw.ts. Retain their label formatting, speaker and text helpers alongside the row geometry. Worker 3 at eaab8ba4 has independent brain.ts, chimes.ts and QuestApp.tsx changes. Preserve their title portraits and road-only handling of GoldenRibbon. Our changes target the arcade notice placement in EngageUI.tsx and the HUD slot and Guards prop in QuestApp.tsx. Worker 4 at 823adbbf and 4b at 1a04954d have changes outside those hunks. Keep the 4b album count and engageInit. Do not replace entire files. I compared branch tips without merging.
+* For an integration check, start a new player on the road, spend the last shield, open the first game and trigger a golden hour, a reward and a gear spend. Check the live score, last charge, Help clearance and next answer on a short phone. Confirm the road keeps its own ribbon handling. Recheck mixed picture and meaning rows after the language changes.
+* Use the locked Bun install, a Node environment with Playwright Chromium and WebKit, and Python 3 with Pillow for contact sheets. The build can emit an existing chunk size warning. Run from the repository root in a fresh checkout. The second terminal uses a fresh output directory per run. Keep the logs for any failing tests.
+
+```bash
+bun install --frozen-lockfile
+node_modules/.bin/tsc --noEmit
+bun run build:static
+python3 -m http.server 8212 --bind 127.0.0.1 --directory dist-quest
+```
+
+```bash
+export QUEST_URL=http://127.0.0.1:8212/
+D=$(mktemp -d)
+OUT="$D/contract" node scripts/inspect/test-2/release.cjs
+OUT="$D/glass" node scripts/inspect/test-2/glass.cjs >"$D/glass.jsonl"
+python3 scripts/inspect/test-2/sheets.py "$D/glass" "$D/sheets"
+OUT="$D/extended" EXTENDED=1 node scripts/inspect/test-2/margins.cjs
+OUT="$D/glow" node scripts/inspect/test-2/glow.cjs defensor justa selva
+OUT="$D/checks" bash scripts/inspect/test-2/recheck.sh
+```
+
+For this audit, Vite used the same configuration with an isolated output directory and copied the HTML and hashed assets onto the existing static resources. Service workers were blocked in the WebKit probes to isolate build versions. The full contract uses simulated time and internal game decisions. Recheck combines HUD geometry, accelerated text probes, instrumented taps and two rounds of control and layout checks. These are separate from the first review’s real-time visible and playback-based sessions.
