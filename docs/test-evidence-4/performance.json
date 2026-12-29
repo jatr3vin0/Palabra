@@ -1,0 +1,68 @@
+[
+ {
+  "name": "speedfreshB",
+  "ok": true,
+  "what": "fresh, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": "51 / "
+ },
+ {
+  "name": "speedfreshB",
+  "ok": true,
+  "what": "fresh: no errors",
+  "more": ""
+ },
+ {
+  "name": "speedadvancedB",
+  "ok": true,
+  "what": "advanced, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": " / "
+ },
+ {
+  "name": "speedadvancedB",
+  "ok": true,
+  "what": "advanced: no errors",
+  "more": ""
+ },
+ {
+  "name": "speedwords5000B",
+  "ok": true,
+  "what": "words5000, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": "89,76,52 / 81"
+ },
+ {
+  "name": "speedwords5000B",
+  "ok": true,
+  "what": "words5000: no errors",
+  "more": ""
+ },
+ {
+  "name": "speedfullarmorB",
+  "ok": true,
+  "what": "fullarmor, slow phone: no standstill over a quarter of a second in a game (in both rounds)",
+  "more": " / "
+ },
+ {
+  "name": "speedfullarmorB",
+  "ok": true,
+  "what": "fullarmor: no errors",
+  "more": ""
+ },
+ {
+  "name": "long",
+  "ok": true,
+  "what": "40 games and roads in one visit: no errors",
+  "more": ""
+ },
+ {
+  "name": "long",
+  "ok": false,
+  "what": "nothing piles up between the 10th and the last round",
+  "more": "heap 21 -> 27 MB, listeners 876 -> 1399, nodes 860 -> 1130, audio 1 -> 1, canvases 74 -> 81 MB, pictures 231 -> 468 MB"
+ },
+ {
+  "name": "switching",
+  "ok": true,
+  "what": "30 changes of player with a new start: always the right one, not slower",
+  "more": "first 3141,3365,2846 ms, last 1686,3300,1694 ms, wrong 0, {\"heapMB\":16,\"nodes\":532,\"listeners\":327,\"docs\":1}"
+ }
+]

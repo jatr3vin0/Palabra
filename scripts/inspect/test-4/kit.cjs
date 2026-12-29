@@ -8,7 +8,7 @@ const SK = "palabra.quest.save.v1", MK = "palabra.quest.mastery.v1", EK = "palab
 /** The same rules as dist-quest/_headers (written by scripts/build-static.sh for the released site). */
 const caching = (u) => /^\/assets\//.test(u) ? "public, max-age=31536000, immutable" : u === "/" || u === "/sw.js" || u === "/voice-clips/manifest.json" ? "no-cache" : /^\/music\//.test(u) ? "public, max-age=2592000" : /^\/(voice-clips|hero|pictos|sfx)\//.test(u) ? "public, max-age=86400, stale-while-revalidate=2592000" : "no-cache";
 const hosts = new Map(); let srv;
-function site(name, o = {}) { const s = { name, root: DIST, extra: null, offline: false, ms: 0, fail: null, log: [], url: `http://${name}.localhost:${PORT}/`, ...o }; hosts.set(name, s); return s; }
+function site(name, o = {}) { const s = { name, root: DIST, extra: null, offline: false, ms: 0, fail: null, log: [], url: `http://${name}.localhost:${PORT}/`, ...o }; hosts.set(name.toLowerCase(), s); return s; }
 async function serve() {
   if (srv) return; srv = http.createServer((q, r) => {
     const s = hosts.get((q.headers.host || "").split(".")[0]); if (!s) { r.writeHead(404); return r.end(); }
