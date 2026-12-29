@@ -142,6 +142,19 @@ function trainPack(room:number, allowance:number) {
   }
   return new Pack(room,list,fresh,sentences);
 }
+/** Every sentence the train can take at this level or the next one (it depends on how many new words fit in): ahead.ts fetches them for a day without signal. */
+export const trainAhead = (level: number): { line: Word; parts: Word[] }[] => [level, level + 1].flatMap((l) => [0, 1, 2, 3, 4].flatMap((n) => trainPack(levelRoom("frases", l), n).sentences));
+/** The known words that have waited a week or longer for their turn, the longest first: asked before, and only shown so far. A lesson keeps places for both; ahead.ts fetches the same ones for a day without signal. */
+export function longWaiting(ws: Word[], now = Date.now()): { overdue: Word[]; waiting: Word[] } {
+  const since = (w: Word) => { const c = rec(w.id); return c.right || c.wrong ? c.due : c.introducedAt ?? c.last; };
+  const overdue: Word[] = [], waiting: Word[] = [];
+  for (const w of ws) {
+    const c = rec(w.id);
+    if (!c.refresh && recallGap(c,now) >= GAP[0] && now - since(w) >= 7 * 86400e3) (c.right || c.wrong ? overdue : waiting).push(w);
+  }
+  const oldest = (a: Word, b: Word) => since(a) - since(b);
+  return { overdue: overdue.sort(oldest), waiting: waiting.sort(oldest) };
+}
 /** Look up the saved form AND sense. A dictionary entry can share the
  * spelling of a command without having its meaning. Keep both eligible
  * for review, and let fits() keep them off the same board. */
@@ -229,22 +242,9 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   // Leave the front of the queue to the local lesson and recovery.
   // Reserve existing places for BOTH debts, in cyclic oldest-first order.
   // A never-tested card has no due date. Use its first presentation.
-  const overdue: Word[] = [], waiting: Word[] = [];
-  const age = (w: Word) => {
-    const c = rec(w.id);
-    return c.right || c.wrong ? c.due : c.introducedAt ?? c.last;
-  };
-  for (const w of reviews) {
-    const c = rec(w.id);
-    if (!c.refresh && recallGap(c,now) >= GAP[0] && now - age(w) >= 7 * 86400e3) {
-      (c.right || c.wrong ? overdue : waiting).push(w);
-    }
-  }
+  const { overdue, waiting } = longWaiting(reviews, now);
   const slots = Math.min(Math.floor(room / 2), room - list.length);
   if (slots && (overdue.length || waiting.length)) {
-    const oldest = (a: Word, b: Word) => age(a) - age(b);
-    overdue.sort(oldest);
-    waiting.sort(oldest);
     for (const w of reviews) {
       if (list.length >= room - slots) break;
       if (fits(w, list)) list.push(w);

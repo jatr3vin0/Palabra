@@ -2522,6 +2522,7 @@ narrator|Es un viejo manuscrito.
 narrator|Es una buena vista desde aquí.
 narrator|Es una canción infantil.
 narrator|Es una cita de un libro.
+narrator|Es una sensación muy bonita.
 narrator|Es una señal de los tiempos.
 narrator|Es una ópera en cinco actos.
 narrator|Esa camisa se te ve bien.
@@ -2859,6 +2860,7 @@ narrator|Estoy tomando un curso de danza.
 narrator|Estoy vendiendo mi coche con pérdida.
 narrator|Estrecho
 narrator|Estrellas ganadas
+narrator|Estudiamos la evolución de la música.
 narrator|Estudio de las ocho a las once.
 narrator|Estuve allá un par de veces.
 narrator|Estuvimos de viaje durante el verano.
@@ -3382,6 +3384,7 @@ narrator|La chica era consciente del peligro.
 narrator|La chimenea de malla
 narrator|La chimenea del maíz
 narrator|La cirugía es la mejor solución.
+narrator|La cisterna está llena de agua.
 narrator|La ciudad estaba envuelta en niebla.
 narrator|La ciudad fue cubierta de nieve.
 narrator|La ciudad y el camino
@@ -12443,6 +12446,7 @@ narrator|¿Cómo se llama tu perro?
 narrator|¿Cómo se llama usted?
 narrator|¿Cómo te llamas?
 narrator|¿De qué es esta mancha púrpura?
+narrator|¿De qué nacionalidad es ese camarógrafo?
 narrator|¿De qué se trata ese texto?
 narrator|¿Debería hacer que me extraigan el diente?
 narrator|¿Dónde Está?: El Palacio Hermoso

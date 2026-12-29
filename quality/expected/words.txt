@@ -4378,7 +4378,7 @@ dependencia	dependencia	-	-
 da	da	picture	-
 microbus	microbús	picture	sentence
 astillero	astillero	picture	-
-cisterna	cisterna	picture	-
+cisterna	cisterna	picture	sentence
 racional	racional	-	sentence
 convencional	convencional	-	-
 apresar	apresar	picture	sentence

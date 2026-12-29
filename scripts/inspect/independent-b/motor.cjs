@@ -107,8 +107,8 @@ function trial({ id, level, skill, knows, seed, lag, explicit }) {
     if (id === "flipper") {
       if (skill === "tap" || (skill === "cue" && (state.tapCue || cues))) {
         // A flip by hand takes the tapped picture back (the player changed the plan). The game then shows the tapping finger
-        // again, and the player taps again. Without this line one seed in a few runs went on flipping too late for ever (29 Dec 2026).
-        if (driving && skill === "cue" && state.tapCue && c.t - tapped >= 2.5) driving = 0;
+        // again, and the player taps again. Without this line one seed in a few runs went on flipping too late for ever (29 Dec 2026: first the player "cue", then "tap").
+        if (driving && state.tapCue && c.t - tapped >= 2.5) driving = 0;
         if (!driving && c.t - at >= lag) {
           tapped = c.t;
           draw();

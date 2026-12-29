@@ -20,7 +20,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu && pip install -q soundfile f5-tts==1.2.0 "transformers<6" "setuptools<81"
       - name: record part ${{ matrix.part }} of 10
-        run: python scripts/voice-f5/f5_clips.py --manifest scripts/voice-f5/to-record.json --pool public/voice-clips/manifest.json --orig /none --out takes --asr openai/whisper-medium --lone --tries 14 --seed-base $((3000 + 40 * ${{ github.run_number }})) --threads 4 --stress scripts/voice-f5/stress-measured.jsonl --shard ${{ matrix.part }}/10
+        run: python scripts/voice-f5/f5_clips.py --manifest scripts/voice-f5/to-record.json --pool public/voice-clips/manifest.json --orig /none --out takes --asr openai/whisper-medium --lone --tries 5 --seed-base $((3000 + 40 * ${{ github.run_number }})) --threads 4 --stress scripts/voice-f5/stress-measured.jsonl --shard ${{ matrix.part }}/10
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "takes-${{ matrix.part }}", path: "takes/**", retention-days: 7, if-no-files-found: ignore }

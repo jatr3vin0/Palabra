@@ -603,6 +603,10 @@ The whole job: `docs/CODEX-PATHS.md` on `codex-paths-app`; the text the owner pa
 **5p. THE FINAL REVIEW (29 Dec 2026): the work of all five workers in one game.** Assignment `docs/FINAL-JOB.md`, result `docs/FINAL-REVIEW.md`, every single finding with its proof `docs/final-review/register.tsv`, open pictures and recordings `docs/FINAL-ASSETS.md`. All on the branch `palabra-final-review`.
 
 What we know since then (rules, do not lose them):
+- **What a parent agrees to is what comes back.** The page for going back holds the very copies it showed; a damaged copy is left out and never closes the page; a journey never gets words of the child before it. Whoever touches `keep.ts` or `KeepPanel.tsx` runs `second-restore` and `independent-restore`.
+- **The page names the road file with its whole address** (`<meta name="palabra-road">`, `scripts/pwa/add.sh`). The loader asks again under it, and the installed game shows a new version only when its roads have arrived too. Keep the line, and keep the fingerprints (`integrity`) of the program files.
+- **A file that arrived is not yet the right file.** An empty answer is a valid program without anything in it. Every loader looks whether the thing it needs is really inside.
+- **An attack that is green on the old and on the new program proves nothing.** Run every new test against the version with the fault first.
 - **A finding is done only when somebody has looked at the result.** "Docena" had been painted again and was ticked, but the new carton had eight eggs. Every picture that is painted again gets its line in `scripts/pics/looked.tsv`; `word_check.py --strict` counts a changed picture without that line as not done.
 - **Every recording is listened to from the first to the last sound** (`scripts/voice-f5/listen.py`; what was heard is kept in `heard.jsonl`, new or changed recordings are listened to again by themselves). It finds a swallowed last vowel ("derech"), a missing first consonant ("engo") and a leftover sound before the first word. Whisper alone writes the whole word and hears nothing wrong. The file edge itself can hide a sound: before anything is called wrong it is heard a second time with silence around it. To be made again: `again.py`, `trim_front.py`.
 - **The first vowel of a line is listened to as well** (29 Dec 2026, about 180 lines). F5 stumbles over a capital with an accent and over a lone "Y": "Él es" came out as "ol es", "Y pasando" as "o pasando", "empuja" as "impuja". `f5_clips.py` `say()` gives F5 "El", "último", "i" instead (for the voice only, never on the screen); `sounds.py` `front()` names every line that begins with another vowel.
@@ -695,7 +699,7 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 ## 14. Docs index
 
 * Learning, second independent review (Codex B): [report](LEARNING-REPAIRS.md), [assignment](LEARNING-JOB.md), joined 29 Dec 2026. Its measurements and what only real children can show stand there.
-* Engineering, second independent review (Codex A): [report](ENGINEERING-A.md), joined 29 Dec 2026.
+* Engineering, second independent review (Codex A, five passes): [report](ENGINEERING-A.md), all joined 29 Dec 2026. The independent review of the fifth pass, with what was attacked and what held: [A-FIFTH-PASS](final-review/A-FIFTH-PASS.md).
 
 `docs/PLAN-5000.md` (word plan) · `docs/PLAN-STATIONS.md` (route, kits, build order) · `docs/DESIGN-LEARNING-ENGINE.md` · `docs/DESIGN-ROAD-AND-TEACHING.md` · `docs/ROAD-GAME-BRIEF.md` + `docs/road-game-pack/` · `docs/VOICE.md` · `docs/HERO-ART.md` · `docs/LAYERED-ART-PROMPTS.md` · `docs/DEPLOY-CLOUDFLARE.md` · `docs/CURRICULUM.md` · `docs/AUDIT-AND-PLAN.md` · `docs/PLAYTEST.md` · `colab/README.md`.
 
@@ -783,19 +787,3 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 - Voices: the 2,067 lines of this batch are recorded, checked and installed (24 Dec); the work is committed and on the private link.
 
 **El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
-
-### Independent engineering branch, 29 December 2026
-
-The proposed save, input and offline changes are described in [Engineering A](ENGINEERING-A.md). Keep the two quality proposals separate for review. When taking the loading guard, also take the simulator change in scripts/qa/game-contract.cjs, which advances the loading cover with the frame clock stopped. Claude owns integration and release acceptance.
-
-### Independent engineering follow-up for review
-
-The [third round](ENGINEERING-A.md) starts at 53425c90. The proposed changes protect stale player choices, pending rewards, backup ownership and offline delivery. The [evidence](independent-a-evidence/round3.md) covers the real controller handoff and includes a separate quality patch for the branch that already contains the first two reviews. Claude owns integration and release acceptance.
-
-### Independent engineering handoff, 29 December 2026
-
-The [handoff report](ENGINEERING-A.md) supersedes the earlier integration instructions. The shared review branch at `759833c1` includes the save and installed-update repairs through `63588e39`. Keep the build’s script and style integrity attributes. The separate quality proposal `26f16ad8` requires 18 historical save migrations in addition to the 40 other update checks, isolates storage inspection from application startup and verifies a saved parent PIN by reopening the report. See the [evidence](independent-a-evidence/handoff.md).
-
-### Fifth independent engineering review, 29 December 2026
-
-The [fifth handoff](ENGINEERING-A.md) covers only the changes after `589442bd`, which already includes the prior A and B work. Review the parent restore correction `387946ed` and road retry `3ceef6a5` with separate testing proposals `5f5e7c7c` and `5225c28b`. Keep the generated road script address with its lazy loader. The revised family checks count 73 ordered checkpoints per phone. See the [browser and test evidence](independent-a-evidence/fifth.md). This work is proposed on `codex-independent-A`. Claude retains integration, recording review and release acceptance.
