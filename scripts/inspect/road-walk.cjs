@@ -74,15 +74,17 @@ function play({offset,skip,slips}){
  }
  window.walk=()=>{
   const start=performance.now()
-  const word=timeline.findLast(e=>e[1]==='start')?.[2]
+  // Who hears "¡Derecha!" has heard the word "derecha" (voice.ts may lend a word the recording of its shout).
+  const raw=timeline.findLast(e=>e[1]==='start')?.[2],plain=raw?.replace(/^¡([^!]+)!$/,(_,x)=>x.toLowerCase())
+  const bar=document.querySelector('[data-coach]'),word=bar&&bar.dataset.coach===raw+'|'?raw:plain
   const {sprites,signs,sig}=window.visibleInk()
   const pair=signs.length===2&&signs[0].x<.5&&signs[1].x>.5&&Math.abs(signs[0].y-signs[1].y)<.02
   const cards=pair?signs:sprites
-  if(!pad('Saltar')&&sprites.length===1&&sprites[0].width>.105&&Math.abs(sprites[0].x-.5)<.01&&word)memory.set(word,sprites[0].key)
-  const bar=document.querySelector('[data-coach]'),pic=bar?.querySelector('[role=img][style*=background]')
+  if(!pad('Saltar')&&sprites.length===1&&sprites[0].width>.105&&Math.abs(sprites[0].x-.5)<.01&&word)memory.set(plain,sprites[0].key)
+  const pic=bar?.querySelector('[role=img][style*=background]')
   if(pic&&word&&bar.dataset.coach===word+'|'){
    const style=pic.style
-   memory.set(word,sig(style.backgroundImage))
+   memory.set(plain,sig(style.backgroundImage))
   }
   const choice=(!bar||bar.dataset.coach===word+'|')&&!pad('Saltar')&&[2,3].includes(cards.length)&&word
   const mark=choice?word+' '+cards.map(c=>c.key).join('|'):''
@@ -92,7 +94,7 @@ function play({offset,skip,slips}){
   }
   if(choice){
    if(!chosen&&F-since>=7){
-    const key=memory.get(word),i=cards.findIndex(v=>pair?window.knowsSign(word,v.key):v.key===key)
+    const key=memory.get(plain),i=cards.findIndex(v=>pair?window.knowsSign(word,v.key):v.key===key)
     if(i<0&&F-since<13)return
     const wrong=mistake(attempts.length)
     const index=i<0?0:wrong?(i+1)%cards.length:i

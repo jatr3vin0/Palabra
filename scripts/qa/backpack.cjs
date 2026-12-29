@@ -9,8 +9,11 @@ function install() {
   window.setTimeout = (f, t, ...a) => wait(f, window.study && t < 2000 ? Math.min(t, 3) : t, ...a);
   HTMLMediaElement.prototype.play = function () {
     if (!window.study || !this.src.includes("voice-clips")) return media.call(this);
+    let over = false; // a word that was heard to its end: the game counts an answer only then (voice.ts, lineHeard)
+    Object.defineProperty(this, "ended", { configurable: true, get: () => over });
     wait(() => {
       this.dispatchEvent(new Event("playing"));
+      over = true;
       this.dispatchEvent(new Event("ended"));
     }, 1);
     return Promise.resolve();

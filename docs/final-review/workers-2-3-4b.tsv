@@ -27,6 +27,7 @@ W2-25	Medium	Justa: fly higher or strike now	roost.ts	design
 W2-26	Medium	Simón: listening and answering looked alike	chimes.ts	design
 W2-27	Medium	Parejas: which cards he has already tried	brain.ts	design
 W2-28	Medium	Carrera: the two bars that compare him with his rival were cut off sideways and lay under the buttons upright	screen.ts	pads-cover-answers
+W2-29	Medium	The flash of a spent shield or helmet sometimes came a moment after the number had changed, or not at all for the last one	Guards.tsx	armor-flash-late
 W3-B1	High	A sign that says "right" stood on the left; pressing right cost a heart	paths/link.ts, PathGame.tsx: two buttons under the pictures instead of arrows	direction-signs
 W3-B2	High	Short taps on the arrows did not move the hero on the road	PathGame.tsx: a tap carries one lane	short-taps
 W3-B3	High	Without sound nobody could know what the lesson asked for	Meet.tsx: an eye button shows the picture (help, no credit)	silent-question

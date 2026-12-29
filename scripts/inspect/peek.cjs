@@ -14,7 +14,7 @@ const FAIR = { bandejas: "every customer orders another word, so another custome
       Math.random = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
       window.requestAnimationFrame = (f) => { q.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { q = q.filter((x) => x[0] !== i); }; window.clear_ = () => { vt = 100000; };
       window.frames_ = (k, dt = 33) => { while (k--) { vt += dt; const c = q; q = []; for (const [, f] of c) f(vt); } }; setInterval(() => { if (!window.manual) frames_(1, 16.7); }, 16);
-      HTMLMediaElement.prototype.play = function () { setTimeout(() => { this.dispatchEvent(new Event("playing")); setTimeout(() => { this.onended && this.onended(new Event("ended")); this.dispatchEvent(new Event("ended")); }, 20); }, 2); return Promise.resolve(); };
+      HTMLMediaElement.prototype.play = function () { let over = false; Object.defineProperty(this, "ended", { configurable: true, get: () => over }); /* heard to its end: voice.ts, lineHeard */ setTimeout(() => { this.dispatchEvent(new Event("playing")); setTimeout(() => { over = true; this.onended && this.onended(new Event("ended")); this.dispatchEvent(new Event("ended")); }, 20); }, 2); return Promise.resolve(); };
     });
     await p.addInitScript("Date.now0=performance.timeOrigin?()=>performance.timeOrigin:Date.now");
     await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8150/"); await p.waitForFunction(() => window.__quest);

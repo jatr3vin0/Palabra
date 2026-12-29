@@ -39,9 +39,12 @@ const { play } = require("./game-contract.cjs"),
     assert.deepEqual(data.outside, []);
     assert.deepEqual(data.missed, [data.slipped]);
     assert.equal(data.answers[0], data.slipped);
+    assert.equal(Math.max(...data.first.map((t) => t.choices)), 6);
+    assert.ok(data.first.filter((t) => t.choices < 2).length <= 1, "more than one question without a choice");
     for (const [i, t] of data.first.entries()) {
-      assert.equal(t.choices, 6);
-      assert.equal(t.r, t.es === data.slipped ? 14 : 15);
+      // Only cards that are still to be asked count as a choice: a finished one can be ruled out. Who has no choice left proves nothing (choices 1: no credit).
+      assert.ok(t.choices >= 1 && t.choices <= 6, `choices ${t.choices}`);
+      assert.equal(t.r, t.es === data.slipped || t.choices < 2 ? 14 : 15);
       assert.equal(t.w, t.es === data.slipped ? 1 : 0);
       assert.deepEqual(data.after[i], { r: t.r, w: t.w });
     }
@@ -60,7 +63,8 @@ const { play } = require("./game-contract.cjs"),
       cards: [...cards],
       all: __quest.pack().words.length,
     }));
-    assert.deepEqual(replay, { asked: [data.slipped], cards: [], all: 8 });
+    // After a month away a missed word is shown again before he is asked (lesson.ts, needsPresentation), and only that one.
+    assert.deepEqual(replay, { asked: [data.slipped], cards: [data.slipped], all: 8 });
     console.log("immediate retry OK");
     const denied = await p.evaluate(() => {
       const q = __quest,
