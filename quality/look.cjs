@@ -1,0 +1,13 @@
+// The picture of a word exactly as a child sees it: on a real card of the game Parejas, on a phone, twice as sharp. For approvals, also of the pictures the game puts together itself.
+//   QUEST_URL=http://127.0.0.1:8150/ node quality/look.cjs docena 'dar la mano' ...        (word ids) → .quality/review/cards.png
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path"); const ids = process.argv.slice(2), out = path.join(process.env.QUALITY_DIR || path.join(__dirname, "../.quality"), "review");
+(async () => {
+  const b = await chromium.launch(), shots = []; let p;
+  for (const id of ids) { // a new child for every word: the engine lets only a few new words in at each visit
+    await p?.context().close(); p = await (await b.newContext({ viewport: { width: 393, height: 750 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true })).newPage(); await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8150/"); await p.waitForFunction(() => window.__quest); await p.touchscreen.tap(9, 9);
+    const name = await p.evaluate((id) => { const q = __quest, w = q.words.find((w) => w.id === id || w.es === id); if (!w) return null; const rest = ["pan", "sol", "gato"].filter((e) => e !== w.es).slice(0, 2).map((e) => q.words.find((x) => x.es === e)); q.closeAll(); Object.assign(q.save(), { gender: "girl", basics: 1, muted: true }); q.fresh(0); Object.assign(q.save(), { gender: "girl", basics: 1, muted: true }); for (const x of [w, ...rest]) { q.study(x.id); Object.assign(q.card(x.id), { right: 8, streak: 5, box: 5, last: Date.now() - 30 * 864e5, due: Date.now() - 864e5 }); } q.play("parejas", [w, ...rest]); return w.es + " = " + w.en; }, id); if (!name) { console.log("there is no word", id); process.exitCode = 1; continue; }
+    await p.waitForTimeout(1500); if (!(await p.evaluate((n) => JSON.stringify(__quest.session().pool().map((x) => x.es)).includes(JSON.stringify(n)), name.split(" = ")[0]))) { console.log("not on the table:", id); process.exitCode = 1; }
+    shots.push([name, (await p.screenshot({ clip: { x: 0, y: 150, width: 393, height: 260 } })).toString("base64")]);
+  }
+  await p.setViewportSize({ width: 820, height: 400 }); await p.setContent(`<body style="margin:0;font:22px sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:6px">${shots.map(([n, s]) => `<div>${n}<br><img width=400 src="data:image/png;base64,${s}"></div>`).join("")}</body>`); fs.mkdirSync(out, { recursive: true }); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, "cards.png"), fullPage: true }); console.log("look at", path.join(out, "cards.png")); await b.close();
+})().catch((e) => { console.error(e); process.exit(1); });

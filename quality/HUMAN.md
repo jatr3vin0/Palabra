@@ -1,0 +1,36 @@
+# What a person has to look at, read or hear
+
+A machine finds a missing picture. It does not see that a picture is ugly, that a sentence sounds like a book, or that a game is dull. This list is short on purpose. **Only what was changed is looked at again**: what was not touched keeps its approval.
+
+Who looks writes it down (name, day, what was seen). Without that line the checks stay red (`REVIEW`).
+
+### H01 Pictures of words
+When: `approved-pictures` says REVIEW. How: `node quality/look.cjs <words>` shows them on a real card. Does a child who does not know the word say this word? Is an amount right (count it)? Does the arrow touch the right thing? No letters in the painting, no stains, no blurred edge.
+Then: `python3 quality/approve.py add pictures <words> --by <who> --saw "<what is to be seen>"`
+
+### H02 Spanish
+When: `approved-words` says REVIEW. Mexican Spanish first, words of everyday life, no word that is rude in Mexico, meaning and example with the same sense, "tú" for children.
+Then: `python3 quality/approve.py add words <words> --by <who> --saw "meaning and example read"`
+
+### H03 Recordings
+When: recordings were made again. The machine has listened to every one (strong syllable, whole ending, right word). A person hears 20 of the new ones and all new words of stops 1 to 3: does it sound like a friendly Mexican voice, not like a machine, is nothing in front, is nothing cut off?
+Then: write name and day in the table below.
+
+### H04 How the screens look
+When: `screens` says REVIEW: a page, a game or a road looks different from its approved picture. `.quality/review/screens-p.jpg` (upright) and `screens-l.jpg` (sideways) show the approved picture and today's side by side. Is it nicer or equally nice? Is everything readable, nothing covered, no empty plate, nobody without a head?
+Then: `node quality/screens.cjs accept <names> --by <who> --saw "<what is new>"`
+
+### H05 A real iPhone
+Before every release, ten minutes, on a real iPhone, upright and sideways, with sound: open from the home screen, first lesson, first road, one game with buttons, one with dragging, a phone call in the middle, sound switch off and on, flight mode, close and open again. No computer has the real Safari, the notch, two thumbs at once or a call.
+
+### H06 Is it fun?
+Before every release: a child plays 20 minutes without help. Where does it stop, ask, or look away? Which game does it choose again?
+
+## Written down
+
+| Day | What | Who | What was seen or heard |
+|---|---|---|---|
+| 29 Dec 2026 | H01 all 3,938 pictures | worker 1 without knowing the words, final review the criticised and the new ones | quality/approved/pictures.tsv |
+| 29 Dec 2026 | H02 all 5,010 words | worker 5, worker 1, final review the changed ones | quality/approved/words.tsv |
+| open | H05 a real iPhone | Jorge | |
+| open | H06 a child | Jorge | |

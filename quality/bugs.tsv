@@ -1,0 +1,37 @@
+# EVERY KIND OF FAULT THE GAME EVER HAD, AND WHAT PROTECTS IT NOW. A new fault: a new line (or its number in an old line), and a check that was RED with the fault and is green without it.
+# faults = names from docs/final-review/register.tsv (its number or its "underlying problem"), FY<n> = line n of docs/FAMILY-YEAR.md, WC:<part> = part of docs/WORKERS-CHECK.md. protected by = checks of quality/checks.mjs, H<n> = quality/HUMAN.md. node quality/run.mjs own registry proves that nothing is without protection.
+id	faults	what went wrong	protected by	note
+B001	pic:* W5-* FY48 WC:words changed-is-not-right	A picture shows something else than its word, or a wrong amount (docena with 8 eggs)	approved-pictures all-pictures word-check self-test-logic H01	A changed painting is red until somebody has looked at it and said what is to be seen
+B002	word:* sentence:* w1-2 w1-20 w1-21 w1-22 w1-24 w1-25 w1-26 names-small-letter FY37 FY53	Wrong or unnatural Spanish, a wrong meaning, an example with another sense, a name with a small letter	approved-words word-check words H02	
+B003	word-sense w1-1 direction-signs FY60	An order is explained with the other sense of its word ("cuenta" = bill instead of count!)	lessons-w1 road-bar signs rules-w3 H02	
+B004	look-alike:* w1-11 w1-12 FY57 simon-shapes	Two pictures or words that look or sound alike stand side by side as right and wrong	word-check lessons-w1 signs train-cue game-parejas-* w2-first-row	
+B005	FY54	A picture is refused by the guard without a sound, and its word never comes	all-pictures words self-test-logic	
+B006	FY52 FY46	Words, games or stops that nobody ever meets	inventory after-the-end lessons-w1 sim-family	
+B010	clip:* recordings-not-all-heard gap-has-a-vowel WC:recordings	A recording without its last sound, with something before it, or that says another word	voice self-test-logic H03	voice.ts plays files by text, so every recording is tied to its text and to the fingerprint of the file that was listened to
+B011	silent-question w4-11 w4-10 FY19 FY34 FY56	The question cannot be heard (no sound, list not loaded, a call) and the child is asked or punished all the same	silent-lesson wire-retry w4-network inventory journeys-*	
+B012	old-recording-stays FY42	A better recording or picture never reaches the phone that has the old one; written text is wiped or written without being heard	new-recording pwa blanked exam-look	
+B020	w1-3 w1-4 w1-5 w1-6 w1-7 w1-9 w1-10 hint-credit helped-mark miss-transfer shown-again FY9 FY50	Credit for a word that was not asked, was only shown, was guessed, or belongs to its neighbour	lessons-w1 sim-guess sim-engine backpack-guards rewards-w4b rewards-pages self-test-logic	
+B021	w1-13 w1-14 w1-15 w1-17 w1-18 w1-19 w1-23 exam-old-examples exam-report exam-verdict exam-popups exam-debt question-gone FY43 FY44	The exam can be guessed, asks old examples, adds up wrongly, or puts untaught words into practice	w1-exam-repair w3-exam rewards-w4b rewards-pages exam-look self-test-logic	
+B022	backpack-again premature-fire FY10 FY35 FY59 WC:engine	The round before a game or road leaves out a word that is asked, or shows the answer before it is asked	bank backpack-paths backpack-guards no-giveaway-* plates-* self-test-logic	
+B023	correction-timing caption-stays FY1 FY15	After a miss the right card is not shown, not asked again, or the lesson hangs	backpack-watch little-lesson lesson-cards helping-hand first-minutes	
+B024	FY6 FY7 FY8 FY49 FY51 WC:open	New words stop coming, or a word that must come back never comes	sim-family sim-engine sim-srs sim-scenarios after-the-end family-year-*	
+B025	w1-8 w1-16 progress-numbers sound-cards	Resuming, replaying or practising takes back a star, counts twice, or shows wrong numbers	w1-resume w1-replay-repair w3-review w3-golden rewards-w4b	
+B026	ghost-cards chest-false-promise reward-chest camp-chest gear-owed cold-chest bakery-price armory-preview w4-S1 w4-S4 FY41	A chest or shop shows one thing and gives another, or gives a card nobody can see	ghost-cards chest-look sim-engage rewards-w4b rewards-pages armory-step	
+B030	late-store stale-write old-window w4-3 w4-8 w4-14 w4-15 w4-17 w4-20 w4-21 w4-22 w4-S2 FY20 FY21 FY22 no-room-update	Progress is lost, damaged, overwritten by an older window, or given to another child	keep full-phone players save-heal w4-storage w4-damaged w4-players w4-transactions w4-prefix rewards-pages journeys-* self-test-pages	
+B031	clock-gifts w4-9 w4-19 FY24	A wrong clock or a second window gives gifts twice or takes weeks away	clock w4-clock-rewards sim-engage rewards-pages	
+B032	erase-sum erase-words w4-25	Erasing and the parents' page: too easy for a child, not clear, or not final	keep w4-players w3-family	
+B033	campfire FY14 FY25	Who loses a road begins again at its first step, or the help is forgotten	campfire-*	
+B040	w4-4 w4-5 FY16	An update that arrives half, or an old program over a newer save: a dark page	dark-page updates pwa w4-network	
+B041	w4-16 w4-S3 FY23 FY31 FY32 FY38 portraits	Without signal or on a slow line a picture, word or page is missing, or the written word gives the answer away	no-signal-* slow-pictures w4-network	
+B042	w4-24 WC:sizes	Playing long fills the memory or gets slow	memory w4-performance H06	
+B050	pads-cover-answers notices-cover-answers bursts-over-hero glow-copies calle-docks village-counter-covers FY47 FY58 FY61 WC:eye	A button, notice, plate, light or finger lies over an answer	w2-margins w2-notices w2-glow w2-plate-touch plates-* hud-full w3-town self-test-pages	
+B051	access small-screens settings-words help-card loss-meter FY40 FY45 FY36	A button or text is outside the screen, too small, or cannot be touched on some phone	way-out turn-black w4-turned w3-title w3-navigation result-screen w2-long-card self-test-pages	The phone link is opened by hand: H05
+B052	short-taps ghost-tap w1-* same-minute FY12 FY18 WC:thumb	A quick, double or long touch is lost, counts twice, or acts on the page behind	w3-stress w2-staged-tap w2-plate-touch first-minutes wild-fingers	
+B053	FY39	The board is black for an instant when the phone is turned	turn-black w4-turned	
+B054	map-next-step arrival-game FY11	On the map the next step is not clear, or leads nowhere	w3-navigation first-minutes after-the-end first-minutes H04	
+B060	win-lost zona-relay empuja-fuse frases-help written-rows FY17 FY33 FY55 WC:games	A level cannot be won, is won without right answers, or punishes a right one	game-*-p game-*-l w3-loss w2-fuse w2-lock w2-ferry w2-rails w2-race self-test-pages	
+B061	design road-scenes-taste	Games look or feel the same, dull or unclear	H04 H06	Taste is not measured by a machine
+B062	eye-button-invisible	A thing that must be found cannot be seen	w3-town w3-games w2-first-row H04	
+B070	FY2 FY3 FY4 FY5 FY13 FY26 FY27 FY28 FY29 FY30 WC:roads road-2-landing road-28-lane	On a road a child is held for good, or falls back again and again	road-*-p road-*-l road-monkey family-year-*	
+B071	road-33-upper-figure village-target	A figure or thing on a road or in a village stands wrongly or is asked wrongly	w3-road w3-movement w3-town H04	
+B080	blind-check-* W4-C* check-in-no-list w1-0 tests-deaf WC:again	A test that is always green: it cannot turn red, is in no list, looks at nothing, or hears nothing	self-test-runner self-test-logic self-test-pages registry inventory	

@@ -43,7 +43,7 @@ async function phone(age, dir, wide = false) {
         seen.add(this)
         this.addEventListener('playing', () => {
           const key = this.currentSrc.split('/voice-clips/')[1]?.split('?')[0]
-          if (key && es[key]) window.familyHeard = { word: es[key], time: performance.now() }
+          if (key && es[key]) window.familyHeard = { word: es[key].replace(/^¡([^!¡ ]+)!$/, (_, w) => w.toLowerCase()) /* voice.ts may lend a word the recording of its shout */, time: performance.now() }
         })
       }
       return play.apply(this, args)
@@ -109,7 +109,8 @@ function read() {
   )
   const sound = window.familyHeard
   const heard = sound && performance.now() - sound.time < 9000 ? sound.word : ''
-  const prompt = document.querySelector('[data-ask] [data-own]:not([data-en])')?.textContent || ''
+  const numbered = [...document.querySelectorAll('[data-ask] [data-own]')].map((e) => /^🎧\d\s+(.+)$/.exec(e.textContent.trim())?.[1]).find(Boolean) // Conecta: "🎧3 derecha"
+  const prompt = numbered || document.querySelector('[data-ask] [data-own]:not([data-en])')?.textContent || ''
   const word = ['simon', 'conecta'].includes(g?.def.id)
     ? prompt
     : m?.dataset.now || (st?.portal ? heard : st?.word) || g?.cur?.es

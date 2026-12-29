@@ -2,7 +2,7 @@
  *  node scripts/inspect/new-recording.cjs [dist-quest]      exit 1 when the old one is still served after the update
  *  Two builds of the same site, one clip changed in between, with the caching rules of dist-quest/_headers. */
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
-const D = path.resolve(process.argv[2] || "dist-quest"), PORT = 8231; let build = 1; const asked = [];
+const D = path.resolve(process.argv[2] || "dist-quest"), PORT = +(process.env.OWN_PORT || 8238); let build = 1; const asked = [];
 const man = JSON.parse(fs.readFileSync(D + "/voice-clips/manifest.json", "utf8")).clips.narrator, clip = "/voice-clips/" + man["derecha"], other = fs.readFileSync(D + "/voice-clips/" + man["izquierda"]);
 const T = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2" };
 const srv = http.createServer((q, r) => {
