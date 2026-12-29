@@ -7,6 +7,7 @@ base=Path(sys.argv[1] if len(sys.argv)>1 else 'docs/test-evidence-2/live')
 cases={}
 allrows=[]
 for file in sorted(base.glob('*/*.json')):
+    if len(sys.argv)>2 and file.parent.name>sys.argv[2]:continue
     x=json.loads(file.read_text())
     if not x.get('browser'):continue
     moves=x['actions']

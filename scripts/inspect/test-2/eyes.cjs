@@ -33,7 +33,7 @@ module.exports=function eyes(dictionary){
  };
  CanvasRenderingContext2D.prototype.fillText=function(s,x,y,...rest){
   write.call(this,s,x,y,...rest);
-  if(this.canvas.isConnected&&this.globalAlpha>.65&&/^[a-záéíóúüñ]{1,14}$/i.test(s)){
+  if(this.canvas.isConnected&&this.globalAlpha>.65&&(/^[a-záéíóúüñ]{1,14}$/i.test(s)||/^[↑↓→⇣⋔━♨»](\s+[0-4]\/4)?$/.test(s))){
    letters.push({s,g:this,p:point(this,x,y),stamp});
    if(letters.length>160)letters.splice(0,80);
   }
@@ -43,7 +43,7 @@ module.exports=function eyes(dictionary){
  CanvasRenderingContext2D.prototype.arc=function(x,y,...rest){
   arc.call(this,x,y,...rest);
   if(this.canvas.isConnected&&this.globalAlpha>.65&&
-     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#5ff9ef',
+     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#5ff9ef','#fff2ba','#ffea89',
       '#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',

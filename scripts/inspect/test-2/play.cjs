@@ -16,6 +16,17 @@ function decide(id,seen,mem,legacy){
  if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
  const idle=now-mem.change;
  if(!legacy&&!icons.length){
+  if(id==='escalada'){
+   const ledge=keys.find(k=>k.s==='⇣')||seen.markers.find(k=>k.color==='#ffea89');
+   if(ledge)return [ledge,'wind marker'];
+   return;
+  }
+  if(id==='vuelo'){
+   const ring=seen.markers.filter(k=>k.color==='#fff2ba'&&k.x>innerWidth*.19).sort((a,b)=>a.x-b.x)[0];
+   if(ring&&(!mem.ring||now-mem.ring>740)){mem.ring=now;return [ring,'fly to ring']}
+   if(mem.ring&&now-mem.ring<1680)return;
+   mem.ring=now;return [{x:innerWidth*.4,y:innerHeight*.5},'flap'];
+  }
   const marks={
    barriles:['#5ff9ef'],laberinto:['#ffda6a'],excava:['#ffd255','#87ffdd','#ffda67','#74fffe','#a8ffda'],
    serpiente:['#ffdf8a'],piramide:['#fff4a1','#fff693'],hamburguesa:['#ffdc64'],
@@ -123,11 +134,29 @@ function decide(id,seen,mem,legacy){
   if(id==='modulo'&&idle<4200)return;
   if(!match&&!icons.length){
    if(id==='selva'&&pad.right&&pad.up){
+    const arrow=keys.find(a=>a.s==='↑');
+    const code=keys.find(a=>a.s.endsWith('/4'));
+    if(code){
+     if(keys.some(a=>a.s==='↓'))return [pad.down,'duck',null,740];
+     const k=keys.find(a=>a.s===code.s[0]);
+     if(!k)return;
+     const slot=Math.round(((k.x-innerWidth/2)/innerWidth)*3.4);
+     if((mem.aim||0)===slot)return;
+     const steps=slot-(mem.aim||0);mem.aim=slot;
+     return [steps>0?pad.right:pad.left,'line up',null,Math.abs(steps)*480];
+    }
+    if(arrow&&progress==='3/8'&&!ask){
+     const d=arrow.x<innerWidth*.5?-1:1;
+     const prev=mem.ledge||0;
+     mem.ledge=prev===d?0:d;
+     if(d===prev)return [pad.up,'jump',null,300];
+     return [d<0?pad.left:pad.right,'climb',pad.up,prev?465:275];
+    }
     const other=pad[pick(['up','up','act','up','up','up'])]||pad.up;
     return [pad.right,'cross',other,840];
    }
    if(id==='modulo'){
-    if(progress.startsWith('7/'))return [travel(.76,.55),'eye'];
+    if(progress.startsWith('7/')||progress==='8/8')return [travel(.76,.55),'eye'];
     return [travel(.48,.52),'align'];
    }
    if(id==='aventura'&&pad.right&&pad.up)
