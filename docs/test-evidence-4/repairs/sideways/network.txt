@@ -1,36 +1,37 @@
-ok    [manifest] the list of recordings fails once (error 503), then the line is good: the child hears the words recordings played in the first lesson: 6; the list was asked for 3x; after loading the page again: 1; lesson reached true
-ok    [random] line with 33 % failures and 0 ms delay (seed 7): the first lesson is finished 18 s, longest standstill 6 s, wrong answers stored 0
-ok    [pictures] all pictures are missing: the lesson goes on and no card shows the asked word itself road reached true, 19 s, texts on cards: right,open!,spin! turn!,jump!,left; given away:
+ok    [cut] signal lost before a purchase: it works to the end files in the phone 251, asked in vain for 9: hero/art hero/pose hero/pose hero/pose hero/pose
+ok    [manifest] the list of recordings fails once (error 503), then the line is good: the child hears the words recordings played in the first lesson: 6; the list was asked for 3x; after loading the page again: 0; lesson reached true
+ok    [random] line with 33 % failures and 0 ms delay (seed 7): the first lesson is finished 19 s, longest standstill 6 s, wrong answers stored 0
 note  [sounds] conecta question shown: "derecha" for "derecha"; 14 s without touching: hearts 6 -> 6, mistakes 0, over false
 ok    [sounds] conecta, no recording comes: the question can be read, or it costs nothing to wait "derecha" hearts 6 -> 6
+ok    [pictures] all pictures are missing: the lesson goes on and no card shows the asked word itself road reached true, 22 s, texts on cards: spin! turn!,jump!,right,open!,left; given away:
+ok    [cut] signal lost before a road: it works to the end files in the phone 287, asked in vain for 4: hero/art hero/stand hero/stand music/midnight.mp3
 ok    [manifest] the list of recordings fails once (cut off), then the line is good: the child hears the words recordings played in the first lesson: 6; the list was asked for 3x; after loading the page again: 1; lesson reached true
-ok    [random] line with 33 % failures and 0 ms delay (seed 21): the first lesson is finished 18 s, longest standstill 6 s, wrong answers stored 0
 note  [sounds] simon question shown: "🔊" for "derecha"; 14 s without touching: hearts 6 -> 6, mistakes 0, over false
 ok    [sounds] simon, no recording comes: the question can be read, or it costs nothing to wait "👆" hearts 6 -> 6
-ok    [pictures] all pictures are cut off: the lesson goes on and no card shows the asked word itself road reached true, 18 s, texts on cards: open!,right,jump!,spin! turn!,left; given away:
-ok    [cut] signal lost before a purchase: it works to the end files in the phone 472, asked in vain for 9: pictos/s2104.webp hero/pose hero/pose hero/pose hero/pose
+ok    [random] line with 33 % failures and 0 ms delay (seed 21): the first lesson is finished 22 s, longest standstill 6 s, wrong answers stored 0
+ok    [cut] signal lost in a game: it works to the end files in the phone 299, asked in vain for 12: hero/cast hero/cast hero/cast hero/cast hero/cast
+ok    [pictures] all pictures are cut off: the lesson goes on and no card shows the asked word itself road reached true, 22 s, texts on cards: open!,spin! turn!,jump!,right,left; given away:
 note  [sounds] parejas question shown: "◆ ↔︎ ◆" for "derecha"; 14 s without touching: hearts 6 -> 6, mistakes 0, over false
 ok    [sounds] parejas, no recording comes: the question can be read, or it costs nothing to wait "◆ ↔︎ ◆" hearts 6 -> 6
-ok    [cut] signal lost before a road: it works to the end files in the phone 356, asked in vain for 4: hero/art hero/stand hero/stand music/midnight.mp3
-ok    [pictures] all pictures are a web page: the lesson goes on and no card shows the asked word itself road reached true, 22 s, texts on cards: right,jump!,open!,left,spin! turn!; given away:
-ok    [cut] signal lost in a game: it works to the end files in the phone 331, asked in vain for 3: hero/art pictos/s4709.webp voice-clips/narrator
-ok    [random] line with 0 % failures and 1500 ms delay (seed 3): the first lesson is finished 51 s, longest standstill 32 s, wrong answers stored 0
-ok    [lostlesson] signal lost 1 s after the start, then the lesson of a road: he comes through 32 s, standstill 2 s, asked in vain 96 files
-ok    [cut] signal lost before an exam: it works to the end files in the phone 373, asked in vain for 5: pictos/s1800.webp hero/bg voice-clips/narrator voice-clips/narrator hero/art
-ok    [cut] signal lost at the last destination: it works to the end files in the phone 312, asked in vain for 5: hero/cast pictos/s4511.webp hero/bg hero/cast music/thaxted.mp3
-ok    [lostguess] the lesson of a road, he hears: he comes through 44 s, 24 answers, standstill 2 s
-ok    [cut] signal lost in the opened palace: it works to the end files in the phone 350, asked in vain for 28: hero/art hero/bg hero/bg hero/art voice-clips/narrator
-ok    [random] line with 20 % failures and 700 ms delay (seed 5): the first lesson is finished 34 s, longest standstill 14 s, wrong answers stored 0
-ok    [waiting] pictures need 0 ms: from starting the lesson to its first word 1.6 s; 0.9 s no lesson, 8 buttons, no waiting sign > 1.4 s no lesson, 0 buttons, no waiting sign > 1.6 s see, 2 buttons, no waiting sign
-ok    [waiting] pictures need 1000 ms: from starting the lesson to its first word 2.5 s; 0.2 s no lesson, 0 buttons, no waiting sign > 0.8 s no lesson, 1 buttons, a waiting sign > 2.5 s see, 2 buttons, no waiting sign
-ok    [waiting] pictures need 20000 ms: from starting the lesson to its first word 6.7 s; 0.5 s no lesson, 8 buttons, no waiting sign > 0.7 s no lesson, 0 buttons, no waiting sign > 1.2 s no lesson, 1 buttons, a waiting sign > 6.7 s see, 2 buttons, no waiting sign
-ok    [waiting] pictures need 8000 ms: from starting the lesson to its first word 7.0 s; 0.9 s no lesson, 0 buttons, no waiting sign > 1.6 s no lesson, 1 buttons, a waiting sign > 7.0 s see, 2 buttons, no waiting sign
-ok    [waiting] pictures need 3000 ms: from starting the lesson to its first word 7.3 s; 1.1 s no lesson, 0 buttons, no waiting sign > 1.7 s no lesson, 1 buttons, a waiting sign > 7.3 s see, 2 buttons, no waiting sign
+ok    [cut] signal lost before an exam: it works to the end files in the phone 296, asked in vain for 5: pictos/s1800.webp hero/bg voice-clips/narrator hero/art hero/art
+ok    [pictures] all pictures are a web page: the lesson goes on and no card shows the asked word itself road reached true, 19 s, texts on cards: left,right,spin! turn!,jump!,open!; given away:
+ok    [lostlesson] signal lost 1 s after the start, then the lesson of a road: he comes through 32 s, standstill 1 s, asked in vain 104 files
+ok    [cut] signal lost at the last destination: it works to the end files in the phone 301, asked in vain for 5: hero/art pictos/s4511.webp hero/bg hero/cast music/thaxted.mp3
+ok    [cut] signal lost in the opened palace: it works to the end files in the phone 329, asked in vain for 28: hero/bg hero/bg hero/art hero/bg hero/art
+ok    [waiting] pictures need 0 ms: from starting the lesson to its first word 1.4 s; 0.5 s no lesson, 8 buttons, no waiting sign > 1.1 s no lesson, 0 buttons, no waiting sign > 1.4 s see, 2 buttons, no waiting sign
+ok    [waiting] pictures need 1000 ms: from starting the lesson to its first word 2.9 s; 0.5 s no lesson, 0 buttons, no waiting sign > 1.1 s no lesson, 1 buttons, a waiting sign > 2.9 s see, 2 buttons, no waiting sign
+ok    [random] line with 0 % failures and 1500 ms delay (seed 3): the first lesson is finished 57 s, longest standstill 32 s, wrong answers stored 0
+ok    [waiting] pictures need 3000 ms: from starting the lesson to its first word 6.7 s; 0.6 s no lesson, 8 buttons, no waiting sign > 0.8 s no lesson, 0 buttons, no waiting sign > 1.2 s no lesson, 1 buttons, a waiting sign > 6.7 s see, 2 buttons, no waiting sign
+ok    [waiting] pictures need 20000 ms: from starting the lesson to its first word 6.7 s; 0.5 s no lesson, 0 buttons, no waiting sign > 1.1 s no lesson, 1 buttons, a waiting sign > 6.7 s see, 2 buttons, no waiting sign
+ok    [waiting] pictures need 8000 ms: from starting the lesson to its first word 6.1 s; 0.0 s no lesson, 0 buttons, no waiting sign > 0.6 s no lesson, 1 buttons, a waiting sign > 6.1 s see, 2 buttons, no waiting sign
+ok    [lostguess] the lesson of a road, he hears: he comes through 46 s, 24 questions, standstill 2 s
+ok    [written] no recording at all, up: the word is written, all inside the glass, the lesson ends, nothing is counted as heard road reached true, 31 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50
 ok    [waitsign] up: slow pictures: a sign, and its button leads out
 ok    [waitsign] side: slow pictures: a sign, and its button leads out
-ok    [lostlesson] signal lost 12 s after the start, then the lesson of a road: he comes through 42 s, standstill 2 s, asked in vain 14 files
-ok    [written] no recording at all, up: the word is written, all inside the glass, the lesson ends, nothing is counted as heard road reached true, 28 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50
-ok    [written] no recording at all, side: the word is written, all inside the glass, the lesson ends, nothing is counted as heard road reached true, 26 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50
+ok    [lostlesson] signal lost 12 s after the start, then the lesson of a road: he comes through 52 s, standstill 3 s, asked in vain 10 files
+ok    [random] line with 20 % failures and 700 ms delay (seed 5): the first lesson is finished 34 s, longest standstill 14 s, wrong answers stored 0
+ok    [written] no recording at all, side: the word is written, all inside the glass, the lesson ends, nothing is counted as heard road reached true, 28 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50
+ok    [lostguess] the lesson of a road, he guesses: he comes through 104 s, 24 questions, standstill 5 s
+ok    [lostguess] guesses do not make the lesson longer questions: 24, with sound 24
 ok    [written] no recording at all, small: the word is written, all inside the glass, the lesson ends, nothing is counted as heard road reached true, 26 s, phases find,recap, outside: , right 250 -> 250, wrong 50 -> 50
-UNDONE [lostguess] the scenario took more than 170 s
-network: 31 ok, 0 faults, 1 not finished, 10 scenarios, 243 s
+network: 33 ok, 0 faults, 0 not finished, 10 scenarios, 170 s
