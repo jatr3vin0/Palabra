@@ -15,6 +15,8 @@ Started Monday 28 December 2026. Nothing here is taken from a worker's word alon
 
 `python3 scripts/vocab/build5000/word_check.py` compares all 430 findings with the game's data of today. Result: **350 done, 80 wait for a recording (all 80 are in the batch), 0 open.**
 
+> **Corrected 29 Dec (owner found *docena* still with 8 eggs): "0 open" was not true.** The script only asks "was it changed?", never "is it right now?". All 430 were looked at again one by one, large, next to the word: see "Looked at again, 29 Dec" below.
+
 | Kind | Findings | Done | Waits |
 |---|---:|---:|---:|
 | Pictures and artwork | 138 | 138 | 0 |
@@ -159,3 +161,19 @@ New tool: `scripts/inspect/all-sizes.cjs <WxH> <folder>` shows all 55 games on o
 |---|---|
 | ~~458 lines to record~~ | done 28 Dec: 13,236 of 13,236 lines recorded and checked |
 | the last word on the recordings | a native Mexican speaker |
+
+## Looked at again, 29 Dec (owner: "Can you check your work?")
+
+Nothing was changed in the game; this is the list for the next round of repairs. The 138 pictures were looked at one by one (205 px) next to the word and the complaint, the 75 meanings and 145 sentences were read, the 72 look-alike pairs were run through `clash()`.
+
+| Kind | Findings | Right | Still to do |
+|---|---:|---:|---|
+| Pictures | 138 | 126 | **wrong:** *docena* (8 eggs), *casi* (hits the target), *retroceder* (arrow points forward), *ligamento* (arrow on the pad between the bones), *pestaña* (arrow beside the lashes). **stains left by my repairs:** *ayer*, *sobrino*, *cuchilla*, *manantial*. **unclear:** *mudo* (reads OK), *de nada* (reads goodbye), *modesto* |
+| Meanings | 75 | 64 | nine names small in Spanish (*vaticano, moisés, buda, hércules, calvario, nochebuena, venus, napoleón, escocia*; worker 1 shows them with a capital in codex-test-1), *cisterna* (picture is a *tinaco*, sentence says toilet), *sentar* (she sits down by herself: that is *sentarse*) |
+| Sentences | 145 | 144 | *nacionalidad*: new sentence still waits for its recording |
+| Look-alikes | 72 | 72 | |
+
+- **docena:** the owner's own picture (12 eggs, two rows of six, the number 12) is ready, cut out, in `docs/pictures-waiting/docena.png`. Use it, not the egg cups of codex-test-1.
+- **Worker 1's 260 pictures:** all looked at. Really wrong: *casi, sentar, cisterna, retroceder, ligamento, mudo, equivocar, equivocarse, bacteria* (a virus), *capítulo* (an empty yellow page). The others are right and could be clearer.
+- **THE LAST VOWEL (new, a hole in `voice-check.py`):** worker 1 heard *derecha, cosecha, capucha, catorce* without their last vowel. True: the sound model (wav2vec2 phonemes) hears no last vowel either. All 3,334 recorded words that end in a vowel were run through it: **77 suspects** (softly said or cut). Record them new, and add this test to `voice-check.py`. In order of the road: derecha (1), sube (2), parque (4), oso (10), catorce (11), come (13), tampoco (14), esposa (14), mapache (15), parte (16), leproso (16), caso (18), corte (18), generoso (18), peso (19), muerto (19), defensa (19), proceso (20), permiso (20), puerto (21), perderse (21), la boca (21), comienzo (22), curioso (23), extenso (23), poderoso (24), regreso (24), beso (24), jitomate (25), sonrisa (25), fracaso (25), anoche (25), exceso (25), chayote (25), marca (26), gesto (26), preciso (26), paraíso (26), rendirse (27), moverse (27), perfume (28), probarse (28), banca (29), descuento (30), vistazo (30), tope (30), retraso (31), cosecha (31), payaso (32), noroeste (33), broche (33), impulso (35), balanza (35), huerto (35), envase (35), dique (35), incienso (35), realista (36), peluche (36), lluvioso (36), mazo (36), yate (36), marisco (36), popote (36), sauce (36), bache (36), cacahuate (37), boliche (37), peludo (37), maza (37), recluso (38), papalote (38), capucha (40), medusa (40), estuche (40), atreverse (41), oponerse (41).
+- **New rules:** a finding is done when somebody has LOOKED at the result (picture large, next to its word), never because it was changed. A picture that shows an amount is built by copying the thing, never by asking the painter to count.
