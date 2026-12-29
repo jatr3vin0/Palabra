@@ -110,6 +110,8 @@ export interface GameCtx {
   hurt(x: number, y: number): void;
   /** Level games end themselves (at the flag) instead of when progress reaches the goal. */
   manualEnd: boolean;
+  /** Scene has met all its own win conditions and is only celebrating. */
+  celebrating?: boolean;
   /** Extra coins collected in play (platformer coins), added to the reward. */
   extraCoins: number;
   /** End the game now (used by exams, which decide pass/fail themselves). */
@@ -205,6 +207,21 @@ export class Engine {
       el.addEventListener(ev, fn as EventListener);
       this.offs.push(() => el.removeEventListener(ev, fn as EventListener));
     };
+    // A touch released on the map can mount a menu before the browser
+    // dispatches its compatibility click. That click belongs to the canvas.
+    let fromCanvas = false;
+    const remember = (e: PointerEvent) => {
+      if (e.isPrimary) fromCanvas = e.target === canvas && e.pointerType === "touch";
+    };
+    const guard = (e: MouseEvent) => {
+      if (!fromCanvas || !e.detail) return; // keyboard and assistive actions
+      fromCanvas = false;
+      if (e.target !== canvas) { e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    window.addEventListener("pointerdown", remember, true);
+    window.addEventListener("click", guard, true);
+    this.offs.push(() => window.removeEventListener("pointerdown", remember, true),
+      () => window.removeEventListener("click", guard, true));
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
       if (this.session?.correcting || (this.gate && !this.gate.open) || this.finger != null) return;
@@ -259,7 +276,11 @@ export class Engine {
     };
     on(window, "blur", interrupt);
     on(window, "palabra:pause", interrupt);
-    on(document, "visibilitychange", interrupt);
+    on(document, "visibilitychange", () => {
+      interrupt();
+      if (document.hidden) this.session?.flushWin();
+    });
+    on(window, "pagehide", () => this.session?.flushWin());
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
       if (this.session?.correcting) return;
@@ -465,6 +486,7 @@ export class Session implements GameCtx {
   assisted = false;
   hintOn = false;
   manualEnd = false;
+  celebrating = false;
   extraCoins = 0;
   hintsLeft: number;
   cur: Word | null = null;
@@ -813,6 +835,7 @@ export class Session implements GameCtx {
     this.finishIn(0.5, win);
   }
   private finishIn(sec: number, win: boolean): void {
+    if (this.over) return;
     this.over = true;
     if (!this.def.exam && this.progress < this.goal) win = false;
     this.endWin = win;
@@ -821,6 +844,16 @@ export class Session implements GameCtx {
       sfx("win");
       this.fx.confetti(DW);
     } else sfx("lose", { delay: 0.25 });
+  }
+  // Never infer a victory from score alone. Some scenes still require a
+  // boss or a complete board. Use the same once-only settlement as tick.
+  flushWin(): void {
+    if (this.done) return;
+    if (!this.over && this.celebrating && this.progress >= this.goal) this.finishIn(0, true);
+    if (this.over && this.endWin) {
+      this.endAt = this.t;
+      this.tick(0);
+    }
   }
   /** Games with their own end rule (e.g. timer) call this. */
   end(win: boolean): void {

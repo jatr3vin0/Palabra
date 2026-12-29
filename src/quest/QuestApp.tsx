@@ -615,7 +615,7 @@ export function QuestApp(): ReactNode {
     return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : "gateopen"} px={90} />}
       onGo={() => { close(); doNext(n); }} />;
   };
-  const exitGame = () => { stopSpeaking(); goHub(); };
+  const exitGame = () => { eng.current?.session?.flushWin(); stopSpeaking(); goHub(); };
   // A phone is put down and somebody else picks it up. The page is still the old one, perhaps from yesterday: ask who plays, and greet the new day.
   const [people, setPeople] = useState(false), back = useRef<{ left: number; ask: boolean }>({ left: 0, ask: false });
   const calm = useRef(false); calm.current = showHubControls && !people && !chestQ.length;
