@@ -1,0 +1,82 @@
+// Diagnostic only. Extract the installed contract player in memory. Preserve
+// its assertions, clock, hardware and level initialization. Measure a missed
+// final call separately from a deliberate pause in a physical encounter.
+const {play}=require('../../qa/game-contract.cjs'),{chromium}=require('playwright');
+const fs=require('node:fs');
+const out=process.env.OUT||'docs/test-evidence-2/finish';
+fs.mkdirSync(out,{recursive:true});
+function encounter(id,s,c){
+ switch(id){
+  case 'aventura':return (s.guardian&&s.x>=s.lair-260)||([5,10].includes(c.level)&&c.progress>=c.goal-2);
+  case 'zona':return c.progress>=7&&s.scroll>1930&&s.guard>0;
+  case 'rayo':return s.t>=s.arrival;
+  case 'capsulas':return s.distance===s.end;
+  case 'modulo':return s.stage===s.total;
+  case 'comando':case 'ladrillos':case 'escuadron':return !!s.boss;
+  case 'selva':return s.boss.stage>0&&s.boss.hp>0;
+  case 'arcoiris':return s.crabs.some(a=>a.guard&&!a.dead);
+  case 'justa':return s.dragon>=0;
+  case 'misiles':return s.wave===4&&c.progress===c.goal-1;
+  case 'nieve':return s.foes.some(a=>a.max===6&&!a.gone);
+  case 'laberinto':return s.duel>0&&s.floor===3;
+  case 'campanas':return s.owl>0&&c.progress>=c.goal-1;
+  default:return c.progress===c.goal-1;
+ }
+}
+const inject=`
+      const m=window.trial, liveBoss=(${encounter.toString()})(id,state,c);
+      const marker=()=>[+(frames/60).toFixed(2),c.progress,c.lives,c.wrong,
+        Math.round(state.hero?.x??state.x??state.plane?.x??0),Math.round(state.hero?.y??state.y??state.plane?.y??0)];
+      if(liveBoss&&!m.inFight){m.inFight=true;m.phases.push([marker()]);}
+      if(!liveBoss&&m.inFight){m.phases.at(-1).push(marker());m.inFight=false;}
+      if(m.phases.length&&m.prior&&c.lives<m.prior)m.hits.push(marker());
+      m.prior=c.lives;
+      if(c.wrong&&!m.miss)m.miss=marker();
+      if(m.mode==='pause'&&liveBoss&&m.hits.length===0&&m.idle<60*10){
+        if(!m.idle&&m.paint){
+          for(let i=0;i<3;i++){engine.paint(performance.now());await new Promise(r=>setTimeout(r,45));}
+          engine.paint(performance.now());m.image=engine.g.canvas.toDataURL('image/jpeg',.85).split(',')[1];}
+        m.idle++;engine.dpadHeld.clear();engine.keys.clear();
+        c.tick(1/60);scene.update(1/60);engine.dpadHeld.seen();engine.keys.seen();c.fx.update(1/60);
+        continue;
+      }
+`;
+const source=play.toString();
+if(!source.includes('const state = debug();')||!source.includes('c.progress === 2 && !c.wrong'))throw Error('contract changed');
+const gate=`
+      if(window.trial.paint){
+        const end=performance.now()+35000;
+        while(engine.gate&&performance.now()<end){
+          engine.paint(performance.now());await new Promise(r=>setTimeout(r,20));
+        }
+        if(engine.gate)throw Error("Image gate stuck");
+      }
+`;
+const driver=eval('('+source.replace("const debug = () => scene.dbg();",gate+"const debug = () => scene.dbg();")
+ .replace('scene.draw(engine.g);','if(window.trial.paint)engine.paint(performance.now());else scene.draw(engine.g);')
+ .replace('const state = debug();','const state = debug();'+inject)
+ .replace('c.progress === 2 && !c.wrong','c.progress === c.goal - 1 && !c.wrong')+')');
+(async()=>{
+ const b=await chromium.launch();
+ try{
+  const p=await b.newPage({viewport:{width:393,height:750},serviceWorkers:'block'});
+  await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8212/');
+  await p.waitForFunction(()=>window.__quest);
+  await p.evaluate(()=>{
+   const q=__quest;q.closeAll();
+   Object.assign(q.save(),{gender:'boy',stage:2,muted:true});
+   q.play('carriles');cancelAnimationFrame(q.engine.raf);q.unlockAll();window.sessionPrototype=Object.getPrototypeOf(q.session());
+   window.packs={normal:q.session().pool().slice(0,100)};
+  });
+  const ids=process.argv.slice(2);
+  for(const id of ids)for(const level of (process.env.LEVELS||(id==='aventura'?'4,8,10':'5,10')).split(',').map(Number)){
+   for(const mode of (process.env.MODE||'pause,miss').split(',')){
+    await p.evaluate(([mode,paint])=>window.trial={mode,idle:0,hits:[],phases:[],paint},[mode,!!process.env.PAINT]);
+    const r=await p.evaluate(driver,{id,level,test:mode==='miss'?'recover':'A',pack:'normal'}).catch(e=>({error:e.message.slice(0,240)}));
+    const {image,...m}=await p.evaluate(()=>trial);
+    if(image&&level>=8)fs.writeFileSync(out+'/'+id+'-'+level+'.jpg',Buffer.from(image,'base64'));
+    console.log(JSON.stringify({id,level,mode,ok:!!r.pass,win:r.win,ended:r.ended,progress:r.progress,seconds:r.seconds,wrong:r.wrong,penalties:r.penalties,...m,error:r.error}));
+   }
+  }
+ }finally{await b.close()}
+})();
