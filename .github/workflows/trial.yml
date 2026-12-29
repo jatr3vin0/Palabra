@@ -9,7 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "fps|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENG=webkit node scripts/inspect/fps-trial.cjs; DPR=1 ENG=webkit node scripts/inspect/fps-trial.cjs; ENG=chromium node scripts/inspect/fps-trial.cjs"
+          - "fps2|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENG=webkit timeout 1200 node scripts/inspect/fps-trial.cjs"
+          - "fps1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=1 ENG=webkit timeout 1200 node scripts/inspect/fps-trial.cjs"
+          - "fpsc|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENG=chromium timeout 1200 node scripts/inspect/fps-trial.cjs"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -22,4 +24,4 @@ jobs:
       - run: ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh > build.log 2>&1; tail -n 1 build.log
       - name: trial
         env: { W: "${{ matrix.what }}" }
-        run: export NODE_PATH="$(npm root -g)" BUILD="$PWD/dist-quest" PORT4=8301; set -o pipefail; echo "Z START ${W%%|*}"; bash -c "${W#*|}" 2>&1 | sed 's/^/Z /'
+        run: export NODE_PATH="$(npm root -g)" BUILD="$PWD/dist-quest" PORT4=8301; set -o pipefail; echo "Z START ${W%%|*}"; bash -c "${W#*|}" 2>&1 | sed -u 's/^/Z /'
