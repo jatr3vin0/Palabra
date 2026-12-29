@@ -39,7 +39,11 @@ export type Pt = { x: number; y: number };
 export type Dir = "up" | "down" | "left" | "right";
 /** w2p: hear/read Spanish → pick the picture · p2w: see the picture → pick the Spanish · w2e: Spanish → pick the English · e2w: English → pick the Spanish. */
 export type Mode = "w2p" | "p2w" | "w2e" | "e2w";
-export type Round = { target: Word; options: Word[]; mode: Mode };
+export type Round = {
+  target: Word; options: Word[]; mode: Mode;
+  /** THE PLATES OF ONE QUESTION LOOK ALIKE: the word that is asked has no painting, so every plate shows its meaning (item()). Otherwise the only written plate among paintings is the answer. */
+  ink?: boolean;
+};
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string; /** already answered right: the bar says so until the next word is called */ done?: boolean };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
@@ -550,7 +554,8 @@ export class Session implements GameCtx {
   }
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void {
     if (this.pack && !this.pack.forms.has(w.es)) w=this.pack.find(w.es);
-    if(this.pack && mode==="w2e") mode=w.emoji?"w2p":"p2w";
+    // A picture, or the meaning; never the Spanish word itself: that is the answer (29 Dec 2026: Deletrea showed the word to be spelled, Parejas the same word twice).
+    if (mode === "w2p" || (mode === "w2e" && this.pack)) mode = w.emoji && !picFailed(w.emoji) && !this.boards.get(w)?.ink ? "w2p" : "w2e";
     drawItem(g, w, mode, x, y, size, o, this.objectKind, this.t);
   }
   sfx(k: GameSound, o?: SoundOpts): void {
@@ -627,8 +632,11 @@ export class Session implements GameCtx {
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     if (!this.def.exam && !byEar(target.id)) mode = allPic ? "w2p" : "w2e";
-    // Mixed sets keep their pictures. drawItem falls back to Spanish ink per missing painting.
-    if (this.pack && !this.pack.sentences.length && !allPic) mode="w2p";
+    // A market serves three customers. A circuit asks for four, a fifth socket is disconnected. Everywhere else one word is asked.
+    const active = this.def.id==="bandejas" ? 3 : this.def.id==="conecta" ? 4 : n;
+    const pictured = (w: Word) => !!w.emoji && !picFailed(w.emoji), called = this.def.id==="bandejas" || this.def.id==="conecta" ? ws.slice(0, active) : this.def.id === "parejas" ? [] : [target];
+    const backpack = !!this.pack && !this.pack.sentences.length, ink = backpack ? !called.every(pictured) : mode === "w2e";
+    if (backpack && !allPic) mode = ink ? "w2e" : "w2p"; // one stranger without a painting among the others shows its meaning
     // Keep the reading exercise, but never deal it in place of either
     // of the first two playable picture rounds or twice in a short burst.
     if (this.objectKind && allPic && !o.mode && n >= 2) {
@@ -652,10 +660,8 @@ export class Session implements GameCtx {
     this.curMode = mode;
     // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
     if (o.speak !== false && mode !== "e2w") this.say(target.es);
-    // A market serves three customers. A circuit can have a fifth, disconnected socket.
-    const active = this.def.id==="bandejas" ? 3 : this.def.id==="conecta" ? 4 : n;
     ws = this.pack && active<n ? [...shuffle(ws.slice(0,active)),...ws.slice(active)] : shuffle(ws);
-    const round = { target, options: ws, mode };
+    const round: Round = { target, options: ws, mode, ink };
     for (const w of ws) {
       if (w === target || this.boards.get(w)?.target !== w) this.boards.set(w, round);
     }

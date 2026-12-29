@@ -149,7 +149,7 @@ function readable(g: CanvasRenderingContext2D): number {
 }
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
 export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}, kind?: ObjectKind, time = 0): void {
-  if (mode === "w2p" && (!w.emoji || !picWanted(w.emoji))) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
+  if (mode === "w2p" && (!w.emoji || !picWanted(w.emoji))) mode = "w2e"; // its picture is still on the way: its meaning, never an empty ball and never the answer itself
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));

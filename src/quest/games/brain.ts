@@ -67,7 +67,7 @@ export const parejas: GameDef = mission({
           level >= 3 && slot === 2 ? "turtle" :
           level >= 2 && slot === 1 ? "r-seashell" : "";
         return {
-          ...c, listening: !c.pic && !!c.w.emoji && !byEar(c.w.id), phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
+          ...c, listening: !c.pic && !byEar(c.w.id), phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
           y: top + Math.floor(i / cols) * dy, open: 0, done: false, flash: 0, reveal: 0,
         };
       });
@@ -994,7 +994,7 @@ export const conecta: GameDef = mission({
               continue;
             }
             const w = rd.options[e % 4];
-            if (e < 4 && w.emoji && !byEar(w.id)) {
+            if (e < 4 && !byEar(w.id)) {
               txt(g, "🔊", x, y, { size: plate * 0.63, color: "#145069" });
               continue;
             }

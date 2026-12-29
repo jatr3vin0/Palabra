@@ -7,7 +7,7 @@ import { lessonFor, levelRoom } from "../lesson";
  *  - only recorded clips are ever spoken (never the phone's robot voice);
  *  - portals ask words chosen by the engine, so a word missed in any game can come back on the road, and the other way round.
  */
-import { SKINS, shuffle } from "../draw";
+import { meaning, SKINS, shuffle } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
 import { paintStanding, standing } from "../stand";
 import { roadPainter, roadWord, revealProp } from "../roadart";
@@ -146,21 +146,24 @@ export function contrasted(a: Word, b: Word) {
 }
 function written(target: Word, side: () => number, own:Word[]): PortalGate["options"] {
   const day = target.es === "sábado" || target.es === "miércoles";
-  const distinct=own.filter(w=>w.id!==target.id && w.es!==target.es);
+  // The sign shows what the word MEANS, as in the games: its spelling stands in the bar above, and matching letters is not Spanish (29 Dec 2026, worker 1's "tengo / yo").
+  const says=(w:Word)=>meaning(w.en);
+  const distinct=own.filter(w=>w.id!==target.id && w.es!==target.es && says(w).toLowerCase()!==says(target).toLowerCase() && !clash(target,w));
+  if(!distinct.length) distinct.push(...own.filter(w=>w.id!==target.id && says(w)!==says(target)));
   const best=distinct.filter(w=>contrasted(target,w));
   const pool=best.length ? best : distinct;
-  const close = pool.filter(w => Math.abs(w.es.length - target.es.length) <= 3);
+  const close = pool.filter(w => Math.abs(says(w).length - says(target).length) <= 4);
   const from = close.length ? close : pool;
   const foil = from[Math.floor(Math.random() * from.length)];
   if (!foil) return [];
   const pair = [target, foil].map(w => ({
-    right: w === target, label: w.es, day,
+    right: w === target, label: says(w), day,
     paint(c: CanvasRenderingContext2D, x: number, y: number, width: number) {
       c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#2a1830";
       c.font = "900 30px 'Nunito', sans-serif";
-      const px = Math.min(30, width * 30 / c.measureText(w.es).width);
+      const px = Math.min(30, width * 30 / c.measureText(says(w)).width);
       c.font = `900 ${px}px 'Nunito', sans-serif`;
-      c.fillText(w.es, x, y + (day ? 7 : 1), width);
+      c.fillText(says(w), x, y + (day ? 7 : 1), width);
     },
   }));
   return side() === 0 ? pair : pair.reverse();

@@ -105,9 +105,11 @@ export class Pack {
       pool.find((w) => !recent.includes(w.id)) ??
       pool.find((w) => w.id !== recent.at(-1)) ??
       pool[0];
+    // Company of the same kind comes first: paintings beside a word with a painting, written meanings beside a word without one (Round.ink).
+    const other = (w: Word) => Number(!!w.emoji !== !!target.emoji);
     const others = pool
       .filter((w) => w !== target)
-      .sort((a, b) => Number(missing(b)) - Number(missing(a)) || Number(priority(b)) - Number(priority(a)));
+      .sort((a, b) => other(a) - other(b) || Number(missing(b)) - Number(missing(a)) || Number(priority(b)) - Number(priority(a)));
     return [target, ...others.slice(0, n - 1)];
   }
 }
