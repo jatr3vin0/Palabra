@@ -44,9 +44,16 @@ import hashlib
 wrong = json.load(open(os.path.join(root, "scripts", "voice-f5", "stress-wrong.json")))
 off = [w for w, h in wrong.items() if w in known and os.path.exists(os.path.join(cl, known[w])) and hashlib.sha1(open(os.path.join(cl, known[w]), "rb").read()).hexdigest()[:12] == h]
 print(f"strong syllable: {len(off)} of {len(known)} recordings still lean on the wrong one" + (": " + ", ".join(off[:12]) if off else ""))
+# SWALLOWED ENDS (worker 1, 29 Dec 2026: "derech", "catorc"). Whisper writes the whole word all the same, so every clip was listened to by the sound model (scripts/voice-f5/listen.py) and
+# what it heard is kept with the fingerprint of the very file. A clip nobody listened to fails like one with a missing end: "not checked" never counts as "fine".
+sys.path.insert(0, os.path.join(root, "scripts", "voice-f5")); import listen
+new, short = listen.report()
+print(f"listened to for swallowed ends: {len(listen.expected()) - len(new)} of {len(listen.expected())} recordings, {len(short)} with a missing vowel or syllable")
+for f, x, why in short[:12]: print(f"   {x[:60]!r}: {why[:110]}")
 rc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check-voice-clips.py")]).returncode
 if missing or rc or unlisted: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)
 if "--strict" in sys.argv and (status["fallback"] or status["never"]):
     print("FAIL (--strict): every spoken line must be F5-verified — run scripts/voice.sh, then fix any fallback lines (reword them or add a pronunciation override)"); sys.exit(1)
 if "--strict" in sys.argv and off: print("FAIL (--strict): words said with the wrong strong syllable: record them again (colab/batch.json)"); sys.exit(1)
+if "--strict" in sys.argv and (new or short): print("FAIL (--strict): recordings nobody listened to, or with a swallowed end: scripts/voice-f5/listen.py measure, join, judge; then record them again"); sys.exit(1)
 print("OK")

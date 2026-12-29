@@ -29,7 +29,7 @@ async function kept(url) {
   for (const n of order) if (names.includes(n)) { const hit = await (await caches.open(n)).match(url); if (hit) return hit; }
 }
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
-const full = (url) => fetch(new Request(url, { credentials: "same-origin" })); // never a piece of a file: only whole files are kept
+const full = (url, cache = "default") => fetch(new Request(url, { credentials: "same-origin", cache })); // never a piece of a file: only whole files are kept
 async function first(url) { // network first: the list of recordings
   const net = full(url).then((r) => { if (r.ok) void keep(SHELL, url, r.clone()); return r; });
   try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url)) || r; } catch (e) { return (await kept(url)) || net; }
@@ -44,7 +44,9 @@ async function page() { // the page: also network first, but only together with 
 }
 async function used(url) {
   const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (hit) return hit;
-  try { const r = await full(url); if (r.ok && r.status === 200) void keep(USED, url, r.clone()); return r.ok ? r : (await kept(url)) || r; } catch (e) { const old = await kept(url); if (old) return old; throw e; }
+  // "no-cache": the site is asked whether this file changed. A recording keeps its name when it is made again, and without the question the browser handed out its own old copy, which then stayed for the whole build
+  // (scripts/inspect/new-recording.cjs, 29 Dec 2026). The same file costs only a short answer (304).
+  try { const r = await full(url, "no-cache"); if (r.ok && r.status === 200) void keep(USED, url, r.clone()); return r.ok ? r : (await kept(url)) || r; } catch (e) { const old = await kept(url); if (old) return old; throw e; }
 }
 /** An iPhone asks for sound piece by piece ("Range") and stays silent if it gets anything but that piece. */
 async function piece(req, r) {

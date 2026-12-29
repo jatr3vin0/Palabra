@@ -1,0 +1,92 @@
+id	severity	finding	fix	key
+W2-01	High	Misiles: the middle fire button lay over the right-hand station	padStart.ts	pads-cover-answers
+W2-02	High	Zona: firing too early took the armed picture as the answer	delta.ts	premature-fire
+W2-03	High	Zona: a missed last relay froze the plane in the middle, no escape	delta.ts	zona-relay
+W2-04	High	Aventura: the wide gate took the jump for an answer	platformer.ts	pads-cover-answers
+W2-05	High	Bloques, Columnas, Píldoras, Gemas: the turn button lay over the right plate	padStart.ts	pads-cover-answers
+W2-06	High	Bombas, Serpiente: the last row collided with the Up or bomb button	screen.ts	pads-cover-answers
+W2-07	High	Selva: the lowest crate reached under the thumb buttons	screen.ts	pads-cover-answers
+W2-08	High	Módulo: the lower port competed with the Up button	screen.ts	pads-cover-answers
+W2-09	High	Burbujas: buttons over the lowest row, long labels not hit	screen.ts, burbujas.ts	pads-cover-answers
+W2-10	Medium	Calle: the docks covered the counter, the launch ring was larger than the short field	ferry.ts, screen.ts	calle-docks
+W2-11	High	Empuja: repairing the fuse counted as progress without extra practice in the total	depot.ts	empuja-fuse
+W2-12	High	Written rows ran into each other on the first picture	draw.ts and 11 games	written-rows
+W2-13	Medium	The big shield and helmet animation covered three answers	Guards.tsx	notices-cover-answers
+W2-14	Medium	Golden-hour ribbon at a fixed place in Justa and Misiles	QuestApp.tsx, EngageUI.tsx	notices-cover-answers
+W2-15	Medium	New-card reward covered the goal counter on all six phones	screen.ts, QuestApp.tsx	notices-cover-answers
+W2-16	High	Plane, car and outer squares could move under the upright buttons	screen.ts	pads-cover-answers
+W2-17	Medium	The whole game picture was copied again and again on a second clock	screen.ts	glow-copies
+W2-18	Medium	Adivina: a lever that is waiting looked like one that can be pulled	codes.ts	design
+W2-19	Medium	Buscaminas: which closed squares belong to an open number	survey.ts	design
+W2-20	Medium	Misiles: where will the rocket be met	skyline.ts	design
+W2-21	Medium	Defensor: the ship melts into the ground, needless drawing	valley.ts	design
+W2-22	Medium	Bloques: which row will be complete	puzzle.ts	design
+W2-23	Medium	Bombas: what still stands between him and the door	vault.ts	design
+W2-24	Medium	Conecta: which cable starts now	brain.ts	design
+W2-25	Medium	Justa: fly higher or strike now	roost.ts	design
+W2-26	Medium	Simón: listening and answering looked alike	chimes.ts	design
+W2-27	Medium	Parejas: which cards he has already tried	brain.ts	design
+W3-B1	High	A sign that says "right" stood on the left; pressing right cost a heart	paths/link.ts, PathGame.tsx: two buttons under the pictures instead of arrows	direction-signs
+W3-B2	High	Short taps on the arrows did not move the hero on the road	PathGame.tsx: a tap carries one lane	short-taps
+W3-B3	High	Without sound nobody could know what the lesson asked for	Meet.tsx: an eye button shows the picture (help, no credit)	silent-question
+W3-B4	High	After a mistake the next word had already begun, so touching the right answer was the next mistake	Meet.tsx: he touches the right one once, then it goes on	correction-timing
+W3-B5	High	A lost road showed a full 4/4 star meter	ResultPage.tsx: right answers of all answers	loss-meter
+W3-B6	Medium	Coming back to the backpack felt like lost work	Meet.tsx: number beside the fill	backpack-again
+W3-B7	Medium	On the first way out, town and barrier called at the same time	WorldMap, map.ts: only the next stop pulses	map-next-step
+W3-B8	Medium	Armory: is this a trial or mine? which step comes next?	Armory.tsx: trial mark, cross shown	armory-preview
+W3-B9	Medium	Progress page: numbers without names	ProgressPanel.tsx: units named	progress-numbers
+W3-B10	Low	First page: empty arches while the portraits load	QuestApp.tsx: a drawn stand-in until they are there	portraits
+W3-B11	High	Campfire: how often, and what it costs, was not to be seen	QuestApp.tsx: uses left and "two stars at most"	campfire
+W3-B12	High	Buttons without a name or keyboard (blind children, switch control)	Meet.tsx, PathGame.tsx: real buttons with names	access
+W3-B13	Medium	Helped answers looked like own answers in the review	store.ts, engine.ts, ResultPage.tsx: an eye marks help	helped-mark
+W3-E1	High	Exam page looked passed although one part was missed	games/exam.ts: the first row asks passed()	exam-verdict
+W3-E2	Medium	Exam: pop-up over the next question	engine.ts: no pop-ups in exams	exam-popups
+W3-E3	Medium	Exam report gone too soon, also after a perfect exam	worker 1's exam end + worker 3's row, joined by me	exam-report
+W3-F1	High	Erase page: which child, and what stays, was not said	EngageUI.tsx: animal and what is kept	erase-words
+W3-F2	Medium	A wrong sum changed before he could see his mistake	EngageUI.tsx: old sum stays visible	erase-sum
+W3-G1	High	Conecta, Parejas: loudspeaker and sound cards looked alike	brain.ts	sound-cards
+W3-G2	Medium	Bandejas, Piedras: an arrow picture on the opposite side	brain.ts, rapids.ts: every answer marked with a hand	direction-signs
+W3-G3	Medium	Simón: which of the four shapes is lit	chimes.ts: four shapes stay, dark ground	simon-shapes
+W3-G4	Medium	Calle sideways and Aviones upright: cars or planes under the thumbs	worker 2's button work	pads-cover-answers
+W3-G5	High	Direction words with answers on the wrong side, games of stops 1 to 3	brain.ts, rapids.ts	direction-signs
+W3-G6	Medium	Result page: the rival's flag without a meaning	ResultPage.tsx	loss-meter
+W3-G7	Medium	Review: missed words not marked	ResultPage.tsx: orange sign	helped-mark
+W3-G8	Medium	Comecocos: how many dots are left	classic.ts	small-screens
+W3-G9	Medium	Ahorcado: letters and balloons too close on small phones	rope.ts	small-screens
+W3-H1	Medium	Help card: "speed" said nothing	Help.tsx	help-card
+W3-H2	High	Help card: buttons over the pictures on small phones	Help.tsx	help-card
+W3-M1	Medium	Map: number of the stop without meaning	QuestApp.tsx	map-next-step
+W3-M2	Medium	Map: buttons smaller than a thumb sideways	QuestApp.tsx	small-screens
+W3-M3	Medium	Map: old stop chosen, but the sign pointed to another	WorldMap.tsx	map-next-step
+W3-P1	Medium	Progress: same level name twice	ProgressPanel.tsx	progress-numbers
+W3-P2	Medium	A caption stayed when the page changed	Told.tsx	caption-stays
+W3-P3	Medium	Missions: numbers without words	MissionsPanel.tsx	progress-numbers
+W3-R1	Medium	Armory sideways: pieces outside the glass	Armory.tsx	small-screens
+W3-R2	Medium	Bakery: too poor, and nothing said why	Bakery.tsx: price shows what is missing	bakery-price
+W3-R3	Medium	Reward chest: same chest for different things	EngageUI.tsx	reward-chest
+W3-R4	Medium	Armory: dots and hammer without a name	Armory.tsx	access
+W3-S1	High	Settings: animals and names on top of each other on small phones	QuestApp.tsx, WhoPlays.tsx	small-screens
+W3-S2	Medium	Who plays: long names cut	WhoPlays.tsx	small-screens
+W3-S3	Medium	Settings: arrows setting did not say it is for the games	QuestApp.tsx	settings-words
+W3-V1	Medium	Village: too many things called at once	village.ts: only the thing he looks for	village-target
+W3-V2	Low	Village: caption over the key	village.ts	village-target
+W3-V3	Medium	New town: only "go on", no game offered	QuestApp.tsx	arrival-game
+W4B-01	High	The help was still on the screen, but his answer counted as his own	engine.ts	hint-credit
+W4B-02	Medium	Clock turned back: the same day gave its gift again	worker 4 (daily.ts)	clock-gifts
+W4B-03	Medium	Perfect exam: the report never came	worker 1 (games/exam.ts)	exam-report
+W4B-04	High	A mistake counted as "used in another game"	mastery.ts, pack.ts, link.ts	miss-transfer
+W4B-05	Medium	Camp chest lost when he left the game	worker 4 (state, rewards)	camp-chest
+W4B-06	Medium	Armor of the seventh day never came	worker 4 (rewards)	gear-owed
+W4B-07	Medium	A sale in an old window was confirmed although it was refused	worker 4 (bag, store)	old-window
+W4B-08	Medium	Two new children at once took the same place	worker 4 (players.ts)	old-window
+W4B-09	Critical	An old window wrote over newer progress	worker 4 (keep.ts, box.ts)	stale-write
+W4B-10	High	Back after a week: a word counted as shown although nobody had shown it	lesson.ts, Meet.tsx, pack.ts, store.ts	shown-again
+W4B-11	Medium	First chest or first day of a new game: no card	rewards.ts	cold-chest
+W4B-12	Medium	Full set through the forge or the daily gift: no plaque, no armor	rewards.checkSet	gear-owed
+W4B-13	High	The exam put words he had never met on the learning plan	store.ts	exam-debt
+W4B-14	Medium	The tap on the map also pressed the first answer of the game	engine.ts	ghost-tap
+W4B-15	Medium	Sentences counted as album cards that nobody can see	rewards.ts	ghost-cards
+W4B-16	High	Win lost when he left during the celebration	engine.ts, brain.ts, QuestApp.tsx	win-lost
+W4B-17	Medium	Bandejas: after a mistake the question did not come back	brain.ts	question-gone
+W4B-18	Critical	The store answered late, he signed up as new, all copies were lost	worker 4 (Start.tsx, keep.ts, box.ts)	late-store
+W4B-19	Critical	Two restores in one minute: the first copy was overwritten	keep.ts	same-minute

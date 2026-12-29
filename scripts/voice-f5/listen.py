@@ -7,7 +7,7 @@ The list of clips is sorted by name before it is cut into parts. (28 Dec 2026: f
 Needs torch + transformers + soundfile (the F5 venv); `join` and `judge` need nothing."""
 import argparse, glob, hashlib, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); CL = os.path.join(H, "../../public/voice-clips"); OUT = os.path.join(H, "heard.jsonl")
-VOWEL = 0.5   # calibrated 29 Dec: of 3,334 words 77 lie below it, nearly all of them below 0.2; the clear ones above 0.9
+from sounds import VOWEL
 def expected():
     m = json.load(open(os.path.join(CL, "manifest.json")))["clips"]; o = {}
     for v in sorted(m):
@@ -15,8 +15,10 @@ def expected():
     return dict(sorted(o.items()))
 def sha(f): return hashlib.sha1(open(os.path.join(CL, f), "rb").read()).hexdigest()[:12]
 def known(path=OUT): return {r["file"]: r for r in map(json.loads, open(path))} if os.path.exists(path) else {}
+FINE = json.load(open(os.path.join(H, "heard-fine.json"))) if os.path.exists(os.path.join(H, "heard-fine.json")) else {}   # {sha of the clip: why it is right all the same}: only with a second proof
 def fault(r):
     """why this recording may not be used, or "" """
+    if r["sha"] in FINE: return ""
     if r["end"] is not None and r["end"] < VOWEL: return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
     return "; ".join(f"the {b} of {w!r} is missing" for w, b in r["cut"])
 def report():

@@ -148,30 +148,36 @@ st.beginPractice("simon",false);
 for (const w of words.slice(0,12)) st.record(w.id,true,false,2);
 assert(!st.rec(b).refresh); assert.equal(st.rec(b).challenge,false);
 st.beginPractice("examen_a0",false); st.record(b,true,false,2);
-assert.equal(st.rec(b).challenge,true); assert(learned(st.rec(b)));
+assert.equal(st.rec(b).challenge,false); assert(!learned(st.rec(b))); // two options prove nothing, not even in the exam (worker 1, Dec 2026)
+st.record(b,true,false,4); assert.equal(st.rec(b).challenge,true); assert(learned(st.rec(b)));
 for(const w of words.slice(0,12)) st.introduceForm(w);
 for (const gap of [7,60]) {
   clock += gap*GAP[2];
   // This is the returning-player case. Their first lesson preceded the gap.
   const lesson = lessonFor("simon")!;
-  // A long absence now starts with a blind listen across the entire level.
+  // A long absence: every word that comes back is SHOWN again before it is asked (worker 1, Dec 2026). Before that the backpack writes nothing about it.
   const recap=lesson.pack!;
-  assert.equal(lesson.items.length,0); assert.equal(recap.fresh.length,0);
-  assert.equal(recap.review.length,8);
+  assert.equal(recap.fresh.length,0); assert.equal(recap.review.length,8); assert.deepEqual(lesson.items.map(w=>w.id),recap.review.map(w=>w.id));
   assert(recap.review.every(w=>w.emoji && !isNew(st.rec(w.id)) && st.stageOf(w.id)===0));
-  const first=recap.review[0];
-  for(const w of recap.review) recap.practice(w,w!==first,6);
-  assert.equal(recap.deal(4,[],8)[0].id,first.id);
-  assert.equal(st.stageOf(first.id),0);
-  assert(!learned(st.rec(first.id)));
-  const misses = {...st.rec(first.id)};
-  st.record(first.id,true,false,4); assert.deepEqual(st.rec(first.id),misses);
+  const first=recap.review[0], before={...st.rec(first.id)};
+  recap.practice(first,true,6); assert.deepEqual(st.rec(first.id),before);
+  for(const w of lesson.items) st.introduceForm(w); // the lesson shows them
+  const pack=recap, miss=first;
+  for(const w of pack.review) pack.practice(w,w!==miss,6);
+  assert.equal(pack.deal(4,[],8)[0].id,miss.id); // the missed one leads the game ...
+  assert(!learned(st.rec(miss.id)));
+  const misses={...st.rec(miss.id)};
+  st.record(miss.id,true,false,4); assert.deepEqual(st.rec(miss.id),misses); // ... an answer right after the correction proves nothing
   st.flushMastery(); st.rereadStore();
   const replay = lessonFor("piedras")!;
-  assert.equal(replay.pack!.review[0].id,first.id);
-  assert.equal(replay.items.length,0);
-  replay.pack!.practice(first,true,6);
-  assert(!learned(st.rec(first.id)));
+  const old=(w:any)=>!replay.pack!.fresh.includes(w);
+  assert.equal(replay.pack!.review.filter(old)[0].id,miss.id); // ... and leads the old words of the next recap, shown again first
+  const again=replay.items.filter(old).map(w=>w.id); assert.equal(again[0],miss.id); // with the ones that found no place in the first recap,
+  assert(!recap.review.some(w=>w!==miss && again.includes(w.id))); // never those he just answered right
+  replay.pack!.practice(miss,true,6);
+  assert(!learned(st.rec(miss.id)));
+  for(const w of replay.items) st.introduceForm(w);
+  for(const w of replay.pack!.review) st.record(w.id,true,false,4);
 }
 console.log("Passed partial credit, board redraw, exam, 30-hour, 7-day and 60-day return checks");
 
@@ -266,8 +272,9 @@ for (const active of [2,4]) {
   }
   const plan=lessonFor("camino-1",{road:0})!.pack!;
   assert.equal(plan.words.length,16);
-  assert.equal(plan.fresh.length,6-active);
-  assert.equal(plan.words.length-plan.fresh.length,10+active);
+  const fresh=Math.min(5,7-active); // six places, one more because he knows 40 words (roomForPractice, 28 Dec 2026); never more than a third of the sixteen
+  assert.equal(plan.fresh.length,fresh);
+  assert.equal(plan.words.length-plan.fresh.length,16-fresh);
   for(const [i,w] of plan.words.entries())assert(!plan.words.slice(0,i).some(v=>st.clash(v,w)));
   for(const w of plan.words)plan.practice(w,true,6);
   assert.equal(plan.again().review.length,0);

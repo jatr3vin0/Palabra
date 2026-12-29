@@ -154,6 +154,8 @@ def check(mp3, text):
         snd = listen(mp3, speak(text)); bad = faults(speak(text), snd) + ear.soft(speak(text), snd)
         gone = [w for w, lost, n in skipped(speak(text), snd) if lost >= 4 or lost == n >= 3] if len(text.split()) > 2 else []
         if gone: return min(sc, 0.5), heard + "  [skipped: " + ", ".join(gone) + "]"
+        short = "" if bad else ear.swallowed(speak(text), snd)   # "derech", "traba(jado)": Whisper writes the whole word (worker 1, 29 Dec 2026)
+        if short: return min(sc, 0.5), heard + f"  [{short}]"
         soft = "" if bad else weak(mp3, text)
         if soft: return min(sc, 0.5), heard + soft
         if bad: return min(sc, 0.5), heard + "  [sounds: " + ", ".join(f"{w} {l}={h}" for l, w, h in bad) + "]"
@@ -211,6 +213,8 @@ def lone_word(text, dest, alex_s, neighbours):
             if bad: margin = min(margin, 0.4); heard += " [sounds: " + ", ".join(f"{l}={h}" for l, _, h in bad) + "]"
             soft = "" if bad or not ear else weak(dest + ".try.mp3", text)
             if soft: margin = min(margin, 0.5); heard += soft
+            short = "" if bad or soft or not ear else ear.swallowed(text, snd)
+            if short: margin = min(margin, 0.6); heard += f" [{short}]"
             if margin > best[0]: best = (margin, f"{heard} ({margin:+.1f})"); os.replace(dest + ".try.mp3", dest)
             else: os.remove(dest + ".try.mp3")
             if best[0] >= 1.5: break

@@ -97,6 +97,7 @@ def clipped(text, heard):
         if tail >= 3: o.append((name, "end"))
         elif head >= 2 and any(E[k][0] in "aeiou" for k in P[:head]): o.append((name, "beginning"))
     return o
+VOWEL = 0.5   # calibrated 29 Dec 2026: of 3,334 words 77 lie below it, nearly all of them below 0.2; the clear ones above 0.9
 class Ear:
     """facebook/wav2vec2-xlsr-53-espeak-cv-ft: writes down the sounds of a clip. About 0.5 s per clip on a CPU."""
     REPO = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
@@ -118,6 +119,10 @@ class Ear:
         q = [(j, int(self.P[j].argmax())) for j in range(len(self.P))]; cons = [j for j, i in q if i != self.pad and not self.names[i].startswith("<") and i not in vowel]
         k = cons[-1] + 1 if cons else 0
         return round(float(self.P[k:, vowel].sum(1).max()), 3) if k < len(self.P) else 0.0
+    def swallowed(self, text, heard):
+        """after hear(): "" or what is missing of the line: its last vowel, or the end or beginning of a word"""
+        e = self.ending(text); o = [f"the last vowel is not said ({e:.2f})"] if e is not None and e < VOWEL else []
+        return "; ".join(o + [f"the {b} of {w} is missing" for w, b in clipped(text, heard)])
     def places(self, text, heard):
         """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
         two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
