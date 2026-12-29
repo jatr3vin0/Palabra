@@ -44,7 +44,7 @@ export function put(k: string, v: unknown): boolean {
   const raw = JSON.stringify(v);
   // A single follow-up save can change a receipt while its matching
   // debit is still waiting for the database.
-  if (look(BOTH + who()) !== null) return writeEvent(new Map([[k, raw]]));
+  if (waiting.has(who()) || look(BOTH + who()) !== null) return writeEvent(new Map([[k, raw]]));
   const ok = lay(key(k), raw); if (ok) later(); return ok;
 }
 /**
@@ -63,6 +63,9 @@ export function atomic(f: () => void): void {
 // change overtakes a pending write, the database can still hold either the
 // original value or any of the intermediate values, never an unrelated one.
 type Entry = [name: string, before: string, value: string, intermediate?: string[]];
+// When even the note will not fit, remember its whole contents per child.
+// Later edits inherit the unfinished parts until one store accepts them.
+const waiting = new Map<number, Entry[]>();
 function pending(id: number, raw: string | null): Entry[] {
   if (raw === null || look(key(ERASED, id)) !== null) return [];
   const rows = parse(raw);
@@ -73,8 +76,8 @@ function pending(id: number, raw: string | null): Entry[] {
   return rows as Entry[];
 }
 function writeEvent(g: Map<string, string>): boolean {
-  const L = store(), n = BOTH + who();
-  const prior = pending(who(), look(n));
+  const id = who(), L = store(), n = BOTH + id, earlierEvent = waiting.get(id);
+  const prior = earlierEvent ?? pending(id, look(n));
   if (g.size === 1 && !prior.some(([k]) => g.has(k))) {
     const [k, v] = g.entries().next().value!;
     const ok = lay(key(k), v); if (ok) later(); return ok;
@@ -88,16 +91,32 @@ function writeEvent(g: Map<string, string>): boolean {
       rows.set(k, [k, before, v, [...new Set([...earlier, mark(value)])]]);
     }
   }
-  const raw = JSON.stringify([...rows.values()]);
-  const entries = new Map([...rows.values()].map(([k,,v]) => [key(k),v]));
-  let noted = false;
-  if (L) for (let i = 0; i < 2; i++) {
-    try { if (i) L.removeItem(RESERVE); L.setItem(n, raw); noted = true; break; } catch { /* try without the reserve */ }
-  }
-  if (!noted) { void bundle(entries); later(); return true; }
+  const event = [...rows.values()];
+  const entries = new Map(event.map(([k,,v]) => [key(k,id),v]));
+  const current = () => waiting.get(id) === event;
+  const finish = () => { if (current()) waiting.delete(id); };
   let ok = true;
-  for (const [k,v] of entries) ok = lay(k,v) && ok;
-  clearWhenStored(n,raw,entries);
+  const journal = (): boolean => {
+    if (!L) return false;
+    const raw = JSON.stringify(event);
+    try { L.setItem(n, raw); } catch {
+      try { L.removeItem(RESERVE); L.setItem(n, raw); } catch { return false; }
+    }
+    finish();
+    for (const [k,v] of entries) ok = lay(k,v) && ok;
+    clearWhenStored(n,raw,entries);
+    return true;
+  };
+  // Do not write local values in front of a database transaction that
+  // could then mistake those new values for the ones it must remove.
+  if (earlierEvent || !journal()) {
+    waiting.set(id, event);
+    // Retire a superseded note in the same transaction, even if a
+    // refund put the balance back at a value the old note recognizes.
+    const changes = new Map<string,string | null>(entries);
+    if (look(n) !== null) changes.set(n, null);
+    void bundle(changes, undefined, { current, finish, retryLocal: journal });
+  }
   if (ok) later();
   return ok;
 }
@@ -234,7 +253,7 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
 /** "Erase my progress": the game begins again; the copies of the last days stay in the parents' page. `all`: the copies go too. */
 export async function erase(all = false): Promise<void> {
   if (closed || !claim()) return;
-  const c = take(), id = who(); closed = true; window.clearTimeout(timer); timer = 0;
+  const c = take(), id = who(); waiting.delete(id); closed = true; window.clearTimeout(timer); timer = 0;
   if (c) await tx("readwrite", (o) => { if (!all) archive(o, c, id); for (const n of ["last", "now"]) o.delete(`${side(id)}|${n}`); }, undefined, 3000);
   const how = all ? "all" : "2"; newKid(id); drop(BEST + id); lay(key(ERASED), `!${how}`);
   for (const k of names()) if (plain(k)) drop(k);
@@ -278,7 +297,8 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
     for (const n of ["last", "now"]) o.delete(s + "|" + n);
     if (before) { o.delete(s + "|" + dayOf(before.at)); archive(o,before,id); }
   } });
-  if (!ok && !old) { closed = false; later(); }
+  if (ok) waiting.delete(id);
+  else if (!old) { closed = false; later(); }
   return ok;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }

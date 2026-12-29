@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
+import { pendingEvents } from "./pending.mjs";
 const tmp = mkdtempSync(join(tmpdir(), "pal-handoff-"));
 const entry = join(tmp, "fixture.ts"), script = join(tmp, "storage.js");
 const app = process.env.QUEST_URL || "http://127.0.0.1:8217/";
@@ -22,7 +23,7 @@ async function writer(ctx) {
     window.day = "palabra.quest.engage.v1";
     window.raw = (coins,belt=1) => ({gender:"girl",stars:{},plays:{},last:{},stage:1,route:0,coins,gear:{belt}});
     Storage.prototype.setItem = function(k,v) {
-      if (k.endsWith(key)) throw new DOMException("full","QuotaExceededError");
+      if (!window.room && k.endsWith(key)) throw new DOMException("full","QuotaExceededError");
       return orig.call(this,k,v);
     };
     await keep.recover();
@@ -54,6 +55,7 @@ try {
           console.log(ok?"ok":"BAD",name,i,label,JSON.stringify(actual));
           if(!ok)process.exitCode=1;
         };
+        await pendingEvents(fresh,writer,check);
         const ctx = await fresh();
         const a = await writer(ctx);
         await a.evaluate(async()=>{

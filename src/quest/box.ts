@@ -97,7 +97,8 @@ export function after<T>(r: IDBRequest<T>, go: (v: T) => void): void {
   r.onsuccess = () => { try { go(r.result); } catch { try { r.transaction?.abort(); } catch { /* it is over already */ } } };
 }
 let line: Promise<unknown> = Promise.resolve(), full: (() => void) | null = null, refused = false, told = false;
-const queued = new Set<string>();
+// A queued single-key move must never pick up one part of a later group.
+const queued = new Map<string, { value: string | undefined }>();
 /** Everything that lies in the second room has been read in this visit: only then may something there be written over without a look at it. */
 let read = false;
 /** Short and good enough to tell two entries apart. */
@@ -110,9 +111,12 @@ export function rules(kid: typeof kidOf, ok: typeof may, committed: typeof store
 }
 /** Brings the second room up to date with `over`; several changes of one entry in a row are one step. */
 function move(k: string, again = 0): void {
-  if (queued.has(k)) return; queued.add(k);
+  const prior = queued.get(k);
+  if (prior) { prior.value = over.get(k); return; }
+  const edit = { value: over.get(k) };
+  queued.set(k, edit);
   line = line.then(async () => {
-    queued.delete(k); const v = over.get(k), l = small(); let ok = false, there: string | null = null; try { there = l?.getItem(k) ?? null; } catch { /* */ }
+    queued.delete(k); const v = edit.value, l = small(); let ok = false, there: string | null = null; try { there = l?.getItem(k) ?? null; } catch { /* */ }
     if (!may(k)) return; // another window has gone on with this game
     await tx("readwrite", (o) => {
       if (v === undefined) { o.delete(SIGN + k); o.delete(WAS + k); return; }
@@ -121,7 +125,7 @@ function move(k: string, again = 0): void {
     }, (y) => { ok = y; }, 20000);
     if (ok && v !== undefined) stored([k]);
     try { if (ok && v !== undefined && over.has(k)) { if (l && l.getItem(k) === there) l.removeItem(k); l?.setItem(MORE, "01"); } } catch { /* not even one letter fits: then `fill` looks anyway */ }
-    if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.has(k)) move(k, again + 1); }, 4000 * (again + 1)); }
+    if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.get(k) === v) move(k, again + 1); }, 4000 * (again + 1)); }
   });
 }
 /** Drop the recovery note only when every part is durable. A newer event
@@ -147,20 +151,26 @@ export function clearWhenStored(noteKey: string, raw: string, entries: Map<strin
  * here too. Event callers need to read their own changes immediately. */
 export function bundle(entries: Map<string, string | null>, restore?: {
   kid: string | undefined; archive: (o: IDBObjectStore) => void;
+}, event?: {
+  current: () => boolean; finish: () => void; retryLocal: () => boolean;
 }, again = 0): Promise<boolean> {
   const l = small();
+  const current = () => (!event || event.current()) && [...entries.keys()].every(may);
   const failed = () => {
-    if (!restore) {
+    if (!restore && current()) {
+      // The local recovery note may fit again, even while the database
+      // is still unavailable. Retry it only after the transaction aborts.
+      if (event?.retryLocal()) { stored(entries.keys()); return true; }
       if (full && !told) { told = true; full(); } else refused = true;
       if (again < 5) window.setTimeout(() => {
-        if ([...entries].every(([k,v]) => over.get(k) === v && may(k))) void bundle(entries, undefined, again + 1);
+        if (current()) void bundle(entries, undefined, event, again + 1);
       }, 4000 * (again + 1));
     }
     return false;
   };
   if (!restore) for (const [k,v] of entries) if (v !== null) over.set(k,v);
   const task = line.then(async () => {
-    if ([...entries.keys()].some(k => !may(k))) return false;
+    if (!current()) return false;
     const wasEmpty = note() === "empty";
     try { if (wasEmpty) l?.setItem(MORE, "01"); } catch { return failed(); }
     const previous = new Map<string, string | null>();
@@ -191,6 +201,7 @@ export function bundle(entries: Map<string, string | null>, restore?: {
       }
       return failed();
     }
+    event?.finish();
     stored(entries.keys());
     for (const [k, v] of entries) {
       if (restore) { if (v === null) over.delete(k); else over.set(k, v); }
