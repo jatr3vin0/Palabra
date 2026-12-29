@@ -1,0 +1,8 @@
+{"view":"p","id":"defensor","actions":[{"action":"rescue","x":82,"y":418},{"action":"answer","x":74,"y":240}],"stockTap":[82,498],"answers":[true]}
+{"view":"p","id":"simon","actions":[{"action":"answer","x":110,"y":530},{"action":"answer","x":298,"y":426},{"action":"answer","x":181,"y":551}],"answers":[true,true,true]}
+{"view":"p","id":"gemas","actions":[{"action":"up"},{"action":"answer","x":75,"y":484},{"action":"down"},{"action":"down"},{"action":"answer","x":253,"y":484}],"answers":[true,true]}
+{"view":"p","id":"burbujas","actions":[{"action":"answer","x":294,"y":513},{"action":"shoot","x":197,"y":290},{"action":"shoot","x":197,"y":290},{"action":"answer","x":196,"y":513}],"answers":[true,true]}
+{"view":"l","id":"defensor","actions":[{"action":"rescue","x":282,"y":270},{"action":"answer","x":273,"y":141}],"stockTap":[282,279],"answers":[true]}
+{"view":"l","id":"simon","actions":[{"action":"answer","x":315,"y":268},{"action":"answer","x":528,"y":268},{"action":"answer","x":260,"y":231}],"answers":[true,true,true]}
+{"view":"l","id":"gemas","actions":[{"action":"up"},{"action":"answer","x":376,"y":294},{"action":"down"},{"action":"down"},{"action":"answer","x":478,"y":294}],"answers":[true,true]}
+{"view":"l","id":"burbujas","actions":[{"action":"answer","x":524,"y":292},{"action":"shoot","x":371,"y":142},{"action":"shoot","x":371,"y":142},{"action":"answer","x":524,"y":292}],"answers":[true,true]}
