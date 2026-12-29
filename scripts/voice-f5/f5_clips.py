@@ -90,6 +90,7 @@ LONE_VARIANTS = {"él": ["el.", "el", "éel.", "él, "], "buey": ["buéi", "bu e
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     t = re.sub(r"\bÉl\b", "El", t); t = re.sub(r"\b[ÁÉÍÓÚ]", lambda m: m.group(0).lower(), t)   # F5 stumbles over a CAPITAL with an accent: 15 of 79 lines with "Él" began "ol", "wes", "al"; of 677 with "El" only one (29 Dec)
+    t = re.sub(r"(^|[.!?…:]\s+)([«\"“¿¡]*)Y(?=\s+[^aeiouáéíóúhAEIOUÁÉÍÓÚH])", r"\1\2i", t)   # a line that begins with the lone capital "Y" came out as "o pasando", "yo Dios dijo" (9 of 10 such lines, 29 Dec)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
     t = re.sub(r"\b(?:J|G(?=[eiéí]))\w*", lambda m: m.group(0).lower(), t)   # A CAPITAL J or G makes F5 read the word as English ("Gira" -> "djira", "Justicia" -> "djusticia"; owner, 24 Dec). In lower case it is always right
     t = re.sub(r"c(?=[eiéí])|z", "s", t); t = re.sub(r"C(?=[eiéí])|Z", "S", t)   # Latin America: "cielo", "corazón" with an s; F5 otherwise lisps now and then like in Spain

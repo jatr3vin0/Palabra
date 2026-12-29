@@ -62,7 +62,7 @@ function trial({ id, level, skill, knows, seed, lag, explicit }) {
     previous = -1,
     revealed = false,
     paid = -1;
-  let cues=0;
+  let cues=0, tapped=0;
   let frames = 0,
     correctFrames = 0,
     driving = 0;
@@ -106,7 +106,11 @@ function trial({ id, level, skill, knows, seed, lag, explicit }) {
     }
     if (id === "flipper") {
       if (skill === "tap" || (skill === "cue" && (state.tapCue || cues))) {
+        // A flip by hand takes the tapped picture back (the player changed the plan). The game then shows the tapping finger
+        // again, and the player taps again. Without this line one seed in a few runs went on flipping too late for ever (29 Dec 2026).
+        if (driving && skill === "cue" && state.tapCue && c.t - tapped >= 2.5) driving = 0;
         if (!driving && c.t - at >= lag) {
+          tapped = c.t;
           draw();
           cues++;
           const pt = pictures.get(board.options[choice]);

@@ -362,6 +362,7 @@
   "campfire-40": 13,
   "chest-look": 4,
   "clock": 6,
+  "dark-page": 12,
   "exam-look": 4,
   "first-minutes": 17,
   "full-phone": 20,
@@ -600,6 +601,7 @@
   "road-9-l": 1,
   "road-9-p": 1,
   "road-bar": 33972,
+  "road-monkey": 40,
   "rules-w3": 1,
   "save-heal": 1,
   "screens-l": 85,
@@ -671,8 +673,7 @@
   "way-out": 330,
   "wild-fingers": 4,
   "wire-retry": 3,
-  "words": 5000,
-  "road-monkey": 40
+  "words": 5000
  },
  "seconds": {
   "after-the-end": 2,
@@ -693,6 +694,7 @@
   "campfire-40": 21,
   "chest-look": 199,
   "clock": 43,
+  "dark-page": 129,
   "exam-look": 89,
   "family-year-A": 9000,
   "family-year-B": 9000,
@@ -924,6 +926,7 @@
   "road-9-l": 10,
   "road-9-p": 11,
   "road-bar": 1,
+  "road-monkey": 900,
   "rules-w3": 0,
   "save-heal": 0,
   "screens-l": 160,
@@ -995,8 +998,7 @@
   "way-out": 223,
   "wild-fingers": 270,
   "wire-retry": 28,
-  "words": 0,
-  "road-monkey": 900
+  "words": 0
  },
  "chromiumOnly": {}
 }
