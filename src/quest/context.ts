@@ -31,6 +31,23 @@ const uses: Record<string, Reading[]> = {
   este: [[/(^| )este (?!de |del )/, "this"]],
   cuarto: [[/cuarto mes/, "fourth"]],
   plancha: [[/plancha los pantalones/, "irons (verb)"]],
+  // Final review, 29 Dec 2026: found by looking at the pictures of all 322 sentences ("El pico está nevado" showed a pickaxe).
+  flota: [[/dirigible flota/, "floats", "flotar"]],
+  caramelo: [[/flan tiene caramelo/, "caramel"]],
+  limpio: [[/limpio el piso/, "I clean", "limpiar"], [/cielo está limpio/, "clear"]],
+  pico: [[/pico está nevado/, "peak"]],
+  departamento: [[/jefe de mi departamento/, "department"]],
+  botón: [[/pulsar el botón/, "button (to press)"]],
+  himno: [[/himno cristiano/, "hymn"]],
+  solo: [[/era solo cuestión/, "only, just"]],
+  chico: [[/cuando era chico/, "little"]],
+  toma: [[/toma su biberón/, "drinks", "beber"]],
+  hecho: [[/está hecho de/, "made"]],
+  menos: [[/todo menos seguro/, "but, except"]],
+  tarde: [[/esta tarde/, "afternoon"]],
+  razón: [[/tiene razón/, "right"]],
+  bien: [[/bien simple/, "really"]],
+  llano: [[/terreno es llano/, "flat"]],
 };
 const forms = new Map<Reading, Word>();
 export function contextualForm(line: string, token: string): Word | undefined {

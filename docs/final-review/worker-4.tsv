@@ -1,0 +1,41 @@
+id	severity	finding	fix	key
+W4-01	Critical	Second store answers late once: 400 words become 1	Three answers (there, not there, not known) in box.ts; a game that began blind is compared at the next start, the richer one wins. Same for rewards, save, PIN, all four players	late-store
+W4-02	Critical	Advanced child treated as new; copies overwritten by the empty game	A page "your progress is saved, the phone does not answer yet" instead of the title page; a much richer copy moves aside, it is never overwritten	late-store
+W4-03	Critical	One damaged field: dark page at every start	heal.ts checks every field of save, words, rewards and diary and takes only the bad part from the copy; Wait.tsx Safe around the app	w4-3
+W4-04	High	Update half uploaded or half loaded: dark page	sw.js never shows or keeps a page whose program is missing; quest.html shows a sign with a button and goes on trying	w4-4
+W4-05	High	Old program runs again without signal, over the newer save	Own build first, then the newest	w4-5
+W4-06	High	Two windows on a full phone: coins and sword lost	Each window looks before every write whether another one has written (familia.win…); covers rewards too	stale-write
+W4-07	High	Unlimited daily gifts by turning the clock	Each date has one gift (visits)	clock-gifts
+W4-08	High	Eight evenings with a wrong clock push out all real copies	Future dates are counted for themselves	w4-8
+W4-09	High	Daily limit avoided by "new player", an older window, or never closing the app	Rules belong to the phone like the PIN; the limit is looked at on every return to the map; games he left count too; a limit set in another window counts at once	w4-9
+W4-10	High	The list of recordings fails once: silent for the whole visit	Asked again after 1, 3, 10, 30 s, on reconnecting and at the next word	w4-10
+W4-11	Medium	Question by ear without its recording: no way to know the word	After 3 s the word is written under the loudspeaker; not counted as hearing, no extra questions	w4-11
+W4-12	Medium	Armor from the 7th day or a full set never arrives	One account for all sources (gearDue/gearGot)	gear-owed
+W4-13	Medium	Camp chest lost when he leaves the game	The chest is owed in the same write	camp-chest
+W4-14	Medium	Former child's copies offered to the new child as his own	Every game has a name of its own; former copies are marked with that child's animal	w4-14
+W4-15	Medium	Erased progress returns	A mark is written first and honoured at the next start	w4-15
+W4-16	Medium	Up to 12 s without any sign while pictures load	At most 6 s; a waiting sign and ✕ after 0.5 s; a late picture still replaces the word	w4-16
+W4-17	Medium	Four players with 5,000 words do not fit	With 1 repaired the overflow is safe	w4-17
+W4-18	Medium	No room for the new cache: old program at every start	Answer first, store on the side; oldest pictures make room	no-room-update
+W4-19	Medium	Golden hour lasts a year; weeks in a row lost	Never longer than one golden hour; weeks come back with the real day	w4-19
+W4-20	Medium	Damaged rewards or armor: pages do not open	As 3; the miles are divided	w4-20
+W4-21	Low	A reward is written in steps; death in between gives half or double	atomic() in keep.ts: a note first, carried out at the next start	w4-21
+W4-22	Low	Bread is gone although nothing was played	Eaten with the first answer	w4-22
+W4-23	Low	Older window shows old numbers; two new children share a place	The older window loads itself again; the place is taken only if still free	old-window
+W4-24	Low	Paintings of every game stay in memory	Above 150 MB, paintings not used since the last map are given back	w4-24
+W4-25	Low	PIN: no pause after wrong tries	Five wrong: one minute, also after closing the game	w4-25
+W4-S1	Low	Owed chests were replaced instead of added	One owner of the list	w4-S1
+W4-S2	Low	Death between the move into the second store and the removal lets the older entry win	A note says what lay there at the move	w4-S2
+W4-S3	Low	A picture sheet that failed twice was given up for the visit	Asked again with a growing pause	w4-S3
+W4-S4	Low	Armory opened sideways over a running road drew nothing (test hook only)	Smallest size	w4-S4
+W4-C01	Medium	Existing check clock.cjs said "all right" when it was not: blind to unlimited gifts	four turns of the clock, one gift at most	blind-check-clock.cjs
+W4-C02	Medium	Existing check players.cjs said "all right" when it was not: blind to foreign armor in a save	compares armor too	blind-check-players.cjs
+W4-C03	Medium	Existing check helping-hand.cjs said "all right" when it was not: blind to everything: always code 0	code 1	blind-check-helping-hand.cjs
+W4-C04	Medium	Existing check dark-page.cjs said "all right" when it was not: blind to everything: always code 0	code 1	blind-check-dark-page.cjs
+W4-C05	Medium	Existing check memory.cjs said "all right" when it was not: blind to endless growth, games that never started	a limit; games start the way a child starts them	blind-check-memory.cjs
+W4-C06	Medium	Existing check pwa.cjs said "all right" when it was not: blind to everything: always code 0. It had 3 failures nobody saw: 2 from the test hook, 1 from random words	code 1; same words both times	blind-check-pwa.cjs
+W4-C07	Medium	Existing check silent-lesson.cjs said "all right" when it was not: blind to a game without any voice; a case name that does not exist	"sound as usual" must really sound	blind-check-silent-lesson.cjs
+W4-C08	Medium	Existing check full-phone.cjs said "all right" when it was not: blind to a browser that is not installed	says "NOT CHECKED" and fails; ENGINES=chromium for one browser	blind-check-full-phone.cjs
+W4-C09	Medium	Existing check sim-engine.ts said "all right" when it was not: blind to everything: it stopped at its first line	runs; see "What remains"	blind-check-sim-engine.ts
+W4-C10	Medium	Existing check family/network.cjs said "all right" when it was not: blind to no pass or fail	code 1 when something is lost or not proven	blind-check-family/network.cjs
+W4-C11	Medium	Existing check family/earned.cjs said "all right" when it was not: blind to no pass or fail	code 1 when something is lost or not proven	blind-check-family/earned.cjs

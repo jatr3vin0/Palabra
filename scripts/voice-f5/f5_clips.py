@@ -275,7 +275,21 @@ for idx, (v, text, f) in enumerate(jobs):
             need = 0.5 if len(norm(txt)) <= 3 else 0.85 if len(norm(txt)) <= 8 else 0.92  # strict: a stray extra sound ("fro muy bien") must fail
             if best[0] >= need: ok = True; break
         return ok, best[0], best[1], tries
-    if len(text) > a.max_chars:  # long passage: speak it sentence by sentence (F5 drifts on long input), verify every piece, then join with short pauses
+    if re.search(r"(^|\s)…\s", text) and len(text) <= a.max_chars:   # a line with a word left out ("David … pan en casa."): F5 filled the hole with a stray vowel (worker 1, 29 Dec 2026). Each side is said by itself, with 0.7 s of real silence between
+        sides = [x.strip() for x in re.split(r"(?:^|\s)…\s", text)]; oks = []; scs = []; hs = []; tries = 0; lst = outp + ".list.txt"; still = outp + ".still.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.7", "-b:a", "64k", still], check=True); pieces = []
+        for i, part in enumerate(sides):
+            if i: pieces.append(still)
+            if not part: continue
+            pd = outp + f".part{i}.mp3"; near = lambda: sorted([p for p in LONE_POOL if fold(p) != fold(part)], key=lambda p: -difflib.SequenceMatcher(None, p, part.lower()).ratio())[:12]
+            if a.lone and " " not in part.strip(): r = lone_word(part.strip(".,").lower(), pd, max(0.6, 0.19 + 0.064 * len(part)), near()); r = (r[0], r[1], r[2], r[3])
+            else: r = render(part if i == len(sides) - 1 else part + ",", max(0.6, 0.075 * len(part)), pd, False)
+            oks.append(r[0]); scs.append(r[1]); hs.append(r[2]); tries += r[3]; pieces.append(pd)
+        ok = all(oks); best = (min(scs), " | ".join(hs)); open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in pieces))
+        if ok: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-ac", "1", "-ar", "24000", "-b:a", "64k", outp], check=True)
+        for x in {*pieces, lst}:
+            if os.path.exists(x): os.remove(x)
+    elif len(text) > a.max_chars:  # long passage: speak it sentence by sentence (F5 drifts on long input), verify every piece, then join with short pauses
         parts = chunks(text, a.max_chars); oks = []; scs = []; hs = []; tries = 0; pieces = []
         for i, part in enumerate(parts):
             pd = outp + f".part{i}.mp3"

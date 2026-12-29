@@ -12,10 +12,10 @@ have = set(json.load(open(f"{R}/public/voice-clips/manifest.json"))["clips"]["na
 SAID = {l[0]: l[1:] for l in lines(f"{H}/word-check-answers.txt")} if os.path.exists(f"{H}/word-check-answers.txt") else {}
 sys.path.insert(0, f"{R}/scripts/pics"); import looked; LOOKED = looked.table()
 MEET = {x for p in json.loads(subprocess.run(["bun", f"{H}/pairs.ts"], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])["meet"] for x in p.split("/")}
-done, wait, left = collections.Counter(), [], []
+done, wait, left = collections.Counter(), [], []; state = {}
 for r in rows:
     w = vocab.get(r["id"]) or byes.get(r["word"]); k = r["kind"]; key = f'{r["word"]}/{k}'; ok = False
-    if key in SAID: done["answered by hand"] += 1; continue
+    if key in SAID: done["answered by hand"] += 1; state[key] = "ok"; continue
     if k == "Sentence":
         now = {s["es"] for s in more.get(r["word"], [])} | ({best[r["word"]]["es"]} if r["word"] in best else set()); eng = {s["en"] for s in more.get(r["word"], [])} | ({best[r["word"]]["en"]} if r["word"] in best else set())
         f = fix.get(r["word"])
@@ -29,3 +29,9 @@ for r in rows:
     else: left.append((key, r["fault"][:150], r["fix"][:150]))
 print("done", dict(done), "=", sum(done.values()), "of", len(rows)); print("waiting for a recording", len(wait), "of these in the batch", sum(x[2] for x in wait)); print("OPEN", len(left))
 for x in left: print("  ", " | ".join(x))
+if "--strict" in sys.argv and (left or wait): sys.exit(1)
+if "--tsv" in sys.argv:   # for docs/FINAL-REVIEW.md: every finding with its state today
+    w_, l_ = {x[0] for x in wait}, {x[0] for x in left}
+    with open(sys.argv[sys.argv.index("--tsv") + 1], "w", encoding="utf8") as o:
+        o.write("word\tkind\tid\tseverity\tfault\tstate\n")
+        for r in rows: k = f'{r["word"]}/{r["kind"]}'; o.write("\t".join([r["word"], r["kind"], r["id"], r["severity"], r["fault"].replace("\t", " "), "waits" if k in w_ else "OPEN" if k in l_ else "ok"]) + "\n")

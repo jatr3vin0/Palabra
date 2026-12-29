@@ -1,0 +1,1046 @@
+id	found by	severity	verdict	underlying problem	finding	proof
+W1-T01	Worker 1	High	UNVERIFIED	word-sense	«Agáchate bajo el tronco.»: "bajo" was taken for "short (in height)" instead of "under"	
+W1-T02	Worker 1	High	UNVERIFIED	word-sense	«Cuenta hasta diez.»: "cuenta" was taken for "bill, account" instead of "count!"	
+W1-T03	Worker 1	High	UNVERIFIED	word-sense	«Tira el dado.»: "tira" was taken for "strip" instead of "roll!"	
+W1-T04	Worker 1	High	UNVERIFIED	word-sense	«Juego con mi balero.»: "juego" was taken for "game" instead of "I play"	
+W1-T05	Worker 1	High	UNVERIFIED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "lleva" was taken for "carry it!" instead of "has been"	
+W1-T06	Worker 1	High	UNVERIFIED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "tiempo" was taken for "weather" instead of "time"	
+W1-T07	Worker 1	High	UNVERIFIED	word-sense	«Era solo cuestión de tiempo.»: "tiempo" was taken for "weather" instead of "time"	
+W1-T08	Worker 1	High	UNVERIFIED	word-sense	«Es mi trabajo de tiempo completo.»: "tiempo" was taken for "weather" instead of "time"	
+W1-T09	Worker 1	High	UNVERIFIED	word-sense	«Desayuno chilaquiles con huevo.»: "desayuno" was taken for "breakfast" instead of "I have breakfast"	
+W1-T10	Worker 1	High	UNVERIFIED	word-sense	«¿Quién compra este tipo de arte?»: "compra" was taken for "purchase" instead of "buys"	
+W1-T11	Worker 1	High	UNVERIFIED	word-sense	«Mi tío toca el acordeón.»: "toca" was taken for "touch!" instead of "plays an instrument"	
+W1-T12	Worker 1	High	UNVERIFIED	word-sense	«Ella toca el clarinete.»: "toca" was taken for "touch!" instead of "plays an instrument"	
+W1-T13	Worker 1	High	UNVERIFIED	word-sense	«¿Dónde pago el gas?»: "pago" was taken for "payment" instead of "I pay"	
+W1-T14	Worker 1	High	UNVERIFIED	word-sense	«Tu agujeta está suelta.»: "suelta" was taken for "let go!" instead of "loose"	
+W1-T15	Worker 1	High	UNVERIFIED	word-sense	«No hay lugar como el hogar.»: "como" was taken for "I eat" instead of "like"	
+W1-T16	Worker 1	High	UNVERIFIED	word-sense	«El amor es como el oxígeno.»: "como" was taken for "I eat" instead of "like"	
+W1-T17	Worker 1	High	UNVERIFIED	word-sense	«Marca mi número.»: "marca" was taken for "brand, mark" instead of "dial!"	
+W1-T18	Worker 1	High	UNVERIFIED	word-sense	«El viernes recibo mi paga.»: "recibo" was taken for "receipt" instead of "I receive"	
+W1-T19	Worker 1	High	UNVERIFIED	word-sense	«Mi mamá cocina el chayote.»: "cocina" was taken for "kitchen" instead of "cooks"	
+W1-T20	Worker 1	High	UNVERIFIED	word-sense	«Mi papá cocina con mandil.»: "cocina" was taken for "kitchen" instead of "cooks"	
+W1-T21	Worker 1	High	UNVERIFIED	word-sense	«No quiero que entre en pánico.»: "entre" was taken for "between" instead of "enter, subjunctive"	
+W1-T22	Worker 1	High	UNVERIFIED	word-sense	«Este tamal está muy rico.»: "rico" was taken for "rich" instead of "delicious"	
+W1-T23	Worker 1	High	UNVERIFIED	word-sense	«Prueba esta salsa.»: "prueba" was taken for "test, proof" instead of "taste!"	
+W1-T24	Worker 1	High	UNVERIFIED	word-sense	«El vaquero lanza su lazo.»: "lanza" was taken for "spear" instead of "throws, shoots out"	
+W1-T25	Worker 1	High	UNVERIFIED	word-sense	«El géiser lanza agua caliente.»: "lanza" was taken for "spear" instead of "throws, shoots out"	
+W1-T26	Worker 1	High	UNVERIFIED	word-sense	«El pez dorado está vivo.»: "vivo" was taken for "I live" instead of "alive"	
+W1-T27	Worker 1	High	UNVERIFIED	word-sense	«Suelo tomar postre después de cenar.»: "suelo" was taken for "floor" instead of "I usually"	
+W1-T28	Worker 1	High	UNVERIFIED	word-sense	«Por favor, paga al cajero.»: "paga" was taken for "pay, wages" instead of "pay!"	
+W1-T29	Worker 1	High	UNVERIFIED	word-sense	«Este delgado libro es mío.»: "este" was taken for "east" instead of "this"	
+W1-T30	Worker 1	High	UNVERIFIED	word-sense	«Este juego es difícil.»: "este" was taken for "east" instead of "this"	
+W1-T31	Worker 1	High	UNVERIFIED	word-sense	«Este muro está muy frío.»: "este" was taken for "east" instead of "this"	
+W1-T32	Worker 1	High	UNVERIFIED	word-sense	«Este pan es barato.»: "este" was taken for "east" instead of "this"	
+W1-T33	Worker 1	High	UNVERIFIED	word-sense	«¿Quién compra este tipo de arte?»: "este" was taken for "east" instead of "this"	
+W1-T34	Worker 1	High	UNVERIFIED	word-sense	«Este café está demasiado amargo.»: "este" was taken for "east" instead of "this"	
+W1-T35	Worker 1	High	UNVERIFIED	word-sense	«Este libro es muy pesado.»: "este" was taken for "east" instead of "this"	
+W1-T36	Worker 1	High	UNVERIFIED	word-sense	«Este problema es de gran importancia.»: "este" was taken for "east" instead of "this"	
+W1-T37	Worker 1	High	UNVERIFIED	word-sense	«Este tamal está muy rico.»: "este" was taken for "east" instead of "this"	
+W1-T38	Worker 1	High	UNVERIFIED	word-sense	«Este whisky es muy fuerte.»: "este" was taken for "east" instead of "this"	
+W1-T39	Worker 1	High	UNVERIFIED	word-sense	«Este libro es muy grueso.»: "este" was taken for "east" instead of "this"	
+W1-T40	Worker 1	High	UNVERIFIED	word-sense	«Este panqué es de plátano.»: "este" was taken for "east" instead of "this"	
+W1-T41	Worker 1	High	UNVERIFIED	word-sense	«Este colchón es muy duro.»: "este" was taken for "east" instead of "this"	
+W1-T42	Worker 1	High	UNVERIFIED	word-sense	«Este suéter verde es muy bonito.»: "este" was taken for "east" instead of "this"	
+W1-T43	Worker 1	High	UNVERIFIED	word-sense	«En este edificio no vive nadie.»: "este" was taken for "east" instead of "this"	
+W1-T44	Worker 1	High	UNVERIFIED	word-sense	«Es seguro patinar en este lago.»: "este" was taken for "east" instead of "this"	
+W1-T45	Worker 1	High	UNVERIFIED	word-sense	«Este es mi escondite secreto.»: "este" was taken for "east" instead of "this"	
+W1-G01	Worker 1	High	UNVERIFIED	word-sense	«El cuarto mes se llama abril.»: under "El cuarto" stood "the room" instead of "the fourth"	
+W1-G02	Worker 1	High	UNVERIFIED	word-sense	«El cuarto mes se llama abril.»: under "se llama" stood "itself call" instead of "is called"	
+W1-G03	Worker 1	High	UNVERIFIED	word-sense	«Ella no significa nada para él.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G04	Worker 1	High	UNVERIFIED	word-sense	«Sé que está en mi corazón.»: under "Sé" stood "be" instead of "I know"	
+W1-G05	Worker 1	High	UNVERIFIED	word-sense	«Parece no haber duda sobre eso.»: under "sobre eso." stood "over" instead of "about"	
+W1-G06	Worker 1	High	UNVERIFIED	word-sense	«Añade más sal a la sopa.»: under "más sal" stood "more go out" instead of "more salt"	
+W1-G07	Worker 1	High	UNVERIFIED	word-sense	«No sé cuáles son sus intenciones.»: under "No sé" stood "no be" instead of "I do not know"	
+W1-G08	Worker 1	High	UNVERIFIED	word-sense	«Un arco no sirve de nada sin flechas.»: under "de nada" stood "you're welcome" instead of "no use (no sirve de nada)"	
+W1-G09	Worker 1	High	UNVERIFIED	word-sense	«No soy nada más que un pobre campesino.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G10	Worker 1	High	UNVERIFIED	word-sense	«No hay nada romántico entre nosotros.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G11	Worker 1	High	UNVERIFIED	word-sense	«No sé cómo expresar mi gratitud.»: under "No sé" stood "no be" instead of "I do not know"	
+W1-G12	Worker 1	High	UNVERIFIED	word-sense	«Tuve una pesadilla sobre vampiros.»: under "sobre vampiros." stood "over" instead of "about"	
+W1-G13	Worker 1	High	UNVERIFIED	word-sense	«No sé cuánto cuesta esta motocicleta.»: under "No sé" stood "no be" instead of "I do not know"	
+W1-G14	Worker 1	High	UNVERIFIED	word-sense	«Todo el mundo comentó sobre su nuevo peinado.»: under "sobre su nuevo" stood "over its new" instead of "about"	
+W1-G15	Worker 1	High	UNVERIFIED	word-sense	«Nada es más importante que la empatía.»: under "Nada" stood "swim" instead of "nothing / not at all"	
+W1-G16	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "No sé" stood "no be" instead of "I do not know"	
+W1-G17	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G18	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "sobre el ballet." stood "over the ballet" instead of "about"	
+W1-G19	Worker 1	High	UNVERIFIED	word-sense	«No sé nada de geología.»: under "No sé" stood "no be" instead of "I do not know"	
+W1-G20	Worker 1	High	UNVERIFIED	word-sense	«No sé nada de geología.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G21	Worker 1	High	UNVERIFIED	word-sense	«Sé que voy a lamentar esto.»: under "Sé" stood "be" instead of "I know"	
+W1-G22	Worker 1	High	UNVERIFIED	word-sense	«No hay nada en el refrigerador.»: under "nada" stood "swim" instead of "nothing / not at all"	
+W1-G23	Worker 1	High	UNVERIFIED	word-sense	«¿Cómo se llama tu perro?»: under "se llama" stood "itself call" instead of "is called"	
+W1-N01	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "biblia" was written with a small letter	
+W1-N02	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "vaticano" was written with a small letter	
+W1-N03	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "moisés" was written with a small letter	
+W1-N04	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "buda" was written with a small letter	
+W1-N05	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "hércules" was written with a small letter	
+W1-N06	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "calvario" was written with a small letter	
+W1-N07	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "nochebuena" was written with a small letter	
+W1-N08	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "venus" was written with a small letter	
+W1-N09	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "napoleón" was written with a small letter	
+W1-N10	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "escocia" was written with a small letter	
+W1-S1	Worker 1	High	UNVERIFIED	word:carro	carro: a car with the word cart	
+W1-S2	Worker 1	High	UNVERIFIED	word:castano	castaño: a chestnut beside brown hair	
+W1-X1	Worker 1	High	UNVERIFIED	exam-old-examples	A2-28: the exam still taught «Dos opiniones son mejor que una»	
+W1-X2	Worker 1	High	UNVERIFIED	exam-old-examples	A2-29: the exam sentence did not agree with the lesson	
+W1-X3	Worker 1	High	UNVERIFIED	exam-old-examples	B1-6: an old example with another meaning	
+W1-X4	Worker 1	High	UNVERIFIED	exam-old-examples	B2-30: hearing the verb plancha gave credit to the noun	
+W1-P001	Worker 1	Medium	UNVERIFIED	pic:doble	Picture of "doble": taken for "ice-cream"	
+W1-P002	Worker 1	Medium	UNVERIFIED	pic:duplicar	Picture of "duplicar": taken for "bigger"	
+W1-P003	Worker 1	Medium	UNVERIFIED	pic:quinta	Picture of "quinta": taken for "first"	
+W1-P004	Worker 1	Medium	UNVERIFIED	pic:quinto	Picture of "quinto": taken for "first"	
+W1-P005	Worker 1	Medium	UNVERIFIED	pic:docena	Picture of "docena": taken for "dozen"	
+W1-P006	Worker 1	Medium	UNVERIFIED	pic:ciento	Picture of "ciento": taken for "hundred"	
+W1-P007	Worker 1	Medium	UNVERIFIED	pic:dar_la_mano	Picture of "dar la mano": taken for "rescue"	
+W1-P008	Worker 1	Medium	UNVERIFIED	pic:paga	Picture of "paga": taken for "pay"	
+W1-P009	Worker 1	Medium	OUTSTANDING ASSET	pic:denso	Picture of "denso": taken for "woods"; wanted: Same grove sparse then tightly packed	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P010	Worker 1	Medium	OUTSTANDING ASSET	pic:nadie	Picture of "nadie": taken for "no-seating"; wanted: Empty chairs opposite identical occupied row without prohibition	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P011	Worker 1	Medium	OUTSTANDING ASSET	pic:retirado	Picture of "retirado": taken for "fisherman"; wanted: Split retired worker leaving desk and fishing beside pension calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P012	Worker 1	Medium	OUTSTANDING ASSET	pic:prado	Picture of "prado": taken for "sheep"; wanted: Wide grassy meadow with wildflowers and no animals	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P013	Worker 1	Medium	OUTSTANDING ASSET	pic:medicacion	Picture of "medicación": taken for "bedside"; wanted: Close medicine spoon and dose bottle alone	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P014	Worker 1	Medium	OUTSTANDING ASSET	pic:sorteo	Picture of "sorteo": taken for "deposit"; wanted: Draw one ticket from mixed tickets before waiting children	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P015	Worker 1	Medium	OUTSTANDING ASSET	pic:emigrar	Picture of "emigrar": taken for "travel"; wanted: Family moving household cases from old home onto departing ship	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P016	Worker 1	Medium	OUTSTANDING ASSET	pic:apostol	Picture of "apóstol": taken for "saint"; wanted: Disciple leaving nets to follow Jesus with other disciples	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P017	Worker 1	Medium	OUTSTANDING ASSET	pic:bonito	Picture of "bonito": taken for "music-box"; wanted: Pair plain and ornamented boxes with admiring eyes on decorated one	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P018	Worker 1	Medium	OUTSTANDING ASSET	pic:geologia	Picture of "geología": taken for "dig"; wanted: Geologist comparing rock samples to exposed strata	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P019	Worker 1	Medium	OUTSTANDING ASSET	pic:vecina	Picture of "vecina": taken for "cake"; wanted: Two women greeting across adjoining yard fence with two homes	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P020	Worker 1	Medium	OUTSTANDING ASSET	pic:real	Picture of "real": taken for "throne"; wanted: Crowned ruler on throne for royal only	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P021	Worker 1	Medium	OUTSTANDING ASSET	pic:latin	Picture of "latín": taken for "Rome"; wanted: Replace SPQR with a contextual Latin lesson and paired translation	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P022	Worker 1	Medium	OUTSTANDING ASSET	pic:planear	Picture of "planear": taken for "geography"; wanted: Child adding itinerary stops to calendar beside suitcase	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P023	Worker 1	Medium	OUTSTANDING ASSET	pic:psiquiatra	Picture of "psiquiatra": taken for "psychologist"; wanted: Medical specialist discussing mood chart and treatment in clinic	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P024	Worker 1	Medium	OUTSTANDING ASSET	pic:por_favor	Picture of "por favor": taken for "pray"; wanted: Child requesting water with outstretched hands toward pitcher	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P025	Worker 1	Medium	OUTSTANDING ASSET	pic:volvio	Picture of "volvió": taken for "visit"; wanted: Show child leaving house then retracing steps to same door	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P026	Worker 1	Medium	OUTSTANDING ASSET	pic:olmo	Picture of "olmo": taken for "tree"; wanted: Close serrated asymmetric elm leaf and winged seed beside tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P027	Worker 1	Medium	OUTSTANDING ASSET	pic:apostar	Picture of "apostar": taken for "snails"; wanted: Two players stake counters on a race before it begins	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P028	Worker 1	Medium	OUTSTANDING ASSET	pic:burlar	Picture of "burlar": taken for "bullfight"; wanted: Runner sidestepping an incoming ball for dodge	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P029	Worker 1	Medium	OUTSTANDING ASSET	pic:coronel	Picture of "coronel": taken for "general"; wanted: Colonel with clear Mexican rank insignia plus rank comparison	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P030	Worker 1	Medium	OUTSTANDING ASSET	pic:afilado	Picture of "afilado": taken for "cut"; wanted: Knife slicing paper cleanly beside blunt knife tearing it	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P031	Worker 1	High	FIXED DURING FINAL REVIEW	pic:casi	Picture of "casi": taken for "target"; wanted: Dart just outside bullseye with enlarged gap	arrow in the ring beside the red centre, boy: almost
+W1-P032	Worker 1	Medium	OUTSTANDING ASSET	pic:liquido	Picture of "líquido": taken for "chemistry"; wanted: Pour water between differently shaped clear vessels	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P033	Worker 1	Medium	OUTSTANDING ASSET	pic:andar	Picture of "andar": taken for "elderly"; wanted: Walker mid-stride on path with trailing prints	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P034	Worker 1	Medium	OUTSTANDING ASSET	pic:jugada	Picture of "jugada": taken for "throw"; wanted: One pass and shot in a match	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P035	Worker 1	Medium	OUTSTANDING ASSET	pic:tragedia	Picture of "tragedia": taken for "sad"; wanted: Stage scene of loss beside tragic mask	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P036	Worker 1	Medium	OUTSTANDING ASSET	pic:inmigrante	Picture of "inmigrante": taken for "travel"; wanted: Traveler arriving at new home with cases and residency papers	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P037	Worker 1	Medium	OUTSTANDING ASSET	pic:vivienda	Picture of "vivienda": taken for "town"; wanted: Several occupied homes without office buildings	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P038	Worker 1	Medium	OUTSTANDING ASSET	pic:orden	Picture of "orden": taken for "tools"; wanted: Mixed tools becoming neatly arranged for orderliness	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P039	Worker 1	Medium	OUTSTANDING ASSET	pic:talon	Picture of "talón": taken for "ankle"; wanted: Highlight rear underside of foot below ankle	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P040	Worker 1	Medium	OUTSTANDING ASSET	pic:maritimo	Picture of "marítimo": taken for "waves"; wanted: Cargo ships in seaport with ocean route	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P041	Worker 1	Medium	OUTSTANDING ASSET	pic:esclavo	Picture of "esclavo": taken for "burden"; wanted: Historical scene showing captive forced to work under guard	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P042	Worker 1	Medium	OUTSTANDING ASSET	pic:tradicion	Picture of "tradición": taken for "dance"; wanted: Three generations sharing same annual dance	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P043	Worker 1	Medium	OUTSTANDING ASSET	pic:oceano	Picture of "océano": taken for "whale"; wanted: Sea to horizon with tiny ship and no whale	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P044	Worker 1	Medium	VERIFIED FIXED	pic:pais	Picture of "país": taken for "region"; wanted: Mexico on globe highlighted within borders	right beside its word (looked at large, all 138 of the list)
+W1-P045	Worker 1	Medium	OUTSTANDING ASSET	pic:gratitud	Picture of "gratitud": taken for "flower"; wanted: Receiver of flower thanking giver with hand over heart	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P046	Worker 1	Medium	OUTSTANDING ASSET	pic:predilecto	Picture of "predilecto": taken for "love"; wanted: Girl picking same bear from several toys on two occasions	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P047	Worker 1	Medium	OUTSTANDING ASSET	pic:pasajero	Picture of "pasajero": taken for "van"; wanted: Seated rider with ticket behind visible driver	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P048	Worker 1	Medium	OUTSTANDING ASSET	pic:palco	Picture of "palco": taken for "puppets"; wanted: Side balcony seats overlooking actors on stage	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P049	Worker 1	Medium	OUTSTANDING ASSET	pic:demostrar	Picture of "demostrar": taken for "butterfly"; wanted: Hands demonstrating how to tie a knot to observer	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P050	Worker 1	Medium	OUTSTANDING ASSET	pic:objeto	Picture of "objeto": taken for "table"; wanted: One isolated tangible object on otherwise empty tabletop	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P051	Worker 1	Medium	OUTSTANDING ASSET	pic:aplaudir	Picture of "aplaudir": taken for "audience"; wanted: Close clapping palms with motion lines	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P052	Worker 1	Medium	OUTSTANDING ASSET	pic:entero	Picture of "entero": taken for "missing"; wanted: Complete uncut pizza highlighted beside dim partial pizza	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P053	Worker 1	Medium	OUTSTANDING ASSET	pic:tejido	Picture of "tejido": taken for "loom"; wanted: Magnify interwoven cloth threads just off loom	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P054	Worker 1	Medium	OUTSTANDING ASSET	pic:palacio	Picture of "palacio": taken for "mosque"; wanted: Royal palace with throne and guards at entrance	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P055	Worker 1	Medium	OUTSTANDING ASSET	pic:abonar	Picture of "abonar": taken for "dig"; wanted: Scatter compost around green seedling	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P056	Worker 1	Medium	OUTSTANDING ASSET	pic:admirar	Picture of "admirar": taken for "firework"; wanted: Child gazing in admiration at finished sculpture	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P057	Worker 1	Medium	OUTSTANDING ASSET	pic:admiracion	Picture of "admiración": taken for "firework"; wanted: Applauding onlookers facing finished sculpture	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P058	Worker 1	Medium	OUTSTANDING ASSET	pic:agradecimiento	Picture of "agradecimiento": taken for "give"; wanted: Receiver thanking giver with hand over heart	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P059	Worker 1	Medium	OUTSTANDING ASSET	pic:chicharron	Picture of "chicharrón": taken for "walnut"; wanted: Airy curled pork rind with bubbles beside taco	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P060	Worker 1	Medium	OUTSTANDING ASSET	pic:consultorio	Picture of "consultorio": taken for "hospital"; wanted: Doctor consulting seated patient across desk without hospital bed	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P061	Worker 1	Medium	OUTSTANDING ASSET	pic:vio	Picture of "vio": taken for "spyglass"; wanted: Boy spotting bird then pointing back to sighting	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P062	Worker 1	Medium	OUTSTANDING ASSET	pic:nevada	Picture of "nevada": taken for "village"; wanted: Snowflakes visibly falling on village	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P063	Worker 1	Medium	OUTSTANDING ASSET	pic:ve	Picture of "ve": taken for "traffic-police"; wanted: Officer gesturing child onward along marked route	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P064	Worker 1	Medium	OUTSTANDING ASSET	pic:faja	Picture of "faja": taken for "waiter"; wanted: Isolate wide red sash wrapped around waist	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P065	Worker 1	Medium	OUTSTANDING ASSET	pic:siglo	Picture of "siglo": taken for "hundred"; wanted: Century timeline from 1900 to 2000 with changing city	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P066	Worker 1	Medium	OUTSTANDING ASSET	pic:gratuito	Picture of "gratuito": taken for "sell"; wanted: Vendor rejecting coins while handing out treats	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P067	Worker 1	Medium	OUTSTANDING ASSET	pic:euro	Picture of "euro": taken for "money"; wanted: Enlarge euro symbol on actual coin face	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P068	Worker 1	Medium	OUTSTANDING ASSET	pic:frenar	Picture of "frenar": taken for "carwash"; wanted: Brake pedal pressed beside car stopping before line	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P069	Worker 1	Medium	OUTSTANDING ASSET	pic:mio	Picture of "mío": taken for "hug"; wanted: Child pointing to self then own named schoolbag beside others	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P070	Worker 1	Medium	OUTSTANDING ASSET	pic:rebelde	Picture of "rebelde": taken for "angry"; wanted: Child openly defying posted rule and adult instruction	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P071	Worker 1	Medium	OUTSTANDING ASSET	pic:honesto	Picture of "honesto": taken for "greet"; wanted: Return found wallet intact to grateful owner	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P072	Worker 1	Medium	OUTSTANDING ASSET	pic:vida	Picture of "vida": taken for "baby"; wanted: Show tree life cycle seedling to full growth	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P073	Worker 1	Medium	OUTSTANDING ASSET	pic:fabricante	Picture of "fabricante": taken for "factory"; wanted: Toymaker assembling toys at factory bench	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P074	Worker 1	Medium	OUTSTANDING ASSET	pic:solucion	Picture of "solución": taken for "unlock"; wanted: Final puzzle piece snapping into difficult puzzle	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P075	Worker 1	Medium	OUTSTANDING ASSET	pic:anoche	Picture of "anoche": taken for "night"; wanted: Today marker one square after moon on calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P076	Worker 1	Medium	OUTSTANDING ASSET	pic:patron	Picture of "patrón": taken for "judge"; wanted: Manager assigning tasks to employees in shop	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P077	Worker 1	Medium	OUTSTANDING ASSET	pic:avergonzar	Picture of "avergonzar": taken for "hide"; wanted: Pointing crowd making child blush	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P078	Worker 1	Medium	OUTSTANDING ASSET	pic:confesion	Picture of "confesión": taken for "jail"; wanted: Clearly show priest and penitent in church confessional	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P079	Worker 1	Medium	OUTSTANDING ASSET	pic:reconciliar	Picture of "reconciliar": taken for "friends"; wanted: Same friends quarrelling then shaking hands	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P080	Worker 1	Medium	OUTSTANDING ASSET	pic:viola	Picture of "viola": taken for "violin"; wanted: Viola beside smaller violin with lowest string identified in lesson	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P081	Worker 1	Medium	OUTSTANDING ASSET	pic:vende	Picture of "vende": taken for "market"; wanted: Seller handing goods across counter for coins	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P082	Worker 1	Medium	OUTSTANDING ASSET	pic:casero	Picture of "casero": taken for "bake"; wanted: Home kitchen family cooking from scratch	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P083	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:modesto	Picture of "modesto": taken for "teach"; wanted: Child downplaying applause and sharing praise with peers	girl with a medal, eyes down, hand: please do not clap
+W1-P084	Worker 1	Medium	VERIFIED FIXED	pic:tio	Picture of "tío": taken for "father"; wanted: Mother beside brother connected to child through family tree	right beside its word (looked at large, all 138 of the list)
+W1-P085	Worker 1	Medium	OUTSTANDING ASSET	pic:muslo	Picture of "muslo": taken for "pocket"; wanted: Expose thigh and highlight area from hip to knee	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P086	Worker 1	Medium	OUTSTANDING ASSET	pic:atras	Picture of "atrás": taken for "left"; wanted: Child facing right stepping backwards along footprints	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P087	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:equivocarse	Picture of "equivocarse": taken for "missing"; wanted: Child placing wrong shape into sorter then noticing mismatch	boy, 2+2=5, red X
+W1-P088	Worker 1	Medium	OUTSTANDING ASSET	pic:mandarina	Picture of "mandarina": taken for "orange"; wanted: Small flattened mandarin with loose peel and segments beside orange	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P089	Worker 1	Medium	OUTSTANDING ASSET	pic:renta	Picture of "renta": taken for "sell"; wanted: Monthly calendar and repeated key payment for same apartment	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P090	Worker 1	Medium	OUTSTANDING ASSET	pic:herencia	Picture of "herencia": taken for "watch"; wanted: Family keepsake passing from deceased grandparent portrait to child	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P091	Worker 1	Medium	OUTSTANDING ASSET	pic:guapo	Picture of "guapo": taken for "vanity"; wanted: Neatly groomed smiling face with admiring peers without mirror	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P092	Worker 1	Medium	OUTSTANDING ASSET	pic:variado	Picture of "variado": taken for "chocolates"; wanted: Same food in several contrasting sizes shapes and colors	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P093	Worker 1	Medium	OUTSTANDING ASSET	pic:sucesor	Picture of "sucesor": taken for "race"; wanted: Outgoing captain handing armband to next captain	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P094	Worker 1	Medium	OUTSTANDING ASSET	pic:tienen	Picture of "tienen": taken for "balloons"; wanted: Group each holding own toy close	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P095	Worker 1	Medium	OUTSTANDING ASSET	pic:horizonte	Picture of "horizonte": taken for "sunrise"; wanted: Arrow at exact boundary of sea and sky away from sun	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P096	Worker 1	Medium	OUTSTANDING ASSET	pic:molesto	Picture of "molesto": taken for "insomnia"; wanted: Show bothersome buzzing fly beside annoyed awake child	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P097	Worker 1	Medium	OUTSTANDING ASSET	pic:pasada	Picture of "pasada": taken for "return"; wanted: Highlight previous week beside today on calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P098	Worker 1	Medium	OUTSTANDING ASSET	pic:trabajar	Picture of "trabajar": taken for "jobs"; wanted: Workers actively cooking repairing and treating patient	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P099	Worker 1	Medium	OUTSTANDING ASSET	pic:gobernante	Picture of "gobernante": taken for "lead"; wanted: Official presiding over public council	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P100	Worker 1	Medium	OUTSTANDING ASSET	pic:profesional	Picture of "profesional": taken for "businesswoman"; wanted: Trained worker performing specialist task with credentials	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P101	Worker 1	Medium	OUTSTANDING ASSET	pic:poster	Picture of "póster": taken for "room"; wanted: Zoom poster edge and thumbtacks while reducing room	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P102	Worker 1	Medium	OUTSTANDING ASSET	pic:imposible	Picture of "imposible": taken for "strong"; wanted: Rigid square that cannot enter round opening	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P103	Worker 1	Medium	OUTSTANDING ASSET	pic:incienso	Picture of "incienso": taken for "plunger"; wanted: Burning incense stick with trailing smoke beside censer	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P104	Worker 1	Medium	OUTSTANDING ASSET	pic:caiman	Picture of "caimán": taken for "crocodile"; wanted: Show wide U-shaped snout beside narrow crocodile snout	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P105	Worker 1	Medium	OUTSTANDING ASSET	pic:enriquecer	Picture of "enriquecer": taken for "invest"; wanted: Person adding resources to visibly improve a poor household	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P106	Worker 1	Medium	OUTSTANDING ASSET	pic:aqui	Picture of "aquí": taken for "target"; wanted: Child pointing at own feet on location pin	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P107	Worker 1	Medium	OUTSTANDING ASSET	pic:personaje	Picture of "personaje": taken for "story"; wanted: Highlight one figure emerging repeatedly from story panels	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P108	Worker 1	Medium	VERIFIED FIXED	pic:ustedes	Picture of "ustedes": taken for "point"; wanted: Speaker facing and pointing to group with all listeners highlighted	right beside its word (looked at large, all 138 of the list)
+W1-P109	Worker 1	Medium	OUTSTANDING ASSET	pic:dorada	Picture of "dorada": taken for "princess"; wanted: Metallic gold dress beside grey version and gold swatch	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P110	Worker 1	Medium	OUTSTANDING ASSET	pic:llano	Picture of "llano": taken for "tree"; wanted: Flat grassland to horizon without tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P111	Worker 1	Medium	OUTSTANDING ASSET	pic:ejemplo	Picture of "ejemplo": taken for "pass"; wanted: Teacher solving sample sum beside blank exercise	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P112	Worker 1	Medium	OUTSTANDING ASSET	pic:paciente	Picture of "paciente": taken for "fish"; wanted: Calm angler waiting through changing clock positions	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P113	Worker 1	Medium	VERIFIED FIXED	pic:redondo	Picture of "redondo": taken for "time"; wanted: Circle traced around ball coin and plate	right beside its word (looked at large, all 138 of the list)
+W1-P114	Worker 1	Medium	OUTSTANDING ASSET	pic:necio	Picture of "necio": taken for "branch"; wanted: Man sawing through branch he sits on with blade obvious	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P115	Worker 1	Medium	OUTSTANDING ASSET	pic:organizar	Picture of "organizar": taken for "trade"; wanted: Mixed toys sorted by shape into bins	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P116	Worker 1	Medium	VERIFIED FIXED	pic:esposo	Picture of "esposo": taken for "man"; wanted: Wedding rings and bride indicating groom	right beside its word (looked at large, all 138 of the list)
+W1-P117	Worker 1	Medium	OUTSTANDING ASSET	pic:novela	Picture of "novela": taken for "book"; wanted: Open illustrated narrative with same protagonists across pages	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P118	Worker 1	Medium	OUTSTANDING ASSET	pic:el_huesped	Picture of "el huésped": taken for "hotel"; wanted: Traveler accepting hotel key beside luggage	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P119	Worker 1	Medium	OUTSTANDING ASSET	pic:buey	Picture of "buey": taken for "bull"; wanted: Yoked ox pulling plow	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P120	Worker 1	Medium	OUTSTANDING ASSET	pic:herir	Picture of "herir": taken for "fall"; wanted: Fall followed by visible scraped knee	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P121	Worker 1	Medium	OUTSTANDING ASSET	pic:nuestro	Picture of "nuestro": taken for "hug"; wanted: Both siblings pointing to shared dog and themselves	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P122	Worker 1	Medium	OUTSTANDING ASSET	pic:almorzar	Picture of "almorzar": taken for "breakfast"; wanted: Show substantial late morning Mexican meal beside clock	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P123	Worker 1	Medium	OUTSTANDING ASSET	pic:confesar	Picture of "confesar": taken for "jail"; wanted: Penitent admitting fault before priest with stole and cross	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P124	Worker 1	Medium	OUTSTANDING ASSET	pic:poesia	Picture of "poesía": taken for "story"; wanted: Short verse lines with rhyming illustrated endings and reader	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P125	Worker 1	Medium	OUTSTANDING ASSET	pic:prestar	Picture of "prestar": taken for "give"; wanted: Book going to borrower then returning to owner	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P126	Worker 1	Medium	OUTSTANDING ASSET	pic:exquisito	Picture of "exquisito": taken for "decline"; wanted: Child savoring cake with delighted closed eyes and empty fork	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P127	Worker 1	Medium	OUTSTANDING ASSET	pic:encuentro	Picture of "encuentro": taken for "separate"; wanted: Two friends approaching then shaking hands at meeting point	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P128	Worker 1	Medium	OUTSTANDING ASSET	pic:viuda	Picture of "viuda": taken for "nun"; wanted: Surviving spouse wearing ring holding couple portrait beside memorial	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P129	Worker 1	Medium	OUTSTANDING ASSET	pic:quedar	Picture of "quedar": taken for "lost"; wanted: Group leaving while one stays seated at same bench	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P130	Worker 1	Medium	OUTSTANDING ASSET	pic:forestal	Picture of "forestal": taken for "forest"; wanted: Forester checking trees in managed woodland	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P131	Worker 1	Medium	OUTSTANDING ASSET	pic:recorrer	Picture of "recorrer": taken for "passenger"; wanted: Journey across several marked stops viewed through train window	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P132	Worker 1	Medium	OUTSTANDING ASSET	pic:primo	Picture of "primo": taken for "child"; wanted: Family tree tracing children of two siblings	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P133	Worker 1	Medium	OUTSTANDING ASSET	pic:arrogante	Picture of "arrogante": taken for "proud"; wanted: Winner sneering down at other competitors	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P134	Worker 1	Medium	OUTSTANDING ASSET	pic:mover	Picture of "mover": taken for "bounce"; wanted: Hand shifting ball between two shelf positions	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P135	Worker 1	Medium	OUTSTANDING ASSET	pic:otro	Picture of "otro": taken for "exchange"; wanted: Child selecting a second different ball beside first	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P136	Worker 1	Medium	OUTSTANDING ASSET	pic:vivo	Picture of "vivo": taken for "upstairs"; wanted: Child pointing to own family and occupied home	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P137	Worker 1	Medium	OUTSTANDING ASSET	pic:alli	Picture of "allí": taken for "far"; wanted: Contrast near and distant identical houses with farther one selected	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P138	Worker 1	Medium	OUTSTANDING ASSET	pic:prision	Picture of "prisión": taken for "fortress"; wanted: Show barred cell with guard and inmate inside high walls	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P139	Worker 1	Medium	OUTSTANDING ASSET	pic:regreso	Picture of "regreso": taken for "visit"; wanted: Child retracing route home after trip	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P140	Worker 1	Medium	OUTSTANDING ASSET	pic:mantarraya	Picture of "mantarraya": taken for "stingray"; wanted: Manta with broad triangular wings and paired cephalic fins	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P141	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:cisterna	Picture of "cisterna": taken for "tank"; wanted: Underground water reservoir with pump leading up to rooftop tinaco	water tank under the ground below a house
+W1-P142	Worker 1	Medium	OUTSTANDING ASSET	pic:abuela	Picture of "abuela": taken for "knit"; wanted: Grandchild hugging woman beside three-generation portrait	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P143	Worker 1	Medium	OUTSTANDING ASSET	pic:preparatoria	Picture of "preparatoria": taken for "schoolmates"; wanted: Teen students in upper secondary classroom with graduation route to university	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P144	Worker 1	Medium	OUTSTANDING ASSET	pic:cuarentena	Picture of "cuarentena": taken for "dance"; wanted: Sick person isolated behind closed glass receiving groceries outside	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P145	Worker 1	Medium	OUTSTANDING ASSET	pic:presentador	Picture of "presentador": taken for "sing"; wanted: Host introducing guest with microphone and cue cards	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P146	Worker 1	Medium	OUTSTANDING ASSET	pic:cartucho	Picture of "cartucho": taken for "printer"; wanted: Enlarge ink cartridges being inserted into printer	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P147	Worker 1	Medium	OUTSTANDING ASSET	pic:silvestre	Picture of "silvestre": taken for "rabbit"; wanted: Wildflowers and berries growing outside fenced cultivated garden	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P148	Worker 1	Medium	OUTSTANDING ASSET	pic:prima	Picture of "prima": taken for "daughter"; wanted: Trace sister of parent to her daughter on tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P149	Worker 1	Medium	OUTSTANDING ASSET	pic:libreria	Picture of "librería": taken for "library"; wanted: Books with price tags at checkout and customer paying	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P150	Worker 1	Medium	OUTSTANDING ASSET	pic:cerca	Picture of "cerca": taken for "distance"; wanted: Pair houses nearly touching beside distant third with short arrow	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P151	Worker 1	Medium	OUTSTANDING ASSET	pic:anos	Picture of "años": taken for "seasons"; wanted: Several complete annual calendars each showing twelve months	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P152	Worker 1	Medium	OUTSTANDING ASSET	pic:pasado	Picture of "pasado": taken for "return"; wanted: Past event in faded calendar before present marker	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P153	Worker 1	Medium	VERIFIED FIXED	pic:esposa	Picture of "esposa": taken for "woman"; wanted: Married couple showing matching rings with woman highlighted	right beside its word (looked at large, all 138 of the list)
+W1-P154	Worker 1	Medium	OUTSTANDING ASSET	pic:nuestra	Picture of "nuestra": taken for "repair"; wanted: Two siblings jointly pointing to own house keys	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P155	Worker 1	Medium	OUTSTANDING ASSET	pic:camionero	Picture of "camionero": taken for "driver"; wanted: Show driver in clearly visible semi-truck	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P156	Worker 1	Medium	OUTSTANDING ASSET	pic:respaldo	Picture of "respaldo": taken for "ladder"; wanted: Spotter holding ladder with highlighted supporting hands and safety line	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P157	Worker 1	Medium	OUTSTANDING ASSET	pic:transportar	Picture of "transportar": taken for "transport"; wanted: Truck physically moving crates between buildings	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P158	Worker 1	Medium	OUTSTANDING ASSET	pic:discipulo	Picture of "discípulo": taken for "teach"; wanted: Highlight single attentive follower learning from Jesus	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P159	Worker 1	Medium	OUTSTANDING ASSET	pic:lujo	Picture of "lujo": taken for "taxi"; wanted: Luxury limousine interior beside basic car	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P160	Worker 1	Medium	OUTSTANDING ASSET	pic:decada	Picture of "década": taken for "ten"; wanted: Calendar strip of ten consecutive years with start and end dates	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P161	Worker 1	Medium	VERIFIED FIXED	pic:vive	Picture of "vive": taken for "downstairs"; wanted: Boy pointing from own bedroom window in family home	right beside its word (looked at large, all 138 of the list)
+W1-P162	Worker 1	Medium	OUTSTANDING ASSET	pic:muchas_gracias	Picture of "muchas gracias": taken for "gift"; wanted: Recipient bowing with hand over heart toward giver	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P163	Worker 1	Medium	OUTSTANDING ASSET	pic:disculpe	Picture of "disculpe": taken for "scold"; wanted: Child apologetically interrupting adult with raised hand	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P164	Worker 1	Medium	OUTSTANDING ASSET	pic:luego	Picture of "luego": taken for "butterfly"; wanted: Ordered sequence caterpillar then chrysalis then highlighted butterfly	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P165	Worker 1	Medium	OUTSTANDING ASSET	pic:tenemos	Picture of "tenemos": taken for "share"; wanted: Two children pointing to themselves while holding shared ball	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P166	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:sobrino	Picture of "sobrino": taken for "child"; wanted: Highlight son of sibling in linked family tree	family tree, arrow from the uncle to the boy, no stain
+W1-P167	Worker 1	Medium	OUTSTANDING ASSET	pic:madurez	Picture of "madurez": taken for "tomato"; wanted: Tomato ripening green to orange to red	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P168	Worker 1	Medium	OUTSTANDING ASSET	pic:proximo	Picture of "próximo": taken for "stop"; wanted: Bus approaching very next stop shown along route	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P169	Worker 1	Medium	OUTSTANDING ASSET	pic:identificar	Picture of "identificar": taken for "fingerprint"; wanted: Match fingerprint to named person from several candidates	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P170	Worker 1	Medium	OUTSTANDING ASSET	pic:retraso	Picture of "retraso": taken for "platform"; wanted: Delayed train showing scheduled and later actual arrival	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P171	Worker 1	Medium	OUTSTANDING ASSET	pic:vender	Picture of "vender": taken for "merchant"; wanted: Handing merchandise to paying customer across stall	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P172	Worker 1	Medium	OUTSTANDING ASSET	pic:copiloto	Picture of "copiloto": taken for "pilot"; wanted: Two seated pilots highlighting second pilot on right	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P173	Worker 1	Medium	OUTSTANDING ASSET	pic:verdad	Picture of "verdad": taken for "promise"; wanted: Child admitting broken vase beside image confirming same event	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P174	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:mudo	Picture of "mudo": taken for "ok"; wanted: Person communicating without voice via signs with silent speech icon	girl signs with her hands, speech crossed out
+W1-P175	Worker 1	Medium	OUTSTANDING ASSET	pic:glaciar	Picture of "glaciar": taken for "ice"; wanted: Glacial ice flowing down valley to sea	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P176	Worker 1	Medium	OUTSTANDING ASSET	pic:director	Picture of "director": taken for "teacher"; wanted: Principal directing staff at school assembly	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P177	Worker 1	Medium	OUTSTANDING ASSET	pic:extranjero	Picture of "extranjero": taken for "directions"; wanted: Visitor with foreign passport entering host country	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P178	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:equivocar	Picture of "equivocar": taken for "missing"; wanted: Child fitting square block into round hole with mismatch visible	boy, 2+2=5, red X
+W1-P179	Worker 1	Medium	OUTSTANDING ASSET	pic:hija	Picture of "hija": taken for "son"; wanted: Daughter between parents with clear girl cue and family photo	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P180	Worker 1	Medium	OUTSTANDING ASSET	pic:jubilado	Picture of "jubilado": taken for "fisherman"; wanted: Older worker on final day with farewell and pension	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P181	Worker 1	Medium	OUTSTANDING ASSET	pic:premiar	Picture of "premiar": taken for "trophy"; wanted: Official handing medal to winner	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P182	Worker 1	Medium	OUTSTANDING ASSET	pic:gratis	Picture of "gratis": taken for "refuse"; wanted: Vendor waving away coins while offering apple	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P183	Worker 1	Medium	OUTSTANDING ASSET	pic:regresar	Picture of "regresar": taken for "visit"; wanted: Same child departing then arriving back home	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P184	Worker 1	Medium	OUTSTANDING ASSET	pic:chamaco	Picture of "chamaco": taken for "run"; wanted: Highlight young schoolboy among adults	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P185	Worker 1	Medium	OUTSTANDING ASSET	pic:crater	Picture of "cráter": taken for "lava"; wanted: Highlight depression at volcano top in overhead view	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P186	Worker 1	Medium	OUTSTANDING ASSET	pic:acoger	Picture of "acoger": taken for "family"; wanted: Family inviting traveler with luggage inside	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P187	Worker 1	Medium	OUTSTANDING ASSET	pic:erosion	Picture of "erosión": taken for "waves"; wanted: Before and after waves wearing away same cliff	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P188	Worker 1	Medium	OUTSTANDING ASSET	pic:buenas_tardes	Picture of "buenas tardes": taken for "time"; wanted: Two people greeting in afternoon light beside 4 pm clock	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P189	Worker 1	Medium	OUTSTANDING ASSET	pic:jubilar	Picture of "jubilarse": taken for "fisherman"; wanted: Last day at office then same worker retired at home	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P190	Worker 1	Medium	OUTSTANDING ASSET	pic:cojo	Picture of "cojo": taken for "puppy"; wanted: Animal limping in motion with one paw held off ground	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P191	Worker 1	Medium	OUTSTANDING ASSET	pic:sacrificio	Picture of "sacrificio": taken for "give"; wanted: Child giving up sole lunch to hungry friend	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P192	Worker 1	Medium	OUTSTANDING ASSET	pic:truco	Picture of "truco": taken for "cards"; wanted: Magician revealing hidden card from empty hand	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P193	Worker 1	Medium	OUTSTANDING ASSET	pic:nivel	Picture of "nivel": taken for "ascend"; wanted: Flat terraces numbered by height with one highlighted	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P194	Worker 1	Medium	OUTSTANDING ASSET	pic:barata	Picture of "barata": taken for "buy"; wanted: Low price beside expensive equivalent and few coins	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P195	Worker 1	Medium	OUTSTANDING ASSET	pic:curso	Picture of "curso": taken for "books"; wanted: Class progressing through linked lesson calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P196	Worker 1	Medium	OUTSTANDING ASSET	pic:disculpa	Picture of "disculpa": taken for "scold"; wanted: Apologetic child returning damaged toy to friend	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P197	Worker 1	Medium	OUTSTANDING ASSET	pic:caido	Picture of "caído": taken for "slip"; wanted: Person already lying on ground beside banana peel	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P198	Worker 1	Medium	OUTSTANDING ASSET	pic:agradecer	Picture of "agradecer": taken for "gift"; wanted: Grateful receiver looking toward giver and touching heart	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P199	Worker 1	Medium	OUTSTANDING ASSET	pic:marido	Picture of "marido": taken for "man"; wanted: Groom wearing wedding ring with spouse and ceremony	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P200	Worker 1	Medium	OUTSTANDING ASSET	pic:probarse	Picture of "probarse": taken for "mirror"; wanted: Customer testing fit of new jacket before mirror	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P201	Worker 1	Medium	OUTSTANDING ASSET	pic:albergue	Picture of "albergue": taken for "cabin"; wanted: Bunk beds and several travelers sharing overnight shelter	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P202	Worker 1	Medium	OUTSTANDING ASSET	pic:creo	Picture of "creó": taken for "world"; wanted: Creator hands shaping earth and stars in successive stages	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P203	Worker 1	Medium	VERIFIED FIXED	pic:vivir	Picture of "vivir": taken for "downstairs"; wanted: Occupied home with same family at meals and sleep over time	right beside its word (looked at large, all 138 of the list)
+W1-P204	Worker 1	Medium	OUTSTANDING ASSET	pic:subtitulo	Picture of "subtítulo": taken for "ship"; wanted: Highlight two translated caption lines under actor on movie screen	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P205	Worker 1	Medium	OUTSTANDING ASSET	pic:cascabel	Picture of "cascabel": taken for "bells"; wanted: Single spherical sleigh bell with slit and hanging loop	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P206	Worker 1	Medium	OUTSTANDING ASSET	pic:abuelo	Picture of "abuelo": taken for "old"; wanted: Grandchild hugging older man beside three-generation portrait	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P207	Worker 1	Medium	OUTSTANDING ASSET	pic:gracias	Picture of "gracias": taken for "give"; wanted: Child receiving fruit and thanking giver with hand over heart	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P208	Worker 1	Medium	OUTSTANDING ASSET	pic:nuestros	Picture of "nuestros": taken for "puppies"; wanted: Both siblings pointing to themselves and shared pets	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P209	Worker 1	Medium	OUTSTANDING ASSET	pic:bronce	Picture of "bronce": taken for "weigh"; wanted: Molten bronze being cast into matching brown bell and statue	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P210	Worker 1	Medium	OUTSTANDING ASSET	pic:envio	Picture of "envío": taken for "throw"; wanted: Parcel visibly moving from sender to recipient by delivery truck	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P211	Worker 1	Medium	OUTSTANDING ASSET	pic:la_soberbia	Picture of "la soberbia": taken for "proud"; wanted: Medalist sneering at others with chin raised	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P212	Worker 1	Medium	OUTSTANDING ASSET	pic:castigar	Picture of "castigar": taken for "scold"; wanted: Consequence sequence toy confiscated after rule broken	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P213	Worker 1	Medium	OUTSTANDING ASSET	pic:ribera	Picture of "ribera": taken for "duck"; wanted: Highlight grassy riverbank along clearly flowing river	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P214	Worker 1	Medium	OUTSTANDING ASSET	pic:jefe	Picture of "jefe": taken for "judge"; wanted: Store manager supervising workers at counter	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P215	Worker 1	Medium	OUTSTANDING ASSET	pic:iluminado	Picture of "iluminado": taken for "dark"; wanted: Same cave before and after turning bright lights on	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P216	Worker 1	Medium	OUTSTANDING ASSET	pic:emigrante	Picture of "emigrante": taken for "travel"; wanted: Traveler leaving homeland for distant shore with luggage	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P217	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:ligamento	Picture of "ligamento": taken for "joint"; wanted: Expose connecting band between bones at side of knee	red band between two bones, arrow on it
+W1-P218	Worker 1	Medium	OUTSTANDING ASSET	pic:epidemia	Picture of "epidemia": taken for "hospital"; wanted: Map showing illness spreading between households	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P219	Worker 1	Medium	OUTSTANDING ASSET	pic:hasta_manana	Picture of "hasta mañana": taken for "remember"; wanted: Friends saying goodbye under moon and meeting next sunrise	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P220	Worker 1	Medium	OUTSTANDING ASSET	pic:poderoso	Picture of "poderoso": taken for "lion"; wanted: Lion moving enormous stone using strength	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P221	Worker 1	Medium	OUTSTANDING ASSET	pic:enfermero	Picture of "enfermero": taken for "wheelchair"; wanted: Nurse in scrubs with medical badge checking patient	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P222	Worker 1	High	FIXED DURING FINAL REVIEW	pic:sentar	Picture of "sentar": taken for "sit"; wanted: Adult lowering child into chair	mother, baby, arrow to the chair
+W1-P223	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:capitulo	Picture of "capítulo": taken for "page"; wanted: Book open to large numbered chapter heading	book, page with a large 1: chapter one
+W1-P224	Worker 1	Medium	OUTSTANDING ASSET	pic:zumbido	Picture of "zumbido": taken for "awake"; wanted: Magnify fly and vibrating lines beside ear	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P225	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:de_nada	Picture of "de nada": taken for "boy"; wanted: Helper responding warmly to thanks after handing back dropped keys	girl with a gift, boy with open hands: it is nothing
+W1-P226	Worker 1	Medium	OUTSTANDING ASSET	pic:informativo	Picture of "informativo": taken for "reporter"; wanted: Anchored TV bulletin with correspondent inset	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P227	Worker 1	Medium	OUTSTANDING ASSET	pic:plaga	Picture of "plaga": taken for "corn"; wanted: Many insects eating visibly damaged corn leaves	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P228	Worker 1	Medium	OUTSTANDING ASSET	pic:aplauso	Picture of "aplauso": taken for "audience"; wanted: Close paired hands clapping with movement lines	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P229	Worker 1	Medium	OUTSTANDING ASSET	pic:nosotros	Picture of "nosotros": taken for "together"; wanted: Group pointing to themselves including speaker	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P230	Worker 1	Medium	OUTSTANDING ASSET	pic:mayordomo	Picture of "mayordomo": taken for "knock"; wanted: Uniformed household attendant receiving guest coat	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P231	Worker 1	Medium	OUTSTANDING ASSET	pic:zocalo	Picture of "zócalo": taken for "cathedral"; wanted: Central plaza with flag benches and cathedral at edge	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P232	Worker 1	Medium	OUTSTANDING ASSET	pic:la_alabanza	Picture of "la alabanza": taken for "family"; wanted: Family singing praise together facing heaven	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P233	Worker 1	Medium	OUTSTANDING ASSET	pic:enfermar	Picture of "enfermar": taken for "sleep"; wanted: Healthy child then fever and thermometer in bed	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P234	Worker 1	Medium	OUTSTANDING ASSET	pic:despues	Picture of "después": taken for "butterfly"; wanted: Two time panels highlighting second event	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P235	Worker 1	Medium	OUTSTANDING ASSET	pic:frasco	Picture of "frasco": taken for "potion"; wanted: Empty small lidded glass jar beside open lid	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P236	Worker 1	Medium	OUTSTANDING ASSET	pic:mi	Picture of "mi": taken for "hug"; wanted: Child pointing to self and own ball beside different owner	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P237	Worker 1	Medium	OUTSTANDING ASSET	pic:barato	Picture of "barato": taken for "buy"; wanted: Low versus high coin prices beside equivalent cars	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P238	Worker 1	Medium	OUTSTANDING ASSET	pic:hasta_luego	Picture of "hasta luego": taken for "learn"; wanted: Waving departure with clock and later reunion	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P239	Worker 1	Medium	OUTSTANDING ASSET	pic:hermana	Picture of "hermana": taken for "friendship"; wanted: Daughter alongside brother under shared parents on family tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P240	Worker 1	Medium	OUTSTANDING ASSET	pic:heredar	Picture of "heredar": taken for "watch"; wanted: Inherited watch beside grandfather portrait and will	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P241	Worker 1	Medium	OUTSTANDING ASSET	pic:malvado	Picture of "malvado": taken for "vampire"; wanted: Villain deliberately sabotaging another character’s project	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P242	Worker 1	Medium	OUTSTANDING ASSET	pic:infantil	Picture of "infantil": taken for "child"; wanted: Child-sized clothing and toys contrasted with adults	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P243	Worker 1	Medium	OUTSTANDING ASSET	pic:desaparecer	Picture of "desaparecer": taken for "magician"; wanted: Same rabbit visible then gone from overturned hat	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P244	Worker 1	Medium	OUTSTANDING ASSET	pic:capital	Picture of "capital": taken for "treasure"; wanted: Clear capital city marker over government building on national map	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P245	Worker 1	Medium	OUTSTANDING ASSET	pic:la_serenidad	Picture of "la serenidad": taken for "fishing"; wanted: Calm person breathing peacefully beside still lake	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P246	Worker 1	Medium	OUTSTANDING ASSET	pic:el_sosiego	Picture of "el sosiego": taken for "fish"; wanted: Person resting untroubled while ripples settle to still water	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P247	Worker 1	Medium	OUTSTANDING ASSET	pic:mazapan	Picture of "mazapán": taken for "condom"; wanted: Expose crumbly beige disk with peanut halves beside opened wrapper	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P248	Worker 1	Medium	OUTSTANDING ASSET	pic:la_esclavitud	Picture of "la esclavitud": taken for "burden"; wanted: Enslaved laborers with broken chains in historical context	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P249	Worker 1	Medium	OUTSTANDING ASSET	pic:roble	Picture of "roble": taken for "tree"; wanted: Oak lobed leaf and acorns prominently beside tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P250	Worker 1	Medium	OUTSTANDING ASSET	pic:castigo	Picture of "castigo": taken for "scold"; wanted: Lost play privileges with toys put away after misbehavior	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P251	Worker 1	Medium	OUTSTANDING ASSET	pic:retorno	Picture of "retorno": taken for "visit"; wanted: Two panels same person leaving and coming home	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P252	Worker 1	Medium	OUTSTANDING ASSET	pic:demora	Picture of "demora": taken for "platform"; wanted: Waiting traveler with watch past scheduled arrival and empty track	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P253	Worker 1	Medium	OUTSTANDING ASSET	pic:impuesto	Picture of "impuesto": taken for "deposit"; wanted: Pay slip showing share of wages going to public services	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P254	Worker 1	Medium	OUTSTANDING ASSET	pic:curry	Picture of "curry": taken for "stew"; wanted: Thick turmeric curry with spice bowls and side rice	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P255	Worker 1	Medium	OUTSTANDING ASSET	pic:marea	Picture of "marea": taken for "depth"; wanted: Same pier at low and high tide in paired view	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P256	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:retroceder	Picture of "retroceder": taken for "taillight"; wanted: Car reversing with white lights and rearward arrow	car, arrow away from its back: backwards
+W1-P257	Worker 1	Medium	OUTSTANDING ASSET	pic:residir	Picture of "residir": taken for "outside"; wanted: Resident family visible in furnished home across seasons	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P258	Worker 1	Medium	OUTSTANDING ASSET	pic:jubilacion	Picture of "jubilación": taken for "fisherman"; wanted: Worker receiving retirement farewell beside pension calendar	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P259	Worker 1	Medium	OUTSTANDING ASSET	pic:huerfano	Picture of "huérfano": taken for "homeless"; wanted: Child with caregiver looking at memorial portrait of both parents	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P260	Worker 1	Medium	OUTSTANDING ASSET	pic:hierro	Picture of "hierro": taken for "anvil"; wanted: Iron ingot attracting a magnet next to iron tools	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P261	Worker 1	Medium	OUTSTANDING ASSET	pic:rentar	Picture of "rentar": taken for "sell"; wanted: Tenant paying monthly coins with calendar and borrowed keys	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P262	Worker 1	Medium	FIXED DURING FINAL REVIEW	pic:bacteria	Picture of "bacteria": taken for "virus"; wanted: Rod-shaped bacteria dividing under microscope without virus spikes	rod shaped germs with hairs and tails
+W1-P263	Worker 1	Medium	OUTSTANDING ASSET	pic:domesticar	Picture of "domesticar": taken for "feed"; wanted: Same animal wary then gradually accepting human touch	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P264	Worker 1	Medium	OUTSTANDING ASSET	pic:el_ministerio	Picture of "el ministerio": taken for "priest"; wanted: Pastor serving and teaching congregation across two scenes	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P265	Worker 1	Medium	OUTSTANDING ASSET	pic:volver	Picture of "volver": taken for "visit"; wanted: Child walking away then back toward same home	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P266	Worker 1	Medium	OUTSTANDING ASSET	pic:tia	Picture of "tía": taken for "mother"; wanted: Highlight sister of parent on linked family tree	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P267	Worker 1	Medium	OUTSTANDING ASSET	pic:virgen	Picture of "virgen": taken for "Mary"; wanted: Marian portrait with title explicitly taught as religious epithet	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-P268	Worker 1	Medium	OUTSTANDING ASSET	pic:hercules	Picture of "hércules": taken for "caveman"; wanted: Mythic strongman in lion skin holding club and lifting enormous boulder	Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list.
+W1-R01	Worker 1	High	UNVERIFIED	clip:derecha	Recording «derecha»: Clipped final vowel	
+W1-R02	Worker 1	High	UNVERIFIED	clip:cosecha	Recording «cosecha»: Clipped final vowel	
+W1-R03	Worker 1	High	UNVERIFIED	clip:capucha	Recording «capucha»: Clipped final vowel	
+W1-R04	Worker 1	High	UNVERIFIED	clip:catorce	Recording «catorce»: Clipped final vowel	
+W1-R05	Worker 1	High	UNVERIFIED	clip:Dos por siete es catorce.	Recording «Dos por siete es catorce.»: Sounds like es torce	
+W1-R06	Worker 1	High	UNVERIFIED	clip:«Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.»	Recording ««Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tier»: Repeated días, slow lead-in	
+W1-R07	Worker 1	High	UNVERIFIED	clip:«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»	Recording ««Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaro»: Lost ending after per	
+W1-R08	Worker 1	High	UNVERIFIED	clip:«Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos tomado; mas en tu palabra echaré la red.»	Recording ««Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos toma»: Lost ending after traba / Possible stray onset	
+W1-R09	Worker 1	Medium	UNVERIFIED	clip:héroe	Recording «héroe»: Trilled r	
+W1-R10	Worker 1	Medium	UNVERIFIED	clip:principalmente	Recording «principalmente»: Extra onset	
+W1-R11	Worker 1	Medium	UNVERIFIED	clip:Él hizo que ellos lo rechazaran.	Recording «Él hizo que ellos lo rechazaran.»: Fused Él hizo	
+W1-R12	Worker 1	Medium	UNVERIFIED	clip:Él hizo un testamento el año pasado.	Recording «Él hizo un testamento el año pasado.»: Fused Él hizo	
+W1-R13	Worker 1	Medium	UNVERIFIED	clip:«Danos hoy nuestro pan cotidiano.»	Recording ««Danos hoy nuestro pan cotidiano.»»: Possible stray onset	
+W1-R14	Worker 1	Medium	UNVERIFIED	clip:«EN el principio crió Dios los cielos y la tierra.»	Recording ««EN el principio crió Dios los cielos y la tierra.»»: Possible stray onset	
+W1-R15	Worker 1	Medium	UNVERIFIED	clip:«Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»	Recording ««Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva»: Possible stray onset	
+W1-R16	Worker 1	Medium	UNVERIFIED	clip:«Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.»	Recording ««Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé »: Possible stray onset	
+W1-R17	Worker 1	Medium	UNVERIFIED	clip:«Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.»	Recording ««Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en »: Possible stray onset	
+W1-R18	Worker 1	Medium	UNVERIFIED	clip:David … pan en casa.	Recording «David … pan en casa.»: Suspect gap	
+W1-R19	Worker 1	Medium	UNVERIFIED	clip:La casa … Ana es grande.	Recording «La casa … Ana es grande.»: Gap at risk, confirm by ear	
+W1-R20	Worker 1	Medium	UNVERIFIED	clip:José va … pueblo.	Recording «José va … pueblo.»: Suspect gap	
+W1-R21	Worker 1	Medium	UNVERIFIED	clip:… camisa es blanca.	Recording «… camisa es blanca.»: Suspect gap	
+W1-R22	Worker 1	Medium	UNVERIFIED	clip:Ana … temprano.	Recording «Ana … temprano.»: Gap at risk, confirm by ear	
+W1-R23	Worker 1	Medium	UNVERIFIED	clip:… amigos están aquí.	Recording «… amigos están aquí.»: Suspect gap	
+W1-R24	Worker 1	Medium	UNVERIFIED	clip:Ayer David … a Dios.	Recording «Ayer David … a Dios.»: Gap at risk, confirm by ear	
+W1-R25	Worker 1	Medium	UNVERIFIED	clip:Tú … al agua hoy.	Recording «Tú … al agua hoy.»: Gap at risk, confirm by ear	
+W1-R26	Worker 1	Medium	UNVERIFIED	clip:Toca el plato.	Recording «Toca el plato.»: Unclear opening	
+W1-R27	Worker 1	Medium	UNVERIFIED	clip:Tenemos que ser positivos.	Recording «Tenemos que ser positivos.»: Unclear opening	
+W1-R28	Worker 1	Medium	UNVERIFIED	clip:Tenemos hormigas en la cocina.	Recording «Tenemos hormigas en la cocina.»: Unclear opening	
+W1-R29	Worker 1	Medium	UNVERIFIED	clip:Lleva una camisa blanca de algodón.	Recording «Lleva una camisa blanca de algodón.»: Unclear opening	
+W1-A01	Worker 1	High	UNVERIFIED	w1-1	pictureOf	Exact lookup precedes article stripping. Zero differences for pictured canonical forms (8336bc50)
+W1-A02	Worker 1	Medium	UNVERIFIED	w1-2	gloss.sense	Animal llama, past vino, bank and envelope. 15 contrast probes (8336bc50)
+W1-A03	Worker 1	High	UNVERIFIED	w1-3	lessonFor	All 941 formerly barred forms eligible after opening stops in three games (8336bc50)
+W1-A04	Worker 1	High	UNVERIFIED	w1-4	Frases	All 322 rotate at three levels. Errors, hints and one-option attempts also rotate without word credit (8336bc50, 3400ee4b)
+W1-A05	Worker 1	High	UNVERIFIED	w1-5	store.record	Midnight alone cannot qualify as spaced recall. Three crossings (aedb2911)
+W1-A06	Worker 1	High	UNVERIFIED	w1-6	store.record	Three rapid post-lapse hits no longer recover learned status. Spaced control passes (aedb2911)
+W1-A07	Worker 1	Medium	UNVERIFIED	w1-7	beginPractice	First ungraded armory encounter cannot erase the absence signal. 7, 21 and 42 days (aedb2911)
+W1-A08	Worker 1	High	UNVERIFIED	w1-8	belt and mastery API	Separate earned learning milestones and sustained mastery. Compare learning.json and thresholds (aedb2911)
+W1-A09	Worker 1	High	UNVERIFIED	w1-9	Backpack and games	Only unresolved choices count. Three one-vs-two checks (aedb2911, 26c8be5e)
+W1-A10	Worker 1	High	UNVERIFIED	w1-10	correction	Fresh miss then correct cannot promote immediately. Clean and assisted controls (aedb2911)
+W1-A11	Worker 1	Medium	UNVERIFIED	w1-11	identical labels	Descriptive definitions for 26 text-only cognates. Hide identical printed target on a scored mixed meaning prompt (a6a7a83f)
+W1-A12	Worker 1	Medium	UNVERIFIED	w1-12	p2w	Spoken picture-to-print recognition alone never sets challenge. Four, five and six choices tested (a6a7a83f)
+W1-A13	Worker 1	Medium	UNVERIFIED	w1-13	exam challenge	Use actual choice count instead of blanket hard grade (aedb2911)
+W1-A14	Worker 1	Medium	UNVERIFIED	w1-14	quotes/echo	Immediate transcription can earn exam points but cannot independently graduate the word (997526c3)
+W1-A15	Worker 1	Medium	UNVERIFIED	w1-15	exam sequence	Shuffle within type while retaining instruction sequence and saved order (997526c3)
+W1-A16	Worker 1	Medium	UNVERIFIED	w1-16	interrupted attempt	Resume validated order and counters in each profile's save. Corrupt drafts restart (997526c3)
+W1-A17	Worker 1	High	UNVERIFIED	w1-17	reading validity	A1 reading floor 2/3, including tests at 0, 1, 2 and 3 (997526c3)
+W1-A18	Worker 1	High	UNVERIFIED	w1-18	verse context	A1-49 full antecedent, trailing ellipsis for omitted text, one blank A0-31. Both orientations (997526c3)
+W1-A19	Worker 1	Medium	UNVERIFIED	w1-19	score explanation	Numerical minima, failed row and longer display, including perfect results. Exam loading icon uses existing e-exam (997526c3)
+W1-A20	Worker 1	High	UNVERIFIED	w1-20	A1-43	Remove valid alternate past-tense action. Compare oró, ora and orar (997526c3)
+W1-A21	Worker 1	High	UNVERIFIED	w1-21	A1-45/46	Remove second audible key from both. Verify new alternatives and score counters (997526c3)
+W1-A22	Worker 1	Medium	UNVERIFIED	w1-22	A1-3	Remove partial and homophonous options. One complete phrase (997526c3)
+W1-A23	Worker 1	High	UNVERIFIED	w1-23	A2–B2 shortcut	69 meaning questions. All six transcript strategies below 32 expected (997526c3)
+W1-A24	Worker 1	Medium	UNVERIFIED	w1-24	B2-21	Replace stereotype with recorded riverside example. Played by ear (997526c3)
+W1-A25	Worker 1	Medium	UNVERIFIED	w1-25	B2-28/31	Align animal-back sense and disambiguate cliff setting. Played by ear (997526c3)
+W1-A26	Worker 1	Medium	UNVERIFIED	w1-26	yacer	Static sense “to lie, to be situated” distinguishes the position from the action acostarse. Runtime dictionary checked (a6a7a83f)
+W2-01	Worker 2	High	UNVERIFIED	pads-cover-answers	Misiles: the middle fire button lay over the right-hand station	padStart.ts
+W2-02	Worker 2	High	UNVERIFIED	premature-fire	Zona: firing too early took the armed picture as the answer	delta.ts
+W2-03	Worker 2	High	UNVERIFIED	zona-relay	Zona: a missed last relay froze the plane in the middle, no escape	delta.ts
+W2-04	Worker 2	High	UNVERIFIED	pads-cover-answers	Aventura: the wide gate took the jump for an answer	platformer.ts
+W2-05	Worker 2	High	UNVERIFIED	pads-cover-answers	Bloques, Columnas, Píldoras, Gemas: the turn button lay over the right plate	padStart.ts
+W2-06	Worker 2	High	UNVERIFIED	pads-cover-answers	Bombas, Serpiente: the last row collided with the Up or bomb button	screen.ts
+W2-07	Worker 2	High	UNVERIFIED	pads-cover-answers	Selva: the lowest crate reached under the thumb buttons	screen.ts
+W2-08	Worker 2	High	UNVERIFIED	pads-cover-answers	Módulo: the lower port competed with the Up button	screen.ts
+W2-09	Worker 2	High	UNVERIFIED	pads-cover-answers	Burbujas: buttons over the lowest row, long labels not hit	screen.ts, burbujas.ts
+W2-10	Worker 2	Medium	UNVERIFIED	calle-docks	Calle: the docks covered the counter, the launch ring was larger than the short field	ferry.ts, screen.ts
+W2-11	Worker 2	High	UNVERIFIED	empuja-fuse	Empuja: repairing the fuse counted as progress without extra practice in the total	depot.ts
+W2-12	Worker 2	High	UNVERIFIED	written-rows	Written rows ran into each other on the first picture	draw.ts and 11 games
+W2-13	Worker 2	Medium	UNVERIFIED	notices-cover-answers	The big shield and helmet animation covered three answers	Guards.tsx
+W2-14	Worker 2	Medium	UNVERIFIED	notices-cover-answers	Golden-hour ribbon at a fixed place in Justa and Misiles	QuestApp.tsx, EngageUI.tsx
+W2-15	Worker 2	Medium	UNVERIFIED	notices-cover-answers	New-card reward covered the goal counter on all six phones	screen.ts, QuestApp.tsx
+W2-16	Worker 2	High	UNVERIFIED	pads-cover-answers	Plane, car and outer squares could move under the upright buttons	screen.ts
+W2-17	Worker 2	Medium	UNVERIFIED	glow-copies	The whole game picture was copied again and again on a second clock	screen.ts
+W2-18	Worker 2	Medium	UNVERIFIED	design	Adivina: a lever that is waiting looked like one that can be pulled	codes.ts
+W2-19	Worker 2	Medium	UNVERIFIED	design	Buscaminas: which closed squares belong to an open number	survey.ts
+W2-20	Worker 2	Medium	UNVERIFIED	design	Misiles: where will the rocket be met	skyline.ts
+W2-21	Worker 2	Medium	UNVERIFIED	design	Defensor: the ship melts into the ground, needless drawing	valley.ts
+W2-22	Worker 2	Medium	UNVERIFIED	design	Bloques: which row will be complete	puzzle.ts
+W2-23	Worker 2	Medium	UNVERIFIED	design	Bombas: what still stands between him and the door	vault.ts
+W2-24	Worker 2	Medium	UNVERIFIED	design	Conecta: which cable starts now	brain.ts
+W2-25	Worker 2	Medium	UNVERIFIED	design	Justa: fly higher or strike now	roost.ts
+W2-26	Worker 2	Medium	UNVERIFIED	design	Simón: listening and answering looked alike	chimes.ts
+W2-27	Worker 2	Medium	UNVERIFIED	design	Parejas: which cards he has already tried	brain.ts
+W3-B1	Worker 3	High	UNVERIFIED	direction-signs	A sign that says "right" stood on the left; pressing right cost a heart	paths/link.ts, PathGame.tsx: two buttons under the pictures instead of arrows
+W3-B2	Worker 3	High	UNVERIFIED	short-taps	Short taps on the arrows did not move the hero on the road	PathGame.tsx: a tap carries one lane
+W3-B3	Worker 3	High	UNVERIFIED	silent-question	Without sound nobody could know what the lesson asked for	Meet.tsx: an eye button shows the picture (help, no credit)
+W3-B4	Worker 3	High	UNVERIFIED	correction-timing	After a mistake the next word had already begun, so touching the right answer was the next mistake	Meet.tsx: he touches the right one once, then it goes on
+W3-B5	Worker 3	High	UNVERIFIED	loss-meter	A lost road showed a full 4/4 star meter	ResultPage.tsx: right answers of all answers
+W3-B6	Worker 3	Medium	UNVERIFIED	backpack-again	Coming back to the backpack felt like lost work	Meet.tsx: number beside the fill
+W3-B7	Worker 3	Medium	UNVERIFIED	map-next-step	On the first way out, town and barrier called at the same time	WorldMap, map.ts: only the next stop pulses
+W3-B8	Worker 3	Medium	UNVERIFIED	armory-preview	Armory: is this a trial or mine? which step comes next?	Armory.tsx: trial mark, cross shown
+W3-B9	Worker 3	Medium	UNVERIFIED	progress-numbers	Progress page: numbers without names	ProgressPanel.tsx: units named
+W3-B10	Worker 3	Low	UNVERIFIED	portraits	First page: empty arches while the portraits load	QuestApp.tsx: a drawn stand-in until they are there
+W3-B11	Worker 3	High	UNVERIFIED	campfire	Campfire: how often, and what it costs, was not to be seen	QuestApp.tsx: uses left and "two stars at most"
+W3-B12	Worker 3	High	UNVERIFIED	access	Buttons without a name or keyboard (blind children, switch control)	Meet.tsx, PathGame.tsx: real buttons with names
+W3-B13	Worker 3	Medium	UNVERIFIED	helped-mark	Helped answers looked like own answers in the review	store.ts, engine.ts, ResultPage.tsx: an eye marks help
+W3-E1	Worker 3	High	UNVERIFIED	exam-verdict	Exam page looked passed although one part was missed	games/exam.ts: the first row asks passed()
+W3-E2	Worker 3	Medium	UNVERIFIED	exam-popups	Exam: pop-up over the next question	engine.ts: no pop-ups in exams
+W3-E3	Worker 3	Medium	UNVERIFIED	exam-report	Exam report gone too soon, also after a perfect exam	worker 1's exam end + worker 3's row, joined by me
+W3-F1	Worker 3	High	UNVERIFIED	erase-words	Erase page: which child, and what stays, was not said	EngageUI.tsx: animal and what is kept
+W3-F2	Worker 3	Medium	UNVERIFIED	erase-sum	A wrong sum changed before he could see his mistake	EngageUI.tsx: old sum stays visible
+W3-G1	Worker 3	High	UNVERIFIED	sound-cards	Conecta, Parejas: loudspeaker and sound cards looked alike	brain.ts
+W3-G2	Worker 3	Medium	UNVERIFIED	direction-signs	Bandejas, Piedras: an arrow picture on the opposite side	brain.ts, rapids.ts: every answer marked with a hand
+W3-G3	Worker 3	Medium	UNVERIFIED	simon-shapes	Simón: which of the four shapes is lit	chimes.ts: four shapes stay, dark ground
+W3-G4	Worker 3	Medium	UNVERIFIED	pads-cover-answers	Calle sideways and Aviones upright: cars or planes under the thumbs	worker 2's button work
+W3-G5	Worker 3	High	UNVERIFIED	direction-signs	Direction words with answers on the wrong side, games of stops 1 to 3	brain.ts, rapids.ts
+W3-G6	Worker 3	Medium	UNVERIFIED	loss-meter	Result page: the rival's flag without a meaning	ResultPage.tsx
+W3-G7	Worker 3	Medium	UNVERIFIED	helped-mark	Review: missed words not marked	ResultPage.tsx: orange sign
+W3-G8	Worker 3	Medium	UNVERIFIED	small-screens	Comecocos: how many dots are left	classic.ts
+W3-G9	Worker 3	Medium	UNVERIFIED	small-screens	Ahorcado: letters and balloons too close on small phones	rope.ts
+W3-H1	Worker 3	Medium	UNVERIFIED	help-card	Help card: "speed" said nothing	Help.tsx
+W3-H2	Worker 3	High	UNVERIFIED	help-card	Help card: buttons over the pictures on small phones	Help.tsx
+W3-M1	Worker 3	Medium	UNVERIFIED	map-next-step	Map: number of the stop without meaning	QuestApp.tsx
+W3-M2	Worker 3	Medium	UNVERIFIED	small-screens	Map: buttons smaller than a thumb sideways	QuestApp.tsx
+W3-M3	Worker 3	Medium	UNVERIFIED	map-next-step	Map: old stop chosen, but the sign pointed to another	WorldMap.tsx
+W3-P1	Worker 3	Medium	UNVERIFIED	progress-numbers	Progress: same level name twice	ProgressPanel.tsx
+W3-P2	Worker 3	Medium	UNVERIFIED	caption-stays	A caption stayed when the page changed	Told.tsx
+W3-P3	Worker 3	Medium	UNVERIFIED	progress-numbers	Missions: numbers without words	MissionsPanel.tsx
+W3-R1	Worker 3	Medium	UNVERIFIED	small-screens	Armory sideways: pieces outside the glass	Armory.tsx
+W3-R2	Worker 3	Medium	UNVERIFIED	bakery-price	Bakery: too poor, and nothing said why	Bakery.tsx: price shows what is missing
+W3-R3	Worker 3	Medium	UNVERIFIED	reward-chest	Reward chest: same chest for different things	EngageUI.tsx
+W3-R4	Worker 3	Medium	UNVERIFIED	access	Armory: dots and hammer without a name	Armory.tsx
+W3-S1	Worker 3	High	UNVERIFIED	small-screens	Settings: animals and names on top of each other on small phones	QuestApp.tsx, WhoPlays.tsx
+W3-S2	Worker 3	Medium	UNVERIFIED	small-screens	Who plays: long names cut	WhoPlays.tsx
+W3-S3	Worker 3	Medium	UNVERIFIED	settings-words	Settings: arrows setting did not say it is for the games	QuestApp.tsx
+W3-V1	Worker 3	Medium	UNVERIFIED	village-target	Village: too many things called at once	village.ts: only the thing he looks for
+W3-V2	Worker 3	Low	UNVERIFIED	village-target	Village: caption over the key	village.ts
+W3-V3	Worker 3	Medium	UNVERIFIED	arrival-game	New town: only "go on", no game offered	QuestApp.tsx
+W4B-01	Worker 4B	High	UNVERIFIED	hint-credit	The help was still on the screen, but his answer counted as his own	engine.ts
+W4B-02	Worker 4B	Medium	UNVERIFIED	clock-gifts	Clock turned back: the same day gave its gift again	worker 4 (daily.ts)
+W4B-03	Worker 4B	Medium	UNVERIFIED	exam-report	Perfect exam: the report never came	worker 1 (games/exam.ts)
+W4B-04	Worker 4B	High	UNVERIFIED	miss-transfer	A mistake counted as "used in another game"	mastery.ts, pack.ts, link.ts
+W4B-05	Worker 4B	Medium	UNVERIFIED	camp-chest	Camp chest lost when he left the game	worker 4 (state, rewards)
+W4B-06	Worker 4B	Medium	UNVERIFIED	gear-owed	Armor of the seventh day never came	worker 4 (rewards)
+W4B-07	Worker 4B	Medium	UNVERIFIED	old-window	A sale in an old window was confirmed although it was refused	worker 4 (bag, store)
+W4B-08	Worker 4B	Medium	UNVERIFIED	old-window	Two new children at once took the same place	worker 4 (players.ts)
+W4B-09	Worker 4B	Critical	UNVERIFIED	stale-write	An old window wrote over newer progress	worker 4 (keep.ts, box.ts)
+W4B-10	Worker 4B	High	UNVERIFIED	shown-again	Back after a week: a word counted as shown although nobody had shown it	lesson.ts, Meet.tsx, pack.ts, store.ts
+W4B-11	Worker 4B	Medium	UNVERIFIED	cold-chest	First chest or first day of a new game: no card	rewards.ts
+W4B-12	Worker 4B	Medium	UNVERIFIED	gear-owed	Full set through the forge or the daily gift: no plaque, no armor	rewards.checkSet
+W4B-13	Worker 4B	High	UNVERIFIED	exam-debt	The exam put words he had never met on the learning plan	store.ts
+W4B-14	Worker 4B	Medium	UNVERIFIED	ghost-tap	The tap on the map also pressed the first answer of the game	engine.ts
+W4B-15	Worker 4B	Medium	UNVERIFIED	ghost-cards	Sentences counted as album cards that nobody can see	rewards.ts
+W4B-16	Worker 4B	High	UNVERIFIED	win-lost	Win lost when he left during the celebration	engine.ts, brain.ts, QuestApp.tsx
+W4B-17	Worker 4B	Medium	UNVERIFIED	question-gone	Bandejas: after a mistake the question did not come back	brain.ts
+W4B-18	Worker 4B	Critical	UNVERIFIED	late-store	The store answered late, he signed up as new, all copies were lost	worker 4 (Start.tsx, keep.ts, box.ts)
+W4B-19	Worker 4B	Critical	UNVERIFIED	same-minute	Two restores in one minute: the first copy was overwritten	keep.ts
+W4-01	Worker 4	Critical	UNVERIFIED	late-store	Second store answers late once: 400 words become 1	Three answers (there, not there, not known) in box.ts; a game that began blind is compared at the next start, the richer one wins. Same for rewards, save, PIN, all four players
+W4-02	Worker 4	Critical	UNVERIFIED	late-store	Advanced child treated as new; copies overwritten by the empty game	A page "your progress is saved, the phone does not answer yet" instead of the title page; a much richer copy moves aside, it is never overwritten
+W4-03	Worker 4	Critical	UNVERIFIED	w4-3	One damaged field: dark page at every start	heal.ts checks every field of save, words, rewards and diary and takes only the bad part from the copy; Wait.tsx Safe around the app
+W4-04	Worker 4	High	UNVERIFIED	w4-4	Update half uploaded or half loaded: dark page	sw.js never shows or keeps a page whose program is missing; quest.html shows a sign with a button and goes on trying
+W4-05	Worker 4	High	UNVERIFIED	w4-5	Old program runs again without signal, over the newer save	Own build first, then the newest
+W4-06	Worker 4	High	UNVERIFIED	stale-write	Two windows on a full phone: coins and sword lost	Each window looks before every write whether another one has written (familia.win…); covers rewards too
+W4-07	Worker 4	High	UNVERIFIED	clock-gifts	Unlimited daily gifts by turning the clock	Each date has one gift (visits)
+W4-08	Worker 4	High	UNVERIFIED	w4-8	Eight evenings with a wrong clock push out all real copies	Future dates are counted for themselves
+W4-09	Worker 4	High	UNVERIFIED	w4-9	Daily limit avoided by "new player", an older window, or never closing the app	Rules belong to the phone like the PIN; the limit is looked at on every return to the map; games he left count too; a limit set in another window counts at once
+W4-10	Worker 4	High	UNVERIFIED	w4-10	The list of recordings fails once: silent for the whole visit	Asked again after 1, 3, 10, 30 s, on reconnecting and at the next word
+W4-11	Worker 4	Medium	UNVERIFIED	w4-11	Question by ear without its recording: no way to know the word	After 3 s the word is written under the loudspeaker; not counted as hearing, no extra questions
+W4-12	Worker 4	Medium	UNVERIFIED	gear-owed	Armor from the 7th day or a full set never arrives	One account for all sources (gearDue/gearGot)
+W4-13	Worker 4	Medium	UNVERIFIED	camp-chest	Camp chest lost when he leaves the game	The chest is owed in the same write
+W4-14	Worker 4	Medium	UNVERIFIED	w4-14	Former child's copies offered to the new child as his own	Every game has a name of its own; former copies are marked with that child's animal
+W4-15	Worker 4	Medium	UNVERIFIED	w4-15	Erased progress returns	A mark is written first and honoured at the next start
+W4-16	Worker 4	Medium	UNVERIFIED	w4-16	Up to 12 s without any sign while pictures load	At most 6 s; a waiting sign and ✕ after 0.5 s; a late picture still replaces the word
+W4-17	Worker 4	Medium	UNVERIFIED	w4-17	Four players with 5,000 words do not fit	With 1 repaired the overflow is safe
+W4-18	Worker 4	Medium	UNVERIFIED	no-room-update	No room for the new cache: old program at every start	Answer first, store on the side; oldest pictures make room
+W4-19	Worker 4	Medium	UNVERIFIED	w4-19	Golden hour lasts a year; weeks in a row lost	Never longer than one golden hour; weeks come back with the real day
+W4-20	Worker 4	Medium	UNVERIFIED	w4-20	Damaged rewards or armor: pages do not open	As 3; the miles are divided
+W4-21	Worker 4	Low	UNVERIFIED	w4-21	A reward is written in steps; death in between gives half or double	atomic() in keep.ts: a note first, carried out at the next start
+W4-22	Worker 4	Low	UNVERIFIED	w4-22	Bread is gone although nothing was played	Eaten with the first answer
+W4-23	Worker 4	Low	UNVERIFIED	old-window	Older window shows old numbers; two new children share a place	The older window loads itself again; the place is taken only if still free
+W4-24	Worker 4	Low	UNVERIFIED	w4-24	Paintings of every game stay in memory	Above 150 MB, paintings not used since the last map are given back
+W4-25	Worker 4	Low	UNVERIFIED	w4-25	PIN: no pause after wrong tries	Five wrong: one minute, also after closing the game
+W4-S1	Worker 4	Low	UNVERIFIED	w4-S1	Owed chests were replaced instead of added	One owner of the list
+W4-S2	Worker 4	Low	UNVERIFIED	w4-S2	Death between the move into the second store and the removal lets the older entry win	A note says what lay there at the move
+W4-S3	Worker 4	Low	UNVERIFIED	w4-S3	A picture sheet that failed twice was given up for the visit	Asked again with a growing pause
+W4-S4	Worker 4	Low	UNVERIFIED	w4-S4	Armory opened sideways over a running road drew nothing (test hook only)	Smallest size
+W4-C01	Worker 4	Medium	UNVERIFIED	blind-check-clock.cjs	Existing check clock.cjs said "all right" when it was not: blind to unlimited gifts	four turns of the clock, one gift at most
+W4-C02	Worker 4	Medium	UNVERIFIED	blind-check-players.cjs	Existing check players.cjs said "all right" when it was not: blind to foreign armor in a save	compares armor too
+W4-C03	Worker 4	Medium	UNVERIFIED	blind-check-helping-hand.cjs	Existing check helping-hand.cjs said "all right" when it was not: blind to everything: always code 0	code 1
+W4-C04	Worker 4	Medium	UNVERIFIED	blind-check-dark-page.cjs	Existing check dark-page.cjs said "all right" when it was not: blind to everything: always code 0	code 1
+W4-C05	Worker 4	Medium	UNVERIFIED	blind-check-memory.cjs	Existing check memory.cjs said "all right" when it was not: blind to endless growth, games that never started	a limit; games start the way a child starts them
+W4-C06	Worker 4	Medium	UNVERIFIED	blind-check-pwa.cjs	Existing check pwa.cjs said "all right" when it was not: blind to everything: always code 0. It had 3 failures nobody saw: 2 from the test hook, 1 from random words	code 1; same words both times
+W4-C07	Worker 4	Medium	UNVERIFIED	blind-check-silent-lesson.cjs	Existing check silent-lesson.cjs said "all right" when it was not: blind to a game without any voice; a case name that does not exist	"sound as usual" must really sound
+W4-C08	Worker 4	Medium	UNVERIFIED	blind-check-full-phone.cjs	Existing check full-phone.cjs said "all right" when it was not: blind to a browser that is not installed	says "NOT CHECKED" and fails; ENGINES=chromium for one browser
+W4-C09	Worker 4	Medium	UNVERIFIED	blind-check-sim-engine.ts	Existing check sim-engine.ts said "all right" when it was not: blind to everything: it stopped at its first line	runs; see "What remains"
+W4-C10	Worker 4	Medium	UNVERIFIED	blind-check-family/network.cjs	Existing check family/network.cjs said "all right" when it was not: blind to no pass or fail	code 1 when something is lost or not proven
+W4-C11	Worker 4	Medium	UNVERIFIED	blind-check-family/earned.cjs	Existing check family/earned.cjs said "all right" when it was not: blind to no pass or fail	code 1 when something is lost or not proven
+W5-001	Worker 5	Low	FIXED DURING FINAL REVIEW	pic:docena	docena (picture): The carton has eight eggs next to 12.	12 eggs in a carton, two rows of six, counted; number 12 (the owner's own picture)
+W5-002	Worker 5	Low	VERIFIED FIXED	pic:ciento	ciento (picture): The grid under 100 has only eight rows of ten dots. That makes 80.	right beside its word (looked at large, all 138 of the list)
+W5-003	Worker 5	Low	VERIFIED FIXED	pic:restar	restar (picture): The picture shows six apples with one being picked up. The equation says 5 − 2.	right beside its word (looked at large, all 138 of the list)
+W5-004	Worker 5	Low	VERIFIED FIXED	pic:resultado	resultado (picture): One apple plus one apple leads to three apples on the table.	right beside its word (looked at large, all 138 of the list)
+W5-005	Worker 5	Low	VERIFIED FIXED	pic:decena	decena (picture): There are more than ten pencil tips. The number on the card says 10.	right beside its word (looked at large, all 138 of the list)
+W5-006	Worker 5	Low	VERIFIED FIXED	pic:carro	carro (picture): The picture shows a hay cart. The source puts “car” first and the game shows “cart.”	right beside its word (looked at large, all 138 of the list)
+W5-007	Worker 5	Low	VERIFIED FIXED	pic:espalda	espalda (picture): The arrow points to the shoulder and upper arm. The target is the back.	right beside its word (looked at large, all 138 of the list)
+W5-008	Worker 5	Low	FIXED DURING FINAL REVIEW	pic:retroceder	retroceder (picture): The headlights face the direction of the arrow. The car is moving forward out of the garage.	car, arrow away from its back: backwards
+W5-009	Worker 5	Low	VERIFIED FIXED	pic:cria	cría (picture): The arrow points to the adult cat while cría names the young.	right beside its word (looked at large, all 138 of the list)
+W5-010	Worker 5	Low	VERIFIED FIXED	pic:infarto	infarto (picture): A crying child and a broken heart teach emotional heartbreak for a heart attack.	right beside its word (looked at large, all 138 of the list)
+W5-011	Worker 5	Low	FIXED DURING FINAL REVIEW	pic:casi	casi (picture): The arrow hits the bullseye. That shows success instead of almost getting there.	arrow in the ring beside the red centre, boy: almost
+W5-012	Worker 5	Low	VERIFIED FIXED	pic:triangulo	triángulo (picture): The pine has curved edges and no three straight sides.	right beside its word (looked at large, all 138 of the list)
+W5-013	Worker 5	Low	VERIFIED FIXED	pic:atmosfera	atmósfera (picture): The arrow marks Africa instead of the air around Earth. The example uses the mood of a hotel.	right beside its word (looked at large, all 138 of the list)
+W5-014	Worker 5	Low	VERIFIED FIXED	pic:dado	dado (picture): Two visible faces of a standard die both show five dots.	right beside its word (looked at large, all 138 of the list)
+W5-015	Worker 5	Low	VERIFIED FIXED	sentence:malabarista	malabarista (sentence): The juggler has seven balls. The example specifies five.	Today's sentence read again and changed
+W5-016	Worker 5	Low	VERIFIED FIXED	pic:silaba	sílaba (picture): Mariposa has four syllables. The train puts PO and SA together on the third car.	right beside its word (looked at large, all 138 of the list)
+W5-017	Worker 5	Low	FIXED DURING FINAL REVIEW	pic:cuchilla	cuchilla (picture): The arrow points to the dark handle of a razor. The blade is silver.	blade, arrow on the edge, no stain
+W5-018	Worker 5	Low	VERIFIED FIXED	pic:trompa	trompa (picture): The arrow points to the tusk below the trunk.	right beside its word (looked at large, all 138 of the list)
+W5-019	Worker 5	Low	VERIFIED FIXED	pic:cuerno	cuerno (picture): The arrow lands on the bull’s hair between the horns.	right beside its word (looked at large, all 138 of the list)
+W5-020	Worker 5	Low	VERIFIED FIXED	pic:paladar	paladar (picture): The arrow rests on the upper teeth and lip. The palate is inside, on the roof of the mouth.	right beside its word (looked at large, all 138 of the list)
+W5-021	Worker 5	Low	VERIFIED FIXED	pic:fumar	fumar (picture): The prohibition sign makes the message “no smoking” even though the English says “to smoke.”	right beside its word (looked at large, all 138 of the list)
+W5-022	Worker 5	Low	VERIFIED FIXED	pic:desembarcar	desembarcar (picture): Passengers face the ship and appear to board. The word means leaving the ship.	right beside its word (looked at large, all 138 of the list)
+W5-023	Worker 5	Low	VERIFIED FIXED	pic:bingo	bingo (picture): The board shows colored counters and no numbered squares. Bingo uses numbered cards.	right beside its word (looked at large, all 138 of the list)
+W5-024	Worker 5	Low	VERIFIED FIXED	pic:flojo	flojo (picture): A sloth cues “lazy,” a later sense. The first English meaning is “weak.”	right beside its word (looked at large, all 138 of the list)
+W5-025	Worker 5	Low	VERIFIED FIXED	word:rabia	rabia (word or meaning): A furious face is paired with the disease rabies.	Today's meaning read again and changed
+W5-026	Worker 5	Low	VERIFIED FIXED	word:bajo_2	bajo (word or meaning): The arrow marks a short man. “Low, under” and the cat under a chair teach another sense.	Today's meaning read again and changed
+W5-027	Worker 5	Low	VERIFIED FIXED	word:la_fuente	la fuente (word or meaning): A stone fountain with a jet is labeled “the spring.”	Today's meaning read again and changed
+W5-028	Worker 5	Low	VERIFIED FIXED	word:regla	regla (word or meaning): The ruler is paired only with “rule” and an example about rules.	Today's meaning read again and changed
+W5-029	Worker 5	Low	VERIFIED FIXED	word:salvavidas	salvavidas (word or meaning): The picture shows a life ring. The label gives a life jacket or lifeguard. The example uses lifeboats.	Today's meaning read again and changed
+W5-030	Worker 5	Low	VERIFIED FIXED	word:atajar	atajar (word or meaning): The short label says “to take a shortcut.” The goalkeeper is saving a shot.	Today's meaning read again and changed
+W5-031	Worker 5	Low	VERIFIED FIXED	word:reproducir	reproducir (word or meaning): The short label “to reproduce” is paired with a media play button.	Today's meaning read again and changed
+W5-032	Worker 5	Low	VERIFIED FIXED	word:tumbar	tumbar (word or meaning): The wrecking ball demonstrates tumbar, “to knock down.” “To lie down” requires tumbarse.	Today's meaning read again and changed
+W5-033	Worker 5	Low	VERIFIED FIXED	sentence:manga	manga (sentence): Izquierda is translated as right.	Today's sentence read again and changed
+W5-034	Worker 5	Low	VERIFIED FIXED	sentence:tornillo	tornillo (sentence): Derecha and “left” give opposite instructions.	Today's sentence read again and changed
+W5-035	Worker 5	Low	VERIFIED FIXED	sentence:pescar	pescar (sentence): Abuelo is translated as uncle.	Today's sentence read again and changed
+W5-036	Worker 5	Low	VERIFIED FIXED	sentence:capucha	capucha (sentence): “Open the hood” suggests a car. Quítate tells the child to take off the hood shown.	Today's sentence read again and changed
+W5-037	Worker 5	Low	VERIFIED FIXED	pic:techo	techo (picture): The arrow points to exterior roof tiles. The first English meaning is “ceiling.”	right beside its word (looked at large, all 138 of the list)
+W5-038	Worker 5	Low	VERIFIED FIXED	pic:extrano	extraño (picture): A person with a question mark reads as a stranger. The first meaning and the example use the adjective “strange.”	right beside its word (looked at large, all 138 of the list)
+W5-039	Worker 5	Low	VERIFIED FIXED	pic:arco	arco (picture): The picture shows a bow and arrow. “Arch” comes first.	right beside its word (looked at large, all 138 of the list)
+W5-040	Worker 5	Low	VERIFIED FIXED	pic:pico	pico (picture): A pickaxe shows a later sense. The card puts “peak” first.	right beside its word (looked at large, all 138 of the list)
+W5-041	Worker 5	Low	VERIFIED FIXED	pic:cana	caña (picture): The picture shows a fishing rod. The first English meaning is “cane,” which can send children toward a walking stick.	right beside its word (looked at large, all 138 of the list)
+W5-042	Worker 5	Low	VERIFIED FIXED	pic:subrayar	subrayar (picture): The yellow marks are highlights over text lines. They do not go below words, as an underline does.	right beside its word (looked at large, all 138 of the list)
+W5-043	Worker 5	Low	VERIFIED FIXED	pic:arca	arca (picture): The animal ramp and ship depict Noah’s ark, while “chest” comes first.	right beside its word (looked at large, all 138 of the list)
+W5-044	Worker 5	Low	VERIFIED FIXED	pic:borrador	borrador (picture): The eraser illustrates a later meaning. “Draft” comes first.	right beside its word (looked at large, all 138 of the list)
+W5-045	Worker 5	Low	VERIFIED FIXED	pic:timon	timón (picture): The picture shows the steering wheel. The first meaning is the rudder under the ship.	right beside its word (looked at large, all 138 of the list)
+W5-046	Worker 5	Low	VERIFIED FIXED	pic:el_cantico	el cántico (picture): People salute a flag. A canticle is a religious song.	right beside its word (looked at large, all 138 of the list)
+W5-047	Worker 5	Low	VERIFIED FIXED	pic:costa	costa (picture): The arrow ends offshore in the blue water.	right beside its word (looked at large, all 138 of the list)
+W5-048	Worker 5	Low	FIXED DURING FINAL REVIEW	pic:ligamento	ligamento (picture): The arrow marks a pad between bones. A ligament should connect one bone to another.	red band between two bones, arrow on it
+W5-049	Worker 5	Low	VERIFIED FIXED	sentence:sala	sala (sentence): “Classroom” conflicts with the living room and sofa.	Today's sentence read again and changed
+W5-050	Worker 5	Low	VERIFIED FIXED	word:educar	educar (word or meaning): “To education” is ungrammatical.	Today's meaning read again and changed
+W5-051	Worker 5	Low	VERIFIED FIXED	word:salon	salón (word or meaning): The example teaches classroom, missing from the gloss. The empty hall has no desks.	Today's meaning read again and changed
+W5-052	Worker 5	Low	VERIFIED FIXED	word:castano	castaño (word or meaning): The nut is a castaña. Castaño names the tree or the color.	Today's meaning read again and changed
+W5-053	Worker 5	Low	VERIFIED FIXED	word:lacteo	lácteo (word or meaning): “Milk” alone teaches leche. The picture and example cover dairy products.	Today's meaning read again and changed
+W5-054	Worker 5	Low	VERIFIED FIXED	sentence:asar	asar (sentence): Carne asada in Mexico means grilled meat. A pot roast uses a different method.	Today's sentence read again and changed
+W5-055	Worker 5	Low	VERIFIED FIXED	sentence:manteca	manteca (sentence): The example translates manteca as butter. The card teaches lard in Mexican Spanish.	Today's sentence read again and changed
+W5-056	Worker 5	Low	VERIFIED FIXED	sentence:reciclar	reciclar (sentence): Solía reciclar means used to recycle. English changes tense and changes the action to using recycled paper.	Today's sentence read again and changed
+W5-057	Worker 5	Low	VERIFIED FIXED	word:paracaidas	paracaídas (word or meaning): A single parachute has only the plural English label.	Today's meaning read again and changed
+W5-058	Worker 5	Low	VERIFIED FIXED	word:polvora	pólvora (word or meaning): Bare “powder” suggests any powder. The fuse and barrel show gunpowder.	Today's meaning read again and changed
+W5-059	Worker 5	Low	VERIFIED FIXED	sentence:lana	lana (sentence): Traje becomes a dress in English.	Today's sentence read again and changed
+W5-060	Worker 5	Low	VERIFIED FIXED	sentence:reemplazar	reemplazar (sentence): Piano became keyboard in English.	Today's sentence read again and changed
+W5-061	Worker 5	Low	VERIFIED FIXED	sentence:disfrazar	disfrazar (sentence): De hombre becomes “as him,” implying a specific person.	Today's sentence read again and changed
+W5-062	Worker 5	Low	VERIFIED FIXED	word:preocuparse	preocuparse (word or meaning): “Worried” is an adjective. The verb means “to worry.”	Today's meaning read again and changed
+W5-063	Worker 5	Low	VERIFIED FIXED	word:equivocar	equivocar (word or meaning): “To make a mistake” calls for equivocarse. The card leaves off se.	Today's meaning read again and changed
+W5-064	Worker 5	Low	VERIFIED FIXED	word:enamorar	enamorar (word or meaning): “To fall in love” requires the reflexive form used in the example.	Today's meaning read again and changed
+W5-065	Worker 5	Low	VERIFIED FIXED	sentence:respirar	respirar (sentence): The English says “I can’t breath.” The verb needs the final e in breathe.	Today's sentence read again and changed
+W5-066	Worker 5	Low	VERIFIED FIXED	word:apunta	apunta (word or meaning): The boy points at a star. “Aim!” and “Aim at the star” cue a different action.	Today's meaning read again and changed
+W5-067	Worker 5	Low	VERIFIED FIXED	word:virus	virus (word or meaning): The only English label is plural “viruses.” The example uses un virus.	Today's meaning read again and changed
+W5-068	Worker 5	Low	VERIFIED FIXED	sentence:celular	celular (sentence): “Yo deje” needs a written accent on dejé to mean “I left.”	Today's sentence read again and changed
+W5-069	Worker 5	Low	VERIFIED FIXED	sentence:trampa	trampa (sentence): Bear traps became steel traps in English.	Today's sentence read again and changed
+W5-070	Worker 5	Low	VERIFIED FIXED	sentence:corazon	corazón (sentence): “I know it in my heart” loses “está” and changes what is known.	Today's sentence read again and changed
+W5-071	Worker 5	Low	VERIFIED FIXED	word:ser	ser (word or meaning): “Permanent” gives a false rule. Age and occupations can change, and location can persist.	Today's meaning read again and changed
+W5-072	Worker 5	Low	VERIFIED FIXED	sentence:entrada	entrada (sentence): “Enseñé mi entrada a la puerta” directs the ticket at the door. The picture shows the entrance itself.	Today's sentence read again and changed
+W5-073	Worker 5	Low	VERIFIED FIXED	sentence:tratar	tratar (sentence): Siguiera tratando means keep trying. “Try harder” changes the instruction.	Today's sentence read again and changed
+W5-074	Worker 5	Low	VERIFIED FIXED	sentence:estudio	estudio (sentence): Estudio means “I study” here. The gloss gives only nouns.	Today's sentence read again and changed
+W5-075	Worker 5	Low	VERIFIED FIXED	sentence:ilegal	ilegal (sentence): Parar means stop here. The English says park.	Today's sentence read again and changed
+W5-076	Worker 5	Low	VERIFIED FIXED	sentence:insistir	insistir (sentence): Insistir takes en before the clause.	Today's sentence read again and changed
+W5-077	Worker 5	Low	VERIFIED FIXED	sentence:fortuna	fortuna (sentence): “Those who look for it” replaces los valientes.	Today's sentence read again and changed
+W5-078	Worker 5	Low	VERIFIED FIXED	sentence:actividad	actividad (sentence): “More room” changes tiempo to space.	Today's sentence read again and changed
+W5-079	Worker 5	Low	VERIFIED FIXED	sentence:propuesta	propuesta (sentence): Estoy is present. “Agreed” is past.	Today's sentence read again and changed
+W5-080	Worker 5	Low	VERIFIED FIXED	sentence:plaga	plaga (sentence): The Spanish says origin. The translation says carry. The drawing shows crop pests.	Today's sentence read again and changed
+W5-081	Worker 5	Low	VERIFIED FIXED	sentence:cancer	cáncer (sentence): Debe saber is present. “Must have known” changes time and “a cancer” is awkward here.	Today's sentence read again and changed
+W5-082	Worker 5	Low	VERIFIED FIXED	sentence:averiguar	averiguar (sentence): The indirect question needs qué with an accent.	Today's sentence read again and changed
+W5-083	Worker 5	Low	VERIFIED FIXED	sentence:diana	diana (sentence): Junto a means beside. “Fell short” specifies a different location.	Today's sentence read again and changed
+W5-084	Worker 5	Low	VERIFIED FIXED	sentence:tardar	tardar (sentence): Tardaremos mucho says the trip takes a long time. It makes no claim about arriving late.	Today's sentence read again and changed
+W5-085	Worker 5	Low	VERIFIED FIXED	sentence:jardinero	jardinero (sentence): No deja is present tense. “Didn’t let” is past.	Today's sentence read again and changed
+W5-086	Worker 5	Low	VERIFIED FIXED	word:bunuelo	buñuelo (word or meaning): “Fried sugar disk” suggests the disk is made of sugar. A buñuelo is fried dough.	Today's meaning read again and changed
+W5-087	Worker 5	Low	VERIFIED FIXED	pic:casado	casado (picture): A floating diamond ring and the couple showing their hands read as getting engaged. The word means already married.	right beside its word (looked at large, all 138 of the list)
+W5-088	Worker 5	Medium	VERIFIED FIXED	look-alike:lana	lana (look-alike): lana and estambre (#4925). Both show balls of yarn with knitting needles. Color cannot identify the material.	The game's own rule was asked: the two never stand side by side
+W5-089	Worker 5	Medium	VERIFIED FIXED	look-alike:hola	hola (look-alike): Hola and saluda show the same waving gesture at different scales.	The game's own rule was asked: the two never stand side by side
+W5-090	Worker 5	Medium	VERIFIED FIXED	look-alike:barro	barro (look-alike): Barro and pisa both show a brown boot in mud.	The game's own rule was asked: the two never stand side by side
+W5-091	Worker 5	Medium	VERIFIED FIXED	look-alike:trigo	trigo (look-alike): trigo and cebada (#4156). The two golden sheaves differ mainly in the length of their bristles.	The game's own rule was asked: the two never stand side by side
+W5-092	Worker 5	Medium	VERIFIED FIXED	look-alike:sigue	sigue (look-alike): Sigue and camina both show walking. A small arrow is the only clue to continuing along the path.	The game's own rule was asked: the two never stand side by side
+W5-093	Worker 5	Medium	VERIFIED FIXED	sentence:perro	perro (sentence): “How do you call your dog?” asks about the method of calling it.	Today's sentence read again and changed
+W5-094	Worker 5	Medium	VERIFIED FIXED	look-alike:maiz	maíz (look-alike): maíz and elote (#3875). Both show a single ear of yellow corn. The stick is tiny.	The game's own rule was asked: the two never stand side by side
+W5-095	Worker 5	Medium	VERIFIED FIXED	pic:lento	lento (picture): The rabbit and snail show opposite speeds with no cue for which to name.	right beside its word (looked at large, all 138 of the list)
+W5-096	Worker 5	Medium	VERIFIED FIXED	look-alike:grande	grande (look-alike): grande and enorme (#1260). Both contrast a large gray elephant with a much smaller animal.	The game's own rule was asked: the two never stand side by side
+W5-097	Worker 5	Medium	VERIFIED FIXED	look-alike:grande	grande (look-alike): grande and inmenso (#2473). The elephant fills both images. Size alone cannot establish the degree.	The game's own rule was asked: the two never stand side by side
+W5-098	Worker 5	Medium	VERIFIED FIXED	look-alike:padre	padre (look-alike): Padre and papá both show a father carrying his son on his shoulders. Both answers fit.	The game's own rule was asked: the two never stand side by side
+W5-099	Worker 5	Medium	VERIFIED FIXED	pic:esquiva	esquiva (picture): The arrow takes the ball away from the child. This looks like throwing, and the sentence names a stone.	right beside its word (looked at large, all 138 of the list)
+W5-100	Worker 5	Medium	VERIFIED FIXED	look-alike:premio	premio (look-alike): premio and trofeo (#3112). Both are gold two-handled trophy cups.	The game's own rule was asked: the two never stand side by side
+W5-101	Worker 5	Medium	VERIFIED FIXED	look-alike:telefono	teléfono (look-alike): teléfono and celular (#1382). Both are black smartphones with grids of colored icons.	The game's own rule was asked: the two never stand side by side
+W5-102	Worker 5	Medium	VERIFIED FIXED	look-alike:camara	cámara (look-alike): Foto and cámara both feature a large camera. The printed photo is tiny.	The game's own rule was asked: the two never stand side by side
+W5-103	Worker 5	Medium	VERIFIED FIXED	sentence:conejo	conejo (sentence): “A rabbit has long ears” changes plural to singular and grandes to long.	Today's sentence read again and changed
+W5-104	Worker 5	Medium	VERIFIED FIXED	sentence:nariz	nariz (sentence): Nariz grande means a big nose. English narrows it to a long nose.	Today's sentence read again and changed
+W5-105	Worker 5	Medium	VERIFIED FIXED	look-alike:atras	atrás (look-alike): Atrás and adelante have the same up-right arrow. The distant figure looks like a destination.	The game's own rule was asked: the two never stand side by side
+W5-106	Worker 5	Medium	VERIFIED FIXED	look-alike:anos	años (look-alike): Años and año both show one cycle of four seasons.	The game's own rule was asked: the two never stand side by side
+W5-107	Worker 5	Medium	VERIFIED FIXED	look-alike:taza	taza (look-alike): Taza and café are both steaming cups of coffee.	The game's own rule was asked: the two never stand side by side
+W5-108	Worker 5	Medium	VERIFIED FIXED	look-alike:cine	cine (look-alike): Cine and película both show red seats and a cowboy on screen.	The game's own rule was asked: the two never stand side by side
+W5-109	Worker 5	Medium	VERIFIED FIXED	sentence:caliente	caliente (sentence): “Too hot” adds excess to muy caliente.	Today's sentence read again and changed
+W5-110	Worker 5	Medium	VERIFIED FIXED	look-alike:llorar	llorar (look-alike): llorar and llanto (#3269). The same girl cries with tears flying sideways. The crop changes.	The game's own rule was asked: the two never stand side by side
+W5-111	Worker 5	Medium	VERIFIED FIXED	sentence:comprar	comprar (sentence): “Did you decide to buy” leaves the purchase open. Compraste says it happened.	Today's sentence read again and changed
+W5-112	Worker 5	Medium	VERIFIED FIXED	sentence:escalera	escalera (sentence): The example uses stairs while the art shows a ladder.	Today's sentence read again and changed
+W5-113	Worker 5	Medium	VERIFIED FIXED	look-alike:iglesia	iglesia (look-alike): iglesia and capilla (#2821). Both show a small white church with a red roof and bell.	The game's own rule was asked: the two never stand side by side
+W5-114	Worker 5	Medium	VERIFIED FIXED	pic:cuanto	cuánto (picture): Countable candies suggest cuántos. The example asks a price.	right beside its word (looked at large, all 138 of the list)
+W5-115	Worker 5	Medium	VERIFIED FIXED	sentence:reina	reina (sentence): Meeting the queen adds an introduction that haber visto does not imply.	Today's sentence read again and changed
+W5-116	Worker 5	Medium	VERIFIED FIXED	pic:sobre	sobre (picture): The arrow points to the cat’s tail instead of the relation to the box.	right beside its word (looked at large, all 138 of the list)
+W5-117	Worker 5	Medium	VERIFIED FIXED	sentence:recto	recto (sentence): “Sigue recto esta calle” mixes two ways of giving directions.	Today's sentence read again and changed
+W5-118	Worker 5	Medium	VERIFIED FIXED	sentence:vecino	vecino (sentence): Ser amigo means being a friend. Being friendly is different.	Today's sentence read again and changed
+W5-119	Worker 5	Medium	VERIFIED FIXED	look-alike:diente	diente (look-alike): diente and muela (#3634). Both pictures show a single white molar. A face is the main difference.	The game's own rule was asked: the two never stand side by side
+W5-120	Worker 5	Medium	VERIFIED FIXED	sentence:querer	querer (sentence): Te quiero expresses love while the girl wants a cookie.	Today's sentence read again and changed
+W5-121	Worker 5	Medium	VERIFIED FIXED	look-alike:llamar	llamar (look-alike): llamar and llamó (#1186). Both show a boy making a call. The phone type gives no tense cue.	The game's own rule was asked: the two never stand side by side
+W5-122	Worker 5	Medium	VERIFIED FIXED	sentence:contestar	contestar (sentence): The girl answers in class. The example uses the telephone sense.	Today's sentence read again and changed
+W5-123	Worker 5	Medium	VERIFIED FIXED	look-alike:vamos	vamos (look-alike): vamos and van (#670). Both groups walk right under the same directional cue. Who is speaking is unclear.	The game's own rule was asked: the two never stand side by side
+W5-124	Worker 5	Medium	VERIFIED FIXED	word:sentar	sentar (word or meaning): The girl seats herself. Sentar alone normally means seating someone else.	Today's meaning read again and changed
+W5-125	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:ayer	ayer (picture): The arrow marks a sunlit day without identifying today. It looks like hoy.	calendar, arrow back to the day before, no stain
+W5-126	Worker 5	Medium	VERIFIED FIXED	sentence:ayer	ayer (sentence): “Too hot” adds excess to muy caliente.	Today's sentence read again and changed
+W5-127	Worker 5	Medium	VERIFIED FIXED	pic:facil	fácil (picture): A floating feather suggests light weight. The book example means easy to understand.	right beside its word (looked at large, all 138 of the list)
+W5-128	Worker 5	Medium	VERIFIED FIXED	sentence:pobre	pobre (sentence): Su pobre perro expresses pity. The picture shows lack of money.	Today's sentence read again and changed
+W5-129	Worker 5	Medium	VERIFIED FIXED	sentence:cuarto	cuarto (sentence): The room illustrates cuarto as a place. The time expression uses a quarter.	Today's sentence read again and changed
+W5-130	Worker 5	Medium	VERIFIED FIXED	pic:leproso	leproso (picture): A barefoot man begging links leprosy to poverty. Bandages cannot identify the disease.	right beside its word (looked at large, all 138 of the list)
+W5-131	Worker 5	Medium	VERIFIED FIXED	look-alike:solo	solo (look-alike): solo and soledad (#2439). A sad boy alone on a bench illustrates both.	The game's own rule was asked: the two never stand side by side
+W5-132	Worker 5	Medium	VERIFIED FIXED	sentence:orden	orden (sentence): Tools in order, a command and a restaurant order teach three meanings at once.	Today's sentence read again and changed
+W5-133	Worker 5	Medium	VERIFIED FIXED	sentence:historia	historia (sentence): The fairy tale depicts a story. The example uses history.	Today's sentence read again and changed
+W5-134	Worker 5	Medium	VERIFIED FIXED	look-alike:me_despierto	me despierto (look-alike): me despierto and despertar (#597). Both show a boy waking beside a red alarm clock.	The game's own rule was asked: the two never stand side by side
+W5-135	Worker 5	Medium	VERIFIED FIXED	sentence:educacion	educación (sentence): A child studying illustrates education. The sentence switches to manners.	Today's sentence read again and changed
+W5-136	Worker 5	Medium	VERIFIED FIXED	sentence:control	control (sentence): A TV remote and a fire out of control use different senses. Fuego is singular.	Today's sentence read again and changed
+W5-137	Worker 5	Medium	VERIFIED FIXED	sentence:opinion	opinión (sentence): The adjective after son needs plural agreement here.	Today's sentence read again and changed
+W5-138	Worker 5	Medium	VERIFIED FIXED	sentence:direccion	dirección (sentence): An envelope going to a house shows a postal address. “Email” needs electrónico here.	Today's sentence read again and changed
+W5-139	Worker 5	Medium	VERIFIED FIXED	word:titulo	título (word or meaning): The diploma depicts a degree while the example asks for a book title.	Today's meaning read again and changed
+W5-140	Worker 5	Medium	VERIFIED FIXED	sentence:metro	metro (sentence): A subway train illustrates metro. The table example teaches a meter of length.	Today's sentence read again and changed
+W5-141	Worker 5	Medium	VERIFIED FIXED	sentence:valor	valor (sentence): Facing a bear suggests courage. The example is about worth.	Today's sentence read again and changed
+W5-142	Worker 5	Medium	VERIFIED FIXED	look-alike:olvidar	olvidar (look-alike): Olvidar and dejar both show a boy leaving a backpack on a bench.	The game's own rule was asked: the two never stand side by side
+W5-143	Worker 5	Medium	VERIFIED FIXED	sentence:fuente	fuente (sentence): The jet illustrates a fountain. The example uses a figurative source.	Today's sentence read again and changed
+W5-144	Worker 5	Medium	VERIFIED FIXED	sentence:espacio	espacio (sentence): Planets show outer space. The example asks for spacing between lines.	Today's sentence read again and changed
+W5-145	Worker 5	Medium	VERIFIED FIXED	pic:llamado	llamado (picture): A ringing phone illustrates a call. The example uses llamado to introduce a name.	right beside its word (looked at large, all 138 of the list)
+W5-146	Worker 5	Medium	VERIFIED FIXED	pic:echar	echar (picture): The arrow puts a banana peel in a recycling bin.	right beside its word (looked at large, all 138 of the list)
+W5-147	Worker 5	Medium	VERIFIED FIXED	sentence:carrera	carrera (sentence): “Fue ahora” jars with the ongoing race and the expression is contrarreloj.	Today's sentence read again and changed
+W5-148	Worker 5	Medium	VERIFIED FIXED	sentence:tocar	tocar (sentence): The nose tap teaches touch. The piano example switches to playing an instrument.	Today's sentence read again and changed
+W5-149	Worker 5	Medium	VERIFIED FIXED	sentence:acompanar	acompañar (sentence): Walking together illustrates going with someone. The piano uses musical accompaniment.	Today's sentence read again and changed
+W5-150	Worker 5	Medium	VERIFIED FIXED	sentence:detalle	detalle (sentence): “En detalles” is the wrong form for “in detail.”	Today's sentence read again and changed
+W5-151	Worker 5	Medium	VERIFIED FIXED	word:embargo	embargo (word or meaning): The short label ends at “sin embargo” followed by a colon. It drops “however.”	Today's meaning read again and changed
+W5-152	Worker 5	Medium	VERIFIED FIXED	pic:tio	tío (picture): The two men are linked above the child as parents. The chart gives the uncle no separate branch.	right beside its word (looked at large, all 138 of the list)
+W5-153	Worker 5	Medium	VERIFIED FIXED	look-alike:actor	actor (look-alike): Actor and actuar both feature a crowned performer between red curtains.	The game's own rule was asked: the two never stand side by side
+W5-154	Worker 5	Medium	VERIFIED FIXED	sentence:naturaleza	naturaleza (sentence): The forest shows the natural world. Human nature is another sense.	Today's sentence read again and changed
+W5-155	Worker 5	Medium	VERIFIED FIXED	sentence:cargo	cargo (sentence): Cargo is a verb here. The gloss lists nouns.	Today's sentence read again and changed
+W5-156	Worker 5	Medium	VERIFIED FIXED	pic:corriente	corriente (picture): Arrows point both ways along the same stretch of river, obscuring the current.	right beside its word (looked at large, all 138 of the list)
+W5-157	Worker 5	Medium	VERIFIED FIXED	look-alike:accidente	accidente (look-alike): accidente and chocar (#2596). Both show two cars colliding in a starburst.	The game's own rule was asked: the two never stand side by side
+W5-158	Worker 5	Medium	VERIFIED FIXED	sentence:personaje	personaje (sentence): The book characters and gloss refer to a story. The example asks about a historical figure.	Today's sentence read again and changed
+W5-159	Worker 5	Medium	VERIFIED FIXED	look-alike:copa	copa (look-alike): Copa and premio both display a gold trophy. The English could suggest a drinking cup.	The game's own rule was asked: the two never stand side by side
+W5-160	Worker 5	Medium	VERIFIED FIXED	look-alike:saludo	saludo (look-alike): saludo and saludar (#2497). Both show men tipping their hats.	The game's own rule was asked: the two never stand side by side
+W5-161	Worker 5	Medium	VERIFIED FIXED	sentence:detener	detener (sentence): The arrest picture and stopping traffic use different senses.	Today's sentence read again and changed
+W5-162	Worker 5	Medium	VERIFIED FIXED	look-alike:detener	detener (look-alike): detener and arrestar (#1549). The officer and striped prisoner make both answers plausible.	The game's own rule was asked: the two never stand side by side
+W5-163	Worker 5	Medium	VERIFIED FIXED	look-alike:detener	detener (look-alike): detener and captura (#1849). The officer and handcuffed prisoner depict the same arrest.	The game's own rule was asked: the two never stand side by side
+W5-164	Worker 5	Medium	VERIFIED FIXED	look-alike:detener	detener (look-alike): detener and apresar (#4218). The same officer restrains a striped prisoner.	The game's own rule was asked: the two never stand side by side
+W5-165	Worker 5	Medium	VERIFIED FIXED	sentence:marcar	marcar (sentence): The finger dials a phone. The example marks an answer.	Today's sentence read again and changed
+W5-166	Worker 5	Medium	VERIFIED FIXED	sentence:cubrir	cubrir (sentence): The blanket illustrates covering someone. The example is financial.	Today's sentence read again and changed
+W5-167	Worker 5	Medium	VERIFIED FIXED	look-alike:exacto	exacto (look-alike): Exacto and casi both hit the center of a red target.	The game's own rule was asked: the two never stand side by side
+W5-168	Worker 5	Medium	VERIFIED FIXED	word:florar	florar (word or meaning): Florar is unusual for everyday blooming in Mexico.	Today's meaning read again and changed
+W5-169	Worker 5	Medium	VERIFIED FIXED	pic:kilometro	kilómetro (picture): The road has no scale. The two arrows look like traffic directions.	right beside its word (looked at large, all 138 of the list)
+W5-170	Worker 5	Medium	VERIFIED FIXED	sentence:discutir	discutir (sentence): “En detalles” is unidiomatic and the picture shows an argument.	Today's sentence read again and changed
+W5-171	Worker 5	Medium	VERIFIED FIXED	look-alike:prohibir	prohibir (look-alike): prohibir and prohibido (#3478). Both show a red no-smoking symbol. It cannot distinguish verb from adjective.	The game's own rule was asked: the two never stand side by side
+W5-172	Worker 5	Medium	VERIFIED FIXED	word:romano	romano (word or meaning): English “roman” needs a capital for the person shown.	Today's meaning read again and changed
+W5-173	Worker 5	Medium	VERIFIED FIXED	sentence:trafico	tráfico (sentence): Traffic rules and traffic signs are different.	Today's sentence read again and changed
+W5-174	Worker 5	Medium	VERIFIED FIXED	sentence:temporal	temporal (sentence): The storm illustrates a noun. The temporary solution teaches an adjective.	Today's sentence read again and changed
+W5-175	Worker 5	Medium	VERIFIED FIXED	sentence:tension	tensión (sentence): The cuff shows blood pressure. The sentence refers to rising tensions.	Today's sentence read again and changed
+W5-176	Worker 5	Medium	VERIFIED FIXED	word:acido	ácido (word or meaning): A lemon and a grimace show sour taste. “Acid” alone reads as a substance.	Today's meaning read again and changed
+W5-177	Worker 5	Medium	VERIFIED FIXED	look-alike:clinica	clínica (look-alike): Clínica and hospital both show a red cross on a medical building with an ambulance.	The game's own rule was asked: the two never stand side by side
+W5-178	Worker 5	Medium	VERIFIED FIXED	look-alike:emperador	emperador (look-alike): Emperador and rey both show a crowned king in ermine.	The game's own rule was asked: the two never stand side by side
+W5-179	Worker 5	Medium	VERIFIED FIXED	look-alike:grito	gritó (look-alike): gritó and grito (#1691). Both show a girl shouting with her hands by her mouth.	The game's own rule was asked: the two never stand side by side
+W5-180	Worker 5	Medium	VERIFIED FIXED	look-alike:despacio	despacio (look-alike): despacio and caracol (#3385). Both show a brown snail. Only a faint trail hints at speed.	The game's own rule was asked: the two never stand side by side
+W5-181	Worker 5	Medium	VERIFIED FIXED	look-alike:novio	novio (look-alike): novio and esposo (#1776). Both highlight the man in a wedding portrait.	The game's own rule was asked: the two never stand side by side
+W5-182	Worker 5	Medium	VERIFIED FIXED	sentence:pobreza	pobreza (sentence): Calling poverty the root of all evil stigmatizes families in poverty.	Today's sentence read again and changed
+W5-183	Worker 5	Medium	VERIFIED FIXED	sentence:retirar	retirar (sentence): A cap being removed and a bank withdrawal use different senses.	Today's sentence read again and changed
+W5-184	Worker 5	Medium	VERIFIED FIXED	word:navidad	navidad (word or meaning): The holiday name is lowercase in the word and example.	Today's meaning read again and changed
+W5-185	Worker 5	Medium	VERIFIED FIXED	look-alike:ruido	ruido (look-alike): ruido and ruidoso (#3602). Both show a boy covering his ears amid horns and drums.	The game's own rule was asked: the two never stand side by side
+W5-186	Worker 5	Medium	VERIFIED FIXED	look-alike:marido	marido (look-alike): Marido and novio highlight the groom at a wedding.	The game's own rule was asked: the two never stand side by side
+W5-187	Worker 5	Medium	VERIFIED FIXED	sentence:revelar	revelar (sentence): “Source” loses the plural in mis fuentes.	Today's sentence read again and changed
+W5-188	Worker 5	Medium	VERIFIED FIXED	look-alike:conde	conde (look-alike): Conde wears the crown and cape of rey beside a castle.	The game's own rule was asked: the two never stand side by side
+W5-189	Worker 5	Medium	VERIFIED FIXED	sentence:tribu	tribu (sentence): “Savage tribe” teaches a derogatory stereotype.	Today's sentence read again and changed
+W5-190	Worker 5	Medium	VERIFIED FIXED	sentence:pasta	pasta (sentence): Spaghetti and toothpaste are different senses of pasta.	Today's sentence read again and changed
+W5-191	Worker 5	Medium	VERIFIED FIXED	look-alike:obrero	obrero (look-alike): obrero and albañil (#3887). Both show workers in hard hats and safety vests. Neither shows brickwork.	The game's own rule was asked: the two never stand side by side
+W5-192	Worker 5	Medium	VERIFIED FIXED	pic:moreno	moreno (picture): The three men have the same hair. Only the shirt stands out in color.	right beside its word (looked at large, all 138 of the list)
+W5-193	Worker 5	Medium	VERIFIED FIXED	sentence:gabinete	gabinete (sentence): A cupboard illustrates furniture. Members of a cabinet are government officials.	Today's sentence read again and changed
+W5-194	Worker 5	Medium	VERIFIED FIXED	sentence:bienvenido	bienvenido (sentence): “Wherever” takes dondequiera as one word here.	Today's sentence read again and changed
+W5-195	Worker 5	Medium	VERIFIED FIXED	pic:litro	litro (picture): An unnumbered measuring jug gives no specific volume.	right beside its word (looked at large, all 138 of the list)
+W5-196	Worker 5	Medium	VERIFIED FIXED	pic:inutil	inútil (picture): The sad child can be read as “useless.” The umbrella’s small holes are easy to miss.	right beside its word (looked at large, all 138 of the list)
+W5-197	Worker 5	Medium	VERIFIED FIXED	sentence:crema	crema (sentence): The finger scooping skin cream conflicts with cream for coffee.	Today's sentence read again and changed
+W5-198	Worker 5	Medium	VERIFIED FIXED	sentence:estatua	estatua (sentence): The statue has a helmeted head. The example explicitly says it has no head.	Today's sentence read again and changed
+W5-199	Worker 5	Medium	VERIFIED FIXED	look-alike:preciso	preciso (look-alike): preciso and casi (#851). Both arrows hit the bullseye, contradicting the meaning of casi.	The game's own rule was asked: the two never stand side by side
+W5-200	Worker 5	Medium	VERIFIED FIXED	look-alike:preciso	preciso (look-alike): preciso and diana (#2719). Both use an arrow in the center of the same red target.	The game's own rule was asked: the two never stand side by side
+W5-201	Worker 5	Medium	VERIFIED FIXED	sentence:huelga	huelga (sentence): “Put and end” is a typo.	Today's sentence read again and changed
+W5-202	Worker 5	Medium	VERIFIED FIXED	pic:gramo	gramo (picture): An unmarked scale and feather suggest light weight without identifying a gram.	right beside its word (looked at large, all 138 of the list)
+W5-203	Worker 5	Medium	VERIFIED FIXED	look-alike:tejido	tejido (look-alike): tejido and telar (#4995). Both show a small wooden loom with colored threads.	The game's own rule was asked: the two never stand side by side
+W5-204	Worker 5	Medium	VERIFIED FIXED	sentence:acento	acento (sentence): The accented á is a written mark. The example is about speech.	Today's sentence read again and changed
+W5-205	Worker 5	Medium	VERIFIED FIXED	pic:soltero	soltero (picture): One diner at a table set for two suggests waiting. Marital status cannot be inferred.	right beside its word (looked at large, all 138 of the list)
+W5-206	Worker 5	Medium	VERIFIED FIXED	pic:fragmento	fragmento (picture): The arrow highlights a blue area still on the vase. The separate fragments lie below.	right beside its word (looked at large, all 138 of the list)
+W5-207	Worker 5	Medium	VERIFIED FIXED	sentence:proteina	proteína (sentence): The second noun is missing its article in this pairing.	Today's sentence read again and changed
+W5-208	Worker 5	Medium	VERIFIED FIXED	word:latin	latín (word or meaning): The language is lowercase in English.	Today's meaning read again and changed
+W5-209	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:modesto	modesto (picture): A roof with holes cues disrepair. The sentence describes a person’s modesty.	girl with a medal, eyes down, hand: please do not clap
+W5-210	Worker 5	Medium	VERIFIED FIXED	word:islam	islam (word or meaning): The name of a religion is lowercase in English.	Today's meaning read again and changed
+W5-211	Worker 5	Medium	VERIFIED FIXED	sentence:recuperar	recuperar (sentence): Esperaba que in this expression of hope calls for the subjunctive.	Today's sentence read again and changed
+W5-212	Worker 5	Medium	VERIFIED FIXED	look-alike:viola	viola (look-alike): Viola and el violín show nearly identical bowed instruments without scale.	The game's own rule was asked: the two never stand side by side
+W5-213	Worker 5	Medium	VERIFIED FIXED	word:vaticano	vaticano (word or meaning): The place shown is a proper name in both languages.	Today's meaning read again and changed
+W5-214	Worker 5	Medium	VERIFIED FIXED	pic:horizontal	horizontal (picture): The blue bar and arrow both slope down. A beginner could learn diagonal.	right beside its word (looked at large, all 138 of the list)
+W5-215	Worker 5	Medium	VERIFIED FIXED	look-alike:inyeccion	inyección (look-alike): inyección and jeringa (#4490). Both show a syringe at the same angle. The fluid level does little to distinguish the action from the tool.	The game's own rule was asked: the two never stand side by side
+W5-216	Worker 5	Medium	VERIFIED FIXED	word:moises	moisés (word or meaning): The pictured person’s name is lowercase in both languages.	Today's meaning read again and changed
+W5-217	Worker 5	Medium	VERIFIED FIXED	sentence:mercurio	mercurio (sentence): The image shows liquid mercury. The example teaches the planet Mercury.	Today's sentence read again and changed
+W5-218	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:sobrino	sobrino (picture): The adult and child look like father and son. The faded woman gives no clear family link.	family tree, arrow from the uncle to the boy, no stain
+W5-219	Worker 5	Medium	VERIFIED FIXED	look-alike:soledad	soledad (look-alike): soledad and solitario (#2841). Both show a sad boy sitting alone on a bench.	The game's own rule was asked: the two never stand side by side
+W5-220	Worker 5	Medium	VERIFIED FIXED	word:tonelada	tonelada (word or meaning): The weight reads 1000 kg. An English ton can mean a different weight.	Today's meaning read again and changed
+W5-221	Worker 5	Medium	VERIFIED FIXED	sentence:obedecer	obedecer (sentence): Señales means signs here. The English says rules.	Today's sentence read again and changed
+W5-222	Worker 5	Medium	VERIFIED FIXED	look-alike:garaje	garaje (look-alike): garaje and cochera (#3848). Both show a red car in an open garage.	The game's own rule was asked: the two never stand side by side
+W5-223	Worker 5	Medium	VERIFIED FIXED	word:buda	buda (word or meaning): English “buddha” lacks its capital for the figure shown.	Today's meaning read again and changed
+W5-224	Worker 5	Medium	VERIFIED FIXED	sentence:exquisito	exquisito (sentence): The picture is a layer cake. “Pie” gives a different reading of pastel.	Today's sentence read again and changed
+W5-225	Worker 5	Medium	VERIFIED FIXED	pic:desconectar	desconectar (picture): A hand holding a plug flush against the outlet also reads as plugging it in.	right beside its word (looked at large, all 138 of the list)
+W5-226	Worker 5	Medium	VERIFIED FIXED	look-alike:desconectar	desconectar (look-alike): desconectar and enchufar (#4309). Both hands hold a plug against a socket. Opposite directions are hard to see.	The game's own rule was asked: the two never stand side by side
+W5-227	Worker 5	Medium	VERIFIED FIXED	sentence:ascender	ascender (sentence): The example uses a job promotion while the picture shows climbing.	Today's sentence read again and changed
+W5-228	Worker 5	Medium	VERIFIED FIXED	word:prender	prender (word or meaning): The switch shows turning a light on. The short label omits that everyday Mexican meaning.	Today's meaning read again and changed
+W5-229	Worker 5	Medium	VERIFIED FIXED	sentence:petrolero	petrolero (sentence): Petrolera modifies a company here. The label teaches the noun “oil tanker.”	Today's sentence read again and changed
+W5-230	Worker 5	Medium	VERIFIED FIXED	sentence:lente	lente (sentence): Mis lentes de contacto is plural. English has one lens.	Today's sentence read again and changed
+W5-231	Worker 5	Medium	VERIFIED FIXED	pic:morder	morder (picture): The dog is chasing a mail carrier. Its teeth have yet to touch anything.	right beside its word (looked at large, all 138 of the list)
+W5-232	Worker 5	Medium	VERIFIED FIXED	sentence:ascenso	ascenso (sentence): The mountain shows a climb. The example uses a promotion.	Today's sentence read again and changed
+W5-233	Worker 5	Medium	VERIFIED FIXED	look-alike:resaltar	resaltar (look-alike): resaltar and subrayar (#3163). Both show a yellow marker drawing a wide yellow line.	The game's own rule was asked: the two never stand side by side
+W5-234	Worker 5	Medium	VERIFIED FIXED	sentence:tierno	tierno (sentence): Tierno describes affection in the cats and texture in the meat example.	Today's sentence read again and changed
+W5-235	Worker 5	Medium	VERIFIED FIXED	sentence:micro	micro (sentence): The example is about a bus. The picture shows a microphone.	Today's sentence read again and changed
+W5-236	Worker 5	Medium	VERIFIED FIXED	sentence:experimentar	experimentar (sentence): Experimentado describes a teacher’s experience. The example never uses the target verb.	Today's sentence read again and changed
+W5-237	Worker 5	Medium	VERIFIED FIXED	look-alike:diana	diana (look-alike): diana and casi (#851). The arrow hits the bullseye in both images.	The game's own rule was asked: the two never stand side by side
+W5-238	Worker 5	Medium	VERIFIED FIXED	look-alike:diana	diana (look-alike): diana and exacto (#1315). The red targets both show a perfect hit.	The game's own rule was asked: the two never stand side by side
+W5-239	Worker 5	Medium	VERIFIED FIXED	word:tostada	tostada (word or meaning): The short English label cuts off inside a parenthesis after “crispy tortilla.”	Today's meaning read again and changed
+W5-240	Worker 5	Medium	VERIFIED FIXED	pic:calido	cálido (picture): Sweating and a thermometer almost at maximum suggest extreme heat for “warm.”	right beside its word (looked at large, all 138 of the list)
+W5-241	Worker 5	Medium	VERIFIED FIXED	pic:adelantar	adelantar (picture): The cars follow each other. The double arrow suggests distance instead of one passing the other.	right beside its word (looked at large, all 138 of the list)
+W5-242	Worker 5	Medium	VERIFIED FIXED	look-alike:ermita	ermita (look-alike): ermita and capilla (#2821). Both depict a tiny freestanding chapel with one bell.	The game's own rule was asked: the two never stand side by side
+W5-243	Worker 5	Medium	VERIFIED FIXED	sentence:retirado	retirado (sentence): The retired worker illustrates a different sense from the remote village.	Today's sentence read again and changed
+W5-244	Worker 5	Medium	VERIFIED FIXED	word:esforzar	esforzar (word or meaning): “To make an effort” needs the reflexive form.	Today's meaning read again and changed
+W5-245	Worker 5	Medium	VERIFIED FIXED	sentence:trayectoria	trayectoria (sentence): The ball traces a physical path. The example is about a career.	Today's sentence read again and changed
+W5-246	Worker 5	Medium	VERIFIED FIXED	sentence:prometido	prometido (sentence): The proposal shows engagement. Lo prometido means what was promised.	Today's sentence read again and changed
+W5-247	Worker 5	Medium	VERIFIED FIXED	word:franciscano	franciscano (word or meaning): The English name of the religious order needs a capital.	Today's meaning read again and changed
+W5-248	Worker 5	Medium	VERIFIED FIXED	pic:pasto	pasto (picture): The cow fills the frame and the arrow points close to its hooves. Grass is easy to miss.	right beside its word (looked at large, all 138 of the list)
+W5-249	Worker 5	Medium	VERIFIED FIXED	pic:traductor	traductor (picture): The headset and two speakers show an interpreter. Children cannot see any written translation.	right beside its word (looked at large, all 138 of the list)
+W5-250	Worker 5	Medium	VERIFIED FIXED	word:barbacoa	barbacoa (word or meaning): The short label ends inside a parenthesis at “slow-cooked.”	Today's meaning read again and changed
+W5-251	Worker 5	Medium	VERIFIED FIXED	pic:rodar	rodar (picture): A stationary rock blocking a path gives no clue to rolling.	right beside its word (looked at large, all 138 of the list)
+W5-252	Worker 5	Medium	VERIFIED FIXED	sentence:llano	llano (sentence): The level ground illustrates physical flatness. The example refers to simple language.	Today's sentence read again and changed
+W5-253	Worker 5	Medium	VERIFIED FIXED	pic:cortina	cortina (picture): The arrow points past the curtain into blank space.	right beside its word (looked at large, all 138 of the list)
+W5-254	Worker 5	Medium	VERIFIED FIXED	look-alike:roble	roble (look-alike): roble and olmo (#3808). Both are broad green trees without a close view of distinctive leaves or fruit.	The game's own rule was asked: the two never stand side by side
+W5-255	Worker 5	Medium	VERIFIED FIXED	word:hercules	hércules (word or meaning): The image identifies the mythological hero. His name is lowercase in both languages.	Today's meaning read again and changed
+W5-256	Worker 5	Medium	VERIFIED FIXED	sentence:verdura	verdura (sentence): Ha comprado with ayer sounds unnatural in Mexican Spanish for a completed purchase.	Today's sentence read again and changed
+W5-257	Worker 5	Medium	VERIFIED FIXED	look-alike:rastro	rastro (look-alike): rastro and investigar (#1153). Both children inspect tracks with a magnifying glass.	The game's own rule was asked: the two never stand side by side
+W5-258	Worker 5	Medium	VERIFIED FIXED	word:calvario	calvario (word or meaning): The three crosses identify a proper place name, shown in lowercase.	Today's meaning read again and changed
+W5-259	Worker 5	Medium	VERIFIED FIXED	sentence:cheque	cheque (sentence): The English possessive is missing its apostrophe.	Today's sentence read again and changed
+W5-260	Worker 5	Medium	VERIFIED FIXED	sentence:cordero	cordero (sentence): Bebés oveja sounds like a literal translation of “baby sheep.”	Today's sentence read again and changed
+W5-261	Worker 5	Medium	VERIFIED FIXED	sentence:asqueroso	asqueroso (sentence): The example insults someone’s appearance and misses the garbage in the picture.	Today's sentence read again and changed
+W5-262	Worker 5	Medium	VERIFIED FIXED	sentence:bodega	bodega (sentence): The English sentence chooses a warehouse for a picture of a wine cellar.	Today's sentence read again and changed
+W5-263	Worker 5	Medium	VERIFIED FIXED	sentence:la_apariencia	la apariencia (sentence): Mucho becomes “too much,” adding criticism. Tiene mucho orgullo en is awkward.	Today's sentence read again and changed
+W5-264	Worker 5	Medium	VERIFIED FIXED	pic:costero	costero (picture): The arrow ends in open water, making “sea” the clearest reading.	right beside its word (looked at large, all 138 of the list)
+W5-265	Worker 5	Medium	VERIFIED FIXED	pic:desatar	desatar (picture): The hands pull on frayed rope with no visible knot to undo.	right beside its word (looked at large, all 138 of the list)
+W5-266	Worker 5	Medium	VERIFIED FIXED	sentence:maquillaje	maquillaje (sentence): Children practice a put-down about someone’s appearance.	Today's sentence read again and changed
+W5-267	Worker 5	Medium	VERIFIED FIXED	sentence:panque	panqué (sentence): “This muffin is banana” is awkward for the flavor.	Today's sentence read again and changed
+W5-268	Worker 5	Medium	VERIFIED FIXED	look-alike:trofeo	trofeo (look-alike): trofeo and copa (#1235). Both are plain gold cups with handles and a dark base.	The game's own rule was asked: the two never stand side by side
+W5-269	Worker 5	Medium	VERIFIED FIXED	pic:codo	codo (picture): The wide patch covers the forearm. The straight arm makes the elbow hard to locate.	right beside its word (looked at large, all 138 of the list)
+W5-270	Worker 5	Medium	VERIFIED FIXED	word:marciano	marciano (word or meaning): The English noun needs a capital M.	Today's meaning read again and changed
+W5-271	Worker 5	Medium	VERIFIED FIXED	sentence:panuelo	pañuelo (sentence): The picture shows a tied cloth scarf. The example describes a paper tissue.	Today's sentence read again and changed
+W5-272	Worker 5	Medium	VERIFIED FIXED	pic:filete	filete (picture): The U-shaped cross section with a strip of skin is a salmon steak, a different cut from a fillet.	right beside its word (looked at large, all 138 of the list)
+W5-273	Worker 5	Medium	VERIFIED FIXED	look-alike:escalar	escalar (look-alike): escalar and escalada (#3636). Both show a climber using a rope on a rock face.	The game's own rule was asked: the two never stand side by side
+W5-274	Worker 5	Medium	VERIFIED FIXED	sentence:aficion	afición (sentence): Novelas means novels. The example also chooses a hobby while the picture shows fans.	Today's sentence read again and changed
+W5-275	Worker 5	Medium	VERIFIED FIXED	sentence:informatico	informático (sentence): The picture and short label identify an IT specialist. The example uses informático to describe a computer error.	Today's sentence read again and changed
+W5-276	Worker 5	Medium	VERIFIED FIXED	sentence:sacudir	sacudir (sentence): A la casa is unnatural for the inanimate house. The picture shows dusting.	Today's sentence read again and changed
+W5-277	Worker 5	Medium	VERIFIED FIXED	sentence:apurarse	apurarse (sentence): English joins two sentences with a comma.	Today's sentence read again and changed
+W5-278	Worker 5	Medium	VERIFIED FIXED	pic:cadera	cadera (picture): The brown patch on the shorts looks like a pocket.	right beside its word (looked at large, all 138 of the list)
+W5-279	Worker 5	Medium	VERIFIED FIXED	look-alike:chapa	chapa (look-alike): chapa and cerradura (#3882). Both show a key in a door lock.	The game's own rule was asked: the two never stand side by side
+W5-280	Worker 5	Medium	VERIFIED FIXED	pic:polen	polen (picture): The bee dominates. The tiny yellow specks on the flower disappear on a phone.	right beside its word (looked at large, all 138 of the list)
+W5-281	Worker 5	Medium	VERIFIED FIXED	sentence:bigote	bigote (sentence): The sentence teaches a generalization about what all women like.	Today's sentence read again and changed
+W5-282	Worker 5	Medium	VERIFIED FIXED	pic:tendon	tendón (picture): The whole ankle glows. There is no distinct tendon to identify.	right beside its word (looked at large, all 138 of the list)
+W5-283	Worker 5	Medium	VERIFIED FIXED	sentence:mudo	mudo (sentence): Al hablar attaches to todos. The English adds a single male speaker.	Today's sentence read again and changed
+W5-284	Worker 5	Medium	VERIFIED FIXED	pic:iceberg	iceberg (picture): Blocks with icicles sit in a puddle. Nothing shows a mass floating at sea.	right beside its word (looked at large, all 138 of the list)
+W5-285	Worker 5	Medium	VERIFIED FIXED	sentence:sirena	sirena (sentence): The picture shows a mermaid. The example uses a warning siren.	Today's sentence read again and changed
+W5-286	Worker 5	Medium	VERIFIED FIXED	sentence:sueter	suéter (sentence): The example explicitly calls the green sweater blue.	Today's sentence read again and changed
+W5-287	Worker 5	Medium	VERIFIED FIXED	pic:proyector	proyector (picture): The reel unit also reads as a movie camera.	right beside its word (looked at large, all 138 of the list)
+W5-288	Worker 5	Medium	VERIFIED FIXED	sentence:cocinero	cocinero (sentence): The English changes the target noun cocinera into an activity.	Today's sentence read again and changed
+W5-289	Worker 5	Medium	VERIFIED FIXED	sentence:inteligencia	inteligencia (sentence): The example directly insults the learner’s intelligence.	Today's sentence read again and changed
+W5-290	Worker 5	Medium	VERIFIED FIXED	look-alike:peinado	peinado (look-alike): peinado and trenza (#4467). Both arrows identify a brown braid from behind.	The game's own rule was asked: the two never stand side by side
+W5-291	Worker 5	Medium	VERIFIED FIXED	sentence:tuberia	tubería (sentence): Las tuberías is plural. English names one pipe.	Today's sentence read again and changed
+W5-292	Worker 5	Medium	VERIFIED FIXED	word:lucir	lucir (word or meaning): “To look good” contradicts the neutral sense in luce viejo.	Today's meaning read again and changed
+W5-293	Worker 5	Medium	VERIFIED FIXED	pic:calzada	calzada (picture): A horse and cart occupy most of the small patch of roadway.	right beside its word (looked at large, all 138 of the list)
+W5-294	Worker 5	Medium	VERIFIED FIXED	sentence:coctel	cóctel (sentence): The juice drink and shrimp cocktail are different uses of cóctel.	Today's sentence read again and changed
+W5-295	Worker 5	Medium	VERIFIED FIXED	sentence:esqueleto	esqueleto (sentence): Comparing someone’s thin body to a skeleton gives children a taunt to repeat.	Today's sentence read again and changed
+W5-296	Worker 5	Medium	VERIFIED FIXED	word:inmobiliaria	inmobiliaria (word or meaning): The person handing over keys suggests a real estate agent. “Real estate” alone leaves the noun unclear.	Today's meaning read again and changed
+W5-297	Worker 5	Medium	VERIFIED FIXED	sentence:disfraz	disfraz (sentence): The example identifies a lion. The costume has dinosaur scales and a tail.	Today's sentence read again and changed
+W5-298	Worker 5	Medium	VERIFIED FIXED	word:rebano	rebaño (word or meaning): A group of sheep is normally called a flock in the example. The gloss only gives herd.	Today's meaning read again and changed
+W5-299	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:pestana	pestaña (picture): The arrow stops on the eyelid above the lashes.	eye, arrow on the lashes
+W5-300	Worker 5	Medium	VERIFIED FIXED	word:suero	suero (word or meaning): An IV drip teaches a different everyday meaning from English “serum.”	Today's meaning read again and changed
+W5-301	Worker 5	Medium	VERIFIED FIXED	word:dique	dique (word or meaning): The embankment protecting fields from the sea depicts a dike, a sense missing from the label.	Today's meaning read again and changed
+W5-302	Worker 5	Medium	VERIFIED FIXED	word:mayuscula	mayúscula (word or meaning): “Capital” alone can suggest a city or money.	Today's meaning read again and changed
+W5-303	Worker 5	Medium	VERIFIED FIXED	word:yeso	yeso (word or meaning): The picture shows a medical cast while “plaster” names the material.	Today's meaning read again and changed
+W5-304	Worker 5	Medium	VERIFIED FIXED	look-alike:tina	tina (look-alike): tina and espuma (#3456). Both feature a white bathtub full of bubbles.	The game's own rule was asked: the two never stand side by side
+W5-305	Worker 5	Medium	VERIFIED FIXED	sentence:rutina	rutina (sentence): Se hicieron a means they got used to the routine. “Became acquainted” misses that adjustment.	Today's sentence read again and changed
+W5-306	Worker 5	Medium	VERIFIED FIXED	sentence:agresion	agresión (sentence): “The foreign aggression” introduces a specific attack absent from the Spanish.	Today's sentence read again and changed
+W5-307	Worker 5	Medium	VERIFIED FIXED	sentence:rebajar	rebajar (sentence): A shop discount illustrates lowering prices. The sentence uses the figurative rebajarse.	Today's sentence read again and changed
+W5-308	Worker 5	Medium	VERIFIED FIXED	sentence:voltear	voltear (sentence): Mis ojos and mi cabeza sound translated. The English uses a different sense from turning something over.	Today's sentence read again and changed
+W5-309	Worker 5	Medium	VERIFIED FIXED	pic:esquivar	esquivar (picture): The ball trails and arrow lead away from the boy, which reads as throwing it.	right beside its word (looked at large, all 138 of the list)
+W5-310	Worker 5	Medium	VERIFIED FIXED	pic:bache	bache (picture): The tire covers the hole and the arrow lands on intact pavement.	right beside its word (looked at large, all 138 of the list)
+W5-311	Worker 5	Medium	VERIFIED FIXED	sentence:estricto	estricto (sentence): “Both of my parents are not strict” leaves room for one to be strict.	Today's sentence read again and changed
+W5-312	Worker 5	Medium	VERIFIED FIXED	word:carcajada	carcajada (word or meaning): “Laughing” suggests a verb. Carcajada names a burst of laughter.	Today's meaning read again and changed
+W5-313	Worker 5	Medium	VERIFIED FIXED	look-alike:carcajada	carcajada (look-alike): carcajada and risa (#1636). Both show a laughing boy holding his belly. A tear is the main difference.	The game's own rule was asked: the two never stand side by side
+W5-314	Worker 5	Medium	VERIFIED FIXED	look-alike:carcajada	carcajada (look-alike): carcajada and reír (#435). The laughing boy’s pose gives no cue for noun versus verb.	The game's own rule was asked: the two never stand side by side
+W5-315	Worker 5	Medium	VERIFIED FIXED	pic:la_cumbre	la cumbre (picture): The arrow floats off the mountain beside a slope, away from the summit.	right beside its word (looked at large, all 138 of the list)
+W5-316	Worker 5	Medium	VERIFIED FIXED	look-alike:recibir	recibir (look-alike): recibir and entrega (#1598). Both show a parcel between two people at a door with no clear direction.	The game's own rule was asked: the two never stand side by side
+W5-317	Worker 5	Medium	VERIFIED FIXED	look-alike:mayordomo	mayordomo (look-alike): Mayordomo and mesero both look like formally dressed waiters carrying trays.	The game's own rule was asked: the two never stand side by side
+W5-318	Worker 5	Medium	VERIFIED FIXED	pic:albanil	albañil (picture): A worker in a hard hat gives no clue to the brickwork.	right beside its word (looked at large, all 138 of the list)
+W5-319	Worker 5	Medium	VERIFIED FIXED	sentence:quemadura	quemadura (sentence): The picture shows a cooking burn. English adds sun exposure absent from the Spanish.	Today's sentence read again and changed
+W5-320	Worker 5	Medium	VERIFIED FIXED	word:oleo	óleo (word or meaning): “Oil” by itself suggests a liquid. The artwork shows tubes of paint.	Today's meaning read again and changed
+W5-321	Worker 5	Medium	VERIFIED FIXED	word:faja	faja (word or meaning): The red fabric tied around the waist is a sash. “Girdle” suggests a different garment.	Today's meaning read again and changed
+W5-322	Worker 5	Medium	VERIFIED FIXED	pic:ustedes	ustedes (picture): A single finger singles out one child. The target is plural “you.”	right beside its word (looked at large, all 138 of the list)
+W5-323	Worker 5	Medium	VERIFIED FIXED	sentence:cacahuate	cacahuate (sentence): “The elephant likes the peanut” suggests a specific peanut instead of a general preference.	Today's sentence read again and changed
+W5-324	Worker 5	Medium	VERIFIED FIXED	sentence:ladrar	ladrar (sentence): The literal translation of “barking up the wrong tree” obscures what the dog is doing.	Today's sentence read again and changed
+W5-325	Worker 5	Medium	VERIFIED FIXED	pic:desmontar	desmontar (picture): The loose bicycle parts could just as easily be waiting for assembly.	right beside its word (looked at large, all 138 of the list)
+W5-326	Worker 5	Medium	VERIFIED FIXED	word:palco	palco (word or meaning): Bare “box” is ambiguous for the theater seats pictured.	Today's meaning read again and changed
+W5-327	Worker 5	Medium	VERIFIED FIXED	pic:tachar	tachar (picture): The pen draws lines across a blank page. Nothing has been crossed out.	right beside its word (looked at large, all 138 of the list)
+W5-328	Worker 5	Medium	VERIFIED FIXED	sentence:la_codicia	la codicia (sentence): Hace a la gente hacer is awkward and repetitive.	Today's sentence read again and changed
+W5-329	Worker 5	Medium	VERIFIED FIXED	sentence:lista	lista (sentence): “Erased my name off” mixes two expressions.	Today's sentence read again and changed
+W5-330	Worker 5	Medium	VERIFIED FIXED	word:desmayar	desmayar (word or meaning): Desmayarme in the example is the ordinary form for fainting in Mexico.	Today's meaning read again and changed
+W5-331	Worker 5	Medium	VERIFIED FIXED	sentence:botana	botana (sentence): “Everyone on the table” can put the people on the table.	Today's sentence read again and changed
+W5-332	Worker 5	Medium	VERIFIED FIXED	sentence:recluso	recluso (sentence): Torta usually suggests a sandwich in Mexico. English specifies cake.	Today's sentence read again and changed
+W5-333	Worker 5	Medium	VERIFIED FIXED	pic:fotocopia	fotocopia (picture): The machine dominates the tiny paper. Children may learn fotocopiadora.	right beside its word (looked at large, all 138 of the list)
+W5-334	Worker 5	Medium	VERIFIED FIXED	word:cisterna	cisterna (word or meaning): The rooftop tank is normally called a tinaco in Mexico. For regional usage, ask a native speaker.	Today's meaning read again and changed
+W5-335	Worker 5	Medium	VERIFIED FIXED	pic:intermitente	intermitente (picture): Both headlights glow. The arrow reads as headlight instead of a turn signal.	right beside its word (looked at large, all 138 of the list)
+W5-336	Worker 5	Medium	VERIFIED FIXED	word:hortaliza	hortaliza (word or meaning): A singular count noun is glossed only as plural “vegetables.”	Today's meaning read again and changed
+W5-337	Worker 5	Medium	VERIFIED FIXED	word:ruleta	ruleta (word or meaning): The art shows a vertical prize wheel. “Roulette” suggests the casino game.	Today's meaning read again and changed
+W5-338	Worker 5	Medium	VERIFIED FIXED	look-alike:manzano	manzano (look-alike): manzano and dar fruto (#4316). Both feature an apple tree with a basket at its foot.	The game's own rule was asked: the two never stand side by side
+W5-339	Worker 5	Medium	VERIFIED FIXED	look-alike:bautizo	bautizo (look-alike): bautizo and bautizar (#3379). Both show water being poured over a baby at a font.	The game's own rule was asked: the two never stand side by side
+W5-340	Worker 5	Medium	VERIFIED FIXED	sentence:radiografia	radiografía (sentence): The X-ray shows a rib cage. The example says it showed broken fingers.	Today's sentence read again and changed
+W5-341	Worker 5	Medium	VERIFIED FIXED	sentence:nevado	nevado (sentence): The example uses the verb nevar. The card and mountain teach an adjective.	Today's sentence read again and changed
+W5-342	Worker 5	Medium	VERIFIED FIXED	sentence:champinon	champiñón (sentence): “Pizza with mushroom” is awkward in English.	Today's sentence read again and changed
+W5-343	Worker 5	Medium	VERIFIED FIXED	pic:muleta	muleta (picture): The arrow aims at the cast and ends between it and the crutch.	right beside its word (looked at large, all 138 of the list)
+W5-344	Worker 5	Medium	VERIFIED FIXED	pic:tapon	tapón (picture): The arrow ends at the drain instead of identifying the stopper.	right beside its word (looked at large, all 138 of the list)
+W5-345	Worker 5	Medium	VERIFIED FIXED	word:talle	talle (word or meaning): A measuring tape around the waist suggests a body measurement. “Size” alone suggests talla.	Today's meaning read again and changed
+W5-346	Worker 5	Medium	VERIFIED FIXED	look-alike:hamaca	hamaca (look-alike): hamaca and disfrutar (#1221). Both feature someone reclining in a hammock between palms.	The game's own rule was asked: the two never stand side by side
+W5-347	Worker 5	Medium	VERIFIED FIXED	look-alike:hamaca	hamaca (look-alike): hamaca and gozar (#2449). The hammock between two palms dominates both scenes.	The game's own rule was asked: the two never stand side by side
+W5-348	Worker 5	Medium	VERIFIED FIXED	sentence:frotar	frotar (sentence): Se frotó sus ojos doubles the possessive in an ordinary body-part expression.	Today's sentence read again and changed
+W5-349	Worker 5	Medium	VERIFIED FIXED	look-alike:perejil	perejil (look-alike): perejil and cilantro (#4914). The leafy green bunches have nearly the same scalloped shape at phone size.	The game's own rule was asked: the two never stand side by side
+W5-350	Worker 5	Medium	VERIFIED FIXED	pic:brazalete	brazalete (picture): The close crop makes the metal band look like a finger ring.	right beside its word (looked at large, all 138 of the list)
+W5-351	Worker 5	Medium	VERIFIED FIXED	word:agachar	agachar (word or meaning): “To crouch” normally needs the reflexive form. The child is down on hands and knees.	Today's meaning read again and changed
+W5-352	Worker 5	Medium	VERIFIED FIXED	sentence:patinaje	patinaje (sentence): The example specifies wheels. Both children wear ice skates.	Today's sentence read again and changed
+W5-353	Worker 5	Medium	VERIFIED FIXED	sentence:ambicioso	ambicioso (sentence): No me dijiste means “you didn’t tell me.” English replaces it with “I didn’t know.”	Today's sentence read again and changed
+W5-354	Worker 5	Medium	VERIFIED FIXED	word:jubilar	jubilar (word or meaning): The example and picture are about retiring oneself. The example uses se jubila.	Today's meaning read again and changed
+W5-355	Worker 5	Medium	VERIFIED FIXED	word:jamaica	jamaica (word or meaning): Repeating jamaica in English leaves the Mexican food or drink meaning unexplained.	Today's meaning read again and changed
+W5-356	Worker 5	Medium	VERIFIED FIXED	word:villancico	villancico (word or meaning): English “christmas carol” lacks a capital.	Today's meaning read again and changed
+W5-357	Worker 5	Medium	VERIFIED FIXED	word:nochebuena	nochebuena (word or meaning): The holiday is lowercase in both languages.	Today's meaning read again and changed
+W5-358	Worker 5	Medium	VERIFIED FIXED	sentence:golondrina	golondrina (sentence): The bare plural before vuelan sounds like a headline.	Today's sentence read again and changed
+W5-359	Worker 5	Medium	VERIFIED FIXED	word:venus	venus (word or meaning): The proper name appears in lowercase in both languages.	Today's meaning read again and changed
+W5-360	Worker 5	Medium	VERIFIED FIXED	word:napoleon	napoleón (word or meaning): The proper name appears in lowercase in both languages.	Today's meaning read again and changed
+W5-361	Worker 5	Medium	VERIFIED FIXED	pic:circunferencia	circunferencia (picture): The foreshortened circle looks oval, which is confusing in a lesson about diameter.	right beside its word (looked at large, all 138 of the list)
+W5-362	Worker 5	Medium	VERIFIED FIXED	word:patente	patente (word or meaning): Patente for a license plate is regional. Mexican learners generally hear placa. For local scope, ask a native speaker.	Today's meaning read again and changed
+W5-363	Worker 5	Medium	VERIFIED FIXED	word:referirse	referirse (word or meaning): Bare “refer” omits the preposition needed to introduce a topic.	Today's meaning read again and changed
+W5-364	Worker 5	Medium	VERIFIED FIXED	sentence:ignorancia	ignorancia (sentence): The child is directly shamed for a lack of knowledge.	Today's sentence read again and changed
+W5-365	Worker 5	Medium	VERIFIED FIXED	sentence:armonia	armonía (sentence): This makes a universal claim about a nationality.	Today's sentence read again and changed
+W5-366	Worker 5	Medium	VERIFIED FIXED	word:como_se_llama_usted	¿Cómo se llama usted? (word or meaning): The English duplicates ¿Cómo te llamas? without telling beginners which form is formal.	Today's meaning read again and changed
+W5-367	Worker 5	Medium	VERIFIED FIXED	sentence:asilo	asilo (sentence): “Asylum for the blind” suggests a psychiatric institution in English.	Today's sentence read again and changed
+W5-368	Worker 5	Medium	PARTIALLY FIXED	sentence:nacionalidad	nacionalidad (sentence): El cámara is an unusual term for a camera operator in Mexico.	The recording of the better sentence is missing
+W5-369	Worker 5	Medium	VERIFIED FIXED	word:intendente	intendente (word or meaning): “City manager” misses the familiar Mexican school role of intendente. For regional scope, ask a native speaker.	Today's meaning read again and changed
+W5-370	Worker 5	Medium	VERIFIED FIXED	word:yacer	yacer (word or meaning): “To lie” can be understood as telling a falsehood.	Today's meaning read again and changed
+W5-371	Worker 5	Medium	VERIFIED FIXED	word:escocia	escocia (word or meaning): Both country names are lowercase on the card despite correct capitals in the example.	Today's meaning read again and changed
+W5-372	Worker 5	Medium	VERIFIED FIXED	word:patronal	patronal (word or meaning): “Employer” alone suggests a person. Patronal often modifies a noun or names an employers’ group.	Today's meaning read again and changed
+W5-373	Worker 5	Medium	VERIFIED FIXED	sentence:privacidad	privacidad (sentence): No te metas en su privacidad is awkward for respecting someone’s privacy.	Today's sentence read again and changed
+W5-374	Worker 5	Medium	VERIFIED FIXED	word:dar_la_mano	dar la mano (word or meaning): “To lend a hand” is normally echar una mano. The default handshake reading of dar la mano is missing.	Today's meaning read again and changed
+W5-375	Worker 5	Medium	VERIFIED FIXED	sentence:trineo	trineo (sentence): “Goes down the snow” lacks a slope in English.	Today's sentence read again and changed
+W5-376	Worker 5	Medium	VERIFIED FIXED	look-alike:tinaco	tinaco (look-alike): Tinaco and cisterna both show black rooftop water tanks.	The game's own rule was asked: the two never stand side by side
+W5-377	Worker 5	Medium	VERIFIED FIXED	word:sope	sope (word or meaning): The short label ends at “thick tortilla with.”	Today's meaning read again and changed
+W5-378	Worker 5	Medium	VERIFIED FIXED	look-alike:liston	listón (look-alike): Listón and moño both show red ribbons tied in bows. At phone size the loops are the main cue.	The game's own rule was asked: the two never stand side by side
+W5-379	Worker 5	Medium	VERIFIED FIXED	pic:liga	liga (picture): The rolled document dominates. The red rubber band looks like string.	right beside its word (looked at large, all 138 of the list)
+W5-380	Worker 5	Medium	VERIFIED FIXED	sentence:cerrojo	cerrojo (sentence): “Close the bolt” is awkward for securing a door.	Today's sentence read again and changed
+W5-381	Worker 5	Medium	VERIFIED FIXED	word:trajinera	trajinera (word or meaning): The short label stops at “flat-bottomed Xochimilco” and drops the noun.	Today's meaning read again and changed
+W5-382	Worker 5	Medium	VERIFIED FIXED	sentence:estalactita	estalactita (sentence): “Hangs from the cave” omits the surface the child needs to identify.	Today's sentence read again and changed
+W5-383	Worker 5	Medium	VERIFIED FIXED	pic:tienda	tienda (picture): The storefront displays loaves and baguettes, so a generic shop reads as a bakery, which has its own card.	right beside its word (looked at large, all 138 of the list)
+W5-384	Worker 5	Medium	VERIFIED FIXED	pic:dios	Dios (picture): The only visible subject is sunlight over grass, so the picture sends a child toward sunshine for God.	right beside its word (looked at large, all 138 of the list)
+W5-385	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:de_nada	de nada (picture): A gift and a happy exchange read as saying thank you. The picture gives no clear cue that the person is replying to thanks.	girl with a gift, boy with open hands: it is nothing
+W5-386	Worker 5	Medium	VERIFIED FIXED	pic:hora	hora (picture): The clock hands show about 10:10 and the outer arrow goes from roughly 12 to 3. Nothing marks one hour.	right beside its word (looked at large, all 138 of the list)
+W5-387	Worker 5	Medium	VERIFIED FIXED	pic:vivir	vivir (picture): The waving woman in an open doorway reads as “come in.” The picture gives no sign that the children live there.	right beside its word (looked at large, all 138 of the list)
+W5-388	Worker 5	Medium	VERIFIED FIXED	pic:aprender	aprender (picture): Pictures floating out of a book read as imagining. The picture gives no evidence that the boy learns anything.	right beside its word (looked at large, all 138 of the list)
+W5-389	Worker 5	Medium	VERIFIED FIXED	pic:esposa	esposa (picture): The wedding dress, veil and bouquet identify a bride on her wedding day. The word teaches wife.	right beside its word (looked at large, all 138 of the list)
+W5-390	Worker 5	Medium	VERIFIED FIXED	pic:duro	duro (picture): Pain lines and a boy clutching his cheek teach toothache. The hardness of the rock is secondary.	right beside its word (looked at large, all 138 of the list)
+W5-391	Worker 5	Medium	VERIFIED FIXED	pic:vive	vive (picture): The person stands in the open doorway waving a visitor in. The image teaches entering rather than living somewhere.	right beside its word (looked at large, all 138 of the list)
+W5-392	Worker 5	Medium	VERIFIED FIXED	pic:aprende	aprende (picture): The objects floating out of the open book cue imagining instead of learning.	right beside its word (looked at large, all 138 of the list)
+W5-393	Worker 5	Medium	VERIFIED FIXED	pic:pais	país (picture): A large green region across Africa has no recognizable country boundary. It reads as the continent.	right beside its word (looked at large, all 138 of the list)
+W5-394	Worker 5	Medium	VERIFIED FIXED	pic:te_levantas	te levantas (picture): The boy is yawning in bed with the blanket still over his legs. He has woken up and has yet to get up.	right beside its word (looked at large, all 138 of the list)
+W5-395	Worker 5	Medium	VERIFIED FIXED	pic:serio	serio (picture): Furrowed brows, a deep scowl and folded arms read as angry or stern. En serio in the lesson means seriously.	right beside its word (looked at large, all 138 of the list)
+W5-396	Worker 5	Medium	VERIFIED FIXED	pic:alcanzar	alcanzar (picture): The balloon floats above the boy’s empty hand. It can read as releasing the balloon instead of reaching it.	right beside its word (looked at large, all 138 of the list)
+W5-397	Worker 5	Medium	VERIFIED FIXED	pic:destino	destino (picture): A dotted treasure trail and an X read as a destination. The first English meaning is “destiny.”	right beside its word (looked at large, all 138 of the list)
+W5-398	Worker 5	Medium	VERIFIED FIXED	pic:perdido	perdido (picture): The child between two faceless adults reads as a small boy. The first English meaning is “lost,” and the example is about lost money.	right beside its word (looked at large, all 138 of the list)
+W5-399	Worker 5	Medium	VERIFIED FIXED	pic:colocar	colocar (picture): The downward arrow falls past the shelf rather than onto it. It looks as if the hand is taking the picture down.	right beside its word (looked at large, all 138 of the list)
+W5-400	Worker 5	Medium	VERIFIED FIXED	pic:testigo	testigo (picture): A person gesturing at a robber from a raised bench reads as a judge accusing a suspect. Nothing shows what the witness saw.	right beside its word (looked at large, all 138 of the list)
+W5-401	Worker 5	Medium	VERIFIED FIXED	pic:clima	clima (picture): Sun, rain, snow and wind are day-to-day weather icons. The picture gives no cue that climate is the long-term pattern.	right beside its word (looked at large, all 138 of the list)
+W5-402	Worker 5	Medium	VERIFIED FIXED	pic:esposo	esposo (picture): The arrow selects a tuxedoed groom beside a bride. It teaches novio before the everyday meaning “husband.”	right beside its word (looked at large, all 138 of the list)
+W5-403	Worker 5	Medium	VERIFIED FIXED	pic:esquina	esquina (picture): The arrow ends on the floor tiles. The example uses a street corner, which the picture never shows.	right beside its word (looked at large, all 138 of the list)
+W5-404	Worker 5	Medium	VERIFIED FIXED	pic:interrumpir	interrumpir (picture): Three people with angry faces look like an argument. There is no clear interruption of an ongoing exchange.	right beside its word (looked at large, all 138 of the list)
+W5-405	Worker 5	Medium	VERIFIED FIXED	pic:cachar	cachar (picture): The dashed line rises from the boy’s open hands toward the ball. The motion reads as throwing, the opposite of catching.	right beside its word (looked at large, all 138 of the list)
+W5-406	Worker 5	Medium	VERIFIED FIXED	pic:derrotar	derrotar (picture): The losing boy is the foreground subject. The picture reads as being defeated, while the verb teaches defeating someone else.	right beside its word (looked at large, all 138 of the list)
+W5-407	Worker 5	Medium	VERIFIED FIXED	pic:factura	factura (picture): A long sheet, signature and stamp read as signing a document. There are no clear prices or item totals to identify the invoice.	right beside its word (looked at large, all 138 of the list)
+W5-408	Worker 5	Medium	VERIFIED FIXED	pic:recibo	recibo (picture): The hand and cash register dominate. The curled receipt is small and still attached to the machine.	right beside its word (looked at large, all 138 of the list)
+W5-409	Worker 5	Medium	VERIFIED FIXED	pic:madrugada	madrugada (picture): A high crescent and dark street read as nighttime. No visible cue marks the hours before sunrise.	right beside its word (looked at large, all 138 of the list)
+W5-410	Worker 5	Medium	VERIFIED FIXED	pic:redondo	redondo (picture): A clock, ball and plate compete with a large square box. There is no cue selecting the round shapes.	right beside its word (looked at large, all 138 of the list)
+W5-411	Worker 5	Medium	VERIFIED FIXED	pic:fertilizante	fertilizante (picture): The hand scatters white grains next to a seedling and a sack, so the action looks like sowing seeds.	right beside its word (looked at large, all 138 of the list)
+W5-412	Worker 5	Medium	VERIFIED FIXED	pic:el_pueblo	el pueblo (picture): The group looks like several generations of one family. The word here refers to the people of a place.	right beside its word (looked at large, all 138 of the list)
+W5-413	Worker 5	Medium	VERIFIED FIXED	pic:inmersion	inmersión (picture): A swimmer is falling backward inside a rocking boat. Nothing is submerged yet.	right beside its word (looked at large, all 138 of the list)
+W5-414	Worker 5	Medium	VERIFIED FIXED	pic:rectangular	rectangular (picture): A table, box and door are grouped with a ball. The picture cues assorted shapes without highlighting rectangles.	right beside its word (looked at large, all 138 of the list)
+W5-415	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:mudo	mudo (picture): A zipper and a prohibition bubble imply being told to be quiet. They can teach voluntary silence for “mute.”	girl signs with her hands, speech crossed out
+W5-416	Worker 5	Medium	VERIFIED FIXED	pic:abono	abono (picture): The granules and new shoots make the scene read as planting seeds, as with fertilizante.	right beside its word (looked at large, all 138 of the list)
+W5-417	Worker 5	Medium	VERIFIED FIXED	pic:taekwondo	taekwondo (picture): Generic uniforms and a kick resemble a karate lesson. There is no visible feature that identifies taekwondo.	right beside its word (looked at large, all 138 of the list)
+W5-418	Worker 5	Medium	VERIFIED FIXED	pic:escalada	escalada (picture): The climber leans back on a taut rope with her feet braced face-first against the wall. That is the typical motion of rappelling down.	right beside its word (looked at large, all 138 of the list)
+W5-419	Worker 5	Medium	VERIFIED FIXED	pic:vinagre	vinagre (picture): Oil and vinegar both appear at the same scale. The picture never singles out the vinegar.	right beside its word (looked at large, all 138 of the list)
+W5-420	Worker 5	Medium	FIXED DURING FINAL REVIEW	pic:manantial	manantial (picture): Several stepped waterfalls dominate. The point where water comes out of the ground is missing.	water coming out of the ground, no stain
+W5-421	Worker 5	Medium	VERIFIED FIXED	pic:ganso	ganso (picture): The bird’s rounded bill and short upright neck read as a white duck. The card teaches goose.	right beside its word (looked at large, all 138 of the list)
+W5-422	Worker 5	Medium	VERIFIED FIXED	pic:cucharada	cucharada (picture): The dominant cue is a spoon dripping honey into a cup. It does not show a measured tablespoon.	right beside its word (looked at large, all 138 of the list)
+W5-423	Worker 5	Medium	VERIFIED FIXED	pic:capullo	capullo (picture): The arrow stops on the stem or the base of the flower. The closed bloom is the target for “bud.”	right beside its word (looked at large, all 138 of the list)
+W5-424	Worker 5	Medium	VERIFIED FIXED	pic:alcantarilla	alcantarilla (picture): The street image highlights a manhole and ladder. It does not show the sewer below them.	right beside its word (looked at large, all 138 of the list)
+W5-425	Worker 5	Medium	VERIFIED FIXED	pic:cuadrada	cuadrada (picture): The illustration shows a window, a box and a gray circle. The exact square outline is not singled out.	right beside its word (looked at large, all 138 of the list)
+W5-426	Worker 5	Medium	VERIFIED FIXED	pic:nochebuena	nochebuena (picture): The tree, wrapped gifts and family dinner show Christmas. The card means Christmas Eve.	right beside its word (looked at large, all 138 of the list)
+W5-427	Worker 5	High	VERIFIED FIXED	pic:elige	elige (artwork): Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.	right beside its word (looked at large, all 138 of the list)
+W5-428	Worker 5	High	VERIFIED FIXED	pic:ella	ella (artwork): Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject.	right beside its word (looked at large, all 138 of the list)
+W5-429	Worker 5	High	VERIFIED FIXED	pic:fuera	fuera (artwork): Two nearly identical doghouses halve the size of the outside cue.	right beside its word (looked at large, all 138 of the list)
+W5-430	Worker 5	High	VERIFIED FIXED	pic:balcon	balcón (artwork): A loose railing has no balcony floor or building.	right beside its word (looked at large, all 138 of the list)
+C-V01	Claude, 28 Dec	High	UNVERIFIED	clip:parte	Recording "parte": is the last vowel there?	
+C-V02	Claude, 28 Dec	High	UNVERIFIED	clip:caso	Recording "caso": is the last vowel there?	
+C-V03	Claude, 28 Dec	High	UNVERIFIED	clip:sube	Recording "sube": is the last vowel there?	
+C-V04	Claude, 28 Dec	High	UNVERIFIED	clip:proceso	Recording "proceso": is the last vowel there?	
+C-V05	Claude, 28 Dec	High	UNVERIFIED	clip:peso	Recording "peso": is the last vowel there?	
+C-V06	Claude, 28 Dec	High	UNVERIFIED	clip:muerto	Recording "muerto": is the last vowel there?	
+C-V07	Claude, 28 Dec	High	UNVERIFIED	clip:tampoco	Recording "tampoco": is the last vowel there?	
+C-V08	Claude, 28 Dec	High	UNVERIFIED	clip:corte	Recording "corte": is the last vowel there?	
+C-V09	Claude, 28 Dec	High	UNVERIFIED	clip:puerto	Recording "puerto": is the last vowel there?	
+C-V10	Claude, 28 Dec	High	UNVERIFIED	clip:defensa	Recording "defensa": is the last vowel there?	
+C-V11	Claude, 28 Dec	High	UNVERIFIED	clip:marca	Recording "marca": is the last vowel there?	
+C-V12	Claude, 28 Dec	High	UNVERIFIED	clip:derecha	Recording "derecha": is the last vowel there?	
+C-V13	Claude, 28 Dec	High	UNVERIFIED	clip:esposa	Recording "esposa": is the last vowel there?	
+C-V14	Claude, 28 Dec	High	UNVERIFIED	clip:parque	Recording "parque": is the last vowel there?	
+C-V15	Claude, 28 Dec	High	UNVERIFIED	clip:comienzo	Recording "comienzo": is the last vowel there?	
+C-V16	Claude, 28 Dec	High	UNVERIFIED	clip:permiso	Recording "permiso": is the last vowel there?	
+C-V17	Claude, 28 Dec	High	UNVERIFIED	clip:poderoso	Recording "poderoso": is the last vowel there?	
+C-V18	Claude, 28 Dec	High	UNVERIFIED	clip:regreso	Recording "regreso": is the last vowel there?	
+C-V19	Claude, 28 Dec	High	UNVERIFIED	clip:beso	Recording "beso": is the last vowel there?	
+C-V20	Claude, 28 Dec	High	UNVERIFIED	clip:jitomate	Recording "jitomate": is the last vowel there?	
+C-V21	Claude, 28 Dec	High	UNVERIFIED	clip:sonrisa	Recording "sonrisa": is the last vowel there?	
+C-V22	Claude, 28 Dec	High	UNVERIFIED	clip:curioso	Recording "curioso": is the last vowel there?	
+C-V23	Claude, 28 Dec	High	UNVERIFIED	clip:fracaso	Recording "fracaso": is the last vowel there?	
+C-V24	Claude, 28 Dec	High	UNVERIFIED	clip:anoche	Recording "anoche": is the last vowel there?	
+C-V25	Claude, 28 Dec	High	UNVERIFIED	clip:gesto	Recording "gesto": is the last vowel there?	
+C-V26	Claude, 28 Dec	High	UNVERIFIED	clip:extenso	Recording "extenso": is the last vowel there?	
+C-V27	Claude, 28 Dec	High	UNVERIFIED	clip:rendirse	Recording "rendirse": is the last vowel there?	
+C-V28	Claude, 28 Dec	High	UNVERIFIED	clip:descuento	Recording "descuento": is the last vowel there?	
+C-V29	Claude, 28 Dec	High	UNVERIFIED	clip:exceso	Recording "exceso": is the last vowel there?	
+C-V30	Claude, 28 Dec	High	UNVERIFIED	clip:banca	Recording "banca": is the last vowel there?	
+C-V31	Claude, 28 Dec	High	UNVERIFIED	clip:impulso	Recording "impulso": is the last vowel there?	
+C-V32	Claude, 28 Dec	High	UNVERIFIED	clip:realista	Recording "realista": is the last vowel there?	
+C-V33	Claude, 28 Dec	High	UNVERIFIED	clip:preciso	Recording "preciso": is the last vowel there?	
+C-V34	Claude, 28 Dec	High	UNVERIFIED	clip:paraíso	Recording "paraíso": is the last vowel there?	
+C-V35	Claude, 28 Dec	High	UNVERIFIED	clip:oso	Recording "oso": is the last vowel there?	
+C-V36	Claude, 28 Dec	High	UNVERIFIED	clip:vistazo	Recording "vistazo": is the last vowel there?	
+C-V37	Claude, 28 Dec	High	UNVERIFIED	clip:generoso	Recording "generoso": is the last vowel there?	
+C-V38	Claude, 28 Dec	High	UNVERIFIED	clip:atreverse	Recording "atreverse": is the last vowel there?	
+C-V39	Claude, 28 Dec	High	UNVERIFIED	clip:retraso	Recording "retraso": is the last vowel there?	
+C-V40	Claude, 28 Dec	High	UNVERIFIED	clip:cosecha	Recording "cosecha": is the last vowel there?	
+C-V41	Claude, 28 Dec	High	UNVERIFIED	clip:moverse	Recording "moverse": is the last vowel there?	
+C-V42	Claude, 28 Dec	High	UNVERIFIED	clip:payaso	Recording "payaso": is the last vowel there?	
+C-V43	Claude, 28 Dec	High	UNVERIFIED	clip:perfume	Recording "perfume": is the last vowel there?	
+C-V44	Claude, 28 Dec	High	UNVERIFIED	clip:noroeste	Recording "noroeste": is the last vowel there?	
+C-V45	Claude, 28 Dec	High	UNVERIFIED	clip:catorce	Recording "catorce": is the last vowel there?	
+C-V46	Claude, 28 Dec	High	UNVERIFIED	clip:balanza	Recording "balanza": is the last vowel there?	
+C-V47	Claude, 28 Dec	High	UNVERIFIED	clip:oponerse	Recording "oponerse": is the last vowel there?	
+C-V48	Claude, 28 Dec	High	UNVERIFIED	clip:huerto	Recording "huerto": is the last vowel there?	
+C-V49	Claude, 28 Dec	High	UNVERIFIED	clip:envase	Recording "envase": is the last vowel there?	
+C-V50	Claude, 28 Dec	High	UNVERIFIED	clip:perderse	Recording "perderse": is the last vowel there?	
+C-V51	Claude, 28 Dec	High	UNVERIFIED	clip:dique	Recording "dique": is the last vowel there?	
+C-V52	Claude, 28 Dec	High	UNVERIFIED	clip:peluche	Recording "peluche": is the last vowel there?	
+C-V53	Claude, 28 Dec	High	UNVERIFIED	clip:lluvioso	Recording "lluvioso": is the last vowel there?	
+C-V54	Claude, 28 Dec	High	UNVERIFIED	clip:mazo	Recording "mazo": is the last vowel there?	
+C-V55	Claude, 28 Dec	High	UNVERIFIED	clip:yate	Recording "yate": is the last vowel there?	
+C-V56	Claude, 28 Dec	High	UNVERIFIED	clip:cacahuate	Recording "cacahuate": is the last vowel there?	
+C-V57	Claude, 28 Dec	High	UNVERIFIED	clip:marisco	Recording "marisco": is the last vowel there?	
+C-V58	Claude, 28 Dec	High	UNVERIFIED	clip:boliche	Recording "boliche": is the last vowel there?	
+C-V59	Claude, 28 Dec	High	UNVERIFIED	clip:popote	Recording "popote": is the last vowel there?	
+C-V60	Claude, 28 Dec	High	UNVERIFIED	clip:sauce	Recording "sauce": is the last vowel there?	
+C-V61	Claude, 28 Dec	High	UNVERIFIED	clip:bache	Recording "bache": is the last vowel there?	
+C-V62	Claude, 28 Dec	High	UNVERIFIED	clip:peludo	Recording "peludo": is the last vowel there?	
+C-V63	Claude, 28 Dec	High	UNVERIFIED	clip:maza	Recording "maza": is the last vowel there?	
+C-V64	Claude, 28 Dec	High	UNVERIFIED	clip:recluso	Recording "recluso": is the last vowel there?	
+C-V65	Claude, 28 Dec	High	UNVERIFIED	clip:papalote	Recording "papalote": is the last vowel there?	
+C-V66	Claude, 28 Dec	High	UNVERIFIED	clip:broche	Recording "broche": is the last vowel there?	
+C-V67	Claude, 28 Dec	High	UNVERIFIED	clip:capucha	Recording "capucha": is the last vowel there?	
+C-V68	Claude, 28 Dec	High	UNVERIFIED	clip:medusa	Recording "medusa": is the last vowel there?	
+C-V69	Claude, 28 Dec	High	UNVERIFIED	clip:incienso	Recording "incienso": is the last vowel there?	
+C-V70	Claude, 28 Dec	High	UNVERIFIED	clip:estuche	Recording "estuche": is the last vowel there?	
+C-V71	Claude, 28 Dec	High	UNVERIFIED	clip:mapache	Recording "mapache": is the last vowel there?	
+C-V72	Claude, 28 Dec	High	UNVERIFIED	clip:chayote	Recording "chayote": is the last vowel there?	
+C-V73	Claude, 28 Dec	High	UNVERIFIED	clip:tope	Recording "tope": is the last vowel there?	
+C-V74	Claude, 28 Dec	High	UNVERIFIED	clip:come	Recording "come": is the last vowel there?	
+C-V75	Claude, 28 Dec	High	UNVERIFIED	clip:leproso	Recording "leproso": is the last vowel there?	
+C-V76	Claude, 28 Dec	High	UNVERIFIED	clip:probarse	Recording "probarse": is the last vowel there?	
+C-V77	Claude, 28 Dec	High	UNVERIFIED	clip:la boca	Recording "la boca": is the last vowel there?	

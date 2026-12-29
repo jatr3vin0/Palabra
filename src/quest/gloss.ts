@@ -5,6 +5,7 @@
  * For a beginner a line with too much that is new is not spoken whole: he hears the order ("¡Salta!") and sees the rest as pictures. One rule for the 40 roads and the 55 games.
  */
 import { contextualForm } from "./context";
+import helps from "./data/frases-help.json";
 import raw from "./data/gloss.json";
 import { commit, rec, route, S } from "./store";
 import { ALL_WORDS, sentenceOf, SPELLED, type Word } from "./words";
@@ -15,6 +16,8 @@ const G = (raw as unknown as { w: Record<string, Entry> }).w;
 const LINE = (raw as unknown as { line: Record<string, [es: string, en: string, word?: string][]> }).line;
 /** Pieces whose English is not the sum of their words (scripts/link/pieces.txt). */
 const PIECE = (raw as unknown as { piece: Record<string, string> }).piece, SHOWN = (raw as unknown as { shown: Record<string, string> }).shown;
+/** What a piece means in THIS sentence, where the word list alone would teach something false: "hecho" = made, not fact (scripts/link/frases.txt). */
+const HERE = helps as unknown as Record<string, Record<string, string | [en: string, picture: string]>>;
 /** Words that mean something else on the roads than in the list (nota: the music, not the grade; arco: the arch, not the bow). */
 const ROAD = new Set((raw as unknown as { road: string[] }).road);
 /** Example sentence → the word it was written for: there the word means itself and shows its own picture. */
@@ -131,6 +134,10 @@ export function pieces(line: string): Piece[] {
     close(k, look(g?.[1]), !!g?.[2], after.split(" ")[0]);
   }
   if (es.length) close(key(es[es.length - 1]), [undefined, ""], false);
+  const here = HERE[line]; if (here) for (const p of out) {
+    const h = here[p.es.toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim()]; if (!h) continue;
+    if (typeof h === "string") p.en = h; else { p.en = h[0]; p.word = h[1] ? BY_ES.get(h[1]) : undefined; p.pic = p.word?.emoji ?? ""; }
+  }
   if (cache.size > 400) cache.clear();
   cache.set(line, out); return out;
 }
