@@ -18,14 +18,6 @@ const fifth = (child: string): Layout => ({
   },
 });
 export const layouts: Record<string, Layout> = {
-  docena: {
-    sources: ["pic:1301:9"], // huevo
-    draw(g, _, [egg]) {
-      for (let n=0; n<12; n++) {
-        g.drawImage(egg, 34,0,124,192, 2+32*(n%6),43+Math.floor(n/6)*55,28,44);
-      }
-    },
-  },
   ciento: {
     sources: [],
     draw(g, original) {

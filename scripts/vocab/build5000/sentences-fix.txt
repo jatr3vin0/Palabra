@@ -453,3 +453,4 @@ ambicioso|No me dijiste que eras tan ambicioso.|You didn't tell me you were so a
 apunta|Apunta a la estrella.|Point at the star.
 trompa|El elefante tiene una trompa larga.|The elephant has a long trunk.
 puercoespín|El puercoespín vive en el bosque.|The porcupine lives in the forest.
+cisterna|La cisterna está llena de agua.|The cistern is full of water.

@@ -85,6 +85,18 @@ def faults(text, heard):
         elif s == "y" and letter == "ll" and h.startswith("l"): o.append(("ll", words[w], h))
     return o + [("y", w, "yu") for w in yus(text, heard)]
 
+def clipped(text, heard):
+    """[(word, what is missing)]: a word of the line whose end (or beginning) was swallowed. "trabajado" said "traba", "perdido" said "per", "catorce" said "torce" (worker 1, 29 Dec 2026): Whisper writes the whole word,
+    because it knows Spanish, and skipped() only names a word of which more than half is gone. Three sounds in a row are missing at the end, or a whole syllable at the beginning."""
+    E, words, got = _match(text, heard); o = []
+    for w, name in enumerate(words):
+        P = [k for k, e in enumerate(E) if e[2] == w]
+        if len(P) < 5: continue
+        lost = [k not in got or cost(E[k][0], got[k]) > 1 for k in P]
+        tail = next((i for i, x in enumerate(reversed(lost)) if not x), len(P)); head = next((i for i, x in enumerate(lost) if not x), len(P))
+        if tail >= 3: o.append((name, "end"))
+        elif head >= 2 and any(E[k][0] in "aeiou" for k in P[:head]): o.append((name, "beginning"))
+    return o
 class Ear:
     """facebook/wav2vec2-xlsr-53-espeak-cv-ft: writes down the sounds of a clip. About 0.5 s per clip on a CPU."""
     REPO = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
@@ -98,6 +110,14 @@ class Ear:
         with self.torch.no_grad(): self.P = self.model(x[None].to(self.dev)).logits[0].softmax(-1).cpu()
         q = self.P.argmax(-1).tolist(); self.at = [j for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i)]
         return " ".join(self.names[q[j]] for j in self.at)
+    def ending(self, text):
+        """after hear(): how sure the ear is that the line ENDS in its vowel: "derecha", not "derech" (0 to 1; None: the line does not end in a vowel). Whisper cannot tell: it writes "derecha" for both."""
+        last = re.findall(r"[a-záéíóúüñ]+", text.lower())
+        if not last or last[-1][-1] not in "aeioáéíóú": return None
+        vowel = [i for i, n in self.names.items() if n[0] in "aeiouɐəɛɔɪʊæɑɒʌɜyøœɨʉ"]
+        q = [(j, int(self.P[j].argmax())) for j in range(len(self.P))]; cons = [j for j, i in q if i != self.pad and not self.names[i].startswith("<") and i not in vowel]
+        k = cons[-1] + 1 if cons else 0
+        return round(float(self.P[k:, vowel].sum(1).max()), 3) if k < len(self.P) else 0.0
     def places(self, text, heard):
         """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
         two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []

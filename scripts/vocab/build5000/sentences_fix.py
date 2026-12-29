@@ -27,10 +27,11 @@ for es, en in rows("first-sense.txt"):
     for d in (by, old):
         if es in d and d[es]["en"] != en: d[es]["en"] = en; n += 1
     assert es in by or es in {r[0] for r in rows('renames.txt')}, es
+ALONE = {"cisterna", "nacionalidad"}   # their other sentences are words of Spain too (la cisterna = the toilet; el cámara), they go
 for es, x, xe in rows("sentences-fix.txt"):
     if es not in by: es = {r[0]: r[1] for r in rows('renames.txt')}[es]
     if x not in have: wait.append(x); continue
-    i = by[es]["id"]; S5[i] = [{"es": x, "en": xe}] + [s for s in S5.get(i, []) if s["es"] != x and s["es"] != SB.get(i, {}).get("es")]; SB[i] = {"es": x, "en": xe}
+    i = by[es]["id"]; S5[i] = [{"es": x, "en": xe}] + [s for s in S5.get(i, []) if es not in ALONE and s["es"] != x and s["es"] != SB.get(i, {}).get("es")]; SB[i] = {"es": x, "en": xe}
 for f, d in (("vocab5000.json", V), ("sentences5000.json", S5), ("sentences-best.json", SB), ("curriculum.json", CU)):
     t = open(D + f, encoding="utf8").read(); kw = {"separators": (",", ":")} if '":"' in t[:4000] or '":{' in t[:4000] or '":[' in t[:4000] else {}
     new = json.dumps(d, ensure_ascii=False, indent=1 if t.startswith(("[\n {", "{\n ")) else None, **kw) + ("\n" if t.endswith("\n") else "")

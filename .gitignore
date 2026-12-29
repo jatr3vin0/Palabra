@@ -10,3 +10,4 @@ dist-preview/
 
 .venv-f5/
 .voice-f5-out/
+scripts/voice-f5/heard.part-*.jsonl

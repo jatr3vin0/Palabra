@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""EVERY recording is listened to, and what was heard is written down (scripts/voice-f5/heard.jsonl), so that voice-check.py can refuse a clip with a swallowed end without a sound model.
+  python listen.py measure [--part 0/3] [--threads 1]   listens to every clip that is not in heard.jsonl with these very bytes; each part writes heard.part-K.jsonl
+  python listen.py join                                 puts the parts together and PROVES that nothing was left out: the list of the clips expected against the list of the clips heard
+  python listen.py judge [--all]                        names the recordings with a swallowed end or beginning
+The list of clips is sorted by name before it is cut into parts. (28 Dec 2026: four parts were cut from a list whose order was different in every process; 1,064 words were never looked at and nobody noticed.)
+Needs torch + transformers + soundfile (the F5 venv); `join` and `judge` need nothing."""
+import argparse, glob, hashlib, json, os, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); CL = os.path.join(H, "../../public/voice-clips"); OUT = os.path.join(H, "heard.jsonl")
+VOWEL = 0.5   # calibrated 29 Dec: of 3,334 words 77 lie below it, nearly all of them below 0.2; the clear ones above 0.9
+def expected():
+    m = json.load(open(os.path.join(CL, "manifest.json")))["clips"]; o = {}
+    for v in sorted(m):
+        for t in sorted(m[v]): o.setdefault(m[v][t], t)
+    return dict(sorted(o.items()))
+def sha(f): return hashlib.sha1(open(os.path.join(CL, f), "rb").read()).hexdigest()[:12]
+def known(path=OUT): return {r["file"]: r for r in map(json.loads, open(path))} if os.path.exists(path) else {}
+def fault(r):
+    """why this recording may not be used, or "" """
+    if r["end"] is not None and r["end"] < VOWEL: return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
+    return "; ".join(f"the {b} of {w!r} is missing" for w, b in r["cut"])
+def report():
+    """(clips never listened to, [(file, text, fault)]) for voice-check.py"""
+    E, K = expected(), known(); new = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]]
+    return new, [(f, E[f], fault(K[f])) for f in E if f not in new and fault(K[f])]
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["measure", "join", "judge"]); ap.add_argument("--part", default="0/1"); ap.add_argument("--threads", type=int, default=1); ap.add_argument("--all", action="store_true"); a = ap.parse_args()
+    if a.do == "measure":
+        k, n = map(int, a.part.split("/")); E, K = expected(), known(); todo = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]][k::n]
+        import torch; torch.set_num_threads(a.threads)
+        import re
+        from sounds import Ear, clipped
+        ear = Ear(); p = os.path.join(H, f"heard.part-{k}.jsonl"); had = {f: r for f, r in known(p).items() if r["sha"] == sha(f) and r["text"] == E.get(f)}
+        with open(p, "a") as o:
+            for i, f in enumerate(todo):
+                if f in had: continue
+                x = ear.hear(os.path.join(CL, f)); t = E[f]; plain = not re.search(r"\d|[A-Z]{2,}|…", t)
+                o.write(json.dumps({"file": f, "text": t, "sha": sha(f), "heard": x, "end": ear.ending(t), "cut": clipped(t, x) if plain else []}, ensure_ascii=False) + "\n"); o.flush()
+                if i % 200 == 0: print(k, i, len(todo), flush=True)
+        print("done", k, len(todo), flush=True)
+    elif a.do == "join":
+        E, K = expected(), known()
+        for p in glob.glob(os.path.join(H, "heard.part-*.jsonl")): K.update(known(p))
+        left = [f for f in E if f not in K or K[f]["sha"] != sha(f)]
+        if left: print(f"NOT COMPLETE: {len(left)} of {len(E)} clips were never listened to, first {left[:3]}"); sys.exit(1)
+        with open(OUT, "w") as o:
+            for f in E: o.write(json.dumps(K[f], ensure_ascii=False) + "\n")
+        for p in glob.glob(os.path.join(H, "heard.part-*.jsonl")): os.remove(p)
+        print(f"{len(E)} of {len(E)} clips listened to")
+    else:
+        new, bad = report(); print(f"{len(new)} never listened to, {len(bad)} with a swallowed end or beginning")
+        for f, t, why in bad if a.all else bad[:40]: print(f"  {t[:60]!r}: {why[:120]}")
