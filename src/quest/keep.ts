@@ -50,15 +50,14 @@ const BOTH = "familia.both"; let group: Map<string, string> | null = null;
 export function atomic(f: () => void): void {
   if (group) return f();
   const g = (group = new Map<string, string>());
-  try { f(); } finally {
-    group = null;
-    if (g.size && !closed && claim()) {
-      const L = store(), n = BOTH + who(); let noted = false;
-      if (g.size > 1) try { L?.setItem(n, JSON.stringify([...g].map(([k, v]) => [k, mark(look(key(k))), v]))); noted = true; } catch { /* no room for the note: then as before, one after the other */ }
-      let ok = true; for (const [k, v] of g) ok = lay(key(k), v) && ok;
-      if (noted) try { L?.removeItem(n); } catch { /* */ }
-      if (ok) later();
-    }
+  // Do not persist a partial event if the callback throws.
+  try { f(); } finally { group = null; }
+  if (g.size && !closed && claim()) {
+    const L = store(), n = BOTH + who(); let noted = false;
+    if (g.size > 1) try { L?.setItem(n, JSON.stringify([...g].map(([k, v]) => [k, mark(look(key(k))), v]))); noted = true; } catch { /* no room for the note: then as before, one after the other */ }
+    let ok = true; for (const [k, v] of g) ok = lay(key(k), v) && ok;
+    if (noted) try { L?.removeItem(n); } catch { /* */ }
+    if (ok) later();
   }
 }
 function finish(id: number): void {
@@ -195,9 +194,18 @@ export async function copies(): Promise<CopyInfo[]> {
   const last = (c: CopyInfo) => (c.former !== undefined ? 2 : 0) + (c.at > end ? 1 : 0);
   return out.sort((a, b) => last(a) - last(b) || b.at - a.at);
 }
+// Validate before removing the existing player. Legacy saves may omit v,
+// route or gear. Empty records, arrays and non-string entries are not saves.
+function restorable(keys: Copy["keys"]): boolean {
+  if (Array.isArray(keys) || !Object.values(keys).every(v => typeof v === "string")) return false;
+  const s = parse(keys[SAVE]);
+  if (!s || typeof s !== "object" || Array.isArray(s) ||
+      !["gender", "stars", "coins", "route"].some(k => Object.hasOwn(s, k))) return false;
+  return [MASTERY, ENGAGE].every(k => keys[k] === undefined || !!heal(k, parse(keys[k])));
+}
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy, mine = false): Promise<boolean> {
-  if (closed || !whole(c.keys[SAVE] ?? null) || !claim()) return false;
+  if (closed || !restorable(c.keys) || !claim()) return false;
   const before = take(); drop(RESERVE); drop(BEST + who());
   for (const k of names()) if (plain(k)) drop(k);
   if (!mine && (c.kid ?? "") !== (kid() ?? "")) setKid(who(), c.kid ?? "");
@@ -221,7 +229,7 @@ export async function giveFile(): Promise<"shared" | "saved" | ""> {
 export async function readFile(f: Blob): Promise<{ info: CopyInfo; use: () => Promise<boolean> } | null> {
   if (f.size > 8e6) return null;
   try {
-    const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !whole(o.keys[SAVE] ?? null) || (o.keys[MASTERY] !== undefined && !whole(o.keys[MASTERY]))) return null;
+    const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !restorable(o.keys)) return null;
     const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys }, i = info("file", c); return i && { info: i, use: () => putBack(c, true) };
   } catch { return null; }
 }
@@ -230,7 +238,14 @@ export function stay(): void { try { if (!/firefox/i.test(navigator.userAgent)) 
 if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !closed) window.setTimeout(() => void copyNow(), 0); });
 // ---- two windows ----------------------------------------------------------------------------------------------
 // The last window that has written to a game owns it. A window looks before EVERY write, so nothing depends on a message arriving in time, nor on where the entry lies (small or big store).
-const me = Math.random().toString(36).slice(2).padEnd(8, "0").slice(0, 8); // always as long, so it can be changed in a full store
+// A tab may open AFTER the first claim but BEFORE another write by the
+// same writer. Overflow edits have no storage event, so version each claim.
+// Keep the marker the same size even at quota, independent of gameplay RNG.
+let me = "";
+function revision(): string {
+  const n = globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0] ?? Math.floor(Math.random() * 2 ** 32);
+  return n.toString(16).padStart(8, "0");
+}
 const idOf = (k: string): number => (/^p[2-9]:/.test(k) ? Number(k[1]) : 1);
 const plainAny = (k: string): boolean => plain(k, idOf(k)) !== "" || k.endsWith(ERASED);
 let old = false, seen: { id: number; is: string | null } | null = null, touched = -1e9, radio: BroadcastChannel | null = null, heard = "";
@@ -247,10 +262,9 @@ function stale(): void {
 function claim(): boolean {
   if (typeof window === "undefined") return true;
   if (old) return false; if (overtaken()) { stale(); return false; }
-  if (owner() !== me) {
-    const L = store(), k = WIN + who(); try { L?.setItem(k, me); } catch { try { L?.removeItem(RESERVE); L?.setItem(k, me); } catch { /* full: the others only hear it */ } }
-    try { radio?.postMessage(`${who()}.${me}`); } catch { /* */ }
-  }
+  me = revision();
+  const L = store(), k = WIN + who(); try { L?.setItem(k, me); } catch { try { L?.removeItem(RESERVE); L?.setItem(k, me); } catch { /* full: the others only hear it */ } }
+  try { radio?.postMessage(`${who()}.${me}`); } catch { /* */ }
   return true;
 }
 if (typeof window !== "undefined") {

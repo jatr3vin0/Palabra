@@ -29,6 +29,9 @@ export function lay(k: string, raw: string): boolean {
     for (const d of [his, ...names().filter((n) => n.endsWith(EVENTS) && n !== his)]) { if (ok) break; if (l.getItem(d) !== null) { l.removeItem(d); ok = go(); } }
   }
   if (ok) { if (over.delete(k)) move(k); return true; }
+  // Announce overflow before the async commit. A crash between commit and
+  // oncomplete must not leave the next launch believing the room is empty.
+  try { if (l?.getItem(MORE) === "00") l.setItem(MORE, "01"); } catch { /* retry after making room */ }
   over.set(k, raw); move(k); return true;
 }
 
@@ -53,11 +56,19 @@ function open(): Promise<IDBDatabase | null> {
     } catch { no(); }
   }));
 }
+async function deadline<T, U>(task: Promise<T>, ms: number, fallback: U): Promise<T | U> {
+  let timer = 0;
+  try {
+    return await Promise.race([task, new Promise<U>((resolve) => {
+      timer = window.setTimeout(() => resolve(fallback), ms);
+    })]);
+  } finally { window.clearTimeout(timer); }
+}
 /** One step in the big store. `undefined` also when it failed; `sure` tells which. `wait`: how long it may take in all. */
 export async function tx<T>(mode: IDBTransactionMode, f: (o: IDBObjectStore) => IDBRequest<T> | void, sure?: (ok: boolean) => void, wait = 8000): Promise<T | undefined> {
   const end = Date.now() + wait, none = { late: 1 };
   for (let turn = 0; ; turn++) {
-    const d = await Promise.race([open(), pause(Math.max(0, end - Date.now())).then(() => none)]);
+    const d = await deadline(open(), Math.max(0, end - Date.now()), none);
     if (d === none || !d) { sure?.(false); return undefined; }
     const got = await new Promise<{ v?: T } | null>((done) => {
       const late = window.setTimeout(() => done(null), Math.max(500, end - Date.now()));
@@ -93,7 +104,7 @@ function move(k: string, again = 0): void {
   });
 }
 /** Everything has arrived: wait for this before the page is loaded again. */
-export const settled = async (): Promise<void> => { await Promise.race([line, pause(2500)]); };
+export const settled = async (): Promise<void> => { await deadline(line, 2500, undefined); };
 /** Told once in a visit, on the map. */
 export function onFull(f: (() => void) | null): void { full = f; if (f && refused && !told) { told = true; f(); } }
 /** What the note in the small store says about the second room. "0" and "1" are from versions that also wrote "0" when they had not been able to look: not believed. */
