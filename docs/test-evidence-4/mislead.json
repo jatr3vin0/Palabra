@@ -1,0 +1,86 @@
+[
+ {
+  "check": "clock.cjs",
+  "what": "as it is: ten gifts by turning the clock 3 days on and back (FAULT ratchet)",
+  "exit": 0,
+  "seconds": 21,
+  "last": [
+   "ok    clock turned back: no gift 10 -> 10",
+   "ok    the same day again: no gift 10 -> 10",
+   "ok    words learned 400 days ahead come back in time 0",
+   "ok    the day after, the gifts go on as usual 20 -> 30"
+  ]
+ },
+ {
+  "check": "keep.cjs",
+  "what": "as it is: words lost when the second store answers late (FAULT latewords)",
+  "exit": 0,
+  "seconds": 33,
+  "last": [
+   "ok   no second store started in 748 ms ",
+   "ok   a second store that never answers started in 1811 ms ",
+   "ok   no errors on the way ",
+   "KEEP: 0 with something to look at"
+  ]
+ },
+ {
+  "check": "players.cjs",
+  "what": "broken: player 2 always gets foreign armor (belt 5) written into his save",
+  "exit": 0,
+  "seconds": 51,
+  "last": [
+   "ok   the PIN belongs to the phone  (51 s)",
+   "ok   then player 1 plays on  (51 s)",
+   "ok   no page errors  (51 s)",
+   "players 393x750: 0 bad"
+  ]
+ },
+ {
+  "check": "silent-lesson.cjs",
+  "what": "broken: there is no list of recordings, the whole game is without the voice",
+  "exit": 1,
+  "seconds": 170,
+  "last": [
+   "  log: []",
+   "}",
+   "",
+   "Node.js v22.24.0"
+  ]
+ },
+ {
+  "check": "helping-hand.cjs",
+  "what": "broken: the help after a lost game never comes",
+  "exit": 0,
+  "seconds": 60,
+  "last": [
+   "adivina 3 → 3 → 3",
+   "crucigrama 3 → 3 → 3",
+   "flipper 3 → 3 → 3",
+   "55 games, 55 without the help []"
+  ]
+ },
+ {
+  "check": "memory.cjs",
+  "what": "broken: every second 8 MB are taken and never given back",
+  "exit": 0,
+  "seconds": 23,
+  "last": [
+   "6 heap 84 MB, nodes 774, process 807 | canvases 377 = 148 MB, pictures held 222 = 164 MB decoded | 3:100: 64 ; 581:44489: 43 ; 9:1684424 < 9:1684833: 22 ; 8:88901 < 8:119841 < 8:119087: 9",
+   "excava page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')",
+   "calle page.evaluate: TypeError: Cannot read properties of undefined (reading 'id')",
+   "9 heap 108 MB, nodes 954, process 902 | canvases 523 = 182 MB, pictures held 267 = 198 MB decoded | 3:100: 92 ; 581:44489: 43 ; 9:1684424 < 9:1684833: 29 ; 8:88901 < 8:119841 < 8:119087: 8"
+  ]
+ },
+ {
+  "check": "dark-page.cjs",
+  "what": "broken: the program file is missing for ever, the page stays dark",
+  "exit": 0,
+  "seconds": 196,
+  "last": [
+   "roads missing once | game there: false | page loads: 4 | page.evaluate: ReferenceError: __quest is not defined",
+   "    at eval (eval at evaluate (:311: | left behind: 3",
+   "nothing missing | game there: false | page loads: 4 | page.evaluate: ReferenceError: __quest is not defined",
+   "    at eval (eval at evaluate (:311: | left behind: 3"
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+FAULT [againr] the phone dies twice in "how": afterwards the lesson can be finished reached 0x, stored cards then 6, road reached true in 21 s, standstill 2 s 
+FAULT [install2] slow first visit, signal lost after 2 s: who already sees the game can finish the lesson find,,hub,false,izquierda,abre,salta,derecha,gira
+FAULT [install9] slow first visit, signal lost after 9 s: who already sees the game can finish the lesson find,,hub,false,izquierda,derecha,gira,abre,salta
+FAULT [nosoundhangs] no sound from the first step on (a recording hangs): the lesson can be finished 150 s, longest standstill 14 s  find,,hub,false,izquierda,gira,salta,derecha,abre > find,,hub,false,derecha,izquierda,gira,abre,salta > find,,hub,false,gira,abre,salta,derecha,izquierda
+first-ten: 13 ok, 4 faults, 0 not finished, 15 scenarios, 185 s

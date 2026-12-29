@@ -1,0 +1,26 @@
+ok    [choose] two fingers on both pilgrims, five taps on "begin", phone dies 0 ms later: the first lesson is reached chosen girl, stored girl, lesson reached
+note  [straight] way ,,title,true, > ,,hub,false, > basics,,hub,false, > see,,hub,false,gira > find,,hub,false,gira,derecha > find,,hub,false,abre,gira,salta > find,,hub,false,salta,abre,izquierda,derecha,gira > find,,hub,false,gira,izquierda,derecha,salta,abre > find,,hub,false,derecha,izquierda,abre,salta,gira
+ok    [straight] undisturbed: from the title to the first road 19 s, longest standstill 5 s,
+ok    [choose] two fingers on both pilgrims, five taps on "begin", phone dies 250 ms later: the first lesson is reached chosen girl, stored girl, lesson reached
+ok    [againb] the phone dies twice in "basics": afterwards the lesson can be finished reached 2x, stored cards then 0, road reached true in 17 s, standstill 5 s
+ok    [choose] two fingers on both pilgrims, five taps on "begin", phone dies 1200 ms later: the first lesson is reached chosen girl, stored girl, lesson reached
+ok    [agains] the phone dies twice in "see": afterwards the lesson can be finished reached 2x, stored cards then 3, road reached true in 27 s, standstill 2 s
+ok    [againf] the phone dies twice in "find": afterwards the lesson can be finished reached 2x, stored cards then 6, road reached true in 33 s, standstill 2 s
+ok    [hold] a finger held down through the change of the step: the next step can be done after 5 s holding: ; done in 4 s
+ok    [wrong] two fingers on two answers six times, five wrong answers: the lesson still ends 24 s, standstill 5 s
+note  [wrong] cards after the lesson 5 cards, wrong 0, right 0
+ok    [nosoundfails] no sound from the first step on (a recording fails): the lesson can be finished 12 s, longest standstill 5 s
+note  [nosoundfails] graded without a sound wrong answers stored: 0, right: 0
+ok    [turn] turned and put into the background all the time: the lesson can be finished 56 looks, 21 s, standstill 5 s
+note  [install2] signal lost after 2 s game was there: true, caches 1; same page goes on to: road (longest standstill 6 s); opened again without signal: true
+ok    [install2] slow first visit, signal lost after 2 s: who already sees the game can finish the lesson road
+ok    [againr] the phone dies twice in "recap": afterwards the lesson can be finished reached 2x, stored cards then 58, road reached true in 27 s, standstill 2 s
+ok    [nosoundhangs] no sound from the first step on (a recording hangs): the lesson can be finished 32 s, longest standstill 14 s
+note  [install5] signal lost after 5 s game was there: true, caches 102; same page goes on to: road (longest standstill 5 s); opened again without signal: true
+ok    [install5] slow first visit, signal lost after 5 s: who already sees the game can finish the lesson road
+note  [nosoundhangs] graded without a sound wrong answers stored: 0, right: 0
+note  [install9] signal lost after 9 s game was there: true, caches 102; same page goes on to: road (longest standstill 6 s); opened again without signal: true
+ok    [install9] slow first visit, signal lost after 9 s: who already sees the game can finish the lesson road
+note  [install16] signal lost after 16 s game was there: true, caches 102; same page goes on to: road (longest standstill 6 s); opened again without signal: true
+ok    [install16] slow first visit, signal lost after 16 s: who already sees the game can finish the lesson road
+first-ten: 17 ok, 0 faults, 0 not finished, 15 scenarios, 114 s

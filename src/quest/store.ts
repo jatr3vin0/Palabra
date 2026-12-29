@@ -7,6 +7,7 @@
 import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
 import { look } from "./box";
+import { heal, parse } from "./heal";
 import { put } from "./keep";
 import { key } from "./players";
 export { clash } from "./clash";
@@ -48,6 +49,8 @@ export type Save = {
   music?: boolean;
   y?: number; // last position on the road
   villages?: Record<string, string[]>; // words touched per village
+  gearGot?: number; // pieces of armor from chests and sets, and coins of the daily gift, that have reached this save (engage/state.ts: what is owed)
+  coinsGot?: number;
   pn?: number; // plays begun, for the parts of a heart (bag.ts)
   fell?: Record<string, number>; // extra hearts for a game or road he has just lost, until it is won (bag.ts)
   bag?: string[]; // food from the palace, eaten by the next game or road (bag.ts)
@@ -62,15 +65,10 @@ export type Save = {
 const MK = "palabra.quest.mastery.v1";
 const SK = "palabra.quest.save.v1";
 
+/** Every entry is looked at first (heal.ts): one impossible field used to end in a dark page at every start. */
 function read<T>(k: string, fresh: () => T): T {
-  try {
-    const raw = look(key(k));
-    if (!raw) return fresh();
-    const v = JSON.parse(raw);
-    return v && typeof v === "object" ? v : fresh();
-  } catch {
-    return fresh();
-  }
+  const raw = look(key(k)), h = raw ? heal(k, parse(raw)) : null;
+  return h ? (h.v as T) : fresh();
 }
 const write = (k: string, v: unknown): void => { put(k, v); }; // keep.ts makes room and keeps the copies
 
@@ -520,6 +518,11 @@ export function rereadStore(): void { save = null; mastery = null; }
 export function commit(): void {
   write(SK, S());
 }
+let first: (() => void) | null = null;
+/** Something that counts from the first answer of a play on (the food of the bag is eaten then, not when the game opens). `null`: that play is over. */
+export function atFirstAnswer(f: (() => void) | null): void { first = f; }
+export function firstAnswer(): void { const f = first; first = null; f?.(); }
+
 export function resetAll(): void {
   save = freshSave();
   mastery = {};

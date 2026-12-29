@@ -1,0 +1,10 @@
+FAULT [conflict] both stores: only the second room, but the note says nothing is there coins 0, expected 700
+FAULT [fullcache] no room for the update's cache, the line is good: today's program still runs four starts online: OLD OLD OLD OLD, in use 19234 KB
+FAULT [oldagain] v07: slow line at the update, then the new program, then no signal: the new program stays slow OLD, online NEW, without signal OLD; the girl (77 coins) then plays as: girl 77; caches {"shell-f030c0d648":["/app.webmanifest","/assets/quest-BaXDFVZX.css","/assets/quest-Cu0lb08r.js","/assets/road.gen-CCCq31cf.js","/"],"used-f030c0d648":[],"shell-14d92a681a":["/app.webmanifest","/asset
+FAULT [copyhelps] one word card is null, a whole copy of today exists: the game comes back by itself opens in three starts: 0 0 0; copies in the store: -|2026-12-29, -|now
+FAULT [twotabs] old window of v06 next to the new program: the newer progress stays new window NEW, coins 8888 -> 1008, road 14 -> 13
+FAULT [half] half an upload: the program is missing for 25 s: he gets in by himself opens false after 37 s, page asked 4 times, text on the page: ""
+FAULT [halfway] …and a road can be walked does not open: pleased to meet you 👆 mucho gusto the flag goodbye ✕ 🏘️ ⛰️ ✕ 0 ⛰️
+FAULT [oldagain] v06: slow line at the update, then the new program, then no signal: the new program stays slow OLD, online NEW, without signal OLD; the girl (77 coins) then plays as: boy 5555; caches {"shell-c8b1c1c338":["/app.webmanifest","/assets/quest-Bqv7SiGa.css","/assets/quest-CQmjm50p.js","/assets/road.gen-B7K0Xs5x.js","/"],"used-c8b1c1c338":[],"shell-14d92a681a":["/app.webmanifest","/asse
+FAULT [halfway] update half loaded, then no signal, and the browser's own cache was cleaned: the game still opens first start NEW, without signal NEW, opens false, a road -
+updates: 30 ok, 9 faults, 0 not finished, 14 scenarios, 86 s

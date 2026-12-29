@@ -1,0 +1,86 @@
+ok    [pair0] pair 0: fullarmor + lesson + late + slowpics + clockback + interrupted + 320x568
+ok    [pair1] pair 1: words5000 + road + full + ok + clockback + ok + 393x750
+ok    [pair2] pair 2: middle + purchase + ok + lossy + hold + interrupted + 741x323
+ok    [pair3] pair 3: new + game + ok + offline + rotate + ok + 320x568
+ok    [pair0] pair 8: words5000 + purchase + full + slowpics + background + ok + 741x323
+ok    [pair2] pair 10: words5000 + game + late + lossy + rotate + interrupted + 393x750
+ok    [pair1] pair 9: middle + road + refused + ok + reload + interrupted + 320x568
+ok    [pair3] pair 11: middle + chest + full + slowpics + secondtab + interrupted + 393x750
+ok    [pair0] pair 16: fullarmor + purchase + late + offline + midnight + interrupted + 320x568
+ok    [pair2] pair 18: words5000 + lesson + refused + lossy + hold + ok + 393x750
+ok    [pair3] pair 19: words5000 + chest + full + lossy + doubletap + interrupted + 320x568
+ok    [pair1] pair 17: new + exam + late + ok + kill + ok + 741x323
+ok    [pair0] pair 24: words5000 + exam + ok + slowpics + midnight + interrupted + 320x568
+ok    [pair3] pair 27: new + road + late + ok + hold + interrupted + 320x568
+ok    [pair2] pair 26: words5000 + lesson + ok + ok + secondtab + interrupted + 741x323
+ok    [pair1] pair 25: new + purchase + ok + offline + clockback + interrupted + 741x323
+ok    [pair0] pair 32: middle + chest + refused + ok + clockback + ok + 741x323
+ok    [pair2] pair 34: middle + purchase + refused + ok + rotate + ok + 393x750
+ok    [pair3] pair 35: middle + lesson + refused + offline + doubletap + interrupted + 320x568
+ok    [pair1] pair 33: new + road + full + lossy + secondtab + ok + 393x750
+ok    [pair0] pair 40: fullarmor + lesson + full + lossy + background + interrupted + 741x323
+ok    [pair2] pair 42: new + chest + late + offline + hold + ok + 320x568
+ok    [pair1] pair 41: new + road + refused + slowpics + midnight + ok + 741x323
+ok    [pair3] pair 43: words5000 + game + refused + ok + background + interrupted + 741x323
+ok    [pair0] pair 48: words5000 + road + ok + ok + background + ok + 393x750
+ok    [pair1] pair 49: new + lesson + ok + lossy + rotate + interrupted + 393x750
+ok    [pair2] pair 50: fullarmor + chest + late + offline + rotate + interrupted + 393x750
+ok    [pair3] pair 51: words5000 + game + full + offline + secondtab + ok + 393x750
+ok    [pair0] pair 56: new + exam + refused + offline + secondtab + interrupted + 393x750
+ok    [pair2] pair 58: middle + game + late + lossy + clockback + ok + 741x323
+ok    [pair1] pair 57: new + switch + full + lossy + clockback + interrupted + 393x750
+ok    [pair3] pair 59: new + exam + refused + ok + rotate + ok + 741x323
+ok    [pair0] pair 64: fullarmor + game + full + ok + doubletap + ok + 320x568
+ok    [pair5] pair 5: new + exam + refused + slowpics + doubletap + interrupted + 393x750
+ok    [pair4] pair 4: fullarmor + chest + refused + lossy + midnight + ok + 741x323
+ok    [pair4] pair 12: fullarmor + road + ok + ok + doubletap + ok + 741x323
+ok    [pair5] pair 13: fullarmor + exam + ok + slowpics + reload + ok + 393x750
+ok    [pair6] pair 6: middle + switch + late + offline + secondtab + ok + 741x323
+ok    [pair7] pair 7: words5000 + switch + refused + offline + kill + interrupted + 320x568
+ok    [pair4] pair 20: fullarmor + game + full + slowpics + hold + interrupted + 320x568
+ok    [pair5] pair 21: new + switch + ok + lossy + background + interrupted + 393x750
+ok    [pair6] pair 14: new + lesson + full + offline + kill + ok + 393x750
+ok    [pair7] pair 15: new + chest + refused + lossy + background + interrupted + 320x568
+ok    [pair4] pair 28: new + game + refused + lossy + reload + ok + 741x323
+ok    [pair5] pair 29: fullarmor + purchase + refused + ok + secondtab + interrupted + 320x568
+ok    [pair7] pair 23: middle + game + full + ok + midnight + interrupted + 393x750
+ok    [pair4] pair 36: fullarmor + exam + full + lossy + clockback + interrupted + 393x750
+ok    [pair6] pair 22: fullarmor + switch + refused + slowpics + rotate + ok + 741x323
+ok    [pair7] pair 31: middle + exam + late + offline + background + interrupted + 320x568
+ok    [pair5] pair 37: words5000 + chest + full + offline + reload + interrupted + 741x323
+ok    [pair4] pair 44: middle + lesson + late + ok + reload + ok + 393x750
+ok    [pair6] pair 30: middle + chest + ok + offline + kill + ok + 741x323
+ok    [pair7] pair 39: fullarmor + switch + full + ok + rotate + interrupted + 393x750
+ok    [pair5] pair 45: words5000 + game + late + slowpics + kill + interrupted + 320x568
+ok    [pair4] pair 52: new + exam + refused + lossy + hold + interrupted + 741x323
+ok    [pair6] pair 38: fullarmor + road + refused + offline + kill + interrupted + 393x750
+ok    [pair7] pair 47: new + purchase + full + lossy + kill + ok + 393x750
+ok    [pair5] pair 53: new + lesson + refused + slowpics + midnight + interrupted + 741x323
+ok    [pair4] pair 60: fullarmor + switch + refused + slowpics + midnight + ok + 393x750
+ok    [pair6] pair 46: words5000 + switch + late + lossy + doubletap + interrupted + 741x323
+ok    [pair7] pair 55: middle + purchase + refused + offline + reload + interrupted + 741x323
+ok    [pair5] pair 61: new + switch + ok + offline + hold + ok + 393x750
+ok    [threea] full storage + change of player + reward
+ok    [pair6] pair 54: fullarmor + road + late + ok + rotate + ok + 393x750
+ok    [pair7] pair 63: fullarmor + purchase + refused + ok + doubletap + interrupted + 320x568
+ok    [threeb] offline + rotation + double tap
+ok    [threec] purchase + two windows + sudden end
+ok    [threed] interrupted sound + background in a lesson
+ok    [threee] victory + midnight + window
+ok    [pair6] pair 62: middle + switch + late + slowpics + reload + ok + 393x750
+ok    [threef] new player + slow pictures + rotation
+ok    [threeg] road + end + clock turned back
+ok    [threeh] full armor + most coins + small display
+ok    [threei] holding + interruption + return
+ok    [threej] armor chest + full armor + full phone
+ok    [threek] 5,000 words + late second store + reload
+ok    [threel] exam + refused + kill
+ok    [chain50] seed 50: 40 random actions
+ok    [chain51] seed 51: 40 random actions
+ok    [chain52] seed 52: 40 random actions
+ok    [chain53] seed 53: 40 random actions
+ok    [chain55] seed 55: 40 random actions
+ok    [chain56] seed 56: 40 random actions
+ok    [chain57] seed 57: 40 random actions
+ok    [chain54] seed 54: 40 random actions
+combined: 85 ok, 0 faults, 0 not finished, 28 scenarios, 298 s

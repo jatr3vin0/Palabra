@@ -1,0 +1,104 @@
+[
+ {
+  "name": "choose",
+  "ok": true,
+  "what": "two fingers on both pilgrims, five taps on \"begin\", phone dies 0 ms later: the first lesson is reached",
+  "more": "chosen girl, stored girl, lesson reached "
+ },
+ {
+  "name": "straight",
+  "ok": true,
+  "what": "undisturbed: from the title to the first road",
+  "more": "19 s, longest standstill 5 s, "
+ },
+ {
+  "name": "choose",
+  "ok": true,
+  "what": "two fingers on both pilgrims, five taps on \"begin\", phone dies 250 ms later: the first lesson is reached",
+  "more": "chosen girl, stored girl, lesson reached "
+ },
+ {
+  "name": "againb",
+  "ok": true,
+  "what": "the phone dies twice in \"basics\": afterwards the lesson can be finished",
+  "more": "reached 2x, stored cards then 0, road reached true in 17 s, standstill 5 s "
+ },
+ {
+  "name": "choose",
+  "ok": true,
+  "what": "two fingers on both pilgrims, five taps on \"begin\", phone dies 1200 ms later: the first lesson is reached",
+  "more": "chosen girl, stored girl, lesson reached "
+ },
+ {
+  "name": "agains",
+  "ok": true,
+  "what": "the phone dies twice in \"see\": afterwards the lesson can be finished",
+  "more": "reached 2x, stored cards then 3, road reached true in 27 s, standstill 2 s "
+ },
+ {
+  "name": "againf",
+  "ok": true,
+  "what": "the phone dies twice in \"find\": afterwards the lesson can be finished",
+  "more": "reached 2x, stored cards then 6, road reached true in 33 s, standstill 2 s "
+ },
+ {
+  "name": "hold",
+  "ok": true,
+  "what": "a finger held down through the change of the step: the next step can be done",
+  "more": "after 5 s holding: ; done in 4 s"
+ },
+ {
+  "name": "wrong",
+  "ok": true,
+  "what": "two fingers on two answers six times, five wrong answers: the lesson still ends",
+  "more": "24 s, standstill 5 s  "
+ },
+ {
+  "name": "nosoundfails",
+  "ok": true,
+  "what": "no sound from the first step on (a recording fails): the lesson can be finished",
+  "more": "12 s, longest standstill 5 s  "
+ },
+ {
+  "name": "turn",
+  "ok": true,
+  "what": "turned and put into the background all the time: the lesson can be finished",
+  "more": "56 looks, 21 s, standstill 5 s "
+ },
+ {
+  "name": "install2",
+  "ok": true,
+  "what": "slow first visit, signal lost after 2 s: who already sees the game can finish the lesson",
+  "more": "road"
+ },
+ {
+  "name": "againr",
+  "ok": true,
+  "what": "the phone dies twice in \"recap\": afterwards the lesson can be finished",
+  "more": "reached 2x, stored cards then 58, road reached true in 27 s, standstill 2 s "
+ },
+ {
+  "name": "nosoundhangs",
+  "ok": true,
+  "what": "no sound from the first step on (a recording hangs): the lesson can be finished",
+  "more": "32 s, longest standstill 14 s  "
+ },
+ {
+  "name": "install5",
+  "ok": true,
+  "what": "slow first visit, signal lost after 5 s: who already sees the game can finish the lesson",
+  "more": "road"
+ },
+ {
+  "name": "install9",
+  "ok": true,
+  "what": "slow first visit, signal lost after 9 s: who already sees the game can finish the lesson",
+  "more": "road"
+ },
+ {
+  "name": "install16",
+  "ok": true,
+  "what": "slow first visit, signal lost after 16 s: who already sees the game can finish the lesson",
+  "more": "road"
+ }
+]

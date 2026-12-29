@@ -1,0 +1,27 @@
+note  [speedfreshA] fresh A start 1049 ms | map {"n":48,"mid":53.4,"p95":68.7,"p99":92.3,"max":92.3,"over50":29} | game {"n":130,"mid":36.2,"p95":55.7,"p99":75.8,"max":121.9,"over50":18} | longest pieces of work 57,56,55,54,53 ms | touch to picture 97,141,142,142,173,183,255,287 ms | road opens 174 ms (full speed) {"n":145,"mid":19.4,"p95":36.1,"p99":54.4,"max":58.7,"over50":3} | {"heapMB":20,"nodes":814,"listeners":279,"docs":1}
+note  [speedfreshB] fresh B start 926 ms | map {"n":58,"mid":41.8,"p95":71.3,"p99":114.6,"max":114.6,"over50":12} | game {"n":143,"mid":33.3,"p95":54.7,"p99":68.2,"max":85,"over50":9} | longest pieces of work 62,59,58,57,52,50 ms | touch to picture 97,112,117,117,146,191,192,240 ms | road opens 194 ms (full speed) {"n":113,"mid":21.7,"p95":47.2,"p99":51.2,"max":51.9,"over50":2} | {"heapMB":21,"nodes":814,"listeners":279,"docs":1}
+ok    [speedfreshB] fresh, slow phone: no standstill over a quarter of a second in a game (in both rounds) 57,56,55 / 62,59,58
+ok    [speedfreshB] fresh: no errors
+note  [speedadvancedB] advanced B start 952 ms | map {"n":47,"mid":50.1,"p95":91.5,"p99":111.6,"max":111.6,"over50":24} | game {"n":136,"mid":34.3,"p95":54.4,"p99":86.1,"max":88.2,"over50":13} | longest pieces of work 62,51 ms | touch to picture 107,151,154,168,211,323 ms | road opens 369 ms (full speed) {"n":123,"mid":21.3,"p95":50,"p99":72.4,"max":74.7,"over50":6} | {"heapMB":21,"nodes":791,"listeners":276,"docs":1}
+note  [speedadvancedA] advanced A start 1059 ms | map {"n":47,"mid":47.1,"p95":114.6,"p99":130.5,"max":130.5,"over50":15} | game {"n":129,"mid":35.3,"p95":59,"p99":74.6,"max":81.4,"over50":14} | longest pieces of work 112,91,75,70,54,52 ms | touch to picture 122,137,164,172,173,309 ms | road opens 318 ms (full speed) {"n":128,"mid":19.3,"p95":37,"p99":90.1,"max":133.7,"over50":4} | {"heapMB":20,"nodes":791,"listeners":278,"docs":1}
+ok    [speedadvancedA] advanced, slow phone: no standstill over a quarter of a second in a game (in both rounds) 62,51 / 112,91,75
+ok    [speedadvancedA] advanced: no errors
+note  [speedfullarmorB] fullarmor B start 971 ms | map {"n":53,"mid":45.7,"p95":84.7,"p99":97.2,"max":97.2,"over50":15} | game {"n":131,"mid":34,"p95":74,"p99":104.8,"max":114.2,"over50":16} | longest pieces of work 92,74,69,68,66,61 ms | touch to picture 131,138,165,175,232,445 ms | road opens 338 ms (full speed) {"n":139,"mid":20.2,"p95":35.1,"p99":52.3,"max":52.9,"over50":3} | {"heapMB":20,"nodes":788,"listeners":286,"docs":1}
+note  [speedfullarmorA] fullarmor A start 1084 ms | map {"n":57,"mid":40.7,"p95":73.2,"p99":96.8,"max":96.8,"over50":15} | game {"n":100,"mid":46.3,"p95":87.9,"p99":114.4,"max":114.4,"over50":36} | longest pieces of work 85,78,66,61,61,60 ms | touch to picture 179,179,200,210,218,327 ms | road opens 370 ms (full speed) {"n":117,"mid":22.8,"p95":42.9,"p99":74.4,"max":85.2,"over50":3} | {"heapMB":20,"nodes":790,"listeners":290,"docs":1}
+ok    [speedfullarmorA] fullarmor, slow phone: no standstill over a quarter of a second in a game (in both rounds) 92,74,69 / 85,78,66
+ok    [speedfullarmorA] fullarmor: no errors
+note  [speedwords5000B] words5000 B start 1354 ms | map {"n":54,"mid":42.6,"p95":69.6,"p99":141,"max":141,"over50":16} | game {"n":107,"mid":41,"p95":81.8,"p99":100.3,"max":100.8,"over50":34} | longest pieces of work 80,58,58,57,54,51 ms | touch to picture 118,147,149,201,207,294 ms | road opens 423 ms (full speed) {"n":104,"mid":24.5,"p95":52.7,"p99":73.9,"max":82.7,"over50":7} | {"heapMB":21,"nodes":792,"listeners":294,"docs":1}
+note  [speedwords5000A] words5000 A start 1381 ms | map {"n":55,"mid":42.3,"p95":75.8,"p99":100.7,"max":100.7,"over50":12} | game {"n":104,"mid":39.8,"p95":89.6,"p99":120.2,"max":179.4,"over50":32} | longest pieces of work 104,85,72,63,60,58 ms | touch to picture 168,180,182,248,371,391 ms | road opens 429 ms (full speed) {"n":110,"mid":23.1,"p95":61.3,"p99":68.6,"max":94.4,"over50":9} | {"heapMB":21,"nodes":791,"listeners":292,"docs":1}
+ok    [speedwords5000A] words5000, slow phone: no standstill over a quarter of a second in a game (in both rounds) 80,58,58 / 104,85,72
+ok    [speedwords5000A] words5000: no errors
+note  [long] long {"heapMB":15,"nodes":509,"listeners":245,"docs":1,"canvases":356,"canvasMB":33,"pictures":33,"pictureMB":40,"audio":0}
+note  [long] long {"heapMB":21,"nodes":642,"listeners":266,"docs":1,"canvases":361,"canvasMB":74,"pictures":99,"pictureMB":96,"audio":1}
+note  [long] long {"heapMB":24,"nodes":743,"listeners":267,"docs":1,"canvases":364,"canvasMB":79,"pictures":197,"pictureMB":164,"audio":1}
+note  [long] long {"heapMB":25,"nodes":602,"listeners":267,"docs":1,"canvases":368,"canvasMB":80,"pictures":52,"pictureMB":66,"audio":1}
+note  [long] long {"heapMB":26,"nodes":749,"listeners":269,"docs":1,"canvases":370,"canvasMB":81,"pictures":197,"pictureMB":157,"audio":1}
+ok    [long] 40 games and roads in one visit: no errors
+ok    [long] nothing piles up between the 10th and the last round heap 21 -> 26 MB, listeners 266 -> 269, nodes 642 -> 749, audio 1 -> 1, canvases 74 -> 81 MB, pictures 96 -> 157 MB
+note  [long] files asked for more than twice []
+note  [long] map afterwards {"n":120,"mid":16.7,"p95":18.7,"p99":20.2,"max":24.4,"over50":0}
+ok    [switching] 30 changes of player with a new start: always the right one, not slower first 3474,3424,2748 ms, last 1727,1447,1372 ms, wrong 0, {"heapMB":16,"nodes":533,"listeners":284,"docs":1}
+performance: 11 ok, 0 faults, 0 not finished, 10 scenarios, 118 s

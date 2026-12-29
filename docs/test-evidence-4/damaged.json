@@ -1,0 +1,404 @@
+[
+ {
+  "name": "nan-card",
+  "ok": true,
+  "what": "a card without numbers",
+  "more": ""
+ },
+ {
+  "name": "empty-card",
+  "ok": true,
+  "what": "one card is {}",
+  "more": ""
+ },
+ {
+  "name": "null-card",
+  "ok": true,
+  "what": "one card is null",
+  "more": ""
+ },
+ {
+  "name": "text-card",
+  "ok": true,
+  "what": "one card is a text",
+  "more": ""
+ },
+ {
+  "name": "bigbox",
+  "ok": true,
+  "what": "a card in box 99",
+  "more": ""
+ },
+ {
+  "name": "negbox",
+  "ok": true,
+  "what": "a card in box -2",
+  "more": ""
+ },
+ {
+  "name": "unknown-word",
+  "ok": true,
+  "what": "a word that is not in the game any more",
+  "more": ""
+ },
+ {
+  "name": "lesson-text",
+  "ok": true,
+  "what": "lesson is a text, not a list",
+  "more": ""
+ },
+ {
+  "name": "mastery-list",
+  "ok": true,
+  "what": "the words are a list []",
+  "more": ""
+ },
+ {
+  "name": "lesson-num",
+  "ok": true,
+  "what": "lesson is a number",
+  "more": ""
+ },
+ {
+  "name": "mastery-cut",
+  "ok": true,
+  "what": "the words are cut off in the middle",
+  "more": ""
+ },
+ {
+  "name": "mastery-gone",
+  "ok": true,
+  "what": "the words are gone, no copy",
+  "more": ""
+ },
+ {
+  "name": "coins-null",
+  "ok": true,
+  "what": "coins are null",
+  "more": ""
+ },
+ {
+  "name": "coins-text",
+  "ok": true,
+  "what": "coins are a text",
+  "more": ""
+ },
+ {
+  "name": "save-list",
+  "ok": true,
+  "what": "the save is a list []",
+  "more": ""
+ },
+ {
+  "name": "save-cut",
+  "ok": false,
+  "what": "the save is cut off, no copy",
+  "more": "title page of a new player"
+ },
+ {
+  "name": "coins-neg",
+  "ok": true,
+  "what": "coins are negative",
+  "more": ""
+ },
+ {
+  "name": "coins-max",
+  "ok": true,
+  "what": "coins are 1e21",
+  "more": ""
+ },
+ {
+  "name": "stars-null",
+  "ok": true,
+  "what": "stars are null",
+  "more": ""
+ },
+ {
+  "name": "plays-missing",
+  "ok": true,
+  "what": "plays, last, stars are missing",
+  "more": ""
+ },
+ {
+  "name": "gear-null",
+  "ok": true,
+  "what": "armor is null",
+  "more": ""
+ },
+ {
+  "name": "plays-null",
+  "ok": true,
+  "what": "plays are null",
+  "more": ""
+ },
+ {
+  "name": "gear-99",
+  "ok": true,
+  "what": "armor of tier 99",
+  "more": ""
+ },
+ {
+  "name": "last-null",
+  "ok": true,
+  "what": "last is null",
+  "more": ""
+ },
+ {
+  "name": "gear-text",
+  "ok": true,
+  "what": "armor tier is a text",
+  "more": ""
+ },
+ {
+  "name": "gear-neg",
+  "ok": true,
+  "what": "armor of tier -1 and 2.5",
+  "more": ""
+ },
+ {
+  "name": "owned-num",
+  "ok": true,
+  "what": "owned is a number",
+  "more": ""
+ },
+ {
+  "name": "owned-missing",
+  "ok": true,
+  "what": "owned is a text",
+  "more": ""
+ },
+ {
+  "name": "route-99",
+  "ok": true,
+  "what": "road stop 99",
+  "more": ""
+ },
+ {
+  "name": "route-neg",
+  "ok": true,
+  "what": "road stop -3",
+  "more": ""
+ },
+ {
+  "name": "route-frac",
+  "ok": true,
+  "what": "road stop 9.5",
+  "more": ""
+ },
+ {
+  "name": "route-text",
+  "ok": true,
+  "what": "road stop is a text",
+  "more": ""
+ },
+ {
+  "name": "skin-99",
+  "ok": true,
+  "what": "skin 99",
+  "more": ""
+ },
+ {
+  "name": "stage-9",
+  "ok": true,
+  "what": "stage 9",
+  "more": ""
+ },
+ {
+  "name": "stage-missing",
+  "ok": true,
+  "what": "stage is missing",
+  "more": ""
+ },
+ {
+  "name": "gender-odd",
+  "ok": true,
+  "what": "gender 'x'",
+  "more": ""
+ },
+ {
+  "name": "gender-gone",
+  "ok": true,
+  "what": "gender is missing, progress is there",
+  "more": ""
+ },
+ {
+  "name": "bag-text",
+  "ok": true,
+  "what": "the bag is a text",
+  "more": ""
+ },
+ {
+  "name": "bag-odd",
+  "ok": true,
+  "what": "unknown food in the bag",
+  "more": ""
+ },
+ {
+  "name": "camp-odd",
+  "ok": true,
+  "what": "campfire on a road that does not exist",
+  "more": ""
+ },
+ {
+  "name": "lines-text",
+  "ok": true,
+  "what": "built sentences are a text",
+  "more": ""
+ },
+ {
+  "name": "camp-null",
+  "ok": true,
+  "what": "campfire without numbers",
+  "more": ""
+ },
+ {
+  "name": "stops-null",
+  "ok": true,
+  "what": "stops null, cleared null",
+  "more": ""
+ },
+ {
+  "name": "exams-text",
+  "ok": true,
+  "what": "exams are a text",
+  "more": ""
+ },
+ {
+  "name": "engage-list",
+  "ok": true,
+  "what": "rewards are a list",
+  "more": ""
+ },
+ {
+  "name": "engage-words-null",
+  "ok": true,
+  "what": "the album is null",
+  "more": ""
+ },
+ {
+  "name": "engage-word-odd",
+  "ok": true,
+  "what": "one album entry is null",
+  "more": ""
+ },
+ {
+  "name": "engage-g",
+  "ok": true,
+  "what": "an album entry without its lists",
+  "more": ""
+ },
+ {
+  "name": "engage-pending2",
+  "ok": true,
+  "what": "an owed chest is null",
+  "more": ""
+ },
+ {
+  "name": "engage-pending",
+  "ok": true,
+  "what": "owed chests are a text",
+  "more": ""
+ },
+ {
+  "name": "engage-pending3",
+  "ok": true,
+  "what": "an owed chest of an unknown kind",
+  "more": ""
+ },
+ {
+  "name": "engage-revealed",
+  "ok": true,
+  "what": "an opened chest with a word that does not exist",
+  "more": ""
+ },
+ {
+  "name": "engage-miles",
+  "ok": true,
+  "what": "miles are null",
+  "more": ""
+ },
+ {
+  "name": "engage-league",
+  "ok": true,
+  "what": "a league without rivals",
+  "more": ""
+ },
+ {
+  "name": "engage-miles-inf",
+  "ok": true,
+  "what": "miles are 1e9",
+  "more": ""
+ },
+ {
+  "name": "engage-visitor",
+  "ok": true,
+  "what": "an unknown visitor",
+  "more": ""
+ },
+ {
+  "name": "engage-days",
+  "ok": true,
+  "what": "days and week are odd",
+  "more": ""
+ },
+ {
+  "name": "engage-pb",
+  "ok": true,
+  "what": "records, badges, sets null",
+  "more": ""
+ },
+ {
+  "name": "engage-v2",
+  "ok": true,
+  "what": "rewards of an unknown version",
+  "more": ""
+ },
+ {
+  "name": "engage-cut",
+  "ok": true,
+  "what": "rewards cut off",
+  "more": ""
+ },
+ {
+  "name": "events-odd",
+  "ok": true,
+  "what": "the diary is an object",
+  "more": ""
+ },
+ {
+  "name": "events-null",
+  "ok": true,
+  "what": "the diary holds null",
+  "more": ""
+ },
+ {
+  "name": "signs-odd",
+  "ok": true,
+  "what": "the animals are a list, who = 7",
+  "more": ""
+ },
+ {
+  "name": "who-ghost",
+  "ok": true,
+  "what": "who = 3, but there is no third player",
+  "more": ""
+ },
+ {
+  "name": "old-owned",
+  "ok": true,
+  "what": "the oldest shape: armor only in `owned`, no route, old boxes",
+  "more": ""
+ },
+ {
+  "name": "mode-odd",
+  "ok": true,
+  "what": "pv-mode is not JSON",
+  "more": ""
+ },
+ {
+  "name": "empty-all",
+  "ok": true,
+  "what": "{} in all three",
+  "more": ""
+ }
+]

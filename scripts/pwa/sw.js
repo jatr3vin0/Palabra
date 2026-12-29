@@ -1,22 +1,50 @@
 // Palabra without signal (scripts/build-static.sh puts the number of the build and the list of the shell in here).
 //  shell (page, program, styles): the page asks the network first and falls back to the copy after 2.5 s; the program has a new name in every build.
 //  pictures, sounds, music, voice: kept when they are used. A new build asks the network once for each of them, so a better recording or picture reaches every player; without signal the older copy serves.
-const BUILD = "@@BUILD", SHELL = "shell-" + BUILD, USED = "used-" + BUILD, FILES = @@FILES;
-self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
+//  Three rules (worker 4, 29 Dec 2026): 1. A page and its program belong together: a page whose program cannot be had is never shown and never kept; the whole game from before serves until the new one is
+//  whole. 2. Without signal this build's own files come first, then the newest ones: an old program never runs again over a newer game. 3. No room to keep something is no reason not to give it out.
+const BUILD = "@@BUILD", SHELL = "shell-" + BUILD, USED = "used-" + BUILD, AHEAD = "ahead", WHOLE = "/whole", FILES = @@FILES;
+const keep = async (name, url, r) => { try { await (await caches.open(name)).put(url, r); } catch (e) { /* no room */ } };
+async function install() {
+  const all = async () => { const c = await caches.open(SHELL); await c.addAll(FILES); await c.put(WHOLE, new Response("1")); };
+  const full = (e) => /quota/i.test(e.name + e.message);
+  try { await all(); } catch (e) {
+    if (!full(e)) throw e; // the line broke: the browser tries again by itself
+    await caches.delete(SHELL); for (const n of (await caches.keys()).filter((n) => n.startsWith("used-")).slice(0, -1)) await caches.delete(n); // the oldest pictures make room
+    try { await all(); } catch (e2) { if (!full(e2)) throw e2; await caches.delete(SHELL); } // no room at all: this program runs from the network, the one before stays for the time without signal
+  }
+  await self.skipWaiting();
+}
+self.addEventListener("install", (e) => e.waitUntil(install()));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  const names = await caches.keys(), used = names.filter((n) => n.startsWith("used-") && n !== USED);
-  const shells = names.filter((n) => n.startsWith("shell-") && n !== SHELL);
-  await Promise.all([...shells.slice(0, -1), ...used.slice(0, -1)].map((n) => caches.delete(n))); // the ones before stay: for playing without signal, and for a player whose page is still the old one
+  const names = await caches.keys(), used = names.filter((n) => n.startsWith("used-") && n !== USED), shells = [];
+  for (const n of names) if (n.startsWith("shell-") && n !== SHELL && ((await (await caches.open(n)).match(WHOLE)) || (await (await caches.open(n)).match("/")))) shells.push(n); // (a half-loaded one is of no use)
+  const stay = [SHELL, USED, ...shells.slice(-1), ...used.slice(-1)]; // the ones before stay: for playing without signal, and for a player whose page is still the old one
+  await Promise.all(names.filter((n) => /^(shell-|used-|ahead)/.test(n) && !stay.includes(n)).map((n) => caches.delete(n)));
   await self.clients.claim();
 })()));
+/** What is kept of this address: this build's own copy, then the newest of the others. */
+async function kept(url) {
+  const names = await caches.keys(), order = [SHELL, USED, ...names.filter((n) => n !== SHELL && n !== USED).reverse()];
+  for (const n of order) if (names.includes(n)) { const hit = await (await caches.open(n)).match(url); if (hit) return hit; }
+}
 const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
 const full = (url) => fetch(new Request(url, { credentials: "same-origin" })); // never a piece of a file: only whole files are kept
-async function first(url) { // network first: the page and the list of recordings
-  try { const r = await inTime(full(url), 2500); if (r.ok) { const c = await caches.open(SHELL); await c.put(url, r.clone()); } return r; } catch (e) { const hit = await caches.match(url); if (hit) return hit; return full(url); }
+async function first(url) { // network first: the list of recordings
+  const net = full(url).then((r) => { if (r.ok) void keep(SHELL, url, r.clone()); return r; });
+  try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url)) || r; } catch (e) { return (await kept(url)) || net; }
+}
+async function page() { // the page: also network first, but only together with its program
+  const url = location.origin + "/", net = full(url).then(async (r) => ({ r, files: r.ok ? [...new Set((await r.clone().text()).match(/\/assets\/[\w.-]+\.(?:js|css)/g) || [])] : [] }));
+  let got; try { got = await inTime(net, 2500); } catch (e) { return (await kept(url)) || (await net).r; }
+  const { r, files } = got; if (!r.ok) return (await kept(url)) || r;
+  if (files.every((f) => FILES.includes(f))) { void keep(SHELL, url, r.clone()); return r; }
+  const mine = await kept(url); if (!mine) return r; // a newer build. Is its program there already (half an upload), and does it come in time? If not: the game from before, which is whole; the new one comes at the next start
+  try { await inTime(Promise.all(files.map(async (f) => { if (await caches.match(f)) return; const a = await full(f); if (!a.ok) throw new Error("not there"); const b = a.clone(); await a.arrayBuffer(); await keep(AHEAD, f, b); })), 8000); return r; } catch (e) { return mine; }
 }
 async function used(url) {
-  const c = await caches.open(USED), hit = await c.match(url); if (hit) return hit;
-  try { const r = await full(url); if (r.ok && r.status === 200) c.put(url, r.clone()).catch(() => {}); return r; } catch (e) { const old = await caches.match(url); if (old) return old; throw e; }
+  const c = await caches.open(USED).catch(() => null), hit = c && await c.match(url); if (hit) return hit;
+  try { const r = await full(url); if (r.ok && r.status === 200) void keep(USED, url, r.clone()); return r.ok ? r : (await kept(url)) || r; } catch (e) { const old = await kept(url); if (old) return old; throw e; }
 }
 /** An iPhone asks for sound piece by piece ("Range") and stays silent if it gets anything but that piece. */
 async function piece(req, r) {
@@ -28,7 +56,7 @@ async function piece(req, r) {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
   const path = u.origin + u.pathname;
-  if (e.request.mode === "navigate") e.respondWith(first(u.origin + "/"));
+  if (e.request.mode === "navigate") e.respondWith(page());
   else if (u.pathname === "/voice-clips/manifest.json") e.respondWith(first(path));
   else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(caches.match(path).then((h) => h || full(path)));
   // Keep the content version in the offline cache key. A failed check must

@@ -59,32 +59,45 @@ export function noteLearned(id: string, t = now()): void {
   if (!e.weekMastered.ids.includes(id)) e.weekMastered.ids.push(id);
 }
 
-export type Visit = { days: number; coins: number; chest: Grant[]; returned: boolean; restedDays: number; weeks: number; weekUp: boolean; weekReset: boolean } | null;
-/**
- * Call once per visit. The very first visit is silent. Coming back after any gap is "rest", never loss: days played only grows, and the
- * gift is the same whether you came yesterday or a month later (it scales with this week's learning, not with consecutive days).
- */
-export function visit(t = now()): Visit {
-  const e = E(), today = dayKey(t);
-  if (e.lastDay && today <= e.lastDay) { // the same day, or somebody turned the clock back: no second gift. A clock that had run far ahead is forgiven at once.
-    if (new Date(e.lastDay).getTime() - new Date(today).getTime() > 2 * 864e5) { e.lastDay = today; saveEngage(); }
-    return null;
-  }
-  const first = !e.lastDay, last = e.lastDay;
-  const rested = last ? Math.max(0, Math.round((new Date(today).getTime() - new Date(last).getTime()) / 864e5) - 1) : 0;
-  e.lastDay = today; e.days++;
-  track("day", today, e.days);
-  // WEEKS IN A ROW (owner's request): any day played in a calendar week keeps it alive; a whole week missed resets it to 1.
-  const wk = weekKey(t), ws = e.ws;
-  let weekUp = false, weekReset = false;
+function countWeek(t: number): { weekUp: boolean; weekReset: boolean } {
+  const wk = weekKey(t), ws = E().ws; let weekUp = false, weekReset = false;
   if (ws.last !== wk) {
     if (ws.last && ws.last === weekKey(t - 7 * 864e5)) { ws.n++; weekUp = true; }
     else { weekReset = ws.n > 1; ws.n = 1; }
     ws.last = wk; ws.best = Math.max(ws.best, ws.n);
     track("week", wk, ws.n);
   }
+  return { weekUp, weekReset };
+}
+export type Visit = { days: number; coins: number; chest: Grant[]; returned: boolean; restedDays: number; weeks: number; weekUp: boolean; weekReset: boolean } | null;
+/**
+ * Call once per visit. The very first visit is silent. Coming back after any gap is "rest", never loss: days played only grows, and the
+ * gift is the same whether you came yesterday or a month later (it scales with this week's learning, not with consecutive days).
+ * EVERY DATE HAS ONE GIFT, whichever way the phone's clock is turned (children turn it on for other games): `visits` remembers the last days that had theirs. A clock that ran far ahead and is right
+ * again is forgiven at once, the weeks in a row are those of the last real day; but it does not open the same days a second time.
+ */
+export function visit(t = now()): Visit {
+  const e = E(), today = dayKey(t), log = (e.visits ??= []);
+  if (!log.length && e.lastDay) log.push([e.lastDay, e.ws.n, e.ws.last]);
+  if (e.lastDay && today <= e.lastDay) { // the same day, or somebody turned the clock back: no second gift. A clock that had run far ahead is forgiven at once.
+    if (new Date(e.lastDay).getTime() - new Date(today).getTime() > 2 * 864e5) {
+      const real = [...log].reverse().find((v) => v[0] <= today); e.lastDay = today;
+      if (real) { e.ws.n = real[1]; e.ws.last = real[2]; countWeek(t); }
+      if (!log.some((v) => v[0] === today)) log.push([today, e.ws.n, e.ws.last]);
+      saveEngage();
+    }
+    return null;
+  }
+  if (log.some((v) => v[0] === today)) { e.lastDay = today; saveEngage(); return null; }
+  const first = !e.lastDay, last = e.lastDay;
+  const rested = last ? Math.max(0, Math.round((new Date(today).getTime() - new Date(last).getTime()) / 864e5) - 1) : 0;
+  e.lastDay = today; e.days++;
+  track("day", today, e.days);
+  // WEEKS IN A ROW (owner's request): any day played in a calendar week keeps it alive; a whole week missed resets it to 1.
+  const ws = e.ws, { weekUp, weekReset } = countWeek(t);
+  log.push([today, ws.n, ws.last]); if (log.length > 90) log.splice(0, log.length - 90);
   if (first) { saveEngage(); return null; }
-  const coins = 10 + Math.min(20, weekLearned(t) * 2);
+  const coins = 10 + Math.min(20, weekLearned(t) * 2); e.coinsDue = (e.coinsDue ?? 0) + coins; // written together with the day; the app moves them into the save (QuestApp takeCoins)
   const chest = e.days % 7 === 0 || (weekUp && ws.n % 4 === 0) ? openChest("daily", t) : [];   // a chest every 7th day played, and on every 4th week in a row
   saveEngage();
   return { days: e.days, coins, chest, returned: rested >= 2, restedDays: rested, weeks: ws.n, weekUp, weekReset };

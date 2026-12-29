@@ -1,0 +1,15 @@
+ok    [w6r0] 6 words, stop 1: all 55 games start 0 throw:
+note  [w6r0] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w6r1] 6 words, stop 2: all 55 games start 0 throw:
+note  [w6r1] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w21r1] 21 words, stop 2: all 55 games start 0 throw:
+note  [w21r1] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w0r0] 0 words, stop 1: all 55 games start 0 throw:
+note  [w0r0] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w60r20] 60 words, stop 21: all 55 games start 0 throw:
+note  [w60r20] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w21r20] 21 words, stop 21: all 55 games start 0 throw:
+note  [w21r20] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+ok    [w150r20] 150 words, stop 21: all 55 games start 0 throw:
+note  [w150r20] the picker offers 5: Ladrillos de Pal, ¡Cruza la Calle!, La Serpiente Ham, Empuja la Palabr, Volver Back
+fewwords: 7 ok, 0 faults, 0 not finished, 7 scenarios, 22 s

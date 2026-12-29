@@ -1,0 +1,248 @@
+[
+ {
+  "name": "armor",
+  "ok": true,
+  "what": "armor bought with a double tap, killed 0 ms later",
+  "more": "paid 55 for 1 tier(s)"
+ },
+ {
+  "name": "food",
+  "ok": true,
+  "what": "bread bought: paid once, in the bag at once",
+  "more": "490 pan"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 0 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "food",
+  "ok": true,
+  "what": "bread, the game is opened and the phone dies half a second later: the bread is not lost",
+  "more": "bag [\"pan\"], coins 490"
+ },
+ {
+  "name": "armor",
+  "ok": true,
+  "what": "armor bought with a double tap, killed 60 ms later",
+  "more": "paid 55 for 1 tier(s)"
+ },
+ {
+  "name": "armor",
+  "ok": true,
+  "what": "armor bought with a double tap, killed 200 ms later",
+  "more": "paid 55 for 1 tier(s)"
+ },
+ {
+  "name": "camp",
+  "ok": true,
+  "what": "the camp bar fills in a game, he leaves by the cross: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 1, owed in the storage: 1"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 60 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "armor",
+  "ok": true,
+  "what": "armor bought with a double tap, killed 450 ms later",
+  "more": "paid 55 for 1 tier(s)"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 0 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4}"
+ },
+ {
+  "name": "camp",
+  "ok": true,
+  "what": "the camp bar fills in a game, he phone dies: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 1, owed in the storage: 1"
+ },
+ {
+  "name": "armor",
+  "ok": true,
+  "what": "armor bought with a double tap, killed 900 ms later",
+  "more": "paid 55 for 1 tier(s)"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 200 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 450 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 0 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 100 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":5}"
+ },
+ {
+  "name": "camp",
+  "ok": true,
+  "what": "the camp bar fills in a game, he wins: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 1, owed in the storage: 1"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 900 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "dailygear",
+  "ok": true,
+  "what": "the chest of the 7th day holds armor: he gets it",
+  "more": "chests opened 1 -> 2, armor tiers 9 -> 10, cards 0 -> 0, ink 1 -> 1"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 400 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4}"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 100 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "dailygear",
+  "ok": true,
+  "what": "the chest of the 7th day holds a card: he gets it",
+  "more": "chests opened 1 -> 2, armor tiers 9 -> 9, cards 0 -> 0, ink 1 -> 4"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 900 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4}"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 500 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "setgear",
+  "ok": true,
+  "what": "all cards of a stop collected: the armor of the set arrives",
+  "more": "sets [\"set-1\"], armor tiers 9 -> 10, miles 31"
+ },
+ {
+  "name": "win",
+  "ok": true,
+  "what": "a game won, killed 0 ms after the result",
+  "more": "coins 1007 -> 1022 (shown 1022) -> 1022, right answers 250 -> 262, chests owed 1, chest shown after the restart 1, miles 100 -> 123"
+ },
+ {
+  "name": "road",
+  "ok": true,
+  "what": "a road won, killed 0 ms after the result: next stop and coins once",
+  "more": "route 1 -> 2 -> 2, coins 1007 -> 1059 -> 1059"
+ },
+ {
+  "name": "win",
+  "ok": true,
+  "what": "a game won, killed 60 ms after the result",
+  "more": "coins 1007 -> 1022 (shown 1022) -> 1022, right answers 250 -> 262, chests owed 1, chest shown after the restart 1, miles 100 -> 123"
+ },
+ {
+  "name": "road",
+  "ok": true,
+  "what": "a road won, killed 250 ms after the result: next stop and coins once",
+  "more": "route 1 -> 2 -> 2, coins 1007 -> 1059 -> 1059"
+ },
+ {
+  "name": "exam",
+  "ok": true,
+  "what": "exam passed twice, killed at the result both times: one badge, 50 coins once",
+  "more": "coins and badges won: [[59,1],[9,1]]"
+ },
+ {
+  "name": "twochests",
+  "ok": true,
+  "what": "two chests owed, the phone dies when the first is opened: two chests, not one and not three",
+  "more": "opened 3 -> 5, still owed 0, cards 0, ink 7"
+ },
+ {
+  "name": "note",
+  "ok": true,
+  "what": "the note of one event, nothing of it was written",
+  "more": "[340,5,77] wanted [340,5,77]"
+ },
+ {
+  "name": "win",
+  "ok": true,
+  "what": "a game won, killed 200 ms after the result",
+  "more": "coins 1007 -> 1022 (shown 1022) -> 1022, right answers 250 -> 262, chests owed 1, chest shown after the restart 1, miles 100 -> 123"
+ },
+ {
+  "name": "road",
+  "ok": true,
+  "what": "a road won, killed 750 ms after the result: next stop and coins once",
+  "more": "route 1 -> 2 -> 2, coins 1007 -> 1059 -> 1059"
+ },
+ {
+  "name": "note",
+  "ok": true,
+  "what": "the note of one event, the first entry was written",
+  "more": "[340,5,77] wanted [340,5,77]"
+ },
+ {
+  "name": "note",
+  "ok": true,
+  "what": "the note of one event, both were written, the note was left",
+  "more": "[340,5,77] wanted [340,5,77]"
+ },
+ {
+  "name": "note",
+  "ok": true,
+  "what": "the note of one event, an older program played on since",
+  "more": "[999,9,77] wanted [999,9,77]"
+ },
+ {
+  "name": "note",
+  "ok": true,
+  "what": "the note of one event, the note is cut off in the middle",
+  "more": "[300,4,1] wanted [300,4,1]"
+ },
+ {
+  "name": "win",
+  "ok": true,
+  "what": "a game won, killed 450 ms after the result",
+  "more": "coins 1007 -> 1022 (shown 1022) -> 1022, right answers 250 -> 262, chests owed 1, chest shown after the restart 1, miles 100 -> 123"
+ },
+ {
+  "name": "twochests",
+  "ok": true,
+  "what": "two chests owed, the phone dies when the first is closed: two chests, not one and not three",
+  "more": "opened 3 -> 5, still owed 0, cards 0, ink 7"
+ },
+ {
+  "name": "win",
+  "ok": true,
+  "what": "a game won, killed 900 ms after the result",
+  "more": "coins 1007 -> 1022 (shown 1022) -> 1022, right answers 250 -> 262, chests owed 1, chest shown after the restart 1, miles 100 -> 123"
+ }
+]

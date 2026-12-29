@@ -46,14 +46,15 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
+import { atFirstAnswer, beginPractice, canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
 import { firstLook, lookAhead } from "./ahead";
 import { useFitRow } from "./fitRow";
 import { onFull } from "./box";
-import { copyNow, stay } from "./keep";
+import { played } from "./heal";
+import { atomic, copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
@@ -63,14 +64,16 @@ import { AlbumPanel, CardBack, ChestReveal, GoldenRibbon, Letter, LeaguePanel, P
 import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
-import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
-import { dayKey, E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
+import { goldenActive, leaveSession, openGrantedChest, playing, type Summary } from "./engage/director";
+import { dayKey, E as engageState, resetEngage, rules, saveEngage, flushEngage } from "./engage/state";
 import { PlayersPage, playAs } from "./WhoPlays";
-import { players, signOf, who } from "./players";
+import { players, signOf, who, confirmSign } from "./players";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
 import { PathGame } from "./paths/PathGame";
+import { Waiting } from "./Wait";
+import { trimArt } from "./art";
 
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village" | "palace";
@@ -90,7 +93,7 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
     void checkedLesson(props.lesson, focus).then(value => { if (live) setPrepared({ source: props.lesson, value }); });
     return () => { live = false; };
   }, [props.lesson, focus]);
-  return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : null;
+  return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
 export function QuestApp(): ReactNode {
@@ -171,6 +174,13 @@ export function QuestApp(): ReactNode {
     if (toGames.current) { toGames.current = false; hub.current?.setFrozen(true); setStation(i); } // a trip taken for the games there: they open on arrival
   }, []);
 
+  /** The coins of the daily gift: what the reward layer owes and what has reached the save (engage/state.ts). The day is written before the coins; whichever moment the phone dies in, they come once. */
+  const takeCoins = () => {
+    const e = engageState(), s = S(), due = e.coinsDue ?? 0, got = s.coinsGot ?? 0;
+    if ((s.gearGot ?? 0) > (e.gearDue ?? 0)) s.gearGot = e.gearDue ?? 0; // an older copy came back: count on from there
+    if (due === got) return;
+    atomic(() => { flushEngage(); if (due > got) s.coins += due - got; s.coinsGot = due; commit(); });
+  };
   const goHub = useCallback((_atVillage?: string) => {
     const e = eng.current;
     if (!e) return;
@@ -182,7 +192,9 @@ export function QuestApp(): ReactNode {
     setStation(null);
     setBarrier(null);
     setMeet(null);
-    if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
+    if (dailyChecked.current !== dayKey()) { dailyChecked.current = dayKey(); const d = dailyVisit(); if (d) { setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } }
+    leaveSession(); atFirstAnswer(null); takeCoins(); trimArt();
+    if (limitReached()) setRest(true); // every time he comes back to the map, not only when the app is opened (a child who never closed it never saw it)
     returnVillage.current = null;
     setVill(null);
     setPathRun(null);
@@ -242,7 +254,7 @@ export function QuestApp(): ReactNode {
     if (info.golden) window.setTimeout(() => say(T.goldenHour), 500);
   }, []);
   /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
-  const settle = useCallback((id: string, r: Result) => {
+  const settle = useCallback((id: string, r: Result) => atomic(() => {
     const s = S();
     releasePictures(); // The result keeps only the pictures it actually uses.
     const first = !(s.plays[id] > 0);
@@ -266,12 +278,9 @@ export function QuestApp(): ReactNode {
     const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : (pathOf(id) ?? (lr?.level ?? 1) - 1) + 1;
     const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
     setSummary(fin.summary);
-    const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
-    if (chests.length) {
-      engageState().pendingChests = chests;
-      flushEngage();
-      setChestQ(chests);
-    }
+    const chests = [...(engageState().pendingChests ?? [])];   // first-clear / personal-best / full camp bar, and any still owed from before (each opened with the cue-then-reveal screen)
+    flushEngage();
+    if (chests.length) setChestQ(chests);
     commit();
     const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : resultLine(r.win, r.stars);
     const practiced = pathOf(id) == null ? r.practiced : roadResults(r.practiced);
@@ -289,7 +298,7 @@ export function QuestApp(): ReactNode {
       commit();
     }
     say(chests.length ? T.chestFound : said);
-  }, []);
+  }), []);
 
   /** THE STANDARD MEETING before every game, level and road (lesson.ts, Meet.tsx): new words and orders first, each with its picture, then the play. */
   /** The "?" of the games (playHelp.ts): the game whose help page is open. */
@@ -313,6 +322,7 @@ export function QuestApp(): ReactNode {
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, _fixture = false, opening?:Pack, replay?:Pack) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
+    if (_fixture) beginPractice(id, false); // the checks' own way in: it has no lesson, which is what ends the road that was played before
     if (id === "frases" && _fixture) readyPhrases();
     const lesson = told || (id === "aventura" && !levelPicked.current) ? null : lessonFor(id, { level, replay, focus: focus ?? focusRef.current, lost: lost.current === id });
     if (lesson) {
@@ -558,12 +568,20 @@ export function QuestApp(): ReactNode {
   /** A chest's armor piece goes through the existing forge (armor only helps PLAY, never learning). */
   const giveGear = () => {
     const s = S(), can = PIECES.filter((p) => tierOf(p.id) < MAX_TIER);
+    if ((s.gearGot ?? 0) >= (engageState().gearDue ?? 0)) return;
+    atomic(() => { // the piece, and the note that it was handed over
+    s.gearGot = (s.gearGot ?? 0) + 1;
     s.chests = (s.chests ?? 0) + 1;
     if (s.stage >= 1 && can.length) { const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id); const give = () => { setMeet(null); setForge({ piece: p.id, tier, chest: true }); say(chestLine(p.es, MATERIALS[tier - 1].es)); }, w = armorWord(p.id);
       if (w && stageOf(w.id) === 0) setMeet({ lesson: { id: "forge", basics: [], items: [w], again: false, how: [] }, go: give, exit: give }); else give(); }
     else { s.coins += 15; say(T.chestCoins); }
     commit();
+    });
   };
+  // Armor he earned but was not given yet: from the chest in the day's gift, for the completed cards of a stop, or because the phone died first. It comes on the map, in a quiet moment.
+  const owedGear = (engageState().gearDue ?? 0) > (s.gearGot ?? 0);
+  useEffect(() => { if (!owedGear || !showHubControls || people || chestQ.length || forge) return; const h = window.setTimeout(giveGear, 900); return () => window.clearTimeout(h); });
+  useEffect(() => { if (!inRound) return; const h = window.setInterval(() => { if (document.visibilityState === "visible") playing(); }, 20e3); return () => window.clearInterval(h); }, [inRound]); // the minutes of today
   /** A visitor's button: themed visitors start a gentle game with their word set; the others open their screen. */
   const visitorGo = (id: VisitorId) => {
     setVisitorOpen(false);
@@ -615,7 +633,12 @@ export function QuestApp(): ReactNode {
     return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : "gateopen"} px={90} />}
       onGo={() => { close(); doNext(n); }} />;
   };
-  const exitGame = () => { stopSpeaking(); goHub(); };
+  const exitGame = () => {
+    stopSpeaking(); leaveSession(); flushEngage(); const owed = engageState().pendingChests;
+    if (!owed?.length) return goHub();
+    const e = eng.current!; e.session = null; e.swipe = false; e.setScene(fullView(new TitleScene())); // the bar of miles was full: he leaves the game, not his chest
+    setPathRun(null); setMeet(null); setResult(null); setPrompt(null); setDpadOn(false); setChestQ([...owed]); setScreen("result"); say(T.chestFound);
+  };
   // A phone is put down and somebody else picks it up. The page is still the old one, perhaps from yesterday: ask who plays, and greet the new day.
   const [people, setPeople] = useState(false), back = useRef<{ left: number; ask: boolean }>({ left: 0, ask: false });
   const calm = useRef(false); calm.current = showHubControls && !people && !chestQ.length;
@@ -714,7 +737,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { S().stage = 0; commit(); goHub(); doNext(nextStep()); }} />}
+            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { if (!played(S())) S().stage = 0; confirmSign(); commit(); goHub(); doNext(nextStep()); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
@@ -786,7 +809,7 @@ export function QuestApp(): ReactNode {
                 <div className="absolute right-3 top-[116px] flex flex-col gap-3 [[data-wide]_&]:right-[312px] [[data-wide]_&]:top-3 [[data-wide]_&]:flex-row-reverse [[data-wide]_&]:items-center">
                   {shows("map") && <button aria-label="El mapa" className={`${BTN2} !rounded-full !p-2 !text-[34px] ring-4 ring-amber-300`} onClick={() => { setWorld(true); hub.current?.setFrozen(true); }}>🗺️</button>}
                   {shows("album") && <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); }}>📖</button>}
-                  {shows("league") && engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); }}>🏆</button>}
+                  {shows("league") && rules().competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); }}>🏆</button>}
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
@@ -848,15 +871,15 @@ export function QuestApp(): ReactNode {
                   return contents;
                 }}
                 onClose={(contents) => {
-                  const state = engageState(), remaining = chestQ.slice(1);
+                  const state = engageState(), remaining = (state.pendingChests ?? chestQ).slice(1); // a card from this chest may have filled the bar for the next one
                   delete state.revealed;
                   state.pendingChests = remaining;
                   setChestQ(remaining);
+                  flushEngage();
                   if (!remaining.length && !result) goHub();
                   if (contents.some((g) => g.type === "gear")) giveGear();
                   else if (remaining.length) say(T.chestFound);
                   else if (result) say(result.said);
-                  flushEngage();
                 }} />
             )}
             {screen === "result" && chestQ.length === 0 && visitorOpen && visitor && (

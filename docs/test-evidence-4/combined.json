@@ -1,0 +1,512 @@
+[
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 0: fullarmor + lesson + late + slowpics + clockback + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 1: words5000 + road + full + ok + clockback + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 2: middle + purchase + ok + lossy + hold + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 3: new + game + ok + offline + rotate + ok + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 8: words5000 + purchase + full + slowpics + background + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 10: words5000 + game + late + lossy + rotate + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 9: middle + road + refused + ok + reload + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 11: middle + chest + full + slowpics + secondtab + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 16: fullarmor + purchase + late + offline + midnight + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 18: words5000 + lesson + refused + lossy + hold + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 19: words5000 + chest + full + lossy + doubletap + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 17: new + exam + late + ok + kill + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 24: words5000 + exam + ok + slowpics + midnight + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 27: new + road + late + ok + hold + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 26: words5000 + lesson + ok + ok + secondtab + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 25: new + purchase + ok + offline + clockback + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 32: middle + chest + refused + ok + clockback + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 34: middle + purchase + refused + ok + rotate + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 35: middle + lesson + refused + offline + doubletap + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 33: new + road + full + lossy + secondtab + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 40: fullarmor + lesson + full + lossy + background + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 42: new + chest + late + offline + hold + ok + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 41: new + road + refused + slowpics + midnight + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 43: words5000 + game + refused + ok + background + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 48: words5000 + road + ok + ok + background + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 49: new + lesson + ok + lossy + rotate + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 50: fullarmor + chest + late + offline + rotate + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 51: words5000 + game + full + offline + secondtab + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 56: new + exam + refused + offline + secondtab + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair2",
+  "ok": true,
+  "what": "pair 58: middle + game + late + lossy + clockback + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair1",
+  "ok": true,
+  "what": "pair 57: new + switch + full + lossy + clockback + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair3",
+  "ok": true,
+  "what": "pair 59: new + exam + refused + ok + rotate + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair0",
+  "ok": true,
+  "what": "pair 64: fullarmor + game + full + ok + doubletap + ok + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 5: new + exam + refused + slowpics + doubletap + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 4: fullarmor + chest + refused + lossy + midnight + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 12: fullarmor + road + ok + ok + doubletap + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 13: fullarmor + exam + ok + slowpics + reload + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 6: middle + switch + late + offline + secondtab + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 7: words5000 + switch + refused + offline + kill + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 20: fullarmor + game + full + slowpics + hold + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 21: new + switch + ok + lossy + background + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 14: new + lesson + full + offline + kill + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 15: new + chest + refused + lossy + background + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 28: new + game + refused + lossy + reload + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 29: fullarmor + purchase + refused + ok + secondtab + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 23: middle + game + full + ok + midnight + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 36: fullarmor + exam + full + lossy + clockback + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 22: fullarmor + switch + refused + slowpics + rotate + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 31: middle + exam + late + offline + background + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 37: words5000 + chest + full + offline + reload + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 44: middle + lesson + late + ok + reload + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 30: middle + chest + ok + offline + kill + ok + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 39: fullarmor + switch + full + ok + rotate + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 45: words5000 + game + late + slowpics + kill + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 52: new + exam + refused + lossy + hold + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 38: fullarmor + road + refused + offline + kill + interrupted + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 47: new + purchase + full + lossy + kill + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 53: new + lesson + refused + slowpics + midnight + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair4",
+  "ok": true,
+  "what": "pair 60: fullarmor + switch + refused + slowpics + midnight + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 46: words5000 + switch + late + lossy + doubletap + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 55: middle + purchase + refused + offline + reload + interrupted + 741x323",
+  "more": ""
+ },
+ {
+  "name": "pair5",
+  "ok": true,
+  "what": "pair 61: new + switch + ok + offline + hold + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "threea",
+  "ok": true,
+  "what": "full storage + change of player + reward",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 54: fullarmor + road + late + ok + rotate + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "pair7",
+  "ok": true,
+  "what": "pair 63: fullarmor + purchase + refused + ok + doubletap + interrupted + 320x568",
+  "more": ""
+ },
+ {
+  "name": "threeb",
+  "ok": true,
+  "what": "offline + rotation + double tap",
+  "more": ""
+ },
+ {
+  "name": "threec",
+  "ok": true,
+  "what": "purchase + two windows + sudden end",
+  "more": ""
+ },
+ {
+  "name": "threed",
+  "ok": true,
+  "what": "interrupted sound + background in a lesson",
+  "more": ""
+ },
+ {
+  "name": "threee",
+  "ok": true,
+  "what": "victory + midnight + window",
+  "more": ""
+ },
+ {
+  "name": "pair6",
+  "ok": true,
+  "what": "pair 62: middle + switch + late + slowpics + reload + ok + 393x750",
+  "more": ""
+ },
+ {
+  "name": "threef",
+  "ok": true,
+  "what": "new player + slow pictures + rotation",
+  "more": ""
+ },
+ {
+  "name": "threeg",
+  "ok": true,
+  "what": "road + end + clock turned back",
+  "more": ""
+ },
+ {
+  "name": "threeh",
+  "ok": true,
+  "what": "full armor + most coins + small display",
+  "more": ""
+ },
+ {
+  "name": "threei",
+  "ok": true,
+  "what": "holding + interruption + return",
+  "more": ""
+ },
+ {
+  "name": "threej",
+  "ok": true,
+  "what": "armor chest + full armor + full phone",
+  "more": ""
+ },
+ {
+  "name": "threek",
+  "ok": true,
+  "what": "5,000 words + late second store + reload",
+  "more": ""
+ },
+ {
+  "name": "threel",
+  "ok": true,
+  "what": "exam + refused + kill",
+  "more": ""
+ },
+ {
+  "name": "chain50",
+  "ok": true,
+  "what": "seed 50: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain51",
+  "ok": true,
+  "what": "seed 51: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain52",
+  "ok": true,
+  "what": "seed 52: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain53",
+  "ok": true,
+  "what": "seed 53: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain55",
+  "ok": true,
+  "what": "seed 55: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain56",
+  "ok": true,
+  "what": "seed 56: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain57",
+  "ok": true,
+  "what": "seed 57: 40 random actions",
+  "more": ""
+ },
+ {
+  "name": "chain54",
+  "ok": true,
+  "what": "seed 54: 40 random actions",
+  "more": ""
+ }
+]

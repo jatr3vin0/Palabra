@@ -16,11 +16,12 @@ const CASES = {
     const o = window.setTimeout; window.setTimeout = (f, ms, ...r) => o.call(window, typeof f === "function" && ms > 60 ? again(f) : f, ms, ...r); },
 };
 (async () => {
-  const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] }); let bad = 0;
+  const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] }); let bad = 0, tried = 0;
   for (const [name, how] of Object.entries(CASES)) {
-    if (process.env.ONLY && !name.includes(process.env.ONLY)) continue;
+    if (process.env.ONLY && !name.includes(process.env.ONLY)) continue; tried++;
     for (const [what, k] of [["first road", 0], ["road 7", 6]]) {
       const x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, isMobile: true, serviceWorkers: "block" }), p = await x.newPage();
+      await p.addInitScript(() => { window.__sounded = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function (...a) { if (/voice-clips/.test(this.src)) this.addEventListener("ended", () => window.__sounded++, { once: true }); return play.apply(this, a); }; }); // what the browser really played to the end
       if (how === "404") await p.route(/voice-clips\/.*\.mp3/, (r) => r.fulfill({ status: 404, body: "" })); else await p.addInitScript(how);
       await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/"); await p.waitForFunction(() => window.__quest, null, { timeout: 60000 }); await p.touchscreen.tap(9, 9);
       const old = await p.evaluate((k) => { const q = window.__quest, s = q.save(); s.gender = "boy"; s.route = k; q.closeAll(); const o = window.__path; window.__old = o; q.path(k, false); return !!o; }, k);
@@ -42,10 +43,13 @@ const CASES = {
         if (s.x) await p.touchscreen.tap(s.x, s.y);
         await p.waitForTimeout(500);
       }
+      // "Sound as usual" must really have been heard: without the list of recordings the lesson went on as well, in silence, and this check said "ok" (29 Dec 2026).
+      if (!stuck && name === "sound as usual" && !(await p.evaluate(() => window.__sounded))) stuck = "no recording was played";
       if (stuck) bad++;
       console.log(stuck ? "STUCK" : "ok", "|", name, "|", what, "|", seen.length, "steps in", Math.round((Date.now() - t0) / 1000), "s | longest wait", (worst / 1000).toFixed(1), "s", stuck ? "| at " + stuck : "");
       await x.close();
     }
   }
-  await b.close(); process.exit(bad ? 1 : 0);
+  if (!tried) console.log("nothing checked: no case is called", process.env.ONLY);
+  await b.close(); process.exit(bad || !tried ? 1 : 0);
 })();

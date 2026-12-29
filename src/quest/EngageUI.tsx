@@ -11,7 +11,7 @@ import { speakSpanish } from "~/lib/voice";
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
-import { settled } from "./box";
+import { drop, lay, look as lookUp, settled } from "./box";
 import { erase } from "./keep";
 import { JourneyPanel, Meter } from "./JourneyPanel";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -19,7 +19,7 @@ import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, route } from "./store";
-import { E, events, now, saveEngage, weekKey } from "./engage/state";
+import { dayKey, E, events, now, rules, saveEngage, setRules, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
 import { craft, goldenActive, type Grant } from "./engage/rewards";
@@ -235,7 +235,7 @@ export function AlbumPanel({ route, onClose, say, play, wide }: { play: ReactNod
 // ---------------------------------------------------------------- league
 export function LeaguePanel({ onClose, play, hero, wide, say }: { onClose: () => void; play: ReactNode; hero: () => ReactNode; wide: boolean; say: (t: string) => void }) {
   const [detail, setDetail] = useState(false);
-  const v = view(), e = E(), enabled = e.parent.competition;
+  const v = view(), enabled = rules().competition;
   const medal = ["e-gold", "e-silver", "e-bronze"];
   const tier = ["e-bronze", "e-silver", "e-gold", "gemblue", "e-sparkles"][CFG.league.tiers.indexOf(v.tier)];
   const near = [...v.podium, ...v.ahead, v.me, ...(v.behind ? [v.behind] : [])].filter((r, i, all) => all.findIndex(t => t.id === r.id) === i);
@@ -341,13 +341,13 @@ export function RestPanel({ onParent, onClose }: { onParent: () => void; onClose
     </StagePage>
   );
 }
-/** Minutes played today, from the event log (session-end carries seconds). */
+/** Minutes this player has played today: counted while he plays (engage/director.ts), or, for the hours before an update, from the event log. */
 export function playedTodayMin(): number {
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
   let sec = 0; for (const ev of events()) if (ev.k === "session-end" && ev.t >= d0.getTime() && typeof ev.c === "number") sec += ev.c;
-  return Math.round(sec / 60);
+  const t = E().time; return Math.round(Math.max(sec, t?.day === dayKey() ? t.sec : 0) / 60);
 }
-export const limitReached = (): boolean => { const l = E().parent.limitMin; return !!l && playedTodayMin() >= l; };
+export const limitReached = (): boolean => { const l = rules().limitMin; return !!l && playedTodayMin() >= l; };
 
 /** Confirmation opens away from the first tap and blocks the controls underneath. */
 export function EraseButton({ all = false }: { all?: boolean }) {
@@ -381,19 +381,28 @@ export function EraseButton({ all = false }: { all?: boolean }) {
 // ---------------------------------------------------------------- parent panel (PIN-gated)
 /** A question a small child cannot answer: it stands before a new PIN, and it is the way back in when the PIN was forgotten (or a child made one up). */
 const sum = () => { const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 7); return { a, b, is: String(a * b) }; };
+/** Whoever guesses may guess five times; then the keys rest for a minute, also when the page is opened again. (All 10,000 numbers could be tried one after the other.) */
+const TRIES = "familia.tries", REST = 60;
+const tries = (): [number, number] => { const [n, t] = (lookUp(TRIES) ?? "").split("|").map(Number); return [n || 0, t || 0]; };
+const waitPin = (): number => { const [n, t] = tries(), gone = (Date.now() - t) / 1000; return n && n % 5 === 0 && gone >= 0 && gone < REST ? Math.ceil(REST - gone) : 0; };
+const wrongPin = (): void => { lay(TRIES, `${tries()[0] + 1}|${Date.now()}`); };
+const rightPin = (): void => { drop(TRIES); };
 export function ParentPanel({ onClose }: { onClose: () => void }) {
   const e = E(), old = phonePin(e.parent.pin), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
   const [step, go] = useState<"pin" | "sum" | "new">(old ? "pin" : "sum"), [q, ask] = useState(sum);
   useEffect(() => { speakSpanish(step === "new" ? "Crea un PIN" : "Para padres"); }, [step]);
   const long = step === "sum" ? q.is.length : 4;
+  const [, look] = useState(0), left = waitPin();
+  useEffect(() => { if (!left) return; const h = window.setInterval(() => look((x) => x + 1), 500); return () => window.clearInterval(h); }, [!left]);
   const key = (d: string) => {
+    if (waitPin()) return;
     const p = (pin + d).slice(0, long); setPin(p); setMsg("");
     if (p.length < long) return;
     setPin("");
-    if (step === "sum") { if (p === q.is) go("new"); else { ask(sum()); setMsg("✕"); } }
+    if (step === "sum") { if (p === q.is) { rightPin(); go("new"); } else { wrongPin(); ask(sum()); setMsg("✕"); } }
     else if (step === "new") { setPhonePin(p); setAuthed(true); }
-    else if (p === old) setAuthed(true);
-    else { speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); }
+    else if (p === old) { rightPin(); setAuthed(true); }
+    else { wrongPin(); speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); }
   };
   if (!authed) {
     return (
@@ -402,6 +411,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
           {step === "sum" && <div data-sum className="mt-1 text-[44px] font-extrabold tabular-nums text-indigo-800">{q.a} × {q.b} =</div>}
           <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{step === "sum" ? pin.padEnd(long, "_") : "●".repeat(pin.length) + "○".repeat(4 - pin.length)}</div>
           {msg && <div className="text-[22px] font-bold text-rose-600">{msg}</div>}
+          {left > 0 && <div data-pin-wait className="mb-2 text-[30px] font-extrabold tabular-nums text-slate-700">⏳ {left}</div>}
           <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", step === "pin" ? "?" : "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
             <button key={i} data-key={d} className={`${B2} !px-0 !py-3`} onClick={() => { if (d === "⌫") setPin(pin.slice(0, -1)); else if (d === "?") { setPin(""); setMsg(""); go("sum"); } else key(d); }}>{d}</button>))}</div>
           <div className="mt-3"><button className={B2} onClick={onClose}>Volver</button></div></div>
@@ -409,7 +419,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
     );
   }
   if (keep) return <KeepPanel onClose={() => setKeep(false)} />;
-  const wk = weekKey(), learned = e.weekMastered.week === wk ? e.weekMastered.ids : [];
+  const r = rules(), wk = weekKey(), learned = e.weekMastered.week === wk ? e.weekMastered.ids : [];
   let sec = 0; const since = now() - 7 * 864e5; for (const ev of events()) if (ev.k === "session-end" && ev.t >= since && typeof ev.c === "number") sec += ev.c;
   const T = (on: boolean, f: () => void) => <button className={`${btn} ${on ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-600"} !px-5 !py-1`} onClick={() => { f(); saveEngage(); force((x) => x + 1); }}>{on ? "Sí" : "No"}</button>;
   return (
@@ -421,10 +431,10 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
         <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span data-own key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
         <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.</div></div>
       <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-2 text-[24px] font-bold text-slate-700">
-        <div>Liga y rivales</div>{T(e.parent.competition, () => { e.parent.competition = !e.parent.competition; })}
-        <div>Peregrinos fantasma</div>{T(e.parent.ghosts, () => { e.parent.ghosts = !e.parent.ghosts; })}
+        <div>Liga y rivales</div>{T(r.competition, () => setRules({ competition: !r.competition }))}
+        <div>Peregrinos fantasma</div>{T(r.ghosts, () => setRules({ ghosts: !r.ghosts }))}
         <div>Límite diario</div>
-        <button className={`${btn} bg-slate-100 text-slate-700 !px-4 !py-1`} onClick={() => { const o = [null, 20, 30, 45, 60], i = o.indexOf(e.parent.limitMin); e.parent.limitMin = o[(i + 1) % o.length]; saveEngage(); force((x) => x + 1); }}>{e.parent.limitMin ? `${e.parent.limitMin} min` : "—"}</button>
+        <button className={`${btn} bg-slate-100 text-slate-700 !px-4 !py-1`} onClick={() => { const o = [null, 20, 30, 45, 60], i = o.indexOf(r.limitMin); setRules({ limitMin: o[(i + 1) % o.length] }); force((x) => x + 1); }}>{r.limitMin ? `${r.limitMin} min` : "—"}</button>
       </div>
       <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">

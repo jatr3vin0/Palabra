@@ -3,9 +3,10 @@
  * Plus the append-only event log (counts and ids only — never free text, never location).
  */
 import type { Grant } from "./rewards";
-import { drop, look } from "../box";
+import { drop, lay, look } from "../box";
+import { heal, parse } from "../heal";
 import { put } from "../keep";
-import { key } from "../players";
+import { key, players } from "../players";
 import { CFG } from "./config";
 
 export type WordX = {
@@ -23,7 +24,13 @@ export type WordX = {
 };
 export type Visitor = { id: string; seed: number; at: number; tgt?: string } | null;
 export type Engage = {
+  // WHAT IS OWED stands in the same entry, and is written in the same moment, as the reason for it (the full bar of miles, the first clear, the day's gift). So it is never lost and never given twice,
+  // whenever the phone dies: chests wait in `pendingChests`; armor and gift coins are counted here (…Due) and, in the entry they go to, what of them has been handed over (…Got in the save). worker 4, 29 Dec 2026
   pendingChests?: Extract<Grant, { type: "chest" }>[];
+  gearDue?: number;
+  coinsDue?: number;
+  time?: { day: string; sec: number };   // played today, in games and on roads (the parents' daily limit)
+  visits?: [day: string, weeks: number, week: string][]; // the days that had their gift, with the weeks in a row on that day
   revealed?: Grant[];
   v: 1;
   words: Record<string, WordX>;
@@ -75,13 +82,27 @@ export function setClock(f: () => number): void { clock = f; }
 export const now = (): number => clock();
 export function E(): Engage {
   if (st) return st;
-  try {
-    const raw = look(key(KEY));
-    const o = raw ? (JSON.parse(raw) as Engage) : null;
-    st = o && o.v === 1 ? { ...fresh(), ...o, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh();
-  } catch { st = fresh(); }
-  return st;
+  const raw = look(key(KEY)), h = raw ? heal(KEY, parse(raw)) : null, o = h ? (h.v as Partial<Engage>) : null;
+  return (st = o ? { ...fresh(), ...o, v: 1, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh());
 }
+/**
+ * WHAT THE PARENTS HAVE SET BELONGS TO THE PHONE, like their PIN: a child who begins as another player has not left the rules behind. (Until now every player had his own: a new one was free of the limit.)
+ * The first time it is taken from what stood with the players, the strictest of each. The players' own entries keep a copy, so an older version of the game still finds it.
+ */
+export type Rules = { competition: boolean; ghosts: boolean; limitMin: number | null };
+const RULES = "familia.rules"; let ruled: Rules | null = null; // only the look at all players, once per start: that is a lot of reading
+export function rules(): Rules { // (what the parents set is read every time: they may have set it in another window)
+  const own = parse(look(RULES) ?? "") as Partial<Rules> | null;
+  if (own && typeof own === "object" && !Array.isArray(own)) return { competition: own.competition !== false, ghosts: own.ghosts !== false, limitMin: typeof own.limitMin === "number" && own.limitMin > 0 ? own.limitMin : null };
+  if (ruled) return ruled; const out: Rules = { competition: E().parent.competition, ghosts: E().parent.ghosts, limitMin: E().parent.limitMin };
+  for (const p of players()) {
+    const o = (parse(look(key(KEY, p.id)) ?? "") as Partial<Engage> | null)?.parent; if (!o || typeof o !== "object") continue;
+    if (o.competition === false) out.competition = false; if (o.ghosts === false) out.ghosts = false;
+    if (typeof o.limitMin === "number" && o.limitMin > 0) out.limitMin = Math.min(o.limitMin, out.limitMin ?? Infinity);
+  }
+  return (ruled = out);
+}
+export function setRules(r: Partial<Rules>): void { const n = { ...rules(), ...r }; lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
 let timer: ReturnType<typeof setTimeout> | null = null;
 export function saveEngage(): void {
   if (timer) return;
@@ -92,7 +113,7 @@ export function flushEngage(): void {
   if (st) put(KEY, st);
 }
 /** Something came back from a copy (keep.ts): read it all again. */
-export function rereadEngage(): void { st = null; log.length = 0; loaded = false; }
+export function rereadEngage(): void { st = null; ruled = null; log.length = 0; loaded = false; }
 export function resetEngage(): void { st = fresh(); log.length = 0; flushEngage(); drop(key(EV)); }
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => { flushEngage(); flushEvents(); });
@@ -121,7 +142,7 @@ export type Ev = { t: number; k: string; a?: string; b?: string | number; c?: nu
 const log: Ev[] = [];
 let loaded = false, evTimer: ReturnType<typeof setTimeout> | null = null;
 export function events(): Ev[] {
-  if (!loaded) { loaded = true; try { const raw = look(key(EV)); if (raw) log.push(...(JSON.parse(raw) as Ev[])); } catch { /* */ } }
+  if (!loaded) { loaded = true; const raw = look(key(EV)), h = raw ? heal(EV, parse(raw)) : null; if (h) log.push(...(h.v as unknown as Ev[])); }
   return log;
 }
 /** Append one event: kind, up to two ids/strings and a number. Never free text. */

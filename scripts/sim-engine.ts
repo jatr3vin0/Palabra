@@ -13,6 +13,8 @@ Object.assign(globalThis, { localStorage: {
   getItem: (k: string) => storage.get(k) ?? null,
   setItem: (k: string,v: string) => storage.set(k,v), removeItem: (k: string) => storage.delete(k)
 }});
+// The store is only asked for in a browser (box.ts); without a window this check read nothing at all and stopped at its first line.
+Object.assign(globalThis, { window: globalThis });
 const mk = "palabra.quest.mastery.v1", sk = "palabra.quest.save.v1";
 const [a,b,c] = ALL_WORDS.map(w => w.id);
 const old = {

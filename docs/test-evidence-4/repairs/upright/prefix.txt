@@ -1,0 +1,15 @@
+ok    [gift] gift: killed after each of its 9 writes nothing {"coins":900,"days":5}, all {"coins":910,"days":6}; always one of the two
+note  [gift] gift set familia.more@343, set headroom@343, set familia.win1@367, set familia.both1@368, set engage@368, set save@368, del familia.both1@368, set save@2026, set events@2027
+ok    [chest] chest: killed after each of its 7 writes nothing {"opened":3,"tiers":2}, all {"opened":4,"tiers":3}; always one of the two
+note  [chest] chest set engage@1887, set save@2030, set engage@2395, set save@2398, set events@3401, set save@3487, set save@3487
+ok    [armor] armor: killed after each of its 2 writes nothing {"coins":900,"tier":1}, all {"coins":845,"tier":2}; always one of the two
+note  [armor] armor set familia.win1@3899, set save@3899
+ok    [road] road: killed after each of its 8 writes nothing {"coins":900,"route":1,"chest":1}, all {"coins":952,"route":2,"chest":2}; always one of the two
+note  [road] road set save@3460, set familia.both1@3495, set engage@3495, set save@3500, del familia.both1@3500, set save@3508, set events@3680, set mastery@4073
+ok    [win] win: killed after each of its 6 writes nothing {"coins":900,"plays":6,"chest":1,"cleared":1}, all {"coins":915,"plays":7,"chest":2,"cleared":1}; always one of the two
+note  [win] win set familia.both1@4893, set save@4893, set engage@4893, del familia.both1@4893, set save@4907, set mastery@5502
+ok    [food] food: killed after each of its 1 writes nothing {"coins":500,"bag":0}, all {"coins":490,"bag":1}; always one of the two
+note  [food] food set save@6494
+ok    [exam] exam: killed after each of its 6 writes nothing {"coins":900,"exams":0}, all {"coins":959,"exams":1}; always one of the two
+note  [exam] exam set events@6864, set familia.both1@7376, set engage@7376, set save@7376, del familia.both1@7376, set save@7408
+prefix: 7 ok, 0 faults, 0 not finished, 7 scenarios, 72 s

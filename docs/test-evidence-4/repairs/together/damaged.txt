@@ -1,0 +1,68 @@
+ok    [null-card] one card is null
+ok    [nan-card] a card without numbers
+ok    [text-card] one card is a text
+ok    [empty-card] one card is {}
+ok    [bigbox] a card in box 99
+ok    [negbox] a card in box -2
+ok    [unknown-word] a word that is not in the game any more
+ok    [lesson-text] lesson is a text, not a list
+ok    [mastery-list] the words are a list []
+ok    [lesson-num] lesson is a number
+ok    [mastery-gone] the words are gone, no copy
+ok    [mastery-cut] the words are cut off in the middle
+ok    [coins-text] coins are a text
+ok    [save-list] the save is a list []
+FAULT [save-cut] the save is cut off, no copy title page of a new player
+ok    [coins-null] coins are null
+ok    [coins-max] coins are 1e21
+ok    [coins-neg] coins are negative
+ok    [stars-null] stars are null
+ok    [plays-missing] plays, last, stars are missing
+ok    [gear-99] armor of tier 99
+ok    [last-null] last is null
+ok    [plays-null] plays are null
+ok    [gear-null] armor is null
+ok    [gear-neg] armor of tier -1 and 2.5
+ok    [owned-num] owned is a number
+ok    [gear-text] armor tier is a text
+ok    [owned-missing] owned is a text
+ok    [route-99] road stop 99
+ok    [route-neg] road stop -3
+ok    [route-frac] road stop 9.5
+ok    [route-text] road stop is a text
+ok    [stage-9] stage 9
+ok    [skin-99] skin 99
+ok    [stage-missing] stage is missing
+ok    [gender-odd] gender 'x'
+ok    [bag-text] the bag is a text
+ok    [bag-odd] unknown food in the bag
+ok    [gender-gone] gender is missing, progress is there
+ok    [camp-odd] campfire on a road that does not exist
+ok    [camp-null] campfire without numbers
+ok    [stops-null] stops null, cleared null
+ok    [lines-text] built sentences are a text
+ok    [exams-text] exams are a text
+ok    [engage-list] rewards are a list
+ok    [engage-words-null] the album is null
+ok    [engage-word-odd] one album entry is null
+ok    [engage-g] an album entry without its lists
+ok    [engage-pending] owed chests are a text
+ok    [engage-pending2] an owed chest is null
+ok    [engage-pending3] an owed chest of an unknown kind
+ok    [engage-revealed] an opened chest with a word that does not exist
+ok    [engage-miles] miles are null
+ok    [engage-league] a league without rivals
+ok    [engage-miles-inf] miles are 1e9
+ok    [engage-visitor] an unknown visitor
+ok    [engage-days] days and week are odd
+ok    [engage-pb] records, badges, sets null
+ok    [engage-v2] rewards of an unknown version
+ok    [engage-cut] rewards cut off
+ok    [events-odd] the diary is an object
+ok    [signs-odd] the animals are a list, who = 7
+ok    [events-null] the diary holds null
+ok    [who-ghost] who = 3, but there is no third player
+ok    [old-owned] the oldest shape: armor only in `owned`, no route, old boxes
+ok    [mode-odd] pv-mode is not JSON
+ok    [empty-all] {} in all three
+damaged: 66 ok, 1 faults, 0 not finished, 67 scenarios, 149 s

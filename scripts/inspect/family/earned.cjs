@@ -94,6 +94,7 @@ async function earn(age, wide) {
           console.log(age, JSON.stringify(await require('./transfer.cjs')(context, last, end, dir, log)))
           return
         }
+        if (end.route < before.route || before.route < won.route) process.exitCode = 1 // a won stop is gone
         console.log(
           age,
           JSON.stringify({
@@ -148,6 +149,7 @@ async function earn(age, wide) {
       }
       steps++
     }
+    process.exitCode = 1
     console.log(age, 'not proven', steps)
   } finally {
     await browser.close()
@@ -155,5 +157,8 @@ async function earn(age, wide) {
 }
 ;(async () => {
   for (const a of process.env.TRANSFER ? ['6', 'adult'] : ['6', '8', 'adult'])
-    await earn(a, a === '8').catch((e) => console.log(a, 'not proven', e.message.slice(0, 128)))
+    await earn(a, a === '8').catch((e) => {
+      process.exitCode = 1
+      console.log(a, 'not proven', e.message.slice(0, 128))
+    })
 })()

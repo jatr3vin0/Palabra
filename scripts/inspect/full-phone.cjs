@@ -8,7 +8,7 @@ const start = async (p, girl) => { await p.getByText(girl ? "Soy una niña" : "S
 (async () => {
   let bad = 0; const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok   " : "FAULT", what, more); };
   for (const [engine, kind] of [["chromium", chromium], ["webkit", webkit]]) {
-    const b = await kind.launch().catch(() => null); if (!b) { console.log("no", engine, "here"); continue; }
+    const b = await kind.launch().catch(() => null); if (!b) { console.log(`NOT CHECKED: no ${engine} here`); if (!(process.env.ENGINES || "chromium,webkit").split(",").includes(engine)) continue; bad++; continue; } // ENGINES=chromium: this browser alone is enough
     const fresh = async () => { const x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" }), p = await x.newPage(); return { x, p }; };
     const state = (p) => p.evaluate(() => { const s = window.__quest?.save(); return s && { gender: s.gender, coins: s.coins, route: s.route, basics: s.basics }; });
     { // 1. full before the first visit

@@ -1,0 +1,11 @@
+FAULT [wipeslow] storage cleared, the copy answers after 2 s: the progress comes back title page of a new player
+FAULT [fullslow] full phone, second room answers after 2 s: the player finds his own pilgrim he is asked who he is, as if he had never played
+FAULT [wipeslow] ... and after the next start coins 0, copies -|2026-12-29 -|now
+FAULT [twotabsfull] full phone, two windows: a setting changed in the old one does not lay old progress over new 9000 (second) -> 4321 (second), sword 8 -> undefined
+FAULT [latewords] the words in the second room, ONE late answer, one game played: all there at the next start words 400 -> 1, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds palabra.quest.mastery.v1
+FAULT [engagetabs] a limit set by the parents in one window survives the older window {"competition":true,"ghosts":true,"limitMin":20} -> {"competition":true,"ghosts":true,"limitMin":null}
+FAULT [fullslow] ... and at the next start (quick again) the old progress is back coins 0, route 0, girl; second room holds: palabra.quest.save.v1; copies -|2026-12-29 -|now
+FAULT [latealbum] miles, album and days in the second room, ONE late answer, one game played: all there at the next start milesTotal 5000 -> 12, album cards 60 -> 1, days 3 -> 1; coins 1007 -> 1007; the second room still holds palabra.quest.engage.v1
+FAULT [keyboard] keys in the older window: either it saves, or it says that it does not it shows 169 words, stored 50; coins shown 1507, stored 2000; told: false
+FAULT [eraseslow] erased stays erased also when the big store was late title after erasing 2, at the next start 0, coins 1007
+storage: 7 ok, 10 faults, 0 not finished, 13 scenarios, 28 s

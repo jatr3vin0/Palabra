@@ -100,7 +100,10 @@ async function test(age) {
     await q.waitForTimeout(850)
     const after = await q.evaluate(ledger)
     log('result', { before, after, slow, drops, cold, message })
-    console.log(age, JSON.stringify({ slow, drops, cold, basics: after.basics, message }))
+    // Without the line the game must open, and nothing learned may be missing afterwards. (Until 29 Dec 2026 this only printed what it saw.)
+    const ok = cold?.loaded && !message && drops > 0 && after.basics >= before.basics
+    if (!ok) process.exitCode = 1
+    console.log(age, ok ? 'ok' : 'FAULT', JSON.stringify({ slow, drops, cold, basics: after.basics, message }))
   } finally {
     await browser.close()
     server.close()
@@ -109,5 +112,8 @@ async function test(age) {
 }
 ;(async () => {
   for (const a of ['8', '6', 'adult'])
-    await test(a).catch((e) => console.log(a, 'not proven', e.message.slice(0, 120)))
+    await test(a).catch((e) => {
+      process.exitCode = 1
+      console.log(a, 'not proven', e.message.slice(0, 120))
+    })
 })()

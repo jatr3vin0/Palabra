@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { settled } from "./box";
 import { Card } from "./Card";
+import { Pic } from "./PicView";
 import { say } from "./Told";
+import { pictureOf } from "./words";
 import { copies, copyNow, giveFile, readFile, useCopy as goBack, type CopyInfo } from "./keep";
 import { flushMastery, commit } from "./store";
 import { flushEngage, flushEvents } from "./engage/state";
@@ -13,12 +15,14 @@ const B1 = `${btn} bg-emerald-500 text-white`, B2 = `${btn} bg-white text-slate-
 const two = (n: number) => String(n).padStart(2, "0");
 function What({ c }: { c: CopyInfo }) {
   const d = new Date(c.at);
-  return <div data-own className="flex flex-1 flex-wrap items-center gap-x-4 text-[24px] font-bold tabular-nums text-slate-700"><span>📅 {two(d.getDate())}/{two(d.getMonth() + 1)} {two(d.getHours())}:{two(d.getMinutes())}</span><span>🎓 {c.words}</span><span>🗺️ {c.route}</span><span>🪙 {c.coins}</span></div>;
+  return <div data-own data-former={c.former} className={`${c.former !== undefined ? "gap-x-2 text-[21px] opacity-70" : "gap-x-4 text-[24px]"} flex flex-1 flex-wrap items-center font-bold tabular-nums text-slate-700`}>{c.former !== undefined && (c.former && pictureOf(c.former) ? <Pic e={pictureOf(c.former)} px={40} /> : <span>👤</span>)}<span>📅 {two(d.getDate())}/{two(d.getMonth() + 1)} {two(d.getHours())}:{two(d.getMinutes())}</span><span>🎓 {c.words}</span><span>🗺️ {c.route}</span><span>🪙 {c.coins}</span></div>;
 }
 export function KeepPanel({ onClose }: { onClose: () => void }) {
   const [list, setList] = useState<CopyInfo[]>([]), [ask, setAsk] = useState<{ info: CopyInfo; go: () => Promise<boolean> } | null>(null), [msg, setMsg] = useState(""), file = useRef<HTMLInputElement>(null);
   const tell = (es: string) => { setMsg(es); say(es); };
   useEffect(() => { let on = true; commit(); flushMastery(); flushEngage(); flushEvents(); void copyNow().then(copies).then((l) => { if (on) setList(l); }); return () => { on = false; }; }, []);
+  // Five fit. The copies of a child who had this place before carry his animal and never fill the page.
+  const own = list.filter((c) => c.former === undefined), before = list.filter((c) => c.former !== undefined).slice(0, Math.max(2, 5 - own.length)), shown = [...own.slice(0, 5 - before.length), ...before];
   if (ask) {
     return (
       <Card>
@@ -37,7 +41,7 @@ export function KeepPanel({ onClose }: { onClose: () => void }) {
       <div className="text-center text-[36px] font-extrabold text-slate-800">🧳 Copias del progreso</div>
       <div className="mt-1 text-center text-[22px] font-bold text-slate-600">El juego guarda una copia cada día.</div>
       <div className="mt-3 space-y-2">
-        {list.slice(0, 5).map((c) => (
+        {shown.map((c) => (
           <div key={c.id} data-copy className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-1"><What c={c} /><button aria-label="¿Volver a esta copia?" className={`${btn} !min-w-[88px] !px-3 bg-white text-slate-700 !text-[30px]`} onClick={() => { setMsg(""); setAsk({ info: c, go: () => goBack(c.id) }); say("¿Volver a esta copia?"); }}>⏪</button></div>
         ))}
       </div>

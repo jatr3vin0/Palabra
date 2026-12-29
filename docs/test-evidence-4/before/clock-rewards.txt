@@ -1,0 +1,5 @@
+FAULT [golden] a golden hour of a clock that ran a year ahead is over when the clock is right again ends in 365 days, golden on the glass: true
+FAULT [streak] weeks in a row survive a clock that was 30 days ahead for one visit today 9, ahead 1, right again 1, next week 1
+FAULT [copies] after a clock that ran years ahead, the copies of the three real days since are kept 0 real: 2037-12-12 2037-12-13 2037-12-14 2037-12-15 2037-12-16 2037-12-17 2037-12-18 2037-12-19
+FAULT [ratchet] clock +3 days and back, ten times: at most one gift gifts 10, coins 1007 -> 1107, days played 5 -> 15, chests 1 -> 3, 71 s
+clock-rewards: 15 ok, 4 faults, 0 not finished, 10 scenarios, 75 s

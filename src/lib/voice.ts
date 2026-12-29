@@ -135,6 +135,10 @@ export function voicePhase(): VoicePhase {
   return "idle";
 }
 
+// Did the line that was asked for last really sound? A lesson may only ask "which one was it?" about something that could be heard.
+let sounded = false;
+export const lineHeard = (): boolean => sounded || (!!clipEl && !clipIdle && clipEl.currentTime > 0.05);
+
 /** Subscribe to voice-phase ticks (compare before acting). */
 export function onVoicePhase(cb: (phase: VoicePhase) => void): () => void {
   const wrapped = () => cb(voicePhase());
@@ -210,8 +214,27 @@ function qaAudio(n: number, ev: string, file?: string): void {
   qaLog<QaAudioEntry>("__palabraAudio", { n, ev, file, at: Date.now() % 1e7, t: qaNow() });
 }
 
+// THE LIST FAILED (a second without a line at the start is enough): until 29 Dec 2026 the whole visit then stayed silent, on every
+// phone without a Spanish voice of its own. Now it is asked for again: after 1, 3, 10, 30 seconds, when the line is back, and when the next word is to be said.
+let listTries = 0;
+let listTimer = 0;
+let listAsked = 0;
+function listFailed(): void {
+  clipManifestState = "failed";
+  window.clearTimeout(listTimer);
+  listTimer = window.setTimeout(listAgain, [1000, 3000, 10000, 30000][Math.min(listTries++, 3)]);
+}
+function listAgain(): void {
+  if (clipManifestState !== "failed" || Date.now() - listAsked < 900) return;
+  window.clearTimeout(listTimer);
+  clipManifestState = "idle";
+  loadClips();
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("online", listAgain);
+
 function loadClips(): void {
   if (typeof window === "undefined" || clipManifestState !== "idle") return;
+  listAsked = Date.now();
   clipManifestState = "loading";
   const boot = (window as unknown as { __clipBoot?: Promise<ClipBoot> }).__clipBoot;
   if (boot) {
@@ -238,12 +261,10 @@ function loadClips(): void {
         listeners.forEach((l) => l());
         void integrityCheck(m); // async — never blocks the first clip
       } else {
-        clipManifestState = "failed";
+        listFailed();
       }
     })
-    .catch(() => {
-      clipManifestState = "failed"; // no manifest → every line stays device-voice
-    });
+    .catch(listFailed); // no manifest → the device voice speaks until it is there
 }
 
 /** INIT ASSERTION (verbatim integrity): every manifest entry must round-trip —
@@ -388,7 +409,7 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
   el.onloadedmetadata = null;
   const finish = () => {
     window.clearTimeout(flowWatch);
-    if (seq === lineSeq) clipIdle = true;
+    if (seq === lineSeq) { clipIdle = true; sounded = begun && (el.ended || el.currentTime > 0.05); }
     if (seq !== lineSeq || epoch !== voiceEpoch) return;
     qaAudio(seq, "end");
     fireSpeechEnd();
@@ -736,6 +757,7 @@ function speakDevice(text: string, slow: boolean, opts?: SpeakOpts): boolean {
       utter.onstart = () => {
         if (seq !== lineSeq) return;
         started = true;
+        sounded = true;
         markSpeechProven();
         setStatus({ generating: false, speaking: true });
       };
@@ -888,6 +910,8 @@ export function speakSpanish(
   // moment this line begins — a late end can never fire the new chain's slot.
   lineSeq++;
   stopSpeaking();
+  sounded = false;
+  listAgain();
   speechEndCb = onEnd ?? null;
   // PHASE-1 CLIP CAST: a manifest hit plays the pre-generated clip instantly
   // (no TTS at all); a miss rides the device voice unchanged below. The QA

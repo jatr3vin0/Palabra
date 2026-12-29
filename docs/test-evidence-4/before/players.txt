@@ -1,0 +1,6 @@
+FAULT [limit] the parents' limit of the phone also holds for a new player rest page at the new player: 0, his limit null
+FAULT [twonew] …and her animal she chose gato, the phone says perro
+FAULT [quota] four players with the whole vocabulary fit into the first store (5 MB) 1: 1673 KB; 2: 1673 KB; 3: 1673 KB; 4: 1673 KB, 2 did not fit
+FAULT [erased] a new child in the place of an erased one is not offered the former child's progress 📅 29/12 06:14 🎓 0 🗺️ 0 🪙 0 ⏪ / 📅 29/12 06:14 🎓 60 🗺️ 14 🪙 2014 ⏪
+ok    [sleepers] all four: look, armor, stars, road, exams, settings, camp, food as in the beginning 
+players: 18 ok, 4 faults, 0 not finished, 12 scenarios, 84 s

@@ -1,0 +1,152 @@
+[
+ {
+  "name": "rapid",
+  "ok": true,
+  "what": "two fingers and ten quick taps on two players: one plays, the others are untouched",
+  "more": "plays 4, who = 4, changed: "
+ },
+ {
+  "name": "afterbuy",
+  "ok": true,
+  "what": "armor bought, changed to another player at once: paid and owned",
+  "more": "coins 1900 -> 1845, tier 1 -> 2"
+ },
+ {
+  "name": "midreward",
+  "ok": true,
+  "what": "an unopened chest stays with its player",
+  "more": "chest at player 1: 0, at player 2 again: 1"
+ },
+ {
+  "name": "newwhileopen",
+  "ok": true,
+  "what": "old window of player 1 next to a new child: each writes only his own",
+  "more": "1: 1017 boy, 2: 5 girl"
+ },
+ {
+  "name": "twonew",
+  "ok": true,
+  "what": "two windows, two new children: the first keeps her pilgrim",
+  "more": "tries 1,2; second window shows still the title page; player 2: girl/222 coins -> girl/222, player 3: boy"
+ },
+ {
+  "name": "twonew",
+  "ok": true,
+  "what": "…and her animal",
+  "more": "she chose gato, the phone says gato"
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "erasing canceled: nothing is changed",
+  "more": "coins 2014"
+ },
+ {
+  "name": "limit",
+  "ok": true,
+  "what": "20 minutes are over: the rest page comes",
+  "more": "rest page 1"
+ },
+ {
+  "name": "limitother",
+  "ok": true,
+  "what": "a limit set in another window counts in this one at once",
+  "more": "rest page before 0, after 1"
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "player 2 erased: the other three are untouched",
+  "more": "player 2: null, others changed: "
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "the erased player is not offered any more",
+  "more": ""
+ },
+ {
+  "name": "limitclosed",
+  "ok": true,
+  "what": "limit reached before the start, same day: the rest page is shown",
+  "more": "shown 1"
+ },
+ {
+  "name": "erased",
+  "ok": true,
+  "what": "a new child in the place of an erased one: the former child's copies are still there for the parents, last and with his animal",
+  "more": "📅 29/12 08:31 🎓 0 🗺️ 0 🪙 0 ⏪ / [gato] 📅 29/12 08:30 🎓 60 🗺️ 14 🪙 2014 ⏪"
+ },
+ {
+  "name": "limit",
+  "ok": true,
+  "what": "the parents' limit of the phone also holds for a new player: his own 20 minutes",
+  "more": "rest page after 5 minutes 0, after 21 minutes 1"
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 1: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 2: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "both",
+  "ok": true,
+  "what": "two players at once in two windows: both keep their own",
+  "more": "coins 1013/2020, words 200/361"
+ },
+ {
+  "name": "both",
+  "ok": true,
+  "what": "and it opens again as player 1",
+  "more": ""
+ },
+ {
+  "name": "pins",
+  "ok": true,
+  "what": "player 3: the wrong PIN stays outside, the phone's PIN opens",
+  "more": "0/1"
+ },
+ {
+  "name": "quota",
+  "ok": true,
+  "what": "four players with the whole vocabulary, more than the first store holds: each plays and keeps everything",
+  "more": "1: 5004 words, 1008 coins; 2: 5004 words, 2008 coins; 3: 5004 words, 3008 coins; 4: 5004 words, 4008 coins"
+ },
+ {
+  "name": "pinpause",
+  "ok": true,
+  "what": "five wrong PINs: the keys rest for a minute, also after closing the game; then the right one opens",
+  "more": "rest 1, inside at once 0, after a restart rest 1 inside 0, a minute later inside 1"
+ },
+ {
+  "name": "minutes",
+  "ok": true,
+  "what": "19 minutes played, one more in a game he leaves: the rest page comes on the map",
+  "more": "at the start 0, on the map 1, counted 1194 s"
+ },
+ {
+  "name": "sleepers",
+  "ok": true,
+  "what": "12 changes of player: those who sleep keep every byte",
+  "more": ""
+ },
+ {
+  "name": "sleepers",
+  "ok": true,
+  "what": "all four: look, armor, stars, road, exams, settings, camp, food as in the beginning",
+  "more": ""
+ },
+ {
+  "name": "sleepers",
+  "ok": true,
+  "what": "the four really own different armor (the test proves something)",
+  "more": "234 3456 45678 567812"
+ }
+]
