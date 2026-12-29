@@ -1,9 +1,9 @@
 """Summarize extra game-contract encounter observations, including non-entries."""
 from pathlib import Path
 from collections import Counter, defaultdict
-import csv,json,statistics
+import csv,json,statistics,sys
 
-root=Path('docs/test-evidence-2/finish/exposure')
+root=Path('docs/test-evidence-2/finish')/(sys.argv[1] if len(sys.argv)>1 else 'exposure')
 out=defaultdict(Counter)
 intervals=[]
 with (root/'windows.csv').open('w', newline='') as f:

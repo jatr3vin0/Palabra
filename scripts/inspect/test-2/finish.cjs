@@ -33,15 +33,15 @@ function protection(id,s){
   default: return null;
  }
 }
-function extended(id,s,c){
+function extended(id,s,c,revision){
  switch(id){
   case 'aventura': return s.guardian&&s.x>=s.lair-260;
   case 'pompas': return s.hp>0;
   case 'invasores': return s.shellCount>0&&!s.loading;
   case 'arcoiris': return !s.cache&&s.crabs.some(a=>a.guard&&!a.dead&&Math.abs(a.bar.h-s.hero.h)<100);
-  case 'nieve': return !s.supply&&s.foes.some(a=>a.max===6&&!a.gone&&Math.abs(a.y-s.hero.y)<120);
+  case 'nieve': return !s.supply&&s.foes.some(a=>a.max===6&&!a.gone&&Math.abs((revision?a.ice.y:a.y)-s.hero.y)<120);
   case 'neon': return !s.live&&!s.unlocked&&c.progress===c.goal-1;
-  case 'bombas':return !s.call&&s.masks.length>0&&c.progress>=c.goal-1;
+  case 'bombas':return revision?s.stage===2&&s.masks.length>0&&!s.call:!s.call&&s.masks.length>0&&c.progress>=c.goal-1;
   case 'ciempies':return !s.live&&c.progress===c.goal-1;
   case 'comecocos':return !s.fruit.length&&c.progress===c.goal-1;
   default: return undefined;
@@ -49,7 +49,7 @@ function extended(id,s,c){
 }
 const inject=`
       const m=window.trial, ordinary=(${encounter.toString()})(id,state,c);
-      const liveBoss=m.extended?((${extended.toString()})(id,state,c)??ordinary):ordinary;
+      const liveBoss=m.extended?((${extended.toString()})(id,state,c,m.revision)??ordinary):ordinary;
       const marker=()=>[+(frames/60).toFixed(2),c.progress,c.lives,c.wrong,
         Math.round(state.hero?.x??state.x??state.plane?.x??0),Math.round(state.hero?.y??state.y??state.plane?.y??0)];
       if(m.extended){
@@ -104,7 +104,7 @@ const driver=eval('('+source.replace("const debug = () => scene.dbg();",gate+"co
   for(const id of ids)for(const level of (process.env.LEVELS||(id==='aventura'?'4,8,10':'5,10')).split(',').map(Number)){
    for(const mode of (process.env.MODE||'pause,miss').split(',')){
     await p.evaluate(([mode,paint,extra])=>window.trial={mode,idle:0,hits:[],phases:[],paint,
-      ...(extra?{extended:true,armor:[],inside:[],active:0}:{})},[mode,!!process.env.PAINT,!!process.env.EXPOSURE]);
+      ...(extra?{extended:true,revision:extra==='2',armor:[],inside:[],active:0}:{})},[mode,!!process.env.PAINT,process.env.EXPOSURE]);
     const r=await p.evaluate(driver,{id,level,test:mode==='miss'?'recover':'A',pack:'normal'}).catch(e=>({error:e.message.slice(0,240)}));
     const {image,...m}=await p.evaluate(()=>trial);
     if(image&&level>=8)fs.writeFileSync(out+'/'+id+'-'+level+'.jpg',Buffer.from(image,'base64'));
