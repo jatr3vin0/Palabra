@@ -577,3 +577,5 @@ The [first length probe](test-evidence-2/card-length/) showed a score collision 
 ## Combined verification on production commit 3d429c94
 
 [Type check](test-evidence-2/repair-release/typecheck.txt) and Vite build passed. Rebuilt with the quest config against the original static resources. [Written-row contracts](test-evidence-2/repair-release/rows-summary.jsonl) · 2,360/2,360 passed in the 13 affected games. Includes all 260 normal cases. The release wrapper runs the original game-contract CLI in two pages in one Chromium browser with simulated time. No failure filtering or changed cases.
+
+[Remaining 42 games](test-evidence-2/repair-release/others-summary.jsonl) · 6,222/6,222. Across both groups all **8,582 cases** passed, **1,100 normal wins**, including Comecocos 7 and all Empuja cases. The earlier late randomized loss remains in the original audit. Raw logs are split between [13 games](test-evidence-2/repair-release/rows/) and [42 games](test-evidence-2/repair-release/others/).
