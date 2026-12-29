@@ -201,7 +201,7 @@ const NOTE = 19, BAR = 122;
 const WIDE: Record<string, [number?, number?, number?, number?]> = {
   adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 985], barriles: [170, 880],
   bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [90, 898], campanas: [160, 960],
-  capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
+  capsulas: [175, 905], carrera: [190, 944], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
   comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
   escalada: [130, 960], escuadron: [180, 900], examen: [188, 646], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
   hamburguesa: [160, 780], honda: [150, 985], invasores: [150, 950], justa: [180, 920], laberinto: [145, 800], ladrillos: [150, 970],
@@ -216,7 +216,7 @@ export function pilotScale(id: string, height: number) {
   const reserve = id === "carriles" ? 156 : 88;
   return Math.min(1, Math.max(0.48, (0.84 - reserve / height) / (id === "carriles" ? 0.67 : 0.8)));
 }
-// Last interactive edge in portrait world coordinates. Include the
+// Last playable edge or gauge in portrait world coordinates. Include the
 // bottom tile or the whole pictured / written answer around its center.
 const lowerTarget: Partial<Record<string, number>> = {
   serpiente: 784,
@@ -252,7 +252,7 @@ const lowerTarget: Partial<Record<string, number>> = {
   comando: 930 - 136, // tank tread, after the camera shift
   neon: 691 + 40,
   carriles: 807 + 12 + 75,
-  carrera: 800 + 84,
+  carrera: 930 + 5, // rival bar below the car, including the stroke
   zona: 927 + 67, // exhaust at maximum thrust
   invasores: 887 + 60, // charging ring
   tunel: 815 + 42, // outer docking position and half the hull
