@@ -184,10 +184,12 @@ export function roomForPractice(cards: Card[], now: number): number {
   // knew 1,290 words; some thirty fall due every day, more than he meets in a quarter of an hour, and with the old limit of 24 only one new word a day was left. 28 Dec 2026.)
   const pile = cards.filter(c => c.refresh || c.box >= 2 && c.due + 0.15 * GAP[Math.min(c.box, GAP.length - 1)] <= now).length;
   if (struggling(cards) >= (known < 20 ? 1 : 2) || pile >= 8 + Math.floor(known / 25)) return 0;
-  // A clean four-way check AND a successful use in play leave less
-  // introductory work. Offer at most one extra discovery, never when a
-  // new word is stuck or the ten-minute follow-up is already waiting.
-  const ready = known >= 20 && !fresh.some(c => c.wrong && !c.streak) &&
-    fresh.filter(c => c.box === 1 && !c.wrong && c.challenge && c.applied && c.due > now).length >= 2;
-  return Math.max(0, Math.floor(cap - fresh.length - back / 3) + Number(ready));
+  // A clean four-way check plus a successful use in play leaves less
+  // introductory work. Count each pair of such cards as one extra place
+  // while they wait for their ten-minute follow-up. Keep the lesson cap
+  // and the brakes for new learners, unresolved mistakes and backlogs.
+  const ready = known >= 20 && !fresh.some(c => c.wrong && !c.streak)
+    ? fresh.filter(c => c.box === 1 && !c.wrong && c.challenge && c.applied && c.due > now).length
+    : 0;
+  return Math.max(0, Math.floor(cap - fresh.length - back / 3) + Math.min(2, Math.floor(ready / 2)));
 }

@@ -2,7 +2,7 @@
 
 ## Third pass requested by the owner
 
-The follow-up starts at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f`. The two-round report below remains the historical comparison. This pass found a way through a first exam with visible feedback alone, over-credit after recent practice, missing command forms, and stale word choices after changing profiles. The ten logical groups passed, including both current and legacy forms. Rendered and compatibility checks are in progress.
+The follow-up starts at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f`. The two-round report below remains the historical comparison. This pass found a way through a first exam with visible feedback alone, over-credit after recent practice, missing command forms, and stale word choices after changing profiles. The ten logical groups passed, including both current and legacy forms. Rendered checks confirmed both the earlier shortcut and the recovery of taught commands. A pacing check on the first follow-up found 653 introductions in the irregular-teen history, below the 700 required by the project. Counting clean pending checks in pairs, up to two places inside the existing lesson size, brought the trial to 719. Final compatibility checks are in progress.
 
 ## Previous two rounds
 

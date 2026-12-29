@@ -63,3 +63,8 @@ for(const missing of [{applied:false},{challenge:false},{box:0}]){
 assert.equal(roomForPractice([...stable,practiced(),{...practiced(),wrong:1,streak:0}],epoch),3);
 assert.equal(roomForPractice([practiced(),practiced()],epoch),4);
 console.log("PASS one discovery with two strong checks and no due follow-up");
+const cleanPool=(n)=>[...stable,...Array.from({length:n},practiced)];
+assert.equal(roomForPractice(cleanPool(4),epoch),4);
+assert.equal(roomForPractice(cleanPool(6),epoch),2);
+assert.equal(roomForPractice(cleanPool(6),epoch+600000),0);
+console.log("PASS second discovery and cap during rapid successful practice");
