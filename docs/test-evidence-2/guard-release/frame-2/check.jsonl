@@ -1,0 +1,12 @@
+{"id":"justa","width":360,"height":640,"piece":"shield","last":false,"before":"5/4","after":"4/4","updated":{"charge":"4/4","playing":"shield","elapsed":32},"frames":[[32,"shield"]],"pass":true,"cleared":"4/4"}
+{"id":"justa","width":360,"height":640,"piece":"helmet","last":false,"before":"5/4","after":"5/3","updated":{"charge":"5/3","playing":"helmet","elapsed":89},"frames":[[89,"helmet"]],"pass":true,"cleared":"5/3"}
+{"id":"justa","width":360,"height":640,"piece":"shield","last":true,"before":"1/0","after":"0/0","updated":{"charge":"0/0","playing":"shield","elapsed":15},"frames":[[15,"shield"]],"pass":true,"cleared":"0/0"}
+{"id":"justa","width":360,"height":640,"piece":"helmet","last":true,"before":"0/1","after":"0/0","updated":{"charge":"0/0","playing":"helmet","elapsed":11},"frames":[[11,"helmet"]],"pass":true,"cleared":"0/0"}
+{"id":"misiles","width":741,"height":323,"piece":"shield","last":false,"before":"5/4","after":"4/4","updated":{"charge":"4/4","playing":"shield","elapsed":45},"frames":[[45,"shield"]],"pass":true,"cleared":"4/4"}
+{"id":"misiles","width":741,"height":323,"piece":"helmet","last":false,"before":"5/4","after":"5/3","updated":{"charge":"5/3","playing":"helmet","elapsed":19},"frames":[[19,"helmet"]],"pass":true,"cleared":"5/3"}
+{"id":"misiles","width":741,"height":323,"piece":"shield","last":true,"before":"1/0","after":"0/0","updated":{"charge":"0/0","playing":"shield","elapsed":67},"frames":[[67,"shield"]],"pass":true,"cleared":"0/0"}
+{"id":"misiles","width":741,"height":323,"piece":"helmet","last":true,"before":"0/1","after":"0/0","updated":{"charge":"0/0","playing":"helmet","elapsed":18},"frames":[[18,"helmet"]],"pass":true,"cleared":"0/0"}
+{"id":"zona","width":320,"height":525,"piece":"shield","last":false,"before":"5/4","after":"4/4","updated":{"charge":"4/4","playing":"shield","elapsed":14},"frames":[[14,"shield"]],"pass":true,"cleared":"4/4"}
+{"id":"zona","width":320,"height":525,"piece":"helmet","last":false,"before":"5/4","after":"5/3","updated":{"charge":"5/3","playing":"helmet","elapsed":14},"frames":[[14,"helmet"]],"pass":true,"cleared":"5/3"}
+{"id":"zona","width":320,"height":525,"piece":"shield","last":true,"before":"1/0","after":"0/0","updated":{"charge":"0/0","playing":"shield","elapsed":18},"frames":[[18,"shield"]],"pass":true,"cleared":"0/0"}
+{"id":"zona","width":320,"height":525,"piece":"helmet","last":true,"before":"0/1","after":"0/0","updated":{"charge":"0/0","playing":"helmet","elapsed":14},"frames":[[14,"helmet"]],"pass":true,"cleared":"0/0"}

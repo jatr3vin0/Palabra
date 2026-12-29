@@ -1,0 +1,4 @@
+{"width":360,"height":640,"id":"justa","kind":"hour","shown":true,"box":[160,15,227,39],"hud":42,"clearance":6,"covered":[],"plates":0,"pass":true}
+{"width":360,"height":640,"id":"justa","kind":"shield","sample":{"afterMs":352,"trace":[{"piece":"shield","ms":69}]},"shown":true,"box":[85,16,107,38],"hud":42,"clearance":6,"covered":[],"guard":"shield","plates":3,"pass":true}
+{"width":360,"height":640,"id":"justa","kind":"helmet","sample":{"afterMs":576,"trace":[{"piece":"helmet","ms":11}]},"shown":true,"box":[155,14,180,40],"hud":47,"clearance":6,"covered":[],"guard":"helmet","plates":3,"pass":true}
+{"width":360,"height":640,"id":"justa","kind":"card","shown":true,"box":[145,14,208,41],"hud":41,"clearance":6,"covered":[],"plates":3,"pass":true}

@@ -1,5 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tierOf } from "./armor";
 import { sfx } from "./engine";
@@ -14,7 +14,9 @@ const src = (p: Gear) => `${(window as unknown as { __HERO_BASE?: string }).__HE
 export function Guards({ shield, revive, arcade = false, className = "" }: { shield: number; revive: number; arcade?: boolean; className?: string }) {
   const was = useRef({ shield, revive });
   const [save, setSave] = useState<{ piece: Gear; n: number } | null>(null);
-  useEffect(() => {
+  // Start feedback in the same frame as the new count. A passive
+  // effect can let the last charge disappear before it flashes.
+  useLayoutEffect(() => {
     const w = was.current, piece: Gear | null = revive < w.revive ? "helmet" : shield < w.shield ? "shield" : null;
     was.current = { shield, revive };
     if (!piece) return;
