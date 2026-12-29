@@ -110,3 +110,15 @@ Ten exits. Same driver, timestamped frame IDs and sources.
 - Default run, 120 traces. At each task stand still, reverse, press action early in the wrong direction, sustain jump, hop, interrupt a carry, omit a requested jump, pause/resume if still there, steer left when busy. Some tasks end before later inputs. 908 jump suppressions, 678 carry interruptions, 140 observed life reductions. On slow tasks change to right + jump, left + action, then reverse. All 80 checkpoint inputs began on the specified task. Doves on 16 from all three starts and 25 from the beginning.
 - TARGET=1, another 40 traces. 692 reversals while carrying, 531 interruptions on serve/press/take, 784 attempts to walk through a jump cue, 368 pauses beneath higher goals. The wrong direction at a nearby push was tried 20 times across 3, 4, 7, 8, 11, 16, 22, 25, 31–34, 37, 40. Repeated hops while waiting on all 25 routes with a wait goal (58 episodes). 68 life reductions. Two dove assists on 22 and one on 32. These counts describe injected behavior. A higher target need not be moving, a carry can persist or be consumed normally, and missing jump need not cause a fall.
 - All 160 traces reached the final task with no 95-second per-task cutoff. The empty recall deck makes the terminal zero-life state unsuitable for testing the finish or grading. No irreversible trap established. No universal claim about every ordering, every exact drop, every side of a moving object, or dying on every single checkpoint. Fire state on actual reopening is tested separately.
+
+### Paths 26–30
+
+[Upright](test-evidence-3/paths-26p.jpg) · [Sideways](test-evidence-3/paths-26l.jpg) · [Trace](test-evidence-3/paths-26.json)
+
+Ten exits. Same shared engine and frame legend.
+
+26. R3–4 lightning cuts the silhouette on the terracotta roof in both orientations. Separate hit outline from damage streak.
+27. R0–4 tracks add lane guides. Rocks and crystals outline the playable surface. In R1 wood and brown hero merge. Carry the blue outline from the gate into the cart.
+28. R0–4 pale sky, very narrow dark strips, center appears to be a gap. Clarify the center lane with a continuous seam and retain the red flags. Right-hand picture of an injury beside cruza is clear as a picture, opaque as a contrast to a beginner.
+29. R1 and R3 swimmer in the stream reads well. R2 and R4 show the handover between shelves. Need settled recaptures to judge the final pose. Good landmark at gate.
+30. R1–3 the flood reads as a new obstacle but rewards cross it. Mark the safe entry edge with a ripple and show the movement on the pad.
