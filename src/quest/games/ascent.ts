@@ -5,7 +5,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { line, oval, slab, ring, runner, type G } from "./field";
 export const escalada: GameDef = {
   id: "escalada",
@@ -585,6 +585,7 @@ export function ascent(c: GameCtx, radio = false) {
     slab(g, 22, 168, 150, 56, "#142e4b", 20);
     txt(g, "▲ " + top + "/" + summit, 97, 197, 28);
     if (kit) {
+      const centers = rows[next].map(a => a.x);
       for (let i = 0; i < 3; i++) {
         const a = rows[next][i],
           w = kit.options[(i + 3 - offset) % 3],
@@ -592,7 +593,7 @@ export function ascent(c: GameCtx, radio = false) {
           y = screen(a.h);
         line(g, u, 300, u, y + 8, "#ffffffbb", 4);
         if (Math.abs(u - aim) < 50) ring(g, u, y + 9, 45, "#ffed84");
-        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 111, { hl: +(c.hintOn && w === kit.target) });
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 111, rowCard(centers, c.hintOn && w === kit.target));
       }
     }
     if (death) txt(g, "↶  ⚑ " + home, 360, 527, 42);

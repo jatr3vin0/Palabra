@@ -6,7 +6,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { controls } from "./padStart";
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { line, oval, ring, slab, retain, type G } from "./field";
 export const neon: GameDef = {
   id: "neon",
@@ -323,6 +323,7 @@ export function swarm(c: GameCtx, radio = false) {
     });
   }
   const wells = [0, 1, 2].map((i) => ({ x: 129 + 231 * i, y: 445 + 132 * Math.sin(level * 1.4 + i * 2.09) }));
+  let neighbors: number[][] = [];
   let call: Round | undefined,
     next = 1.65,
     warm = 0;
@@ -345,6 +346,8 @@ export function swarm(c: GameCtx, radio = false) {
           level % 2 ? 447 + 135 * Math.sin(level * 1.4 + i * 2.09 + named * 0.96) : 445 + (((i + named) % 3) - 1) * 133;
         if (Math.hypot(v.x - x, v.y - y) < 111) v.y = y < 449 ? 588 : 308;
       }
+      // A detour around the ship can put adjacent wells on the same row.
+      neighbors = wells.map(p => wells.filter(q => Math.abs(p.y - q.y) < 110).map(q => q.x));
     }
     if (!call) return;
     warm = Math.max(0, warm - dt / c.speed);
@@ -793,7 +796,7 @@ export function swarm(c: GameCtx, radio = false) {
         const p = wells[i];
         ring(g, p.x, p.y, 70, neon);
         if (lock === i) ring(g, p.x, p.y, 76, "#fff", Math.min(1, dwell / 0.5));
-        c.item(g, w, call!.mode, p.x, p.y, 110, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, p.x, p.y, 110, rowCard(neighbors[i], c.hintOn && w === call!.target));
       });
     msg(g, "◆ " + named + "/" + c.goal, 95, 186, 23);
     if (legs && limit < 8) msg(g, Math.ceil(limit) + " s", 360, 186, 26, "#ff9563");

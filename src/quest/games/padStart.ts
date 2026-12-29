@@ -161,11 +161,17 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   };
 }
 
-type Preview = (g: G, i: number, x: number, y: number) => void;
+type Preview = (g: G, i: number, x: number, y: number, row: readonly number[]) => void;
+const drumRow = (spacing: number) => [-1.5, -0.5, 0.5, 1.5].map(i => 360 + i * spacing);
+const shortRow = drumRow(134), wideRow = drumRow(228);
 
 function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   const t = (elapsed % 3.6) / 3.6;
-  slab(g, 62, 295, 596, 412, "#09162bf5", 48);
+  // The demo uses an isotropic scale. On short phones the original four
+  // columns left less than 40 CSS pixels per meaning, even with the sides empty.
+  const drums = id === "simon" && stage.wide ? wideRow : shortRow;
+  const width = drums[3] - drums[0] + (drums[1] - drums[0]) + 60;
+  slab(g, 360 - width / 2, 295, width, 412, "#09162bf5", 48);
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.font = "bold 52px system-ui";
@@ -177,13 +183,12 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   );
   if (id === "simon") {
     for (let i = 0; i < 4; i++) {
-      const x = 159 + i * 134;
-      preview?.(g, i, x, 492);
+      preview?.(g, i, drums[i], 492, drums);
     }
     const current = t < 0.5 ? 1 : 3;
-    ring(g, 159 + current * 134, 492, 58, "#72eed7");
+    ring(g, drums[current], 492, 58, "#72eed7");
     g.fillStyle = "#fff";
-    g.fillText("👆", t < 0.5 ? 293 : 561, 572);
+    g.fillText("👆", drums[current], 572);
   } else {
     const ship = id === "invasores" || id === "zona";
     const x = 180 + Math.min(1, t * 1.8) * 350;

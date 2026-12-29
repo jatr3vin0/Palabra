@@ -5,7 +5,7 @@ import { onSurge } from "./surge";
 import { padStart } from "./padStart";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { oval, ring, slab, line, retain, type G } from "./field";
 export const zona: GameDef = {
   id: "zona",
@@ -680,6 +680,7 @@ export function delta(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 14, 14, "#ff7f3a");
       oval(g, a.x, a.y, 7, 7, "#fff7a5");
     }
+    const centers = signal && relays.map(a => a.x);
     for (const a of relays) {
       const x = a.x,
         y = mapY(a.m);
@@ -703,8 +704,8 @@ export function delta(c: GameCtx, radio = false) {
         oval(g, x, y, 17, 17, "#6b3347");
         const i = relays.indexOf(a),
           w = signal?.options[i];
-        if (signal && w)
-          c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, 110, { hl: +(c.hintOn && signal.target === w) });
+        if (signal && centers && w)
+          c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, 110, rowCard(centers, c.hintOn && signal.target === w));
         ring(g, x, y, 67, armed() ? "#88fff3" : "#ffcc6d", Math.min(1, (c.t - askedAt) / 1.2));
       } else if (a.verdict) say(g, a.verdict, x, y, 45);
     }

@@ -9,7 +9,7 @@ import { effect, guided } from "./coach";
 import { axes } from "./thumbs";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { glass, line, oval, ring, slab, retain, runner, type G } from "./field";
 import { sprite } from "./squadron";
 
@@ -886,16 +886,18 @@ export function patrol(c: GameCtx, radio = false) {
       }
     for (const a of raiders) oval(g, radar(a.x), 245, 7, 7, "#ff4e75");
     line(g, 360, 232, 360, 283, "#fff", 4);
-    if (dispatch)
+    if (dispatch) {
+      const centers = dispatch.options.map((_, i) => 135 + 225 * i);
       dispatch.options.forEach((w, i) => {
-        const X = 135 + 225 * i,
+        const X = centers[i],
           Y = 373;
         const delta = diff(hubs[i], x);
         ring(g, X, Y, 73, "#55e2e6", 1 - Math.max(0, landing) / Math.max(4, 4 * c.speed));
-        c.item(g, w, dispatch!.mode, X, Y, 116, { hl: +(c.hintOn && i === destination()) });
+        c.item(g, w, dispatch!.mode, X, Y, 116, rowCard(centers, c.hintOn && i === destination()));
         slab(g, X - 43, Y + 74, 86, 34, "#101d40", 15);
         text(g, (i + 1) + (Math.abs(delta) < 85 ? " ↓" : delta < 0 ? " ◀" : " ▶"), X, Y + 91, 25);
       });
+    }
     if (deadline < 18 && saved < needed) text(g, "⏱ " + Math.ceil(deadline), 360, 515, 24);
     glass(g, 230, 825, 260, 58, "#243459");
     text(g, "↯ " + Math.ceil(Math.max(0, recharge)) + "    ◉ " + burst, 360, 854, 25);

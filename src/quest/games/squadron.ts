@@ -7,7 +7,7 @@ import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameDef, GameCtx, Round, Pt } from "../engine";
 
-import { clamp } from "../draw";
+import { clamp, rowCard } from "../draw";
 import { oval, line, ring, slab, retain, type G } from "./field";
 
 export const escuadron: GameDef = {
@@ -349,6 +349,7 @@ export function mission(c: GameCtx, radio = false) {
     skipped = 0;
   spawn();
   const lane = (i: number) => 120 + 240 * i;
+  const lanes = [0, 1, 2].map(lane);
   function pickup() {
     targetLane = -1;
     rd = c.round(3);
@@ -965,7 +966,7 @@ export function mission(c: GameCtx, radio = false) {
           g.rotate(Math.PI);
         }
         g.restore();
-        c.item(g, face(i), rd.mode, X, py, 108, { hl: +hint });
+        c.item(g, face(i), rd.mode, X, py, 108, rowCard(lanes, hint));
       }
     }
     if (rd && correction > 0) {

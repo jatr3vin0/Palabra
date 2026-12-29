@@ -8,7 +8,7 @@ import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
-import { clamp, shuffle } from "../draw";
+import { clamp, shuffle, rowCard } from "../draw";
 import { stageOf } from "../store";
 
 export const simon: GameDef = {
@@ -527,9 +527,9 @@ export function chimes(c: GameCtx) {
     solve() {
       if (phase === "echo" && !glow) strike(seq[index]);
     },
-    preview(g: G, i: number, x: number, y: number) {
+    preview(g: G, i: number, x: number, y: number, row: readonly number[]) {
       const word = round.options[i];
-      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51, { box: 115 });
+      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51, rowCard(row, false, 115));
     },
     dbg: () => ({ seq, phase, index, spoken, layout: drums.flatMap((p) => [p.x, p.y]), lag, shove }),
   };
