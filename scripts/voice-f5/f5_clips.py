@@ -69,6 +69,7 @@ def es_num(m):  # Whisper writes "7"; the line says "siete"
     return m.group(0)
 _BIG = {"100": "cien", "200": "doscientos", "400": "cuatrocientos", "800": "ochocientos", "10000": "diez mil"}
 def norm(s):
+    s = re.sub(r"(?<=\d)\s*[x×]\s*(?=\d)", " por ", s)   # Whisper writes "2 x 7"; the line says "dos por siete"
     s = re.sub(r"\b\d{1,3}(?:[.,]\d{3})+\b", lambda m: re.sub(r"[.,]", "", m.group(0)), s)   # "10.000" -> "10000"
     s = re.sub(r"\b([ABCabc])([0-9])\b", lambda m: _LET[m.group(1).upper()] + " " + _U[int(m.group(2))], s)   # Whisper writes "B2"; the line says "be dos"
     s = re.sub(r"\d+", lambda m: _BIG.get(m.group(0)) or es_num(m), s)   # Whisper writes "400"; the line says "cuatrocientos"

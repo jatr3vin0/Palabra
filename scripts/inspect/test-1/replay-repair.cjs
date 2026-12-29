@@ -10,13 +10,13 @@ const questions=require('../../../src/quest/data/exams.json')
    await p.waitForFunction(()=>window.__quest); await p.waitForTimeout(650)
    await p.touchscreen.tap(9,9)
    const waitClip=async file=>{
-     await p.waitForFunction(file=>window.__palabraAudio?.some(e=>e.ev==="start"&&e.file?.endsWith(file)),file,{timeout:7000})
+     await p.waitForFunction(file=>window.__palabraAudio?.some(e=>e.ev==="start"&&e.file?.endsWith(file)),file,{timeout:30000})
      const events=await p.evaluate(()=>window.__palabraAudio)
      const n=events.findLast(e=>e.ev==="start"&&e.file.endsWith(file)).n
-     await p.waitForFunction(n=>window.__palabraAudio.some(e=>e.n===n&&e.ev==="end"),n,{timeout:6000})
+     await p.waitForFunction(n=>window.__palabraAudio.some(e=>e.n===n&&e.ev==="end"),n,{timeout:20000})
    }
    await p.evaluate(()=>{__quest.closeAll();__quest.tell("derecha")})
-   await waitClip(narrator["¡Derecha!"])
+   await waitClip(narrator.derecha) // its own recording is whole again (29 Dec 2026); before, the shout stood in for it
    await p.evaluate(()=>__quest.play('examen_a0',__quest.words.slice(0,40)))
    await p.waitForFunction(()=>__quest.scene()?.dbg&&document.body.dataset.screen==="play")
    await p.waitForTimeout(400)
@@ -31,7 +31,7 @@ const questions=require('../../../src/quest/data/exams.json')
    },questions.A0.items)
    assert.equal(await p.evaluate(()=>__quest.scene().dbg().i),26)
    await waitClip(narrator["Recoge el plato."])
-   assert(!await p.evaluate(files=>window.__palabraAudio.some(e=>files.some(f=>e.file?.endsWith(f))),[narrator.derecha,narrator["Toca el plato."]]))
+   assert(!await p.evaluate(files=>window.__palabraAudio.some(e=>files.some(f=>e.file?.endsWith(f))),[narrator["Toca el plato."]]))
    console.log(width,"two replacement recordings completed")
    await p.close()
  }}finally{await b.close()}

@@ -61,6 +61,7 @@ function tools(list) { // what this computer needs; said in one go, with the way
     const r = spawnSync("node", ["-e", "const p=require('playwright'),f=require('fs');console.log(JSON.stringify([p.chromium.executablePath(),p.webkit.executablePath()].map(x=>[x,f.existsSync(x)])))"], { env, encoding: "utf8" });
     const [c, w] = r.status === 0 ? JSON.parse(r.stdout) : []; const chrome = process.env.CHROME || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : c?.[0]);
     if (!c?.[1]) no.push("the test browser: npm i -g playwright && npx playwright install --with-deps chromium webkit"); env.CHROME = chrome; env.webkit = !!w?.[1];
+    if (process.platform === "linux") { env.FONTCONFIG_FILE = at("quality/fonts.conf"); if (!/Inter/.test(spawnSync("fc-match", ["Trebuchet MS:bold"], { env, encoding: "utf8" }).stdout ?? "")) no.push("the letters of the tests, the same on every computer: apt-get install fonts-inter"); }
     if (!w?.[1]) { env.CHROMIUM = "1"; env.ENGINES = "chromium"; env.NODE_OPTIONS = `${process.env.NODE_OPTIONS ?? ""} -r ${at("scripts/final/chromium-for-webkit.cjs")}`.trim(); }
   }
   return { no, env };
