@@ -30,7 +30,7 @@ async function run(i,split,coins,order){
  const r=await visit(c.pages()[0])
  await open(r,'bakery')
  const cold=await read(r)
- const bag=order.slice(0,split&&b.wallet===undefined?1:coins/10),balance=ledger(coins,[],bag.map(()=>10))
+ const bag=order.slice(0,split?1:coins/10),balance=ledger(coins,[],bag.map(()=>10))
  const errors=check({coins:balance,bag,saved:[balance,bag],wallet:String(balance)},cold)
  return {i,split,coins,order,start,a,b,cold,errors}
  }finally{await c.close()}

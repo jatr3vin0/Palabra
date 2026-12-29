@@ -1,0 +1,94 @@
+{
+  "hint storage": {
+    "status": "FAIL",
+    "n": 5,
+    "failed": 5,
+    "first": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "calendar payment": {
+    "status": "FAIL",
+    "n": 5,
+    "failed": 4,
+    "first": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "report before result": {
+    "status": "FAIL",
+    "n": 20,
+    "failed": 5,
+    "first": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "promotion on miss": {
+    "status": "FAIL",
+    "n": 300,
+    "failed": 300,
+    "first": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21
+    ]
+  },
+  "hint peak guard": {
+    "status": "PASS",
+    "n": 300,
+    "failed": 0,
+    "first": []
+  },
+  "camp settlement": {
+    "status": "FAIL",
+    "n": 6,
+    "failed": 3,
+    "first": [
+      0,
+      1,
+      2
+    ]
+  },
+  "receipt after restart": {
+    "status": "PASS",
+    "n": 16,
+    "failed": 0,
+    "first": []
+  },
+  "daily gear": {
+    "status": "FAIL",
+    "n": 3,
+    "failed": 3,
+    "first": [
+      1,
+      2,
+      3
+    ]
+  },
+  "visible receipt durable": {
+    "status": "FAIL",
+    "n": 9,
+    "failed": 3,
+    "first": [
+      3,
+      4,
+      5
+    ]
+  }
+}

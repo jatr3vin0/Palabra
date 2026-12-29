@@ -15,7 +15,7 @@ async function hunt(seed,mode){
  __quest.copyNow()
  })
  await p.waitForTimeout(900)
- if(mode!=='win')await p.addInitScript(()=>{
+ if(process.argv[2]!=='win')await p.addInitScript(()=>{
  if(sessionStorage.campSeed)return
  sessionStorage.campSeed='1'
  const key='palabra.quest.engage.v1',e=JSON.parse(localStorage[key])
@@ -23,7 +23,7 @@ async function hunt(seed,mode){
  })
  await p.reload();await p.waitForFunction(()=>window.__quest)
  const start=await account(p)
- if(start.miles!==(mode==='win'?0:89))throw Error('fixture failed')
+ if(start.miles!==(process.argv[2]==='win'?0:89))throw Error('fixture failed')
  await p.evaluate(seed=>{
  let n=seed;Math.random=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)
  __quest.closeAll();__quest.play('bandejas',undefined,undefined,1)

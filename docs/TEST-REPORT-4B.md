@@ -65,3 +65,37 @@ In exam.ts, the real five exam scenes receive authored answer-key input with ide
 | Partial | inspect/app-rewards.cjs:12–32 forces progress and victory then clicks the chest ten times synchronously. Good protection for repeated callbacks and reload. It skips the moment a camp award is earned. inspect/app-bakery.cjs tests duplicate DOM clicks and reload. It does not overlap clients or held inputs. |
 | Partial | inspect/games.cjs:15–16,28,45 samples actual paint and occlusion but replaces playback and frame time, swallows solver exceptions and reports issues via console. A clip may never play or the last boss may fail after the sampled window. Its visual summary cannot certify wins. inspect/family-year.cjs:26–36,144–146 simulates time and knows correct lesson buttons. Good for long histories, insufficient for listening or answer leaks. |
 | High risk when used as release signals | inspect/clock.cjs:10–15 replays a one-day advance and tests recovery from day 400 but never returns to day 400 to try collecting again. inspect/exam-look.cjs:11–22 obtains a solution, injects intended errors and checks result screen and errors. An absent perfect report or an incorrect pass decision can escape. qa/game-bot.cjs:31–34,48 calls both absent session and game over FINISHED. A defeat or closed scene can look complete. |
+
+### 4B-06 · P2 · FAIL · Seventh-day gear disappears
+
+In dailyGear.cjs start a synthetic stage 1 player with no gear and six previous visits. On reload constrain the random draw to 0.86, 0.90 or 0.94 plus less than 0.005, within the published 10% gear band. Tap the daily acknowledgement, then reload again. Chromium 360×640. [Screen](test-evidence-4b/dailyGear.png) shows day 7, +10 and +1. All 3/3 record seven visits and one chest but only the ten ordinary coins. No tier, pending receipt, card, ink or golden time. In the same empty collection a common draw gave three ink, and a golden draw gave three ink plus golden time. See dailyGear.json. These are forced bands, not a measured frequency.
+
+engage/rewards.ts:68–79 returns gear for the caller to apply. engage/daily.ts:89–91 opens directly. QuestApp.tsx:185 reduces the grants to a display flag, and line 921 dismisses it. Normal chest close at 856 calls giveGear. In chest.json, the same gear band produced one durable tier each on camp and milestone openings after two taps, rotation, reload, acknowledgement and a second reload. The first-ever chest correctly took its special non-gear path and gave three ink once. Route the daily grant through that durable queue or consume and acknowledge each grant once before reporting it. Test each band with gear eligible, pre-Cross and maxed. Audit set-completion too. engage/director.ts:92 returns gear with a completed set, but EngageUI.tsx:49–56 handles cards and changes and settlement filters only chests. A set completed inside a chest may reach giveGear via openGrantedChest. Direct set loss is a source-level suspicion, NOT TESTED end to end.
+
+### 4B-07 · P2 · FAIL · Held purchase confirms an unsaved item
+
+Chromium 360×640, 430×932 and 741×323. In held.cjs open two same-player bakery views with 20 coins. Begin a touch on the honey price in B. In A tap the bread price, wait 300 ms, then release B. Either reload/reject B or preserve both accepted purchases. In 3/3 B instead shows [honey checked and 10 coins](test-evidence-4b/held.png). Its in-memory bag has honey. Storage and reopening B have bread and 10 coins. No additional charge found. All three same-tab controls retained both with zero coins. The separate keyboard attempts left a stale display of 20 but showed no purchase check. Focus placement alone does not establish that a painted control received Enter. See held.json. This is a two-live-view race, not a claim about ordinary single-phone switching.
+
+keep.ts:37–38,134–136 closes writes after a storage event but only stops the next pointer-down. A touch already down can finish. store.ts:75 drops the false return. bag.ts:15–19 returns success anyway. The same write contract serves saves, mastery and engagement (engage/state.ts:92,136). All commit sites are indexed in audit.json. No evidence here of a cross-player transfer. Revalidate the current player and save revision when committing, cancel pending input on invalidation, and require durable acknowledgement before positive feedback. Regression should overlap press, external mutation and release, then compare both views and relaunch. Include upgrades and delayed results.
+
+## Opening and handoffs
+
+Four genuine starts in opening.json used a title choice, start button and the visible pointing hand. Baseline Chromium 360×640, Chromium 741×323 with 350 ms resource delay, WebKit 375×667 with 1,100 ms, Chromium 430×932 without delay. The latter three rotated on the first instruction and double-tapped. Voice and picture requests were delayed where routed. No artificial completion of recordings. All reached the first picture after the basics, then reloaded to hub with the basics flag, no SRS right answers and zero coins. This verifies saved separation of introduction from hits. It does not verify every clip played or every picture was seen to completion.
+
+| Transition | Before / during / after probes | Result and boundary |
+| --- | --- | --- |
+| Title → choice → basics → first picture | double tap, rotation, delay, reload | PASS for the four traces above |
+| Map → lesson → path or game | repeated visits, exits, old targets, turns | NOT TESTED through a complete authentic departure |
+| Question → answer → correction → next | wrong, fixed position, hints, reload | FAIL 01 and 04. Audio overlap NOT TESTED |
+| Path gates → fire → result | controlled host answers and pair generator | NOT TESTED as full crossings |
+| Free play → boss → victory | dealer and scoring probes only | NOT TESTED across boss handoffs |
+| Win → reward → reopened chest | three cue wins plus reload | PASS for first-clear persistence. FAIL for credit |
+| Answer → quit versus defeat → reopen | camp boundary and app exit or loss | FAIL 05 |
+| Loss → retry | repeated comeback calls and food | PASS for perk arithmetic only. Retry UI NOT TESTED |
+| Map → shop → purchase → reopen | one or two tabs, rotation, hold, browser restart | FAIL 07, ordinary controls PASS |
+| Purchase → equipment → player change | price boundaries and benefit arithmetic | NOT TESTED through player change |
+| Day change → gift → reload | clock reversal, repeat, delayed flush, forced RNG | FAIL 02 and 06 |
+| Exam → breakdown → outcome | perfect versus one miss, module ticks | FAIL 03 |
+| Player change → restoration, final stop → continued play | late synthetic visits | NOT TESTED for continuity |
+
+This is a risk-selected matrix. Uncovered phase and disruption pairs are NOT TESTED. In particular, offline writes under quota pressure, concurrent profile replacement, actual phone background suspension, back navigation, stale audio or illustration delivery into another player and rotating during a boss win remain open.

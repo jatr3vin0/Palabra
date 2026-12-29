@@ -1,7 +1,6 @@
 """Source inventory. Pattern hits are review candidates, never failures on their own."""
 from pathlib import Path
 import re,json
-folder=Path('scripts/inspect')
 rules={'solver':r'\.solve\b','clock':r'performance\.now\s*=|\.fastForward\(|\.runFor\(|requestAnimationFrame\s*=','media':r'prototype\.play\s*=','shortcut':r'\.(unlockAll|fresh|play|setRoute)\(','domClick':r'\.click\(','end':r'\.over\b','result':r'\.win\b|\.endWin|\bwon\b','skipError':r'catch\s*(?:\([^)]*\))?\s*\{\s*(?:/\*.*?\*/\s*)?\}','fallback':r'QUEST_URL\s*\|\|','reload':r'\.reload\(','persistent':r'launchPersistentContext','forced':r'\.finish\((true|false)\)'}
 files={}
 folder=Path('scripts')
