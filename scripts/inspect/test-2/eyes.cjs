@@ -170,6 +170,25 @@ module.exports=function eyes(dictionary){
     for(let i=0;i<crop.length;i+=4){lo=Math.min(lo,crop[i]);hi=Math.max(hi,crop[i])}
     if(hi-lo>25)pilot=location(g,p.x,p.y);
   }
-  return {ask,progress,pilot,shapes,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
+  let lever;
+  if(id==='adivina'&&window.readHandle){
+   // Sample visible pixels of the lever face below the letters, never
+   // the underlying animation or whether any particular wheel is spinning.
+   const g=letters.find(recent)?.g;
+   if(g){
+    const b=g.canvas.getBoundingClientRect();
+    const x=Math.round(g.canvas.width*(innerWidth*.5-b.x)/b.width);
+    const y=Math.round(g.canvas.height*(innerHeight*.89-b.y)/b.height);
+    const pixels=g.getImageData(x-66,y-10,132,20).data;
+    let blue=0,green=0;
+    for(let j=0;j<pixels.length;j+=4){
+     const [r,g,b]=[pixels[j],pixels[j+1],pixels[j+2]];
+     if(Math.abs(r-38)+Math.abs(g-84)+Math.abs(b-148)<28)blue++;
+     if(Math.abs(r-20)+Math.abs(g-130)+Math.abs(b-96)<28)green++;
+    }
+    lever=blue>70?'brake':green>70?'key':'wait';
+   }
+  }
+  return {ask,progress,pilot,lever,shapes,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
  };
 }

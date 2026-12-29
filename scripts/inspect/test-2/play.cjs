@@ -277,6 +277,26 @@ function decide(id,seen,mem,legacy){
       return rows;
      },[]).filter(a=>a[0].y>innerHeight*.47&&a[0].y<innerHeight*.81);
      const cells=rows.flatMap(a=>a.sort((p,q)=>p.x-q.x));
+     if(seen.lever){
+      if(mem.round!==progress+word){mem.round=progress+word;mem.active=-1}
+      if(seen.lever==='wait'||now<(mem.hold||0))return;
+      const lever={x:innerWidth*.5,y:innerHeight*.89};
+      if(seen.lever==='brake'){
+       if(mem.active>=0&&(cells.length!==word.length||normalize(cells[mem.active]?.s||'')!==word[mem.active]))return;
+       mem.hold=now+720;
+       mem.active=-1;
+       return [lever,'pause rolling dials'];
+      }
+      if(cells.length!==word.length)return;
+      const at=cells.findIndex((k,i)=>normalize(k.s)!==word[i]);
+      if(at===-1){
+       mem.hold=now+1850;
+       return [lever,'green lever'];
+      }
+      mem.active=at;
+      mem.hold=now+200;
+      return [cells[at],'start dial'];
+     }
      if(cells.length!==word.length){
       // If the letters are still rolling, stop the visible wheels with
       // the same lever. Never submit a row inferred from hidden dials.
@@ -410,6 +430,7 @@ async function run(b){
  let errors=[];
  p.on('pageerror',e=>errors.push(e.message.slice(0,130)));
  if(env.HEAR)await p.addInitScript(require('./listen.cjs'),dict.map(d=>d[0]).slice(0,42));
+ if(env.SLOT)await p.addInitScript(()=>{window.readHandle=true});
  if(env.LAMP)await p.addInitScript(()=>{window.litInk=true});
  if(env.BRAKE)await p.addInitScript(()=>{window.wideInk=true});
  await p.addInitScript(eyes,dict);
@@ -445,7 +466,7 @@ async function run(b){
   let windowStamp=0,terminal=false,shot=false,lastProgress='',lastTap=0;
   const saved=new Set();
   while(Date.now()-start<+(env.SECONDS||160)*1000){
-   await p.waitForTimeout(id==='vuelo'?130:id==='aventura'?145:id==='empuja'?325:id==='defensor'?280:510);
+   await p.waitForTimeout(env.SLOT&&id==='adivina'?105:id==='vuelo'?130:id==='aventura'?145:id==='empuja'?325:id==='defensor'?280:510);
    if(await p.evaluate(()=>document.body.dataset.screen==='result')){terminal=true;break}
    const t=+(0.001*(Date.now()-start)).toFixed(2);
    if(t<1.7)continue;
