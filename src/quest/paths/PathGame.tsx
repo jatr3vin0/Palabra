@@ -6,12 +6,11 @@ import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
-import { BY_ES, broad, hush, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
+import { barTile, BY_ES, broad, hush, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
 import type { Pack } from "../pack";
 import { preparePics } from "../pictos";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
-import { rec } from "../store";
 import type { Tile } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
@@ -72,11 +71,11 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
   const [paused, setPaused] = useState(false);
   const [size, setSize] = useState({ w: 393, h: 750 });
   /** A line in groups that fit in readable letters on this very screen (the word that is learned stands in front, unless the line says it). */
-  const front = (word: string): Tile[] => { const w = BY_ES.get(word); return word ? [{ es: word, en: w?.en.split(/[;,(]/)[0].trim() ?? "", pic: w?.emoji ?? "", word: w, order: false, key: word, help: w && rec(w.id).box < 2 ? 2 : 1 }] : []; };
+  const front = (word: string): Tile[] => word ? [barTile(word, pack.words)] : [];
   const cut = useRef<(line: string, word: string, card: boolean) => { at: number; of: Tile[][]; lead: Tile[] }>(() => ({ at: 0, of: [], lead: [] }));
   cut.current = (line, word, card) => {
     const wide = size.w > size.h, w = size.w / grown(size), room = (card ? w * 0.86 : wide ? w - 360 : w - 92) / 0.86, own = front(word); // letters shrink by a seventh at most
-    const inside = own.length > 0 && tiles(line, 99).of.some((g) => g.some((t) => says(t, word))), lead = inside ? [] : own;
+    const inside = own.length > 0 && tiles(line, 99).of.some((g) => g.some((t) => says(t, word, own[0].pic))), lead = inside ? [] : own;
     return { ...tiles(line, MAX, room - lead.reduce((k, t) => k + broad(t, wide), 0), wide), lead };
   };
   const pics = useRef<Record<string, string>>({});
@@ -211,7 +210,7 @@ export function PathGame({ pack, k, eng, onDone, onExit, onFail }: { pack: Pack;
       onClick={e => { if (!e.detail) again(); }} data-coach={`${word}|${line}`} style={wide ? undefined : { zoom: big }}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
       <span className={`flex shrink-0 items-center justify-center rounded-full transition-transform text-[#07204a] ${speaking ? "bg-amber-200 scale-110 ring-2 ring-white" : "bg-cyan-400/90"} ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
-      <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
+      <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} card={word ? front(word)[0].pic : undefined} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
     </button>
   );
 

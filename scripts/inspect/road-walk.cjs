@@ -92,7 +92,7 @@ function play({offset,skip,slips}){
   }
   if(choice){
    if(!chosen&&F-since>=7){
-    const key=pair?'word/'+word:memory.get(word),i=cards.findIndex(v=>v.key===key)
+    const key=memory.get(word),i=cards.findIndex(v=>pair?window.knowsSign(word,v.key):v.key===key)
     if(i<0&&F-since<13)return
     const wrong=mistake(attempts.length)
     const index=i<0?0:wrong?(i+1)%cards.length:i

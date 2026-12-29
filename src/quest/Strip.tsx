@@ -9,7 +9,7 @@ import { S } from "./store";
  * A SPOKEN LINE AS A STRIP OF PICTURES: "Entra / go in" + "en la casa / in the house". Upright the picture stands over its words, sideways beside them.
  * What the voice does not say yet is only a picture. `gold` = the word that is being learned. The strip is measured, so nothing is ever cut off.
  */
-export function Strip({ tiles, wide, gold = "", hide = false, size = 1, fresh, rule = 0 }: { tiles: Tile[]; wide: boolean; gold?: string; /** the word is asked here: neither its picture nor its English may show */ hide?: boolean; size?: number; /** a line after so many tiles: the word there, what to do here */ rule?: number; /** its picture leaps out: a new word */ fresh?: boolean }) {
+export function Strip({ tiles, wide, gold = "", card, hide = false, size = 1, fresh, rule = 0 }: { tiles: Tile[]; wide: boolean; gold?: string; /** the picture of that word's card */ card?: string; /** the word is asked here: neither its picture nor its English may show */ hide?: boolean; size?: number; /** a line after so many tiles: the word there, what to do here */ rule?: number; /** its picture leaps out: a new word */ fresh?: boolean }) {
   const box = useRef<HTMLSpanElement>(null), row = useRef<HTMLSpanElement>(null), k = tiles.map((t) => t.es + t.help).join("|"), en = S().immersion < 2;
   useLayoutEffect(() => {
     const b = box.current, r = row.current;
@@ -41,11 +41,11 @@ export function Strip({ tiles, wide, gold = "", hide = false, size = 1, fresh, r
     <span ref={box} data-strip className="block min-w-0 flex-1 overflow-visible">
       <span ref={row} className={`inline-flex whitespace-nowrap ${wide ? "items-center" : "items-end"}`} style={{ gap: (wide ? 9 : 10) * size }}>
         {tiles.map((t, i) => {
-          const mine = says(t, gold), show = t.help > 0 && !(mine && hide), pic = (t.silent || show || (mine && !hide)) && t.pic;
-          if (t.silent) return pic && !(mine && hide) ? <span key={i} className="opacity-80"><Pic e={t.pic} px={px} /></span> : null;
+          const mine = says(t, gold, card), show = t.help > 0 && !(says(t, gold) && hide), pic = (t.silent || show || (mine && !hide)) && t.pic;
+          if (t.silent) return pic && !(says(t, gold) && hide) ? <span key={i} className="opacity-80"><Pic e={t.pic} px={px} quiet /></span> : null;
           return (
             <Fragment key={i}>{rule > 0 && i === rule && <span className="w-[2px] self-stretch rounded bg-white/35" />}<span className={`inline-flex leading-[1.02] ${wide ? "items-center gap-[5px]" : "flex-col items-center"} ${mine ? "text-amber-200" : "text-white"}`}>
-              {pic && <span className={mine && fresh ? "pal-teach" : ""}><Pic e={t.pic} px={px} /></span>}
+              {pic && <span className={mine && fresh ? "pal-teach" : ""}><Pic e={t.pic} px={px} quiet /></span>}
               <span className={`flex flex-col ${wide ? "items-start" : "items-center"}`}>
                 <span data-own className="font-black" style={{ fontSize: (wide ? 18 : 19) * size }}>{t.es}</span>
                 {en && show && t.help === 2 && t.en && <span data-en className="font-bold text-cyan-100/90" style={{ fontSize: (wide ? 12.5 : 13.5) * size }}>{t.en}</span>}

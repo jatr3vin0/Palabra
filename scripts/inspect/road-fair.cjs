@@ -73,7 +73,21 @@ exports.install=({policy,seed})=>{
  let age=0,last='',chosen=false,rand=seed,gateAge=0
  const randomIndex=n=>Math.floor(((rand=Math.imul(rand,22695477)+1>>>0)/4294967296)*n)
  window.beforeGlass=()=>{sheets.length=written.length=0}
- if(policy==='walk')window.visibleInk=()=>({sig,signs:written.slice(-2),sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
+// A written sign says what the word MEANS, on one line or two. The player knows the meanings from the opening
+// lesson (the card shows the Spanish word with its English); matching the letters of the bar is not knowing.
+const twoSigns=()=>{
+ const out=[]
+ for(let i=written.length-1;i>=0;i--){
+  const w=written[i],line=out.find(z=>Math.abs(z.x-w.x)<.02&&Math.abs(z.low-w.y)<.06)
+  if(line){line.key='word/'+w.key.slice(5)+' '+line.key.slice(5);line.low=w.y;line.lines.push(w.y);line.y=line.lines.reduce((a,b)=>a+b,0)/line.lines.length;line.width=Math.max(line.width,w.width)}
+  else if(out.length<2)out.unshift({...w,low:w.y,lines:[w.y]})
+  else break
+ }
+ return out
+}
+const lesson=new Map((window.__quest?.words||[]).map(w=>[w.es,w.en.toLowerCase()]))
+window.knowsSign=(word,key)=>key.startsWith('word/')&&(lesson.has(word)?lesson.get(word).includes(key.slice(5).toLowerCase()):key.slice(5)===word)
+ if(policy==='walk')window.visibleInk=()=>({sig,signs:twoSigns(),sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
  window.readGlass=(picking,portal)=>{
   const state=run.state(),mode=picking||portal?'word':state.busy||state.waiting?'transition':'play'
   if(window.beats.at(-1)?.[1]!==mode)window.beats.push([F,mode])
@@ -82,8 +96,8 @@ exports.install=({policy,seed})=>{
   const cards=sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)
   if(portal){
    if(cards.length===1&&cards[0].width>.105&&Math.abs(cards[0].x-.5)<.01&&word)memory.set(word,cards[0].key)
-   const pair=written.length===2&&written[0].x<.5&&written[1].x>.5&&Math.abs(written[0].y-written[1].y)<.02
-   if(pair)cards.splice(0,cards.length,...written)
+   const text=twoSigns(),pair=text.length===2&&text[0].x<.5&&text[1].x>.5&&Math.abs(text[0].y-text[1].y)<.02
+   if(pair){cards.splice(0,cards.length,...text);const own=text.find(z=>knowsSign(word,z.key));if(own)memory.set(word,own.key)}
    else if(cards.length!==3){gateAge=0;return}
    if(++gateAge!==13)return
    const i=cards.findIndex(v=>v.key===memory.get(word))
@@ -107,10 +121,10 @@ exports.install=({policy,seed})=>{
   }
   if(!picking||chosen)return
   if(written.length>=2){
-   const text=written.slice(-2)
-   if(text[0].x<.5&&text[1].x>.5&&Math.abs(text[0].y-text[1].y)<.02){
+   const text=twoSigns()
+   if(text.length===2&&text[0].x<.5&&text[1].x>.5&&Math.abs(text[0].y-text[1].y)<.02){
     cards.splice(0,cards.length,...text)
-    memory.set(word,'word/'+word)
+    const own=text.find(z=>knowsSign(word,z.key));if(own)memory.set(word,own.key);else memory.delete(word)
    }
   }
   if(cards.length<2)return

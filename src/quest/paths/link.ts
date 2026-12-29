@@ -21,7 +21,7 @@ import { isNew } from "../srs";
 import { drawPic, isPic, picFailed, picHere, picReady, picWanted, warmPics } from "../pictos";
 import { SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
-import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
+import { heardLine, help, ladder, orderWord, pieces, type Piece, type Told } from "../gloss";
 import { hasClip, speakSpanish, stopSpeaking } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
@@ -108,7 +108,15 @@ export type Tile = Piece & { silent?: boolean; help: 0 | 1 | 2 };
 /** At most `max` pieces at a time, a new group at the end of a sentence; which one is on: the voice says about 14 to 15 letters a second. */
 export const broad = (t: { es: string; en: string; pic: string; help?: number; silent?: boolean }, wide: boolean): number => { const say = t.silent ? 0 : Math.max(t.es.length * 10.2, t.help === 2 ? t.en.length * 6.9 : 0); return wide ? (t.pic ? 39 : 0) + say + 9 : Math.max(t.pic ? 42 : 0, say) + 10; };
 /** Does this tile say the word that is being learned? Also when the line writes it with a capital ("Están arriba"). */
-export const says = (t: Tile, word: string): boolean => !!word && (t.word?.es === word || ` ${t.es.toLowerCase().replace(/[^\p{L}\d ]/gu, "")} `.includes(` ${word.toLowerCase()} `));
+/**
+ * The word that is being learned, as it stands in the bar over a path. It is the CARD of this backpack, never a look into the word list by its spelling: "sella" (seal!) is made from "sellar" and stands in no list,
+ * and "lanza" (throw!), "sal" (go out!), "nada" (swim!) stand there as the spear, the salt and nothing (29 Dec 2026: 59 of 103 orders showed no picture after the answer, 12 a wrong one). Test: road-bar.ts.
+ */
+export function barTile(es: string, own: readonly Word[]): Tile {
+  const w = own.find((c) => c.es === es) ?? BY_ES.get(es) ?? orderWord(es);
+  return { es, en: w ? meaning(w.en) : "", pic: w?.emoji ?? "", word: w, order: false, key: es, help: w && rec(w.id).box < 2 ? 2 : 1 };
+}
+export const says = (t: Tile, word: string, /** the picture of the card: "la sal" (the salt) is not the card "sal" (go out!) */ card?: string): boolean => !!word && (card === undefined || !t.pic || t.pic === card) && (t.word?.es === word || ` ${t.es.toLowerCase().replace(/[^\p{L}\d ]/gu, "")} `.includes(` ${word.toLowerCase()} `));
 /** `room` = the pixels there are: what does not fit in readable letters comes in the next group, never smaller. */
 export function tiles(line: string, max = 3, room = 9999, wide = false): { at: number; of: Tile[][] } {
   if (!line) return { at: 0, of: [] };

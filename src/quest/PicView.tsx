@@ -15,13 +15,15 @@ const cut = new Intl.Segmenter("es", { granularity: "grapheme" });
 export const glyphs = (e: string) => [...cut.segment(e)].filter((s) => s.segment.trim()).length;
 
 /** A word's picture in the DOM: an emoji glyph, or an ARASAAC pictogram cell (see pictos.ts). Both are as big as `px` says: two or three emoji share the room. */
-function CheckedPic({ e, px }: { e: string; px: number }) {
+function CheckedPic({ e, px, quiet }: { e: string; px: number; quiet?: boolean }) {
   useSyncExternalStore(onPicture, () => picReady(e), () => false);
+  if (quiet && picFailed(e)) return null;
   return <span role="img" style={picStyle(e, px)}>{picFailed(e) ? pictureLabel(e) : null}</span>;
 }
-export function Pic({ e, px }: { e: string; px: number }) {
+/** `quiet`: its word stands beside it already, so a painting that can not be loaded leaves nothing behind (before, a tiny word nobody could read). */
+export function Pic({ e, px, quiet }: { e: string; px: number; quiet?: boolean }) {
   if (!e) return null;
-  if (isPic(e)) return <CheckedPic e={e} px={px} />;
+  if (isPic(e)) return <CheckedPic e={e} px={px} quiet={quiet} />;
   return <span role="img" className="inline-block shrink-0 whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
 }
 /** One of our own paintings (art.ts) in a page; while it is missing, the old sign `e`. `px` = size of its square. */
