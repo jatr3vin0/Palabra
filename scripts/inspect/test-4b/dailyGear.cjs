@@ -9,8 +9,9 @@ const {visit,launch,fixture,out}=require('./live.cjs'),fs=require('node:fs')
  const k='palabra.quest.engage.v1',s='palabra.quest.save.v1',e=JSON.parse(localStorage[k]),save=JSON.parse(localStorage[s])
  const low=Number(sessionStorage.roll);delete sessionStorage.roll
  Object.assign(save,{stage:1,coins:0,gear:{}})
- Object.assign(e,{lastDay:'2026-06-01',days:6,chestsOpened:0,ink:0,words:{},goldenUntil:0})
+ Object.assign(e,{lastDay:'2026-06-01',visits:[],days:6,chestsOpened:0,ink:0,words:{},goldenUntil:0})
  localStorage[s]=JSON.stringify(save);localStorage[k]=JSON.stringify(e)
+ localStorage.removeItem('familia.best1') // joined with worker 4: a smaller progress is taken for a loss and the full copy comes back; here the smaller one is meant
  const r=Math.random
  Math.random=()=>low+.005*r()
  })

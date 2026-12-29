@@ -63,6 +63,9 @@ export const PIECES: PieceDef[] = [
 export const PIECE_BY_ID = Object.fromEntries(PIECES.map((p) => [p.id, p])) as Record<Gear, PieceDef>;
 
 export const tierOf = (g: Gear): number => S().gear?.[g] ?? 0;
+/** Does a chest's "piece of armor" bring armor? Only after the Cross, and as long as something can still get better. Otherwise it brings coins (T.chestCoins says "quince"). The page of the chest and the giving ask the same question. */
+export const armorComes = (): boolean => S().stage >= 1 && PIECES.some((p) => tierOf(p.id) < MAX_TIER);
+export const CHEST_COINS = 15;
 export const costOf = (g: Gear, tier: number): number => Math.round((BASE_COST[tier - 1] * PIECE_BY_ID[g].factor) / 5) * 5;
 export const goalNeed = (g: Gear, tier: number): number => PIECE_BY_ID[g].goal.need[tier - 1];
 

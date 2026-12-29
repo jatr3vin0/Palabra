@@ -19,6 +19,7 @@ async function arm(p){
  e.words[id]=h==='known'?{e:4,c:4,m:0,g:['simon'],h:'1111',lc:last,ret:0,r14:0,pk:2,col:1}:{e:5,c:5,m:0,g:['simon','conecta'],h:'11111',lc:last,ret:1,r14:0,pk:3,col:1}
  }
  localStorage[key]=JSON.stringify(m);localStorage[k]=JSON.stringify(e)
+ localStorage.removeItem('familia.best1') // joined with worker 4: a progress that has become smaller is taken for a loss and the full copy comes back. Here the smaller one is meant
  },words)
 }
 async function totals(p){

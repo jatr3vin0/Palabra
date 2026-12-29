@@ -86,4 +86,4 @@ async function run(title, list, width = +(process.env.WIDTH || 6)) {
 }
 /** A file started by itself runs its own scenarios; all.cjs runs several files side by side in one browser. */
 const own = (mod, title, list) => { mod.exports = { title, list }; if (require.main === mod) run(title, list); };
-module.exports = { own, site, phone, open, ready, wait, begin, bare, dump, account, ledger, bytes, kill, shift, put, home, shot, rich, entriesOf, run, words, launch, SK, MK, EK, DAY, DIST, EVID, ROOT, PORT, hosts };
+module.exports = { serve, stop, own, site, phone, open, ready, wait, begin, bare, dump, account, ledger, bytes, kill, shift, put, home, shot, rich, entriesOf, run, words, launch, SK, MK, EK, DAY, DIST, EVID, ROOT, PORT, hosts };

@@ -45,3 +45,26 @@ W3-O4	NOT A DEFECT — WITH EVIDENCE	The bursts last under a second and stand wh
 W3-O5	NOT A DEFECT — WITH EVIDENCE	Road 8 looked at: hero, portal and goal are clear. The rest are remarks of taste, no wrong or hidden thing among them
 W1-P005	FIXED DURING FINAL REVIEW	The owner's own painting instead of worker 1's drawn one; seen on the real card at phone size, 29 Dec: 12 eggs, two rows of six, 12 written on it
 W1-P00[1-8]	VERIFIED FIXED	Seen on the real card at phone size in the joined game, 29 Dec: one ice cream and two; five children, the fifth marked; 100 balls; a handshake; wages with the calendar
+W1-A01	VERIFIED FIXED	Joined game, 29 Dec: follow-up.ts: every word of the bank finds its own card and its own picture
+W1-A02	VERIFIED FIXED	Joined game, 29 Dec: associations.ts and check-words.ts pass; the 45 lines and 23 pieces were read
+W1-A03	VERIFIED FIXED	Joined game, 29 Dec: access.ts: all 941 forms can come in all three games
+W1-A04	VERIFIED FIXED	Joined game, 29 Dec: frases.py and associations.ts: all 322 sentences read, all come in turn
+W1-A(05|06|07|10)	VERIFIED FIXED	Joined game, 29 Dec: credit-repair.ts, learning.ts, sim-srs, sim-engine pass
+W1-A(08|09)	VERIFIED FIXED	Joined game, 29 Dec: credit-repair.ts, sim-journey, sim-scenarios pass
+W1-A(11|12|13|14)	VERIFIED FIXED	Joined game, 29 Dec: credit-repair.ts, visual-guards.ts, follow-up.ts pass
+W1-A(15|16)	VERIFIED FIXED	Joined game, 29 Dec: follow-up.ts and test-1/resume.cjs pass: broken off and opened again, same order and same count
+W1-A17	VERIFIED FIXED	Joined game, 29 Dec: exams.json read: A1 asks 2 of the reading questions; follow-up.ts passes
+W1-A18	VERIFIED FIXED	Joined game, 29 Dec: test-1/exam-repair.cjs passes, both ways up
+W1-A19	VERIFIED FIXED	Joined game, 29 Dec: test-1/exam-repair.cjs and test-3 repairs.cjs exam pass; report looked at, also after a perfect exam
+W1-A(20|21|22|24|25)	VERIFIED FIXED	Read in exams.json of the joined game: the second right answers are gone; own search over all five exams: 0 wrong options that can be heard in the sentence
+W1-A23	VERIFIED FIXED	Joined game, 29 Dec: shortcut-repair.py passes: no way of ticking without understanding reaches 32
+W1-A26	VERIFIED FIXED	Joined game, 29 Dec: asked the running dictionary: yacer = to lie, to be situated
+W4-(01|02|S2|17|21)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, damaged.cjs, prefix.cjs, players.cjs, transactions.cjs
+W4-(03|20)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/damaged.cjs (66 kinds of damage; cutting the save in the middle WITHOUT any copy still means starting again, as the worker wrote) and heal.ts
+W4-(07|08|19)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs
+W4-(09|25)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/players.cjs and more.cjs
+W4-(10|11|16|S3)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/network.cjs and first-ten.cjs
+W4-(12|13|S1)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/clock-rewards.cjs, transactions.cjs; test-4b/integration.mts
+W4-(06|14|15|23)	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/storage.cjs, players.cjs, damaged.cjs
+W4-22	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/transactions.cjs and more.cjs
+W4-S4	VERIFIED FIXED	Joined game, 29 Dec: worker 4's own suite passes: test-4/turned.cjs

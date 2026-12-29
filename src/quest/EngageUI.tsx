@@ -18,6 +18,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
+import { armorComes, CHEST_COINS } from "./armor";
 import { S, route } from "./store";
 import { dayKey, E, events, now, rules, saveEngage, setRules, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
@@ -142,12 +143,12 @@ function Reward({ g }: { g: Grant }) {
       </div>
     ) : null;
   }
-  if (g.type === "ink") return <div data-ink-grant className="flex items-center gap-3 rounded-3xl bg-white px-5 py-2 text-[31px] font-extrabold text-indigo-950">
-    <Art n="r-inkpurple" px={72} /> Tinta +{g.n} → <Art n="cardback" px={64} /> Álbum
-  </div>;
-  const rewards: Record<string, [string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!"], golden: ["✨", "¡Momento dorado!"], ink: ["🪶", "Tinta"], craft: ["🎴", "Carta creada"], miles: ["🥾", "Millas"] };
-  const [ic, es] = rewards[g.type] ?? ["🎁", "Regalo"];
-  return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}</div>;
+  // What is really given, as a picture: no word that he cannot hear. (Before: "¡Una pieza de armadura!", written only, also before the Cross, where no armor is given yet and fifteen coins came.)
+  const plate = "flex items-center gap-3 rounded-3xl bg-white/95 px-6 py-2 text-[38px] font-extrabold text-indigo-950 shadow-xl", n = "n" in g ? <span>+{g.n}</span> : null;
+  if (g.type === "ink") return <div data-ink-grant className={plate}><Art n="r-inkpurple" px={84} />{n}<span>→</span><Art n="cardback" px={72} /></div>;
+  if (g.type === "gear") return armorComes() ? <div data-gift="gear" className={plate}><Art n="bigshield" px={112} /></div> : <div data-gift="coins" className={plate}><Art n="coin" px={92} /><span>+{CHEST_COINS}</span></div>;
+  const pics: Record<string, string> = { golden: "✨", craft: "🎴", miles: "🥾" };
+  return <div data-gift={g.type} className={plate}><Pic e={pics[g.type] ?? "🎁"} px={92} />{n}</div>;
 }
 
 // ---------------------------------------------------------------- album

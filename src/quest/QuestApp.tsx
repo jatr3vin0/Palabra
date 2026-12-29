@@ -47,7 +47,7 @@ import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
 import { atFirstAnswer, beginPractice, canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, roadResults, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
-import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
+import { armorComes, CHEST_COINS, MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
 import { firstLook, lookAhead } from "./ahead";
@@ -573,9 +573,9 @@ export function QuestApp(): ReactNode {
     atomic(() => { // the piece, and the note that it was handed over
     s.gearGot = (s.gearGot ?? 0) + 1;
     s.chests = (s.chests ?? 0) + 1;
-    if (s.stage >= 1 && can.length) { const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id); const give = () => { setMeet(null); setForge({ piece: p.id, tier, chest: true }); say(chestLine(p.es, MATERIALS[tier - 1].es)); }, w = armorWord(p.id);
+    if (armorComes()) { const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id); const give = () => { setMeet(null); setForge({ piece: p.id, tier, chest: true }); say(chestLine(p.es, MATERIALS[tier - 1].es)); }, w = armorWord(p.id);
       if (w && stageOf(w.id) === 0) setMeet({ lesson: { id: "forge", basics: [], items: [w], again: false, how: [] }, go: give, exit: give }); else give(); }
-    else { s.coins += 15; say(T.chestCoins); }
+    else { s.coins += CHEST_COINS; say(T.chestCoins); }
     commit();
     });
   };
