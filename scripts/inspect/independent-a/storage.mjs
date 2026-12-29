@@ -66,6 +66,11 @@ try {
           await box.settled(); return coins();
         });
         check(before===after,"exception cannot commit half a reward",{before,after});
+        // The next challenge spends down to zero. Do not let an earlier
+        // failed assertion supply the expected result accidentally.
+        if(before!==after) await p.evaluate(async original=>{
+          keep.put(key,raw(original));await box.settled();
+        },before);
         const stats = await p.evaluate(async () => {
           const active = new Set(), start = window.setTimeout, clear = window.clearTimeout;
           window.setTimeout = (fn,ms,...args) => { const t=start(fn,ms,...args); if(ms>1000) active.add(t); return t; };
@@ -142,14 +147,14 @@ try {
         const event=async(page,refuse)=>page.evaluate(async refuse=>{
           const set=Storage.prototype.setItem, put=IDBObjectStore.prototype.put;
           Storage.prototype.setItem=function(k,v){
-            if(k.startsWith("familia.both"))throw new DOMException("full","QuotaExceededError");
+            if(k.startsWith("familia.both")||k==="palabra.quest.engage.v1")throw new DOMException("full","QuotaExceededError");
             return set.call(this,k,v);
           };
           IDBObjectStore.prototype.put=function(v,k){
             if(refuse && k==="over|palabra.quest.engage.v1")throw new Error("lost second write");
             return put.call(this,v,k);
           };
-          keep.atomic(()=>{keep.put(key,raw(25));keep.put("palabra.quest.engage.v1",{v:1,days:16,words:{}});});
+          keep.atomic(()=>{keep.put(key,raw(refuse?25:26));keep.put("palabra.quest.engage.v1",{v:1,days:refuse?16:17,words:{}});});
           await box.settled();
           const durable=async k=>JSON.parse((await box.tx("readonly",o=>o.get("over|"+k)))??localStorage.getItem(k));
           return [(await durable(key))?.coins,(await durable("palabra.quest.engage.v1"))?.days];
@@ -163,7 +168,7 @@ try {
           "aborted requests preserve the primary and reopen a whole event",{primary,rollback});
         await event(w,false);await w.close();
         const z=await open(), both=await pair(z);
-        check(both.join()==="25,16","no room for journal commits as one transaction",both);
+        check(both.join()==="26,17","no room for journal commits as one transaction",both);
         // Simulate termination after IDB commits the replacement but
         // before localStorage can remove a key omitted by the new file.
         await z.evaluate(async()=>{
