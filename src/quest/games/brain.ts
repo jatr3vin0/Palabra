@@ -561,9 +561,10 @@ export const conecta: GameDef = mission({
       show = 0; // whatever was shown belongs to the last board: a new board never starts with its answers drawn
       rd = ctx.round(level >= 6 ? 5 : links, { speak: false });
       // A fifth decoy may never take the actual target off the playable board.
-      if (rd.options.indexOf(rd.target) === 4 && !rd.sides) {
-        const options = rd.options.slice();
-        [options[0], options[4]] = [options[4], options[0]];
+      // Beside a direction it changes with its next neighbour: "derecha" stays right of "izquierda".
+      if (rd.options.indexOf(rd.target) === 4) {
+        const options = rd.options.slice(), to = rd.sides ? 3 : 0;
+        [options[to], options[4]] = [options[4], options[to]];
         rd = { ...rd, options };
       }
       request = rd.options.indexOf(rd.target);

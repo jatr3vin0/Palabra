@@ -9,8 +9,10 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "road-webkit|ENGINES=webkit timeout 2400 node scripts/final/restore-road.mjs road"
-          - "road-both|ENGINES=chromium,webkit timeout 2400 node scripts/final/restore-road.mjs road update"
+          - "road-webkit|ENGINES=webkit timeout 2400 node scripts/final/restore-road.mjs road update"
+          - "group|for i in 1 2 3; do ONLY=pair timeout 900 node scripts/inspect/test-4/combined.cjs; done"
+          - "group7|for i in 1 2 3; do ONLY=pair7 timeout 900 node scripts/inspect/test-4/combined.cjs; done"
+          - "afterkill8|N=24 P=8 node scripts/inspect/test-4/afterkill.cjs"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
