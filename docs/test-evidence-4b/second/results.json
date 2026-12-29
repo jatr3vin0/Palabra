@@ -1,0 +1,506 @@
+{
+ "base": "cb5114313fc8811db2dae185b7e0b58c53b890fd",
+ "initialReport": "d1329b19c9e68902fc3b43b926038d1e614b9397",
+ "summary": {
+  "PASS": 40,
+  "FAIL": 22
+ },
+ "checks": [
+  {
+   "test": "instrument 0 intro",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 clipped",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 cover",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 inert",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 picture",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 late",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 defeat",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 unfinished",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 echo",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 assistance",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 identity",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 reward",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 control",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 0 control2",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 intro",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 clipped",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 cover",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 inert",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 picture",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 late",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 defeat",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 unfinished",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 echo",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 assistance",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 identity",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 reward",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 control",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "instrument 1 control2",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "01 first free hint adds no retrieval or points",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "01 simon revealed win cannot give independent hits",
+   "status": "FAIL",
+   "eligible": 4,
+   "observed": 7,
+   "violations": 4,
+   "missing": 0
+  },
+  {
+   "test": "01 bandejas revealed win cannot give independent hits",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 4,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "01 conecta revealed win cannot give independent hits",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 5,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "01 replay cold ledger matches preceding visible result",
+   "status": "PASS",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "04 no promotion or points on miss, common entry points",
+   "status": "FAIL",
+   "eligible": 300,
+   "observed": 300,
+   "violations": 300,
+   "missing": 0
+  },
+  {
+   "test": "04 explicit assistance remains neutral",
+   "status": "PASS",
+   "eligible": 300,
+   "observed": 300,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "04 ordinary reviewed miss cannot pay",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "09 active and both same-day copies retain reviews after recovery panel",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state normal",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state native",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state after",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state free",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state solo",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state synthetic",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "09 preserve earned state offline",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 album across browser restart split=False",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 parent choices after process restart split=False",
+   "status": "PASS",
+   "eligible": 1,
+   "observed": 1,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "09 album across browser restart split=True",
+   "status": "FAIL",
+   "eligible": 4,
+   "observed": 4,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "09 parent choices after process restart split=True",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "10 no graded demotion at first retrieval before reintroduction",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "11 one eligible card for controlled chest, warm=True",
+   "status": "PASS",
+   "eligible": 5,
+   "observed": 5,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "11 one eligible card for controlled chest, warm=False",
+   "status": "FAIL",
+   "eligible": 5,
+   "observed": 5,
+   "violations": 5,
+   "missing": 0
+  },
+  {
+   "test": "12 last card pays set bonus on crafting",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "13 exam-only entries get taught before ordinary grading",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "13 no exam answer creates no future review",
+   "status": "PASS",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "14 one town press leaves three choices open 0",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "14 one town press leaves three choices open 1",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  },
+  {
+   "test": "14 single canvas press never activates a newly mounted button",
+   "status": "FAIL",
+   "eligible": 95,
+   "observed": 95,
+   "violations": 46,
+   "missing": 0
+  },
+  {
+   "test": "15 all awarded IDs have a vocabulary slot",
+   "status": "FAIL",
+   "eligible": 4,
+   "observed": 7,
+   "violations": 4,
+   "missing": 0
+  },
+  {
+   "test": "release right on turn, delayed release, return and exit",
+   "status": "PASS",
+   "eligible": 42,
+   "observed": 55,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "late corrections, touch counts and player isolation on reload",
+   "status": "PASS",
+   "eligible": 10,
+   "observed": 10,
+   "violations": 0,
+   "missing": 0
+  },
+  {
+   "test": "mixed callback exercise has no uncaught page error",
+   "status": "FAIL",
+   "eligible": 2,
+   "observed": 2,
+   "violations": 2,
+   "missing": 0
+  },
+  {
+   "test": "16 preserve decided win even on immediate exit",
+   "status": "FAIL",
+   "eligible": 3,
+   "observed": 3,
+   "violations": 3,
+   "missing": 0
+  }
+ ]
+}

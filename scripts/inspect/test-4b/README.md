@@ -64,3 +64,37 @@ REAL_LIMIT=1 CONTROL=1 node "$D/staleWin.cjs"
 The script prints each temporary profile's location. Once the browsers are closed, pass **only** those isolated directories as separate arguments to `node "$D/backups.cjs"`. It serves an empty page on the same local origin to read IndexedDB without running game startup again. In backups.json the paired order for the original runs is simulated then native for seeds 411, 581 and 733, the two original free-space controls, then native and simulated seed 612. The follow-up free-space control was outside that backup scan. Preserve this order for the backup comparison in verify.cjs. Save rows show coins, bag, Bandejas stars, plays and (where available) summed stop wins. “now” is the latest recovery copy. The last number in each backup tuple is total miles. With a missing result, retain the trial, check the screenshot if available and mark the prerequisite BLOCKED. Never count it as a retained win.
 
 Rerun verify.cjs and summary.py after any evidence change. Review the detailed rows as well as the counts. A minimum row count cannot guarantee a particular combination ran twice under identical timing.
+
+## Second baseline replay
+
+Use the frozen pre-repair checkout, its built server on 8215, Bun, Node with Playwright, sharp and installed browsers. These commands write into second evidence. Run in a disposable checkout. WK_BIN optionally overrides the WebKit runner.
+
+```sh
+export TZ=UTC
+D=scripts/inspect/test-4b
+T=$D/second
+for x in credit transfer orders dayOne sets journey window catalog examDebt horizon; do bun "$T/$x.mts"; done
+EXTEND=1 OUTPUT=dependent bun $T/horizon.mts
+PARK=1 OUTPUT=pending bun $T/horizon.mts
+FOLLOW=1 OUTPUT=after180 bun $T/horizon.mts
+for x in challenge craft loss rescue rewardOrder finishSet setDrop placement axes through townAll rollback paint depth controls correction settle unassisted wire lamps sweep sleep interrupt lateStore mix; do node "$T/$x.cjs"; done
+PARENT=1 node $T/family.cjs
+RECHECK=1 node $T/family.cjs
+node $T/recap.cjs
+PLANS='{"411":1,"581":1,"733":1}' node $T/recap.cjs
+OUTPUT=raceFixed node $T/race.cjs
+MAP='237 493' WIDE=1 OUTPUT=firstFix node $T/first.cjs
+EXTRA=1 node $T/townAll.cjs
+WIDE=1 node $T/settle.cjs
+WIDE=1 node $T/lamps.cjs
+node $T/light.cjs
+WIDE=1 THRESHOLD=47 OUTPUT=light2 JOBS='[["simon",5,883],["simon",5,1381],["simon",1,271],["bandejas",5,411],["bandejas",10,581],["simon",10,941]]' node $T/light.cjs
+RESUME=1 SEEDS=411 OUTPUT=blindSettled node $T/blind.cjs
+OUTPUT=railPixels PLAN='[[455,"pixels",[]],[455,"pixels",[]],[455,"pixels",[]]]' node $T/rail.cjs
+DETAIL=1 CLEAN=1 LENGTHS=12 OUTPUT=clean node $T/mix.cjs
+OUTPUT=lateOrder PLANS='[[0,2350,true,124,"adopt"],[0,300,true,127,"adopt"],[0,2350,true,128,"stale"],[0,2300,true,131,"adopt"],[0,2350,true,139,"available"],[0,2300,true,147,"adopt"],[0,200,true,153,"stale"]]' node $T/lateStore.cjs
+OUTPUT=direct PLANS='[[0,2340,true,165,"direct"],[0,240,true,169,"direct"],[0,2370,true,171,"direct"],[0,2400,true,178,"direct"]]' node $T/lateStore.cjs
+python $T/verify.py
+```
+
+For controls2/3 supply PLAN as JSON from the corresponding evidence mapping each row to {game,moves:gestures}. A nonzero verifier exit indicates observed baseline defects or missing evidence.

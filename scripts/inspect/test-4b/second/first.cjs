@@ -89,7 +89,7 @@ async function run(seed){
  finally{await c.close()}
  return r
 }
-module.exports={blind}
+module.exports={blind,arrive}
 if(require.main===module)(async()=>{
  const rows=[]
  for(const seed of process.env.MAP?[3301,4637,5243]:[3301]){
