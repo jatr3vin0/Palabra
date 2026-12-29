@@ -2,7 +2,7 @@
 
 - Starting code commit `8e363c0b712347ca1b17f29ab845dd859be82922` on codex-test-3, based on `cb5114313fc8811db2dae185b7e0b58c53b890fd`.
 - Final code commit pending.
-- Total findings 45 numbered issues. Verified repairs 21. The 40 route notes and shared observations are tracked separately from those IDs.
+- Total findings 45 numbered issues. Verified repairs 23. The 40 route notes and shared observations are tracked separately from those IDs.
 - Outstanding critical problems include family deletion scope, beginner movement and correction, inaccessible audio-only prompts and misleading results.
 - ARTWORK AND RECORDINGS REQUIRED — no confirmed replacement in this investigation. No new speech or art planned.
 - ACTION REQUIRED FROM CLAUDE — coordinate production ownership before integration. No merge requested.
@@ -34,3 +34,8 @@ Verified on disposable browsers. [Screenshots and measurements](https://github.c
 ## Results and retries · 1558f6a9
 
 - B5 high · ResultPage.tsx was interpreting the number of words collected as distance to the next star. The underlying values still feed game accounting. Road losses now display actual response counts. G6 medium · unrelated rival value initially hidden behind its own flag button. B11 verified · the green retry shows two uses and at most two stars. Rewind separately starts a full run. All three layouts rendered zero correct and four errors in *-loss, two fire uses and a working full retry. Run `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs loss`. The test replaces the diagnostic completion outcome and supplies four misses and a fire, then uses actual settlement and taps the alternate action. No natural-loss claim. G7 medium · review cards already sorted by misses, added a noncolour retry badge. Follow-up pending.
+
+## Exam verdict and feedback · 06d5dc6d
+
+- E1 high · games/exam.ts had a numeric-only condition on every bar. The first row now uses passed(), including every authored floor. E2 medium · engine.ts used the ordinary answer pop-up and bursts over rapidly advanced exam text. Exam choices retain their own colour feedback, sound and marking. Removed redundant effects specifically in exams. Verified in *-a1, a0 and b2 captures. Three devices each got the practice indicator for 46/50 (4/8 in the failed skill) and success for 40/41 and 39/40. `WIDTHS=375,667,640 node scripts/inspect/test-3/repairs.cjs exam`. The previous prompt caption is still present on this isolated branch, superseded by Worker 1’s report transition.
+- E3 medium · Worker 1 owns manualEnd, draft restoration, clearing the last question and longer report duration. Their branch introduced this change after my local reproduction. My initial manual-end prototype showed the report in all 10 WebKit runs including perfect scores, but I omitted the overlapping prototype from the commit. E3 is excluded from my fixed count. Claude should keep their report layout and the aggregate predicate `ok = j === 0 ? passed() : n >= need` on the common line and rerun `node scripts/inspect/test-3/papers.cjs` after integration. No exam answer or threshold changes in my branch.
