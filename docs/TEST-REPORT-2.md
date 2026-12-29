@@ -551,3 +551,15 @@ Previously the available space used only earlier frames, smoothed even as neighb
 Checked all uses of Guards, Toasts and GoldenRibbon and the other workers’ shared changes. The arcade health chip now shows the spent item for its full second, through zero charges. It retains the edge glow and sound. The road still uses its original equipment display. Card and timed rewards occupy a measured flex slot inside the arcade header. The flip reserves enough room for the reveal. Original reward, timing and golden hour text remain.
 
 [First fit](test-evidence-2/rewards-check/) · The 320×525 card appeared clear in the original 24 checks, yet Help still obscured the enlarged progress chip. Added an independent clearance assertion and reserved the revealed width. [Corrected header](test-evidence-2/rewards-after/) · all 24 notices clear at six sizes, including the five-digit score with a card. Compared all saved images against [baseline](test-evidence-2/rewards-before/). The original 12 simulated shield and helmet spends overlapped 16 plates in total. The revised layout overlapped none. Portal rendering in EngageUI.tsx, arcade-only Guards.tsx treatment and the QuestApp.tsx slot supersede screen.ts toast offsets. Integrate the arcade slot alongside Worker 3’s separate road ribbon guard.
+
+### Deferred portrait lighting
+
+The screen.ts underlay now skips a copy when there has been no draw. On slow screens it amortizes the cost over four draws or the next timer tick after 320 ms. The original 90 ms interval and cleanup remain. No changes to sprite or simulation timing. Same WebKit probe in Defensor, Selva and Justa 10. Each trial used six real seconds after warm-up, three portrait sizes and a landscape control per game.
+
+| Version | Copies across nine portrait trials | Synchronous copy time | Median of frame p95 | Median portrait fps | Landscape control fps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Original](test-evidence-2/glow-before/) | 481 | 1,051 ms | 147 ms | 14.5 | 19.5 |
+| [Rejected direct draw](test-evidence-2/glow-direct/) | 170 | 9,514 ms | 164 ms | 10.8 | 13.1 |
+| [Deferred](test-evidence-2/glow-after/) | 181 | 381 ms | 121 ms | 13.9 | 16.9 |
+
+The direct version forced a synchronous flush in WebKit. Discarded before commit. Reviewed all three sets of captures. The retained version cuts measured synchronous work by 64%. No copy in any landscape control. The independent frame rates vary even without the strip. No overall speedup or device frame rate inferred.

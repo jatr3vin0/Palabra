@@ -224,6 +224,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
+  let painted = 0;
   let scaleX = 1,
     scaleY = 1;
   // Taken at once: the game before this one is only cleaned up later.
@@ -261,7 +262,18 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     glow.style.cssText = "position:absolute;inset:-6%;width:112%;height:112%;filter:blur(16px) brightness(.62) saturate(1.25);pointer-events:none";
     const around = shell.parentElement?.parentElement;
     around?.prepend(glow);
-    const lamp = window.setInterval(() => { if (glow.style.display !== "none" && canvas.width) light?.drawImage(canvas, 0, canvas.height * 0.2, canvas.width, canvas.height * 0.8, 0, 0, 36, 24); }, 90);
+    // Reading the canvas from inside draw() stalls WebKit until the
+    // frame is flushed. Keep the copy deferred. If paint is slow, share
+    // its cost across four frames, with a short cap for slow scenes.
+    let sampled = -Infinity;
+    const lamp = window.setInterval(() => {
+      if (!painted || glow.style.display === "none" || !canvas.width || !canvas.height) return;
+      const now = performance.now();
+      if (painted < 4 && now - sampled < 320) return;
+      sampled = now;
+      painted = 0;
+      light?.drawImage(canvas, 0, canvas.height * 0.2, canvas.width, canvas.height * 0.8, 0, 0, 36, 24);
+    }, 90);
     function layout() {
       const viewport = shell!.parentElement?.parentElement;
       const w = viewport?.clientWidth || innerWidth,
@@ -348,6 +360,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     onStage(surface);
     const at = g.getTransform();
     draw(surface);
+    painted++;
     if (id !== "examen") { g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore(); } // an exam never prints what it asks him to hear
   };
   scene.destroy = () => {
