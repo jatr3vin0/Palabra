@@ -539,7 +539,8 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(!ready.current){pending.current??=w;return;}
     locked.current=true;
     const hit=w===word;
-    pack.practice(word,hit,seats.length);
+    // A completed card stays visible as a distractor but can be ruled out.
+    pack.practice(word,hit,seats.filter(t=>line.includes(t,step)).length);
     if(!hit) line.push(word);
     setPicked(w);
     const next=()=>{

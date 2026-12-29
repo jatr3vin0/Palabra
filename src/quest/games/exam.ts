@@ -102,7 +102,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         const it = ex.items[i], ok = order[k] === correct;
         if (ok) { total++; got[it.type] = (got[it.type] ?? 0) + 1; }
         stopSpeaking(); // he has answered: the rest of a long verse would talk over the next question
-        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, wordFor(it.es), true);
+        ctx.answer(ok, stage.wide ? 186 : 360, stage.wide ? 610 : 540, wordFor(it.es), true, order.length);
         wait = ok ? 1.0 : 1.7; // time to see the right one
         if (it.type === "gap-fill" && it.sentence) { talk = 6; speakSpanish(it.sentence.replace("___", correct), undefined, () => { talk = Math.min(talk, 0.25); }); } // the whole sentence, to its end
       };

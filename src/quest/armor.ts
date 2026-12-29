@@ -5,7 +5,7 @@
  * piece (learn words → belt, walk the roads → shoes, 3-star games → breastplate, 3-star roads → shield,
  * keep playing → helmet, collect stars → sword). Treasure chests can also drop a free upgrade.
  */
-import { S, commit, masteredCount, type Gear } from "./store";
+import { S, commit, learnedCount, type Gear } from "./store";
 
 export const MAX_TIER = 8;
 export const MATERIALS = [
@@ -43,7 +43,7 @@ const count3 = (o: Record<string, number> | undefined, roads: boolean) => Object
 export const PIECES: PieceDef[] = [
   { id: "belt", es: "Cinturón de la Verdad", en: "Belt of Truth", verse: "Efesios 6:14", emoji: "🎗️", factor: 1,
     perk: (t) => ({ es: `+${HINTS[t - 1]} ${HINTS[t - 1] === 1 ? "pista" : "pistas"} en cada juego`, en: `+${HINTS[t - 1]} hint${HINTS[t - 1] === 1 ? "" : "s"} in every game` }),
-    goal: { es: "palabras dominadas", en: "words mastered", icon: "📚", need: [10, 25, 45, 70, 100, 135, 175, 220], have: masteredCount } },
+    goal: { es: "Palabras nuevas que ya conoce", en: "words learned", icon: "📚", need: [10, 25, 45, 70, 100, 135, 175, 220], have: learnedCount } },
   { id: "shoes", es: "Calzado de la Paz", en: "Shoes of Peace", verse: "Efesios 6:15", emoji: "👟", factor: 1.1,
     perk: (t) => ({ es: `Los juegos van ${Math.round((1 - SLOW[t - 1]) * 100)}% más lentos`, en: `Games run ${Math.round((1 - SLOW[t - 1]) * 100)}% slower` }),
     goal: { es: "caminos recorridos", en: "roads walked", icon: "🏃", need: [13, 14, 16, 19, 23, 27, 32, 37], have: () => S().route ?? 0 } },

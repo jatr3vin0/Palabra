@@ -141,7 +141,7 @@ export function beginPractice(id: string, onRoad: boolean): void {
   road = onRoad;
   roadBank = null;
   board = [];
-  const last = Object.values(M()).reduce((t,c) => Math.max(t, c.last || 0), 0);
+  const last = Object.values(M()).reduce((t,c) => c.right || c.wrong ? Math.max(t, c.last || 0) : t, 0);
   if (last && Date.now() - last >= 7 * 86400e3) {
     recent = [];
     warmAnswers = 4;
@@ -179,7 +179,7 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
       }
     }
   }
-  const hard = !road && (exam || (choices ?? (board.includes(id) ? board.length : 0)) >= 4);
+  const hard = !road && (choices ?? (board.includes(id) ? board.length : 0)) >= 4;
   // A saved word already earned without choice metadata keeps its credit.
   if (before.challenge !== undefined || !learned(before)) {
     c.challenge = !!before.challenge || (correct && hard);
@@ -187,10 +187,15 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   }
   // A high box can survive a two-box drop. Require three fresh points
   // before counting it again. An easy hit contributes just half a point.
-  if (!correct && (c.box >= 2 || before.refresh || before.recovering)) c.recovering = 6;
-  if (correct && c.recovering) {
+  if (!correct && (c.box >= 2 || before.refresh || before.recovering)) {
+    c.recovering = 6;
+    c.recoveryDue = now + GAP[0];
+  }
+  // An immediate correction is practice. Count spaced returns only.
+  if (correct && c.recovering && now >= (before.recoveryDue ?? before.last + GAP[0])) {
     c.recovering -= hard ? 2 : 1;
-    if (c.recovering <= 0) delete c.recovering;
+    if (c.recovering <= 0) { delete c.recovering; delete c.recoveryDue; }
+    else c.recoveryDue = now + GAP[1];
   }
   if (before.refresh) {
     if (correct) delete c.refresh;
@@ -203,9 +208,12 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   } else c.parked = false;
   if (correct && !(before.firstDay === undefined && before.box >= 2 && before.challenge === undefined)) {
     const d = new Date(now), day = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    // Legacy cards have day evidence but no timestamp. Use their last
+    // graded attempt conservatively until an overnight interval is known.
+    c.firstSuccessAt ??= before.firstDay === undefined ? now : before.last;
     c.firstDay ??= day;
     if (activity) c.firstGame ??= activity;
-    if (day !== c.firstDay) c.otherDay = true;
+    if (day > c.firstDay && now - c.firstSuccessAt >= 12 * 3600e3) c.otherDay = true;
     if (activity && activity !== c.firstGame) c.otherGame = true;
   }
   m[id] = c;
@@ -342,8 +350,8 @@ export function metCount(): number {
 export function strongCount(): number {
   return Object.keys(M()).filter((id) => BY_ID[id] && learned(rec(id)) && rec(id).box >= MASTERED_BOX).length;
 }
-/** Kept for old call sites: = learnedCount(). */
-export const masteredCount = learnedCount;
+/** Mastery needs weeks of review. Belt milestones use learnedCount explicitly. */
+export const masteredCount = strongCount;
 /** The furthest station reached on the journey (0-based). */
 export function route(): number {
   return Math.max(0, Math.min(STATION_COUNT - 1, S().route ?? 0));
