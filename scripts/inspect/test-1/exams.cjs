@@ -15,7 +15,7 @@ async function run(b){
  const items=ex.items, n=items.length, kinds=Object.keys(ex.floors)
  const min=items.map((it,i)=>items.slice(0,i).filter(x=>x.type===it.type).length<(ex.floors[it.type]||0))
  const add=qty=>{let extra=qty-min.filter(Boolean).length;return min.map(v=>v||extra-->0)}
- const cases={full:items.map(()=>true),none:items.map(()=>false),pass:add(ex.pass),below:add(ex.pass-1)}
+ const below=add(ex.pass);below[below.lastIndexOf(true)]=false; const cases={full:items.map(()=>true),none:items.map(()=>false),pass:add(ex.pass),below}
  for(const kind of kinds)cases[kind]=items.map((x,i)=>x.type!==kind||items.slice(0,i).filter(y=>y.type===kind).length<ex.floors[kind]-1)
  for(const [name,mask] of Object.entries(cases)){
  const tag=band+'-'+width+'-'+name
@@ -23,7 +23,7 @@ async function run(b){
  await p.waitForFunction(()=>__quest.scene()?.dbg && document.body.dataset.screen==='play')
  await p.waitForTimeout(400)
  await p.evaluate(()=>{let c=__quest.session(),f=c.finish.bind(c);window.result=null;c.finish=win=>{window.result=win;f(win)}})
- const visual=name==="full"
+ const visual=process.env.CAPTURE==="1"&&name==="full"
  const data=await p.evaluate(async({items,mask,visual,width})=>{
   const s=__quest.scene(),wide=width>400,images=[],observed=[]
   const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
@@ -40,7 +40,7 @@ async function run(b){
   const end=s.dbg();for(let i=0;i<35;i++)s.update(.05)
   if(visual)await shot()
   for(let i=0;i<80&&window.result===null;i++)s.update(.05)
-  return {images,observed,end,result:window.result}
+  return {images,observed,end,result:window.result??(__quest.session()?.over?__quest.session().endWin:null)}
  },{items,mask,visual,width})
  data.images.forEach((im,i)=>fs.writeFileSync(L+tag+'-'+(i+1)+'.jpg',Buffer.from(im,'base64')))
  let sum=0
