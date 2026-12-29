@@ -46,7 +46,7 @@ export type Round = {
 };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string; /** already answered right: the bar says so until the next word is called */ done?: boolean };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
-export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
+export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number; hadHelp?: boolean };
 export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
 export type Solution = Pick<Word, "id" | "es" | "en" | "emoji">;
 export type Hooks = { correction?(w: Solution | null): void; prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };

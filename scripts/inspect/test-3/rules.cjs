@@ -42,3 +42,14 @@ for(let k=0;k<40;k++){
  flags.push({path:k+1,rows})
 }
 console.log(JSON.stringify(flags))
+// Review is per road. Assisted attempts must not alter persistent mastery.
+const {startRoadBank,record,roadResults,rec}=require('../../../src/quest/store')
+const words=['casa','gira'].map(id=>({id,es:id,en:id,emoji:''}))
+const before=JSON.stringify(rec('casa'))
+startRoadBank(words)
+record('casa',true,true,2)
+record('casa',false,true,2)
+assert.equal(JSON.stringify(rec('casa')),before)
+assert.deepEqual(roadResults(words),[{...words[0],right:1,wrong:1,hadHelp:true}])
+startRoadBank(words)
+assert.deepEqual(roadResults(words),[])

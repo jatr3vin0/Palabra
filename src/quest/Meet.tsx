@@ -610,7 +610,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
         {won&&Array.from({length:full?24:12},(_,i)=><i key={i} className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-yellow-100" style={{width:8,height:15,background:i%2?"#ffcd36":"#b5fff9",boxShadow:"0 0 9px gold",...{"--turn":i*(full?15:30)+"deg"},animation:full?"packRay .62s .3s both":"packRay .4s .2s both"}}/>)}
       </div>
       <div className={`flex gap-2 ${wide ? "flex-col" : ""}`}>
-        <button data-replay aria-label="Escuchar otra vez" className={"flex h-14 w-20 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();call();}}><CallIcon/></button>
+        <button data-replay aria-label="Escuchar otra vez" className={"flex h-14 w-20 items-center justify-center rounded-full "+glass} onClick={()=>{notifyUserGesture();if(correcting)speakSpanish(word.es);else call();}}>
+          {correcting ? <span aria-live="polite" className="w-full text-center font-bold text-white"><Fit own text={word.es} max={22} min={11} /></span> : <CallIcon/>}
+        </button>
         <button aria-label="Ver la imagen" aria-pressed={visual} className={`grid h-14 w-16 place-items-center self-center rounded-2xl text-3xl ${visual || correcting ? "bg-white" : glass}`} onClick={()=>{if(!locked.current){pending.current=null;guided.current=true;setVisual(true);}}}>{visual || correcting ? card(word,46) : "👁️"}</button>
       </div>
     </div>

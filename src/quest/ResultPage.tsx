@@ -42,7 +42,7 @@ function Review({ answers, wide, say }: { answers: Practiced[]; wide: boolean; s
     for (const w of answers) {
       if (!(w.right || w.wrong)) continue;
       const old = seen.get(w.es);
-      if (old) { old.right += w.right; old.wrong += w.wrong; }
+      if (old) { old.right += w.right; old.wrong += w.wrong; old.hadHelp ||= w.hadHelp; }
       else seen.set(w.es, { ...w });
     }
     return [...seen.values()].sort((a,b) => b.wrong - a.wrong);
@@ -72,6 +72,7 @@ function Review({ answers, wide, say }: { answers: Practiced[]; wide: boolean; s
       {words.map(w => (
         <button data-own data-result-word={w.es} key={w.es} onClick={() => say(w.es)}
           className={`relative flex min-h-0 min-w-0 items-center justify-center rounded-[18px] bg-white px-1.5 shadow ring-4 active:scale-95 ${side ? "gap-1" : "flex-col"} ${w.wrong ? "ring-orange-400" : "ring-emerald-400"}`}>
+          {w.hadHelp && <span aria-label="Práctica con ayuda" className="absolute -left-1 -top-1 grid h-8 w-8 place-items-center rounded-full bg-indigo-900 text-[21px] text-white">👁️</span>}
           {w.wrong > 0 && <span aria-label="Repasar" className="absolute -right-1 -top-1 grid h-8 w-8 place-items-center rounded-full bg-orange-800 text-[22px] font-bold text-white">↻</span>}
           <Pic e={w.emoji} px={px} />
           <span className={`w-full min-w-0 ${side ? "flex-1" : ""}`}>
