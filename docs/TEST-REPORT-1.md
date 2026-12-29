@@ -36,3 +36,5 @@ Learning controls in learning.json include a skipped practice, a correction, one
 Recorded 500 blind readings and scored both orientations of all five exams
 
 Recorded 1,000 blind readings and corrected the test oracle for single-category score floors
+
+Recorded 1,500 blind readings
