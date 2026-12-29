@@ -69,11 +69,12 @@ function ArcadeNotice({ children, fallback = null }: { children: ReactNode; fall
 export function Toasts({ items }: { items: Toast[] }) {
   if (!items.length) return null;
   const t = items[items.length - 1];
+  const long = BY_ID[t.word]?.es.length > 12;
   return (
     <ArcadeNotice>
       {/* Reserve the reveal width from the first frame. The card back is
           narrower than the word, so sizing to it can push the goal under Help. */}
-      <div className="pal-toast grid h-[52px] w-[124px] place-items-center"><ToastCard key={t.id} t={t} /></div>
+      <div className={`pal-toast grid grid-cols-1 h-[52px] place-items-center ${long ? "w-[158px]" : "w-[124px]"}`}><ToastCard key={t.id} t={t} /></div>
     </ArcadeNotice>
   );
 }
@@ -96,7 +97,7 @@ function ToastCard({ t }: { t: Toast }) {
     <div className={`flex h-full w-full items-center gap-1 rounded-xl px-1 shadow-lg ${card ? RAR[t.rarity ?? "common"] + " ring-2 ring-white" : "bg-emerald-100 text-emerald-900"}`}>
       {card ? <Pic e={w.emoji} px={30} /> : <span className="text-[22px]">{STATE_ICON[t.to ?? 3]}</span>}
       <div className="min-w-0 flex-1 text-center font-extrabold leading-none">
-        <Fit text={w.es} own max={20} min={10} />
+        <Fit text={w.es} own max={20} min={10} className="[overflow-wrap:anywhere]" />
         <div className="text-[14px]">{card ? t.dup ? "🪶 +1" : <CardBack px={16} /> : STATE_ES[t.to ?? 3]}</div>
       </div>
     </div>

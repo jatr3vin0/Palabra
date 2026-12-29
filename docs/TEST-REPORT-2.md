@@ -3,9 +3,9 @@
 Worker branch `codex-test-2`. Fetched `origin/path-link` at **cb5114313fc8811db2dae185b7e0b58c53b890fd** into an isolated checkout. No existing worker branch. Locked Bun install and static production build succeeded (5,000 words checked, 14,855 files, build 9fa8f4a79d). Preserved the baseline separately. Local server on 8212. Debian Linux, Playwright WebKit 26.5. No native Safari, Simulator, physical phone or measurements of iOS browser chrome or notches.
 
 
-## Findings at a glance
+## Original audit at a glance
 
-The last game changes are in **30864a40**. All later commits contain only tests, evidence or this report. No engine, vocabulary, recorded content, picture, path, persistence or shared screen changes.
+The first audit used production code through **30864a40**. See the [repair follow-up](#repair-follow-up-on-codex-test-2) for subsequent changes including shared drawing and arcade notices. No engine, vocabulary, recorded content, picture, path or persistence edits.
 
 * Reviewed 110 baseline WebKit contact sheets, all **1,100** game, level and orientation combinations. See [the visual table](#baseline-visual-pass), [all game assessments](test-evidence-2/assessment.csv) and [scores](test-evidence-2/grades.csv). Each sample shows one moment. Later targeted frames cover a subset of game states.
 * [Baseline real-time touch](#objective-review-checkpoint) reached the result screen for every one of the **165** requested game and level pairs. Chromium, scripted touch with rendered text, visible art or playback matching and some manual decisions. 136 best wins and 29 later losses through batch l. Through p the best outcomes are **149 wins and 16 later defeats**. Retries cannot increase that coverage count. [Full run index](test-evidence-2/live/index.csv).
@@ -506,7 +506,7 @@ Across m–p the new production build has 39 qualifying completed sessions cover
 
 Across all builds **364 starts, 240 qualifying terminal results**, 191 wins and 49 later defeats, 125 upright and 115 sideways. Excluded 60 early defeats and 64 incomplete starts. For each unique pair the best result is a win on 149 and a later defeat on 16. The original baseline was already complete through l. All these results describe real-clock Chromium touch automation, with manual input on selected puzzles. Touch decisions used public on-screen or played material. Observers and direct fixture launches used test interfaces. The WebKit inspections and instrumented taps are separate.
 
-## Remaining issues and limits
+## Original issues and limits before repairs
 
 * Native Safari, Simulator, a physical iPhone, dynamic browser chrome, actual notch insets, interruption of real audio output and hands-on multi-touch remain unverified. The Linux WebKit and Chromium samples are not substitutes for those measurements. A user listening to the opening and the recall prompt is still needed to judge pronunciation and comprehensibility.
 * Refer the Rayo and Invasores first-paint overlaps to the shared text fitter. Review the equipment and golden-hour overlays, the initial portrait loading gap and the Empuja fuse counter with their owners. See the linked reproductions above. Leave scoring and the extra practice intact.
@@ -569,3 +569,7 @@ The direct version forced a synchronous flush in WebKit. Discarded before commit
 [Original extended sample](test-evidence-2/travel-verified/) · 25 of 60 projected positions blocked by a thumb control. This uses the corrected world heights. Rayo, Campanas, Justa, Nieve, Pompas, Excava, Comecocos, Laberinto, Ciempiés, Arcoíris and Meteoros each had an affected size. Escuadrón and Pirámide have clear centers with artwork extending below. Hamburguesa and Neón cleared the checks without an adjustment.
 
 [After](test-evidence-2/margins-after/) · 150/150 Aviones and Calle probes clear, including all six active Right holds. [First extended correction](test-evidence-2/travel-after/) · 60/60 center probes clear. At 375×560 the painted lower face of the last cube in Pirámide was still covered. The [added check](test-evidence-2/tile-before/) caught that at 320, 360 and 375 px. Included its 40-unit face from jade.ts in the existing inversion for screen.ts. [Final extension](test-evidence-2/travel-final/) · 64/64 clear. Only portrait fields that compete with the top key shrink. No input speed, collision or enemy changes. These projected test points complement the active holds. They are not live movement trials in every game.
+
+### Reward text at the vocabulary limits
+
+The [first length probe](test-evidence-2/card-length/) showed a score collision after the earlier repair. It also sampled one flip too early. Wait for the actual word, measure the outer box against the score and check both the single longest word and the longest phrase in the running vocabulary. [Before](test-evidence-2/long-before/) · the implicit grid column grew to the unbroken word width. Electrodoméstico overlapped the goal by 41, 51 and 59 CSS pixels. The phrase wrapped without collision. [After](test-evidence-2/long-after/) · reserve a wider slot for longer labels from the start, constrain its grid track, and use the existing word fitter with a final wrap safeguard. All six labels clear the score in WebKit. Compared both orientations at phone resolution. Labels on this transient reward are small on the 320 px phone. The teaching prompt and choices retain their sizes. [Repeat with full equipment](test-evidence-2/notice-final/) · all 24 assertions passed.
