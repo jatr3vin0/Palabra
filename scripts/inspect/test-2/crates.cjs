@@ -39,7 +39,7 @@ module.exports=function crates(){
    else if(keys.some(k=>k.s==='✓'&&Math.hypot(k.x-xy(i).x,k.y-xy(i).y)<18)){
     boxes.push(i);stars.push(i);
    }
-   else if(red-green>27&&red-green<71&&green-blue>14&&red>106&&red<167&&blue<88)boxes.push(i);
+   else if(red-green>28&&red-green<64&&green-blue>16&&red>118&&red<159&&green<114&&blue<84)boxes.push(i);
    else if(red>133&&red<173&&green>116&&green<153&&red-green>8&&red-green<26&&blue<131)stars.push(i);
   }
   const undo={x:left+dx*.43,y:top+dy*6};

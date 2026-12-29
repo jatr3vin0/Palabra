@@ -1,30 +1,29 @@
-// Independent six by six Minesweeper reader. Find the largest rows of
-// equally spaced visible tile centers, then sample their screen pixels.
+// Independent six by six Minesweeper reader. Use phone screenshots to
+// calibrate tile centers, then sample their screen pixels.
 // Solve local equations from the revealed numerals and uncovered zeroes.
 module.exports=function mines(){
  const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage;
- let frame,tiles=[];
- function fresh(){tiles=[];requestAnimationFrame(fresh)}
- requestAnimationFrame(fresh);
+ let canvas;
+
  ctx.drawImage=function(im,...a){
   draw.call(this,im,...a);
   if(!this.canvas.isConnected||this.globalAlpha<.8||!window.readMines||!window.mapping)return;
-  const [x,y,w,h]=a.slice(-4);
-  const at=this.getTransform().transformPoint({x:x+w*.5,y:y+h*.5});
-  const r=this.canvas.getBoundingClientRect();
-  const pos={x:Math.round(r.left+at.x*r.width/this.canvas.width),y:Math.round(r.top+at.y*r.height/this.canvas.height)};
-  const screen=innerWidth>innerHeight;
-  if(Math.abs(pos.x-(screen?413:innerWidth/2))>(screen?184:innerWidth*.41))return;
-  if(pos.y<(screen?102:160)||pos.y>(screen?299:innerHeight*.77))return;
-  if(!tiles.some(k=>Math.hypot(k.pos.x-pos.x,k.pos.y-pos.y)<8))tiles.push({at,g:this,pos});
+  canvas=this;
  };
  window.readMines=keys=>{
   window.mapping=true;
   const cells=[];
-  for(const {g,at,pos} of tiles){
+  // The centers were measured on the end photos. The flag and splash
+  // sprites make counting the number of images per row unreliable.
+  if(!canvas)return;
+  const g=canvas,cv=g.canvas,r=cv.getBoundingClientRect();
+  const cal=innerWidth===741?[248,113,65.85,34.55]:innerWidth===375?[49,185,55.2,39.2]:null;
+  if(!cal)return;
+  const [x,y,w,h]=cal;
+  for(let i=0;i<36;i++){
+   const pos={x:Math.round(x+(i%6)*w),y:Math.round(y+Math.floor(i/6)*h)};
+   const at={x:(pos.x-r.left)*cv.width/r.width,y:(pos.y-r.top)*cv.height/r.height};
    if(document.elementFromPoint(pos.x,pos.y)!==g.canvas)continue;
-   const row=tiles.filter(t=>Math.abs(t.pos.y-pos.y)<4);
-   if(row.length!==6)continue;
    const clue=keys.find(k=>/^[1-8]$/.test(k.s)&&Math.hypot(k.x-pos.x,k.y-pos.y)<12);
    const data=g.getImageData(Math.round(at.x)-10,Math.round(at.y)-7,21,15).data;
    let dark=0;

@@ -18,7 +18,12 @@ function decide(id,seen,mem,legacy){
  const pick=arr=>arr[(mem.n++)%arr.length];
  if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
  const idle=now-mem.change;
- if(!legacy&&!icons.length){
+ if(!legacy&&id==='bombas'&&progress==='8/8'){
+  const door=seen.markers.find(k=>['#7dffd8','#5cffef','#85ffd3'].includes(k.color));
+  if(door&&now-(mem.travel||0)>3000){mem.travel=now;return [door,'escape']}
+  if(mem.travel&&now-mem.travel<2900)return;
+ }
+ if(!legacy&&(!icons.length||id==='bombas'&&progress==='8/8')){
   if(id==='escalada'){
    const ledge=keys.find(k=>k.s==='⇣')||seen.markers.find(k=>k.color==='#ffea89');
    if(ledge)return [ledge,'wind marker'];
@@ -33,7 +38,7 @@ function decide(id,seen,mem,legacy){
    const gap=gaps.filter(k=>k.x>innerWidth*.155).sort((a,b)=>a.x-b.x)[0];
    if(gap){
     if(mem.gap&&gap.x<mem.gap.x+20&&now-mem.gap.at<3900){mem.gap.x=gap.x;return}
-    if(gap.x<innerWidth*.265)return;
+    if(gap.x<innerWidth*.265&&mem.gap)return;
     mem.gap={...gap,at:now};return [gap,'through opening'];
    }
    if(mem.gap&&now-mem.gap.at<2100)return;
@@ -86,7 +91,12 @@ function decide(id,seen,mem,legacy){
    pompas:['#ff7d46','#87f9ff','#ff9253','#ff633d'],nieve:['#ffa05d','#9be4ff','#ffdf75'],
    neon:['#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67']
   };
-  if(id==='defensor'&&seen.markers.some(a=>a.color==='#61fff6'))return;
+  if(id==='defensor'){
+   if(seen.markers.some(a=>a.color==='#61fff6'))return;
+   if(now-(mem.fly||0)<1500)return;
+   mem.fly=now;
+   if(pad['pal-power']&&now-mem.start>12000&&!mem.usedBoost){mem.usedBoost=true;return [pad['pal-power'],'burst']}
+  }
   for(const color of marks[id]||[]){
    const visible=seen.markers.filter(a=>a.color===color&&(id!=='neon'||(a.r>10&&a.sweep>6.2)));
    if(id==='barriles'&&color==='#5ff9ef'&&visible.length)mem.cage=visible[0];
@@ -108,7 +118,7 @@ function decide(id,seen,mem,legacy){
   if(beacon)return [beacon,'beacon'];
   if(window.readMines){
    const choices=readMines(keys);
-   if(choices?.length&&keys.some(k=>k.s==='◎'))return [pick(choices),'count neighbors'];
+   if(choices?.length&&idle>2000)return [pick(choices),'count neighbors'];
   }
   if(!mem.began){mem.began=now;return}
   if(now-mem.began>8000&&pad['pal-power']&&!mem.sweep){mem.sweep=1;return [pad['pal-power'],'sonar']}
@@ -299,7 +309,7 @@ function decide(id,seen,mem,legacy){
     return [travel(.48,.52),'align'];
    }
    if(id==='aventura'&&pad.right&&pad.up)
-    return [pad.right,'run',pad.up,810];
+    return [pad.right,'run',pad.up,mem.n++%3===2?825:670];
    if(['comando','tuberias','barriles','arcoiris','pompas','nieve','hamburguesa'].includes(id)&&pad.right&&pad.up){
     const d=pick(['right','right','up','right','left','left','up','left']);
     const other=pad[d]===pad.up?null:(mem.n%4===0?pad.act||pad.down||pad.up:pad.up);
@@ -371,7 +381,7 @@ async function run(b){
   let terminal=false,shot=false,lastProgress='',lastTap=0;
   const saved=new Set();
   while(Date.now()-start<+(env.SECONDS||160)*1000){
-   await p.waitForTimeout(id==='vuelo'?135:550);
+   await p.waitForTimeout(id==='vuelo'?130:id==='aventura'?145:id==='empuja'?325:id==='defensor'?280:510);
    if(await p.evaluate(()=>document.body.dataset.screen==='result')){terminal=true;break}
    const t=+(0.001*(Date.now()-start)).toFixed(2);
    if(t<1.7)continue;
@@ -381,7 +391,29 @@ async function run(b){
    if(env.TRACE&&t<10)console.error(id,t,JSON.stringify(seen).slice(0,500));
    if(!shot&&t>3&&env.PHOTO){await p.screenshot({path:name+'-open.jpg'});shot=true}
    if(!seen.progress)continue;
-   const action=await p.evaluate(decideForPage,{seen,id,start,legacy:!!env.LEGACY_A});
+   let action=await p.evaluate(decideForPage,{seen,id,start,legacy:!!env.LEGACY_A});
+   // An optional manual sequence is entered only after viewing the current
+   // screen. Leave the scene running and continue recognizing vocabulary.
+   if(env.HAND&&id==='empuja'&&seen.ask.includes('▣')&&!seen.icons.length){
+    const file=env.HAND+'/'+id+l;
+    const queue=fs.existsSync(file+'.txt')?fs.readFileSync(file+'.txt','utf8').trim():'';
+    if(!saved.has('human')&&(seen.keys.some(k=>k.s==='↔')||queue.startsWith('!')))saved.add('human');
+    if(saved.has('human')){
+     const i=actions.filter(a=>a[1]==='manual').length;
+     const next=queue.replace(/^!/,'').split(/ +/)[i];
+     if(!saved.has('step'+i)){
+      await p.screenshot({path:file+'-'+i+'.jpg'});
+      fs.writeFileSync(file+'.view',JSON.stringify({i,seen}));
+      saved.add('step'+i);
+     }
+     action=null;
+     if(next){
+      const [x,y]=next.split(',').map(Number);
+      const target=seen.controls[next]||(isFinite(x)&&isFinite(y)?{x,y}:null);
+      if(target)action=[target,'manual'];
+     }
+    }
+   }
    if(!env.LEGACY_A){
     const stamp=seen.progress!==lastProgress&&lastProgress?'advance':seen.ask==='↶'?'recover':t>35&&!seen.icons.length?'travel':'';
     if(stamp&&!saved.has(stamp)&&l===10&&env.MOMENTS){

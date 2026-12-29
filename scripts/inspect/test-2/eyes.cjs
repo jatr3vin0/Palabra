@@ -67,7 +67,7 @@ module.exports=function eyes(dictionary){
       '#9beeff99','#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
-      '#7dffd8','#ffea87','#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
+      '#85ffd3','#7dffd8','#ffea87','#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
    arcs.push({color:this.strokeStyle,sweep:Math.abs(to-from),g:this,p:point(this,x,y),stamp,
     side:point(this,x+rx,y),base:point(this,x,y+ry)});
    if(arcs.length>120)arcs.splice(0,60);

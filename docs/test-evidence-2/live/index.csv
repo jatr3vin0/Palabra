@@ -301,3 +301,11 @@ serpiente,1,chromium,375,560,incomplete,201.1,183.1,2,0,279,2,3,3.2,29.2,389,750
 serpiente,10,chromium,375,560,win,57.6,48.0,8,0,59,0,8,5.0,21.6,279,324,i/serpiente-10-375.json
 vuelo,10,chromium,741,323,incomplete,201.1,184.9,0,0,0,0,0,201.1,44.0,726,354,i/vuelo-10-741.json
 vuelo,5,chromium,375,560,win,99,94.3,8,0,45,0,16,5.2,43.6,185,173,i/vuelo-5-375.json
+aventura,10,chromium,741,323,win,94.2,89.2,10,0,78,1,10,2.6,43.2,216,189,j/aventura-10-741.json
+buscaminas,1,chromium,741,323,win,54.1,51.8,8,0,78,0,8,2.2,48.0,265,71,j/buscaminas-1-741.json
+buscaminas,5,chromium,741,323,win,53.5,51.8,12,0,79,1,12,2.1,47.6,183,88,j/buscaminas-5-741.json
+defensor,10,chromium,375,560,defeat,61.3,58.1,5,0,37,3,5,3.2,41.3,494,123,j/defensor-10-375.json
+empuja,1,chromium,741,323,win,38,36.5,8,0,72,0,8,1.8,45.2,300,52,j/empuja-1-741.json
+empuja,10,chromium,741,323,win,72.4,65.2,16,0,95,0,16,12.9,40.0,760,155,j/empuja-10-741.json
+empuja,5,chromium,375,560,win,130,116.1,13,1,127,1,14,10.9,45.0,739,175,j/empuja-5-375.json
+vuelo,10,chromium,375,560,win,94.8,91.0,8,0,60,1,16,4.4,45.9,289,163,j/vuelo-10-375.json
