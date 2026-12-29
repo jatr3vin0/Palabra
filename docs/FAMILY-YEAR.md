@@ -14,6 +14,29 @@ What they all do: touch buttons that are not next, open what they should not, tu
 
 **How it is measured.** The real game in a real browser, with the phone's clock running fast. The test taps where a finger would tap: a button that is covered is a finding. Games are played through their own controls, with the wrong answers and slips of the age; roads are walked by a slow thumb that knows only what is lit, painted and said. After every night what is stored on the phone is compared with the evening before: nothing may shrink, double or belong to somebody else.
 
+## The result: all five got from the beginning to the end
+
+One year, 365 days, counted from the evening notes of each phone (29 December 2026):
+
+| | 5 | 6 | 8 | 14 | adult |
+|---|---|---|---|---|---|
+| visits in the year | 215 | 227 | 273 | 109 | 304 |
+| longest pause, days | 6 | 5 | 5 | 35 | 4 |
+| hours inside games and paths | 17 | 26 | 45 | 21 | 65 |
+| reached the last stop on day | 161 | 102 | 47 | 102 | 31 |
+| different paths won | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 |
+| path tries, won | 85, 45 | 88, 44 | 73, 40 | 71, 42 | 63, 45 |
+| games finished, won | 481, 450 | 736, 707 | 1,536, 1,521 | 690, 688 | 2,213, 2,186 |
+| different games met | 55 of 55 | 55 of 55 | 55 of 55 | 55 of 55 | 55 of 55 |
+| right answers | 73 % | 76 % | 87 % | 87 % | 89 % |
+| **Spanish words after the year (firm)** | **257 (244)** | **410 (402)** | **1,290 (1,274)** | **551 (535)** | **1,953 (1,937)** |
+| coins | 21,701 | 29,583 | 74,297 | 31,708 | 101,367 |
+
+- Who plays more learns more; nobody got stuck, nothing of one player was ever found with another, and nothing stored on a phone shrank overnight.
+- The adult reached the last stop after a month. After that the learning goes on: 1,953 words on day 365 and new ones every day.
+- What this does not say: these are played by a program that behaves like the ages above. It proves that the game carries somebody to the end and counts right. Whether a real child has fun for a year only real children can show.
+- The game was repaired while the year was running, so the days were not all played on the same version. The final version went through the complete check (bible §12) afterwards.
+
 ## What it found, and what was done
 
 | # | Found by | What went wrong | Now |
@@ -73,6 +96,11 @@ What they all do: touch buttons that are not next, open what they should not, tu
 | 53 | the same | 4,999 words: "florar" was taken out (it is not Spanish) | "estornudar" (to sneeze), with painting, sentence and two recordings: **5,000 different words** |
 | 54 | trying the new word in six games | it never came: the guard against wrong pictures had no fingerprint of its sheet and refused it without a sound | fingerprint made; the build stops when a picture has none; new test `all-pictures.cjs` loads all 3,938 word pictures in the running app: 0 refused |
 | 55 | the same | Frases, a beginner with one word: cut by counting letters ("rec-oge-dor"), "yo" in "suyo" with the picture of "I", and the wrong wagon was a whole word | real Spanish syllables (`syllables.ts`: re-co-ge-dor, a-tle-ta), no picture on a piece of a word, the wrong wagon carries a syllable too |
+| 56 | worker 1 (repaired by worker 1) | Conecta: after a wrong answer the loudspeaker of the missed word did not come back, and the word could not be heard again | it comes back; `wire-retry.cjs` |
+| 57 | worker 1 (repaired by worker 1) | Frases punished a wagon that sounds exactly like the right one ("Tengo" and "tengo") | two wagons never sound alike (joined with the syllables of row 55); `train-cue.cjs` |
+| 58 | following a small open point of worker 1 (a sign on path 3) | **a word without a painting wrote its own answer**: in every game the plate showed the Spanish word that was being asked (Deletrea showed the word to be spelled, Parejas the same word twice), on the paths and in the flight the signs repeated the word of the bar, in the opening lesson the card did. Who cannot understand it could still match the letters | the plate, the sign and the card say what the word **means**; after the answer the Spanish word stands with it. `no-giveaway.cjs` (all games opened with a backpack, both ways), `road-signs.cjs` (4,556 pairs of signs, 40 paths), `lesson-cards.cjs` |
+| 59 | looking at row 58 with twelve such words | long written plates lay on each other or were cut in 9 of 54 games | every plate keeps to the room between its neighbours, breaks into lines, or moves a step up. `plates-clear.cjs` really plays the games and measures every plate |
+| 60 | adult, eight and six, after the last stop | a hidden error: the app asked for the pictures of a 41st path, so nothing was fetched for a day without signal | the last stop has no path behind it; all needs of stops 1 to 41 can be fetched |
 
 ## Reports that were not faults of the game
 
@@ -85,4 +113,4 @@ What they all do: touch buttons that are not next, open what they should not, tu
 - "Something was opened and nothing starts" (adult, day 3): seen once, an empty screen. The tester's clock runs a hundred times faster than the phone reads its files. The tester now waits for the real start and reports if it lasts longer than 20 seconds: so far never again.
 - "The map is black and empty" (teen, days 210 and 223): going back into a Comando left halfway, the tester stopped the picture clock of the page and forgot to start it again. No player can do that.
 - The exams (A0, A1, A2, B1, B2) had no tester's hands: they have them now. All five run from the first to the last question, passed and not passed.
-- Phone A (the 5-year-old and the adult) had reached day 175 without a trap when it was stopped by mistake (that old tester did not write down its evenings). It plays the whole year again from day 0 on the newest version.
+- Phone A (the 5-year-old and the adult) had reached day 175 without a trap when it was stopped by mistake (that old tester did not write down its evenings). It played the whole year again from day 0, to the end (see the result above).
