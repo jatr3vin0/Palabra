@@ -4,7 +4,7 @@
 module.exports=function eyes(dictionary){
  const draw=CanvasRenderingContext2D.prototype.drawImage;
  const write=CanvasRenderingContext2D.prototype.fillText;
- const templates=[],sprites=[];
+ const templates=[],sprites=[];let figure;
  let drawings=0, frames=0, painted=[], letters=[], stamp=0;
  function next(t){stamp=t;frames++;requestAnimationFrame(next)}
  requestAnimationFrame(next);
@@ -27,6 +27,9 @@ module.exports=function eyes(dictionary){
  const point=(g,x,y)=>g.getTransform().transformPoint({x,y});
  CanvasRenderingContext2D.prototype.drawImage=function(im,...a){
   draw.call(this,im,...a);
+  if(im instanceof HTMLCanvasElement&&a.length===8&&a[7]/a[6]>1.12&&a[7]/a[6]<1.32&&this.canvas.isConnected&&this.globalAlpha>.8){
+   figure={stamp,g:this,p:point(this,a[4]+a[6]/2,a[5]+a[7]*.72)};
+  }
   if(this.canvas.isConnected&&this.globalAlpha>.8&&im instanceof HTMLImageElement){
    // Edges of painted pipe caps and the centers of figures standing on a
    // platform. No sprite name, source URL, hidden hitbox or game data.
@@ -53,20 +56,24 @@ module.exports=function eyes(dictionary){
   }
  };
  // Bright, painted board markers on the current frame only.
- const arcs=[],arc=CanvasRenderingContext2D.prototype.arc;
- CanvasRenderingContext2D.prototype.arc=function(x,y,...rest){
+ const arcs=[];
+ for(const name of ['arc','ellipse']){
+ const arc=CanvasRenderingContext2D.prototype[name];
+ CanvasRenderingContext2D.prototype[name]=function(x,y,...rest){
   arc.call(this,x,y,...rest);
+  const [rx,ry,from,to]=name==='arc'?[rest[0],rest[0],rest[1],rest[2]]:[rest[0],rest[1],rest[3],rest[4]];
   if(this.canvas.isConnected&&this.globalAlpha>.65&&
-     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#5ff9ef','#fff2ba','#ffea89',
-      '#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
+     ['#6dfff1','#ffda69','#ffbb46','#56ebef','#78ffdb','#5ff9ef','#fff2ba','#ffea89',
+      '#9beeff99','#ffd255','#ffda67','#74fffe','#a8ffda','#87ffdd','#ffda6a','#ffdf8a','#fff4a1','#fff693',
       '#ffdc5b','#ffea66','#61fff6','#ff3046','#e4a2ff','#ffdb66','#ffe077','#ffdc64',
       '#44ffdc','#ff8cea','#febe53','#84aaff','#f7ff67','#ff9253','#ff633d','#ff7d46',
       '#5cffef','#8effbf','#ff7637','#ffef92','#ffdf54','#ff8e67','#76ffe4','#008f7f','#87f9ff','#ffa05d','#9be4ff','#ffdf75'].includes(this.strokeStyle)){
-   arcs.push({color:this.strokeStyle,sweep:Math.abs(rest[2]-rest[1]),g:this,p:point(this,x,y),stamp,
-    side:point(this,x+rest[0],y),base:point(this,x,y+rest[0])});
+   arcs.push({color:this.strokeStyle,sweep:Math.abs(to-from),g:this,p:point(this,x,y),stamp,
+    side:point(this,x+rx,y),base:point(this,x,y+ry)});
    if(arcs.length>120)arcs.splice(0,60);
   }
  };
+ }
  const shown=e=>e&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&e.getBoundingClientRect().width>0;
  function location(g,x,y){
   const r=g.canvas.getBoundingClientRect();
@@ -111,7 +118,7 @@ module.exports=function eyes(dictionary){
    const data=g.getImageData(Math.round(p.x-w-2),Math.round(p.y-h-2),Math.ceil(w*2+5),Math.ceil(h*2+5)).data;
    let found=0;
    for(let i=0;i<data.length;i+=4){
-    if(Math.abs(data[i]-ink[0])+Math.abs(data[i+1]-ink[1])+Math.abs(data[i+2]-ink[2])<54)found++;
+    if(Math.abs(data[i]-ink[0])+Math.abs(data[i+1]-ink[1])+Math.abs(data[i+2]-ink[2])<(color.length>7?130:54))found++;
     if(found>6)return {color,...xy,r:Math.floor(w),sweep};
    }
   }).filter(Boolean);
@@ -127,6 +134,13 @@ module.exports=function eyes(dictionary){
     }
     if(light-dark>=13)shapes.push({...xy,size:(foot.y-at.y)*g.canvas.getBoundingClientRect().height/g.canvas.height});
    }
-  return {ask,progress,shapes,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
+  let pilot;
+  if(figure&&recent(figure)&&id==='selva'){
+    const {g,p}=figure,crop=g.getImageData(Math.round(p.x)-6,Math.round(p.y)-6,12,12).data;
+    let lo=255,hi=0;
+    for(let i=0;i<crop.length;i+=4){lo=Math.min(lo,crop[i]);hi=Math.max(hi,crop[i])}
+    if(hi-lo>25)pilot=location(g,p.x,p.y);
+  }
+  return {ask,progress,pilot,shapes,icons,keys,markers,controls,heard:window.heard,frames,drawings,candidates:painted.filter(recent).length};
  };
 }

@@ -11,7 +11,7 @@ const glossary=[...fs.readFileSync(require.resolve('../../../src/quest/words.ts'
 const env=process.env, out=env.OUT||'docs/test-evidence-2/live';
 fs.mkdirSync(out,{recursive:true});
 const ids=process.argv.slice(2), levels=(env.LEVELS||'1,5,10').split(',').map(Number);
-const queue=ids.flatMap((id,i)=>levels.map(l=>({id,l,size:({1:i%2?1:0,5:i%2?0:1,10:i%2?1:2})[l]||0})));
+const queue=env.RETRY?JSON.parse(fs.readFileSync(env.RETRY)):ids.flatMap((id,i)=>levels.map(l=>({id,l,size:({1:i%2?1:0,5:i%2?0:1,10:i%2?1:2})[l]||0})));
 function decide(id,seen,mem,legacy){
  const {ask,icons,keys,controls:pad,progress}=seen, now=Date.now();
  const match=icons.find(k=>ask.split('\n').includes(k.word));
@@ -30,11 +30,13 @@ function decide(id,seen,mem,legacy){
     const bottom=seen.shapes.find(k=>k.x===top.x&&k.size>0&&k.y>top.y);
     if(bottom)gaps.push({x:top.x,y:(top.y+bottom.y)/2});
    }
-   const gap=gaps.filter(k=>k.x>innerWidth*.20).sort((a,b)=>a.x-b.x)[0];
+   const gap=gaps.filter(k=>k.x>innerWidth*.155).sort((a,b)=>a.x-b.x)[0];
    if(gap){
-    if(mem.gap&&gap.x<mem.gap.x+18&&now-mem.gap.at<1450)return;
+    if(mem.gap&&gap.x<mem.gap.x+20&&now-mem.gap.at<3900){mem.gap.x=gap.x;return}
+    if(gap.x<innerWidth*.265)return;
     mem.gap={...gap,at:now};return [gap,'through opening'];
    }
+   if(mem.gap&&now-mem.gap.at<2100)return;
    const ring=seen.markers.filter(k=>k.color==='#fff2ba'&&k.x>innerWidth*.19).sort((a,b)=>a.x-b.x)[0];
    if(ring&&(!mem.ring||now-mem.ring>740)){mem.ring=now;return [ring,'fly to ring']}
    if(mem.ring&&now-mem.ring<1680)return;
@@ -44,6 +46,8 @@ function decide(id,seen,mem,legacy){
    const up=keys.find(k=>k.s==='⇧');
    if(up)return [up,'ascend'];
    if(id==='arcoiris'){
+    const target=keys.find(k=>k.s==='↓');
+    if(target)return [target,'aim at guard'];
     const beam=seen.markers.find(k=>k.color==='#fef7a5');
     if(beam)return;
     return [{x:innerWidth*pick([.55,.43,.62,.38]),y:innerHeight*.46},'cast'];
@@ -64,8 +68,13 @@ function decide(id,seen,mem,legacy){
    if(mem.n++%4===0&&pad.act)return [pad.act,'plant'];
    return [{x:innerWidth*pick([.49,.63,.32,.46]),y:innerHeight*pick([.39,.57,.66])},'seek cover'];
   }
+  if(id==='excava'){
+    if(keys.some(k=>k.s==='↑')&&seen.markers.some(k=>k.color==='#a8ffda'))
+      return [seen.markers.find(k=>k.color==='#a8ffda'),'lift'];
+    if(seen.markers.some(k=>k.color==='#ffda67'))return;
+  }
   const marks={
-   barriles:['#5ff9ef'],laberinto:['#ffda6a'],excava:['#ffd255','#87ffdd','#ffda67','#74fffe','#a8ffda'],
+   barriles:['#78ffdb','#5ff9ef'],laberinto:['#ffda6a'],excava:['#a8ffda','#87ffdd','#ffda67','#74fffe','#9beeff99','#ffd255'],
    serpiente:['#ffdf8a'],piramide:['#fff4a1','#fff693'],hamburguesa:['#ffdc64'],
    defensor:['#ffea66','#ffdc5b','#e4a2ff','#ff3046'],justa:['#ffdf54','#ff8e67','#ffdb66','#ffe077'],
    pompas:['#ff7d46','#87f9ff','#ff9253','#ff633d'],nieve:['#ffa05d','#9be4ff','#ffdf75'],
@@ -235,6 +244,13 @@ function decide(id,seen,mem,legacy){
      if(keys.some(a=>a.s==='↓'))return [pad.down,'duck',null,740];
      const k=keys.find(a=>a.s===code.s[0]);
      if(!k)return;
+     if(seen.pilot){
+      const radius=Math.max(14,Math.abs(keys.find(a=>a.s==='⋔')?.x-keys.find(a=>a.s==='━')?.x)*.19||0);
+      const dx=k.x-seen.pilot.x;
+      if(Math.abs(dx)<radius)return;
+      const duration=Math.min(800,Math.max(95,Math.abs(dx)*1700/(innerWidth>innerHeight?365:innerWidth)));
+      return [dx>0?pad.right:pad.left,'align under symbol',null,duration];
+     }
      const slot=Math.round(((k.x-innerWidth/2)/innerWidth)*3.4);
      if((mem.aim||0)===slot)return;
      const steps=slot-(mem.aim||0);mem.aim=slot;
@@ -264,6 +280,7 @@ function decide(id,seen,mem,legacy){
    if(['rayo','capsulas','modulo','campanas','escuadron','aviones','defensor','neon'].includes(id))
     return [travel(pick([.46,.58,.69,.5,.32,.4]),.63),'steer'];
    if(id==='zona')return [travel(.5,.48),'core'];
+   if(id==='piramide'&&pad.act)return [pad.act,'diamond'];
    if(['calle','piramide'].includes(id)&&pad.up)return [pad.up,'advance'];
    if(id==='ladrillos'||id==='honda')return [travel(pick([.5,.37,.52,.66]),.42),'aim'];
    if(id==='flipper')return [travel(pick([.32,.68]),.84),'flip'];
@@ -325,7 +342,7 @@ async function run(b){
   let terminal=false,shot=false,lastProgress='',lastTap=0;
   const saved=new Set();
   while(Date.now()-start<+(env.SECONDS||160)*1000){
-   await p.waitForTimeout(id==='vuelo'?230:550);
+   await p.waitForTimeout(id==='vuelo'?135:550);
    if(await p.evaluate(()=>document.body.dataset.screen==='result')){terminal=true;break}
    const t=+(0.001*(Date.now()-start)).toFixed(2);
    if(t<1.7)continue;
