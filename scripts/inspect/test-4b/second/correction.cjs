@@ -1,5 +1,5 @@
 // Compare ordinary misses and hits on the very same board.
-// Only the label shown in [data-ask] and the previously recorded picture layout
+// Only the label shown in [data-ask] and the recorded picture layout
 // determine the tap. Do not continue when a target has moved or changed.
 const {launch,visit,fixture,sleep,boot,save,shot,state,reload,size}=require('./core.cjs')
 const {spots}=require('../cue.cjs')
@@ -22,7 +22,8 @@ async function view(p){
  r.start=await view(p)
  if(r.start.ask[0]!=='derecha')throw Error('different visible prompt')
  if(rows.length===0)await shot(p,'askBefore')
- await p.touchscreen.tap(...spots[bad])
+ // "derecha" stands on the right (spots[1]) since 29 Dec 2026; the layout recorded before had it on the left.
+ await p.touchscreen.tap(...spots[1-bad])
  if(bad){
  await p.locator('[data-solution]').waitFor({timeout:4700})
  r.when=await view(p)
@@ -34,7 +35,7 @@ async function view(p){
  await sleep(p,1250);r.late=await view(p)
  if(!rows.length)await shot(p,'askLost')
  if(bad){
- await p.touchscreen.tap(...spots[0]);await sleep(p,1400);r.retry=await view(p)
+ await p.touchscreen.tap(...spots[1]);await sleep(p,1400);r.retry=await view(p)
  if(!rows.length)await shot(p,'askBack')
  }
  await reload(p);r.reopen=await state(p)

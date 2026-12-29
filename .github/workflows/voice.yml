@@ -7,7 +7,7 @@ on:
   push:
     paths: ["scripts/voice-f5/to-record.json"]
 permissions: { contents: read }
-concurrency: { group: "voice-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "voice-${{ github.ref }}", cancel-in-progress: false } # a run takes an hour: a second push waits, it does not throw the first one away
 jobs:
   record:
     runs-on: ubuntu-latest
