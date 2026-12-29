@@ -170,6 +170,12 @@ async function sweep(key){
    if(await tap('[data-collected]',true))await shot('collectionlisten')
    await tap('[data-album-prev]',true);await shot('albumprev')
    await open('rest');await open('letter');await open('picker')
+   if(key==='B'){
+     await hub()
+     await open('rest',null,'restclear',3300)
+     await open('letter',null,'letterclear',3200)
+     await open('picker',null,'pickerclear',3200)
+   }
   })
   await block('rewards',async()=>{
    await hub()
@@ -182,7 +188,13 @@ async function sweep(key){
    await tap('[aria-label=Abrir]');await shot('inside',800)
    await tap('[data-stage=chest] button:has-text("Genial")')
    await hub();await open('gate');await open('palace',null,'castle',1000)
-   for(const v of ['forge','food','view','wonders','cards','exit'])await open('palace',v,'palace-'+v,550)
+   for(const v of ['forge','food','view','wonders','cards','exit']){
+    await open('palace',v,'palace-'+v,330)
+    if(key!=='S'){
+     await p.evaluate(()=>{const s=__quest.scene();for(let i=0;i<210&&document.body.dataset.screen==='palace';i++)s.update(.05)})
+     await shot('palace-dest-'+v,500)
+    }
+   }
    await hub()
    for(const id of await p.evaluate(()=>__quest.villages.map(v=>v.id))){
     await open('village',id,'village-'+id,440);await tap('[aria-label="Salir de la aldea"]')
@@ -197,6 +209,17 @@ async function sweep(key){
    }
    if(!global.pin)global.pin=Math.floor(Math.random()*9000)+1000
    await digits(global.pin);await shot('parents')
+   if(key!=='S'){
+     for(let j=0;j<3;j++){
+      const el=p.locator('button:has-text("Listo")').last()
+      if(!await el.count())break
+      await p.evaluate(i=>{
+        const b=[...document.querySelectorAll('button')],k=b.findIndex(x=>x.hasAttribute('data-keep'))
+        if(k>=3){const e=b[k-3+i];if(e&&!e.hasAttribute('data-keep')&&!e.textContent.includes('Borrar'))e.click()}
+      },j)
+     }
+     await shot('parent-changes')
+   }
    for(const t of ['Borrar progreso','Borrar todo']){
      if(await tap('button:has-text("'+t+'")')){
        await shot(t.endsWith('todo')?'confirm-all':'confirm-one');await tap('dialog button:has-text("Volver")')
@@ -205,7 +228,7 @@ async function sweep(key){
    await shot('cancel')
    await p.evaluate(()=>{__quest.copyNow()})
    await tap('[data-keep=page]');await shot('copies')
-   if(await tap('[data-copy] button',true)){await shot('restore');await tap('button:text-is("No")')}
+   if(await tap('[data-copy] button',true)){await shot('restore');await tap('[data-keep=yes] + button')}
    await open('parent',null,'pin')
    await digits('0000');await shot('pin-error')
    await tap('[data-key="?"]');await shot('reset')
