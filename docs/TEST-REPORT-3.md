@@ -156,3 +156,20 @@ Ten exits. Same driver, shared sources and frame legend.
 40. R0–4 pale gold on gold makes the progress line and coins harder to read than in 13 or 17. Deepen the sky behind the line. Gate composition is a strong payoff.
 
 **Sweep reconciliation.** 40/40 exits each way. 564 tiles including five base sections for each path both ways, four mirror views, 80 first questions and 80 gates. All observed room markers had corresponding frames. Same seed means **880 matched choices, zero deliberate word misses** despite the configured sideways slip chance. Jump-omission counters 159 upright and 157 sideways. The 19 six-second cue gaps were on 3, 4, 8, 10, 13, 15. They resolved. Gaps in the cue log alone do not establish deadlocks. All 160 camp registrations logged. Reproduce aggregate with summarize.py.
+
+### Ten paths to improve first
+
+Relative to 6's amber library, 13's hill silhouettes, 17's torch-lit foreground and 39's destination on the horizon, these lose more clarity to staging or controls. Numbers and section IDs refer directly to the sheets above. Each preferred option can use existing art and needs layout, timing, rendering or interaction work. Neither a new recording nor a replacement scene is necessary.
+
+|Priority and repro|Why this matters|Preferred change using current assets|Second option|Third option|
+|---|---|---|---|---|
+|1 • 1 R0, blind 034–047|The very first hold stops a tapper.|Practice moving one whole lane on a sustained press in the lesson.|Animate a held thumb on the stalled pad.|Move one lane on a tap.|
+|2 • 10 R4 landscape|Key covers the number being sought.|Reserve the right corner outside the playable lane.|Float the numeral over the object.|Relocate the key beside lives.|
+|3 • 33 R3 landscape|A person loses the head and part of a robe to framing.|Lead the camera vertically to the upper shelf.|Lower the upper platform with its character.|Use an offscreen portrait when relevant.|
+|4 • 23 first choice|An arrow suggests jumping even on the competing picture.|Pair jumping with a different pose without an up arrow.|Crop a tighter action silhouette from the sprite.|Delay the competing movement picture until a later round.|
+|5 • 2 R2–3|The landing vanishes against water while the child is steering.|Outline just the safe edge.|Reduce foreground water contrast.|Raise the splash above the feet.|
+|6 • 18 R1–4|Repeated bursts hide the active lane.|Draw the hero after the burst.|Shorten the effect.|Move the effect to the counter.|
+|7 • 4 R1 and R4|Red slash competes with steering and tint.|Keep the pose visible inside an edge flash.|Use a short recoil.|Confine the flash to the lost heart.|
+|8 • 28 R0–4|Center channel reads as air between two paths.|Carry a center seam to the horizon.|Add repeating footprints.|Place a coin at each safe transition.|
+|9 • 8 R3–4|Text and multiple active props compete during waiting.|Settle all except the active prop.|Pulse a small hourglass.|Tie the hand to a shrinking timer.|
+|10 • 40 R0–4|Gold progress disappears against bright sky on the longest-awaited approach.|Put a dark plate behind the progress rail.|Cool the distant layer.|Outline checkpoints and coins individually.|
