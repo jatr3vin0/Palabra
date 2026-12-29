@@ -4,6 +4,7 @@
  * thing added here. A few extra A0 words (colours, animals, numbers) are
  * authored below in plain, certain Spanish.
  */
+import { cues } from "./labels";
 import packs from "~/content/packs/a0-packs.json";
 import cur from "./data/curriculum.json";
 import picsJson from "./data/pics.json";
@@ -156,8 +157,9 @@ const UNCLEAR = new Set((unclear as string).split("\n"));
 const LISTED: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  const enFull = r.es === "este" ? "east" : /!$/.test(r.en) ? r.en : o?.en ?? r.en, /* an order is explained as an order: "abre" = "open!" */
-    en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
+  const enFull = r.id==="carro" ? "car" : r.id==="castano" ? "brown (hair)" :
+    r.id==="yacer" ? "to lie, to be situated" : r.id==="biblia" ? "Bible" : r.es === "este" ? "east" : /!$/.test(r.en) ? r.en : o?.en ?? r.en, /* an order is explained as an order: "abre" = "open!" */
+    en = cues[r.id] ?? shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
   const em = o?.emoji || r.emoji || "";
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : UNCLEAR.has(`${o?.es ?? r.es}|${em}`) ? "" : em, cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
@@ -179,7 +181,7 @@ export const ALL_WORDS: Word[] = LISTED.filter((w) => {
 const PLAIN = new Map<string, string>(), plain = (es: string): string => es.toLowerCase().replace(/^(el|la|los|las|un|una) /, "").replace(/[¡!¿?.]/g, "").trim();
 for (const w of ALL_WORDS) if (w.emoji && (!PLAIN.has(plain(w.es)) || isOwn(w.emoji))) PLAIN.set(plain(w.es), w.emoji);
 /** The picture of a Spanish word wherever it is written (villages, phrases): the same painting as in the games. */
-export const pictureOf = (es: string, old = ""): string => PLAIN.get(plain(es)) ?? old;
+export const pictureOf = (es: string, old = ""): string => SPELLED.get(es)?.emoji || SPELLED.get(es.toLowerCase())?.emoji || PLAIN.get(plain(es)) || old;
 const PHRASE_PIC: Record<string, string> = { "ph-dios-amor": "amor", "ph-casa-blanca": "casa", "ph-tengo-pan": "pan", "ph-luz-buena": "luz", "ph-me-llamo": "me llamo", "ph-buenos-dias": "buenos días", "ph-tengo-agua": "agua", "ph-gracias-dios": "gracias", "ph-peregrino": "peregrino", "ph-camino-largo": "camino" };
 for (const p of PHRASES) p.emoji ??= pictureOf(PHRASE_PIC[p.id] ?? "");
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */

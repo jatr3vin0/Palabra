@@ -1,0 +1,100 @@
+[
+ {
+  "level": 1,
+  "linked": 45,
+  "charges": 45,
+  "changed": [],
+  "collisions": [
+   "A1-3",
+   "A1-45",
+   "A1-46"
+  ],
+  "mismatched": [],
+  "aliases": [
+   "la fuente",
+   "perdón",
+   "pueblo"
+  ],
+  "minutesLearnedBeltStrong": [
+   [
+    7,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    1,
+    1,
+    0
+   ],
+   [
+    9,
+    1,
+    1,
+    0
+   ],
+   [
+    10,
+    1,
+    1,
+    0
+   ],
+   [
+    11,
+    1,
+    1,
+    0
+   ]
+  ]
+ },
+ {
+  "level": 10,
+  "linked": 45,
+  "charges": 45,
+  "changed": [],
+  "collisions": [
+   "A1-3",
+   "A1-45",
+   "A1-46"
+  ],
+  "mismatched": [],
+  "aliases": [
+   "la fuente",
+   "perdón",
+   "pueblo"
+  ],
+  "minutesLearnedBeltStrong": [
+   [
+    7,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    1,
+    1,
+    0
+   ],
+   [
+    9,
+    1,
+    1,
+    0
+   ],
+   [
+    10,
+    1,
+    1,
+    0
+   ],
+   [
+    11,
+    1,
+    1,
+    0
+   ]
+  ]
+ }
+]

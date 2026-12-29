@@ -1,0 +1,46 @@
+line	token	ID	gloss	noSentence	miss	hint	clean	repeat	pieces
+Agáchate bajo el tronco.	bajo	bajo_2	short (in height)	0	0	0	1	1	Agáchate=duck / bajo el tronco.=under the trunk
+Cuenta hasta diez.	cuenta	cuenta	bill, account	0	0	0	1	1	Cuenta=count / hasta diez.=up to ten
+Tira el dado.	tira	tira	strip	0	0	0	1	1	Tira=pull / el dado.=the die
+Juego con mi balero.	juego	juego	game	0	0	0	1	1	Juego=game / con mi balero.=with my cup-and-ball toy
+El cuarto lleva mucho tiempo vacío.	lleva	lleva	carry it!	0	0	0	1	1	El cuarto=the room / lleva=carry / mucho=a lot / tiempo=time / vacío.=empty
+El cuarto lleva mucho tiempo vacío.	tiempo	tiempo	weather	0	0	0	1	1	El cuarto=the room / lleva=carry / mucho=a lot / tiempo=time / vacío.=empty
+Era solo cuestión de tiempo.	tiempo	tiempo	weather	0	0	0	1	1	Era=it was / solo=alone / cuestión=question / de tiempo.=of time
+Es mi trabajo de tiempo completo.	tiempo	tiempo	weather	0	0	0	1	1	Es=is / mi trabajo=my work / de tiempo=of time / completo.=complete
+Desayuno chilaquiles con huevo.	desayuno	desayuno	breakfast	0	0	0	1	1	Desayuno=breakfast / chilaquiles=tortilla chips in salsa / con huevo.=with egg
+¿Quién compra este tipo de arte?	compra	compra	purchase	0	0	0	1	1	¿Quién=who / compra=buy / este tipo=this type / de arte?=of art
+Mi tío toca el acordeón.	toca	toca	touch!	0	0	0	1	1	Mi tío=my uncle / toca=touch / el acordeón.=the accordion
+Ella toca el clarinete.	toca	toca	touch!	0	0	0	1	1	Ella=she / toca=touch / el clarinete.=the clarinet
+¿Dónde pago el gas?	pago	pago	payment	0	0	0	1	1	¿Dónde=where / pago=payment / el gas?=the gas
+Tu agujeta está suelta.	suelta	suelta	let go!	0	0	0	1	1	Tu agujeta=your shoelace / está=is / suelta.=let go of
+No hay lugar como el hogar.	como	como	I eat	0	0	0	1	1	No hay=no there is / lugar=place / como el hogar.=like the home
+El amor es como el oxígeno.	como	como	I eat	0	0	0	1	1	El amor=the love / es=is / como el oxígeno.=like the oxygen
+Marca mi número.	marca	marca	brand, mark	0	0	0	1	1	Marca=mark / mi número.=my number
+El viernes recibo mi paga.	recibo	recibo	receipt	0	0	0	1	1	El viernes=the Friday / recibo=receipt / mi paga.=my pay
+Mi mamá cocina el chayote.	cocina	cocina	kitchen	0	0	0	1	1	Mi mamá=my mom / cocina=kitchen / el chayote.=the chayote squash
+Mi papá cocina con mandil.	cocina	cocina	kitchen	0	0	0	1	1	Mi papá=my dad / cocina=kitchen / con mandil.=with apron
+No quiero que entre en pánico.	entre	entre	between	0	0	0	1	1	No quiero=no I want / que entre en pánico.=that between in panic
+Este tamal está muy rico.	rico	rico	rich	0	0	0	1	1	Este tamal=this tamale / está=is / muy rico.=very rich
+Prueba esta salsa.	prueba	prueba	test, proof	0	0	0	1	1	Prueba=test / esta salsa.=this sauce
+El vaquero lanza su lazo.	lanza	lanza	spear	0	0	0	1	1	El vaquero=the cowboy / lanza=throw / su lazo.=its lasso
+El géiser lanza agua caliente.	lanza	lanza	spear	0	0	0	1	1	El géiser=the geyser / lanza=throw / agua=water / caliente.=hot
+El pez dorado está vivo.	vivo	vivo	I live	0	0	0	1	1	El pez=the fish / dorado=golden / está=is / vivo.=I live
+Suelo tomar postre después de cenar.	suelo	suelo	floor	0	0	0	1	1	Suelo=floor / tomar=to take / postre=dessert / después=after / de cenar.=of eat dinner
+Por favor, paga al cajero.	paga	paga	pay, wages	0	0	0	1	1	Por favor,=please / paga=pay / al cajero.=the cashier
+Este delgado libro es mío.	este	este	east	0	0	0	1	1	Este delgado=this thin / libro=book / es=is / mío.=mine
+Este juego es difícil.	este	este	east	0	0	0	1	1	Este juego=this game / es=is / difícil.=difficult
+Este muro está muy frío.	este	este	east	0	0	0	1	1	Este muro=this wall / está=is / muy frío.=very cold
+Este pan es barato.	este	este	east	0	0	0	1	1	Este pan=this bread / es=is / barato.=cheap
+¿Quién compra este tipo de arte?	este	este	east	0	0	0	1	1	¿Quién=who / compra=buy / este tipo=this type / de arte?=of art
+Este café está demasiado amargo.	este	este	east	0	0	0	1	1	Este café=this coffee / está=is / demasiado=too much / amargo.=bitter
+Este libro es muy pesado.	este	este	east	0	0	0	1	1	Este libro=this book / es=is / muy pesado.=very heavy
+Este problema es de gran importancia.	este	este	east	0	0	0	1	1	Este problema=this problem / es=is / de gran=of great / importancia.=importance
+Este tamal está muy rico.	este	este	east	0	0	0	1	1	Este tamal=this tamale / está=is / muy rico.=very rich
+Este whisky es muy fuerte.	este	este	east	0	0	0	1	1	Este whisky=this whisky / es=is / muy fuerte.=very strong
+Este libro es muy grueso.	este	este	east	0	0	0	1	1	Este libro=this book / es=is / muy grueso.=very thick
+Este panqué es de plátano.	este	este	east	0	0	0	1	1	Este panqué=this muffin / es=is / de plátano.=of banana
+Este colchón es muy duro.	este	este	east	0	0	0	1	1	Este colchón=this mattress / es=is / muy duro.=very hard
+Este suéter verde es muy bonito.	este	este	east	0	0	0	1	1	Este suéter=this sweater / verde=green / es=is / muy bonito.=very pretty
+En este edificio no vive nadie.	este	este	east	0	0	0	1	1	En este edificio=in this building / no vive=no live / nadie.=nobody
+Es seguro patinar en este lago.	este	este	east	0	0	0	1	1	Es=is / seguro=safe / patinar=to skate / en este lago.=in this lake
+Este es mi escondite secreto.	este	este	east	0	0	0	1	1	Este es=this is / mi escondite=my hiding place / secreto.=secret

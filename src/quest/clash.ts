@@ -17,6 +17,11 @@ const FRAME = new Set([..."❓❗⏪⏩➡⬅⬆⬇↩↪➕✅❌🚫📅📆�
 const signs = (e: string): Set<string> => new Set([...e.replace(/[\u{1F3FB}-\u{1F3FF}\uFE0F\u20E3\u200D♀♂]/gu, "")].filter((c) => !FRAME.has(c)));
 /** Whole → parts: the picture of a part is a right answer for the whole. */
 const COVERS: Record<string, string[]> = {
+  "dar la mano": ["conocer","mucho gusto","saludar","saludo"],
+  "castaño": ["pelo","cabello","rubio","morena","moreno"],
+  paga: ["salario","pago","pagar","calendario","dinero"],
+  docena: ["huevo","doce"], quinto: ["quinta","niño","cinco"], quinta: ["niña","cinco"],
+  duplicar: ["doble","helado"], doble: ["helado"], terrible: ["horrible"],
   gracias: ["muchas gracias"], perdón: ["lo siento", "disculpe", "pedir perdón"], "lo siento": ["disculpe"], adiós: ["hasta luego", "hasta mañana"], "hasta luego": ["hasta mañana"],
   hola: ["buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
  

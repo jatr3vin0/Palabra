@@ -4,6 +4,7 @@
  * a list written by hand). The help fades by itself: the first three times a piece comes by, picture + Spanish + English; then picture + Spanish; then Spanish alone.
  * For a beginner a line with too much that is new is not spoken whole: he hears the order ("¡Salta!") and sees the rest as pictures. One rule for the 40 roads and the 55 games.
  */
+import { contextualForm } from "./context";
 import raw from "./data/gloss.json";
 import { commit, rec, route, S } from "./store";
 import { ALL_WORDS, sentenceOf, SPELLED, type Word } from "./words";
@@ -35,7 +36,13 @@ const JOINS = new Set(["frente a", "frente al", "por encima", "por debajo", "dad
 const SALT: Entry = ["salt", "sal"], FOLLOW: Entry = ["follow", "sigue", 1], FOR: Entry = ["for", ""];
 /** The same letters, another meaning: "añade sal" / "sal por la puerta", "sigue recto" / "sigue la senda", "para tomar" / "para el ojo". */
 function sense(k: string, before: string, after: string): Entry | undefined {
-  if (k === "sal" && /^(añade|la|de|con)$/.test(before)) return SALT;
+  if (k === "sal" && /^(añade|la|de|con|más|menos|poca|mucha|sin)$/.test(before)) return SALT;
+  if (k === "nada" && (/^(hay|significa|pierde|soy|sé|para|a|hace)$/.test(before) || /^(es |más |hemos )/.test(after))) return ["nothing", "nada"];
+  if (k === "vino" && /^(ayer|anoche|hoy)( |$)/.test(after)) return ["came","venir"];
+  if (k === "llama" && before === "la" && /^(come|camina|escupe|pasta)( |$)/.test(after)) return ["llama",""];
+  if (k === "banco" && /^(presta|cobra|paga)( |$)/.test(after)) return ["bank",""];
+  if (k === "sobre" && /^(el|un|ese|mi)$/.test(before)) return ["envelope",""];
+  if (k === "sobre" && /^(la mesa|la cama|la pared)( |$)/.test(after)) return ["on",""];
   if (k === "sigue" && after && !/^(adelante|recto|hasta|hacia|por|a la (izquierda|derecha))\b/.test(after)) return FOLLOW;
   if (k === "para" && !(G[after.split(" ")[0]]?.[0] ?? "").startsWith("to ")) return FOR;
   if (k === "baja" && /\b(globo|palanca|palancas|segundo)\b/.test(after)) return ["lower", "baja", 1];
@@ -85,13 +92,31 @@ export function pieces(line: string): Piece[] {
   if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const [word, pic] = look(w), k = key(es); return { es, en, pic, word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
   const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean), mine = aboutOf(line);
   const meant = (k: string, i: number, after: string): Entry | undefined => {
+    if (k === "sé" && (key(toks[i-1] ?? "") === "no" || after.startsWith("que "))) return ["I know", ""];
+    if (k === "sobre" && /^(eso|vampiros|el ballet|su nuevo)( |$)/.test(after)) return ["about",""];
     const me = mine?.get(k); if (me && !/!/.test(me.en)) return [me.en.split(/[;,/(]/)[0].replace(/^(the|a|an) /, "").trim(), me.es];
     return mine && ROAD.has(k) ? own(k) ?? G[k] : sense(k, i ? key(toks[i - 1]) : "", after);
   };
   let es: string[] = [], en: string[] = [];
   const close = (k: string, [word, pic]: [Word | undefined, string], order: boolean, next = "") => {
     const said = es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim(); if (SHOWN[said]) [word, pic] = look(SHOWN[said]);
-    const e = PIECE[said]?.replace(next && !JOIN.has(next) && !G[next]?.[2] ? / one$/ : /$^/, "") ?? english(en.filter(Boolean).join(" "));
+    const form = contextualForm(line,k);
+    if (form) {
+      const meaning = said === "en carro" && form.en === "cart" ? "by cart" : [...en.slice(0,-1),form.en].join(" ").trim();
+      out.push({ es:es.join(" "), en:meaning, pic:form.emoji, word:form, order:false, key:form.id });
+      es=[]; en=[]; return;
+    }
+    const idiom = said === "la llama" && /la llama (come|camina|escupe|pasta)/i.test(line) ? "the llama" :
+      said === "me siento" && /me siento en /i.test(line) ? "I sit" :
+      said === "que entre en pánico" ? "to panic" :
+      said === "por el este" ? "in the east" :
+      said === "no sé" ? "I don't know" : said === "se llama" ? "is called" :
+      said === "de nada" && /sirve de nada/i.test(line) ? "at all" :
+      said === "no sirve" && /sirve de nada/i.test(line) ? "is no use" :
+      said === "no hay" ? (next === "nada" ? "there is" : "there is no") : said === "sobre eso" ? "about that" :
+      said === "sobre vampiros" ? "about vampires" : said === "sobre su nuevo" ? "about their new" : "";
+    if (idiom) { word=undefined; pic=""; order=false; }
+    const e = idiom || (said === "nada" && /no sé nada/i.test(line) ? "anything" : PIECE[said]?.replace(next && !JOIN.has(next) && !G[next]?.[2] ? / one$/ : /$^/, "") ?? english(en.filter(Boolean).join(" ")));
     out.push({ es: es.join(" "), en: e, pic, word, order, key: k }); es = []; en = [];
   };
   for (let i = 0; i < toks.length; i++) {

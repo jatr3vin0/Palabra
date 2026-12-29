@@ -1,0 +1,1646 @@
+{
+ "candidateUpperBound": 326,
+ "eligible": 322,
+ "cycle": null,
+ "seen": 183,
+ "attempts": 1015,
+ "max": 9,
+ "history": [
+  [
+   "Yo tengo pan",
+   "Yo tengo agua",
+   "Dios es amor",
+   "Gracias Dios mío",
+   "El camino es largo",
+   "Sí, quiero agua.",
+   "Cruza el puente."
+  ],
+  [
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Mira al gato."
+  ],
+  [
+   "Sigue el camino.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "El perro está fuera."
+  ],
+  [
+   "Dios es amor.",
+   "El cielo está limpio hoy.",
+   "El pájaro vuela.",
+   "Saluda a tu amigo.",
+   "El coche es rojo."
+  ],
+  [
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida.",
+   "Ven a mi casa.",
+   "El babero está sucio."
+  ],
+  [
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "Quiero agua, por favor.",
+   "Ahora vamos a comenzar el juego."
+  ],
+  [
+   "Mi abuelo es muy bueno.",
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Cuenta hasta diez."
+  ],
+  [
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital.",
+   "El flan tiene caramelo.",
+   "Tira el dado."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "El avestruz corre muy rápido.",
+   "Aquí tienes mi número de teléfono.",
+   "¿Qué es esto?"
+  ],
+  [
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "¿Dónde está su gorra?"
+  ],
+  [
+   "Ya es muy tarde.",
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "El profesor está con el director."
+  ],
+  [
+   "El martes voy al mercado.",
+   "El tomate es rojo.",
+   "Esta papa está muy caliente.",
+   "El limón es muy ácido.",
+   "El cocido está muy caliente."
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "Mi hermano es bajo.",
+   "El cuarto lleva mucho tiempo vacío.",
+   "Mi hermano es veterinario."
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "Ella tiene más de veinte años.",
+   "¿Cuánto cuesta esto?"
+  ],
+  [
+   "¿Cuándo es tu cumpleaños?",
+   "No hay nada en el refrigerador.",
+   "¿A qué hora vas al mercado?"
+  ],
+  [
+   "Es imposible vivir en esa isla.",
+   "Desayuno chilaquiles con huevo.",
+   "Sigue recto por esta calle."
+  ],
+  [
+   "Ella vive muy cerca de aquí.",
+   "Su hija tiene dolor de estómago.",
+   "¿Dónde está el abrelatas?",
+   "¿Dónde está su gorra?"
+  ],
+  [
+   "Nuestro perro es blanco.",
+   "Yo tampoco tengo hambre.",
+   "No quiero romper el vaso.",
+   "El perro está muy flaco."
+  ],
+  [
+   "Mi gato está gordo.",
+   "Este juego es difícil.",
+   "El soldado es muy valiente.",
+   "Tengo sed, quiero agua."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "Es su problema, no el mío.",
+   "El pájaro está en su nido.",
+   "El conejo come lechuga."
+  ],
+  [
+   "No hay humo sin fuego.",
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "Voy en metro."
+  ],
+  [
+   "El potro está con su mamá.",
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano."
+  ],
+  [
+   "Hoy es mi cumpleaños.",
+   "Mi camisa es azul claro.",
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer."
+  ],
+  [
+   "Jugamos contra el otro equipo.",
+   "Dios es santo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "Es igual para todo el mundo."
+  ],
+  [
+   "Cada día él dice algo diferente.",
+   "¿Quién compra este tipo de arte?",
+   "Hay falta de agua."
+  ],
+  [
+   "El plan no va a funcionar.",
+   "Sigue el ejemplo de tu hermana.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión."
+  ],
+  [
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Ahí es donde está el problema.",
+   "Es el jefe de mi departamento.",
+   "Ahí está el faro."
+  ],
+  [
+   "Mi hermano menor tiene seis años.",
+   "Mi tío toca el acordeón.",
+   "Ella toca el clarinete.",
+   "Voy a acompañar a mi abuela."
+  ],
+  [
+   "El trombón es de metal.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela.",
+   "Marca mi número."
+  ],
+  [
+   "Ella está a punto de partir.",
+   "Voy a ordenar mi cuarto.",
+   "¿Dónde pago el gas?",
+   "Voy a limpiar mi cuarto.",
+   "¿Dónde está el abrelatas?"
+  ],
+  [
+   "Esto es para uso interno.",
+   "Tu agujeta está suelta.",
+   "Esto no es natural.",
+   "No hay lugar como el hogar."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Esta novela es difícil de entender.",
+   "El bebé toma su biberón."
+  ],
+  [
+   "El barco va por el canal.",
+   "El león va a atacar.",
+   "Tienes que firmar con tu nombre.",
+   "Respeto tu religión."
+  ],
+  [
+   "Ella casi llegó tarde al colegio.",
+   "Era solo cuestión de tiempo.",
+   "¿Eres el dueño de esta casa?"
+  ],
+  [
+   "El cliente no siempre tiene razón.",
+   "Ese chico tiene el pelo negro.",
+   "El bebé camina con su andadera."
+  ],
+  [
+   "Mi tía es poeta.",
+   "El edredón es muy suave.",
+   "Ese puente es todo menos seguro.",
+   "¿Es fácil de instalar?"
+  ],
+  [
+   "Ella está en cama con fiebre.",
+   "Baja el volumen, por favor.",
+   "Está orgulloso de su colección."
+  ],
+  [
+   "Es ilegal parar el carro ahí.",
+   "Esa no es mi firma.",
+   "El lago es profundo por aquí.",
+   "El hielo es sólido."
+  ],
+  [
+   "Yo tengo pan",
+   "Yo tengo agua",
+   "Dios es amor",
+   "Gracias Dios mío",
+   "¿A qué hora es el vuelo?",
+   "El amor es como el oxígeno."
+  ],
+  [
+   "El camino es largo",
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "Mi cinturón es blanco."
+  ],
+  [
+   "Mira esa montaña.",
+   "Mira al gato.",
+   "Cruza el puente.",
+   "Sigue el camino.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "El perro está fuera."
+  ],
+  [
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "El cielo está limpio hoy.",
+   "El pájaro vuela."
+  ],
+  [
+   "Saluda a tu amigo.",
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida."
+  ],
+  [
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "Quiero agua, por favor.",
+   "Eres muy observador.",
+   "Eres muy negativo."
+  ],
+  [
+   "Ahora vamos a comenzar el juego.",
+   "El coche es rojo.",
+   "Mi abuelo es muy bueno.",
+   "Cuenta hasta diez."
+  ],
+  [
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "El avestruz corre muy rápido.",
+   "Tira el dado.",
+   "Aquí tienes mi número de teléfono."
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "El vaso está roto."
+  ],
+  [
+   "¿Qué es esto?",
+   "Ya es muy tarde.",
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "Mi patrón es muy amable."
+  ],
+  [
+   "El martes voy al mercado.",
+   "El profesor está con el director.",
+   "El tomate es rojo.",
+   "Esta papa está muy caliente."
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "El limón es muy ácido.",
+   "Mi hermano es bajo.",
+   "¿Cuánto cuesta esto?"
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "El cuarto lleva mucho tiempo vacío.",
+   "¿Cuándo es tu cumpleaños?"
+  ],
+  [
+   "Ella tiene más de veinte años.",
+   "No hay nada en el refrigerador.",
+   "Desayuno chilaquiles con huevo."
+  ],
+  [
+   "¿Dónde está su gorra?",
+   "¿A qué hora vas al mercado?",
+   "Es imposible vivir en esa isla."
+  ],
+  [
+   "Ella vive muy cerca de aquí.",
+   "Sigue recto por esta calle.",
+   "Su hija tiene dolor de estómago."
+  ],
+  [
+   "Nuestro perro es blanco.",
+   "Yo tampoco tengo hambre.",
+   "No quiero romper el vaso.",
+   "El perro está muy flaco."
+  ],
+  [
+   "Mi gato está gordo.",
+   "Este juego es difícil.",
+   "El soldado es muy valiente.",
+   "Tengo sed, quiero agua."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "Es su problema, no el mío.",
+   "El pájaro está en su nido.",
+   "El conejo come lechuga."
+  ],
+  [
+   "No hay humo sin fuego.",
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "Voy en metro."
+  ],
+  [
+   "El potro está con su mamá.",
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano."
+  ],
+  [
+   "Hoy es mi cumpleaños.",
+   "Mi camisa es azul claro.",
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer."
+  ],
+  [
+   "Jugamos contra el otro equipo.",
+   "Dios es santo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "Es igual para todo el mundo."
+  ],
+  [
+   "Cada día él dice algo diferente.",
+   "¿Quién compra este tipo de arte?",
+   "Hay falta de agua."
+  ],
+  [
+   "El plan no va a funcionar.",
+   "Sigue el ejemplo de tu hermana.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión."
+  ],
+  [
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Ahí es donde está el problema.",
+   "Es el jefe de mi departamento.",
+   "Ahí está el faro."
+  ],
+  [
+   "Mi hermano menor tiene seis años.",
+   "Mi tío toca el acordeón.",
+   "Ella toca el clarinete.",
+   "Voy a acompañar a mi abuela."
+  ],
+  [
+   "El trombón es de metal.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela.",
+   "Marca mi número."
+  ],
+  [
+   "¿Dónde está el abrelatas?",
+   "Ella está a punto de partir.",
+   "Voy a ordenar mi cuarto.",
+   "¿Dónde pago el gas?",
+   "Voy a limpiar mi cuarto."
+  ],
+  [
+   "Esto es para uso interno.",
+   "Tu agujeta está suelta.",
+   "Esto no es natural.",
+   "No hay lugar como el hogar."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Esta novela es difícil de entender.",
+   "El bebé toma su biberón."
+  ],
+  [
+   "El barco va por el canal.",
+   "El león va a atacar.",
+   "Tienes que firmar con tu nombre.",
+   "Respeto tu religión."
+  ],
+  [
+   "Ella casi llegó tarde al colegio.",
+   "Era solo cuestión de tiempo.",
+   "¿Eres el dueño de esta casa?"
+  ],
+  [
+   "El cliente no siempre tiene razón.",
+   "Ese chico tiene el pelo negro.",
+   "El babero está sucio.",
+   "El pueblo no tiene electricidad."
+  ],
+  [
+   "Mi tía es poeta.",
+   "El bebé camina con su andadera.",
+   "El edredón es muy suave.",
+   "¿Es fácil de instalar?"
+  ],
+  [
+   "Yo tengo pan",
+   "Ella está en cama con fiebre.",
+   "Baja el volumen, por favor.",
+   "El eje está roto."
+  ],
+  [
+   "Yo tengo agua",
+   "Dios es amor",
+   "Gracias Dios mío",
+   "Ese puente es todo menos seguro.",
+   "Es peligroso cruzar ese viejo puente."
+  ],
+  [
+   "El camino es largo",
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "El hielo es sólido.",
+   "Quiero el ventilador."
+  ],
+  [
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Mira al gato.",
+   "Cruza el puente.",
+   "Sigue el camino.",
+   "Esa no es mi firma."
+  ],
+  [
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "El perro está fuera."
+  ],
+  [
+   "El cielo está limpio hoy.",
+   "El pájaro vuela.",
+   "Saluda a tu amigo.",
+   "El cuarto de baño está sucio.",
+   "El babero está sucio."
+  ],
+  [
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida.",
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Quiero el ventilador."
+  ],
+  [
+   "Tú eres mi amigo.",
+   "Quiero agua, por favor.",
+   "Ahora vamos a comenzar el juego.",
+   "Eres muy observador."
+  ],
+  [
+   "El coche es rojo.",
+   "Mi abuelo es muy bueno.",
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Mi abuelo está retirado."
+  ],
+  [
+   "Mi primo ya tiene cuatro años.",
+   "Cuenta hasta diez.",
+   "El enfermo está en el hospital.",
+   "Tira el dado."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "El avestruz corre muy rápido.",
+   "Aquí tienes mi número de teléfono.",
+   "¿Tienes licencia de caza?"
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "El vaso está roto."
+  ],
+  [
+   "¿Qué es esto?",
+   "Ya es muy tarde.",
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "Mi patrón es muy amable."
+  ],
+  [
+   "El martes voy al mercado.",
+   "El profesor está con el director.",
+   "El tomate es rojo.",
+   "Esta papa está muy caliente."
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "El limón es muy ácido.",
+   "Mi hermano es bajo.",
+   "¿Cuándo es tu cumpleaños?"
+  ],
+  [
+   "¿Dónde está su gorra?",
+   "El cuarto lleva mucho tiempo vacío.",
+   "Ella tiene más de veinte años."
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "No hay nada en el refrigerador.",
+   "¿Cuánto cuesta esto?",
+   "Tenemos que evacuar."
+  ],
+  [
+   "¿A qué hora vas al mercado?",
+   "Es imposible vivir en esa isla.",
+   "Desayuno chilaquiles con huevo."
+  ],
+  [
+   "Ella vive muy cerca de aquí.",
+   "Sigue recto por esta calle.",
+   "Su hija tiene dolor de estómago."
+  ],
+  [
+   "Nuestro perro es blanco.",
+   "Yo tampoco tengo hambre.",
+   "No quiero romper el vaso.",
+   "El perro está muy flaco."
+  ],
+  [
+   "Mi gato está gordo.",
+   "Este juego es difícil.",
+   "El soldado es muy valiente.",
+   "Tengo sed, quiero agua."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "Es su problema, no el mío.",
+   "El pájaro está en su nido.",
+   "El conejo come lechuga."
+  ],
+  [
+   "No hay humo sin fuego.",
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "Voy en metro."
+  ],
+  [
+   "El potro está con su mamá.",
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano."
+  ],
+  [
+   "Hoy es mi cumpleaños.",
+   "Mi camisa es azul claro.",
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer."
+  ],
+  [
+   "Jugamos contra el otro equipo.",
+   "Dios es santo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "Es igual para todo el mundo."
+  ],
+  [
+   "Cada día él dice algo diferente.",
+   "¿Quién compra este tipo de arte?",
+   "Hay falta de agua."
+  ],
+  [
+   "El plan no va a funcionar.",
+   "Sigue el ejemplo de tu hermana.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión."
+  ],
+  [
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Ahí es donde está el problema.",
+   "Es el jefe de mi departamento.",
+   "Ahí está el faro."
+  ],
+  [
+   "¿Dónde está el abrelatas?",
+   "Mi hermano menor tiene seis años.",
+   "Mi tío toca el acordeón.",
+   "Ella toca el clarinete.",
+   "Mi tío tiene bigote."
+  ],
+  [
+   "El trombón es de metal.",
+   "Voy a acompañar a mi abuela.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela."
+  ],
+  [
+   "Ella está a punto de partir.",
+   "Voy a ordenar mi cuarto.",
+   "¿Dónde pago el gas?",
+   "Marca mi número."
+  ],
+  [
+   "Esto es para uso interno.",
+   "Tu agujeta está suelta.",
+   "Esto no es natural.",
+   "No hay lugar como el hogar."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Esta novela es difícil de entender.",
+   "El bebé toma su biberón."
+  ],
+  [
+   "El barco va por el canal.",
+   "El león va a atacar.",
+   "Tienes que firmar con tu nombre.",
+   "Respeto tu religión."
+  ],
+  [
+   "Ella casi llegó tarde al colegio.",
+   "Era solo cuestión de tiempo.",
+   "¿Eres el dueño de esta casa?"
+  ],
+  [
+   "Yo tengo pan",
+   "El cliente no siempre tiene razón.",
+   "Ese chico tiene el pelo negro.",
+   "El pueblo no tiene electricidad.",
+   "Yo tengo agua"
+  ],
+  [
+   "Dios es amor",
+   "Gracias Dios mío",
+   "El bebé camina con su andadera.",
+   "El edredón es muy suave.",
+   "El vidrio es muy delicado."
+  ],
+  [
+   "El camino es largo",
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "Mi tía es poeta.",
+   "¿Es fácil de instalar?"
+  ],
+  [
+   "¡Muy bien, amigo!",
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Mira al gato.",
+   "El hielo es sólido."
+  ],
+  [
+   "Cruza el puente.",
+   "Sigue el camino.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "Ella está en cama con fiebre.",
+   "El eje está roto."
+  ],
+  [
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "El cielo está limpio hoy.",
+   "El pájaro vuela."
+  ],
+  [
+   "Saluda a tu amigo.",
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida."
+  ],
+  [
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "El perro está fuera.",
+   "El babero está sucio."
+  ],
+  [
+   "Quiero agua, por favor.",
+   "Ahora vamos a comenzar el juego.",
+   "El coche es rojo.",
+   "Baja el volumen, por favor.",
+   "Quiero el ventilador."
+  ],
+  [
+   "Mi abuelo es muy bueno.",
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Cuenta hasta diez."
+  ],
+  [
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital.",
+   "El avestruz corre muy rápido."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "Tira el dado.",
+   "Aquí tienes mi número de teléfono.",
+   "Es ilegal parar el carro ahí."
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "El vaso está roto."
+  ],
+  [
+   "¿Qué es esto?",
+   "Ya es muy tarde.",
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "Mi patrón es muy amable."
+  ],
+  [
+   "El martes voy al mercado.",
+   "El profesor está con el director.",
+   "El tomate es rojo.",
+   "Esta papa está muy caliente."
+  ],
+  [
+   "¿Dónde está su gorra?",
+   "¿Qué vas a hacer el viernes?",
+   "El limón es muy ácido.",
+   "El río es muy ancho."
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "Mi hermano es bajo.",
+   "El cuarto lleva mucho tiempo vacío."
+  ],
+  [
+   "Ella tiene más de veinte años.",
+   "No hay nada en el refrigerador.",
+   "¿Cuánto cuesta esto?"
+  ],
+  [
+   "¿Cuándo es tu cumpleaños?",
+   "¿A qué hora vas al mercado?",
+   "Es imposible vivir en esa isla.",
+   "¿Qué es esto?"
+  ],
+  [
+   "Desayuno chilaquiles con huevo.",
+   "Ella vive muy cerca de aquí.",
+   "Sigue recto por esta calle."
+  ],
+  [
+   "Nuestro perro es blanco.",
+   "Yo tampoco tengo hambre.",
+   "No quiero romper el vaso.",
+   "El perro está muy flaco."
+  ],
+  [
+   "Su hija tiene dolor de estómago.",
+   "Mi gato está gordo.",
+   "Tengo sed, quiero agua.",
+   "Está orgulloso de su colección."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "Este juego es difícil.",
+   "El soldado es muy valiente.",
+   "Es su problema, no el mío.",
+   "Este libro es muy pesado.",
+   "Este libro es muy grueso."
+  ],
+  [
+   "El pájaro está en su nido.",
+   "No hay humo sin fuego.",
+   "El conejo come lechuga.",
+   "Voy en metro."
+  ],
+  [
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "El potro está con su mamá.",
+   "Abre el refresco con el destapador."
+  ],
+  [
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano.",
+   "Hoy es mi cumpleaños.",
+   "Mi camisa es azul claro."
+  ],
+  [
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer.",
+   "Jugamos contra el otro equipo.",
+   "Voy a despedir a mi hermano."
+  ],
+  [
+   "Dios es santo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "¿Quién compra este tipo de arte?"
+  ],
+  [
+   "Cada día él dice algo diferente.",
+   "Sigue el ejemplo de tu hermana.",
+   "Hay falta de agua.",
+   "Sigue el camino."
+  ],
+  [
+   "¿Dónde está el abrelatas?",
+   "El plan no va a funcionar.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión.",
+   "¿Dónde va el acento?"
+  ],
+  [
+   "Es igual para todo el mundo.",
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Es el jefe de mi departamento."
+  ],
+  [
+   "Ahí es donde está el problema.",
+   "Mi tío toca el acordeón.",
+   "El trombón es de metal.",
+   "Esa no es mi firma."
+  ],
+  [
+   "Mi hermano menor tiene seis años.",
+   "Ella toca el clarinete.",
+   "Ella está a punto de partir."
+  ],
+  [
+   "Voy a acompañar a mi abuela.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela.",
+   "Esto es para uso interno."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Voy a ordenar mi cuarto.",
+   "Esta novela es difícil de entender.",
+   "Voy a limpiar mi cuarto."
+  ],
+  [
+   "¿Dónde pago el gas?",
+   "El barco va por el canal.",
+   "Tu agujeta está suelta.",
+   "El león va a atacar.",
+   "¿Dónde está el abrelatas?"
+  ],
+  [
+   "Yo tengo pan",
+   "Ella casi llegó tarde al colegio.",
+   "El bebé toma su biberón.",
+   "El petrolero llegó al puerto."
+  ],
+  [
+   "Yo tengo agua",
+   "Dios es amor",
+   "Esto no es natural.",
+   "No hay lugar como el hogar.",
+   "Esto es bastante sabroso."
+  ],
+  [
+   "Gracias Dios mío",
+   "El camino es largo",
+   "Tienes que firmar con tu nombre.",
+   "Respeto tu religión.",
+   "Respeto tu intimidad."
+  ],
+  [
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "El cliente no siempre tiene razón.",
+   "Quiero el ventilador."
+  ],
+  [
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Mira al gato.",
+   "Era solo cuestión de tiempo.",
+   "Marca mi número."
+  ],
+  [
+   "Cruza el puente.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "Ese chico tiene el pelo negro.",
+   "El pueblo no tiene electricidad."
+  ],
+  [
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "El cielo está limpio hoy.",
+   "El pájaro vuela."
+  ],
+  [
+   "Saluda a tu amigo.",
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida."
+  ],
+  [
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "El perro está fuera.",
+   "El babero está sucio."
+  ],
+  [
+   "Quiero agua, por favor.",
+   "Ahora vamos a comenzar el juego.",
+   "El coche es rojo.",
+   "Mi tía es poeta."
+  ],
+  [
+   "Mi abuelo es muy bueno.",
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Cuenta hasta diez."
+  ],
+  [
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital.",
+   "El avestruz corre muy rápido."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "Tira el dado.",
+   "Aquí tienes mi número de teléfono.",
+   "¿Eres el dueño de esta casa?"
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "El vaso está roto."
+  ],
+  [
+   "Ya es muy tarde.",
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "El edredón es muy suave."
+  ],
+  [
+   "¿Dónde está su gorra?",
+   "El martes voy al mercado.",
+   "El profesor está con el director.",
+   "El tomate es rojo.",
+   "¿Dónde está el abrelatas?"
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "Esta papa está muy caliente.",
+   "El limón es muy ácido.",
+   "El hielo es sólido."
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "Mi hermano es bajo.",
+   "El cuarto lleva mucho tiempo vacío."
+  ],
+  [
+   "Ella tiene más de veinte años.",
+   "No hay nada en el refrigerador.",
+   "¿Cuánto cuesta esto?"
+  ],
+  [
+   "¿Qué es esto?",
+   "¿Cuándo es tu cumpleaños?",
+   "¿A qué hora vas al mercado?",
+   "Es imposible vivir en esa isla."
+  ],
+  [
+   "Desayuno chilaquiles con huevo.",
+   "Ella vive muy cerca de aquí.",
+   "Sigue recto por esta calle."
+  ],
+  [
+   "Nuestro perro es blanco.",
+   "Yo tampoco tengo hambre.",
+   "No quiero romper el vaso.",
+   "El perro está muy flaco."
+  ],
+  [
+   "Su hija tiene dolor de estómago.",
+   "Mi gato está gordo.",
+   "Tengo sed, quiero agua.",
+   "Está orgulloso de su colección."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "Este juego es difícil.",
+   "El soldado es muy valiente.",
+   "Es su problema, no el mío.",
+   "Este libro es muy pesado.",
+   "Este libro es muy grueso."
+  ],
+  [
+   "El pájaro está en su nido.",
+   "No hay humo sin fuego.",
+   "El conejo come lechuga.",
+   "Voy en metro."
+  ],
+  [
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "El potro está con su mamá.",
+   "El bebé camina con su andadera."
+  ],
+  [
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano.",
+   "Hoy es mi cumpleaños.",
+   "Mi camisa es azul claro."
+  ],
+  [
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer.",
+   "Jugamos contra el otro equipo.",
+   "Voy a despedir a mi hermano."
+  ],
+  [
+   "Dios es santo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "¿Quién compra este tipo de arte?"
+  ],
+  [
+   "Sigue el camino.",
+   "Cada día él dice algo diferente.",
+   "Sigue el ejemplo de tu hermana.",
+   "Hay falta de agua."
+  ],
+  [
+   "El plan no va a funcionar.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión.",
+   "Baja el volumen, por favor."
+  ],
+  [
+   "Es igual para todo el mundo.",
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Es el jefe de mi departamento."
+  ],
+  [
+   "Ahí es donde está el problema.",
+   "Mi tío toca el acordeón.",
+   "El trombón es de metal.",
+   "Es ilegal parar el carro ahí."
+  ],
+  [
+   "Mi hermano menor tiene seis años.",
+   "Ella toca el clarinete.",
+   "Ella está a punto de partir."
+  ],
+  [
+   "Voy a acompañar a mi abuela.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela.",
+   "Esto es para uso interno."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Voy a ordenar mi cuarto.",
+   "Esta novela es difícil de entender.",
+   "Voy a limpiar mi cuarto."
+  ],
+  [
+   "Yo tengo pan",
+   "¿Dónde pago el gas?",
+   "El barco va por el canal.",
+   "Tu agujeta está suelta.",
+   "¿Dónde va el acento?"
+  ],
+  [
+   "Yo tengo agua",
+   "Dios es amor",
+   "El bebé toma su biberón.",
+   "Ese puente es todo menos seguro."
+  ],
+  [
+   "Gracias Dios mío",
+   "Ella casi llegó tarde al colegio.",
+   "No hay lugar como el hogar."
+  ],
+  [
+   "El camino es largo",
+   "Esto no es natural.",
+   "Tienes que firmar con tu nombre.",
+   "Respeto tu religión.",
+   "¡Esto es discriminación!"
+  ],
+  [
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "El león va a atacar.",
+   "Eres muy observador."
+  ],
+  [
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Mira al gato.",
+   "Era solo cuestión de tiempo.",
+   "¿Es fácil de instalar?"
+  ],
+  [
+   "Cruza el puente.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "El cliente no siempre tiene razón.",
+   "Marca mi número."
+  ],
+  [
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "El cielo está limpio hoy.",
+   "El eje está roto."
+  ],
+  [
+   "El pájaro vuela.",
+   "Saluda a tu amigo.",
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "El babero está sucio."
+  ],
+  [
+   "Eres el amor de mi vida.",
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "Eres muy negativo."
+  ],
+  [
+   "Quiero agua, por favor.",
+   "El perro está fuera.",
+   "Ahora vamos a comenzar el juego.",
+   "El coche es rojo."
+  ],
+  [
+   "Mi abuelo es muy bueno.",
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Cuenta hasta diez."
+  ],
+  [
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital.",
+   "El avestruz corre muy rápido."
+  ],
+  [
+   "Mi pantalón es azul.",
+   "Tira el dado.",
+   "Aquí tienes mi número de teléfono.",
+   "¿Eres el dueño de esta casa?"
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo.",
+   "El vaso está lleno de agua.",
+   "El vaso está roto."
+  ],
+  [
+   "Ya es muy tarde.",
+   "¿Dónde está su gorra?",
+   "Juego con mi balero.",
+   "Dos por siete es catorce."
+  ],
+  [
+   "El martes voy al mercado.",
+   "El profesor está con el director.",
+   "El tomate es rojo.",
+   "¿Dónde está el abrelatas?",
+   "El pastel está exquisito."
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "Esta papa está muy caliente.",
+   "El limón es muy ácido.",
+   "El edredón es muy suave."
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "Mi hermano es bajo.",
+   "El cuarto lleva mucho tiempo vacío."
+  ],
+  [
+   "¿Qué es esto?",
+   "¿Cuándo es tu cumpleaños?",
+   "No hay nada en el refrigerador.",
+   "¿Cuánto cuesta esto?",
+   "El hielo es sólido."
+  ],
+  [
+   "Ella tiene más de veinte años.",
+   "¿A qué hora vas al mercado?",
+   "Desayuno chilaquiles con huevo."
+  ],
+  [
+   "Es imposible vivir en esa isla.",
+   "Sigue recto por esta calle.",
+   "Nuestro perro es blanco.",
+   "Esa isla es territorio americano."
+  ],
+  [
+   "Ella vive muy cerca de aquí.",
+   "Su hija tiene dolor de estómago.",
+   "Yo tampoco tengo hambre.",
+   "Yo tengo pan"
+  ],
+  [
+   "No quiero romper el vaso.",
+   "Mi gato está gordo.",
+   "El perro está muy flaco.",
+   "Este juego es difícil."
+  ],
+  [
+   "Este delgado libro es mío.",
+   "El soldado es muy valiente.",
+   "Tengo sed, quiero agua.",
+   "Es su problema, no el mío."
+  ],
+  [
+   "El pájaro está en su nido.",
+   "No hay humo sin fuego.",
+   "El conejo come lechuga.",
+   "Voy en metro."
+  ],
+  [
+   "El mapache busca comida.",
+   "El hámster corre en su rueda.",
+   "El potro está con su mamá.",
+   "El bebé camina con su andadera."
+  ],
+  [
+   "Este muro está muy frío.",
+   "Este pan es barato.",
+   "Mi abuelo está muy sano.",
+   "Hoy es mi cumpleaños.",
+   "Mi tía es poeta.",
+   "Mi abuelo está retirado."
+  ],
+  [
+   "Mi camisa es azul claro.",
+   "Quiero presentar a mi hermano.",
+   "El trabajo está a medio hacer.",
+   "Dios es santo."
+  ],
+  [
+   "Sigue el camino.",
+   "Jugamos contra el otro equipo.",
+   "Todo está en orden.",
+   "Es el único en el mundo.",
+   "El dinero está en el pozo."
+  ],
+  [
+   "Cada día él dice algo diferente.",
+   "¿Quién compra este tipo de arte?",
+   "Hay falta de agua."
+  ],
+  [
+   "El plan no va a funcionar.",
+   "Sigue el ejemplo de tu hermana.",
+   "Quiero comer algo.",
+   "Quiero ver tu expresión."
+  ],
+  [
+   "Es igual para todo el mundo.",
+   "Esta es mi dirección.",
+   "Ahora es hora de celebrar.",
+   "Es el jefe de mi departamento."
+  ],
+  [
+   "Ahí es donde está el problema.",
+   "Mi tío toca el acordeón.",
+   "El trombón es de metal.",
+   "Es ilegal parar el carro ahí."
+  ],
+  [
+   "Mi hermano menor tiene seis años.",
+   "Ella toca el clarinete.",
+   "Ella está a punto de partir."
+  ],
+  [
+   "Voy a acompañar a mi abuela.",
+   "Yo respeto mucho a mi profesor.",
+   "Quiero visitar a mi abuela.",
+   "Esto es para uso interno."
+  ],
+  [
+   "Pues, ¿es todo por hoy?",
+   "Voy a ordenar mi cuarto.",
+   "Esta novela es difícil de entender.",
+   "Voy a limpiar mi cuarto."
+  ],
+  [
+   "Yo tengo agua",
+   "¿Dónde pago el gas?",
+   "El barco va por el canal.",
+   "Tu agujeta está suelta.",
+   "¿Dónde va el acento?"
+  ],
+  [
+   "Dios es amor",
+   "Gracias Dios mío",
+   "El bebé toma su biberón.",
+   "Ese puente es todo menos seguro.",
+   "Cruza el puente."
+  ],
+  [
+   "El camino es largo",
+   "Esto no es natural.",
+   "No hay lugar como el hogar.",
+   "Esa no es mi firma.",
+   "Esto es bastante sabroso."
+  ],
+  [
+   "Sí, quiero agua.",
+   "Agáchate bajo el tronco.",
+   "¡Muy bien, amigo!",
+   "Ella casi llegó tarde al colegio."
+  ],
+  [
+   "Mi cinturón es blanco.",
+   "Mira esa montaña.",
+   "Respeto tu religión.",
+   "El lago es profundo por aquí.",
+   "Respeto tu intimidad."
+  ],
+  [
+   "Mira al gato.",
+   "¡Cuidado con el perro!",
+   "El perro está abajo.",
+   "El león va a atacar.",
+   "Abre el refresco con el destapador."
+  ],
+  [
+   "El caracol es muy lento.",
+   "Disculpe, ¿dónde está el café?",
+   "Dios es amor.",
+   "Era solo cuestión de tiempo."
+  ],
+  [
+   "El cielo está limpio hoy.",
+   "El pájaro vuela.",
+   "Saluda a tu amigo.",
+   "Tienes que firmar con tu nombre."
+  ],
+  [
+   "El cuarto de baño está sucio.",
+   "Aquí está mi tarjeta.",
+   "Eres el amor de mi vida.",
+   "Marca mi número.",
+   "El babero está sucio."
+  ],
+  [
+   "Ven a mi casa.",
+   "Quiero mucho a mi familia.",
+   "Tú eres mi amigo.",
+   "Quiero agua, por favor.",
+   "Baja el volumen, por favor."
+  ],
+  [
+   "El perro está fuera.",
+   "Ahora vamos a comenzar el juego.",
+   "El coche es rojo.",
+   "Mi abuelo es muy bueno."
+  ],
+  [
+   "El pingüino vive en el hielo.",
+   "El hipopótamo está en el agua.",
+   "Mi primo ya tiene cuatro años.",
+   "El enfermo está en el hospital."
+  ],
+  [
+   "Cuenta hasta diez.",
+   "Mi pantalón es azul.",
+   "El avestruz corre muy rápido.",
+   "Tira el dado.",
+   "Mi patrón es muy amable."
+  ],
+  [
+   "El flan tiene caramelo.",
+   "Aquí tienes mi número de teléfono.",
+   "Tengo trabajo el miércoles.",
+   "Ella tiene el cabello largo."
+  ],
+  [
+   "El vaso está lleno de agua.",
+   "Ya es muy tarde.",
+   "¿Dónde está su gorra?",
+   "¿Es fácil de instalar?",
+   "El vaso está roto."
+  ],
+  [
+   "Juego con mi balero.",
+   "Dos por siete es catorce.",
+   "El martes voy al mercado.",
+   "El tomate es rojo."
+  ],
+  [
+   "¿Qué vas a hacer el viernes?",
+   "El profesor está con el director.",
+   "Esta papa está muy caliente.",
+   "¿Dónde está el abrelatas?"
+  ],
+  [
+   "Donde vivo, tenemos nieve en enero.",
+   "El limón es muy ácido.",
+   "Mi hermano es bajo.",
+   "El edredón es muy suave."
+  ],
+  [
+   "¿Qué es esto?",
+   "El cuarto lleva mucho tiempo vacío.",
+   "¿Cuándo es tu cumpleaños?",
+   "¿Cuánto cuesta esto?",
+   "El terreno es llano."
+  ],
+  [
+   "Ella tiene más de veinte años.",
+   "No hay nada en el refrigerador.",
+   "Desayuno chilaquiles con huevo."
+  ],
+  [
+   "¿A qué hora vas al mercado?",
+   "Es imposible vivir en esa isla.",
+   "Nuestro perro es blanco.",
+   "¿Qué es esto?"
+  ]
+ ],
+ "unseen": [
+  "El trabajo aquí es bien simple.",
+  "No hay nada romántico entre nosotros.",
+  "¿Tienes algo en particular que decir?",
+  "Ella ganó el concurso de belleza.",
+  "Es mi trabajo de tiempo completo.",
+  "El viernes recibo mi paga.",
+  "El griego es difícil de aprender.",
+  "El amor es difícil de definir.",
+  "Uso el rallador para el queso.",
+  "Este café está demasiado amargo.",
+  "Acá siempre hay algo que hacer.",
+  "Cargo esta cantidad a su cuenta.",
+  "Escribe tu fecha de nacimiento aquí.",
+  "Mi mamá cocina el chayote.",
+  "El canto es su punto fuerte.",
+  "El plato está hecho de plástico.",
+  "Soy tu humilde servidor.",
+  "¿De qué es esta mancha púrpura?",
+  "El mamey es naranja por dentro.",
+  "El sacerdote ora en el templo.",
+  "No quiero que entre en pánico.",
+  "Mi hermano el mayor es soltero.",
+  "¿Cuál es tu conjunto favorito?",
+  "¿Dónde está el hospital más cercano?",
+  "¿Cuál es su novela más reciente?",
+  "Este problema es de gran importancia.",
+  "¿Cuál es el ingrediente secreto?",
+  "Este tamal está muy rico.",
+  "El sacapuntas está en mi mochila.",
+  "Esta frase no está en inglés.",
+  "Eres muy poco flexible.",
+  "¿Quién es tu compositor favorito?",
+  "Voy a atender al cliente.",
+  "Prueba esta salsa.",
+  "Ahora es mi turno de hablar.",
+  "Es mi quinta visita.",
+  "Esa silla va en el rincón.",
+  "Mi papá cocina con mandil.",
+  "Tengo algo en el horno.",
+  "El vaquero lanza su lazo.",
+  "¿Cuál es tu himno cristiano favorito?",
+  "¿Hay descuento por ser estudiante?",
+  "Este whisky es muy fuerte.",
+  "El bote está en el lago.",
+  "El amor de Dios es eterno.",
+  "El agujero es bastante grande.",
+  "El carbón no es siempre negro.",
+  "Cuando era chico, yo era rubio.",
+  "A menudo, voy allí a meditar.",
+  "Aquí está mi boleto de regreso.",
+  "El pez dorado está vivo.",
+  "El puente está hecho de madera.",
+  "Quiero experimentar algo nuevo.",
+  "Yo soy fotógrafo profesional.",
+  "El embajador está de vuelta.",
+  "Mi primo vuela en parapente.",
+  "El capitán mira por el catalejo.",
+  "El dirigible flota en el cielo.",
+  "Suelo tomar postre después de cenar.",
+  "Enseñar inglés es su profesión.",
+  "El bicho sigue con vida.",
+  "Esa planta tiene veneno.",
+  "¿Es usted el profeta?",
+  "En esta área está prohibido cazar.",
+  "No quiero enojar a mi mamá.",
+  "El cráter es muy profundo.",
+  "El géiser lanza agua caliente.",
+  "¿Quieres ir al teatro esta tarde?",
+  "Este panqué es de plátano.",
+  "Está ansioso por conocer el resultado.",
+  "Su problema es que es flojo.",
+  "Mi pañuelo es rojo.",
+  "Voy a asar el pollo.",
+  "Mi madre es abogada.",
+  "Jugamos basquetbol en el parque.",
+  "Voy a sacudir el tapete.",
+  "El remolino gira en el agua.",
+  "Hay que apurarse, ya es tarde.",
+  "El borrador está junto al lápiz.",
+  "Por favor, paga al cajero.",
+  "¿Cuál es tu caramelo favorito?",
+  "Esta tela es muy gruesa.",
+  "Este colchón es muy duro.",
+  "Este suéter verde es muy bonito.",
+  "El chapulín salta muy alto.",
+  "Mi hermano es zurdo.",
+  "Vamos a adornar el árbol.",
+  "Es mejor retroceder que perderse.",
+  "El cometa cruza el cielo.",
+  "El maguey crece en el campo.",
+  "El tulipán abre en primavera.",
+  "En este edificio no vive nadie.",
+  "El esquí es mi deporte favorito.",
+  "Hay que pulsar el botón.",
+  "¿Van a emplear más gente?",
+  "Mi disfraz es de dinosaurio.",
+  "Mi abuelo es viudo.",
+  "El atardecer es realmente hermoso acá.",
+  "Es más fácil divertirse que trabajar.",
+  "El castellano es mi idioma.",
+  "El mazapán es de cacahuate.",
+  "El puercoespín vive en el bosque.",
+  "Va a ser otro día caluroso.",
+  "El venado corre por el bosque.",
+  "¡Qué calabaza más grande!",
+  "Tu sugerencia no tiene uso práctico.",
+  "Mi hermana es muy ordenada.",
+  "Tú eres eficiente, ¿no es así?",
+  "El bisonte es muy fuerte.",
+  "Hay música en el zócalo.",
+  "El trompo gira muy rápido.",
+  "Vamos a jugar boliche el sábado.",
+  "¿Usted come pulpo?",
+  "Esta escuela no tiene calefacción.",
+  "Limpio el piso con el trapeador.",
+  "Voy a amarrar el bote.",
+  "Es seguro patinar en este lago.",
+  "Voy a terminar mi tarea.",
+  "El ajolote vive en el agua.",
+  "El peine está en el baño.",
+  "Mi abuelo era arqueólogo.",
+  "El castillo está en el acantilado.",
+  "El microbús está lleno de gente.",
+  "Esta idea no es racional.",
+  "El papalote vuela muy alto.",
+  "Este es mi escondite secreto.",
+  "El panal está lleno de miel.",
+  "El pico está nevado.",
+  "Van a agrandar su tienda.",
+  "Ese chamaco corre muy rápido.",
+  "Voy a ser discreto.",
+  "¿Cuál es tu villancico favorito?",
+  "El asiento trasero es grande.",
+  "Yo también soy concejal.",
+  "Hay que aspirar aire limpio.",
+  "Van a internar al enfermo.",
+  "El equipaje está asegurado.",
+  "Vamos a planificar el viaje.",
+  "El trapecista vuela por el aire."
+ ]
+}

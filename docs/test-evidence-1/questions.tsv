@@ -1,0 +1,212 @@
+id	type	key	options	prompt	literalMatches	ids	keys	filePosition
+A0-1	hear-choose	hola	hola / adiós / gracias	Yo digo: ¡hola!	hola	hola / adiós / gracias	1	1
+A0-2	hear-choose	gracias	gracias / de nada / por favor	Mamá te da pan. Tú dices: gracias.	gracias	gracias / de nada / por favor	1	1
+A0-3	hear-choose	luz	luz / noche / tinieblas	Y Dios dijo: sea la luz.	luz	luz / noche / tinieblas	1	1
+A0-4	hear-choose	casa	casa / tienda / cama	Mira mi casa. Es blanca.	casa	casa / tienda / cama	1	1
+A0-5	hear-choose	pan	pan / queso / plato	Me gusta el pan.	pan	pan / queso / plato	1	1
+A0-6	hear-choose	camino	camino / campo / castillo	El camino va al pueblo.	camino	camino / campo / castillo	1	1
+A0-7	hear-choose	agua	agua / leche / miel	Bebo agua. Es buena.	agua	agua / leche / miel	1	1
+A0-8	hear-choose	puerta	puerta / ventana / pared	La puerta de la casa.	puerta	puerta / ventana / pared	1	1
+A0-9	hear-choose	hermano	hermano / hermana / hijo	Mi hermano es David.	hermano	hermano / hermana / hijo	1	1
+A0-10	hear-choose	adiós	adiós / hola / hasta luego	Cuando me voy, digo adiós.	adiós	adiós / hola / hasta luego	1	1
+A0-11	hear-choose	buenas noches	buenas noches / buenos días / buenas tardes	Es de noche. Digo buenas noches.	buenas noches	buenas noches / buenos días / buenas tardes	1	1
+A0-12	hear-choose	árbol	árbol / planta / roca	El árbol es grande.	árbol	árbol / planta / roca	1	1
+A0-13	hear-choose	queso	queso / huevo / uva	Como queso y pan.	queso	queso / huevo / uva	1	1
+A0-14	hear-choose	cielo	cielo / tierra / luz	El cielo es de Dios.	cielo	cielo / tierra / luz	1	1
+A0-15	hear-choose	familia	familia / madre / padre	Mi familia es grande.	familia	familia / madre / padre	1	1
+A0-16	hear-choose	mucho gusto	mucho gusto / perdón / disculpe	Mucho gusto, me llamo Ana.	mucho gusto	mucho gusto / perdón / disculpe	1	1
+A0-17	hear-choose	piedra	piedra / roca / barro	La piedra es dura.	piedra	piedra / roca / barro	1	1
+A0-18	hear-choose	hasta mañana	hasta mañana / hasta luego / adiós	Hasta mañana, Ana.	hasta mañana	hasta mañana / hasta luego / adiós	1	1
+A0-19	hear-act	casa	casa / mesa / cama	Toca la casa.	casa	casa / mesa / cama	1	1
+A0-20	hear-act	pan	pan / plato / cesta	Toca el pan.	pan	pan / plato / cesta	1	1
+A0-21	hear-act	camino	camino / árbol / puerta	Señala el camino.	camino	camino / árbol / puerta	1	1
+A0-22	hear-act	puerta	puerta / ventana / mesa	Toca la puerta.	puerta	puerta / ventana / mesa	1	1
+A0-23	hear-act	ventana	ventana / puerta / cama	Abre la ventana.	ventana	ventana / puerta / cama	1	1
+A0-24	hear-act	mesa	mesa / silla / cama	Toca la mesa.	mesa	mesa / silla / cama	1	1
+A0-25	hear-act	silla	silla / mesa / plato	Señala la silla.	silla	silla / mesa / plato	1	1
+A0-26	hear-act	cama	cama / silla / mesa	Toca la cama.	cama	cama / silla / mesa	1	1
+A0-27	hear-act	plato	plato / cesta / pan	Toca el plato.	plato	plato / cesta / pan	1	1
+A0-28	hear-act	cesta	cesta / plato / moneda	Toca la cesta.	cesta	cesta / plato / moneda	1	1
+A0-29	hear-act	árbol	árbol / camino / casa	Señala el árbol.	árbol	árbol / camino / casa	1	1
+A0-30	hear-act	moneda	moneda / cesta / plato	Toca la moneda.	moneda	moneda / cesta / plato	1	1
+A0-31	verse-complete	luz	luz / noche / tinieblas / hombre	«Y dijo Dios: Sea la luz: y fué la luz.»	luz	luz / noche / tinieblas / hombre	1	1
+A0-32	verse-complete	Dios	Dios / hombre / tierra / día	«Y dijo Dios: Sea la luz: y fué la luz.»	Dios	Dios / hombre / tierra / día	1	1
+A0-33	verse-complete	amor	amor / luz / tierra / familia	«El que no ama, no conoce á Dios; porque Dios es amor.»	amor	amor / luz / tierra / familia	1	1
+A0-34	verse-complete	casa	casa / tienda / mesa / familia	«que yo y mi casa serviremos á Jehová.»	casa	casa / tienda / mesa / familia	1	1
+A0-35	verse-complete	pan	pan / queso / agua / sal	«Danos hoy nuestro pan cotidiano.»	pan	pan / queso / agua / sal	1	1
+A0-36	verse-complete	camino	camino / campo / puerta / castillo	«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»	camino	camino / campo / puerta / castillo	1	1
+A0-37	verse-complete	Dios	Dios / hombre / luz / día	«EN el principio crió Dios los cielos y la tierra.»	Dios	Dios / hombre / luz / día	1	1
+A0-38	verse-complete	puerta	puerta / ventana / pared / casa	«Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»	puerta	puerta / ventana / pared / casa	1	1
+A0-39	verse-complete	camino	camino / río / campo / norte	«Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»	camino	camino / río / campo / norte	1	1
+A0-40	verse-complete	principio	principio / hombre / día / noche	«EN el principio crió Dios los cielos y la tierra.»	principio	principio / hombre / día / noche	1	1
+A0-41	verse-complete	tierra	tierra / luz / tinieblas / hombre	«EN el principio crió Dios los cielos y la tierra.»	tierra	tierra / luz / tinieblas / hombre	1	1
+A1-1	hear-choose	nunca	nunca / no / tampoco	David nunca tiene miedo.	nunca	nunca / no / tampoco	1	1
+A1-2	hear-choose	cree	cree / escoge / aprende	David cree en Dios.	cree	cree / escoge / aprende	1	1
+A1-3	hear-choose	por qué	por qué / porque / qué	¿Por qué escoge Dios a David?	por qué / qué	por qué / porque / qué	1	1
+A1-4	hear-act	puerta	puerta / casa / camino	Toca la puerta.	puerta	puerta / casa / camino	1	1
+A1-5	gap-fill	come	come / bebe / vive	David ___ pan en casa.		come / bebe / vive	1	1
+A1-6	verse-complete	perdición	perdición / ciudad / calle / muro	«Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»	perdición	perdición / ciudad / calle / muro	1	1
+A1-7	hear-choose	lámpara	lámpara / cesta / ventana	La lámpara está en la mesa.	lámpara	la lámpara / cesta / ventana	1	1
+A1-8	hear-choose	tiene	tiene / tengo / hay	Obed-Edom tiene una casa.	tiene	tiene / tengo / hay	1	1
+A1-9	hear-choose	junto a	junto a / debajo / detrás	La silla está junto a la mesa.	junto a	junto a / debajo / detrás	1	1
+A1-10	hear-act	ventana	ventana / mesa / puerta	Toca la ventana.	ventana	ventana / mesa / puerta	1	1
+A1-11	gap-fill	de	de / mi / su	La casa ___ Ana es grande.		de / mi / su	1	1
+A1-12	verse-complete	lámpara	lámpara / ventana / cesta / mesa	«Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»	lámpara	la lámpara / ventana / cesta / mesa	1	1
+A1-13	reading-item	en el suelo	en el suelo / sobre la mesa / en la cesta	Obed-Edom tiene una casa grande. La casa tiene dos ventanas y una puerta. La mesa está junto a la ventana. El saco está en el suelo. La lámpara está sobre la mesa. ¿Dónde está el saco?	en el suelo / sobre la mesa	? / ? / ?	1	1
+A1-14	hear-choose	pueblo	pueblo / ciudad / plaza	María y José van al pueblo.	pueblo	pueblo / ciudad / plaza	1	1
+A1-15	hear-choose	izquierda	izquierda / derecha / recto	Dobla a la izquierda.	izquierda	izquierda / derecha / recto	1	1
+A1-16	hear-choose	burro	burro / camello / carro	El burro lleva el saco.	burro	burro / camello / carro	1	1
+A1-17	hear-act	puente	puente / muro / plaza	Señala el puente.	puente	puente / muro / plaza	1	1
+A1-18	gap-fill	al	al / de / en	José va ___ pueblo.		al / de / en	1	1
+A1-19	verse-complete	pesebre	pesebre / cama / puerta / mesa	«Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.»	pesebre	pesebre / cama / puerta / mesa	1	1
+A1-20	hear-choose	mercado	mercado / tienda / plaza	Prudencia vende ropa en el mercado.	mercado	mercado / tienda / plaza	1	1
+A1-21	hear-choose	camisa	camisa / vestido / sombrero	La camisa es blanca.	camisa	camisa / el vestido / sombrero	1	1
+A1-22	hear-choose	amarillo	amarillo / azul / rojo	El maíz es amarillo.	amarillo	amarillo / azul / rojo	1	1
+A1-23	hear-act	zapato	zapato / sombrero / camisa	Toca el zapato.	zapato	zapato / sombrero / camisa	1	1
+A1-24	gap-fill	esta	esta / este / estas	___ camisa es blanca.		esta / este / estas	1	1
+A1-25	reading-item	azul	azul / verde / negro	En el mercado hay mucha gente. Prudencia vende ropa en su tienda. La camisa es blanca y la falda es azul. El vestido cuesta veinte monedas. El mercader trae tela nueva. ¿De qué color es la falda?	azul	azul / verde / negro	1	1
+A1-26	hear-choose	me levanto	me levanto / me acuesto / me peino	Me levanto a las siete.	me levanto	me levanto / me acuesto / me peino	1	1
+A1-27	hear-choose	temprano	temprano / siempre / después	Me levanto temprano.	temprano	temprano / siempre / después	1	1
+A1-28	hear-choose	cuerpo	cuerpo / cabeza / mano	Mi cuerpo está sano.	cuerpo	cuerpo / cabeza / mano	1	1
+A1-29	hear-act	cabeza	cabeza / cara / mano	Toca la cabeza.	cabeza	cabeza / cara / mano	1	1
+A1-30	gap-fill	se levanta	se levanta / me levanto / me acuesto	Ana ___ temprano.		se levanta / me levanto / me acuesto	1	1
+A1-31	verse-complete	mano	mano / brazo / pierna / ojo	«Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.»	mano	mano / brazo / pierna / ojo	1	1
+A1-32	hear-choose	abuelo	abuelo / padre / tío	Mi abuelo es fiel.	abuelo	abuelo / padre / tío	1	1
+A1-33	hear-choose	amigo	amigo / vecino / primo	¿Es tu amigo?	amigo	amigo / vecino / primo	1	1
+A1-34	hear-choose	orgulloso	orgulloso / humilde / celoso	Un corazón orgulloso no ora.	orgulloso	orgulloso / humilde / celoso	1	1
+A1-35	hear-act	corazón	corazón / cabeza / cuerpo	Toca tu corazón.	corazón	corazón / cabeza / cuerpo	1	1
+A1-36	gap-fill	mis	mis / mi / mío	___ amigos están aquí.		mis / mi / mío	1	1
+A1-37	verse-complete	hijo	hijo / padre / hermano / madre	«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»	hijo	hijo / padre / hermano / madre	1	1
+A1-38	reading-item	generoso	generoso / egoísta / celoso	Mi familia es grande. Mi padre es generoso y mi madre es paciente. Mi abuelo y mi abuela están en casa. Mi amigo es fiel y mis primos están aquí. Un corazón humilde es bueno. ¿Cómo es el padre?	generoso	generoso / egoísta / celoso	1	1
+A1-39	hear-choose	habló	habló / oró / escuchó	David habló con el rey.	habló	habló / oró / escuchó	1	1
+A1-40	hear-choose	lanzó	lanzó / cayó / ganó	David lanzó la piedra.	lanzó	lanzó / cayó / ganó	1	1
+A1-41	hear-choose	valle	valle / camino / piedra	El valle está entre dos montes.	valle	valle / camino / piedra	1	1
+A1-42	hear-act	escudo	escudo / espada / lanza	Señala el escudo.	escudo	escudo / espada / lanza	1	1
+A1-43	gap-fill	oró	oró / ora / gritó	Ayer David ___ a Dios.		oró / ora / gritó	1	1
+A1-44	hear-choose	barco	barco / red / casa	El barco está en el agua.	barco	barco / red / casa	1	1
+A1-45	hear-choose	se levantan	se levantan / desayuno / temprano	Ellos se levantan temprano.	se levantan / temprano	se levantan / desayuno / temprano	1	1
+A1-46	hear-choose	cuestan	cuestan / mercado / moneda	Dos panes cuestan una moneda.	cuestan / moneda	cuestan / mercado / moneda	1	1
+A1-47	hear-act	nariz	nariz / mano / cabeza	Toca la nariz.	nariz	nariz / mano / cabeza	1	1
+A1-48	gap-fill	vas	vas / va / van	Tú ___ al agua hoy.		vas / va / van	1	1
+A1-49	verse-complete	llamó	llamó / escuchó / volvió / respondió	«Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.»	llamó	llamó / escuchó / volvió / respondió	1	1
+A1-50	verse-complete	red	red / cesta / moneda / pan	«Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos tomado; mas en tu palabra echaré la red.»	red	red / cesta / moneda / pan	1	1
+A2-1	hear-choose	capacidad	término / pantalla / capacidad	He llegado al límite de mi capacidad.	capacidad	termino / pantalla / capacidad	1	3
+A2-2	hear-choose	acto	realmente / acto / villa	Esta obra tiene tres actos.		realmente / acto / villa	1	2
+A2-3	hear-choose	fábrica	puerto / fábrica / dedicar	La fábrica cerró hace diez años.	fábrica	puerto / fabrica / dedicar	1	2
+A2-4	hear-choose	seguro	cansar / odiar / seguro	Ese puente es todo menos seguro.	seguro	cansar / odiar / seguro	1	3
+A2-5	hear-choose	tamaño	capitán / cantar / tamaño	Ordenamos los libros según su tamaño.	tamaño	capitan / cantar / tamano	1	3
+A2-6	hear-choose	salud	gratis / caminar / salud	Correr es bueno para la salud.	salud	gratis / caminar / salud	1	3
+A2-7	hear-choose	ciento	gritar / monte / ciento	Ella tiene cientos de libros.		gritar / monte / ciento	1	3
+A2-8	hear-choose	herramienta	herramienta / convertir / elegir	¿Qué tipos de herramientas requieres para la tarea?		herramienta / convertir / elegir	1	1
+A2-9	hear-choose	importancia	creer / importancia / limonada	Este problema es de gran importancia.	importancia	creer / importancia / limonada	1	2
+A2-10	hear-choose	costo	esposa / costo / presentación	El costo de vida cada vez es mayor.	costo	esposa / costo / presentacion	1	2
+A2-11	hear-choose	revelar	directo / visión / revelar	No puedo revelar mis fuentes.	revelar	directo / vision / revelar	1	3
+A2-12	hear-choose	amar	amar / proceso / corresponder	De hecho, él incluso la amaba.		amar / proceso / corresponder	1	1
+A2-13	hear-choose	marca	marca / odio / cansar	¿Qué marca prefieres?	marca	marca / odio / cansar	1	1
+A2-14	hear-choose	prensa	odiar / experto / prensa	No podemos tener una conferencia de prensa el viernes.	prensa	odiar / experto / prensa	1	3
+A2-15	hear-choose	comer	pista / comer / herida	Comeremos a las seis en punto.		pista / comer / herida	1	2
+A2-16	hear-choose	incluso	contestar / incluso / especie	Allí hace frío incluso en verano.	incluso	contestar / incluso / especie	1	2
+A2-17	hear-choose	influencia	vino / influencia / estudiante	Él es una mala influencia.	influencia	vino / influencia / estudiante	1	2
+A2-18	hear-choose	revisar	sueño / revisar / cansado	Revisé la hora en el reloj.		sueno / revisar / cansado	1	2
+A2-19	hear-choose	asiento	ruta / ordenar / asiento	Ella me encontró un buen asiento.	asiento	ruta / ordenar / asiento	1	3
+A2-20	hear-choose	positivo	positivo / formación / garantía	Tenemos que ser positivos.		positivo / formacion / garantia	1	1
+A2-21	hear-choose	llamada	diálogo / deseo / llamada	Estoy esperando una llamada muy importante.	llamada	dialogo / deseo / llamada	1	3
+A2-22	hear-choose	exactamente	vencer / cruzar / exactamente	Así es exactamente como lo quiero.	exactamente	vencer / cruzar / exactamente	1	3
+A2-23	hear-choose	conocimiento	conocimiento / hermoso / despertar	El hombre era una fuente de conocimientos.		conocimiento / hermoso / despertar	1	1
+A2-24	hear-choose	físico	físico / estadio / sufrir	Su padre es físico.	físico	fisico / estadio / sufrir	1	1
+A2-25	hear-choose	débil	cruz / débil / jamás	Era un niño débil con mala vista.	débil	cruz / débil / jamas	1	2
+A2-26	hear-choose	carne	comentar / favor / carne	Prefiero carne en vez de pescado.	carne	comentar / favor / carne	1	3
+A2-27	hear-choose	impuesto	impuesto / fácil / principalmente	¿Hay algún impuesto sobre esto?	impuesto	impuesto / facil / principalmente	1	1
+A2-28	hear-choose	sufrir	sufrir / gritar / cuánto	Alguno de los pacientes están sufriendo.		sufrir / gritar / cuanto	1	1
+A2-29	hear-choose	opinión	visitar / construcción / opinión	Dos opiniones son mejor que una.		visitar / construccion / opinion	1	3
+A2-30	hear-choose	popular	contener / popular / moderno	Los coches alemanes son muy populares.		contener / popular / moderno	1	2
+A2-31	hear-choose	original	científico / recoger / original	Sus ideas son bastante originales.		cientifico / recoger / original	1	3
+A2-32	hear-choose	muchacho	biblioteca / moral / muchacho	Mira al muchacho que va corriendo.	muchacho	la biblioteca / moral / muchacho	1	3
+A2-33	hear-choose	crecer	consecuencia / crecer / simplemente	Cuando crezca quiero ser como tú.		consecuencia / crecer / simplemente	1	2
+A2-34	hear-choose	griego	jamás / griego / activo	El griego es difícil de aprender.	griego	jamas / griego / activo	1	2
+A2-35	hear-choose	pantalla	gasto / rato / pantalla	No me gusta sentarme tan cerca de la pantalla.	pantalla	gasto / rato / pantalla	1	3
+A2-36	hear-choose	histórico	daño / histórico / poseer	Visitamos los lugares históricos del país.		dano / historico / poseer	1	2
+A2-37	hear-choose	risa	temer / interesante / risa	La risa es la mejor medicina.	risa	temer / interesante / risa	1	3
+A2-38	hear-choose	simple	tamaño / simple / presión	El trabajo aquí es bien simple.	simple	tamano / simple / presion	1	2
+A2-39	hear-choose	universidad	universidad / frontera / temer	La universidad está cerca de aquí.	universidad	universidad / frontera / temer	1	1
+A2-40	hear-choose	conversación	lenguaje / conversación / pretender	¿No te unes a nuestra conversación?	conversación	lenguaje / conversacion / pretender	1	2
+B1-1	hear-choose	lujo	intercambio / privacidad / lujo	Ella solía vivir en el lujo.	lujo	intercambio / privacidad / lujo	1	3
+B1-2	hear-choose	corredor	asustar / robot / corredor	Algunos corredores beben agua mientras corren.		asustar / robot / corredor	1	3
+B1-3	hear-choose	conexión	conexión / insistir / letra	No tiene conexión una cosa con la otra.	conexión	conexion / insistir / letra	1	1
+B1-4	hear-choose	fila	leyenda / fila / feminista	Había dos filas de soldados.		leyenda / fila / feminista	1	2
+B1-5	hear-choose	breve	selva / breve / jurar	El tren hizo una breve parada.	breve	selva / breve / jurar	1	2
+B1-6	hear-choose	corregir	corregir / orgullo / hamaca	Corregid las siguientes oraciones.		corregir / orgullo / hamaca	1	1
+B1-7	hear-choose	confesar	confesar / cáncer / parado	Confesé haber robado el dinero.		confesar / cancer / parado	1	1
+B1-8	hear-choose	almorzar	gratuito / sacerdote / almorzar	A veces él también almuerza ahí.		gratuito / sacerdote / almorzar	1	3
+B1-9	hear-choose	poquito	carpa / lujo / poquito	¿Podrías bajar un poquito las luces?	poquito	carpa / lujo / poquito	1	3
+B1-10	hear-choose	rentar	rentar / alerta / tragar	Estoy buscando una casa para rentar.	rentar	rentar / alerta / tragar	1	1
+B1-11	hear-choose	guiar	guiar / caza / sentir	Ella me guió al palacio.		guiar / caza / sentir	1	1
+B1-12	hear-choose	placer	vigilancia / placer / mito	Es un gran placer estar aquí.	placer	vigilancia / placer / mito	1	2
+B1-13	hear-choose	cultivar	rural / tumba / cultivar	Ella cultiva muchos tipos de flores.		rural / tumba / cultivar	1	3
+B1-14	hear-choose	eje	polo / dragón / eje	El eje está roto.	eje	polo / el dragón / eje	1	3
+B1-15	hear-choose	truco	marcador / catedral / truco	Ese truco yo no lo sabía.	truco	marcador / catedral / truco	1	3
+B1-16	hear-choose	condominio	confundir / condominio / consagrar	Mi abuela vive en un condominio.	condominio	confundir / condominio / consagrar	1	2
+B1-17	hear-choose	explorar	trofeo / explorar / pasaje	Estamos a punto de explorar territorio virgen.	explorar	trofeo / explorar / pasaje	1	2
+B1-18	hear-choose	motor	motor / exploración / besar	Algo anda mal con el motor.	motor	motor / exploracion / besar	1	1
+B1-19	hear-choose	valioso	valioso / mariachi / utilidad	Ella lleva puesto un valioso anillo.	valioso	valioso / mariachi / utilidad	1	1
+B1-20	hear-choose	tontería	paciencia / tontería / envolver	¿No hemos oído ya suficientes tonterías?		la paciencia / tonteria / envolver	1	2
+B1-21	hear-choose	manzano	manzano / vigilancia / verso	Hay muchos manzanos en el jardín.		manzano / vigilancia / verso	1	1
+B1-22	hear-choose	testamento	testamento / tenis / vaya	Él hizo un testamento el año pasado.	testamento	testamento / tenis / vaya	1	1
+B1-23	hear-choose	mensaje	aliviar / aburrir / mensaje	A ellos les gustó su mensaje.	mensaje	aliviar / aburrir / mensaje	1	3
+B1-24	hear-choose	examinar	examinar / himno / aburrido	El doctor comenzó a examinarla.		examinar / himno / aburrido	1	1
+B1-25	hear-choose	nadar	introducción / nadar / escaso	A veces nadamos en el lago.		introduccion / nadar / escaso	1	2
+B1-26	hear-choose	paseo	lengua / pulmón / paseo	Ahora no quiero dar un paseo.	paseo	lengua / pulmon / paseo	1	3
+B1-27	hear-choose	palo	frecuentemente / palo / taza	Mira aquel palo en la plaza.	palo	frecuentemente / palo / taza	1	2
+B1-28	hear-choose	escenario	enterrar / escenario / marina	El director apareció en el escenario.	escenario	enterrar / escenario / marina	1	2
+B1-29	hear-choose	poesía	poesía / siglo / broma	La poesía no es lo suyo.	poesía	poesia / siglo / broma	1	1
+B1-30	hear-choose	testigo	puño / desgracia / testigo	¿Puedo llamar a mi primer testigo?	testigo	puno / desgracia / testigo	1	3
+B1-31	hear-choose	freno	acusado / mascota / freno	Algo anda mal con los frenos.		acusado / mascota / freno	1	3
+B1-32	hear-choose	afirmar	multitud / atractivo / afirmar	Este producto afirma que ayuda a perder peso.		multitud / atractivo / afirmar	1	3
+B1-33	hear-choose	puño	decoración / célula / puño	Ella golpeó la mesa con su puño.	puño	decoracion / celula / puno	1	3
+B1-34	hear-choose	tragar	tragar / arco / delicado	Me duele la garganta al tragar.	tragar	tragar / arco / delicado	1	1
+B1-35	hear-choose	paciencia	paciencia / cerdo / incómodo	Estoy al límite de mi paciencia.	paciencia	la paciencia / cerdo / incomodo	1	1
+B1-36	hear-choose	algodón	préstamo / alarma / algodón	Lleva una camisa blanca de algodón.	algodón	prestamo / alarma / algodon	1	3
+B1-37	hear-choose	embajador	embajador / tejido / malvado	El embajador está de vuelta.	embajador	embajador / tejido / malvado	1	1
+B1-38	hear-choose	cuero	admitir / cortina / cuero	Este bolso está hecho de cuero.	cuero	admitir / cortina / cuero	1	3
+B1-39	hear-choose	complicado	criar / complicado / portero	Esa es una pregunta muy complicada.		criar / complicado / portero	1	2
+B1-40	hear-choose	periódico	despedir / periódico / recibir	A él le gusta leer periódicos.		despedir / periodico / recibir	1	2
+B2-1	hear-choose	esquí	conservatorio / pizca / esquí	El esquí es mi deporte favorito.	esquí	conservatorio / pizca / esqui	1	3
+B2-2	hear-choose	pulsera	cosmético / merengue / pulsera	Le regaló una pulsera de brillantes.	pulsera	cosmetico / merengue / pulsera	1	3
+B2-3	hear-choose	geología	costero / geología / inmersión	No sé nada de geología.	geología	costero / geologia / inmersion	1	2
+B2-4	hear-choose	multar	traslado / multar / desodorante	Me multaron por no llevar puesto el cinturón.		traslado / multar / desodorante	1	2
+B2-5	hear-choose	menta	castaño / asta / menta	¿Tiene caramelos de menta?	menta	castano / asta / menta	1	3
+B2-6	hear-choose	hervir	conveniente / ballet / hervir	El agua hierve a cien grados.		conveniente / ballet / hervir	1	3
+B2-7	hear-choose	hormiga	finca / hormiga / tutorial	Tenemos hormigas en la cocina.		finca / hormiga / tutorial	1	2
+B2-8	hear-choose	adelgazar	adelgazar / grúa / cóndor	El médico me aconsejó que adelgazara.		adelgazar / grua / condor	1	1
+B2-9	hear-choose	monedero	sucesor / monedero / cachorro	Ella encontró el monedero debajo del escritorio.	monedero	sucesor / monedero / cachorro	1	2
+B2-10	hear-choose	inconsciente	pimienta / inconsciente / cacahuate	Ella estuvo inconsciente por tres días.	inconsciente	pimienta / inconsciente / cacahuate	1	2
+B2-11	hear-choose	alergia	torreón / zapatero / alergia	No sabía que tenías alergias.		torreon / zapatero / alergia	1	3
+B2-12	hear-choose	patinaje	cepillo / patinaje / sinagoga	Me encanta el patinaje sobre ruedas.	patinaje	cepillo / patinaje / sinagoga	1	2
+B2-13	hear-choose	lavadora	almendra / lavadora / portar	¿Hay una lavadora en la casa?	lavadora	almendra / lavadora / portar	1	2
+B2-14	hear-choose	comedia	salvavidas / sutil / comedia	Vimos una comedia romántica.	comedia	salvavidas / sutil / comedia	1	3
+B2-15	hear-choose	roble	roble / vomitar / rescate	Esta mesa está hecha de buen roble.	roble	roble / vomitar / rescate	1	1
+B2-16	hear-choose	despensa	despensa / afeitar / escondite	Hay comida suficiente en la despensa.	despensa	despensa / afeitar / escondite	1	1
+B2-17	hear-choose	reposar	ceguera / reposar / moverse	Un anciano reposaba bajo un árbol.		ceguera / reposar / moverse	1	2
+B2-18	hear-choose	telefónico	telefónico / brotar / rinoceronte	La llamada telefónica duró seis horas.		telefonico / brotar / rinoceronte	1	1
+B2-19	hear-choose	buzón	cuchara / buzón / ligamento	Hay un buzón por esta calle.	buzón	cuchara / buzon / ligamento	1	2
+B2-20	hear-choose	alivio	batir / cacahuate / alivio	Ella dio un suspiro de alivio.	alivio	batir / cacahuate / alivio	1	3
+B2-21	hear-choose	tribu	higuera / convencido / tribu	Por aquel entonces allí vivía una tribu salvaje.	tribu	higuera / convencido / tribu	1	3
+B2-22	hear-choose	carpintero	pionero / demencia / carpintero	Esos tres hombres son carpinteros.		pionero / demencia / carpintero	1	3
+B2-23	hear-choose	entretenimiento	entretenimiento / cilindro / enemistad	La música es una forma de entretenimiento.	entretenimiento	entretenimiento / cilindro / enemistad	1	1
+B2-24	hear-choose	práctico	transportar / práctico / caricia	Tu sugerencia no tiene uso práctico.	práctico	transportar / practico / caricia	1	2
+B2-25	hear-choose	tamal	vestíbulo / tamal / estancia	Este tamal está muy rico.	tamal	vestibulo / tamal / estancia	1	2
+B2-26	hear-choose	cerradura	patinaje / cerradura / escopeta	Cambié la cerradura de mi puerta.	cerradura	patinaje / cerradura / escopeta	1	2
+B2-27	hear-choose	quesadilla	cochera / quesadilla / válido	Quiero una quesadilla, por favor.	quesadilla	cochera / quesadilla / valido	1	2
+B2-28	hear-choose	lomo	venado / lomo / tejer	¿Le gusta el lomo de cerdo?	lomo	venado / lomo / tejer	1	2
+B2-29	hear-choose	béisbol	atletismo / béisbol / icono	A él le encanta el béisbol.	béisbol	atletismo / beisbol / icono	1	2
+B2-30	hear-choose	plancha	especificar / imparcial / plancha	Mi hermana me plancha los pantalones.	plancha	especificar / imparcial / plancha	1	3
+B2-31	hear-choose	acantilado	termo / acantilado / títere	El autobús pasó sobre el acantilado.	acantilado	termo / acantilado / titere	1	2
+B2-32	hear-choose	fax	colgante / fax / garra	Recibí su fax el otro día.	fax	colgante / fax / garra	1	2
+B2-33	hear-choose	sucesor	maraca / sucesor / bañera	Tu sucesor ya ha sido escogido.	sucesor	maraca / sucesor / ?	1	2
+B2-34	hear-choose	afilado	afilado / vegetal / maligno	Tus lápices necesitan ser afilados.		afilado / vegetal / maligno	1	1
+B2-35	hear-choose	susurrar	fogata / susurrar / mozo	Ella me lo susurró al oído.		fogata / susurrar / mozo	1	2
+B2-36	hear-choose	semáforo	moler / lenteja / semáforo	Los semáforos funcionan todo el tiempo.		moler / lenteja / semaforo	1	3
+B2-37	hear-choose	parabrisas	parabrisas / susurrar / alfabeto	Deberías mantener el parabrisas limpio.	parabrisas	parabrisas / susurrar / alfabeto	1	1
+B2-38	hear-choose	pánico	unicornio / amonestar / pánico	No quiero que entre en pánico.	pánico	unicornio / amonestar / panico	1	3
+B2-39	hear-choose	alambre	bañera / nervio / alambre	Esta jaula está hecha de alambre.	alambre	? / nervio / alambre	1	3
+B2-40	hear-choose	mantequilla	mantequilla / peluquería / higo	Hacemos mantequilla a partir de leche.	mantequilla	mantequilla / peluqueria / higo	1	1

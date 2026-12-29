@@ -56,9 +56,10 @@ export class Pack {
     if (!right) this.missed.add(w.es);
     if (this.first.has(w.es)) return;
     this.first.set(w.es, { right, choices });
+    if (right && choices < 2) return; // forced by elimination
     if (!this.fresh.includes(w) && !this.retry) {
       // Snapshot the first unassisted retrieval before any correction.
-      record(w.id, right, false, choices, true);
+      record(w.id, right, false, choices, !!w.emoji);
       this.charged.add(w.id);
     }
     practiceChoice(w.id, choices, right && !this.missed.has(w.es) && !!w.emoji);
@@ -69,10 +70,12 @@ export class Pack {
   // A sentence built wrong costs its heart, but it does not say WHICH word he did not know: it takes nothing from the words
   // (before, one wrong order pushed three to six known words back to the start and stopped every new word).
   sentence(es: string, correct: boolean, assisted: boolean, choices: number) {
+    if (!this.forms.has(es)) return;
+    // Rotate even after a miss. Recency never grants mastery.
     builtLine(es);
-    if (assisted || !correct) return;
+    if (assisted || !correct || choices === 1) return;
     for (const w of new Set(this.forms.get(es))) {
-      if (this.charged.has(w.id)) continue;
+      if (this.charged.has(w.id) || this.missed.has(w.es)) continue;
       record(w.id, true, false, choices);
       this.charged.add(w.id);
     }
@@ -90,7 +93,7 @@ export class Pack {
       this.asked.add(part.es);
       if (!right) this.missed.add(part.es);
     }
-    return this.charged.has(w.id) && right;
+    return right && (this.charged.has(w.id) || this.missed.has(w.es));
   }
   deal(n: number, recent: string[], remaining: number, recall?: string, from?: Word[]) {
     const missing = (w: Word) => this.forms.get(w.es)!.some((p) => !this.asked.has(p.es));

@@ -109,6 +109,7 @@ export interface GameCtx {
   arcadePoints(value: number): void;
   hurt(x: number, y: number): void;
   /** Level games end themselves (at the flag) instead of when progress reaches the goal. */
+  resumeExam?(answers: readonly boolean[]): void;
   manualEnd: boolean;
   /** Scene has met all its own win conditions and is only celebrating. */
   celebrating?: boolean;
@@ -189,7 +190,7 @@ export class Engine {
     if (fade <= 0) return;
     const u = Math.min(W, H) / 100, d = g.createLinearGradient(0, 0, 0, H); d.addColorStop(0, "#1c3a74"); d.addColorStop(1, "#0b1838");
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = fade; g.fillStyle = d; g.fillRect(0, 0, W, H);
-    const im = artPic(`art/icon-${this.session?.def.id}`), k = 38 * u * (1 + 0.04 * Math.sin(now / 240)); if (im) { const h = (k * im.naturalHeight) / im.naturalWidth; g.drawImage(im, W / 2 - k / 2, H / 2 - h / 2 - 4 * u, k, h); }
+    const im = artPic(this.session?.def.exam ? "art/e-exam" : `art/icon-${this.session?.def.id}`), k = 38 * u * (1 + 0.04 * Math.sin(now / 240)); if (im) { const h = (k * im.naturalHeight) / im.naturalWidth; g.drawImage(im, W / 2 - k / 2, H / 2 - h / 2 - 4 * u, k, h); }
     const w = 40 * u, y = H / 2 + 24 * u, part = q.most ? 1 - left / q.most : 1; g.lineCap = "round"; g.lineWidth = 3 * u;
     for (const [c, e] of [["rgba(255,255,255,.22)", 1], ["#ffd24a", Math.max(0.04, part)]] as const) { g.strokeStyle = c; g.beginPath(); g.moveTo(W / 2 - w / 2, y); g.lineTo(W / 2 - w / 2 + w * e, y); g.stroke(); }
     g.globalAlpha = 1;
@@ -601,7 +602,7 @@ export class Session implements GameCtx {
     this.displayed = p.say;
     // An effect icon after a pickup must not bring back a dead speaker
     // or suggest another question during flight.
-    this.hooks.prompt(this.cruising && !p.say ? null : p);
+    this.hooks.prompt((this.cruising || this.def.exam) && !p.say ? null : p);
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
@@ -674,7 +675,7 @@ export class Session implements GameCtx {
       mode === "w2p"
         ? st === 0 ? { say: target.es, emoji: target.emoji } : st === 1 ? { say: target.es } : { say: target.es, es: target.es }
         : mode === "w2e"
-          ? { say: target.es, es: target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
+          ? { say: target.es, es: st > 0 && target.es === target.en ? undefined : target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
           : mode === "p2w"
             ? { say: target.es, emoji: target.emoji }
             : { say: target.es, sub: target.en },
@@ -696,8 +697,9 @@ export class Session implements GameCtx {
       this.pack.outside.push(w?.es ?? "(empty)");
       return;
     }
-    const cleanReview = !!w && this.pack?.cleanReview(w);
-    const reviewed = !!w && this.pack?.answer(w,correct);
+    const forced = correct && choices === 1; // the last one left: nothing was recalled
+    const cleanReview = !!w && !forced && !!this.pack?.cleanReview(w);
+    const reviewed = (!!w && !!this.pack?.answer(w,correct)) || forced;
     if (w && !this.def.exam && this.displayed === w.es) {
       this.displayed = "";
       this.hooks.prompt(null);
@@ -716,7 +718,7 @@ export class Session implements GameCtx {
         const board = this.boards.get(w as Word);
         const offered = choices ?? board?.options.length ?? 0;
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
-        else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id));
+        else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id), board?.mode === "p2w");
       }
       onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
@@ -825,6 +827,16 @@ export class Session implements GameCtx {
     return true;
   }
   /** Called by games when a new round starts so the hint resets. */
+  /** Restore the counters without replaying rewards, mistakes or word credit. */
+  resumeExam(answers: readonly boolean[]) {
+    if (!this.def.exam || this.correct || this.wrong) return;
+    for (const ok of answers) {
+      if (ok) {
+        this.correct++; this.progress++; this.combo++;
+        this.score += 10 + Math.min(this.combo, 10) * 2;
+      } else { this.wrong++; this.combo = 0; }
+    }
+  }
   hud(): Hud {
     return { lives: Math.max(0, this.lives), maxLives: this.maxLives, progress: this.progress, goal: this.goal, score: this.score, hints: this.hintsLeft, combo: this.combo, shield: this.shield, revive: this.revive };
   }

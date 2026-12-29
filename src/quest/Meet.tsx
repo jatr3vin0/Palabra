@@ -81,7 +81,7 @@ function speak(t: string, then?: () => void): () => void {
  */
 const DUMB = 3200;
 const Written = ({ es, wide, px = wide ? 118 : 190 }: { es: string; wide: boolean; px?: number }) => <span data-written={es} className="block font-black leading-none text-white" style={{ width: px }}><Fit own text={es} max={wide ? 30 : 40} min={17} className="text-center font-black" /></span>;
-const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
+const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.cat === "context" ? w.emoji : w.emoji || pictureOf(w.es);
 
 /** These need room beside or above him; in the others he stands large. */
 const WIDE = new Set(["derecha", "izquierda", "salta", "lanza", "empuja", "jala", "sube", "baja"]);
@@ -555,8 +555,9 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     if(!ready.current){pending.current??=w;return;}
     locked.current=true;
     const hit=w===word;
+    // A completed card stays visible as a distractor but can be ruled out.
     if(written.current) pack.shown.add(word.es);
-    else pack.practice(word,hit,seats.length);
+    else pack.practice(word,hit,seats.filter(t=>line.includes(t,step)).length);
     if(!hit&&!written.current) line.push(word);
     setPicked(w);
     const next=()=>{

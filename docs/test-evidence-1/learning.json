@@ -1,0 +1,642 @@
+{
+  "100": {
+    "base": 8,
+    "overdue": 8,
+    "freshMiss": 6,
+    "backlog": 0
+  },
+  "500": {
+    "base": 10,
+    "overdue": 10,
+    "freshMiss": 8,
+    "backlog": 0
+  },
+  "1000": {
+    "base": 10,
+    "overdue": 10,
+    "freshMiss": 8,
+    "backlog": 0
+  },
+  "2500": {
+    "base": 10,
+    "overdue": 10,
+    "freshMiss": 8,
+    "backlog": 0
+  },
+  "4999": {
+    "base": 10,
+    "overdue": 10,
+    "freshMiss": 8,
+    "backlog": 0
+  },
+  "base": {
+    "strong": 0,
+    "masteredLabel": 1,
+    "card": {
+      "box": 2,
+      "due": 1770076920000,
+      "last": 1769990520000,
+      "right": 3,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true,
+      "otherGame": true
+    },
+    "known": 1,
+    "room": 6,
+    "stage": 2
+  },
+  "same game": {
+    "strong": 0,
+    "masteredLabel": 0,
+    "card": {
+      "box": 2,
+      "due": 1770076920000,
+      "last": 1769990520000,
+      "right": 3,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true
+    },
+    "known": 0,
+    "room": 6,
+    "stage": 2
+  },
+  "same date": {
+    "strong": 0,
+    "masteredLabel": 0,
+    "card": {
+      "box": 2,
+      "due": 1770073320000,
+      "last": 1769986920000,
+      "right": 3,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherGame": true
+    },
+    "known": 0,
+    "room": 6,
+    "stage": 2
+  },
+  "hint": {
+    "strong": 0,
+    "masteredLabel": 0,
+    "card": {
+      "box": 1,
+      "due": 1769990640000,
+      "last": 1769990040000,
+      "right": 2,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 2,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon"
+    },
+    "known": 0,
+    "room": 5,
+    "stage": 1
+  },
+  "easy": {
+    "strong": 0,
+    "masteredLabel": 0,
+    "card": {
+      "box": 2,
+      "due": 1770076920000,
+      "last": 1769990520000,
+      "right": 3,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": false,
+      "easy": 3,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true,
+      "otherGame": true
+    },
+    "known": 0,
+    "room": 6,
+    "stage": 2
+  },
+  "lapse": {
+    "strong": 0,
+    "masteredLabel": 0,
+    "card": {
+      "box": 5,
+      "due": 1775347380000,
+      "last": 1775347320000,
+      "right": 8,
+      "wrong": 1,
+      "lapses": 1,
+      "streak": 0,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true,
+      "otherGame": true,
+      "recovering": 6
+    },
+    "known": 0,
+    "room": 6,
+    "stage": 3
+  },
+  "three after lapse": {
+    "strong": 1,
+    "masteredLabel": 1,
+    "card": {
+      "box": 6,
+      "due": 1778371322000,
+      "last": 1775347323000,
+      "right": 11,
+      "wrong": 1,
+      "lapses": 1,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true,
+      "otherGame": true
+    },
+    "known": 1,
+    "room": 6,
+    "stage": 3
+  },
+  "three spaced": {
+    "strong": 1,
+    "masteredLabel": 1,
+    "card": {
+      "box": 6,
+      "due": 1778457720000,
+      "last": 1775606520000,
+      "right": 11,
+      "wrong": 1,
+      "lapses": 1,
+      "streak": 3,
+      "s": 1,
+      "parked": false,
+      "challenge": true,
+      "firstDay": 1769904000000,
+      "firstGame": "simon",
+      "otherDay": true,
+      "otherGame": true
+    },
+    "known": 1,
+    "room": 6,
+    "stage": 3
+  },
+  "unseen exam": {
+    "strong": 0,
+    "masteredLabel": 1,
+    "card": {
+      "box": 2,
+      "due": 1770076920000,
+      "last": 1769990520000,
+      "right": 3,
+      "wrong": 0,
+      "lapses": 0,
+      "streak": 3,
+      "challenge": true,
+      "parked": false,
+      "firstDay": 1769904000000,
+      "firstGame": "examen_a0",
+      "otherDay": true,
+      "otherGame": true
+    },
+    "known": 1,
+    "room": 6,
+    "stage": 2
+  },
+  "armory-none": {
+    "start": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "refresh": "waiting"
+      },
+      "known": 0,
+      "room": 0,
+      "stage": 0
+    },
+    "end": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "refresh": "waiting"
+      },
+      "known": 0,
+      "room": 0,
+      "stage": 0
+    }
+  },
+  "armory-before": {
+    "start": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon"
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    },
+    "end": {
+      "strong": 0,
+      "masteredLabel": 1,
+      "card": {
+        "box": 2,
+        "due": 1771890840000,
+        "last": 1771804440000,
+        "right": 3,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 3,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "otherDay": true,
+        "otherGame": true
+      },
+      "known": 1,
+      "room": 6,
+      "stage": 2
+    }
+  },
+  "armory-after": {
+    "start": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "refresh": "waiting"
+      },
+      "known": 0,
+      "room": 0,
+      "stage": 0
+    },
+    "end": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "refresh": "waiting"
+      },
+      "known": 0,
+      "room": 0,
+      "stage": 0
+    }
+  },
+  "armory-no absence": {
+    "start": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 2,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 2,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon"
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    },
+    "end": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 1,
+        "due": 1769990640000,
+        "last": 1769990040000,
+        "right": 3,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 3,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "otherGame": true
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    }
+  },
+  "pack-first": {
+    "before": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 0,
+        "last": 1769990040000,
+        "right": 0,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 0,
+        "s": 1,
+        "parked": true,
+        "lesson": [
+          "derecha"
+        ],
+        "practiceChoices": 4,
+        "ear": true,
+        "printMisses": 0
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    },
+    "after": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 1769990100000,
+        "last": 1769990040000,
+        "right": 1,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 1,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "practiceChoices": 4,
+        "ear": true,
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon"
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    }
+  },
+  "pack-review": {
+    "before": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 1769990100000,
+        "last": 1769990040000,
+        "right": 1,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 1,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "ear": true,
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "practiceChoices": 4,
+        "printMisses": 0
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    },
+    "after": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 1769990100000,
+        "last": 1769990040000,
+        "right": 1,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 1,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "ear": true,
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon",
+        "practiceChoices": 4,
+        "printMisses": 0
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    }
+  },
+  "pack-corrected": {
+    "before": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 0,
+        "last": 1769990040000,
+        "right": 0,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 0,
+        "s": 1,
+        "parked": true,
+        "lesson": [
+          "derecha"
+        ],
+        "practiceChoices": 4
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    },
+    "after": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 1769990100000,
+        "last": 1769990040000,
+        "right": 1,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 1,
+        "s": 1,
+        "parked": false,
+        "lesson": [
+          "derecha"
+        ],
+        "practiceChoices": 4,
+        "challenge": true,
+        "firstDay": 1769904000000,
+        "firstGame": "simon"
+      },
+      "known": 0,
+      "room": 5,
+      "stage": 1
+    }
+  },
+  "pack-skipped": {
+    "before": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 0,
+        "last": 0,
+        "right": 0,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 0
+      },
+      "known": 0,
+      "room": 6,
+      "stage": 0
+    },
+    "after": {
+      "strong": 0,
+      "masteredLabel": 0,
+      "card": {
+        "box": 0,
+        "due": 0,
+        "last": 0,
+        "right": 0,
+        "wrong": 0,
+        "lapses": 0,
+        "streak": 0
+      },
+      "known": 0,
+      "room": 6,
+      "stage": 0
+    }
+  },
+  "random-2": {
+    "ever": 0,
+    "final": 0
+  },
+  "random-4": {
+    "ever": 9,
+    "final": 0
+  }
+}

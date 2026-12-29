@@ -1,0 +1,71 @@
+{
+ "A0": {
+  "n": 18,
+  "expectedWithUniformTies": {
+   "prefix": 17.0,
+   "longest": 5.5,
+   "shortest": 4.5,
+   "capital": 6.0,
+   "literal": 18.0,
+   "byLength": 9.0
+  },
+  "prefixMiss": [
+   11,
+   18
+  ]
+ },
+ "A1": {
+  "n": 24,
+  "expectedWithUniformTies": {
+   "prefix": 21.67,
+   "longest": 14.0,
+   "shortest": 4.0,
+   "capital": 8.0,
+   "literal": 22.5,
+   "byLength": 15.0
+  },
+  "prefixMiss": [
+   3,
+   26,
+   45
+  ]
+ },
+ "A2": {
+  "n": 40,
+  "expectedWithUniformTies": {
+   "prefix": 40.0,
+   "longest": 14.33,
+   "shortest": 10.83,
+   "capital": 13.33,
+   "literal": 30.67,
+   "byLength": 19.17
+  },
+  "prefixMiss": []
+ },
+ "B1": {
+  "n": 40,
+  "expectedWithUniformTies": {
+   "prefix": 40.0,
+   "longest": 16.0,
+   "shortest": 14.0,
+   "capital": 13.33,
+   "literal": 30.0,
+   "byLength": 25.17
+  },
+  "prefixMiss": []
+ },
+ "B2": {
+  "n": 40,
+  "expectedWithUniformTies": {
+   "prefix": 39.5,
+   "longest": 15.17,
+   "shortest": 12.17,
+   "capital": 13.33,
+   "literal": 32.67,
+   "byLength": 23.67
+  },
+  "prefixMiss": [
+   6
+  ]
+ }
+}

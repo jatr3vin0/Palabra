@@ -1,0 +1,342 @@
+batch	category	band	station	ref	text	clip
+0	unset	A0	41	¿Cómo está el tiempo?	¿Cómo está el tiempo?	narrator/48d22dbdcd5e9f54b81ccf14c5879f11bcf8e1e4.mp3
+0	abs	A2	25	caracteristica	característica	narrator/8bdb7a4940e86f29f3ccc1b0750f2f96cd957917.mp3
+0	act	A2	26	corresponder	corresponder	narrator/d442e08ad3bbc6abfca0f0053c1040aca33e5f18.mp3
+0	ani	B1	32	cordero	cordero	narrator/ce77145ead46c1e70a36efead3a4fb0274d08222.mp3
+0	animales	A0	3	serpiente	serpiente	narrator/9b39fd08ff0e835ba46e502e001a1677b5b2be55.mp3
+0	art	B1	38	arquitectura	arquitectura	narrator/d8d51e742768826b770b6980bbab3b4c282a56d7.mp3
+0	body	B1	27	lagrima	lágrima	narrator/8943e0f1a9cb5f3249e4477ec01e63314fb0bb03.mp3
+0	casa	A0	1	corona	corona	narrator/3847ad9325f41aeef2b74bfe2f9dd2abc6da8cd5.mp3
+0	cloth	B1	34	vestuario	vestuario	narrator/5e5b2bf4feb5107dfcc405d2c8a49dfff9e316c2.mp3
+0	colores	A0	1	amarillo	amarillo	narrator/8a3b83e5d7f747a2b67093e11e97e1ce36079bce.mp3
+0	comida	A0	2	fruta	fruta	narrator/c23604ba8c10db89b1ea1d4ed4a5751e452570cb.mp3
+1	faith	A2	20	proteccion	protección	narrator/58c638b026a7034492c78f8868e8863f6ca0efb4.mp3
+1	fam	A2	23	celebracion	celebración	narrator/40ec2ce8fbabb9bd9431a7a91831275272fed6fa.mp3
+1	feel	A2	22	sorprender	sorprender	narrator/a1d3c711fdaa6aaebe1a3b9b4b4758cf33acff8f.mp3
+1	food	A2	23	restaurante	restaurante	narrator/1fe23d2b70c4aa566041112096f5ea51492b9ef7.mp3
+1	func	A2	36	principalmente	principalmente	narrator/3cfd7507c6f2ef704958002a043f069263a95af4.mp3
+1	health	A2	29	tratamiento	tratamiento	narrator/c4a2b2a07c241f5173f4f21bb2b75c97442ba94d.mp3
+1	home	A2	19	construccion	construcción	narrator/be34af91f6f5c73f6080808786e8d532f7d46cb1.mp3
+1	law	A2	22	prohibir	prohibir	narrator/4da3c8d3cd1f78886799f3af4f2ebe411a272f29.mp3
+1	lugares	A0	4	santuario	santuario	narrator/1f8ceefddbe053baf3ed76fe7b62b129099fc174.mp3
+1	money	B1	24	establecimiento	establecimiento	narrator/55ef34569d2012d89a852da9e75961ef9f0c185b.mp3
+1	nat	A2	22	temperatura	temperatura	narrator/2fe165c5b4aa9355ac5a1b4f3f2c35bb8a715780.mp3
+2	naturaleza	A0	1	estrella	estrella	narrator/4adb37eb2d55d5b05af1ad5bfff49c2a8f207f68.mp3
+2	num	A1	19	tercero	tercero	narrator/c4a49a68b86dc853c06897aadb680b4c01f3f465.mp3
+2	place	A2	24	territorio	territorio	narrator/c62c0180013e1ac6d0945c2c083af2e340d7ed4d.mp3
+2	qual	A2	23	particular	particular	narrator/18ca0319573f85c5551926fe7026e3188db9998a.mp3
+2	sch	A2	20	conversacion	conversación	narrator/8224f33b503bf26ee040d0fafcf6f85885e226b1.mp3
+2	sport	B1	27	entrenador	entrenador	narrator/0a3202cce661119629011e1b57ad158d2401bd34.mp3
+2	tech	A2	20	electrico	eléctrico	narrator/716e002564039f98cc5cf898225d06741e8f7c61.mp3
+2	time	B1	23	aniversario	aniversario	narrator/d292c9c0cc4607f3099efc1d75d0e04e5df09138.mp3
+2	trav	B1	26	recorrer	recorrer	narrator/97b22bcd502661a34f3fa6e1010241ae35f099c9.mp3
+2	verbo	A1	2	agachate	agáchate	narrator/3e6628d19d9d27916936c00137d47accea10d6a8.mp3
+2	work	A2	29	responsabilidad	responsabilidad	narrator/06df7e64852c89759778d827731a0cdac41c5e93.mp3
+3		A1	1	derecha	Su casa está allí a la derecha.	narrator/c95c975138c2a30bd0e197a7d74012a3edcb5215.mp3
+3	verbo	A1	2	coraza	La coraza cuida el corazón.	narrator/68249afd55a17e66cfabe1b6a4b2d437f9358c3d.mp3
+3		A1	3	corazón	Sé que está en mi corazón.	narrator/d6753dd99ee8408f8e543a2fad03b4ca2cb837b5.mp3
+3	casa	A0	4	cama	El gato duerme en mi cama.	narrator/2d470cfe5d6e2d8d888b6430f2fb63d2c36c64e7.mp3
+3		A1	5	arriba	Desde arriba se veía el río.	narrator/6d5d6b2569e0b95c37128b303b2388e87b001d8f.mp3
+3		A0	6	aquí	Alguna vez hubo un puente aquí.	narrator/84e7b7809d3f21572296ee587395c1502aefda3c.mp3
+3		A1	7	zapato	Hay una piedra en mi zapato.	narrator/9960f461f86f4661f690b665812836c70ca5e2a4.mp3
+4		A1	8	dentro	El gato está dentro de la caja.	narrator/0a448f2a681fe3b86897b0ebc3365bb164a2351a.mp3
+4		A0	9	dos	Dos cabezas saben más que una.	narrator/c45cdbd72b1dd2a273a3b1d0efd22da435b9ea87.mp3
+4	qual	A2	10	listo	Ya estoy listo para salir.	narrator/b956430c5626b72911ccd0b58c0fc5c13a0ba969.mp3
+4		A0	11	catorce	Dos por siete es catorce.	narrator/66af0b0f1660dbc5f1b47779f135d334e0c52ab0.mp3
+4		A0	12	diecisiete	Ella tendrá diecisiete años en febrero.	narrator/58ac6bf4d8dc4efbfdc1aec3223251a77c49d16a.mp3
+4		A1	13	cerca	Ella vive muy cerca de aquí.	narrator/d45fc3a0d446f886911ae46f035751acfc95db68.mp3
+4	qual	A1	14	bien	Algunos amigos míos hablan bien inglés.	narrator/1a93e1e7595608f7421fde3d7d3601f9540f96d7.mp3
+5		A0	15	vivo	Donde vivo, tenemos nieve en enero.	narrator/7982d316b28800118faea13435b2692324074583.mp3
+5		A1	16	patio	¿Tienen una mesa en el patio?	narrator/ea1885d0acbe924ce3267c7afd91d61bd836e7b4.mp3
+5		A1	18	primo	Mi primo ya tiene cuatro años.	narrator/3e5eca57d01b274d7ea04ce5125237156a844359.mp3
+5		A2	19	respuesta	Creo que la respuesta es sí.	narrator/c64933eaea533635c81cc6f0fd06558802894d19.mp3
+5		A1	20	cuerpo	El agua es buena para el cuerpo.	narrator/d79be20b3e6cb14313c1b744e414b7168c7b4409.mp3
+5		A1	21	paciente	Ella es muy considerada y paciente.	narrator/d1dd9b04ae7404f35c3d84c59fbf016bb1b158f1.mp3
+5		A1	22	entonces	Debe haber estado en casa entonces.	narrator/5efde8cb3a3a81f8d3089a17b76131f87f4610a5.mp3
+6		A1	23	suyo	Dijeron mi nombre después del suyo.	narrator/2fb972573c70f58a7ca74666dd215ae9730437fa.mp3
+6		A2	24	despacio	¿Puede hablar más despacio, por favor?	narrator/97c18acc3437e6a92d752926233abc491532250a.mp3
+6		A2	25	loco	Creo que me estoy volviendo loca.	narrator/442477b59a977c08a9978becb84a0203e5d8cb75.mp3
+6		A2	26	decidir	Decidimos dejarlo solo por un rato.	narrator/05cd8c1604f3ae3b240fb47b5dc924e8010f9cc1.mp3
+6		A2	27	compartir	Compartamos este dinero entre los dos.	narrator/ca72fcdcb0032787ac9f9739b53955f014e7f8cb.mp3
+6		A2	28	ahorrar	Parece ser que ahorró mucho dinero.	narrator/3502663fa03ec2983fb0c73039bb7c6265194af1.mp3
+6		B1	29	frase	Esta frase no está en inglés.	narrator/c6251deb6858c8c15c740f03f89793402af38f57.mp3
+7		B1	30	obedecer	Debes obedecer las señales de tráfico.	narrator/d4d65ac18b7c446ba15752b3d5478cf1ea5e0eda.mp3
+7		B1	31	memoria	Tú no tienes una buena memoria.	narrator/a70b081d30281ba6797c923c6809a9528b874ef2.mp3
+7		B1	32	resistir	Es difícil resistirse a la tentación.	narrator/c9efb8b59dd6843d0f43a8f745bedcec821b26db.mp3
+7		B2	33	suponer	No se supone que estés aquí.	narrator/b434709b7eb9c153cbb48aefd69b118aaa7bffdf.mp3
+7		B2	34	la ley	El libro es acerca de leyes.	narrator/95ee4f91c82b51dbe5622abb2cf527dcda043247.mp3
+7		B2	35	rechazar	Él hizo que ellos lo rechazaran.	narrator/ac8ed9e1104acfffd408ac0223d37245c7d6988b.mp3
+7		B2	36	convencer	A la larga se convencerá usted.	narrator/b10b2f619079e8be2638c9fc1bc3f28a76d9760c.mp3
+8		B1	37	cambiar	El chico no cambió de opinión.	narrator/68f6e7ac3b9ce07f2fe9b39bf2d4865f9b197dab.mp3
+8		C2	38	la profecía	La profecía se hizo realidad.	narrator/675f91abbc744fa7e90f75a0cbea087bed4edd53.mp3
+8		C2	40	la austeridad	Vive con mucha austeridad.	narrator/65c3d1b8b8fccf5a7b3ea2845416ba1823db1d48.mp3
+8		B2	41	negociar	Su trabajo es negociar con compradores extranjeros.	narrator/963d88f028dea86311c8d17f9d67f259406e83d9.mp3
+9	contrast	-	-	sal	sal	narrator/bb3fb5cc54d3c062cfafe485211835b28fdea8d7.mp3
+9	contrast	-	-	nada	nada	narrator/9094295dae7f8ae2290e0df7d38f1433aa17c482.mp3
+9	contrast	-	-	llama	llama	narrator/41a5fa50167b82f886c4a0bde435e6ceca65d687.mp3
+9	contrast	-	-	vino	vino	narrator/13666e24991679a408ea60a9438f19023dc780dd.mp3
+9	contrast	-	-	sobre	sobre	narrator/82f4474bf7cf3d0f445cf6cfacd02a508cc0e0e9.mp3
+9	contrast	-	-	papa	papa	narrator/6df3f50a67392a989380113174b13ddc1bd56d33.mp3
+9	contrast	-	-	papá	papá	narrator/0f6698be26a9a945929c8150af7022311a70659d.mp3
+9	contrast	-	-	pero	pero	narrator/cf72e78f5ed832395805feaab0f89166c23503d0.mp3
+9	contrast	-	-	perro	perro	narrator/d9f670220ef4627d1062966fa5021694b4f1be88.mp3
+9	contrast	-	-	carro	carro	narrator/d4da91be6458ae4a70462404c3b95b4c409b184a.mp3
+9	contrast	-	-	caro	caro	narrator/aad4919d641a37645e8a5f28302381f3a2501170.mp3
+9	contrast	-	-	vergüenza	vergüenza	narrator/1ec0434ec1a261e737f39278a95a359993be9589.mp3
+10	contrast	-	-	pingüino	pingüino	narrator/14eb0c3ecffb1fa32f5d595148020cb5a98d943c.mp3
+10	contrast	-	-	ferrocarril	ferrocarril	narrator/e974f490b3752aeba1432c2f73c8f4852ad2a97e.mp3
+10	contrast	-	-	alrededor	alrededor	narrator/ebb87ee17976ac9535d6de411a9af658b89f49b0.mp3
+10	contrast	-	-	izquierda	izquierda	narrator/260a4509af2ff90404b5ed47c5695437ddf32a18.mp3
+10	contrast	-	-	derecha	derecha	narrator/0e83d088ac11d27e7772c8ca08f4f152909756fa.mp3
+10	contrast	-	-	refrigerador	refrigerador	narrator/9c087c87dba1a5e7ac39a6c0ec070a0877fec4c0.mp3
+10	contrast	-	-	murciélago	murciélago	narrator/04bafd68d5a2e7b127589def45803784286fa5f1.mp3
+10	contrast	-	-	miércoles	miércoles	narrator/79af21b28781a87b223302591a21ba67fcd2d9eb.mp3
+10	contrast	-	-	sílaba	sílaba	narrator/b5c20ae8bed41b0e945341843b2c463341555214.mp3
+10	contrast	-	-	héroe	héroe	narrator/90c5fffc7814e76514ee69f2f08c1fd6a1e9bea3.mp3
+10	contrast	-	-	moisés	moisés	narrator/34c4e613a81a84e475f3d6fd0ca6138ecf1fd427.mp3
+10	contrast	-	-	hércules	hércules	narrator/14ef9b79fc8736a62ca274b93e5de01fcfe73ea3.mp3
+11	exam	-	-	A0-31	«Y dijo Dios: Sea la luz: y fué la luz.»	narrator/44531240a847159513bc112b111c9137f1122cff.mp3
+11	exam	-	-	A0-37	«EN el principio crió Dios los cielos y la tierra.»	narrator/318b3b8c94f88c2cec6c6e9881ba2ef815fc81d1.mp3
+11	exam	-	-	A1-19	«Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.»	narrator/2b3507698087a397390cf60267f69b1008ca2089.mp3
+11	exam	-	-	A1-45	Ellos se levantan temprano.	narrator/0bbc09b3a00baf4d26ef1a035be0f6afda70a175.mp3
+11	exam	-	-	A1-46	Dos panes cuestan una moneda.	narrator/6a76626483161212095ea9a19dd7dcfe8f8f64d5.mp3
+11	exam	-	-	A2-28	Alguno de los pacientes están sufriendo.	narrator/a51daa69aeb38f0f3df47065ee503df597720cc8.mp3
+12	exam	-	-	B1-6	Corregid las siguientes oraciones.	narrator/9c781b72f087c0c39961149b580c5a5dc900a46a.mp3
+12	exam	-	-	B2-6	El agua hierve a cien grados.	narrator/bc2853a9cb002d5e243dd0d176ebd26ea3f55022.mp3
+12	exam	-	-	B2-30	Mi hermana me plancha los pantalones.	narrator/0c9c1b14f6bfdd0df0e485646e410bc6f68acb1f.mp3
+12	exam	-	-	B2-31	El autobús pasó sobre el acantilado.	narrator/37ef9562597e9ab040d412071b53af31b1a524d4.mp3
+13		C1	33	de hecho	de hecho	narrator/9d774c57e3ca18e306b8fc103f2cad43baf9f53c.mp3
+13		A1	1	derecha	derecha	narrator/0e83d088ac11d27e7772c8ca08f4f152909756fa.mp3
+13	verbo	A1	1	escucha	escucha	narrator/c8652593c6a088a36053567edac2880d2a9cfcca.mp3
+13	comida	A0	1	leche	leche	narrator/0bb173e97954356b3cf80303a05745145b01fc9c.mp3
+13		A0	7	noche	noche	scripture/f152228789c1cb25d4216917f7254d5d707d53d5.mp3
+13		A1	8	coche	coche	narrator/3867f81c0b30a0c4eb9f2acf5f844205c54a0450.mp3
+13		A0	9	ocho	ocho	narrator/d38450a266b293accc0267499b62ee6e25c93bbc.mp3
+13		A1	12	techo	techo	narrator/cf850a770e165fb8bbd79ada05e2398d0a02c05e.mp3
+13	qual	A1	14	mucho	mucho	narrator/b8ea9098327dd89ad31e8105620d90d08556e38b.mp3
+13	abs	A2	19	hecho	hecho	narrator/65af453a9a5f91e969853e45fb53b6addeb14ef2.mp3
+13	abs	A1	20	derecho	derecho	narrator/5b14b536d4e76f93c2fd2169268a1175b9a0f2ec.mp3
+13	abs	A2	21	dicho	dicho	narrator/b268d954fa94a487c8b4534406d5bd2bbcb0b046.mp3
+13	faith	B1	22	heroe	héroe	narrator/90c5fffc7814e76514ee69f2f08c1fd6a1e9bea3.mp3
+13	body	A2	24	pecho	pecho	narrator/a64afd72f0b8e23be44e75d2e635cab8d717c670.mp3
+13		B2	31	cosecha	cosecha	narrator/d95dcd75e6ee6be04f90482f7b46b33f0c88026c.mp3
+13	func	A2	36	principalmente	principalmente	narrator/3cfd7507c6f2ef704958002a043f069263a95af4.mp3
+14	followup	-	-	la flecha	la flecha	narrator/c4090958ee0991e4c78128565b5146158fb00662.mp3
+14	followup	-	-	fecha	fecha	narrator/984c7e3d8cb5d88d60efaa4ccb633bb345f993ad.mp3
+14	followup	-	-	catorce	catorce	narrator/eaf753d533c4026032bae5aa60f033f138161f05.mp3
+14	followup	-	-	brocha	brocha	narrator/9ef45b13c93f0683a63a0ce54df7183f1440bc13.mp3
+14	followup	-	-	hacha	hacha	narrator/4d135c7201d79e652c5283650681e0556b7d0063.mp3
+14	followup	-	-	lucha	lucha	narrator/c742bc6f89bcd569fb96986b76bf5b23a4de5228.mp3
+14	followup	-	-	marcha	marcha	narrator/76689c5feb3739a92af1840e473dcb7fd5b8a1c2.mp3
+14	followup	-	-	mancha	mancha	narrator/5d108813ed7a014031f2b5f7c08170e4eb08a78f.mp3
+14	followup	-	-	brecha	brecha	narrator/a65e675082bbfa83abc65d8cd2c500615f154c56.mp3
+14	followup	-	-	cancha	cancha	narrator/d498fe2449308f0db225a1b6c9ed2528fd8ac25e.mp3
+14	followup	-	-	ficha	ficha	narrator/a1daf69381a23300dc715a35140c82d5b2dbc9fb.mp3
+15	followup	-	-	antorcha	antorcha	narrator/23156bd37fc6617e3858cf5e8b1a317b284f36f6.mp3
+15	followup	-	-	sospecha	sospecha	narrator/f1bf1a18f0470ae7648608f1d30e68748d21c16b.mp3
+15	followup	-	-	muchacha	muchacha	narrator/ebefe6185998266fb2850ca633a9f48e303a5085.mp3
+15	followup	-	-	avalancha	avalancha	narrator/729cc9e7583b7d7ac223deda8ab361ef8e8430d7.mp3
+15	followup	-	-	plancha	plancha	narrator/5863193ff41122d64b8bec5b27a0f28cf683fce7.mp3
+15	followup	-	-	lancha	lancha	narrator/3c195c8b50d98000cf80bda9b934547f04d7c959.mp3
+15	followup	-	-	cucaracha	cucaracha	narrator/c4bf3746119697e7604b3fba6367a1229cef4d47.mp3
+15	followup	-	-	trucha	trucha	narrator/f9b83bcc5c111d400cabaabbb8387fac950f7cb5.mp3
+15	followup	-	-	salchicha	salchicha	narrator/ec9482bb3bdec8828cd7e061283a828d37eafd9d.mp3
+15	followup	-	-	concha	concha	narrator/a2d41de241fe802363dd53bb537b61053b718c48.mp3
+15	followup	-	-	capucha	capucha	narrator/21e0e3a8cdd6cc808d02693cab063b371f37f7e7.mp3
+16	followup	-	-	contrast	Él hizo un testamento el año pasado.	narrator/886ae8a2ce530fb2bc40399db50cdfaf714c4ae1.mp3
+16	followup	-	-	contrast	Juan, capítulo catorce, versículo seis.	scripture/4c60474e5c052ea749561e581533d8cfdde20913.mp3
+25	followup	-	-	A0-33	«El que no ama, no conoce á Dios; porque Dios es amor.»	narrator/e3e2d3e0571578eb56ce6c6f4d8aa470d126b13e.mp3
+25	followup	-	-	A0-34	«que yo y mi casa serviremos á Jehová.»	narrator/d6c60b252079689c9274528d4c25eb150fb4c8c6.mp3
+26	followup	-	-	A0-35	«Danos hoy nuestro pan cotidiano.»	narrator/3894d4e1237cf1c636d171f9102ebf06bede701c.mp3
+26	followup	-	-	A0-36	«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»	narrator/734a1ad24b0d58c46efc341774c106eca053660a.mp3
+26	followup	-	-	A0-38	«Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»	narrator/6075879a4551278b75a257d9043f8b13b3bbe4d6.mp3
+27	followup	-	-	A0-39	«Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»	narrator/b5ed85b94bf491876580410814ee56a5e1f808d0.mp3
+27	followup	-	-	A1-6	«Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»	narrator/2c80f471647d3ff7824d6d4ec5d410f84ed3fbdb.mp3
+28	followup	-	-	A1-31	«Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.»	narrator/5940cc3c032dc124c28b2be6e76f497d6c77ab7c.mp3
+28	followup	-	-	A1-37	«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»	narrator/16e5d76107ea72e7a8ba8e8733f3f546d7366928.mp3
+29	followup	-	-	A1-49	«Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.»	narrator/46e172f5976be02ade0880f5dc19c3be48a0bfbb.mp3
+29	followup	-	-	A1-50	«Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos tomado; mas en tu palabra echaré la red.»	narrator/d51041950cfbd283bb292954840a9f74dc332978.mp3
+30	followup	-	-	A0-1	Yo digo: ¡hola!	narrator/f0c911c6a8c32528463d829b6e508a0082d5e090.mp3
+30	followup	-	-	A0-2	Mamá te da pan. Tú dices: gracias.	narrator/87dd4477df8a460c490cde39ae64323e5dd4be0c.mp3
+30	followup	-	-	A0-3	Y Dios dijo: sea la luz.	narrator/5cafef2ac283b0bd4be623a5e9419348f3ce45a0.mp3
+30	followup	-	-	A0-4	Mira mi casa. Es blanca.	narrator/46c024d7f2f9a8bfe940ae2a43f03483c687d35e.mp3
+30	followup	-	-	A0-5	Me gusta el pan.	narrator/0f5140856d5c68059d40e09ba49db6de16dd1b5a.mp3
+30	followup	-	-	A0-6	El camino va al pueblo.	narrator/fe4dc3200fa1ac5c4c61fa1c97d87ad9f356f124.mp3
+30	followup	-	-	A0-7	Bebo agua. Es buena.	narrator/86fb2e496857a8548b72c56b0ff38ac7e369f388.mp3
+30	followup	-	-	A0-8	La puerta de la casa.	narrator/236cdbbdbac1d64297a4781e453cbfee3dd9733e.mp3
+30	followup	-	-	A0-9	Mi hermano es David.	narrator/aed2b4bea3a56c455e03e9847a1418a4cbee3820.mp3
+30	followup	-	-	A0-10	Cuando me voy, digo adiós.	narrator/2f1187ccba0780cb2d4ef5f533dcec0f263357d5.mp3
+30	followup	-	-	A0-11	Es de noche. Digo buenas noches.	narrator/4984025a421efb555fbc56f933fdceb83a1cdd63.mp3
+30	followup	-	-	A0-12	El árbol es grande.	narrator/b64ceda333ec22b862ab5f5ded9d877108f39cdd.mp3
+31	followup	-	-	A0-13	Como queso y pan.	narrator/0df06237c60b9b35d62750acfad1c69cd011589a.mp3
+31	followup	-	-	A0-14	El cielo es de Dios.	narrator/fa453077d763567dea6a091ace3119480070dd14.mp3
+31	followup	-	-	A0-15	Mi familia es grande.	narrator/70ac01718c86ed66fb5ff608a4a0efcd399d8c69.mp3
+31	followup	-	-	A0-16	Mucho gusto, me llamo Ana.	narrator/0649ff11d2cb8ca406e7a2d6a291fc8fb03c1c7f.mp3
+31	followup	-	-	A0-17	La piedra es dura.	narrator/3abae1db8763e6a5b5d83d06db9165c7a41bec69.mp3
+31	followup	-	-	A0-18	Hasta mañana, Ana.	narrator/9860ee8119428e933576b2e35c002599425aee5b.mp3
+31	followup	-	-	A0-19	Toca la casa.	narrator/a7002d8dc92200624e6dd0431b1d8e309c63c9fc.mp3
+31	followup	-	-	A0-20	Toca el pan.	narrator/10c1bba6140e462e58bf83ce90af66d05338c4e1.mp3
+31	followup	-	-	A0-21	Señala el camino.	narrator/d8399391c0f081fcb6460c64e4485c98581cee13.mp3
+31	followup	-	-	A0-22	Toca la puerta.	narrator/275635902c3d72670af7f76ed74bb5a59a73d35d.mp3
+31	followup	-	-	A0-23	Abre la ventana.	narrator/9d203dfbb212351d30e3b4d55c10f4b282776034.mp3
+31	followup	-	-	A0-24	Toca la mesa.	narrator/b44beb6f642a94e9e6d24e5c55add574955bae02.mp3
+32	followup	-	-	A0-25	Señala la silla.	narrator/4d6ca07c1bae508e6195ff1e7584ee79c1a90e08.mp3
+32	followup	-	-	A0-26	Toca la cama.	narrator/2dd783054f49bb5dbc75f012836b8aade1790381.mp3
+32	followup	-	-	A0-27	Toca el plato.	narrator/117e005f8f31e71e7917a00606040ade489ef880.mp3
+32	followup	-	-	A0-28	Toca la cesta.	narrator/c0296b43489492134c52aea48ffd177b5ab9cbdc.mp3
+32	followup	-	-	A0-29	Señala el árbol.	narrator/35e7bd026162c439f77d241894b7cb5ecc0a0f98.mp3
+32	followup	-	-	A0-30	Toca la moneda.	narrator/5d441b56a77089d3fe2e7d60c9612108e2bf7b8b.mp3
+33	followup	-	-	A1-1	David nunca tiene miedo.	narrator/fcf9d7276e5eb1f5c4abc704cac51df66178277a.mp3
+33	followup	-	-	A1-2	David cree en Dios.	narrator/73898cabb1be533cea5f3379ee55d0bff882140f.mp3
+33	followup	-	-	A1-3	¿Por qué escoge Dios a David?	narrator/810055f04cfbf59b88d22b27d57b059b7fb15227.mp3
+33	followup	-	-	A1-5	David … pan en casa.	narrator/76ab774e7452c26ba190ac780c748481e29478c3.mp3
+33	followup	-	-	A1-7	La lámpara está en la mesa.	narrator/7307504fb1dc6544924c77959aece35029e4df9c.mp3
+34	followup	-	-	A1-8	Obed-Edom tiene una casa.	narrator/cf6affb1f113a18b20e31ad9ab7c4c95ea0a1c02.mp3
+34	followup	-	-	A1-9	La silla está junto a la mesa.	narrator/af103928970cdcecea35668ce3a108fd31103a98.mp3
+34	followup	-	-	A1-10	Toca la ventana.	narrator/36dcd4b89ea1cfa707b356da309ea1ac479a9c1e.mp3
+34	followup	-	-	A1-11	La casa … Ana es grande.	narrator/b062691ebd48b4affed202a00263c1bb747012ba.mp3
+34	followup	-	-	A1-13	Obed-Edom tiene una casa grande. La casa tiene dos ventanas y una puerta. La mesa está junto a la ventana. El saco está en el suelo. La lámpara está sobre la mesa. ¿Dónde está el saco?	narrator/93714c4307c108f666c1ef0e95d1c6a3c4541be0.mp3
+34	followup	-	-	A1-14	María y José van al pueblo.	narrator/6d1ba789e7e561002ed46a00376705fd52a9dc99.mp3
+34	followup	-	-	A1-15	Dobla a la izquierda.	narrator/40065542aaea67d50aa53e103e623b8ce58e1e5f.mp3
+34	followup	-	-	A1-16	El burro lleva el saco.	narrator/695c42741787cd5893ba0491c0d269bf499865ce.mp3
+34	followup	-	-	A1-17	Señala el puente.	narrator/5441bc949d62cf9965bbbf9e8aaf0bad451a4dcc.mp3
+34	followup	-	-	A1-18	José va … pueblo.	narrator/d07575e143f87498dd6e85746ecec977cdd08e4d.mp3
+35	followup	-	-	A1-20	Prudencia vende ropa en el mercado.	narrator/03490319e178b1dcb4a4c46f6c2696fde40771aa.mp3
+35	followup	-	-	A1-21	La camisa es blanca.	narrator/b1a79eccc2f0b329e15a561ce4f276a2a62aae83.mp3
+35	followup	-	-	A1-22	El maíz es amarillo.	narrator/733a66a8f7cbeca7c974c3438f4120c718dfce7d.mp3
+35	followup	-	-	A1-23	Toca el zapato.	narrator/a31f453a4ac6a3d57f83369bfcc9432560064af0.mp3
+35	followup	-	-	A1-24	… camisa es blanca.	narrator/e97c261672cd652ba6ff7d54f7d3513c247b316d.mp3
+35	followup	-	-	A1-25	En el mercado hay mucha gente. Prudencia vende ropa en su tienda. La camisa es blanca y la falda es azul. El vestido cuesta veinte monedas. El mercader trae tela nueva. ¿De qué color es la falda?	narrator/0d11e5f1fae53356d83bd61c79b6e4d588e75e5a.mp3
+35	followup	-	-	A1-26	Me levanto a las siete.	narrator/cea85078ee6b417c5d33cda97a275e347883f3d2.mp3
+35	followup	-	-	A1-27	Me levanto temprano.	narrator/a03180191499cccb78e843ccf49c0c1dc15980ec.mp3
+35	followup	-	-	A1-28	Mi cuerpo está sano.	narrator/d7a5c6bb2c59f555952836f3311b4b891a3742c9.mp3
+35	followup	-	-	A1-29	Toca la cabeza.	narrator/8b6d0328cb6145423da9c035d05b18a7c4fd92dc.mp3
+35	followup	-	-	A1-30	Ana … temprano.	narrator/86a4816a0a1bd742b32e301e71faa9e938d47e41.mp3
+36	followup	-	-	A1-32	Mi abuelo es fiel.	narrator/5668ce70e95b9a4adb8d21821f81bd91efb8d67f.mp3
+36	followup	-	-	A1-33	¿Es tu amigo?	narrator/e06bc6a5ff82219b6f471259bc55a4e0cfbad07b.mp3
+36	followup	-	-	A1-34	Un corazón orgulloso no ora.	narrator/0e1ddec0cb5d8c3f52e462c65f28af880239a9d5.mp3
+36	followup	-	-	A1-35	Toca tu corazón.	narrator/66176ed9569971ec1665f2e2dc27a9c8c4752fdd.mp3
+36	followup	-	-	A1-36	… amigos están aquí.	narrator/ddf4caf47f173c2ddf7b82fe6de083b06540b42a.mp3
+36	followup	-	-	A1-38	Mi familia es grande. Mi padre es generoso y mi madre es paciente. Mi abuelo y mi abuela están en casa. Mi amigo es fiel y mis primos están aquí. Un corazón humilde es bueno. ¿Cómo es el padre?	narrator/3dccc2a7a73c9843fdcf902f1d8be31dcaa16070.mp3
+36	followup	-	-	A1-39	David habló con el rey.	narrator/2e573e8a30312e663162db2fcbb0311de10699ed.mp3
+36	followup	-	-	A1-40	David lanzó la piedra.	narrator/87dfe596f5ab4e31c039a8f5111bd79d425531a4.mp3
+36	followup	-	-	A1-41	El valle está entre dos montes.	narrator/9cf18b12864c9f6d081fcb31a2dd9ed43ae08b24.mp3
+36	followup	-	-	A1-42	Señala el escudo.	narrator/a2a0a5e27ae03dadf61a476c83ba9cfa4c42f656.mp3
+36	followup	-	-	A1-43	Ayer David … a Dios.	narrator/9135b2e6156c34acb596f24b926ac424cd06a141.mp3
+37	followup	-	-	A1-44	El barco está en el agua.	narrator/c2c94ba09a6d24c97067f8d9756bfae92ca7f73a.mp3
+37	followup	-	-	A1-47	Toca la nariz.	narrator/2250064ef0c3e9e3f05e747256360e9476150d66.mp3
+37	followup	-	-	A1-48	Tú … al agua hoy.	narrator/24c66b64b2dfd646b023bcc02f72568be7d7bd16.mp3
+37	followup	-	-	A2-1	He llegado al límite de mi capacidad.	narrator/9d5343560d5aa13e61c93b0e215e38c641f9f7bf.mp3
+37	followup	-	-	A2-2	Esta obra tiene tres actos.	narrator/c4acdb4e7a7cdb8a45dc0c22e2e39ffb3a42fdff.mp3
+37	followup	-	-	A2-3	La fábrica cerró hace diez años.	narrator/075e184eaeeb34f6a6e60bcb5768a45917725cba.mp3
+37	followup	-	-	A2-4	Ese puente es todo menos seguro.	narrator/0ec13114595777c245eec738e3bd3a4819f7a17b.mp3
+37	followup	-	-	A2-5	Ordenamos los libros según su tamaño.	narrator/9afa279dd8038dc279f2013719cfaa9e2c98a51b.mp3
+38	followup	-	-	A2-6	Correr es bueno para la salud.	narrator/de7c267a8f401aa1539ff0b9efc73367557dbc24.mp3
+38	followup	-	-	A2-7	Ella tiene cientos de libros.	narrator/0d5d61e8dbbe7cba9add8a3b24c9a60e71946020.mp3
+38	followup	-	-	A2-8	¿Qué tipos de herramientas requieres para la tarea?	narrator/65773ac479c9e92e6aea1d1ce3c43ea3f30597c3.mp3
+38	followup	-	-	A2-9	Este problema es de gran importancia.	narrator/117cb4d9a53aced007ee84a91fb27b907fc8465a.mp3
+38	followup	-	-	A2-10	El costo de vida cada vez es mayor.	narrator/67da2c635f4f8209e89f717a3dfb15057f613c01.mp3
+38	followup	-	-	A2-11	No puedo revelar mis fuentes.	narrator/3af040b6ce6b46fca838a6063b625c75ccf84714.mp3
+38	followup	-	-	A2-12	De hecho, él incluso la amaba.	narrator/b4176b6bc677b26f4f4a583fe089aa0591d3b2b7.mp3
+38	followup	-	-	A2-13	¿Qué marca prefieres?	narrator/ff2b4383306185ed897a8a57e3893d04d7562cc8.mp3
+38	followup	-	-	A2-14	No podemos tener una conferencia de prensa el viernes.	narrator/e7c75a8ce8cd3c78a3937032dc9f6f09d79df495.mp3
+38	followup	-	-	A2-15	Comeremos a las seis en punto.	narrator/0d0e319da1de477bc2989b7a0850710bb89529c6.mp3
+38	followup	-	-	A2-16	Allí hace frío incluso en verano.	narrator/c8166061bcb8f8c7dd471b578d5d0503d23b000b.mp3
+38	followup	-	-	A2-17	Él es una mala influencia.	narrator/900324a70652a8142fa176a859dfef34de375407.mp3
+39	followup	-	-	A2-18	Revisé la hora en el reloj.	narrator/c06a52ff12e90eaf00a932fa13617de390f4476d.mp3
+39	followup	-	-	A2-19	Ella me encontró un buen asiento.	narrator/185dc46caca738346d6511ba7e7465aca3f2cc86.mp3
+39	followup	-	-	A2-20	Tenemos que ser positivos.	narrator/dc7e9d5acc54a2f0f82e38e7c4162ddd17678a31.mp3
+39	followup	-	-	A2-21	Estoy esperando una llamada muy importante.	narrator/2365f7145320e1a8cfc7cb88dd4f18f6b99887a0.mp3
+39	followup	-	-	A2-22	Así es exactamente como lo quiero.	narrator/597d286dd48e6fbb82ace28b034ed671e9aa8a2d.mp3
+39	followup	-	-	A2-23	El hombre era una fuente de conocimientos.	narrator/84995b1697559786510ed62f935f242a2869fcb7.mp3
+39	followup	-	-	A2-24	Su padre es físico.	narrator/a8f8a7e038faf6faf4793707c1f4b8e4780afa36.mp3
+39	followup	-	-	A2-25	Era un niño débil con mala vista.	narrator/71a6f424c8e3af5ef8c073489432a85b4216d525.mp3
+39	followup	-	-	A2-26	Prefiero carne en vez de pescado.	narrator/d1d52062371f2b9b7f00d074f99ddabb046c279c.mp3
+39	followup	-	-	A2-27	¿Hay algún impuesto sobre esto?	narrator/a645e1ffe450e8f509efee25d5a984642835c14e.mp3
+39	followup	-	-	A2-29	Dos opiniones son mejor que una.	narrator/dd8178063bc99b21c9a061a27091f97b928d13b5.mp3
+40	followup	-	-	A2-30	Los coches alemanes son muy populares.	narrator/46120f8a40cf73d0873737de7bd9fd4f358985ab.mp3
+40	followup	-	-	A2-31	Sus ideas son bastante originales.	narrator/3e687dee1e054543cf2ff2c74da28e4d919c23a1.mp3
+40	followup	-	-	A2-32	Mira al muchacho que va corriendo.	narrator/e003d4cb663aab471a2e2c407372093ed5527c5d.mp3
+40	followup	-	-	A2-33	Cuando crezca quiero ser como tú.	narrator/5ed416137d0248f41c8dc6b9f119f08688cae65a.mp3
+40	followup	-	-	A2-34	El griego es difícil de aprender.	narrator/d0e25fa2a42be9445de2a187ee3c6967779cadae.mp3
+40	followup	-	-	A2-35	No me gusta sentarme tan cerca de la pantalla.	narrator/4a023c7c7eff936dfdd3f7f6dbc4a2b514b36a56.mp3
+40	followup	-	-	A2-36	Visitamos los lugares históricos del país.	narrator/1841272aebe4e1c9d1aa14f7a4e049653c63b4ca.mp3
+40	followup	-	-	A2-37	La risa es la mejor medicina.	narrator/a2e8e59ea8e86772a0bc8fdb30d35297803bd124.mp3
+40	followup	-	-	A2-38	El trabajo aquí es bien simple.	narrator/8d8c8d3272586509de6e786ec12dc488550aa8d2.mp3
+40	followup	-	-	A2-39	La universidad está cerca de aquí.	narrator/5a79d61a68cf877e68a3714168504afc672d848a.mp3
+40	followup	-	-	A2-40	¿No te unes a nuestra conversación?	narrator/86cc85afb8bd7db11375470daed9a3006a1806e8.mp3
+40	followup	-	-	B1-1	Ella solía vivir en el lujo.	narrator/1cc843cf435d7497565a97f5f2752eb0148a5c5d.mp3
+41	followup	-	-	B1-2	Algunos corredores beben agua mientras corren.	narrator/456b9cf518c3e2c57ccf99a1266a0cd468cfa964.mp3
+41	followup	-	-	B1-3	No tiene conexión una cosa con la otra.	narrator/ee58f191b9833d8df79fae23113654ec959de9a6.mp3
+41	followup	-	-	B1-4	Había dos filas de soldados.	narrator/d8e5e8deb6d15927fad78398c913f1c543577ab5.mp3
+41	followup	-	-	B1-5	El tren hizo una breve parada.	narrator/85fb0e8c9cf84e93b19a491a036263ada9930008.mp3
+41	followup	-	-	B1-7	Confesé haber robado el dinero.	narrator/0951075c60bfcb32cc7ffdabd1e839718ab8e756.mp3
+41	followup	-	-	B1-8	A veces él también almuerza ahí.	narrator/d2b0112c9a45e8e4fc07aaffdf4274b5862215fe.mp3
+41	followup	-	-	B1-9	¿Podrías bajar un poquito las luces?	narrator/85cb8570f7df2c15b048576b990c95ab5ed696af.mp3
+41	followup	-	-	B1-10	Estoy buscando una casa para rentar.	narrator/2b6115032edc3a036a915ac0cba77fde68e4b714.mp3
+41	followup	-	-	B1-11	Ella me guió al palacio.	narrator/215aca7e3256b59dc5497a01e4593a07f4c8a44a.mp3
+41	followup	-	-	B1-12	Es un gran placer estar aquí.	narrator/dca8a6d511219abfe1eb2320179cfdc58de6efb0.mp3
+41	followup	-	-	B1-13	Ella cultiva muchos tipos de flores.	narrator/b463b315c429494385ccdb3c21e161f5940ea446.mp3
+42	followup	-	-	B1-14	El eje está roto.	narrator/e5d9c48c814ba8e1b21246a6f02d024d60583fc4.mp3
+42	followup	-	-	B1-15	Ese truco yo no lo sabía.	narrator/7dcd185b0ef235f43e221e637bebf15c217e3bb3.mp3
+42	followup	-	-	B1-16	Mi abuela vive en un condominio.	narrator/602a638ad52dd00fbb301e68c55993a771b08f54.mp3
+42	followup	-	-	B1-17	Estamos a punto de explorar territorio virgen.	narrator/9de4ee75e0297a4119f1aba78f70edbfb959cc5d.mp3
+42	followup	-	-	B1-18	Algo anda mal con el motor.	narrator/8bc8269445b1869dcca33811e978d52df99e2139.mp3
+42	followup	-	-	B1-19	Ella lleva puesto un valioso anillo.	narrator/308de2d4cc3f8a8fa88f41dc5107eb20f2893e31.mp3
+42	followup	-	-	B1-20	¿No hemos oído ya suficientes tonterías?	narrator/6c3f5b24d8d46bdc72c97da74d3a6b21abddcbe5.mp3
+42	followup	-	-	B1-21	Hay muchos manzanos en el jardín.	narrator/4df88ddf3f4bb182fb84fd3ec01b7d9620948ca9.mp3
+42	followup	-	-	B1-23	A ellos les gustó su mensaje.	narrator/f528b75732089950bbe1841cb3b1aac60ffa51c7.mp3
+42	followup	-	-	B1-24	El doctor comenzó a examinarla.	narrator/622af41c827c4354aef0e9fc59055fca0729fdbe.mp3
+42	followup	-	-	B1-25	A veces nadamos en el lago.	narrator/932aa1385146ab1bed69700edb0845c304ab09f2.mp3
+43	followup	-	-	B1-26	Ahora no quiero dar un paseo.	narrator/74f2d850d567e3e5ae5986e9a96bb539b64af343.mp3
+43	followup	-	-	B1-27	Mira aquel palo en la plaza.	narrator/642b362392dc99317318f06072076fdd20cfb057.mp3
+43	followup	-	-	B1-28	El director apareció en el escenario.	narrator/e82cd00df1b3381e53637b9d3bc15665b2d3f806.mp3
+43	followup	-	-	B1-29	La poesía no es lo suyo.	narrator/095b1348f2b4149bd4aa10f69534cec81a6e7eda.mp3
+43	followup	-	-	B1-30	¿Puedo llamar a mi primer testigo?	narrator/df48a10e0ce5575241a0da3c426b23b4b1de05c8.mp3
+43	followup	-	-	B1-31	Algo anda mal con los frenos.	narrator/6700b75fee5bd4b2b70c219e5081d334c52a9dbe.mp3
+43	followup	-	-	B1-32	Este producto afirma que ayuda a perder peso.	narrator/fdecf6a0bbdf21d41bb30f18e4cb02771731de6d.mp3
+43	followup	-	-	B1-33	Ella golpeó la mesa con su puño.	narrator/41922f970a0bbf7fa3dcde190bff3a0800372763.mp3
+43	followup	-	-	B1-34	Me duele la garganta al tragar.	narrator/a891f3d26b4e822cba20b6e1ab808be18c766d24.mp3
+43	followup	-	-	B1-35	Estoy al límite de mi paciencia.	narrator/336bd648648efb5b2851e05f15b3f0f0718e4c16.mp3
+43	followup	-	-	B1-36	Lleva una camisa blanca de algodón.	narrator/13b231acc36a9b913b22278b0438110761980c03.mp3
+43	followup	-	-	B1-37	El embajador está de vuelta.	narrator/61c382c712bc1af2e2896f57aa27774549fae112.mp3
+44	followup	-	-	B1-38	Este bolso está hecho de cuero.	narrator/8b8253404a63ad71c24a048a89931c8483be1ab3.mp3
+44	followup	-	-	B1-39	Esa es una pregunta muy complicada.	narrator/83c2ba2a5a2a271d18fc3a745a33dd6357392e2c.mp3
+44	followup	-	-	B1-40	A él le gusta leer periódicos.	narrator/f229cf28ce4f2be7379750ffea0a4f1e9ce446ad.mp3
+44	followup	-	-	B2-1	El esquí es mi deporte favorito.	narrator/b538695d72992d8b54ce2dbddab91e139062c54c.mp3
+44	followup	-	-	B2-2	Le regaló una pulsera de brillantes.	narrator/2c9d1bbf4b79b4eccb615ba6f572855751c96656.mp3
+44	followup	-	-	B2-3	No sé nada de geología.	narrator/e67862af34678363238af0ad3caa15924798b5fd.mp3
+44	followup	-	-	B2-4	Me multaron por no llevar puesto el cinturón.	narrator/a245e4c2c76ebee7c28b0841578923243f68f5e8.mp3
+44	followup	-	-	B2-5	¿Tiene caramelos de menta?	narrator/d45d2d15654e470fe00c6eefecb49bb4e603269d.mp3
+44	followup	-	-	B2-7	Tenemos hormigas en la cocina.	narrator/6db70bb709e323572a158819ac922e4ac3a15bd2.mp3
+44	followup	-	-	B2-8	El médico me aconsejó que adelgazara.	narrator/1dd1b3f6783278976ef98fe1d84a66e216d37b0d.mp3
+44	followup	-	-	B2-9	Ella encontró el monedero debajo del escritorio.	narrator/fee62a3a627fb705433a96e99daddb5588adfca6.mp3
+45	followup	-	-	B2-10	Ella estuvo inconsciente por tres días.	narrator/a004d8302474b5e721e4af79641dece027fd1af8.mp3
+45	followup	-	-	B2-11	No sabía que tenías alergias.	narrator/1329e6904ef32a34d2369a32acc044c5731adb55.mp3
+45	followup	-	-	B2-12	Me encanta el patinaje sobre ruedas.	narrator/18e69f9ab948a57af7fe4cf14f3ef4f2400c459a.mp3
+45	followup	-	-	B2-13	¿Hay una lavadora en la casa?	narrator/79c8c485796b1fab33598dea7eef6961c2689f29.mp3
+45	followup	-	-	B2-14	Vimos una comedia romántica.	narrator/3e9272a6a9519fca7a4db83fe5551fd819688de6.mp3
+45	followup	-	-	B2-15	Esta mesa está hecha de buen roble.	narrator/398d99bef87627a6b54e3c2e72f42325dc9a4f5f.mp3
+45	followup	-	-	B2-16	Hay comida suficiente en la despensa.	narrator/b215934c498d60d1552b971b671b457a0c235e78.mp3
+45	followup	-	-	B2-17	Un anciano reposaba bajo un árbol.	narrator/9c5d59c089c88eb761e3007b37c3aa99b063d660.mp3
+45	followup	-	-	B2-18	La llamada telefónica duró seis horas.	narrator/6cab78f11a181969fea09cce0f839a6215ef4085.mp3
+45	followup	-	-	B2-19	Hay un buzón por esta calle.	narrator/9d33cc9513c45db89ddc9da4d8d333c689098c0b.mp3
+45	followup	-	-	B2-20	Ella dio un suspiro de alivio.	narrator/3a3d8438e6dbd75fc7014c3f1f9f2f7083347592.mp3
+45	followup	-	-	B2-21	Por aquel entonces allí vivía una tribu salvaje.	narrator/09cda5590384ab8042641c89d529097820889593.mp3
+46	followup	-	-	B2-22	Esos tres hombres son carpinteros.	narrator/95fc8f1abaf4ed91b602af63097c9c39d6f07c91.mp3
+46	followup	-	-	B2-23	La música es una forma de entretenimiento.	narrator/97214cba1a338713e04c22e86f3b08a5b1f64109.mp3
+46	followup	-	-	B2-24	Tu sugerencia no tiene uso práctico.	narrator/b8e37abc28a0541463103c089cd8a19203df73e4.mp3
+46	followup	-	-	B2-25	Este tamal está muy rico.	narrator/53240769168e15e3385517b03d9eca1f2e4e3eb0.mp3
+46	followup	-	-	B2-26	Cambié la cerradura de mi puerta.	narrator/aa57ac07f03fb66404c6d9faee45aa30931fe273.mp3
+46	followup	-	-	B2-27	Quiero una quesadilla, por favor.	narrator/78ba0d6d2edfdbba4acd543f437669a5406034d3.mp3
+46	followup	-	-	B2-28	¿Le gusta el lomo de cerdo?	narrator/9440ddae4063917b4a28f5cbbb25b61d844493b9.mp3
+46	followup	-	-	B2-29	A él le encanta el béisbol.	narrator/d92418a325d4c54dc36bb4d8e5306d88b95fe1f0.mp3
+46	followup	-	-	B2-32	Recibí su fax el otro día.	narrator/001b6d3f20a33272d9b5ad0435fd01b8b5af9b1b.mp3
+46	followup	-	-	B2-33	Tu sucesor ya ha sido escogido.	narrator/b6af1653d2cb3ac88b578201018c2d70dcddd58c.mp3
+47	followup	-	-	B2-34	Tus lápices necesitan ser afilados.	narrator/5342c9f6f12157cfaba8dd83a3e2fddd54ad1652.mp3
+47	followup	-	-	B2-35	Ella me lo susurró al oído.	narrator/f0bcf643988e081a0feaec25f80d585220125d2c.mp3
+47	followup	-	-	B2-36	Los semáforos funcionan todo el tiempo.	narrator/610a41f359e5cc289cda84638ccbe1dfcb06c793.mp3
+47	followup	-	-	B2-37	Deberías mantener el parabrisas limpio.	narrator/7a107ef998bad97317792723f3b85a42de369597.mp3
+47	followup	-	-	B2-38	No quiero que entre en pánico.	narrator/b38e491b88f4f2b1153a83ce0cbbd27cb5fae397.mp3
+47	followup	-	-	B2-39	Esta jaula está hecha de alambre.	narrator/06335fcda3843312384185575e740ef18322eef8.mp3
+47	followup	-	-	B2-40	Hacemos mantequilla a partir de leche.	narrator/1233d8fa7a7ce2e3e0813c90d9aaccc38346fd56.mp3

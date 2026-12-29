@@ -2,6 +2,7 @@
  * Vector drawing kit — gradients, soft shadows, glossy cards, particles,
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
+import { displayName } from "./labels";
 import { paintObject, type ObjectKind } from "./objects";
 import { drawBg } from "./art";
 import { count, paintHero, POSES, running, type HeroPose } from "./hero";
@@ -50,6 +51,7 @@ export function lin(g: CanvasRenderingContext2D, x0: number, y0: number, x1: num
 
 type TxtOpt = { size?: number; weight?: number; color?: string; align?: CanvasTextAlign; stroke?: string; sw?: number; shadow?: boolean; base?: CanvasTextBaseline; alpha?: number };
 export function txt(g: CanvasRenderingContext2D, s: string, x: number, y: number, o: TxtOpt = {}): void {
+  s = displayName(s);
   g.save();
   g.font = `${o.weight ?? 800} ${o.size ?? 28}px ${FONT}`;
   g.textAlign = o.align ?? "center";
@@ -221,7 +223,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     notePlate(g, x, y, size * 0.76, size * 0.76, true, w.es);
   } else {
     // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
-    const label = mode === "w2e" ? meaning(w.en) : w.es;
+    const label = mode === "w2e" ? meaning(w.en) : displayName(w.es);
     // A compact board cell has no room for the usual double-width word chip.
     if (o.box) {
       const width = o.box * L, high = o.box * (L === 1 ? 1 : 0.92);

@@ -3,10 +3,11 @@
  * first, so they can understand the instructions"). One rule for the 55 games, all their levels and the 40 roads: nobody is asked or told a word he has not met.
  * lessonFor() says what this player meets now, Meet.tsx shows it: up to six on roads and four in games, an order he will hear (salta, agáchate) before a name, always with its picture.
  */
+import { contextualForm } from "./context";
 import { priority } from "./srs";
 import { gameRoom, Pack } from "./pack";
 import { GAME_BY_ID } from "./games";
-import { beginPractice, lineAge, metForms, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
+import { beginPractice, metForms, introQueue, pool, rec, S, introduced, lessonRoom, stageOf, type Gear } from "./store";
 
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
@@ -98,15 +99,17 @@ function trainPack(room:number, allowance:number) {
     const line=sentenceOf(w.id);
     return line && line.es.length<=38 ? [{...line,id:"ph-"+w.id}] : [];
   })];
-  // Sentences he has not built yet come first, then the ones he built longest ago.
-  const age=new Map(candidates.map(p=>[p.es,lineAge(p.es)]));
-  candidates.sort((a,b)=>age.get(a.es)!-age.get(b.es)!);
+  // Unattempted lines come first, then the least recently attempted.
+  const age=new Map((S().lines ?? []).map((es,i)=>[es,i]));
+  candidates.sort((a,b)=>(age.get(a.es)??-1)-(age.get(b.es)??-1));
   for(const p of candidates) {
     if(list.length>=room || sentences.length>=room || (hasClip("hola")&&!hasClip(p.es))) continue;
     const names=tokens(p.es);
     if(names.length<3||names.length>6||sentences.some(s=>s.line.es===p.es)) continue;
-    const parts=names.map(name=>SPELLED.get(name)).filter((w):w is Word=>!!w && usable(w));
+    const parts=names.map(name=>contextualForm(p.es,name) ?? SPELLED.get(name)).filter((w):w is Word=>!!w && usable(w));
     if(parts.length!==names.length || parts.some((w,i)=>w.es.toLowerCase()!==names[i])) continue;
+    // A pack indexes played forms by spelling. Never put both senses on one board.
+    if(parts.some(w=>list.some(v=>w.es===v.es && w.id!==v.id))) continue;
     const add=forms(parts).filter(w=>!list.includes(w));
     const unseen=add.filter(w=>!known(w));
     if(!add.length || list.length+add.length>room || fresh.length+unseen.length>allowance) continue;
@@ -140,7 +143,8 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const orders=plan ? orderWords(plan.orders.join(", ")) : howWords(id);
   const local=plan ? words(plan.words.join(", ")) : o.focus ?? [];
   const first=plan && !S().basics && !o.boundary ? words(BASICS.join(", ")) : [];
-  const available=pool();
+  const available=road ? pool() : introQueue();
+  const unlocked=new Set(available);
   const all=forms([...first,...orders,...local,...available,...controls,...ALL_WORDS,...met()]);
   const count=o.boundary ? 0 : lessonRoom();
   const old=all.filter(w=>known(w)&&usable(w));
@@ -169,7 +173,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const freshPool=plan ? [...first,...orders.flatMap((w,i)=>[w,...local.slice(i,i+1)]),...local,...available,...all] : all;
   for(const w of freshPool) {
     if(fresh.length>=allowance) break;
-    if((!w.emoji && !orders.includes(w))||known(w)||!usable(w)||!fits(w,list)|| (viable.length<4&&!fits(w,viable))) continue;
+    if((!w.emoji && !orders.includes(w) && (road || !unlocked.has(w)))||known(w)||!usable(w)||!fits(w,list)|| (viable.length<4&&!fits(w,viable))) continue;
     fresh.push(w);list.push(w);
   }
   for(const {w} of reviews) {

@@ -18,12 +18,14 @@ export type Card = {
   ear?: boolean; // identified by hearing it without a hint
   printMisses?: number;
   parked?: boolean; // shown, waiting for a place in practice
+  firstSuccessAt?: number; // prevents two sides of midnight counting as spaced recall
+  recoveryDue?: number; // first instant another independent recovery can count
   firstDay?: number; // first unaided success, local calendar day
   firstGame?: string;
   otherDay?: boolean;
   otherGame?: boolean;
   easy?: number; // half-credit successes, lifetime counts stay intact
-  challenge?: boolean; // an unaided success with 4+ choices or on an exam
+  challenge?: boolean; // an unaided success with 4+ choices
   refresh?: "waiting" | "shown" | "retry"; // returning after a week away
   recovering?: number; // half-points still needed after a lapse
   s?: number; // 1 once it has been shown (picture + sound) but never asked

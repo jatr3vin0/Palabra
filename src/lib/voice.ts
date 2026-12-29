@@ -329,8 +329,14 @@ export function partOfClip(text: string): boolean {
   return clipBook.includes(text.toLowerCase());
 }
 
+// The declarative standalone take cuts off the final vowel. This same
+// narrator's direction call has the whole word. Keep the manifest intact.
+function completeTake(text: string, key = "narrator") {
+  return key === "narrator" && text === "derecha" && clipManifest?.clips?.narrator?.["¡Derecha!"] ? "¡Derecha!" : text;
+}
+
 /** The address of a recording, "" = there is none (quest/ahead.ts). */
-export const clipAddress = (text: string): string => { const u = clipForQuiet(text) ?? ""; return u.startsWith("/") ? u : ""; };
+export const clipAddress = (text: string): string => { const u = clipForQuiet(completeTake(text)) ?? ""; return u.startsWith("/") ? u : ""; };
 
 /** clipFor WITHOUT the stats side effects — for QA logging at request time
  * (the queue branch) so hits/misses still count once, at delivery. */
@@ -883,6 +889,7 @@ export function speakSpanish(
   onEnd?: () => void,
 ): void {
   const o: SpeakOpts = typeof opts === "object" && opts !== null ? opts : { slow: opts === true };
+  text = completeTake(text, o.key);
   // ONE CLIP = ONE CONTIGUOUS PLAYBACK (owner play-test: the intro read as
   // choppy fragments, Pip page 1 as garbled pieces — every tap-driven line
   // chopped the playing clip mid-sentence). ANY line arriving while a clip is
@@ -942,6 +949,7 @@ export function speakSpanish(
       }
       if (clipManifestState === "loading" && Date.now() - t0 < 3000) return;
       window.clearInterval(poll);
+      text = completeTake(text, o.key);
       const c = clipFor(text, o.key);
       qaSpeak(text, o.key, c, seq);
       if (c) {
