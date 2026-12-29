@@ -90,20 +90,19 @@ export function E(): Engage {
  * The first time it is taken from what stood with the players, the strictest of each. The players' own entries keep a copy, so an older version of the game still finds it.
  */
 export type Rules = { competition: boolean; ghosts: boolean; limitMin: number | null };
-const RULES = "familia.rules"; let ruled: Rules | null = null; // looked up once per start: with four players that is a lot of reading
-export function rules(): Rules { return (ruled ??= readRules()); }
-function readRules(): Rules {
+const RULES = "familia.rules"; let ruled: Rules | null = null; // only the look at all players, once per start: that is a lot of reading
+export function rules(): Rules { // (what the parents set is read every time: they may have set it in another window)
   const own = parse(look(RULES) ?? "") as Partial<Rules> | null;
   if (own && typeof own === "object" && !Array.isArray(own)) return { competition: own.competition !== false, ghosts: own.ghosts !== false, limitMin: typeof own.limitMin === "number" && own.limitMin > 0 ? own.limitMin : null };
-  const out: Rules = { competition: E().parent.competition, ghosts: E().parent.ghosts, limitMin: E().parent.limitMin };
+  if (ruled) return ruled; const out: Rules = { competition: E().parent.competition, ghosts: E().parent.ghosts, limitMin: E().parent.limitMin };
   for (const p of players()) {
     const o = (parse(look(key(KEY, p.id)) ?? "") as Partial<Engage> | null)?.parent; if (!o || typeof o !== "object") continue;
     if (o.competition === false) out.competition = false; if (o.ghosts === false) out.ghosts = false;
     if (typeof o.limitMin === "number" && o.limitMin > 0) out.limitMin = Math.min(o.limitMin, out.limitMin ?? Infinity);
   }
-  return out;
+  return (ruled = out);
 }
-export function setRules(r: Partial<Rules>): void { const n = (ruled = { ...rules(), ...r }); lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
+export function setRules(r: Partial<Rules>): void { const n = { ...rules(), ...r }; lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
 let timer: ReturnType<typeof setTimeout> | null = null;
 export function saveEngage(): void {
   if (timer) return;

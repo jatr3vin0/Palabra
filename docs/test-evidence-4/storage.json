@@ -1,15 +1,15 @@
 [
  {
-  "name": "fullslow",
-  "ok": true,
-  "what": "prepared: progress lies in the second room",
-  "more": "4321 second"
- },
- {
   "name": "latealbum",
   "ok": true,
   "what": "miles, album and days in the second room, quick answer: all there",
   "more": "milesTotal 5000 -> 5000, cards 60"
+ },
+ {
+  "name": "fullslow",
+  "ok": true,
+  "what": "prepared: progress lies in the second room",
+  "more": "4321 second"
  },
  {
   "name": "latewords",
@@ -30,6 +30,12 @@
   "more": ""
  },
  {
+  "name": "latealbum",
+  "ok": true,
+  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
+  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
+ },
+ {
   "name": "latewords",
   "ok": true,
   "what": "the words in the second room, ONE late answer, one game played: all there at the next start",
@@ -42,22 +48,10 @@
   "more": "9000"
  },
  {
-  "name": "latealbum",
-  "ok": true,
-  "what": "miles, album and days in the second room, ONE late answer, one game played: all there at the next start",
-  "more": "milesTotal 5000 -> 5012, album cards 60 -> 60, days 3 -> 3; coins 1007 -> 1007; the second room still holds nothing"
- },
- {
   "name": "slowonce",
   "ok": true,
   "what": "one late answer of the big store, nothing touched, then quick starts: the progress is shown again (from the copy)",
   "more": "before 4321 coins; starts: game, game, game; familia.more = 01; still lying in the second room: palabra.quest.save.v1"
- },
- {
-  "name": "twotabsfull",
-  "ok": true,
-  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
-  "more": "9000 (second) -> 9000 (second), sword 8 -> 8"
  },
  {
   "name": "keyboard",
@@ -66,15 +60,15 @@
   "more": "it shows 169 words, stored 177; coins shown 2500, stored 2500; told: false"
  },
  {
-  "name": "broke",
+  "name": "twotabsfull",
   "ok": true,
-  "what": "up: a page with a way on instead of a dark one",
-  "more": ""
+  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
+  "more": "9000 (second) -> 9000 (second), sword 8 -> 8"
  },
  {
   "name": "broke",
   "ok": true,
-  "what": "up: the parents reach the copies",
+  "what": "up: a page with a way on instead of a dark one",
   "more": ""
  },
  {
@@ -86,14 +80,14 @@
  {
   "name": "broke",
   "ok": true,
-  "what": "up: loaded again: the game is there with everything",
+  "what": "up: the parents reach the copies",
   "more": ""
  },
  {
   "name": "waiting",
   "ok": true,
   "what": "up: a sign while the store is late, then his own game",
-  "more": "coins 4321 after 3706 ms"
+  "more": "coins 4321 after 3997 ms"
  },
  {
   "name": "eraseslow",
@@ -104,7 +98,7 @@
  {
   "name": "broke",
   "ok": true,
-  "what": "side: a page with a way on instead of a dark one",
+  "what": "up: loaded again: the game is there with everything",
   "more": ""
  },
  {
@@ -112,6 +106,12 @@
   "ok": true,
   "what": "room again: the whole progress is written, also what was earned meanwhile",
   "more": "coins 1082"
+ },
+ {
+  "name": "broke",
+  "ok": true,
+  "what": "side: a page with a way on instead of a dark one",
+  "more": ""
  },
  {
   "name": "broke",
@@ -126,45 +126,13 @@
   "more": ""
  },
  {
+  "name": "waiting",
+  "ok": null,
+  "what": "NOT FINISHED page.waitForSelector: Target page, context or browser has been closed"
+ },
+ {
   "name": "pin",
-  "ok": true,
-  "what": "25 wrong PINs do not open the page",
-  "more": ""
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "up: the page \"does not answer\" fits",
-  "more": "0 parts outside"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "touched `Otra vez` when the store answers again: his own game",
-  "more": "coins 4321"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "side: a sign while the store is late, then his own game",
-  "more": "coins 4321 after 3329 ms"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "side: the page \"does not answer\" fits",
-  "more": "0 parts outside"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "played without it: at the next start the richer game is back",
-  "more": "4321 20 boy"
- },
- {
-  "name": "waiting",
-  "ok": true,
-  "what": "… and the small one lies among the copies",
-  "more": ""
+  "ok": null,
+  "what": "NOT FINISHED locator.tap: Target page, context or browser has been closed"
  }
 ]
