@@ -66,4 +66,4 @@ for(const size of [2,4]){
  }
  out['random-'+size]={ever:first.size,final:st.learnedCount()}
 }
-await Bun.write('docs/test-evidence-1/learning.json',JSON.stringify(out,null,2))
+await Bun.write(process.env.LEARNING_OUT ?? 'docs/test-evidence-1/learning.json',JSON.stringify(out,null,2))

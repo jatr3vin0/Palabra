@@ -27,3 +27,7 @@ for a,w,h,c in [(393,180,344,5),(741,315,138,4),(360,180,320,5)]:
  sheets(imgs,str(a)+'post',w,h,c,25)
  imgs=[(p.stem,p) for p in sorted(L.glob('before'+str(a)+'*.png'))]
  sheets(imgs,str(a)+'prior',w,h,c,25)
+for a,w,h,c in [(393,262,500,4),(741,444,194,3),(360,243,432,4)]:
+ selected=[(f'A1 Q{i}' if i<51 else 'Reading failed' if i==51 else 'Result',L/'repaired'/f'{a}s{i}.png') for i in [3,43,45,46,49,51,52]]
+ selected.extend([(f'{b} Q{i}',L/'repaired'/f'{b}-{a}-full-{i}.jpg') for b,i in [('A0',31),('A2',3),('B1',36),('B2',28),('B2',30)]])
+ sheets(selected,str(a)+'final',w,h,c,12)

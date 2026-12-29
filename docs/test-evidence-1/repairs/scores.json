@@ -1,0 +1,1316 @@
+{
+ "scores": [
+  {
+   "tag": "A0-393-full",
+   "expected": 41,
+   "mismatches": [],
+   "i": 40,
+   "total": 41,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-393-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 40,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-393-pass",
+   "expected": 33,
+   "mismatches": [],
+   "i": 40,
+   "total": 33,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 8
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-393-below",
+   "expected": 32,
+   "mismatches": [],
+   "i": 40,
+   "total": 32,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-393-hear-choose",
+   "expected": 34,
+   "mismatches": [],
+   "i": 40,
+   "total": 34,
+   "got": {
+    "hear-choose": 11,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-393-hear-act",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 8,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-393-verse-complete",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-full",
+   "expected": 50,
+   "mismatches": [],
+   "i": 49,
+   "total": 50,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-393-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 49,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-pass",
+   "expected": 40,
+   "mismatches": [],
+   "i": 49,
+   "total": 40,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 6,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-393-below",
+   "expected": 39,
+   "mismatches": [],
+   "i": 49,
+   "total": 39,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 5,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-hear-choose",
+   "expected": 45,
+   "mismatches": [],
+   "i": 49,
+   "total": 45,
+   "got": {
+    "hear-choose": 19,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-hear-act",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 5,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-gap-fill",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 5,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-verse-complete",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 5,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-393-reading-item",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 1
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A2-393-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-393-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-393-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-393-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-393-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-393-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-393-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-393-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-393-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-393-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-393-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-393-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-393-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-393-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-393-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A0-741-full",
+   "expected": 41,
+   "mismatches": [],
+   "i": 40,
+   "total": 41,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-741-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 40,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-741-pass",
+   "expected": 33,
+   "mismatches": [],
+   "i": 40,
+   "total": 33,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 8
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-741-below",
+   "expected": 32,
+   "mismatches": [],
+   "i": 40,
+   "total": 32,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-741-hear-choose",
+   "expected": 34,
+   "mismatches": [],
+   "i": 40,
+   "total": 34,
+   "got": {
+    "hear-choose": 11,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-741-hear-act",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 8,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-741-verse-complete",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-full",
+   "expected": 50,
+   "mismatches": [],
+   "i": 49,
+   "total": 50,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-741-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 49,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-pass",
+   "expected": 40,
+   "mismatches": [],
+   "i": 49,
+   "total": 40,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 6,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-741-below",
+   "expected": 39,
+   "mismatches": [],
+   "i": 49,
+   "total": 39,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 5,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-hear-choose",
+   "expected": 45,
+   "mismatches": [],
+   "i": 49,
+   "total": 45,
+   "got": {
+    "hear-choose": 19,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-hear-act",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 5,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-gap-fill",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 5,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-verse-complete",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 5,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-741-reading-item",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 1
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A2-741-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-741-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-741-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-741-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-741-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-741-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-741-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-741-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-741-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-741-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-741-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-741-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-741-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-741-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-741-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A0-360-full",
+   "expected": 41,
+   "mismatches": [],
+   "i": 40,
+   "total": 41,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-360-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 40,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-360-pass",
+   "expected": 33,
+   "mismatches": [],
+   "i": 40,
+   "total": 33,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 8
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A0-360-below",
+   "expected": 32,
+   "mismatches": [],
+   "i": 40,
+   "total": 32,
+   "got": {
+    "hear-choose": 16,
+    "hear-act": 9,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-360-hear-choose",
+   "expected": 34,
+   "mismatches": [],
+   "i": 40,
+   "total": 34,
+   "got": {
+    "hear-choose": 11,
+    "hear-act": 12,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-360-hear-act",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 8,
+    "verse-complete": 11
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A0-360-verse-complete",
+   "expected": 37,
+   "mismatches": [],
+   "i": 40,
+   "total": 37,
+   "got": {
+    "hear-choose": 18,
+    "hear-act": 12,
+    "verse-complete": 7
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-full",
+   "expected": 50,
+   "mismatches": [],
+   "i": 49,
+   "total": 50,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-360-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 49,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-pass",
+   "expected": 40,
+   "mismatches": [],
+   "i": 49,
+   "total": 40,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 6,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": true
+  },
+  {
+   "tag": "A1-360-below",
+   "expected": 39,
+   "mismatches": [],
+   "i": 49,
+   "total": 39,
+   "got": {
+    "hear-choose": 20,
+    "hear-act": 6,
+    "gap-fill": 6,
+    "verse-complete": 5,
+    "reading-item": 2
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-hear-choose",
+   "expected": 45,
+   "mismatches": [],
+   "i": 49,
+   "total": 45,
+   "got": {
+    "hear-choose": 19,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-hear-act",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 5,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-gap-fill",
+   "expected": 47,
+   "mismatches": [],
+   "i": 49,
+   "total": 47,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 5,
+    "verse-complete": 7,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-verse-complete",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 5,
+    "reading-item": 3
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A1-360-reading-item",
+   "expected": 48,
+   "mismatches": [],
+   "i": 49,
+   "total": 48,
+   "got": {
+    "hear-choose": 24,
+    "hear-act": 8,
+    "gap-fill": 8,
+    "verse-complete": 7,
+    "reading-item": 1
+   },
+   "report": true,
+   "type": "verse-complete",
+   "result": false
+  },
+  {
+   "tag": "A2-360-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-360-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-360-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "A2-360-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "A2-360-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-360-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-360-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-360-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B1-360-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B1-360-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-360-full",
+   "expected": 40,
+   "mismatches": [],
+   "i": 39,
+   "total": 40,
+   "got": {
+    "hear-choose": 40
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-360-none",
+   "expected": 0,
+   "mismatches": [],
+   "i": 39,
+   "total": 0,
+   "got": {},
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-360-pass",
+   "expected": 32,
+   "mismatches": [],
+   "i": 39,
+   "total": 32,
+   "got": {
+    "hear-choose": 32
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": true
+  },
+  {
+   "tag": "B2-360-below",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  },
+  {
+   "tag": "B2-360-hear-choose",
+   "expected": 31,
+   "mismatches": [],
+   "i": 39,
+   "total": 31,
+   "got": {
+    "hear-choose": 31
+   },
+   "report": true,
+   "type": "hear-choose",
+   "result": false
+  }
+ ],
+ "issues": []
+}

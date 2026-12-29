@@ -1,0 +1,261 @@
+severity	tile	id	word	asset	sheet	left	top	blind	needed	evidence	status
+Medium	12	denso	denso	pic:3804:4	public/pictos/s3804.webp	192	192	woods	Same grove sparse then tightly packed	open-01.jpg #1	OPEN • needs approved illustration
+Medium	14	nadie	nadie	pic:2600:8	public/pictos/s2600.webp	384	384	no-seating	Empty chairs opposite identical occupied row without prohibition	open-01.jpg #2	OPEN • needs approved illustration
+Medium	23	retirado	retirado	pic:4110:10	public/pictos/s4110.webp	192	576	fisherman	Split retired worker leaving desk and fishing beside pension calendar	open-01.jpg #3	OPEN • needs approved illustration
+Medium	25	prado	prado	pic:4202:2	public/pictos/s4202.webp	384	0	sheep	Wide grassy meadow with wildflowers and no animals	open-01.jpg #4	OPEN • needs approved illustration
+Medium	30	medicacion	medicación	pic:4211:10	public/pictos/s4211.webp	192	576	bedside	Close medicine spoon and dose bottle alone	open-01.jpg #5	OPEN • needs approved illustration
+Medium	31	sorteo	sorteo	pic:4203:10	public/pictos/s4203.webp	192	576	deposit	Draw one ticket from mixed tickets before waiting children	open-01.jpg #6	OPEN • needs approved illustration
+Medium	33	emigrar	emigrar	pic:3902:11	public/pictos/s3902.webp	384	576	travel	Family moving household cases from old home onto departing ship	open-01.jpg #7	OPEN • needs approved illustration
+Medium	39	apostol	apóstol	pic:3810:7	public/pictos/s3810.webp	192	384	saint	Disciple leaving nets to follow Jesus with other disciples	open-01.jpg #8	OPEN • needs approved illustration
+Medium	44	bonito	bonito	pic:2103:1	public/pictos/s2103.webp	192	0	music-box	Pair plain and ornamented boxes with admiring eyes on decorated one	open-01.jpg #9	OPEN • needs approved illustration
+Medium	56	geologia	geología	pic:4304:7	public/pictos/s4304.webp	192	384	dig	Geologist comparing rock samples to exposed strata	open-01.jpg #10	OPEN • needs approved illustration
+Medium	62	vecina	vecina	pic:3000:9	public/pictos/s3000.webp	0	576	cake	Two women greeting across adjoining yard fence with two homes	open-01.jpg #11	OPEN • needs approved illustration
+Medium	65	real	real	pic:2603:5	public/pictos/s2603.webp	384	192	throne	Crowned ruler on throne for royal only	open-01.jpg #12	OPEN • needs approved illustration
+Medium	66	latin	latín	pic:3804:1	public/pictos/s3804.webp	192	0	Rome	Replace SPQR with a contextual Latin lesson and paired translation	open-01.jpg #13	OPEN • needs approved illustration
+Medium	77	planear	planear	pic:3500:4	public/pictos/s3500.webp	192	192	geography	Child adding itinerary stops to calendar beside suitcase	open-01.jpg #14	OPEN • needs approved illustration
+Medium	82	psiquiatra	psiquiatra	pic:4511:5	public/pictos/s4511.webp	384	192	psychologist	Medical specialist discussing mood chart and treatment in clinic	open-01.jpg #15	OPEN • needs approved illustration
+Medium	89	por favor	por favor	pic:1301:5	public/pictos/s1301.webp	384	192	pray	Child requesting water with outstretched hands toward pitcher	open-01.jpg #16	OPEN • needs approved illustration
+Medium	91	volvió	volvió	pic:3200:0	public/pictos/s3200.webp	0	0	visit	Show child leaving house then retracing steps to same door	open-01.jpg #17	OPEN • needs approved illustration
+Medium	93	olmo	olmo	pic:4609:8	public/pictos/s4609.webp	384	384	tree	Close serrated asymmetric elm leaf and winged seed beside tree	open-01.jpg #18	OPEN • needs approved illustration
+Medium	97	apostar	apostar	pic:4011:8	public/pictos/s4011.webp	384	384	snails	Two players stake counters on a race before it begins	open-01.jpg #19	OPEN • needs approved illustration
+Medium	104	burlar	burlar	pic:4201:8	public/pictos/s4201.webp	384	384	bullfight	Runner sidestepping an incoming ball for dodge	open-01.jpg #20	OPEN • needs approved illustration
+Medium	112	coronel	coronel	pic:3209:4	public/pictos/s3209.webp	192	192	general	Colonel with clear Mexican rank insignia plus rank comparison	open-01.jpg #21	OPEN • needs approved illustration
+Medium	117	afilado	afilado	pic:5003:2	public/pictos/s5003.webp	384	0	cut	Knife slicing paper cleanly beside blunt knife tearing it	open-01.jpg #22	OPEN • needs approved illustration
+High	119	casi	casi	pic:2801:3	public/pictos/s2801.webp	0	192	target	Dart just outside bullseye with enlarged gap	open-01.jpg #23	OPEN • needs approved illustration
+Medium	123	liquido	líquido	pic:3506:6	public/pictos/s3506.webp	0	384	chemistry	Pour water between differently shaped clear vessels	open-01.jpg #24	OPEN • needs approved illustration
+Medium	131	andar	andar	pic:2807:3	public/pictos/s2807.webp	0	192	elderly	Walker mid-stride on path with trailing prints	open-01.jpg #25	OPEN • needs approved illustration
+Medium	144	jugada	jugada	pic:4101:4	public/pictos/s4101.webp	192	192	throw	One pass and shot in a match	open-02.jpg #1	OPEN • needs approved illustration
+Medium	154	tragedia	tragedia	pic:3605:2	public/pictos/s3605.webp	384	0	sad	Stage scene of loss beside tragic mask	open-02.jpg #2	OPEN • needs approved illustration
+Medium	161	inmigrante	inmigrante	pic:3306:3	public/pictos/s3306.webp	0	192	travel	Traveler arriving at new home with cases and residency papers	open-02.jpg #3	OPEN • needs approved illustration
+Medium	163	vivienda	vivienda	pic:3205:8	public/pictos/s3205.webp	384	384	town	Several occupied homes without office buildings	open-02.jpg #4	OPEN • needs approved illustration
+Medium	166	orden	orden	pic:2604:1	public/pictos/s2604.webp	192	0	tools	Mixed tools becoming neatly arranged for orderliness	open-02.jpg #5	OPEN • needs approved illustration
+Medium	181	talon	talón	pic:4509:10	public/pictos/s4509.webp	192	576	ankle	Highlight rear underside of foot below ankle	open-02.jpg #6	OPEN • needs approved illustration
+Medium	194	maritimo	marítimo	pic:3707:5	public/pictos/s3707.webp	384	192	waves	Cargo ships in seaport with ocean route	open-02.jpg #7	OPEN • needs approved illustration
+Medium	196	esclavo	esclavo	pic:3506:11	public/pictos/s3506.webp	384	576	burden	Historical scene showing captive forced to work under guard	open-02.jpg #8	OPEN • needs approved illustration
+Medium	216	tradicion	tradición	pic:3005:4	public/pictos/s3005.webp	192	192	dance	Three generations sharing same annual dance	open-02.jpg #9	OPEN • needs approved illustration
+Medium	230	oceano	océano	pic:3507:1	public/pictos/s3507.webp	192	0	whale	Sea to horizon with tiny ship and no whale	open-02.jpg #10	OPEN • needs approved illustration
+Medium	233	pais	país	pic:2602:9	public/pictos/s2602.webp	0	576	region	Mexico on globe highlighted within borders	open-02.jpg #11	OPEN • needs approved illustration
+Medium	240	gratitud	gratitud	pic:4003:10	public/pictos/s4003.webp	192	576	flower	Receiver of flower thanking giver with hand over heart	open-02.jpg #12	OPEN • needs approved illustration
+Medium	246	predilecto	predilecto	pic:5012:8	public/pictos/s5012.webp	384	384	love	Girl picking same bear from several toys on two occasions	open-02.jpg #13	OPEN • needs approved illustration
+Medium	278	pasajero	pasajero	pic:3509:0	public/pictos/s3509.webp	0	0	van	Seated rider with ticket behind visible driver	open-02.jpg #14	OPEN • needs approved illustration
+Medium	287	palco	palco	pic:4711:8	public/pictos/s4711.webp	384	384	puppets	Side balcony seats overlooking actors on stage	open-02.jpg #15	OPEN • needs approved illustration
+Medium	298	demostrar	demostrar	pic:4001:8	public/pictos/s4001.webp	384	384	butterfly	Hands demonstrating how to tie a knot to observer	open-02.jpg #16	OPEN • needs approved illustration
+Medium	312	objeto	objeto	pic:2904:10	public/pictos/s2904.webp	192	576	table	One isolated tangible object on otherwise empty tabletop	open-02.jpg #17	OPEN • needs approved illustration
+Medium	313	aplaudir	aplaudir	pic:3711:7	public/pictos/s3711.webp	192	384	audience	Close clapping palms with motion lines	open-02.jpg #18	OPEN • needs approved illustration
+Medium	371	entero	entero	pic:3403:2	public/pictos/s3403.webp	384	0	missing	Complete uncut pizza highlighted beside dim partial pizza	open-02.jpg #19	OPEN • needs approved illustration
+Medium	374	tejido	tejido	pic:3705:3	public/pictos/s3705.webp	0	192	loom	Magnify interwoven cloth threads just off loom	open-02.jpg #20	OPEN • needs approved illustration
+Medium	386	palacio	palacio	pic:4500:6	public/pictos/s4500.webp	0	384	mosque	Royal palace with throne and guards at entrance	open-02.jpg #21	OPEN • needs approved illustration
+Medium	393	abonar	abonar	pic:4706:8	public/pictos/s4706.webp	384	384	dig	Scatter compost around green seedling	open-02.jpg #22	OPEN • needs approved illustration
+Medium	414	admirar	admirar	pic:3605:5	public/pictos/s3605.webp	384	192	firework	Child gazing in admiration at finished sculpture	open-02.jpg #23	OPEN • needs approved illustration
+Medium	416	admiracion	admiración	pic:3903:1	public/pictos/s3903.webp	192	0	firework	Applauding onlookers facing finished sculpture	open-02.jpg #24	OPEN • needs approved illustration
+Medium	435	agradecimiento	agradecimiento	pic:4414:4	public/pictos/s4414.webp	192	192	give	Receiver thanking giver with hand over heart	open-02.jpg #25	OPEN • needs approved illustration
+Medium	453	chicharron	chicharrón	pic:3712:4	public/pictos/s3712.webp	192	192	walnut	Airy curled pork rind with bubbles beside taco	open-03.jpg #1	OPEN • needs approved illustration
+Medium	464	consultorio	consultorio	pic:4704:11	public/pictos/s4704.webp	384	576	hospital	Doctor consulting seated patient across desk without hospital bed	open-03.jpg #2	OPEN • needs approved illustration
+Medium	468	vio	vio	pic:1702:6	public/pictos/s1702.webp	0	384	spyglass	Boy spotting bird then pointing back to sighting	open-03.jpg #3	OPEN • needs approved illustration
+Medium	478	nevada	nevada	pic:4413:6	public/pictos/s4413.webp	0	384	village	Snowflakes visibly falling on village	open-03.jpg #4	OPEN • needs approved illustration
+Medium	480	ve	ve	pic:5100:4	public/pictos/s5100.webp	192	192	traffic-police	Officer gesturing child onward along marked route	open-03.jpg #5	OPEN • needs approved illustration
+Medium	484	faja	faja	pic:4704:4	public/pictos/s4704.webp	192	192	waiter	Isolate wide red sash wrapped around waist	open-03.jpg #6	OPEN • needs approved illustration
+Medium	488	siglo	siglo	pic:4801:6	public/pictos/s4801.webp	0	384	hundred	Century timeline from 1900 to 2000 with changing city	open-03.jpg #7	OPEN • needs approved illustration
+Medium	507	gratuito	gratuito	pic:3503:7	public/pictos/s3503.webp	192	384	sell	Vendor rejecting coins while handing out treats	open-03.jpg #8	OPEN • needs approved illustration
+Medium	511	euro	euro	pic:3105:5	public/pictos/s3105.webp	384	192	money	Enlarge euro symbol on actual coin face	open-03.jpg #9	OPEN • needs approved illustration
+Medium	515	frenar	frenar	pic:4013:2	public/pictos/s4013.webp	384	0	carwash	Brake pedal pressed beside car stopping before line	open-03.jpg #10	OPEN • needs approved illustration
+Medium	528	mío	mío	pic:2500:10	public/pictos/s2500.webp	192	576	hug	Child pointing to self then own named schoolbag beside others	open-03.jpg #11	OPEN • needs approved illustration
+Medium	537	rebelde	rebelde	pic:3305:3	public/pictos/s3305.webp	0	192	angry	Child openly defying posted rule and adult instruction	open-03.jpg #12	OPEN • needs approved illustration
+Medium	560	honesto	honesto	pic:3501:2	public/pictos/s3501.webp	384	0	greet	Return found wallet intact to grateful owner	open-03.jpg #13	OPEN • needs approved illustration
+Medium	566	vida	vida	pic:1300:6	public/pictos/s1300.webp	0	384	baby	Show tree life cycle seedling to full growth	open-03.jpg #14	OPEN • needs approved illustration
+Medium	569	fabricante	fabricante	pic:4204:6	public/pictos/s4204.webp	0	384	factory	Toymaker assembling toys at factory bench	open-03.jpg #15	OPEN • needs approved illustration
+Medium	573	solucion	solución	pic:2903:11	public/pictos/s2903.webp	384	576	unlock	Final puzzle piece snapping into difficult puzzle	open-03.jpg #16	OPEN • needs approved illustration
+Medium	578	anoche	anoche	pic:3508:0	public/pictos/s3508.webp	0	0	night	Today marker one square after moon on calendar	open-03.jpg #17	OPEN • needs approved illustration
+Medium	588	patron	patrón	pic:3409:3	public/pictos/s3409.webp	0	192	judge	Manager assigning tasks to employees in shop	open-03.jpg #18	OPEN • needs approved illustration
+Medium	595	avergonzar	avergonzar	pic:4414:0	public/pictos/s4414.webp	0	0	hide	Pointing crowd making child blush	open-03.jpg #19	OPEN • needs approved illustration
+Medium	614	confesion	confesión	pic:3804:3	public/pictos/s3804.webp	0	192	jail	Clearly show priest and penitent in church confessional	open-03.jpg #20	OPEN • needs approved illustration
+Medium	615	reconciliar	reconciliar	pic:4501:2	public/pictos/s4501.webp	384	0	friends	Same friends quarrelling then shaking hands	open-03.jpg #21	OPEN • needs approved illustration
+Medium	617	viola	viola	pic:3808:3	public/pictos/s3808.webp	0	192	violin	Viola beside smaller violin with lowest string identified in lesson	open-03.jpg #22	OPEN • needs approved illustration
+Medium	639	vende	vende	pic:3000:0	public/pictos/s3000.webp	0	0	market	Seller handing goods across counter for coins	open-03.jpg #23	OPEN • needs approved illustration
+Medium	665	casero	casero	pic:4009:7	public/pictos/s4009.webp	192	384	bake	Home kitchen family cooking from scratch	open-03.jpg #24	OPEN • needs approved illustration
+Medium	696	modesto	modesto	pic:3805:10	public/pictos/s3805.webp	192	576	teach	Child downplaying applause and sharing praise with peers	open-03.jpg #25	OPEN • needs approved illustration
+Medium	750	tío	tío	pic:3000:2	public/pictos/s3000.webp	384	0	father	Mother beside brother connected to child through family tree	open-04.jpg #1	OPEN • needs approved illustration
+Medium	751	muslo	muslo	pic:4509:4	public/pictos/s4509.webp	192	192	pocket	Expose thigh and highlight area from hip to knee	open-04.jpg #2	OPEN • needs approved illustration
+Medium	755	atras	atrás	pic:2000:3	public/pictos/s2000.webp	0	192	left	Child facing right stepping backwards along footprints	open-04.jpg #3	OPEN • needs approved illustration
+Medium	768	equivocarse	equivocarse	pic:3801:7	public/pictos/s3801.webp	192	384	missing	Child placing wrong shape into sorter then noticing mismatch	open-04.jpg #4	OPEN • needs approved illustration
+Medium	811	mandarina	mandarina	pic:4503:7	public/pictos/s4503.webp	192	384	orange	Small flattened mandarin with loose peel and segments beside orange	open-04.jpg #5	OPEN • needs approved illustration
+Medium	812	renta	renta	pic:3502:9	public/pictos/s3502.webp	0	576	sell	Monthly calendar and repeated key payment for same apartment	open-04.jpg #6	OPEN • needs approved illustration
+Medium	822	herencia	herencia	pic:4012:9	public/pictos/s4012.webp	0	576	watch	Family keepsake passing from deceased grandparent portrait to child	open-04.jpg #7	OPEN • needs approved illustration
+Medium	834	guapo	guapo	pic:3506:10	public/pictos/s3506.webp	192	576	vanity	Neatly groomed smiling face with admiring peers without mirror	open-04.jpg #8	OPEN • needs approved illustration
+Medium	837	variado	variado	pic:3806:1	public/pictos/s3806.webp	192	0	chocolates	Same food in several contrasting sizes shapes and colors	open-04.jpg #9	OPEN • needs approved illustration
+Medium	851	sucesor	sucesor	pic:3804:8	public/pictos/s3804.webp	384	384	race	Outgoing captain handing armband to next captain	open-04.jpg #10	OPEN • needs approved illustration
+Medium	867	tienen	tienen	pic:2400:11	public/pictos/s2400.webp	384	576	balloons	Group each holding own toy close	open-04.jpg #11	OPEN • needs approved illustration
+Medium	875	horizonte	horizonte	pic:3803:5	public/pictos/s3803.webp	384	192	sunrise	Arrow at exact boundary of sea and sky away from sun	open-04.jpg #12	OPEN • needs approved illustration
+Medium	878	molesto	molesto	pic:4102:7	public/pictos/s4102.webp	192	384	insomnia	Show bothersome buzzing fly beside annoyed awake child	open-04.jpg #13	OPEN • needs approved illustration
+Medium	889	pasada	pasada	pic:4302:5	public/pictos/s4302.webp	384	192	return	Highlight previous week beside today on calendar	open-04.jpg #14	OPEN • needs approved illustration
+Medium	897	trabajar	trabajar	pic:2303:5	public/pictos/s2303.webp	384	192	jobs	Workers actively cooking repairing and treating patient	open-04.jpg #15	OPEN • needs approved illustration
+Medium	911	gobernante	gobernante	pic:4008:1	public/pictos/s4008.webp	192	0	lead	Official presiding over public council	open-04.jpg #16	OPEN • needs approved illustration
+Medium	919	profesional	profesional	pic:2805:0	public/pictos/s2805.webp	0	0	businesswoman	Trained worker performing specialist task with credentials	open-04.jpg #17	OPEN • needs approved illustration
+Medium	926	poster	póster	pic:4312:10	public/pictos/s4312.webp	192	576	room	Zoom poster edge and thumbtacks while reducing room	open-04.jpg #18	OPEN • needs approved illustration
+Medium	927	imposible	imposible	pic:2906:4	public/pictos/s2906.webp	192	192	strong	Rigid square that cannot enter round opening	open-04.jpg #19	OPEN • needs approved illustration
+Medium	936	incienso	incienso	pic:4502:3	public/pictos/s4502.webp	0	192	plunger	Burning incense stick with trailing smoke beside censer	open-04.jpg #20	OPEN • needs approved illustration
+Medium	943	caiman	caimán	pic:4805:4	public/pictos/s4805.webp	192	192	crocodile	Show wide U-shaped snout beside narrow crocodile snout	open-04.jpg #21	OPEN • needs approved illustration
+Medium	1000	enriquecer	enriquecer	pic:4402:1	public/pictos/s4402.webp	192	0	invest	Person adding resources to visibly improve a poor household	open-04.jpg #22	OPEN • needs approved illustration
+Medium	1016	aquí	aquí	pic:1600:4	public/pictos/s1600.webp	192	192	target	Child pointing at own feet on location pin	open-04.jpg #23	OPEN • needs approved illustration
+Medium	1035	personaje	personaje	pic:3101:10	public/pictos/s3101.webp	192	576	story	Highlight one figure emerging repeatedly from story panels	open-04.jpg #24	OPEN • needs approved illustration
+Medium	1063	ustedes	ustedes	pic:4704:10	public/pictos/s4704.webp	192	576	point	Speaker facing and pointing to group with all listeners highlighted	open-04.jpg #25	OPEN • needs approved illustration
+Medium	1072	dorada	dorada	pic:4212:1	public/pictos/s4212.webp	192	0	princess	Metallic gold dress beside grey version and gold swatch	open-05.jpg #1	OPEN • needs approved illustration
+Medium	1075	llano	llano	pic:4208:2	public/pictos/s4208.webp	384	0	tree	Flat grassland to horizon without tree	open-05.jpg #2	OPEN • needs approved illustration
+Medium	1085	ejemplo	ejemplo	pic:2802:3	public/pictos/s2802.webp	0	192	pass	Teacher solving sample sum beside blank exercise	open-05.jpg #3	OPEN • needs approved illustration
+Medium	1109	paciente	paciente	pic:3100:0	public/pictos/s3100.webp	0	0	fish	Calm angler waiting through changing clock positions	open-05.jpg #4	OPEN • needs approved illustration
+Medium	1175	redondo	redondo	pic:4312:6	public/pictos/s4312.webp	0	384	time	Circle traced around ball coin and plate	open-05.jpg #5	OPEN • needs approved illustration
+Medium	1178	necio	necio	pic:3800:5	public/pictos/s3800.webp	384	192	branch	Man sawing through branch he sits on with blade obvious	open-05.jpg #6	OPEN • needs approved illustration
+Medium	1193	organizar	organizar	pic:2804:9	public/pictos/s2804.webp	0	576	trade	Mixed toys sorted by shape into bins	open-05.jpg #7	OPEN • needs approved illustration
+Medium	1197	esposo	esposo	pic:3504:9	public/pictos/s3504.webp	0	576	man	Wedding rings and bride indicating groom	open-05.jpg #8	OPEN • needs approved illustration
+Medium	1201	novela	novela	pic:3002:7	public/pictos/s3002.webp	192	384	book	Open illustrated narrative with same protagonists across pages	open-05.jpg #9	OPEN • needs approved illustration
+Medium	1206	el huésped	el huésped	pic:4200:10	public/pictos/s4200.webp	192	576	hotel	Traveler accepting hotel key beside luggage	open-05.jpg #10	OPEN • needs approved illustration
+Medium	1216	buey	buey	pic:4603:3	public/pictos/s4603.webp	0	192	bull	Yoked ox pulling plow	open-05.jpg #11	OPEN • needs approved illustration
+Medium	1221	herir	herir	pic:4108:11	public/pictos/s4108.webp	384	576	fall	Fall followed by visible scraped knee	open-05.jpg #12	OPEN • needs approved illustration
+Medium	1268	nuestro	nuestro	pic:2301:1	public/pictos/s2301.webp	192	0	hug	Both siblings pointing to shared dog and themselves	open-05.jpg #13	OPEN • needs approved illustration
+Medium	1295	almorzar	almorzar	pic:4514:6	public/pictos/s4514.webp	0	384	breakfast	Show substantial late morning Mexican meal beside clock	open-05.jpg #14	OPEN • needs approved illustration
+Medium	1305	confesar	confesar	pic:3307:1	public/pictos/s3307.webp	192	0	jail	Penitent admitting fault before priest with stole and cross	open-05.jpg #15	OPEN • needs approved illustration
+Medium	1309	poesia	poesía	pic:3409:2	public/pictos/s3409.webp	384	0	story	Short verse lines with rhyming illustrated endings and reader	open-05.jpg #16	OPEN • needs approved illustration
+Medium	1342	prestar	prestar	pic:3202:0	public/pictos/s3202.webp	0	0	give	Book going to borrower then returning to owner	open-05.jpg #17	OPEN • needs approved illustration
+Medium	1377	exquisito	exquisito	pic:4004:0	public/pictos/s4004.webp	0	0	decline	Child savoring cake with delighted closed eyes and empty fork	open-05.jpg #18	OPEN • needs approved illustration
+Medium	1398	encuentro	encuentro	pic:3102:7	public/pictos/s3102.webp	192	384	separate	Two friends approaching then shaking hands at meeting point	open-05.jpg #19	OPEN • needs approved illustration
+Medium	1415	viuda	viuda	pic:4202:10	public/pictos/s4202.webp	192	576	nun	Surviving spouse wearing ring holding couple portrait beside memorial	open-05.jpg #20	OPEN • needs approved illustration
+Medium	1427	quedar	quedar	pic:2604:4	public/pictos/s2604.webp	192	192	lost	Group leaving while one stays seated at same bench	open-05.jpg #21	OPEN • needs approved illustration
+Medium	1436	forestal	forestal	pic:3704:11	public/pictos/s3704.webp	384	576	forest	Forester checking trees in managed woodland	open-05.jpg #22	OPEN • needs approved illustration
+Medium	1438	recorrer	recorrer	pic:3601:5	public/pictos/s3601.webp	384	192	passenger	Journey across several marked stops viewed through train window	open-05.jpg #23	OPEN • needs approved illustration
+Medium	1445	primo	primo	pic:2800:5	public/pictos/s2800.webp	384	192	child	Family tree tracing children of two siblings	open-05.jpg #24	OPEN • needs approved illustration
+Medium	1446	arrogante	arrogante	pic:4109:6	public/pictos/s4109.webp	0	384	proud	Winner sneering down at other competitors	open-05.jpg #25	OPEN • needs approved illustration
+Medium	1449	mover	mover	pic:4801:2	public/pictos/s4801.webp	384	0	bounce	Hand shifting ball between two shelf positions	open-06.jpg #1	OPEN • needs approved illustration
+Medium	1491	otro	otro	pic:2403:6	public/pictos/s2403.webp	0	384	exchange	Child selecting a second different ball beside first	open-06.jpg #2	OPEN • needs approved illustration
+Medium	1513	vivo	vivo	pic:2500:0	public/pictos/s2500.webp	0	0	upstairs	Child pointing to own family and occupied home	open-06.jpg #3	OPEN • needs approved illustration
+Medium	1525	alli	allí	pic:2601:11	public/pictos/s2601.webp	384	576	far	Contrast near and distant identical houses with farther one selected	open-06.jpg #4	OPEN • needs approved illustration
+Medium	1534	prision	prisión	pic:3107:10	public/pictos/s3107.webp	192	576	fortress	Show barred cell with guard and inmate inside high walls	open-06.jpg #5	OPEN • needs approved illustration
+Medium	1562	regreso	regreso	pic:3404:2	public/pictos/s3404.webp	384	0	visit	Child retracing route home after trip	open-06.jpg #6	OPEN • needs approved illustration
+Medium	1601	mantarraya	mantarraya	pic:4814:2	public/pictos/s4814.webp	384	0	stingray	Manta with broad triangular wings and paired cephalic fins	open-06.jpg #7	OPEN • needs approved illustration
+Medium	1636	cisterna	cisterna	pic:4807:5	public/pictos/s4807.webp	384	192	tank	Underground water reservoir with pump leading up to rooftop tinaco	open-06.jpg #8	OPEN • needs approved illustration
+Medium	1652	abuela	abuela	pic:1903:6	public/pictos/s1903.webp	0	384	knit	Grandchild hugging woman beside three-generation portrait	open-06.jpg #9	OPEN • needs approved illustration
+Medium	1655	preparatoria	preparatoria	pic:4510:6	public/pictos/s4510.webp	0	384	schoolmates	Teen students in upper secondary classroom with graduation route to university	open-06.jpg #10	OPEN • needs approved illustration
+Medium	1676	cuarentena	cuarentena	pic:4704:0	public/pictos/s4704.webp	0	0	dance	Sick person isolated behind closed glass receiving groceries outside	open-06.jpg #11	OPEN • needs approved illustration
+Medium	1685	presentador	presentador	pic:3807:1	public/pictos/s3807.webp	192	0	sing	Host introducing guest with microphone and cue cards	open-06.jpg #12	OPEN • needs approved illustration
+Medium	1688	cartucho	cartucho	pic:4509:2	public/pictos/s4509.webp	384	0	printer	Enlarge ink cartridges being inserted into printer	open-06.jpg #13	OPEN • needs approved illustration
+Medium	1721	silvestre	silvestre	pic:4402:6	public/pictos/s4402.webp	0	384	rabbit	Wildflowers and berries growing outside fenced cultivated garden	open-06.jpg #14	OPEN • needs approved illustration
+Medium	1728	prima	prima	pic:3000:8	public/pictos/s3000.webp	384	384	daughter	Trace sister of parent to her daughter on tree	open-06.jpg #15	OPEN • needs approved illustration
+Medium	1774	libreria	librería	pic:4303:11	public/pictos/s4303.webp	384	576	library	Books with price tags at checkout and customer paying	open-06.jpg #16	OPEN • needs approved illustration
+Medium	1814	cerca	cerca	pic:2300:0	public/pictos/s2300.webp	0	0	distance	Pair houses nearly touching beside distant third with short arrow	open-06.jpg #17	OPEN • needs approved illustration
+Medium	1832	años	años	pic:2000:8	public/pictos/s2000.webp	384	384	seasons	Several complete annual calendars each showing twelve months	open-06.jpg #18	OPEN • needs approved illustration
+Medium	1862	pasado	pasado	pic:2605:8	public/pictos/s2605.webp	384	384	return	Past event in faded calendar before present marker	open-06.jpg #19	OPEN • needs approved illustration
+Medium	1885	esposa	esposa	pic:2400:9	public/pictos/s2400.webp	0	576	woman	Married couple showing matching rings with woman highlighted	open-06.jpg #20	OPEN • needs approved illustration
+Medium	1911	nuestra	nuestra	pic:2601:8	public/pictos/s2601.webp	384	384	repair	Two siblings jointly pointing to own house keys	open-06.jpg #21	OPEN • needs approved illustration
+Medium	1914	camionero	camionero	pic:4706:7	public/pictos/s4706.webp	192	384	driver	Show driver in clearly visible semi-truck	open-06.jpg #22	OPEN • needs approved illustration
+Medium	1916	respaldo	respaldo	pic:4110:4	public/pictos/s4110.webp	192	192	ladder	Spotter holding ladder with highlighted supporting hands and safety line	open-06.jpg #23	OPEN • needs approved illustration
+Medium	1939	transportar	transportar	pic:3710:8	public/pictos/s3710.webp	384	384	transport	Truck physically moving crates between buildings	open-06.jpg #24	OPEN • needs approved illustration
+Medium	1946	discipulo	discípulo	pic:3810:11	public/pictos/s3810.webp	384	576	teach	Highlight single attentive follower learning from Jesus	open-06.jpg #25	OPEN • needs approved illustration
+Medium	2027	lujo	lujo	pic:3509:4	public/pictos/s3509.webp	192	192	taxi	Luxury limousine interior beside basic car	open-07.jpg #1	OPEN • needs approved illustration
+Medium	2049	decada	década	pic:3000:11	public/pictos/s3000.webp	384	576	ten	Calendar strip of ten consecutive years with start and end dates	open-07.jpg #2	OPEN • needs approved illustration
+Medium	2058	vive	vive	pic:2500:3	public/pictos/s2500.webp	0	192	downstairs	Boy pointing from own bedroom window in family home	open-07.jpg #3	OPEN • needs approved illustration
+Medium	2066	muchas gracias	muchas gracias	pic:1501:1	public/pictos/s1501.webp	192	0	gift	Recipient bowing with hand over heart toward giver	open-07.jpg #4	OPEN • needs approved illustration
+Medium	2068	disculpe	disculpe	pic:1501:7	public/pictos/s1501.webp	192	384	scold	Child apologetically interrupting adult with raised hand	open-07.jpg #5	OPEN • needs approved illustration
+Medium	2070	luego	luego	pic:3300:8	public/pictos/s3300.webp	384	384	butterfly	Ordered sequence caterpillar then chrysalis then highlighted butterfly	open-07.jpg #6	OPEN • needs approved illustration
+Medium	2098	tenemos	tenemos	pic:2900:4	public/pictos/s2900.webp	192	192	share	Two children pointing to themselves while holding shared ball	open-07.jpg #7	OPEN • needs approved illustration
+Medium	2118	sobrino	sobrino	pic:3907:3	public/pictos/s3907.webp	0	192	child	Highlight son of sibling in linked family tree	open-07.jpg #8	OPEN • needs approved illustration
+Medium	2129	madurez	madurez	pic:4307:1	public/pictos/s4307.webp	192	0	tomato	Tomato ripening green to orange to red	open-07.jpg #9	OPEN • needs approved illustration
+Medium	2149	proximo	próximo	pic:2901:6	public/pictos/s2901.webp	0	384	stop	Bus approaching very next stop shown along route	open-07.jpg #10	OPEN • needs approved illustration
+Medium	2153	identificar	identificar	pic:3003:4	public/pictos/s3003.webp	192	192	fingerprint	Match fingerprint to named person from several candidates	open-07.jpg #11	OPEN • needs approved illustration
+Medium	2178	retraso	retraso	pic:4109:3	public/pictos/s4109.webp	0	192	platform	Delayed train showing scheduled and later actual arrival	open-07.jpg #12	OPEN • needs approved illustration
+Medium	2181	vender	vender	pic:2401:5	public/pictos/s2401.webp	384	192	merchant	Handing merchandise to paying customer across stall	open-07.jpg #13	OPEN • needs approved illustration
+Medium	2182	copiloto	copiloto	pic:4412:2	public/pictos/s4412.webp	384	0	pilot	Two seated pilots highlighting second pilot on right	open-07.jpg #14	OPEN • needs approved illustration
+Medium	2198	verdad	verdad	pic:2404:11	public/pictos/s2404.webp	384	576	promise	Child admitting broken vase beside image confirming same event	open-07.jpg #15	OPEN • needs approved illustration
+Medium	2211	mudo	mudo	pic:4406:2	public/pictos/s4406.webp	384	0	ok	Person communicating without voice via signs with silent speech icon	open-07.jpg #16	OPEN • needs approved illustration
+Medium	2235	glaciar	glaciar	pic:4314:9	public/pictos/s4314.webp	0	576	ice	Glacial ice flowing down valley to sea	open-07.jpg #17	OPEN • needs approved illustration
+Medium	2245	director	director	pic:2802:1	public/pictos/s2802.webp	192	0	teacher	Principal directing staff at school assembly	open-07.jpg #18	OPEN • needs approved illustration
+Medium	2258	extranjero	extranjero	pic:3102:0	public/pictos/s3102.webp	0	0	directions	Visitor with foreign passport entering host country	open-07.jpg #19	OPEN • needs approved illustration
+Medium	2261	equivocar	equivocar	pic:3204:6	public/pictos/s3204.webp	0	384	missing	Child fitting square block into round hole with mismatch visible	open-07.jpg #20	OPEN • needs approved illustration
+Medium	2273	hija	hija	pic:1702:4	public/pictos/s1702.webp	192	192	son	Daughter between parents with clear girl cue and family photo	open-07.jpg #21	OPEN • needs approved illustration
+Medium	2281	jubilado	jubilado	pic:4309:4	public/pictos/s4309.webp	192	192	fisherman	Older worker on final day with farewell and pension	open-07.jpg #22	OPEN • needs approved illustration
+Medium	2283	premiar	premiar	pic:4207:9	public/pictos/s4207.webp	0	576	trophy	Official handing medal to winner	open-07.jpg #23	OPEN • needs approved illustration
+Medium	2287	gratis	gratis	pic:3107:1	public/pictos/s3107.webp	192	0	refuse	Vendor waving away coins while offering apple	open-07.jpg #24	OPEN • needs approved illustration
+Medium	2310	regresar	regresar	pic:4501:4	public/pictos/s4501.webp	192	192	visit	Same child departing then arriving back home	open-07.jpg #25	OPEN • needs approved illustration
+Medium	2322	chamaco	chamaco	pic:5003:3	public/pictos/s5003.webp	0	192	run	Highlight young schoolboy among adults	open-08.jpg #1	OPEN • needs approved illustration
+Medium	2325	crater	cráter	pic:4214:7	public/pictos/s4214.webp	192	384	lava	Highlight depression at volcano top in overhead view	open-08.jpg #2	OPEN • needs approved illustration
+Medium	2329	acoger	acoger	pic:4009:1	public/pictos/s4009.webp	192	0	family	Family inviting traveler with luggage inside	open-08.jpg #3	OPEN • needs approved illustration
+Medium	2330	erosion	erosión	pic:4203:6	public/pictos/s4203.webp	0	384	waves	Before and after waves wearing away same cliff	open-08.jpg #4	OPEN • needs approved illustration
+Medium	2337	buenas tardes	buenas tardes	pic:1301:4	public/pictos/s1301.webp	192	192	time	Two people greeting in afternoon light beside 4 pm clock	open-08.jpg #5	OPEN • needs approved illustration
+Medium	2340	jubilar	jubilarse	pic:5008:7	public/pictos/s5008.webp	192	384	fisherman	Last day at office then same worker retired at home	open-08.jpg #6	OPEN • needs approved illustration
+Medium	2349	cojo	cojo	pic:4307:0	public/pictos/s4307.webp	0	0	puppy	Animal limping in motion with one paw held off ground	open-08.jpg #7	OPEN • needs approved illustration
+Medium	2360	sacrificio	sacrificio	pic:3610:0	public/pictos/s3610.webp	0	0	give	Child giving up sole lunch to hungry friend	open-08.jpg #8	OPEN • needs approved illustration
+Medium	2370	truco	truco	pic:3702:5	public/pictos/s3702.webp	384	192	cards	Magician revealing hidden card from empty hand	open-08.jpg #9	OPEN • needs approved illustration
+Medium	2383	nivel	nivel	pic:2802:5	public/pictos/s2802.webp	384	192	ascend	Flat terraces numbered by height with one highlighted	open-08.jpg #10	OPEN • needs approved illustration
+Medium	2385	barata	barata	pic:4010:5	public/pictos/s4010.webp	384	192	buy	Low price beside expensive equivalent and few coins	open-08.jpg #11	OPEN • needs approved illustration
+Medium	2410	curso	curso	pic:2902:4	public/pictos/s2902.webp	192	192	books	Class progressing through linked lesson calendar	open-08.jpg #12	OPEN • needs approved illustration
+Medium	2432	disculpa	disculpa	pic:3506:5	public/pictos/s3506.webp	384	192	scold	Apologetic child returning damaged toy to friend	open-08.jpg #13	OPEN • needs approved illustration
+Medium	2437	caido	caído	pic:3901:10	public/pictos/s3901.webp	192	576	slip	Person already lying on ground beside banana peel	open-08.jpg #14	OPEN • needs approved illustration
+Medium	2440	agradecer	agradecer	pic:3203:8	public/pictos/s3203.webp	384	384	gift	Grateful receiver looking toward giver and touching heart	open-08.jpg #15	OPEN • needs approved illustration
+Medium	2447	marido	marido	pic:3407:3	public/pictos/s3407.webp	0	192	man	Groom wearing wedding ring with spouse and ceremony	open-08.jpg #16	OPEN • needs approved illustration
+Medium	2478	probarse	probarse	pic:3800:7	public/pictos/s3800.webp	192	384	mirror	Customer testing fit of new jacket before mirror	open-08.jpg #17	OPEN • needs approved illustration
+Medium	2502	albergue	albergue	pic:4602:10	public/pictos/s4602.webp	192	576	cabin	Bunk beds and several travelers sharing overnight shelter	open-08.jpg #18	OPEN • needs approved illustration
+Medium	2549	creó	creó	pic:1602:5	public/pictos/s1602.webp	384	192	world	Creator hands shaping earth and stars in successive stages	open-08.jpg #19	OPEN • needs approved illustration
+Medium	2602	vivir	vivir	pic:2304:7	public/pictos/s2304.webp	192	384	downstairs	Occupied home with same family at meals and sleep over time	open-08.jpg #20	OPEN • needs approved illustration
+Medium	2620	subtitulo	subtítulo	pic:3907:2	public/pictos/s3907.webp	384	0	ship	Highlight two translated caption lines under actor on movie screen	open-08.jpg #21	OPEN • needs approved illustration
+Medium	2651	cascabel	cascabel	pic:5010:8	public/pictos/s5010.webp	384	384	bells	Single spherical sleigh bell with slit and hanging loop	open-08.jpg #22	OPEN • needs approved illustration
+Medium	2657	abuelo	abuelo	pic:1903:5	public/pictos/s1903.webp	384	192	old	Grandchild hugging older man beside three-generation portrait	open-08.jpg #23	OPEN • needs approved illustration
+Medium	2666	gracias	gracias	pic:1401:1	public/pictos/s1401.webp	192	0	give	Child receiving fruit and thanking giver with hand over heart	open-08.jpg #24	OPEN • needs approved illustration
+Medium	2679	nuestros	nuestros	pic:2800:6	public/pictos/s2800.webp	0	384	puppies	Both siblings pointing to themselves and shared pets	open-08.jpg #25	OPEN • needs approved illustration
+Medium	2685	bronce	bronce	pic:3709:7	public/pictos/s3709.webp	192	384	weigh	Molten bronze being cast into matching brown bell and statue	open-09.jpg #1	OPEN • needs approved illustration
+Medium	2728	envio	envío	pic:3903:8	public/pictos/s3903.webp	384	384	throw	Parcel visibly moving from sender to recipient by delivery truck	open-09.jpg #2	OPEN • needs approved illustration
+Medium	2731	la soberbia	la soberbia	pic:4800:6	public/pictos/s4800.webp	0	384	proud	Medalist sneering at others with chin raised	open-09.jpg #3	OPEN • needs approved illustration
+Medium	2770	castigar	castigar	pic:3703:5	public/pictos/s3703.webp	384	192	scold	Consequence sequence toy confiscated after rule broken	open-09.jpg #4	OPEN • needs approved illustration
+Medium	2781	ribera	ribera	pic:4302:2	public/pictos/s4302.webp	384	0	duck	Highlight grassy riverbank along clearly flowing river	open-09.jpg #5	OPEN • needs approved illustration
+Medium	2796	jefe	jefe	pic:2806:9	public/pictos/s2806.webp	0	576	judge	Store manager supervising workers at counter	open-09.jpg #6	OPEN • needs approved illustration
+Medium	2831	iluminado	iluminado	pic:4409:8	public/pictos/s4409.webp	384	384	dark	Same cave before and after turning bright lights on	open-09.jpg #7	OPEN • needs approved illustration
+Medium	2834	emigrante	emigrante	pic:4004:1	public/pictos/s4004.webp	192	0	travel	Traveler leaving homeland for distant shore with luggage	open-09.jpg #8	OPEN • needs approved illustration
+Medium	2859	ligamento	ligamento	pic:4407:6	public/pictos/s4407.webp	0	384	joint	Expose connecting band between bones at side of knee	open-09.jpg #9	OPEN • needs approved illustration
+Medium	2869	epidemia	epidemia	pic:3903:0	public/pictos/s3903.webp	0	0	hospital	Map showing illness spreading between households	open-09.jpg #10	OPEN • needs approved illustration
+Medium	2872	hasta mañana	hasta mañana	pic:1700:11	public/pictos/s1700.webp	384	576	remember	Friends saying goodbye under moon and meeting next sunrise	open-09.jpg #11	OPEN • needs approved illustration
+Medium	2887	poderoso	poderoso	pic:3403:1	public/pictos/s3403.webp	192	0	lion	Lion moving enormous stone using strength	open-09.jpg #12	OPEN • needs approved illustration
+Medium	2891	enfermero	enfermero	pic:4113:1	public/pictos/s4113.webp	192	0	wheelchair	Nurse in scrubs with medical badge checking patient	open-09.jpg #13	OPEN • needs approved illustration
+High	2894	sentar	sentar	pic:2401:3	public/pictos/s2401.webp	0	192	sit	Adult lowering child into chair	open-09.jpg #14	OPEN • needs approved illustration
+Medium	2895	capitulo	capítulo	pic:3204:8	public/pictos/s3204.webp	384	384	page	Book open to large numbered chapter heading	open-09.jpg #15	OPEN • needs approved illustration
+Medium	2908	zumbido	zumbido	pic:5011:2	public/pictos/s5011.webp	384	0	awake	Magnify fly and vibrating lines beside ear	open-09.jpg #16	OPEN • needs approved illustration
+Medium	2909	de nada	de nada	pic:1701:3	public/pictos/s1701.webp	0	192	boy	Helper responding warmly to thanks after handing back dropped keys	open-09.jpg #17	OPEN • needs approved illustration
+Medium	2937	informativo	informativo	pic:4103:10	public/pictos/s4103.webp	192	576	reporter	Anchored TV bulletin with correspondent inset	open-09.jpg #18	OPEN • needs approved illustration
+Medium	2964	plaga	plaga	pic:3803:6	public/pictos/s3803.webp	0	384	corn	Many insects eating visibly damaged corn leaves	open-09.jpg #19	OPEN • needs approved illustration
+Medium	3006	aplauso	aplauso	pic:3710:4	public/pictos/s3710.webp	192	192	audience	Close paired hands clapping with movement lines	open-09.jpg #20	OPEN • needs approved illustration
+Medium	3010	nosotros	nosotros	pic:4013:5	public/pictos/s4013.webp	384	192	together	Group pointing to themselves including speaker	open-09.jpg #21	OPEN • needs approved illustration
+Medium	3026	mayordomo	mayordomo	pic:4701:0	public/pictos/s4701.webp	0	0	knock	Uniformed household attendant receiving guest coat	open-09.jpg #22	OPEN • needs approved illustration
+Medium	3041	zocalo	zócalo	pic:4701:1	public/pictos/s4701.webp	192	0	cathedral	Central plaza with flag benches and cathedral at edge	open-09.jpg #23	OPEN • needs approved illustration
+Medium	3043	la alabanza	la alabanza	pic:4200:4	public/pictos/s4200.webp	192	192	family	Family singing praise together facing heaven	open-09.jpg #24	OPEN • needs approved illustration
+Medium	3074	enfermar	enfermar	pic:3910:6	public/pictos/s3910.webp	0	384	sleep	Healthy child then fever and thermometer in bed	open-09.jpg #25	OPEN • needs approved illustration
+Medium	3079	después	después	pic:2402:9	public/pictos/s2402.webp	0	576	butterfly	Two time panels highlighting second event	open-10.jpg #1	OPEN • needs approved illustration
+Medium	3153	frasco	frasco	pic:4506:3	public/pictos/s4506.webp	0	192	potion	Empty small lidded glass jar beside open lid	open-10.jpg #2	OPEN • needs approved illustration
+Medium	3154	mi	mi	pic:2602:0	public/pictos/s2602.webp	0	0	hug	Child pointing to self and own ball beside different owner	open-10.jpg #3	OPEN • needs approved illustration
+Medium	3171	barato	barato	pic:2601:1	public/pictos/s2601.webp	192	0	buy	Low versus high coin prices beside equivalent cars	open-10.jpg #4	OPEN • needs approved illustration
+Medium	3190	hasta luego	hasta luego	pic:1201:4	public/pictos/s1201.webp	192	192	learn	Waving departure with clock and later reunion	open-10.jpg #5	OPEN • needs approved illustration
+Medium	3196	hermana	hermana	pic:1702:10	public/pictos/s1702.webp	192	576	friendship	Daughter alongside brother under shared parents on family tree	open-10.jpg #6	OPEN • needs approved illustration
+Medium	3231	heredar	heredar	pic:4208:3	public/pictos/s4208.webp	0	192	watch	Inherited watch beside grandfather portrait and will	open-10.jpg #7	OPEN • needs approved illustration
+Medium	3242	malvado	malvado	pic:4307:3	public/pictos/s4307.webp	0	192	vampire	Villain deliberately sabotaging another character’s project	open-10.jpg #8	OPEN • needs approved illustration
+Medium	3244	infantil	infantil	pic:3406:7	public/pictos/s3406.webp	192	384	child	Child-sized clothing and toys contrasted with adults	open-10.jpg #9	OPEN • needs approved illustration
+Medium	3270	desaparecer	desaparecer	pic:3208:11	public/pictos/s3208.webp	384	576	magician	Same rabbit visible then gone from overturned hat	open-10.jpg #10	OPEN • needs approved illustration
+Medium	3280	capital	capital	pic:2800:11	public/pictos/s2800.webp	384	576	treasure	Clear capital city marker over government building on national map	open-10.jpg #11	OPEN • needs approved illustration
+Medium	3310	la serenidad	la serenidad	pic:4601:0	public/pictos/s4601.webp	0	0	fishing	Calm person breathing peacefully beside still lake	open-10.jpg #12	OPEN • needs approved illustration
+Medium	3352	el sosiego	el sosiego	pic:4800:7	public/pictos/s4800.webp	192	384	fish	Person resting untroubled while ripples settle to still water	open-10.jpg #13	OPEN • needs approved illustration
+Medium	3354	mazapan	mazapán	pic:4515:6	public/pictos/s4515.webp	0	384	condom	Expose crumbly beige disk with peanut halves beside opened wrapper	open-10.jpg #14	OPEN • needs approved illustration
+Medium	3381	la esclavitud	la esclavitud	pic:4500:5	public/pictos/s4500.webp	384	192	burden	Enslaved laborers with broken chains in historical context	open-10.jpg #15	OPEN • needs approved illustration
+Medium	3391	roble	roble	pic:4208:11	public/pictos/s4208.webp	384	576	tree	Oak lobed leaf and acorns prominently beside tree	open-10.jpg #16	OPEN • needs approved illustration
+Medium	3416	castigo	castigo	pic:3702:0	public/pictos/s3702.webp	0	0	scold	Lost play privileges with toys put away after misbehavior	open-10.jpg #17	OPEN • needs approved illustration
+Medium	3431	retorno	retorno	pic:3705:8	public/pictos/s3705.webp	384	384	visit	Two panels same person leaving and coming home	open-10.jpg #18	OPEN • needs approved illustration
+Medium	3539	demora	demora	pic:4303:9	public/pictos/s4303.webp	0	576	platform	Waiting traveler with watch past scheduled arrival and empty track	open-10.jpg #19	OPEN • needs approved illustration
+Medium	3556	impuesto	impuesto	pic:3104:2	public/pictos/s3104.webp	384	0	deposit	Pay slip showing share of wages going to public services	open-10.jpg #20	OPEN • needs approved illustration
+Medium	3623	curry	curry	pic:4210:3	public/pictos/s4210.webp	0	192	stew	Thick turmeric curry with spice bowls and side rice	open-10.jpg #21	OPEN • needs approved illustration
+Medium	3624	marea	marea	pic:4205:7	public/pictos/s4205.webp	192	384	depth	Same pier at low and high tide in paired view	open-10.jpg #22	OPEN • needs approved illustration
+Medium	3641	retroceder	retroceder	pic:4413:10	public/pictos/s4413.webp	192	576	taillight	Car reversing with white lights and rearward arrow	open-10.jpg #23	OPEN • needs approved illustration
+Medium	3676	residir	residir	pic:3611:2	public/pictos/s3611.webp	384	0	outside	Resident family visible in furnished home across seasons	open-10.jpg #24	OPEN • needs approved illustration
+Medium	3704	jubilacion	jubilación	pic:4314:1	public/pictos/s4314.webp	192	0	fisherman	Worker receiving retirement farewell beside pension calendar	open-10.jpg #25	OPEN • needs approved illustration
+Medium	3729	huerfano	huérfano	pic:4406:4	public/pictos/s4406.webp	192	192	homeless	Child with caregiver looking at memorial portrait of both parents	open-11.jpg #1	OPEN • needs approved illustration
+Medium	3749	hierro	hierro	pic:3601:7	public/pictos/s3601.webp	192	384	anvil	Iron ingot attracting a magnet next to iron tools	open-11.jpg #2	OPEN • needs approved illustration
+Medium	3758	rentar	rentar	pic:3711:8	public/pictos/s3711.webp	384	384	sell	Tenant paying monthly coins with calendar and borrowed keys	open-11.jpg #3	OPEN • needs approved illustration
+Medium	3770	bacteria	bacteria	pic:3810:8	public/pictos/s3810.webp	384	384	virus	Rod-shaped bacteria dividing under microscope without virus spikes	open-11.jpg #4	OPEN • needs approved illustration
+Medium	3799	domesticar	domesticar	pic:5010:7	public/pictos/s5010.webp	192	384	feed	Same animal wary then gradually accepting human touch	open-11.jpg #5	OPEN • needs approved illustration
+Medium	3818	el ministerio	el ministerio	pic:3900:9	public/pictos/s3900.webp	0	576	priest	Pastor serving and teaching congregation across two scenes	open-11.jpg #6	OPEN • needs approved illustration
+Medium	3882	volver	volver	pic:3400:10	public/pictos/s3400.webp	192	576	visit	Child walking away then back toward same home	open-11.jpg #7	OPEN • needs approved illustration
+Medium	3908	tía	tía	pic:2601:6	public/pictos/s2601.webp	0	384	mother	Highlight sister of parent on linked family tree	open-11.jpg #8	OPEN • needs approved illustration
+Medium	3911	virgen	virgen	pic:3206:6	public/pictos/s3206.webp	0	384	Mary	Marian portrait with title explicitly taught as religious epithet	open-11.jpg #9	OPEN • needs approved illustration
+Medium	3930	hercules	hércules	pic:4209:1	public/pictos/s4209.webp	192	0	caveman	Mythic strongman in lion skin holding club and lifting enormous boulder	open-11.jpg #10	OPEN • needs approved illustration

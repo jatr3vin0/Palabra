@@ -57,4 +57,10 @@ for (const game of ["conecta","parejas","deletrea"]){
  st.record(w.id,true,false,2)
  assert.equal(card().right,1)
 }
+for(const size of [2,3,4]){
+ start(1)
+ st.beginPractice("examen_b2",false)
+ st.record(w.id,true,false,size)
+ assert.equal(card().challenge,size===4)
+}
 console.log("credit and recovery passed")

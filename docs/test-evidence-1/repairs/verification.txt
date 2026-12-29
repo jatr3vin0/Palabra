@@ -1,0 +1,26 @@
+5000 words · 3938 with a picture · 0 pictures shared by 2+ words (never shown together) · 0 early words wait for a new drawing · 0 problems
+credit and recovery passed
+guards passed 25 road uses 9 layouts
+A2 {'prefix': 26.83, 'longest': 14.5, 'shortest': 11.5, 'capital': 13.33, 'literal': 21.33, 'byLength': 15.83}
+B1 {'prefix': 25.67, 'longest': 22.33, 'shortest': 8.83, 'capital': 13.33, 'literal': 21.33, 'byLength': 21.67}
+B2 {'prefix': 25.67, 'longest': 12.5, 'shortest': 14.0, 'capital': 13.33, 'literal': 22.0, 'byLength': 17.83}
+4913 5000 45 211 pass
+8007 5000 45 211 pass
+simon 0 []
+parejas 0 []
+deletrea 0 []
+bad links 0 []
+bad glosses 0
+bad aliases 0
+1 322 0 []
+5 322 0 []
+10 322 0 []
+SUITE COMPLETE
+Combined build 432e982866, revision 3400ee4b0bc83a09044f52b5e15697e4897f88cf
+5000 words · 3938 with a picture · 0 pictures shared by 2+ words (never shown together) · 0 early words wait for a new drawing · 0 problems
+built dist-quest: 14855 files, 308M
+3938 words with a picture, refused or missing: 0
+393 two replacement recordings completed
+741 two replacement recordings completed
+360 two replacement recordings completed
+Verified 93 scores, 15 resumptions, 260 pending pictures and 29 voice flags

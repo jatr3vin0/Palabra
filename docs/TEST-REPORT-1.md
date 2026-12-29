@@ -4,6 +4,10 @@ Starting revision `cb5114313fc8811db2dae185b7e0b58c53b890fd` on origin/path-link
 
 **Priority for the supervisor.** Review the 45 wrong-sense Frases links, A1 scoring and ambiguous choices, missing introductions and clipped audio first. Of 3,938 reviewed cells, 270 merit a new cue or correction, representing 236 conservative visual groups. The [language register](#language-and-identity-register) counts 84 issues. The [limits](#reproduction-limits-and-handoff) distinguish systematic checks from independent native or child validation.
 
+## Repair follow-up
+
+The investigation below is the original baseline, committed at `60fad2a80935d1f820b0849f568fec8ae6989cd2`. It predates the subsequent authorization to repair. For the current status use the [central repair report](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-1/REPORT.md). The original evidence is preserved for comparison. [Post-repair evidence](test-evidence-1/repairs/) includes the open [artwork queue](test-evidence-1/repairs/artwork.tsv) and the [recording review](test-evidence-1/repairs/audio.tsv). Use the repair scripts named in the central report. Baseline collectors write the original evidence paths and should only be run in a separate checkout of the baseline.
+
 ## Risks for children
 
 |Priority and ID|Evidence and reproduction|Effect, likely cause, proposed change|Scope and confidence|

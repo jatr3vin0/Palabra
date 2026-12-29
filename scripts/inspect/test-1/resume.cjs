@@ -29,7 +29,7 @@ const L=__dirname+'/local/repaired/',runs=[]
  const row={width,band,before,screen,restart};runs.push(row)
  if(band==='A1'){
  for(let i=1;i<50;i++){
- if([1,3,4,5,6,13,17,19,23,25,29,35,38,42,45,47,49,50].includes(i+1)){
+ if([1,3,4,5,6,13,17,19,23,25,29,35,38,42,43,45,46,47,49,50].includes(i+1)){
  await p.waitForTimeout(550);await p.screenshot({path:L+width+(process.env.READING?'r':'s')+(i+1)+'.png'})}
  const d=await tap(i);if(d.i===i&&!d.report)throw Error(JSON.stringify([i,d]))
  row.end=d
