@@ -68,7 +68,7 @@ const forms=[]
 for(const [name,list] of [...Object.entries(HOW),...Array.from({length:40},(_,i)=>['road'+(i+1),roadPlan(i+1).orders.join(', ')])]){
  for(const w of orderWords(list))if(SPELLED.get(w.es)?.id!==w.id)forms.push([name,w.es,w.id,w.en,SPELLED.get(w.es)?.id])
 }
-for(const line of Object.keys((await Bun.file('public/voice-clips/manifest.json').json()).clips.es??{}))if(line.includes(' '))check("manifest",line)
+for(const line of new Set(Object.values((await Bun.file('public/voice-clips/manifest.json').json()).clips).flatMap(d=>Object.keys(d))))if(line.includes(' '))check("manifest",line)
 for(const x of ["Sal de la casa.","Añade sal.","No hay nada.","Nada en el río.","La llama arde.","Llama a tu madre.","La llama come.","Vino ayer.","Bebe vino.","El banco presta dinero.","Me siento en el banco.","Sobre la mesa.","Abre el sobre.","Mi hermana me plancha los pantalones."])check("synthetic",x)
 put(L+'cases.json',JSON.stringify({cases,forms},null,1))
 console.log({cases:cases.length,forms:forms.length,words:screen.length,lines:detail.length,exam:scores.length})
