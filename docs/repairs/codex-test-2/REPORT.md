@@ -1,8 +1,8 @@
 STATUS: IN PROGRESS
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 30864a40.
+Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit e149d7cf.
 
-Total findings tracked here: 24 groups. 10 verified gameplay fixes, 10 verified design improvements, 4 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 24 groups. 11 verified gameplay fixes, 10 verified design improvements, 3 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -16,20 +16,20 @@ Evidence names below correspond to directories under the evidence root. Each row
 
 | Severity | Cause and location | Verified commit | Evidence |
 |---|---|---|---|
-| High | Skyline’s middle fire key intercepted the right Misiles station | a44d95c7 | plate-original, station-final |
+| High | The middle fire key in padStart.ts intercepted the right Misiles station | a44d95c7 | plate-original, station-final |
 | High | Delta accepted premature fire instead of the armed Zona picture | f0a98648 | lock-before, lock-after |
 | High | Delta centered the plane during a missed last relay, blocking escape | 2465496f | evade-before, evade-after, evade-follow |
 | High | Aventura’s wide gate occupied jump space in platformer | 4da818a6 | before, after |
-| High | Rotate intruded on the right plate of four falling puzzle games in puzzle | 0376fd03 | rails-before, rails-after |
-| High | The last row in Bombas and Serpiente collided with Up or bomb | 8e26eda4 | grid-before, grid-final |
-| High | Selva’s lowest crate extended into the thumb buttons | 024875ba | low-before, low-final |
-| High | Módulo’s lower port competed with Up | 024875ba | low-before, low-final |
-| High | Burbujas had a pad over a plate and missed tall labels on the canvas | 024875ba | low-edges, low-fixed, low-final |
-| Medium | Calle’s docks covered the counter and its launch ring exceeded the short field | 1413d575 | ferry-before, ferry-after |
+| High | Rotate intruded on the right plate of four falling puzzle games in padStart.ts | 0376fd03 | rails-before, rails-after |
+| High | The last row in Bombas and Serpiente collided with Up or bomb in screen.ts | 8e26eda4 | grid-before, grid-final |
+| High | Selva’s lowest crate extended into the thumb buttons in screen.ts | 024875ba | low-before, low-final |
+| High | Módulo’s lower port competed with Up in screen.ts | 024875ba | low-before, low-final |
+| High | Burbujas had pad overlap in screen.ts and missed tall labels in burbujas.ts | 024875ba | low-edges, low-fixed, low-final |
+| Medium | Calle’s docks in ferry.ts and screen.ts covered the counter and its launch ring exceeded the short field | 1413d575 | ferry-before, ferry-after |
 
 ## Follow-up repairs
 
-* High · Empuja credited fuse repairs without counting the extra practice in the total. Open in depot.ts. See live/j/hand/empuja5-39.jpg and fuse-before.
+* High · Empuja credited fuse repairs without counting the extra practice in the total. Fixed at e149d7cf in depot.ts. Keep lift quotas fixed and budget the fuse before posting the HUD. See live/j/hand/empuja5-39.jpg, fuse-before and fuse-after. Strict recovery improved from 0/20 to 60/60. All 140 contracts passed. Eight normal-speed WebKit touch assertions and both level 7 tap checks passed.
 * High · First-frame horizontal labels in Rayo and Invasores overlap while roomFor waits for previous frames. Open. See written. Include Zona, Neón and Escuadrón in the search.
 * Medium · Equipment feedback in Guards obscures play including Campanas and Carrera. Open. See detail and sheets.
 * Medium · GoldenRibbon covers live targets in Justa and Misiles. Open. See detail.
@@ -38,16 +38,16 @@ Evidence names below correspond to directories under the evidence root. Each row
 
 All ten are medium usability findings at 76db7233. Verified the visible changes at 30864a40. See focus-before, focus-after, focus-final and the creative comparison in the full audit. Scores describe the original builds. No claim of a change in player preference.
 
-* **Adivina** In 9/36 samples the pending or recovering lever now has a visible wait arc instead of an actionable pair of keys. The handle has a stronger outline. Both penalty runs finished 8/8 in 38 s.
-* **Buscaminas** A selected open number brackets unopened neighbors. One captured example on the left of board 2. The marks use only public cell state and do not identify mines. The open cells differ in this pair.
-* **Misiles** A dotted trace connects the incoming threat to its predicted intercept in 20 samples. Manual targeting releases it. Both 95 s.
-* **Defensor** Stronger separation under the hull. Skip fully offscreen people and raiders after loading, retain the radar and use one terrain path. Median canvas stroke calls fell from 101 to 30 in the paired sample.
-* **Bloques** Four direct row-completing projections gained a full-width frame. No speculation about a future weld or vocabulary bonus. Both 62 s.
-* **Bombas** Rejected a blast prompt. The last correct call already clears the exit crate. Now remaining guards pulse with the locked door. Once it opens a chevron draws the eye back to it. Four cue samples in level 10. The earlier run already reached the exit at this frame.
-* **Conecta** The requested start now has a dark keyline and a luminous rim above the tile in 54 samples. It does not identify the destination. Both 64 s.
-* **Justa** Three close approaches marked at level 10. Up means gain height, down marks a winning approach. Uses the actual tie range. Wraps with the rider. Suppressed during questions and automatic winning swoops.
-* **Simón** Gold waves and mint downbeats distinguish the two phases in 22 samples without hinting at the sequence. Both 29 s. The earlier accelerated frame also contains a fallback ogre pose.
-* **Parejas** Four samples with a small identical corner ring on cards investigated in a mismatch. Neither identity nor matching location is shown. Both penalty trials finished 12/12 in 79 s.
+* **Adivina** (codes.ts) In 9/36 samples the pending or recovering lever now has a visible wait arc instead of an actionable pair of keys. The handle has a stronger outline. Both penalty runs finished 8/8 in 38 s.
+* **Buscaminas** (survey.ts) A selected open number brackets unopened neighbors. One captured example on the left of board 2. The marks use only public cell state and do not identify mines. The open cells differ in this pair.
+* **Misiles** (skyline.ts) A dotted trace connects the incoming threat to its predicted intercept in 20 samples. Manual targeting releases it. Both 95 s.
+* **Defensor** (valley.ts) Stronger separation under the hull. Skip fully offscreen people and raiders after loading, retain the radar and use one terrain path. Median canvas stroke calls fell from 101 to 30 in the paired sample.
+* **Bloques** (puzzle.ts) Four direct row-completing projections gained a full-width frame. No speculation about a future weld or vocabulary bonus. Both 62 s.
+* **Bombas** (vault.ts) Rejected a blast prompt. The last correct call already clears the exit crate. Now remaining guards pulse with the locked door. Once it opens a chevron draws the eye back to it. Four cue samples in level 10. The earlier run already reached the exit at this frame.
+* **Conecta** (brain.ts) The requested start now has a dark keyline and a luminous rim above the tile in 54 samples. It does not identify the destination. Both 64 s.
+* **Justa** (roost.ts) Three close approaches marked at level 10. Up means gain height, down marks a winning approach. Uses the actual tie range. Wraps with the rider. Suppressed during questions and automatic winning swoops.
+* **Simón** (chimes.ts) Gold waves and mint downbeats distinguish the two phases in 22 samples without hinting at the sequence. Both 29 s. The earlier accelerated frame also contains a fallback ogre pose.
+* **Parejas** (brain.ts) Four samples with a small identical corner ring on cards investigated in a mismatch. Neither identity nor matching location is shown. Both penalty trials finished 12/12 in 79 s.
 
 ## Secondary observations and boundaries
 
@@ -66,6 +66,7 @@ No new dependencies. Requires locked project tooling, Playwright Chromium and We
 * src/quest/games/chimes.ts
 * src/quest/games/codes.ts
 * src/quest/games/delta.ts
+* src/quest/games/depot.ts
 * src/quest/games/ferry.ts
 * src/quest/games/padStart.ts
 * src/quest/games/platformer.ts
