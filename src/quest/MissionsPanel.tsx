@@ -37,6 +37,7 @@ const color = (selected: boolean) => selected ? "border-amber-300 bg-amber-50 te
 export function MissionsPanel({ wide, onClose, onGo }: { wide: boolean; onClose: () => void; onGo: (m: Mission) => void }) {
   const [tab,setTab] = useState(0), [pick,setPick] = useState(() => suggest(MISSIONS));
   const mode = modes[tab], packs = tab === 0 ? topics(pick) : [];
+  const scores = pick.official ? S().examResults?.[pick.exam!] : undefined;
   const details = pick.official ? examInfo(pick.exam!) : null;
   const page = tab ? 0 : Math.floor(games.findIndex(m => m.game === pick.game) / 12);
   const pageCount = Math.ceil(mode.list.length / 12);
@@ -66,7 +67,10 @@ export function MissionsPanel({ wide, onClose, onGo }: { wide: boolean; onClose:
         {details ? <button aria-label="Sin ayudas ni armadura." className="flex min-h-[106px] w-full items-center gap-5 text-[34px]" onClick={() => speakSpanish("Sin ayudas ni armadura.")}>
           <span className="relative"><Art n="bigshield" px={76} /><span className="absolute inset-x-0 top-1/2 h-[9px] -rotate-45 bg-rose-500" /></span>
           <span className="flex flex-1 flex-col items-center"><span className="flex items-center gap-3"><Art n="e-check" px={54} />{details.pass} / {details.n}</span><Meter value={details.pass} total={details.n} /></span>
-          <Art n="e-gold" px={74} />
+          {scores ? <span className="text-[26px] leading-snug">
+            {scores.first != null && <span className="block">① {scores.first}/{details.n}</span>}
+            {scores.count>1 && <span className="block">🔁 {scores.last}/{details.n}</span>}
+          </span> : <Art n="e-gold" px={74} />}
         </button> : packs.length>1 ? <div className="flex w-full justify-center gap-4">
           {packs.map(m => <button key={m.id} aria-label={missionLines(m)[1]} data-topic={m.id} aria-pressed={m===pick} className={`${tile} ${color(m===pick)} min-w-0 flex-1 gap-1 py-2`} onClick={() => select(m,true)}>
             {topicPicture(m,wide?68:92)}<Stars mission={m} />

@@ -1,5 +1,5 @@
 // Exact random-choice probabilities and visible-cue attacks. No keys passed to decision rules.
-import exams from "~/quest/data/exams.json";
+import { EXAMS as exams, examForm } from "~/quest/examForm";
 import { SPELLED, sentenceOf } from "~/quest/words";
 import { strict as assert } from "node:assert";
 const norm = (s) =>
@@ -38,7 +38,7 @@ function stats(items, pass, floors, prob) {
 const obj = {};
 for (const [band, ex] of Object.entries(exams)) {
   const { pass, floors } = ex;
-  const questions = ex.items.map((it) => {
+  const make = n => examForm(band,n).map((it) => {
     const raw = it.options ?? it.choices;
     const picture = it.type === "hear-act";
     const labels = it.meanings ?? (picture ? raw.map((o) => SPELLED.get(o)?.emoji || o) : raw);
@@ -48,6 +48,7 @@ for (const [band, ex] of Object.entries(exams)) {
     const screen = { labels: [...labels].sort(), picture, type: it.type };
     return { screen, key, type: it.type, audio: it.say || "", english: !!it.meanings };
   });
+  const questions=make(2), training=make(1);
   const signature = ({ labels }) => JSON.stringify(labels);
   const book = new Map();
   const starts = new Map();
@@ -57,11 +58,11 @@ for (const [band, ex] of Object.entries(exams)) {
   }
   const opening = (a) => norm(a).slice(0, 2).join(" ");
   // First attempt, model a player who remembers feedback including corrections.
-  for (const x of questions) {
+  for (const x of training) {
     learn(book, signature(x.screen), x.key);
     if (x.audio) learn(starts, opening(x.audio), x.key);
   }
-  const allGreens = new Set(questions.map((x) => x.key));
+  const allGreens = new Set(training.map((x) => x.key));
   // Forget all sets and cues. Merely choose a label seen green before.
   const greenOnly = (x) => hit(x, (t) => +allGreens.has(t));
   // If ONE wrong label is changed after a retake, a more robust policy looks up
@@ -130,6 +131,7 @@ for (const [band, ex] of Object.entries(exams)) {
     failureCeiling,
     balanced,
     greenOnly: score(greenOnly),
+    priorPairs: score(partialPair),
     oneChangePairs: score((x) => changed(x, partialPair)),
     oneChangeGreen: score((x) => changed(x, greenOnly)),
     random: score(chance),

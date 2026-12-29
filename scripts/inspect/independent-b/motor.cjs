@@ -4,7 +4,7 @@
 const { chromium } = require("playwright"),
   fs = require("node:fs");
 const dest = process.env.LEARNING_OUTPUT || "docs/independent-b-evidence/";
-function trial({ id, level, skill, knows, seed, lag }) {
+function trial({ id, level, skill, knows, seed, lag, explicit }) {
   const q = __quest;
   q.closeAll();
   q.fresh(0);
@@ -62,6 +62,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
     previous = -1,
     revealed = false,
     paid = -1;
+  let cues=0;
   let frames = 0,
     correctFrames = 0,
     driving = 0;
@@ -104,9 +105,10 @@ function trial({ id, level, skill, knows, seed, lag }) {
       if (frames) draw();
     }
     if (id === "flipper") {
-      if (skill === "tap") {
+      if (skill === "tap" || (skill === "cue" && (state.tapCue || cues))) {
         if (!driving && c.t - at >= lag) {
           draw();
+          cues++;
           const pt = pictures.get(board.options[choice]);
           if (!pt) throw Error("missing picture");
           s.down(pt);
@@ -140,6 +142,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
               lane = [0, 1, 2].find((i) => i !== state.block && i !== state.second) ?? lane;
           }
           if (lane !== state.aim) s.dir(lane > state.aim ? "right" : "left");
+          else if (explicit && !state.steered) s.dir("down");
         }
       }
     } else if (id === "bandejas") {
@@ -185,6 +188,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
     hurts,
     untouched,
     untouchedWrong,
+    cues,
     correctionSeconds: +(correctFrames/60).toFixed(2),
     uniqueTargets: new Set(events.map(e=>e[1])).size,
     longestPlay: Math.max(...events.map((e,i)=>e[0]-(events[i-1]?.[0]||0)),0),
@@ -210,8 +214,11 @@ function trial({ id, level, skill, knows, seed, lag }) {
     await p.waitForTimeout(1100);
     const rows = [];
     const N = +(process.argv[2] || 6);
-    const follow = process.argv.includes("--jitter");
-    for (const [id, levels, speeds] of follow
+    const follow = process.argv.includes("--jitter"), explicit = process.argv.includes("--explicit");
+    for (const [id, levels, speeds] of explicit ? [
+        ["flipper", [1,6,10], {cue:1.1,tap:1.1}],
+        ["carrera", [1,6,10], {fast:.45,steady:1.5,late:6.4}],
+        ["bandejas",[10],{fast:1,slip:1}]] : follow
       ? [["flipper", [1, 6], { jitter: 1.1 }]]
       : [
           ["flipper", [1, 6], { fast: 0.08, medium: 0.55, slow: 1.1, tap: 1.1, late: 1.48 }],
@@ -221,6 +228,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
       for (const level of levels)
         for (const knows of [true, false])
           for (const [skill, lag] of Object.entries(speeds)) {
+            if (process.env.CELLS && !new RegExp(process.env.CELLS).test([id,level,+knows,skill].join("/"))) continue;
             if (!knows && follow) continue;
             if (!knows && ["late", "tap"].includes(skill)) continue;
             if (
@@ -229,7 +237,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
             )
               continue;
             for (let i = 0; i < N; i++)
-              rows.push(await p.evaluate(trial, { id, level, knows, skill, lag, seed: 101 + i * 31 }));
+              rows.push(await p.evaluate(trial, { id, level, knows, skill, lag, explicit, seed: 101 + i * 31 }));
             console.log(
               id,
               level,
@@ -242,7 +250,7 @@ function trial({ id, level, skill, knows, seed, lag }) {
             );
           }
     }
-    if (N > 1) fs.writeFileSync(dest + (follow ? "jitter.json" : "motor.json"), JSON.stringify(rows) + "\n");
+    if (N > 1) fs.writeFileSync(dest + (process.env.RECEIPT || (explicit ? "explicit.json" : follow ? "jitter.json" : "motor.json")), JSON.stringify(rows) + "\n");
   } finally {
     await b.close();
   }

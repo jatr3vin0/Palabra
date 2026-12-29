@@ -90,7 +90,7 @@ export function table(c: GameCtx) {
     trail: Pt[] = [],
     coins: (Pt & { got: number })[] = [],
     embers: (Pt & { i: number })[] = [];
-  let calledAt = 0, missedSweeps = 0;
+  let calledAt = 0, missedSweeps = 0, suggestTap = false;
   let call: Round | undefined, gone: { i: number; age: number; ok: boolean } | undefined;
   const pace = () => (0.176 + level * 0.006) * (slow > 0 ? 0.72 : 1);
   function gate(i: number, when = t): Pt {
@@ -226,6 +226,9 @@ export function table(c: GameCtx) {
     }
     if (!call || gone) return rebound(to.x, to.y + 50);
     const ok = wordAt(i) === call.target;
+    // A late manual flip may reach the wrong tunnel before a second
+    // sweep is possible. Offer the direct control on the next call.
+    suggestTap = !ok && !chosen(c);
     gone = { i, age: 0, ok };
     c.answer(ok, to.x, to.y);
     if (ok) {
@@ -510,7 +513,7 @@ export function table(c: GameCtx) {
   // Demonstrate the existing tap-to-reserve control after missed sweeps.
   // Every tunnel gets the same gesture. The dragon and timing still run.
   const tapCue = () => !!call && !gone && !chosen(c) && !c.over &&
-    (missedSweeps >= 2 || t - calledAt >= 12);
+    ((suggestTap && t - calledAt < 4) || missedSweeps >= 2 || t - calledAt >= 12);
   let dawn = 0;
   function draw(g: G) {
     g.save();

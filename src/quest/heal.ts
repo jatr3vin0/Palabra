@@ -58,6 +58,7 @@ function save(o: O, from?: O): boolean {
   for (const k of ["day", "newDay"]) m.fix(k, str); for (const k of ["chests", "streak", "pn", "basics", "gearGot", "coinsGot"]) m.count(k);
   m.fix("muted", yes, false); for (const k of ["music", "slow"]) m.fix(k, yes); m.fix("pad", (v) => v === "stick" || v === "arrows");
   m.fix("camp", (v) => obj(v) && ["k", "n", "t", "left"].every((k) => pos(v[k])));
+  m.parts("examResults", false, v => obj(v) && pos(v.count) && pos(v.last) && (v.first === undefined || pos(v.first)));
   m.parts("examDrafts", false, (v) => obj(v) && num(v.version) && Array.isArray(v.ids) && v.ids.every(pos) && Array.isArray(v.answers) && v.answers.every(yes)); // (an exam left halfway: worker 1's field)
   return m.hurt;
 }

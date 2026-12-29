@@ -530,11 +530,16 @@ export const carrera: GameDef = mission({
         // Starting the engine or holding a finger across the previous
         // finish line is not a fuel choice. Keep the car, clock and rival
         // running. A picture, steering input or down arrow picks a lane.
-        if (!steered && y >= 705) { y = 705; return; }
+        if (!steered && y >= 510) {
+          // Coast between the lanes after traffic. A driver already
+          // aligned by chance can now steer into either adjacent lane.
+          if (Number.isInteger(aim)) aim = aim === 2 ? 1.5 : .5;
+          if (y >= 705) { y = 705; return; }
+        }
         // A last-second touch must finish its lane change before fuel contact.
-        if (y >= 785 && picked >= 0 && Math.abs(x - lane(picked)) >= 75) {
+        if (y >= 785 && Math.abs(x - lane(picked >= 0 ? picked : aim)) >= 75) {
           y = 784;
-          aim = picked;
+          if (picked >= 0) aim = picked;
           return;
         }
         if (y >= 785) {
@@ -814,7 +819,8 @@ export const carrera: GameDef = mission({
         line(g, 230, 930, 230 + 260 * rival, 930, "#fb5859", 9);
       },
       down(p) {
-        if (gap <= 0 && (p.y < 930 || Math.floor(p.x / 240) !== aim)) steered = true;
+        if (p.y >= 930 && Math.floor(p.x/240) === 1) return;
+        if (gap <= 0) steered = true;
         picked = -1;
         aim = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
       },
@@ -834,8 +840,9 @@ export const carrera: GameDef = mission({
         }
         if (gap <= 0 && d !== "up") steered = true;
         if (d === "left" || d === "right") picked = -1;
-        if (d === "left") aim = Math.max(0, aim - 1);
-        if (d === "right") aim = Math.min(2, aim + 1);
+        if (d === "down") aim = Math.round(aim);
+        if (d === "left") aim = Math.max(0, Math.ceil(aim) - 1);
+        if (d === "right") aim = Math.min(2, Math.floor(aim) + 1);
       },
       hint() {
         ctx.sfx("flip");

@@ -56,6 +56,7 @@ export type Save = {
   bag?: string[]; // food from the palace, eaten by the next game or road (bag.ts)
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
+  examResults?: Record<string, { count: number; first?: number; last: number }>;
   examDrafts?: Record<string, { version: number; ids: number[]; answers: boolean[] }>;
   exams?: string[]; // bands passed
   palace?: 1; // he has met the two lions (the way up to the gate is short from then on)
