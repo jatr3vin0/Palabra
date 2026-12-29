@@ -15,3 +15,5 @@ Setup coverage NOT TESTED until observations recorded.
 Second assignment started 06:01:55 UTC from d1329b19 on the same frozen production. JOB-2.md has the full instructions. 06:13 UTC checkpoint. Browser challenge, painted game screen, 365-day histories and stale crafting evidence saved separately under second/. Investigate backup and credit scope next. All prior files retained.
 
 06:25 UTC second checkpoint. 09 now includes storage pressure plus recovery, card crafting, parent limits. 04 includes actual graded return and matched correct control. New 10 confirms skipped reintroduction. Checkpoints and all replay profiles under second/. End-to-end game controls, last-card rewards, delays and mixed performance in progress. Both original jobs and coverage remain in the previous files.
+
+06:34 UTC. Extended 01 into three rendered Simón victories. 11–12 cold reward pool and missing set bonuses. See report for controls. Worker-owned server on 8215. Existing evidence is never a gameplay claim for the synthetic module probes.
