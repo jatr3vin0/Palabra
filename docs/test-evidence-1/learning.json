@@ -30,6 +30,8 @@
     "backlog": 0
   },
   "base": {
+    "strong": 0,
+    "masteredLabel": 1,
     "card": {
       "box": 2,
       "due": 1770076920000,
@@ -51,6 +53,8 @@
     "stage": 2
   },
   "same game": {
+    "strong": 0,
+    "masteredLabel": 0,
     "card": {
       "box": 2,
       "due": 1770076920000,
@@ -71,6 +75,8 @@
     "stage": 2
   },
   "same date": {
+    "strong": 0,
+    "masteredLabel": 0,
     "card": {
       "box": 2,
       "due": 1770073320000,
@@ -91,6 +97,8 @@
     "stage": 2
   },
   "hint": {
+    "strong": 0,
+    "masteredLabel": 0,
     "card": {
       "box": 1,
       "due": 1769990640000,
@@ -110,6 +118,8 @@
     "stage": 1
   },
   "easy": {
+    "strong": 0,
+    "masteredLabel": 0,
     "card": {
       "box": 2,
       "due": 1770076920000,
@@ -132,6 +142,8 @@
     "stage": 2
   },
   "lapse": {
+    "strong": 0,
+    "masteredLabel": 0,
     "card": {
       "box": 5,
       "due": 1775347380000,
@@ -154,6 +166,8 @@
     "stage": 3
   },
   "three after lapse": {
+    "strong": 1,
+    "masteredLabel": 1,
     "card": {
       "box": 6,
       "due": 1778371322000,
@@ -175,6 +189,8 @@
     "stage": 3
   },
   "three spaced": {
+    "strong": 1,
+    "masteredLabel": 1,
     "card": {
       "box": 6,
       "due": 1778457720000,
@@ -196,6 +212,8 @@
     "stage": 3
   },
   "unseen exam": {
+    "strong": 0,
+    "masteredLabel": 1,
     "card": {
       "box": 2,
       "due": 1770076920000,
@@ -217,6 +235,8 @@
   },
   "armory-none": {
     "start": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -240,6 +260,8 @@
       "stage": 0
     },
     "end": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -265,6 +287,8 @@
   },
   "armory-before": {
     "start": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -287,6 +311,8 @@
       "stage": 1
     },
     "end": {
+      "strong": 0,
+      "masteredLabel": 1,
       "card": {
         "box": 2,
         "due": 1771890840000,
@@ -313,6 +339,8 @@
   },
   "armory-after": {
     "start": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -336,6 +364,8 @@
       "stage": 0
     },
     "end": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -361,6 +391,8 @@
   },
   "armory-no absence": {
     "start": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -383,6 +415,8 @@
       "stage": 1
     },
     "end": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 1,
         "due": 1769990640000,
@@ -408,6 +442,8 @@
   },
   "pack-first": {
     "before": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 0,
@@ -430,6 +466,8 @@
       "stage": 1
     },
     "after": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 1769990100000,
@@ -456,6 +494,8 @@
   },
   "pack-review": {
     "before": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 1769990100000,
@@ -481,6 +521,8 @@
       "stage": 1
     },
     "after": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 1769990100000,
@@ -508,6 +550,8 @@
   },
   "pack-corrected": {
     "before": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 0,
@@ -528,6 +572,8 @@
       "stage": 1
     },
     "after": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 1769990100000,
@@ -553,6 +599,8 @@
   },
   "pack-skipped": {
     "before": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 0,
@@ -567,6 +615,8 @@
       "stage": 0
     },
     "after": {
+      "strong": 0,
+      "masteredLabel": 0,
       "card": {
         "box": 0,
         "due": 0,

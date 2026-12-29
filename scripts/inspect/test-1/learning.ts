@@ -11,7 +11,7 @@ let seed=771
 Math.random=()=> (seed=seed*16807%2147483647)/2147483647
 const w=words.find(x=>x.emoji && x.id!==armorWord("sword")?.id)!
 const reset=()=>{st.resetAll();now=epoch;seed=771;st.beginPractice("simon",false)}
-const snap=()=>({card:{...st.rec(w.id)},known:st.learnedCount(),room:st.lessonRoom(),stage:st.stageOf(w.id)})
+const snap=()=>({strong:st.strongCount(),masteredLabel:st.masteredCount(),card:{...st.rec(w.id)},known:st.learnedCount(),room:st.lessonRoom(),stage:st.stageOf(w.id)})
 const hit=(n=4,ok=true,hint=false)=>st.record(w.id,ok,hint,n)
 for(const test of ["base","same game","same date","hint","easy","lapse","three after lapse","three spaced","unseen exam"]){
  reset()

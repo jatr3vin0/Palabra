@@ -1,5 +1,7 @@
 {
  "candidateUpperBound": 326,
+ "eligible": 322,
+ "cycle": null,
  "seen": 183,
  "attempts": 1015,
  "max": 9,
@@ -1501,10 +1503,6 @@
   ]
  ],
  "unseen": [
-  "¿Qué fecha es hoy?",
-  "Hoy es cinco de marzo.",
-  "Hoy es once de octubre.",
-  "El lunes es día de fiesta.",
   "El trabajo aquí es bien simple.",
   "No hay nada romántico entre nosotros.",
   "¿Tienes algo en particular que decir?",

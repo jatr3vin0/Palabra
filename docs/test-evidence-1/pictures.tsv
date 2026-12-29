@@ -191,7 +191,7 @@ tile	sha256_premultiplied	ids	cells	blind	es	en	grade	concern_or_replacement	vis
 190	0c1c19f7b28828486aa1adda43a313452087fe5e59f03d3877906bcbb8ee0d5e	mensaje	pic:5000:6	love-letter	mensaje	message	B	Competing reading or partial cue (see blind column)	190	B
 191	0c2642360927b54496339d53d6f7f46d43fe67267521d1917500dd6e35bdf52c	cascara	pic:4704:1	shell	cáscara	shell	A		191	A
 192	0c38f40725f5f48ded8cba3c93b0b903149dd002eb45c50b7dd7a937681ca639	interruptor	pic:4813:3	switch	interruptor	switch	A		192	A
-193	0c4977cec2e21d6a52970d30641f584b4eaf7f19eb5e5445cbd1423c03655368	castana	pic:4810:6	chestnut	castaña	chestnut	A		193	B
+193	0c4977cec2e21d6a52970d30641f584b4eaf7f19eb5e5445cbd1423c03655368	castana	pic:4810:6	chestnut	castaña	chestnut	A		193	D
 194	0c4f7730a389515af4978ef48446a7ca9fca26e1651472ced3088853b1dd09f1	maritimo	pic:3707:5	waves	marítimo	maritime	C	Cargo ships in seaport with ocean route	194	C
 195	0c69502c0f56773335b8b203acb15e5674588ce16854bfc9d0ba4008531ed272	infancia	pic:3608:11	toys	infancia	childhood	B	Competing reading or partial cue (see blind column)	195	B
 196	0c844fd9dc753ade04c449b7a47b3cd869c24c385f1df432592e7877ecb1553e	esclavo	pic:3506:11	burden	esclavo	slave	C	Historical scene showing captive forced to work under guard	196	C
@@ -1531,7 +1531,7 @@ tile	sha256_premultiplied	ids	cells	blind	es	en	grade	concern_or_replacement	vis
 1530	626c4989ca620e6ec72b8d60ee2468f33cde665bcdb6206634ffbf67ab7738df	contra	pic:2603:7	push	contra	against	B	Competing reading or partial cue (see blind column)	1530	B
 1531	6276d3d0289560069cbbe35f12d247147f81f94b01c4d5fc71d32368cdee2adf	informar	pic:2804:4	news	informar	to inform	B	Competing reading or partial cue (see blind column)	1531	B
 1532	62831e6cfab3341bcabe34c5ac00cb9a6c58fb282fcd8296c6b805bd7a7a0192	continuar	pic:2801:5	walk	continuar	to continue	B	Competing reading or partial cue (see blind column)	1441	B
-1533	6292546362ef8dfef8dfc31fb2a03d34d94a02059d3c4e357c46b8d0ea86cb1f	castano	pic:4506:6	chestnut	castaño	brown (hair); chestnut	B	Competing reading or partial cue (see blind column)	193	B
+1533	6292546362ef8dfef8dfc31fb2a03d34d94a02059d3c4e357c46b8d0ea86cb1f	castano	pic:4506:6	chestnut	castaño	brown (hair); chestnut	D	Show clearly brown hair beside black and blond hair for castaño. Reserve this nut for castaña	193	D
 1534	62a0410c31fb2122c94cf375775f82d656fdb8126e3c44e429fb8f7530fc95fc	prision	pic:3107:10	fortress	prisión	prison	C	Show barred cell with guard and inmate inside high walls	1534	C
 1535	62b10bd248d8fbca4a4b47e9a17ab7e577905d202d53b2a19a833819846a9ee8	pitahaya	pic:4515:5	dragonfruit	pitahaya	dragon fruit	A		1535	A
 1536	62ca5afab2c096b06afcf654007c4c7f8a1f52876c5f6ddbd7dac64473557267	experimento	pic:3705:9	experiment	experimento	experiment	A		1536	A

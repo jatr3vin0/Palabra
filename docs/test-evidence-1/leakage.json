@@ -1,0 +1,284 @@
+{
+ "A0": {
+  "alwaysFirst": 12.765,
+  "best": 22,
+  "totalThreshold": 0,
+  "memorizedCorrectStringsInSequence": 41
+ },
+ "A1": {
+  "alwaysFirst": 16.176,
+  "best": 27,
+  "totalThreshold": 0,
+  "memorizedCorrectStringsInSequence": 50
+ },
+ "A2": {
+  "alwaysFirst": 13.364,
+  "best": 22,
+  "totalThreshold": 0,
+  "memorizedCorrectStringsInSequence": 40
+ },
+ "B1": {
+  "alwaysFirst": 13.11,
+  "best": 23,
+  "totalThreshold": 0,
+  "memorizedCorrectStringsInSequence": 40
+ },
+ "B2": {
+  "alwaysFirst": 13.369,
+  "best": 24,
+  "totalThreshold": 0,
+  "memorizedCorrectStringsInSequence": 40
+ },
+ "recap4": {
+  "random": 1.0183333333333333,
+  "excludePreviouslySolved": 2.0796666666666668,
+  "lastChoiceForced": true
+ },
+ "recap6": {
+  "random": 0.976,
+  "excludePreviouslySolved": 2.4406666666666665,
+  "lastChoiceForced": true
+ },
+ "recap8": {
+  "random": 1.3336666666666666,
+  "excludePreviouslySolved": 2.8073333333333332,
+  "lastChoiceForced": true
+ },
+ "recap12": {
+  "random": 2.001,
+  "excludePreviouslySolved": 3.481333333333333,
+  "lastChoiceForced": true
+ },
+ "recap16": {
+  "random": 2.683,
+  "excludePreviouslySolved": 4.09,
+  "lastChoiceForced": true
+ },
+ "review1": {
+  "box": 0,
+  "due": 1770033660000,
+  "last": 1770033600000,
+  "right": 1,
+  "wrong": 0,
+  "lapses": 0,
+  "streak": 1,
+  "s": 1,
+  "parked": false,
+  "lesson": [
+   "derecha"
+  ],
+  "ear": true,
+  "challenge": false,
+  "easy": 1,
+  "firstDay": 1769990400000,
+  "firstGame": "simon",
+  "practiceChoices": 1
+ },
+ "review6": {
+  "box": 0,
+  "due": 1770033660000,
+  "last": 1770033600000,
+  "right": 1,
+  "wrong": 0,
+  "lapses": 0,
+  "streak": 1,
+  "s": 1,
+  "parked": false,
+  "lesson": [
+   "derecha"
+  ],
+  "ear": true,
+  "challenge": true,
+  "firstDay": 1769990400000,
+  "firstGame": "simon",
+  "practiceChoices": 6,
+  "printMisses": 0
+ },
+ "exam3": {
+  "box": 0,
+  "due": 1770033660000,
+  "last": 1770033600000,
+  "right": 1,
+  "wrong": 0,
+  "lapses": 0,
+  "streak": 1,
+  "challenge": true,
+  "parked": false,
+  "firstDay": 1769990400000,
+  "firstGame": "examen_a1"
+ },
+ "exam4": {
+  "box": 0,
+  "due": 1770033660000,
+  "last": 1770033600000,
+  "right": 1,
+  "wrong": 0,
+  "lapses": 0,
+  "streak": 1,
+  "challenge": true,
+  "parked": false,
+  "firstDay": 1769990400000,
+  "firstGame": "examen_a1"
+ },
+ "empty": [
+  {
+   "sentence": "Yo tengo pan",
+   "words": [
+    [
+     "yo",
+     8
+    ],
+    [
+     "tengo",
+     12
+    ],
+    [
+     "pan",
+     2
+    ]
+   ]
+  },
+  {
+   "sentence": "Yo tengo agua",
+   "words": [
+    [
+     "yo",
+     8
+    ],
+    [
+     "tengo",
+     12
+    ],
+    [
+     "agua",
+     3
+    ]
+   ]
+  }
+ ],
+ "learned": [
+  {
+   "sentence": "Yo tengo pan",
+   "words": [
+    [
+     "yo",
+     8
+    ],
+    [
+     "tengo",
+     12
+    ],
+    [
+     "pan",
+     2
+    ]
+   ]
+  },
+  {
+   "sentence": "Yo tengo agua",
+   "words": [
+    [
+     "yo",
+     8
+    ],
+    [
+     "tengo",
+     12
+    ],
+    [
+     "agua",
+     3
+    ]
+   ]
+  },
+  {
+   "sentence": "Dios es amor",
+   "words": [
+    [
+     "Dios",
+     5
+    ],
+    [
+     "es",
+     16
+    ],
+    [
+     "amor",
+     6
+    ]
+   ]
+  },
+  {
+   "sentence": "Gracias Dios mío",
+   "words": [
+    [
+     "gracias",
+     4
+    ],
+    [
+     "Dios",
+     5
+    ],
+    [
+     "mío",
+     15
+    ]
+   ]
+  },
+  {
+   "sentence": "El camino es largo",
+   "words": [
+    [
+     "el",
+     16
+    ],
+    [
+     "camino",
+     4
+    ],
+    [
+     "es",
+     16
+    ],
+    [
+     "largo",
+     11
+    ]
+   ]
+  },
+  {
+   "sentence": "Sí, quiero agua.",
+   "words": [
+    [
+     "si_2",
+     1
+    ],
+    [
+     "quiero",
+     8
+    ],
+    [
+     "agua",
+     3
+    ]
+   ]
+  },
+  {
+   "sentence": "Cruza el puente.",
+   "words": [
+    [
+     "cruza",
+     4
+    ],
+    [
+     "el",
+     16
+    ],
+    [
+     "puente",
+     1
+    ]
+   ]
+  }
+ ]
+}
