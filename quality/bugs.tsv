@@ -53,3 +53,9 @@ B104	motion-as-word one-sentence-train	A slow thumb, or a car nobody steered, wa
 B105	same-sound possession-picture two-runners	Two choices that sound the same (hola/ola) or look the same (two running heroes), or a picture that does not say what the word means (tengo)	learning-evidence learning-scenes H02 H06	Codex B; whether a child understands "tengo" from the gift needs a child
 B106	small-sign-grey-head	The small eye and ear on buttons were the word cards of "ojo" and "oreja" (a grey head with an arrow); as small as a button they looked like a duck	H04 self-test-logic	emo.txt: raw:own_ojo, raw:own_la_oreja. A person has to look at a button in its real size
 B107	old-prints	A sheet painted anew without new fingerprints: the game refuses all of it and shows the emoji of the phone	picture-prints self-test-logic	Found while repairing B106, before anybody played it
+B120	late-picker retry-window	An outdated player picker or a window opened before a storage retry could undo a purchase	independent-handoff	Engineering A round 3
+B121	replaced-receipt	Successive events or a later save could abandon an unfinished debit	independent-handoff	Engineering A round 3
+B122	backup-slot	A player switch during backup put the displaced archive in the next child's list	independent-handoff	Engineering A round 3
+B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
+B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
+B125	early-controller same-length-recording	The update test mistook an installing worker for the active one and accepted damaged bytes of the right length	new-recording independent-recording	Engineering A round 3

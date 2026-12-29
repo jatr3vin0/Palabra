@@ -99,18 +99,22 @@ let read = false;
 export const mark = (s: string | null): string => { if (s === null) return ""; let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; } return `${s.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`; };
 /** Whose game an entry belongs to (keep.ts sets it): what an erased game left behind is never used again. And whether this window may still write. */
 let kidOf: (k: string) => string | undefined = () => undefined, may: (k: string) => boolean = () => true;
-export function rules(kid: typeof kidOf, ok: typeof may): void { kidOf = kid; may = ok; }
+let stored: (keys: Iterable<string>) => void = () => {};
+export function rules(kid: typeof kidOf, ok: typeof may, committed: typeof stored): void {
+  kidOf = kid; may = ok; stored = committed;
+}
 /** Brings the second room up to date with `over`; several changes of one entry in a row are one step. */
 function move(k: string, again = 0): void {
   if (queued.has(k)) return; queued.add(k);
   line = line.then(async () => {
     queued.delete(k); const v = over.get(k), l = small(); let ok = false, there: string | null = null; try { there = l?.getItem(k) ?? null; } catch { /* */ }
-    if (v !== undefined && !may(k)) return; // another window has gone on with this game
+    if (!may(k)) return; // another window has gone on with this game
     await tx("readwrite", (o) => {
       if (v === undefined) { o.delete(SIGN + k); o.delete(WAS + k); return; }
       const lay = () => { o.put(v, SIGN + k); const w: Was = { h: mark(there), kid: kidOf(k) }; o.put(w, WAS + k); };
       if (read) lay(); else { const r = o.get(SIGN + k) as IDBRequest<string | undefined>; r.onsuccess = () => { if (typeof r.result === "string" && r.result.length * 0.7 > v.length) o.put(r.result, KEPT + k); lay(); }; }
     }, (y) => { ok = y; }, 20000);
+    if (ok && v !== undefined) stored([k]);
     try { if (ok && v !== undefined && over.has(k)) { if (l && l.getItem(k) === there) l.removeItem(k); l?.setItem(MORE, "01"); } } catch { /* not even one letter fits: then `fill` looks anyway */ }
     if (!ok && v !== undefined) { if (full && !told) { told = true; full(); } else refused = true; if (again < 5) window.setTimeout(() => { if (over.has(k)) move(k, again + 1); }, 4000 * (again + 1)); }
   });
@@ -182,6 +186,7 @@ export function bundle(entries: Map<string, string | null>, restore?: {
       }
       return failed();
     }
+    stored(entries.keys());
     for (const [k, v] of entries) {
       if (restore) { if (v === null) over.delete(k); else over.set(k, v); }
       try { if (l?.getItem(k) === previous.get(k)) l?.removeItem(k); } catch { /* was| records the old value */ }

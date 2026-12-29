@@ -1,0 +1,132 @@
+diff --git a/quality/bugs.tsv b/quality/bugs.tsv
+--- a/quality/bugs.tsv
++++ b/quality/bugs.tsv
+@@ -54,2 +54,8 @@
+ B106	small-sign-grey-head	The small eye and ear on buttons were the word cards of "ojo" and "oreja" (a grey head with an arrow); as small as a button they looked like a duck	H04 self-test-logic	emo.txt: raw:own_ojo, raw:own_la_oreja. A person has to look at a button in its real size
+ B107	old-prints	A sheet painted anew without new fingerprints: the game refuses all of it and shows the emoji of the phone	picture-prints self-test-logic	Found while repairing B106, before anybody played it
++B120	late-picker retry-window	An outdated player picker or a window opened before a storage retry could undo a purchase	independent-handoff	Engineering A round 3
++B121	replaced-receipt	Successive events or a later save could abandon an unfinished debit	independent-handoff	Engineering A round 3
++B122	backup-slot	A player switch during backup put the displaced archive in the next child's list	independent-handoff	Engineering A round 3
++B123	empty-update	An empty program, empty voice list, silent clip or error document could displace working offline files	independent-update	Engineering A round 3
++B124	partial-evidence mixed-parts	Short cached evidence and skipped or mismatched parallel results could go green	independent-reports	Engineering A round 3
++B125	early-controller same-length-recording	The update test mistook an installing worker for the active one and accepted damaged bytes of the right length	new-recording independent-recording	Engineering A round 3
+diff --git a/quality/run.mjs b/quality/run.mjs
+--- a/quality/run.mjs
++++ b/quality/run.mjs
+@@ -122,4 +122,12 @@
+ }
+ const keyOf = (c, ctx) => sha(JSON.stringify([c.cmd, c.env ?? {}, E.cases?.[c.id], printOf(["quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs"]), String(c.cases), String(c.end), String(c.fails), String(c.verify), c.uses.map((u) => u === "src" ? printOf(["src", "tsconfig.json"]) : u === "assets" ? printOf(["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"]) : u === "roads" ? E.roadSource : ctx.parts?.[u]), filesOf(c.cmd).map((f) => path.relative(ROOT, f) + printOf([path.relative(ROOT, f)])), c.id === "registry" || c.id === "inventory" ? printOf(["quality", "docs/final-review/register.tsv"]) : "", ctx.env?.webkit ?? false]));
++// A matching cache key says which code ran. It does not prove that the
++// saved verdict is complete, or that its reported minimum is still valid.
++function completePass(r, minimum) {
++  return r.status === GOOD && !r.bad?.length && !r.silent &&
++    Number.isSafeInteger(minimum) && minimum >= 0 &&
++    Number.isSafeInteger(r.cases) && r.cases >= minimum &&
++    (r.want === undefined || (Number.isSafeInteger(r.want) && r.cases >= r.want));
++}
+ const again = (c, r) => `${Object.entries(c.env ?? {}).map(([k, v]) => `${k}='${v}' `).join("")}node quality/run.mjs full --only ${c.id.replace(/-quick$/, "")} --fresh`;
+
+@@ -142,7 +150,7 @@
+   const version = { commit, changedNotCommitted: dirty, ...ctx.parts, source: printOf(["src"]), sounds_: printOf(["public/voice-clips"]), engine: env.webkit ? "Chromium and WebKit" : "Chromium only (no WebKit on this computer)", machine: `${os.cpus().length} processors, ${os.platform()}`, started: new Date(t0).toISOString() };
+   console.log(`version ${commit.slice(0, 9)}${dirty ? ` + ${dirty} files not committed` : ""}${ctx.parts ? ` · program ${ctx.parts.program}` : ""} · ${list.length} checks · ${version.engine}`);
++  const WANT = env.webkit ? E : { ...E, cases: { ...E.cases, ...E.chromiumOnly } }; // tests that play in both browsers do fewer cases on a computer without WebKit
+   const todo = []; for (const c of list) { if (results.has(c.id)) continue; if (c.gone) { record(c, { status: "INCOMPLETE", why: "the check itself is missing from quality/checks.mjs", seconds: 0 }); continue; } if (c.uses.includes("roads") && !ctx.roads) { record(c, { status: "BLOCKED", why: `the source of the roads (${E.roadSource}) could not be fetched; or set PATHS=<checkout of that commit>`, seconds: 0 }); continue; }
+-    const key = keyOf(c, ctx), old = readJson(path.join(save, c.id + ".json")); if (!has("fresh") && old?.key === key && old.status === GOOD) record(c, { ...old, reused: true }); else todo.push({ ...c, key }); }
+-  const WANT = env.webkit ? E : { ...E, cases: { ...E.cases, ...E.chromiumOnly } }; // tests that play in both browsers do fewer cases on a computer without WebKit
++    const key = keyOf(c, ctx), old = readJson(path.join(save, c.id + ".json")); if (!has("fresh") && old?.key === key && completePass(old, c.atLeast ?? WANT.cases?.[c.id])) record(c, { ...old, reused: true }); else todo.push({ ...c, key }); }
+   const lanes = +(opt("lanes") ?? Math.max(1, Math.min(4, Math.floor(os.cpus().length * 0.75)))), run = async (c) => { const dir = path.join(runDir, c.id), r = await go(c, ctx, dir), j = judge(c.atLeast ? { ...c } : c, r, c.atLeast ? { cases: { [c.id]: c.atLeast } } : WANT); return { c, dir, r, j }; };
+   const keep = ({ c, dir, r, j }, second) => { const o = { key: c.key, status: j.status, cases: j.cases, want: j.want, why: j.why, bad: j.bad?.slice(0, 30), silent: j.silent, second, seconds: r.seconds, when: new Date().toISOString(), version: { commit, dirty, webkit: !!env.webkit, ...ctx.parts }, command: r.line, env: c.env, output: path.relative(ROOT, path.join(dir, "output.txt")) }; if (j.status === GOOD) { for (const f of fs.readdirSync(dir)) if (f !== "output.txt") fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } if (!c.atLeast) pending.push([c.id, o]); record(c, o); };
+@@ -162,5 +170,5 @@
+ function finish(rep, dir) {
+   showOutputs(rep);
+-  const by = new Map(rep.results.map((r) => [r.id, r])), missing = rep.planned.filter((id) => !by.has(id)), n = (s) => rep.results.filter((r) => r.status === s).length, red = rep.results.filter((r) => ["FAIL", "TIMEOUT"].includes(r.status)), open = rep.results.filter((r) => ["INCOMPLETE", "BLOCKED"].includes(r.status)), look = rep.results.filter((r) => r.status === "REVIEW"), second = rep.results.filter((r) => r.second);
++  const by = new Map(rep.results.map((r) => [r.id, r])), missing = rep.planned.filter((id) => !by.has(id)), n = (s) => rep.results.filter((r) => r.status === s).length, red = rep.results.filter((r) => ["FAIL", "TIMEOUT"].includes(r.status)), open = rep.results.filter((r) => ![GOOD, "FAIL", "TIMEOUT", "REVIEW"].includes(r.status)), look = rep.results.filter((r) => r.status === "REVIEW"), second = rep.results.filter((r) => r.second);
+   const code = red.length ? 1 : missing.length || open.length || rep.changedMeanwhile ? 2 : look.length ? 3 : 0, word = ["GREEN: every planned check ran to its end and found nothing", "BROKEN: do not join, do not release", "NOT COMPLETE: something was not checked, so nobody knows", "A PERSON HAS TO LOOK, then approve (quality/HUMAN.md)"][code];
+   const v = rep.version, md = [`# Quality check: ${rep.mode.toUpperCase()}${rep.only ? ` (only ${rep.only})` : ""}`, "", `**${word}**`, "", `Version ${v.commit}${v.changedNotCommitted ? ` + ${v.changedNotCommitted} files that are not committed` : ""} · program \`${v.program ?? "not built"}\` · pictures \`${v.pictures ?? ""}\` · sounds \`${v.sounds ?? ""}\` · ${v.engine} · ${v.machine} · ${v.started}`, "",
+@@ -175,6 +183,32 @@
+ function merge() { // the parts of several computers: all must be of the same version, and together they must be the whole plan
+   const dirs = argv.slice(1).filter((a) => !a.startsWith("--")), reps = dirs.map((d) => readJson(path.join(d, "report.json"))); if (!reps.length || reps.some((r) => !r)) { console.log("NOT COMPLETE: a part has no report:", dirs.filter((_, i) => !reps[i]).join(", ")); return 2; }
+-  const same = new Set(reps.map((r) => r.version.commit + r.version.program + r.version.pictures + r.version.sounds)), mode = reps[0].mode, results = reps.flatMap((r) => r.results), ids = results.map((r) => r.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i), must = MODES.slice(0, MODES.indexOf(mode) + 1).flatMap((m) => E.checks[m]);
+-  if (same.size > 1 || twice.length) { console.log(same.size > 1 ? "NOT COMPLETE: the parts are of different versions" : "NOT COMPLETE: done twice: " + twice.join(", ")); return 2; }
++  const incomplete = why => { console.log("NOT COMPLETE: " + why); return 2; };
++  const mode = reps[0].mode;
++  if (!MODES.includes(mode) || reps.some(r => r.mode !== mode)) return incomplete("different or unknown modes");
++  if (reps.some(r => !r.version?.commit || !Array.isArray(r.planned) || !Array.isArray(r.results) ||
++      r.results.some(row => !row?.id))) return incomplete("malformed report");
++  const same = new Set(reps.map(({version:v}) =>
++    JSON.stringify([v.commit, v.source, v.program, v.pictures, v.sounds, v.sounds_, v.engine])));
++  if (same.size > 1) return incomplete("the parts are of different versions");
++  const results = reps.flatMap(r => r.results), ids = results.map(r => r.id);
++  const twice = ids.filter((x,i) => ids.indexOf(x) !== i);
++  if (twice.length) return incomplete("done twice: " + twice.join(", "));
++  if (reps.some(r => r.shard)) {
++    const expected = new Set(reps.map((_,i) => (i+1) + "/" + reps.length));
++    if (reps.some(r => !expected.delete(r.shard))) return incomplete("missing or inconsistent shards");
++  }
++  const must = MODES.slice(0, MODES.indexOf(mode) + 1).flatMap(m => E.checks[m]);
++  for (const rep of reps) {
++    const planned = new Set(rep.planned);
++    if (rep.planned.length !== rep.results.length || rep.results.some(r => !planned.delete(r.id)))
++      return incomplete("the results of a part do not match its plan");
++    for (const r of rep.results) {
++      if (!must.includes(r.id)) return incomplete("unexpected check: " + r.id);
++      const minimum = r.version?.webkit === false && rep.version.engine?.startsWith("Chromium only")
++        ? E.chromiumOnly?.[r.id] ?? E.cases?.[r.id] : E.cases?.[r.id];
++      if (r.status === GOOD && !completePass(r, minimum))
++        return incomplete("inconsistent passing evidence for " + r.id);
++    }
++  }
+   return finish({ ...reps[0], shard: undefined, planned: must, results, seconds: Math.max(...reps.map((r) => r.seconds)), changedMeanwhile: reps.some((r) => r.changedMeanwhile) }, path.join(WORK, "runs", "merged-" + mode));
+ }
+diff --git a/quality/checks.mjs b/quality/checks.mjs
+--- a/quality/checks.mjs
++++ b/quality/checks.mjs
+@@ -183,8 +183,11 @@
+ const independent = "scripts/inspect/independent-a";
+ add("independent-storage", "saving", "Overflow, atomic callbacks, restore files and completed reads survive in both engines", `node ${independent}/storage.mjs`, { uses: ["program","src"], when: ["saving"] });
++add("independent-handoff", "saving", "Player picks, backup archives, storage retries and overlapping rewards survive interruptions", `node ${independent}/handoff.mjs`, { when: ["saving","pages"], uses: ["program","src","pictures","sounds"] });
+ add("independent-players", "saving", "A dismissed choice cannot switch children after speech finishes", `node ${independent}/players.mjs`, { when: ["saving","pages","voice"], uses: ["program","pictures","sounds"] });
+ add("independent-journeys", "engine", "A loading game and departing announcements cannot take over the next activity", `node ${independent}/journeys.mjs`, { when: ["pages","voice","engine"], uses: ["program","pictures","sounds"] });
+-add("independent-update", "offline", "An HTML fallback cannot replace a working app, clip, picture or manifest", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
++add("independent-update", "offline", "An empty file or host error cannot replace a working app, clip, picture or voice list", `node ${independent}/update.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline"], uses: ["program","sounds","pictures"] });
++add("independent-recording", "offline", "An activating worker cannot pass for its replacement and equal-length corruption is detected", `node ${independent}/recording.mjs`, { env: { OWN_PORT: "{port}" }, when: ["offline","voice"], uses: ["program","sounds"] });
+ add("independent-runner", "tests", "Real Conecta results survive strict accounting and corrupted runs fail", `node ${independent}/runner.mjs`, { mode: "deep", limit: 900 });
++add("independent-reports", "tests", "Cached results and parallel reports agree with the tested version, plan and case minimum", `node ${independent}/reports.mjs`, { mode: "quick", uses: ["src"] });
+ add("independent-delivery", "tests", "A covered exit, wrong render, withdrawn approval or mismatched supplied site stops acceptance", `node ${independent}/delivery.mjs`, { mode: "deep", limit: 900 });
+ add("independent-reward", "tests", "A lost forge purchase fails the transaction check even after visible confirmation", `node ${independent}/reward.mjs`, { mode: "deep", limit: 500, env: { PORT4: "{port}" } });
+diff --git a/quality/expected/checks.json b/quality/expected/checks.json
+--- a/quality/expected/checks.json
++++ b/quality/expected/checks.json
+@@ -28,5 +28,6 @@
+    "lesson-cards",
+    "keep",
+-   "learning-evidence"
++   "learning-evidence",
++   "independent-reports"
+   ],
+   "full": [
+@@ -133,7 +134,9 @@
+    "learning-scenes",
+    "independent-storage",
++   "independent-handoff",
+    "independent-players",
+    "independent-journeys",
+    "independent-update",
++   "independent-recording",
+    "game-ladrillos-p",
+    "game-ladrillos-l",
+@@ -478,10 +481,13 @@
+   "hud-full": 1,
+   "independent-delivery": 9,
++  "independent-handoff": 16,
+   "independent-journeys": 12,
+   "independent-players": 8,
++  "independent-recording": 2,
++  "independent-reports": 11,
+   "independent-reward": 2,
+   "independent-runner": 17,
+   "independent-storage": 32,
+-  "independent-update": 14,
++  "independent-update": 20,
+   "inventory": 61985,
+   "journeys-27": 84,

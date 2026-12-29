@@ -40,7 +40,12 @@ let closed = false;
 /** Writes one key (box.ts finds the room). False: nothing was written; another window has gone on with this game, or it was just erased. */
 export function put(k: string, v: unknown): boolean {
   if (group) { group.set(k, JSON.stringify(v)); return true; }
-  if (closed || !claim()) return false; const ok = lay(key(k), JSON.stringify(v)); if (ok) later(); return ok;
+  if (closed || !claim()) return false;
+  const raw = JSON.stringify(v);
+  // A single follow-up save can change a receipt while its matching
+  // debit is still waiting for the database.
+  if (look(BOTH + who()) !== null) return writeEvent(new Map([[k, raw]]));
+  const ok = lay(key(k), raw); if (ok) later(); return ok;
 }
 /**
  * WHAT BELONGS TO ONE EVENT is written completely or not at all: a won road is a step on the way, coins, a star AND a chest, and those lie in two entries; the phone may die between them.
@@ -52,29 +57,56 @@ export function atomic(f: () => void): void {
   const g = (group = new Map<string, string>());
   // Do not persist a partial event if the callback throws.
   try { f(); } finally { group = null; }
-  if (g.size && !closed && claim()) {
-    if (g.size === 1) { for (const [k,v] of g) if (lay(key(k),v)) later(); return; }
-    const L = store(), n = BOTH + who();
-    const raw = JSON.stringify([...g].map(([k,v]) => [k,mark(look(key(k))),v]));
-    const entries = new Map([...g].map(([k,v]) => [key(k),v]));
-    let noted = false;
-    if (L) for (let i = 0; i < 2; i++) {
-      try { if (i) L.removeItem(RESERVE); L.setItem(n, raw); noted = true; break; } catch { /* try without the reserve */ }
-    }
-    if (!noted) { void bundle(entries); later(); return; }
-    let ok = true;
-    for (const [k,v] of entries) ok = lay(k,v) && ok;
-    clearWhenStored(n,raw,entries);
-    if (ok) later();
+  if (g.size && !closed && claim()) writeEvent(g);
+}
+// Keep reading the three-field notes of installed versions. When a second
+// change overtakes a pending write, the database can still hold either the
+// original value or any of the intermediate values, never an unrelated one.
+type Entry = [name: string, before: string, value: string, intermediate?: string[]];
+function pending(id: number, raw: string | null): Entry[] {
+  if (raw === null || look(key(ERASED, id)) !== null) return [];
+  const rows = parse(raw);
+  if (!Array.isArray(rows) || !rows.every(e => Array.isArray(e) && typeof e[0] === "string" &&
+      typeof e[1] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) &&
+      (e[3] === undefined || (Array.isArray(e[3]) && e[3].every(h => typeof h === "string"))) &&
+      [e[1], mark(e[2]), ...(e[3] ?? [])].includes(mark(look(key(e[0], id)))))) return [];
+  return rows as Entry[];
+}
+function writeEvent(g: Map<string, string>): boolean {
+  const L = store(), n = BOTH + who();
+  const prior = pending(who(), look(n));
+  if (g.size === 1 && !prior.some(([k]) => g.has(k))) {
+    const [k, v] = g.entries().next().value!;
+    const ok = lay(key(k), v); if (ok) later(); return ok;
   }
+  const rows = new Map(prior.map(e => [e[0], e]));
+  for (const [k,v] of g) {
+    const previous = rows.get(k);
+    if (!previous) rows.set(k, [k, mark(look(key(k))), v]);
+    else if (v !== previous[2]) {
+      const [,before,value,earlier = []] = previous;
+      rows.set(k, [k, before, v, [...new Set([...earlier, mark(value)])]]);
+    }
+  }
+  const raw = JSON.stringify([...rows.values()]);
+  const entries = new Map([...rows.values()].map(([k,,v]) => [key(k),v]));
+  let noted = false;
+  if (L) for (let i = 0; i < 2; i++) {
+    try { if (i) L.removeItem(RESERVE); L.setItem(n, raw); noted = true; break; } catch { /* try without the reserve */ }
+  }
+  if (!noted) { void bundle(entries); later(); return true; }
+  let ok = true;
+  for (const [k,v] of entries) ok = lay(k,v) && ok;
+  clearWhenStored(n,raw,entries);
+  if (ok) later();
+  return ok;
 }
 function finish(id: number): void {
   const n = BOTH + id, raw = look(n); if (raw === null) return;
-  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) {
-    const entries = new Map((l as string[][]).map(([k,,v]) => [key(k,id),v]));
-    for (const [k,v] of entries) lay(k,v);
-    clearWhenStored(n,raw,entries);
-  } else drop(n);
+  const entries = new Map(pending(id, raw).map(([k,,v]) => [key(k,id),v]));
+  if (!entries.size) { drop(n); return; }
+  for (const [k,v] of entries) lay(k,v);
+  clearWhenStored(n,raw,entries);
 }
 let timer = 0, last = 0;
 function later(): void { if (typeof window === "undefined" || timer) return; timer = window.setTimeout(() => void copyNow(), Math.max(4000, 30000 - (Date.now() - last))); }
@@ -96,17 +128,22 @@ const richer = (now: Record<string, string>, was: Record<string, string>): boole
 const dayOf = (t: number): string => stamp(t - 4 * 36e5).slice(0, 10); // a night owl's day ends at four
 /** The copy is made a moment after something was earned (twice a minute at most) and whenever the player leaves. A richer copy, or one of another child, is never written over: it moves aside. */
 export async function copyNow(): Promise<void> {
-  window.clearTimeout(timer); timer = 0; last = Date.now(); if (old) return; const c = take(); if (!c) return;
-  const s = side(), day = dayOf(c.at), moved = new Set<number>(); // ("last" and today's copy are often the same one: it moves aside once)
+  window.clearTimeout(timer); timer = 0; last = Date.now();
+  // A visibility backup can outlast the opening player chooser. Keep its
+  // archive, high-water mark and pruning in the original slot.
+  const id = who();
+  if (closed || overtaken(id)) return;
+  const c = take(id); if (!c) return;
+  const s = side(id), day = dayOf(c.at), moved = new Set<number>(); // ("last" and today's copy are often the same one: it moves aside once)
   await tx("readwrite", (o) => {
     for (const k of [`${s}|last`, `${s}|${day}`]) {
       const r = o.get(k) as IDBRequest<Copy | undefined>;
-      r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) { const at = Number.isFinite(was.at) ? was.at : c.at; if (!moved.has(at)) { moved.add(at); archive(o, { ...was, at }); } } o.put(c, k); };
+      r.onsuccess = () => { const was = r.result; if (was?.keys && ((was.kid ?? "") !== c.kid || thin(c, was))) { const at = Number.isFinite(was.at) ? was.at : c.at; if (!moved.has(at)) { moved.add(at); archive(o, { ...was, at }, id); } } o.put(c, k); };
     }
   });
-  if (!closed && !old) lay(BEST + who(), far(who()).join("."));
+  if (!closed && !overtaken(id)) lay(BEST + id, far(id).join("."));
   // The clock of the phone may have been far ahead for a while (children turn it on). Those days are counted for themselves, so they never push out the real ones.
-  const soon = dayOf(c.at + 2 * 864e5), dated = (await keysOf()).filter((k) => DATED.test(k)).sort(), date = (k: string) => k.slice(k.indexOf("|") + 1);
+  const soon = dayOf(c.at + 2 * 864e5), dated = (await keysOf(id)).filter((k) => DATED.test(k)).sort(), date = (k: string) => k.slice(k.indexOf("|") + 1);
   const away = [dated.filter((k) => date(k) < soon), dated.filter((k) => date(k) >= soon)].flatMap((l) => l.slice(0, -DAYS));
   if (away.length) await tx("readwrite", (o) => { for (const k of away) o.delete(k); });
 }
@@ -119,7 +156,7 @@ const get = async (id: string, sure?: Sure, wait?: number): Promise<Copy | undef
  * Daily copies replace each other on purpose. SAFETY copies never do, not even when two are made in the same minute or the clock of the phone repeats a time:
  * the name is looked for and taken inside one transaction, so nothing can come in between.
  */
-function archive(o: IDBObjectStore, c: Copy, id = who()): void {
+function archive(o: IDBObjectStore, c: Copy, id: number): void {
   const base = `${side(id)}|${stamp(c.at)}-${c.at}`, keys = o.getAllKeys(IDBKeyRange.bound(base, base + "~"));
   keys.onsuccess = () => { const taken = new Set(keys.result); let n = 0; while (taken.has(`${base}-${n}`)) n++; o.add(c, `${base}-${n}`); };
 }
@@ -134,7 +171,16 @@ export type Found = { back: string[]; stuck: boolean };
  */
 export async function recover(anyway = false): Promise<Found> {
   if (typeof window === "undefined") return { back: [], stuck: false };
-  rules((k) => (plainAny(k) ? kid(idOf(k)) : undefined), (k) => !old || idOf(k) !== who() || !plainAny(k));
+  // fill() snapshots *every* player. Switching at the opening question
+  // does not read IndexedDB again. Remember who wrote each slot before
+  // that snapshot, including slots that are not currently selected.
+  const snapshot = seen ?? owners();
+  rules((k) => (plainAny(k) ? kid(idOf(k)) : undefined), (k) => !plainAny(k) ||
+    ((!old || idOf(k) !== who()) && !overtaken(idOf(k), snapshot)), keys => {
+      // A tab can have read the OLD value between our initial claim and
+      // this commit (especially a retry). IndexedDB emits no storage event.
+      if (seen && !old && !overtaken()) for (const k of keys) if (plain(k)) { claim(); break; }
+    });
   const L = store(), ids = Array.from({ length: MOST }, (_, i) => i + 1), said = note(), somebody = ids.some((id) => look(key(SAVE, id)) !== null), back: string[] = [];
   let sure = true;
   if (said !== "empty") {
@@ -143,12 +189,12 @@ export async function recover(anyway = false): Promise<Found> {
     if (f.more) { rereadWho(); back.push("more"); }
     for (const id of ids) { const his = [...f.beside].filter(([k]) => plain(k, id)); const c = his.length ? take(id) : null; if (c) { for (const [k, v] of his) c.keys[plain(k, id)] = v; await aside(id, c); } }
   }
-  if (sure || said !== "used") for (const id of ids) finish(id);
+  if (sure || said !== "used") for (const id of ids) if (!overtaken(id, snapshot)) finish(id);
   if (L) reserve(L);
   const blind = look(BLIND) !== null, wiped = look(key(SAVE, 1)) === null; let all = sure || (somebody && said !== "used"); // `wiped`: seen before anybody comes back
   for (const id of ids) if (id === 1 || wiped || blind || expected(id)) { const r = await recoverOne(id, blind || fellBack(id), sure ? 8000 : 50); back.push(...r.back); all &&= r.sure; } // where there never was a player the other store is not even opened
   if (!all && !blind) lay(BLIND, "1"); else if (all && sure && blind) drop(BLIND);
-  begin();
+  seen ??= snapshot;
   return { back, stuck: false };
 }
 async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ back: string[]; sure: boolean }> {
@@ -190,7 +236,7 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
 export async function erase(all = false): Promise<void> {
   if (closed || !claim()) return;
   const c = take(), id = who(); closed = true; window.clearTimeout(timer); timer = 0;
-  if (c) await tx("readwrite", (o) => { if (!all) archive(o, c); for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); }, undefined, 3000);
+  if (c) await tx("readwrite", (o) => { if (!all) archive(o, c, id); for (const n of ["last", "now"]) o.delete(`${side(id)}|${n}`); }, undefined, 3000);
   const how = all ? "all" : "2"; newKid(id); drop(BEST + id); lay(key(ERASED), `!${how}`);
   for (const k of names()) if (plain(k)) drop(k);
   lay(key(ERASED), how);
@@ -264,18 +310,24 @@ if (typeof document !== "undefined") document.addEventListener("visibilitychange
 // A tab may open AFTER the first claim but BEFORE another write by the
 // same writer. Overflow edits have no storage event, so version each claim.
 // Keep the marker the same size even at quota, independent of gameplay RNG.
-let me = "";
 function revision(): string {
   const n = globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0] ?? Math.floor(Math.random() * 2 ** 32);
   return n.toString(16).padStart(8, "0");
 }
 const idOf = (k: string): number => (/^p[2-9]:/.test(k) ? Number(k[1]) : 1);
 const plainAny = (k: string): boolean => plain(k, idOf(k)) !== "" || k.endsWith(ERASED);
-let old = false, seen: { id: number; is: string | null } | null = null, touched = -1e9, radio: BroadcastChannel | null = null, heard = "";
-const owner = (): string | null => { try { return store()?.getItem(WIN + who()) ?? null; } catch { return null; } };
-/** From here on this window reads the game: what others wrote before is known. */
-export function begin(): void { seen = { id: who(), is: owner() }; }
-const overtaken = (): boolean => { if (!seen || seen.id !== who()) begin(); return [owner(), heard.startsWith(`${who()}.`) ? heard.slice(2) : null].some((is) => is !== null && is !== me && is !== seen!.is); };
+let old = false, seen: Map<number, string | null> | null = null, touched = -1e9, radio: BroadcastChannel | null = null;
+const heard = new Map<number, string>();
+const owner = (id: number): string | null => { try { return store()?.getItem(WIN + id) ?? null; } catch { return null; } };
+const owners = () => new Map(Array.from({ length: MOST }, (_, i) => [i + 1, owner(i + 1)] as const));
+/** A second begin (after the chooser) must never bless an outdated snapshot. */
+export function begin(): void { seen ??= owners(); }
+function overtaken(id = who(), snapshot = seen): boolean {
+  if (!snapshot) return false;
+  const foreign = (v: string | null | undefined) => v != null && v !== snapshot.get(id);
+  return foreign(owner(id)) || foreign(heard.get(id));
+}
+export function needsReload(id: number): boolean { return old || overtaken(id); }
 const fresh = (): void => { window.location.reload(); };
 function stale(): void {
   old = closed = true; window.clearTimeout(timer);
@@ -285,14 +337,27 @@ function stale(): void {
 function claim(): boolean {
   if (typeof window === "undefined") return true;
   if (old) return false; if (overtaken()) { stale(); return false; }
-  me = revision();
+  begin();
+  const me = revision();
   const L = store(), k = WIN + who(); try { L?.setItem(k, me); } catch { try { L?.removeItem(RESERVE); L?.setItem(k, me); } catch { /* full: the others only hear it */ } }
+  // When even the marker cannot fit, keep accepting the last value we
+  // actually read, and use the channel to warn the other windows.
+  if (owner(who()) === me) seen!.set(who(), me);
+  heard.delete(who());
   try { radio?.postMessage(`${who()}.${me}`); } catch { /* */ }
   return true;
 }
 if (typeof window !== "undefined") {
   const look2 = (): void => { if (old || (seen && overtaken())) fresh(); };
-  try { radio = new BroadcastChannel("palabra"); radio.onmessage = (e) => { if (typeof e.data !== "string" || !seen) return; heard = e.data; if (overtaken()) stale(); }; } catch { /* an old browser: the note alone */ }
+  try {
+    radio = new BroadcastChannel("palabra");
+    radio.onmessage = (e) => {
+      if (typeof e.data !== "string" || !seen) return;
+      const id = Number(e.data[0]);
+      if (!seen.has(id) || e.data[1] !== ".") return;
+      heard.set(id, e.data.slice(2)); if (overtaken()) stale();
+    };
+  } catch { /* an old browser: the note alone */ }
   // (the entries themselves too: a window with an older version writes no note)
   window.addEventListener("storage", (e) => { if (seen && !old && ([SAVE, MASTERY, ENGAGE].some((k) => e.key === key(k)) || (e.key === WIN + who() && overtaken()))) stale(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") look2(); });
