@@ -7,7 +7,7 @@ name: quality
 on:
   push:
     branches: ["**"]
-    paths-ignore: ["docs/**", "*.md"]
+    paths-ignore: ["docs/**", "*.md", "scripts/voice-f5/to-record.json", ".github/workflows/voice.yml"]
   pull_request:
     branches: [master, path-link, palabra-final-review]
   schedule:

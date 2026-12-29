@@ -46,13 +46,15 @@ from transformers import pipeline
 ck = hf_hub_download("jpgallegoar/F5-Spanish", "model_1250000.safetensors"); vc = hf_hub_download("jpgallegoar/F5-Spanish", "vocab.txt")
 CUT = json.load(open(a.cut)) if a.cut else {}
 if not a.cut: f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device=a.device)
+BF16 = os.path.exists("/proc/cpuinfo") and re.search(r"avx512_bf16|amx_bf16", open("/proc/cpuinfo").read()) is not None
 if a.device == "cpu":
     if not a.cut:
-        # bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
-        _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
-        _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
-        _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
-    asr = pipeline("automatic-speech-recognition", model=a.asr, device=-1, torch_dtype=torch.bfloat16)
+        # bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32). Without that hardware (most of GitHub's machines) bf16 is slower than fp32.
+        if BF16:
+            _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
+            _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
+            _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
+    asr = pipeline("automatic-speech-recognition", model=a.asr, device=-1, torch_dtype=torch.bfloat16 if BF16 else torch.float32)
 else:
     asr = pipeline("automatic-speech-recognition", model=a.asr, device=0, torch_dtype=torch.float16)
 REF_DUR = sf.info(a.ref).duration
