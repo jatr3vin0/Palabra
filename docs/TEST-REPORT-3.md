@@ -66,3 +66,15 @@ Ten exits. R denotes the section or room number on the sheet. Reproduce with the
 - B1 reproduced in the [shared pair constructor](test-evidence-3/directions.json) on every path given an eligible direction word. Rows are path number, izquierda on right, derecha on left, out of 24 draws each. This is a fixed test vocabulary, not an estimate of frequency in real decks. [Written signs](test-evidence-3/signs.txt) and [bar lookup](test-evidence-3/bar.txt) answer different questions.
 - I listened to existing clips from the manifest for derecha, izquierda, salta, abre, gira, casa and ¡Casi! and the first wrong, coin, ouch, jump, gate, win and lose samples indexed by sfx.json. No new media created. Distinct, quick commands (approximately 0.50–0.81 s), clear falling loss flourish, very short jump, a bright double coin and a low damage hit. For a slow beginner a 0.5 s command benefits from replay. This does not rate the live mix. `music.ts` targets gain 0.25 and 0.07 under speech. No claim of perceived loudness from constants. 
 - [Post-journey logic](test-evidence-3/after.txt) via the existing after-the-end.ts fixtures, three sets of 2,000 selections. All 55 games appeared. Shortest repeat distance 13 in ordinary and persistently missed game fixtures, 55 with all stars. These are selection checks. They say nothing about finding unfinished activities through the screen.
+
+### Paths 11–15
+
+[Upright](test-evidence-3/paths-11p.jpg) · [Sideways](test-evidence-3/paths-11l.jpg) · [Trace](test-evidence-3/paths-11.json)
+
+Ten exits. Same frame key, files and driver as 1–5.
+
+11. R0–4 amber workshop repeats the same table. Brown avatar nearly blends with table in portrait R0. A cool outline would help.
+12. R0–4 elevated lane loses depth at horizon. Coin stream and yellow target more legible than the tiny flag. Scale the next landmark locally.
+13. R0–4 best visual hierarchy, cross against soft hills, generous gaps, persistent destination. R1 sideways grapes behind left pad, lift their silhouettes slightly.
+14. Night willow separates gold, blue and ground well, including R1M. Sideways R4 shield burst completely hides the figure in the sampled moment. Preserve a dark silhouette.
+15. R2 cave makes a memorable change. R1 and R3 the coin trail crosses the high shelf rather than defining a clear landing. Break the arc at the safe ledge.
