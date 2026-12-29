@@ -179,7 +179,7 @@ export const ALL_WORDS: Word[] = LISTED.filter((w) => {
 const PLAIN = new Map<string, string>(), plain = (es: string): string => es.toLowerCase().replace(/^(el|la|los|las|un|una) /, "").replace(/[¡!¿?.]/g, "").trim();
 for (const w of ALL_WORDS) if (w.emoji && (!PLAIN.has(plain(w.es)) || isOwn(w.emoji))) PLAIN.set(plain(w.es), w.emoji);
 /** The picture of a Spanish word wherever it is written (villages, phrases): the same painting as in the games. */
-export const pictureOf = (es: string, old = ""): string => PLAIN.get(plain(es)) ?? old;
+export const pictureOf = (es: string, old = ""): string => SPELLED.get(es)?.emoji || SPELLED.get(es.toLowerCase())?.emoji || PLAIN.get(plain(es)) || old;
 const PHRASE_PIC: Record<string, string> = { "ph-dios-amor": "amor", "ph-casa-blanca": "casa", "ph-tengo-pan": "pan", "ph-luz-buena": "luz", "ph-me-llamo": "me llamo", "ph-buenos-dias": "buenos días", "ph-tengo-agua": "agua", "ph-gracias-dios": "gracias", "ph-peregrino": "peregrino", "ph-camino-largo": "camino" };
 for (const p of PHRASES) p.emoji ??= pictureOf(PHRASE_PIC[p.id] ?? "");
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */

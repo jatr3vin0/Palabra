@@ -248,7 +248,7 @@ export function metForms(): { id: string; es: string }[] {
 }
 /** The sentences of the train: the ones built longest ago come first, so it is not the same five for a year. */
 export const lineAge = (es: string): number => (S().lines ?? []).indexOf(es);
-export function builtLine(es: string): void { S().lines = [...(S().lines ?? []).filter(x => x !== es), es].slice(-150); commit(); }
+export function builtLine(es: string): void { S().lines = [...(S().lines ?? []).filter(x => x !== es), es]; commit(); }
 export function lessonRoom(): number {
   if (noNew || warmAnswers) return 0;
   return roomNow(Object.keys(M()).filter(k => BY_ID[k]).map(rec));

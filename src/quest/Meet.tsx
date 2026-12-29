@@ -75,7 +75,7 @@ function speak(t: string, then?: () => void): () => void {
   const from = performance.now(), id = window.setInterval(() => { const ms = performance.now() - from; const v = voicePhase(); if ((ms > 5200 && v === "idle") || (ms > 12000 && v !== "speaking") || ms > 30000) end(); }, 300);
   stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearInterval(id); };
 }
-const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
+const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.cat === "context" ? w.emoji : w.emoji || pictureOf(w.es);
 
 /** These need room beside or above him; in the others he stands large. */
 const WIDE = new Set(["derecha", "izquierda", "salta", "lanza", "empuja", "jala", "sube", "baja"]);
