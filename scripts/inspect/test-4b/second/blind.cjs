@@ -32,7 +32,17 @@ async function one(p,strategy,seed,prior=[]){
  let last=-1,rand=seed+12
  const start=Date.now(),obs=[]
  for(let j=0;j<24;j++){
- if(!await p.locator('[aria-label=Pista]').isVisible())break
+ if(!process.env.FINISH&&!await p.locator('[aria-label=Pista]').isVisible())break
+ if(process.env.FINISH){
+ // The correction also hides Pista. Wait for play to resume or a real ending.
+ let action=false
+ for(let t=0;t<32;t++){
+ if(await p.locator('[aria-label=Pista]').isVisible()){action=true;break}
+ if(await p.locator('body[data-screen=result],[data-result]').count())break
+ await sleep(p,300)
+ }
+ if(!action){r.pause='end or no input within deadline';break}
+ }
  if(await p.locator('[data-solution]').isVisible()){
  await p.locator('[data-solution]').waitFor({state:'hidden',timeout:7000})
  await sleep(p,550)
@@ -59,7 +69,7 @@ async function one(p,strategy,seed,prior=[]){
  }
  r.visible=obs
  await sleep(p,3900);r.ms=Date.now()-start;r.end=await state(p)
- if(strategy==='first'&&seed===411)await shot(p,'blindEnd')
+ if(strategy==='first'&&seed===411)await shot(p,process.env.FINISH?'blindFullEnd':'blindEnd')
  await reload(p);r.reopen=await state(p)
  return r
 }
