@@ -83,11 +83,15 @@ const labels=["¡Casi!","bien","muy bien","¡Excelente!"];
           const costume=window.costume;
           if(!costume || !costume.src.getContext("2d").getImageData(...costume.rect).data.some((n,i)=>i%4===3 && n>55))bad.push(["blank hero"]);
           if(document.querySelector("[data-told]"))bad.push(["caption covers results"]);
+          // The mark "again" sits on the corner of a missed word, a little over the edge on purpose. It must lie on the glass; the word itself is measured without it.
+          const marks=[...result.querySelectorAll("[data-result-word] > .absolute")];
+          for(const m of marks){const b=m.getBoundingClientRect();if(b.x<0||b.y<0||b.right>innerWidth||b.bottom>innerHeight)bad.push(["mark off the glass",b.x,b.y]);m.style.display="none";}
           for(const node of result.querySelectorAll("button,[data-fit],[data-review]")){
             const b=node.getBoundingClientRect();
             if(b.x< -1||b.y< -1||b.right>innerWidth+1||b.bottom>innerHeight+1||b.width===0||b.height===0||node.scrollWidth>node.clientWidth+2||node.scrollHeight>node.clientHeight+3)
               bad.push([node.outerHTML.slice(0,65),b.x,b.y,b.width,b.height,node.scrollWidth,node.clientWidth,node.scrollHeight,node.clientHeight]);
           }
+          for(const m of marks)m.style.display="";
           for(const word of words){
             const r=word.getBoundingClientRect();
             if(r.width<40||r.height<40)bad.push(["small",r.width,r.height]);
