@@ -16,11 +16,15 @@ function decide(id,seen,mem,legacy){
  if(mem.goal!==progress||mem.ask!==ask){mem.goal=progress;mem.ask=ask;mem.change=now;mem.last=''}
  const idle=now-mem.change;
  if(id==='simon'&&now-mem.start<3600)return;
- if(!legacy&&match&&['ahorcado','crucigrama','adivina','deletrea'].includes(id)){}else
- if(match&&(!mem.last||now-mem.last>2900)){
+ if(!legacy&&id==='conecta'){
+  if(match)return [match,'route',null,1150];
+  if(idle<5200)return;
+ }
+ const spelling=['ahorcado','crucigrama','adivina','deletrea'].includes(id);
+ if(match&&(legacy||!spelling)&&(!mem.last||now-mem.last>2900)){
   mem.last=now;return [match,'picture'];
  }
- if(id==='conecta'&&idle>4200&&icons.length)return [pick(icons),'try route'];
+ if(legacy&&id==='conecta'&&idle>4200&&icons.length)return [pick(icons),'try route'];
  if(id==='parejas'){
   // Alternate speaker and image. Try different pairs when sound is unavailable.
   if(!icons.length&&idle<8500)return;
@@ -50,9 +54,20 @@ function decide(id,seen,mem,legacy){
   const travel=(x,y)=>({x:Math.round(innerWidth*x),y:Math.round(innerHeight*y)});
   const playing=!/[a-záéíóúüñ]/i.test(ask)||idle>3800;
   if(!playing)return;
+  if(id==='modulo'&&idle<4200)return;
   if(!match&&!icons.length){
-   if(['aventura','comando','selva','tuberias','barriles','arcoiris','pompas','nieve','hamburguesa'].includes(id)&&pad.right&&pad.up){
-    const d=pick(id==='aventura'?['right','right','right','right','right']:['right','right','up','right','left','left','up','left']);
+   if(id==='selva'&&pad.right&&pad.up){
+    const other=pad[pick(['up','up','act','up','up','up'])]||pad.up;
+    return [pad.right,'cross',other,840];
+   }
+   if(id==='modulo'){
+    if(progress.startsWith('7/'))return [travel(.76,.55),'eye'];
+    return [travel(.48,.52),'align'];
+   }
+   if(id==='aventura'&&pad.right&&pad.up)
+    return [pad.right,'run',pad.up,810];
+   if(['comando','tuberias','barriles','arcoiris','pompas','nieve','hamburguesa'].includes(id)&&pad.right&&pad.up){
+    const d=pick(['right','right','up','right','left','left','up','left']);
     const other=pad[d]===pad.up?null:(mem.n%4===0?pad.act||pad.down||pad.up:pad.up);
     return [pad[d],'hold',other,420];
    }
