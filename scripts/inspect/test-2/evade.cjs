@@ -56,7 +56,10 @@ fs.mkdirSync(out,{recursive:true});
     }
     if(s.tap&&s.t-last<1.55)continue;
     if(s.tap){await p.touchscreen.tap(...s.tap);last=s.t;trail.push(s)}
-    else if(s.guard&&s.scroll>1930&&s.cycle>=1.2)await fire.tap();
+    else if(s.guard&&s.scroll>1930&&s.cycle>=1.2){
+     const btn=await fire.boundingBox();
+     if(btn)await p.touchscreen.tap(btn.x+btn.width/2,btn.y+btn.height/2);
+    }
    }
    console.log(JSON.stringify({i,miss,moved,trail}));
    if(!miss||!moved)process.exitCode=1;

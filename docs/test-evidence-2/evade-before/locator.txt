@@ -1,0 +1,14 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#arcade-controls [data-dir=up]')
+    - locator resolved to <button type="button" data-dir="up" data-ready="" data-kind="act" aria-label="Acción">◎</button>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying tap action
+      - waiting 100ms

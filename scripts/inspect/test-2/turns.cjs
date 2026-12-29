@@ -7,7 +7,11 @@ const start='const debug = () => scene.dbg();',step='const state = debug();';
 const decision='const d = scene.plan(!blind && state.spots.length ? state.spots[pick()] : state.food);';
 const src=play.toString();
 for(const anchor of [start,step,decision])if(!src.includes(anchor))throw Error('Review contract');
-const player=eval('('+src.replace(start,start+`
+// A separate diagnostic only. Turn again when the fruit is replaced by a
+// three-picture choice on the very same movement number. Preserve the stock run.
+const source=process.env.NOTICE?src.replace('state.moves !== snakeMove || state.ready',
+ 'state.moves !== snakeMove || state.ready || (state.spots.length && track.recent.at(-1)?.spots.length===0)'):src;
+const player=eval('('+source.replace(start,start+`
  while(engine.gate){engine.paint(performance.now());await new Promise(r=>setTimeout(r,25));}
 `).replace('scene.draw(engine.g);','engine.paint(performance.now());')
 .replace(decision,decision+`
