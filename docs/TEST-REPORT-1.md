@@ -34,3 +34,5 @@ Frozen lock install, then `bash scripts/build-static.sh` produced 14,855 files. 
 Learning controls in learning.json include a skipped practice, a correction, one hard overdue word, a miss and overdue backlogs at 100, 500, 1,000, 2,500 and 4,999 synthetic cards. Raw room falls to zero under large backlogs. The daily exception in store.roomNow is separate. Of 100 words guessed daily for 60 probes, nine ever received credit in the four-choice condition and zero retained it at the end. The two-choice control had zero. No actual acquisition is inferred. These are focused API calls without live scheduling. The exam-labelled API probe changes activity before its last answer.
 
 Recorded 500 blind readings and scored both orientations of all five exams
+
+Recorded 1,000 blind readings and corrected the test oracle for single-category score floors
