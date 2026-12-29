@@ -65,7 +65,7 @@ async function run(seed,mode){
  await p.waitForFunction(()=>__quest.session()?.over,null,{timeout:9500})
  }
  if(seed===411&&mode==='exit')await shot(p,prefix+'Last')
- if(mode==='wait')await p.waitForFunction(()=>document.body.dataset.screen==='result',null,{timeout:13000})
+ if(prefix!=='settle'&&mode==='wait')await p.waitForFunction(()=>document.body.dataset.screen==='result',null,{timeout:13000})
  r.last=await live(p)
  if(mode==='exit'||mode==='afterWin'){await p.touchscreen.tap(35,25);await sleep(p,230);if(!process.env.STILL)await p.setViewportSize(size(3))}
  if(mode==='reload'){await reload(p)}
