@@ -43,7 +43,7 @@ function plan() {
     const hit = (c) => c.when.includes("always") || wide || c.when.some((a) => ch.areas.has(a)); const gs = gamesOf(ch.files), tests = new Set(ch.files.filter((f) => /^scripts\//.test(f)).map((f) => at(f)));
     const RISK = [1, 3, 10, 15, 25, 29, 33, 40]; // roads that broke most often
     list = base.filter((c) => c.mode === "quick" ? hit(c) : c.mode === "full" && (wide || shared ? hit(c) : c.when.some((a) => a !== "engine" && ch.areas.has(a)) && c.limit <= 900) || (tests.size && filesOf(c.cmd).some((f) => tests.has(f)) && c.mode !== "deep"));
-    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, verify: undefined, cases: c.cases, atLeast: 6 }))); note.push("a shared part was changed: all 55 games at levels 1 and 10, one upright, the next sideways. Run FULL before joining."); }
+    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, cases: c.cases, atLeast: 28 }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
     else if (gs?.size) list.push(...games([...gs]));
     if (wide || shared || ch.areas.has("roads")) { list.push(...roads(E.roads).filter((c) => RISK.includes(c.road) && (c.road % 2 ? /p$/ : /l$/).test(c.id))); note.push(`roads: ${RISK.length} of ${E.roads}, those that broke most often. Run FULL before joining.`); }
   } else if (cmd === "full") list = all.filter((c) => c.mode !== "deep");
@@ -67,9 +67,39 @@ function tools(list) { // what this computer needs; said in one go, with the way
   return { no, env };
 }
 function build() { // the finished program of exactly these files; built once per version
-  const key = printOf(["src", "public", "scripts/pwa", "scripts/build-static.sh", "package.json", "bun.lock", "quest.html", "vite.quest.config.ts", "tsconfig.json"]), dir = path.join(WORK, "sites", key); if (fs.existsSync(path.join(dir, "index.html"))) return dir;
-  console.log("building the program …"); const r = spawnSync("bash", ["scripts/build-static.sh"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }); if (r.status !== 0) { console.log((r.stdout + r.stderr).split("\n").slice(-12).join("\n")); return null; }
-  fs.mkdirSync(path.dirname(dir), { recursive: true }); for (const d of fs.readdirSync(path.dirname(dir))) fs.rmSync(path.join(path.dirname(dir), d), { recursive: true, force: true }); copy(at("dist-quest"), dir); return dir;
+  const key = printOf(["src", "public", "scripts/pwa", "scripts/build-static.sh", "package.json", "bun.lock", "quest.html", "vite.quest.config.ts", "tsconfig.json"]), dir = path.join(WORK, "sites", key), proof = dir + ".json";
+  if (fs.existsSync(path.join(dir, "index.html")) && JSON.stringify(readJson(proof)) === JSON.stringify(siteParts(dir))) {
+    const now = new Date();
+    fs.utimesSync(proof, now, now);
+    return dir;
+  }
+  fs.mkdirSync(at(".quality"), { recursive: true });
+  console.log("building the program …");
+  const r = spawnSync("bash", ["scripts/build-static.sh", "--quality"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  const built = r.stdout?.match(/^built (\.quality\/build-\w+):/m)?.[1];
+  if (r.status !== 0 || !built) { console.log((r.stdout + r.stderr).split("\n").slice(-12).join("\n")); return null; }
+  fs.mkdirSync(path.dirname(dir), { recursive: true });
+  fs.rmSync(dir, { recursive: true, force: true });
+  try { fs.renameSync(at(built), dir); }
+  catch (err) {
+    if (err.code !== "EXDEV") throw err;
+    fs.cpSync(at(built), dir, { recursive: true });
+    fs.rmSync(at(built), { recursive: true, force: true });
+  }
+  fs.writeFileSync(proof, JSON.stringify(siteParts(dir)));
+  // A program is about 308 MB here. Reclaim only this runner's old
+  // generated copies. Other runs may still be serving recent versions.
+  for (const name of fs.readdirSync(path.dirname(dir))) {
+    if (!/^[0-9a-f]{16}\.json$/.test(name)) continue;
+    const marker = path.join(path.dirname(dir), name), old = marker.slice(0,-5);
+    if (old === dir || (opt("site") && path.resolve(opt("site")) === old)) continue;
+    try {
+      if (Date.now() - fs.statSync(marker).mtimeMs < 2 * 864e5 || !readJson(marker)?.program) continue;
+      fs.rmSync(old, { recursive:true, force:true });
+      fs.rmSync(marker, { force:true });
+    } catch { /* a concurrent run may already have pruned it */ }
+  }
+  return dir;
 }
 /** A copy of the site for a test that changes it. Pictures and sounds are only linked (200 MB); everything that is written in place is really copied: pwa.cjs once rewrote the index.html of the program all the others were testing. */
 const copy = (a, b) => { if (spawnSync("cp", ["-al", a, b]).status !== 0) { fs.rmSync(b, { recursive: true, force: true }); execSync(`cp -r '${a}' '${b}'`); } else for (const f of walk(b)) if (!/\.(mp3|bin|webp|png|jpg)$/.test(f)) { const body = fs.readFileSync(f); fs.unlinkSync(f); fs.writeFileSync(f, body); } };
@@ -90,30 +120,39 @@ function go(c, ctx, dir) {
     const clock = setTimeout(() => { timeout = true; kill(p); }, c.limit * 1000 * (ctx.slow || 1)); p.on("close", (code) => { clearTimeout(clock); kill(p); if (own) fs.rmSync(own, { recursive: true, force: true }); fs.writeFileSync(path.join(dir, "output.txt"), text); done({ code, text, timeout, seconds: Math.round((Date.now() - t0) / 1000), line, env: c.env }); });
   });
 }
-const keyOf = (c, ctx) => sha(JSON.stringify([c.cmd, c.env ?? {}, String(c.cases), String(c.end), String(c.fails), String(c.verify), c.uses.map((u) => u === "src" ? printOf(["src", "tsconfig.json"]) : u === "assets" ? printOf(["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"]) : u === "roads" ? E.roadSource : ctx.parts?.[u]), filesOf(c.cmd).map((f) => path.relative(ROOT, f) + printOf([path.relative(ROOT, f)])), c.id === "registry" || c.id === "inventory" ? printOf(["quality", "docs/final-review/register.tsv"]) : "", ctx.env?.webkit ?? false]));
+const keyOf = (c, ctx) => sha(JSON.stringify([c.cmd, c.env ?? {}, E.cases?.[c.id], printOf(["quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs"]), String(c.cases), String(c.end), String(c.fails), String(c.verify), c.uses.map((u) => u === "src" ? printOf(["src", "tsconfig.json"]) : u === "assets" ? printOf(["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"]) : u === "roads" ? E.roadSource : ctx.parts?.[u]), filesOf(c.cmd).map((f) => path.relative(ROOT, f) + printOf([path.relative(ROOT, f)])), c.id === "registry" || c.id === "inventory" ? printOf(["quality", "docs/final-review/register.tsv"]) : "", ctx.env?.webkit ?? false]));
 const again = (c, r) => `${Object.entries(c.env ?? {}).map(([k, v]) => `${k}='${v}' `).join("")}node quality/run.mjs full --only ${c.id.replace(/-quick$/, "")} --fresh`;
 
 async function test() {
   const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length, before = printOf(["src", EXPR]);
   note.forEach((n) => console.log("· " + n)); if (has("plan")) { list.forEach((c) => console.log(`${c.id.padEnd(26)} ${c.area.padEnd(9)} ${c.proves}`)); console.log(list.length, "checks"); return 0; }
   const { no, env } = tools(list); if (no.length) { console.log("NOT CHECKED. This computer still needs:\n  " + no.join("\n  ")); return 2; }
-  const pages = list.some((c) => c.uses.includes("program")); let site = "", server, w4b; const results = new Map(), stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-"), runDir = path.join(WORK, "runs", `${stamp}-${cmd}${opt("shard") ? "-" + opt("shard").replace("/", "of") : ""}`), save = path.join(WORK, "evidence"); fs.mkdirSync(runDir, { recursive: true }); fs.mkdirSync(save, { recursive: true });
+  const pages = list.some((c) => c.uses.includes("program")); let site = "", server, w4b; const pending = [], results = new Map(), stamp = new Date().toISOString().replace(/[:T]/g, "-") + "-" + process.pid, runDir = path.join(WORK, "runs", `${stamp}-${cmd}${opt("shard") ? "-" + opt("shard").replace("/", "of") : ""}`), save = path.join(WORK, "evidence"); fs.mkdirSync(runDir, { recursive: true }); fs.mkdirSync(save, { recursive: true });
   const record = (c, r) => { results.set(c.id, { id: c.id, area: c.area, proves: c.proves, repeat: again(c), ...r }); const mark = r.status === GOOD ? "ok  " : r.status.padEnd(4); console.log(`${mark} ${c.id.padEnd(26)} ${r.reused ? "same version, checked " + r.when.slice(0, 16) : r.seconds + " s"}  ${r.cases ?? 0}${r.want ? " of " + r.want : ""} cases${r.second ? "  (only alone, at the second try)" : ""}${r.status === GOOD ? "" : "  → " + short(r.why)}`); };
   if (pages) { site = opt("site") ? path.resolve(opt("site")) : build(); if (!site) list.filter((c) => c.uses.includes("program")).forEach((c) => record(c, { status: "BLOCKED", why: "the program cannot be built", seconds: 0 })); else { server = await serve(site, 0); } }
   const ctx = { env, site, url: server ? `http://127.0.0.1:${server.port}/` : "", parts: site ? siteParts(site) : null, slow: +(process.env.SLOW || 1), roads: "" }; if (list.some((c) => c.uses.includes("roads") || c.area === "roads")) ctx.roads = roadSource();
+  if (pages && opt("site") && !process.env.QUALITY_CHECKS) {
+    const current = build();
+    if (!current || JSON.stringify(siteParts(current)) !== JSON.stringify(ctx.parts)) {
+      server?.close();
+      console.log("NOT COMPLETE: supplied --site does not match the current production build");
+      return 2;
+    }
+  }
   const version = { commit, changedNotCommitted: dirty, ...ctx.parts, source: printOf(["src"]), sounds_: printOf(["public/voice-clips"]), engine: env.webkit ? "Chromium and WebKit" : "Chromium only (no WebKit on this computer)", machine: `${os.cpus().length} processors, ${os.platform()}`, started: new Date(t0).toISOString() };
   console.log(`version ${commit.slice(0, 9)}${dirty ? ` + ${dirty} files not committed` : ""}${ctx.parts ? ` · program ${ctx.parts.program}` : ""} · ${list.length} checks · ${version.engine}`);
   const todo = []; for (const c of list) { if (results.has(c.id)) continue; if (c.gone) { record(c, { status: "INCOMPLETE", why: "the check itself is missing from quality/checks.mjs", seconds: 0 }); continue; } if (c.uses.includes("roads") && !ctx.roads) { record(c, { status: "BLOCKED", why: `the source of the roads (${E.roadSource}) could not be fetched; or set PATHS=<checkout of that commit>`, seconds: 0 }); continue; }
     const key = keyOf(c, ctx), old = readJson(path.join(save, c.id + ".json")); if (!has("fresh") && old?.key === key && old.status === GOOD) record(c, { ...old, reused: true }); else todo.push({ ...c, key }); }
   const WANT = env.webkit ? E : { ...E, cases: { ...E.cases, ...E.chromiumOnly } }; // tests that play in both browsers do fewer cases on a computer without WebKit
   const lanes = +(opt("lanes") ?? Math.max(1, Math.min(4, Math.floor(os.cpus().length * 0.75)))), run = async (c) => { const dir = path.join(runDir, c.id), r = await go(c, ctx, dir), j = judge(c.atLeast ? { ...c } : c, r, c.atLeast ? { cases: { [c.id]: c.atLeast } } : WANT); return { c, dir, r, j }; };
-  const keep = ({ c, dir, r, j }, second) => { const o = { key: c.key, status: j.status, cases: j.cases, want: j.want, why: j.why, bad: j.bad?.slice(0, 30), silent: j.silent, second, seconds: r.seconds, when: new Date().toISOString(), version: { commit, dirty, webkit: !!env.webkit, ...ctx.parts }, command: r.line, env: c.env, output: path.relative(ROOT, path.join(dir, "output.txt")) }; if (j.status === GOOD) { for (const f of fs.readdirSync(dir)) if (f !== "output.txt") fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } if (!c.atLeast) fs.writeFileSync(path.join(save, c.id + ".json"), JSON.stringify(o, null, 1)); record(c, o); };
+  const keep = ({ c, dir, r, j }, second) => { const o = { key: c.key, status: j.status, cases: j.cases, want: j.want, why: j.why, bad: j.bad?.slice(0, 30), silent: j.silent, second, seconds: r.seconds, when: new Date().toISOString(), version: { commit, dirty, webkit: !!env.webkit, ...ctx.parts }, command: r.line, env: c.env, output: path.relative(ROOT, path.join(dir, "output.txt")) }; if (j.status === GOOD) { for (const f of fs.readdirSync(dir)) if (f !== "output.txt") fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } if (!c.atLeast) pending.push([c.id, o]); record(c, o); };
   const queue = todo.filter((c) => !c.alone).sort((a, b) => (a.uses.includes("program") ? 1 : 0) - (b.uses.includes("program") ? 1 : 0) || (E.seconds?.[b.id] ?? 60) - (E.seconds?.[a.id] ?? 60)), retry = [], ports = new Set();
   if (todo.some((c) => c.port === 8215)) w4b = await serve(site, 8215).catch(() => null);
   await Promise.all(Array.from({ length: lanes }, async () => { while (queue.length) { let i = queue.findIndex((c) => !c.port || !ports.has(c.port)); if (i < 0) { await new Promise((r) => setTimeout(r, 500)); continue; } const [c] = queue.splice(i, 1); if (c.port) ports.add(c.port); const x = await run(c); ports.delete(c.port); if (x.j.status !== GOOD && x.j.status !== "REVIEW" && !/^nobody has written down/.test(x.j.why ?? "") && c.uses.includes("program")) { retry.push(x); console.log(`…    ${c.id.padEnd(26)} ${x.j.status}: ${short(x.j.why, 110)}  → once more alone, at the end`); } else keep(x); } }));
   for (const c of todo.filter((c) => c.alone)) keep(await run(c));
   for (const x of retry) { fs.renameSync(x.dir, x.dir + "-first"); const y = await run(x.c); keep(y, y.j.status === GOOD ? { first: x.j.status, why: x.j.why, output: path.relative(ROOT, x.dir + "-first/output.txt") } : undefined); } // a busy computer makes slow tests red; both results are reported
   server?.close(); w4b?.close(); const changed = printOf_fresh(["src", EXPR]) !== before || (site && JSON.stringify(siteParts(site)) !== JSON.stringify(ctx.parts) && "site");
+  if (!changed) for (const [id, o] of pending) fs.writeFileSync(path.join(save, id + ".json"), JSON.stringify(o, null, 1));
   const rep = { mode: cmd, shard: opt("shard"), only: opt("only"), version, note, planned: opt("shard") || cmd === "quick" ? list.map((c) => c.id) : planned, seconds: Math.round((Date.now() - t0) / 1000), results: [...results.values()], changedMeanwhile: changed }; return finish(rep, runDir);
 }
 const printOf_fresh = (paths) => JSON.parse(spawnSync("node", ["--input-type=module", "-e", `import {printOf} from ${JSON.stringify("file://" + at("quality/lib.mjs"))}; console.log(JSON.stringify(printOf(${JSON.stringify(paths)})))`], { encoding: "utf8" }).stdout || '""');

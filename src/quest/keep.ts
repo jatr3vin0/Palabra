@@ -9,9 +9,9 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { bundle, clearWhenStored, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
-import { expected, key, kid, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
+import { expected, key, kid, kidEntry, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
 
 const ERASED = "palabra.quest.erased", BLIND = "familia.blind", WIN = "familia.win", BEST = "familia.best";
 // Keep headroom even for children with no disposable event diary. Never
@@ -50,21 +50,31 @@ const BOTH = "familia.both"; let group: Map<string, string> | null = null;
 export function atomic(f: () => void): void {
   if (group) return f();
   const g = (group = new Map<string, string>());
-  try { f(); } finally {
-    group = null;
-    if (g.size && !closed && claim()) {
-      const L = store(), n = BOTH + who(); let noted = false;
-      if (g.size > 1) try { L?.setItem(n, JSON.stringify([...g].map(([k, v]) => [k, mark(look(key(k))), v]))); noted = true; } catch { /* no room for the note: then as before, one after the other */ }
-      let ok = true; for (const [k, v] of g) ok = lay(key(k), v) && ok;
-      if (noted) try { L?.removeItem(n); } catch { /* */ }
-      if (ok) later();
+  // Do not persist a partial event if the callback throws.
+  try { f(); } finally { group = null; }
+  if (g.size && !closed && claim()) {
+    if (g.size === 1) { for (const [k,v] of g) if (lay(key(k),v)) later(); return; }
+    const L = store(), n = BOTH + who();
+    const raw = JSON.stringify([...g].map(([k,v]) => [k,mark(look(key(k))),v]));
+    const entries = new Map([...g].map(([k,v]) => [key(k),v]));
+    let noted = false;
+    if (L) for (let i = 0; i < 2; i++) {
+      try { if (i) L.removeItem(RESERVE); L.setItem(n, raw); noted = true; break; } catch { /* try without the reserve */ }
     }
+    if (!noted) { void bundle(entries); later(); return; }
+    let ok = true;
+    for (const [k,v] of entries) ok = lay(k,v) && ok;
+    clearWhenStored(n,raw,entries);
+    if (ok) later();
   }
 }
 function finish(id: number): void {
   const n = BOTH + id, raw = look(n); if (raw === null) return;
-  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) for (const [k, , v] of l as string[][]) lay(key(k, id), v);
-  drop(n);
+  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) {
+    const entries = new Map((l as string[][]).map(([k,,v]) => [key(k,id),v]));
+    for (const [k,v] of entries) lay(k,v);
+    clearWhenStored(n,raw,entries);
+  } else drop(n);
 }
 let timer = 0, last = 0;
 function later(): void { if (typeof window === "undefined" || timer) return; timer = window.setTimeout(() => void copyNow(), Math.max(4000, 30000 - (Date.now() - last))); }
@@ -195,15 +205,36 @@ export async function copies(): Promise<CopyInfo[]> {
   const last = (c: CopyInfo) => (c.former !== undefined ? 2 : 0) + (c.at > end ? 1 : 0);
   return out.sort((a, b) => last(a) - last(b) || b.at - a.at);
 }
+// Validate before removing the existing player. Legacy saves may omit v,
+// route or gear. Empty records, arrays and non-string entries are not saves.
+function restorable(keys: Copy["keys"]): boolean {
+  if (Array.isArray(keys) || !Object.values(keys).every(v => typeof v === "string")) return false;
+  const s = parse(keys[SAVE]) as Record<string, unknown> | undefined;
+  if (!s || typeof s !== "object" || Array.isArray(s)) return false;
+  // A field name alone is not evidence of a player. Preview values must
+  // also be safe to render before any recovery or migration has run.
+  const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+  if ((s.coins !== undefined && !number(s.coins)) || (s.route !== undefined && !number(s.route))) return false;
+  if (!(s.gender === "boy" || s.gender === "girl" || number(s.coins) || number(s.route) ||
+        (s.stars && typeof s.stars === "object" && !Array.isArray(s.stars)))) return false;
+  return [MASTERY, ENGAGE].every(k => keys[k] === undefined || !!heal(k, parse(keys[k])));
+}
 /** Puts a whole copy in the place of what is there now (which becomes a copy itself first). The page must be loaded again afterwards. */
 async function putBack(c: Copy, mine = false): Promise<boolean> {
-  if (closed || !whole(c.keys[SAVE] ?? null) || !claim()) return false;
-  const before = take(); drop(RESERVE); drop(BEST + who());
-  for (const k of names()) if (plain(k)) drop(k);
-  if (!mine && (c.kid ?? "") !== (kid() ?? "")) setKid(who(), c.kid ?? "");
-  for (const [n, v] of Object.entries(c.keys)) if (plain(key(n)) && typeof v === "string") lay(key(n), v); // what does not fit goes to the second room by itself
+  if (closed || !restorable(c.keys) || !claim()) return false;
+  const before = take(), id = who(), s = side();
+  const nextKid = mine ? kid(id) : c.kid ?? "";
+  const entries = new Map<string,string | null>([[BEST + id,null],[BOTH + id,null]]);
+  for (const k of names()) if (plain(k)) entries.set(k,null);
+  if (!mine && nextKid !== (kid(id) ?? "")) entries.set(...kidEntry(id,nextKid!));
+  for (const [n,v] of Object.entries(c.keys)) if (plain(key(n))) entries.set(key(n),v);
   window.clearTimeout(timer); timer = 0; closed = true;
-  if (before) await tx("readwrite", (o) => { for (const n of ["last", "now"]) o.delete(`${side()}|${n}`); o.delete(`${side()}|${dayOf(before.at)}`); archive(o, before); }); return true;
+  const ok = await bundle(entries, { kid: nextKid, archive(o) {
+    for (const n of ["last", "now"]) o.delete(s + "|" + n);
+    if (before) { o.delete(s + "|" + dayOf(before.at)); archive(o,before,id); }
+  } });
+  if (!ok && !old) { closed = false; later(); }
+  return ok;
 }
 export async function useCopy(id: string): Promise<boolean> { const c = await get(id); return !!c && putBack(c); }
 
@@ -221,7 +252,7 @@ export async function giveFile(): Promise<"shared" | "saved" | ""> {
 export async function readFile(f: Blob): Promise<{ info: CopyInfo; use: () => Promise<boolean> } | null> {
   if (f.size > 8e6) return null;
   try {
-    const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !whole(o.keys[SAVE] ?? null) || (o.keys[MASTERY] !== undefined && !whole(o.keys[MASTERY]))) return null;
+    const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !restorable(o.keys)) return null;
     const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys }, i = info("file", c); return i && { info: i, use: () => putBack(c, true) };
   } catch { return null; }
 }
@@ -230,7 +261,14 @@ export function stay(): void { try { if (!/firefox/i.test(navigator.userAgent)) 
 if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !closed) window.setTimeout(() => void copyNow(), 0); });
 // ---- two windows ----------------------------------------------------------------------------------------------
 // The last window that has written to a game owns it. A window looks before EVERY write, so nothing depends on a message arriving in time, nor on where the entry lies (small or big store).
-const me = Math.random().toString(36).slice(2).padEnd(8, "0").slice(0, 8); // always as long, so it can be changed in a full store
+// A tab may open AFTER the first claim but BEFORE another write by the
+// same writer. Overflow edits have no storage event, so version each claim.
+// Keep the marker the same size even at quota, independent of gameplay RNG.
+let me = "";
+function revision(): string {
+  const n = globalThis.crypto?.getRandomValues?.(new Uint32Array(1))[0] ?? Math.floor(Math.random() * 2 ** 32);
+  return n.toString(16).padStart(8, "0");
+}
 const idOf = (k: string): number => (/^p[2-9]:/.test(k) ? Number(k[1]) : 1);
 const plainAny = (k: string): boolean => plain(k, idOf(k)) !== "" || k.endsWith(ERASED);
 let old = false, seen: { id: number; is: string | null } | null = null, touched = -1e9, radio: BroadcastChannel | null = null, heard = "";
@@ -247,10 +285,9 @@ function stale(): void {
 function claim(): boolean {
   if (typeof window === "undefined") return true;
   if (old) return false; if (overtaken()) { stale(); return false; }
-  if (owner() !== me) {
-    const L = store(), k = WIN + who(); try { L?.setItem(k, me); } catch { try { L?.removeItem(RESERVE); L?.setItem(k, me); } catch { /* full: the others only hear it */ } }
-    try { radio?.postMessage(`${who()}.${me}`); } catch { /* */ }
-  }
+  me = revision();
+  const L = store(), k = WIN + who(); try { L?.setItem(k, me); } catch { try { L?.removeItem(RESERVE); L?.setItem(k, me); } catch { /* full: the others only hear it */ } }
+  try { radio?.postMessage(`${who()}.${me}`); } catch { /* */ }
   return true;
 }
 if (typeof window !== "undefined") {

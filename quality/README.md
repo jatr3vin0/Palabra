@@ -25,7 +25,7 @@ Useful: `--plan` only shows what would run. `--only game-calle-*,keep` runs a fe
 
 ## What QUICK chooses
 
-`quality/areas.mjs` says which file belongs to which part of the program. QUICK runs the checks of the changed parts. When something shared was changed (the engine, building and offline) or a file belongs to no part, it runs everything of QUICK, all 55 games at levels 1 and 10 (one upright, the next sideways), and the eight roads that broke most often. Then FULL is needed before joining; the report says so.
+`quality/areas.mjs` says which file belongs to which part of the program. QUICK runs the checks of the changed parts. When something shared was changed (the engine, building and offline) or a file belongs to no part, it runs everything of QUICK, all 55 games at all ten levels with additional probes at 1, 5 and 10 (one upright, the next sideways), and the eight roads that broke most often. Then FULL is needed before joining; the report says so.
 
 ## Why green can be believed
 
@@ -66,3 +66,11 @@ A test must not learn from the program what is right. The number of the games co
 - It does not know if a game is fun or a picture beautiful. H04 and H06.
 - It listens to recordings with a sound model that hears missing vowels and wrong words. It does not hear a cold or strange voice. H03. New recordings need the F5 machine (`docs/VOICE.md`); GitHub only checks that each file is one that was listened to.
 - The simulated children are honest and patient. Real ones are not always.
+
+## Independent engineering checks
+
+`independent-storage`, `independent-players`, `independent-journeys` and `independent-update` use synthetic profiles in both browser engines. Missing browser coverage is incomplete. The deep probes `independent-runner`, `independent-delivery` and `independent-reward` challenge the runner with disposable bad results and site copies. Use `node quality/run.mjs full --only independent-*` to select all seven. The frame simulator advances the actual loading cover before sending input. Keep the game transcript intact when investigating. A normal win, a controller win and a blind test are separate cases.
+
+QUICK exercises normal play at every level of a selected shared game and the additional stress, wrong, blind and controller cases at levels 1, 5 and 10. The shared pack and picture preparation affect all games. An unavailable comparison base also widens selection. `sim-journey` checks eight simulated days across all 27 profile/model pairs, including the first weekly road change. The full-year simulation remains in DEEP.
+
+`--site` compares the served files to a separate production build from the checkout. It may build that reference once. It leaves the supplied folder alone. A changed source, changed expectations or a mutated site during execution prevents new results from being cached.

@@ -6,11 +6,14 @@ cd "$(dirname "$0")/.."
 if command -v bunx >/dev/null 2>&1; then RUN="bunx"; else RUN="npx --no-install"; fi
 # The standard: every word has a picture and a spoken clip (docs/VOICE.md). Fails the build otherwise.
 if command -v bun >/dev/null 2>&1; then bun scripts/check-words.ts; else echo "(bun not found: skipping the word check)"; fi
-$RUN vite build -c vite.quest.config.ts
-mv dist-quest/quest.html dist-quest/index.html
-cp -r public/voice-clips public/icons public/hero public/pictos public/sfx public/music public/favicon.png dist-quest/
+# Verification builds stay separate from the supplied --site artifact.
+D=dist-quest
+if [[ ${1:-} == --quality ]]; then D=$(mktemp -d .quality/build-XXXXXXXX); fi
+$RUN vite build -c vite.quest.config.ts --outDir "$D"
+mv "$D/quest.html" "$D/index.html"
+cp -r public/voice-clips public/icons public/hero public/pictos public/sfx public/music public/favicon.png "$D/"
 # Cloudflare Pages: long cache for the hashed bundle and the (immutable, hash-named) voice clips; always-fresh html + manifest
-cat > dist-quest/_headers <<'H'
+cat > "$D/_headers" <<'H'
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 /voice-clips/manifest.json
@@ -32,5 +35,5 @@ cat > dist-quest/_headers <<'H'
   Cache-Control: no-cache
 H
 # The app on the home screen, also without signal (scripts/pwa): only this build has it, not the private link and not the test builds.
-bash scripts/pwa/add.sh dist-quest
-echo "built dist-quest: $(find dist-quest -type f | wc -l) files, $(du -sh dist-quest | cut -f1)"
+bash scripts/pwa/add.sh "$D"
+echo "built $D: $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"

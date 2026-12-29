@@ -317,7 +317,11 @@
    "road-39-p",
    "road-39-l",
    "road-40-p",
-   "road-40-l"
+   "road-40-l",
+   "independent-storage",
+   "independent-players",
+   "independent-journeys",
+   "independent-update"
   ],
   "deep": [
    "w2-margins-outer",
@@ -327,7 +331,10 @@
    "family-year-B",
    "family-year-C",
    "wild-fingers",
-   "road-monkey"
+   "road-monkey",
+   "independent-runner",
+   "independent-delivery",
+   "independent-reward"
   ]
  },
  "cases": {
@@ -488,7 +495,7 @@
   "pwa": 9,
   "registry": 2126,
   "result-screen": 24,
-  "rewards-join": 39,
+  "rewards-join": 18,
   "rewards-pages": 24,
   "rewards-w4b": 10010,
   "road-1-l": 1,
@@ -577,7 +584,7 @@
   "screens-l": 85,
   "self-test-logic": 15,
   "self-test-pages": 7,
-  "self-test-runner": 29,
+  "self-test-runner": 28,
   "self-test-w4": 7,
   "signs": 4556,
   "silent-lesson": 14,
@@ -585,7 +592,7 @@
   "sim-engine": 9,
   "sim-family": 40,
   "sim-guess": 14,
-  "sim-journey": 1,
+  "sim-journey": 27,
   "sim-scenarios": 6,
   "sim-srs": 20,
   "slow-pictures": 3,
@@ -638,7 +645,14 @@
   "w4-turned": 35,
   "way-out": 330,
   "wire-retry": 3,
-  "words": 5000
+  "words": 5000,
+  "independent-delivery": 9,
+  "independent-journeys": 12,
+  "independent-players": 8,
+  "independent-reward": 2,
+  "independent-runner": 17,
+  "independent-storage": 32,
+  "independent-update": 14
  },
  "seconds": {
   "after-the-end": 2,

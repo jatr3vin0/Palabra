@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { settled } from "./box";
 import { Card } from "./Card";
 import { Pic } from "./PicView";
+import { T } from "./spoken";
 import { say } from "./Told";
 import { pictureOf } from "./words";
 import { copies, copyNow, giveFile, readFile, useCopy as goBack, type CopyInfo } from "./keep";
@@ -30,7 +31,7 @@ export function KeepPanel({ onClose }: { onClose: () => void }) {
         <div className="mt-3 rounded-2xl bg-slate-50 p-3"><What c={ask.info} /></div>
         <div className="mt-3 text-[22px] font-bold text-slate-600">Lo de ahora también se guarda.</div>
         <div className="mt-4 flex justify-center gap-4">
-          <button className={B1} data-keep="yes" onClick={() => { void ask.go().then((ok) => { if (ok) void settled().then(() => window.location.reload()); else { setAsk(null); tell("Ese archivo no es de Palabra."); } }); }}>Sí</button>
+          <button className={B1} data-keep="yes" onClick={() => { void ask.go().then((ok) => { if (ok) void settled().then(() => window.location.reload()); else { setAsk(null); tell(T.noRoom); } }); }}>Sí</button>
           <button className={B2} onClick={() => setAsk(null)}>No</button>
         </div>
       </Card>

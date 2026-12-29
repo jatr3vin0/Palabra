@@ -187,6 +187,20 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       if (inspectObjects) window.objectPainted();
     };
     if (inspectObjects) await window.objectSetup();
+    // Simulated sessions stop the engine's RAF. Advance the real loading
+    // cover too, before pressing keys. Let pending pictures arrive. The
+    // family simulator owns its clock, including setTimeout and RAF.
+    for (let n = 0; engine.gate && !engine.gate.open; n++) {
+      if (n > 2000 || q.session() !== c) throw Error("Game did not finish loading " + id);
+      if (realtime) await new Promise(requestAnimationFrame);
+      else {
+        engine.paint(performance.now());
+        if (engine.gate && !engine.gate.open && engine.gate.frames >= 3) {
+          if (window.fam?.run) await window.fam.run(32);
+          else await new Promise(resolve => setTimeout(resolve, 16));
+        }
+      }
+    }
     draw();
     let expected;
     let penalties = 0,

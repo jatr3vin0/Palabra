@@ -24,7 +24,7 @@ B033	campfire FY14 FY25	Who loses a road begins again at its first step, or the 
 B040	w4-4 w4-5 FY16 road-download	An update that arrives half, or an old program over a newer save: a dark page	dark-page updates pwa w4-network	
 B041	w4-16 w4-S3 FY23 FY31 FY32 FY38 portraits	Without signal or on a slow line a picture, word or page is missing, or the written word gives the answer away	no-signal-* slow-pictures w4-network	
 B042	w4-24 WC:sizes	Playing long fills the memory or gets slow	memory w4-performance H06	
-B050	pads-cover-answers notices-cover-answers bursts-over-hero glow-copies calle-docks village-counter-covers FY47 FY58 FY61 WC:eye armor-flash-late long-words-small	A button, notice, plate, light or finger lies over an answer	plates-long-* w2-margins w2-notices w2-guard-frame w2-glow w2-plate-touch plates-* hud-full w3-town self-test-pages	
+B050	pads-cover-answers notices-cover-answers bursts-over-hero glow-copies calle-docks village-counter-covers FY47 FY58 FY61 WC:eye long-words-small	A button, notice, plate, light or finger lies over an answer	plates-long-* w2-margins w2-notices w2-guard-frame w2-glow w2-plate-touch plates-* hud-full w3-town self-test-pages	
 B051	access small-screens settings-words help-card loss-meter FY40 FY45 FY36 help-page-too-high	A button or text is outside the screen, too small, or cannot be touched on some phone	help-fits hud-full way-out turn-black w4-turned w3-title w3-navigation result-screen w2-long-card self-test-pages	The phone link is opened by hand: H05
 B052	short-taps ghost-tap w1-* same-minute FY12 FY18 WC:thumb	A quick, double or long touch is lost, counts twice, or acts on the page behind	w3-stress w2-staged-tap w2-plate-touch first-minutes wild-fingers	
 B053	FY39	The board is black for an instant when the phone is turned	turn-black w4-turned	
@@ -35,3 +35,13 @@ B062	eye-button-invisible	A thing that must be found cannot be seen	screens-* w3
 B070	FY2 FY3 FY4 FY5 FY13 FY26 FY27 FY28 FY29 FY30 WC:roads road-2-landing road-28-lane	On a road a child is held for good, or falls back again and again	road-*-p road-*-l road-monkey family-year-*	
 B071	road-33-upper-figure village-target	A figure or thing on a road or in a village stands wrongly or is asked wrongly	w3-road w3-movement w3-town H04	
 B080	blind-check-* W4-C* check-in-no-list w1-0 tests-deaf WC:again unguarded-repair	A test that is always green: it cannot turn red, is in no list, looks at nothing, or hears nothing	self-test-runner self-test-logic self-test-pages self-test-w4 registry inventory	
+B090	armor-flash-late	The last armor charge disappeared before feedback	w2-guard-frame w2-road-guard w2-notices	W2-29
+B091	overflow-revision invalid-file half-commit tx-timeout	A stale tab replaced overflow data, empty files displaced progress, failed events wrote partial data and transaction timers survived	independent-storage	Engineering A
+B092	departed-voice covered-keys	Reward speech or hardware input reached the wrong activity	independent-journeys	Engineering A
+B093	broken-shell	A temporary HTML response replaced a usable offline game	independent-update	Engineering A
+B094	case-identity stale-site shared-selector silent-journey	Wrong, stale or missing checks counted as success	independent-runner independent-delivery independent-reward sim-journey w3-stress rewards-join	Engineering A
+B095	blocked-db restore-quota partial-journal	Database denial hid progress, interrupted rewards split and failed imports appeared successful	independent-storage	Engineering A round 2
+B096	late-player-selection	A dismissed animal could change players later	independent-players	Engineering A round 2
+B097	error-media	HTML was kept as a recording, manifest or picture	independent-update	Engineering A round 2
+B098	substituted-case mixed-deployment	A wrong lane and mismatched cache identifiers passed	independent-runner independent-delivery	Engineering A round 2
+B099	paused-simulator	A stopped frame clock kept the loading cover closed when simulated play sent its first key	independent-runner independent-journeys	Engineering A round 2

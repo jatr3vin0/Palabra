@@ -763,3 +763,7 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 - Voices: the 2,067 lines of this batch are recorded, checked and installed (24 Dec); the work is committed and on the private link.
 
 **El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
+
+### Independent engineering branch, 29 December 2026
+
+The proposed save, input and offline changes are described in [Engineering A](ENGINEERING-A.md). Keep the two quality proposals separate for review. When taking the loading guard, also take the simulator change in scripts/qa/game-contract.cjs, which advances the loading cover with the frame clock stopped. Claude owns integration and release acceptance.
