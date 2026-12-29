@@ -5,7 +5,7 @@
  * Family/class leagues need profiles + sync (deferred, docs/DESIGN-ENGAGEMENT.md).
  */
 import { CFG } from "./config";
-import { E, dayKey, now, saveEngage, seeded, track, weekKey, type Ghost, type League } from "./state";
+import { E, dayKey, now, rules, saveEngage, seeded, track, weekKey, type Ghost, type League } from "./state";
 
 export const NAMES = ["Tomás", "Lucía", "Mateo", "Inés", "Diego", "Clara", "Pablo", "Rosa", "Andrés", "Elena", "Jorge", "Marta", "Samuel", "Julia", "Gabriel", "Ana", "David", "Sara", "Isaac", "Noemí", "Simón", "Lidia", "Rubén", "Esther", "Daniel", "Abigail", "Marcos", "Rebeca", "Felipe", "Débora"];
 
@@ -84,7 +84,7 @@ export function view(t = now()): View {
     tier: CFG.league.tiers[l.tier], podium: rows.slice(0, 3), ahead, me, behind, rank: i === last ? null : i + 1, size: rows.length,
     rival: rival ? { name: rival.name, gap: Math.abs(rival.pts - me.pts), ahead: rival.pts > me.pts } : null,
     improve: prev > 0 ? Math.round(((e.weekPts.pts - prev) / prev) * 100) : null,
-    toPass: i > 0 ? rows[i - 1].pts - me.pts + 1 : null, ghosts: e.parent.ghosts,
+    toPass: i > 0 ? rows[i - 1].pts - me.pts + 1 : null, ghosts: rules().ghosts,
   };
 }
 

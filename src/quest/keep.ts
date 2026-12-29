@@ -9,7 +9,7 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { drop, fill, lay, look, names, note, RESERVE, rules, tx } from "./box";
+import { drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
 import { expected, key, kid, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
 
@@ -39,7 +39,32 @@ let closed = false;
 // ---- writing ---------------------------------------------------------------------------------------------------
 /** Writes one key (box.ts finds the room). False: nothing was written; another window has gone on with this game, or it was just erased. */
 export function put(k: string, v: unknown): boolean {
+  if (group) { group.set(k, JSON.stringify(v)); return true; }
   if (closed || !claim()) return false; const ok = lay(key(k), JSON.stringify(v)); if (ok) later(); return ok;
+}
+/**
+ * WHAT BELONGS TO ONE EVENT is written completely or not at all: a won road is a step on the way, coins, a star AND a chest, and those lie in two entries; the phone may die between them.
+ * First a note with both, then the entries, then the note goes. A note still there at the next start is carried out, but only on the very entries it was written for: whatever has been played since stands.
+ */
+const BOTH = "familia.both"; let group: Map<string, string> | null = null;
+export function atomic(f: () => void): void {
+  if (group) return f();
+  const g = (group = new Map<string, string>());
+  try { f(); } finally {
+    group = null;
+    if (g.size && !closed && claim()) {
+      const L = store(), n = BOTH + who(); let noted = false;
+      if (g.size > 1) try { L?.setItem(n, JSON.stringify([...g].map(([k, v]) => [k, mark(look(key(k))), v]))); noted = true; } catch { /* no room for the note: then as before, one after the other */ }
+      let ok = true; for (const [k, v] of g) ok = lay(key(k), v) && ok;
+      if (noted) try { L?.removeItem(n); } catch { /* */ }
+      if (ok) later();
+    }
+  }
+}
+function finish(id: number): void {
+  const n = BOTH + id, raw = look(n); if (raw === null) return;
+  const l = parse(raw); if (Array.isArray(l) && look(key(ERASED, id)) === null && l.every((e) => Array.isArray(e) && typeof e[0] === "string" && typeof e[2] === "string" && plain(key(e[0], id), id) && [e[1], mark(e[2])].includes(mark(look(key(e[0], id)))))) for (const [k, , v] of l as string[][]) lay(key(k, id), v);
+  drop(n);
 }
 let timer = 0, last = 0;
 function later(): void { if (typeof window === "undefined" || timer) return; timer = window.setTimeout(() => void copyNow(), Math.max(4000, 30000 - (Date.now() - last))); }
@@ -100,6 +125,7 @@ export async function recover(anyway = false): Promise<Found> {
     if (f.more) { rereadWho(); back.push("more"); }
     for (const id of ids) { const his = [...f.beside].filter(([k]) => plain(k, id)); const c = his.length ? take(id) : null; if (c) { for (const [k, v] of his) c.keys[plain(k, id)] = v; await aside(id, c); } }
   }
+  if (sure || said !== "used") for (const id of ids) finish(id);
   if (L) reserve(L);
   const blind = look(BLIND) !== null, wiped = look(key(SAVE, 1)) === null; let all = sure || (somebody && said !== "used"); // `wiped`: seen before anybody comes back
   for (const id of ids) if (id === 1 || wiped || blind || expected(id)) { const r = await recoverOne(id, blind || fellBack(id), sure ? 8000 : 50); back.push(...r.back); all &&= r.sure; } // where there never was a player the other store is not even opened

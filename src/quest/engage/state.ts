@@ -3,10 +3,10 @@
  * Plus the append-only event log (counts and ids only — never free text, never location).
  */
 import type { Grant } from "./rewards";
-import { drop, look } from "../box";
+import { drop, lay, look } from "../box";
 import { heal, parse } from "../heal";
 import { put } from "../keep";
-import { key } from "../players";
+import { key, players } from "../players";
 import { CFG } from "./config";
 
 export type WordX = {
@@ -24,7 +24,13 @@ export type WordX = {
 };
 export type Visitor = { id: string; seed: number; at: number; tgt?: string } | null;
 export type Engage = {
+  // WHAT IS OWED stands in the same entry, and is written in the same moment, as the reason for it (the full bar of miles, the first clear, the day's gift). So it is never lost and never given twice,
+  // whenever the phone dies: chests wait in `pendingChests`; armor and gift coins are counted here (…Due) and, in the entry they go to, what of them has been handed over (…Got in the save). worker 4, 29 Dec 2026
   pendingChests?: Extract<Grant, { type: "chest" }>[];
+  gearDue?: number;
+  coinsDue?: number;
+  time?: { day: string; sec: number };   // played today, in games and on roads (the parents' daily limit)
+  visits?: [day: string, weeks: number, week: string][]; // the days that had their gift, with the weeks in a row on that day
   revealed?: Grant[];
   v: 1;
   words: Record<string, WordX>;
@@ -79,6 +85,24 @@ export function E(): Engage {
   const raw = look(key(KEY)), h = raw ? heal(KEY, parse(raw)) : null, o = h ? (h.v as Partial<Engage>) : null;
   return (st = o ? { ...fresh(), ...o, v: 1, parent: { ...fresh().parent, ...(o.parent ?? {}) } } : fresh());
 }
+/**
+ * WHAT THE PARENTS HAVE SET BELONGS TO THE PHONE, like their PIN: a child who begins as another player has not left the rules behind. (Until now every player had his own: a new one was free of the limit.)
+ * The first time it is taken from what stood with the players, the strictest of each. The players' own entries keep a copy, so an older version of the game still finds it.
+ */
+export type Rules = { competition: boolean; ghosts: boolean; limitMin: number | null };
+const RULES = "familia.rules";
+export function rules(): Rules {
+  const own = parse(look(RULES) ?? "") as Partial<Rules> | null;
+  if (own && typeof own === "object" && !Array.isArray(own)) return { competition: own.competition !== false, ghosts: own.ghosts !== false, limitMin: typeof own.limitMin === "number" && own.limitMin > 0 ? own.limitMin : null };
+  const out: Rules = { competition: E().parent.competition, ghosts: E().parent.ghosts, limitMin: E().parent.limitMin };
+  for (const p of players()) {
+    const o = (parse(look(key(KEY, p.id)) ?? "") as Partial<Engage> | null)?.parent; if (!o || typeof o !== "object") continue;
+    if (o.competition === false) out.competition = false; if (o.ghosts === false) out.ghosts = false;
+    if (typeof o.limitMin === "number" && o.limitMin > 0) out.limitMin = Math.min(o.limitMin, out.limitMin ?? Infinity);
+  }
+  return out;
+}
+export function setRules(r: Partial<Rules>): void { const n = { ...rules(), ...r }; lay(RULES, JSON.stringify(n)); Object.assign(E().parent, n); saveEngage(); }
 let timer: ReturnType<typeof setTimeout> | null = null;
 export function saveEngage(): void {
   if (timer) return;

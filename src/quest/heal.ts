@@ -55,7 +55,7 @@ function save(o: O, from?: O): boolean {
   for (const k of ["stops", "cleared", "lv", "heard", "told", "mstars", "fell"]) m.parts(k, false, pos);
   for (const k of ["lines", "vdone", "exams", "bag"]) m.parts(k, true, str);
   m.parts("villages", false, (v) => Array.isArray(v) && v.every(str));
-  for (const k of ["day", "newDay"]) m.fix(k, str); for (const k of ["chests", "streak", "pn", "basics"]) m.count(k);
+  for (const k of ["day", "newDay"]) m.fix(k, str); for (const k of ["chests", "streak", "pn", "basics", "gearGot", "coinsGot"]) m.count(k);
   m.fix("muted", yes, false); for (const k of ["music", "slow"]) m.fix(k, yes); m.fix("pad", (v) => v === "stick" || v === "arrows");
   m.fix("camp", (v) => obj(v) && ["k", "n", "t", "left"].every((k) => pos(v[k])));
   return m.hurt;
@@ -113,7 +113,7 @@ function engage(o: O, from?: O): boolean {
     l.fix("lastResult", (v) => obj(v) && num(v.rank) && num(v.tier)); m.hurt ||= l.hurt;
   }
   m.parts("pendingChests", true, (v) => obj(v) && v.type === "chest" && str(v.kind)); m.parts("revealed", true, (v) => obj(v) && str(v.type));
-  m.count("gearOwed");
+  for (const k of ["gearDue", "coinsDue"]) m.count(k); m.fix("time", (v) => obj(v) && str(v.day) && pos(v.sec)); m.parts("visits", true, (v) => Array.isArray(v) && str(v[0]) && pos(v[1]) && str(v[2]));
   return m.hurt;
 }
 

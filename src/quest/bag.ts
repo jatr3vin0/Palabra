@@ -3,7 +3,7 @@
  * It helps PLAY only, like the armor (never a better learning score, and an exam neither takes nor eats anything).
  */
 import { finePerks, type Perks } from "./armor";
-import { S, commit } from "./store";
+import { atFirstAnswer, S, commit } from "./store";
 
 export type Food = { id: "pan" | "miel" | "queso"; say: string; en: string; icon: string; cost: number; gives: "lives" | "hints" | "shield"; pic: string };
 export const FOODS: Food[] = [
@@ -31,14 +31,14 @@ export const comeback = (id: string, win: boolean): void => {
   const f = (S().fell ??= {});
   if (win) delete f[id]; else f[id] = Math.min(id.startsWith("camino-") ? 3 : 2, (f[id] ?? 0) + 1);
 };
-/** The strength for the play that starts now: the armor and whatever is in the bag. The bag is empty afterwards. */
+/** The strength for the play that starts now: the armor and whatever is in the bag. The bag is emptied with the first answer (or the end): a game that only opened has eaten nothing. */
 export function playPerks(id = ""): Perks {
   const p = finePerks(), s = S(), n = (s.pn = (s.pn ?? 0) + 1);
   for (const k of ["lives", "hints", "shield", "revive"] as const) { const v = p[k], f = v % 1; p[k] = Math.floor(v) + (Math.floor((n + 1) * f) > Math.floor(n * f) ? 1 : 0); }
   eaten = FOODS.filter((f) => inBag(f.id));
   for (const f of eaten) p[f.gives] += 1;
   if (id) p.lives += helping(id);
-  if (eaten.length) s.bag = [];
+  const now = eaten.map((f) => f.id); atFirstAnswer(now.length ? () => { const b = S(); b.bag = (b.bag ?? []).filter((f) => !now.includes(f as Food["id"])); commit(); } : null);
   commit();
   return p;
 }

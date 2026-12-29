@@ -25,7 +25,12 @@ export function setRng(f: () => number): void { rng = f; }
 let poolOf: () => string[] = () => [];
 /** The ids of every unlocked word (the director wires this to the store). */
 export function setPoolProvider(f: () => string[]): void { poolOf = f; }
-export const goldenActive = (t = now()): boolean => E().goldenUntil > t;
+/** Never longer than one golden hour lasts: one that began while the phone's clock ran a year ahead is over when the clock is right again. */
+export const goldenActive = (t = now()): boolean => { const left = E().goldenUntil - t; return left > 0 && left <= CFG.goldenHour.seconds * 1000; };
+/** A chest he has earned: it waits in the saved entry until he has opened it, whatever happens to the game he is in. */
+export function owe(g: Extract<Grant, { type: "chest" }>, before = false): void { const e = E(), l = (e.pendingChests ??= []); if (l.length < 12) { if (before && !e.revealed) l.unshift(g); else l.push(g); } }
+/** A piece of armor he has earned; the app hands it over at the forge (QuestApp giveGear). */
+export const oweGear = (): void => { const e = E(); e.gearDue = (e.gearDue ?? 0) + 1; };
 const RANK: Record<Rarity, number> = { common: 0, rare: 1, golden: 2 };
 
 /** Add a card to the album; a duplicate becomes ink (so nothing is ever worthless). */
@@ -73,7 +78,7 @@ export function openChest(kind: "milestone" | "camp" | "daily" | "first", t = no
   if (kind === "first") { card("common", "first-chest"); }
   else if (r < C.common) card("common", "chest-common");
   else if (r < C.common + C.rare) card("rare", "chest-rare");
-  else if (r < C.common + C.rare + C.gear) out.push({ type: "gear", reason: "chest-gear" });
+  else if (r < C.common + C.rare + C.gear) { oweGear(); out.push({ type: "gear", reason: "chest-gear" }); }
   else { e.goldenUntil = t + CFG.goldenHour.seconds * 1000; out.push({ type: "golden", seconds: CFG.goldenHour.seconds, reason: "chest-golden" }); card("rare", "chest-golden"); }
   saveEngage();
   return out;
@@ -101,7 +106,8 @@ export function addMiles(n: number, reason: string): Grant[] {
   if (n <= 0) return out;
   e.miles += n; e.milesTotal += n;
   out.push({ type: "miles", n, reason });
-  while (e.miles >= CFG.miles.campBar) { e.miles -= CFG.miles.campBar; out.push({ type: "chest", kind: "camp", reason: "camp-bar" }); }
+  const bars = Math.floor(e.miles / CFG.miles.campBar); e.miles -= bars * CFG.miles.campBar;
+  for (let i = 0; i < Math.min(bars, 12); i++) { const g = { type: "chest", kind: "camp", reason: "camp-bar" } as const; owe(g); out.push(g); }
   saveEngage();
   return out;
 }

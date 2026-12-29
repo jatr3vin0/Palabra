@@ -2,7 +2,7 @@
  * Glue between the running game (engine.ts Session, QuestApp) and the engagement director. Keeps the games and the UI decoupled:
  * the session reports each answer here; the UI subscribes to the grants (cards, miles…) and animates them (cue first, then reveal).
  */
-import { pool, route } from "../store";
+import { firstAnswer, pool, route } from "../store";
 import { STATIONS, STATION_COUNT } from "../stations";
 import { init, endSession, reportMilestone, reportWordUse, startSession, setProgress, type Summary, type SessionInfo, type WordUseOpts } from "./director";
 import type { Grant } from "./rewards";
@@ -40,7 +40,7 @@ export function beginGame(game: string, isExam: boolean): SessionInfo {
 }
 /** Called by Session.answer for every scored or first-meeting word. */
 export function onAnswer(wordId: string, correct: boolean, o: WordUseOpts): void {
-  engageInit();
+  engageInit(); if (!o.meet) firstAnswer();
   const r = reportWordUse(wordId, correct, { ...o, exam: o.exam ?? exam });
   if (r.grants.length || r.change) for (const f of listeners) f(r.grants, r.change);
 }
@@ -54,6 +54,7 @@ function closestSet(): number | null {
   return best;
 }
 export function finishGame(o: { game: string; level: number; win: boolean; stars: number; score: number; goal?: number; progress?: number }): { milestones: Grant[]; summary: Summary } {
+  firstAnswer();
   const milestones = reportMilestone({ kind: "level_complete", game: o.game, level: o.level, score: o.score, win: o.win, stars: o.stars });
   const left = o.goal != null && o.progress != null ? Math.max(0, o.goal - o.progress) : null;
   const summary = endSession({ stationGo: null /* the road opens by winning games, not by counting words (loop.ts) */, setStation: closestSet(), remaining: !o.win && left != null ? left : null });

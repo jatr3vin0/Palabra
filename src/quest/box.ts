@@ -73,7 +73,7 @@ const queued = new Set<string>();
 /** Everything that lies in the second room has been read in this visit: only then may something there be written over without a look at it. */
 let read = false;
 /** Short and good enough to tell two entries apart. */
-const mark = (s: string | null): string => { if (s === null) return ""; let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; } return `${s.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`; };
+export const mark = (s: string | null): string => { if (s === null) return ""; let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; } return `${s.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`; };
 /** Whose game an entry belongs to (keep.ts sets it): what an erased game left behind is never used again. And whether this window may still write. */
 let kidOf: (k: string) => string | undefined = () => undefined, may: (k: string) => boolean = () => true;
 export function rules(kid: typeof kidOf, ok: typeof may): void { kidOf = kid; may = ok; }

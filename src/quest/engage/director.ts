@@ -6,7 +6,7 @@
 import { CFG } from "./config";
 import { E, dayKey, now, saveEngage, track } from "./state";
 import { derive, seen, use, rarityOf, countAtLeast, type Change } from "./mastery";
-import { addMiles, collect, goldenActive, maybeDrop, milesToChest, openChest, rollGoldenHour, setPoolProvider, type Grant } from "./rewards";
+import { addMiles, collect, goldenActive, maybeDrop, milesToChest, openChest, owe, oweGear, rollGoldenHour, setPoolProvider, type Grant } from "./rewards";
 import { featured, isFeatured, noteLearned, wordOfDay, wordOfDayDone } from "./daily";
 import { checkTitles, earn, ensureLeague, view } from "./league";
 import { maybeVisitor, type VisitorId } from "./surprise";
@@ -17,15 +17,28 @@ export type HookType = "chest_almost" | "almost_set" | "rival_close" | "next_sto
 export type Hook = { type: HookType; n: number };
 export type SessionInfo = { golden: Grant | null; visitor: VisitorId | null; featured: boolean; rival: { name: string; gap: number; ahead: boolean } | null; wod: string | null; warmUntil: number };
 
-let ctx = { game: "", available: [] as string[], exam: false, start: 0, featured: false, grants: [] as Grant[], pts: 0, changes: [] as Change[], rank0: null as number | null, chestGiven: false };
+let ctx = { game: "", available: [] as string[], exam: false, start: 0, featured: false, grants: [] as Grant[], pts: 0, changes: [] as Change[], rank0: null as number | null, chestGiven: false, tick: 0, sec: 0 };
+
+/** The time he really plays: from answer to answer, a pause counts one minute at most (the phone may lie in a pocket for hours in the middle of a game). */
+function pass(t: number): void {
+  if (!ctx.tick) return; const s = Math.max(0, Math.min(60, (t - ctx.tick) / 1000)), e = E(), day = dayKey(t); ctx.tick = t; ctx.sec += s;
+  e.time = { day, sec: (e.time?.day === day ? e.time.sec : 0) + s };
+}
+/** Called every 20 seconds while he plays and looks at the glass: a long run without a question counts too. */
+export const playing = (t = now()): void => pass(t);
+/** He has left a game or a road before its end: the minutes count all the same. */
+export function leaveSession(t = now()): void {
+  if (!ctx.tick) return; pass(t); ctx.tick = 0; track("session-end", ctx.game, ctx.grants.length, Math.round(ctx.sec)); saveEngage();
+}
 
 /** Wire the director to the live word pool (the store) once at app start. */
 export function init(pool: () => string[]): void { setPoolProvider(pool); }
 
 export function startSession(game: string, o: { exam?: boolean; available: string[]; pool: string[] }, t = now()): SessionInfo {
   const e = E();
+  leaveSession(t);
   ensureLeague(t);
-  ctx = { game, available: o.available, exam: !!o.exam, start: t, featured: isFeatured(game, o.available), grants: [], pts: 0, changes: [], rank0: view(t).rank, chestGiven: false };
+  ctx = { game, available: o.available, exam: !!o.exam, start: t, featured: isFeatured(game, o.available), grants: [], pts: 0, changes: [], rank0: view(t).rank, chestGiven: false, tick: t, sec: 0 };
   track("session", game, o.exam ? "exam" : "play");
   // the very first minute: no ambush (the word picker reads warmUntil)
   const golden = o.exam ? null : rollGoldenHour(t);
@@ -45,6 +58,7 @@ export type WordUseOpts = { game: string; assisted?: boolean; exam?: boolean; me
 export function reportWordUse(wordId: string, correct: boolean, o: WordUseOpts, t = now()): { grants: Grant[]; change: Change | null } {
   const grants: Grant[] = [];
   let change: Change | null = null;
+  pass(t);
   if (o.meet) { change = seen(wordId); track("meet", wordId); }
   else {
     if (o.assisted) { track("assisted", wordId); return { grants, change }; }   // a hint changes nothing
@@ -89,6 +103,7 @@ function checkSet(wordId: string): Grant[] | null {
   e.setsDone.push(id); e.badges.push(id);
   ctx.pts += earn("set", 1);
   track("set", id);
+  oweGear();
   return [...addMiles(30, "set"), { type: "gear", reason: "set-complete" } as Grant];
 }
 
@@ -107,7 +122,8 @@ export function reportMilestone(m: Milestone, t = now()): Grant[] {
   const wantChest = (firstClear || (pb && m.win)) && !ctx.chestGiven;
   if (wantChest) {
     ctx.chestGiven = true;
-    out.unshift({ type: "chest", kind: e.chestsOpened === 0 ? "first" : "milestone", reason: firstClear ? "first-clear" : "personal-best" });
+    const g = { type: "chest", kind: e.chestsOpened === 0 ? "first" : "milestone", reason: firstClear ? "first-clear" : "personal-best" } as const;
+    owe(g, true); out.unshift(g);
   }
   saveEngage();
   ctx.grants.push(...out);
@@ -140,7 +156,7 @@ export function endSession(o: { stationGo: number | null; setStation: number | n
   const titles = checkTitles({ known: countAtLeast(3), cards: Object.values(e.words).filter((x) => x.col).length, storm: !!e.flags.storm, days: e.days });
   void titles;
   const rankChange = ctx.rank0 != null && v.rank != null ? ctx.rank0 - v.rank : null;
-  track("session-end", ctx.game, ctx.grants.length, Math.round((t - ctx.start) / 1000));
+  leaveSession(t);
   saveEngage();
   return { rewards: ctx.grants.slice(), rankChange, milesToChest: Math.round(toChest), wordsToGo: o.stationGo, nextHook: hook, points: ctx.pts, learned: ctx.changes.filter((c) => c.to >= 3 && c.from < 3).length, nearMiss: o.remaining };
 }
