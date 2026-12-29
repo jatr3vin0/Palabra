@@ -174,16 +174,12 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
   const steering = useRef<number | null>(null);
   const stopAt = useRef(0), started = useRef(0);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
-    if (down) { window.clearTimeout(stopAt.current); steering.current = e.pointerId; started.current = performance.now(); }
+    if (down) { window.clearTimeout(stopAt.current); stopAt.current = 0; steering.current = e.pointerId; started.current = performance.now(); }
     else if (steering.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
     setZone(z);
-    if (st?.picking) {
-      run.current?.steer(z ? 1 : -1);
-      release(z ? "left" : "right"); press(z ? "right" : "left");
-    }
-    else if (st?.twoLanes) run.current?.steer(z ? 1 : -1);
+    if (st?.twoLanes) run.current?.steer(z ? 1 : -1);
     else if (zones === 3) run.current?.steer(z - 1);
     else { release(z ? "left" : "right"); press(z ? "right" : "left"); }
   };
@@ -191,9 +187,13 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
     if (e && steering.current !== e.pointerId) return;
     steering.current = null; setZone(null); release("left"); release("right");
     window.clearTimeout(stopAt.current);
+    stopAt.current = 0;
     // Keep a tap long enough for a visible step. A held thumb, cancellation,
     // blur or change into a question always releases immediately.
-    const rest = e?.type === "pointerup" && zones === 3 && !st?.portal ? 420 - (performance.now() - started.current) : 0;
+    const age = performance.now() - started.current;
+    const rest = e?.type === "pointerup" && age < 160 && zones === 3 && !st?.portal ? 420 - age : 0;
+    if (e?.type === "pointerup" && st?.picking && zone !== null && age < 100)
+      run.current?.steer(zone ? 1 : -1);
     if (rest > 0) stopAt.current = window.setTimeout(() => run.current?.steer(null), rest);
     else run.current?.steer(null);
   };
@@ -212,7 +212,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
     };
   }, [eng]);
   const gate = !!st?.portal;
-  useEffect(() => { lift(); }, [pads, gate, zones, st?.picking]); // release only when the pad changes shape
+  useEffect(() => { if (zone !== null || stopAt.current) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
     <button key={i} aria-label={name} aria-describedby={st?.picking ? "option-"+i : undefined}
       onClick={e => {
