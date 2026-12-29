@@ -20,7 +20,7 @@ def fault(r):
     """why this recording may not be used, or "" """
     if r["sha"] in FINE: return ""
     if r["end"] is not None and r["end"] < VOWEL and not re.search(r"\d\W*$", r["text"]): return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
-    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([front(r["text"], r["heard"])] if front(r["text"], r["heard"]) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])])
+    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([x] if (x := front(r["text"], r["heard"], r.get("hz"))) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])])
 def report():
     """(clips never listened to, [(file, text, fault)]) for voice-check.py"""
     E, K = expected(), known(); new = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]]
@@ -30,7 +30,7 @@ if __name__ == "__main__":
     if a.do == "measure":
         k, n = map(int, a.part.split("/")); E, K = expected(), known(); todo = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]][k::n]
         import torch; torch.set_num_threads(a.threads)
-        from sounds import Ear, clipped
+        from sounds import Ear, clipped, second
         ear = Ear(); p = os.path.join(H, f"heard.part-{k}.jsonl"); had = {f: r for f, r in known(p).items() if r["sha"] == sha(f) and r["text"] == E.get(f)}
         with open(p, "a") as o:
             for i, f in enumerate(todo):
@@ -38,6 +38,7 @@ if __name__ == "__main__":
                 x = ear.hear(os.path.join(CL, f)); t = E[f]; plain = not re.search(r"\d|[A-Z]{2,}|…", t)
                 r = {"file": f, "text": t, "sha": sha(f), "heard": x, "end": ear.ending(t), "cut": clipped(t, x) if plain else []}
                 if fault(r): x = ear.hear(os.path.join(CL, f), .4); r.update(heard=x, end=ear.ending(t), cut=clipped(t, x) if plain else [], quiet=1)   # a second hearing, with quiet around it, before anything is called wrong
+                if "is not said (heard" in front(t, r["heard"]): r["hz"] = second(os.path.join(CL, f))   # the ear writes i for a short e: the resonance decides
                 l = [w for c, w, _ in faults(t, r["heard"]) if c == "s"]
                 if l and ear.lisps(os.path.join(CL, f)): r["lisp"] = l   # a real one: the air is as weak as in an f
                 o.write(json.dumps(r, ensure_ascii=False) + "\n"); o.flush()
