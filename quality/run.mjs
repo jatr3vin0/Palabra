@@ -11,7 +11,7 @@
 //   ends with 0 only when every planned check ran to its end on exactly this version and is green · 1 something is broken · 2 something was not checked · 3 a person has to look
 import { spawn, spawnSync, execSync } from "node:child_process";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
-import { ROOT, WORK, at, sha, readJson, git, matches, printOf, siteParts, filesOf, serve, judge } from "./lib.mjs";
+import { ROOT, WORK, at, sha, readJson, git, matches, printOf, siteParts, walk, filesOf, serve, judge } from "./lib.mjs";
 const { checks: base, games, roads } = await import(process.env.QUALITY_CHECKS ? "file://" + process.env.QUALITY_CHECKS : "./checks.mjs"); // (another list only for quality/selftest.mjs)
 import { AREAS } from "./areas.mjs";
 
@@ -55,7 +55,7 @@ function plan() {
 // ---- getting ready ----------------------------------------------------------------------------------------------------------------
 function tools(list) { // what this computer needs; said in one go, with the way to get it
   const no = [], run = (c, a) => spawnSync(c, a, { encoding: "utf8" }), npmRoot = run("npm", ["root", "-g"]).stdout?.trim() || "", env = { ...process.env, TZ: "UTC", NODE_PATH: [process.env.NODE_PATH, at("node_modules"), npmRoot].filter(Boolean).join(path.delimiter) };
-  if (run("bun", ["--version"]).status !== 0) no.push("bun: https://bun.sh  (npm i -g bun)"); if (run("python3", ["-c", "import PIL, numpy"]).status !== 0) no.push("python3 with pillow and numpy: python3 -m pip install pillow numpy"); if (!fs.existsSync(at("node_modules"))) no.push("the packages: bun install --frozen-lockfile");
+  if (list.some((c) => c.id === "voice") && run("ffmpeg", ["-version"]).status !== 0) no.push("ffmpeg, for the recordings: apt-get install ffmpeg (Mac: brew install ffmpeg)"); if (run("bun", ["--version"]).status !== 0) no.push("bun: https://bun.sh  (npm i -g bun)"); if (run("python3", ["-c", "import PIL, numpy"]).status !== 0) no.push("python3 with pillow and numpy: python3 -m pip install pillow numpy"); if (!fs.existsSync(at("node_modules"))) no.push("the packages: bun install --frozen-lockfile");
   if (list.some((c) => c.uses.includes("program"))) {
     const r = spawnSync("node", ["-e", "const p=require('playwright'),f=require('fs');console.log(JSON.stringify([p.chromium.executablePath(),p.webkit.executablePath()].map(x=>[x,f.existsSync(x)])))"], { env, encoding: "utf8" });
     const [c, w] = r.status === 0 ? JSON.parse(r.stdout) : []; const chrome = process.env.CHROME || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : c?.[0]);
@@ -69,18 +69,20 @@ function build() { // the finished program of exactly these files; built once pe
   console.log("building the program …"); const r = spawnSync("bash", ["scripts/build-static.sh"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }); if (r.status !== 0) { console.log((r.stdout + r.stderr).split("\n").slice(-12).join("\n")); return null; }
   fs.mkdirSync(path.dirname(dir), { recursive: true }); for (const d of fs.readdirSync(path.dirname(dir))) fs.rmSync(path.join(path.dirname(dir), d), { recursive: true, force: true }); copy(at("dist-quest"), dir); return dir;
 }
-const copy = (a, b) => { if (spawnSync("cp", ["-al", a, b]).status !== 0) { fs.rmSync(b, { recursive: true, force: true }); execSync(`cp -r '${a}' '${b}'`); } };
+/** A copy of the site for a test that changes it. Pictures and sounds are only linked (200 MB); everything that is written in place is really copied: pwa.cjs once rewrote the index.html of the program all the others were testing. */
+const copy = (a, b) => { if (spawnSync("cp", ["-al", a, b]).status !== 0) { fs.rmSync(b, { recursive: true, force: true }); execSync(`cp -r '${a}' '${b}'`); } else for (const f of walk(b)) if (!/\.(mp3|bin|webp|png|jpg)$/.test(f)) { const body = fs.readFileSync(f); fs.unlinkSync(f); fs.writeFileSync(f, body); } };
 function roadSource() { // the 40 roads are written on their own branch; two checks read that source, exactly the version this program was made from
   if (process.env.PATHS) return process.env.PATHS; const v = E.roadSource, dir = path.join(WORK, "roads-" + v.slice(0, 9)); if (fs.existsSync(path.join(dir, "road-game"))) return dir;
   if (!git("cat-file", "-t", v)) git("fetch", "-q", "--depth", "1", "origin", v); if (!git("cat-file", "-t", v)) return ""; fs.mkdirSync(dir, { recursive: true }); return spawnSync("bash", ["-c", `git archive ${v} road-game | tar -x -C '${dir}'`], { cwd: ROOT }).status === 0 ? dir : "";
 }
 
 // ---- one check --------------------------------------------------------------------------------------------------------------------
+let freePort = 8301; // a server of its own for each test that starts one ("{port}" in its env)
 const kill = (p) => { try { process.kill(-p.pid, "SIGKILL"); } catch { /* gone */ } };
 function go(c, ctx, dir) {
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); let own = "";
   if (c.cmd.includes("{ownsite}")) { own = path.join(dir, "site"); copy(ctx.site, own); }
-  const line = c.cmd.replace("{ownsite}", own).replace("{site}", ctx.site).replace("{out}", dir).replace("{games}", E.games.join(" ")), env = { ...ctx.env, QUEST_URL: ctx.url, BUILD: ctx.site, SHOTS: dir, OUT: dir, PATHS: ctx.roads, ...c.env }; if (c.prepare) spawnSync("bash", ["-c", c.prepare], { cwd: ROOT });
+  const line = c.cmd.replace("{ownsite}", own).replace("{site}", ctx.site).replace("{out}", dir).replace("{games}", E.games.join(" ")), env = { ...ctx.env, QUEST_URL: ctx.url, BUILD: ctx.site, SHOTS: dir, OUT: dir, PATHS: ctx.roads, ...Object.fromEntries(Object.entries(c.env ?? {}).map(([k, v]) => [k, v === "{port}" ? String(freePort++) : v])) }; if (c.prepare) spawnSync("bash", ["-c", c.prepare], { cwd: ROOT });
   return new Promise((done) => {
     const t0 = Date.now(), p = spawn("bash", ["-c", line], { cwd: ROOT, env, detached: true, stdio: ["ignore", "pipe", "pipe"] }); let text = "", timeout = false; const eat = (b) => { text += b; if (text.length > 4e7) text = text.slice(-3e7); }; p.stdout.on("data", eat); p.stderr.on("data", eat);
     const clock = setTimeout(() => { timeout = true; kill(p); }, c.limit * 1000 * (ctx.slow || 1)); p.on("close", (code) => { clearTimeout(clock); kill(p); if (own) fs.rmSync(own, { recursive: true, force: true }); fs.writeFileSync(path.join(dir, "output.txt"), text); done({ code, text, timeout, seconds: Math.round((Date.now() - t0) / 1000), line, env: c.env }); });
@@ -108,18 +110,21 @@ async function test() {
   await Promise.all(Array.from({ length: lanes }, async () => { while (queue.length) { let i = queue.findIndex((c) => !c.port || !ports.has(c.port)); if (i < 0) { await new Promise((r) => setTimeout(r, 500)); continue; } const [c] = queue.splice(i, 1); if (c.port) ports.add(c.port); const x = await run(c); ports.delete(c.port); if (x.j.status !== GOOD && x.j.status !== "REVIEW" && !/^nobody has written down/.test(x.j.why ?? "") && c.uses.includes("program")) { retry.push(x); console.log(`…    ${c.id.padEnd(26)} ${x.j.status}: ${short(x.j.why, 110)}  → once more alone, at the end`); } else keep(x); } }));
   for (const c of todo.filter((c) => c.alone)) keep(await run(c));
   for (const x of retry) { fs.renameSync(x.dir, x.dir + "-first"); const y = await run(x.c); keep(y, y.j.status === GOOD ? { first: x.j.status, why: x.j.why, output: path.relative(ROOT, x.dir + "-first/output.txt") } : undefined); } // a busy computer makes slow tests red; both results are reported
-  server?.close(); w4b?.close(); const changed = printOf_fresh(["src", EXPR]) !== before;
+  server?.close(); w4b?.close(); const changed = printOf_fresh(["src", EXPR]) !== before || (site && JSON.stringify(siteParts(site)) !== JSON.stringify(ctx.parts) && "site");
   const rep = { mode: cmd, shard: opt("shard"), only: opt("only"), version, note, planned: opt("shard") || cmd === "quick" ? list.map((c) => c.id) : planned, seconds: Math.round((Date.now() - t0) / 1000), results: [...results.values()], changedMeanwhile: changed }; return finish(rep, runDir);
 }
 const printOf_fresh = (paths) => JSON.parse(spawnSync("node", ["--input-type=module", "-e", `import {printOf} from ${JSON.stringify("file://" + at("quality/lib.mjs"))}; console.log(JSON.stringify(printOf(${JSON.stringify(paths)})))`], { encoding: "utf8" }).stdout || '""');
 
 // ---- the verdict ------------------------------------------------------------------------------------------------------------------
+/** On GitHub the end of every output that is not green stands in the log itself: nobody has to download anything to see what happened. */
+const showOutputs = (rep) => { if (!process.env.CI) return; for (const r of rep.results.filter((r) => r.status !== GOOD && r.output && !/^nobody has written down/.test(r.why ?? ""))) for (const f of [r.output, r.output.replace(/\/output\.txt$/, "-first/output.txt")]) { const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue; const l = fs.readFileSync(p, "utf8").split("\n").filter((x) => x.trim()).map((x) => x.slice(0, 300)); console.log(`::group::${r.status} ${r.id}: ${f}`); console.log([...l.slice(0, 12), ...(l.length > 60 ? [`… ${l.length - 60} lines …`] : []), ...l.slice(12).slice(-48)].join("\n")); console.log("::endgroup::"); } };
 function finish(rep, dir) {
+  showOutputs(rep);
   const by = new Map(rep.results.map((r) => [r.id, r])), missing = rep.planned.filter((id) => !by.has(id)), n = (s) => rep.results.filter((r) => r.status === s).length, red = rep.results.filter((r) => ["FAIL", "TIMEOUT"].includes(r.status)), open = rep.results.filter((r) => ["INCOMPLETE", "BLOCKED"].includes(r.status)), look = rep.results.filter((r) => r.status === "REVIEW"), second = rep.results.filter((r) => r.second);
   const code = red.length ? 1 : missing.length || open.length || rep.changedMeanwhile ? 2 : look.length ? 3 : 0, word = ["GREEN: every planned check ran to its end and found nothing", "BROKEN: do not join, do not release", "NOT COMPLETE: something was not checked, so nobody knows", "A PERSON HAS TO LOOK, then approve (quality/HUMAN.md)"][code];
   const v = rep.version, md = [`# Quality check: ${rep.mode.toUpperCase()}${rep.only ? ` (only ${rep.only})` : ""}`, "", `**${word}**`, "", `Version ${v.commit}${v.changedNotCommitted ? ` + ${v.changedNotCommitted} files that are not committed` : ""} · program \`${v.program ?? "not built"}\` · pictures \`${v.pictures ?? ""}\` · sounds \`${v.sounds ?? ""}\` · ${v.engine} · ${v.machine} · ${v.started}`, "",
     `| Planned | Done | Green | Broken | Not finished or blocked | To be looked at | Same version, reused | Only green at the second try | Time |`, "|---:|---:|---:|---:|---:|---:|---:|---:|---:|", `| ${rep.planned.length} | ${rep.results.length} | ${n(GOOD)} | ${red.length} | ${open.length + missing.length} | ${look.length} | ${rep.results.filter((r) => r.reused).length} | ${second.length} | ${mmss(rep.seconds)} |`, "", `Cases: ${rep.results.reduce((a, r) => a + (r.cases ?? 0), 0).toLocaleString("en")}.`, ""];
-  if (missing.length) md.push("## Never ran", "", missing.join(", "), ""); if (rep.changedMeanwhile) md.push("## The source was changed while the test ran", "", "The result belongs to no version. Run it again.", "");
+  if (missing.length) md.push("## Never ran", "", missing.join(", "), ""); if (rep.changedMeanwhile) md.push(rep.changedMeanwhile === "site" ? "## A test changed the program that the others were testing" : "## The source was changed while the test ran", "", "The result belongs to no version. Run it again.", "");
   for (const r of [...red, ...open, ...look]) md.push(`## ${r.status}: ${r.id}`, "", `- **What must be true:** ${r.proves}`, `- **What happened:** ${short(r.why, 600)}${r.silent ? " (the test found this and still ended with 0)" : ""}`, `- **Expected / done:** ${r.want ?? "?"} cases without a fault / ${r.cases ?? 0} cases, ${r.bad?.length ?? 0} faults`, ...(r.bad ?? []).slice(1, 8).map((b) => `  - ${short(b, 260)}`), `- **Probably guilty:** ${r.area} (${AREAS[r.area]?.what}): ${AREAS[r.area]?.files.slice(0, 3).join(", ")}`, `- **Do it again:** \`${r.repeat}\``, `- **Evidence:** ${r.output ? `${r.output} and the pictures beside it` : "none"}`, "");
   if (second.length) md.push("## Green only alone, at the second try", "", "Usually a busy computer. The same name here again and again is a real fault.", "", ...second.map((r) => `- ${r.id}: first ${r.second.first}: ${short(r.second.why, 200)}`), "");
   if (rep.note?.length) md.push("## What was chosen", "", ...rep.note.map((x) => "- " + x), ""); md.push("## Every check", "", "| Check | Result | Cases | Seconds | What it proves |", "|---|---|---:|---:|---|", ...rep.results.map((r) => `| ${r.id} | ${r.status}${r.reused ? " (reused)" : ""} | ${r.cases ?? 0}${r.want ? " / " + r.want : ""} | ${r.seconds ?? 0} | ${r.proves} |`));

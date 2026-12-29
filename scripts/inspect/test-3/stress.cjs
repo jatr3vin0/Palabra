@@ -90,3 +90,4 @@ for(let k=+(process.argv[2]||1)-1;k<+(process.argv[3]||40);k++){
  console.log(k+1,rows.map(r=>[r.from,r.start,r.stop,r.lives,r.doves].join('/')).join(' '))
 }
 fs.writeFileSync(__dirname+(target?'/.work/target.json':'/.work/stress.json'),JSON.stringify(out))
+if(!target){const want=require('./fires.json');for(const k in want){const got=[...new Set(out.filter(r=>r.path===+k&&r.from).map(r=>r.from))].sort((a,b)=>a-b);if(JSON.stringify(got)!==JSON.stringify(want[k])){console.log('FAULT road',k,'campfires',got,'expected',want[k]);process.exitCode=1}}}

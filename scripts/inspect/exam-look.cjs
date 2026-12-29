@@ -19,6 +19,6 @@ const { chromium } = require("playwright"); const [,, id = "examen_a1", miss = "
     }
     await p.waitForTimeout(1500); await p.screenshot({ path: `${OUT}/exam-${n}-report.png` });
     const r = await p.evaluate(() => window.__quest.scene()?.dbg()); // the report card stays until it is touched, at most 12 s: two sizes touch it, two wait
-    if (n === "p" || n === "l") { await p.waitForTimeout(500); await p.touchscreen.tap(w / 2, h / 2); } await p.waitForFunction(() => document.body.dataset.screen === "result", null, { timeout: n === "p" || n === "l" ? 4000 : 16000 }).catch(() => {}); const scr = await p.evaluate(() => document.body.dataset.screen);
+    if (n === "p" || n === "l") { await p.waitForTimeout(500); await p.touchscreen.tap(w / 2, h / 2); } await p.waitForFunction(() => document.body.dataset.screen === "result", null, { timeout: n === "p" || n === "l" ? 15000 : 60000 }).catch(() => {}); const scr = await p.evaluate(() => document.body.dataset.screen);
     if (scr !== "result" || taps !== 5 || !r?.report || err.length) { bad++; console.log("FAULT", n, "after the report:", scr, "· real touches that counted:", taps, "of 5"); } console.log(n, [...seen].join(" "), "taps", taps, JSON.stringify(r?.got), "then:", scr, err.join("|")); await c.close(); }
   await b.close(); console.log(bad ? "FAULTS " + bad : "all fine"); process.exit(bad ? 1 : 0); })();

@@ -93,7 +93,7 @@ Two things exist only when the repairs are joined. Every worker's branch was rig
 
 ## 5. The complete check of the final version
 
-`bash scripts/final/complete.sh <folder>` runs everything; one line for each check, a check that did not run is never called good.
+`node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
 {ACCEPTANCE}
 
@@ -111,6 +111,6 @@ Two things exist only when the repairs are joined. Every worker's branch was rig
 ## 8. To repeat the work
 
 - Register and numbers: `python3 scripts/final/register.py`
-- Everything at once: `bash scripts/final/complete.sh <folder>`, or a part: `… logic | workers | app | games | roads | voice`
+- Everything at once: `node quality/run.mjs full`, or a part: `--only game-*`, `--only road-*,voice`. Everything about it: `quality/README.md`
 - Every recording listened to: `scripts/voice-f5/listen.py measure`, `join`, `judge`; to be made again: `scripts/voice-f5/again.py`
 - The words under the pieces of "Arma la Frase": `scripts/link/frases.txt`, `python3 scripts/link/frases.py`
