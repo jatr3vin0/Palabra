@@ -151,7 +151,7 @@ New tool: `scripts/inspect/all-sizes.cjs <WxH> <folder>` shows all 55 games on o
 |---|---|---|
 | Conecta: the loudspeaker of a missed word comes back | `wire-retry.cjs`, all ten levels both ways | joined |
 | Frases: two wagons never sound alike | `train-cue.cjs`, all ten levels both ways | joined with the Spanish syllables of the main branch |
-| open point: a sign on path 3 repeated the word of the bar | followed: every word without a painting did that, in games, paths and opening lesson | repaired by the main session (family year, rows 58 to 62) |
+| open point: a sign on path 3 repeated the word of the bar | followed: every word without a painting did that, in games, paths and opening lesson | repaired by the main session (family year, rows 58 to 61) |
 
 ## Still open
 
