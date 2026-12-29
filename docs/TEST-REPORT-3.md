@@ -48,3 +48,15 @@ Ten exits. Treat the following as visual risks to check in motion. Reproduce usi
 3. R0–3 market repeatedly returns to the fountain. The darker R1 helps. Mirrored shop 3M is a strong door landmark. R4 portrait caught mid-blend, no clipping conclusion there.
 4. R1 and R4 red zigzag over the avatar, particularly sideways, competes with the action and damage tint. Keep the foot outline visible. Long mountain stretch lacks a visible change of objective.
 5. R0–4 hedge lane is legible but repetitive. R1 shield and R2 burst obscure the hero momentarily. Vary gate silhouettes and put the halo behind the figure.
+
+### Paths 6–10
+
+[Upright](test-evidence-3/paths-06p.jpg) · [Sideways](test-evidence-3/paths-06l.jpg) · [Trace](test-evidence-3/paths-06.json)
+
+Ten exits. R denotes the section or room number on the sheet. Reproduce with the route and timestamp under each tile.
+
+6. The layered library and pools of light set a high standard. In R1–2 an arc of coins masks the figure for a beat. Draw the ring and figure last.
+7. R0–2 dusty floor and brown tunic lack separation in portrait. Preserve the warm light and lift the local rim light.
+8. R3–4 [Paciencia](test-evidence-3/detail/08l-road-4.jpg) has a small text plaque. The outstretched hand, blue swirl, and red character compete for attention. Animate only the next actionable object.
+9. R3 [sideways](test-evidence-3/detail/09l-road-3.jpg) the key intrudes on the ice. The bright flat hospital and the fire have conflicting scale. Use the existing prop at platform scale.
+10. Medium, [R4 sideways](test-evidence-3/detail/10l-road-4.jpg) at 320.3 s. The key pad is over the numeral 10. This is a real frame overlap, not proof the entire task is impossible. Keep numerals above the pad when they enter this lane. Check every shared lower-right prop in the landscape fit. Sources for 6–10 as above, especially objective and lower HUD placement.
