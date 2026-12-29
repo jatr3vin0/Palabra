@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
+import { GoldenRibbon } from "../EngageUI";
 import { Guards } from "../Guards";
 import { notifyUserGesture, onVoicePhase, stopSpeaking } from "~/lib/voice";
 import { barTile, BY_ES, broad, hush, linkPath, loadPaths, replayWord, tiles, wantAll, type Link, says } from "./link";
@@ -164,9 +165,15 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
     window.clearTimeout(actionTimers.current.get(d));
     actionTimers.current.set(d, window.setTimeout(() => release(d), 160));
   };
+  // Keep the whole thumb area, but let the scenery above the glyph show
+  // through on short landscape views (e.g. the numeral on road 10).
+  const actionHeight = wide && st?.scene !== "secret" ? Math.max(56, tall * .61) : tall;
   const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
-    <button aria-label={name} className={`pal-pad pointer-events-auto relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: tall, fontSize: u * 0.46 }}
-      onClick={e => { if (!e.detail) pulse(d); }} onPointerDown={(e) => { e.preventDefault(); window.clearTimeout(actionTimers.current.get(d)); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
+    <button aria-label={name} className={`pal-pad pointer-events-auto relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: actionHeight, fontSize: u * 0.46 }}
+      onClick={e => { if (!e.detail) pulse(d); }} onPointerDown={(e) => { e.preventDefault(); window.clearTimeout(actionTimers.current.get(d)); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>
+      {actionHeight < tall && <span aria-hidden className="absolute inset-x-0 bottom-full" style={{ height: tall - actionHeight }} />}
+      {face}{hand(on)}
+    </button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
   const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
@@ -261,7 +268,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
       <div className="pointer-events-none absolute left-3 right-3 top-[6px] flex h-[16px] items-center gap-2">
         <Art n={`st${k + 1}`} px={22} e={from.icon} />
-        <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/60 ring-1 ring-white/30">
+        <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/90 ring-2 ring-[#0a1240]/90">
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
           {/* the campfires: grey until he has earned them, then they burn and he can go on from there */}
           {st?.fires.split(" ").filter(Boolean).map((f) => { const lit = f.endsWith("+"); return (
@@ -270,6 +277,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
           {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2 ${(st.task >= n && !st.portal) || st.task > n ? "border-white bg-amber-300" : "border-cyan-200 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
         </div>
         <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />
+        <GoldenRibbon road />
       </div>
       <div className={`pointer-events-none absolute left-2 right-2 flex items-center ${wide ? "top-[23px]" : "top-[26px]"}`} data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? big : size.w < 393 ? size.w / 393 : big }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
@@ -279,12 +287,12 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
           {st && <Guards shield={st.shield} revive={st.revive} className={wide || !(st.shield && st.revive) ? "" : "grid grid-cols-[auto_auto] !gap-x-[3px] !gap-y-0 text-[15px] leading-none"} />}
         </div>
         {wide && chip ? words : <div className="flex-1" />}
-        {!wide && more}
-        <div className={`flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
+        {(!wide || !chip) && more}
+        <div className={`relative flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
       </div>
 
       {!wide && words}
-      {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5" style={{ zoom: big }}>{more}</div>}
+      {wide && chip && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5" style={{ zoom: big }}>{more}</div>}
       {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
         <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: wide ? "57.5%" : "55%" }}><div style={{ zoom: big }} className="max-w-full rounded-[26px] bg-[#07123a]/80 px-4 py-2 ring-2 ring-white/25"><Strip tiles={of} wide={false} size={wide ? 1.45 : 1.5} /></div></div>
       ); })()}

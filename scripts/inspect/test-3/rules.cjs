@@ -10,6 +10,7 @@ const result=(r,win)=>r.result({win,stars:win?3:0,coins:50,shards:0,deaths:win?0
 for(let k=0;k<40;k++){
  const fires=require('./.work/stress.json').filter(r=>r.path===k+1&&r.from).map(r=>r.from)
  const start=()=>linkPath(k,pool,()=>{},pathWords)
+ assert.equal(new Set(fires).size,2,'expected both checkpoints on road '+(k+1))
  const rows=[]
  for(const n of fires){
    const powers=[]

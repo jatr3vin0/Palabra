@@ -14,7 +14,8 @@ async function check(p,key){
  }).map(a=>a.dataset.option||a.dataset.animal||a.tagName))
  assert.deepEqual(bad,[],key+' '+s+JSON.stringify(bad))}
  if(process.env.SILENT)await p.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.src.includes("/voice-clips/"))return play.call(this);setTimeout(()=>{this.dispatchEvent(new Event("playing"));this.dispatchEvent(new Event("ended"))},40);return Promise.resolve()}})
- if(process.argv.includes('title'))await p.route('**/hero/**',async r=>{await wait(1500);await r.continue().catch(()=>{})})
+ if(process.argv.includes('title'))await p.route('**/hero/**',async r=>{await new Promise(resolve=>setTimeout(resolve,1500));await r.continue().catch(()=>{})})
+ if(process.argv.includes('golden'))await p.addInitScript(()=>localStorage.setItem('palabra.quest.engage.v1',JSON.stringify({v:1,words:{},goldenUntil:Date.now()+90000})))
  await p.goto(process.env.QUEST_URL,{timeout:25000})
  await p.waitForFunction(()=>window.__quest,null,{timeout:25000})
  if(process.argv.includes('title')){
@@ -24,7 +25,32 @@ async function check(p,key){
   assert.equal(await el('[data-pilgrim=girl]').getAttribute('aria-pressed'),'true')
   return
  }
+ if(process.argv.includes('golden')){
+  const k=key===667?26:25
+  // First fires captured by roads.cjs on routes 26 and 27.
+  const camp={k,n:10,t:k===26?60:153,left:2}
+  await p.evaluate(([camp,k])=>{const q=__quest;q.closeAll();Object.assign(q.save(),{camp,route:k,basics:1});q.path(k)},[camp,k])
+  await el('[data-golden]').waitFor()
+  await p.waitForFunction(()=>!!window.__path?.run&&!__path.run.state().busy,null,{timeout:24000})
+  await wait(330);await shot('golden')
+  assert.ok(await el('[data-golden]').evaluate(e=>{const r=e.getBoundingClientRect();return r.bottom<25 && r.left>=e.previousElementSibling.getBoundingClientRect().right && r.right<=innerWidth}))
+  return
+ }
  await p.evaluate(()=>__quest.fresh(1));await hub()
+ if(process.argv.includes('review')){
+  await p.evaluate(()=>__quest.play('parejas',undefined,undefined,1))
+  await p.waitForFunction(()=>!!__quest.session())
+  await p.evaluate(()=>{
+   const q=__quest,s=q.session()
+   for(const [i,w] of q.words.filter(w=>w.emoji).slice(0,18).entries())s.practiced.set(w.id,{...w,right:1,wrong:Number(i===15),hadHelp:i===1||i===15})
+   s.end(false)
+  })
+  await el('[data-review]').waitFor()
+  await wait(700);await shot('review')
+  assert.equal(await p.locator('[data-result-word] [aria-label="Práctica con ayuda"]').count(),2)
+  assert.ok(await p.locator('[data-result-word]').first().locator('[aria-label=Repasar]').count())
+  return
+ }
  if(process.argv.includes('navigation')){
   await p.evaluate(()=>{const q=__quest;q.fresh(0);q.save().basics=1;q.hub()})
   await wait(1300);await shot('map')
@@ -89,6 +115,15 @@ async function check(p,key){
   await wait(1000)
   const pos=()=>p.evaluate(()=>{const d=__path.run.debug().s;return [d.n,d.x,d.z]})
   const from=await pos();await shot("ready")
+  const pad=el('[data-path] button[aria-label="Acción"]')
+  if(await pad.count())assert.ok(await pad.evaluate(b=>{
+   const r=b.getBoundingClientRect()
+   if(r.width<44||r.height<44||r.bottom>innerHeight)return false
+   if(innerWidth<innerHeight)return true
+   // The invisible top of the original control must still accept a touch.
+   const node=document.elementFromPoint(r.left+r.width/2,r.top-6)
+   return node&&node.closest('button')===b
+  }))
   const cell='[data-path] button[aria-label=Izquierda]'
   if(!await p.locator("#option-0").count()){await tap(cell);await wait(260)
   console.log(key,from,await pos())
@@ -146,7 +181,7 @@ async function check(p,key){
    const path=__path,l=path.link,result=l.result,words=l.config.host.nextWords(99)
    l.result=raw=>{
     l.practiced.clear()
-    for(const w of words.slice(0,4))l.practiced.set(w.id,{...w,right:0,wrong:1})
+    for(const w of words.slice(0,4))l.config.host.practice(w.id,false)
     __quest.save().camp={k:0,n:10,t:180,left:2}
     return result({...raw,win:false,stars:0,coins:0,deaths:3})
    }
@@ -156,21 +191,24 @@ async function check(p,key){
   await el('[data-attempts]').waitFor()
   await wait(1350);await shot('loss')
   assert.match(await el('[data-attempts]').innerText(),/✓\s*0\s*✕\s*4/)
+  assert.ok(await p.locator('[data-result-word] [aria-label="Práctica con ayuda"]').count()>=1)
   assert.equal(await el('[data-fire-left]').getAttribute('data-fire-left'),'2')
   await tap('[aria-label="Desde el principio"]')
   await p.waitForSelector('[data-meet=recap],[data-path]')
  }
  if(process.argv.includes('games')){
   for(const id of ['conecta','parejas','simon','bandejas','piedras','comecocos','ahorcado','adivina']){
+   if(process.env.GAMES&&!process.env.GAMES.split(',').includes(id))continue
    await p.evaluate(id=>{
     const q=__quest;q.closeAll()
     const words=['derecha','izquierda','salta','gira','casa','estrella'].map(s=>q.words.find(w=>w.es===s)).filter(Boolean)
     q.play(id,['bandejas','piedras'].includes(id)?words.slice(0,3):undefined,undefined,id==='ahorcado'?8:2)
    },id)
    await p.waitForFunction(()=>!!__quest.session()&&!!__quest.scene()&&document.body.dataset.screen==='play')
-   await wait(540)
+   await wait(id==="ahorcado"||id==="conecta"?2500:540)
    if(id==='adivina'){
     await tap('#pal-help');await el('[data-how]').waitFor()
+    assert.ok(await p.locator('[data-help] button').evaluateAll(bs=>bs.every(b=>{const r=b.getBoundingClientRect();return r.x>=0&&r.y>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1})))
     const card=el('[data-how]'),box=await card.boundingBox()
     await tap('[data-speed=practice]')
     await p.touchscreen.tap(box.x+box.width-8,box.y+box.height/2)

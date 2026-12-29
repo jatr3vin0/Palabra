@@ -830,7 +830,7 @@ export function QuestApp(): ReactNode {
 
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && !onPath && <Toasts items={toasts} />}
-            {screen === "play" && <GoldenRibbon />}
+            {screen === "play" && !onPath && <GoldenRibbon />}
             {album && <AlbumPanel wide={wide} play={journeyPlay(() => { setAlbum(false); palace.current?.setFrozen(false); })} route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
             {league && <LeaguePanel wide={wide} hero={() => <HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} play={journeyPlay(() => setLeague(false))} say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}

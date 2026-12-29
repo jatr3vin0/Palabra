@@ -93,7 +93,7 @@ function ToastCard({ t }: { t: Toast }) {
 
 // ---------------------------------------------------------------- golden hour ribbon
 let seenHour = 0;
-export function GoldenRibbon() {
+export function GoldenRibbon({ road = false }: { road?: boolean }) {
   const [, tick] = useState(0), born = useRef(0);
   useEffect(() => { const h = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(h); }, []);
   // Upright it stands above both rows of thumb buttons (it lay behind the lightning, 28 Dec), sideways between them.
@@ -103,6 +103,9 @@ export function GoldenRibbon() {
   if (total.current !== g) { total.current = g; born.current = g !== seenHour ? now() : 0; seenHour = g; }
   if (now() - born.current > 3500) return null;
   const left = Math.max(0, Math.ceil((E().goldenUntil - now()) / 1000));
+  // Roads have no arcade star chip. Keep the timer on the HUD rather
+  // than over the stage, including the treasure immediately after a fire.
+  if (road) return <span data-golden aria-label="Hora dorada" className="pointer-events-none shrink-0 rounded-full bg-amber-300 px-1 text-xs font-black tabular-nums text-amber-950">✨ {left}</span>;
   return (
     <div className="pointer-events-none absolute bottom-[262px] left-1/2 z-20 [[data-wide]_&]:bottom-[26px] -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
       ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
