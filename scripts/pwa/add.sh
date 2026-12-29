@@ -11,6 +11,10 @@ const integrity=Object.fromEntries(files.filter(f=>/\.(?:js|css)$/.test(f)).map(
 const build=crypto.createHash("sha1").update(files.join()+fs.readFileSync(path.join(D,"voice-clips/manifest.json"))+Date.now()).digest("hex").slice(0,10);
 fs.writeFileSync(path.join(D,"sw.js"),fs.readFileSync(path.join(H,"sw.js"),"utf8").replace("@@BUILD",build).replace("@@FILES",JSON.stringify(files)).replace("@@INTEGRITY",JSON.stringify(integrity)));
 const p=path.join(D,"index.html");let h=fs.readFileSync(p,"utf8").replace(/<link rel="manifest"[^>]*>/,"").replace("/icons/icon-192.png\" />","/icons/apple-180.png\" />");
+// Give retries the exact lazy module URL without preloading it or depending on resource timings.
+const road=files.find(f=>/^\/assets\/road\.gen-[\w-]+\.js$/.test(f));
+h=h.replace(/<meta name="palabra-road"[^>]*>/g,"");
+if(road)h=h.replace("</head>",'<meta name="palabra-road" content="'+road+'" />\n  </head>');
 // The previous worker sees this page before the new worker activates.
 // Keep the digest next to its URL even when rebuilding an existing site.
 h=h.replace(/(?:integrity="sha256-[^"]+" )?((?:src|href)="(\/assets\/[\w.-]+)")/g,

@@ -32,12 +32,34 @@ export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$
 
 type Paths = typeof import("./road.gen.mjs");
 let loading: Promise<Paths> | null = null;
-/** The paths are big (1.1 MB), so they are fetched only when the player comes near one. One lost download is asked for again by itself (else the road became a level of "aventura"); after that it can be tried again.
- * Some browsers remember that a module did not come and never ask the network again for that address, so after a loss the road is asked for under a new one ("?again="). Check: scripts/inspect/dark-page.cjs */
+let retryId = 0;
+// A failed import can be remembered for the life of the page. Use the
+// address of this build's lazy chunk even when the timing buffer is full.
+function roadURL(): string | undefined {
+  const asset = document.querySelector<HTMLMetaElement>('meta[name="palabra-road"]')?.content;
+  if (asset && /^\/assets\/road\.gen-[\w-]+\.js$/.test(asset)) return asset;
+  // Development and older hosts may lack the static build's hint.
+  return performance.getEntriesByType?.("resource").map(e => e.name.split("?")[0])
+    .find(n => n.startsWith(location.origin + "/") && /\/road\.gen[^/]*\.m?js$/.test(n));
+}
+
+async function requestPaths(): Promise<Paths> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const url = attempt && roadURL();
+      if (url) return await import(/* @vite-ignore */ `${url}?again=${Date.now()}-${++retryId}`) as Paths;
+      return await import("./road.gen.mjs");
+    } catch (error) {
+      if (attempt >= 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, 900));
+    }
+  }
+}
+
+/** Share a single download between preloading and play. If all four
+ * attempts fail, let PathGame offer its fallback and allow a later visit. */
 export function loadPaths(): Promise<Paths> {
-  const get = () => import("./road.gen.mjs");
-  const anew = (): Promise<Paths> => { const u = performance.getEntriesByType("resource").map((e) => e.name.split("?")[0]).find((n) => /\/road\.gen[^/]*\.m?js$/.test(n)); return u ? import(/* @vite-ignore */ `${u}?again=${Date.now()}`) as Promise<Paths> : get(); };
-  return (loading ??= get().catch(() => new Promise((r) => setTimeout(r, 900)).then(get)).catch(anew).catch((e) => { loading = null; throw e; }));
+  return (loading ??= requestPaths().catch(error => { loading = null; throw error; }));
 }
 
 // The road says fútbol. The bank uses the other Mexican stress, futbol.
