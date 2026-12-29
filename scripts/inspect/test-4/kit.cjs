@@ -3,7 +3,7 @@
 //  - ledger(): what is REALLY stored for every player, read from a page of the origin on which the game does not run.
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
 const [WW, HH] = (process.env.SIZE || "393x750").split("x").map(Number); // SIZE=750x393: the same checks sideways or on a small phone
-const PORT = 8214, ROOT = path.resolve(__dirname, "../../.."), DIST = process.env.BUILD || path.join(ROOT, "dist-quest"), EVID = path.join(ROOT, "docs/test-evidence-4");
+const PORT = +(process.env.PORT4 || 8214), ROOT = path.resolve(__dirname, "../../.."), DIST = process.env.BUILD || path.join(ROOT, "dist-quest"), EVID = path.join(ROOT, "docs/test-evidence-4");
 const TYPE = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", webp: "image/webp", png: "image/png", mp3: "audio/mpeg", webmanifest: "application/manifest+json", woff2: "font/woff2", bin: "application/octet-stream" };
 const SK = "palabra.quest.save.v1", MK = "palabra.quest.mastery.v1", EK = "palabra.quest.engage.v1";
 /** The same rules as dist-quest/_headers (written by scripts/build-static.sh for the released site). */
@@ -65,7 +65,8 @@ async function kill(x, p) { const c = await x.newCDPSession(p); const gone = p.w
 const shift = (x, ms) => x.addCookies([{ name: "t4", value: String(Math.round(ms)), url: x.site.url }]);
 /** Puts a prepared player into the storage before the game opens (synthetic saves). */
 async function put(x, entries) { const p = await bare(x); await p.evaluate((e) => { for (const [k, v] of Object.entries(e)) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); }, entries); await p.close(); }
-const home = (p) => p.evaluate(() => { __quest.closeAll(); __quest.hub(); });
+/** An older window loads itself again when it comes to the front: on a busy computer the page can be between two lives, so it is asked again. */
+const home = async (p) => { for (let i = 0; ; i++) try { await p.waitForFunction(() => window.__quest, null, { timeout: 20000 }); return await p.evaluate(() => { __quest.closeAll(); __quest.hub(); }); } catch (e) { if (i > 2 || !/not defined|destroyed|navigat/i.test(e.message)) throw e; await wait(400); } };
 const shot = (p, name) => p.screenshot({ path: path.join(EVID, name + ".png") }).catch(() => {});
 const words = JSON.parse(fs.readFileSync(path.join(ROOT, "src/quest/data/vocab5000.json"), "utf8"));
 /** An advanced player with everything different; n = which one. */

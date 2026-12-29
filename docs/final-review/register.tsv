@@ -1,72 +1,72 @@
 id	found by	severity	verdict	underlying problem	finding	proof
-W1-T01	Worker 1	High	UNVERIFIED	word-sense	«Agáchate bajo el tronco.»: "bajo" was taken for "short (in height)" instead of "under"	
-W1-T02	Worker 1	High	UNVERIFIED	word-sense	«Cuenta hasta diez.»: "cuenta" was taken for "bill, account" instead of "count!"	
-W1-T03	Worker 1	High	UNVERIFIED	word-sense	«Tira el dado.»: "tira" was taken for "strip" instead of "roll!"	
-W1-T04	Worker 1	High	UNVERIFIED	word-sense	«Juego con mi balero.»: "juego" was taken for "game" instead of "I play"	
-W1-T05	Worker 1	High	UNVERIFIED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "lleva" was taken for "carry it!" instead of "has been"	
-W1-T06	Worker 1	High	UNVERIFIED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "tiempo" was taken for "weather" instead of "time"	
-W1-T07	Worker 1	High	UNVERIFIED	word-sense	«Era solo cuestión de tiempo.»: "tiempo" was taken for "weather" instead of "time"	
-W1-T08	Worker 1	High	UNVERIFIED	word-sense	«Es mi trabajo de tiempo completo.»: "tiempo" was taken for "weather" instead of "time"	
-W1-T09	Worker 1	High	UNVERIFIED	word-sense	«Desayuno chilaquiles con huevo.»: "desayuno" was taken for "breakfast" instead of "I have breakfast"	
-W1-T10	Worker 1	High	UNVERIFIED	word-sense	«¿Quién compra este tipo de arte?»: "compra" was taken for "purchase" instead of "buys"	
-W1-T11	Worker 1	High	UNVERIFIED	word-sense	«Mi tío toca el acordeón.»: "toca" was taken for "touch!" instead of "plays an instrument"	
-W1-T12	Worker 1	High	UNVERIFIED	word-sense	«Ella toca el clarinete.»: "toca" was taken for "touch!" instead of "plays an instrument"	
-W1-T13	Worker 1	High	UNVERIFIED	word-sense	«¿Dónde pago el gas?»: "pago" was taken for "payment" instead of "I pay"	
-W1-T14	Worker 1	High	UNVERIFIED	word-sense	«Tu agujeta está suelta.»: "suelta" was taken for "let go!" instead of "loose"	
-W1-T15	Worker 1	High	UNVERIFIED	word-sense	«No hay lugar como el hogar.»: "como" was taken for "I eat" instead of "like"	
-W1-T16	Worker 1	High	UNVERIFIED	word-sense	«El amor es como el oxígeno.»: "como" was taken for "I eat" instead of "like"	
-W1-T17	Worker 1	High	UNVERIFIED	word-sense	«Marca mi número.»: "marca" was taken for "brand, mark" instead of "dial!"	
-W1-T18	Worker 1	High	UNVERIFIED	word-sense	«El viernes recibo mi paga.»: "recibo" was taken for "receipt" instead of "I receive"	
-W1-T19	Worker 1	High	UNVERIFIED	word-sense	«Mi mamá cocina el chayote.»: "cocina" was taken for "kitchen" instead of "cooks"	
-W1-T20	Worker 1	High	UNVERIFIED	word-sense	«Mi papá cocina con mandil.»: "cocina" was taken for "kitchen" instead of "cooks"	
-W1-T21	Worker 1	High	UNVERIFIED	word-sense	«No quiero que entre en pánico.»: "entre" was taken for "between" instead of "enter, subjunctive"	
-W1-T22	Worker 1	High	UNVERIFIED	word-sense	«Este tamal está muy rico.»: "rico" was taken for "rich" instead of "delicious"	
-W1-T23	Worker 1	High	UNVERIFIED	word-sense	«Prueba esta salsa.»: "prueba" was taken for "test, proof" instead of "taste!"	
-W1-T24	Worker 1	High	UNVERIFIED	word-sense	«El vaquero lanza su lazo.»: "lanza" was taken for "spear" instead of "throws, shoots out"	
-W1-T25	Worker 1	High	UNVERIFIED	word-sense	«El géiser lanza agua caliente.»: "lanza" was taken for "spear" instead of "throws, shoots out"	
-W1-T26	Worker 1	High	UNVERIFIED	word-sense	«El pez dorado está vivo.»: "vivo" was taken for "I live" instead of "alive"	
-W1-T27	Worker 1	High	UNVERIFIED	word-sense	«Suelo tomar postre después de cenar.»: "suelo" was taken for "floor" instead of "I usually"	
-W1-T28	Worker 1	High	UNVERIFIED	word-sense	«Por favor, paga al cajero.»: "paga" was taken for "pay, wages" instead of "pay!"	
-W1-T29	Worker 1	High	UNVERIFIED	word-sense	«Este delgado libro es mío.»: "este" was taken for "east" instead of "this"	
-W1-T30	Worker 1	High	UNVERIFIED	word-sense	«Este juego es difícil.»: "este" was taken for "east" instead of "this"	
-W1-T31	Worker 1	High	UNVERIFIED	word-sense	«Este muro está muy frío.»: "este" was taken for "east" instead of "this"	
-W1-T32	Worker 1	High	UNVERIFIED	word-sense	«Este pan es barato.»: "este" was taken for "east" instead of "this"	
-W1-T33	Worker 1	High	UNVERIFIED	word-sense	«¿Quién compra este tipo de arte?»: "este" was taken for "east" instead of "this"	
-W1-T34	Worker 1	High	UNVERIFIED	word-sense	«Este café está demasiado amargo.»: "este" was taken for "east" instead of "this"	
-W1-T35	Worker 1	High	UNVERIFIED	word-sense	«Este libro es muy pesado.»: "este" was taken for "east" instead of "this"	
-W1-T36	Worker 1	High	UNVERIFIED	word-sense	«Este problema es de gran importancia.»: "este" was taken for "east" instead of "this"	
-W1-T37	Worker 1	High	UNVERIFIED	word-sense	«Este tamal está muy rico.»: "este" was taken for "east" instead of "this"	
-W1-T38	Worker 1	High	UNVERIFIED	word-sense	«Este whisky es muy fuerte.»: "este" was taken for "east" instead of "this"	
-W1-T39	Worker 1	High	UNVERIFIED	word-sense	«Este libro es muy grueso.»: "este" was taken for "east" instead of "this"	
-W1-T40	Worker 1	High	UNVERIFIED	word-sense	«Este panqué es de plátano.»: "este" was taken for "east" instead of "this"	
-W1-T41	Worker 1	High	UNVERIFIED	word-sense	«Este colchón es muy duro.»: "este" was taken for "east" instead of "this"	
-W1-T42	Worker 1	High	UNVERIFIED	word-sense	«Este suéter verde es muy bonito.»: "este" was taken for "east" instead of "this"	
-W1-T43	Worker 1	High	UNVERIFIED	word-sense	«En este edificio no vive nadie.»: "este" was taken for "east" instead of "this"	
-W1-T44	Worker 1	High	UNVERIFIED	word-sense	«Es seguro patinar en este lago.»: "este" was taken for "east" instead of "this"	
-W1-T45	Worker 1	High	UNVERIFIED	word-sense	«Este es mi escondite secreto.»: "este" was taken for "east" instead of "this"	
-W1-G01	Worker 1	High	UNVERIFIED	word-sense	«El cuarto mes se llama abril.»: under "El cuarto" stood "the room" instead of "the fourth"	
-W1-G02	Worker 1	High	UNVERIFIED	word-sense	«El cuarto mes se llama abril.»: under "se llama" stood "itself call" instead of "is called"	
-W1-G03	Worker 1	High	UNVERIFIED	word-sense	«Ella no significa nada para él.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G04	Worker 1	High	UNVERIFIED	word-sense	«Sé que está en mi corazón.»: under "Sé" stood "be" instead of "I know"	
-W1-G05	Worker 1	High	UNVERIFIED	word-sense	«Parece no haber duda sobre eso.»: under "sobre eso." stood "over" instead of "about"	
-W1-G06	Worker 1	High	UNVERIFIED	word-sense	«Añade más sal a la sopa.»: under "más sal" stood "more go out" instead of "more salt"	
-W1-G07	Worker 1	High	UNVERIFIED	word-sense	«No sé cuáles son sus intenciones.»: under "No sé" stood "no be" instead of "I do not know"	
-W1-G08	Worker 1	High	UNVERIFIED	word-sense	«Un arco no sirve de nada sin flechas.»: under "de nada" stood "you're welcome" instead of "no use (no sirve de nada)"	
-W1-G09	Worker 1	High	UNVERIFIED	word-sense	«No soy nada más que un pobre campesino.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G10	Worker 1	High	UNVERIFIED	word-sense	«No hay nada romántico entre nosotros.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G11	Worker 1	High	UNVERIFIED	word-sense	«No sé cómo expresar mi gratitud.»: under "No sé" stood "no be" instead of "I do not know"	
-W1-G12	Worker 1	High	UNVERIFIED	word-sense	«Tuve una pesadilla sobre vampiros.»: under "sobre vampiros." stood "over" instead of "about"	
-W1-G13	Worker 1	High	UNVERIFIED	word-sense	«No sé cuánto cuesta esta motocicleta.»: under "No sé" stood "no be" instead of "I do not know"	
-W1-G14	Worker 1	High	UNVERIFIED	word-sense	«Todo el mundo comentó sobre su nuevo peinado.»: under "sobre su nuevo" stood "over its new" instead of "about"	
-W1-G15	Worker 1	High	UNVERIFIED	word-sense	«Nada es más importante que la empatía.»: under "Nada" stood "swim" instead of "nothing / not at all"	
-W1-G16	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "No sé" stood "no be" instead of "I do not know"	
-W1-G17	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G18	Worker 1	High	UNVERIFIED	word-sense	«No sé nada sobre el ballet.»: under "sobre el ballet." stood "over the ballet" instead of "about"	
-W1-G19	Worker 1	High	UNVERIFIED	word-sense	«No sé nada de geología.»: under "No sé" stood "no be" instead of "I do not know"	
-W1-G20	Worker 1	High	UNVERIFIED	word-sense	«No sé nada de geología.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G21	Worker 1	High	UNVERIFIED	word-sense	«Sé que voy a lamentar esto.»: under "Sé" stood "be" instead of "I know"	
-W1-G22	Worker 1	High	UNVERIFIED	word-sense	«No hay nada en el refrigerador.»: under "nada" stood "swim" instead of "nothing / not at all"	
-W1-G23	Worker 1	High	UNVERIFIED	word-sense	«¿Cómo se llama tu perro?»: under "se llama" stood "itself call" instead of "is called"	
+W1-T01	Worker 1	High	VERIFIED FIXED	word-sense	«Agáchate bajo el tronco.»: "bajo" was taken for "short (in height)" instead of "under"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T02	Worker 1	High	VERIFIED FIXED	word-sense	«Cuenta hasta diez.»: "cuenta" was taken for "bill, account" instead of "count!"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T03	Worker 1	High	VERIFIED FIXED	word-sense	«Tira el dado.»: "tira" was taken for "strip" instead of "roll!"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T04	Worker 1	High	VERIFIED FIXED	word-sense	«Juego con mi balero.»: "juego" was taken for "game" instead of "I play"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T05	Worker 1	High	VERIFIED FIXED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "lleva" was taken for "carry it!" instead of "has been"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T06	Worker 1	High	VERIFIED FIXED	word-sense	«El cuarto lleva mucho tiempo vacío.»: "tiempo" was taken for "weather" instead of "time"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T07	Worker 1	High	VERIFIED FIXED	word-sense	«Era solo cuestión de tiempo.»: "tiempo" was taken for "weather" instead of "time"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T08	Worker 1	High	VERIFIED FIXED	word-sense	«Es mi trabajo de tiempo completo.»: "tiempo" was taken for "weather" instead of "time"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T09	Worker 1	High	VERIFIED FIXED	word-sense	«Desayuno chilaquiles con huevo.»: "desayuno" was taken for "breakfast" instead of "I have breakfast"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T10	Worker 1	High	VERIFIED FIXED	word-sense	«¿Quién compra este tipo de arte?»: "compra" was taken for "purchase" instead of "buys"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T11	Worker 1	High	VERIFIED FIXED	word-sense	«Mi tío toca el acordeón.»: "toca" was taken for "touch!" instead of "plays an instrument"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T12	Worker 1	High	VERIFIED FIXED	word-sense	«Ella toca el clarinete.»: "toca" was taken for "touch!" instead of "plays an instrument"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T13	Worker 1	High	VERIFIED FIXED	word-sense	«¿Dónde pago el gas?»: "pago" was taken for "payment" instead of "I pay"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T14	Worker 1	High	VERIFIED FIXED	word-sense	«Tu agujeta está suelta.»: "suelta" was taken for "let go!" instead of "loose"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T15	Worker 1	High	VERIFIED FIXED	word-sense	«No hay lugar como el hogar.»: "como" was taken for "I eat" instead of "like"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T16	Worker 1	High	VERIFIED FIXED	word-sense	«El amor es como el oxígeno.»: "como" was taken for "I eat" instead of "like"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T17	Worker 1	High	VERIFIED FIXED	word-sense	«Marca mi número.»: "marca" was taken for "brand, mark" instead of "dial!"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T18	Worker 1	High	VERIFIED FIXED	word-sense	«El viernes recibo mi paga.»: "recibo" was taken for "receipt" instead of "I receive"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T19	Worker 1	High	VERIFIED FIXED	word-sense	«Mi mamá cocina el chayote.»: "cocina" was taken for "kitchen" instead of "cooks"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T20	Worker 1	High	VERIFIED FIXED	word-sense	«Mi papá cocina con mandil.»: "cocina" was taken for "kitchen" instead of "cooks"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T21	Worker 1	High	VERIFIED FIXED	word-sense	«No quiero que entre en pánico.»: "entre" was taken for "between" instead of "enter, subjunctive"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T22	Worker 1	High	VERIFIED FIXED	word-sense	«Este tamal está muy rico.»: "rico" was taken for "rich" instead of "delicious"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T23	Worker 1	High	VERIFIED FIXED	word-sense	«Prueba esta salsa.»: "prueba" was taken for "test, proof" instead of "taste!"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T24	Worker 1	High	VERIFIED FIXED	word-sense	«El vaquero lanza su lazo.»: "lanza" was taken for "spear" instead of "throws, shoots out"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T25	Worker 1	High	VERIFIED FIXED	word-sense	«El géiser lanza agua caliente.»: "lanza" was taken for "spear" instead of "throws, shoots out"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T26	Worker 1	High	VERIFIED FIXED	word-sense	«El pez dorado está vivo.»: "vivo" was taken for "I live" instead of "alive"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T27	Worker 1	High	VERIFIED FIXED	word-sense	«Suelo tomar postre después de cenar.»: "suelo" was taken for "floor" instead of "I usually"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T28	Worker 1	High	VERIFIED FIXED	word-sense	«Por favor, paga al cajero.»: "paga" was taken for "pay, wages" instead of "pay!"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T29	Worker 1	High	VERIFIED FIXED	word-sense	«Este delgado libro es mío.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T30	Worker 1	High	VERIFIED FIXED	word-sense	«Este juego es difícil.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T31	Worker 1	High	VERIFIED FIXED	word-sense	«Este muro está muy frío.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T32	Worker 1	High	VERIFIED FIXED	word-sense	«Este pan es barato.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T33	Worker 1	High	VERIFIED FIXED	word-sense	«¿Quién compra este tipo de arte?»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T34	Worker 1	High	VERIFIED FIXED	word-sense	«Este café está demasiado amargo.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T35	Worker 1	High	VERIFIED FIXED	word-sense	«Este libro es muy pesado.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T36	Worker 1	High	VERIFIED FIXED	word-sense	«Este problema es de gran importancia.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T37	Worker 1	High	VERIFIED FIXED	word-sense	«Este tamal está muy rico.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T38	Worker 1	High	VERIFIED FIXED	word-sense	«Este whisky es muy fuerte.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T39	Worker 1	High	VERIFIED FIXED	word-sense	«Este libro es muy grueso.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T40	Worker 1	High	VERIFIED FIXED	word-sense	«Este panqué es de plátano.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T41	Worker 1	High	VERIFIED FIXED	word-sense	«Este colchón es muy duro.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T42	Worker 1	High	VERIFIED FIXED	word-sense	«Este suéter verde es muy bonito.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T43	Worker 1	High	VERIFIED FIXED	word-sense	«En este edificio no vive nadie.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T44	Worker 1	High	VERIFIED FIXED	word-sense	«Es seguro patinar en este lago.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-T45	Worker 1	High	VERIFIED FIXED	word-sense	«Este es mi escondite secreto.»: "este" was taken for "east" instead of "this"	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-G01	Worker 1	High	VERIFIED FIXED	word-sense	«El cuarto mes se llama abril.»: under "El cuarto" stood "the room" instead of "the fourth"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G02	Worker 1	High	VERIFIED FIXED	word-sense	«El cuarto mes se llama abril.»: under "se llama" stood "itself call" instead of "is called"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G03	Worker 1	High	VERIFIED FIXED	word-sense	«Ella no significa nada para él.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G04	Worker 1	High	VERIFIED FIXED	word-sense	«Sé que está en mi corazón.»: under "Sé" stood "be" instead of "I know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G05	Worker 1	High	VERIFIED FIXED	word-sense	«Parece no haber duda sobre eso.»: under "sobre eso." stood "over" instead of "about"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G06	Worker 1	High	VERIFIED FIXED	word-sense	«Añade más sal a la sopa.»: under "más sal" stood "more go out" instead of "more salt"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G07	Worker 1	High	VERIFIED FIXED	word-sense	«No sé cuáles son sus intenciones.»: under "No sé" stood "no be" instead of "I do not know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G08	Worker 1	High	VERIFIED FIXED	word-sense	«Un arco no sirve de nada sin flechas.»: under "de nada" stood "you're welcome" instead of "no use (no sirve de nada)"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G09	Worker 1	High	VERIFIED FIXED	word-sense	«No soy nada más que un pobre campesino.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G10	Worker 1	High	VERIFIED FIXED	word-sense	«No hay nada romántico entre nosotros.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G11	Worker 1	High	VERIFIED FIXED	word-sense	«No sé cómo expresar mi gratitud.»: under "No sé" stood "no be" instead of "I do not know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G12	Worker 1	High	VERIFIED FIXED	word-sense	«Tuve una pesadilla sobre vampiros.»: under "sobre vampiros." stood "over" instead of "about"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G13	Worker 1	High	VERIFIED FIXED	word-sense	«No sé cuánto cuesta esta motocicleta.»: under "No sé" stood "no be" instead of "I do not know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G14	Worker 1	High	VERIFIED FIXED	word-sense	«Todo el mundo comentó sobre su nuevo peinado.»: under "sobre su nuevo" stood "over its new" instead of "about"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G15	Worker 1	High	VERIFIED FIXED	word-sense	«Nada es más importante que la empatía.»: under "Nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G16	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada sobre el ballet.»: under "No sé" stood "no be" instead of "I do not know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G17	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada sobre el ballet.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G18	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada sobre el ballet.»: under "sobre el ballet." stood "over the ballet" instead of "about"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G19	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada de geología.»: under "No sé" stood "no be" instead of "I do not know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G20	Worker 1	High	VERIFIED FIXED	word-sense	«No sé nada de geología.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G21	Worker 1	High	VERIFIED FIXED	word-sense	«Sé que voy a lamentar esto.»: under "Sé" stood "be" instead of "I know"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G22	Worker 1	High	VERIFIED FIXED	word-sense	«No hay nada en el refrigerador.»: under "nada" stood "swim" instead of "nothing / not at all"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-G23	Worker 1	High	VERIFIED FIXED	word-sense	«¿Cómo se llama tu perro?»: under "se llama" stood "itself call" instead of "is called"	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
 W1-N01	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "biblia" was written with a small letter	
 W1-N02	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "vaticano" was written with a small letter	
 W1-N03	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "moisés" was written with a small letter	
@@ -77,12 +77,12 @@ W1-N07	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "nochebuena" was w
 W1-N08	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "venus" was written with a small letter	
 W1-N09	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "napoleón" was written with a small letter	
 W1-N10	Worker 1	Medium	UNVERIFIED	names-small-letter	The name "escocia" was written with a small letter	
-W1-S1	Worker 1	High	UNVERIFIED	word:carro	carro: a car with the word cart	
-W1-S2	Worker 1	High	UNVERIFIED	word:castano	castaño: a chestnut beside brown hair	
-W1-X1	Worker 1	High	UNVERIFIED	exam-old-examples	A2-28: the exam still taught «Dos opiniones son mejor que una»	
-W1-X2	Worker 1	High	UNVERIFIED	exam-old-examples	A2-29: the exam sentence did not agree with the lesson	
-W1-X3	Worker 1	High	UNVERIFIED	exam-old-examples	B1-6: an old example with another meaning	
-W1-X4	Worker 1	High	UNVERIFIED	exam-old-examples	B2-30: hearing the verb plancha gave credit to the noun	
+W1-S1	Worker 1	High	VERIFIED FIXED	word:carro	carro: a car with the word cart	scripts/inspect/test-1/visual-guards.ts and shortcut-repair.py pass; both pictures looked at
+W1-S2	Worker 1	High	VERIFIED FIXED	word:castano	castaño: a chestnut beside brown hair	scripts/inspect/test-1/visual-guards.ts and shortcut-repair.py pass; both pictures looked at
+W1-X1	Worker 1	High	VERIFIED FIXED	exam-old-examples	A2-28: the exam still taught «Dos opiniones son mejor que una»	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
+W1-X2	Worker 1	High	VERIFIED FIXED	exam-old-examples	A2-29: the exam sentence did not agree with the lesson	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
+W1-X3	Worker 1	High	VERIFIED FIXED	exam-old-examples	B1-6: an old example with another meaning	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
+W1-X4	Worker 1	High	VERIFIED FIXED	exam-old-examples	B2-30: hearing the verb plancha gave credit to the noun	scripts/inspect/test-1/credit-repair.ts passes: hearing the verb gives the noun nothing
 W1-P001	Worker 1	Medium	UNVERIFIED	pic:doble	Picture of "doble": taken for "ice-cream"	
 W1-P002	Worker 1	Medium	UNVERIFIED	pic:duplicar	Picture of "duplicar": taken for "bigger"	
 W1-P003	Worker 1	Medium	UNVERIFIED	pic:quinta	Picture of "quinta": taken for "first"	
@@ -433,51 +433,51 @@ W2-24	Worker 2	Medium	UNVERIFIED	design	Conecta: which cable starts now	brain.ts
 W2-25	Worker 2	Medium	UNVERIFIED	design	Justa: fly higher or strike now	roost.ts
 W2-26	Worker 2	Medium	UNVERIFIED	design	Simón: listening and answering looked alike	chimes.ts
 W2-27	Worker 2	Medium	UNVERIFIED	design	Parejas: which cards he has already tried	brain.ts
-W3-B1	Worker 3	High	UNVERIFIED	direction-signs	A sign that says "right" stood on the left; pressing right cost a heart	paths/link.ts, PathGame.tsx: two buttons under the pictures instead of arrows
-W3-B2	Worker 3	High	UNVERIFIED	short-taps	Short taps on the arrows did not move the hero on the road	PathGame.tsx: a tap carries one lane
-W3-B3	Worker 3	High	UNVERIFIED	silent-question	Without sound nobody could know what the lesson asked for	Meet.tsx: an eye button shows the picture (help, no credit)
-W3-B4	Worker 3	High	UNVERIFIED	correction-timing	After a mistake the next word had already begun, so touching the right answer was the next mistake	Meet.tsx: he touches the right one once, then it goes on
-W3-B5	Worker 3	High	UNVERIFIED	loss-meter	A lost road showed a full 4/4 star meter	ResultPage.tsx: right answers of all answers
-W3-B6	Worker 3	Medium	UNVERIFIED	backpack-again	Coming back to the backpack felt like lost work	Meet.tsx: number beside the fill
-W3-B7	Worker 3	Medium	UNVERIFIED	map-next-step	On the first way out, town and barrier called at the same time	WorldMap, map.ts: only the next stop pulses
-W3-B8	Worker 3	Medium	UNVERIFIED	armory-preview	Armory: is this a trial or mine? which step comes next?	Armory.tsx: trial mark, cross shown
-W3-B9	Worker 3	Medium	UNVERIFIED	progress-numbers	Progress page: numbers without names	ProgressPanel.tsx: units named
-W3-B10	Worker 3	Low	UNVERIFIED	portraits	First page: empty arches while the portraits load	QuestApp.tsx: a drawn stand-in until they are there
-W3-B11	Worker 3	High	UNVERIFIED	campfire	Campfire: how often, and what it costs, was not to be seen	QuestApp.tsx: uses left and "two stars at most"
-W3-B12	Worker 3	High	UNVERIFIED	access	Buttons without a name or keyboard (blind children, switch control)	Meet.tsx, PathGame.tsx: real buttons with names
-W3-B13	Worker 3	Medium	UNVERIFIED	helped-mark	Helped answers looked like own answers in the review	store.ts, engine.ts, ResultPage.tsx: an eye marks help
-W3-E1	Worker 3	High	UNVERIFIED	exam-verdict	Exam page looked passed although one part was missed	games/exam.ts: the first row asks passed()
-W3-E2	Worker 3	Medium	UNVERIFIED	exam-popups	Exam: pop-up over the next question	engine.ts: no pop-ups in exams
-W3-E3	Worker 3	Medium	UNVERIFIED	exam-report	Exam report gone too soon, also after a perfect exam	worker 1's exam end + worker 3's row, joined by me
-W3-F1	Worker 3	High	UNVERIFIED	erase-words	Erase page: which child, and what stays, was not said	EngageUI.tsx: animal and what is kept
-W3-F2	Worker 3	Medium	UNVERIFIED	erase-sum	A wrong sum changed before he could see his mistake	EngageUI.tsx: old sum stays visible
-W3-G1	Worker 3	High	UNVERIFIED	sound-cards	Conecta, Parejas: loudspeaker and sound cards looked alike	brain.ts
-W3-G2	Worker 3	Medium	UNVERIFIED	direction-signs	Bandejas, Piedras: an arrow picture on the opposite side	brain.ts, rapids.ts: every answer marked with a hand
-W3-G3	Worker 3	Medium	UNVERIFIED	simon-shapes	Simón: which of the four shapes is lit	chimes.ts: four shapes stay, dark ground
+W3-B1	Worker 3	High	VERIFIED FIXED	direction-signs	A sign that says "right" stood on the left; pressing right cost a heart	repairs.cjs road fork: two buttons, each with the picture of its own side; the left one takes the left road. Looked at 375x667 and 667x300
+W3-B2	Worker 3	High	VERIFIED FIXED	short-taps	Short taps on the arrows did not move the hero on the road	repairs.cjs road and movement: one short tap moves the hero one lane (measured), three sizes
+W3-B3	Worker 3	High	FIXED DURING FINAL REVIEW	silent-question	Without sound nobody could know what the lesson asked for	repairs.cjs road uses the eye button in the lesson and in the recap; it was nearly invisible and is white now
+W3-B4	Worker 3	High	VERIFIED FIXED	correction-timing	After a mistake the next word had already begun, so touching the right answer was the next mistake	repairs.cjs road: wrong picture, 2.4 s later the same word is still asked, the right one ends it
+W3-B5	Worker 3	High	VERIFIED FIXED	loss-meter	A lost road showed a full 4/4 star meter	rules.cjs: 0 right, 4 wrong gives 0 of 4; repairs.cjs loss, looked at
+W3-B6	Worker 3	Medium	VERIFIED FIXED	backpack-again	Coming back to the backpack felt like lost work	Number at the backpack seen in both directions (0/16)
+W3-B7	Worker 3	Medium	VERIFIED FIXED	map-next-step	On the first way out, town and barrier called at the same time	repairs.cjs navigation; first map looked at: only the barrier calls
+W3-B8	Worker 3	Medium	VERIFIED FIXED	armory-preview	Armory: is this a trial or mine? which step comes next?	repairs.cjs town, all six pieces; looked at
+W3-B9	Worker 3	Medium	VERIFIED FIXED	progress-numbers	Progress page: numbers without names	"Mi camino" looked at in both directions: words, road, practice and review have their names
+W3-B10	Worker 3	Low	VERIFIED FIXED	portraits	First page: empty arches while the portraits load	repairs.cjs title with pictures 1.5 s late: a drawn stand-in, then the portraits
+W3-B11	Worker 3	High	VERIFIED FIXED	campfire	Campfire: how often, and what it costs, was not to be seen	repairs.cjs loss: "x2, two stars at most" stands on the button; looked at
+W3-B12	Worker 3	High	VERIFIED FIXED	access	Buttons without a name or keyboard (blind children, switch control)	The buttons of the choice have names and answer the keyboard (repairs.cjs road fork presses Enter)
+W3-B13	Worker 3	Medium	VERIFIED FIXED	helped-mark	Helped answers looked like own answers in the review	repairs.cjs review: exactly the two words with help carry the mark
+W3-E1	Worker 3	High	VERIFIED FIXED	exam-verdict	Exam page looked passed although one part was missed	repairs.cjs exam: 46/50 with 4/8 in one part shows a cross in the first row; looked at
+W3-E2	Worker 3	Medium	VERIFIED FIXED	exam-popups	Exam: pop-up over the next question	repairs.cjs exam (A0, A1, B2) and exam-repair.cjs of worker 1 on the joined game
+W3-E3	Worker 3	Medium	VERIFIED FIXED	exam-report	Exam report gone too soon, also after a perfect exam	repairs.cjs exam (A0, A1, B2) and exam-repair.cjs of worker 1 on the joined game
+W3-F1	Worker 3	High	VERIFIED FIXED	erase-words	Erase page: which child, and what stays, was not said	repairs.cjs family: animal, what is kept, the wrong sum stays; looked at
+W3-F2	Worker 3	Medium	VERIFIED FIXED	erase-sum	A wrong sum changed before he could see his mistake	repairs.cjs family: animal, what is kept, the wrong sum stays; looked at
+W3-G1	Worker 3	High	VERIFIED FIXED	sound-cards	Conecta, Parejas: loudspeaker and sound cards looked alike	Conecta and Parejas looked at: sound cards with headphones, the loudspeaker stays round and green
+W3-G2	Worker 3	Medium	VERIFIED FIXED	direction-signs	Bandejas, Piedras: an arrow picture on the opposite side	Bandejas and Piedras looked at: every answer has the hand
+W3-G3	Worker 3	Medium	VERIFIED FIXED	simon-shapes	Simón: which of the four shapes is lit	Simón looked at: square, triangle, circle, diamond stay beside the four drums
 W3-G4	Worker 3	Medium	UNVERIFIED	pads-cover-answers	Calle sideways and Aviones upright: cars or planes under the thumbs	worker 2's button work
-W3-G5	Worker 3	High	UNVERIFIED	direction-signs	Direction words with answers on the wrong side, games of stops 1 to 3	brain.ts, rapids.ts
-W3-G6	Worker 3	Medium	UNVERIFIED	loss-meter	Result page: the rival's flag without a meaning	ResultPage.tsx
-W3-G7	Worker 3	Medium	UNVERIFIED	helped-mark	Review: missed words not marked	ResultPage.tsx: orange sign
-W3-G8	Worker 3	Medium	UNVERIFIED	small-screens	Comecocos: how many dots are left	classic.ts
-W3-G9	Worker 3	Medium	UNVERIFIED	small-screens	Ahorcado: letters and balloons too close on small phones	rope.ts
-W3-H1	Worker 3	Medium	UNVERIFIED	help-card	Help card: "speed" said nothing	Help.tsx
-W3-H2	Worker 3	High	UNVERIFIED	help-card	Help card: buttons over the pictures on small phones	Help.tsx
-W3-M1	Worker 3	Medium	UNVERIFIED	map-next-step	Map: number of the stop without meaning	QuestApp.tsx
-W3-M2	Worker 3	Medium	UNVERIFIED	small-screens	Map: buttons smaller than a thumb sideways	QuestApp.tsx
-W3-M3	Worker 3	Medium	UNVERIFIED	map-next-step	Map: old stop chosen, but the sign pointed to another	WorldMap.tsx
-W3-P1	Worker 3	Medium	UNVERIFIED	progress-numbers	Progress: same level name twice	ProgressPanel.tsx
-W3-P2	Worker 3	Medium	UNVERIFIED	caption-stays	A caption stayed when the page changed	Told.tsx
-W3-P3	Worker 3	Medium	UNVERIFIED	progress-numbers	Missions: numbers without words	MissionsPanel.tsx
-W3-R1	Worker 3	Medium	UNVERIFIED	small-screens	Armory sideways: pieces outside the glass	Armory.tsx
-W3-R2	Worker 3	Medium	UNVERIFIED	bakery-price	Bakery: too poor, and nothing said why	Bakery.tsx: price shows what is missing
-W3-R3	Worker 3	Medium	UNVERIFIED	reward-chest	Reward chest: same chest for different things	EngageUI.tsx
-W3-R4	Worker 3	Medium	UNVERIFIED	access	Armory: dots and hammer without a name	Armory.tsx
-W3-S1	Worker 3	High	UNVERIFIED	small-screens	Settings: animals and names on top of each other on small phones	QuestApp.tsx, WhoPlays.tsx
-W3-S2	Worker 3	Medium	UNVERIFIED	small-screens	Who plays: long names cut	WhoPlays.tsx
-W3-S3	Worker 3	Medium	UNVERIFIED	settings-words	Settings: arrows setting did not say it is for the games	QuestApp.tsx
-W3-V1	Worker 3	Medium	UNVERIFIED	village-target	Village: too many things called at once	village.ts: only the thing he looks for
-W3-V2	Worker 3	Low	UNVERIFIED	village-target	Village: caption over the key	village.ts
-W3-V3	Worker 3	Medium	UNVERIFIED	arrival-game	New town: only "go on", no game offered	QuestApp.tsx
+W3-G5	Worker 3	High	VERIFIED FIXED	direction-signs	Direction words with answers on the wrong side, games of stops 1 to 3	directions.cjs rule in brain.ts; Bandejas and Piedras looked at with izquierda/derecha
+W3-G6	Worker 3	Medium	VERIFIED FIXED	loss-meter	Result page: the rival's flag without a meaning	Result page looked at in both directions
+W3-G7	Worker 3	Medium	VERIFIED FIXED	helped-mark	Review: missed words not marked	repairs.cjs review: the missed word carries the orange sign
+W3-G8	Worker 3	Medium	VERIFIED FIXED	small-screens	Comecocos: how many dots are left	Comecocos looked at: 118 dots left stands above the maze
+W3-G9	Worker 3	Medium	VERIFIED FIXED	small-screens	Ahorcado: letters and balloons too close on small phones	Ahorcado looked at 375x667 and 640x360: letters apart, none covered
+W3-H1	Worker 3	Medium	VERIFIED FIXED	help-card	Help card: "speed" said nothing	repairs.cjs games: help card looked at in both directions; three animals and "all games", nothing covered
+W3-H2	Worker 3	High	VERIFIED FIXED	help-card	Help card: buttons over the pictures on small phones	repairs.cjs games: help card looked at in both directions; three animals and "all games", nothing covered
+W3-M1	Worker 3	Medium	VERIFIED FIXED	map-next-step	Map: number of the stop without meaning	repairs.cjs navigation; map and old stops looked at in both directions
+W3-M2	Worker 3	Medium	VERIFIED FIXED	small-screens	Map: buttons smaller than a thumb sideways	repairs.cjs navigation; map and old stops looked at in both directions
+W3-M3	Worker 3	Medium	VERIFIED FIXED	map-next-step	Map: old stop chosen, but the sign pointed to another	repairs.cjs navigation; map and old stops looked at in both directions
+W3-P1	Worker 3	Medium	VERIFIED FIXED	progress-numbers	Progress: same level name twice	Levels and missions looked at in both directions
+W3-P2	Worker 3	Medium	VERIFIED FIXED	caption-stays	A caption stayed when the page changed	repairs.cjs navigation: league, then album: the caption is gone
+W3-P3	Worker 3	Medium	VERIFIED FIXED	progress-numbers	Missions: numbers without words	Levels and missions looked at in both directions
+W3-R1	Worker 3	Medium	VERIFIED FIXED	small-screens	Armory sideways: pieces outside the glass	repairs.cjs town: armory, bakery ("Faltan 10") and chest looked at in both directions
+W3-R2	Worker 3	Medium	VERIFIED FIXED	bakery-price	Bakery: too poor, and nothing said why	repairs.cjs town: armory, bakery ("Faltan 10") and chest looked at in both directions
+W3-R3	Worker 3	Medium	VERIFIED FIXED	reward-chest	Reward chest: same chest for different things	repairs.cjs town: armory, bakery ("Faltan 10") and chest looked at in both directions
+W3-R4	Worker 3	Medium	VERIFIED FIXED	access	Armory: dots and hammer without a name	repairs.cjs town: armory, bakery ("Faltan 10") and chest looked at in both directions
+W3-S1	Worker 3	High	VERIFIED FIXED	small-screens	Settings: animals and names on top of each other on small phones	repairs.cjs family: no text outside its button at 375, 667 and 640; looked at
+W3-S2	Worker 3	Medium	VERIFIED FIXED	small-screens	Who plays: long names cut	repairs.cjs family: no text outside its button at 375, 667 and 640; looked at
+W3-S3	Worker 3	Medium	VERIFIED FIXED	settings-words	Settings: arrows setting did not say it is for the games	repairs.cjs family: no text outside its button at 375, 667 and 640; looked at
+W3-V1	Worker 3	Medium	VERIFIED FIXED	village-target	Village: too many things called at once	repairs.cjs town: villages and town page looked at in both directions
+W3-V2	Worker 3	Low	FIXED DURING FINAL REVIEW	village-target	Village: caption over the key	All nine villages looked at: sideways the counter lay on the first picture; it stands under "Salir" now
+W3-V3	Worker 3	Medium	VERIFIED FIXED	arrival-game	New town: only "go on", no game offered	repairs.cjs town: villages and town page looked at in both directions
 W4B-01	Worker 4B	High	UNVERIFIED	hint-credit	The help was still on the screen, but his answer counted as his own	engine.ts
 W4B-02	Worker 4B	Medium	UNVERIFIED	clock-gifts	Clock turned back: the same day gave its gift again	worker 4 (daily.ts)
 W4B-03	Worker 4B	Medium	UNVERIFIED	exam-report	Perfect exam: the report never came	worker 1 (games/exam.ts)
@@ -1044,3 +1044,12 @@ C-V74	Claude, 28 Dec	High	UNVERIFIED	clip:come	Recording "come": is the last vow
 C-V75	Claude, 28 Dec	High	UNVERIFIED	clip:leproso	Recording "leproso": is the last vowel there?	
 C-V76	Claude, 28 Dec	High	UNVERIFIED	clip:probarse	Recording "probarse": is the last vowel there?	
 C-V77	Claude, 28 Dec	High	UNVERIFIED	clip:la boca	Recording "la boca": is the last vowel there?	
+F-01	Final review	High	FIXED DURING FINAL REVIEW	old-recording-stays	A phone with the game installed kept playing the OLD recording after an update: a recording keeps its name when it is made again, and the browser handed out its own old copy, which then stayed for the whole build. Repaired recordings would not have reached the players	scripts/pwa/sw.js asks the site whether the file changed. scripts/inspect/new-recording.cjs: old program fails, new one passes
+F-02	Final review	High	FIXED DURING FINAL REVIEW	frases-help	"Arma la Frase": the English under the pieces of a sentence was often false ("va" = he, "hecho" = fact, "a menudo" = to small, "No quiero" = no I want, "Dos por siete" = two through seven)	All 322 sentences read; 217 sentences, 307 pieces corrected by hand in scripts/link/frases.txt; scripts/link/frases.py fails when a sentence is cut in another way
+F-03	Final review	High	FIXED DURING FINAL REVIEW	frases-help	"Arma la Frase": 34 pictures showed another meaning (a pickaxe over "el pico", the peak; a girl who wants ice cream over "No quiero"; a shirt button over "pulsar el botón")	All 322 sentences looked at with their pictures; the 34 removed or exchanged; 17 more forms got a sense of their own in context.ts
+F-04	Final review	Medium	FIXED DURING FINAL REVIEW	check-in-no-list	scripts/sim-engine.ts, the test of the teaching engine, had been failing since 28 Dec and stood in no list of checks	Rules of today written in, passes; scripts/final/complete.sh is now the one list of all checks
+F-05	Final review	High	FIXED DURING FINAL REVIEW	changed-is-not-right	word_check.py called a picture repaired when only its file had CHANGED. So the 8-egg docena was reported as fixed	A picture counts only when somebody looked at exactly this painting (scripts/pics/looked.tsv keeps its fingerprint)
+F-06	Final review	High	FIXED DURING FINAL REVIEW	recordings-not-all-heard	The earlier hearing test of all recordings ran in four lanes that overlapped: 1,064 recordings were heard twice and as many never	listen.py works on a fixed sorted list; "join" fails when one recording is missing or listed twice
+F-07	Final review	Medium	FIXED DURING FINAL REVIEW	eye-button-invisible	The new eye button of the lesson (picture help without sound) was nearly invisible on the dark ground	White button, looked at on the phone sizes
+F-08	Final review	Medium	FIXED DURING FINAL REVIEW	gap-has-a-vowel	The recorder filled the hole in a sentence with a missing word ("David … pan en casa.") with a stray vowel	f5_clips.py says each side alone and puts 0.7 s of real silence between
+F-09	Final review	Medium	FIXED DURING FINAL REVIEW	village-counter-covers	Sideways, the counter "0/9" of a village lay on top of its first picture (all nine villages)	Counter stands under "Salir"; all nine villages looked at again at 741x323

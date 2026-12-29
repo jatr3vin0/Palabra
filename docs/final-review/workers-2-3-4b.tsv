@@ -90,3 +90,8 @@ W4B-16	High	Win lost when he left during the celebration	engine.ts, brain.ts, Qu
 W4B-17	Medium	Bandejas: after a mistake the question did not come back	brain.ts	question-gone
 W4B-18	Critical	The store answered late, he signed up as new, all copies were lost	worker 4 (Start.tsx, keep.ts, box.ts)	late-store
 W4B-19	Critical	Two restores in one minute: the first copy was overwritten	keep.ts	same-minute
+W3-O1	Low	Road 33, third stretch, phone sideways: the head of the figure on the upper bridge is cut by the upper edge	left open by worker 3	road-33-upper-figure
+W3-O2	Low	Road 2, second and third stretch: is the edge where one lands after the water clear?	left open by worker 3	road-2-landing
+W3-O3	Low	Road 28: the middle lane has no paving of its own	left open by worker 3	road-28-lane
+W3-O4	Medium	Roads 2, 4, 5, 6, 14, 18, 20, 21, 24, 25, 26, 32, 34: bursts and rings are painted over the hero	left open by worker 3	bursts-over-hero
+W3-O5	Low	Road 8, third and fourth stretch: many things move at once; light, depth and size of single scenes on 14 more roads	left open by worker 3	road-scenes-taste

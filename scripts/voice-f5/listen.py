@@ -5,7 +5,7 @@
   python listen.py judge [--all]                        names the recordings with a swallowed end or beginning
 The list of clips is sorted by name before it is cut into parts. (28 Dec 2026: four parts were cut from a list whose order was different in every process; 1,064 words were never looked at and nobody noticed.)
 Needs torch + transformers + soundfile (the F5 venv); `join` and `judge` need nothing."""
-import argparse, glob, hashlib, json, os, sys
+import argparse, glob, hashlib, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); CL = os.path.join(H, "../../public/voice-clips"); OUT = os.path.join(H, "heard.jsonl")
 from sounds import VOWEL
 def expected():
@@ -19,7 +19,7 @@ FINE = json.load(open(os.path.join(H, "heard-fine.json"))) if os.path.exists(os.
 def fault(r):
     """why this recording may not be used, or "" """
     if r["sha"] in FINE: return ""
-    if r["end"] is not None and r["end"] < VOWEL: return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
+    if r["end"] is not None and r["end"] < VOWEL and not re.search(r"\d\W*$", r["text"]): return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
     return "; ".join(f"the {b} of {w!r} is missing" for w, b in r["cut"])
 def report():
     """(clips never listened to, [(file, text, fault)]) for voice-check.py"""
@@ -30,7 +30,6 @@ if __name__ == "__main__":
     if a.do == "measure":
         k, n = map(int, a.part.split("/")); E, K = expected(), known(); todo = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]][k::n]
         import torch; torch.set_num_threads(a.threads)
-        import re
         from sounds import Ear, clipped
         ear = Ear(); p = os.path.join(H, f"heard.part-{k}.jsonl"); had = {f: r for f, r in known(p).items() if r["sha"] == sha(f) and r["text"] == E.get(f)}
         with open(p, "a") as o:

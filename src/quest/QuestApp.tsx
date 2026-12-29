@@ -747,7 +747,8 @@ export function QuestApp(): ReactNode {
                 {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
-                  <Pill>🔍 {vill.found}/{vill.total}</Pill>
+                  {/* sideways the counter stands under the way out: beside it it lay on the first thing of every village */}
+                  <div className="[[data-wide]_&]:absolute [[data-wide]_&]:left-0 [[data-wide]_&]:top-[106px]"><Pill>🔍 {vill.found}/{vill.total}</Pill></div>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
                 <div className="pointer-events-auto absolute inset-x-3 top-[112px] rounded-[26px] bg-white/95 p-3 shadow-xl [[data-wide]_&]:left-auto [[data-wide]_&]:w-[400px]">

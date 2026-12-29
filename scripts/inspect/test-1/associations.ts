@@ -11,7 +11,8 @@ const fail:string[]=[]
 for(const level of [1,5,10]){
  st.resetAll()
  for(const w of W)st.introduceForm(w)
- for(const [,es,k] of rows("train-conflicts")){const w=contextualForm(es,k); if(w)st.introduceForm(w)}
+ // a player who has met every word, in every sense a sentence uses it (a sense nobody met is a new word and waits for its day)
+ for(const es of lines)for(const k of es.toLowerCase().replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/)){const w=contextualForm(es,k); if(w)st.introduceForm(w)}
  for(const [,es,k] of rows("train-conflicts")){
   st.S().lines=lines.filter(x=>x!==es)
   const p=lessonFor("frases",{level})!.pack!

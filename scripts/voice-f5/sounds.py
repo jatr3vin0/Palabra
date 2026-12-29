@@ -114,6 +114,7 @@ class Ear:
     def ending(self, text):
         """after hear(): how sure the ear is that the line ENDS in its vowel: "derecha", not "derech" (0 to 1; None: the line does not end in a vowel). Whisper cannot tell: it writes "derecha" for both."""
         last = re.findall(r"[a-záéíóúüñ]+", text.lower())
+        if re.search(r"\d\W*$", text): return None   # "Repaso A2" ends in "dos"
         if not last or last[-1][-1] not in "aeioáéíóú": return None
         vowel = [i for i, n in self.names.items() if n[0] in "aeiouɐəɛɔɪʊæɑɒʌɜyøœɨʉ"]
         q = [(j, int(self.P[j].argmax())) for j in range(len(self.P))]; cons = [j for j, i in q if i != self.pad and not self.names[i].startswith("<") and i not in vowel]

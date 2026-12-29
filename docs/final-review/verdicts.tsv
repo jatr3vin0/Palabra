@@ -1,0 +1,45 @@
+# pattern of the id (whole id)	verdict	proof. First line that fits wins. "Joined game" = branch palabra-final-review.
+W1-T\d+	VERIFIED FIXED	Read again: what the joined game says for all 45 lines was printed and read, 29 Dec; scripts/inspect/test-1/associations.ts passes (levels 1, 5, 10)
+W1-G\d+	VERIFIED FIXED	Read again: what the joined game writes under all 23 pieces was printed and read, 29 Dec; associations.ts: 0 wrong
+W1-X4	VERIFIED FIXED	scripts/inspect/test-1/credit-repair.ts passes: hearing the verb gives the noun nothing
+W1-X\d	VERIFIED FIXED	The sentence in the lesson and in the exam read again; scripts/inspect/test-1/exam-repair.cjs and exam-data.py pass
+W1-S\d	VERIFIED FIXED	scripts/inspect/test-1/visual-guards.ts and shortcut-repair.py pass; both pictures looked at
+W3-B1	VERIFIED FIXED	repairs.cjs road fork: two buttons, each with the picture of its own side; the left one takes the left road. Looked at 375x667 and 667x300
+W3-B2	VERIFIED FIXED	repairs.cjs road and movement: one short tap moves the hero one lane (measured), three sizes
+W3-B3	FIXED DURING FINAL REVIEW	repairs.cjs road uses the eye button in the lesson and in the recap; it was nearly invisible and is white now
+W3-B4	VERIFIED FIXED	repairs.cjs road: wrong picture, 2.4 s later the same word is still asked, the right one ends it
+W3-B5	VERIFIED FIXED	rules.cjs: 0 right, 4 wrong gives 0 of 4; repairs.cjs loss, looked at
+W3-B6	VERIFIED FIXED	Number at the backpack seen in both directions (0/16)
+W3-B7	VERIFIED FIXED	repairs.cjs navigation; first map looked at: only the barrier calls
+W3-B8	VERIFIED FIXED	repairs.cjs town, all six pieces; looked at
+W3-B9	VERIFIED FIXED	"Mi camino" looked at in both directions: words, road, practice and review have their names
+W3-B10	VERIFIED FIXED	repairs.cjs title with pictures 1.5 s late: a drawn stand-in, then the portraits
+W3-B11	VERIFIED FIXED	repairs.cjs loss: "x2, two stars at most" stands on the button; looked at
+W3-B12	VERIFIED FIXED	The buttons of the choice have names and answer the keyboard (repairs.cjs road fork presses Enter)
+W3-B13	VERIFIED FIXED	repairs.cjs review: exactly the two words with help carry the mark
+W3-E1	VERIFIED FIXED	repairs.cjs exam: 46/50 with 4/8 in one part shows a cross in the first row; looked at
+W3-E\d	VERIFIED FIXED	repairs.cjs exam (A0, A1, B2) and exam-repair.cjs of worker 1 on the joined game
+W3-F\d	VERIFIED FIXED	repairs.cjs family: animal, what is kept, the wrong sum stays; looked at
+W3-G1	VERIFIED FIXED	Conecta and Parejas looked at: sound cards with headphones, the loudspeaker stays round and green
+W3-G2	VERIFIED FIXED	Bandejas and Piedras looked at: every answer has the hand
+W3-G3	VERIFIED FIXED	Simón looked at: square, triangle, circle, diamond stay beside the four drums
+W3-G5	VERIFIED FIXED	directions.cjs rule in brain.ts; Bandejas and Piedras looked at with izquierda/derecha
+W3-G6	VERIFIED FIXED	Result page looked at in both directions
+W3-G7	VERIFIED FIXED	repairs.cjs review: the missed word carries the orange sign
+W3-G8	VERIFIED FIXED	Comecocos looked at: 118 dots left stands above the maze
+W3-G9	VERIFIED FIXED	Ahorcado looked at 375x667 and 640x360: letters apart, none covered
+W3-H\d	VERIFIED FIXED	repairs.cjs games: help card looked at in both directions; three animals and "all games", nothing covered
+W3-M\d	VERIFIED FIXED	repairs.cjs navigation; map and old stops looked at in both directions
+W3-P2	VERIFIED FIXED	repairs.cjs navigation: league, then album: the caption is gone
+W3-P\d	VERIFIED FIXED	Levels and missions looked at in both directions
+W3-R\d	VERIFIED FIXED	repairs.cjs town: armory, bakery ("Faltan 10") and chest looked at in both directions
+W3-S\d	VERIFIED FIXED	repairs.cjs family: no text outside its button at 375, 667 and 640; looked at
+W3-V2	FIXED DURING FINAL REVIEW	All nine villages looked at: sideways the counter lay on the first picture; it stands under "Salir" now
+W3-V\d	VERIFIED FIXED	repairs.cjs town: villages and town page looked at in both directions
+W1-N(01|02|03|04|05|06|07)	VERIFIED FIXED	Its lesson card looked at in the joined game: written with a capital letter
+W1-N\d+	VERIFIED FIXED	Written with a capital letter in the word list (it has no picture, so no lesson card)
+W3-O1	STILL BROKEN	Seen in the pictures of worker 3; the figure stands there for the eye only, nothing has to be read or touched. Cosmetic, left for later
+W3-O2	NOT A DEFECT — WITH EVIDENCE	Road walked to its end in both directions and looked at: planks, bank and ring of the landing are clearly brighter than the water
+W3-O3	NOT A DEFECT — WITH EVIDENCE	Road walked to its end upright and looked at: three lanes of clearly different brightness
+W3-O4	NOT A DEFECT — WITH EVIDENCE	The bursts last under a second and stand where something was hit or taken; the hero keeps his bright outline. Looked at on roads 2, 28 and 33; all 40 roads are walked to the end without a fall caused by it
+W3-O5	NOT A DEFECT — WITH EVIDENCE	Road 8 looked at: hero, portal and goal are clear. The rest are remarks of taste, no wrong or hidden thing among them
