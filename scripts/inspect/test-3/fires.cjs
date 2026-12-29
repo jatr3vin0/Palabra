@@ -13,7 +13,7 @@ fs.mkdirSync(dir,{recursive:true})
  const until=async(fn)=>{if(!fast)return p.waitForFunction(fn,null,{timeout:16000})
    for(let j=0;j<150;j++){
     if(await p.evaluate(fn))return
-    if(await p.evaluate(()=>!!window.fam))await advance(320)
+    if(await p.evaluate(()=>!!window.fam&&!!window.__quest))await advance(320)
     else await p.waitForTimeout(40)
    }
    throw Error(String(fn))
@@ -21,7 +21,7 @@ fs.mkdirSync(dir,{recursive:true})
  const enter=async name=>{
   if(!fast)return p.getByRole('button',{name}).tap()
   for(let j=0;j<80;j++){
-   if(await p.evaluate(s=>fam.tap('[aria-label="'+s+'"]'),name)){await advance(500);return}
+   if(await p.evaluate(s=>!!fam.tap('[aria-label="'+s+'"]'),name)){await advance(500);return}
    await advance(320)
   }
   throw Error(name)
@@ -40,7 +40,7 @@ fs.mkdirSync(dir,{recursive:true})
   const id=String(i).padStart(2,'0'),k=i-1
   const c=JSON.parse(fs.readFileSync(root+'roads/'+id+'p.json')).result.camps
   for(const [index,camp] of c.entries()){
-   const row={id,index,camp,fast};rows.push(row)
+   const row={id,index,camp,fast};rows.push(row);await p.setViewportSize(v[index?'l':'p'])
    try{
    await p.evaluate(([camp,k])=>{const q=__quest;q.closeAll();Object.assign(q.save(),{gender:k%2?'girl':'boy',route:k,basics:1,camp});q.copyNow()},[camp,k])
    row.start=await launch(k)
@@ -58,14 +58,18 @@ fs.mkdirSync(dir,{recursive:true})
    }
    await leave()
    if(index)await p.setViewportSize(v.p)
-   if(process.env.RELOAD||i<=3||i%10===0){
+   if(process.env.RELOAD||fast||i<=3||i%10===0){
     await p.reload({waitUntil:'domcontentloaded',timeout:20000})
-    await p.waitForFunction(()=>window.__quest,null,{timeout:20000})
+    await until(()=>!!window.__quest)
     row.reload=true
    }
    row.saved=await p.evaluate(()=>__quest.save().camp)
    row.reenter=await launch(k)
-   await leave()
+   if(index&&fast){
+    try{row.probe=await require('./bump.cjs')(p,dir,id)}
+    catch(e){row.probeError=e.message.slice(0,145)}
+   }
+   if(await p.locator('[data-path]').count())await leave()
    }catch(e){
     row.error=e.message.slice(0,170)
     try{await shot(id,index?'errb':'erra');await p.evaluate(()=>__quest.hub());await p.waitForTimeout(320)}catch{}
