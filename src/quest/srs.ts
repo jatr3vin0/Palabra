@@ -43,6 +43,9 @@ export type Card = {
 const MIN = 60e3, DAY = 86400e3;
 /** Gap before the next review, by box (box 0 = within the session). */
 export const GAP = [1 * MIN, 10 * MIN, 1 * DAY, 3 * DAY, 7 * DAY, 16 * DAY, 35 * DAY, 90 * DAY];
+// A correct review and an explicit reveal both restart the short
+// practice window, without postponing the card's scheduled due date.
+export const recallGap = (c: Card, now: number) => now - Math.max(c.last, c.shownAt ?? 0);
 export const MASTERED_BOX = 5;
 export const newCard = (): Card => ({ box: 0, due: 0, last: 0, right: 0, wrong: 0, lapses: 0, streak: 0 });
 export const isNew = (c: Card): boolean => !c.s && c.right + c.wrong === 0;
@@ -181,5 +184,10 @@ export function roomForPractice(cards: Card[], now: number): number {
   // knew 1,290 words; some thirty fall due every day, more than he meets in a quarter of an hour, and with the old limit of 24 only one new word a day was left. 28 Dec 2026.)
   const pile = cards.filter(c => c.refresh || c.box >= 2 && c.due + 0.15 * GAP[Math.min(c.box, GAP.length - 1)] <= now).length;
   if (struggling(cards) >= (known < 20 ? 1 : 2) || pile >= 8 + Math.floor(known / 25)) return 0;
-  return Math.max(0, Math.floor(cap - fresh.length - back / 3));
+  // A clean four-way check AND a successful use in play leave less
+  // introductory work. Offer at most one extra discovery, never when a
+  // new word is stuck or the ten-minute follow-up is already waiting.
+  const ready = known >= 20 && !fresh.some(c => c.wrong && !c.streak) &&
+    fresh.filter(c => c.box === 1 && !c.wrong && c.challenge && c.applied && c.due > now).length >= 2;
+  return Math.max(0, Math.floor(cap - fresh.length - back / 3) + Number(ready));
 }

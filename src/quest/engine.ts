@@ -721,7 +721,7 @@ export class Session implements GameCtx {
         if (this.pack?.sentences.length) this.pack.sentence(w.es,correct,this.assisted,offered);
         else record(w.id, correct, this.assisted || reviewed, offered, board?.mode === "w2p" && offered >= 2 && !["parejas","deletrea","adivina","ahorcado","crucigrama","frases"].includes(this.def.id), board?.mode === "p2w");
       }
-      onAnswer(w.id, correct, { game: this.def.id, practice: practice || (!correct && reviewed), assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
+      onAnswer(w.id, correct, { game: this.def.id, recallGap: this.pack?.recallGap(w.id), practice: practice || (!correct && reviewed), assisted: this.assisted || (!!reviewed && !cleanReview), exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       if (correct) this.returns.delete(w.id);
       if (!meet) {
         const pr = this.practiced.get(w.es) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };

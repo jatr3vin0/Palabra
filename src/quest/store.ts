@@ -11,7 +11,7 @@ import { heal, parse } from "./heal";
 import { put } from "./keep";
 import { key } from "./players";
 export { clash } from "./clash";
-import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, struggling, stageOf as cardStage, type Card, type Cue } from "./srs";
+import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, recallGap, roomForPractice, review, struggling, stageOf as cardStage, type Card, type Cue } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
@@ -159,7 +159,9 @@ export function beginPractice(id: string, onRoad: boolean): void {
     const m = M();
     for (const id of Object.keys(m)) {
       const c = rec(id);
-      if (BY_ID[id]?.emoji && c.right + c.wrong && c.refresh !== "retry" && (c.box < 2 || c.due <= Date.now())) m[id] = { ...c, refresh: "waiting" };
+      // Standalone commands have their own action picture but no album slot.
+      const picture = BY_ID[id]?.emoji || (id.startsWith("ord-") && c.lesson?.includes(id.slice(4)));
+      if (picture && c.right + c.wrong && c.refresh !== "retry" && (c.box < 2 || c.due <= Date.now())) m[id] = { ...c, refresh: "waiting" };
     }
     saveMastery();
   }
@@ -171,9 +173,11 @@ export function beginPractice(id: string, onRoad: boolean): void {
 export function supported(id: string): void {
   const key = TWIN[id] ?? id, c = rec(key);
   if (c.refresh && c.refresh !== "shown") return;
-  const next = { ...c, shownAt: Date.now() };
+  const now = Date.now();
+  if (!c.refresh && c.shownAt === now) return;
+  const next = { ...c, shownAt: now };
   if (next.refresh === "shown") {
-    next.last = Date.now();
+    next.last = now;
     delete next.refresh;
     if (warmAnswers) warmAnswers--;
   }
@@ -216,7 +220,7 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   if (cue && (before.checkedAt !== undefined || !learned(before))) {
     c.checkedAt = now;
     if (correct) {
-      const gap = now - Math.max(before.last || 0, before.shownAt || 0);
+      const gap = recallGap(before, now);
       if (before.cue && gap >= 12 * 3600e3) {
         c.delayed = true;
         if (before.cue !== cue) c.changedCue = true;
@@ -308,8 +312,17 @@ export function introduceForm(w: Word): void {
  * Forms he has met of a word whose first spelling he never met: a road said "cae", so the card "caer" is his, but no game ever asked it again (the lesson only looked for "caer").
  * One such word held every new word back for ten months in the family test.
  */
-export function metForms(): { id: string; es: string }[] {
-  return Object.keys(M()).filter(id => BY_ID[id] && !isNew(rec(id))).flatMap(id => (M()[id].lesson ?? []).map(es => ({ id, es })));
+export function metForms(legacy = false): { id: string; es: string }[] {
+  const out: { id: string; es: string }[] = [];
+  for (const [id,c] of Object.entries(M())) {
+    if (isNew(c)) continue;
+    if (c.lesson?.length) {
+      for (const es of c.lesson) if (BY_ID[id] || id === "ord-" + es) out.push({id, es});
+    } else if (legacy && (c.right || c.wrong) && BY_ID[id]) {
+      out.push({id, es: BY_ID[id].es});
+    }
+  }
+  return out;
 }
 /** The sentences of the train: the ones attempted longest ago come first, so it is not the same five for a year. */
 export const lineAge = (es: string): number => (S().lines ?? []).indexOf(es);
@@ -568,7 +581,12 @@ export function currentUnit(): Unit {
   const last = pool()[pool().length - 1];
   return UNIT_BY_ID[last?.u ?? MUNDO] ?? UNITS[0];
 }
+// An equally large replacement save can contain different words.
+function forgetPools(): void {
+  metKey = introKey = early.key = "";
+}
 export function resetMastery(): void {
+  forgetPools();
   mastery = {};
   write(MK, mastery);
 }
@@ -589,7 +607,7 @@ export function S(): Save {
   return save;
 }
 /** Something came back from a copy (keep.ts): read it all again. */
-export function rereadStore(): void { save = null; mastery = null; }
+export function rereadStore(): void { forgetPools(); save = null; mastery = null; }
 export function commit(): void {
   write(SK, S());
 }
@@ -600,6 +618,7 @@ export function firstAnswer(): void { const f = first; first = null; f?.(); }
 
 export function resetAll(): void {
   save = freshSave();
+  forgetPools();
   mastery = {};
   write(SK, save);
   write(MK, mastery);

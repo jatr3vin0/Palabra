@@ -1,6 +1,6 @@
 // One run owns one vocabulary draw. Nothing here is persisted as a second save.
 import { type Word } from "./words";
-import { GAP, type Cue } from "./srs";
+import { GAP, recallGap, type Cue } from "./srs";
 import { applied, prepared, supported, builtLine, markSeen, rec, practiceChoice, record } from "./store";
 import { shuffle } from "./draw";
 
@@ -26,6 +26,10 @@ export class Pack {
   }
   private readonly ready = new Set<string>();
   private readonly guided = new Set<string>();
+  // The review and its use in play are one observation. Keep the gap
+  // from BEFORE the review, even when the player pauses during play.
+  private readonly gaps = new Map<string, number>();
+  recallGap(id: string) { return this.gaps.get(id) ?? 0; }
   private readonly charged = new Set<string>();
   private readonly repeats = new Set<string>();
   readonly targets: Word[];
@@ -75,16 +79,21 @@ export class Pack {
     if (c.refresh && c.refresh !== "shown") return;
     this.shown.add(w.es);
     if (!right) this.missed.add(w.es);
-    if (this.first.has(w.es) || this.guided.has(w.id) || this.retry) return;
+    if (this.first.has(w.es) || this.guided.has(w.id) || this.retry) {
+      supported(w.id);
+      return;
+    }
     this.first.set(w.es, { right, choices });
     const fresh = this.fresh.includes(w);
-    const warm = fresh || !!c.refresh || (c.shownAt !== undefined && Date.now() - c.shownAt < GAP[0]);
+    const gap = recallGap(c, Date.now());
+    const warm = fresh || !!c.refresh || gap < GAP[0];
     if (fresh && right && choices > 1) this.ready.add(w.id);
     if (right && (choices < 2 || warm)) {
       // Accept the choice and keep play rewards. Never count a newly shown
       // answer, or the last possibility, as an independent test.
       this.help(w);
     } else if (!fresh) {
+      if (right) this.gaps.set(w.id, gap);
       record(w.id, right, false, choices, !!w.emoji, false, cue);
       this.charged.add(w.id);
     }
@@ -113,6 +122,9 @@ export class Pack {
     }
     const parts = this.forms.get(w.es) ?? [this.find(w.es)];
     for (const part of parts) {
+      // Immediate feedback, including a guided landing or the words of
+      // a sentence, is a new exposure for the NEXT pack only.
+      if (this.shown.has(part.es)) supported(part.id);
       this.asked.add(part.es);
       if (!right) this.missed.add(part.es);
     }

@@ -15,9 +15,9 @@ import { musicAddress, musicOn, piecesOf } from "./music";
 import { picAddresses, sheetUrl } from "./pictos";
 import { roadPictures } from "./roadart";
 import { STATION_COUNT, STATIONS, stationWords } from "./stations";
-import { controls, mostUrgent, orderWords, roadPlan, words } from "./lesson";
-import { rec, S } from "./store";
-import { ALL_WORDS, pictureOf, sentenceOf } from "./words";
+import { controls, mostUrgent, reviewWords, orderWords, roadPlan, words } from "./lesson";
+import { S } from "./store";
+import { pictureOf, sentenceOf } from "./words";
 
 /** What stop `i` needs, the most important first. */
 export function needs(i: number): string[] {
@@ -37,7 +37,7 @@ export function needs(i: number): string[] {
 }
 /** What he knows and will be asked for next: the most urgent of his old words (on a new phone they were never shown yet). */
 export function old(): string[] {
-  const known = mostUrgent(ALL_WORDS.filter((w) => { const c = rec(w.id); return c.right + c.wrong > 0; })).slice(0, 80);
+  const known = mostUrgent(reviewWords()).slice(0, 80);
   return [...new Set(known.flatMap((w) => [...picAddresses(w.emoji), clipAddress(w.es)]).filter(Boolean))];
 }
 const have = new Set<string>();

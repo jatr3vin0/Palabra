@@ -11,7 +11,8 @@ const { chromium } = require("playwright"),
     await p.waitForFunction(() => window.__quest);
     await p.waitForTimeout(900);
     const results = [],
-      greenOnly = process.argv.includes("--green-only");
+      greenOnly = process.argv.includes("--green-only"),
+      overlap = process.argv.includes("--overlap");
     for (const band of ["B2", "A2", "B1"]) {
       const mem = {};
       for (let attempt = 1; attempt <= 2; attempt++) {
@@ -25,7 +26,7 @@ const { chromium } = require("playwright"),
         );
         await p.waitForTimeout(350);
         const row = await p.evaluate(
-          ({ band, attempt, mem, greenOnly }) => {
+          ({ band, attempt, mem, greenOnly, overlap }) => {
             const q = __quest,
               c = q.session(),
               scene = c.scene,
@@ -36,6 +37,7 @@ const { chromium } = require("playwright"),
               scene.draw(g);
             };
             const print = g.fillText.bind(g);
+            const history = [];
             const greensSeen = new Set(Object.values(mem).map((v) => v.green));
             let visible,
               recognized = 0,
@@ -55,14 +57,29 @@ const { chromium } = require("playwright"),
               if (new Set(labels).size !== 3 || labels.includes("")) throw Error(JSON.stringify(labels));
               const k = JSON.stringify([...labels].sort());
               keys.push(k);
+              // Infer the next answer from intersecting triples of printed buttons.
+              // History is private to this sitting. Unknown ties use the first seat.
+              const infer = () => {
+                const remaining = labels.filter(x => !history.some(h => h.green === x));
+                const possible = new Set(remaining);
+                for (const h of history) {
+                  const common = labels.filter(x => h.labels.includes(x));
+                  if (common.includes(h.green)) {
+                    if (common.length === 2) common.forEach(x => possible.delete(x));
+                  } else if (common.length) {
+                    for (const x of labels) if (!common.includes(x)) possible.delete(x);
+                  }
+                }
+                return labels.indexOf([...possible][0] ?? remaining[0] ?? labels[0]);
+              };
               const old = mem[k],
-                slot =
+                slot = overlap ? infer() :
                   attempt === 2
                     ? greenOnly
                       ? labels.findIndex((t) => greensSeen.has(t))
                       : labels.indexOf(old?.green)
                     : 0;
-              if (slot >= 0 && attempt === 2) {
+              if (!overlap && slot >= 0 && attempt === 2) {
                 recognized++;
                 positions += +(old != null && slot !== old.slot);
               }
@@ -81,6 +98,7 @@ const { chromium } = require("playwright"),
               if (greens.filter(Boolean).length !== 1)
                 throw Error("No distinct feedback " + labels + " " + greens);
               const at = greens.indexOf(true);
+              history.push({ labels, green: labels[at] });
               if (attempt === 1) mem[k] = { green: labels[at], slot: at };
               if (!i) sample = { labels, selected: labels[slot], feedback: labels[at] };
               scene.update(10);
@@ -102,7 +120,7 @@ const { chromium } = require("playwright"),
               passed: q.save().exams?.includes(band) ?? false,
             };
           },
-          { band, attempt, mem, greenOnly },
+          { band, attempt, mem, greenOnly, overlap },
         );
         Object.assign(mem, row.mem);
         delete row.mem;
@@ -113,7 +131,7 @@ const { chromium } = require("playwright"),
       }
     }
     fs.writeFileSync(
-      out + (greenOnly ? "green.json" : "retake.json"),
+      out + (overlap ? "overlap.json" : greenOnly ? "green.json" : "retake.json"),
       JSON.stringify(
         results.map(({ keys, ...r }) => r),
         null,

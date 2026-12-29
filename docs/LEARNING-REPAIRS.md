@@ -1,5 +1,11 @@
 # Learning repairs
 
+## Third pass requested by the owner
+
+The follow-up starts at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f`. The two-round report below remains the historical comparison. This pass found a way through a first exam with visible feedback alone, over-credit after recent practice, missing command forms, and stale word choices after changing profiles. The ten logical groups passed, including both current and legacy forms. Rendered and compatibility checks are in progress.
+
+## Previous two rounds
+
 **Candidate for integration.** The final tested application commit is `63067745e29407a3cd992449d4d55638430c3785` on `codex-learning-repairs`. The remaining delivery commit contains tests, documentation and evidence only. No merge or release. The [comparison table](#comparative-results), [regression evidence](learning-evidence/final/acceptance.json) and [integration instructions](#integration-instructions-for-claude) are the quickest way to check the results.
 
 Children could win by following refills, matching a sign, recalling old exam feedback or simply being carried into a lane. The game also treated an answer still on display as evidence of memory. It now rewards help and recovery in play while keeping a separate record of independent recognition. A previously successful child can earn evidence in one favorite game. A review board on its own cannot certify a whole word.
