@@ -4,7 +4,7 @@ STATUS: IN PROGRESS
 
 Starting production commit cb5114313fc8811db2dae185b7e0b58c53b890fd. First report d1329b19c9e68902fc3b43b926038d1e614b9397. Final code pending.
 
-Total findings 19. Verified repairs here 1 so far.
+Total findings 19. Verified repairs here 5 at the module or browser level so far.
 
 Outstanding critical problems 09 and 18. Safeguard original child data before any restoration.
 
@@ -24,3 +24,12 @@ Source comparisons only. No claim these repairs passed integrated verification. 
 ## Recovery repair
 
 19 P0 · VERIFIED · 3126c484. keep.ts now allocates an unused time-stamped archive key inside the same IndexedDB transaction for erase and restore. Original minute precision caused a collision. Normal daily keys and existing readers are unchanged. 3/3 same-minute failures became 3/3 retained originals. Both spaced controls also retained them. Two Chromium and one WebKit challenge, one control per engine. Compare second/rollback.json and repair/rollback.json. Retain the archive helper when resolving Worker 4's keep.ts changes, including the separate aside and thin-copy paths it adds. Existing retention limit still applies. This does not recover data already overwritten.
+
+## Learning repair
+
+Code commit b9f544dc. D=scripts/inspect/test-4b, P=$D/repair. Run bun "$P/learning.mts". Export OUT=$(mktemp -d) then run bash "$P/run.sh" second/credit.mts second/transfer.mts second/journey.mts second/examDebt.mts and node "$P/check.cjs" learning. The 2,320 rows include controls. Each definition test isolates the scoring mechanism. These are not 2,320 rendered lessons.
+
+* 01 P1 · engine.ts. Hint state stopped protecting answers while the same hint was still visible in Bandejas, Simón and Conecta. Keep protection until round resets the cue. All 55 diagnostic sessions credited zero for three assisted hits and credited a clean hit in the next round. Completion and play money remain intentional.
+* 04 P1 · engage/mastery.ts, pack.ts, paths/link.ts, engine.ts. A miss contributed activity diversity and could trigger rescue. Require success for transfer, rescue and promotion above exposure. Separate the scheduler receipt from the first clean in-game use after successful recap. No promotions or points on 300 matched misses. A clean review paid the word-of-day and released the visitor once across 95 hosts while keeping the original scheduler count. Preserve peak titles, including those saved before the change. Do not reconstruct past success from old game lists. Retain Worker 1's separate choice-count and corrected-recall guards when combining engine.answer.
+* 10 P1 · lesson.ts, Meet.tsx, pack.ts, store.ts. An answer could mark a waiting word as already demonstrated. Include waiting and retry cards in the teaching sequence, outside the small fresh quiz, and require the presentation callback to release grading. Six-, seven- and thirty-day probes across 95 hosts and three explicit retry histories. Check the return after a month and an interruption in a real browser too.
+* 13 P1 · store.ts. An official exam could start an ordinary schedule for an unknown word. Keep exam result scoring but leave untouched cards outside the scheduler and do not clear pending refreshers. All 60 branches across five exams and three seeds retained zero untaught review debt. Prior unmarked legacy answers cannot be reliably classified as exams. Never delete them automatically.
