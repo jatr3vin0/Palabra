@@ -1,0 +1,32 @@
+// Bun. Isolate checkpoint and loss effects from language and control skill.
+globalThis.Image=class{}
+require('../road-picture-store.cjs')()
+const {linkPath}=require('../../../src/quest/paths/link'),{pathWords}=require('../../../src/quest/paths/road.gen.mjs')
+const {S}=require('../../../src/quest/store')
+const pool=['izquierda','derecha','salta','abre','gira','casa']
+const flags=[]
+const result=(r,win)=>r.result({win,stars:win?3:0,coins:50,shards:0,deaths:win?0:3,seconds:180,wordsHeard:[]})
+for(let k=0;k<40;k++){
+ const fires=require('./.work/stress.json').filter(r=>r.path===k+1&&r.from).map(r=>r.from)
+ const start=()=>linkPath(k,pool,()=>{},pathWords)
+ const rows=[]
+ for(const n of fires){
+   const powers=[]
+   for(const [ok,bad] of [[2,0],[2,1],[3,1],[6,2],[8,3]]){
+     delete S().camp
+     const r=start()
+     r.practiced.set('casa',{id:'casa',es:'casa',right:ok,wrong:bad})
+     powers.push(r.config.host.camp(n,180))
+   }
+   const r=start()
+   for(const w of pool.slice(0,4))r.practiced.set(w,{id:w,es:w,right:0,wrong:1})
+   const {wrong,correct,progress,goal}=result(r,false)
+   S().camp={k,n,t:180,left:2}
+   const retry=[0,1,2].map(()=>{const l=start();const f=l.config.from?.n;result(l,false);return f||0})
+   S().camp={k,n,t:180,left:2}
+   const stars=result(start(),true).stars
+   rows.push({n,powers,wrong,correct,progress,goal,retry,stars})
+ }
+ flags.push({path:k+1,rows})
+}
+console.log(JSON.stringify(flags))
