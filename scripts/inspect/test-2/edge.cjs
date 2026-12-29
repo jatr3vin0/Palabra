@@ -10,7 +10,12 @@ const out=process.env.OUT;fs.mkdirSync(out,{recursive:true});
    const ctx=CanvasRenderingContext2D.prototype,base=ctx.setTransform;
    ctx.setTransform=function(...m){
     base.call(this,...m);
-    if(this.canvas.isConnected&&m.length===6&&m[0]>0&&m[3]>0&&m[1]===0&&m[2]===0&&(m[5]>1||m[4]>1))window.boardMatrix=m;
+    if(this.canvas.isConnected&&m.length===6&&m[0]>0&&m[3]>0&&m[1]===0&&m[2]===0){
+     // Sprite draw calls can install a later translated matrix. Only the
+     // board transform maps the actual lower world edge to canvas bottom.
+     if(Math.abs(m[3]*window.lowerEdge+m[5]-this.canvas.height)<.01&&
+        (innerWidth>innerHeight?m[4]>0:m[4]===0&&m[5]>0))window.boardMatrix=m;
+    }
    };
   });
   await p.goto(process.env.QUEST_URL);await p.waitForFunction(()=>window.__quest);
@@ -20,9 +25,11 @@ const out=process.env.OUT;fs.mkdirSync(out,{recursive:true});
    await p.setViewportSize({width,height});
    for(const id of ids){
     await p.evaluate(id=>{
-     const q=__quest;q.closeAll();window.boardMatrix=null;q.play(id,undefined,undefined,1);
+     const q=__quest;q.closeAll();window.boardMatrix=null;
+     window.lowerEdge=innerWidth>innerHeight?{serpiente:785,bombas:800,buscaminas:815,empuja:850}[id]:1000;
+     q.play(id,undefined,undefined,1);
     },id);
-    await p.waitForFunction(()=>__quest.ready()&&window.boardMatrix);
+    await p.waitForFunction(()=>__quest.ready()&&window.boardMatrix,null,{timeout:7000});
     await p.waitForTimeout(850);
     const row=await p.evaluate(id=>{
      const cv=__quest.engine.canvas,r=cv.getBoundingClientRect(),m=new DOMMatrix(boardMatrix);
