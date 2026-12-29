@@ -26,7 +26,7 @@ try{
  const row={i,heap:m.JSHeapUsedSize,listeners:m.JSEventListeners,nodes:m.Nodes,documents:m.Documents,pending:pending.size,peak,data}
  console.log(i,row.heap,row.listeners,row.nodes,data[0])
  samples.push(row)
- fs.writeFileSync(out+'cycle.json',JSON.stringify({samples,times}))
+ fs.writeFileSync(out+(process.env.IDLE?'idle.json':'cycle.json'),JSON.stringify({samples,times}))
  }
  if(i===24)break
  await open(p,'bakery')

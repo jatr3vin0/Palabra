@@ -5,3 +5,5 @@ Before live testing, independent expectations
 - Each prompt has a reachable correct answer. A hint cannot add independent evidence, meet cannot grade, misses must return. Box zero needs two consecutive hits. Test just below and at the 80% spacing threshold. For new cards learned requires another day, another activity, challenge and sufficient independent evidence. Distinguish this from strong and collected.
 - Recovery must allow a new action. Inactive games and screens must stop responding. Resource use after collection should stabilize for identical work.
 Setup coverage NOT TESTED until observations recorded.
+
+05:10 UTC · first two commits pushed then b2c26f44. See report for first five findings (01–05). Additional scripts in this folder and output in docs/test-evidence-4b. Live sequences queue one per lane, never over two workers. Run verify.cjs last and retain nonzero exit for proven regressions. Do not count repeated title taps as coverage. Branch codex-test-4b only. No new production commits.
