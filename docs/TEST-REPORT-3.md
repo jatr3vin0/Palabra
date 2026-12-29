@@ -122,3 +122,15 @@ Ten exits. Same shared engine and frame legend.
 28. R0–4 pale sky, very narrow dark strips, center appears to be a gap. Clarify the center lane with a continuous seam and retain the red flags. Right-hand picture of an injury beside cruza is clear as a picture, opaque as a contrast to a beginner.
 29. R1 and R3 swimmer in the stream reads well. R2 and R4 show the handover between shelves. Need settled recaptures to judge the final pose. Good landmark at gate.
 30. R1–3 the flood reads as a new obstacle but rewards cross it. Mark the safe entry edge with a ripple and show the movement on the pad.
+
+### Paths 31–35
+
+[Upright](test-evidence-3/paths-31p.jpg) · [Sideways](test-evidence-3/paths-31l.jpg) · [Trace](test-evidence-3/paths-31.json)
+
+Ten exits. Same driver, shared sources and per-frame repro.
+
+31. R1 bell and R2 keys read well. R4 two keys on the shelf plus another on the HUD make ownership unclear. Reserve a lock outline for the HUD key.
+32. R1–3 repeated alpine shelves, great depth but the coin arc touches the HUD. R4 portrait shield at left edge hides the player. Clamp effects inside the glass.
+33. Medium. [R3 sideways](test-evidence-3/detail/33l-road-3.jpg) at 258 s, upper figure loses the head beyond the top and the coin box sits over the robe. Pan up before the figure becomes a target.
+34. [R3 sideways](test-evidence-3/detail/34l-road-3.jpg) at 262.1 s the key touches the shield and the gold ring crosses the avatar. Retain mist and moon, offset the badge and put the ring at the feet.
+35. R1–4 left side is almost the same gold as the impact and coins. Distinct right lane. Darken the edge of each coin on sand.
