@@ -183,9 +183,10 @@ add("learning-scenes", "teaching", "Help, actions, cargo, retakes and arcade con
 const independent = "scripts/inspect/independent-a";
 // Count each required scenario once in each engine. A second Chromium
 // trial cannot replace a missing WebKit trial, even with the same total.
-const bothBrowsers = labels => text => {
+// (A computer without WebKit says "Chromium only" in its report and is asked for Chromium alone; GitHub always has both.)
+const bothBrowsers = labels => (text, expected) => {
   const names = [...labels].sort((a,b) => b.length - a.length); // "offline range" before "offline"
-  for (const browser of ["chromium", "webkit"]) {
+  for (const browser of expected?.engines ?? ["chromium", "webkit"]) {
     const prefix = "ok " + browser + " 0 ";
     const seen = new Set(text.split("\n").filter(row => row.startsWith(prefix))
       .map(row => names.find(label => row.startsWith(prefix + label + " "))));

@@ -607,7 +607,7 @@
   "screens-l": 85,
   "self-test-logic": 15,
   "self-test-pages": 7,
-  "self-test-runner": 28,
+  "self-test-runner": 29,
   "self-test-w4": 7,
   "signs": 4556,
   "silent-lesson": 14,
@@ -932,7 +932,7 @@
   "screens-l": 160,
   "self-test-logic": 475,
   "self-test-pages": 307,
-  "self-test-runner": 22,
+  "self-test-runner": 32,
   "self-test-w4": 670,
   "signs": 0,
   "silent-lesson": 386,
@@ -1000,5 +1000,11 @@
   "wire-retry": 28,
   "words": 0
  },
- "chromiumOnly": {}
+ "chromiumOnly": {
+  "independent-handoff": 19,
+  "independent-journeys": 6,
+  "independent-players": 4,
+  "independent-storage": 16,
+  "independent-update": 18
+ }
 }
