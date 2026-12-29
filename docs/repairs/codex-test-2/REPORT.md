@@ -1,8 +1,8 @@
 STATUS: IN PROGRESS
 
-Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 22eab622.
+Starting code cb5114313fc8811db2dae185b7e0b58c53b890fd on path-link. Repair follow-up starts at 468bba0f32ebaa999633d43b0b058e3f1c6e581e. Latest production commit 3940c07d.
 
-Total findings tracked here: 27 groups. 12 verified gameplay fixes, 10 verified design improvements, 5 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
+Total findings tracked here: 27 groups. 15 verified gameplay fixes, 10 verified design improvements, 2 open repairs. Separate observations below include shared ownership, risk and test limitations. No confirmed outstanding critical data loss, learning or progression failures.
 
 ARTWORK AND RECORDINGS REQUIRED: No new files identified for these game changes. I counted two rows of six in [Worker 1’s replacement for 2136](https://github.com/jatr3vin0/Palabra/blob/29023fe168cbd3e5dd8226de5af5e968b0dc5feb/data-src/pictos-raw/own_docena.webp). Use their installation and evidence for docena. No recording edits.
 
@@ -31,10 +31,9 @@ Evidence names below correspond to directories under the evidence root. Each row
 
 * High · Empuja credited fuse repairs without counting the extra practice in the total. Fixed at e149d7cf in depot.ts. Keep lift quotas fixed and budget the fuse before posting the HUD. See live/j/hand/empuja5-39.jpg, fuse-before and fuse-after. Strict recovery improved from 0/20 to 60/60. All 140 contracts passed. Eight normal-speed WebKit touch assertions and both level 7 tap checks passed.
 * High · Written rows collided on first paint. The renderer was using old positions and the ring ignored the final shift. Fixed at 22eab622. Feed draw.ts current horizontal neighbors from ascent, chimes, citadel, delta, orbit, outpost, padStart, puzzle, squadron, swarm and valley. See initial-before, labels-before, initial-candidate, initial-after and written-after. After fixing the ring, 42/42 targeted openings and 893 real-time samples cleared the width and overlap checks. See ring-check and ring-live. Preserve Worker 1’s independent text and audio changes and Worker 3’s Simón markings.
-* Medium · Equipment feedback in Guards obscures play including Campanas and Carrera. Open. See detail and sheets.
-* Medium · GoldenRibbon covers live targets in Justa and Misiles. Open. See detail.
-
-* Medium · Card rewards cover progress after an answer, seen in first/stop-007.jpg and all six rewards-before card trials. The absolute placement in screen.ts reserves no space. Open.
+* Medium · The large shield and helmet animations in Guards.tsx could cover three answers. Fixed at 3940c07d. Animate the spent charge in the arcade health strip and keep the existing edge effect and road display. Six device sizes and 12 spends, 16 covered plates before, zero after.
+* Medium · GoldenRibbon used a fixed offset in Justa and Misiles. Fixed at 3940c07d. Reserve a measured arcade header slot in QuestApp.tsx for EngageUI.tsx. All six golden starts clear. Preserve Worker 3’s guard for road scenes.
+* Medium · Card rewards obscured the progress chip on all six phones. Fixed at 3940c07d. Removed obsolete screen.ts offsets and reserved the revealed width from the first frame. An intermediate reveal still pushed the goal under Help at 320×525. With a five-digit score all six new card trials leave 6 px clear of Help. For all three changes see notices-before, rewards-before, rewards-check and rewards-after.
 * High · A pilot or outer playable cell can be hidden under the stacked portrait controls. Three direct Aviones holds and additional Calle positions at 94989174. See margins-before. Open across related layouts.
 * Medium · The animated portrait underlay copies the whole game on its own timer, even when no new frame was painted. See cost-before and glow-before. Open pending a measured improvement.
 
@@ -65,6 +64,9 @@ All ten are medium usability findings at 76db7233. Verified the visible changes 
 
 No new dependencies. Requires locked project tooling, Playwright Chromium and WebKit and a built app served on port 8212.
 
+* src/quest/EngageUI.tsx
+* src/quest/Guards.tsx
+* src/quest/QuestApp.tsx
 * src/quest/draw.ts
 * src/quest/games/ascent.ts
 * src/quest/games/brain.ts
