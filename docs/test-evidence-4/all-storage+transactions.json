@@ -1,0 +1,266 @@
+[
+ {
+  "name": "fullslow",
+  "ok": true,
+  "what": "prepared: progress lies in the second room",
+  "more": "4321 second"
+ },
+ {
+  "name": "keyboard",
+  "ok": false,
+  "what": "keys in the older window: either it saves, or it says that it does not",
+  "more": "it shows 169 words, stored 50; coins shown 1507, stored 2000; told: false"
+ },
+ {
+  "name": "twotabs",
+  "ok": true,
+  "what": "two windows with room: the newer progress stays",
+  "more": "9000"
+ },
+ {
+  "name": "wipeslow",
+  "ok": false,
+  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
+  "more": "title page of a new player"
+ },
+ {
+  "name": "fullslow",
+  "ok": false,
+  "what": "full phone, second room answers after 2 s: the player finds his own pilgrim",
+  "more": "he is asked who he is, as if he had never played"
+ },
+ {
+  "name": "engagetabs",
+  "ok": false,
+  "what": "a limit set by the parents in one window survives the older window",
+  "more": "{\"competition\":true,\"ghosts\":true,\"limitMin\":20} -> {\"competition\":true,\"ghosts\":true,\"limitMin\":null}"
+ },
+ {
+  "name": "wipeslow",
+  "ok": false,
+  "what": "... and after the next start",
+  "more": "coins 0, copies -|2026-12-29 -|now"
+ },
+ {
+  "name": "twotabsfull",
+  "ok": false,
+  "what": "full phone, two windows: a setting changed in the old one does not lay old progress over new",
+  "more": "9000 (second) -> 4321 (second), sword 8 -> undefined"
+ },
+ {
+  "name": "nostores",
+  "ok": true,
+  "what": "room again: the whole progress is written, also what was earned meanwhile",
+  "more": "coins 1082"
+ },
+ {
+  "name": "fullslow",
+  "ok": false,
+  "what": "... and at the next start (quick again) the old progress is back",
+  "more": "coins 0, route 0, girl; second room holds: palabra.quest.save.v1; copies -|2026-12-29 -|now"
+ },
+ {
+  "name": "armor",
+  "ok": false,
+  "what": "armor bought with a double tap, killed 0 ms later",
+  "more": "paid 0 for 0 tier(s), shown 1, stored 1"
+ },
+ {
+  "name": "eraseslow",
+  "ok": false,
+  "what": "erased stays erased also when the big store was late",
+  "more": "title after erasing 2, at the next start 0, coins 1007"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 0 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "food",
+  "ok": true,
+  "what": "bread bought: paid once, in the bag at once",
+  "more": "490 pan"
+ },
+ {
+  "name": "food",
+  "ok": false,
+  "what": "bread, the game is opened and the phone dies half a second later: the bread is not lost",
+  "more": "bag [], coins 490"
+ },
+ {
+  "name": "armor",
+  "ok": false,
+  "what": "armor bought with a double tap, killed 60 ms later",
+  "more": "paid 0 for 0 tier(s), shown 1, stored 1"
+ },
+ {
+  "name": "camp",
+  "ok": false,
+  "what": "the camp bar fills in a game, he leaves by the cross: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 0, owed in the storage: 0"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 60 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "armor",
+  "ok": false,
+  "what": "armor bought with a double tap, killed 200 ms later",
+  "more": "paid 0 for 0 tier(s), shown 1, stored 1"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 0 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":4,\"shoes\":4}"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 0 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "camp",
+  "ok": false,
+  "what": "the camp bar fills in a game, he phone dies: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 0, owed in the storage: 0"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 200 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "armor",
+  "ok": false,
+  "what": "armor bought with a double tap, killed 450 ms later",
+  "more": "paid 0 for 0 tier(s), shown 1, stored 1"
+ },
+ {
+  "name": "pin",
+  "ok": true,
+  "what": "25 wrong PINs do not open the page",
+  "more": ""
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 450 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 100 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4,\"sword\":1}"
+ },
+ {
+  "name": "armor",
+  "ok": false,
+  "what": "armor bought with a double tap, killed 900 ms later",
+  "more": "paid 0 for 0 tier(s), shown 1, stored 1"
+ },
+ {
+  "name": "dailygear",
+  "ok": false,
+  "what": "the chest of the 7th day holds armor: he gets it",
+  "more": "chests opened 1 -> 2, armor tiers 9 -> 9, cards 0 -> 0, ink 1 -> 1"
+ },
+ {
+  "name": "camp",
+  "ok": true,
+  "what": "the camp bar fills in a game, he wins: the chest is still his",
+  "more": "miles 88.5 -> 2.5, chest shown: 1, owed in the storage: 1"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 100 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "gift",
+  "ok": true,
+  "what": "gift of the day, killed 900 ms after it is shown",
+  "more": "coins 1007 -> 1017 -> 1017, a second gift: false, days 6/6"
+ },
+ {
+  "name": "dailygear",
+  "ok": true,
+  "what": "the chest of the 7th day holds a card: he gets it",
+  "more": "chests opened 1 -> 2, armor tiers 9 -> 9, cards 0 -> 0, ink 1 -> 4"
+ },
+ {
+  "name": "win",
+  "ok": false,
+  "what": "a game won, killed 0 ms after the result",
+  "more": "coins 1007 -> 1011 (shown 1011), right answers 250 -> 256, chests owed 0, miles 100 -> 106"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 400 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4}"
+ },
+ {
+  "name": "chestgear",
+  "ok": true,
+  "what": "armor in a chest, taken with a double tap, killed 500 ms later",
+  "more": "tiers 9 -> 10, the chest comes again: false"
+ },
+ {
+  "name": "road",
+  "ok": false,
+  "what": "a road won, killed 0 ms after the result",
+  "more": "route 1 -> 2 -> 2, coins 1007 -> 1059 -> 1059, right 300 -> 300"
+ },
+ {
+  "name": "setgear",
+  "ok": false,
+  "what": "all cards of a stop collected: the armor of the set arrives",
+  "more": "sets [\"set-1\"], armor tiers 9 -> 9, miles 31"
+ },
+ {
+  "name": "win",
+  "ok": false,
+  "what": "a game won, killed 60 ms after the result",
+  "more": "coins 1007 -> 1011 (shown 1011), right answers 250 -> 256, chests owed 0, miles 100 -> 106"
+ },
+ {
+  "name": "road",
+  "ok": false,
+  "what": "a road won, killed 300 ms after the result",
+  "more": "route 1 -> 2 -> 2, coins 1007 -> 1059 -> 1059, right 300 -> 300"
+ },
+ {
+  "name": "chest",
+  "ok": true,
+  "what": "a chest opened, killed 900 ms later, opened again: one chest",
+  "more": "opened 3 -> 4 -> 4, owed 0, album 0/0/0, gear {\"belt\":2,\"breastplate\":3,\"shoes\":4}"
+ },
+ {
+  "name": "win",
+  "ok": false,
+  "what": "a game won, killed 200 ms after the result",
+  "more": "coins 1007 -> 1011 (shown 1011), right answers 250 -> 256, chests owed 0, miles 100 -> 106"
+ },
+ {
+  "name": "win",
+  "ok": false,
+  "what": "a game won, killed 450 ms after the result",
+  "more": "coins 1007 -> 1011 (shown 1011), right answers 250 -> 256, chests owed 0, miles 100 -> 106"
+ },
+ {
+  "name": "win",
+  "ok": false,
+  "what": "a game won, killed 900 ms after the result",
+  "more": "coins 1007 -> 1011 (shown 1011), right answers 250 -> 256, chests owed 0, miles 100 -> 106"
+ }
+]

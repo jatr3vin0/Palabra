@@ -1,0 +1,67 @@
+[
+ {
+  "name": "fullslow",
+  "ok": false,
+  "what": "prepared: progress lies in the second room",
+  "more": "4321 small"
+ },
+ {
+  "name": "keyboard",
+  "ok": true,
+  "what": "keys in the older window: either it saves, or it says that it does not",
+  "more": "it shows 1507, stored 2000, told: false"
+ },
+ {
+  "name": "fullslow",
+  "ok": true,
+  "what": "full phone, second room answers after 2 s: the player finds his own pilgrim",
+  "more": ""
+ },
+ {
+  "name": "twotabs",
+  "ok": true,
+  "what": "two windows with room: the newer progress stays",
+  "more": "9000"
+ },
+ {
+  "name": "wipeslow",
+  "ok": false,
+  "what": "storage cleared, the copy answers after 2 s: the progress comes back",
+  "more": "title page of a new player"
+ },
+ {
+  "name": "engagetabs",
+  "ok": false,
+  "what": "a limit set by the parents in one window survives the older window",
+  "more": "null -> {\"competition\":true,\"ghosts\":true,\"limitMin\":null}"
+ },
+ {
+  "name": "wipeslow",
+  "ok": false,
+  "what": "... and after the next start",
+  "more": "coins 0, copies -|2026-12-29 -|now"
+ },
+ {
+  "name": "nostores",
+  "ok": true,
+  "what": "room again: the whole progress is written, also what was earned meanwhile",
+  "more": "coins 1082"
+ },
+ {
+  "name": "eraseslow",
+  "ok": false,
+  "what": "erased stays erased also when the big store was late",
+  "more": "title after erasing 2, at the next start 0, coins 1007"
+ },
+ {
+  "name": "pin",
+  "ok": true,
+  "what": "25 wrong PINs do not open the page",
+  "more": ""
+ },
+ {
+  "name": "twotabsfull",
+  "ok": null,
+  "what": "NOT FINISHED locator.tap: Timeout 30000ms exceeded."
+ }
+]
