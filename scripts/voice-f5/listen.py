@@ -7,7 +7,7 @@ The list of clips is sorted by name before it is cut into parts. (28 Dec 2026: f
 Needs torch + transformers + soundfile (the F5 venv); `join` and `judge` need nothing."""
 import argparse, glob, hashlib, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); CL = os.path.join(H, "../../public/voice-clips"); OUT = os.path.join(H, "heard.jsonl")
-from sounds import VOWEL, front, faults
+from sounds import VOWEL, front, faults, silent_u
 def expected():
     m = json.load(open(os.path.join(CL, "manifest.json")))["clips"]; o = {}
     for v in sorted(m):
@@ -20,7 +20,7 @@ def fault(r):
     """why this recording may not be used, or "" """
     if r["sha"] in FINE: return ""
     if r["end"] is not None and r["end"] < VOWEL and not re.search(r"\d\W*$", r["text"]): return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
-    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([x] if (x := front(r["text"], r["heard"], r.get("hz"))) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])])
+    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([x] if (x := front(r["text"], r["heard"], r.get("hz"))) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])] + [f"the silent u of {w!r} is said" for w in dict.fromkeys([w for w, _ in silent_u(r["text"], r["heard"])] + r.get("u", []))] + [f"the {l!r} of {w!r} is said like {h!r}" for w, l, h in r.get("odd", [])])
 def report():
     """(clips never listened to, [(file, text, fault)]) for voice-check.py"""
     E, K = expected(), known(); new = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]]
@@ -41,6 +41,8 @@ if __name__ == "__main__":
                 if "is not said (heard" in front(t, r["heard"]): r["hz"] = second(os.path.join(CL, f))   # the ear writes i for a short e: the resonance decides
                 l = [w for c, w, _ in faults(t, r["heard"]) if c == "s"]
                 if l and ear.lisps(os.path.join(CL, f)): r["lisp"] = l   # a real one: the air is as weak as in an f
+                if u := ear.says_u(t, x): r["u"] = u
+                if q := ear.odd(os.path.join(CL, f), t, x): r["odd"] = q
                 o.write(json.dumps(r, ensure_ascii=False) + "\n"); o.flush()
                 if i % 200 == 0: print(k, i, len(todo), flush=True)
         print("done", k, len(todo), flush=True)

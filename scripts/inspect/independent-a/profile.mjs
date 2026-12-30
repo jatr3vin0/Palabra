@@ -1,12 +1,13 @@
 // Comparative diagnostics only. Timings are machine/load dependent.
 import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright");
+import { fault } from "./errors.mjs";
 const browser=await chromium.launch();
 try {
   const p=await browser.newPage({viewport:{width:393,height:750},serviceWorkers:"block"});
   const c=await p.context().newCDPSession(p);
   let count=0;
   const errors=[];
-  p.on("request",()=>count++);p.on("pageerror",e=>errors.push(e.message));
+  p.on("request",()=>count++);p.on("pageerror",e=>fault(e.message)&&errors.push(e.message));
   await p.addInitScript(()=>{
     let seed=74;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
     const times=window.frameTimes=[];

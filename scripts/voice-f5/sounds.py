@@ -75,6 +75,27 @@ def yus(text, heard):
     if not asked: return []
     said = len(re.findall(r"(?:^| )(?:j|ʝ|ɟ|dʒ|ʎ) ?[uʊ]", heard)); own = len(re.findall(r"(?:ll|(?<![a-z])hi|(?<=[aeiouáéíóú])y|(?<![a-záéíóúñ])y)[uú]|i[uú]", text.lower()))  # ayuda, lluvia, yugo, ciudad
     return asked[:max(0, said - own)]
+TWO = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ")
+def silent_u(text, heard):
+    """[(word, heard)]: que, qui, gue, gui said with a u: "cuién eres", "cué tipo", "güía" (owner, 30 Dec 2026: "in Spanish it wouldn't sound"). 42 of 1,117 recordings; the ear had written the u down for months and nobody had asked for it."""
+    E, words, got = _match(text, heard); H = [x for p in heard.split() for x in ([p[0], p[1]] if p in TWO else [p])]; o = []; j = 0
+    for c in sorted(got):
+        while j < len(H) and H[j] != got[c]: j += 1
+        if j >= len(H): break
+        if E[c][1] in ("q", "gu") and ("ʷ" in H[j] or H[j + 1:j + 2] and H[j + 1][0] in "uʊw"): o.append((words[E[c][2]], " ".join(H[j:j + 4])))
+        j += 1
+    return o
+def other(text, heard):
+    """[(word, letter, heard)]: one sound of the line was heard as quite another ("kranquilízate", "penegrino", "pirar" for girar). No list of known mistakes: whatever the spelling does not ask for (30 Dec 2026: every
+    rule before this one only knew the fault that somebody had complained about). Left out is what people say too: vowels that melt into a neighbour (la isla, león), a weak s, d or v, the t in "prinTsipe"."""
+    if re.search(r"\d|…|[A-Z]{2,}|\b[A-Z]\.", text): return []
+    E, words, got = _match(text, heard); o = []
+    for c, g in got.items():
+        e, l, w = E[c]
+        if cost(e, g) < 1.2 or (e == "s" and g[0] in "tsh") or (e == "n" and g[0] in "mŋɲð") or (e == "t" and g[0] == "ð" and c == 0) or l == "hi" or (l, g[0]) in {("d", "ɣ"), ("v", "ð"), ("y", "ɣ")}: continue
+        if e in "aeiou" and (g[0] not in "aeiou" or (c and E[c - 1][0] in "aeiou") or (c + 1 < len(E) and E[c + 1][0] in "aeiouy")): continue
+        o.append((words[w], l, g))
+    return o
 def faults(text, heard):
     E, words, got = _match(text, heard); o = []
     for k, (s, letter, w) in enumerate(E):
@@ -83,7 +104,7 @@ def faults(text, heard):
         if s == "x" and h in BAD_X: o.append(("j", words[w], h))
         elif s == "s" and h.startswith("θ"): o.append(("s", words[w], h))
         elif s == "y" and letter == "ll" and h.startswith("l"): o.append(("ll", words[w], h))
-    return o + [("y", w, "yu") for w in yus(text, heard)]
+    return o + [("y", w, "yu") for w in yus(text, heard)] + [("silent u", w, h) for w, h in silent_u(text, heard)]
 
 def clipped(text, heard):
     """[(word, what is missing)]: a word of the line whose end (or beginning) was swallowed. "trabajado" said "traba", "perdido" said "per", "catorce" said "torce" (worker 1, 29 Dec 2026): Whisper writes the whole word,
@@ -143,6 +164,31 @@ class Ear:
     def edges(self, path, text):
         """"" or what is wrong at the beginning or the end of the clip, heard with quiet around it"""
         h = self.hear(path, .4); return "; ".join(x for x in (self.swallowed(text, h), front(text, h) and front(text, h, second(path))) if x)
+    def says_u(self, text, heard):
+        """after hear(): the words with que, qui, gue, gui in which the ear is even half sure of a u, also when it did not write it down ("cuizás": 0.57; a clean one lies below 0.01, there is nothing in between)"""
+        H, F = [], []
+        for p, j in zip(heard.split(), self.at):
+            for c in ([p[0], p[1]] if p in TWO else [p]): H.append(c); F.append(j)
+        U = [i for i, n in self.names.items() if n[0] in "uʊw"]; E, words, got = _match(text, heard); o = []; j = 0
+        for c in sorted(got):
+            while j < len(H) and H[j] != got[c]: j += 1
+            if j >= len(H): break
+            if E[c][1] in ("q", "gu"):
+                z = next((F[x] for x in range(j + 1, len(H)) if H[x][0] in "eɛəiɪj"), F[j] + 6)
+                if float(self.P[F[j] + 1:max(F[j] + 2, z + 1), U].sum(1).max()) > .15: o.append(words[E[c][2]])
+            j += 1
+        return o
+    def odd(self, path, text, heard):
+        """[[word, letter, heard]] that other() names in all of three hearings: as it is, with quiet around it, and a little slower. One hearing alone errs in 2 of 100 lines."""
+        import os, tempfile, soundfile as sf
+        a = {(w, l) for w, l, _ in other(text, heard)}
+        if not a: return []
+        P, at = self.P, self.at; fd, q = tempfile.mkstemp(suffix=".wav"); os.close(fd)
+        try:
+            a &= {(w, l) for w, l, _ in other(text, self.hear(path, .4))}
+            if not a: return []
+            x, sr = sf.read(path); sf.write(q, x, int(sr * .94)); return [[w, l, h] for w, l, h in other(text, self.hear(q, .2)) if (w, l) in a]
+        finally: self.P, self.at = P, at; os.remove(q)   # what was heard first stays the one that counts for the other questions
     def places(self, text, heard):
         """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
         two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
