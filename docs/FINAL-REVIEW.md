@@ -3,7 +3,11 @@
 The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its proof: `docs/final-review/register.tsv`. Open pictures and recordings: `docs/FINAL-ASSETS.md`.
 
 <!-- head -->
-**The version:** what stands on `master` since 30 December 2026. The game in it is byte for byte the one of `f146fd144` (branch `palabra-final-review`), which went through the complete check. After that check only tests, the build of the private link and documents were changed.
+**Recommendation: READY WITH KNOWN LIMITATIONS.** Ready for the owner's own playtest now. No open problem is known that loses progress, teaches something false or blocks the way. The limits stand in section 6; the biggest is that no real child, no native speaker and no real iPhone has tried this version.
+
+**The version:** `cdb3680cf` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`af6d5d3e2`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
+
+**In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 1 (looks only). Open pictures: 239, none of them false. Open recordings: 0.
 <!-- /head -->
 
 ## 1. The numbers
@@ -13,14 +17,14 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 745 | 592 |
-| FIXED DURING FINAL REVIEW | 318 | 302 |
+| VERIFIED FIXED | 746 | 593 |
+| FIXED DURING FINAL REVIEW | 320 | 304 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 1 | 1 |
-| **All** | **1315** | **1146** |
+| UNVERIFIED | 0 | 0 |
+| **All** | **1317** | **1148** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -29,13 +33,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 47 | 46 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Codex A | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 189 | 0 | 188 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 191 | 0 | 190 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **266**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **268**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -59,7 +63,7 @@ A verdict means:
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. On 30 December it was joined to `master` on the order of the owner, by one step that changes no file.
+All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. In the morning of 30 December the version `af6d5d3e2` was joined to `master` on the order of the owner; what came after it is not there yet.
 
 ### The points that needed care
 
@@ -136,6 +140,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-54 | High | The game opened in the last player's place without asking when only one played on the phone, had no names, and only four players fitted: a brother who picked up the phone played on in somebody else's game (owner, 30 Dec 2026) | WhoPlays.tsx, players.ts, gate.ts: name, animal, round faces at every start, Editar behind the PIN, six players; names.cjs on the real start, both ways, five sizes |
 | F-55 | Medium | Whoever was erased by his parents while others played on the same phone got another place when he began again, and his copies ("Copias") could not be found from there | EngageUI.tsx: he begins again in his own place; players.cjs and names.cjs |
 | F-56 | Medium | Six players with years of progress do not fit into the quick store of a browser together. Their entries went to the big store in the order they came, also those of whoever was playing; there a save takes a moment, and a game closed in that very moment lost its last answer (3 to 4 of 24 sudden ends; found by the test the owner asked for: "not lost or overwhelming even after long use") | box.ts closer, keep.ts near: whoever plays has the quick store, the others wait in the big one; six-full.cjs: 0 of 24, six full players start in 0.16 s, at most eight copies each. The complete check then found the last gap: on a very busy computer the game let him in after 1.5 s, before his entries were there (2 of 2 with a store that takes three seconds); now it waits |
+| F-57 | Medium | The smith's show (a piece of armor gets better) has no way out before it ends, and it counted painted pictures: 5 seconds normally, 32 on a device that paints three a second (found because way-out was red once on a busy computer) | Armory.tsx follows the clock: 5.3 s at three pictures a second; slow-show.cjs |
+| F-58 | Medium | The repair F-56 made a second window own the game as soon as it was opened on a phone with a full store: what he then earned in the first window did not count (my own fault, found by worker 4B's test in the complete check before anybody got this version on the main line) | keep.ts alone: whoever opens a second window moves nothing and owns nothing until he plays there; rewards-pages gate-wins 14 of 14 |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -172,17 +178,20 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-The result for `f146fd144`, 30 December 2026, on fourteen computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52684777624
+The result for `cdb3680cf`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52716310033
 
 | Part | Result |
 |---|---|
-| Everything that must be green before a release (`full`), and the older programs and wild fingers of `deep` | **366 of 366 checks green** |
-| The year of a family, three phones (`deep`) | <!-- year -->still running when this was written; the teaching part has not changed since all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
+| Everything that must be green before a release (`full`) | **361 of 361 checks green** |
+| The older programs and wild fingers of `deep`, on `f146fd144` (run 52684777624) | 8 of 8 green |
+| The year of a family on `f146fd144`: phone B (6 and 14) and phone C (8) | green, 73 of 73 five-day steps each |
+| The year of phone A (5 and an adult) | <!-- year -->still running when this was written. On 29 December, on an earlier version, all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
 
-Two of the 366 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game:
+The family year was played BEFORE the names, the safer saving, the show of the smith and the last 115 recordings. The long use of the new saving is covered by a test of its own (`six-full`: six players with years of progress in a full phone, 28 cases in both engines), not by a second year.
 
-- **new-recording**: while the open game still fetches sounds ahead, Chrome can leave a new version waiting beside it for minutes (1 of 6 tries). The child has it at the next start: 3 of 3 times within 1.3 seconds, loaded again or closed and opened. The test demanded it at once; now it starts the game again like a child.
-- **independent-restore**: the progress was brought back correctly. The iPhone engine reports a sound that is cut off because the page is left as a "fault of access"; the test counted that.
+Two of the 361 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game: `w2-evade` waited 30 seconds for the page of the game to be ready, `road-13-l` waited a certain number of steps in played time while the road was still arriving in real time. Both wait longer now.
+
+What the two complete checks before this one found is repaired: F-57 (the show of the smith on a very slow phone) and F-58 (a second window on a phone with a full store).
 
 Every check with its time and number of cases: `docs/final-review/final-run.tsv`.
 

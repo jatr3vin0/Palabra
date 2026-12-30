@@ -30,7 +30,7 @@ fs.mkdirSync(out,{recursive:true});
    await p.evaluate(()=>{
     const q=__quest;q.closeAll();q.play('zona',q.words.filter(w=>w.emoji).slice(0,36),undefined,10);
    });
-   await p.waitForFunction(()=>__quest.ready()&&__quest.plates().length===3);
+   await p.waitForFunction(()=>__quest.ready()&&__quest.plates().length===3,null,{timeout:120000});
    const shots=async stage=>p.screenshot({path:out+'/'+i+'-'+stage+'.jpg',quality:90});
    let last,trail=[],moved=false,miss=false;
    const start=Date.now();
