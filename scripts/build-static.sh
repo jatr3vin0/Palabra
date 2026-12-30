@@ -39,3 +39,8 @@ echo '<!doctype html><html lang="es"><head><meta charset="utf-8" /><title>Palabr
 # The app on the home screen, also without signal (scripts/pwa): only this build has it, not the private link and not the test builds.
 bash scripts/pwa/add.sh "$D"
 echo "built $D: $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"
+
+# Opt-in flight lab on its own preview origin. Never add its GPU code to the family's offline shell.
+if [[ ${CF_PAGES_BRANCH:-} == codex-pacifico-3d || ${PACIFICO:-} == 1 ]]; then
+  $RUN vite build -c pacifico/vite.config.ts
+fi

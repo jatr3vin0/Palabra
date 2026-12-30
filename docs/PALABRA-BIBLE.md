@@ -821,3 +821,11 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 - Voices: the 2,067 lines of this batch are recorded, checked and installed (24 Dec); the work is committed and on the private link.
 
 **El Camino, checked at `road-game` `1fff1316`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
+
+### Escuadrilla del Pacífico · isolated 3D playtest, 30 Dec 2026
+
+One solo level at `/pacifico/` on the **codex-pacifico-3d** preview only. Keep a separate origin for its practice saves. The family site, its game list and the original `aviones` scene stay as they are. Build locally with `PACIFICO=1 bash scripts/build-static.sh` and serve `dist-quest` on port 8194. The normal build leaves the flight bundle out.
+
+It reuses the level-one lesson, picture checks, voice, word pack, answer history and corrections. The eight correct calls power a flight through supplies, rescue boats, shore batteries and a command ship. Fly the rings, intercept the raiders, pass the storm, break both engines and the core, then line up over the carrier. Drag or tap to steer, tap a target or drag into it, roll through danger. With a keyboard steer with the arrows, choose with 1/2/3, repeat with R and roll with Space.
+
+The `pacifico` check flies through a mistake, pause, rotation and landing. Direct replay: `BROWSER=webkit PHONE=741x323 SHOTS=/tmp/flight node scripts/inspect/pacifico.cjs`. Use `PILOT=loss` to check losing and retrying or `PILOT=keys` for keyboard flight. Confirm legibility, smoothness, audio and heat on older physical devices before considering integration.
