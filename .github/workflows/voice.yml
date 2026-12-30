@@ -5,6 +5,7 @@
 name: voice
 on:
   push:
+    branches-ignore: [master] # joining to the main line records nothing again
     paths: ["scripts/voice-f5/to-record.json"]
 permissions: { contents: read }
 concurrency: { group: "voice-${{ github.ref }}", cancel-in-progress: false } # a run takes an hour: a second push waits, it does not throw the first one away

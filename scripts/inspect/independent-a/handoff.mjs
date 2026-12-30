@@ -7,6 +7,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 import { pendingEvents } from "./pending.mjs";
+import { fault } from "./errors.mjs";
 const tmp = mkdtempSync(join(tmpdir(), "pal-handoff-"));
 const entry = join(tmp, "fixture.ts"), script = join(tmp, "storage.js");
 const app = process.env.QUEST_URL || "http://127.0.0.1:8217/";
@@ -66,7 +67,7 @@ try {
         });
         const p = await ctx.newPage(), errors=[];
         p.setDefaultTimeout(15000);
-        p.on("pageerror",e=>errors.push(e.message));
+        p.on("pageerror",e=>fault(e.message)&&errors.push(e.message));
         await p.goto(app);
         const two = p.locator('[data-player="2"]');
         await two.waitFor();

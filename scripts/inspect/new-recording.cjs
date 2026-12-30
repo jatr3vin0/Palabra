@@ -35,7 +35,13 @@ const srv = http.createServer((q, r) => {
     build = 2;
     await p.reload();
     await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
-    const two = await sw(2);
+    // While the open game still fetches sounds ahead, Chromium can leave the new worker waiting for minutes (1 of 6 tries, 30 Dec 2026). A child gets it at the next start: so does this phone.
+    const two = await sw(2).catch(async () => {
+      console.log("note: the new version waited beside the open game; the game is started again");
+      await p.evaluate(() => { window.__old = 1; setTimeout(() => location.reload(), 0); });
+      await p.waitForFunction(() => !window.__old && document.querySelector("#root")?.children.length, null, { timeout: 30000 });
+      return sw(2);
+    });
     await p.reload();
     const z = [await bytes(), await bytes()];
     await p.waitForTimeout(600);

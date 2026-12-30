@@ -17,8 +17,8 @@ else:
     from sounds import Ear, _match, clipped, faults, front, second
     ear = Ear(); D = sys.argv[2]; rows = []
     def judge(p, t):
-        x = ear.hear(p); x = x or ""; e = ear.ending(t); Ex, words, got = _match(t, x); near = len(got) / max(1, len(Ex)); extra = max(0, len(x.split()) - len(got))
-        f = ear.swallowed(t, x) if not re.search(r"\d|…", t) else ("" if e is None or e >= .5 else "last vowel"); f2 = [f"{w} {l}={h}" for l, w, h in faults(t, x) if l != "s" or ear.lisps(p)]; f3 = front(t, x) and front(t, ear.hear(p, .4), second(p)); return x, ("; ".join(([f] if f else []) + f2 + ([f3] if f3 else []))), round(near, 3), extra
+        x = ear.hear(p); x = x or ""; e = ear.ending(t); f0 = [f"silent u in {w}" for w in ear.says_u(t, x)] + [f"{w}: {l} said as {h}" for w, l, h in ear.odd(p, t, x)]; Ex, words, got = _match(t, x); near = len(got) / max(1, len(Ex)); extra = max(0, len(x.split()) - len(got))
+        f = ear.swallowed(t, x) if not re.search(r"\d|…", t) else ("" if e is None or e >= .5 else "last vowel"); f2 = [f"{w} {l}={h}" for l, w, h in faults(t, x) if l != "s" or ear.lisps(p)]; f3 = front(t, x) and front(t, ear.hear(p, .4), second(p)); return x, ("; ".join(([f] if f else []) + f0 + f2 + ([f3] if f3 else []))), round(near, 3), extra
     found = {}
     for p in sorted(glob.glob(os.path.join(D, "results*.jsonl"))): # one per computer that recorded; a good take is never pushed aside by a failed one
         for l in map(json.loads, open(p, encoding="utf8")):
