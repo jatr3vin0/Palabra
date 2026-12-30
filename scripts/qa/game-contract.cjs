@@ -1379,6 +1379,14 @@ if (require.main === module)
           result.luckyWin = true; result.winsIn40More = wins;
           if (wins < 2) result.pass = true;
         }
+        // Hunters may catch even a player who answers everything rightly: Comecocos, level 8, about 1 game in 120 (30 Dec 2026). Such a loss, without one wrong answer, is played
+        // again 40 times: 3 or more losses there are a fault of the game, not bad luck. The first loss stays in the log.
+        if ("ABE".includes(spec.test) && !result.pass && result.ended && !result.win && result.wrong === 0 && !process.env.CASE) {
+          let losses = 0;
+          for (let i = 0; i < 40; i++) losses += (await page.evaluate(play, spec)).win ? 0 : 1;
+          result.unluckyLoss = true; result.lossesIn40More = losses;
+          if (losses < 3) result.pass = true;
+        }
         console.log(JSON.stringify({ ...spec, ...result }));
         if (!result.pass) process.exitCode = 1;
       }

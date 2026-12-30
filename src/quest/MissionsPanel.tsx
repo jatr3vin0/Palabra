@@ -4,7 +4,7 @@ import { hasClip, speakSpanish } from "~/lib/voice";
 import { examInfo } from "./games/exam";
 import { JourneyPanel, Meter, PlayPicture } from "./JourneyPanel";
 import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./missions";
-import { Art, Pic } from "./PicView";
+import { Art, Pic, Shape } from "./PicView";
 import { T } from "./spoken";
 import { S } from "./store";
 
@@ -19,8 +19,8 @@ const passed = (m: Mission) => m.official ? S().exams?.includes(m.exam!) : stars
 const suggest = (list: Mission[]) => list.find(m => !passed(m)) ?? list[0];
 const topics = (m: Mission) => MISSIONS.filter(x => x.game === m.game);
 const badge = (m: Mission, px: number) => m.exam ?
-  <span className="flex items-center gap-2"><Art n={m.official ? passed(m) ? "e-gold" : "e-gradcap" : "e-exam"} px={px * .52} />{m.exam}</span>
-  : <Art n={`icon-${m.game}`} px={px} />;
+  <span className="flex items-center gap-2"><Art flat n={m.official ? passed(m) ? "e-gold" : "e-gradcap" : "e-exam"} px={px * .52} />{m.exam}</span>
+  : <Art flat n={`icon-${m.game}`} px={px} />; // flat: many pictures on one page (see WorldMap.tsx)
 function topicPicture(m: Mission, px: number) {
   if (!m.pack) return <Art n="ui-mapa" px={px} />;
   // A sample painting identifies the topic. The lesson engine still selects the words.
@@ -29,7 +29,7 @@ function topicPicture(m: Mission, px: number) {
 }
 function Stars({ mission }: { mission: Mission }) {
   return <span className="flex justify-center gap-1">{[1,2,3].map(i =>
-    <span key={i} className={stars(mission) >= i ? "" : "opacity-50 grayscale"}><Art n="star" px={30} /></span>)}</span>;
+    <span key={i} className={stars(mission) >= i ? "" : "opacity-50"}>{stars(mission) >= i ? <Art flat n="star" px={30} /> : <Shape n="star" px={30} />}</span>)}</span>;
 }
 const tile = "flex min-h-[90px] min-w-[88px] flex-col items-center justify-center rounded-3xl border-[5px] shadow-md active:scale-95";
 const color = (selected: boolean) => selected ? "border-amber-300 bg-amber-50 text-indigo-950 ring-4 ring-amber-100" : "border-sky-100/40 bg-white/90 text-indigo-900";

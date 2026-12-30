@@ -23,7 +23,7 @@ const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t =
 console.log("player  day visits stop met  learned firm strong | right% asked | new/10 visits, last 30 days | longest without a new word (visits)");
 for (const [name, P] of Object.entries(WHO)) {
   if (process.argv[4] && process.argv[4] !== name) continue;
-  st.resetAll(); const R = rng(seed0 * 77 + name.length); Math.random = rng(seed0 * 991 + name.length); let now = START; Date.now = () => now;
+  st.resetAll(); const R = rng(seed0 * 77 + name.length), C = rng(seed0 * 577 + name.length); /* C: the calendar, a chance of its own. With one chance for days and answers every small change of the program gave the child another number of visits ("607 words" was only a year of 128 visits), 29 Dec 2026 */ Math.random = rng(seed0 * 991 + name.length); let now = START; Date.now = () => now;
   let asked = 0, right = 0, visits = 0, dry = 0, longest = 0, before = 0; const marks = [];
   const miss = (w, mode, n, parts) => { if (parts) return parts.filter((x) => miss(x, mode, n)).length > parts.length / 3; const c = st.rec(w.id); let k = Math.min(1, ((c.right || 0) + 1) / 4); if (c.last) { const d = (now - c.last) / DAY; if (d > 3) k *= P.keep ** (Math.log2(d / 3) + 1); } if (mode === "p2w" && R() > P.reads) return R() > 1 / n; return R() < P.err * (1 - k) + +(process.env.SLIP ?? .03); };
   const cards = () => Object.values(TWINLESS).map((w) => st.rec(w.id)).filter((c) => !isNew(c)), met = () => cards().length;
@@ -42,7 +42,7 @@ for (const [name, P] of Object.entries(WHO)) {
     return true;
   };
   for (let day = 0; day < days; day++) {
-    if (day && R() > P.day) continue; visits++; now = START + day * DAY + R() * 4 * 36e5; const end = now + (P.min[0] + R() * (P.min[1] - P.min[0])) * 6e4, was = met();
+    const [come, hour, stay] = [C(), C(), C()]; if (day && come > P.day) continue; visits++; now = START + day * DAY + hour * 4 * 36e5; const end = now + (P.min[0] + stay * (P.min[1] - P.min[0])) * 6e4, was = met();
     while (now < end) {
       const n = nextStep(); let won;
       if (n.kind === "road") { st.setNoNew(false); won = round("camino-" + (n.k + 1), n.k); if (won) st.S().route = n.k + 1; }

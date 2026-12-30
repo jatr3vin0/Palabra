@@ -1,9 +1,0 @@
-// The map opened N times in the iPhone engine, a fresh browser every time: how high does the memory go?   NAME ROUTES=1,20,40 TIMES=8
-const pw=require('playwright'),{execSync}=require('child_process');const mem=()=>Math.round(execSync('ps -eo rss,comm').toString().trim().split('\n').slice(1).map(l=>l.trim().split(/\s+/)).filter(([,c])=>/WPEWeb/i.test(c)).reduce((o,[r])=>o+r/1024,0));const wait=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{let worst=0,over=0,n=0;for(const route of (process.env.ROUTES||'1,20,40').split(','))for(let i=0;i<+(process.env.TIMES||8);i++){const b=await pw.webkit.launch();const c=await b.newContext({viewport:i%2?{width:741,height:323}:{width:393,height:750},hasTouch:true,isMobile:true,serviceWorkers:'block',deviceScaleFactor:2}),p=await c.newPage();p.setDefaultTimeout(30000);
-await p.goto(process.env.QUEST_URL);await p.waitForFunction(()=>window.__quest);
-await p.evaluate((r)=>{const q=__quest;q.fresh(20);Object.assign(q.save(),{gender:'girl',stage:3,basics:1});q.closeAll();q.setRoute(r);q.hub()},+route);await wait(2500);
-const a=mem(),out=[];let open='MAP NOT OPEN';const t=Date.now();let ms=0;p.evaluate(()=>__quest.engage('world')).catch(()=>{});p.locator('[data-place]').first().waitFor({state:'attached',timeout:20000}).then(()=>{open='map open';ms=Date.now()-t},()=>{});
-for(let k=0;k<7;k++){await wait(1100);out.push(mem());if(out.at(-1)>7000)break}
-const top=Math.max(...out);n++;worst=Math.max(worst,top);if(top>2600)over++;console.log((process.env.NAME||'').padEnd(9),'stop',route.padEnd(3),i%2?'sideways':'upright ',open,ms+' ms','before',a,'then',out.join(' '));execSync('pkill -9 MiniBrowser; pkill -9 WPE; true');await wait(1200)}
-console.log('SUM',process.env.NAME,n,'times opened,',over,'times over 2600 MB, highest',worst,'MB');process.exit(0)})().catch(e=>{console.log('END',e.message);process.exit(1)});

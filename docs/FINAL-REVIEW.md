@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 297 | 280 |
+| FIXED DURING FINAL REVIEW | 308 | 291 |
 | PARTIALLY FIXED | 0 | 0 |
-| STILL BROKEN | 2 | 2 |
+| STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 75 | 66 |
-| **All** | **1296** | **1127** |
+| UNVERIFIED | 74 | 65 |
+| **All** | **1305** | **1136** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,9 +33,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
 | Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 170 | 0 | 167 | 0 | 1 | 1 | 0 | 1 |
+| Final review | 179 | 0 | 178 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **247**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **256**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -105,7 +105,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-23 | Low | A won game is kept with its coins and its chest at once, the words of the last half second only 0.6 s later: a phone that dies exactly on the result forgot them | QuestApp.tsx settle(): the words are written first; w4-transactions win, killed 0 ms after the result |
 | F-24 | Low | In the iPhone's browser engine a saving step that had run out of time got its answer late and tried to write into the closed step (an error in the log; the step is repeated, nothing was lost) | box.ts after(), used at all four places; w3-town in WebKit on GitHub |
 | F-25 | Medium | When the file with the 40 roads was lost on the way, some browsers never ask again for the same address: no road could be opened until the game was started again | link.ts asks again under a new address; dark-page with the file missing once and three times, Chromium and WebKit |
-| F-26 | Medium | 167 recordings begin with another vowel than they should ("ol es" for "Él es", "impuja" for "empuja", "eyuda" for "ayuda") | {F26P} |
+| F-26 | Medium | 98 recordings began with another vowel than they should ("ol es" for "Él es", "eyuda" for "ayuda") | All 166 lines that the ear suspected were made again; measured afterwards, 98 of the old ones were really wrong and 68 had been right (a short e). Today 0 of 13,235 recordings begin with a wrong vowel; list docs/final-review/remade.tsv; voice-check --strict |
 | F-27 | Low | Five tests asked too early and were right or wrong by luck: they took a promise for an answer, or pressed a key while the train still showed its sentence | The registry check refuses such a wait in every test file; game-frases 70 of 70 |
 | F-28 | Medium | The test "random thumbs on the roads" played no road at all (it looked for the road NaN), and "wild fingers" played one phone for one minute | road-monkey plays all 40 roads, wild-fingers four phones for four minutes each; both count what they really played |
 | F-29 | Low | The voice check took 6 minutes on GitHub instead of 8 seconds because it measured all 13,000 unchanged clips each time; the self-test then ran out of time | scripts/voice-f5/loudness.json: measured once per clip, tied to the fingerprint of its bytes |
@@ -117,6 +117,15 @@ These were found by none of the five workers. They were found by reading the joi
 | F-35 | Medium | A road file that arrived empty (an answer without a body) was taken for a road: no error, nobody asked again, and after 25 seconds the road was given up | link.ts looks whether the file really holds the roads and asks again; scripts/final/restore-road.mjs road: six kinds of loss, once and three times, with and without the installed game |
 | F-36 | Low | Quality system: a slip of the pen in the name of an input would have protected nothing, and the check stayed green | quality/run.mjs says BLOCKED; scripts/final/challenge-runner.mjs tries this and 24 other tricks, none works |
 | F-37 | High | Conecta from level 6 on: "derecha" or "izquierda" could be asked for without a socket on the board, so the round could not be solved. My own repair F-30 had made it | games/brain.ts: the word that is asked for always changes places with a neighbour that has a socket; all ten levels played both ways, 160 of 160 |
+| F-38 | Medium | A child without signal was asked for words without a voice (the written word stood there instead): the phone fetches ahead what the next stops need, but not the dictionary form of an order ("cierra" was there, "cerrar" not), nor words missed ten minutes ago, words that had waited more than a week, and the sentences of the train. The check for it had been green "at the second try" | ahead.ts asks the same functions as the lesson; new check ahead-complete: 41 stops, 16,479 words, 0 missing (the old program fails at 37 of 41); the runner prints the first output of every check that is only green at the second try |
+| F-39 | Low | The listening program wrote "i" for a short, right e before n or m ("enfermedad", "encina"): fourteen takes each were thrown away for it | sounds.py second(): the second resonance of the vowel is measured. Our own words with en-/em- lie at 1,740 to 2,315 Hz, those with in-/im- at 2,337 to 2,582 |
+| F-40 | Low | The first game after opening, in the golden hour: for up to a third of a second the row with hearts, notice and goal reached 25 to 106 pixels over the edge of an upright phone | fitRow.ts hears of a new notice and of a new screen size before the picture is painted; scripts/inspect/hud-first.cjs looks at every picture: old program 4 of 6 games over the edge, new one none |
+| F-41 | Medium | Quality system: the check of the upper row in all 55 games did 330 cases, but only 1 was written down as expected, so a run that stopped after the first game would have been green | lib.mjs judge() refuses a number that lies far under what is really done; example "many" in the self-test; all other numbers compared, this was the only one |
+| F-42 | High | In the iPhone engine the big map took up to 14 GB of memory and stood still: 24 of 24 openings, at stop 1, 20 and 40, upright and sideways; every place, medal and lamp had a soft shadow or grey of its own (134 to 330 filters on one page). The page of the missions had it too (43 filters, 4.9 GB), and the page of levels of the game Aventura had 40 of them (its memory stood still) | The same look without filters (PicView.tsx: flat, Grey, Shape): 0 of 24 openings, highest 1.25 GB, open in a quarter of a second; scripts/inspect/page-memory.cjs watches 30 pages, 55 games and 40 roads. Measured in WebKit on a test computer, not on a real iPhone |
+| F-43 | Medium | In the iPhone engine the golden glow of the big button was painted again for every single picture, on almost every page: 9 to 20 pictures a second | full.ts: the glow is painted once and fades in and out; bakery sideways 13 to 37, missions 9 to 32, home page sideways 16 to 43 pictures a second on the same computer |
+| F-44 | Medium | Quality system: a test could stand still without end (second-restore, 25 minutes, no word where), and browsers it left behind slowed down the tests after it | run.mjs ends everything a test leaves behind; restore-road.mjs names the question that got no answer. The stand-still itself did not come back in 19 repetitions; its cause is not known |
+| F-45 | Medium | The page with the credits (settings, i) named music and sounds, but not the example sentences (Tatoeba, CC BY 2.0 FR), the word list (wordfreq, CC BY-SA 4.0) and the voice (F5-Spanish, CC BY-NC 4.0). Their licences ask for it as soon as the game is public. The README also claimed a permission for Bible verses that are not in the game | scripts/inspect/credits.mjs: 3 faults on the old version, 0 now; README written anew |
+| F-46 | Medium | The finished folder had no 404.html. Cloudflare Pages then answers every missing file with the start page and "200": a page that waits for its program during an update would have loaded itself again and again, and a missing recording would have looked like a good one until it was played | scripts/build-static.sh writes 404.html; scripts/inspect/web-address.mjs: 1 fault on the old folder, 0 now |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -126,7 +135,22 @@ Two things exist only when the repairs are joined. Every worker's branch was rig
 
 ## 4. Recordings
 
-{VOICE}
+Every one of the 13,235 spoken lines (13,240 files) was listened to from the first to the last sound by a program that writes down sounds, not words, so it cannot guess. Today: **0 with a missing, wrong or extra sound**, 0 with the weight on the wrong syllable, 0 missing.
+
+**375 recordings were made again** since the workers' game. What was wrong with the old ones, measured with today's better ear (`docs/final-review/remade.tsv`, made by `scripts/final/remade.py`):
+
+| | Recordings |
+|---|---:|
+| The end or a part of a word missing ("derech"), or lisped as in Spain | 110 |
+| A strange or missing sound at the beginning ("engo" for "tengo", a leftover breath of another sentence) | 85 |
+| Another first vowel ("ol es" for "Él es") | 98 |
+| **Really defective** | **293** |
+| Marked by a worker or a sentence with a gap; the ear found nothing | 14 |
+| Called wrong by the ear, but right after all: a short "e", measured afterwards (F-39) | 68 |
+
+The last vowel, the first sound, the first vowel, missing syllables, the lisp, "ch" and hard "g", and the strong syllable are checked by `voice-check.py --strict` for every recording, by name and by the fingerprint of its bytes: a new or changed one that nobody has listened to makes it red.
+
+What this does not say: whether a sentence sounds natural. No native speaker has listened to all of them.
 
 ## 5. The complete check of the final version
 
@@ -136,7 +160,13 @@ Two things exist only when the repairs are joined. Every worker's branch was rig
 
 ## 6. What remains
 
-{REMAINS}
+- **Still broken: 1.** Road 33, third stretch, phone held sideways: the upper edge cuts the head of the figure on the upper bridge (W3-O1). The figure is only there for the eye. Low weight.
+- **239 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. They need new paintings.
+- **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
+- **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
+- **One stand-still of a test is not explained** (F-44): the backup test stood still once for 25 minutes on GitHub and never again in 19 repetitions. The other seven cases of the same run were right. The test now names the question that gets no answer.
+- **When both stores of a phone refuse to write** and the app is closed in that very moment, what was earned since the last write is lost.
+- `sfx/sounds.bin` (the sound effects) needs another file name before a public release: the phone link hands a `.bin` only to the owner.
 
 ## 7. For the owner to decide
 

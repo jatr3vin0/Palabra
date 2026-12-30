@@ -696,7 +696,7 @@ export function QuestApp(): ReactNode {
                 return (
                   <section key={w.id} className={`relative isolate overflow-hidden rounded-3xl border border-white/25 bg-sky-800 p-3 shadow-lg ${prevDone ? "" : "opacity-75"}`}>
                     <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/${w.id}.webp`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-                    <button className="mb-10 flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950/80 px-3 text-[19px] font-extrabold text-white active:scale-95" data-line={w.es} onClick={() => nameWorld(w.es)}><Art n="r-speaker" px={28} />{w.es}</button>
+                    <button className="mb-10 flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950/80 px-3 text-[19px] font-extrabold text-white active:scale-95" data-line={w.es} onClick={() => nameWorld(w.es)}><Art flat n="r-speaker" px={28} />{w.es}</button>
                     <div className="grid grid-cols-4 gap-2">
                       {Array.from({ length: LEVELS_PER_WORLD }).map((_, ni) => {
                         const st = S().lv?.[levelKey(wi, ni)] ?? 0;
@@ -705,7 +705,7 @@ export function QuestApp(): ReactNode {
                         return (
                           <button key={ni} data-adventure-level={index} disabled={!open} className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl font-black shadow active:scale-95 ${next ? "pal-next bg-emerald-700 text-white ring-4 ring-amber-200" : open ? "bg-white text-indigo-950" : "bg-indigo-950/75 text-sky-100"}`} onClick={() => chooseLevel(wi, ni)}>
                             <span className="text-[20px] leading-tight">{wi + 1}-{ni + 1}</span>
-                            {!open ? <Art n="mdlock" px={24} /> : st ? <span className={`text-[16px] leading-tight ${next ? "text-amber-200" : "text-amber-700"}`}>{"★".repeat(st) + "☆".repeat(3 - st)}</span> : <span className="text-[20px] leading-tight text-amber-200">▶</span>}
+                            {!open ? <Art flat n="mdlock" px={24} /> : st ? <span className={`text-[16px] leading-tight ${next ? "text-amber-200" : "text-amber-700"}`}>{"★".repeat(st) + "☆".repeat(3 - st)}</span> : <span className="text-[20px] leading-tight text-amber-200">▶</span>}
                           </button>
                         );
                       })}
@@ -1119,7 +1119,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
       <div className="grid h-full grid-rows-[auto_1fr_auto] gap-6 [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[1fr_auto] [[data-wide]_&]:gap-4">
         <div className="flex flex-col justify-center gap-4 rounded-[44px] bg-indigo-950/85 p-5 shadow-xl">
           {credits ? (
-            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
+            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
           ) : <>
             <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[88px] items-center justify-center gap-4 text-[34px] active:scale-95"><Art n="bookpile" px={78} /><span>Ayuda en inglés<Gloss en="English help" className="!text-sky-100" /></span><Art n="e-sound" px={50} /></button>
             <div className="grid grid-cols-4 gap-3">

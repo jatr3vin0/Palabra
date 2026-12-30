@@ -142,7 +142,7 @@ class Ear:
         return "; ".join(o + [f"the {b} of {w} is missing" for w, b in clipped(text, heard)])
     def edges(self, path, text):
         """"" or what is wrong at the beginning or the end of the clip, heard with quiet around it"""
-        h = self.hear(path, .4); return "; ".join(x for x in (self.swallowed(text, h), front(text, h)) if x)
+        h = self.hear(path, .4); return "; ".join(x for x in (self.swallowed(text, h), front(text, h) and front(text, h, second(path))) if x)
     def places(self, text, heard):
         """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
         two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
@@ -175,14 +175,28 @@ class Ear:
         seen = {c for c in got}
         return o + [("ch", words[w], "-") for c, (kind, _, w) in enumerate(E) if kind == "tʃ" and c not in seen]
 
-def front(text, heard):
+E_TOP = 2300   # Hz. Our own words, 29 Dec 2026: 105 with "en-/em-" at the beginning lie at 1,740 to 2,315 (middle 2,046), 133 with "in-/im-" at 2,337 to 2,582 (middle 2,516)
+def second(path):
+    """the second resonance (Hz) of the first vowel of a clip: it tells a real e from a real i. The ear writes i or ɪ for an e before n or m when the e is short ("enfermedad", "encina": fourteen takes each were thrown away for it, 29 Dec 2026)."""
+    import numpy as np, soundfile as sf, scipy.signal as ss
+    x, sr = sf.read(path); x = x if x.ndim == 1 else x.mean(1); x = ss.resample_poly(x, 10000, sr) if sr != 10000 else x; x = np.append(x[0], x[1:] - .97 * x[:-1]); n = 400; w = np.hamming(n); E, F = [], []
+    for i in range(0, min(len(x), 7000) - n, 50):   # every 5 ms a piece of 40 ms; its resonances by linear prediction
+        y = x[i:i + n] * w; E.append(float((y * y).sum())); q = np.correlate(y, y, "full")[n - 1:n + 11]
+        if q[0] <= 0: F.append([]); continue
+        a = np.linalg.solve(np.array([[q[abs(j - k)] for k in range(11)] for j in range(11)]) + np.eye(11) * q[0] * 1e-9, q[1:12]); z = np.roots(np.concatenate([[1], -a])); z = z[z.imag > 0]
+        f = np.angle(z) * 5000 / np.pi; b = -np.log(abs(z)) * 10000 / np.pi; F.append(sorted(f[(b < 500) & (f > 200)]))
+    k = next((i for i, e in enumerate(E) if e > max(E) * .05), 0); q = [f[1] for f in F[k:k + 14] if len(f) > 1 and f[1] < 3200]
+    return round(float(np.median(q))) if len(q) > 4 else None
+def front(text, heard, hz=None):
     """"" or what is wrong at the very beginning of the line: a sound that does not belong there ("es bueno ¿Cómo se juega?": the end of the voice sample ran into the line) or a first consonant that is
     missing ("engo sed"). (Worker 1, 29 Dec 2026: "unclear opening", "stray onset".) Natural things are left out: a rolled r begins with a little knock, psicólogo has no p, guacamole begins like "wa", aunque like "on"."""
     if re.search(r"\d", text): return ""
     E, words, got = _match(text, heard); H = heard.split()
     # THE FIRST VOWEL, when the line begins with one ("Él es" came out as "ol es", "empuja" as "impuja", "Ayuda" as "eyuda"; 170 lines, 29 Dec 2026). Left out: "aunque" sounds like "on", and hielo, hueso begin like ye, we. A lone "Y" is an i ("Y pasando" came out as "o pasando").
     a = re.search(r"\w+", text); a = a.group(0) if a else ""; c = a.lower().lstrip("h").translate(str.maketrans("áéíóú", "aeiou")); c = "i" if c == "y" else c; v = c[:1] if c[:1] in tuple("aeiou") and not re.match(r"au[n]|[iu][aeo]", c) else ""
-    if v and H and next((x[0] for x in H if x[0] not in "ʔhɦ"), "") not in tuple({"a": "aɐʌɑæə", "e": "eɛə", "i": "iɪj", "o": "oɔ", "u": "uʊw"}[v]): return f"the {v!r} at the beginning of {a!r} is not said (heard {' '.join(H[:4])!r})"
+    first = next((x[0] for x in H if x[0] not in "ʔhɦ"), "")
+    if v == "e" and first in ("i", "ɪ") and hz and 1700 < hz < E_TOP: return ""   # measured: it is an e (hz: second() of the clip)
+    if v and H and first not in tuple({"a": "aɐʌɑæə", "e": "eɛə", "i": "iɪj", "o": "oɔ", "u": "uʊw"}[v]): return f"the {v!r} at the beginning of {a!r} is not said (heard {' '.join(H[:4])!r})"
     if not E or not got: return "nothing was heard" if E else ""
     f = min(got); k = next((i for i, x in enumerate(H) if x[0] == got[f][0]), 0)
     if f == 0:

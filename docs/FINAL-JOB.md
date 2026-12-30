@@ -617,3 +617,9 @@ Codex A and B are independently investigating and implementing additional improv
 > Pay particular attention to saved progress, backup restoration, interrupted downloads, offline updates and testing integrity.
 >
 > Give me an independent verdict on whether these changes are safe for Claude to integrate. Report any remaining issues with reproducible evidence and recommended fixed. Make sure all fixes are good. Done correctly and then merge if all is working properly
+
+## Addition (owner, 29 Dec 2026, late): the package for an independent reviewer
+
+> Whenever you're done give me all the information needed so I can have an independent reviewer check your work
+
+What that means: `docs/REVIEWER-GUIDE.md`, one file that is enough by itself: the exact commit, what changed since the workers' versions and why, where each proof lies, how to run every check without help, what was only checked by machine, which places I trust least, what stays open, and a prompt the owner can hand over word for word.
