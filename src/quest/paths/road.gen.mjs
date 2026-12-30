@@ -8443,9 +8443,9 @@ function vista(c                         ,g                       ,W       ,H   
    // A lawn on the water is an island: sand all around, round corners. (It lay there like a green carpet.)
    if(!bank&&painted&&(i%28===24||i%28>24&&i===Math.ceil(z-4))){
     const first=i-i%28+24-z,shore=(k       ,low       )=>{c.beginPath();for(let n=0;n<48;n++){const v=n*Math.PI/24,e=(q       )=>Math.sign(q)*Math.abs(q)**.45,p=project(e(Math.cos(v))*(3.25+k),0,Math.max(-5,first+2+e(Math.sin(v))*(2+k)));n?c.lineTo(p.x,p.y+low*p.l):c.moveTo(p.x,p.y+low*p.l)}c.closePath()}
-    c.save();shore(.34,.2);c.fillStyle='#6d4a2c';c.fill();shore(.34,0);c.fillStyle='#d9b878';c.fill();shore(.06,0);c.clip()
+    painter .flush();c.save();shore(.34,.2);c.fillStyle='#312321';c.fill();shore(.34,0);c.fillStyle='#625759';c.fill();shore(.06,0);c.clip()
     for(let q=3;q>=0;q--)if(first+q>-6)band(-3.4,3.4,first+q,1,'#77a861')
-    c.restore()
+    painter .flush();c.restore()
    }
    if(!bank){for(let j=-3;j<4;j++){const a=j*1.7+.45*Math.cos(i+j+t*2);band(a,a+.76,d,.05,'#b1e5eb')}}
    continue

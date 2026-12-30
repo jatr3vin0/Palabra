@@ -16,8 +16,8 @@ function set(n: number): void {
   if (!document.getElementById(KEY)) document.head.appendChild(Object.assign(document.createElement("style"), { id: KEY, textContent: PLAIN }));
   document.documentElement.dataset.light = String(tier);
 }
-/** The same for the buttons over a game: no frosted glass (it is blurred anew for every picture behind it), and the wanted button blinks without a soft glow. */
-const PLAIN = `[data-light] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}[data-light] .pal-lit{animation:pal-lit-plain 1s steps(2) infinite}@keyframes pal-lit-plain{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 14px #ffe27a}}[data-light] .pal-fire{filter:none}`;
+/** The same for the buttons over a game: no frosted glass (it is blurred anew for every picture behind it), and the wanted button has a firm golden rim and fades to and fro (a glow that grows is painted anew for every picture: scripts/inspect/endless.mjs). */
+const PLAIN = `[data-light] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}[data-light] .pal-lit{box-shadow:0 0 0 7px #ffe27a;animation:pal-lit-plain .5s ease-in-out infinite alternate}@keyframes pal-lit-plain{to{opacity:.55}}[data-light] .pal-fire{filter:none}`;
 /** Soft shadows are the dearest strokes there are (a blur for each): on a slow phone the canvases on the glass do without. Pictures that are prepared once and kept have theirs. */
 let calmed = false;
 function calm(): void {
