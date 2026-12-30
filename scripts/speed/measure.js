@@ -1,4 +1,4 @@
-/* A page for one phone (medir.html): runs every road that runs away from us, some seen from the side, a few games and the map for a moment each, and shows how many pictures a second this phone manages and how long the program
+/* A page for one phone (the start page of a preview of its own): runs every road that runs away from us, some seen from the side, a few games and the map for a moment each, and shows how many pictures a second this phone manages and how long the program
  * itself works on one; then it takes the slowest road apart (without pictures, without shapes, lighter ..). At the end the first road once more: has the phone become slower meanwhile?
  * Nothing is sent anywhere: the numbers stand on the screen, and whoever holds the phone takes a photo. Made by scripts/speed/add.sh; not part of the game. */
 (function () {
@@ -14,8 +14,8 @@
   function wait(ms) { return new Promise(function (ok) { var end = performance.now() + ms, t = setTimeout(ok, ms); (function go() { if (performance.now() >= end) { clearTimeout(t); ok(); } else raf(go); })(); }); }
   /** Pictures a second over `ms`, after a short start, and the milliseconds the program worked on each. */
   function pace(ms) {
-    return new Promise(function (ok) { var t0 = performance.now(), from = 0, last = 0, n = 0, b = 0;
-      (function go() { raf(function () { var t = performance.now(); if (t - t0 > 350) { if (!from) { from = t; b = busy; } else n++; last = t; } if (t - t0 < ms + 350 || (n < 3 && t - t0 < 9000)) go(); else ok({ fps: n / ((last - from) / 1000), js: (busy - b) / Math.max(1, n) }); }); })(); });
+    return new Promise(function (ok) { var t0 = performance.now(), from = 0, last = 0, n = 0, b = 0, gone = false, hide = function () { gone = true; }; document.addEventListener("visibilitychange", hide);
+      (function go() { raf(function () { var t = performance.now(); if (t - t0 > 350) { if (!from) { from = t; b = busy; } else n++; last = t; } if (t - t0 < ms + 350 || (n < 3 && t - t0 < 9000)) go(); else { document.removeEventListener("visibilitychange", hide); if (gone) wait(1500).then(function () { return pace(ms); }).then(ok); /* the screen was locked meanwhile: once more */ else ok({ fps: n / ((last - from) / 1000), js: (busy - b) / Math.max(1, n) }); } }); })(); });
   }
   async function one(name, ms) { var r = await pace(ms || 1500); rows.push([name, r.fps, r.js]); return r.fps; }
   async function leave() { __quest.closeAll(); __quest.hub(); await wait(350); }
