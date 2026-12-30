@@ -1,7 +1,7 @@
 # PALABRA — THE BIBLE (single source of truth)
 
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
-> Last updated: 2026-12-24 (rev 2: recovered early-conversation details, §15–§17). Branch: `palabra-rebuild` (mirror: `fix/game-layout-and-build`). `master` is untouched.
+> Last updated: 2026-12-30. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
 
 ---
 
@@ -22,7 +22,7 @@ Core promises, in the owner's words:
 ## 2. Standing rules (do not forget)
 
 **Process**
-- **Never merge to `master` without the owner's approval** (their play-test is the merge gate). Work on `palabra-rebuild`; also push `fix/game-layout-and-build`. **Do not open a PR unless asked.**
+- **Never merge to `master` without the owner's approval.** Since 30 Dec 2026 `master` is what families play: Cloudflare puts every push to it on the web address by itself. So only a version whose `npm run check:full` is green goes there, never a half-finished one. Work on a branch of your own, joined in `palabra-final-review`. **Do not open a PR unless asked.**
 - Push with: `git -c push.negotiate=true push -q origin HEAD:fix/game-layout-and-build HEAD:palabra-rebuild` (`gh` auth is invalid).
 - Commit trailers: the `Co-Authored-By` line given by the session, and `Claude-Session: https://claude.ai/code/session_01TM6oKw4WtAoL2NS8TQqigk`. **No model identifiers in repo files.**
 - The Stop hook "N unpushed commits and no remote branch" is a **false positive** (shallow clone). Verify with `git ls-remote origin fix/game-layout-and-build palabra-rebuild | cut -c1-8` vs `git rev-parse --short=8 HEAD`. The hook "uncommitted changes" is real: commit + push.
@@ -267,7 +267,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - `bash scripts/build-static.sh` → `dist-quest/` (runs `check-words.ts`; for Cloudflare Pages). `bash scripts/build-preview.sh` → `dist-preview/` (voices packed into `voices.mp3`).
 - **Private phone preview artifact:** slug `ae7afe89-1bff-4eb7-87ce-5320bbf67a0b`, url https://claude.ai/artifact/NYeN2wx2XqMPBHjjq892We. Republish with `publish_files` (patch): `index.html`, `assets/quest-<hash>.js|css` (+ **remove** the old hashed assets), `manifest.json`, `voices-index.json`, `voices.mp3`; the artifact's `read` is "owner" so omit `shared_live`. **Last published: map + stations + joystick + the 11 new shooters (before the latest voice installs).**
 - Voice audition artifact (kept): slug `e05a01bd-0d1a-4fd4-842f-9af3449a030e`.
-- **Cloudflare deploy: pending** until the owner is ready (`docs/DEPLOY-CLOUDFLARE.md`; project `palabra-quest`, build `bash scripts/build-static.sh`, output `dist-quest`; token via the secure credential form, scopes Pages Edit + Account Settings Read).
+- **Cloudflare Pages:** settings, what to do after a release and how to go back to an older version: `docs/DEPLOY-CLOUDFLARE.md`. The owner connects the project once in his own account (no key ever goes into the chat or the repository); after that every push to `master` appears by itself. After each release: `node scripts/inspect/live.mjs <address> dist-quest`.
 - Network allow-list: github, huggingface (use `HF_HUB_DISABLE_XET=1`), pypi, npm, `api.arasaac.org`, `static.arasaac.org`. Blocked: fish.audio, bing/edge TTS, wikimedia, pytorch.org.
 - A Mac "Documents" folder is attached to this session (`~/Documents/Palabra` created, empty; nothing cloned). No screen-control tool exists, so the assistant cannot see or click the owner's screen.
 
@@ -603,6 +603,8 @@ The whole job: `docs/CODEX-PATHS.md` on `codex-paths-app`; the text the owner pa
 **5p. THE FINAL REVIEW (29 Dec 2026): the work of all five workers in one game.** Assignment `docs/FINAL-JOB.md`, result `docs/FINAL-REVIEW.md`, every single finding with its proof `docs/final-review/register.tsv`, open pictures and recordings `docs/FINAL-ASSETS.md`. All on the branch `palabra-final-review`.
 
 What we know since then (rules, do not lose them):
+- **Whoever gave us something is named** in the settings (ⓘ) and in `README.md`: music, sounds, example sentences (Tatoeba), word list (wordfreq), voice (F5-Spanish). A new source: its line in `scripts/inspect/credits.mjs`. The voice and its licence (CC BY-NC) hold only while the game earns no money.
+- **The finished folder is checked as Cloudflare takes it** (`web-address`): number and size of files, its own `404.html` (without it a missing file is answered with the start page and "200"), nothing foreign, no key.
 - **What a parent agrees to is what comes back.** The page for going back holds the very copies it showed; a damaged copy is left out and never closes the page; a journey never gets words of the child before it. Whoever touches `keep.ts` or `KeepPanel.tsx` runs `second-restore` and `independent-restore`.
 - **The page names the road file with its whole address** (`<meta name="palabra-road">`, `scripts/pwa/add.sh`). The loader asks again under it, and the installed game shows a new version only when its roads have arrived too. Keep the line, and keep the fingerprints (`integrity`) of the program files.
 - **A file that arrived is not yet the right file.** An empty answer is a valid program without anything in it. Every loader looks whether the thing it needs is really inside.
@@ -659,6 +661,7 @@ What we know since then (rules, do not lose them):
 - Found while preparing it: our inspector `games.cjs` stood still in every game that waits for the first touch; it plays on now (also `stretch.cjs`, `avatars.cjs`), so earlier "0 faults" of those three must be run again in 5f.
 
 ## 13. Decisions log (so we don't re-litigate)
+- **30 Dec, owner:** "Great I'm ready to try the link. And have it merged and published and On cloudflare. So tidy it all up" = the version that passes the complete check goes to `master` and to Cloudflare. Later versions need his word again.
 - **26 Dec, owner:** "Quit asking permission for routine stuff. You have permission for everything necessary to make sure this game is amazing and improving meeting all my requirements." = build, paint, test, save, push to our own branches and update the phone link without asking. Still his alone: merging to `master`, going over 30 dollars a month, secrets and accounts, releasing to the public.
 
 - 26 Dec (owner): **save often.** The roadmap is updated and the work pushed (`path-link`, `path-doors`, `palabra-rebuild`) after every finished piece, not only at the end: a long talk gets shortened and nothing may be lost. A saved piece that is not checked yet says so in its commit.

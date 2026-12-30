@@ -9,7 +9,7 @@
 * **Quality system (mandatory, `quality/README.md`):** after every change `node quality/run.mjs quick`; before joining or releasing `node quality/run.mjs full`. Only "GREEN" (exit 0) counts; "NOT COMPLETE" counts like broken. Never weaken a check, lower a number in `quality/expected/` or approve a picture nobody looked at to get green.
 * **Every repair stays repaired:** first a check that is red because of the fault, then the repair. Enter the fault in `quality/bugs.tsv` and write `Protected-by: <check>` in the commit; what only eyes or ears can judge goes to `quality/HUMAN.md`. A new test belongs into `quality/checks.mjs`; a test outside of that list does not exist.
 * Spoken text lives only in `src/quest/spoken.ts` / `corpus.ts` / the word + dialogue data — never inline in components.
-* Never merge to `master` without the owner's approval; work on `palabra-rebuild`. No model identifiers in repo files or commits.
+* `master` is the released game: Cloudflare shows every push to it to the families. Never merge to it without the owner's approval and a green `npm run check:full`; work on a branch of your own. No model identifiers in repo files or commits.
 * Teaching rule: new words are met picture-first (picture + sound), then sound-only, then picture→word, then word⇄English (see `docs/DESIGN-ROAD-AND-TEACHING.md`).
 * Pictures: `src/quest/data/pics.txt` then `python3 scripts/build-pics.py`. Emoji ≤ Unicode 13.
 * **Learning engine:** games never pick words themselves — they ask `plan()` (src/quest/srs.ts) and report answers with `review()`. Failed words must keep returning until passed; see `docs/DESIGN-LEARNING-ENGINE.md`; re-run `bun scripts/sim-srs.ts` after changing it.
