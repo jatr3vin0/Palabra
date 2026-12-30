@@ -9,9 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "mem1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=1 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
-          - "mem2|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=2 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
-          - "mem3|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=3 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
+          - "why|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; timeout 900 node scripts/inspect/mem-trial.cjs; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
