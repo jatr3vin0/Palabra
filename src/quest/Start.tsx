@@ -7,9 +7,12 @@ import { begin, near, needsReload, recover } from "./keep";
 import { become, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
 import { QuestApp } from "./QuestApp";
+import { older } from "./older";
 import { loadPaths } from "./paths/link";
 import { rereadStore } from "./store";
 import { Safe, Stuck, Waiting } from "./Wait";
+
+older(); // what an older iPhone does not know yet
 
 /** From this moment the game reads what is stored: nothing read earlier (a page before the game asks for the player's language) may stay. */
 const again = (): void => { begin(); rereadStore(); rereadEngage(); };

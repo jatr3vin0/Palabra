@@ -17,7 +17,7 @@ const plain = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(
 const written = (t: string): boolean => {
   if ([...document.querySelectorAll<HTMLElement>("[data-line]")].some((e) => e.dataset.line === t)) return true;
   const near = [...document.querySelectorAll("[data-en]")].filter((e) => e.getClientRects().length && !e.closest("[data-told]")).map((e) => plain(e.parentElement?.parentElement?.textContent ?? "")), all = plain(document.body.innerText);
-  const parts = t.split(/(?<=[.!?])\s+/).map(plain).filter(Boolean);
+  const parts = t.replace(/([.!?])\s+/g, "$1\0").split("\0").map(plain).filter(Boolean);
   return parts.some((k) => near.some((x) => x.includes(k))) && parts.every((k) => all.includes(k));
 };
 
@@ -32,7 +32,7 @@ export function Line({ t, wide = false }: { t: string; /** a broad place: more i
   const [tiles] = useState(() => { const ps = pieces(t), out = ps.map((p) => ({ ...p, help: help(p) })); heardLine(ps); return out; });
   return (
     <button data-line={t} onClick={() => speakSpanish(t)} className="pointer-events-auto mx-auto my-1 flex max-w-full flex-col items-center gap-1 rounded-[30px] bg-[#0b1747] px-5 py-2">
-      {rowsOf(tiles, wide).map((r, i) => <span key={i} className="flex justify-center" style={{ width: "max-content", maxWidth: wide ? "min(780px, var(--line, 780px))" : 600 }}><Strip tiles={r} wide={false} size={wide ? 1.4 : 1.55} /></span>)}
+      {rowsOf(tiles, wide).map((r, i) => <span key={i} className="flex justify-center" style={{ width: "max-content", maxWidth: wide ? "min(780px, var(--line, 780px), 100%)" : "min(600px, 100%)" }}><Strip tiles={r} wide={false} size={wide ? 1.4 : 1.55} /></span>)}
     </button>
   );
 }

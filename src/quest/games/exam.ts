@@ -51,7 +51,7 @@ const GAP = "\u2009____\u2009";
 function aroundGap(all: string): string {
   if (all.indexOf("___") !== all.lastIndexOf("___")) return all.slice(0, all.indexOf("___")+3) + " …";
   if (all.length <= 175) return all;
-  const parts = all.split(/(?<=[.;:?!])\s+/), at = parts.findIndex((x) => x.includes("___"));
+  const parts = all.replace(/([.;:?!])\s+/g, "$1\0").split("\0"), at = parts.findIndex((x) => x.includes("___"));
   let from = at, to = at, size = parts[at].length;
   while (from > 0 && size + parts[from - 1].length < 150) size += parts[--from].length + 1;
   while (to < parts.length - 1 && size + parts[to + 1].length < 150) size += parts[++to].length + 1;

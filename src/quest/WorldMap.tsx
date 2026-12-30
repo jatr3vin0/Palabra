@@ -32,7 +32,7 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
   const next = nextStep(), game = next.kind === "game" ? GAME_BY_ID[next.game] : null;
   const choose = (i: number) => { setPick(i); say(i <= rt ? STATIONS[i].es : T.stationLocked); };
   return (
-    <div data-page className="pointer-events-auto absolute inset-0 z-30 flex flex-col bg-gradient-to-b from-sky-900 to-emerald-950">
+    <div data-page className="pointer-events-auto absolute inset-0 z-30 flex flex-col bg-linear-to-b from-sky-900 to-emerald-950">
       <div data-lid className="flex shrink-0 items-center gap-4 bg-[#071936]/95 px-4 py-2 text-white">
         <button aria-label={STATIONS[at].es} className="h-[88px] w-[88px] shrink-0" onClick={() => { choose(at); center(at); }}>{hero}</button>
         <button aria-label={STATIONS[rt].es} data-progress={rt} className="flex min-h-[88px] min-w-0 flex-1 items-center gap-4" onClick={() => { choose(rt); center(rt); }}>

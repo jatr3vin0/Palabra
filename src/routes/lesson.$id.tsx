@@ -151,7 +151,7 @@ function LessonPage() {
             aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-teal-500 transition-all duration-300"
+              className="h-full rounded-full bg-linear-to-r from-amber-400 to-teal-500 transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>

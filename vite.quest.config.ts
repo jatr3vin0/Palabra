@@ -7,6 +7,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [tailwindcss(), tsConfigPaths({ projects: ["./tsconfig.json"] }), viteReact()],
   publicDir: false,
-  build: { outDir: "dist-quest", emptyOutDir: true, rollupOptions: { input: "quest.html" } },
+  // the oldest iPhone Palabra plays on: iOS 15.4 (src/quest/older.ts)
+  build: { target: ["es2021", "safari15.4", "chrome100", "firefox100"], cssTarget: ["safari16.4", "chrome111", "firefox114"], outDir: "dist-quest", emptyOutDir: true, rollupOptions: { input: "quest.html" } },
   worker: { format: "es" },
 });

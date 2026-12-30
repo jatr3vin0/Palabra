@@ -41,7 +41,7 @@ function NextPicture({ close }: { close: () => void }) {
   const won = winsAt(here);
   return (
     <button data-next-picture={art} aria-label="Volver" onClick={close}
-      className="pointer-events-auto flex min-h-[94px] w-full items-center justify-evenly gap-2 rounded-3xl border-2 border-emerald-300/60 bg-gradient-to-r from-sky-950 to-emerald-800 px-3 active:translate-y-[3px]">
+      className="pointer-events-auto flex min-h-[94px] w-full items-center justify-evenly gap-2 rounded-3xl border-2 border-emerald-300/60 bg-linear-to-r from-sky-950 to-emerald-800 px-3 active:translate-y-[3px]">
       <Art n={`st${here + 1}`} px={78} />
       <svg aria-hidden="true" width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="#fde68a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 20h36M27 6l14 14-14 14" />
@@ -111,7 +111,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
     );
   };
   const c = pick ? check(pick) : null, d = pick ? PIECE_BY_ID[pick] : null, tier = pick ? tierOf(pick) : 0;
-  const bar = (x: number) => <div className="h-[18px] min-w-0 flex-1 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-300" style={{ width: `${Math.min(100, Math.round(x * 100))}%` }} /></div>;
+  const bar = (x: number) => <div className="h-[18px] min-w-0 flex-1 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-linear-to-r from-sky-400 to-emerald-300" style={{ width: `${Math.min(100, Math.round(x * 100))}%` }} /></div>;
   const close = () => { stopSpeaking(); onClose(); };
   const shut = <button aria-label="Volver" data-close className="pointer-events-auto grid h-[88px] w-[88px] shrink-0 place-items-center rounded-full bg-white text-[34px] font-black text-slate-700 shadow-[0_4px_0_rgba(0,0,0,.35)] active:translate-y-[2px]" onClick={close}>✕</button>;
   const head = (

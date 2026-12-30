@@ -87,6 +87,7 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | Pictures | `pictos.ts` (word pictures), `art.ts` (things), `cast.ts` (story people), `hero.ts` + `skin.ts` + `stand.ts` (hero and armor), `roadart.ts` (roads), `emo.ts` (no phone emoji anywhere), `scripts/pics/`, `scripts/hero-art/`, `scripts/art/` |
 | Sounds | `sound.ts` + `data/sfx.json`, `games/soundkits.ts`, `paths/roadsound.ts`, `docs/SOUNDS.md` |
 | Progress, copies | `keep.ts`, `KeepPanel.tsx`; inspector `scripts/inspect/keep.cjs` |
+| Older iPhones; clock, camera and the line at the bottom | `older.ts` (brings along what an old iPhone does not know), `scripts/older-roads.mjs`, `full.ts` `GLASS_ROOM`; inspectors `old-code.mjs`, `old-phone.cjs` (in the engine of iOS 15.4: `quality/old-engine.sh`), `notch.cjs` |
 | App on the home screen, without signal | `scripts/pwa/` (worker, manifest, icon), `HomeApp.tsx` (the steps for every phone), `HomePhone.tsx` (the drawn phone); inspectors `scripts/inspect/pwa.cjs`, `home-steps.cjs` |
 | Music | `music.ts` (which place plays what, how loud), `public/music`, `scripts/music/pieces.txt` + `build.py`; inspector `scripts/inspect/music.cjs` |
 | Shared frame of the 55 games | `games/screen.ts` (upright / sideways), `coach.ts` + `radio.ts` (what the voice says), `padStart.ts`, `surge.ts`, `playHelp.ts`, `dock.ts` |
@@ -673,6 +674,12 @@ What we know since then (rules, do not lose them):
 - Found while preparing it: our inspector `games.cjs` stood still in every game that waits for the first touch; it plays on now (also `stretch.cjs`, `avatars.cjs`), so earlier "0 faults" of those three must be run again in 5f.
 
 ## 13. Decisions log (so we don't re-litigate)
+- **30 Dec, owner (his child's iPhone, first evening):** "It got stuck in the first two seconds!!. Can you even play the first game" and "make sure the quality of the game doesn't go down. on the newer iPhone version … it has 55 games, 550 levels … I want fixes to be one and done and never to come up again on any level". From that, laws for every game, road and page:
+  1. **The oldest iPhone Palabra plays on is iOS 15.4** (every iPhone since the 6s can have it). An even older one gets a sign what to do, never a page that falls apart (`quest.html`).
+  2. **Nobody writes what such a phone does not know:** no search that looks back `(?<=…)`, no container units (`cqw`, `cqmin`), no `bg-gradient-to-*` (it is `bg-linear-to-*`), no `roundRect` without `older.ts`. `old-code` finds it in one second in the finished program, for all games at once.
+  3. **Tests in new engines prove nothing about old phones:** `old-phone-*` plays the first evening, every page, all 55 games and all 40 roads in the engine of iOS 15.4, at every complete check.
+  4. **Nothing of the game lies under the clock, the camera or the line at the bottom:** `GLASS_ROOM` keeps the whole game clear of them, no page does it by itself; `notch-1` to `notch-5`.
+  5. The newer phones lose nothing: the approved pictures (`screens-p`, `screens-l`) stay the same.
 - **30 Dec, owner:** the web address is https://palabra-f4g.pages.dev, and he shares it with family and friends. "yes to first no to seconed..." = yes to the page that puts the icon on the home screen before playing (step by step for iPhone and Android), no to a monthly reminder; "nah we can just skip that for now" = no "report a problem" button. "Yes I want the new version everywhere" = this version goes to `master`.
 - **30 Dec, owner:** "Great I'm ready to try the link. And have it merged and published and On cloudflare. So tidy it all up" = the version that passes the complete check goes to `master` and to Cloudflare. Later versions need his word again.
 - **30 Dec, owner:** "Also need a part players to put in their name, to keep their profiles separate and secure as soon as they open the app so it can track their progress." (with a picture of round faces with names and an "Edit" button) = `WhoPlays.tsx`, see law (1) of 5o.

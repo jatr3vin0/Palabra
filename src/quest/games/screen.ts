@@ -288,7 +288,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
  @media(orientation:portrait){
- body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
+ body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:max(0px,calc(env(safe-area-inset-bottom) - env(safe-area-inset-top)))!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
  body.testing:has(.pal-display) #playing{visibility:visible}
  }

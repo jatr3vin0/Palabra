@@ -101,8 +101,8 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
           {!r.win && (road || exam) ?
             <span data-attempts className="flex flex-1 justify-center gap-4 rounded-full bg-indigo-950 px-3 text-[31px] font-bold tabular-nums text-white">
               <span aria-label="Aciertos">✓ {r.correct}</span><span aria-label="Errores">✕ {r.wrong}</span>
-            </span> : short ? <Bar from={null} to={<Art n="star" px={46} e="⭐" />} share={(r.progress ?? 0) / r.goal!} n={`${r.progress ?? 0} / ${r.goal}`} colour="bg-gradient-to-r from-amber-300 to-orange-400" />
-            : <Bar from={null} to={<Art n="chest" px={52} e="🎁" />} share={(bar - milesToChest()) / bar} n={`${Math.round(E().miles)} / ${bar}`} colour="bg-gradient-to-r from-emerald-300 to-teal-400" />}
+            </span> : short ? <Bar from={null} to={<Art n="star" px={46} e="⭐" />} share={(r.progress ?? 0) / r.goal!} n={`${r.progress ?? 0} / ${r.goal}`} colour="bg-linear-to-r from-amber-300 to-orange-400" />
+            : <Bar from={null} to={<Art n="chest" px={52} e="🎁" />} share={(bar - milesToChest()) / bar} n={`${Math.round(E().miles)} / ${bar}`} colour="bg-linear-to-r from-emerald-300 to-teal-400" />}
           {h && h.type === "rival_close" && !details && <button aria-label="Liga" className="min-h-[90px] min-w-[90px] rounded-full bg-indigo-950 text-[34px]" onClick={() => expand(true)}>🏁</button>}
           {details && h && h.type === "rival_close" && <button aria-label={HOOK[h.type][1]} onClick={() => { say(HOOK[h.type][1]); expand(false); }} className="flex min-h-[84px] shrink-0 items-center gap-1 rounded-full border-2 border-cyan-100/50 bg-[#10204f] pl-2 pr-4 text-[28px] font-extrabold tabular-nums"><Art n="e-finish" px={44} e="🏁" />{h.n}</button>}
           {summary?.rankChange != null && summary.rankChange > 0 && <div className="shrink-0 rounded-full bg-emerald-400 px-3 py-1 text-[28px] font-extrabold tabular-nums text-emerald-950">⬆ {summary.rankChange}</div>}

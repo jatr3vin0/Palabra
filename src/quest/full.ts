@@ -16,6 +16,9 @@ export function fitGlass(shell: HTMLElement, vw: number, vh: number, s: number):
   set("--gw", vw / s + "px"); set("--gh", vh / s + "px");
   set("--uw", v.w + "px"); set("--uh", v.h + "px"); set("--uz", String(v.u / s));
 }
+/** The whole game stands clear of the clock, the camera and the line at the bottom of the phone (photos of 30 Dec 2026: on both the old and the new iPhone the buttons of the map lay under the clock).
+ * An icon made before that day leaves a strip as high as the clock's bar free at the bottom: the line of the phone lies in it already, so it is not counted twice. */
+export const GLASS_ROOM = { top: "env(safe-area-inset-top)", right: "env(safe-area-inset-right)", bottom: "max(0px, calc(env(safe-area-inset-bottom) - env(safe-area-inset-top)))", left: "env(safe-area-inset-left)" };
 export const GLASS_CSS = `
  [data-stage=result]>[data-lid]{max-height:calc(100% - 216px)}
  [data-wide] [data-stage=result]>[data-lid]{max-height:100%}

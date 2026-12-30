@@ -45,7 +45,7 @@ function Disc({ children, color, ring, chip, up }: { children: React.ReactNode; 
   return <span ref={slot} className="grid min-h-0 w-full flex-1 justify-items-center pt-1" style={{ alignItems: up ? "start" : "end" }}><span data-disc className={`relative flex flex-col items-center justify-center rounded-full border-4 p-[8%] shadow-[0_6px_0_rgba(4,12,40,.45)] ${ring ? "border-amber-300 ring-4 ring-amber-200" : "border-white"}`} style={{ width: px - 12, height: px - 12, background: color }}>{children}{chip}</span></span>;
 }
 /** The whole name, however long: it gets smaller, never cut off. */
-const Name = ({ p }: { p: Player }) => { const t = p.name || cap(p.sign); return <span className="block w-full shrink-0 pt-1 [container-type:inline-size]"><span {...(p.name ? { "data-own": true } : { "data-sign": true })} className="block w-full overflow-hidden whitespace-nowrap text-center font-extrabold leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,.7)]" style={{ fontSize: `min(clamp(18px,5.4vmin,32px), ${Math.round(100 / (Math.max(5, [...t].length) * 0.6))}cqw)` }}>{t}</span></span>; };
+const Name = ({ p }: { p: Player }) => { const t = p.name || cap(p.sign); return <span className="block w-full shrink-0 pt-1 [container-type:inline-size]"><span {...(p.name ? { "data-own": true } : { "data-sign": true })} className="block w-full overflow-hidden whitespace-nowrap text-center text-[clamp(14px,4.4vmin,26px)] font-extrabold leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,.7)]" style={{ /* before iOS 16 the size in the class is taken */ fontSize: `min(clamp(18px,5.4vmin,32px), ${Math.round(100 / (Math.max(5, [...t].length) * 0.6))}cqw)` }}>{t}</span></span>; };
 
 /** The keys for grown-ups in front of "Editar". */
 function Gate({ onOpen }: { onOpen: () => void }) {
@@ -139,7 +139,7 @@ export function PlayersPage({ onGo, onClose, start = false }: { /** this player 
   return (
     <div data-page data-players={page === "who" ? "who" : page === "animal" ? "new" : page} className="pointer-events-auto fixed inset-0 z-[1300] flex touch-none select-none flex-col overflow-hidden bg-[#0b1747] font-sans text-white" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/ter-meadow.webp`} className="absolute inset-0 h-full w-full object-cover opacity-80" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1747]/85 via-[#0b1747]/55 to-[#0b1747]/85" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#0b1747]/85 via-[#0b1747]/55 to-[#0b1747]/85" />
       <div className="relative mx-auto flex w-full max-w-[1100px] shrink-0 items-center gap-3 pb-1 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pt-[max(12px,env(safe-area-inset-top))]">
         {canGoBack ? <button aria-label="Volver" data-close className={round} onClick={back}>{page === "who" ? "✕" : "◀"}</button> : page === "who" && <span className="w-[52px]" />}
         <button className="min-w-0 flex-1 text-center text-[clamp(21px,6.6vmin,44px)] font-black leading-tight drop-shadow-[0_3px_4px_rgba(0,0,0,.6)]" onClick={() => { if (!busy.current) say(TITLE[page]); }}>{TITLE[page]}</button>

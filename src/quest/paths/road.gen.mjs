@@ -19534,7 +19534,7 @@ function pathCall(g    ,side        ,id       ){
 }
 function shortStage(tip       ){
  if(tip.length<=44)return tip
- const first=tip.split(/(?<=[.!?])\s/)[0]
+ const first=tip.replace(/([.!?])\s/,'$1\0').split('\0')[0]
  return first.length<=58?first:first.split(/, | y /)[0]
 }
                                                                                                    
@@ -20411,7 +20411,7 @@ const coachSigns                  =[
   'Fuerza|Carga|Pesado|pesada':'💪','Placa':'🔲','Puente':'🌉','Gema':'💎','Ascenso|Altura':'🧗','Monta':'🐴','Llaves?':'🔑','Enredo':'🪢','Leones|León':'🦁','Día':'☀️','Cuerda|Cable':'🪢','Rebotes?':'🤸','Mejor':'🏆','Frutas?':'🍇','Mapa':'🗺️',
   'Nieve':'❄️','Abiert[oa]s?':'🔓','Cerrad[oa]s?':'🔒','Izquierda':'⬅️','Derecha':'➡️','Balsa':'🛶','Poza|Cascada|Rápidos':'🌊','Ligero':'🪶','Mecha':'🧨','Rescate':'🛟','Isla':'🏝️','Esclusa':'🚪','Pestillo':'🔩','Aceite':'🪔','Manos':'✋','Pasos?':'👣','Tiros':'🎯',
   'Feria':'🎪','Muralla|Cornisa':'🏰','Escape':'🏃','Sellos?':'🏵️','Plata':'🥈','Ruido':'🔊','Despierto':'👀','Pared':'🧱','Vía':'🛤️','Monedas?':'🪙','Descenso|Abajo|Desciende':'⬇️','Arriba':'⬆️','Pan(?:es)?':'🍞','Sacos?':'🎒','Balón':'⚽','Gol':'🥅','Cocina|Sopa':'🍲','Piedra|Roca':'🪨',
-  'Pasión':'🔥','Paciencia':'⏳','Veredicto':'⚖️','Pruebas':'📜','Medicina':'💊','Tesoro|Cofre':'🎁','Refugio':'🏠','Espejo':'🪞','Raíz':'🌱','Reloj|Tiempo':'⏱️','Aro':'⭕','Barril':'🛢️','Bellota':'🌰','Atajo':'💨','Vecino':'🧍','Rechazos':'🙅','Mercado':'🛒','Huevos?':'🥚','Espinas':'🌵','Bichos':'🐜','Pozo|Caída':'🕳️','Gotas':'💧','Poco|Mucho':'♨️','Cadenas?':'🔗','Prisa|Impulso':'⚡','La hora':'🕐','Campana':'🔔','Furia':'😡','Florece':'🌸','Ataca':'⚔️','Peso':'⚖️','Dardo':'🎯'}).map(([k,v])=>[new RegExp('(?<!\\p{L})(?:'+k+')(?!\\p{L})','giu'),v+' ']                   )
+  'Pasión':'🔥','Paciencia':'⏳','Veredicto':'⚖️','Pruebas':'📜','Medicina':'💊','Tesoro|Cofre':'🎁','Refugio':'🏠','Espejo':'🪞','Raíz':'🌱','Reloj|Tiempo':'⏱️','Aro':'⭕','Barril':'🛢️','Bellota':'🌰','Atajo':'💨','Vecino':'🧍','Rechazos':'🙅','Mercado':'🛒','Huevos?':'🥚','Espinas':'🌵','Bichos':'🐜','Pozo|Caída':'🕳️','Gotas':'💧','Poco|Mucho':'♨️','Cadenas?':'🔗','Prisa|Impulso':'⚡','La hora':'🕐','Campana':'🔔','Furia':'😡','Florece':'🌸','Ataca':'⚔️','Peso':'⚖️','Dardo':'🎯'}).map(([k,v])=>[new RegExp('(^|[^\\p{L}])(?:'+k+')(?!\\p{L})','giu'),'$1'+v+' ']                   )
 ]       
 const PICTURE=/\p{Extended_Pictographic}|[→←●○]/u
 /** A sign becomes pictures and numbers; words stay only when they can be heard. A number always has its picture, or it is not shown. '' = draw nothing. */
@@ -20424,7 +20424,7 @@ function sign(text       ,heard                     ){
  for(const [r,to] of coachSigns)t=t.replace(r,to          )
  const parts         =[]
  for(let p of t.split(/\s*·\s*|\s{3,}|\. /)){
-  p=p.replace(/[\p{L}¡!¿?.:ºª×]+/gu,' ').replace(/\s+/g,' ').replace(/ (?=[%/])|(?<=\/) /g,'').trim()
+  p=p.replace(/[\p{L}¡!¿?.:ºª×]+/gu,' ').replace(/\s+/g,' ').replace(/ (?=[%/])/g,'').replace(/\/ /g,'/').trim()
   if(!p)continue
   const last=parts.length-1
   if(PICTURE.test(p)){if(!parts.includes(p))parts.push(p)}
@@ -21179,7 +21179,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
-   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call&&wallTime()-(toldAt.get(call)??-99)>=20){toldAt.set(call,wallTime());say(call,'call')}}
+   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).replace(/([.!])\s+/g,'$1\0').split('\0').reverse().find(heardLine);if(call&&wallTime()-(toldAt.get(call)??-99)>=20){toldAt.set(call,wallTime());say(call,'call')}}
    if(!pairs&&kind==='speak'&&!extra&&data!==game.task()[1])say(game.task()[0])
    effects(kind,data)
   }else

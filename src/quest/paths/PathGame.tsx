@@ -276,7 +276,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
       <div className="pointer-events-none absolute left-3 right-3 top-[6px] flex h-[16px] items-center gap-2">
         <Art n={`st${k + 1}`} px={22} e={from.icon} />
         <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/90 ring-2 ring-[#0a1240]/90">
-          <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
+          <div className="h-full rounded-full bg-linear-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
           {/* the campfires: grey until he has earned them, then they burn and he can go on from there */}
           {st?.fires.split(" ").filter(Boolean).map((f) => { const lit = f.endsWith("+"); return (
             <div key={f} data-fire={f} className={`absolute top-1/2 z-[2] ${lit ? "pal-fire" : "opacity-60 grayscale"}`} style={{ left: share(parseInt(f)), transform: "translate(-50%,-62%)" }}><Art n="campfire" px={lit ? 26 : 20} e="🔥" /><span className="absolute left-full top-1/2 -translate-y-1/2 rounded-full bg-indigo-950 px-1 text-xs font-bold text-white">{lit ? "✓" : "○"}</span></div>

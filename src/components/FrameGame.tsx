@@ -1795,7 +1795,7 @@ export function FrameShell({
             aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-teal-500 transition-all duration-300"
+              className="h-full rounded-full bg-linear-to-r from-amber-400 to-teal-500 transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -1961,7 +1961,7 @@ function ScriptureView({ frame, p, round, idx, phase, update, onMiss, onNext }: 
   }
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-amber-200 bg-gradient-to-b from-amber-50 via-orange-50 to-amber-100">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border-2 border-amber-200 bg-linear-to-b from-amber-50 via-orange-50 to-amber-100">
       <div className="relative flex-1 pt-4">
         {/* the verse card */}
         <div className="mx-3 rounded-2xl border-2 border-amber-300 bg-white px-4 py-3 text-center shadow">

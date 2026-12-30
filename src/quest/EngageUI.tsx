@@ -293,7 +293,7 @@ export function LeaguePanel({ onClose, play, hero, wide, say }: { onClose: () =>
               const row = v.podium[i], size = wide ? 112 : 158;
               return <div key={row.id} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
                 <div className="mb-2 grid place-items-center" style={{ width: size, height: size }}>{row.me ? hero() : ghost(row.look, size)}</div>
-                <div className={`flex w-full flex-col items-center justify-center rounded-t-[38px] border-4 border-b-0 border-white/70 bg-gradient-to-b text-indigo-950 shadow-lg ${["from-amber-100 to-amber-400","from-sky-50 to-slate-300","from-orange-100 to-orange-400"][i]}`} style={{ height: ["64%","53%","45%"][i] }}>
+                <div className={`flex w-full flex-col items-center justify-center rounded-t-[38px] border-4 border-b-0 border-white/70 bg-linear-to-b text-indigo-950 shadow-lg ${["from-amber-100 to-amber-400","from-sky-50 to-slate-300","from-orange-100 to-orange-400"][i]}`} style={{ height: ["64%","53%","45%"][i] }}>
                   <div className="flex items-center gap-1 text-[46px] leading-none"><Art n={medal[i]} px={wide ? 70 : 92} />{i+1}</div>
                   <div className="mt-2 flex items-center gap-1 text-[34px] leading-none"><Art n="mdstar" px={44} />{row.pts}</div>
                 </div>

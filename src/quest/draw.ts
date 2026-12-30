@@ -175,7 +175,7 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
   g.save(); g.translate(x, y); g.scale(ky / kx, 1); if (frac < 1) g.setLineDash([Math.max(0, frac) * round, round]); rr(g, -w, -h, w * 2, h * 2, k); g.stroke(); g.restore(); return true;
 }
 /** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
-export const meaning = (en: string): string => en.split(/[,;(]|(?<!\s)\/(?!\s)/)[0].replace(/\s+/g, " ").trim() || en;
+export const meaning = (en: string): string => en.replace(/(\S|^)\/(?!\s)/, "$1,").split(/[,;(]/)[0].replace(/\s+/g, " ").trim() || en;
 /** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
 export type Plate = { object?: ObjectKind; x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number; /** the light board under them: half its width and half its height */ board?: [number, number]; /** where its thing stands, before the board was moved into its room */ mid?: number; /** the height of its row, when the word had to step out of it */ row?: number };
 let plates: Plate[] = [], shown: Plate[] = [];

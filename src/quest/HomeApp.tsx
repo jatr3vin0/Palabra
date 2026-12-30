@@ -7,10 +7,11 @@
  *  - The steps are those of HIS phone: Apple moved "Compartir" twice (Safari 26: behind •••, Safari 27: behind ≡). Android and computers that offer it themselves: one button does it.
  * Check: scripts/inspect/home-steps.cjs (every kind of phone, every step, both ways, every line with its recording)
  */
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { stopSpeaking } from "~/lib/voice";
 import { fingerAt, HomePhone, type Scene } from "./HomePhone";
+import { observeSize } from "./observeSize";
 import { direct, players } from "./players";
 import { say } from "./Told";
 import { uiEn } from "./ui-en";
@@ -83,7 +84,7 @@ export function HomeSteps({ first, onDone }: { first?: boolean; onDone: () => vo
     <div data-page data-home-steps={way} data-step={at} data-of={list.length} className="pointer-events-auto fixed inset-0 z-[1350] flex touch-none select-none flex-col overflow-hidden bg-[#0b1747] text-white" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{"@keyframes hp-tap{0%,60%,100%{transform:translate(0,0)}30%{transform:translate(14%,16%)}}@keyframes hp-ring{0%,60%,100%{opacity:1}30%{opacity:.35}}.hp-hand{animation:hp-tap 1.3s ease-in-out infinite}.hp-ring{animation:hp-ring 1.3s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.hp-hand,.hp-ring{animation:none}}"}</style>
       <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/ter-meadow.webp`} className="absolute inset-0 h-full w-full object-cover opacity-80" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1747]/85 via-[#0b1747]/60 to-[#0b1747]/90" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#0b1747]/85 via-[#0b1747]/60 to-[#0b1747]/90" />
       {/* upright: head, picture, words, buttons · sideways: the picture takes the whole height on the left, everything else stands beside it */}
       <div className="relative mx-auto grid min-h-0 w-full max-w-[1100px] flex-1 grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-y-2 [@media(max-height:345px)]:gap-y-1 pb-[max(12px,env(safe-area-inset-bottom))] pl-[max(14px,env(safe-area-inset-left))] pr-[max(14px,env(safe-area-inset-right))] pt-[max(10px,env(safe-area-inset-top))] landscape:grid-cols-[minmax(0,40fr)_minmax(0,60fr)] landscape:grid-rows-[auto_minmax(0,1fr)_auto] landscape:gap-x-5">
         <div className="flex items-center gap-3 landscape:col-start-2">
@@ -91,9 +92,7 @@ export function HomeSteps({ first, onDone }: { first?: boolean; onDone: () => vo
           <div className="flex min-w-0 flex-1 items-center justify-center gap-[7px]" aria-hidden>{list.length > 2 && list.map((x, i) => <span key={x.es} className={`h-[12px] rounded-full ${i === at ? "w-[30px] bg-amber-300" : i < at ? "w-[12px] bg-emerald-400" : "w-[12px] bg-white/35"}`} />)}</div>
           <button aria-label="Escucha" data-hear className={round} onClick={() => speak(step)}>🔊</button>
         </div>
-        <div className="grid min-h-0 w-full place-items-center landscape:col-start-1 landscape:row-span-3 landscape:row-start-1" style={{ containerType: "size" }}>
-          <div className="relative" style={{ width: "min(100cqw, 100cqh, 460px)", height: "min(100cqw, 100cqh, 460px)", containerType: "size" }}><Picture step={step} finger={finger} /></div>
-        </div>
+        <Square><Picture step={step} finger={finger} /></Square>
         <button data-say className="min-h-[46px] min-w-0 self-center text-center landscape:col-start-2" onClick={() => speak(step)}>
           <span className={`block text-[clamp(24px,7vmin,38px)] font-black leading-tight drop-shadow-[0_3px_4px_rgba(0,0,0,.6)] [@media(max-height:345px)]:text-[clamp(20px,7.4vh,26px)]`}><Two t={step.es} en={`text-[clamp(17px,4.4vmin,24px)] [@media(max-height:345px)]:text-[14px]`} /></span>
           {step.note && <span data-note className={`mt-2 block rounded-[20px] bg-white/15 px-4 py-2 text-[clamp(18px,4.8vmin,26px)] font-extrabold leading-tight [@media(max-height:345px)]:mt-[2px] [@media(max-height:345px)]:px-2 [@media(max-height:345px)]:py-[2px] [@media(max-height:345px)]:text-[clamp(15px,5.2vh,20px)]`}><Two t={step.note} en={`text-[clamp(15px,3.8vmin,20px)] [@media(max-height:345px)]:text-[14px]`} /></span>}
@@ -108,9 +107,15 @@ export function HomeSteps({ first, onDone }: { first?: boolean; onDone: () => vo
     </div>
   );
 }
+/** The biggest square the page has room for. 1em inside is a hundredth of its side (measured, because the units of a container exist since iOS 16 only). */
+function Square({ children }: { children: ReactNode }) {
+  const room = useRef<HTMLDivElement>(null), [side, setSide] = useState(0);
+  useLayoutEffect(() => { const e = room.current!, fit = () => setSide(Math.min(e.clientWidth, e.clientHeight, 460)); fit(); return observeSize(e, fit); }, []);
+  return <div ref={room} className="relative min-h-0 w-full landscape:col-start-1 landscape:row-span-3 landscape:row-start-1"><div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: side, height: side, fontSize: side / 100 }}>{children}</div></div>;
+}
 function Picture({ step, finger }: { step: Step; finger: [number, number] | null }) {
-  if (step.see === "copy") return <span data-scene="copy" className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center gap-[2%] rounded-[28px] bg-[#eef6ff] py-[9%] leading-none text-slate-700">{["⚙️", "👪", "🧳"].map((e, i) => <Fragment key={e}>{i > 0 && <span className="font-black" style={{ fontSize: "7cqmin" }}>▶</span>}<span style={{ fontSize: "19cqmin" }}>{e}</span></Fragment>)}</span>;
-  return <><HomePhone see={step.see} name={step.es} />{finger && <span aria-hidden data-finger className="hp-hand pointer-events-none absolute leading-none" style={{ left: `${finger[0]}%`, top: `${finger[1]}%`, fontSize: "15cqmin" }}>👆</span>}</>;
+  if (step.see === "copy") return <span data-scene="copy" className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center gap-[2%] rounded-[28px] bg-[#eef6ff] py-[9%] leading-none text-slate-700">{["⚙️", "👪", "🧳"].map((e, i) => <Fragment key={e}>{i > 0 && <span className="font-black" style={{ fontSize: "7em" }}>▶</span>}<span style={{ fontSize: "19em" }}>{e}</span></Fragment>)}</span>;
+  return <><HomePhone see={step.see} name={step.es} />{finger && <span aria-hidden data-finger className="hp-hand pointer-events-none absolute leading-none" style={{ left: `${finger[0]}%`, top: `${finger[1]}%`, fontSize: "15em" }}>👆</span>}</>;
 }
 
 const btn = "pointer-events-auto min-h-[88px] rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] transition";

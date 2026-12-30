@@ -10,7 +10,7 @@ import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Solution, type P
 import { artPic } from "./art";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
-import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
+import { GLASS_CSS, fitGlass, fullView, uiView, GLASS_ROOM } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
 import { countWin, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
@@ -678,7 +678,7 @@ export function QuestApp(): ReactNode {
   useEffect(() => { if (showHubControls) welcome(); }, [showHubControls, welcome]);
 
   return (
-    <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
+    <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} data-glass style={GLASS_ROOM} className="fixed flex items-center justify-center overflow-hidden bg-linear-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
       <style>{GLASS_CSS}</style>
       {screen === "hub" && walking && <span data-beat={hub.current?.motion} />}
       {screen !== "boot" && screen !== "title" &&
@@ -686,7 +686,7 @@ export function QuestApp(): ReactNode {
       {/* a path fills the whole screen; the board above it only carries messages meanwhile */}
       {/* AVENTURA, choose a level: real pixels, so every button is thumb-size upright and sideways. A world says its name when touched. */}
       {worldMap && (
-        <div data-page data-adventure className="absolute inset-0 z-40 flex flex-col bg-gradient-to-b from-sky-900 to-indigo-950">
+        <div data-page data-adventure className="absolute inset-0 z-40 flex flex-col bg-linear-to-b from-sky-900 to-indigo-950">
             <div className="mx-auto flex w-full max-w-[704px] items-center gap-3 px-3 py-2">
               <button aria-label="Volver" className="h-[48px] w-[48px] shrink-0 rounded-2xl bg-white text-[22px] font-extrabold text-slate-800 shadow active:scale-95" onClick={() => { naming.current = null; stopSpeaking(); setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>✕</button>
               <button className="min-h-[48px] flex-1 text-left text-[22px] font-black leading-tight text-white" data-line="Aventura del Peregrino" onClick={() => nameWorld("Aventura del Peregrino")}>Aventura del Peregrino</button>
@@ -854,7 +854,7 @@ export function QuestApp(): ReactNode {
                   )}
                   <div data-arcade-notices className="pointer-events-none flex shrink-0 items-center gap-1 empty:hidden" />
                   {/* the coins, and behind them how far it is to the flag: the plate fills up with every right answer */}
-                  <div data-goal className={`relative flex h-[52px] min-w-fit flex-1 items-center overflow-hidden whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-800"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}><span className={`absolute inset-y-0 left-0 transition-all duration-500 ${featuredNow ? "bg-fuchsia-300/50" : "bg-gradient-to-r from-amber-300 to-emerald-300"}`} style={{ width: `${hud?.progress ? 8 + (hud.progress / hud.goal) * 92 : 0}%` }} /><span className="relative flex items-center">{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</span><span className="relative ml-auto flex items-center pl-1 text-[clamp(14px,4vw,19px)] tabular-nums">{hud && <>{hud.progress}/{hud.goal}</>}<Art n="e-flag" px={25} e="🏁" /></span></div>
+                  <div data-goal className={`relative flex h-[52px] min-w-fit flex-1 items-center overflow-hidden whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-800"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}><span className={`absolute inset-y-0 left-0 transition-all duration-500 ${featuredNow ? "bg-fuchsia-300/50" : "bg-linear-to-r from-amber-300 to-emerald-300"}`} style={{ width: `${hud?.progress ? 8 + (hud.progress / hud.goal) * 92 : 0}%` }} /><span className="relative flex items-center">{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</span><span className="relative ml-auto flex items-center pl-1 text-[clamp(14px,4vw,19px)] tabular-nums">{hud && <>{hud.progress}/{hud.goal}</>}<Art n="e-flag" px={25} e="🏁" /></span></div>
                 </div>
                 {prompt && (
                   <div data-done={prompt.done ? "" : undefined} className={`pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg ${correction ? "invisible" /* the next question waits until the right answer has been seen and heard */ : ""} ${prompt.done ? "ring-4 ring-emerald-400" : ""}`}>
@@ -944,7 +944,7 @@ export function QuestApp(): ReactNode {
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3 [[data-wide]_&]:grid-cols-4">
                   {suggestions.map((g) => (
-                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-gradient-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); setNoNew(false); startGame(g.id); }}>
+                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-linear-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); setNoNew(false); startGame(g.id); }}>
                       <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={174} e={g.icon} /></div>
                       <Fit text={g.name.es} max={30} min={20} className="mt-2 w-full font-extrabold leading-tight text-indigo-950" />
                       <Gloss en={g.name.en} />
@@ -1181,7 +1181,7 @@ function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival
   const hand = fire || kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
   const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
-    <button aria-label={fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+    <button aria-label={fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-linear-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
       <Art n={fire ? "campfire" : kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
       {fire && <span data-fire-left={S().camp!.left} className="text-[25px] leading-tight">×{S().camp!.left}<br/>≤ ⭐⭐</span>}

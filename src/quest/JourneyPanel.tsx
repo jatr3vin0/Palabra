@@ -54,6 +54,6 @@ export function PlayPicture({ image, onGo }: { image: ReactNode; onGo: () => voi
 export function Meter({ value, total }: { value: number; total: number }) {
   const percent = total > 0 ? Math.min(100, Math.max(0, value * 100 / total)) : 0;
   return <div role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={total} className="h-[26px] w-full overflow-hidden rounded-full bg-slate-950/60 ring-2 ring-white/40">
-    <div className="h-full origin-left rounded-full bg-gradient-to-b from-yellow-100 via-amber-300 to-amber-500" style={{ width: percent + "%", animation: "pal-fill .75s ease-out both" }} />
+    <div className="h-full origin-left rounded-full bg-linear-to-b from-yellow-100 via-amber-300 to-amber-500" style={{ width: percent + "%", animation: "pal-fill .75s ease-out both" }} />
   </div>;
 }

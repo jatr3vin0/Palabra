@@ -10,12 +10,18 @@
     const show=()=>document.body?later(t):addEventListener("DOMContentLoaded",()=>later(t));if(n>2)return show();
     const go=()=>setTimeout(()=>location.reload(),900+n*1500);navigator.onLine===false?(show(),addEventListener("online",go,{once:true})):go()},true);
     addEventListener("load",()=>setTimeout(()=>{try{if(document.getElementById("root").childElementCount)sessionStorage.removeItem("again")}catch{}},4000))})()</script>
+    <script>/* A phone whose system is too old for the game (an iPhone before iOS 15.4) is told what to do, instead of a page that falls apart. In the oldest way of writing, so that it can read this. (30 Dec 2026; test: old-phone first) */
+    addEventListener("DOMContentLoaded",function(){var ok=false;try{ok=!!(window.CSSLayerBlockRule&&[].at&&CSS.supports("selector(:has(a))"))}catch(e){}if(ok)return;
+    var apple=/iPhone|iPad|iPod/.test(navigator.userAgent),d=document.createElement("div");d.id="oldphone";d.setAttribute("style","position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:#0d1450;color:#fff;text-align:center;font:800 24px/1.3 'Trebuchet MS',sans-serif;padding:14vh 26px 0;overflow:auto");
+    var small=function(s){return '<div style="font-size:17px;font-weight:600;color:#a5f3fc;margin:6px 0 26px">'+s+"</div>"};
+    d.innerHTML='<img alt="" src="/icons/icon-192.png" style="width:92px;border-radius:24%;margin-bottom:24px"><div>Este teléfono necesita una actualización para jugar.</div>'+small("This phone needs an update to play.")+(apple?"<div>Ajustes ▸ General ▸ Actualización de software</div>"+small("Settings ▸ General ▸ Software Update"):"<div>Actualiza tu navegador en la tienda de aplicaciones.</div>"+small("Update your browser in the app store."));document.body.appendChild(d)});</script>
     <title>Palabra — El Camino del Peregrino</title>
     <meta name="theme-color" content="#1e1b4b" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Palabra" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- "black": the game begins under the clock of the phone. With "black-translucent" the buttons of the map lay on the clock and an older iPhone left a dark strip below (30 Dec 2026). -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <style>html,body,#root{margin:0;height:100%;background:#0f172a;overscroll-behavior:none}html,body{position:fixed;inset:0;width:100%;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}body,body *{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}

@@ -129,3 +129,8 @@ B187	F-62	The robot family played a whole year without learning anything, and th
 B188	F-63	The four buttons of the English help did only two things, and nothing said what a step means	english-help-p english-help-l english-help-sizes self-test-pages	red with two steps made the same, 30 Dec 2026
 B189	F-64	A test waited for ever: its clock stood still while the game started on a full phone	family-year-* six-full	the old robot stood still from day 121, the new one plays on from the same evening, 30 Dec 2026
 B190	F-65	In the phone link the towns not reached yet were empty circles on the big map: a style asked for a painting with a bare address	css-pictures	red on the build before (2 bare addresses), 30 Dec 2026
+B191	F-66	An older iPhone: the first game stops with "Algo ha fallado", because the shared code uses a word such a phone does not know	old-code old-phone-first old-phone-games-1 old-phone-games-2 old-phone-pages	the version before stops in the same place in the engine of iOS 15.4, 30 Dec 2026
+B192	F-67	An older iPhone: three roads and the exam draw with something that came with iOS 16.0	old-phone-roads-1 old-phone-roads-2 old-code	red on roads 1, 14 and 37 before older.ts, 30 Dec 2026
+B193	F-68	From the icon of the home screen the buttons lay under the clock and a strip stayed free at the bottom	notch-1 notch-2 notch-3 notch-4 notch-5	red on the version before: four buttons of the map, two of every game, 30 Dec 2026
+B194	F-69	A spoken line wider than its card on a small phone held sideways	notch-5	red on the page of the Cross, 30 Dec 2026
+B195	F-70	An older iPhone: no dark shade behind the titles, a picture without a size	old-code old-phone-first	red on the version before, 30 Dec 2026
