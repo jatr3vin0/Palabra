@@ -2,7 +2,7 @@
 // only that object's index, never the solution, and the scene still owns collisions.
 import type { GameCtx, GameDef, Round, Dir, Pt } from "../engine";
 import { onStage, stageX, stageY } from "../stage";
-import { ringBoard } from "../draw";
+import { isSide, ringBoard } from "../draw";
 import { steer } from "../hero";
 type Token = Round["target"];
 
@@ -12,9 +12,11 @@ type Token = Round["target"];
 export function threeStations() {
   let last = -1, streak = 0;
   return {
-    place({ options, target }: Round) {
+    place({ options, target, sides }: Round) {
       if (streak < 2 || options[last] !== target) return;
-      const other = (last + 1 + Math.floor(Math.random() * 2)) % 3;
+      const free = [1, 2].map((k) => (last + k) % 3).filter((k) => !sides || !isSide(options[k].es)); // "derecha" stays on the right, only the others change places
+      if (!free.length || (sides && isSide(target.es))) return;
+      const other = free[Math.floor(Math.random() * free.length)];
       [options[last], options[other]] = [options[other], options[last]];
     },
     powered(i: number) {

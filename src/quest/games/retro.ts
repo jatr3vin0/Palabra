@@ -7,7 +7,7 @@ import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
-import { backdrop, clamp, sidedSpots, txt } from "../draw";
+import { backdrop, clamp, isSide, placed, shuffle, sidedSpots, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 
@@ -137,25 +137,26 @@ export const barriles: GameDef = mission({
       rd = ctx.round(level === 1 ? 3 : 4);
       jumpBuffer = liftBuffer = 0;
       read = 4;
-      const lv = level === 1 ? [1, 2, 3] : [1, 2, 3, 4];
-      for (let i = lv.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [lv[i], lv[j]] = [lv[j], lv[i]];
+      const words = rd.options.map((w: Word) => w.es), target = rd.options.indexOf(rd.target), sides = words.map((es) => isSide(es));
+      // Where on its floor a word may stand: never where he stands now, and nothing further to the right than "derecha", nothing further to the left than "izquierda".
+      const spots = (i: number, l: number) => [174, 342, 530].filter((x) => (Math.abs(x - P.x) > 85 || l !== P.L) && (l !== 4 || x < 490) &&
+        (sides[i] > 0 ? x === 530 : x < 530 || !sides.includes(1)) && (sides[i] < 0 ? x === 174 : x > 174 || !sides.includes(-1)));
+      let lv: number[] = [];
+      for (let time = 0; time < 60; time++) {
+        lv = shuffle(level === 1 ? [1, 2, 3] : [1, 2, 3, 4]);
+        // Once a winch has fired, another floor must drive the return cable.
+        if (lv[target] === lastWinch) {
+          const other = (target + 1 + Math.floor(Math.random() * (lv.length - 1))) % lv.length;
+          [lv[target], lv[other]] = [lv[other], lv[target]];
+        }
+        lv = sidedSpots(lv, (l) => GY[l], words, true); // "sube" and "arriba" on the highest floor
+        if (words.every((_: string, i: number) => spots(i, lv[i]).length)) break;
       }
-      // Once a winch has fired, another floor must drive the return cable.
-      const target = rd.options.indexOf(rd.target);
-      if (lv[target] === lastWinch) {
-        const other = (target + 1 + Math.floor(Math.random() * (lv.length - 1))) % lv.length;
-        [lv[target], lv[other]] = [lv[other], lv[target]];
-      }
-      lv.splice(0, lv.length, ...sidedSpots(lv, (l) => GY[l], rd.options.map((w: Word) => w.es), true)); // "sube" and "arriba" on the highest floor
       prizes = rd.options.map((w: Word, i: number) => ({
         w,
         L: lv[i],
         x:
-          [174, 342, 530]
-            .filter((x) => Math.abs(x - P.x) > 85 || lv[i] !== P.L)
-            .filter((x) => lv[i] !== 4 || x < 490)
+          spots(i, lv[i])
             .sort((a, b) => Math.abs(b - (LAD[lv[i] - 1] ?? 360)) - Math.abs(a - (LAD[lv[i] - 1] ?? 360)))[0] ?? 350,
         got: false,
       }));
@@ -839,7 +840,7 @@ export const tuberias: GameDef = mission({
       // Change the physical lanes, preserving the engine option order.
       const lanes=[0,1,2];
       const correct=rd.options.indexOf(rd.target);
-      if(repeated>=2 && correct===lastPipe){
+      if(!rd.sides && repeated>=2 && correct===lastPipe){
         const other=(correct+1+(phase%2))%3;
         lanes[correct]=other;
         lanes[other]=correct;
@@ -1602,6 +1603,10 @@ export const comando: GameDef = mission({
           fly, dead:0, delay:0,
         };
       });
+      if (rd.sides) { // "derecha" on the right, "arriba" up in the air
+        const at = placed(rb.map((_, i) => i), (i) => rb[i].x, (i) => rb[i].y, rd.options.map((w) => w.es));
+        rd.options.slice().forEach((w, i) => { rb[at[i]].w = rd.options[at[i]] = w; });
+      }
     };
     spawn();
     const jump = () => {

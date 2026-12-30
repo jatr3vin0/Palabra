@@ -473,7 +473,9 @@ export function sfx(k: string, o?: SoundOpts): void {
 const PICTURES = 0.85;
 const spelt = (w: Word) => w.es;
 /** Games whose answers stand one above the other: there "arriba" lies on top (sided). */
-const TALL = new Set(["capsulas", "modulo", "selva"]); // (Selva counts its branches from the ground up)
+const TALL = new Set(["capsulas", "modulo", "selva", "vuelo"]); // (Selva counts its branches from the ground up)
+/** Games whose answers lie about in both ways: there both rules hold at once (placed). */
+const LIES = new Set(["buscaminas", "empuja", "comecocos", "conecta", "tunel", "simon", "comando", "bandejas", "serpiente", "bombas"]);
 export class Session implements GameCtx {
   readonly W = DW;
   readonly H = DH;
@@ -690,7 +692,7 @@ export class Session implements GameCtx {
     if (o.speak !== false && mode !== "e2w") this.say(target.es);
     ws = this.pack && active<n ? [...sided(shuffle(ws.slice(0,active)),spelt),...ws.slice(active)] : sided(shuffle(ws),spelt,ws.length,TALL.has(this.def.id));
     if (this.def.id === "selva") ws.reverse();
-    const round: Round = { target, options: ws, mode, ink, sides: ws.some((w) => isSide(w.es, TALL.has(this.def.id))) };
+    const round: Round = { target, options: ws, mode, ink, sides: ws.some((w) => isSide(w.es, TALL.has(this.def.id)) || (LIES.has(this.def.id) && isSide(w.es, true))) };
     for (const w of ws) {
       if (w === target || this.boards.get(w)?.target !== w) this.boards.set(w, round);
     }

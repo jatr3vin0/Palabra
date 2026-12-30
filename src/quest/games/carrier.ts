@@ -9,7 +9,7 @@ import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
 import { paintObject } from "../objects";
-import { clamp } from "../draw";
+import { clamp, sided } from "../draw";
 import { actor, slab, line, oval, ring, retain, type G } from "./field";
 export const aviones: GameDef = {
   id: "aviones",
@@ -388,6 +388,7 @@ export function crossing(c: GameCtx, radio = false) {
       if (!deck && landing > 0.68) {
         flying = false;
         deck = c.round(3);
+        deck.options.splice(0, 3, ...sided(deck.options, (w) => w.es, 3, true)); // the runways lie one above the other: "arriba" is the upper one
         c.sfx("hydraulic", { vol: 0.6 });
       }
       if (deck && (u || v)) flying = true;

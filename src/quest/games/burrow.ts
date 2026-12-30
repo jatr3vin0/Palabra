@@ -152,7 +152,7 @@ export function mine(c: GameCtx, radio = false) {
       return at(x, pos === at(x, 2) ? 7 : 2);
     });
     const i = kit.options.indexOf(kit.target);
-    if (same >= 2 && i === lastShaft) {
+    if (!kit.sides && same >= 2 && i === lastShaft) {
       const j = (i + 1 + ((depth + supply) % 2)) % 3;
       [bins[i], bins[j]] = [bins[j], bins[i]];
     }

@@ -8,7 +8,7 @@ import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
-import { clamp, shuffle, rowCard } from "../draw";
+import { clamp, placed, shuffle, rowCard } from "../draw";
 import { stageOf } from "../store";
 
 export const simon: GameDef = {
@@ -102,7 +102,7 @@ export function chimes(c: GameCtx) {
     // Move as one ellipse, with an initial still beat to locate the faces.
     // Even at the poles the smallest separation is greater than one plate.
     const orbit = level === 5 || level === 6 || level >= 9;
-    if (phase === "echo" && orbit && grace < 1.1 && !early.length) {
+    if (phase === "echo" && orbit && !round.sides && grace < 1.1 && !early.length) {
       const reverse = level >= 9 && (list + (level === 10 ? index : 0)) % 2;
       targetTurn += dt * c.speed * (level === 10 ? 0.34 : 0.26) * (reverse ? -1 : 1);
     }
@@ -130,6 +130,11 @@ export function chimes(c: GameCtx) {
     ).size >= 4;
   function begin() {
     round = c.round(4, { speak: false, mode: pictures ? "w2p" : undefined });
+    if (round.sides) { // "derecha" on a right drum, "arriba" on an upper one: this list is played with every drum at home
+      targetTurn = Math.round(targetTurn / (2 * Math.PI)) * 2 * Math.PI;
+      const words = round.options.slice(), at = placed(seats, (i) => Math.cos(angles[i]), (i) => Math.sin(angles[i]), words.map((w) => w.es));
+      words.forEach((w, i) => { round.options[at[i]] = w; });
+    }
     const lead = round.options.indexOf(round.target);
     const other = shuffle([0, 1, 2, 3].filter((i) => i !== lead));
     // Only the round's own word may be new. Every other word in the list has been met before; with too few of them the list stays short.
@@ -324,7 +329,7 @@ export function chimes(c: GameCtx) {
       phase = "echo";
       beat = 0;
       grace = 1.72;
-      if (zone === 1 || zone >= 3) {
+      if ((zone === 1 || zone >= 3) && !round.sides) {
         const direction = level === 4 || (level >= 7 && list % 2) ? -1 : 1;
         targetTurn += direction * Math.PI / (level === 8 ? 4 : 2);
         c.sfx("swish", { vol: 0.5 });

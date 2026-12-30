@@ -1,5 +1,6 @@
 import { vista } from "./distance";
 import { stage } from "../stage";
+import { placed } from "../draw";
 import { art, fill as boxed, floor } from "./paint";
 import { surround } from "../stage";
 import { navigate, reading } from "./listening";
@@ -229,7 +230,8 @@ export function depot(c: GameCtx, radio = false) {
     const clockwise = [0, 1, 3, 2];
     sockets.sort((a, b) => clockwise[a] - clockwise[b]);
     offset = 0;
-    while (offset < sockets.length - 1 &&
+    if (call.sides) sockets = placed(sockets, (d) => X(s.m + delta[d]), (d) => Y(s.m + delta[d]), call.options.map((w) => w.es)); // "derecha" hangs on his right hand, "arriba" over his head
+    else while (offset < sockets.length - 1 &&
         ((slotRun >= 2 && wanted() === previousSlot) ||
          (sideRun >= 2 && sockets[wanted()] === previousSide))) offset++;
     const slot = wanted();

@@ -1,0 +1,26 @@
+// The rule of sides.cjs ("derecha" on the right, "izquierda" on the left; WAY=up: "sube" above, "baja" below), but in EVERY board of whole games, won by the player of game-contract.cjs in its own fast time.
+// sides.cjs looks at two or three boards of a game, as a child sees them. Fifteen games were wrong on some boards only (F-47, 30 Dec 2026).
+//   node scripts/inspect/sides-many.cjs [game ...]      VIEW=p|l  WAY=up|all (all: four directions and one other word)  LEVELS=2,5,9  PART=1/3  QUEST_URL
+const { chromium } = require("playwright"), { play } = require("../qa/game-contract.cjs"); const up = process.env.WAY === "up", all4 = process.env.WAY === "all", U = process.env.QUEST_URL || "http://127.0.0.1:8160/", V = process.env.VIEW || "p", LEVELS = (process.env.LEVELS || "2,5,9").split(",").map(Number), [PART, OF] = (process.env.PART || "1/1").split("/").map(Number);
+const size = V === "l" ? { width: 741, height: 323 } : { width: 393, height: 750 };
+(async () => {
+  const b = await chromium.launch(), errors = []; let bad = 0, all = 0, n = 0; const few = [];
+  const open = async () => { const p = await b.newPage({ viewport: size, hasTouch: true, isMobile: true, serviceWorkers: "block" }); p.setDefaultTimeout(60000); p.on("pageerror", (e) => errors.push(e.message.slice(0, 140))); await p.goto(U); await p.waitForFunction(() => window.__quest);
+    await p.evaluate(({ up, all4 }) => { const q = __quest; Object.assign(q.save(), { gender: "girl", stage: 2, muted: true }); q.closeAll(); q.play("carriles"); cancelAnimationFrame(q.engine.raf); q.unlockAll(); const bank = q.words;
+      window.packs = { normal: (all4 ? ["derecha", "izquierda", "arriba", "abajo", "casa"] : [...(up ? ["sube", "baja"] : ["derecha", "izquierda"]), "salta", "casa", "pan"]).map((es) => bank.find((w) => w.es === es)) };
+      const P = Object.getPrototypeOf(q.session()), tick = P.tick, item = P.item, cv = q.engine.g.canvas; let at = null, now = null, looks = 0, no = 0, how = "", f = 0; window.sawSides = { boards: 0, wrong: 0, how: "" };
+      window.closeBoard = () => { if (now && looks) { sawSides.boards++; if (no > looks / 2) { sawSides.wrong++; sawSides.how ||= how; } } looks = no = 0; how = ""; };
+      P.item = function (G, w, m, x, y, z, o) { if (at) { const t = G.getTransform(); if ((o?.alpha ?? 1) * G.globalAlpha > 0.4 && !(m === "p2w" && this.def.id === "conecta") /* the plug a cable starts from, not an answer */) at.set(w.es, { es: w.es, x: ((t.a * x + t.c * y + t.e) / cv.width) * 720, y: (t.b * x + t.d * y + t.f) / cv.height }); } return item.apply(this, arguments); };
+      P.tick = function () { const r = tick.apply(this, arguments), key = this.boards.get(this.cur) ?? this.cur; if (key !== now) { closeBoard(); now = key; }
+        if (key && (++f % 15 === 0 || !looks) && looks < 6) { at = new Map(); try { const e = q.engine, k = e.scale * e.dpr; e.g.setTransform(k, 0, 0, k, 0, 0); /* as the engine does before every picture: without it a board held sideways grows with every look */ this.scene.draw(e.g); } catch { /* not ready */ } const here = [...at.values()], way = here.filter((w) => (up ? /^(sube|baja)$/ : /^(izquierda|derecha)$/).test(w.es)); at = null;
+          if (way.length && here.length > 1) { looks++; const d = way.find((d) => here.some((o) => o !== d && (up ? Math.abs(o.x - d.x) < 130 && Math.abs(o.y - d.y) > 0.05 && (d.es === "baja" ? o.y > d.y : o.y < d.y) : Math.abs(o.x - d.x) > 40 && Math.abs(o.y - d.y) < 0.09 && (d.es === "derecha" ? o.x > d.x : o.x < d.x)))); if (d) { no++; how ||= here.sort((a, b) => (up ? a.y - b.y : a.x - b.x)).map((w) => `${w.es} (${Math.round(w.x)}, ${Math.round(w.y * 100)}%)`).join(" | "); } } }
+        return r; }; }, { up, all4 }); return p; };
+  let p = await open(); const games = process.argv.slice(2).length ? process.argv.slice(2) : await p.evaluate(() => __quest.games.filter((g) => !["examen", "frases", "aventura", "parejas"].includes(g)));
+  for (const [k, id] of games.entries()) { if (k % OF !== PART - 1) continue; n++; let boards = 0, wrong = 0, how = "", won = 0; const said = [];
+    for (const level of LEVELS) { await p.evaluate(() => { window.sawSides = { boards: 0, wrong: 0, how: "" }; });
+      const r = await p.evaluate(play, { id, test: "A", level, pack: "normal" }).catch((e) => ({ err: String(e.message).split("\n")[0].replace(/^page.evaluate: /, "").slice(0, 90) })), s = await p.evaluate(() => { closeBoard(); return sawSides; }).catch(() => ({ boards: 0, wrong: 0, how: "" }));
+      boards += s.boards; wrong += s.wrong; if (s.how) how ||= `level ${level}: ${s.how}`; if (r.win) won++; if (r.err) { said.push(`level ${level}: ${r.err}`); await p.close(); p = await open(); } }
+    all += boards; if (wrong || won < LEVELS.length) bad++; if (boards < 6) few.push(`${id} ${boards}`); console.log((wrong || won < LEVELS.length ? "WRONG " : boards ? "ok " : "NOTHING SEEN ") + id, `${boards} boards, ${wrong} with a direction on the wrong side, ${won} of ${LEVELS.length} won`, how, said.join("; "));
+  }
+  console.log(`${bad} of ${n} games wrong, ${all} boards seen, fewer than 6 in: ${few.join(", ") || "none"}, ${errors.length} errors ${errors[0] ?? ""}`); await b.close(); process.exit(bad || errors.length || !all ? 1 : 0);
+})();

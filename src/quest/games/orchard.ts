@@ -1,5 +1,5 @@
 // CONTRACT fixed: [nearO, fastO, hotO] swappable: [orchard pickups]
-import { sidedSpots } from "../draw";
+import { placed } from "../draw";
 import { vista } from "./distance";
 import { stage } from "../stage";
 import { art, floor, hasArt } from "./paint";
@@ -165,7 +165,7 @@ export function orchard(c: GameCtx, radio = false) {
     turns.length = 0;
     lastPlan = -1;
     call = c.round(3);
-    spots = sidedSpots(spots, X, call.options.map(w => w.es));
+    spots = placed(spots, X, Y, call.options.map(w => w.es));
     read = 3.2;
   }
   function take(n: number) {

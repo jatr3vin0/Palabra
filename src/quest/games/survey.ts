@@ -1,3 +1,4 @@
+import { placed } from "../draw";
 import { shuffle } from "./rope";
 import { stage, surround } from "../stage";
 import { art, fill, scene } from "./paint";
@@ -209,6 +210,7 @@ export function survey(c: GameCtx, radio = false) {
     markers.sort((a, b) => a - b);
     read = 3.2;
     report = c.round(3);
+    markers = placed(markers, X, Y, report.options.map((w) => w.es)); // "derecha" on the rightmost square, whatever its row
     shift = !report.sides && run >= 2 && report.options.indexOf(report.target) === last ? 1 + Math.floor(Math.random() * 2) : 0;
   }
   function surveyTile(i: number) {

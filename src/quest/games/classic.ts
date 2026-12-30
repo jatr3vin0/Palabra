@@ -1,4 +1,5 @@
 import { stage } from "../stage";
+import { placed } from "../draw";
 import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -138,6 +139,7 @@ export function chase(c: GameCtx, radio = false) {
       return;
     }
     call = c.round(3);
+    fruit = placed(fruit, X, Y, call.options.map((w) => w.es)); // "derecha" is the fruit furthest to the right, "arriba" the highest
     read = 3.2;
     want = -1;
     elapsed = 0;
