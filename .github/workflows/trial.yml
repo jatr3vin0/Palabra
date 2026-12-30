@@ -9,8 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "result|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/ OUT=$PWD/o SITE=$PWD/dist-quest; ENGINES=webkit,chromium timeout 900 node scripts/inspect/result-speed.cjs; kill %1; true"
-          - "hang|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/ OUT=$PWD/o SITE=$PWD/dist-quest; for i in 1 2 3; do ENGINES=chromium PORT5=8262 timeout 400 node scripts/final/restore-road.mjs \"back the phone\"; done; DEBUG=pw:protocol ENGINES=chromium PORT5=8263 timeout 400 node scripts/final/restore-road.mjs \"back the phone\" > proto.log 2>&1; grep -vE \"data:image|Runtime.evaluate|callFunctionOn\" proto.log | tail -n 60 | cut -c1-260; kill %1; true"
+          - "speeds|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENGINES=webkit timeout 900 node scripts/inspect/result-speed.cjs; kill %1; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
