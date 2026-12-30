@@ -80203,6 +80203,72 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/3f4a9b5ea079176fab515de16e702a1ba841e352.mp3": {
+"text": "Ahora no",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/489268590d21e5d9696aab2470e612a4ee036195.mp3": {
+"text": "Toca Agregar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/abf246b5e82f7e04d9aad3981a91fc5b72d82127.mp3": {
+"text": "Toca Instalar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c075e65cf8f9feae62217a83bf6437f0ea88380b.mp3": {
+"text": "Toca este botón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8c202e932d3f625e746db4221625760936f9c2d4.mp3": {
+"text": "A veces dice Instalar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b4e4798d6effc110e7c58343b16b9226669f23d.mp3": {
+"text": "Si no lo ves, baja un poco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9b1da98bb295514383b03b3aee38f0f13f9c4d3f.mp3": {
+"text": "Abre esta página en Safari.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/67efc1155e11b25e26d35b1d97cbfd9ad4f26b4b.mp3": {
+"text": "Si ya ves Compartir, tócalo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2012682047f5aa3b724cd3515c98cf611b451799.mp3": {
+"text": "Toca Agregar a la pantalla principal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7f13f0ee3564f2fa934b44b9d87cc160ce0286be.mp3": {
+"text": "Luego abre tu copia: Ajustes, Padres, Copias.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/948dc4869d449d32c8944c38ffbe257971d45b7c.mp3": {
+"text": "Primero guarda una copia: Ajustes, Padres, Copias.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
 }
 }
 }

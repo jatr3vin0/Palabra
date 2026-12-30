@@ -115,6 +115,7 @@ narrator|A todos les encantan los deportes.
 narrator|A todos les gustan sus chistes.
 narrator|A todos les interesaba la historia.
 narrator|A un perro joven se lo llama "cachorro".
+narrator|A veces dice Instalar.
 narrator|A veces dudo de tu inteligencia.
 narrator|A veces el destino es cruel.
 narrator|A veces el sacrificio es necesario.
@@ -165,6 +166,7 @@ narrator|Abre el portón con la llave del dragón.
 narrator|Abre el portón.
 narrator|Abre el refresco con el destapador.
 narrator|Abre el refugio del centro.
+narrator|Abre esta página en Safari.
 narrator|Abre la boca.
 narrator|Abre la caja.
 narrator|Abre la capilla.
@@ -249,6 +251,7 @@ narrator|Ahora me siento mal por ella.
 narrator|Ahora mismo estoy un poco ocupada.
 narrator|Ahora mismo me gustaría estar allí.
 narrator|Ahora mismo no puedo ir allí.
+narrator|Ahora no
 narrator|Ahora no quiero dar un paseo.
 narrator|Ahora no tengo tiempo para ayudarte.
 narrator|Ahora puedes comprar armadura con tus monedas.
@@ -4083,6 +4086,7 @@ narrator|Los vientos altos
 narrator|Los ángeles vuelan alto. ¿Quieres volar conmigo?
 narrator|Lubrica el ventilador.
 narrator|Luego
+narrator|Luego abre tu copia: Ajustes, Padres, Copias.
 narrator|Lámpara a mis pies
 narrator|Lámpara a mis pies. Alumbra antorchas y cuevas.
 narrator|Lámpara es á mis pies tu palabra, y lumbrera á mi camino.
@@ -4965,6 +4969,7 @@ narrator|Prepárate para un poco de acción.
 narrator|Pretendo quedarme ahí por una semana.
 narrator|Primero
 narrator|Primero abre con la llave.
+narrator|Primero guarda una copia: Ajustes, Padres, Copias.
 narrator|Primero llega a la Cruz
 narrator|Primero llega a la Cruz.
 narrator|Primero, el cautivo de la derecha.
@@ -5547,11 +5552,13 @@ narrator|Si abres el cofre, los guardianes despiertan.
 narrator|Si comes demasiado, te pondrás gorda.
 narrator|Si fuera invisible no tendría que vestirme.
 narrator|Si lo hiciera, probablemente me detendrían.
+narrator|Si no lo ves, baja un poco.
 narrator|Si sumas tres y cuatro, te da siete.
 narrator|Si te apetece, escríbeme un correo.
 narrator|Si tienes alguna dificultad, pídeme ayuda.
 narrator|Si tuviese alas, volaría hasta ti.
 narrator|Si vamos a pie tardaremos mucho.
+narrator|Si ya ves Compartir, tócalo.
 narrator|Siembra en la tierra.
 narrator|Siembra la semilla.
 narrator|Siempre desayuno café con tostadas.
@@ -5856,7 +5863,10 @@ narrator|Tira del agua.
 narrator|Tira del tapiz.
 narrator|Tira el dado.
 narrator|Toca Agregar a inicio.
+narrator|Toca Agregar a la pantalla principal.
+narrator|Toca Agregar.
 narrator|Toca Compartir.
+narrator|Toca Instalar.
 narrator|Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.
 narrator|Toca ahora el reloj.
 narrator|Toca cada dibujo para oír la palabra.
@@ -5867,6 +5877,7 @@ narrator|Toca el letrero para caminar.
 narrator|Toca el pan.
 narrator|Toca el plato.
 narrator|Toca el zapato.
+narrator|Toca este botón.
 narrator|Toca la bandera.
 narrator|Toca la bocina.
 narrator|Toca la boya.

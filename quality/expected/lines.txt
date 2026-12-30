@@ -47,6 +47,7 @@ A pesar del huracán el barco llegó al puerto.
 A todos les encantan los deportes.
 A todos les gustan sus chistes.
 A todos les interesaba la historia.
+A veces dice Instalar.
 A veces el destino es cruel.
 A veces el sacrificio es necesario.
 A veces escribe a su hijo.
@@ -92,6 +93,7 @@ Abre el paso.
 Abre el portón con la llave del dragón.
 Abre el refresco con el destapador.
 Abre el refugio del centro.
+Abre esta página en Safari.
 Abre la boca.
 Abre la caja.
 Abre la capilla.
@@ -171,6 +173,7 @@ Ahora me siento mal por ella.
 Ahora mismo estoy un poco ocupada.
 Ahora mismo me gustaría estar allí.
 Ahora mismo no puedo ir allí.
+Ahora no
 Ahora no quiero dar un paseo.
 Ahora no tengo tiempo para ayudarte.
 Ahora puedes comprar armadura con tus monedas.
@@ -3624,6 +3627,7 @@ Los vientos altos
 Los ángeles vuelan alto. ¿Quieres volar conmigo?
 Lubrica el ventilador.
 Luego
+Luego abre tu copia: Ajustes, Padres, Copias.
 Lámpara es á mis pies tu palabra, y lumbrera á mi camino.
 Lánzala a las ramas.
 Lánzala desde la franja dorada.
@@ -4420,6 +4424,7 @@ Prepárate para un poco de acción.
 Pretendo quedarme ahí por una semana.
 Primero
 Primero abre con la llave.
+Primero guarda una copia: Ajustes, Padres, Copias.
 Primero llega a la Cruz
 Primero llega a la Cruz.
 Primero, el cautivo de la derecha.
@@ -4962,9 +4967,11 @@ Señala la silla.
 Señor Mundano
 Si abres el cofre, los guardianes despiertan.
 Si fuera invisible no tendría que vestirme.
+Si no lo ves, baja un poco.
 Si sumas tres y cuatro, te da siete.
 Si tienes alguna dificultad, pídeme ayuda.
 Si vamos a pie tardaremos mucho.
+Si ya ves Compartir, tócalo.
 Siembra en la tierra.
 Siembra la semilla.
 Siempre digo la verdad.
@@ -5248,7 +5255,10 @@ Tira del agua.
 Tira del tapiz.
 Tira el dado.
 Toca Agregar a inicio.
+Toca Agregar a la pantalla principal.
+Toca Agregar.
 Toca Compartir.
+Toca Instalar.
 Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.
 Toca ahora el reloj.
 Toca cada dibujo para oír la palabra.
@@ -5258,6 +5268,7 @@ Toca el farol.
 Toca el letrero para caminar.
 Toca el pan.
 Toca el zapato.
+Toca este botón.
 Toca la bandera.
 Toca la bocina.
 Toca la boya.

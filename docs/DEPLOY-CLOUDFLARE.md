@@ -3,7 +3,9 @@
 **Use Cloudflare Pages** (not Workers). The game is a fully static page: HTML, code, paintings, music and 11,000+ recorded clips.
 There is **no server, no database and no API**, so no bindings (D1 / KV / R2) are needed. Progress is saved in the player's browser (`localStorage`), with the two safety copies and the file/code copies described in the bible (§3, "saves").
 
-## The project (once, by the owner: it needs his Cloudflare account)
+**The address: https://palabra-f4g.pages.dev** (since 30 Dec 2026; `NODE_USE_ENV_PROXY=1 node scripts/inspect/live.mjs https://palabra-f4g.pages.dev dist-quest`: 14 looks, 0 faults).
+
+## The project (done on 30 Dec 2026 by the owner: it needs his Cloudflare account)
 Workers & Pages → Create application → **Pages** → **Connect to Git** → GitHub → repo `jatr3vin0/Palabra` → Begin setup. (A project made by uploading files can never be joined to GitHub later: always take Connect to Git.)
 From then on nobody has to do anything: every push to `master` appears at the address some minutes later.
 

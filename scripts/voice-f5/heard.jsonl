@@ -1680,6 +1680,7 @@
 {"file": "narrator/200726809283402f948fad372b46727d93452f6b.mp3", "text": "He aprendido a confiar en ellas.", "sha": "6265689394cc", "heard": "e a p ɾ e n d i ð o a k o m f i a ɾ e n e ʎ a s", "end": null, "cut": []}
 {"file": "narrator/200be15c0dc959b0925d2096c2d5ecea6c8fdf96.mp3", "text": "El río es muy ancho.", "sha": "94cc5ab0d850", "heard": "e l r i o e s m u a n tʃ o", "end": 0.989, "cut": []}
 {"file": "narrator/20122ab5b6f442cf369a5c70e747fdd0ca9a9b91.mp3", "text": "famoso", "sha": "5b4bca627699", "heard": "f a m o s o", "end": 0.984, "cut": []}
+{"file": "narrator/2012682047f5aa3b724cd3515c98cf611b451799.mp3", "text": "Toca Agregar a la pantalla principal.", "sha": "6a6c0b4f57f4", "heard": "t o k a a ɡ ɾ e ɣ a ɾ a l a p a n t a j a p ɾ i n s i p a l", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/2012fbacb9ed65b03f6620f1006e825f7bc3b188.mp3", "text": "confusión", "sha": "c9f57e39f5e6", "heard": "k o m f uː z j o n", "end": null, "cut": []}
 {"file": "narrator/2016882c584b215493a9c05a35c5c3ea5050ffe9.mp3", "text": "el polvo. El polvo está en el suelo.", "sha": "2b06c093d5c9", "heard": "e l p o l b o e l p o l b o e s t a e n e l s w e l o", "end": 0.994, "cut": []}
 {"file": "narrator/201738b5280b084a710bb5be43e161a363d44e0f.mp3", "text": "bandido", "sha": "064c73a18794", "heard": "b a n d i ð o", "end": 0.991, "cut": []}
@@ -3242,6 +3243,7 @@
 {"file": "narrator/3f44c37595ee664d19642162fcc40d23eecc7b78.mp3", "text": "esgrima", "sha": "662807238ad4", "heard": "e s ɡ ɾ i m a", "end": 0.987, "cut": []}
 {"file": "narrator/3f47f64d14b69e07dd5007ca433e4f79a8466b0e.mp3", "text": "Escucha lo que dice el guardia.", "sha": "345603024718", "heard": "e s k u tʃ a l o k e ð i s e e l ɣ w a r ð j a", "end": 0.978, "cut": []}
 {"file": "narrator/3f4960995d632918cd3db470e10f193ea531a3fd.mp3", "text": "Tiene miedo de ir en avión.", "sha": "fde2627434de", "heard": "k j e n e m m j e ð o ð e i ɾ e n a v i o n", "end": null, "cut": [], "rules": 2}
+{"file": "narrator/3f4a9b5ea079176fab515de16e702a1ba841e352.mp3", "text": "Ahora no", "sha": "fcd810904a3e", "heard": "a o ɾ a n o", "end": 0.988, "cut": [], "rules": 2}
 {"file": "narrator/3f4d87a18060efd1049cddb1790ca8c822e12c93.mp3", "text": "impedir", "sha": "66cc97b0cf42", "heard": "i m p e ð iː r", "end": null, "cut": [], "quiet": 1}
 {"file": "narrator/3f4f7ab350a08ab297ccc193d72f5db97a33030f.mp3", "text": "suspensión", "sha": "9760dc7c4d61", "heard": "s u s p ɛ n s j o n", "end": null, "cut": []}
 {"file": "narrator/3f5201891771431fad08363f974c987e7c67a6da.mp3", "text": "Despierta al dragón malo.", "sha": "6ef141c1ca70", "heard": "d e s p j e r t a a l d ɾ a ɡ o n m a l o", "end": 0.988, "cut": []}
@@ -3721,6 +3723,7 @@
 {"file": "narrator/488c0921993a3145344af0c520aed48c5d7fe103.mp3", "text": "Enseñe usted el camino al señor.", "sha": "aa9e72888a1d", "heard": "e n s e ɲ u s t e ð e l k a m i n o a l s e ɲ o r", "end": null, "cut": []}
 {"file": "narrator/488e7b2390f075709b5073776373bce288be40ab.mp3", "text": "José va al pueblo.", "sha": "9d553dc88f31", "heard": "x o s e β a a l p w e β l o", "end": 0.982, "cut": []}
 {"file": "narrator/4891add1f152e5b7c2ff6d6d589e3e9e9ad9a6b9.mp3", "text": "local", "sha": "c7caa83949a1", "heard": "l o k a l", "end": null, "cut": []}
+{"file": "narrator/489268590d21e5d9696aab2470e612a4ee036195.mp3", "text": "Toca Agregar.", "sha": "b2a103bf4c39", "heard": "t o k a a ɡ r e ɡ a r", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/489a6704b866e0644012b378b483a5861b989904.mp3", "text": "mayonesa", "sha": "8d8ea63af81c", "heard": "m a dʒ j o n e s a", "end": 0.989, "cut": []}
 {"file": "narrator/489d97212796aa22d0653f110d42cb5ffc11234d.mp3", "text": "El conejo come zanahorias.", "sha": "1ae321ee549e", "heard": "e l k o n e x o k o m e s a n a o ɾ j a s", "end": null, "cut": []}
 {"file": "narrator/48a2e8b9eeb67f243ce328f6ba07a8399746a01d.mp3", "text": "Entra en el primer piso.", "sha": "be6ed0ede741", "heard": "e n t ɾ a n e l p ɾ i m e r p i s o", "end": 0.994, "cut": []}
@@ -5222,6 +5225,7 @@
 {"file": "narrator/67e45603d351e12b04aa15544497929cd7fbeb0b.mp3", "text": "abeja", "sha": "300052dd8cf9", "heard": "a b e x a", "end": 0.96, "cut": []}
 {"file": "narrator/67e528412d75fd6043f348624d0df9022c139672.mp3", "text": "Debes masticar bien tu comida.", "sha": "79be65ebf5f2", "heard": "d e β e s m a s t i k a r b j e n t u k o m i ð a", "end": 0.99, "cut": []}
 {"file": "narrator/67ee8ccfacb4604763f6680e9e8d92f1f9aa6486.mp3", "text": "gaucho", "sha": "c19c94046309", "heard": "ɡ aː tʃ o", "end": 0.988, "cut": []}
+{"file": "narrator/67efc1155e11b25e26d35b1d97cbfd9ad4f26b4b.mp3", "text": "Si ya ves Compartir, tócalo.", "sha": "4cdbc8afd6be", "heard": "s i j a v e s k o m p a r t i r t o k a l o", "end": 0.994, "cut": [], "rules": 2}
 {"file": "narrator/67fad468abf5b357d3011d306b6ffed907c9b132.mp3", "text": "ven", "sha": "248c8e782864", "heard": "b e n", "end": null, "cut": []}
 {"file": "narrator/6804b281e0d6c082aeccf51e21442e0ae3cd193e.mp3", "text": "entrega", "sha": "af3b7a4e709e", "heard": "e n t ɾ e ɡ ɐ", "end": 0.971, "cut": []}
 {"file": "narrator/680f47209649dbaa56e001c21eeff82a0bcdbfc4.mp3", "text": "congregarse", "sha": "fc760d21aaf6", "heard": "k o n ɡ ɾ e ɡ a r s i", "end": 0.972, "cut": []}
@@ -6171,6 +6175,7 @@
 {"file": "narrator/7b3c6ca9715c0e516c3a54d43750afef0adc7aaa.mp3", "text": "¿Cómo se juega? Recoge suministros, esquiva con piruetas y aterriza sobre el verde.", "sha": "5fc38b89f216", "heard": "k o m o s e x w e ɣ a r e k o x e s u m i n i s t ɾ o s e s k i β a k o m p i ɾ w e t a s e t e r v i s a s o β ɾ e e l b e r ð e", "end": 0.995, "cut": []}
 {"file": "narrator/7b4c427ee4e0d8b7f1d1c9e2346437130db56943.mp3", "text": "¿Es usted el profeta?", "sha": "0802ca1cd8cf", "heard": "e s u s t e ð e l p ɾ o f e t a", "end": 0.99, "cut": []}
 {"file": "narrator/7b4e17644e344ca3cd64c821b2f041568b33ec43.mp3", "text": "Para crear vida, toma semillas.", "sha": "1b3b4539c038", "heard": "p a ɾ a k ɾ e a r β i ð a t o m a s e m i ʎ a s", "end": null, "cut": []}
+{"file": "narrator/7b4e4798d6effc110e7c58343b16b9226669f23d.mp3", "text": "Si no lo ves, baja un poco.", "sha": "e2998f398b37", "heard": "s i n o l o β e s b a x a u m p o k o", "end": 0.983, "cut": [], "rules": 2}
 {"file": "narrator/7b51ab1156333b8dd3ce255082a30d037fbaca5e.mp3", "text": "Cañón de Burbujas: Trabajo y responsabilidad", "sha": "20228f248402", "heard": "k a ɲ o n d e b u r b u x a s t r a β a x o i r e s p o n s a b i l i ð a d", "end": null, "cut": []}
 {"file": "narrator/7b51e020d4aa278d3015477f918b64b673412494.mp3", "text": "Las vacas nos proveen de leche.", "sha": "2460e77cb3a8", "heard": "l a s b a k a s n o s p ɾ o β e e n d e l e tʃ i", "end": 0.982, "cut": []}
 {"file": "narrator/7b53bbb0d9ee863bdbccb3786d9ae203e5eb74c1.mp3", "text": "aprender", "sha": "5bc4a3dce134", "heard": "a p r ɛ n d ɪ r", "end": null, "cut": []}
@@ -6381,6 +6386,7 @@
 {"file": "narrator/7f0e4be7846617fa14ff537a8516fd05219ded3c.mp3", "text": "favor", "sha": "455d3a7ee37c", "heard": "f a b o r", "end": null, "cut": []}
 {"file": "narrator/7f0f94c291877df70d17fe84e726d356e9a5accb.mp3", "text": "Serpiente", "sha": "7a40905cf1b9", "heard": "s e r p j e n t e", "end": 0.955, "cut": []}
 {"file": "narrator/7f139f6d8f756e6e50b8c40e3aa94297f6f1e192.mp3", "text": "chica", "sha": "c7a6dad9f333", "heard": "tʃ i k a", "end": 0.981, "cut": []}
+{"file": "narrator/7f13f0ee3564f2fa934b44b9d87cc160ce0286be.mp3", "text": "Luego abre tu copia: Ajustes, Padres, Copias.", "sha": "150a7bcd4b67", "heard": "l e ɡ o a β ɾ e t u k o p i a a x u s t e s p a ð ɾ e s k o p i a s", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/7f1c82020609b7c433ecc1c5a294c2e0ba7b9c27.mp3", "text": "Alguien tomó mis zapatos por error.", "sha": "0aea5003fa1d", "heard": "a l ɡ e n t o m o m i s a p a t o s p o ɾ r e r r o r", "end": null, "cut": []}
 {"file": "narrator/7f203399210db70d77d927b96a6891ca1f6b8361.mp3", "text": "lavadero", "sha": "5072ff1cff0e", "heard": "l a β a ð e ɾ o", "end": 0.992, "cut": []}
 {"file": "narrator/7f23d5e3e7a42f0d88a2696f20b35d251f67765c.mp3", "text": "No debes tener miedo del futuro.", "sha": "49f5601af9a6", "heard": "n o ð e β e s t e n e r m j e ð o ð e l f u t u ɾ o", "end": 0.994, "cut": []}
@@ -7055,6 +7061,7 @@
 {"file": "narrator/8c0a438acb285fd6a6cb24b164b582475344aabe.mp3", "text": "compra", "sha": "bc6db8ee28fd", "heard": "k o m p ɾ a", "end": 0.991, "cut": []}
 {"file": "narrator/8c122856a069accba37ff60c1f0665aef9a27a45.mp3", "text": "comedor", "sha": "6e6f7bc9a7d2", "heard": "k o m eː ð o r", "end": null, "cut": []}
 {"file": "narrator/8c201546f910c74aecd617ed284abcfc595b5f22.mp3", "text": "Excava, infla las criaturas, rescata al minero y vuelve al ascensor.", "sha": "2194b07d5316", "heard": "e k s k a β a i m f l a l a s k ɾ i a t u ɾ a s r e s k a t a l m i n e ɾ o i β w e l β e a l a s t e n s o r", "end": null, "cut": []}
+{"file": "narrator/8c202e932d3f625e746db4221625760936f9c2d4.mp3", "text": "A veces dice Instalar.", "sha": "00368bcb0aec", "heard": "a b e s e s d iː ɐ i n s t a l a r", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/8c29b23464bc8662d1eee1c7f827bc46b7666bec.mp3", "text": "Cae con fuerza sobre los dos botones.", "sha": "17ff58ea0691", "heard": "k aɪ k o m f w e r s a s o b ɾ e l o s d o s b o t o n i s", "end": null, "cut": []}
 {"file": "narrator/8c34fb549583654f1d8cb31654149cd549a737f6.mp3", "text": "la traición", "sha": "575c8b458260", "heard": "l a t ɾ aɪ i s j o n", "end": null, "cut": []}
 {"file": "narrator/8c389784ac6e60c0a1496eda4779450de9dd14ab.mp3", "text": "abundante", "sha": "d42a6710aa72", "heard": "a b u n d a n t e", "end": 0.991, "cut": []}
@@ -7475,6 +7482,7 @@
 {"file": "narrator/9470fe8c262a60d9acfd44dcaa0d54a12598fe37.mp3", "text": "Conozco muy bien a tu padre.", "sha": "eccf71c1f6c1", "heard": "k o n o s k o m uː b j e n a t u p a ð ɾ e", "end": 0.989, "cut": []}
 {"file": "narrator/94795117353a44b55fc5c1192dd5fb9f31f36e0d.mp3", "text": "solidario", "sha": "1e0e3864acc7", "heard": "s o l i ð a ɾ i o", "end": 0.977, "cut": []}
 {"file": "narrator/9487c34e52caf608bbc7ccd6a721f844e9760133.mp3", "text": "continente", "sha": "f163f07ab538", "heard": "k o n t i n e n t e", "end": 0.989, "cut": []}
+{"file": "narrator/948dc4869d449d32c8944c38ffbe257971d45b7c.mp3", "text": "Primero guarda una copia: Ajustes, Padres, Copias.", "sha": "bd5f461416f8", "heard": "p ɾ i m e ɾ o ɡ w a r ð a u n a k o p i a a x u s t e s p a ð ɾ e s k o p i a s", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/94910b724538b7314511ecb0d873d03fdfcf91d8.mp3", "text": "Ella no es enfermera sino médico.", "sha": "7aaf756c5c1d", "heard": "e ʎ a n o e s e m f e r m e ɾ a s i n o m e ð i k o", "end": 0.994, "cut": []}
 {"file": "narrator/949364feb495345345a2b6e2920910986813af22.mp3", "text": "muerta", "sha": "9f6a5a8e254b", "heard": "m w e r t a", "end": 0.989, "cut": []}
 {"file": "narrator/949488d249fa0e51ed2dbb111226de0c38a12a62.mp3", "text": "Ella rompió la ventana a propósito.", "sha": "1dc7ba4ceca9", "heard": "e ʎ a r o m p i o l a β e n t a n a a p ɾ o p o s i t o", "end": 0.994, "cut": []}
@@ -7800,6 +7808,7 @@
 {"file": "narrator/9b0946fd99e5bc5ecc857649c229e09f9df19227.mp3", "text": "Entra al refugio.", "sha": "cb92bd602e47", "heard": "e n d r a l r e f uː x j o", "end": 0.981, "cut": []}
 {"file": "narrator/9b0f7c30acee2ba34c253e4b2679a349b3ab5870.mp3", "text": "poblado", "sha": "eb5528a6af83", "heard": "p o b l a ð o", "end": 0.99, "cut": []}
 {"file": "narrator/9b144eac2a4f70ad5bb2f9a0d4928b13199bea7d.mp3", "text": "metate", "sha": "52e95a5176ef", "heard": "m i t a t i", "end": 0.941, "cut": []}
+{"file": "narrator/9b1da98bb295514383b03b3aee38f0f13f9c4d3f.mp3", "text": "Abre esta página en Safari.", "sha": "5aeccea7f5a1", "heard": "a b r e e s t a p a x i n e n s a f a r i", "end": 0.963, "cut": [], "rules": 2}
 {"file": "narrator/9b205bd13a3890da0dacc07326096f5d9f13b6d4.mp3", "text": "apártate", "sha": "da9056c8ddde", "heard": "a p a r t a t e", "end": 0.954, "cut": []}
 {"file": "narrator/9b20ef4065343d4dd3bc68129f81efa9630c015b.mp3", "text": "No hay clases en agosto.", "sha": "cffe62237615", "heard": "n o aɪ k l a s i s e n a ɡ o s t o", "end": 0.991, "cut": []}
 {"file": "narrator/9b2c93bf5d3f94c5dc5ec81b51698fd5de97d562.mp3", "text": "equivocarse", "sha": "34c20d52e0b2", "heard": "e k iː b o k a r s i", "end": 0.971, "cut": []}
@@ -8637,6 +8646,7 @@
 {"file": "narrator/abe2368ecb626df48070c6527a80262d907ecb0a.mp3", "text": "ventaja", "sha": "5498e15ee2fc", "heard": "v eː n t a x a", "end": 0.966, "cut": []}
 {"file": "narrator/abe5c0573552052406f051effdbba768ee0e2726.mp3", "text": "privilegio", "sha": "ba1e65a3e321", "heard": "p r i b i l e x i o", "end": 0.992, "cut": []}
 {"file": "narrator/abe6f585fcaff821bb9dc85ff55eb3758b274ed6.mp3", "text": "Ese evento sucedió hace quince años.", "sha": "b42e617656c7", "heard": "e s e β e n t o s u s e ð j o a s e k i n s e a ɲ o s", "end": null, "cut": []}
+{"file": "narrator/abf246b5e82f7e04d9aad3981a91fc5b72d82127.mp3", "text": "Toca Instalar.", "sha": "faec567c357a", "heard": "t o k a i n s t a l a r", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/abf9e53fa0913a13b100ff1762958e303fe50a6c.mp3", "text": "¿Quieres a tu amiga de vuelta?", "sha": "5142ada273da", "heard": "k j e ɾ e s a t u a m i ɣ a ð e b w e l t a", "end": 0.994, "cut": []}
 {"file": "narrator/abf9eaaf515f639e28ed8f76bcc98cfb371eddbc.mp3", "text": "el problema", "sha": "98f9ba8af3f4", "heard": "e l p ɾ o b l e m a", "end": 0.992, "cut": []}
 {"file": "narrator/ac0817b4f05f6c31841116b6b2cc615f6bb87028.mp3", "text": "estatua", "sha": "e1604b9b9323", "heard": "e s t a t u a", "end": 0.977, "cut": []}
@@ -9569,6 +9579,7 @@
 {"file": "narrator/c0666a3fbe45a048ce0dd711993cbdaee49cb950.mp3", "text": "La naturaleza y el mundo", "sha": "dc7401ef0d8f", "heard": "l a n a t u ɾ a l e θ a e l m u n d o", "end": 0.994, "cut": []}
 {"file": "narrator/c06a52ff12e90eaf00a932fa13617de390f4476d.mp3", "text": "Revisé la hora en el reloj.", "sha": "43b32d60bfe2", "heard": "r e v i s e l a o ɾ a e n e l r e l o x", "end": null, "cut": []}
 {"file": "narrator/c0719e89deae527b7bea81133d8dd604ec32e1f4.mp3", "text": "liderar", "sha": "c29595025c36", "heard": "l i ð e r a r", "end": null, "cut": []}
+{"file": "narrator/c075e65cf8f9feae62217a83bf6437f0ea88380b.mp3", "text": "Toca este botón.", "sha": "e844dc17884d", "heard": "t o k aɪ s t e b o t n", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/c0769128b029ce1a50f8d9cf02cba256bb2720a1.mp3", "text": "Coge una escoba y ayúdanos a limpiar.", "sha": "a8e11b2bb796", "heard": "k o x e u n a e s k o b a i a j u ð a n o s a l i m p j a r", "end": null, "cut": []}
 {"file": "narrator/c0867d23fbaaa969c77e2afcff2b711164743d05.mp3", "text": "cajero", "sha": "37fbf6226fd5", "heard": "k a x e ɾ o", "end": 0.992, "cut": []}
 {"file": "narrator/c0925632c616f11df255ffe6782d0505edc4decc.mp3", "text": "Mundo 8-2 · La Cueva", "sha": "ae3524a85119", "heard": "m u n d o tʃ o ð o s l a k w e v a", "end": 0.99, "cut": []}

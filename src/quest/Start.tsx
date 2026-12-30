@@ -1,7 +1,8 @@
 /** @jsxImportSource ~/quest/paint */
-/** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
+/** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then (in the browser of a phone) how Palabra comes onto the home screen, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
 import { useEffect, useState } from "react";
 import { rereadEngage } from "./engage/state";
+import { homeFirst, HomeSteps } from "./HomeApp";
 import { begin, near, needsReload, recover } from "./keep";
 import { become, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
@@ -29,11 +30,12 @@ async function look(anyway: boolean): Promise<At> {
 let first: Promise<At> | null = null;
 
 export function Quest() {
-  const [at, go] = useState<At>("");
-  useEffect(() => { void (first ??= look(false)).then(go); }, []);
+  const [at, go] = useState<At>(""), [install, setInstall] = useState(false);
+  useEffect(() => { void (first ??= look(false)).then((a) => { setInstall(homeFirst()); go(a); }); }, []);
   // The roads are a file of their own. Fetched early and quietly: an update that arrives while he plays can then not take the next road away.
   useEffect(() => { if (at !== "go") return; const t = window.setTimeout(() => { loadPaths().catch(() => {}); }, 6000); return () => window.clearTimeout(t); }, [at]);
   if (at === "stuck") return <Stuck go={() => { go(""); first = look(true); void first.then(go); }} />;
+  if (at && install) return <Safe><HomeSteps first onDone={() => setInstall(false)} /></Safe>;
   if (at === "who" || at === "new") return <Safe><PlayersPage start onGo={(id) => {
     if (needsReload(id)) { playAs(id); return; }
     if (id !== who()) become(id, false);
