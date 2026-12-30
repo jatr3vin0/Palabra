@@ -137,3 +137,4 @@ B195	F-70	An older iPhone: no dark shade behind the titles, a picture without a 
 B196	pacifico-boss	Guidance on approach to the command ship used a shadowed coordinate before initialization	pacifico types	A real flight must reach the deck after a miss and a turn of the phone
 B197	pacifico-sweep	On narrow phones the outboard boss engine could swing past the flight rail	pacifico	At 323px width after the phone turns, the target reached x306 when the pilot stopped at x272
 B198	pacifico-hold	Turning left and right stopped after a toolbar resize or pickup. A held thumb could not fly into a new radio target.	pacifico-steer	Reproduced on the previous live preview at 741x323 and 375x667 with one continuous drag
+B199	pacifico-edge	The touch stayed down but reversing 25px at either edge moved the plane zero pixels. A grip begun during correction was ignored.	pacifico-precision	Observed on live bb7c3a225 in portrait WebKit and landscape Chromium

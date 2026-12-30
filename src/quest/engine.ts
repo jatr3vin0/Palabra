@@ -66,6 +66,9 @@ export interface Scene {
   cancel?(p: Pt): void;
   /** Opt in only when the same held pointer still maps to the same playfield. */
   keepDragOnResize?(): boolean;
+  /** Continuous controls may remember a grip during the cover or correction.
+   * No updates, clicks or answer actions are run during that time. */
+  trackGrip?: boolean;
   typed?(event: KeyboardEvent): void;
   dir?(d: Dir): void;
   act?(): void;
@@ -229,7 +232,8 @@ export class Engine {
       () => window.removeEventListener("click", guard, true));
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
-      if (this.session?.correcting || (this.gate && !this.gate.open) || this.finger != null) return;
+      if (this.finger != null) return;
+      if ((this.session?.correcting || (this.gate && !this.gate.open)) && !this.scene?.trackGrip) return;
       if (e.isTrusted) canvas.setPointerCapture?.(e.pointerId);
       this.finger = e.pointerId;
       const p = this.toL(e);

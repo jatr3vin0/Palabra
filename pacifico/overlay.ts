@@ -252,8 +252,10 @@ export class Cockpit {
       }
       const bossY = m.bossY * h,
         ww = m.bossWidth;
-      this.rect(w * 0.275, h * 0.112, w * 0.45, 10, 5, navy, "#eef4ff92");
-      this.rect(w * 0.275 + 2, h * 0.112 + 2, ((w * 0.45 - 4) * (m.left + m.right + m.core)) / 82, 6, 3, red);
+      const room = 18 + Math.min(w * 0.354, 154 * Math.min(1.16, u / 390));
+      const barY = w * 0.275 < room ? Math.max(26 + 69 * Math.min(1.16, u / 390), h * 0.112) : h * 0.112;
+      this.rect(w * 0.275, barY, w * 0.45, 10, 5, navy, "#eef4ff92");
+      this.rect(w * 0.275 + 2, barY + 2, ((w * 0.45 - 4) * (m.left + m.right + m.core)) / 82, 6, 3, red);
       for (const side of [-1, 0, 1]) {
         const active = side < 0 ? m.left : side > 0 ? m.right : !m.left && !m.right;
         const pos = side < 0 ? m.leftRing : side > 0 ? m.rightRing : { x: m.bossX * w, y: m.bossY * h };
@@ -462,7 +464,7 @@ export class Cockpit {
     }
   }
   private stats(m: Mission) {
-    const { w, h, u, g } = this,
+    const { w, h, u } = this,
       hud = m.hud,
       s = Math.min(u / 390, 1.4),
       z = Math.min(s, 1.16),
@@ -481,7 +483,7 @@ export class Cockpit {
       const len = m.leg === 2 ? 12 : 6,
         wide = Math.min(w * 0.5, 275),
         cx = w / 2;
-      const y = h > 0.85 * w ? h * 0.14 : 38;
+      const y = wide / 2 + ww + 18 > cx ? Math.max(38 + 69 * z, h * 0.14) : 38;
       this.rect(cx - wide * 0.5, y - 15, wide, 30, 15, navy + "da", "#eaffff88");
       for (let i = 0; i < len; i++) {
         const px = cx + ((i - (len - 1) * 0.5) * (wide - 24)) / len;
@@ -490,26 +492,16 @@ export class Cockpit {
         else this.orb(px, y, 6, filled ? gold : "transparent", m.leg === 3 ? good : gold, 2);
       }
     }
-    if (m.banked) {
-      for (let i = 0; i < m.banked; i++) this.orb(25 + i * 14, 20 + z * 46, 5, cyan, navy, 1.2);
-    }
-    const a = 12;
-    this.rect(a, h - 41 * z, ww - 4, 31 * z, 14, navy + "db", "#bbffef88");
+    // Keep the weapon and score beside the life counter, clear of the thumb.
+    const a = 12,
+      top = y + 44 * z + 5;
+    this.rect(a, top, ww, 25 * z, 12, navy + "cf", "#bbffef88");
     for (let i = 0; i < 4; i++) {
-      const x = a + 13 * z + i * 10 * z;
-      this.rect(x, h - 35 * z, 6 * z, 17 * z, 3, i < m.rank ? gold : "#547187");
+      this.rect(a + z * (10 + i * 10), top + 5 * z, 6 * z, 15 * z, 3, i < m.rank ? gold : "#547187");
     }
-    this.mark(spark, a + ww * 0.54, h - 26 * z, 10 * z, cyan);
-    this.text(String(m.kills), a + ww * 0.76, h - 26 * z, 16 * z, "white", ww * 0.28);
-    if ((m.phase === "sortie" && !m.callNo) || (m.phase === "chase" && m.age < 1.55)) {
-      const x = w * 0.5 + Math.sin(this.t * 3) * u * 0.093,
-        py = h * 0.866;
-      g.globalAlpha = 0.86;
-      this.line(w * 0.5 - u * 0.135, py, w * 0.5 + u * 0.135, py, "#002d5680", 7);
-      for (const a of [-1, 1]) this.mark(arrow, w * 0.5 + u * 0.15 * a, py, 10, "white", (a * Math.PI) / 2);
-      this.orb(x, py, 13, "#ffffff88", "white", 2);
-      g.globalAlpha = 1;
-    }
+    this.mark(spark, a + ww * 0.54, top + 12 * z, 9 * z, cyan);
+    this.text(String(m.kills), a + ww * 0.76, top + 12.5 * z, 15 * z, "white", ww * 0.28);
+    for (let i = 0; i < m.banked; i++) this.orb(a + ww + 9 + i * 12, top + 12 * z, 5, cyan, navy, 1.2);
   }
   draw(m: Mission, dt: number) {
     const { g, w, h, u } = this;

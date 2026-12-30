@@ -101,6 +101,102 @@ async function steer(page, w, h, view) {
   assert.deepEqual(faults, []);
 }
 
+// Carry short reversals all the way to the rendered plane, including the
+// margins where the fuselage must stop but a thumb can still move.
+async function precision(page, w, h, view, photo) {
+  const cdp = browser === chromium ? await page.context().newCDPSession(page) : null;
+  const wait = (ms) => page.waitForTimeout(ms);
+  async function send(type, x = 0, y = 0) {
+    if (cdp)
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: /End|Cancel/.test(type) ? [] : [{ id: 1, x, y, force: 0.8, radiusX: 4, radiusY: 4 }],
+      });
+    else if (type === "touchStart") {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+    } else if (type === "touchMove") await page.mouse.move(x, y);
+    else await page.mouse.up();
+  }
+  const failures = [];
+  function check(test, name) {
+    console.log(name, test ? "pass" : "FAIL");
+    if (!test) failures.push(name);
+  }
+  const position = async () => {
+    const s = await view();
+    return (s.planeX ?? s.x) * w;
+  };
+  await page.waitForFunction(() => window.flightCheck()?.t > 0.45);
+  await send("touchStart", w / 2, h * 0.69);
+  for (const side of [1, -1]) {
+    const edge = side === 1 ? 7 : w - 7;
+    await send("touchMove", edge, h * 0.69);
+    await wait(410);
+    const before = await position();
+    await send("touchMove", edge + side * 25, h * 0.69);
+    await wait(175);
+    const moved = side * ((await position()) - before);
+    check(moved > 7, "edge " + side + " return 25px moved " + moved.toFixed(1) + "px");
+    await send("touchMove", edge, h * 0.69);
+    await wait(165);
+    check(side * ((await position()) - before) < 4, "reverse back to edge " + side);
+  }
+  await send("touchEnd");
+  await page.waitForFunction(() => window.flightCheck()?.call === 1);
+  await wait(1000);
+  const s = await view();
+  const bad = (s.options.indexOf(s.target) + 1) % 3;
+  await page.touchscreen.tap((0.5 + (bad - 1) * s.span) * w, h * 0.45);
+  await page.waitForFunction(() => window.flightCheck()?.correction);
+  await send("touchStart", w * 0.24, h * 0.72);
+  await page.waitForFunction(() => window.flightCheck() && !window.flightCheck().correction);
+  await send("touchMove", w * 0.29, h * 0.72);
+  await wait(320);
+  const a = await position();
+  await send("touchMove", w * 0.71, h * 0.72);
+  await wait(250);
+  check(a < w * 0.37 && (await position()) > w * 0.63, "press during correction steers on resume");
+  await send("touchEnd");
+  await page.waitForFunction(() => window.flightCheck()?.call === 2);
+  await wait(600);
+  const pad = await page
+    .locator("#yoke")
+    .boundingBox({ timeout: 1200 })
+    .catch(() => null);
+  if (!pad) {
+    check(false, "visible steering pad");
+    assert.deepEqual(failures, []);
+    return;
+  }
+  const x = pad.x + pad.width / 2,
+    y = pad.y + pad.height / 2;
+  await send("touchStart", x - 25, y);
+  await wait(870);
+  const left = await position();
+  check(left < w * 0.28, "sustained left");
+  await photo("left");
+  await send("touchMove", x + 25, y);
+  await wait(170);
+  check((await position()) > left + 8, "instant reversal");
+  await send("touchMove", x + pad.width, y - 64);
+  await wait(880);
+  check((await position()) > w * 0.72, "right held beyond button");
+  await photo("right");
+  await send("touchMove", x - 28, y);
+  await wait(235);
+  const mid = await position();
+  check(mid < w * 0.8, "turn while held");
+  await send(cdp ? "touchCancel" : "touchEnd");
+  await wait(110);
+  const stop = await position();
+  await wait(310);
+  check(Math.abs((await position()) - stop) < 2, "release does not drift");
+  const after = await view();
+  check(after.selected === -1 && after.progress === 0 && after.wrong === 1, "pad never answers");
+  assert.deepEqual(failures, []);
+}
+
 async function fly(b) {
   let [w, h] = initial;
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: !keys });
@@ -165,6 +261,12 @@ async function fly(b) {
     "missing introduction",
   );
   console.log("ok lesson");
+  if (process.env.PILOT === "precision") {
+    await precision(p, w, h, view, photo);
+    assert.deepEqual(errors, []);
+    console.log("ok precision");
+    return;
+  }
   if (process.env.PILOT === "steer") {
     await steer(p, w, h, view);
     assert.deepEqual(errors, []);

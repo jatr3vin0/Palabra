@@ -64,7 +64,12 @@ export class Mission implements Scene {
   targetTime = 0;
   radioAt = 0;
   callNo = 0;
+  readonly trackGrip = true;
   private dragging = false;
+  private leftStop = 0;
+  private rightStop = 1;
+  private axis: number | null = null;
+  private tapped = 0;
   private dragWidth = 0;
   private dragLandscape = false;
   private lastY = 0;
@@ -146,7 +151,7 @@ export class Mission implements Scene {
   }
   private ask() {
     this.change("supply");
-    this.steered = this.dragging;
+    this.steered = this.dragging || this.axis !== null;
     this.approach = this.dragging && this.lastY >= 0.59;
     this.selected = -1;
     this.callNo++;
@@ -252,6 +257,37 @@ export class Mission implements Scene {
       }
     }
   }
+  // The thumb control is independent of the finger choosing a picture.
+  // A hold has constant velocity and a release cancels the velocity immediately.
+  turn(axis: number | null) {
+    if (axis === null && this.axis === null) return;
+    if (this.axis === null && axis !== null) this.tapped = axis;
+    this.axis = axis;
+    this.steered = true;
+    if (this.phase === "landed" || this.selected >= 0) return;
+    // Even a tap entirely between frames moves a little. Never queue it over
+    // a correction, and never leave the previous steering destination active.
+    this.tx = this.x + (axis === null && !this.session?.correcting ? this.tapped * 0.04 : 0);
+    if (axis === null) this.tapped = 0;
+  }
+
+  // A wing stops at the screen edge before the finger does. Anchor the
+  // return stroke to the furthest point the finger actually reached and
+  // blend back to 1:1 by mid-screen. No invisible travel on a reversal.
+  private steerTo(x: number) {
+    const margin = this.flightEdge;
+    x = clamp(x, 0, 1);
+    if (x <= 0.5) {
+      this.rightStop = 1 - margin;
+      this.leftStop = Math.min(this.leftStop, x);
+      this.tx = margin + ((x - this.leftStop) * (0.5 - margin)) / (0.5 - this.leftStop);
+    } else {
+      this.leftStop = margin;
+      this.rightStop = Math.max(this.rightStop, x);
+      this.tx = 0.5 + ((x - 0.5) * (0.5 - margin)) / (this.rightStop - 0.5);
+    }
+  }
+
   // A radio call or pickup must never take ownership of a held finger.
   // Browser chrome can change height without turning the phone. Keep capture
   // there, but cancel on rotation, loss of capture, interruption or pause.
@@ -264,12 +300,14 @@ export class Mission implements Scene {
     const x = p.x / 720,
       y = p.y / 1000;
     this.dragging = true;
+    this.leftStop = this.flightEdge;
+    this.rightStop = 1 - this.flightEdge;
     this.dragWidth = this.panel.canvas.clientWidth;
     this.dragLandscape = this.dragWidth > this.panel.canvas.clientHeight;
     this.lastY = y;
     this.approach = y >= 0.59;
     this.steered = true;
-    this.tx = x;
+    this.steerTo(x);
     if (!this.round) this.ty = clamp(y - 0.075, 0.54, 0.86);
     else if (this.selected < 0) {
       const i = clamp(Math.round((x - 0.5) / this.span) + 1, 0, 2);
@@ -286,7 +324,7 @@ export class Mission implements Scene {
       y = p.y / 1000;
     const rising = y < this.lastY;
     this.lastY = y;
-    this.tx = x;
+    this.steerTo(x);
     if (!this.round) this.ty = clamp(y - 0.075, 0.54, 0.86);
     else if (this.selected < 0) {
       if (y >= 0.59) this.approach = true;
@@ -299,6 +337,7 @@ export class Mission implements Scene {
     }
   };
   up = () => {
+    if (this.session.correcting) this.tx = this.x;
     this.dragging = false;
     this.approach = false;
   };
@@ -538,7 +577,7 @@ export class Mission implements Scene {
         this.ty = this.gunRun ? 0.74 : this.py(this.selected) + (this.cargo === 1 ? 0.15 : 0);
         if (this.gunRun && this.targetTime === 0) {
           this.c.sfx("zapbig");
-          this.panel.fire(this, this.tx, this.py(this.selected), true);
+          this.panel.fire(this, this.px(this.selected), this.py(this.selected), true);
         }
         this.targetTime += dt;
       } else if (this.clock - this.radioAt > 4.85 && voicePhase() === "idle") this.repeat();
@@ -552,20 +591,23 @@ export class Mission implements Scene {
       this.landing = limit(this.age / 1.3);
     }
     const min = this.flightEdge;
-    // Keep the wings above the thumb pads, especially on a short landscape phone.
-    if (
-      !this.round &&
-      this.w.h < this.w.w &&
-      this.ty > 0.68 &&
-      (this.tx * this.w.w < this.craft * 0.38 + 130 || this.tx * this.w.w > this.w.w - 72 - this.craft * 0.36)
-    )
-      this.ty = Math.min(this.ty, 0.672);
+    const driving = this.axis !== null && (this.selected < 0 || this.gunRun) && this.phase !== "landed";
+    if (driving) {
+      this.tx = this.x + (this.axis ?? 0) * real * (0.86 + this.span);
+      this.tapped = 0;
+    }
+    // Keep the wings above both thumb controls without moving the pilot
+    // permanently upward after visiting the side of the screen.
+    const onLeft = this.tx * this.w.w < Math.min(178, Math.max(134, this.w.u * 0.39)) + 14 + this.craft * 0.42;
+    const onRight = this.tx * this.w.w > this.w.w - 102 - this.craft * 0.42;
+    const safeY = 1 - (Math.min(88, Math.max(60, this.w.u * 0.16)) + 15 + this.craft * 0.36) / this.w.h;
+    const flyY = onLeft || onRight ? Math.min(this.ty, Math.max(0.58, safeY)) : this.ty;
     this.tx = clamp(this.tx, min, 1 - min);
     // The plane follows the finger at the same rate even at beginner pace.
     const follow = this.dragging && this.phase !== "landed" ? real * 22 : dt * 12;
-    this.vx = (this.tx - this.x) * (1 - Math.exp(-follow));
+    this.vx = (this.tx - this.x) * (driving ? 1 : 1 - Math.exp(-follow));
     this.x += this.vx;
-    this.y += (this.ty - this.y) * (1 - Math.exp(-dt * 8));
+    this.y += (flyY - this.y) * (1 - Math.exp(-dt * 8));
     this.bank += (clamp((this.vx / Math.max(dt, 0.001)) * -0.53, -0.68, 0.68) - this.bank) * (1 - Math.exp(-dt * 8));
     if (this.selected >= 0 && this.targetTime > 0.38 && this.age > 0.76 && (voicePhase() === "idle" || this.age > 4.2))
       this.collect();

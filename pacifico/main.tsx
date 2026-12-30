@@ -15,6 +15,7 @@ import { primeVoice, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib
 import { preload, warmSounds } from "~/quest/sound";
 import { World } from "./world";
 import { Mission } from "./mission";
+import { Yoke } from "./yoke";
 import { Pic } from "~/quest/PicView";
 
 const game = GAME_BY_ID.aviones;
@@ -172,6 +173,7 @@ function App() {
         goal: s.goal,
         wrong: s.wrong,
         x: m.x,
+        planeX: w.project(w.plane, 0, 0, 0).x / w.w,
         y: m.y,
         span: m.span,
         roll: m.rolling,
@@ -259,6 +261,7 @@ function App() {
       <canvas id="controls" hidden={at !== "play"} ref={controls} />
       {at === "play" && !paused && (
         <>
+          <Yoke mission={mission} />
           <button className="metal pause" aria-label="Pausa" onClick={() => pause(true)}>
             <Icon id="pause" />
           </button>
