@@ -29,11 +29,14 @@ async function check(p,key){
   const k=key===667?26:25
   // First fires captured by roads.cjs on routes 26 and 27.
   const camp={k,n:10,t:k===26?60:153,left:2}
+  // The notice stands three and a half seconds. It is measured at every picture it is there: on a slow computer it had gone before the test looked once (30 Dec 2026).
+  await p.evaluate(()=>{window.__gold={looks:0,bad:[]};const look=()=>{const e=document.querySelector('[data-golden]'),b=e?.previousElementSibling;if(e&&b){const r=e.getBoundingClientRect(),q=b.getBoundingClientRect();__gold.looks++;if(!(r.width>0&&r.bottom<25&&r.left>=q.right&&r.right<=innerWidth))__gold.bad.push([r.left,r.right,r.bottom,q.right].map(Math.round))}requestAnimationFrame(look)};look()})
   await p.evaluate(([camp,k])=>{const q=__quest;q.closeAll();Object.assign(q.save(),{camp,route:k,basics:1});q.path(k)},[camp,k])
-  await el('[data-golden]').waitFor()
+  await p.waitForFunction(()=>__gold.looks>5,null,{timeout:24000})
   await p.waitForFunction(()=>!!window.__path?.run&&!__path.run.state().busy,null,{timeout:24000})
-  await wait(330);await shot('golden')
-  assert.ok(await el('[data-golden]').evaluate(e=>{const r=e.getBoundingClientRect();return r.bottom<25 && r.left>=e.previousElementSibling.getBoundingClientRect().right && r.right<=innerWidth}))
+  await shot('golden')
+  const gold=await p.evaluate(()=>__gold)
+  assert.ok(gold.looks>5,'the notice was seen '+gold.looks+' times');assert.deepEqual(gold.bad.slice(0,3),[])
   return
  }
  await p.evaluate(()=>__quest.fresh(1));await hub()

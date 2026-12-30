@@ -164,9 +164,10 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 - **239 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. They need new paintings.
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
-- **One stand-still of a test is not explained** (F-44): the backup test stood still once for 25 minutes on GitHub and never again in 19 repetitions. The other seven cases of the same run were right. The test now names the question that gets no answer.
+- **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind four others stood real faults (F-47, F-48, F-49, F-50), repaired.
+- **Speed is measured on computers without a graphics chip.** There the iPhone engine paints the games and the page after a game at 10 to 16 pictures a second, all alike; no page stands out any more. What a real iPhone does with it, only a real iPhone shows.
 - **When both stores of a phone refuse to write** and the app is closed in that very moment, what was earned since the last write is lost.
-- `sfx/sounds.bin` (the sound effects) needs another file name before a public release: the phone link hands a `.bin` only to the owner.
+- `sfx/sounds.bin` (the sound effects) reaches everybody on a web address of its own (Cloudflare); only the private phone link hands a `.bin` to nobody but the owner.
 
 ## 7. For the owner to decide
 

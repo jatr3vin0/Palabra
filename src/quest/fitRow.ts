@@ -24,10 +24,11 @@ export function useFitRow(): (el: HTMLDivElement | null) => void {
     // the row itself (the phone is turned, the "?" arrives) and its plates (the picture of the shield is loaded a moment later than the row is drawn)
     const again = () => { if (row.current === el) fit(el); }, offs = [el, ...Array.from(el.children)].map((e) => observeSize(e, again));
     el.addEventListener("load", again, true); // pictures inside
-    // Two things change the row from another part of the page: the screen gives it its place and size (`--h1-…` on .pal-display), and a notice ("¡Hora dorada!") steps into it. Both are told here before the
+    // Three things change the row from another part of the page: the screen gives it its place and size (class "pal-display" and `--h1-…` on .pal-shell; on a busy phone that comes AFTER the row, 30 Dec 2026), the "?" arrives, and a notice ("¡Hora dorada!") steps into it. All are told here before the
     // picture is painted. The size alone is only told a frame later, and while the first game loads that was a third of a second in which the row reached far over the edge (29 Dec 2026).
-    const came = typeof MutationObserver === "undefined" ? null : new MutationObserver(again), shell = el.closest(".pal-display");
-    came?.observe(el, { childList: true, subtree: true }); if (shell) came?.observe(shell, { attributes: true, attributeFilter: ["style"] });
+    const came = typeof MutationObserver === "undefined" ? null : new MutationObserver(again), shell = el.closest(".pal-shell");
+    came?.observe(el, { childList: true, subtree: true }); if (shell) came?.observe(shell, { attributes: true, attributeFilter: ["style", "class"] });
+    came?.observe(document.body, { childList: true, attributes: true, attributeFilter: ["data-screen"] }); // the "?" that takes a piece of the row, and the word "play" that gives the row its place
     stop.current = () => { offs.forEach((off) => off()); came?.disconnect(); el.removeEventListener("load", again, true); };
   }, []);
 }

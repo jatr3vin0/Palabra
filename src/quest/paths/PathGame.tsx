@@ -179,9 +179,17 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
   const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
   const steering = useRef<number | null>(null);
-  const stopAt = useRef(0), started = useRef(0);
+  /** How long the road itself has seen the finger, and the frame that counts it. A tap is measured in PICTURES of the road, not by the clock: a phone that paints nothing for half a second let the tap end
+      before the road had looked at it (30 Dec 2026; check: scripts/inspect/slow-tap.cjs). One picture counts 85 ms at most, as in the road's own clock. */
+  const stopAt = useRef(0), started = useRef(0), shown = useRef(0), watch = useRef(0);
+  const frames = (each: (ms: number) => boolean, at: { current: number }) => {
+    let last = performance.now();
+    const next = () => { const now = performance.now(), ms = Math.min(85, now - last); last = now; at.current = 0; if (each(ms)) at.current = requestAnimationFrame(next); };
+    window.cancelAnimationFrame(at.current); at.current = requestAnimationFrame(next);
+  };
+  const stopAfter = (ms: number) => frames((dt) => { ms -= dt; if (ms <= 0) run.current?.steer(null); return ms > 0; }, stopAt);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
-    if (down) { window.clearTimeout(stopAt.current); stopAt.current = 0; steering.current = e.pointerId; started.current = performance.now(); }
+    if (down) { window.cancelAnimationFrame(stopAt.current); stopAt.current = 0; steering.current = e.pointerId; started.current = performance.now(); shown.current = 0; frames((ms) => (shown.current += ms) < 1000, watch); }
     else if (steering.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
@@ -193,15 +201,15 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
   const lift = (e?: React.PointerEvent<HTMLDivElement>) => {
     if (e && steering.current !== e.pointerId) return;
     steering.current = null; setZone(null); release("left"); release("right");
-    window.clearTimeout(stopAt.current);
-    stopAt.current = 0;
+    window.cancelAnimationFrame(stopAt.current); window.cancelAnimationFrame(watch.current);
+    stopAt.current = watch.current = 0;
     // Keep a tap long enough for a visible step. A held thumb, cancellation,
     // blur or change into a question always releases immediately.
     const age = performance.now() - started.current;
-    const rest = e?.type === "pointerup" && age < 160 && zones === 3 && !st?.portal ? 420 - age : 0;
+    const rest = e?.type === "pointerup" && shown.current < 160 && zones === 3 && !st?.portal ? 420 - shown.current : 0;
     if (e?.type === "pointerup" && st?.picking && zone !== null && age < 100)
       run.current?.steer(zone ? 1 : -1);
-    if (rest > 0) stopAt.current = window.setTimeout(() => run.current?.steer(null), rest);
+    if (rest > 0) stopAfter(rest);
     else run.current?.steer(null);
   };
   // An interrupted iPhone gesture may never deliver pointerup to the pad.
@@ -227,9 +235,8 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
         notifyUserGesture();
         if (st?.picking || st?.portal) run.current?.steer(zones === 3 ? i-1 : i ? 1 : -1);
         else if (zones === 3) {
-          window.clearTimeout(stopAt.current);
           run.current?.steer(i-1);
-          stopAt.current = window.setTimeout(() => run.current?.steer(null), 420);
+          stopAfter(420);
         } else pulse(i ? "right" : "left");
       }}
       className={`relative flex h-full min-w-0 flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>

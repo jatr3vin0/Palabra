@@ -9,7 +9,14 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "speeds|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENGINES=webkit timeout 900 node scripts/inspect/result-speed.cjs; kill %1; true"
+          - "all-a|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "all-b|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "all-c|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "some-d|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "some-e|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "some-f|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "some-g|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "webkit|node quality/run.mjs full --only 'slow-tap,hud-first,train-cue,wire-retry,w3-golden,w3-movement,w2-notices' --lanes 2; cat .quality/runs/*/slow-tap/output.txt; cat .quality/runs/*/hud-first/output.txt; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

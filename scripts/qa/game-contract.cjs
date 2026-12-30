@@ -85,7 +85,8 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
   const pool = window.packs?.[pack];
   const proto = window.sessionPrototype ?? Object.getPrototypeOf(q.session());
   const round = proto.round;
-  let target,
+  let target, fixed = 0,
+    asked, // the word itself: a game may seat its answers anew right after the question ("derecha" to the right), then the number changes and the word does not
     choices = 0,
     rounds = 0,
     options;
@@ -121,6 +122,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       [r.options[i], r.options[slot]] = [r.options[slot], r.options[i]];
     }
     if (sameSocket) {
+      if (r.sides) fixed++; // "derecha" lies on this board: it keeps its own side, so this question may be answered on the same spot a third time
       // Worst possible shuffle for the extra fixed-station probes. Preserve
       // the engine's target and distractors, only change the incoming order.
       const i = r.options.indexOf(r.target);
@@ -129,6 +131,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     options = r.options;
     heard = [];
     target = r.options.indexOf(r.target);
+    asked = r.target;
     choices = r.options.length;
     rounds++;
     return r;
@@ -183,6 +186,8 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     const debug = () => scene.dbg();
     const draw = () => {
       if (inspectObjects) window.objectFrame();
+      const k = engine.scale * engine.dpr;
+      engine.g.setTransform(k, 0, 0, k, 0, 0); // as the engine does before every picture: without it a board held sideways grew with every picture, up to 74,000 points wide (30 Dec 2026)
       scene.draw(engine.g);
       if (inspectObjects) window.objectPainted();
     };
@@ -344,10 +349,10 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     let snakeMove = -1, paintedRound = -1;
     const blind = test === "C",
       wrong = test === "D";
-    const pick = () => window.family ? window.family.pick(target, options, c) : (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target);
+    const pick = () => { const seat = options?.indexOf(asked) ?? -1; if (!window.family && seat >= 0) target = seat; return window.family ? window.family.pick(target, options, c) : (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target); };
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
-    for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
+    for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * (window.family ? 480 : 300)); frames++) { // (a player who errs a lot, in full armor, is still playing after five minutes and not stuck)
       if (!realtime && c.correcting) {
         if (captureMiss) {
           draw();
@@ -1274,7 +1279,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       : controller
       ? actions > 0 && win && c.over && c.progress >= c.goal && c.wrong === 0
       : blind
-        ? !win && rounds > 0 && frames > 0 && (!sameSocket || (c.correct <= 2 && penalties > 0))
+        ? !win && rounds > 0 && frames > 0 && (!sameSocket || (c.correct <= 2 + fixed && penalties > 0))
         : wrong
           ? !win && c.over && penalties > 0 && c.progress === 0
           : win && c.over && c.progress >= c.goal && c.progress === c.correct && c.wrong === 0;

@@ -1,5 +1,6 @@
 import { vista } from "./distance";
 import { stage } from "../stage";
+import { placed } from "../draw";
 import { art, fill as boxed, floor } from "./paint";
 import { surround } from "../stage";
 import { navigate, reading } from "./listening";
@@ -199,6 +200,7 @@ export function depot(c: GameCtx, radio = false) {
   let sockets: number[] = [],
     energy = 0,
     fuses = 0,
+    shorts = 0,
     wired = 0,
     job: number[] = [],
     cable = -1,
@@ -229,7 +231,8 @@ export function depot(c: GameCtx, radio = false) {
     const clockwise = [0, 1, 3, 2];
     sockets.sort((a, b) => clockwise[a] - clockwise[b]);
     offset = 0;
-    while (offset < sockets.length - 1 &&
+    if (call.sides) sockets = placed(sockets, (d) => X(s.m + delta[d]), (d) => Y(s.m + delta[d]), call.options.map((w) => w.es)); // "derecha" hangs on his right hand, "arriba" over his head
+    else while (offset < sockets.length - 1 &&
         ((slotRun >= 2 && wanted() === previousSlot) ||
          (sideRun >= 2 && sockets[wanted()] === previousSide))) offset++;
     const slot = wanted();
@@ -257,8 +260,11 @@ export function depot(c: GameCtx, radio = false) {
       c.sfx("power", { vol: 0.55 });
     }
     if (!ok) {
-      fuses++;
-      c.goal++; // answer publishes the new total with the penalty
+      if (shorts < Math.min(6, liftGoal / 2)) { // Every mistake is a short that has to be repaired, but six at most, and never more than half the level: a child in full armor who guessed a lot was asked for 28 answers where 14 were announced (30 Dec 2026).
+        shorts++;
+        fuses++;
+        c.goal++; // answer publishes the new total with the penalty
+      }
     }
     c.answer(ok, X(cable), Y(cable));
     call = undefined;

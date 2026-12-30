@@ -149,7 +149,7 @@ export function kitchen(c: GameCtx, radio = false) {
     call = c.round(3);
     const index = call.options.indexOf(call.target);
     // Move the entire ticket, including its hit area, after two pulls on one chute.
-    if (index === last && consecutive >= 2) {
+    if (!call.sides && index === last && consecutive >= 2) {
       const other = (index + 1 + (earned % 2)) % 3;
       [plates[index], plates[other]] = [plates[other], plates[index]];
     }

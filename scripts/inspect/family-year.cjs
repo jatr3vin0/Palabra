@@ -160,7 +160,7 @@ async function family(phone, days, from) {
     let r; try { r = g.id.startsWith("examen_") ? await p.evaluate(exam, leave) : await p.evaluate(([n]) => { window.fam.open = () => {}; window.family.done(n); }, [leave]).then(() => p.evaluate(play, { id: g.id, level: g.level, test: "A", fresh: true })); }
     catch (e) { r = { error: e.message.replace(/^page.evaluate: /, "").split("\n")[0].slice(0, 260) }; await fault(`game ${g.id}: ${r.error}`, { level: g.level, prompts: process.env.DRILL ? await quiet(() => window.prompts?.slice(-8)) : undefined }); }
     await quiet(() => { const e = __quest.engine; if (__quest.session()) { e.raf = 0; e.start(); } });
-    if (!r.error && !r.left && !r.ended) await fault(`game ${g.id} level ${g.level} does not end in five minutes`, r);
+    if (!r.error && !r.left && !r.ended) await fault(`game ${g.id} level ${g.level} does not end in eight minutes`, r);
     await run(r.left || r.error ? 300 : 4200); if (r.error) await home(P); return { ...g, ...r, state: undefined };
   }
   async function onRoad(P) {

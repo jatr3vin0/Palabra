@@ -1310,7 +1310,7 @@ function puzzle(v: Variant): GameDef {
           railFocus = false;
           // A charge powers two drops. After two in the same socket,
           // route the next charge elsewhere, even if a mistake intervenes.
-          railShift = run >= 2 && rd.options.indexOf(rd.target) === previousPort ? 1 + ri(2) : 0;
+          railShift = !rd.sides && run >= 2 && rd.options.indexOf(rd.target) === previousPort ? 1 + ri(2) : 0;
         }
       }
       const spawn = () => {

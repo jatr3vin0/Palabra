@@ -56,6 +56,12 @@ export function sidedSpots<T>(spots: T[], x: (t: T) => number, es: string[], tal
   }
   return r;
 }
+/** Answers that lie about in both ways (a board, a maze, two shelves): "derecha" furthest to the right, "izquierda" furthest to the left, and "sube" highest, "baja" lowest of the others. */
+export function placed<T>(spots: T[], x: (t: T) => number, y: (t: T) => number, es: string[]): T[] {
+  const r = sidedSpots(spots, x, es), free = es.map((_, i) => i).filter((i) => i < r.length && !isSide(es[i]));
+  sidedSpots(free.map((i) => r[i]), y, free.map((i) => es[i]), true).forEach((t, k) => { r[free[k]] = t; });
+  return r;
+}
 export function shuffle<T>(a: T[]): T[] {
   const r = [...a];
   for (let i = r.length - 1; i > 0; i--) {

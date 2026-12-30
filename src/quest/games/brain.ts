@@ -3,7 +3,7 @@ import { actor } from "./field";
 import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
-import { person, pilgrimLook, card, clamp, isNumber, rr, shuffle, sided, txt } from "../draw";
+import { person, pilgrimLook, card, clamp, isNumber, isSide, placed, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S, byEar } from "../store";
 import type { Word } from "../words";
@@ -557,14 +557,16 @@ export const conecta: GameDef = mission({
       ctx.setPrompt({ say: w.es, sub: byEar(w.id) ? w.es : rd.options.some(isNumber) ? `🎧  ${w.es}` : `🎧${request + 1}  ${w.es}` });
       ctx.say(w.es);
     }
+    const turns = (w: { es: string }) => isSide(w.es) || isSide(w.es, true); // "derecha", "arriba"
     function start() {
       show = 0; // whatever was shown belongs to the last board: a new board never starts with its answers drawn
       rd = ctx.round(level >= 6 ? 5 : links, { speak: false });
-      // A fifth decoy may never take the actual target off the playable board.
-      // Beside a direction it changes with its next neighbour: "derecha" stays right of "izquierda".
-      if (rd.options.indexOf(rd.target) === 4) {
-        const options = rd.options.slice(), to = rd.sides ? 3 : 0;
-        [options[to], options[4]] = [options[4], options[to]];
+      // A fifth decoy may never take the actual target off the playable board, nor a word that has a side of its own ("derecha").
+      if (rd.options.length > 4 && (rd.options[4] === rd.target || turns(rd.options[4]))) {
+        const options = rd.options.slice();
+        let to = options.findIndex((w, k) => k < 4 && w !== rd.target && !turns(w));
+        if (to < 0 && options[4] === rd.target) to = 0; // four directions and one other word: the word that is asked for comes first
+        if (to >= 0) [options[to], options[4]] = [options[4], options[to]];
         rd = { ...rd, options };
       }
       request = rd.options.indexOf(rd.target);
@@ -631,12 +633,18 @@ export const conecta: GameDef = mission({
         for (const j of barriers) owner[j] = -2;
       }
       repair = level >= 7 && board % 2 === 1;
-      decoy = rd.options.length > 4 ? (barriers.values().next().value ?? -1) : -1;
+      // The wires end wherever the streets lead them. So the streets are dealt to the words, not the words to the streets: "derecha" gets the one that ends furthest to the right.
+      let cuts = Array.from({ length: links }, (_, i) => order.slice(Math.floor((i * order.length) / links), Math.floor(((i + 1) * order.length) / links)));
+      if (rd.sides) cuts = placed(cuts, (a) => X(last(a)), (a) => Y(last(a)), rd.options.slice(0, links).map((w) => w.es));
+      // The fifth picture beyond "derecha", or itself a "derecha" that is not the last on the right: then this board has four.
+      const beyond = (w: { es: string }, x: number, y: number) => isSide(w.es) * x > 0 || isSide(w.es, true) * y > 0;
+      const past = (j: number) => cuts.some((a, i) => beyond(rd.options[i], X(j) - X(last(a)), Y(j) - Y(last(a))) || beyond(rd.options[4], X(last(a)) - X(j), Y(last(a)) - Y(j)));
+      decoy = rd.options.length > 4 ? ([...barriers].find((j) => !past(j)) ?? -1) : -1;
 
       paths = [];
       route = [];
       for (let i = 0; i < links; i++) {
-        const a = order.slice(Math.floor((i * order.length) / links), Math.floor(((i + 1) * order.length) / links));
+        const a = cuts[i];
         if (level >= 3 && a.length > 3) valves.set(a[2], a[1]);
         if (level >= 4) stops.add(a[a.length - 2]);
         if (level >= 8) stops.add(a[1]);
@@ -1898,8 +1906,8 @@ export const bandejas: GameDef = mission({
       wave = { ...round, options };
       firstCustomer = options.indexOf(round.target);
       // Which plate lies where. A direction keeps its own side of the counter (sides.cjs).
-      const place = sided(shuffle(options.map((_, i) => i)), i => options[i].es, options.length === 5 && level !== 8 ? 3 : 2);
-      order.splice(0, order.length, ...options.map((_, i) => place.indexOf(i)));
+      order.splice(0, order.length, ...shuffle(options.map((_, i) => i)));
+      order.splice(0, order.length, ...placed(order, laneX, k => Number(lower(k)), options.map(w => w.es)));
       for (let i = 0; i < 3; i++) {
         qty[i] = level === 1 || inspector || isNumber(options[i]) /* "cuatro ×2" is two numbers at once */ ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
         timer[i] = 1;

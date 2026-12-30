@@ -30,7 +30,7 @@ git log --first-parent --oneline cb5114313..<version>   in the order in which it
 
 | Change | Files | What could be wrong with it |
 |---|---|---|
-| "derecha" always stands on the right, "izquierda" on the left, "arriba" and "sube" above | `draw.ts` (`sided`, `sidedSpots`), about 20 files in `games/`, `paths/link.ts`, `Meet.tsx` | The place gives the answer away for these few words (wanted: here the place IS the meaning). It broke Conecta once (F-37); another game could have a place that cannot be asked for |
+| "derecha" always stands on the right, "izquierda" on the left, "arriba" and "sube" above | `draw.ts` (`sided`, `sidedSpots`, `placed`), about 25 files in `games/`, `paths/link.ts`, `Meet.tsx` | The place gives the answer away for these few words (wanted: here the place IS the meaning). It broke Conecta once (F-37); another game could have a place that cannot be asked for |
 | No second number beside a number word | `clash.ts`, `draw.ts` `isNumber`, `games/brain.ts` | Too few wrong answers left on a board with many numbers |
 | The phone fetches ahead what the next stops need without signal | `ahead.ts`, `lesson.ts` (`longWaiting`, `trainAhead`) | Fetches more than before; a very slow or metered line |
 | An empty road file is noticed and asked for again | `paths/link.ts` | Waiting too long, or asking for ever |
@@ -66,7 +66,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 | Claim | Proof | How to attack it |
 |---|---|---|
 | Every finding of the seven others has a verdict | `docs/final-review/register.tsv` (number, who, weight, verdict, proof), counted by `python3 scripts/final/register.py` | Take 20 lines by lot, look for the complaint in the game itself, not in my text |
-| My own findings | `docs/final-review/own.tsv` (F-01 to F-44) | Put the fault back in, see whether the named check turns red |
+| My own findings | `docs/final-review/own.tsv` (F-01 to F-50) | Put the fault back in, see whether the named check turns red |
 | No old fault can come back unseen | `quality/bugs.tsv`: each kind of fault and the check that watches over it | The same: put it back |
 | Saves, restoring, interruptions, two windows | `docs/final-review/A-FIFTH-PASS.md`, `docs/ENGINEERING-A.md`; `node scripts/final/restore-road.mjs` | Kill the browser at moments I did not choose; full storage; private window; clock set back |
 | All 550 levels and 40 roads can be won, both ways | checks `game-<name>-p`, `game-<name>-l`, `road-*` | My player knows the answers. Play with your own hands, with wrong answers, slowly |
@@ -83,7 +83,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 3. **Meanings and sentences** were read by machines and by me, not by a teacher of Mexican Spanish.
 4. **Pictures** were looked at by me at card size. 239 are right but could be clearer (`docs/FINAL-ASSETS.md`).
 5. **My simulated children are my own idea of children.** Forgetting and errors in `sim-family.ts` are assumptions. They show that the engine does not stand still, not how much a child really learns.
-6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Three times a real fault was hiding there (F-38, F-40, F-42). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
+6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Six times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
 7. **I judged my own repairs.** Section 2 has had no second pair of eyes.
 
 ## 6. What is open

@@ -6,7 +6,7 @@ import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
-import { clamp } from "../draw";
+import { clamp, placed } from "../draw";
 import { line, oval, slab, ring, retain, type G } from "./field";
 function label(g: G, s: string, x: number, y: number, n = 28, color = "#fff") {
   g.textAlign = "center";
@@ -255,6 +255,7 @@ export function descent(c: GameCtx, radio = false) {
         start = (start + 1) % n;
       }
       for (let i = 0; i < 3; i++) ports[i] = (start + Math.floor((i * n) / 3)) % n;
+      ports.splice(0, 3, ...placed(ports, (k) => socket(k).x, (k) => socket(k).y, vent.options.map((w) => w.es))); // "derecha" in the opening furthest to the right, "arriba" in the highest
     }
     if (!vent) return;
     wait += dt;

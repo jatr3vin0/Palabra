@@ -133,7 +133,7 @@ export function frost(c: GameCtx, radio = false) {
     boxes.length = 0;
     for (const x of [bar.left + 78, (bar.left + bar.right) / 2, bar.right - 78]) boxes.push({ x, y: bar.y - 36 });
     post = supply.options.indexOf(supply.target);
-    if (post === lastPost && run >= 2) {
+    if (!supply.sides && post === lastPost && run >= 2) {
       const other = (post + 1 + Math.floor(Math.random() * 2)) % 3;
       [boxes[post], boxes[other]] = [boxes[other], boxes[post]];
       post = other;

@@ -10,7 +10,7 @@ const size = V === "l" ? { width: 741, height: 323 } : { width: 393, height: 750
   await p.goto(U); await p.waitForFunction(() => window.__quest); await p.waitForTimeout(800);
   const games = process.argv.slice(2).length ? process.argv.slice(2) : await p.evaluate(() => __quest.games.filter((g) => !/^(examen|exam)/.test(g) && !["frases", "aventura", "parejas"].includes(g))); let bad = 0, boards = 0; const blind = [];
   for (const g of games) { const all = { boards: 0, wrong: 0, how: "" };
-    for (let time = 0; time < 3; time++) { // twice the first question, once a longer play (the games that turn their plates do it after two right answers in one place)
+    for (let time = 0; time < 3 || (!all.boards && time < 9); time++) { // on a slow computer five seconds can be too short to see one board (30 Dec 2026, Selva, 1 of 13): then it looks again, up to nine times. Twice the first question, once a longer play (the games that turn their plates do it after two right answers in one place)
       const r = await p.evaluate(async ({ g, L, SEC, time, up }) => {
         const q = __quest; q.closeAll(); q.fresh(0); const words = [...(up ? ["sube", "baja"] : ["derecha", "izquierda"]), "salta", "casa", "pan", ...(time ? [] : ["agua", "perro"])].map((es) => q.words.find((w) => w.es === es)); for (const w of words) for (let i = 0; i < 3; i++) q.study(w.id);
         q.launch(g, words, undefined, L, true, true, q.backpack(words, 14)); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); for (let i = 0; i < 60 && !q.session(); i++) await wait(100);
