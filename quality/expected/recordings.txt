@@ -1340,6 +1340,7 @@ narrator|Dónalas al viajero.
 narrator|Echa el cerrojo.
 narrator|Echa el polvo en la marca.
 narrator|Echa una mirada a tu alrededor.
+narrator|Editar
 narrator|Efectos
 narrator|Ejercita la memoria. Espera en el libro.
 narrator|El
@@ -2015,6 +2016,7 @@ narrator|Elige el carro caro.
 narrator|Elige el color azul.
 narrator|Elige el futuro. Centro paseo, derecha carrera.
 narrator|Elige el tres.
+narrator|Elige tu animal
 narrator|Elige un juego y un tema. Gana tres estrellas.
 narrator|Elige un regalo.
 narrator|Elige un sello.

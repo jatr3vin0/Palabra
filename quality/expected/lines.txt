@@ -1151,6 +1151,7 @@ Dónalas al viajero.
 Echa el cerrojo.
 Echa el polvo en la marca.
 Echa una mirada a tu alrededor.
+Editar
 Ejercita la memoria. Espera en el libro.
 El
 El Ahorcado Amable
@@ -1769,6 +1770,7 @@ Elige el carro caro.
 Elige el color azul.
 Elige el futuro. Centro paseo, derecha carrera.
 Elige el tres.
+Elige tu animal
 Elige un juego y un tema. Gana tres estrellas.
 Elige un regalo.
 Elige un sello.
