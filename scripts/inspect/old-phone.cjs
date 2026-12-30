@@ -48,5 +48,5 @@ const PAGES = ["hub", "world 1", "world 20", "world 40", "missions", "bakery", "
       const w = await fine(), empty = KIND !== "pages" && (!on || paint < 6); say(!w && !empty, name, w || (empty ? `nothing is painted (${paint})` : KIND === "games" ? `${right} right` : ""));
     }
   }
-  console.log(`old-phone ${KIND}: ${n} looks, ${bad} faults`); await b.close(); process.exit(bad ? 1 : 0);
+  console.log(`old-phone ${KIND}: ${n} looks, ${bad} faults`); await Promise.race([b.close(), wait(8000)]); /* the old browser forgets to close now and then: 28 of 28 right, and then nothing for 20 minutes */ process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log("BAD  stopped: " + e.message.slice(0, 400)); process.exit(1); });

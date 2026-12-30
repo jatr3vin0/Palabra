@@ -33,7 +33,7 @@ const MOST = 150e6;
 export function trimArt(): void {
   let n = 0; for (const m of [pics, before]) for (const im of m.values()) if (im) n += im.naturalWidth * im.naturalHeight * 4;
   if (n < MOST) return;
-  before = pics; pics = new Map(); grounds.clear(); farther.clear(); for (const [p, im] of before) if (!im) { before.delete(p); pics.set(p, im); }
+  before = pics; pics = new Map(); dropSheets(); for (const [p, im] of before) if (!im) { before.delete(p); pics.set(p, im); }
 }
 /** How many paintings are on their way right now. */
 export const artComing = (): number => { let n = 0; for (const [p, im] of pics) if (!im && !quiet.has(p)) n++; return n; };
@@ -74,32 +74,71 @@ export function drawBg(g: CanvasRenderingContext2D, name: string, x: number, y: 
  * piece of a road has a pattern lying differently, and an iPhone 7 prepares the whole picture (1280 x 1280) anew for each of them, 400 to 700 times for one frame: "it would move one frame at a time".
  */
 export const SHEET = 1280;
-const grounds = new Map<string, HTMLCanvasElement>();
+/**
+ * The light of a place is mixed into its ground ONCE, not laid over the whole glass in every picture: the painting, a colour over it (`over`, `much` 0..1), the haze (0..1 = how far it has become its one colour) and the light that
+ * falls on it (multiplied, as light does). Road 18 stood at 20 pictures a second on an iPhone 7, sharp or not, while road 1 ran at 47 (the owner's photo, 30 Dec 2026). Such a name goes wherever the name of a ground goes.
+ */
+export const groundIn = (name: string, light = "", over = "", much = 0, haze = 0): string => (light || (over && much) || haze ? [name, light, over && much ? over : "", over ? much : 0, haze].join("~") : name);
+type Ink = [r: number, g: number, b: number];
+/** "#rrggbb", "#rrggbbaa" or "rgb(r,g,b)" as numbers (null = something else). */
+export function inkOf(col: string): [...Ink, a: number] | null {
+  const h = /^#([\da-f]{6})([\da-f]{2})?$/i.exec(col); if (h) { const v = parseInt(h[1], 16); return [v >> 16, (v >> 8) & 255, v & 255, h[2] ? parseInt(h[2], 16) / 255 : 1]; }
+  const q = /^rgb\(([\d.]+), ?([\d.]+), ?([\d.]+)\)$/.exec(col); return q ? [+q[1], +q[2], +q[3], 1] : null;
+}
+const means = new Map<string, Ink>();
+/** The one colour a ground has when it is far away, in its own light. */
+export function groundMean(name: string, light = ""): Ink {
+  let m = means.get(name);
+  if (!m) { const im = artPic(`bg/ter-${name}`); if (!im) return [136, 136, 136]; const c = document.createElement("canvas"); c.width = c.height = 1; const q = c.getContext("2d", { willReadFrequently: true })!; q.drawImage(im, 0, 0, 1, 1); const d = q.getImageData(0, 0, 1, 1).data; means.set(name, (m = [d[0], d[1], d[2]])); }
+  const l = light && inkOf(light); return l ? [(m[0] * l[0]) / 255, (m[1] * l[1]) / 255, (m[2] * l[2]) / 255] : m;
+}
+function mix(q: CanvasRenderingContext2D, name: string, light: string, over: string, much: number, haze: number): void {
+  const { width: w, height: h } = q.canvas, wash = (col: string, a: number, how: GlobalCompositeOperation = "source-over") => { q.globalCompositeOperation = how; q.globalAlpha = a; q.fillStyle = col; q.fillRect(0, 0, w, h); };
+  q.setTransform(1, 0, 0, 1, 0, 0); if (over && much) wash(over, much); if (haze) wash(`rgb(${groundMean(name).join()})`, haze); if (light) wash(light, 1, "multiply"); q.globalAlpha = 1; q.globalCompositeOperation = "source-over";
+}
+/** Sheets are big (6.5 MB): when a new one is made, those that nobody has looked at for a while go. */
+const grounds = new Map<string, { c: HTMLCanvasElement; at: number }>(), farther = new Map<string, { c: HTMLCanvasElement; at: number }>(), REST = 6000;
+function keepSheet(all: typeof grounds, key: string, c: HTMLCanvasElement): HTMLCanvasElement {
+  const now = performance.now(); for (const m of [grounds, farther]) for (const [k, v] of m) if (now - v.at > REST) { v.c.width = v.c.height = 0; m.delete(k); }
+  all.set(key, { c, at: now }); return c;
+}
+/** Another road begins: the sheets of the last one go at once (an iPhone 7 has 2 GB for everything). */
+export function dropSheets(): void { for (const m of [grounds, farther]) { for (const v of m.values()) v.c.width = v.c.height = 0; m.clear(); } }
+const sheet = (all: typeof grounds, key: string): HTMLCanvasElement | undefined => { const v = all.get(key); if (v) v.at = performance.now(); return v?.c; };
 function groundSheet(name: string): HTMLCanvasElement | null {
-  const have = grounds.get(name); if (have) return have;
-  const im = artPic(`bg/ter-${name}`); if (!im) return null;
+  const have = sheet(grounds, name); if (have) return have;
+  const [own, light, over, much] = name.split("~"), im = artPic(`bg/ter-${own}`); if (!im) return null;
   const n = SHEET / 2, c = document.createElement("canvas"); c.width = c.height = SHEET; const q = c.getContext("2d")!;
   for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? SHEET : 0, sy < 0 ? SHEET : 0); q.drawImage(im, 0, 0, n, n); }
-  grounds.set(name, c); return c;
+  if (light || over) mix(q, own, light, over, +much, 0); return keepSheet(grounds, name, c);
 }
 /** Is this ground here already? (Asking fetches it.) */
-export const groundReady = (name: string): boolean => !!groundSheet(name);
-/** The same ground for far away: `far` times smaller (2, 4, 8 ..), so that one small picture holds many repeats: few pieces, and no flicker of tiny stones. */
-const farther = new Map<string, HTMLCanvasElement>();
+export const groundReady = (name: string): boolean => !!artPic(`bg/ter-${name.split("~")[0]}`);
+/** The same ground for far away: `far` times smaller (2, 4, 8 ..), so that one small picture holds many repeats: few pieces, and no flicker of tiny stones. In the haze only strips of it are needed: one repeat high. */
 function farSheet(name: string, far: number): HTMLCanvasElement | null {
-  const key = `${name} ${far}`, have = farther.get(key); if (have) return have; const s = far === 2 ? groundSheet(name) : farSheet(name, far / 2); if (!s) return null;
-  const n = SHEET / 2, c = document.createElement("canvas"); c.width = c.height = n; const q = c.getContext("2d")!, w = far === 2 ? n : n / 2; for (let x = 0; x < n; x += w) for (let y = 0; y < n; y += w) q.drawImage(s, x, y, w, w); farther.set(key, c); return c;
+  const key = `${name} ${far}`, have = sheet(farther, key); if (have) return have; const [own, light, over, much, haze] = name.split("~"), n = SHEET / 2;
+  if (+haze) {
+    const im = artPic(`bg/ter-${own}`); if (!im) return null; let s: CanvasImageSource = im, w = n; const one = n / far; // halved again and again: in one jump the stones would be torn
+    while (w > one) { w /= 2; const d = document.createElement("canvas"); d.width = d.height = w; d.getContext("2d")!.drawImage(s, 0, 0, w, w); s = d; }
+    const c = document.createElement("canvas"); c.width = n; c.height = 2 * one; const q = c.getContext("2d")!;
+    for (let x = 0; x < far; x++) for (const y of [0, 1]) { q.setTransform(x & 1 ? -1 : 1, 0, 0, y ? -1 : 1, (x + (x & 1)) * one, y * 2 * one); q.drawImage(s, 0, 0, one, one); }
+    mix(q, own, light, over, +much, +haze); return keepSheet(farther, key, c);
+  }
+  const s = far === 2 ? groundSheet(name) : farSheet(name, far / 2); if (!s) return null;
+  const c = document.createElement("canvas"); c.width = c.height = n; const q = c.getContext("2d")!, w = far === 2 ? n : n / 2; for (let x = 0; x < n; x += w) for (let y = 0; y < n; y += w) q.drawImage(s, x, y, w, w); return keepSheet(farther, key, c);
 }
+/** In the haze the painting is soft: from its near end on half of its dots are enough, later a quarter. */
+const hazy = (name: string): number => { const h = +(name.split("~")[4] ?? 0); return !h ? 1 : h < 0.25 ? 2 : 4; };
 /** Lays the part u0..u1, v0..v1 of the endless ground through the matrix (a b c d e f): a piece with straight, parallel sides. */
 export function layGround(g: CanvasRenderingContext2D, name: string, a: number, b: number, c: number, d: number, e: number, f: number, u0: number, v0: number, u1: number, v1: number): boolean {
-  const near = groundSheet(name); if (!near) return false; if (!(u1 > u0 && v1 > v0)) return true;
-  let far = 1; if (u1 - u0 > SHEET) { const m = g.getTransform(), small = Math.hypot(m.a * a + m.c * b, m.b * a + m.d * b); while (far < 32 && small * far < 0.5) far *= 2; } // points of the canvas for one unit of the ground
+  if (!groundReady(name)) return false; if (!(u1 > u0 && v1 > v0)) return true;
+  let far = hazy(name); const veiled = far > 1; if (u1 - u0 > SHEET) { const m = g.getTransform(), small = Math.hypot(m.a * a + m.c * b, m.b * a + m.d * b); while (far < 32 && small * far < 0.5) far *= 2; } // points of the canvas for one unit of the ground
   if (far > 1) { a *= far; b *= far; c *= far; d *= far; u0 /= far; u1 /= far; v0 /= far; v1 /= far; }
-  const s = far > 1 ? farSheet(name, far)! : near, P = far > 1 ? SHEET / 2 : SHEET, hx = 0.7 / Math.max(1e-6, Math.hypot(a, b)), hy = 0.7 / Math.max(1e-6, Math.hypot(c, d)); // where two repeats meet, the first reaches a hair under the second
+  const s = (far > 1 ? farSheet(name, far) : groundSheet(name))!, P = far > 1 ? SHEET / 2 : SHEET, Q = veiled ? SHEET / far : P, hx = 0.7 / Math.max(1e-6, Math.hypot(a, b)), hy = 0.7 / Math.max(1e-6, Math.hypot(c, d)); // where two repeats meet, the first reaches a hair under the second
   g.save(); g.transform(a, b, c, d, e, f);
-  for (let j = Math.floor(v0 / P); j * P < v1; j++) for (let i = Math.floor(u0 / P); i * P < u1; i++) {
-    const x0 = Math.max(u0, i * P), y0 = Math.max(v0, j * P), x1 = Math.min(u1, (i + 1) * P), y1 = Math.min(v1, (j + 1) * P); if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3) continue;
-    g.drawImage(s, x0 - i * P, y0 - j * P, x1 - x0, y1 - y0, x0, y0, x1 - x0 + Math.min(hx, u1 - x1), y1 - y0 + Math.min(hy, v1 - y1)); // (never beyond the piece itself: it was a hair of grass across the road)
+  for (let j = Math.floor(v0 / Q); j * Q < v1; j++) for (let i = Math.floor(u0 / P); i * P < u1; i++) {
+    const x0 = Math.max(u0, i * P), y0 = Math.max(v0, j * Q), x1 = Math.min(u1, (i + 1) * P), y1 = Math.min(v1, (j + 1) * Q); if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3) continue;
+    g.drawImage(s, x0 - i * P, y0 - j * Q, x1 - x0, y1 - y0, x0, y0, x1 - x0 + Math.min(hx, u1 - x1), y1 - y0 + Math.min(hy, v1 - y1)); // (never beyond the piece itself: it was a hair of grass across the road)
   }
   g.restore(); return true;
 }
@@ -109,10 +148,10 @@ export function layGround(g: CanvasRenderingContext2D, name: string, a: number, 
  * the seam, no row below `bottom`.
  */
 export function layRows(g: CanvasRenderingContext2D, name: string, far: { x: number; y: number; k: number }, near: { x: number; y: number; k: number }, u0: number, u1: number, v0: number, v1: number, row: number, first: boolean, last: boolean, bottom: number): boolean {
-  const s = groundSheet(name); if (!s) return false; const P = SHEET, a = first ? Math.floor(far.y / row + 1e-6) : Math.round(far.y / row), b = Math.min(Math.ceil(bottom / row), last ? Math.ceil(near.y / row - 1e-6) : Math.round(near.y / row)), H = near.y - far.y; if (b <= a || !(u1 > u0)) return true; const turn = Math.floor(u0 / P) * P;
+  const q = 1 / hazy(name), s = q < 1 ? farSheet(name, 1 / q) : groundSheet(name); if (!s) return false; const P = SHEET, a = first ? Math.floor(far.y / row + 1e-6) : Math.round(far.y / row), b = Math.min(Math.ceil(bottom / row), last ? Math.ceil(near.y / row - 1e-6) : Math.round(near.y / row)), H = near.y - far.y; if (b <= a || !(u1 > u0)) return true; const turn = Math.floor(u0 / P) * P;
   for (let j = a; j < b; j++) {
     const t = Math.max(0, Math.min(1, ((j + 0.5) * row - far.y) / H)), k = far.k + (near.k - far.k) * t, x = far.x + (near.x - far.x) * t, dv = ((v0 - v1) * row) / H; let v = -(v0 + (v1 - v0) * t) - dv / 2; v = ((v % P) + P) % P; if (v + dv > P) v = P - dv; // (the sheet is its own mirror: read from the other side it runs down the glass like the road)
-    g.drawImage(s, u0 - turn, v, u1 - u0, dv, x + u0 * k, j * row, (u1 - u0) * k, row);
+    g.drawImage(s, (u0 - turn) * q, v * q, (u1 - u0) * q, dv * q, x + u0 * k, j * row, (u1 - u0) * k, row);
   }
   return true;
 }
