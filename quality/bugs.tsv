@@ -116,3 +116,8 @@ B174	F-48	Empuja grew by one answer with every mistake: 28 answers instead of 14
 B175	F-49	The row with hearts and goal reached over the edge for a third of a second when the glass got its width after the row	hud-first w2-notices	found in the first try of w2-notices on GitHub, 30 Dec 2026
 B176	F-50	A short tap on the pad of a road was lost or shortened when the phone stood still for half a second	slow-tap w3-movement	found in the first try of w3-movement on GitHub, 30 Dec 2026
 B177	F-51	A page that was loaded again right after an update never came: Chromium loses the request when the worker changes	reload-lost updates	found in the update test on GitHub, 30 Dec 2026
+B178	F-52	The silent u of que, qui, gue, gui was said ("quién" with a u)	voice	found by the owner, 30 Dec 2026
+B179	F-53	One letter of a recording was said as quite another one ("flonero" for "florero")	voice	found in the search after B178, 30 Dec 2026
+B180	F-54	A brother who picked up the phone played on in somebody else's game: one player was never asked who plays, and nobody had a name	names	owner, 30 Dec 2026
+B181	F-55	An erased player lost the way to his own copies when others played on the phone	players names	found while building the start page, 30 Dec 2026
+B182	F-56	With six big games on one phone the last answer of whoever was playing was lost when the game ended suddenly	six-full	red on the build before, 30 Dec 2026

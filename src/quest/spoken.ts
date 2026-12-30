@@ -281,6 +281,7 @@ export const T = {
   welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
   whoPlays: "¿Quién juega?",
   newPlayer: "Jugador nuevo",
+  yourName: "¿Cómo te llamas?", yourAnimal: "Elige tu animal", edit: "Editar", // the start page (WhoPlays.tsx)
   noRoom: "El teléfono está lleno. No puedo guardar tu camino.",
   boy: "Soy un niño.",
   girl: "Soy una niña.",

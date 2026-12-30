@@ -9,9 +9,9 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { after, bundle, clearWhenStored, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { after, bundle, clearWhenStored, closer, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
-import { expected, key, kid, kidEntry, MOST, newKid, pre, rereadWho, setKid, signOf, who } from "./players";
+import { expected, key, kid, kidEntry, MOST, nameEntry, nameOf, newKid, pre, relabel, rereadWho, setKid, signOf, who } from "./players";
 
 const ERASED = "palabra.quest.erased", BLIND = "familia.blind", WIN = "familia.win", BEST = "familia.best";
 // Keep headroom even for children with no disposable event diary. Never
@@ -24,7 +24,7 @@ const DAYS = 8;
 const stamp = (t: number): string => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 /** The plain name of an entry of this player; "" = not his. */
 const plain = (k: string, id = who()): string => { if (!k.startsWith(pre(id))) return ""; const n = k.slice(pre(id).length); return (n.startsWith("palabra.") || n.startsWith("camino.")) && n !== ERASED && n !== RESERVE ? n : ""; };
-export type Copy = { at: number; keys: Record<string, string>; /** whose game (players.ts) */ kid?: string; /** his animal */ sign?: string };
+export type Copy = { at: number; keys: Record<string, string>; /** whose game (players.ts) */ kid?: string; /** his animal */ sign?: string; /** his name */ name?: string };
 export type CopyInfo = { id: string; at: number; words: number; coins: number; route: number; /** of the child who had this place before, with his animal */ former?: string };
 
 const store = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
@@ -120,6 +120,12 @@ function writeEvent(g: Map<string, string>): boolean {
   if (ok) later();
   return ok;
 }
+/** The game begins: what belongs to this player comes into the store where every answer is safe at once (box.ts). */
+export async function near(): Promise<void> {
+  if (closed || note() === "empty" || !claim()) return;
+  await closer((k) => plain(k) !== "", (k) => plainAny(k) && !k.endsWith(ERASED) && plain(k) === "");
+  const L = store(); if (L && !closed) reserve(L);
+}
 function finish(id: number): void {
   const n = BOTH + id, raw = look(n); if (raw === null) return;
   const entries = new Map(pending(id, raw).map(([k,,v]) => [key(k,id),v]));
@@ -132,7 +138,7 @@ function later(): void { if (typeof window === "undefined" || timer) return; tim
 function take(id = who()): Copy | null {
   if (!whole(look(key(SAVE, id)))) return null;
   const keys: Record<string, string> = {}; for (const k of names()) { const n = plain(k, id); if (n) keys[n] = look(k)!; }
-  return { at: Date.now(), keys, kid: kid(id) ?? "", sign: signOf(id) };
+  return { at: Date.now(), keys, kid: kid(id) ?? "", sign: signOf(id), ...(nameOf(id) ? { name: nameOf(id) } : {}) };
 }
 /** Far less than what the other copy holds: that is not one day's play, something went wrong. Only by length, because it happens in the middle of a game. */
 const thin = (c: Copy, was: Copy): boolean => { const n = (x: Copy) => (x.keys[MASTERY]?.length ?? 0) + (x.keys[ENGAGE]?.length ?? 0); return n(was) > 900 && n(c) < n(was) * 0.7; };
@@ -236,6 +242,7 @@ async function recoverOne(id: number, blind: boolean, wait: number): Promise<{ b
     if (best && (!here || richer(here.keys, best.keys))) {
       if (here) { await aside(id, here); for (const k of names()) if (plain(k, id)) drop(k); }
       if (kid(id) === undefined && best.kid) setKid(id, best.kid);
+      relabel(id, best.sign, best.name);
       for (const n of Object.keys(best.keys)) if (plain(at(n), id) && whole(best.keys[n]) && lay(at(n), best.keys[n])) back.push(n);
       return { back, sure };
     }
@@ -309,6 +316,7 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
   for (const k of names()) if (plain(k)) entries.set(k,null);
   if (!mine && nextKid !== (kid(id) ?? "")) entries.set(...kidEntry(id,nextKid!));
   for (const [n,v] of Object.entries(c.keys)) if (plain(key(n))) entries.set(key(n),v);
+  if (typeof c.name === "string" && c.name && !nameOf(id)) entries.set(...nameEntry(id, c.name)); // from another phone: he brings his name along
   // On a journey, startup treats missing records as damage and searches
   // older archives. An intentional replacement has its own empty history.
   // Use the same field defaults as a clean load, before opening any archive.
@@ -332,7 +340,7 @@ async function putBack(c: Copy, mine = false): Promise<boolean> {
 }
 
 // ---- a file for another phone ----------------------------------------------------------------------------------
-type File1 = { palabra: 1; at: number; keys: Record<string, string> };
+type File1 = { palabra: 1; at: number; keys: Record<string, string>; name?: string };
 export function fileOf(): File | null { const c = take(); if (!c) return null; const f: File1 = { palabra: 1, ...c }; return new File([JSON.stringify(f)], `palabra-${new Date(c.at).toISOString().slice(0, 10)}.json`, { type: "application/json" }); }
 /** Gives the file to the phone: its share page (Files, WhatsApp, mail) or a plain download. "" = the person closed the page. */
 export async function giveFile(): Promise<"shared" | "saved" | ""> {
@@ -347,7 +355,7 @@ export async function readFile(f: Blob): Promise<{ info: CopyInfo; use: () => Pr
   const player = who();
   try {
     const o = JSON.parse(await f.text()) as File1; if (o?.palabra !== 1 || !o.keys || typeof o.keys !== "object" || !restorable(o.keys)) return null;
-    const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys }, i = info("file", c); return i && { info: i, use: async () => player === who() && putBack(c, true) };
+    const c: Copy = { at: Number(o.at) || Date.now(), keys: o.keys, ...(typeof o.name === "string" ? { name: o.name } : {}) }, i = info("file", c); return i && { info: i, use: async () => player === who() && putBack(c, true) };
   } catch { return null; }
 }
 /** Asks the browser not to clear us when the phone is short of room (says yes or no without asking the player; Firefox would ask, so not there). */

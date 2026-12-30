@@ -78,3 +78,7 @@ A test must not learn from the program what is right. The number of the games co
 QUICK exercises normal play at every level of a selected shared game and the additional stress, wrong, blind and controller cases at levels 1, 5 and 10. The shared pack and picture preparation affect all games. An unavailable comparison base also widens selection. `sim-journey` checks eight simulated days across all 27 profile/model pairs, including the first weekly road change. The full-year simulation remains in DEEP.
 
 `--site` compares the served files to a separate production build from the checkout. It may build that reference once. It leaves the supplied folder alone. A changed source, changed expectations or a mutated site during execution prevents new results from being cached.
+
+## The start page and the tests
+
+The game asks "¿Cómo te llamas?" on a new phone and "¿Quién juega?" at every start. `quality/direct.cjs` is loaded before every test and takes it past that page. A check that is about players carries `people: true` in `checks.mjs` and meets the real start (`names`); one scene can do the same by setting `window.__palDirect = 0` before the page opens (`first-minutes`). By hand: `node -r ./quality/direct.cjs scripts/inspect/<test>.cjs`.

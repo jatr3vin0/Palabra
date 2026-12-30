@@ -4,14 +4,15 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
-import { phonePin, players, setPhonePin, who } from "./players";
+import { become, nameOf, phonePin, players, who } from "./players";
+import { useGate } from "./gate";
 import { Line } from "./Told";
 import { T, sayAs } from "./spoken";
 import { speakSpanish } from "~/lib/voice";
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
-import { drop, lay, look as lookUp, settled } from "./box";
+import { settled } from "./box";
 import { erase } from "./keep";
 import { JourneyPanel, Meter } from "./JourneyPanel";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -391,7 +392,7 @@ export function EraseButton({ all = false }: { all?: boolean }) {
   const accept = () => {
     if (!prompt.current?.open || busy.current) return;
     busy.current = true;
-    void erase(all).then(settled).finally(() => location.reload());
+    void erase(all).then(() => become(who(), true)).then(settled).finally(() => location.reload()); // the same child begins again, in his own place and with his own name
   };
   if (!asking) return <button className={`${btn} !text-[20px] bg-rose-100 text-rose-700`} onClick={() => ask(true)}>{all ? "Borrar todo" : "Borrar progreso"}</button>;
   return (
@@ -410,31 +411,9 @@ export function EraseButton({ all = false }: { all?: boolean }) {
 }
 
 // ---------------------------------------------------------------- parent panel (PIN-gated)
-/** A question a small child cannot answer: it stands before a new PIN, and it is the way back in when the PIN was forgotten (or a child made one up). */
-const sum = () => { const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 7); return { a, b, is: String(a * b) }; };
-/** Whoever guesses may guess five times; then the keys rest for a minute, also when the page is opened again. (All 10,000 numbers could be tried one after the other.) */
-const TRIES = "familia.tries", REST = 60;
-const tries = (): [number, number] => { const [n, t] = (lookUp(TRIES) ?? "").split("|").map(Number); return [n || 0, t || 0]; };
-const waitPin = (): number => { const [n, t] = tries(), gone = (Date.now() - t) / 1000; return n && n % 5 === 0 && gone >= 0 && gone < REST ? Math.ceil(REST - gone) : 0; };
-const wrongPin = (): void => { lay(TRIES, `${tries()[0] + 1}|${Date.now()}`); };
-const rightPin = (): void => { drop(TRIES); };
 export function ParentPanel({ onClose }: { onClose: () => void }) {
-  const e = E(), old = phonePin(e.parent.pin), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
-  const [step, go] = useState<"pin" | "sum" | "new">(old ? "pin" : "sum"), [q, ask] = useState(sum);
-  useEffect(() => { speakSpanish(step === "new" ? "Crea un PIN" : "Para padres"); }, [step]);
-  const long = step === "sum" ? q.is.length : 4;
-  const [, look] = useState(0), left = waitPin();
-  useEffect(() => { if (!left) return; const h = window.setInterval(() => look((x) => x + 1), 500); return () => window.clearInterval(h); }, [!left]);
-  const key = (d: string) => {
-    if (waitPin()) return;
-    const p = (pin + d).slice(0, long); setPin(p); setMsg("");
-    if (p.length < long) return;
-    setPin("");
-    if (step === "sum") { if (p === q.is) { rightPin(); go("new"); } else { wrongPin(); ask(sum()); setMsg(`✕ ${q.a} × ${q.b} ≠ ${p}`); } }
-    else if (step === "new") { setPhonePin(p); setAuthed(true); }
-    else if (p === old) { rightPin(); setAuthed(true); }
-    else { wrongPin(); speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); }
-  };
+  const e = E(), old = phonePin(e.parent.pin), [authed, setAuthed] = useState(false), [, force] = useState(0), [keep, setKeep] = useState(false);
+  const { step, q, pin, msg, left, long, press } = useGate(old, () => setAuthed(true));
   if (!authed) {
     return (
       <Card>
@@ -444,7 +423,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
           {msg && <div role="alert" className="text-[26px] font-bold text-rose-700">{msg}</div>}
           {left > 0 && <div data-pin-wait className="mb-2 text-[30px] font-extrabold tabular-nums text-slate-700">⏳ {left}</div>}
           <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", step === "pin" ? "?" : "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
-            <button key={i} data-key={d} className={`${B2} !px-0 !py-3`} onClick={() => { if (d === "⌫") setPin(pin.slice(0, -1)); else if (d === "?") { setPin(""); setMsg(""); go("sum"); } else key(d); }}>{d}</button>))}</div>
+            <button key={i} data-key={d} className={`${B2} !px-0 !py-3`} onClick={() => press(d)}>{d}</button>))}</div>
           <div className="mt-3"><button className={B2} onClick={onClose}>Volver</button></div></div>
       </Card>
     );
@@ -455,7 +434,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
   const T = (on: boolean, f: () => void) => <button className={`${btn} ${on ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-600"} !px-5 !py-1`} onClick={() => { f(); saveEngage(); force((x) => x + 1); }}>{on ? "Sí" : "No"}</button>;
   return (
     <Card>
-      <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div></div>
+      <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div>{nameOf(who()) && <div data-own className="text-[26px] font-extrabold text-indigo-700">{nameOf(who())}</div>}</div>
       <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana</div>
         <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
         <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce</div>

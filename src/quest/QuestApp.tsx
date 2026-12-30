@@ -67,7 +67,7 @@ import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, leaveSession, openGrantedChest, playing, type Summary } from "./engage/director";
 import { dayKey, E as engageState, resetEngage, rules, saveEngage, flushEngage } from "./engage/state";
 import { PlayersPage, playAs } from "./WhoPlays";
-import { players, signOf, who, confirmSign } from "./players";
+import { nameOf, players, signOf, who, confirmSign } from "./players";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
@@ -832,7 +832,7 @@ export function QuestApp(): ReactNode {
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
-                {players().length > 1 && <button aria-label="¿Quién juega?" data-who className="pointer-events-auto absolute left-3 top-[116px] grid h-[88px] w-[88px] place-items-center rounded-full bg-white/90 shadow-[0_5px_0_rgba(0,0,0,.25)] ring-4 ring-amber-300 active:translate-y-[2px]" onClick={() => { setPeople(true); hub.current?.setFrozen(true); }}><Pic e={pictureOf(signOf(who()))} px={66} /></button>}
+                {(players().length > 1 || nameOf(who())) && <button aria-label="¿Quién juega?" data-who className="pointer-events-auto absolute left-3 top-[116px] grid h-[88px] w-[88px] place-items-center rounded-full bg-white/90 shadow-[0_5px_0_rgba(0,0,0,.25)] ring-4 ring-amber-300 active:translate-y-[2px]" onClick={() => { setPeople(true); hub.current?.setFrozen(true); }}><Pic e={pictureOf(signOf(who()))} px={66} />{nameOf(who()) && <span data-own className="absolute -bottom-3 left-1/2 max-w-[132px] -translate-x-1/2 truncate rounded-full bg-[#081939] px-2.5 text-[18px] font-extrabold leading-[26px] text-white">{nameOf(who())}</span>}</button>}
                 <div className="absolute bottom-5 left-[152px] right-4 flex justify-end [[data-wide]_&]:left-[36%] [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
               </>
             )}

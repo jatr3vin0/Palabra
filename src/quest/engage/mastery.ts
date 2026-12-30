@@ -68,7 +68,7 @@ export function use(id: string, correct: boolean, gameId: string, t = now(), rec
     x.lc = t;
   } else x.m++;
   // Only successful retrievals establish transfer between activities.
-  if (correct && !x.g.includes(gameId)) x.g.push(gameId);
+  if (correct && x.g.length < 8 && !x.g.includes(gameId)) x.g.push(gameId); // three count (masteredGames); without an end the save would grow for years
   x.h = (x.h + (correct ? "1" : "0")).slice(-10);
   if (correct && x.m >= M.rescueMisses && derive(x) >= 3) x.resc = 1;
   // A miss is an exposure, never proof of recall or a rescue.

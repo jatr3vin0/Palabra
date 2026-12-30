@@ -6,7 +6,9 @@
  *    not answer), a note says what lay in localStorage at the time of the move, and a clearly richer entry never gives way to a poorer one: that one becomes a copy for the parents.
  *  - `fill()` runs before the game starts; the big store is opened only if something may be in it.
  *  - Both refuse (the whole phone is full): `onFull` tells the player, nothing is lost in silence.
- * Check: scripts/inspect/full-phone.cjs
+ *  - WHO PLAYS LIVES IN THE SMALL STORE (`closer`): an entry there is safe the moment it is written, one on its way to the big store is lost if the game is closed in the same instant. When six big games
+ *    do not fit, those of the others move out, never his (30 Dec 2026: six players with 5,000 words each lost an answer in 4 of 24 sudden ends).
+ * Check: scripts/inspect/full-phone.cjs, six-full.cjs
  */
 export const EVENTS = "palabra.quest.events.v1", RESERVE = "palabra.quest.headroom";
 const MORE = "familia.more"; // "00": surely nothing in the second room, "01": something. Written while there is room, so that it can always be changed
@@ -218,6 +220,24 @@ export function bundle(entries: Map<string, string | null>, restore?: {
   });
   line = task;
   return task;
+}
+/** Brings home what lies in the second room and belongs to whoever plays now; if there is no room for it, entries of the others move out first, the biggest one first, each only after the big store has it. */
+export async function closer(mine: (k: string) => boolean, others: (k: string) => boolean): Promise<void> {
+  const l = small(); if (!l) return;
+  const home = (): boolean => {
+    for (const k of [...over.keys()].filter((n) => mine(n) && may(n))) { try { l.setItem(k, over.get(k)!); } catch { continue; } over.delete(k); move(k); }
+    return ![...over.keys()].some(mine);
+  };
+  if (home()) return;
+  l.removeItem(RESERVE);
+  for (const k of names().filter((n) => others(n) && !over.has(n)).sort((a, b) => (l.getItem(b)?.length ?? 0) - (l.getItem(a)?.length ?? 0))) {
+    if (home()) return;
+    const v = l.getItem(k); if (v === null || !may(k)) continue;
+    try { if (l.getItem(MORE) === "00") l.setItem(MORE, "01"); } catch { /* `fill` looks anyway */ }
+    over.set(k, v); move(k); await line;
+    if (over.get(k) === v && l.getItem(k) !== null) over.delete(k); // the big store did not take it: it stays where it was
+  }
+  home();
 }
 /** Everything has arrived: wait for this before the page is loaded again. */
 export const settled = async (): Promise<void> => { await deadline(line, 2500, undefined); };
