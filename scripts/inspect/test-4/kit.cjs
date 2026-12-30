@@ -21,7 +21,7 @@ async function serve() {
       if (!f) { r.writeHead(404); return r.end(); }
       fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } const tag = `"${b.length}-${fs.statSync(f).mtimeMs | 0}"`, h = { "Content-Type": TYPE[f.split(".").pop()] || "application/octet-stream", "Cache-Control": caching(u), ETag: tag };
         if (q.headers["if-none-match"] === tag) { r.writeHead(304, h); return r.end(); } r.writeHead(200, h); r.end(b); });
-    }; const ms = typeof s.ms === "function" ? s.ms(u) : s.ms; ms ? setTimeout(go, ms) : go();
+    }; const ms = typeof s.ms === "function" ? s.ms(u) : s.ms; ms >= 1e9 ? 0 : ms ? setTimeout(go, ms) : go(); // (1e9: this request is never answered)
   }); await new Promise((ok, no) => { srv.on("error", no); srv.listen(PORT, "127.0.0.1", ok); });
 }
 let browser; const launch = async () => (browser ??= await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] }));

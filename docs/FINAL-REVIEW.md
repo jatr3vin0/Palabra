@@ -59,7 +59,7 @@ A verdict means:
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed, nothing was forced, nothing went to `master`, nothing was released.
+All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. On 30 December the owner allowed this version to be joined to `master` as soon as its complete check is green.
 
 ### The points that needed care
 

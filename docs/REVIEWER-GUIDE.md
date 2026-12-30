@@ -14,7 +14,7 @@ Everything needed to check this work without me. Written for somebody who has ne
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
 
-Nothing was merged to `master` and nothing was released. Please keep it so: read the branch, and put your own tests on a new branch.
+On 30 December the owner allowed this version to be joined to `master` once its complete check is green (`master` then has the same files, joined by one step that changes nothing). Later versions need his word again. Please do not push to either branch: read them, and put your own tests on a new branch.
 
 Three comparisons:
 
@@ -36,6 +36,8 @@ git log --first-parent --oneline cb5114313..<version>   in the order in which it
 | An empty road file is noticed and asked for again | `paths/link.ts` | Waiting too long, or asking for ever |
 | The big map and the missions without filters, the glow of the big button painted once | `WorldMap.tsx`, `MissionsPanel.tsx`, `PicView.tsx` (`flat`, `Grey`, `Shape`), `full.ts` (`.pal-next::after`) | Measured in WebKit on a Linux test computer, never on a real iPhone. Open the map and the missions on one and stay there for a minute |
 | The upper row is fitted before the first picture is painted | `fitRow.ts` | Two observers more on every game; look for flicker when the row changes often |
+| A short tap on the pad of a road lasts 0.42 s of the road's own pictures, not of the clock | `paths/PathGame.tsx` (`frames`, `stopAfter`) | A tap that never ends, or steers on after the pad has changed its shape (a door, a sign) |
+| Empuja adds six more answers for mistakes at most, never more than half the level | `games/depot.ts` | Nothing left to lose after the sixth mistake? (Hearts still count) |
 | 375 recordings made again | `public/voice-clips`, `scripts/voice-f5` | Heard by programs, not by a native speaker. See section 5 |
 | The listening program measures an "e" instead of guessing | `scripts/voice-f5/sounds.py` `second()` | The limit of 2,300 Hz comes from this one voice |
 | The simulated family counts words for each visit, with its own calendar | `scripts/sim-family.ts`, `quality/checks.mjs` | I changed a limit that was red. Reason and proof: line B159 in `quality/bugs.tsv`; the example `slow-year` shows that it still finds a lesson with one word less |

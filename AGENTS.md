@@ -1,4 +1,0 @@
-Read docs/PALABRA-BIBLE.md first (the single source of truth: vision, rules, status, next steps) and update it at the end of every work session.
-Voice: see docs/VOICE.md — every line is F5-verified (bun run voice / voice:check).
-* **Quality system (mandatory, `quality/README.md`):** after every change `node quality/run.mjs quick`; before joining or releasing `node quality/run.mjs full`. Only "GREEN" (exit 0) counts; "NOT COMPLETE" counts like broken. Never weaken a check, lower a number in `quality/expected/` or approve a picture nobody looked at to get green.
-* **Every repair stays repaired:** first a check that is red because of the fault, then the repair. Enter the fault in `quality/bugs.tsv` and write `Protected-by: <check>` in the commit; what only eyes or ears can judge goes to `quality/HUMAN.md`. A new test belongs into `quality/checks.mjs`; a test outside of that list does not exist.

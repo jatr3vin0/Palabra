@@ -9,14 +9,14 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "all-a|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "all-b|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "all-c|for r in 1 2 3 4; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "some-d|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "some-e|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "some-f|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "some-g|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,twotabs bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
-          - "webkit|node quality/run.mjs full --only 'slow-tap,hud-first,train-cue,wire-retry,w3-golden,w3-movement,w2-notices' --lanes 2; cat .quality/runs/*/slow-tap/output.txt; cat .quality/runs/*/hud-first/output.txt; true"
+          - "nav-a|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export NEXT=$PWD/next N=14 K=a; timeout 2400 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
+          - "nav-b|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export NEXT=$PWD/next N=14 K=b; timeout 2400 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
+          - "nav-c|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export NEXT=$PWD/next N=14 K=c; timeout 2400 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
+          - "nav-d|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export NEXT=$PWD/next N=14 K=d; timeout 2400 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
+          - "fix-e|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,fullcache bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "fix-f|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,fullcache bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "fix-g|for r in 1 2 3 4 5 6 7 8; do echo round $r; mkdir -p out$r; ONLY=plain,oldagain,fullcache bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; done; true"
+          - "bare|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export NEXT=$PWD/next N=6; BARE=1 node scripts/inspect/test-4/reload-in-update.cjs; node scripts/inspect/test-4/reload-in-update.cjs; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
