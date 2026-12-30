@@ -12,7 +12,7 @@ import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView, GLASS_ROOM } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
-import { countWin, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
+import { countWin, gameOpen, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
@@ -43,7 +43,7 @@ import { JourneyPanel, PlayPicture } from "./JourneyPanel";
 import { Meet, SentenceCard } from "./Meet";
 import { checkedLesson } from "./roundPictures";
 import { releasePictures, warmPics, preparePics, picHere } from "./pictos";
-import { say, Told } from "./Told";
+import { Line, say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
@@ -184,7 +184,7 @@ export function QuestApp(): ReactNode {
     const st = STATIONS[i];
     if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); sayAll([T.cross, T.crossArmor]); re(); }
     else if (i === STATION_COUNT - 1) { setCeleste(true); say(T.celeste); }
-    else if (!announced) say(st.es);
+    else if (!announced) sayAll(toGames.current ? cardOf(i) : [st.es]);
     if (toGames.current) { toGames.current = false; hub.current?.setFrozen(true); setStation(i); } // a trip taken for the games there: they open on arrival
   }, []);
 
@@ -223,7 +223,7 @@ export function QuestApp(): ReactNode {
     const h: MapScene = new MapScene(
       {
         moving: setWalking,
-        station: (i) => { h.setFrozen(true); setStation(i); say(STATIONS[i].es); },
+        station: (i) => { h.setFrozen(true); setStation(i); sayAll(cardOf(i)); },
         road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); if (LIVE_PATHS.has(k)) loadPaths().catch(() => {}); },
         locked: () => say(T.stationLocked),
         palace: () => enterPalaceRef.current(),
@@ -982,7 +982,7 @@ export function QuestApp(): ReactNode {
                       <button key={x.n} onClick={() => say(x.st.es)} className="pointer-events-auto flex w-[190px] min-w-0 shrink flex-col items-center text-center"><Art n={`st${x.n}`} px={112} e={x.st.icon} /><span className="text-[23px] font-extrabold leading-[1.08] text-indigo-800">{x.st.es}</span></button>
                     ) : <span key="way" className="flex shrink-0 items-center gap-1 pt-7 text-[34px] font-black text-amber-500">▶<Art n="mdrun" px={72} e="👟" />▶</span>)}
                   </div>
-                  {!again && k > 0 && !ready && <div className="flex items-center gap-3 text-[40px]"><Art n="e-gamepad" px={54} e="🎮" /><Wins n={winsAt(k)} size={40} /></div>}
+                  {!again && !ready && <div className="flex items-center gap-3 text-[40px]"><Art n="e-gamepad" px={54} e="🎮" /><Wins n={winsAt(k)} size={40} /></div>}
                   <div className="flex shrink-0 items-center gap-3">
                     {ready ? <JourneyButton kind="road" i={k} go={() => doNext({ kind: "road", k })} /> : k === route() && <NextButton go={doNext} />}
                     <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(ready ? T.roadReady : T.roadClosed)}>🔊</button>
@@ -998,6 +998,7 @@ export function QuestApp(): ReactNode {
               const close = () => { setStation(null); hub.current?.setFrozen(false); stopSpeaking(); };
               const go = (game: string, level: number) => doNext({ kind: "game", i, game, level });
               const next = nextStep(), ready = canTravelOn(i);
+              const why = i === route() && i < STATION_COUNT - 1 && !ready && <div className={wide ? "shrink-0" : "mt-2 shrink-0"}><Line t={T.threeGames} wide={wide} /></div>; // what the three games are for; sideways beside the name, so that the games keep their room
               return (
                 <div data-station-id={st.id} className="absolute inset-x-3 bottom-3 z-20 flex max-h-[96%] flex-col rounded-[28px] bg-white/97 p-4 shadow-2xl">
                   <div className="flex shrink-0 items-center gap-3">
@@ -1007,30 +1008,32 @@ export function QuestApp(): ReactNode {
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
                       <Gloss en={st.en} />
                     </div>
-                    <button aria-label="Escuchar" className="pointer-events-auto h-[94px] w-[94px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
+                    {wide && why}
+                    <button aria-label="Escuchar" className="pointer-events-auto h-[94px] w-[94px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => sayAll(cardOf(i))}>🔊</button>
                   </div>
                   <div className="mt-2 flex shrink-0 items-center gap-2">
-                    {i > 0 && i < STATION_COUNT - 1 && <Wins n={winsAt(i)} size={34} />}
+                    {i < STATION_COUNT - 1 && <Wins n={winsAt(i)} size={34} />}
                     <span className="text-[20px] font-bold text-slate-600">📚</span>
                     <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${(pr.learned / Math.max(1, pr.total)) * 100}%` }} /></div>
                     <span className="text-[18px] font-bold text-slate-500">{pr.learned}/{pr.total}</span>
                   </div>
+                  {!wide && why}
                   {/* only the games move: the way out stays where a small thumb can find it, on every phone */}
                   <div className="pointer-events-auto mt-2 grid min-h-0 gap-2 overflow-y-auto overscroll-contain [[data-wide]_&]:grid-flow-col [[data-wide]_&]:auto-cols-fr">
                     {games.map((gid) => {
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
-                      const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game;
+                      const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game, shut = !gameOpen(i, gid);
                       const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
                       const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
                       return (
                         <div key={gid} className="min-w-0 rounded-3xl bg-indigo-50 p-2">
-                          <button data-game={gid} data-level={level} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 shadow-md active:scale-95 [[data-wide]_&]:flex-col ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`} onClick={() => go(gid, level)}>
-                            <Art n={`icon-${gid}`} px={126} e={gd.icon} />
+                          <button data-game={gid} data-level={level} data-shut={shut ? "" : undefined} aria-disabled={shut || undefined} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 [[data-wide]_&]:flex-col ${shut ? "bg-slate-300 text-slate-600 grayscale" : `shadow-md active:scale-95 ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`}`} onClick={() => shut ? say(T.greenFirst) : go(gid, level)}>
+                            <Art n={`icon-${gid}`} px={wide ? 104 : 126} e={gd.icon} />
                             <span className="min-w-0 flex-1 [[data-wide]_&]:w-full">
                               <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
                               {menuEn() && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
                             </span>
-                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>
+                            {shut ? <Art n="mdlock" px={64} e="🔒" /> : <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>}
                           </button>
                           {replay.length > 0 && (
                             <details className="pointer-events-auto mt-2">
@@ -1166,6 +1169,8 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
 
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
+/** What the card of a stop says when it opens: its name, and as long as the road is closed what the three games are for. */
+const cardOf = (i: number): string[] => i === route() && i < STATION_COUNT - 1 && !canTravelOn(i) ? [STATIONS[i].es, T.threeGames] : [STATIONS[i].es];
 /** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
   const n = nextStep();

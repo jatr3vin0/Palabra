@@ -36,7 +36,7 @@ const layout = () => {
     const p = await open(ua, { touch, size: SIZES[v][0] }), want = new Set(), n = COUNT[way]; let steps = 0;
     for (let k = 0; k < n; k++) {
       if (await at(p) === k) steps++; for (const t of await lines(p)) want.add(t); const wrong = [];
-      for (const [W, H] of SIZES[v]) { await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(120); for (const w of await p.evaluate(layout)) wrong.push(`${W}x${H}: ${w}`); if (SH) await p.screenshot({ path: `${SH}/${way}-${v}-${W}-${k}.png` }); } await p.setViewportSize({ width: SIZES[v][0][0], height: SIZES[v][0][1] });
+      for (const [W, H] of SIZES[v]) { await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(120); let off = await p.evaluate(layout); for (let i = 0; i < 8 && off.length; i++) { await p.waitForTimeout(200); off = await p.evaluate(layout); } /* the picture measures its room one frame after the turn; a slow computer paints that frame late */ for (const w of off) wrong.push(`${W}x${H}: ${w}`); if (SH) await p.screenshot({ path: `${SH}/${way}-${v}-${W}-${k}.png` }); } await p.setViewportSize({ width: SIZES[v][0][0], height: SIZES[v][0][1] });
       say(!wrong.length, `${v} ${way} step ${k + 1}`, wrong.slice(0, 3).join(" | ")); if (k < n - 1) await p.locator("[data-next]").tap();
     }
     const mute = [...want].filter((t) => !clips[t] && !clips[t.toLowerCase()]); say(steps === n && !(await p.locator("[data-next]").count()) && !mute.length, `${v} ${way}: ${n} steps, every line has its recording`, mute.join(" | "));

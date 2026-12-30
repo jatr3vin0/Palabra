@@ -79,3 +79,5 @@ Empuja=push@empuja | cada caja=each box@caja | a su dibujo=to its picture@dibujo
 Es hora=it is time@hora | de cenar.=for dinner@la cena | Lleva=carry@lleva | la comida.=the food@comida
 ¡Es=it is | Apolión!=Apollyon | Rompe=break@rompe | tres sellos.=three seals@sello
 Una sala=a room@sala | secreta.=secret@secreto
+Gana=win@ganar | tres juegos=three games@juego | y se abre el camino.=and the road opens@camino
+Primero=first@primero | gana=win@ganar | el juego verde.=the green game@verde

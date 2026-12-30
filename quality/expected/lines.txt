@@ -2632,6 +2632,7 @@ Fuimos al lago a remar en bote.
 Galería de chispas
 Galerías de ámbar
 Gana la carrera contra el león.
+Gana tres juegos y se abre el camino.
 Ganas más monedas y dos pistas más.
 Ganas más monedas y una pista más.
 Ganas más monedas.
@@ -4424,6 +4425,7 @@ Prepárate para un poco de acción.
 Pretendo quedarme ahí por una semana.
 Primero
 Primero abre con la llave.
+Primero gana el juego verde.
 Primero guarda una copia: Ajustes, Padres, Copias.
 Primero llega a la Cruz
 Primero llega a la Cruz.

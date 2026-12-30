@@ -80269,6 +80269,18 @@
 "status": "f5",
 "score": 1.0,
 "tries": 2
+},
+"narrator/0cadbea7ae7cada46d4424ea368f764d04a935d3.mp3": {
+"text": "Primero gana el juego verde.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/38e7bb45378d250b3c7789f0a4294caa5e5d7988.mp3": {
+"text": "Gana tres juegos y se abre el camino.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

@@ -454,10 +454,10 @@ export function stationProgress(i: number): { learned: number; total: number } {
   const ws = stationWords(i);
   return { learned: ws.filter((w) => rec(w.id).box >= 1).length, total: ws.length };
 }
-/** Three won games at a stop open the road onward; the very first road is open at once. */
+/** Three won games at a stop open the road onward, at the first stop too (owner, 30 Dec 2026: "start the player on the practice at City of Destruction"). */
 export const GAMES_PER_STOP = 3;
 export function canTravelOn(i: number): boolean {
-  if (i === 0 || i < route()) return true;
+  if (i < route()) return true;
   const p = stationProgress(i);
   return (S().stops?.[STATIONS[i].id] ?? 0) >= GAMES_PER_STOP || (p.total > 0 && p.learned >= Math.ceil(p.total * 0.6)); // (second half: saves from before the loop)
 }

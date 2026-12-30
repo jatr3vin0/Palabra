@@ -76,7 +76,8 @@ for (let i=0; i<60; i++) {
 assert(history.slice(0,6).includes(words[17].id));
 assert(new Set(history).size <= 6);
 assert.equal(st.teachSet().length,0);
-assert(st.canTravelOn(0));
+assert(!st.canTravelOn(0)); // the first stop like all others (owner, 30 Dec 2026): three won games open its road
+st.S().stops = { ciudad: 2 }; assert(!st.canTravelOn(0)); st.S().stops = { ciudad: 3 }; assert(st.canTravelOn(0)); st.S().stops = {};
 st.S().stops = { "campo-evangelista": 3 };
 assert(st.canTravelOn(1));
 for (const id of new Set(history)) { st.record(id,true); st.record(id,true); }

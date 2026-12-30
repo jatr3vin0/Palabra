@@ -9,12 +9,7 @@ async function check(age) {
     await go(p)
     await p.locator('[data-pilgrim=girl]').last().tap()
     await p.locator('.pal-title .pal-next').last().tap()
-    for (const w of ['derecha', 'izquierda', 'salta', 'abre']) {
-      const b = p.locator('[data-meet=basics][data-now="' + w + '"] [aria-label="' + w + '"]').last()
-      await b.waitFor({ timeout: 11000 })
-      await p.waitForTimeout(600)
-      await b.tap()
-    }
+    // his first step is the first game of the city (owner, 30 Dec 2026), so the armory points there too
     await p.waitForSelector('[data-word]', { timeout: 15000 })
     await p.waitForTimeout(900)
     await p.locator('[data-meet] [aria-label=Salir]').last().tap()
@@ -34,7 +29,7 @@ async function check(age) {
       await p.waitForTimeout(1300)
       await shot(p, prefix)
       const a = p.locator('[data-armory]')
-      if (!process.env.BEFORE) await a.locator('[data-next-picture="gateopen"]').waitFor()
+      if (!process.env.BEFORE) await a.locator('[data-next-picture="icon-parejas"]').waitFor()
       for (const piece of ['belt', 'breastplate', 'sword', 'helmet', 'shield', 'shoes']) {
         const button = a.locator('[data-slot=' + piece + ']')
         await button.tap()

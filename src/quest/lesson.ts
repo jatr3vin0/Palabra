@@ -219,7 +219,8 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   const viable:Word[]=[];
   for(const w of old) if(fits(w,viable)){viable.push(w);if(viable.length===4)break;}
   // Start with enough different cards to play, even on an empty old save.
-  const allowance=Math.min(room, Math.max(4-viable.length,Math.min(count,road ? Math.min(6,Math.floor(room/3)) : 4)));
+  // What his thumbs do on the road is always taught before his first road, however many words the games before it have brought (30 Dec 2026: three games come first now).
+  const allowance=Math.min(room, Math.max(4-viable.length,first.filter(w=>!known(w)).length,Math.min(count,road ? Math.min(6,Math.floor(room/3)) : 4)));
   const fresh:Word[]=[], list:Word[]=[];
   const localIDs=new Set([...local,...orders].map(w=>w.id));
   const now=Date.now();
@@ -269,7 +270,7 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
     const train=trainPack(room,allowance);
     if(train.sentences.length) pack=train;
   }
-  const basics=first.every(w=>pack.fresh.includes(w)) ? first : [];
+  const basics=first;
   const items=[...pack.fresh.filter(w=>!basics.includes(w)), ...pack.words.filter(w=>!pack.fresh.includes(w) && needsPresentation(w))];
   const how=!road && !S().told?.[id] ? orders.filter(w=>pack.fresh.some(v=>w.es===v.es)) : [];
   return {id,road:o.road,basics,items,how,again:false,pack};

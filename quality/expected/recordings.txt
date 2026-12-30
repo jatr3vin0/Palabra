@@ -2987,6 +2987,7 @@ narrator|Fuimos al lago a remar en bote.
 narrator|Galería de chispas
 narrator|Galerías de ámbar
 narrator|Gana la carrera contra el león.
+narrator|Gana tres juegos y se abre el camino.
 narrator|Ganas más monedas y dos pistas más.
 narrator|Ganas más monedas y una pista más.
 narrator|Ganas más monedas.
@@ -4969,6 +4970,7 @@ narrator|Prepárate para un poco de acción.
 narrator|Pretendo quedarme ahí por una semana.
 narrator|Primero
 narrator|Primero abre con la llave.
+narrator|Primero gana el juego verde.
 narrator|Primero guarda una copia: Ajustes, Padres, Copias.
 narrator|Primero llega a la Cruz
 narrator|Primero llega a la Cruz.

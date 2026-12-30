@@ -685,6 +685,7 @@
 {"file": "narrator/0ca4239e2b51f60ce2299debdb91398b962338c8.mp3", "text": "Lleva o deja la carga.", "sha": "93432b5aa6d8", "heard": "j e β a o ð e x a l a k a r ɡ a", "end": 0.989, "cut": []}
 {"file": "narrator/0ca93e3ec4a92e4bfeca6f104a4e3d882f821cef.mp3", "text": "Ella siempre tiene ordenada su pieza.", "sha": "c8c3317fa83e", "heard": "e ʎ a s j e m p ɾ e t j e n e o r ð e n a ð a s u p j e s a", "end": 0.995, "cut": []}
 {"file": "narrator/0cad791c2eb2bf4bcb747a31a489f3072c48896d.mp3", "text": "paro", "sha": "379b73ede6a1", "heard": "p a ɾ o", "end": 0.956, "cut": []}
+{"file": "narrator/0cadbea7ae7cada46d4424ea368f764d04a935d3.mp3", "text": "Primero gana el juego verde.", "sha": "2c1e96f07e62", "heard": "p ɾ i m e ɾ o ɡ a n a e l x w e ɡ o β e r ð e", "end": 0.989, "cut": [], "rules": 2}
 {"file": "narrator/0caf5c9d11de15c43793b2f4cfd87c44d1ce0332.mp3", "text": "multiplicar", "sha": "a8bdb2f9d7db", "heard": "m u l t i p l i k a r", "end": null, "cut": []}
 {"file": "narrator/0cb4e6bd4c954d77e19771f4deab4db7583817b9.mp3", "text": "honrar", "sha": "2463f447d6e0", "heard": "o n r a r", "end": null, "cut": [], "quiet": 1}
 {"file": "narrator/0cb4eaa93eadf7138c6dfd4c8a84f3e5a69e695a.mp3", "text": "empieza", "sha": "0b41d3c8aaf2", "heard": "e m p j e s a", "end": 0.984, "cut": [], "quiet": 1}
@@ -2922,6 +2923,7 @@
 {"file": "narrator/38d8e1eb20cf04b96dc4fbbd646c461427043a86.mp3", "text": "quieres", "sha": "0f6319664f11", "heard": "k i e ɾ i s", "end": null, "cut": []}
 {"file": "narrator/38dc2141dd3223b60a69be3e29f1a07b5babdfa3.mp3", "text": "¡Logro: Repaso limpio! ¡Logro: Coleccionista!", "sha": "4135537011d7", "heard": "l o ɡ r o r e p a s o l i m p j o l o ɡ r o k o l e k s j o n i s t a", "end": 0.941, "cut": []}
 {"file": "narrator/38e6ccb4561237a27713fa8f75ff371346cac008.mp3", "text": "tener sed", "sha": "1c9c391cf5a9", "heard": "d e n e r s e t", "end": null, "cut": [], "rules": 2, "quiet": 1}
+{"file": "narrator/38e7bb45378d250b3c7789f0a4294caa5e5d7988.mp3", "text": "Gana tres juegos y se abre el camino.", "sha": "db2fc2a712ce", "heard": "ɡ a n a t ɾ e s x w e ɡ o s i s e a β ɾ e e l k a m i n o", "end": 0.992, "cut": [], "rules": 2}
 {"file": "narrator/38e8145a2c613715a481c18e822571b184a9ae18.mp3", "text": "el barro. El barro es pesado. ¡Cuidado!", "sha": "b1ea196097af", "heard": "e l b a r o e l b a r o e s p e s a ð o k u i ð a ð o", "end": 0.995, "cut": []}
 {"file": "narrator/38e8b01184772cdba7e345539fee8d1d63e81130.mp3", "text": "Los mandos del avión no funcionaban.", "sha": "d92551a16a70", "heard": "l o s m a n d o s ð e l a β i o n n o f u n θ j o n a β a n", "end": null, "cut": []}
 {"file": "narrator/38e8c549a5ac6ed14dcbfbe0646175890c889275.mp3", "text": "Esta silla es blanda y cómoda.", "sha": "1d16e10c45c4", "heard": "e s t a s i dʒ a e s b l a n d a i k o m o ð a", "end": 0.988, "cut": []}

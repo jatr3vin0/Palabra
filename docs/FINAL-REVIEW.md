@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 743 | 591 |
-| FIXED DURING FINAL REVIEW | 522 | 502 |
+| FIXED DURING FINAL REVIEW | 523 | 503 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
 | UNVERIFIED | 1 | 1 |
-| **All** | **1329** | **1157** |
+| **All** | **1330** | **1158** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 203 | 0 | 202 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 204 | 0 | 203 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **280**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **281**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -154,6 +154,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-68 | High | From the icon on the home screen, on old and new iPhones, the buttons of the map and the X and ? of the games lay under the clock, and a dark strip stayed free at the bottom. No test had ever told the page that a phone has such places | full.ts GLASS_ROOM keeps the whole game clear of clock, camera and the line at the bottom; quest.html asks for a status bar of its own; notch-1 to notch-5 (five phones, 24 pages each) are red on the version before |
 | F-69 | Low | On a small iPhone held sideways a spoken line on the page of the Cross was wider than its card and left the glass | Told.tsx: a line is never wider than its card, on every page; notch-5 was red on the cross page and is green |
 | F-70 | Low | On an older iPhone the dark shade behind the titles was missing (colours blended in oklab, iOS 16.2) and the picture of the steps for the home screen would have had no size (units of a container, iOS 16.0) | bg-linear-to-* everywhere, HomeApp.tsx measures its square; old-code and old-phone-first look for both |
+| F-71 | Medium | On the card of a stop three games looked alike and the arrow on the map pointed to the road: nobody could know what to do first, and nothing said what the games are for (the owner on his own first evening) | One thing at a time at all 41 stops: loop.ts gameOpen and nextStep, the first road closed until the three games of the city are won, a spoken line that says what they are for; one-by-one-p and -l play all 41 stops, first-evening-p and -l the way of a new player |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

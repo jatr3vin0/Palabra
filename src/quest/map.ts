@@ -353,7 +353,7 @@ export class MapScene implements Scene {
     rr(g, -w / 2, 86, w, 34, 17); g.fillStyle = reached ? "rgba(255,255,255,.95)" : "rgba(210,215,235,.8)"; g.fill();
     txt(g, st.es, 0, 104, { size: fs, color: reached ? "#25305a" : "#5a6080" });
     if (reached) txt(g, `${i + 1}`, -88, -58, { size: 20, color: "#fff", stroke: "rgba(25,35,80,.9)", sw: 5 });
-    if (reached && i > 0 && i < STATION_COUNT - 1) this.lamps(g, winsAt(i), cur);
+    if (reached && i < STATION_COUNT - 1) this.lamps(g, winsAt(i), cur);
     const n = nextStep(); if (n.kind === "game" && n.i === i && !this.travel && !this.beat) this.arrow(g, 92, -84, 0.8); // from the side: straight above him lies the next road
     g.restore();
   }

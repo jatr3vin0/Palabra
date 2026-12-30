@@ -59,7 +59,7 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
                 className={`absolute grid place-items-center rounded-full leading-none transition active:scale-95 ${on ? "bg-amber-300 shadow-[0_0_26px_#fde68a] ring-8 ring-white" : seen ? "bg-white shadow-lg ring-4 ring-amber-300" : "bg-slate-900/60 ring-4 ring-white/10"}`}
                 style={{ left: p.x - R, top: p.y - R, width: R * 2, height: R * 2 }}>
                 <span className={seen ? "" : i===rt+1 ? "opacity-90" : "opacity-65"}>{seen || i === rt + 1 ? <Art flat n={`st${i + 1}`} px={98} /> : <Grey n={`st${i + 1}`} px={98} />}</span>
-                {seen && i > 0 && i < STATION_COUNT - 1 && <span className="absolute -bottom-6 rounded-full bg-slate-900/75 px-2 py-1"><Wins n={winsAt(i)} size={20} /></span>}
+                {seen && i < STATION_COUNT - 1 && <span className="absolute -bottom-6 rounded-full bg-slate-900/75 px-2 py-1"><Wins n={winsAt(i)} size={20} /></span>}
                 {i === at && <span className="absolute z-10 -right-3 -top-8 h-[66px] w-[66px]">{hero}</span>}
                 {i === rt && <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full ring-[7px] ring-emerald-300" />}
 

@@ -22,6 +22,15 @@ export function nextLevel(i: number, game: string): number {
 }
 /** Stars won with one game at one stop, 0..10. */
 const starsAt = (i: number, game: string): number => { let n = 0; for (let lv = 1; lv <= LEVELS; lv++) if (S().cleared?.[stationLevelKey(STATIONS[i].id, game, lv)]) n++; return n; };
+/**
+ * ONE THING TO DO AT A TIME (owner, 30 Dec 2026: "How do I know whether I should go to the arrow or pick one of the three options" ... "gray out the other two, and only make the first one visible").
+ * At every stop, the first one too: the first game is open; each of the other two opens when a level of the one before it is won; three wins open the road, and then everything here is free.
+ * The map's arrow, the big button and the card of the stop all ask here. Test: scripts/inspect/one-by-one.cjs
+ */
+export function gameOpen(i: number, game: string): boolean {
+  const games = stationGames(STATIONS[i]), k = games.indexOf(game);
+  return k <= 0 || canTravelOn(i) || starsAt(i, game) > 0 || starsAt(i, games[k - 1]) > 0;
+}
 /** So many different games come between two rounds of the same one, once the journey is over. */
 const REST = 12;
 /**
@@ -51,7 +60,7 @@ export function nextStep(): Next {
   const i = route();
   if (i >= STATION_COUNT - 1 && winsAt(i) >= GAMES_PER_STOP) return afterTheEnd();
   if (i < STATION_COUNT - 1 && canTravelOn(i)) return { kind: "road", k: i }; // no road leads on from the Celestial City, however many of its words he knows
-  const games = stationGames(STATIONS[i]), game = games[winsAt(i) % games.length]; // three wins, three different games
+  const games = stationGames(STATIONS[i]), game = games.find((g) => !starsAt(i, g)) ?? games[winsAt(i) % games.length]; // three wins, three different games
   return { kind: "game", i, game, level: nextLevel(i, game) };
 }
 /** Buttons appear when they start to mean something: a new player sees one thing to do, not seven. */

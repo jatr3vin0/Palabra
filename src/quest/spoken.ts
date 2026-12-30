@@ -304,6 +304,9 @@ export const T = {
   examFail: "Casi. Practica un poco más y vuelve a intentarlo.",
   villageLeave: "Volvemos al camino.",
   roadClosed: "El camino está cerrado. Juega primero con la gente de aquí.",
+  // the card of a stop: what its three games are for, and why two of them are still grey
+  threeGames: "Gana tres juegos y se abre el camino.",
+  greenFirst: "Primero gana el juego verde.",
   roadReady: "El camino sigue. ¡Corre y salta hasta la bandera!",
   roadOpen: "¡El camino está abierto! Sigue adelante, peregrino.",
   stationLocked: "Todavía no llegaste aquí. Sigue el camino.",
