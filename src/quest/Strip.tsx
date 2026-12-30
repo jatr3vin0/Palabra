@@ -1,16 +1,16 @@
 /** @jsxImportSource ~/quest/paint */
+import { wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { says, type Tile } from "./paths/link";
 import { Pic } from "./PicView";
-import { S } from "./store";
 
 /**
  * A SPOKEN LINE AS A STRIP OF PICTURES: "Entra / go in" + "en la casa / in the house". Upright the picture stands over its words, sideways beside them.
  * What the voice does not say yet is only a picture. `gold` = the word that is being learned. The strip is measured, so nothing is ever cut off.
  */
 export function Strip({ tiles, wide, gold = "", card, hide = false, size = 1, fresh, rule = 0 }: { tiles: Tile[]; wide: boolean; gold?: string; /** the picture of that word's card */ card?: string; /** the word is asked here: neither its picture nor its English may show */ hide?: boolean; size?: number; /** a line after so many tiles: the word there, what to do here */ rule?: number; /** its picture leaps out: a new word */ fresh?: boolean }) {
-  const box = useRef<HTMLSpanElement>(null), row = useRef<HTMLSpanElement>(null), k = tiles.map((t) => t.es + t.help).join("|"), en = S().immersion < 2;
+  const box = useRef<HTMLSpanElement>(null), row = useRef<HTMLSpanElement>(null), k = tiles.map((t) => t.es + t.help).join("|"), en = wordEn();
   useLayoutEffect(() => {
     const b = box.current, r = row.current;
     if (!b || !r) return;

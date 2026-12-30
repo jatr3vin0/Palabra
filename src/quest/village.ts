@@ -3,6 +3,7 @@
  * object react (mud swallows your boots, the castle shakes, the candle flares), speaks its Spanish name and
  * sentence, and shows both languages. Words found here also feed the word bank the games drill.
  */
+import { wordEn } from "./english";
 import { DW, sfx, type Dir, type Pt, type Scene } from "./engine";
 import { FX, backdrop, card, clamp, emoji, lin, person, pilgrimLook, rng, txt } from "./draw";
 import { stage } from "./stage";
@@ -149,7 +150,7 @@ export class VillageScene implements Scene {
     if (seen) this.label(g, o);
   }
   private label(g: CanvasRenderingContext2D, o: VObj): void {
-    const en = S().immersion < 2;
+    const en = wordEn();
     g.font = "800 22px sans-serif";
     const w = Math.max(g.measureText(o.es).width, en ? g.measureText(o.en).width * 0.8 : 0) + 28;
     const y = o.y + o.size * 0.62;

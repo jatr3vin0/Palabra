@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { peeked, reading, wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { BackpackDeck } from "./backpack";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -232,7 +233,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
       <canvas ref={cv} className="absolute inset-0 touch-none" onPointerDown={reach} style={{ width: w, height: h }} />
       <button key={word.es} className={`meet-in absolute flex items-center gap-3 rounded-[28px] px-5 py-2 ${glass}`} style={wide ? (word.es === "derecha" ? { top: 10, left: 66 } : { top: 10, right: 76 }) /* never over the hero or his star */ : { top: 78, left: "50%", translate: "-50% 0" }} onClick={() => { notifyUserGesture(); replay.current(); }}>
         <Pic e={picOf(word)} px={wide ? 58 : 84} />
-        <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
+        <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{wordEn() && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
       </button>
       <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between" style={{ padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
         <div className={`flex touch-none select-none rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
@@ -257,7 +258,7 @@ function CallIcon() {
   </span>;
 }
 export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (word: Word) => void; onDone: () => void; onExit: () => void }) {
-  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
+  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = wordEn();
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); return observeSize(b, f); }, []);
   useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
   // Refresher pictures are taught in "see", then tested in "recap".
@@ -338,7 +339,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
           stop = speak(use?.es ?? item.es, () => {
             heard.current = true;
             if (queued.current) taker.current();
-            else auto = window.setTimeout(() => taker.current(), 1300);
+            else { const on = () => { if (reading()) auto = window.setTimeout(on, 300); else taker.current(); }; auto = window.setTimeout(on, 1300); }
           });
         }, use ? 500 : 1450);
       });
@@ -446,13 +447,13 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         if (last) next("basics");
       }} />}
       {phase === "see" && item && (
-        <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[68px]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
+        <button key={item.id} data-word={item.es} data-peek-only className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[68px]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={(e) => { notifyUserGesture(); if (!peeked(e)) take(); }}>
           <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
             {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
             {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
-          <span style={{visibility:returning && !spoken && pictured(item) ? "hidden" : undefined}} className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
+          <span data-peek style={{visibility:returning && !spoken && pictured(item) ? "hidden" : undefined}} className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
             <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
             {en && pictured(item) && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
@@ -538,7 +539,7 @@ export function SentenceCard({ line }: { line: string }) {
           </div>
           <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
             <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
-            {S().immersion<2 && <div data-en className="break-words text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100">{part.en}</div>}
+            {wordEn() && <div data-en className="break-words text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100">{part.en}</div>}
           </div>
         </div>;
       })}

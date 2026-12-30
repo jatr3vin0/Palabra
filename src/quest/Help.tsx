@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { hasClip, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
@@ -6,7 +7,6 @@ import { sfx } from "./engine";
 import { GAME_BY_ID } from "./games";
 import { howWords } from "./lesson";
 import { Art, Pic } from "./PicView";
-import { S } from "./store";
 import { pictureOf, type Word } from "./words";
 
 /**
@@ -15,7 +15,7 @@ import { pictureOf, type Word } from "./words";
  */
 const SPEED = [["learn", "🐇"], ["gentle", "🐢"], ["practice", "🐌"]] as const;
 export function Help({ id, onDone }: { id: string; onDone: () => void }) {
-  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, def = GAME_BY_ID[id], how = howWords(id), en = S().immersion < 2;
+  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, def = GAME_BY_ID[id], how = howWords(id), en = wordEn();
   const [lit, setLit] = useState(-1), [speed, setSpeed] = useState(() => document.body.dataset.palSpeed || "learn"), turn = useRef(0);
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); return observeSize(b, f); }, []);
   // The page always fits: on a small phone, or with a line more than thought, everything becomes a little smaller together, so the way back is never pushed off the edge. Check: scripts/inspect/help-fits.cjs

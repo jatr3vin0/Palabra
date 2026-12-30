@@ -4,6 +4,7 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
+import { wordEn } from "./english";
 import { become, nameOf, phonePin, players, who } from "./players";
 import { useGate } from "./gate";
 import { Line } from "./Told";
@@ -21,7 +22,7 @@ import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { armorComes, CHEST_COINS } from "./armor";
-import { S, route } from "./store";
+import { route } from "./store";
 import { dayKey, E, events, now, rules, saveEngage, setRules, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
@@ -38,7 +39,7 @@ import { THEME, type VisitorId } from "./engage/surprise";
 
 const btn = "pointer-events-auto min-h-[88px] min-w-[88px] rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
 const B1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`, B2 = `${btn} bg-white text-slate-700 hover:bg-slate-50`;
-const Gl = ({ en, className = "" }: { en?: string; className?: string }) => (en && S().immersion < 2 ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null);
+const Gl = ({ en, className = "" }: { en?: string; className?: string }) => (en && wordEn() ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null);
 const RAR = { common: "bg-slate-100 text-slate-700", rare: "bg-sky-100 text-sky-800", golden: "bg-amber-200 text-amber-900" } as const;
 
 const STATE_ICON = ["·", "👁️", "🌱", "✅", "🏅", "👑"];
@@ -213,7 +214,7 @@ export function AlbumPanel({ route, onClose, say, play, wide }: { play: ReactNod
               <span className="absolute right-5 top-5"><Art n="e-sound" px={65} /></span>
               <Pic e={selected.emoji} px={wide?184:284} />
               <Fit own text={selected.es} max={52} min={25} className="w-full leading-tight" />
-              {S().immersion<2 && <span data-en className="w-full"><Fit text={selected.en.split(/[;(]/)[0].trim()} max={29} min={19} className="leading-tight" /></span>}
+              {wordEn() && <span data-en className="w-full"><Fit text={selected.en.split(/[;(]/)[0].trim()} max={29} min={19} className="leading-tight" /></span>}
             </button>
           ) : (
             <div key={st} className="flex items-center justify-center drop-shadow-xl">
@@ -438,7 +439,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana</div>
         <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
         <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce</div>
-        <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span data-own key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
+        <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span data-own key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{wordEn() ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
         <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.</div></div>
       <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-2 text-[24px] font-bold text-slate-700">
         <div>Liga y rivales</div>{T(r.competition, () => setRules({ competition: !r.competition }))}

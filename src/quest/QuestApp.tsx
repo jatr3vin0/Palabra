@@ -1,5 +1,6 @@
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
+import { STEPS, englishOn, menuEn, wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { createPortal } from "react-dom";
 import { Ask, Fit } from "./Fit";
@@ -79,8 +80,9 @@ const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village" | "palace";
 /** Several recordings, one after the other. */
 const sayAll = ([t, ...rest]: string[]): void => say(t, rest.length ? () => sayAll(rest) : undefined);
-const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
-  en && S().immersion < 2 ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
+/** English of the app's own texts; `word`: of something he is learning. */
+const Gloss = ({ en, word, className = "" }: { en?: string; word?: boolean; className?: string }) =>
+  en && (word ? wordEn() : menuEn()) ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
 
 const btn = "pointer-events-auto min-h-[88px] min-w-[88px] rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
 const BTN1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`;
@@ -554,7 +556,7 @@ export function QuestApp(): ReactNode {
     window.addEventListener("pointerdown", click, { capture: true, passive: true }); return () => window.removeEventListener("pointerdown", click, { capture: true });
   }, []);
   // EVERYTHING YOU CAN READ, YOU CAN HEAR: mark every visible Spanish text (tap = speak). See speakable.ts.
-  useEffect(() => { if (box.current) annotateSpeakable(box.current); });
+  useEffect(() => { englishOn(); if (box.current) annotateSpeakable(box.current); });
 
   useLayoutEffect(() => {
     const noZoom = (e: Event) => e.preventDefault(); // iOS pinch / double-tap zoom would magnify and crop the whole game
@@ -767,22 +769,22 @@ export function QuestApp(): ReactNode {
                   <div className="[[data-wide]_&]:absolute [[data-wide]_&]:left-0 [[data-wide]_&]:top-[106px]"><Pill>🔍 {vill.found}/{vill.total}</Pill></div>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
-                <div className="pointer-events-auto absolute inset-x-3 top-[112px] rounded-[26px] bg-white/95 p-3 shadow-xl [[data-wide]_&]:left-auto [[data-wide]_&]:w-[400px]">
+                <div data-dots="left" className="pointer-events-auto absolute inset-x-3 top-[112px] rounded-[26px] bg-white/95 p-3 shadow-xl [[data-wide]_&]:left-auto [[data-wide]_&]:w-[400px]">
                   {vill.last ? (
                     <>
                       <div className="flex items-center gap-3">
                         <div className="text-[56px] leading-none">{pictureOf(vill.last.es, vill.last.emoji) ? <Pic e={pictureOf(vill.last.es, vill.last.emoji)} px={64} /> : "✨"}</div>
-                        <div className="min-w-0 flex-1"><Fit own text={vill.last.es} max={38} className="font-extrabold leading-tight text-slate-800" /><Gloss en={vill.last.en} /></div>
+                        <div className="min-w-0 flex-1"><Fit own text={vill.last.es} max={38} className="font-extrabold leading-tight text-slate-800" /><Gloss word en={vill.last.en} /></div>
                         <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(touchLine(vill.last!.es, vill.last!.say))}>🔊</button>
                       </div>
                       <div className="mt-1 text-[24px] font-bold leading-snug text-teal-800">{vill.last.say}</div>
-                      <Gloss en={vill.last.sayEn} />
+                      <Gloss word en={vill.last.sayEn} />
                     </>
                   ) : (
                     <>
                       <button aria-label="Escuchar" className="float-right ml-2 grid h-[94px] w-[94px] place-items-center rounded-full bg-teal-700 text-[38px] text-white" onClick={() => say(vill.v.intro.es)}>🔊</button>
                       <div className="text-[26px] font-bold leading-snug text-slate-800">{vill.v.intro.es}</div>
-                      <Gloss en={vill.v.intro.en} />
+                      <Gloss word en={vill.v.intro.en} />
                     </>
                   )}
                   <div className="mt-2 flex justify-end">
@@ -859,10 +861,10 @@ export function QuestApp(): ReactNode {
                     <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => { const scene = eng.current?.scene; if (scene?.replay) scene.replay(); else say(prompt.say); }}>🔊</button>
                     {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
                     {(() => { // Spanish on top, its English under it; a sign (♫ ⚡ ◆) stands alone; nothing yet = "listen, then touch"
-                      const { es, sub } = prompt, sign = sub && !/[\p{L}\d]/u.test(sub) ? sub : "", spanish = es ?? (sub && sub === prompt.say ? sub : undefined), asked = !sign && sub && sub !== spanish ? sub : undefined, help = S().immersion < 2 ? prompt.en : undefined;
+                      const { es, sub } = prompt, sign = sub && !/[\p{L}\d]/u.test(sub) ? sub : "", spanish = es ?? (sub && sub === prompt.say ? sub : undefined), asked = !sign && sub && sub !== spanish ? sub : undefined, help = wordEn() ? prompt.en : undefined;
                       if (spanish || asked) return <Ask es={spanish} en={asked ?? help} asked={!!asked} wide={wide} />;
                       if (sign) return <div data-ask className="min-w-0 flex-1 whitespace-nowrap text-[34px] font-extrabold leading-none text-orange-700">{sign}</div>;
-                      return <div data-ask className={`min-w-0 flex-1 leading-tight ${wide ? "flex items-center gap-4 overflow-hidden whitespace-nowrap" : ""}`} /* sideways in one row: two rows covered the ✓ strip below */>{!prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}<Gloss en={prompt.en} /></div>;
+                      return <div data-ask className={`min-w-0 flex-1 leading-tight ${wide ? "flex items-center gap-4 overflow-hidden whitespace-nowrap" : ""}`} /* sideways in one row: two rows covered the ✓ strip below */>{!prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}<Gloss word en={prompt.en} /></div>;
                     })()}
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
                   </div>
@@ -1026,7 +1028,7 @@ export function QuestApp(): ReactNode {
                             <Art n={`icon-${gid}`} px={126} e={gd.icon} />
                             <span className="min-w-0 flex-1 [[data-wide]_&]:w-full">
                               <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
-                              {S().immersion < 2 && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
+                              {menuEn() && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
                             </span>
                             <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>
                           </button>
@@ -1097,6 +1099,8 @@ export function QuestApp(): ReactNode {
 function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: boolean; refresh: () => void; onPeople: () => void; onParents: () => void; onClose: () => void }) {
   const s = S();
   const [credits, showCredits] = useState(false);
+  /** upright on a short phone (or with the bars of the browser): everything a little closer, so that the four big switches keep their room */
+  const low = !wide && innerHeight / innerWidth < 1.75, tight = wide || low;
   const change = (line: string, sample = false) => {
     commit(); refresh();
     speakSpanish(line, undefined, sample ? () => { if (document.querySelector("[data-voice-speed]")) speakSpanish("hola"); } : undefined);
@@ -1111,30 +1115,35 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
     { id: "speed", help: s.slow ? "Voz lenta: sí" : "Voz lenta: no", icon: s.slow ? "🐢" : "🐇", on: !!s.slow, line: "Voz lenta",
       tap: () => { s.slow = !s.slow; setClipRate(s.slow ? 0.8 : 1); change(s.slow ? "Voz lenta" : "Voz normal", true); } }
   ];
-  const done = <button onClick={onClose} className="pal-next flex min-h-[110px] items-center gap-5 rounded-full border-4 border-emerald-100 bg-emerald-600 px-14 text-[39px] shadow-[0_8px_0_#064e3b] active:scale-95"><Art n="e-check" px={66} />Listo</button>;
+  const done = <button onClick={onClose} className={`pal-next flex items-center gap-5 rounded-full border-4 border-emerald-100 bg-emerald-600 px-14 text-[39px] shadow-[0_8px_0_#064e3b] active:scale-95 ${low ? "min-h-[92px] leading-none" : "min-h-[110px]"}`}><Art n="e-check" px={66} />Listo</button>;
   return <div className="pal-card contents">
     <JourneyPanel page="settings" scene="camp" line="Ajustes" emblem={<Pic e="⚙️" px={70} />} onClose={onClose}
       tools={<><button aria-expanded={credits} className="ml-auto h-[90px] w-[90px] rounded-full bg-indigo-950/90 text-[44px] active:scale-95" onClick={()=>showCredits(!credits)}>ⓘ</button>{wide && <><HomeButton />{done}</>}</>}
       action={wide ? undefined : done}>
-      <div className="grid h-full grid-rows-[auto_1fr_auto] gap-6 [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[1fr_auto] [[data-wide]_&]:gap-4">
-        <div className="flex flex-col justify-center gap-4 rounded-[44px] bg-indigo-950/85 p-5 shadow-xl">
+      <div className={`grid h-full grid-rows-[auto_minmax(0,1fr)_auto] [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[minmax(0,1fr)_auto] ${tight ? "gap-3" : "gap-6"}`}>
+        <div className={`flex min-h-0 flex-col justify-center rounded-[44px] bg-indigo-950/85 shadow-xl ${tight ? "gap-2 px-4 py-2" : "gap-4 p-5"}`}>
           {credits ? (
-            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
+            <div data-en="always" className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
           ) : <>
-            <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[88px] items-center justify-center gap-4 text-[34px] active:scale-95"><Art n="bookpile" px={78} /><span>Ayuda en inglés<Gloss en="English help" className="!text-sky-100" /></span><Art n="e-sound" px={50} /></button>
+            <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[86px] items-center justify-center gap-4 text-[34px] leading-tight active:scale-95"><Art n="bookpile" px={70} /><span data-own>Ayuda en inglés<span data-en="always" className="block text-[20px] font-semibold text-sky-100">English help</span></span><Art n="e-sound" px={50} /></button>
             <div className="grid grid-cols-4 gap-3">
-              {["Mucho","Algo","Poco","Nada"].map((line,i)=>
-                <button key={line} aria-pressed={s.immersion===i} className={`flex flex-col items-center justify-center gap-3 rounded-3xl py-5 text-[28px] shadow-lg active:scale-95 ${s.immersion===i?"bg-amber-300 text-indigo-950 ring-4 ring-amber-100":"bg-indigo-800 text-white"}`}
-                  onClick={()=>{ s.immersion=i as 0|1|2|3; change(line); }}>
-                  <span className="flex h-[61px] items-end gap-2">{[0,1,2].map(n=><span key={n} className={`w-[22px] rounded-md bg-current transition-opacity ${n<3-i?"":"opacity-20"}`} style={{height:27+17*n}} />)}</span>
-                  {line}
+              {STEPS.map((step,i)=>
+                <button key={step.es} data-english-step={i} aria-pressed={s.immersion===i} className={`flex flex-col items-center justify-center rounded-3xl text-[28px] leading-tight shadow-lg ${tight?"gap-0 py-1.5":"gap-1 py-3"} active:scale-95 ${s.immersion===i?"bg-amber-300 text-indigo-950 ring-4 ring-amber-100":"bg-indigo-800 text-white"}`}
+                  onClick={()=>{ s.immersion=i as 0|1|2|3; commit(); refresh(); speakSpanish(step.es, undefined, () => { if (S().immersion===i && document.querySelector("[data-english-why]")) speakSpanish(step.why); }); }}>
+                  <span className={`flex items-end gap-2 ${tight?"h-[36px]":"h-[50px]"}`}>{[0,1,2].map(n=><span key={n} className={`w-[20px] rounded-md bg-current transition-opacity ${n<3-i?"":"opacity-20"}`} style={{height:(tight?16:22)+(tight?10:14)*n}} />)}</span>
+                  <span data-own>{step.es}</span><span data-en="always" className="text-[19px] font-semibold opacity-80">{step.en}</span>
                 </button>)}
             </div>
+            {/* What the chosen step means: written, said, and in English with every step (the owner, 30 Dec 2026) */}
+            <button data-english-why={s.immersion} onClick={()=>speakSpanish(STEPS[s.immersion].why)} className={`flex flex-col items-center justify-center rounded-3xl bg-white/10 px-4 text-center active:scale-95 ${tight ? "min-h-[82px] py-1" : "min-h-[88px] py-2"}`}>
+              <span data-own className="text-[27px] font-extrabold leading-tight text-amber-200">{STEPS[s.immersion].why}</span>
+              <span data-en="always" className="text-[21px] font-semibold leading-tight text-sky-100">{STEPS[s.immersion].whyEn}</span>
+            </button>
           </>}
         </div>
-        <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-4 [[data-wide]_&]:row-span-2">
+        <div className={`grid min-h-0 grid-cols-2 grid-rows-2 [[data-wide]_&]:row-span-2 ${low ? "gap-3" : "gap-4"}`}>
           {switches.map(item=><button key={item.id} data-option={item.id} data-voice-speed={item.id==="speed"||undefined} aria-pressed={item.on}
-            className="flex min-h-0 flex-col items-center justify-center gap-1 rounded-[42px] border-4 border-white bg-sky-50/95 p-1 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
+            className={`flex min-h-0 flex-col items-center justify-center rounded-[42px] border-4 border-white bg-sky-50/95 p-1 text-indigo-950 shadow-xl active:scale-95 ${low ? "gap-0" : wide ? "gap-2" : "gap-1"}`} onClick={item.tap}>
             <span className="flex items-center gap-6">
               <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:Math.min(130, Math.max(60, 180 * (innerHeight / innerWidth - 1.15)))} /></span>
               {item.on===undefined ? <span className="text-[48px]">⇄</span> :
@@ -1145,10 +1154,10 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
             <span className="w-full leading-tight"><Fit text={item.line} max={wide ? 31 : 28} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
           </button>)}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
-          <button className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onParents}><Pic e="👪" px={64} />Padres</button>
+        <div className={`flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 ${tight ? "p-2" : "p-3"}`}>
+          <button className={`${BTN2} flex items-center gap-2 !p-3 ${tight ? "!py-2" : ""}`} onClick={onParents}><Pic e="👪" px={64} />Padres</button>
           {!wide && <HomeButton className="!px-3" />}
-          <button data-people className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onPeople}><HeroPic face className="h-[64px] w-[64px] rounded-full" />¿Quién juega?</button>
+          <button data-people className={`${BTN2} flex items-center gap-2 !p-3 ${tight ? "!py-2" : ""}`} onClick={onPeople}><HeroPic face className="h-[64px] w-[64px] rounded-full" />¿Quién juega?</button>
         </div>
       </div>
     </JourneyPanel>

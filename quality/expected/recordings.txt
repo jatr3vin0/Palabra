@@ -1695,6 +1695,7 @@ narrator|El huésped vigila.
 narrator|El hámster corre en su rueda.
 narrator|El incendio se extinguió pronto.
 narrator|El informático reparó mi computadora.
+narrator|El inglés aparece debajo de todo.
 narrator|El invierno es mi estación favorita.
 narrator|El jabón ayuda a eliminar la suciedad.
 narrator|El jaguar vive en la selva.
@@ -3237,6 +3238,7 @@ narrator|Inclina la balsa hacia las banderas. Corriente rápida en el centro.
 narrator|Incluí el recibo en la carta.
 narrator|Inclínate a un lado para esquivar.
 narrator|Inclínate para controlar la velocidad.
+narrator|Inglés solo para las palabras que aprendes.
 narrator|Inicia el cántico. Salta a la campana.
 narrator|Instalar
 narrator|Invasores de Palabras
@@ -5589,6 +5591,7 @@ narrator|Sigue su vuelo.
 narrator|Siguiente nivel
 narrator|Siguiente: Madera
 narrator|Simón Dice
+narrator|Sin ayuda en inglés.
 narrator|Sin ayudas ni armadura.
 narrator|Sin desistir, espera el verde.
 narrator|Sin jugar
@@ -5898,6 +5901,7 @@ narrator|Toca muchas veces la campana.
 narrator|Toca para subir. La pluma nombrada te protege de un choque.
 narrator|Toca tu corazón.
 narrator|Toca una carta vacía para crearla con tinta.
+narrator|Toca una palabra para ver el inglés.
 narrator|Toco el pandero en la fiesta.
 narrator|Toda la fruta
 narrator|Todavía no han encontrado comprador para esa casa.

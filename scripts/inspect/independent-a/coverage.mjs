@@ -28,7 +28,7 @@ try {
   }
   for(const [phone,players] of Object.entries({A:["five","adult"], B:["six","teen"], C:["eight"]})){
     const id="family-year-"+phone;
-    const days=Array.from({length:73},(_,i)=>phone+" day "+(i+1)*5+" "+players.map(p=>p+": stop 2, words 50/10, coins 719").join(" | ")+" "+(i+1)*17+" games "+(i+1)*120+" s");
+    const days=Array.from({length:73},(_,i)=>phone+" day "+(i+1)*5+" "+players.map(p=>p+": stop 2, words "+(50+(i+1)*12)+"/10, coins 719").join(" | ")+" "+(i+1)*17+" games "+(i+1)*120+" s");
     const end=phone+" END []";
     pair(id,id+"-complete",[...days,end],true);
     pair(id,id+"-360",days.slice(0,-1));
@@ -36,7 +36,9 @@ try {
     pair(id,id+"-wrong-phone",[...days,end].map(r=>"X"+r.slice(1)));
     pair(id,id+"-end-fault",[...days,phone+' END ["1x lost progress"]']);
     pair(id,id+"-no-games",[...days.map(r=>r.replace(/\d+ games/,"0 games")),end]);
-    pair(id,id+"-absent",[...days.map(r=>r.replace(players[0]+": stop 2, words 50/10, coins 719",players[0]+": -")),end]);
+    pair(id,id+"-absent",[...days.map(r=>r.replace(new RegExp(players[0]+": stop 2, words \\d+/10, coins 719"),players[0]+": -")),end]);
+    // F-62: three phones played a whole year with a robot that learned hardly anything, and nobody was told
+    pair(id,id+"-nothing-learned",[...days.map(r=>r.replace(/words \d+/g,"words 64")),end]);
   }
   // Keep the previous success markers even when a route stopped intercepting
   // downloads or one run was duplicated to stand in for the other engine.

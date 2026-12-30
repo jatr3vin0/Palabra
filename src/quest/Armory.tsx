@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { menuEn, wordEn } from "./english";
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { check, finePerks, MATERIALS, MAX_TIER, PIECE_BY_ID, setBonus, tierOf, upgradable, upgrade, type Perks } from "./armor";
 import { ArmoryStage, GLOW, type Show } from "./armoryStage";
@@ -157,7 +158,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
             ) : (
               <>
                 <div className="flex items-center gap-3">
-                  <button className="pointer-events-auto min-h-[88px] min-w-0 flex-1 text-left text-[31px] font-extrabold leading-tight" onClick={() => touch(d.id)}>{d.es}{s.immersion < 2 && <span data-en className="block text-[17px] font-semibold text-sky-200">{d.en} · {d.perk(Math.min(MAX_TIER, tier + 1)).en}</span>}</button>
+                  <button className="pointer-events-auto min-h-[88px] min-w-0 flex-1 text-left text-[31px] font-extrabold leading-tight" onClick={() => touch(d.id)}>{d.es}{wordEn() && <span data-en data-dots="left" className="block text-[17px] font-semibold text-sky-200">{d.en}{menuEn() && <> · {d.perk(Math.min(MAX_TIER, tier + 1)).en}</>}</span>}</button>
                   {tier > 0 && <PieceIcon piece={d.id} tier={tier} size={82} />}
                   {tier < MAX_TIER && <>{tier > 0 && <span className="text-[34px] text-sky-300">▶</span>}<span className="relative rounded-3xl bg-sky-400/25 p-1 ring-4 ring-sky-300"><PieceIcon piece={d.id} tier={tier + 1} size={wide ? 78 : 96} /><span aria-label="Vista previa" className="absolute -left-3 -top-1 rounded-full bg-sky-950 text-[25px]">👁️</span></span></>}
                 </div>

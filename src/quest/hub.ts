@@ -4,6 +4,7 @@
  * runs a different game. The Cross is a story beat: the burden falls, a white
  * robe is given. Also the title scene (choose pilgrim).
  */
+import { menuEn } from "./english";
 import { drawCast } from "./cast";
 import { backdrop, clamp, cloud, emoji, hills, lerp, lin, NPC_LOOKS, PAL, person, pilgrimLook, rng, rr, txt, type Look } from "./draw";
 import { DH, DW, type Dir, type Pt, type Scene } from "./engine";
@@ -368,7 +369,7 @@ export class HubScene implements Scene {
       const a = clamp(Math.min(this.banner, 3.2 - this.banner + 0.0) * 1.6, 0, 1);
       g.save(); g.globalAlpha = a;
       txt(g, this.zone.es, DW / 2, 230, { size: 44, color: "#fff", stroke: "rgba(25,35,80,.9)", sw: 10, shadow: true });
-      if (S().immersion < 2) txt(g, this.zone.en, DW / 2, 276, { size: 26, color: "#ffe9a3", stroke: "rgba(25,35,80,.9)", sw: 7 });
+      if (menuEn()) txt(g, this.zone.en, DW / 2, 276, { size: 26, color: "#ffe9a3", stroke: "rgba(25,35,80,.9)", sw: 7 });
       g.restore();
     }
   }

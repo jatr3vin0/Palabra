@@ -93,7 +93,8 @@ async function family(phone, days, from) {
   const log = fs.createWriteStream(path.join(OUT, phone + ".jsonl"), { flags: back ? "a" : "w" }), note = (o) => log.write(JSON.stringify(o) + "\n"), found = new Map(); let shots = 0;
   const fault = async (what, more = {}, pic = true) => { const key = what.replace(/\d+/g, "#").slice(0, 110), n = (found.get(key) ?? 0) + 1; found.set(key, n); if (n > 3) return; const f = pic && shots < 90 ? path.join(OUT, `${phone}-fault-${++shots}.png`) : null; if (f) await p.screenshot({ path: f, timeout: 9000 }).catch(() => {}); note({ fault: what, ...more, f }); console.log(phone, "FAULT", what.slice(0, 170), JSON.stringify(more).slice(0, 200)); };
   await x.addInitScript(hands, VOICES); let p = await x.newPage(); p.setDefaultTimeout(45000); await p.goto(U + "favicon.png"); const last = back?.last ?? {}, born = back?.born ?? {}; let wide = false; if (back) { from = back.day + 1; days = days - from; r32 = back.r32; for (const n of H.who) WHO[n].id = back.ids?.[n]; console.log(phone, "goes on from day", from); }
-  const until = async (f) => { for (let i = 0; i < 300; i++) { if (await p.evaluate(f).catch(() => false)) return; await p.waitForTimeout(100); } throw new Error("waited 30 s for " + String(f).slice(0, 120)); };
+  // the clock of the test runs while we wait, as on any phone: a game that starts on a full phone asks for a third of a second whether another window is open; with a clock that stood still it asked for ever (F-64, 30 Dec 2026)
+  const until = async (f) => { for (let i = 0; i < 300; i++) { if (await p.evaluate(f).catch(() => false)) return; await p.waitForTimeout(100); await p.evaluate(() => window.fam?.beat(100)).catch(() => {}); } throw new Error("waited 30 s for " + String(f).slice(0, 120)); };
   const quiet = async (f, ...a) => { try { return await p.evaluate(f, ...a); } catch (e) { if (/Execution context|navigation|closed/.test(e.message)) return { gone: 1 }; throw e; } };
   const run = (ms) => quiet((n) => fam.run(n), ms), tap = (s) => quiet((q) => { const e = fam.tap(q); return e ? fam.name(e) : ""; }, s);
   /** where he is. While the page still starts, real time must pass (it reads real files), not only the clock of the test. */
@@ -202,7 +203,7 @@ async function family(phone, days, from) {
     }
     return done;
   }
-  const t00 = Date.now(); let total = 0; const month = back?.month ?? {}; // a year without learning is a fault too: until 30 Dec 2026 nobody asked, and the robot had been deaf for a year (F-62)
+  const t00 = Date.now() - (back?.spent ?? 0); let total = back?.total ?? 0; for (const [k, n] of back?.found ?? []) found.set(k, n); /* a year that goes on keeps its games, its time and its faults */ const month = back?.month ?? {}; // a year without learning is a fault too: until 30 Dec 2026 nobody asked, and the robot had been deaf for a year (F-62)
   for (let day = from; day < from + days; day++) {
     const wd = new Date(START + day * DAY).getUTCDay(), holiday = [75, 76, 77, 78, 79, 330, 331, 332].includes(day);
     for (const name of H.who) {
@@ -242,7 +243,7 @@ async function family(phone, days, from) {
         await p.goto(U + "favicon.png");
       } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }, !/crashed|closed/.test(e.message)); if (/crashed|closed/.test(e.message)) { p = await x.newPage(); p.setDefaultTimeout(45000); } await p.goto(U + "favicon.png").catch(() => {}); }
     }
-    if (day % 2 === 1) fs.writeFileSync(keep, JSON.stringify({ day, r32, last, born, month, ids: Object.fromEntries(H.who.map((n) => [n, WHO[n].id])), phone: await x.storageState({ indexedDB: true }) }));
+    if (day % 2 === 1) fs.writeFileSync(keep, JSON.stringify({ day, r32, last, born, month, total, spent: Date.now() - t00, found: [...found], ids: Object.fromEntries(H.who.map((n) => [n, WHO[n].id])), phone: await x.storageState({ indexedDB: true }) }));
     if (day % 5 === 4) console.log(phone, "day", day + 1, H.who.map((n) => last[n] ? `${n}: stop ${last[n].route + 1}, words ${last[n].met}/${last[n].firm}, coins ${last[n].coins}` : `${n}: -`).join(" | "), `${total} games ${Math.round((Date.now() - t00) / 1000)} s`);
   }
   note({ end: 1, found: [...found] }); console.log(phone, "END", JSON.stringify([...found].map(([k, n]) => `${n}x ${k}`))); await browser.close();

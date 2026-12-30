@@ -23,6 +23,7 @@ Cloudflare installs the dependencies itself (`bun.lock` → bun). An own address
 
 ## Size (measured 30 Dec 2026)
 14,860 files (20,000 allowed on the free plan), 308 MB in all, biggest single file 4.6 MB (25 MiB allowed). The check `web-address` turns red from 19,000 files on. Voices 177 MB, paintings 90 MB, music 23 MB, code 4 MB.
+**Traffic:** a project without Functions (ours has none) has free and unlimited requests for its files, so a family of 15 players is no question. The "10 GB free" of Cloudflare belongs to its storage service R2, which this game does not use (asked by the owner, 30 Dec 2026).
 A player does not load all that: only what his screen, road or game needs (measured by `scripts/inspect/slow.cjs`).
 
 ## What the build does

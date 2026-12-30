@@ -36,7 +36,7 @@ export function Ask({ es, en, asked, wide }: { es?: string; en?: string; asked?:
   return (
     <div ref={r} data-ask className="min-w-0 flex-1 leading-[1.06] [text-wrap:balance]">
       {es && <div data-own="" className="font-extrabold text-slate-800">{es}</div>}
-      {en && <div data-en data-own="" className={es ? `font-bold leading-[1.1] ${asked ? "text-orange-700" : "text-slate-500"}` : "font-extrabold text-orange-700"}>{en}</div>}
+      {en && <div data-en={asked ? "asked" : ""} data-own="" className={es ? `font-bold leading-[1.1] ${asked ? "text-orange-700" : "text-slate-500"}` : "font-extrabold text-orange-700"}>{en}</div>}
     </div>
   );
 }

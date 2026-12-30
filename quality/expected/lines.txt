@@ -1473,6 +1473,7 @@ El huésped vigila.
 El hámster corre en su rueda.
 El incendio se extinguió pronto.
 El informático reparó mi computadora.
+El inglés aparece debajo de todo.
 El invierno es mi estación favorita.
 El jabón ayuda a eliminar la suciedad.
 El jaguar vive en la selva.
@@ -2861,6 +2862,7 @@ Inclina el cuadro a la izquierda.
 Incluí el recibo en la carta.
 Inclínate a un lado para esquivar.
 Inclínate para controlar la velocidad.
+Inglés solo para las palabras que aprendes.
 Inicia el cántico. Salta a la campana.
 Instalar
 Invasores de Palabras
@@ -5000,6 +5002,7 @@ Sigue su vuelo.
 Siguiente nivel
 Siguiente: Madera
 Simón Dice
+Sin ayuda en inglés.
 Sin ayudas ni armadura.
 Sin desistir, espera el verde.
 Sin jugar
@@ -5289,6 +5292,7 @@ Toca muchas veces la campana.
 Toca para subir. La pluma nombrada te protege de un choque.
 Toca tu corazón.
 Toca una carta vacía para crearla con tinta.
+Toca una palabra para ver el inglés.
 Toco el pandero en la fiesta.
 Toda la fruta
 Todavía no han encontrado comprador para esa casa.

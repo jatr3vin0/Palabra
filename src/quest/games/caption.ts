@@ -2,10 +2,10 @@
  * WHAT HE HEARS AND CANNOT KNOW YET IS SHOWN AT THE SAME MOMENT (bible §12, step 5i, rule R1): "La selva" in a game = its picture, the Spanish and the English, in the little strip
  * under the word, in all 55 games. After the third time the English goes, later the picture too, as on the roads (gloss.ts help). The word that is asked is never explained here.
  */
+import { paintedEn } from "../english";
 import { drawPic, picWanted } from "../pictos";
 import { heardLine, help, pieces, type Piece } from "../gloss";
 import { allow } from "../heard";
-import { S } from "../store";
 import { stage } from "../stage";
 import { slab, type G } from "./field";
 
@@ -32,7 +32,7 @@ export function tickCaption(dt: number): void { if (now && (now.left -= dt) <= 0
 /** `room` = how wide it may get, in real pixels. */
 export function drawCaption(g: G, room: number): void {
   if (!now) return;
-  const m = g.getTransform(), k = stage.noteK, en = S().immersion < 2, H = 24, f1 = "900 15px system-ui", f2 = "700 12.5px system-ui";
+  const m = g.getTransform(), k = stage.noteK, en = paintedEn(), H = 24, f1 = "900 15px system-ui", f2 = "700 12.5px system-ui";
   g.save(); g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
   const parts = now.ps.map(({ p, h }) => {
     const pic = h > 0 && !!p.pic, e = en && !pic && h === 2 ? p.en : ""; g.font = f1; const a = g.measureText(p.es).width; g.font = f2; const b = e ? g.measureText(e).width : 0;

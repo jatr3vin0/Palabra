@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { wordEn } from "./english";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { observeSize } from "./observeSize";
 import { CFG } from "./engage/config";
@@ -12,7 +13,7 @@ import { Fit } from "./Fit";
 import { Art, Pic } from "./PicView";
 import { landOf } from "./roadart";
 import { StagePage, starsAct } from "./StagePage";
-import { route, S } from "./store";
+import { route } from "./store";
 import { winLine } from "./spoken";
 import { hasClip } from "~/lib/voice";
 import { Line } from "./Told";
@@ -62,7 +63,7 @@ function Review({ answers, wide, say }: { answers: Practiced[]; wide: boolean; s
   }, [rows, cols]);
   if (!count) return null;
   const side = wide && cell.w >= 156 && cell.h < 128;
-  const help = S().immersion < 2 && cell.w >= 145 && cell.h >= (side ? 72 : 132);
+  const help = wordEn() && cell.w >= 145 && cell.h >= (side ? 72 : 132);
   const px = Math.max(18, Math.min(side ? 66 : 91, side ? cell.w * .36 : cell.w - 14, cell.h - (side ? 12 : help ? 68 : 40)));
   return (
     <div data-review ref={grid} className="mx-auto grid min-h-0 w-full gap-[10px]" style={{

@@ -7,7 +7,7 @@ import { createElement, useSyncExternalStore, type CSSProperties, type ReactNode
 import { Fragment, jsx as one, jsxs as many } from "react/jsx-runtime";
 import { emoBits, emoReady, emoStyle, onEmo } from "../emo";
 import { displayName } from "../labels";
-import { S } from "../store";
+import { menuEn } from "../english";
 import { uiEn } from "../ui-en";
 export { Fragment };
 export type { JSX } from "react";
@@ -25,7 +25,7 @@ function both(t: string, en: string): ReactNode { return createElement("span", {
 function paint(ch: ReactNode, help = true): ReactNode {
   if (Array.isArray(ch)) return ch.some((c) => typeof c === "string" && (emoBits(c) || uiEn(c))) ? ch.map((c, i) => (typeof c === "string" ? createElement(Fragment, { key: `t${i}` }, paint(c, help)) : c)) : ch; // handed on through a component: <Pill>🪙 {n}</Pill>
   if (typeof ch !== "string") return ch;
-  if (help && S().immersion < 2) { const en = uiEn(ch); if (en) return both(ch, en); }
+  if (help && menuEn()) { const en = uiEn(ch); if (en) return both(ch, en); }
   const displayed = displayName(ch);
   const list = emoBits(displayed);
   if (!list && SIGN.test(displayed)) return displayed.replace(SIGNS, "$1\uFE0E");

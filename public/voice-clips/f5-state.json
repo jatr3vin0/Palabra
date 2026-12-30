@@ -80179,6 +80179,30 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/ff86026b388b8b83293d6e9c223d9560ec78fe0f.mp3": {
+"text": "El inglés aparece debajo de todo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4446aca8ce610e17540434e126e368f1d61be98f.mp3": {
+"text": "Toca una palabra para ver el inglés.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b91f903bf0a6324ea974c59d3bca919b834fcaa1.mp3": {
+"text": "Inglés solo para las palabras que aprendes.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3fbac265149824526967f713fc6e7bd48935f624.mp3": {
+"text": "Sin ayuda en inglés.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
