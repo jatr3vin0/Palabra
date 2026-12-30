@@ -115,3 +115,4 @@ W4-C08	VERIFIED FIXED	29 Dec: a browser that is not installed is named NOT CHECK
 W4-C09	VERIFIED FIXED	sim-engine runs whole in every QUICK and FULL (8 cases counted), and finds the broken programs of the self-test
 W4-C10	VERIFIED FIXED	family/network.cjs sets code 1 when the game does not open without signal or a word is missing (lines 103 to 116); check slow-pictures
 W4-C11	VERIFIED FIXED	family/earned.cjs sets code 1 when a won stop is gone or nothing was proven (lines 97, 152, 161)
+CA-44	VERIFIED FIXED	The check refuses a year without games, with a missing child or evening, and a year in which nobody learns (self-test-runner: the deaf robot, F-62). On 30 Dec three whole years were played and read by it: 73 evenings a phone, "good" for A, B and C (docs/FAMILY-YEAR.md, "The second year")

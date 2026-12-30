@@ -20,7 +20,8 @@ async function serve() {
       const f = one(path.join(s.root, n)) || (n.startsWith("assets/") || n === "sw.js" ? null : one(path.join(DIST, n))); // old builds share today's pictures and recordings
       if (!f) { r.writeHead(404); return r.end(); }
       fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } const tag = `"${b.length}-${fs.statSync(f).mtimeMs | 0}"`, h = { "Content-Type": TYPE[f.split(".").pop()] || "application/octet-stream", "Cache-Control": caching(u), ETag: tag };
-        if (q.headers["if-none-match"] === tag) { r.writeHead(304, h); return r.end(); } r.writeHead(200, h); r.end(b); });
+        if (q.headers["if-none-match"] === tag) { r.writeHead(304, h); return r.end(); } r.writeHead(200, h); const drip = s.drip && s.drip(u); if (!drip) return r.end(b); /* a thin line: { parts, ms, cut } sends the file in pieces; after `cut` pieces the line breaks */
+        const size = Math.ceil(b.length / drip.parts); let k = 0; const next = () => { if (r.destroyed) return; if (drip.cut && k >= drip.cut) return q.socket.destroy(); if (k * size >= b.length) return r.end(); r.write(b.subarray(k * size, ++k * size)); setTimeout(next, drip.ms); }; next(); });
     }; const ms = typeof s.ms === "function" ? s.ms(u) : s.ms; ms >= 1e9 ? 0 : ms ? setTimeout(go, ms) : go(); // (1e9: this request is never answered)
   }); await new Promise((ok, no) => { srv.on("error", no); srv.listen(PORT, "127.0.0.1", ok); });
 }
@@ -101,4 +102,6 @@ async function run(title, list, width = +(process.env.WIDTH || (process.env.CI ?
 }
 /** A file started by itself runs its own scenarios; all.cjs runs several files side by side in one browser. */
 const own = (mod, title, list) => { mod.exports = { title, list }; if (require.main === mod) run(title, list); };
-module.exports = { serve, stop, own, site, phone, open, ready, wait, begin, bare, dump, account, ledger, bytes, kill, shift, put, home, shot, rich, entriesOf, run, words, launch, SK, MK, EK, DAY, DIST, EVID, ROOT, PORT, hosts };
+/** A newer version waits: presses the button "Descargar" (scripts/pwa/update.js) and stays until the new page is there. false = nobody asked. */
+const press = async (p, ms = 7000) => { if (!(await p.waitForSelector("#update .go", { timeout: ms }).then(() => 1, () => 0))) return false; await p.evaluate(() => { window.__before = 1; }); await p.locator("#update .go").click(); await p.waitForFunction(() => !window.__before && document.readyState === "complete", null, { timeout: 40000 }); await p.waitForFunction(() => window.__quest || document.querySelector("[data-players]"), null, { timeout: 20000 }); return true; };
+module.exports = { press, serve, stop, own, site, phone, open, ready, wait, begin, bare, dump, account, ledger, bytes, kill, shift, put, home, shot, rich, entriesOf, run, words, launch, SK, MK, EK, DAY, DIST, EVID, ROOT, PORT, hosts };

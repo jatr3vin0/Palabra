@@ -80281,6 +80281,30 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/c5552eed2c3a20fa80985e144b039d69a1b946e9.mp3": {
+"text": "Descargar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42178dc09fe911538f81c26ecffd3092b662852b.mp3": {
+"text": "Descargando el juego nuevo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a7f631a56f03ad81eac643790f2c9f78fea708fb.mp3": {
+"text": "Hay una versión nueva del juego.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2bab2e37ebffcc910f68b64034789fd72c011fe2.mp3": {
+"text": "Se fue el internet. Inténtalo otra vez.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

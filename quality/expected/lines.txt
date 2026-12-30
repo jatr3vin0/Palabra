@@ -1016,6 +1016,8 @@ Descansa hasta la mañana.
 Descansa o sigue adelante. ¡Corre y salta al borde!
 Descansar
 Descansaste bien. ¡Bienvenido de vuelta!
+Descargando el juego nuevo.
+Descargar
 Desconecta el enchufe.
 Descubre el paso.
 Descubre el secreto. Enciende la luz.
@@ -2783,6 +2785,7 @@ Hay una piedra en mi zapato.
 Hay una radio sobre la mesa.
 Hay una sutil diferencia entre las dos palabras.
 Hay una ventana a tu izquierda.
+Hay una versión nueva del juego.
 Hay vacas en la granja.
 Hay viento. Mira la bandera.
 Haz brotar una hoja. Toma la semilla.
@@ -4921,6 +4924,7 @@ Se comunican entre sí a menudo por correo.
 Se convirtió en un gran músico.
 Se desconoce la causa del incendio.
 Se dispersan
+Se fue el internet. Inténtalo otra vez.
 Se ha convertido en un traidor.
 Se hunde
 Se le cayó la salchicha al suelo.

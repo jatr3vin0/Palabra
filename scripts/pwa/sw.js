@@ -3,7 +3,7 @@
 //  pictures, sounds, music, voice: kept when they are used. A new build asks the network once for each of them, so a better recording or picture reaches every player; without signal the older copy serves.
 //  Three rules (worker 4, 29 Dec 2026): 1. A page and its program belong together: a page whose program cannot be had is never shown and never kept; the whole game from before serves until the new one is
 //  whole. 2. Without signal this build's own files come first, then the newest ones: an old program never runs again over a newer game. 3. No room to keep something is no reason not to give it out.
-const BUILD = "@@BUILD", SHELL = "shell-" + BUILD, USED = "used-" + BUILD, AHEAD = "ahead", WHOLE = "/whole", FILES = @@FILES;
+const BUILD = "@@BUILD", AT = @@AT, SHELL = "shell-" + BUILD, USED = "used-" + BUILD, AHEAD = "ahead", WHOLE = "/whole", FILES = @@FILES;
 const INTEGRITY = @@INTEGRITY;
 const keep = async (name, url, r) => { try { await (await caches.open(name)).put(url, r); } catch (e) { /* no room */ } };
 // A host can send its HTML fallback (status 200) for missing JS/CSS, or a
@@ -96,26 +96,29 @@ async function first(url) { // network first: the list of recordings
   });
   try { const r = await inTime(net, 2500); return r.ok ? r : (await kept(url, voiceList)) || r; } catch (e) { return (await kept(url, voiceList)) || net; }
 }
-async function page() { // the page: also network first, but only together with its program
-  const url = location.origin + "/", incoming = {}, net = full(url).then(async (r) => ({ r, files: await entries(r, incoming) }));
-  let got; try { got = await inTime(net, 2500); } catch (e) { return (await kept(url)) || (await net).r; }
-  const { r, files } = got; if (!files.length) return (await kept(url)) || r;
+/** The version that the update page (update.js) has fetched completely: it also opens when the line is slow or gone. */
+async function ahead(url) {
+  try {
+    const hit = (await caches.keys()).includes(AHEAD) && await (await caches.open(AHEAD)).match(url), files = hit ? await entries(hit) : [];
+    return files.length && await whole(files) ? hit : undefined;
+  } catch (e) { /* the game from before */ }
+}
+const whole = async (files, incoming = {}) => (await Promise.all(files.map(async (f) => (!incoming[f] || !INTEGRITY[f] || INTEGRITY[f] === incoming[f]) && usable(f, await kept(f))))).every(Boolean);
+/** asked: he has pressed "Descargar" (update.js), so he gets the new version: from the shelf, or, if the phone had no room for it, straight from the line. */
+async function page(asked) { // the page: also network first, but only together with its program
+  if (asked) { const hit = await ahead(location.origin + "/"); if (hit) return hit; }
+  const url = location.origin + "/", incoming = {}, before = async () => (await ahead(url)) || kept(url), net = full(url).then(async (r) => ({ r, files: await entries(r, incoming), at: r.ok ? Number(/name="palabra-version" content="(\d+)/.exec(await r.clone().text())?.[1] ?? AT) : 0 }));
+  let got; try { got = await inTime(net, asked ? 12000 : 2500); } catch (e) { return (await before()) || (await net).r; }
+  const { r, files, at } = got; if (!files.length) return (await kept(url)) || r;
   // A page from the next upload knows the expected bytes of its files.
   // A different program under the very same name cannot safely coexist.
   if (files.some(f => INTEGRITY[f] && incoming[f] && INTEGRITY[f] !== incoming[f])) return (await kept(url)) || r;
   if (files.every((f) => FILES.includes(f))) { void keep(SHELL, url, r.clone()); return r; }
-  const mine = await kept(url); if (!mine) return r; // a newer build. Is its program there already (half an upload), and does it come in time? If not: the game from before, which is whole; the new one comes at the next start
-  try {
-    await inTime(Promise.all(files.map(async f => {
-      if ((!incoming[f] || INTEGRITY[f] === incoming[f]) && usable(f, await kept(f))) return;
-      const a = await full(f, "no-cache", incoming[f]);
-      if (!usable(f, a)) throw new Error("not there");
-      const b = a.clone();
-      if (!(await a.arrayBuffer()).byteLength) throw new Error("empty module");
-      await keep(AHEAD, f, b);
-    })), 8000);
-    return r;
-  } catch (e) { return mine; }
+  const mine = await kept(url); if (!mine) return r;
+  if (at < AT) return mine; // in the first minutes after an upload some computers of the host still give out the version before (seen on 30 Dec 2026): never back
+  // A newer version. If all of it is here (the update page fetched it), it opens; otherwise the game from before opens at once, and there the button "Descargar" with its bar (update.js) fetches the new one.
+  // Until 30 Dec 2026 the phone fetched it here for up to eight seconds, before a dark screen that said nothing. Who does not touch the button gets it at the next start: a new worker brings its whole shell along.
+  return asked || (await whole(files, incoming)) ? r : mine;
 }
 // The path loader asks again at a fresh address after an import fails.
 // A cache hit on the original address can be the very file that failed.
@@ -164,7 +167,7 @@ async function piece(req, r) {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
   const path = u.origin + u.pathname;
-  if (e.request.mode === "navigate") e.respondWith(page());
+  if (e.request.mode === "navigate") e.respondWith(page(u.searchParams.has("v")));
   else if (u.pathname === "/voice-clips/manifest.json") e.respondWith(first(path));
   else if (u.pathname.startsWith("/assets/") && u.searchParams.has("again")) e.respondWith(retryAsset(u, path));
   else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(kept(path).then((h) => usable(path, h) ? h : full(path, "default", INTEGRITY[u.pathname])));

@@ -17,14 +17,14 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 743 | 591 |
-| FIXED DURING FINAL REVIEW | 523 | 503 |
+| VERIFIED FIXED | 744 | 592 |
+| FIXED DURING FINAL REVIEW | 524 | 504 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
-| UNVERIFIED | 1 | 1 |
-| **All** | **1330** | **1158** |
+| UNVERIFIED | 0 | 0 |
+| **All** | **1331** | **1159** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,13 +33,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 47 | 46 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Codex A | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 204 | 0 | 203 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 205 | 0 | 204 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **281**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **282**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -155,6 +155,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-69 | Low | On a small iPhone held sideways a spoken line on the page of the Cross was wider than its card and left the glass | Told.tsx: a line is never wider than its card, on every page; notch-5 was red on the cross page and is green |
 | F-70 | Low | On an older iPhone the dark shade behind the titles was missing (colours blended in oklab, iOS 16.2) and the picture of the steps for the home screen would have had no size (units of a container, iOS 16.0) | bg-linear-to-* everywhere, HomeApp.tsx measures its square; old-code and old-phone-first look for both |
 | F-71 | Medium | On the card of a stop three games looked alike and the arrow on the map pointed to the road: nobody could know what to do first, and nothing said what the games are for (the owner on his own first evening) | One thing at a time at all 41 stops: loop.ts gameOpen and nextStep, the first road closed until the three games of the city are won, a spoken line that says what they are for; one-by-one-p and -l play all 41 stops, first-evening-p and -l the way of a new player |
+| F-72 | Medium | Beside an update nobody saw that something was being loaded, and on a slow line whoever opened the game looked at a dark page for up to ten seconds | sw.js opens the game that is in the phone at once and the newer one only when it is whole; update.js offers it with one button and a bar of real bytes, checks every file and never goes back to an older version; update-page plays it in twelve ways, also on a phone without any room |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -197,7 +198,7 @@ The result for `7595e5de5`, 30 December 2026, on eight computers of GitHub, in t
 |---|---|
 | Everything that must be green before a release (`full`) | **368 of 368 checks green**, all at the first try |
 | The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
-| The year of a family | <!-- year -->is being played again. All three phones had finished their 365 days without getting stuck and without losing anything, but the robot had been deaf: hardly anything counted as learned, and the check did not notice (F-62). So those years prove the way and the saving, not the learning<!-- /year --> |
+| The year of a family | <!-- year -->was played again to the end on 30 December: three phones, five players, 365 days each, 73 evenings a phone looked at, 0 faults, nobody stuck, nothing lost (`docs/FAMILY-YEAR.md`, "The second year"). It was played with the start from before "one thing to do at a time"; two of the phones went on after the repair F-64<!-- /year --> |
 
 In the run before (`de177a62b`, 364 of 364 green) two were red at the first try: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Neither was a fault of the game, and both are repaired.
 

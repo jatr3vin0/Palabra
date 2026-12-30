@@ -37,6 +37,26 @@ One year, 365 days, counted from the evening notes of each phone (29 December 20
 - What this does not say: these are played by a program that behaves like the ages above. It proves that the game carries somebody to the end and counts right. Whether a real child has fun for a year only real children can show.
 - The game was repaired while the year was running, so the days were not all played on the same version. The final version went through the complete check (bible §12) afterwards.
 
+## The second year (30 December 2026)
+
+The final version played the whole year once more, from the first day, and this time a check reads the evenings of the year and refuses it when nobody plays or nobody learns (`family-year`; the year before had once been "green" with a robot that heard nothing, F-62). All three phones: 365 days, 0 faults.
+
+| | 5 | 6 | 8 | 14 | adult |
+|---|---|---|---|---|---|
+| visits in the year | 200 | 223 | 259 | 106 | 295 |
+| longest pause, days | 7 | 7 | 5 | 37 | 5 |
+| hours inside games and paths | 18 | 29 | 45 | 25 | 64 |
+| reached the last stop on day | 180 | 89 | 43 | 109 | 31 |
+| path tries, won | 110, 42 | 71, 44 | 71, 40 | 56, 41 | 48, 41 |
+| games finished, won | 444, 385 | 848, 793 | 1,716, 1,583 | 782, 776 | 2,137, 2,103 |
+| right answers | 77 % | 83 % | 88 % | 90 % | 91 % |
+| words met after 90 / 180 / 270 days | 84 / 136 / 188 | 90 / 198 / 306 | 279 / 524 / 732 | 85 / 185 / 276 | 303 / 690 / 1,025 |
+| **Spanish words after the year (firm)** | **232 (183)** | **390 (376)** | **948 (932)** | **469 (448)** | **1,376 (1,353)** |
+| coins | 18,847 | 39,998 | 61,556 | 35,652 | 101,041 |
+
+- **Fewer words than in the first year, on purpose:** since then a word counts only after more and better proof (a guess, a hint or the same moment twice is no proof), so "firm" means more today. The first table must not be compared with this one.
+- It was played with the start from before "one thing to do at a time" (the first road was open at once); phones A and C went on after the repair F-64 instead of beginning again. The new start was played by the 8-year-old for eight days: stop 5 on day 5, 0 faults.
+
 ## What it found, and what was done
 
 | # | Found by | What went wrong | Now |

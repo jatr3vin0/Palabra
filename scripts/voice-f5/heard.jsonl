@@ -2245,6 +2245,7 @@
 {"file": "narrator/2b988b909b6c2166e51bda6ca3e10c1d4901f8cf.mp3", "text": "Aterriza en la arena.", "sha": "72e6b06d702b", "heard": "a t e r r i s a e n l a r e n a", "end": 0.994, "cut": []}
 {"file": "narrator/2b9b14a2f8f9d41ad586fd36387928201a9b0ed2.mp3", "text": "evolucionar", "sha": "ebf91b612d93", "heard": "e v o l u s j o n a r", "end": null, "cut": []}
 {"file": "narrator/2ba01d17a2bc2ca2370dce8d8a92f4f1838bd01f.mp3", "text": "El monarca debe asistir al funeral.", "sha": "b7bdef286aae", "heard": "e l m o n a r k a ð e β e a s i s s t i ɾ a l f u n e ɾ a l", "end": null, "cut": []}
+{"file": "narrator/2bab2e37ebffcc910f68b64034789fd72c011fe2.mp3", "text": "Se fue el internet. Inténtalo otra vez.", "sha": "fca77dbc320d", "heard": "s e f w e l i n t e r n e t i n t e n t a l o o t ɾ a v e s", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/2badab36576aebf6cd9aaa5de72544de725d9ed0.mp3", "text": "allí", "sha": "487b0a11902a", "heard": "a j i", "end": 0.915, "cut": []}
 {"file": "narrator/2bade5e2490e78b0292e9d24d82a0c66d80963ca.mp3", "text": "Fui al parque el domingo pasado.", "sha": "a4df467d5529", "heard": "f w i a l p a r k e e l d o m i ŋ ɡ o p a s a ð o", "end": 0.993, "cut": []}
 {"file": "narrator/2bb5744ba8e898e76b86ac7c188b3fe650ff0d5a.mp3", "text": "protesta", "sha": "5cb81e712eb0", "heard": "p r o t e s t a", "end": 0.99, "cut": []}
@@ -3396,6 +3397,7 @@
 {"file": "narrator/42098f9de322d48f01278243692461297f0c208b.mp3", "text": "Recoge la llave.", "sha": "de09749c546e", "heard": "r e k o x e l a dʒ a v e", "end": 0.954, "cut": []}
 {"file": "narrator/421451f0a239654e752aed30ce52181826830884.mp3", "text": "peón", "sha": "d57479e1146f", "heard": "p e o n", "end": null, "cut": []}
 {"file": "narrator/421706b548740b60a9b9635a815893e6b6524eb0.mp3", "text": "apellido", "sha": "79a5ab7f3268", "heard": "a p e ʎ i ð o", "end": 0.994, "cut": []}
+{"file": "narrator/42178dc09fe911538f81c26ecffd3092b662852b.mp3", "text": "Descargando el juego nuevo.", "sha": "49cf31cd97c4", "heard": "d e s k a r ɡ a n d o e l x w e ɡ o n w e β o", "end": 0.994, "cut": [], "rules": 2}
 {"file": "narrator/421a2abc73429b9cbfc3752b9b2a3e058d5406a4.mp3", "text": "Voy a la escuela.", "sha": "d52e719ca753", "heard": "b o j a l a e s k w e l a", "end": 0.99, "cut": []}
 {"file": "narrator/421a9026a4c46f9950bc9992989e0a79af359731.mp3", "text": "Aunque eran hermanos no se hablaban.", "sha": "558391a481d8", "heard": "o n k e e ɾ a n e r m a n o s n o s e a β l a β a n", "end": null, "cut": [], "quiet": 1}
 {"file": "narrator/421c092e8c7c2e8d6684e4c001729d3f1673f0f2.mp3", "text": "Nada por los tres aros.", "sha": "0c34353b53c7", "heard": "n a ð a p o r l o s t ɾ e s a ɾ o s", "end": null, "cut": []}
@@ -8479,6 +8481,7 @@
 {"file": "narrator/a7e58a6be1844007114906878e45978ecbae637f.mp3", "text": "El elefante fue conducido al zoológico.", "sha": "8797b7329df3", "heard": "e l e l e f a n t e f w e k o n d u s i ð o a l s o l o x i k o", "end": 0.994, "cut": []}
 {"file": "narrator/a7ee1ca559751ecc65f053212b379fa870b44e3b.mp3", "text": "norma", "sha": "2eeae2ac25b8", "heard": "n o r m a", "end": 0.975, "cut": []}
 {"file": "narrator/a7ef855d54e0b6196b92c2f973cbba1878d9f02b.mp3", "text": "El Valle de la Humillación", "sha": "b2fe44a6027f", "heard": "e l v a j e ð e l a h u m i j a θ j o n", "end": null, "cut": []}
+{"file": "narrator/a7f631a56f03ad81eac643790f2c9f78fea708fb.mp3", "text": "Hay una versión nueva del juego.", "sha": "b6d3f55f9231", "heard": "aɪ u n a β e r s j o n n w e β a ð e l x w e ɣ o", "end": 0.992, "cut": [], "rules": 2}
 {"file": "narrator/a7fd7db213850a9c3df2a467770ec134ce98d454.mp3", "text": "visión", "sha": "fe38c5bce101", "heard": "b i s i o n", "end": null, "cut": []}
 {"file": "narrator/a7fd9b47345238ec86fa4e43401635971de2ed1a.mp3", "text": "relajar", "sha": "181fd005ed95", "heard": "r e l a x a r", "end": null, "cut": []}
 {"file": "narrator/a7fdd46a178980af8ad94dcbe65e7de6428657e2.mp3", "text": "plática", "sha": "5f10dfc5557f", "heard": "p l a t i k a", "end": 0.989, "cut": []}
@@ -9836,6 +9839,7 @@
 {"file": "narrator/c54fb0fdf834014ee14e54c44b26a12023f73ca4.mp3", "text": "No creo en los extraterrestres.", "sha": "f6dc06a62da3", "heard": "n o k r e o e n l o s e k s t ɾ a t e r e s t r i s", "end": null, "cut": []}
 {"file": "narrator/c551a869b7339be4c84ffc3adb9dfb8edcd1860b.mp3", "text": "Tiene una fábrica de material eléctrico.", "sha": "cd645c33c53d", "heard": "t j e n e u n a f a b ɾ i k a ð e m a t e ɾ j a l e l e k t ɾ i k o", "end": 0.995, "cut": []}
 {"file": "narrator/c55280a6ef1ad14ca8cc94a38bc1e9eabfa8db7e.mp3", "text": "paisaje", "sha": "4d29309d051e", "heard": "b aɪ s a x ɨ", "end": 0.869, "cut": []}
+{"file": "narrator/c5552eed2c3a20fa80985e144b039d69a1b946e9.mp3", "text": "Descargar", "sha": "e2b6fb488aa6", "heard": "d e s k a r ɡ a r", "end": null, "cut": [], "rules": 2}
 {"file": "narrator/c55dbfa3e18831867957cdd7dbf4309828f3fbb4.mp3", "text": "vivero", "sha": "19ebb76ff37f", "heard": "b i b e r o", "end": 0.993, "cut": []}
 {"file": "narrator/c55e0e3900770e14c253c4ad7c1e1b8cbd09013c.mp3", "text": "arruinar", "sha": "ae5c3b462abb", "heard": "a r r uː n a r", "end": null, "cut": []}
 {"file": "narrator/c567e6adb9336ddf57a034764f6f7e316e2e4969.mp3", "text": "La herida causó al atleta un gran dolor.", "sha": "189baa26bf8f", "heard": "l a e ɾ i ð a k aʊ s o a l a t l e t a u n ɡ ɾ a n d o l o r", "end": null, "cut": []}

@@ -37,7 +37,7 @@ const server=http.createServer((q,r)=>{
   }
   if(!existsSync(f) || u.includes("..")) {r.writeHead(404); return r.end();}
   r.setHeader("Content-Type",files[f.split(".").pop()] || "application/octet-stream");
-  if(u==="/" && ["cut","complete"].includes(mode))return r.end(html.replace(bundle,upcoming));
+  if(u==="/" && ["cut","complete"].includes(mode))return r.end(html.replaceAll(bundle,upcoming));
   if(u==="/" && mode==="zero")return r.end(html.replace(bundle,"/assets/quest-zero.js"));
   if(u==="/" && mode==="partial")return r.end(html.replace(bundle,"/assets/quest-next.js"));
   r.end(readFileSync(f));
@@ -104,9 +104,15 @@ try {
         if(!sliced)process.exitCode=1;
         for(mode of ["ok","partial","zero","portal","cut","complete","offline","reconnected"]){
           await p.goto(url,{waitUntil:"domcontentloaded"});
-          const actual=await p.evaluate(()=>document.querySelector('script[type="module"]')?.getAttribute("src")||document.title);
+          let actual=await p.evaluate(()=>document.querySelector('script[type="module"]')?.getAttribute("src")||document.title);
           let coins=0;
-          const expected=mode==="complete"?upcoming:bundle;
+          const expected=["complete","offline"].includes(mode)?upcoming:bundle; // what the button has brought stays without signal
+          // Since 30 Dec 2026 a newer version is not fetched before a dark screen any more: the game from before opens and shows the button (scripts/pwa/update.js).
+          if(mode==="complete" && actual===bundle){
+            await p.locator("#update .go").click({timeout:15000});
+            await p.waitForFunction(u=>document.querySelector('script[type="module"]')?.getAttribute("src")===u && window.__quest,upcoming,{timeout:20000}).catch(()=>{});
+            actual=await p.evaluate(()=>document.querySelector('script[type="module"]')?.getAttribute("src")||document.title);
+          }
           if(actual===expected && await p.waitForFunction(()=>window.__quest,null,{timeout:8000}).catch(()=>false)){
             coins=await p.evaluate(()=>__quest.save().coins);
           }

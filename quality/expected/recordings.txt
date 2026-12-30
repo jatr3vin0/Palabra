@@ -1194,6 +1194,8 @@ narrator|Descansa hasta la mañana.
 narrator|Descansa o sigue adelante. ¡Corre y salta al borde!
 narrator|Descansar
 narrator|Descansaste bien. ¡Bienvenido de vuelta!
+narrator|Descargando el juego nuevo.
+narrator|Descargar
 narrator|Desconecta el enchufe.
 narrator|Descubre el paso.
 narrator|Descubre el secreto. Enciende la luz.
@@ -3154,6 +3156,7 @@ narrator|Hay una piedra en mi zapato.
 narrator|Hay una radio sobre la mesa.
 narrator|Hay una sutil diferencia entre las dos palabras.
 narrator|Hay una ventana a tu izquierda.
+narrator|Hay una versión nueva del juego.
 narrator|Hay vacas en la granja.
 narrator|Hay viento. Mira la bandera.
 narrator|Haz brotar una hoja. Toma la semilla.
@@ -5493,6 +5496,7 @@ narrator|Se desconoce la causa del incendio.
 narrator|Se dice que es un genio.
 narrator|Se dispersan
 narrator|Se echaron a perder estos plátanos.
+narrator|Se fue el internet. Inténtalo otra vez.
 narrator|Se ha convertido en un traidor.
 narrator|Se habrá roto en el transporte.
 narrator|Se hunde

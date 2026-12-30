@@ -17,6 +17,7 @@ const came = (p, ms) => p.waitForFunction(() => !window.__old && (window.__quest
     s.root = NEXT; const t0 = Date.now();
     await p.evaluate(async ([m, w]) => { window.__old = 1; const r = await navigator.serviceWorker.getRegistration(); r.addEventListener("updatefound", () => { const k = r.installing; let done = false; const see = () => { if (done || k.state !== m) return; done = true; w ? setTimeout(() => location.reload(), w) : location.reload(); }; k.addEventListener("statechange", see); see(); }); void r.update(); }, [m, w]);
     const up = await came(p, 45000), ms = Date.now() - t0, which = up ? await here(p) : "", coins = up && (await p.evaluate(() => !!window.__quest)) ? await p.evaluate(() => __quest.save().coins) : -1;
-    say(up && which === program(NEXT) && coins > 0, `reload ${w} ms after "${m}"`, up ? `the new program after ${(ms / 1000).toFixed(1)} s, ${coins} coins` : "the page never came"); await x.close(); });
+    const asked = up && which !== program(NEXT) && await K.press(p), then = asked ? await here(p) : which; // the new program is there, or the one from before with the button that brings it
+    say(up && then === program(NEXT) && coins > 0, `reload ${w} ms after "${m}"`, up ? `${asked ? "the game from before with the button" : "the new program"} after ${(ms / 1000).toFixed(1)} s, ${coins} coins` : "the page never came"); await x.close(); });
   await Promise.all(Array.from({ length: WIDTH }, async () => { while (todo.length) await todo.shift()(); }));
   console.log(n, "times loaded again,", bad, "lost"); await K.stop(); process.exit(bad ? 1 : 0); })().catch((e) => { console.error(e); process.exit(2); });
