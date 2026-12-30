@@ -4,7 +4,7 @@ const V={'as it is':'','no pulse':'.animate-pulse{animation:none!important}','no
 const only=(process.env.V||'').split(',').filter(Boolean);
 (async()=>{const b0=0;for(const [n,css] of Object.entries(V)){if(only.length&&!only.includes(n))continue;const b=await pw.webkit.launch();const c=await b.newContext({viewport:{width:393,height:750},hasTouch:true,isMobile:true,serviceWorkers:'block',deviceScaleFactor:2}),p=await c.newPage();p.setDefaultTimeout(30000);
 await p.goto(process.env.QUEST_URL);await p.waitForFunction(()=>window.__quest);
-await p.evaluate(()=>{const q=__quest;q.fresh(20);Object.assign(q.save(),{gender:'girl',stage:3,basics:1});q.closeAll();q.setRoute(40)});await p.waitForTimeout(500);
-if(css)await p.addStyleTag({content:css});const a=mem();await p.evaluate(()=>__quest.engage('world')).catch(()=>{});const out=[];for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,1500));out.push(mem());if(out.at(-1)>7000)break}
-console.log(n.padEnd(24),'before',a,'then',out.join(' '));await Promise.race([b.close(),new Promise(r=>setTimeout(r,8000))]);execSync('pkill -9 MiniBrowser; pkill -9 WPE; true');await new Promise(r=>setTimeout(r,800))}
+await p.evaluate((r)=>{const q=__quest;q.fresh(20);Object.assign(q.save(),{gender:'girl',stage:3,basics:1});q.closeAll();q.setRoute(r);q.hub()},+(process.env.ROUTE||40));await p.waitForTimeout(2500);
+if(css)await p.addStyleTag({content:css});const a=mem();await p.evaluate(()=>__quest.engage('world')).catch(()=>{});const open=await p.locator('[data-place]').first().waitFor({state:'attached',timeout:20000}).then(()=>'map open',()=>'MAP NOT OPEN');const out=[];for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,1500));out.push(mem());if(out.at(-1)>7000)break}
+console.log((process.env.NAME||'').padEnd(9),n.padEnd(24),open,'before',a,'then',out.join(' '));await Promise.race([b.close(),new Promise(r=>setTimeout(r,8000))]);execSync('pkill -9 MiniBrowser; pkill -9 WPE; true');await new Promise(r=>setTimeout(r,800))}
 process.exit(0)})().catch(e=>{console.log('END',e.message);process.exit(1)});

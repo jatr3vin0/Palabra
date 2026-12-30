@@ -9,7 +9,10 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "why|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; timeout 900 node scripts/inspect/mem-trial.cjs; true"
+          - "why|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; NAME=old timeout 700 node scripts/inspect/mem-trial.cjs; kill %1; true"
+          - "fixed|cp scripts/inspect/WorldMap.fixed.txt src/quest/WorldMap.tsx; ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh > b.log 2>&1; tail -n 1 b.log; (cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; NAME=repaired timeout 700 node scripts/inspect/mem-trial.cjs; kill %1; true"
+          - "early|(cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; for r in 1 20; do NAME=stop$r ROUTE=$r V='as it is' timeout 200 node scripts/inspect/mem-trial.cjs; done; kill %1; true"
+          - "pages|cp scripts/inspect/WorldMap.fixed.txt src/quest/WorldMap.tsx; ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh > b.log 2>&1; tail -n 1 b.log; (cd dist-quest; exec python3 -m http.server 8301 >/dev/null 2>&1) >/dev/null 2>&1 & sleep 2; export QUEST_URL=http://127.0.0.1:8301/; ENGINES=webkit timeout 1500 node scripts/inspect/page-memory.cjs pages; kill %1; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
