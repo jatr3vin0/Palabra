@@ -3,18 +3,37 @@
  *  - Player 1 keeps the names everything always had, so nobody's progress had to be moved. Player 2 writes "p2:" before every name.
  *  - Changing the player only changes one number (`familia.who`) and loads the page again: no progress is ever carried around, so nothing can be lost when the phone dies in that moment,
  *    and a second window that is still open goes on writing to its own player.
- *  - A player exists as soon as he has chosen his pilgrim. He is recognised by his animal: a five-year-old cannot read a name, and nobody has to type one.
+ *  - A player exists as soon as he has chosen his pilgrim. He has a name (owner, 30 Dec 2026: "players put in their name as soon as they open the app") and an animal: a five-year-old cannot read a name.
+ *    Names stay on this phone: they are never sent anywhere. Who does not want to write one goes on without it and is called like his animal.
+ *  - At every start the phone asks who plays, also when only one plays here: a brother who picks the phone up finds his own place and does not play on in somebody else's game.
  * The parents' PIN belongs to the phone, not to a player.   Check: scripts/inspect/players.cjs
  */
 import { drop, lay as set, look as get } from "./box";
 
 const KIDS = "familia.kids", CHOSEN = "palabra.chosen";
-const WHO = "familia.who", SIGNS = "familia.signs", ASKED = "familia.asked", PIN = "familia.pin", SAVE = "palabra.quest.save.v1";
-/** Four fit into the room a phone gives (keep.ts). */
-export const MOST = 4;
+const WHO = "familia.who", SIGNS = "familia.signs", ASKED = "familia.asked", PIN = "familia.pin", NAMES = "familia.names", SAVE = "palabra.quest.save.v1";
+/** A family (owner's own: five). What does not fit into the small store any more moves to the second room (box.ts). */
+export const MOST = 6;
 export const ANIMALS = ["león", "gato", "perro", "paloma", "pez", "caballo", "conejo", "oveja"] as const;
 
-const signs = (): Record<string, string> => { try { const o = JSON.parse(get(SIGNS) ?? "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } };
+const table = (k: string): Record<string, string> => { try { const o = JSON.parse(get(k) ?? "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } };
+const signs = () => table(SIGNS), names = () => table(NAMES);
+/** What may stand on a card: one short line. */
+export const NAME_MAX = 12;
+export const cleanName = (t: string): string => [...t.normalize("NFC").replace(/[\p{Cc}\p{Cf}<>]/gu, "").replace(/\s+/g, " ").trim()].slice(0, NAME_MAX).join("").trim();
+/** His name; "" = he has none (or did not want to write one). */
+export const nameOf = (id: number): string => { const n = names()[id]; return typeof n === "string" ? cleanName(n) : ""; };
+/** Has he been asked for his name already? */
+export const namedOnce = (id: number): boolean => typeof names()[id] === "string";
+export const nameEntry = (id: number, name: string): [string, string] => [NAMES, JSON.stringify({ ...names(), [id]: cleanName(name) })];
+export const setName = (id: number, name: string): void => { set(...nameEntry(id, name)); };
+/** Another animal for a player: only one that nobody has. */
+export const setSign = (id: number, sign: string): void => { if (freeSigns().includes(sign)) set(SIGNS, JSON.stringify({ ...signs(), ...Object.fromEntries(players().map((p) => [p.id, p.sign])), [id]: sign })); };
+/** The phone lost its small store and a copy brought his game back: his animal and his name come back with it, where nothing stands yet. */
+export function relabel(id: number, sign?: unknown, name?: unknown): void {
+  if (!signs()[id] && typeof sign === "string" && (ANIMALS as readonly string[]).includes(sign) && !Object.entries(signs()).some(([k, v]) => v === sign && Number(k) !== id)) set(SIGNS, JSON.stringify({ ...signs(), [id]: sign }));
+  if (!namedOnce(id) && typeof name === "string" && name) setName(id, name);
+}
 
 /**
  * WHOSE GAME IS IT? A place can be erased and given to another child. Every game therefore has a name of its own (random letters, `familia.kids`), which its copies carry too: a copy of the child who had
@@ -35,14 +54,14 @@ export const pre = (id = me): string => (id === 1 ? "" : `p${id}:`);
 /** The real name of a store entry of this player. */
 export const key = (k: string, id = me): string => pre(id) + k;
 
-export type Player = { id: number; sign: string; gender: "boy" | "girl"; skin: number; stage: number; gear: Record<string, number>; route: number };
+export type Player = { id: number; sign: string; /** "" = none */ name: string; gender: "boy" | "girl"; skin: number; stage: number; gear: Record<string, number>; route: number };
 export const signOf = (id: number): string => signs()[id] ?? ANIMALS[id - 1];
 export function players(): Player[] {
   const out: Player[] = [];
   for (let id = 1; id <= MOST; id++) {
     try {
-      const s = JSON.parse(get(key(SAVE, id)) ?? "null") as (Omit<Player, "id" | "sign" | "gear"> & { gear?: Record<string, number> }) | null;
-      if (s?.gender) out.push({ id, sign: signOf(id), gender: s.gender, skin: s.skin ?? 0, stage: s.stage ?? 0, gear: s.gear ?? {}, route: s.route ?? 0 });
+      const s = JSON.parse(get(key(SAVE, id)) ?? "null") as (Omit<Player, "id" | "sign" | "name" | "gear"> & { gear?: Record<string, number> }) | null;
+      if (s?.gender) out.push({ id, sign: signOf(id), name: nameOf(id), gender: s.gender, skin: s.skin ?? 0, stage: s.stage ?? 0, gear: s.gear ?? {}, route: s.route ?? 0 });
     } catch { /* damaged: keep.ts brings it back */ }
   }
   return out;
@@ -58,14 +77,15 @@ export function become(id: number, reload: boolean): boolean {
   return true;
 }
 /**
- * A free place with its animal; 0 = the phone is full. The player is real only when he has chosen his pilgrim. A place somebody else is choosing for at this very moment (another window), or that
+ * A free place with its animal; 0 = the phone is full. `stay`: nobody plays here, so it is the place that was open last: whoever was erased by mistake still finds his copies there (keep.ts). The player is real only when he has chosen his pilgrim. A place somebody else is choosing for at this very moment (another window), or that
  * another child had, comes last.
  */
-export function newPlayer(sign: string): number {
+export function newPlayer(sign: string, name?: string, stay = false): number {
   const taken = players().map((p) => p.id), free = Array.from({ length: MOST }, (_, i) => i + 1).filter((id) => !taken.includes(id)), given = signs();
-  const id = free.find((n) => !given[n]) ?? free[0]; if (!id) return 0;
+  const id = stay && free.includes(me) ? me : free.find((n) => !given[n]) ?? free[0]; if (!id) return 0;
   if (!set(SIGNS, JSON.stringify({ ...given, ...Object.fromEntries(taken.map((t) => [t, signOf(t)])), [id]: sign }))) return 0;
-  newKid(id);
+  if (!stay) newKid(id); // else the big store may only not have answered yet, and his old game must still be able to come back
+  const { [id]: _, ...rest } = names(); void _; set(NAMES, JSON.stringify(name === undefined ? rest : { ...rest, [id]: cleanName(name) }));
   try { sessionStorage.setItem(CHOSEN, JSON.stringify([id, sign])); } catch { /* then the shared note has to do */ }
   return id;
 }
@@ -76,11 +96,14 @@ export function confirmSign(): void {
     if (id === me && sign && signOf(id) !== sign && freeSigns().includes(sign)) set(SIGNS, JSON.stringify({ ...signs(), [id]: sign }));
   } catch { /* */ }
 }
-/** At the start: is the question "¿Quién juega?" needed? One player on the phone is never asked. */
-export function mustAsk(): boolean {
-  if (get(ASKED)) { drop(ASKED); return false; }
+/** The tests that are not about players go straight into the game, as it was before 30 Dec 2026 (quality/direct.cjs). */
+export const direct = (): boolean => typeof window !== "undefined" && !!(window as unknown as { __palDirect?: 1 }).__palDirect;
+/** At the start: "who" = who plays? "new" = nobody has played here yet: what is his name? "" = he has just been chosen. */
+export function mustAsk(): "" | "who" | "new" {
+  if (get(ASKED)) { drop(ASKED); return ""; }
   const all = players();
-  return all.length > 1 || (all.length === 1 && all[0].id !== me);
+  if (direct()) return all.length > 1 || (all.length === 1 && all[0].id !== me) ? "who" : "";
+  return all.length ? "who" : "new";
 }
 // The roads keep their own small notes (which object was explained already); they ask here for the name.
 if (typeof window !== "undefined") (window as unknown as { __palKey?: typeof key }).__palKey = key;

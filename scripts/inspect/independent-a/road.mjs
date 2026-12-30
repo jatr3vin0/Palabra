@@ -2,6 +2,7 @@
 // fallback platform level is not proof that the requested road opened.
 import {createRequire} from "node:module";
 import {join} from "node:path";
+import { fault } from "./errors.mjs";
 const pw=createRequire(import.meta.url)("playwright");
 const url=process.env.QUEST_URL || "http://127.0.0.1:8217/";
 for(const engine of (process.env.ENGINES||"chromium,webkit").split(",")){
@@ -11,7 +12,7 @@ for(const engine of (process.env.ENGINES||"chromium,webkit").split(",")){
       for(const [name,failures,timing] of [["cold road",0,true],["three interruptions",3,true],["no timing history",3,false]]){
         const p=await b.newPage({serviceWorkers:"block",hasTouch:true,viewport:i%2?{width:741,height:323}:{width:393,height:750}});
         const requests=[],errors=[];
-        p.on("pageerror",e=>errors.push(e.message.slice(0,125)));
+        p.on("pageerror",e=>fault(e.message)&&errors.push(e.message.slice(0,125)));
         // No measurements are available if earlier assets filled the timing buffer.
         if(!timing)await p.addInitScript(()=>performance.setResourceTimingBufferSize(0));
         await p.route(/\/assets\/road\.gen-.*\.js/,r=>{

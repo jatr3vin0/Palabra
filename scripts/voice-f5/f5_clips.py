@@ -155,7 +155,7 @@ def listen(mp3, text):   # a "ch" begins at once, or it is heard as "sh" (owner,
     return ear.hear(mp3) if "ch" in text.lower() and crisp.fix(mp3, ear.places(text, snd)) else snd
 def wrong(mp3, text, snd):   # the wrong sounds; a lisp only when the air itself is as weak as a lisp
     bad = faults(text, snd); real = any(l == "s" for l, _, h in bad) and ear.lisps(mp3)
-    return [b for b in bad if b[0] != "s" or real] + ear.soft(text, snd)
+    return [b for b in bad if b[0] != "s" or real] + ear.soft(text, snd) + [("silent u", w, "u") for w in ear.says_u(text, snd)] + [(l, w, h) for w, l, h in ear.odd(mp3, text, snd)]
 def check(mp3, text):
     sc, heard = check_words(mp3, text)
     if ear and sc >= 0.5:   # the right words can still have a wrong sound: Whisper writes "gira" for "djira"

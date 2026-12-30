@@ -1,5 +1,6 @@
 // Four real profiles. Dismiss the chooser between the tap and the animal's delayed voice callback.
 import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
+import { fault } from "./errors.mjs";
 const url=process.env.QUEST_URL||"http://127.0.0.1:8217/";
 for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
   const b=await ({chromium,webkit})[name].launch();
@@ -8,12 +9,12 @@ for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
       const p=await b.newPage({serviceWorkers:"block",hasTouch:true,viewport:i%2?{width:844,height:390}:{width:i===2?320:360,height:610}});
       p.setDefaultTimeout(15000);
       const errors=[];
-      p.on("pageerror",e=>errors.push(e.message));
+      p.on("pageerror",e=>fault(e.message)&&errors.push(e.message));
       const check=(ok,label,detail)=>{console.log(ok?"ok":"BAD",name,i,label,JSON.stringify(detail));if(!ok)process.exitCode=1;};
       await p.goto(new URL("/favicon.png",url).href);
       await p.evaluate(()=>{
         localStorage["familia.asked"]="1";localStorage["familia.who"]="1";
-        for(const id of [1,2,3,4])localStorage[(id>1?"p"+id+":":"")+"palabra.quest.save.v1"]=JSON.stringify({
+        for(const id of [1,2,3,4,5,6])localStorage[(id>1?"p"+id+":":"")+"palabra.quest.save.v1"]=JSON.stringify({
           gender:id%2?"girl":"boy",route:0,coins:id*123,plays:{},stars:{},last:{},gear:{belt:id},stage:1
         });
       });
@@ -27,10 +28,10 @@ for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
       await p.route("**/*.mp3*",async r=>{await new Promise(done=>setTimeout(done,650));await r.continue().catch(()=>{});});
       await p.locator("[data-who]").tap();
       await p.waitForSelector('[data-player="2"]');
-      check(await p.locator("[data-player]").count()===4&&!await p.locator('[data-player="new"]').count(),"four profiles fill the chooser",4);
+      check(await p.locator("[data-player]").count()===6&&!await p.locator('[data-player="new"]').count(),"six profiles fill the chooser",6);
       await p.evaluate(()=>document.fonts.ready.then(()=>true));
       const clipped=await p.locator("[data-player] [data-sign], [data-player] .truncate").evaluateAll(tags=>
-        tags.length===4 ? tags.filter(t=>t.scrollWidth>t.clientWidth+1 || t.getBoundingClientRect().right>t.closest("button").getBoundingClientRect().right).map(t=>t.textContent):["missing names"]);
+        tags.length===6 ? tags.filter(t=>t.scrollWidth>t.clientWidth+1 || t.getBoundingClientRect().right>t.closest("button").getBoundingClientRect().right).map(t=>t.textContent):["missing names"]);
       check(!clipped.length,"all animal names fit",clipped);
       if(process.env.SNAP)await p.screenshot({path:process.env.SNAP+"/"+name+"-players-"+i+".jpg"});
       await p.evaluate(()=>{

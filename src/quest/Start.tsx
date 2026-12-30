@@ -1,8 +1,8 @@
 /** @jsxImportSource ~/quest/paint */
-/** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then "¿Quién juega?" if several play here, then the game reads his progress. */
+/** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
 import { useEffect, useState } from "react";
 import { rereadEngage } from "./engage/state";
-import { begin, needsReload, recover } from "./keep";
+import { begin, near, needsReload, recover } from "./keep";
 import { become, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
 import { QuestApp } from "./QuestApp";
@@ -12,7 +12,9 @@ import { Safe, Stuck, Waiting } from "./Wait";
 
 /** From this moment the game reads what is stored: nothing read earlier (a page before the game asks for the player's language) may stay. */
 const again = (): void => { begin(); rereadStore(); rereadEngage(); };
-type At = "" | "stuck" | "who" | "go";
+/** His own entries come into the quick store before he can answer anything (keep.ts, `near`). On most phones there is nothing to do; six full games take a tenth of a second; a store that hangs is not waited for. */
+const home = (): Promise<At> => Promise.race([near().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => "go" as const);
+type At = "" | "stuck" | "who" | "new" | "go";
 const TRIED = "palabra.tried";
 async function look(anyway: boolean): Promise<At> {
   const f = await recover(anyway).catch(() => ({ back: [] as string[], stuck: false }));
@@ -22,7 +24,7 @@ async function look(anyway: boolean): Promise<At> {
     return "stuck";
   }
   try { sessionStorage.removeItem(TRIED); } catch { /* */ }
-  again(); return mustAsk() ? "who" : "go";
+  again(); return mustAsk() || (await home());
 }
 let first: Promise<At> | null = null;
 
@@ -32,10 +34,10 @@ export function Quest() {
   // The roads are a file of their own. Fetched early and quietly: an update that arrives while he plays can then not take the next road away.
   useEffect(() => { if (at !== "go") return; const t = window.setTimeout(() => { loadPaths().catch(() => {}); }, 6000); return () => window.clearTimeout(t); }, [at]);
   if (at === "stuck") return <Stuck go={() => { go(""); first = look(true); void first.then(go); }} />;
-  if (at === "who") return <Safe><PlayersPage start onGo={(id) => {
+  if (at === "who" || at === "new") return <Safe><PlayersPage start onGo={(id) => {
     if (needsReload(id)) { playAs(id); return; }
     if (id !== who()) become(id, false);
-    again(); go("go");
+    again(); void home().then(go);
   }} /></Safe>;
   return at ? <Safe><QuestApp /></Safe> : <Waiting />;
 }

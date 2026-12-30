@@ -9,12 +9,11 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "nav-a|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export FIX=1 NEXT=$PWD/next N=16 K=a; timeout 2700 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
-          - "nav-b|bash scripts/inspect/test-4/next.sh dist-quest next >/dev/null 2>&1; export FIX=1 NEXT=$PWD/next N=16 K=b; timeout 2700 node scripts/inspect/tmp-nav.cjs 2>&1 | cut -c1-220; true"
-          - "all-c|for r in 1 2 3 4 5; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; bash quality/suites/reload.sh dist-quest out$r | grep -v '^ok'; done; true"
-          - "all-d|for r in 1 2 3 4 5; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; bash quality/suites/reload.sh dist-quest out$r | grep -v '^ok'; done; true"
-          - "all-e|for r in 1 2 3 4 5; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; bash quality/suites/reload.sh dist-quest out$r | grep -v '^ok'; done; true"
-          - "all-f|for r in 1 2 3 4 5; do echo round $r; mkdir -p out$r; bash quality/suites/updates.sh dist-quest out$r 2>&1 | grep -v '^ok'; bash quality/suites/reload.sh dist-quest out$r | grep -v '^ok'; done; true"
+          - "names|node quality/run.mjs full --lanes 2 --only names,players,keep; find .quality/runs -name output.txt | xargs grep -aE '^(FAULT|BAD)' | head -40; true"
+          - "six|node quality/run.mjs full --lanes 2 --only six-full,independent-players,independent-handoff,independent-storage; find .quality/runs -name output.txt | xargs grep -aE '^(FAULT|BAD)|slowest' | head -40; true"
+          - "w4|node quality/run.mjs full --lanes 2 --only w4-players,w4-storage,w4-damaged,w4-more; find .quality/runs -name output.txt | xargs grep -aE '^(FAULT|BAD)' | head -40; true"
+          - "first|node quality/run.mjs full --lanes 2 --only first-minutes,way-out,help-fits,full-phone; find .quality/runs -name output.txt | xargs grep -aE '^(FAULT|BAD)' | head -40; true"
+          - "selftest|node quality/run.mjs full --lanes 1 --only self-test-pages; find .quality/runs -name output.txt | xargs grep -aE '^(FAULT|BAD)' | head -40; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

@@ -1,9 +1,9 @@
-# FINAL REVIEW (29 Dec 2026)
+# FINAL REVIEW (29 and 30 Dec 2026)
 
 The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its proof: `docs/final-review/register.tsv`. Open pictures and recordings: `docs/FINAL-ASSETS.md`.
 
 <!-- head -->
-{HEAD}
+**The version:** what stands on `master` since 30 December 2026. The game in it is byte for byte the one of `f146fd144` (branch `palabra-final-review`), which went through the complete check. After that check only tests, the build of the private link and documents were changed.
 <!-- /head -->
 
 ## 1. The numbers
@@ -13,14 +13,14 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 308 | 291 |
+| VERIFIED FIXED | 745 | 592 |
+| FIXED DURING FINAL REVIEW | 317 | 301 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
-| UNVERIFIED | 74 | 65 |
-| **All** | **1305** | **1136** |
+| UNVERIFIED | 1 | 1 |
+| **All** | **1314** | **1145** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -29,13 +29,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 47 |
-| Codex B | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
+| Codex A | 47 | 46 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 179 | 0 | 178 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 188 | 0 | 187 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **256**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **265**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -59,7 +59,7 @@ A verdict means:
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. On 30 December the owner allowed this version to be joined to `master` as soon as its complete check is green.
+All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. On 30 December it was joined to `master` on the order of the owner, by one step that changes no file.
 
 ### The points that needed care
 
@@ -123,9 +123,18 @@ These were found by none of the five workers. They were found by reading the joi
 | F-41 | Medium | Quality system: the check of the upper row in all 55 games did 330 cases, but only 1 was written down as expected, so a run that stopped after the first game would have been green | lib.mjs judge() refuses a number that lies far under what is really done; example "many" in the self-test; all other numbers compared, this was the only one |
 | F-42 | High | In the iPhone engine the big map took up to 14 GB of memory and stood still: 24 of 24 openings, at stop 1, 20 and 40, upright and sideways; every place, medal and lamp had a soft shadow or grey of its own (134 to 330 filters on one page). The page of the missions had it too (43 filters, 4.9 GB), and the page of levels of the game Aventura had 40 of them (its memory stood still) | The same look without filters (PicView.tsx: flat, Grey, Shape): 0 of 24 openings, highest 1.25 GB, open in a quarter of a second; scripts/inspect/page-memory.cjs watches 30 pages, 55 games and 40 roads. Measured in WebKit on a test computer, not on a real iPhone |
 | F-43 | Medium | In the iPhone engine the golden glow of the big button was painted again for every single picture, on almost every page: 9 to 20 pictures a second | full.ts: the glow is painted once and fades in and out; bakery sideways 13 to 37, missions 9 to 32, home page sideways 16 to 43 pictures a second on the same computer |
-| F-44 | Medium | Quality system: a test could stand still without end (second-restore, 25 minutes, no word where), and browsers it left behind slowed down the tests after it | run.mjs ends everything a test leaves behind; restore-road.mjs names the question that got no answer. The stand-still itself did not come back in 19 repetitions; its cause is not known |
+| F-44 | Medium | Quality system: a test could stand still without end (second-restore, 25 minutes, no word where), and browsers it left behind slowed down the tests after it | run.mjs ends everything a test leaves behind; restore-road.mjs names the question that got no answer. Cause found on 30 Dec: Chromium on GitHub's computers loses a "close" that arrives while the page is loading itself anew (3 of 3 there, 0 of 27 here); the page answered all the time, so it was the test and not the game. The test asks the page a question and closes it a second time; a page that does not answer is still a fault |
 | F-45 | Medium | The page with the credits (settings, i) named music and sounds, but not the example sentences (Tatoeba, CC BY 2.0 FR), the word list (wordfreq, CC BY-SA 4.0) and the voice (F5-Spanish, CC BY-NC 4.0). Their licences ask for it as soon as the game is public. The README also claimed a permission for Bible verses that are not in the game | scripts/inspect/credits.mjs: 3 faults on the old version, 0 now; README written anew |
 | F-46 | Medium | The finished folder had no 404.html. Cloudflare Pages then answers every missing file with the start page and "200": a page that waits for its program during an update would have loaded itself again and again, and a missing recording would have looked like a good one until it was played | scripts/build-static.sh writes 404.html; scripts/inspect/web-address.mjs: 1 fault on the old folder, 0 now |
+| F-47 | High | "derecha" on the left or "izquierda" on the right on SOME boards of fifteen games: those that spread their answers over the glass (Empuja, Comecocos, Barriles, Buscaminas, Conecta, Túnel, Tambores) and those that change places after the same spot was right twice (Tuberías, Columnas, Bloques, Píldoras, Gemas, Neón, Excava, Hamburguesa), and "arriba"/"sube" below or "abajo"/"baja" above in twelve. My repair F-30 was only proved on the first two or three boards of each game | draw.ts placed: both rules at once for answers that lie about in both ways; every question of whole games, three levels of 52 games: 63 of 1,064 questions wrong on the old version for left and right and 103 of the first 653 for above and below, 0 of 1,174 and 0 of 1,136 now (scripts/inspect/sides-many.cjs, both screen directions) |
+| F-48 | Medium | Empuja: every mistake made the level one answer longer, without end. A child in full armor who guessed a lot was asked for 28 answers where 14 were announced, more than five minutes (found by the family year) | games/depot.ts: six more at most, never more than half the level; scripts/inspect/many-mistakes.cjs plays all 52 games with a guessing child in full armor: 1 of 52 grew without end before, 0 now |
+| F-49 | Low | The first game after opening, on a busy phone: for about a third of a second the row with hearts and goal could reach 47 to 65 pixels over the right edge (the goal under the "?"), because the glass got its final width after the row had been measured. The repair of 29 Dec only knew the other order | fitRow.ts watches the shell from its first moment, its class, and the arrival of the "?"; hud-first.cjs now also plays "a busy phone" (class and size news late): 4 of 12 wrong before, 0 now. Seen in the first try of w2-notices on GitHub (412 pixels on a screen of 360) |
+| F-50 | Medium | Roads, thumb pad: a short tap to the left or right was timed with the clock (0.42 s). On a phone that paints nothing for half a second just then (a road that is still loading, an old phone) the hero went a third of the way or did not move at all | paths/PathGame.tsx: a tap is counted in pictures of the road, 85 ms each at most; scripts/inspect/slow-tap.cjs: 0.35 to 0.48 instead of 1.49 before, 1.54 with and without the stand-still now. Seen in the first try of w3-movement on GitHub |
+| F-51 | High | Right after an update, on phones with Chrome: a child touches his animal (or somebody pulls the page down) in the second in which the new version takes over, and the page never comes. The browser shuts the old worker down with the request still in its hand. 5 of 252 reloads beside an update on GitHub, 0 of 252 without one; it had been taken for a slow test computer | scripts/pwa/add.sh: a page that wanted to go and is still here asks again, at once when the new worker takes over, otherwise after 4 s, then with more patience; new check reload-lost: one request lost 4.7 s, two lost 16.6 s, a slow line, twelve moments of a real update |
+| F-52 | High | The silent u of que, qui, gue, gui was SAID in some recordings ("cu-ién", "cu-iero"; found by the owner in "¿Quién?"). The ear had written it down, but no rule asked for it, and the spelling that prevents it was only used for newer recordings | sounds.py silent_u + Ear.says_u (how sure the ear is of a u between k/g and e/i: below 0.06 in right ones, above 0.4 in wrong ones); all recordings asked; voice-check.py --strict is red with one of them |
+| F-53 | High | In some recordings one letter was said as quite another one ("kranquilízate", "flonero", "pirar" for "girar", "musea" for "bucea"): every rule before knew only faults that somebody had complained about | sounds.py other + Ear.odd: a letter that three hearings take for another one; asked of all old recordings (RULES in sounds.py, listen.py due); voice-check.py --strict |
+| F-54 | High | The game opened in the last player's place without asking when only one played on the phone, had no names, and only four players fitted: a brother who picked up the phone played on in somebody else's game (owner, 30 Dec 2026) | WhoPlays.tsx, players.ts, gate.ts: name, animal, round faces at every start, Editar behind the PIN, six players; names.cjs on the real start, both ways, five sizes |
+| F-55 | Medium | Whoever was erased by his parents while others played on the same phone got another place when he began again, and his copies ("Copias") could not be found from there | EngageUI.tsx: he begins again in his own place; players.cjs and names.cjs |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -156,7 +165,19 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-{ACCEPTANCE}
+The result for `f146fd144`, 30 December 2026, on fourteen computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52684777624
+
+| Part | Result |
+|---|---|
+| Everything that must be green before a release (`full`), and the older programs and wild fingers of `deep` | **366 of 366 checks green** |
+| The year of a family, three phones (`deep`) | <!-- year -->still running when this was written; the teaching part has not changed since all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
+
+Two of the 366 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game:
+
+- **new-recording**: while the open game still fetches sounds ahead, Chrome can leave a new version waiting beside it for minutes (1 of 6 tries). The child has it at the next start: 3 of 3 times within 1.3 seconds, loaded again or closed and opened. The test demanded it at once; now it starts the game again like a child.
+- **independent-restore**: the progress was brought back correctly. The iPhone engine reports a sound that is cut off because the page is left as a "fault of access"; the test counted that.
+
+Every check with its time and number of cases: `docs/final-review/final-run.tsv`.
 
 ## 6. What remains
 

@@ -7,7 +7,7 @@ The list of clips is sorted by name before it is cut into parts. (28 Dec 2026: f
 Needs torch + transformers + soundfile (the F5 venv); `join` and `judge` need nothing."""
 import argparse, glob, hashlib, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); CL = os.path.join(H, "../../public/voice-clips"); OUT = os.path.join(H, "heard.jsonl")
-from sounds import VOWEL, front, faults
+from sounds import RULES, VOWEL, doubt, front, faults, silent_u
 def expected():
     m = json.load(open(os.path.join(CL, "manifest.json")))["clips"]; o = {}
     for v in sorted(m):
@@ -20,34 +20,39 @@ def fault(r):
     """why this recording may not be used, or "" """
     if r["sha"] in FINE: return ""
     if r["end"] is not None and r["end"] < VOWEL and not re.search(r"\d\W*$", r["text"]): return f"the last vowel is not said ({r['end']:.2f}, heard {r['heard']!r})" if len(r["heard"]) < 60 else f"the last vowel is not said ({r['end']:.2f})"
-    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([x] if (x := front(r["text"], r["heard"], r.get("hz"))) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])])
+    return "; ".join([f"the {b} of {w!r} is missing" for w, b in r["cut"]] + ([x] if (x := front(r["text"], r["heard"], r.get("hz"))) else []) + [f"{w!r} is lisped, like in Spain" for w in r.get("lisp", [])] + [f"the silent u of {w!r} is said" for w in dict.fromkeys([w for w, _ in silent_u(r["text"], r["heard"])] + r.get("u", []))] + [f"the {l!r} of {w!r} is said like {h!r}" for w, l, h in r.get("odd", [])])
+def due(r, f, t):
+    """must it be listened to (again)? never heard, other bytes, another text, or heard before a rule was made that finds it doubtful"""
+    return not r or r["sha"] != sha(f) or r["text"] != t or (r.get("rules", 1) < RULES and doubt(t, r["heard"]))
 def report():
     """(clips never listened to, [(file, text, fault)]) for voice-check.py"""
-    E, K = expected(), known(); new = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]]
+    E, K = expected(), known(); new = [f for f in E if due(K.get(f), f, E[f])]
     return new, [(f, E[f], fault(K[f])) for f in E if f not in new and fault(K[f])]
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["measure", "join", "judge"]); ap.add_argument("--part", default="0/1"); ap.add_argument("--threads", type=int, default=1); ap.add_argument("--all", action="store_true"); a = ap.parse_args()
     if a.do == "measure":
-        k, n = map(int, a.part.split("/")); E, K = expected(), known(); todo = [f for f in E if f not in K or K[f]["sha"] != sha(f) or K[f]["text"] != E[f]][k::n]
+        k, n = map(int, a.part.split("/")); E, K = expected(), known(); todo = [f for f in E if due(K.get(f), f, E[f])][k::n]
         import torch; torch.set_num_threads(a.threads)
         from sounds import Ear, clipped, second
-        ear = Ear(); p = os.path.join(H, f"heard.part-{k}.jsonl"); had = {f: r for f, r in known(p).items() if r["sha"] == sha(f) and r["text"] == E.get(f)}
+        ear = Ear(); p = os.path.join(H, f"heard.part-{k}.jsonl"); had = {f: r for f, r in known(p).items() if f in E and not due(r, f, E[f])}
         with open(p, "a") as o:
             for i, f in enumerate(todo):
                 if f in had: continue
                 x = ear.hear(os.path.join(CL, f)); t = E[f]; plain = not re.search(r"\d|[A-Z]{2,}|…", t)
-                r = {"file": f, "text": t, "sha": sha(f), "heard": x, "end": ear.ending(t), "cut": clipped(t, x) if plain else []}
+                r = {"file": f, "text": t, "sha": sha(f), "heard": x, "end": ear.ending(t), "cut": clipped(t, x) if plain else [], "rules": RULES}
                 if fault(r): x = ear.hear(os.path.join(CL, f), .4); r.update(heard=x, end=ear.ending(t), cut=clipped(t, x) if plain else [], quiet=1)   # a second hearing, with quiet around it, before anything is called wrong
                 if "is not said (heard" in front(t, r["heard"]): r["hz"] = second(os.path.join(CL, f))   # the ear writes i for a short e: the resonance decides
                 l = [w for c, w, _ in faults(t, r["heard"]) if c == "s"]
                 if l and ear.lisps(os.path.join(CL, f)): r["lisp"] = l   # a real one: the air is as weak as in an f
+                if u := ear.says_u(t, x): r["u"] = u
+                if q := ear.odd(os.path.join(CL, f), t, x): r["odd"] = q
                 o.write(json.dumps(r, ensure_ascii=False) + "\n"); o.flush()
                 if i % 200 == 0: print(k, i, len(todo), flush=True)
         print("done", k, len(todo), flush=True)
     elif a.do == "join":
         E, K = expected(), known()
         for p in glob.glob(os.path.join(H, "heard.part-*.jsonl")): K.update(known(p))
-        left = [f for f in E if f not in K or K[f]["sha"] != sha(f)]
+        left = [f for f in E if due(K.get(f), f, E[f])]
         if left: print(f"NOT COMPLETE: {len(left)} of {len(E)} clips were never listened to, first {left[:3]}"); sys.exit(1)
         with open(OUT, "w") as o:
             for f in E: o.write(json.dumps(K[f], ensure_ascii=False) + "\n")

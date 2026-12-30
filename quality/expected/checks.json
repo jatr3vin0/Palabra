@@ -28,6 +28,7 @@
    "first-minutes",
    "lesson-cards",
    "keep",
+   "names",
    "ahead-complete",
    "credits",
    "endless-animations",
@@ -52,6 +53,7 @@
    "backpack-watch",
    "result-screen",
    "players",
+   "six-full",
    "full-phone",
    "clock",
    "helping-hand",
@@ -566,7 +568,7 @@
   "plates-long-l": 163,
   "plates-long-p": 163,
   "plates-p": 541,
-  "players": 22,
+  "players": 23,
   "pwa": 9,
   "registry": 2550,
   "reload-lost": 15,
@@ -663,8 +665,8 @@
   "second-restore": 16,
   "second-road": 58,
   "second-runner": 25,
-  "self-test-logic": 24,
-  "self-test-pages": 8,
+  "self-test-logic": 26,
+  "self-test-pages": 9,
   "self-test-runner": 32,
   "self-test-w4": 7,
   "sides-l": 52,
@@ -745,7 +747,9 @@
   "wild-fingers": 4,
   "wire-retry": 3,
   "word-check": 430,
-  "words": 5000
+  "words": 5000,
+  "names": 194,
+  "six-full": 26
  },
  "seconds": {
   "after-the-end": 2,
@@ -1097,7 +1101,9 @@
   "wild-fingers": 270,
   "wire-retry": 28,
   "word-check": 0,
-  "words": 0
+  "words": 0,
+  "names": 130,
+  "six-full": 150
  },
  "chromiumOnly": {
   "hud-first": 12,
@@ -1111,6 +1117,8 @@
   "memory-pages": 30,
   "second-restore": 8,
   "second-road": 29,
-  "slow-tap": 8
+  "slow-tap": 8,
+  "names": 97,
+  "six-full": 13
  }
 }

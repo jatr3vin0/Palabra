@@ -8,6 +8,7 @@
 //   inputs   additional files or directories read through computed names or shell loops
 //   cases    how its cases are counted in the output (default: the lines "ok"); the number it must reach stands in quality/expected/checks.json
 //   end      what must stand in the output when it came to its end          fails  what counts as a fault, also when it ends with 0
+//   people   the test meets the real start page (names, faces); all others go straight into the game (quality/direct.cjs)
 //   verify   (text, expected) => what is wrong ("" = nothing)                alone  it measures time: nothing else runs beside it
 import { AREAS } from "./areas.mjs";
 const LINES = /^.*\S.*$/gm, JSONS = /^\{.*\}$/gm, I = "scripts/inspect", T = "scripts/inspect/test-4b";
@@ -74,6 +75,8 @@ add("backpack-watch", "teaching", "The word round in real time: a miss is correc
 add("result-screen", "pages", "The page after a game shows every practised word, readable and touchable, with the right stars", "node scripts/qa/result-screen.cjs", { cases: /\[\]$/gm, limit: 2700 });
 add("keep", "saving", "Whatever destroys the save, it comes back; erased stays erased; a file moves to another phone", `node ${I}/keep.cjs`, { mode: "quick", end: /KEEP: 0 with/ });
 add("players", "saving", "Several players on one phone never mix", `node ${I}/players.cjs`, { end: /: 0 bad/ });
+add("names", "saving", "A family of six writes its names, finds its own faces at every start, both ways and on every size, and gets everything back after a lost store", `node ${I}/names.cjs`, { people: true, mode: "quick", when: ["saving", "pages"], uses: ["program", "pictures", "sounds"], end: /names: \d+ looked at: 0 bad\n*$/ });
+add("six-full", "saving", "Six players with 5,000 words each on one phone: no answer is lost when the game ends suddenly, nothing mixes, the store stops growing, start and saving stay quick", `node ${I}/six-full.cjs`, { limit: 600, when: ["saving"], cases: /^ok +(chromium|webkit): /gm, end: /six-full: 0 faults/, fails: /^FAULT.*/gm });
 add("full-phone", "saving", "A full phone loses nothing", `node ${I}/full-phone.cjs`, {});
 add("clock", "saving", "A wrong clock gives no second gift and loses no word", `node ${I}/clock.cjs`, {});
 add("helping-hand", "games", "All 55 games help who does nothing", `node ${I}/helping-hand.cjs`, { cases: /(\d+) games, 0 without the help/g, when: ["games", "engine"] });

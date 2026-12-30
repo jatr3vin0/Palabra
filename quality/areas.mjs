@@ -1,7 +1,7 @@
 // WHICH FILE BELONGS TO WHICH PART. QUICK runs the checks of the parts that were changed. A file that belongs to no part counts as "could be anything": then everything of QUICK runs (and `registry` is red until the file is entered here).
 export const AREAS = {
   teaching: { what: "which word comes when, lessons, credit, rewards, exams", files: ["src/quest/engage/**", "src/quest/{srs,pack,backpack,examForm,bag,lesson,clash,heard,context,missions,roundPictures,armor,armoryStage,loop}.ts", "src/quest/Meet.tsx", "src/quest/EngageUI.tsx", "src/quest/games/{exam,lessons,coach,listening,review,rewards}.ts", "src/lib/{answer,types}.ts"] },
-  saving: { what: "the save, its copies, several players", files: ["src/quest/{keep,box,players,store,heal}.ts", "src/quest/{KeepPanel,WhoPlays}.tsx", "src/lib/storage.ts"] },
+  saving: { what: "the save, its copies, several players", files: ["src/quest/{keep,box,players,gate,store,heal}.ts", "src/quest/{KeepPanel,WhoPlays}.tsx", "src/lib/storage.ts"] },
   words: { what: "words, meanings, sentences, what is written", files: ["src/quest/{words,gloss,speakable,corpus,spoken,syllables,objects,labels,ui-en,stations}.ts", "src/quest/data/**", "src/content/**", "scripts/vocab/**"] },
   pictures: { what: "paintings, picture sheets, figures", files: ["public/{pictos,hero,icons}/**", "data-src/pictos-raw/**", "src/quest/{pictos,pictureLayouts,art,heroSheets,hero,roadart,emo,cast}.ts", "src/quest/PicView.tsx", "scripts/{pics,art,hero-art}/**"] },
   voice: { what: "recordings and how they are chosen", files: ["public/voice-clips/**", "public/voice-casting/**", "src/lib/{voice,speech,voiceCast}.ts", "scripts/voice-f5/**", "scripts/voice-check.py", "scripts/check-voice-clips.py", "scripts/gen-voice-clips.ts"] },
