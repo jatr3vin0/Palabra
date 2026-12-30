@@ -115,3 +115,4 @@ B173	F-47	"derecha" stood on the left (or "arriba" below) on some boards of the 
 B174	F-48	Empuja grew by one answer with every mistake: 28 answers instead of 14, longer than five minutes	many-mistakes-1 many-mistakes-10 family-year-A family-year-B family-year-C	found by the family year on 30 Dec 2026
 B175	F-49	The row with hearts and goal reached over the edge for a third of a second when the glass got its width after the row	hud-first w2-notices	found in the first try of w2-notices on GitHub, 30 Dec 2026
 B176	F-50	A short tap on the pad of a road was lost or shortened when the phone stood still for half a second	slow-tap w3-movement	found in the first try of w3-movement on GitHub, 30 Dec 2026
+B177	F-51	A page that was loaded again right after an update never came: Chromium loses the request when the worker changes	reload-lost updates	found in the update test on GitHub, 30 Dec 2026

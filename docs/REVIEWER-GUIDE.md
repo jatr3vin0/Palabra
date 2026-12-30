@@ -14,7 +14,7 @@ Everything needed to check this work without me. Written for somebody who has ne
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
 
-Nothing was merged to `master` and nothing was released. Please keep it so: read the branch, and put your own tests on a new branch.
+On 30 December the owner allowed this version to be joined to `master` once its complete check is green (`master` then has the same files, joined by one step that changes nothing). Later versions need his word again. Please do not push to either branch: read them, and put your own tests on a new branch.
 
 Three comparisons:
 
@@ -36,6 +36,9 @@ git log --first-parent --oneline cb5114313..<version>   in the order in which it
 | An empty road file is noticed and asked for again | `paths/link.ts` | Waiting too long, or asking for ever |
 | The big map and the missions without filters, the glow of the big button painted once | `WorldMap.tsx`, `MissionsPanel.tsx`, `PicView.tsx` (`flat`, `Grey`, `Shape`), `full.ts` (`.pal-next::after`) | Measured in WebKit on a Linux test computer, never on a real iPhone. Open the map and the missions on one and stay there for a minute |
 | The upper row is fitted before the first picture is painted | `fitRow.ts` | Two observers more on every game; look for flicker when the row changes often |
+| A short tap on the pad of a road lasts 0.42 s of the road's own pictures, not of the clock | `paths/PathGame.tsx` (`frames`, `stopAfter`) | A tap that never ends, or steers on after the pad has changed its shape (a door, a sign) |
+| Empuja adds six more answers for mistakes at most, never more than half the level | `games/depot.ts` | Nothing left to lose after the sixth mistake? (Hearts still count) |
+| A page that wanted to load again and is still there asks again: at once when the new worker takes over, otherwise after 4, 12, 30, 60 s | `scripts/pwa/add.sh` | A page that loads itself again although nobody wanted to leave (a download, a link that opens another program) |
 | 375 recordings made again | `public/voice-clips`, `scripts/voice-f5` | Heard by programs, not by a native speaker. See section 5 |
 | The listening program measures an "e" instead of guessing | `scripts/voice-f5/sounds.py` `second()` | The limit of 2,300 Hz comes from this one voice |
 | The simulated family counts words for each visit, with its own calendar | `scripts/sim-family.ts`, `quality/checks.mjs` | I changed a limit that was red. Reason and proof: line B159 in `quality/bugs.tsv`; the example `slow-year` shows that it still finds a lesson with one word less |
@@ -66,7 +69,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 | Claim | Proof | How to attack it |
 |---|---|---|
 | Every finding of the seven others has a verdict | `docs/final-review/register.tsv` (number, who, weight, verdict, proof), counted by `python3 scripts/final/register.py` | Take 20 lines by lot, look for the complaint in the game itself, not in my text |
-| My own findings | `docs/final-review/own.tsv` (F-01 to F-50) | Put the fault back in, see whether the named check turns red |
+| My own findings | `docs/final-review/own.tsv` (F-01 to F-51) | Put the fault back in, see whether the named check turns red |
 | No old fault can come back unseen | `quality/bugs.tsv`: each kind of fault and the check that watches over it | The same: put it back |
 | Saves, restoring, interruptions, two windows | `docs/final-review/A-FIFTH-PASS.md`, `docs/ENGINEERING-A.md`; `node scripts/final/restore-road.mjs` | Kill the browser at moments I did not choose; full storage; private window; clock set back |
 | All 550 levels and 40 roads can be won, both ways | checks `game-<name>-p`, `game-<name>-l`, `road-*` | My player knows the answers. Play with your own hands, with wrong answers, slowly |
@@ -83,7 +86,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 3. **Meanings and sentences** were read by machines and by me, not by a teacher of Mexican Spanish.
 4. **Pictures** were looked at by me at card size. 239 are right but could be clearer (`docs/FINAL-ASSETS.md`).
 5. **My simulated children are my own idea of children.** Forgetting and errors in `sim-family.ts` are assumptions. They show that the engine does not stand still, not how much a child really learns.
-6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Six times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
+6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Seven times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50, F-51). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
 7. **I judged my own repairs.** Section 2 has had no second pair of eyes.
 
 ## 6. What is open

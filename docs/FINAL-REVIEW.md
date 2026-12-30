@@ -59,7 +59,7 @@ A verdict means:
 | Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed, nothing was forced, nothing went to `master`, nothing was released.
+All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. On 30 December the owner allowed this version to be joined to `master` as soon as its complete check is green.
 
 ### The points that needed care
 
@@ -164,7 +164,7 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 - **239 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. They need new paintings.
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
-- **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind four others stood real faults (F-47, F-48, F-49, F-50), repaired.
+- **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind five others stood real faults (F-47 to F-51), repaired.
 - **Speed is measured on computers without a graphics chip.** There the iPhone engine paints the games and the page after a game at 10 to 16 pictures a second, all alike; no page stands out any more. What a real iPhone does with it, only a real iPhone shows.
 - **When both stores of a phone refuse to write** and the app is closed in that very moment, what was earned since the last write is lost.
 - `sfx/sounds.bin` (the sound effects) reaches everybody on a web address of its own (Cloudflare); only the private phone link hands a `.bin` to nobody but the owner.

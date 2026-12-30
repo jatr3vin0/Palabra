@@ -246,6 +246,9 @@ function verifyUpdates(text) {
     ...["small store newer","only the second room coins","only the second room,","the note is missing"].map(s=>"[conflict] both stores: "+s)];
   for (const prefix of once) if (count(prefix)!==1) return "Missing or repeated "+prefix;
 }
+add("reload-lost", "offline", "A page that is loaded again always comes, also when the browser loses the request, on a slow line and in the middle of an update", "bash quality/suites/reload.sh {ownsite} {out}", {
+  inputs: ["scripts/inspect/test-4"], cases: /^(?:ok|FAULT) +(?:one|two|a line|reload) /gm, end: / times loaded again, 0 lost/, when: ["saving", "offline", "pages"], env: { PORT4: "{port}" },
+});
 add("updates", "offline", "From the real older programs v02 to v07 to today's: nothing is lost, with and without signal", "bash quality/suites/updates.sh {ownsite} {out}", {
   inputs: ["scripts/inspect/test-4"], mode: "deep", limit: 3000, end: / 0 faults, 0 not finished/, when: ["saving", "offline"], env: { PORT4: "{port}" },
   verify: verifyUpdates,
