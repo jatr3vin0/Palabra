@@ -64,9 +64,13 @@ export class Mission implements Scene {
   targetTime = 0;
   radioAt = 0;
   callNo = 0;
-  dragging = false;
-  beginY = 0;
-  newTouch = false;
+  private dragging = false;
+  private dragWidth = 0;
+  private dragLandscape = false;
+  private lastY = 0;
+  private approach = false;
+  private directionTime = 0;
+  private lastDirection = 0;
   cool = 0;
   nextRaid = 0.48;
   enemies: Raider[] = Array.from({ length: 6 }, () => ({ home: 0.5, x: 0, y: 0, age: 0, hp: 1, shot: false, live: false }));
@@ -142,13 +146,13 @@ export class Mission implements Scene {
   }
   private ask() {
     this.change("supply");
-    this.steered = false;
-    this.newTouch = false;
+    this.steered = this.dragging;
+    this.approach = this.dragging && this.lastY >= 0.59;
     this.selected = -1;
     this.callNo++;
     this.panel.clearShots();
     this.ty = 0.764;
-    this.tx = this.x;
+    if (!this.dragging) this.tx = this.x;
     this.round = this.c.round(3);
     this.radioAt = this.clock;
     this.c.sfx("cloth", { vol: 0.34 });
@@ -159,7 +163,7 @@ export class Mission implements Scene {
     if (!this.round || this.selected >= 0 || this.c.over || this.session.correcting) return;
     this.selected = i;
     this.targetTime = 0;
-    this.dragging = false;
+    this.approach = false;
     this.c.sfx("swoop", { vol: 0.55 });
   }
   private collect() {
@@ -168,9 +172,7 @@ export class Mission implements Scene {
     const ok = r.options[i].id === r.target.id;
     this.round = undefined;
     this.selected = -1;
-    this.ty = 0.77;
-    this.newTouch = false;
-    this.dragging = false;
+    this.ty = this.dragging && this.lastY > 0.59 ? clamp(this.lastY - 0.075, 0.54, 0.86) : 0.77;
     this.c.answer(ok, 720 * this.x, 1000 * this.y, r.target, false, r.options.length);
     this.panel.pick(this, i, ok, r);
     this.inv = 1.65;
@@ -250,41 +252,55 @@ export class Mission implements Scene {
       }
     }
   }
+  // A radio call or pickup must never take ownership of a held finger.
+  // Browser chrome can change height without turning the phone. Keep capture
+  // there, but cancel on rotation, loss of capture, interruption or pause.
+  keepDragOnResize = () => {
+    const { clientWidth: width, clientHeight: height } = this.panel.canvas;
+    return this.dragging && width === this.dragWidth && width > height === this.dragLandscape;
+  };
   down = (p: Pt) => {
-    if (this.c.over || this.selected >= 0 || document.body.dataset.palHelp) return;
+    if (this.c.over || document.body.dataset.palHelp) return;
     const x = p.x / 720,
       y = p.y / 1000;
-    if (this.round) {
+    this.dragging = true;
+    this.dragWidth = this.panel.canvas.clientWidth;
+    this.dragLandscape = this.dragWidth > this.panel.canvas.clientHeight;
+    this.lastY = y;
+    this.approach = y >= 0.59;
+    this.steered = true;
+    this.tx = x;
+    if (!this.round) this.ty = clamp(y - 0.075, 0.54, 0.86);
+    else if (this.selected < 0) {
       const i = clamp(Math.round((x - 0.5) / this.span) + 1, 0, 2);
       if (
         Math.abs(x - this.px(i)) * this.w.w < this.bubble * 0.71 &&
         Math.abs(y - this.py(i)) * this.w.h < this.bubble * 0.87
-      ) {
+      )
         this.choose(i);
-        return;
-      }
     }
-    this.beginY = y;
-    this.steered = true;
-    this.newTouch = !!this.round;
-    this.dragging = true;
-    this.tx = x;
-    if (!this.round) this.ty = clamp(y - 0.06, 0.54, 0.86);
   };
   move = (p: Pt) => {
-    if (!this.dragging || this.selected >= 0) return;
+    if (!this.dragging) return;
     const x = p.x / 720,
       y = p.y / 1000;
+    const rising = y < this.lastY;
+    this.lastY = y;
     this.tx = x;
     if (!this.round) this.ty = clamp(y - 0.075, 0.54, 0.86);
-    else if (this.newTouch && y < 0.51 && this.beginY - y > 0.08) {
-      const i = clamp(Math.round((x - 0.5) / this.span) + 1, 0, 2);
-      if (Math.abs(x - this.px(i)) < this.span * 0.47) this.choose(i);
+    else if (this.selected < 0) {
+      if (y >= 0.59) this.approach = true;
+      // Steering across the pictures alone is never a selection. Cross into
+      // the target row from below, including a drag that predates the call.
+      if (this.approach && rising && y < 0.51) {
+        const i = clamp(Math.round((x - 0.5) / this.span) + 1, 0, 2);
+        if (Math.abs(x - this.px(i)) < this.span * 0.47) this.choose(i);
+      }
     }
   };
   up = () => {
     this.dragging = false;
-    this.newTouch = false;
+    this.approach = false;
   };
   cancel = () => {
     this.up();
@@ -508,9 +524,17 @@ export class Mission implements Scene {
     this.clock += dt;
     const dx = Number(this.c.held("right")) - Number(this.c.held("left"));
     const dy = Number(this.c.held("down")) - Number(this.c.held("up"));
+    this.directionTime = dx && dx === this.lastDirection ? this.directionTime + real : 0;
+    this.lastDirection = dx;
     if (this.round) {
+      // A tap snaps one lane. Holding a key or stick keeps steering, even
+      // when the radio comes on in the middle of a turn.
+      if (dx && this.directionTime > 0.2 && this.selected < 0) {
+        this.steered = true;
+        this.tx = this.x + dx * (0.067 + dt * 0.38);
+      }
       if (this.selected >= 0) {
-        this.tx = this.px(this.selected);
+        if (!this.dragging) this.tx = this.px(this.selected);
         this.ty = this.gunRun ? 0.74 : this.py(this.selected) + (this.cargo === 1 ? 0.15 : 0);
         if (this.gunRun && this.targetTime === 0) {
           this.c.sfx("zapbig");
@@ -537,7 +561,9 @@ export class Mission implements Scene {
     )
       this.ty = Math.min(this.ty, 0.672);
     this.tx = clamp(this.tx, min, 1 - min);
-    this.vx = (this.tx - this.x) * (1 - Math.exp(-dt * 12));
+    // The plane follows the finger at the same rate even at beginner pace.
+    const follow = this.dragging && this.phase !== "landed" ? real * 22 : dt * 12;
+    this.vx = (this.tx - this.x) * (1 - Math.exp(-follow));
     this.x += this.vx;
     this.y += (this.ty - this.y) * (1 - Math.exp(-dt * 8));
     this.bank += (clamp((this.vx / Math.max(dt, 0.001)) * -0.53, -0.68, 0.68) - this.bank) * (1 - Math.exp(-dt * 8));

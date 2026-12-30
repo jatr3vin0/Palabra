@@ -136,3 +136,4 @@ B194	F-69	A spoken line wider than its card on a small phone held sideways	notch
 B195	F-70	An older iPhone: no dark shade behind the titles, a picture without a size	old-code old-phone-first	red on the version before, 30 Dec 2026
 B196	pacifico-boss	Guidance on approach to the command ship used a shadowed coordinate before initialization	pacifico types	A real flight must reach the deck after a miss and a turn of the phone
 B197	pacifico-sweep	On narrow phones the outboard boss engine could swing past the flight rail	pacifico	At 323px width after the phone turns, the target reached x306 when the pilot stopped at x272
+B198	pacifico-hold	Turning left and right stopped after a toolbar resize or pickup. A held thumb could not fly into a new radio target.	pacifico-steer	Reproduced on the previous live preview at 741x323 and 375x667 with one continuous drag

@@ -8,6 +8,7 @@
    "approved-words",
    "self-test-runner",
    "pacifico",
+   "pacifico-steer",
    "types",
    "words",
    "word-check",
@@ -405,6 +406,7 @@
  },
  "cases": {
   "pacifico": 2,
+  "pacifico-steer": 2,
   "after-the-end": 3,
   "ahead-complete": 41,
   "all-pictures": 3938,

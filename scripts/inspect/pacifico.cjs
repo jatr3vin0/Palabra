@@ -11,6 +11,96 @@ const keys = process.env.PILOT === "keys",
   loss = process.env.PILOT === "loss";
 const browser = process.env.BROWSER === "webkit" ? webkit : chromium;
 const initial = (process.env.PHONE || "393x750").split("x").map(Number);
+// Maintain a single physical contact through a browser toolbar resize, the first
+// radio call, the pickup animation and several reversals. This cannot be tested
+// by tapping a succession of target positions.
+async function steer(page, w, h, view) {
+  const cdp = browser === chromium ? await page.context().newCDPSession(page) : null;
+  let x = 0.5,
+    y = 0.76;
+  const point = () => ({ x: x * w, y: y * h, id: 1, radiusX: 5, radiusY: 5, force: 0.8 });
+  async function pointer(type) {
+    if (cdp) await cdp.send("Input.dispatchTouchEvent", { type, touchPoints: /End|Cancel/.test(type) ? [] : [point()] });
+    else if (type === "touchStart") {
+      await page.mouse.move(x * w, y * h);
+      await page.mouse.down();
+    } else if (type === "touchMove") await page.mouse.move(x * w, y * h);
+    else await page.mouse.up();
+  }
+  async function slide(toX, toY = 0.76) {
+    const start = x,
+      top = y;
+    for (let i = 1; i <= 7; i++) {
+      x = start + ((toX - start) * i) / 7;
+      y = top + ((toY - top) * i) / 7;
+      await pointer("touchMove");
+      await page.waitForTimeout(24);
+    }
+  }
+  const faults = [];
+  const check = (ok, n) => {
+    console.log(n, ok ? "pass" : "FAIL");
+    if (!ok) faults.push(n);
+  };
+  async function seek(toX, name) {
+    await slide(toX);
+    await page.waitForTimeout(450);
+    const s = await view();
+    check(Math.abs(s.x - toX) < 0.09, name + " at " + s.x.toFixed(2));
+  }
+  await page.waitForFunction(() => window.flightCheck()?.t > 0.4);
+  await pointer("touchStart");
+  await seek(0.23, "left");
+  await seek(0.76, "reverse");
+  if (cdp) {
+    const box = await page.locator("#roll").boundingBox();
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [point(), { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 2 }],
+    });
+    await page.waitForTimeout(100);
+    check((await view()).roll > 0, "second thumb");
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2, id: 2 }],
+    });
+    await seek(0.31, "after roll");
+  }
+  h -= 22;
+  await page.setViewportSize({ width: w, height: h });
+  await page.waitForTimeout(220);
+  await seek(0.73, "toolbar moved");
+  await seek(0.24, "after toolbar reversal");
+  await pointer("touchEnd");
+  await pointer("touchStart");
+  await page.waitForFunction(() => window.flightCheck()?.call === 1);
+  await page.waitForTimeout(1250);
+  await seek(0.78, "call while held");
+  const s = await view();
+  check(!s.progress && !s.wrong && s.selected === -1, "lateral motion never answers");
+  const i = s.options.indexOf(s.target),
+    target = 0.5 + (i - 1) * s.span;
+  await slide(target);
+  await slide(target, 0.45);
+  await page.waitForTimeout(1350);
+  check((await view()).progress === 1, "upward move without lifting");
+  await pointer("touchEnd");
+  await page.waitForFunction(() => window.flightCheck()?.phase === "supply");
+  await page.waitForTimeout(1200);
+  const next = await view();
+  x = 0.5 + (next.options.indexOf(next.target) - 1) * next.span;
+  y = 0.45;
+  await pointer("touchStart");
+  await slide(x, 0.76);
+  await page.waitForTimeout(1300);
+  await seek(0.25, "left after pickup");
+  await seek(0.75, "right after pickup");
+  await pointer(cdp ? "touchCancel" : "touchEnd");
+  const last = await view();
+  check(last.progress === 2 && last.wrong === 0, "exactly two pickups");
+  assert.deepEqual(faults, []);
+}
+
 async function fly(b) {
   let [w, h] = initial;
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: !keys });
@@ -75,6 +165,12 @@ async function fly(b) {
     "missing introduction",
   );
   console.log("ok lesson");
+  if (process.env.PILOT === "steer") {
+    await steer(p, w, h, view);
+    assert.deepEqual(errors, []);
+    console.log("ok steering");
+    return;
+  }
   let stamp = 0;
   let held = "",
     turned = false,
@@ -112,7 +208,7 @@ async function fly(b) {
       stamp = Date.now();
     }
     if (s.phase === "boss") {
-      const edge = Math.max(0.065, Math.min(Math.min(w, h) * 0.327, 256) * 0.48 / w);
+      const edge = Math.max(0.065, (Math.min(Math.min(w, h) * 0.327, 256) * 0.48) / w);
       assert(s.boss - s.port >= edge - 1e-6 && s.boss + s.port <= 1 - edge + 1e-6, "boss target out of reach");
     }
     assert.equal(s.goal, 8);

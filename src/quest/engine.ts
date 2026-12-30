@@ -64,6 +64,8 @@ export interface Scene {
   up?(p: Pt): void;
   /** Abandon a drag without committing its release action. */
   cancel?(p: Pt): void;
+  /** Opt in only when the same held pointer still maps to the same playfield. */
+  keepDragOnResize?(): boolean;
   typed?(event: KeyboardEvent): void;
   dir?(d: Dir): void;
   act?(): void;
@@ -271,7 +273,9 @@ export class Engine {
     };
     on(canvas, "pointercancel", cancel);
     on(canvas, "lostpointercapture", cancel);
-    on(window, "resize", () => cancel());
+    on(window, "resize", () => {
+      if (this.finger != null && !this.scene?.keepDragOnResize?.()) cancel();
+    });
     const interrupt = () => {
       this.keys.clear();
       this.dpadHeld.clear();
