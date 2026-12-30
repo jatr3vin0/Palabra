@@ -1,5 +1,6 @@
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
+import { drawAt } from "./speed";
 import { STEPS, englishOn, menuEn, wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { createPortal } from "react-dom";
@@ -545,7 +546,7 @@ export function QuestApp(): ReactNode {
         else if (k === "card") showGrant([{ type: "card", id: v ?? "casa", dup: false, rarity: "golden" } as never]);
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
-      road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setMeet(null); setWorld(false); setStation(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      sharpness: drawAt, road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setMeet(null); setWorld(false); setStation(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);

@@ -1,4 +1,5 @@
 import type { Scene } from "./engine";
+import { sharp } from "./speed";
 import { plainStage, stage } from "./stage";
 
 /**
@@ -60,7 +61,7 @@ export function fullView<S extends Scene & { /** The row at the top of the glass
   let canvas: HTMLCanvasElement | undefined, own = [0, 0];
   scene.draw = (g) => {
     const c = g.canvas, box = c.parentElement?.parentElement?.parentElement;
-    const vw = box?.clientWidth || innerWidth, vh = box?.clientHeight || innerHeight, v = uiView(vw, vh), d = Math.min(2, devicePixelRatio || 1);
+    const vw = box?.clientWidth || innerWidth, vh = box?.clientHeight || innerHeight, v = uiView(vw, vh), d = sharp();
     const W = Math.round(vw * d), H = Math.round(vh * d);
     if (c.width !== W || c.height !== H) { own = [c.width, c.height]; c.width = W; c.height = H; }
     canvas = c;

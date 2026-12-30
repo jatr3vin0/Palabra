@@ -4,8 +4,9 @@
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
 import { checkedCell, prepareSheet } from "./pictos";
-import { paintedWidth, artPic, drawBg, drawGround, groundPattern } from "./art";
+import { paintedWidth, artPic, drawBg, drawGround, groundReady, layBox, layGround, layRows, SHEET } from "./art";
 import artJson from "./data/art.json";
+import { isLight } from "./speed";
 import { drawCast } from "./cast";
 import { chasm } from "./games/paint";
 import castJson from "./data/cast.json";
@@ -97,35 +98,50 @@ function meanOf(name: string): string {
   const im = artPic(`bg/ter-${name}`); if (!im) return "#888";
   const c = document.createElement("canvas"); c.width = c.height = 1; const q = c.getContext("2d", { willReadFrequently: true })!; q.drawImage(im, 0, 0, 1, 1); const [r, g, b] = q.getImageData(0, 0, 1, 1).data, s = `rgb(${r},${g},${b})`; mean.set(name, s); return s;
 }
+/** The small marks of a road (glints on the water, planks, white lines) come one by one, up to 600 in a frame: what follows each other in one colour is painted in one stroke. */
+let marks: number[] = [], markCol = "", markG: G | null = null;
+export function flushMarks(): void {
+  const g = markG, m = marks; if (!g || !m.length) return; marks = []; g.beginPath();
+  for (let i = 0; i < m.length; i += 8) { g.moveTo(m[i], m[i + 1]); g.lineTo(m[i + 2], m[i + 3]); g.lineTo(m[i + 4], m[i + 5]); g.lineTo(m[i + 6], m[i + 7]); g.closePath(); }
+  g.fillStyle = markCol; g.fill();
+}
+/** The height of one row of a road, in points of the canvas. */
+const ROW = 2;
 /** One strip of a road that runs away from us, from `a` to `b` across and from `d` to `d + h` ahead. False = a small coloured mark, the road draws it itself. */
 function band(g: G, road: number, col: string, a: number, b: number, d: number, h: number, z: number, p: (x: number, d: number) => { x: number; y: number; l: number }, bottom: number, whole?: number): boolean {
-  const w = whole ?? b - a, [land, own] = RUN[road] ?? ["meadow", "earth"], says = SAYS.has(col), name = ((w > 0.5 || col === "#456639") && GROUND.get(col)) || (w > 40 ? land : w > 2.2 || says ? own : ""); if (!name) return false;
-  const pat = groundPattern(g, name); if (!pat) return false;
-  const wide = w > 6.6 && w < 9 ? w : 6.6, T = (w > 40 ? 9 : wide) / 1280 * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return true;
+  const w = whole ?? b - a, [land, own] = RUN[road] ?? ["meadow", "earth"], says = SAYS.has(col), name = ((w > 0.5 || col === "#456639") && GROUND.get(col)) || (w > 40 ? land : w > 2.2 || says ? own : "");
+  if (!name) { const A = p(a, d), B = p(b, d), C = p(b, d + h), D = p(a, d + h); if (col !== markCol || g !== markG) { flushMarks(); markCol = col; markG = g; } if (Math.min(A.y, B.y, C.y, D.y) < bottom) marks.push(A.x, A.y + 1, B.x, B.y + 1, C.x, C.y, D.x, D.y); return true; }
+  flushMarks(); if (!groundReady(name)) return false;
+  const wide = w > 6.6 && w < 9 ? w : 6.6, T = ((w > 40 ? 9 : wide) / SHEET) * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return true;
   // The road itself is laid in thin strips and columns, each one slanted towards the horizon: in one tall upright piece every joint of the paving was a little staircase, not a straight line.
-  const n = w > 40 ? Math.max(1, Math.min(8, Math.ceil(Math.abs(y0 - y1) / 16))) : Math.max(1, Math.min(24, Math.ceil(Math.abs(y0 - y1) / 6)));
+  const open = w > 40, n = open ? Math.max(1, Math.min(8, Math.ceil(Math.abs(y0 - y1) / 16))) : Math.max(1, Math.min(24, Math.ceil(Math.abs(y0 - y1) / 6))), sight = (bottom * g.canvas.width) / g.canvas.height;
   for (let i = 0; i < n; i++) { // a near strip is cut in thin ones, so that the painting really lies down
-    const e = d + (h * i) / n, f = d + (h * (i + 1)) / n, A = p(a, e), B = p(b, e), C = p(b, f), D = p(a, f), o = p(0, e), q = p(0, f); if (Math.min(A.y, B.y, C.y, D.y) > bottom) continue;
-    const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
-    const far = A.y + sy * ((z + e) % (1280 * T)), my = (A.y + D.y) / 2, cols = w > 40 || b - a < 1.2 || e > 20 ? 1 : 4; // the painting is nailed to the road: it comes nearer as he runs
-    const lay = (c0: number): void => { const m = p(c0, e), k = p(c0, f), lean = w > 40 || m.y === k.y ? 0 : (k.x - m.x) / (k.y - m.y); pat.setTransform(new DOMMatrix([l * T, 0, -sy * T * lean, -sy * T, w > 40 ? x : (m.x + k.x) / 2 - (wide / 2 + c0) * l + lean * (far - my), far])); };
+    const e = d + (h * i) / n, f = d + (h * (i + 1)) / n, A = p(a, e), B = p(b, e), C = p(b, f), D = p(a, f); if (Math.min(A.y, B.y, C.y, D.y) > bottom || A.y === D.y) continue;
+    const away = Math.max(0, Math.min(0.92, (e - 9) / 20)), up = A.y > D.y ? 0.8 : -0.8, v = ((z + e) % (SHEET * T)) / T, dv = (f - e) / T;
     // The path reaches a hair under the strip behind it as well: the grass of its own strip showed through the seam as a thin green line across the whole road.
-    const back = w > 40 ? 0 : up;
-    g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath();
-    if (cols === 1) { lay((a + b) / 2); g.fillStyle = pat; g.fill(); }
-    else for (let j = 0; j < cols; j++) {
-      const u = j / cols, v = (j + 1) / cols, on = (P: { x: number; y: number }, Q: { x: number; y: number }, s: number) => [P.x + (Q.x - P.x) * s, P.y + (Q.y - P.y) * s] as const, seam = j < cols - 1 ? 0.6 : 0; // each column reaches a hair under the next
-      const [ax, ay] = on(A, B, u), [bx, by] = on(A, B, v), [cx, cy] = on(D, C, v), [dx, dy] = on(D, C, u);
-      g.beginPath(); g.moveTo(ax, ay + up); g.lineTo(bx + seam, by + up); g.lineTo(cx + seam, cy - back); g.lineTo(dx, dy - back); g.closePath(); lay(a + (b - a) * (j + 0.5) / cols); g.fillStyle = pat; g.fill();
+    const back = open ? 0 : up, outline = () => { g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath(); };
+    if (away > 0.84) { outline(); g.fillStyle = meanOf(name); g.fill(); if (says) { g.globalAlpha = 0.5; g.fillStyle = col; g.fill(); g.globalAlpha = 1; } continue; } // so far away it is one colour
+    const cols = open || b - a < 1.2 || e > 20 ? 1 : 4, ux = (B.x - A.x + C.x - D.x) / 2 / (b - a), uy = (B.y - A.y + C.y - D.y) / 2 / (b - a), at = open ? 0 : wide / 2;
+    if (!open && !uy && A.y > D.y && (a + at) / T >= 0 && (b + at) / T <= SHEET) {
+      layRows(g, name, { x: D.x - (a + at) * ((C.x - D.x) / (b - a)), y: D.y, k: ((C.x - D.x) / (b - a)) * T }, { x: A.x - (a + at) * ((B.x - A.x) / (b - a)), y: A.y, k: ((B.x - A.x) / (b - a)) * T }, (a + at) / T, (b + at) / T, v + dv, v, (ROW * bottom) / g.canvas.height);
+      // Rows end in tiny steps: one fine line along both edges, in the ground's own colour, and they are as smooth as cut with a knife.
+      if (!isLight()) { g.strokeStyle = meanOf(name); g.lineWidth = (1.6 * bottom) / g.canvas.height; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(D.x, D.y); g.moveTo(B.x, B.y); g.lineTo(C.x, C.y); g.stroke(); }
     }
-    if (cols > 1) { g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y - back); g.lineTo(D.x, D.y - back); g.closePath(); }
+    // Where the ground leans to one side: in columns. The two outer ones lie on the edges of the road, the inner ones over their inner sides.
+    else    for (const j of cols === 1 ? [0] : [0, 3, 1, 2]) {
+      let l = a + ((b - a) * j) / cols, r = a + ((b - a) * (j + 1)) / cols; const c0 = open ? Math.max(a, Math.min(b, 0)) : cols === 1 ? (l + r) / 2 : j === 0 ? a : j === 3 ? b : (l + r) / 2, M = p(c0, e), K = p(c0, f), vx = (K.x - M.x) / dv, vy = (K.y - M.y) / dv; if (!vy) continue;
+      if (open && ux > 0) { l = Math.max(l, c0 + (-8 - Math.max(M.x, K.x)) / ux); r = Math.min(r, c0 + (sight + 8 - Math.min(M.x, K.x)) / ux); } // only what the glass shows
+      const u = (c0 + at) / T, more = cols > 1 && ux ? 0.5 / Math.abs(ux) / T : 0, near = 0.8 / Math.abs(vy); // the painting is nailed to the road: it comes nearer as he runs
+      layGround(g, name, ux * T, uy * T, open ? 0 : vx, vy, M.x - ux * T * u - (open ? 0 : vx * v), M.y - uy * T * u - vy * v, (l + at) / T - (j ? more : 0), v - near, (r + at) / T + (j < cols - 1 ? more : 0), v + dv + (open ? 0 : near));
+    }
+    if ((road === 27 && w > 2) || says || away) outline();
     if (road === 27 && w > 2) {
       g.globalAlpha = w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32;
       g.fillStyle = w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4";
       g.fill(); g.globalAlpha = 1;
     }
     if (says) { g.globalAlpha = 0.6; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
-    const away = Math.max(0, Math.min(0.92, (e - 9) / 20)); if (away) { g.globalAlpha = away; g.fillStyle = meanOf(name); g.fill(); g.globalAlpha = 1; } // no flicker of tiny stones far away
+    if (away) { g.globalAlpha = away; g.fillStyle = meanOf(name); g.fill(); g.globalAlpha = 1; } // no flicker of tiny stones far away
   }
   return true;
 }
@@ -134,7 +150,7 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
  * scripts/art: strip-edges), both side walls, the dark below, and a broken rim. `a`..`b` across, `near`..`far` ahead; `z` = where he is, so that the breaks stay where they are.
  */
 function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
-  const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
+  flushMarks(); const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
   const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / paintedWidth(im), up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
   const rim: { x: number; y: number; l: number }[] = [], nA = Math.max(2, Math.round(wide / 0.4)), jx = Math.min(0.16, wide * 0.1), bump = look === "roof" ? 0.2 : 0.08;
   for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? (rnd(i * 3.1 + a) > 0.72 ? 0.42 : rnd(i * 5.3 + a) * 0.12) : 0)));
@@ -144,8 +160,8 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
   g.save(); g.beginPath(); edge(0, true);
   for (const q of right) g.lineTo(q.x, q.y); g.lineTo(G2.x, G2.y - up * G2.l); g.lineTo(F.x, F.y - up * F.l); for (const q of left) g.lineTo(q.x, q.y); g.closePath();
   g.save(); g.clip(); const top = F.y, low = Math.min(bottom, p(a, 0, from).y), deepest = g.createLinearGradient(0, top, 0, Math.max(top + 1, low)); deepest.addColorStop(0, "#1a1017"); deepest.addColorStop(0.5, "#0b070d"); deepest.addColorStop(1, "#050308"); g.fillStyle = deepest; g.fillRect(Math.min(F.x, rim[0].x) - 900, top - F.l, 4000, low - top + F.l * 2);
-  const down = deep * 1.9, floor = small ? null : groundPattern(g, look === "roof" ? "wood" : "earth"); // the ground far below, only just to be seen
-  if (floor && F.l > 8) for (let i = 0; i < 5; i++) { const e = from + ((far - from) * i) / 5, f = from + ((far - from) * (i + 1)) / 5, A = p(a, -down, e), B = p(b, -down, e), C = p(b, -down, f), D = p(a, -down, f); if (D.y > bottom + 40) continue; const T = 5 / 1280, l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e); floor.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, (A.x + B.x) / 2, A.y + sy * ((z + e) % (1280 * T))])); g.beginPath(); g.moveTo(A.x, A.y + 0.8); g.lineTo(B.x, B.y + 0.8); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = floor; g.fill(); }
+  const down = deep * 1.9, floor = small ? "" : look === "roof" ? "wood" : "earth"; // the ground far below, only just to be seen
+  if (floor && F.l > 8) for (let i = 0; i < 5; i++) { const e = from + ((far - from) * i) / 5, f = from + ((far - from) * (i + 1)) / 5, A = p(a, -down, e), B = p(b, -down, e), C = p(b, -down, f), D = p(a, -down, f); if (D.y > bottom + 40) continue; const T = 5 / 1280, l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e); layBox(g, floor, l * T, -sy * T, (A.x + B.x) / 2, A.y + sy * ((z + e) % (SHEET * T)), Math.min(A.x, D.x), D.y, Math.max(B.x, C.x) - Math.min(A.x, D.x), A.y + 0.8 - D.y); }
   if (floor) { const m = p((a + b) / 2, -down, (Math.max(from, -1) + far) / 2), r = Math.max(4, m.l * wide * 0.62), d = g.createRadialGradient(m.x, m.y, r * 0.1, m.x, m.y, r); d.addColorStop(0, "rgba(10,5,14,.5)"); d.addColorStop(0.6, "rgba(8,4,12,.8)"); d.addColorStop(1, "rgba(5,3,8,.95)"); g.fillStyle = d; g.fillRect(m.x - 4000, top - F.l, 8000, low - top + F.l * 2); }
   if (F.l * wide > 3) for (let x = Math.floor(a / W) * W; x < b; x += W) { const q = p(x, 0, far); g.drawImage(im, 0, 0, iw, ih, q.x, q.y - up * q.l, W * q.l + 0.6, deep * q.l); } // the far wall
   for (const [x, s] of [[a - jx * 0.6, 1], [b + jx * 0.6, -1]] as const) for (let v = Math.floor(z + Math.min(far, from + 26)); v >= z + from - 1; v--) { // the two side walls, one step at a time
@@ -180,11 +196,11 @@ function rift(g: G, look: "roof" | "earth" | "stone" | "lava", x: number, y: num
  */
 const LANE: Record<number, [land: string, road: string, light: string, haze: string]> = { 3: ["sunset", "desert", "", "#6d4a4c"], 20: ["cave", "brick", "#9aa3d2", "#39466b"] };
 function lane(g: G, road: number, w: number, h: number, top: { l: number; r: number; y: number }, low: { l: number; r: number; y: number }, z: number, foot: number, per: number, wide: number): boolean {
-  const [land, own, light, haze] = LANE[road] ?? RUN[road] ?? ["meadow", "earth", "", "#fff"], A = groundPattern(g, land), B = groundPattern(g, own); if (!A || !B) return false; const T = 15 / 1280, step = 4, y0 = Math.round(top.y);
+  const [land, own, light, haze] = LANE[road] ?? RUN[road] ?? ["meadow", "earth", "", "#fff"], ready = groundReady(land); if (!groundReady(own) || !ready) return false; const T = 15 / SHEET, step = 4, y0 = Math.round(top.y);
   g.save();
   for (let y = y0; y < h; y += step) {
     const k = (y - top.y) / (low.y - top.y), l = top.l + (low.l - top.l) * k, r = top.r + (low.r - top.r) * k, mid = (l + r) / 2, u = (r - l) / wide, sy = Math.abs(per) * T, turn = (z + (y - foot) / per) / T;
-    for (const [pat, a, b, big] of [[A, 0, w, 1.6], [B, l, r, 1]] as const) { pat.setTransform(new DOMMatrix([u * T * big, 0, 0, sy * big, mid, y - ((turn * Math.sign(per)) % (1280 * big)) * sy])); g.fillStyle = pat; g.fillRect(a, y, b - a, step); }
+    for (const [name, a, b, big] of [[land, 0, w, 1.6], [own, l, r, 1]] as const) layBox(g, name, u * T * big, sy * big, mid, y - ((turn * Math.sign(per)) % (SHEET * big)) * sy, a, y, b - a, step + 0.4);
     g.fillStyle = "rgba(20,12,24,.35)"; g.fillRect(l - u * 0.16, y, u * 0.2, step); g.fillRect(r - u * 0.04, y, u * 0.2, step); // the edge of the path lies in the shade of the grass
   }
   if (light) { g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.6; g.fillStyle = light; g.fillRect(0, y0, w, h - y0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
@@ -198,7 +214,7 @@ function wave(g: G, w: number, y: number, high: number, t: number): boolean {
 }
 /** The light of the place over the ground, and the haze where it meets the painted land. */
 function mist(g: G, road: number, w: number, h: number, y: number): void {
-  const [, , light, haze] = RUN[road] ?? ["", "", "", "#fff"]; g.save();
+  flushMarks(); const [, , light, haze] = RUN[road] ?? ["", "", "", "#fff"]; g.save();
   if (light) { g.globalCompositeOperation = "multiply"; g.fillStyle = light; g.fillRect(0, y, w, h - y); g.globalCompositeOperation = "source-over"; }
   const f = g.createLinearGradient(0, y - h * 0.05, 0, y + h * 0.13); f.addColorStop(0, `${haze}00`); f.addColorStop(0.3, `${haze}d8`); f.addColorStop(1, `${haze}00`); g.fillStyle = f; g.fillRect(0, y - h * 0.05, w, h * 0.18); g.restore();
 }
@@ -207,19 +223,24 @@ const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11:
 const walled = (road: number): boolean => !!WALLS[road];
 /** A piece of the wall beside the road, 3 steps long, from `v` on; `z` = where he is. */
 function wall(g: G, road: number, side: number, v: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }): void {
-  const W = WALLS[road]; if (!W) return; const pat = groundPattern(g, W[0]), T = 5 / 1280, X = side * 3.72, X2 = side * 4.2, from = Math.max(-4, v - z), to = v + 3 - z; if (!pat || to <= from) return;
+  const W = WALLS[road]; if (!W) return; const T = 5 / SHEET, X = side * 3.72, X2 = side * 4.2, from = Math.max(-4, v - z), to = v + 3 - z; if (!groundReady(W[0]) || to <= from) return;
   const n = to < 6 ? 4 : to < 14 ? 2 : 1, high = W[1];
   for (let i = n - 1; i >= 0; i--) {
-    const e = from + ((to - from) * i) / n, f = from + ((to - from) * (i + 1)) / n, A = p(X, 0, e), B = p(X, 0, f), C = p(X, high, f), D = p(X, high, e), H = p(X2, high, f), K = p(X2, high, e), dx = (B.x - A.x) / (f - e), dy = (B.y - A.y) / (f - e), ux = (D.x - A.x) / high, uy = (D.y - A.y) / high, s = (z + e) % (1280 * T);
-    pat.setTransform(new DOMMatrix([dx * T, dy * T, -ux * T, -uy * T, A.x - dx * s, A.y - dy * s]));
-    g.beginPath(); g.moveTo(A.x, A.y + 1); g.lineTo(B.x + (B.x - A.x) * 0.02, B.y); g.lineTo(C.x + (C.x - D.x) * 0.02, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill(); g.fillStyle = "rgba(20,16,40,.2)"; g.fill();
+    const e = from + ((to - from) * i) / n, f = from + ((to - from) * (i + 1)) / n, A = p(X, 0, e), B = p(X, 0, f), C = p(X, high, f), D = p(X, high, e), H = p(X2, high, f), K = p(X2, high, e), dx = (B.x - A.x) / (f - e), dy = (B.y - A.y) / (f - e), ux = (D.x - A.x) / high, uy = (D.y - A.y) / high, s = (z + e) % (SHEET * T), m = Math.max(1, Math.min(24, Math.ceil(Math.abs(B.x - A.x) / (isLight() ? 10 : 5))));
+    // upright slices, each as high as the wall is in its middle
+    for (let k = m - 1; k >= 0; k--) {
+      const t = (k + 0.5) / m, o = t * (f - e), hx = ux * (1 - t) + ((C.x - B.x) / high) * t, hy = uy * (1 - t) + ((C.y - B.y) / high) * t, slope = (dy + (C.y - D.y) / (f - e)) / 2, half = (f - e) / m / 2 + 0.5 / Math.max(1e-3, Math.abs(dx));
+      layGround(g, W[0], dx * T, slope * T, -hx * T, -hy * T, A.x + dx * o - dx * (s + o), A.y + dy * o - slope * (s + o), (s + o - half) / T, -high / T, (s + o + half) / T, 0.02 / T);
+    }
+    g.beginPath(); g.moveTo(A.x, A.y + 1); g.lineTo(B.x + (B.x - A.x) * 0.02, B.y); g.lineTo(C.x + (C.x - D.x) * 0.02, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = "rgba(20,16,40,.2)"; g.fill();
     g.beginPath(); g.moveTo(D.x, D.y + 1); g.lineTo(C.x, C.y); g.lineTo(H.x, H.y); g.lineTo(K.x, K.y + 1); g.closePath(); g.fillStyle = W[2]; g.fill(); g.strokeStyle = "rgba(30,20,40,.35)"; g.lineWidth = Math.max(0.6, D.l * 0.012); g.beginPath(); g.moveTo(D.x, D.y); g.lineTo(K.x, K.y); g.moveTo(D.x, D.y); g.lineTo(C.x, C.y); g.stroke();
   }
 }
 /** A big flat shape of a chapter (a wall, a slope): the path is set, it gets the stones or planks of its road under its own colour. */
 function solid(g: G, road: number, col: string, u: number, x: number, y: number): boolean {
-  const pat = groundPattern(g, GROUND.get(col) ?? (EARTH[road] ?? ["", "earth"])[1]); if (!pat) return false;
-  const k = (u * 7) / 640; pat.setTransform(new DOMMatrix([k, 0, 0, k, x, y])); g.fillStyle = pat; g.fill(); g.save(); g.globalAlpha *= 0.45; g.fillStyle = col; g.fill(); g.restore(); g.save(); g.lineWidth = Math.max(1.5, u * 0.05); g.strokeStyle = "rgba(20,12,34,.5)"; g.lineJoin = "round"; g.stroke(); g.restore(); return true;
+  const name = GROUND.get(col) ?? (EARTH[road] ?? ["", "earth"])[1]; if (!groundReady(name)) return false;
+  g.save(); g.clip(); const m = g.getTransform().inverse(), W = g.canvas.width, H = g.canvas.height, [X, Y] = [m.a, m.b].map((q, i) => { const c = i ? m.d : m.c, o = i ? m.f : m.e, s = [o, o + q * W, o + c * H, o + q * W + c * H]; return [Math.min(...s), Math.max(...s)]; }); // what of it the glass can show
+  layBox(g, name, (u * 7) / 640, (u * 7) / 640, x, y, X[0], Y[0], X[1] - X[0], Y[1] - Y[0]); g.restore(); g.save(); g.globalAlpha *= 0.45; g.fillStyle = col; g.fill(); g.restore(); g.save(); g.lineWidth = Math.max(1.5, u * 0.05); g.strokeStyle = "rgba(20,12,34,.5)"; g.lineJoin = "round"; g.stroke(); g.restore(); return true;
 }
 /** Water that shoots up from `y0` to `y1`: a bright round column with foam at both ends. */
 function jet(g: G, x: number, y0: number, y1: number, w: number, t: number): boolean {
@@ -324,8 +345,8 @@ function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: n
     if (h < u * 1.6 && kind !== "lava") { const e = g.createLinearGradient(0, y, 0, y + h); e.addColorStop(0.25, "rgba(4,24,52,0)"); e.addColorStop(1, "rgba(4,24,52,.72)"); g.fillStyle = e; g.fillRect(l, y, r - l, h); for (const [a, b] of [[x, x + u * 0.3], [x + w, x + w - u * 0.3]]) { const q = g.createLinearGradient(a, 0, b, 0); q.addColorStop(0, "rgba(4,20,44,.6)"); q.addColorStop(1, "rgba(4,20,44,0)"); g.fillStyle = q; g.fillRect(Math.min(a, b), y - u * 0.1, u * 0.3, h + u * 0.1); } } } // a small basin: dark at the bottom and along its walls
   g.restore();
   if (ok && road !== undefined && h > u * 1.6) for (const [a, out] of [[x, -1], [x + w, 1]]) { // a deep basin has walls of stone, it is not a block of water standing in the air
-    const b = u * 0.42, q = out < 0 ? a - b : a, top = y - u * 0.22, pat = q > 3000 || q + b < 0 ? null : groundPattern(g, (EARTH[road] ?? ["", "earth"])[1]); if (!pat) continue;
-    const k = (u * 5) / 640; pat.setTransform(new DOMMatrix([k, 0, 0, k, q, y])); g.save(); g.beginPath(); g.roundRect(q, top, b, h + u * 3, [u * 0.1, u * 0.1, 0, 0]); g.fillStyle = pat; g.fill();
+    const b = u * 0.42, q = out < 0 ? a - b : a, top = y - u * 0.22, name = (EARTH[road] ?? ["", "earth"])[1]; if (q > 3000 || q + b < 0 || !groundReady(name)) continue;
+    const k = (u * 5) / 640, stone = () => { g.beginPath(); g.roundRect(q, top, b, h + u * 3, [u * 0.1, u * 0.1, 0, 0]); }; g.save(); g.save(); stone(); g.clip(); layBox(g, name, k, k, q, y, q, top, b, h + u * 3); g.restore(); stone();
     const s = g.createLinearGradient(q, 0, q + b, 0); s.addColorStop(0, out < 0 ? "rgba(255,255,255,.28)" : "rgba(8,16,40,.5)"); s.addColorStop(0.5, "rgba(0,0,0,0)"); s.addColorStop(1, out < 0 ? "rgba(8,16,40,.5)" : "rgba(255,255,255,.2)"); g.fillStyle = s; g.fill(); g.lineWidth = Math.max(1.5, u * 0.04); g.strokeStyle = "rgba(20,12,34,.55)"; g.stroke();
     g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(q - u * 0.05, top, b + u * 0.1, u * 0.09); g.restore();
   }
@@ -333,7 +354,7 @@ function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: n
 }
 /** A hole in the ground of a chapter seen from the side: the same one as in the games (games/paint.ts, chasm). */
 function shaft(g: G, road: number, x: number, y: number, w: number, h: number, u: number, ox: number): boolean {
-  const name = (EARTH[road] ?? ["", "earth"])[1]; if (!groundPattern(g, name)) return false;
+  const name = (EARTH[road] ?? ["", "earth"])[1]; if (!groundReady(name)) return false;
   chasm(g, name, x, x + w, y, { bottom: y + Math.max(h, u * 7), ox, size: u * 6, seed: Math.round((x + ox) / u) }); return true;
 }
 /** A pointed rock that stands on the ground (or hangs from above). */

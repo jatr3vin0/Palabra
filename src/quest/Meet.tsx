@@ -1,6 +1,7 @@
 /** @jsxImportSource ~/quest/paint */
 import { peeked, reading, wordEn } from "./english";
 import { observeSize } from "./observeSize";
+import { sharp, watchSpeed } from "./speed";
 import { BackpackDeck } from "./backpack";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
@@ -94,7 +95,7 @@ function Demo({ es, px }: { es: string; px: number }) {
     const L = myLook(), t0 = performance.now(); let raf = 0; warmHero(L);
     const draw = () => {
       raf = requestAnimationFrame(draw); const c = cv.current; if (!c) return;
-      const d = Math.min(2, devicePixelRatio || 1), n = Math.round(px * d); if (c.width !== n) c.width = c.height = n;
+      const d = sharp(), n = Math.round(px * d); if (c.width !== n) c.width = c.height = n;
       const g = c.getContext("2d")!, k = n / (WIDE.has(es) ? 290 : 214), t = (performance.now() - t0) / 1000, a = ACT[es](t);
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, n, n); g.setTransform(k, 0, 0, k, n / 2, n * 0.86);
       g.fillStyle = "rgba(40,60,120,.14)"; g.beginPath(); g.ellipse(a.x, 3, 46, 9, 0, 0, 7); g.fill();
@@ -169,7 +170,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
     const kd = (e: KeyboardEvent) => down(e, true), ku = (e: KeyboardEvent) => down(e, false); window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw); const c = cv.current, s = g0.current; if (!c) return;
-      const dt = Math.min(0.05, (now - last) / 1000), d = Math.min(2, devicePixelRatio || 1); last = now;
+      const dt = Math.min(0.05, (now - last) / 1000), d = sharp(); last = now;
       if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
       const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = unit, far = Math.max(1, Math.min(w / 2 - 62 * k, 250)), act = list[s.n].es, t = now / 1000;
       // A short tap on the lit arrow runs all the way to its star, even between two slow frames.
@@ -199,7 +200,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
       for (const q of s.spark) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 420 * dt; const a = 1 - q.t / 0.8; if (a > 0) drawArt(g, act === "abre" ? "coin" : "star", q.x, q.y, 26 * k, { alpha: a }); }
       s.spark = s.spark.filter((q) => q.t < 0.8); g.restore();
     };
-    raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); release(); window.removeEventListener("blur", release); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
+    raf = requestAnimationFrame(draw); const rest = watchSpeed(() => {}); return () => { rest(); cancelAnimationFrame(raf); release(); window.removeEventListener("blur", release); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
   }, [w, h]);
   const jump = () => { const s = g0.current; if (!s.won && s.y >= 0 && !s.v) { // Vertical motion is in hero units. Even a short landscape viewport reaches the star.
       s.v = -540; sfx("jump"); } };

@@ -69,18 +69,48 @@ export function drawBg(g: CanvasRenderingContext2D, name: string, x: number, y: 
   for (let k = Math.floor((x - mid) / iw), X = mid + k * iw; X < x + w; k++, X += iw) { if (k & 1) { g.save(); g.translate(X + iw, y + h - ih); g.scale(-1, 1); g.drawImage(im, -0.5, 0, iw + 1, ih); g.restore(); } else g.drawImage(im, X - 0.5, y + h - ih, iw + 1, ih); }
   g.restore(); return true;
 }
-const grounds = new Map<string, CanvasPattern>();
-/** The endless pattern of a painted ground (public/hero/bg/ter-<name>.webp), mirrored on all sides so that no seam shows; 1280 units a repeat. */
-export function groundPattern(g: CanvasRenderingContext2D, name: string): CanvasPattern | null {
+/**
+ * PAINTED GROUND (public/hero/bg/ter-<name>.webp), endless: mirrored on all sides so that no seam shows, SHEET units a repeat. It is laid as plain cuts of one picture and NEVER with createPattern (B198, 30 Dec 2026): every
+ * piece of a road has a pattern lying differently, and an iPhone 7 prepares the whole picture (1280 x 1280) anew for each of them, 400 to 700 times for one frame: "it would move one frame at a time".
+ */
+export const SHEET = 1280;
+const grounds = new Map<string, HTMLCanvasElement>();
+function groundSheet(name: string): HTMLCanvasElement | null {
   const have = grounds.get(name); if (have) return have;
   const im = artPic(`bg/ter-${name}`); if (!im) return null;
-  const n = im.naturalWidth, c = document.createElement("canvas"); c.width = c.height = n * 2; const q = c.getContext("2d")!;
-  for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? n * 2 : 0, sy < 0 ? n * 2 : 0); q.drawImage(im, 0, 0); }
-  const p = g.createPattern(c, "repeat")!; grounds.set(name, p); return p;
+  const n = SHEET / 2, c = document.createElement("canvas"); c.width = c.height = SHEET; const q = c.getContext("2d")!;
+  for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? SHEET : 0, sy < 0 ? SHEET : 0); q.drawImage(im, 0, 0, n, n); }
+  grounds.set(name, c); return c;
 }
+/** Is this ground here already? (Asking fetches it.) */
+export const groundReady = (name: string): boolean => !!groundSheet(name);
+/** Lays the part u0..u1, v0..v1 of the endless ground through the matrix (a b c d e f): a piece with straight, parallel sides. */
+export function layGround(g: CanvasRenderingContext2D, name: string, a: number, b: number, c: number, d: number, e: number, f: number, u0: number, v0: number, u1: number, v1: number): boolean {
+  const s = groundSheet(name); if (!s) return false; if (!(u1 > u0 && v1 > v0)) return true;
+  const P = SHEET, hx = 0.7 / Math.max(1e-6, Math.hypot(a, b)), hy = 0.7 / Math.max(1e-6, Math.hypot(c, d)); // where two repeats meet, the first reaches a hair under the second
+  g.save(); g.transform(a, b, c, d, e, f);
+  for (let j = Math.floor(v0 / P); j * P < v1; j++) for (let i = Math.floor(u0 / P); i * P < u1; i++) {
+    const x0 = Math.max(u0, i * P), y0 = Math.max(v0, j * P), x1 = Math.min(u1, (i + 1) * P), y1 = Math.min(v1, (j + 1) * P); if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3) continue;
+    g.drawImage(s, x0 - i * P, y0 - j * P, x1 - x0, y1 - y0, x0, y0, x1 - x0 + (x1 < u1 ? hx : 0), y1 - y0 + (y1 < v1 ? hy : 0));
+  }
+  g.restore(); return true;
+}
+/**
+ * A strip of ground that lies on a road running away from us, from `far` (x, y, how long one unit of the painting is there) to `near`, row by row: every row of the glass has its own width, so the edges and the joints of the
+ * paving run straight to the horizon. `u0`..`u1` across, `v0` at the far side to `v1` at the near one (v falls towards us); `row` = how high a row is.
+ */
+export function layRows(g: CanvasRenderingContext2D, name: string, far: { x: number; y: number; k: number }, near: { x: number; y: number; k: number }, u0: number, u1: number, v0: number, v1: number, row: number): boolean {
+  const s = groundSheet(name); if (!s) return false; const P = SHEET, a = Math.floor(far.y / row + 1e-6), b = Math.ceil(near.y / row - 1e-6), H = near.y - far.y; if (b <= a || !(u1 > u0)) return true; const turn = Math.floor(u0 / P) * P;
+  for (let j = a; j < b; j++) {
+    const t = Math.max(0, Math.min(1, ((j + 0.5) * row - far.y) / H)), k = far.k + (near.k - far.k) * t, x = far.x + (near.x - far.x) * t, dv = ((v0 - v1) * row) / H; let v = -(v0 + (v1 - v0) * t) - dv / 2; v = ((v % P) + P) % P; if (v + dv > P) v = P - dv; // (the sheet is its own mirror: read from the other side it runs down the glass like the road)
+    g.drawImage(s, u0 - turn, v, u1 - u0, dv, x + u0 * k, j * row, (u1 - u0) * k, row);
+  }
+  return true;
+}
+/** The same in an upright box: `a`, `d` = the size of one unit, (e, f) = where the painting begins. */
+export const layBox = (g: CanvasRenderingContext2D, name: string, a: number, d: number, e: number, f: number, x: number, y: number, w: number, h: number): boolean =>
+  layGround(g, name, a, 0, 0, d, e, f, Math.min((x - e) / a, (x + w - e) / a), Math.min((y - f) / d, (y + h - f) / d), Math.max((x - e) / a, (x + w - e) / a), Math.max((y - f) / d, (y + h - f) / d));
 /** The same ground in a box. (ox, oy) moves it with the camera; `squash` < 1 lays it flat towards the back. */
 export function drawGround(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number, o: { size?: number; ox?: number; oy?: number; squash?: number } = {}): boolean {
-  const p = groundPattern(g, name); if (!p) return false;
-  const k = (o.size ?? 520) / 640; p.setTransform(new DOMMatrix([k, 0, 0, k * (o.squash ?? 1), o.ox ?? 0, o.oy ?? 0]));
-  g.fillStyle = p; g.fillRect(x, y, w, h); return true;
+  const k = (o.size ?? 520) / 640; return layBox(g, name, k, k * (o.squash ?? 1), o.ox ?? 0, o.oy ?? 0, x, y, w, h);
 }
