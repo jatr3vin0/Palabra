@@ -78,6 +78,7 @@
    "memory-pages",
    "memory-games",
    "memory-roads",
+   "slow-tap",
    "hud-first",
    "chest-look",
    "backpack-paths-new",
@@ -517,7 +518,7 @@
   "ghost-cards": 218,
   "help-fits": 331,
   "helping-hand": 55,
-  "hud-first": 12,
+  "hud-first": 24,
   "hud-full": 330,
   "independent-coverage": 39,
   "independent-delivery": 12,
@@ -684,6 +685,7 @@
   "sim-scenarios": 6,
   "sim-srs": 20,
   "slow-pictures": 3,
+  "slow-tap": 16,
   "train-cue": 3,
   "turn-black": 56,
   "types": 1,
@@ -1035,6 +1037,7 @@
   "sim-scenarios": 17,
   "sim-srs": 0,
   "slow-pictures": 92,
+  "slow-tap": 25,
   "train-cue": 26,
   "turn-black": 559,
   "types": 15,
@@ -1094,7 +1097,7 @@
   "words": 0
  },
  "chromiumOnly": {
-  "hud-first": 6,
+  "hud-first": 12,
   "independent-handoff": 19,
   "independent-journeys": 6,
   "independent-players": 4,
@@ -1104,6 +1107,7 @@
   "independent-update": 18,
   "memory-pages": 30,
   "second-restore": 8,
-  "second-road": 29
+  "second-road": 29,
+  "slow-tap": 8
  }
 }

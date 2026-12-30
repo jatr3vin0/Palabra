@@ -26,6 +26,17 @@ async function attempt(age, wide) {
         cars: [...new Map(cars.map((t) => [t.w, t])).values()],
       }
     })
+  // Wait for the wagons themselves, standing still, never for a fixed time: on a slow computer the first one was not there yet after four seconds (30 Dec 2026).
+  const until = async (ok) => {
+    let old = ''
+    for (let i = 0; i < 300; i++) {
+      const s = await snap(), here = JSON.stringify(s.cars.map((x) => [x.w, Math.round(x.x), Math.round(x.y)]))
+      if (ok(s) && here === old) return s
+      old = here
+      await p.waitForTimeout(120)
+    }
+    return snap()
+  }
   try {
     await go(p)
     await p.touchscreen.tap(16, 240)
@@ -54,26 +65,23 @@ async function attempt(age, wide) {
       { target, other },
     )
     assert(deals, 'target missing')
-    await p.waitForTimeout(4100)
-    const start = await snap()
+    const start = await until((s) => s.cars.some((x) => x.w === 'Yo') && s.cars.length > 1)
     const yo = start.cars.find((x) => x.w === 'Yo')
     assert(yo, 'first car')
     await tap(p, yo)
-    await p.waitForTimeout(1020)
-    const second = await snap()
+    const second = await until((s) => !s.cars.some((x) => x.w === 'Yo') && s.cars.some((x) => x.w.toLowerCase() === 'tengo'))
     await shot(p, dir + '/' + key + '-choice')
     const same = second.cars.filter((x) => x.w.toLowerCase() === 'tengo')
     assert(!second.cars.some((x) => x.w === 'Yo') && same.length, 'first touch did not couple')
     const picked = same.find((x) => x.w === 'Tengo') || same[0]
     await tap(p, picked)
-    await p.waitForTimeout(920)
-    const result = await snap()
+    const result = await until((s) => s.wrong !== start.wrong || (s.cars.some((x) => x.w === 'agua') && !s.cars.some((x) => x.w === picked.w)))
     await shot(p, dir + '/' + key + '-after')
     if (result.wrong === start.wrong) {
       const last = result.cars.find((x) => x.w === 'agua')
       assert(last)
       await tap(p, last)
-      await p.waitForTimeout(670)
+      await until((s) => s.n !== start.n)
     }
     const end = await snap()
     const row = {

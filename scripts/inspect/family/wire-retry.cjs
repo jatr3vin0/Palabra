@@ -34,8 +34,13 @@ async function run(attempt, age, n) {
     await tap(p, bad)
     await p.waitForFunction(() => window.__quest.session().wrong > 0)
     await p.waitForFunction(() => !window.__quest.session().correcting, null, { timeout: 12000 })
-    await wait(1400)
-    const after = await p.evaluate(read)
+    // The question comes back with its word and its speaker. It is waited for, eight seconds at most: 1.4 seconds were too short for a computer that paints ten pictures a second (30 Dec 2026).
+    let after
+    for (let k = 0; k < 32; k++) {
+      await wait(250)
+      after = await p.evaluate(read)
+      if (after.prompt === cue && after.buttons.some((x) => x.a === 'Escuchar')) break
+    }
     const speaker = after.buttons.find((x) => x.a === 'Escuchar')
     await shot(p, dir + '/' + attempt + '-return')
     const old = await p.evaluate(() => window.familyHeard?.time)
