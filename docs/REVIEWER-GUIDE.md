@@ -87,8 +87,9 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 3. **Meanings and sentences** were read by machines and by me, not by a teacher of Mexican Spanish.
 4. **Pictures** were looked at by me at card size. 239 are right but could be clearer (`docs/FINAL-ASSETS.md`).
 5. **My simulated children are my own idea of children.** Forgetting and errors in `sim-family.ts` are assumptions. They show that the engine does not stand still, not how much a child really learns.
-6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Seven times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50, F-51). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
+6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Eight times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50, F-51, F-57). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
 7. **I judged my own repairs.** Section 2 has had no second pair of eyes.
+8. **The newest code is in the saving** (`src/quest/keep.ts` `near`, `alone`; `src/quest/box.ts` `closer`; `src/quest/Start.tsx`). Its first version had a fault of its own (F-58) that only an older test found. Two windows and a phone without room are the place to attack.
 
 ## 6. What is open
 
