@@ -123,7 +123,7 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     if (away > 0.84) { outline(); g.fillStyle = meanOf(name); g.fill(); if (says) { g.globalAlpha = 0.5; g.fillStyle = col; g.fill(); g.globalAlpha = 1; } continue; } // so far away it is one colour
     const cols = open || b - a < 1.2 || e > 20 ? 1 : 4, ux = (B.x - A.x + C.x - D.x) / 2 / (b - a), uy = (B.y - A.y + C.y - D.y) / 2 / (b - a), at = open ? 0 : wide / 2;
     if (!open && !uy && A.y > D.y && (a + at) / T >= 0 && (b + at) / T <= SHEET) {
-      layRows(g, name, { x: D.x - (a + at) * ((C.x - D.x) / (b - a)), y: D.y, k: ((C.x - D.x) / (b - a)) * T }, { x: A.x - (a + at) * ((B.x - A.x) / (b - a)), y: A.y, k: ((B.x - A.x) / (b - a)) * T }, (a + at) / T, (b + at) / T, v + dv, v, (ROW * bottom) / g.canvas.height);
+      layRows(g, name, { x: D.x - (a + at) * ((C.x - D.x) / (b - a)), y: D.y, k: ((C.x - D.x) / (b - a)) * T }, { x: A.x - (a + at) * ((B.x - A.x) / (b - a)), y: A.y, k: ((B.x - A.x) / (b - a)) * T }, (a + at) / T, (b + at) / T, v + dv, v, (ROW * bottom) / g.canvas.height, i === n - 1, i === 0, bottom);
       // Rows end in tiny steps: one fine line along both edges, in the ground's own colour, and they are as smooth as cut with a knife.
       if (!isLight()) { g.strokeStyle = meanOf(name); g.lineWidth = (1.6 * bottom) / g.canvas.height; g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(D.x, D.y); g.moveTo(B.x, B.y); g.lineTo(C.x, C.y); g.stroke(); }
     }
@@ -167,9 +167,8 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
   for (const [x, s] of [[a - jx * 0.6, 1], [b + jx * 0.6, -1]] as const) for (let v = Math.floor(z + Math.min(far, from + 26)); v >= z + from - 1; v--) { // the two side walls, one step at a time
     const e = Math.max(from - 0.4, v - z), f = Math.min(far, v + 1 - z); if (f <= e) continue; const A = p(x, 0, e), B = p(x, 0, f), D = p(x, -deep, e), C = p(x, -deep, f); if (Math.abs(B.y - A.y) < 0.3) continue;
     const sw = iw / W, sx = (((v % W) + W) % W) * sw, q0 = e - (v - z), part = f - e, n = part > 0.5 && A.l > 60 ? 3 : 1;
-    for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, P0 = p(x, 0, e + part * t0), P1 = p(x, 0, e + part * t1), P3 = p(x, -deep, e + part * t0), P2 = p(x, -deep, e + part * t1), w0 = (sw * part) / n;
-      g.save(); g.beginPath(); g.moveTo(P0.x, P0.y - up * P0.l); g.lineTo(P1.x, P1.y - up * P1.l); g.lineTo(P2.x, P2.y); g.lineTo(P3.x, P3.y); g.closePath(); g.clip();
-      g.transform((P1.x - P0.x) / w0, (P1.y - P0.y) / w0, ((P3.x - P0.x) / ih + (P2.x - P1.x) / ih) / 2, ((P3.y - P0.y) / ih + (P2.y - P1.y) / ih) / 2, P0.x, P0.y - up * P0.l); g.drawImage(im, sx + sw * (q0 + part * t0), 0, w0, ih, -0.6, 0, w0 + 1.2, ih * 1.04); g.restore(); }
+    for (let k = n - 1; k >= 0; k--) { const t0 = k / n, t1 = (k + 1) / n, P0 = p(x, 0, e + part * t0), P1 = p(x, 0, e + part * t1), P3 = p(x, -deep, e + part * t0), P2 = p(x, -deep, e + part * t1), w0 = (sw * part) / n;
+      g.save(); g.transform(/* from the far end to the near one: each covers the slanted edge of the one behind it, so none has to be cut out */ (P1.x - P0.x) / w0, (P1.y - P0.y) / w0, ((P3.x - P0.x) / ih + (P2.x - P1.x) / ih) / 2, ((P3.y - P0.y) / ih + (P2.y - P1.y) / ih) / 2, P0.x, P0.y - up * P0.l); g.drawImage(im, sx + sw * (q0 + part * t0), 0, w0, ih, -0.6, 0, w0 + 1.2, ih * 1.04); g.restore(); }
     g.beginPath(); g.moveTo(A.x, A.y - up * A.l); g.lineTo(B.x, B.y - up * B.l); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = s > 0 ? "rgba(8,4,16,.5)" : "rgba(8,4,16,.34)"; g.fill();
   }
   g.restore();

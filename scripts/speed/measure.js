@@ -22,7 +22,7 @@
     });
   }
   function add(name, r) { rows.push(name + "|" + r.fps.toFixed(1) + "|" + Math.round(r.worst)); }
-  var part = 0, of = 13;
+  var part = 0, of = 15;
   async function one(name, ms, each) { show("Part " + (++part) + " of " + of + " ..."); await wait(50); add(part + " " + name, await pace(ms || 2600, each)); }
   async function open(k) { __quest.closeAll(); await wait(300); __quest.learn(k); __quest.path(k, true); for (var i = 0; i < 160 && !(window.__path && window.__path.run); i++) await wait(150); await wait(1200); try { __path.run.steer(0); } catch (e) { /* it stands */ } await wait(1500); }
   async function road() {
@@ -40,6 +40,9 @@
       var y = function (i, n) { return HOR + (H - HOR) * Math.pow(i / n, 1.6); };
       await one("old way: 440 patterns", 2200, function (t) { g.fillStyle = "#89a"; g.fillRect(0, 0, W, H); for (var i = 0; i < N; i++) { var y0 = y(i, N), h = y(i + 1, N) - y0 + 0.7, w = (y0 - HOR + 6) * 0.95, k = 2 * w / n; for (var j = 0; j < 4; j++) { pat.setTransform(new DOMMatrix([k, 0, 0, k * .5, 375 - w + j, y0 - ((60000 / (w + 6) + t * 500) % n) * k * .5])); g.beginPath(); g.rect(375 - w + j * w * .5, y0, w * .51, h); g.fillStyle = pat; g.fill(); } } });
       await one("new way: 440 rows", 2200, function (t) { g.fillStyle = "#89a"; g.fillRect(0, 0, W, H); for (var i = 0; i < 397; i++) { var yy = HOR + i * 2, w = (i * 2 + 6) * 0.95; g.drawImage(tile, 0, (60000 / (w + 6) + t * 500) % n, n, 2, 375 - w, yy, w * 2, 2); } });
+      var photo = await Promise.race([new Promise(function (ok) { tile.toBlob(function (b) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = URL.createObjectURL(b); }, "image/jpeg", 0.9); }), wait(4000)]);
+      await one("rows out of a photo", 2200, function (t) { if (!photo) throw Error("no photo"); g.fillStyle = "#89a"; g.fillRect(0, 0, W, H); for (var i = 0; i < 397; i++) { var yy = HOR + i * 2, w = (i * 2 + 6) * 0.95; g.drawImage(photo, 0, (60000 / (w + 6) + t * 500) % n, n, 2, 375 - w, yy, w * 2, 2); } });
+      await one("100 rows, 8 high", 2200, function (t) { g.fillStyle = "#89a"; g.fillRect(0, 0, W, H); for (var i = 0; i < 100; i++) { var yy = HOR + i * 8, w = (i * 8 + 6) * 0.95; g.drawImage(tile, 0, (60000 / (w + 6) + t * 500) % n, n, 8, 375 - w, yy, w * 2, 8); } });
       await one("20 soft shadows", 2200, function (t) { g.fillStyle = "#89a"; g.fillRect(0, 0, W, H); for (var i = 0; i < 20; i++) { g.save(); g.shadowColor = "#ffe39d"; g.shadowBlur = 10; g.drawImage(face, 60 + (i % 5) * 130 + 20 * Math.sin(t * 3 + i), 100 + Math.floor(i / 5) * 160, 90, 120); g.restore(); } });
       await one("6 full pictures", 2200, function (t) { for (var i = 0; i < 6; i++) g.drawImage(tile, 20 * Math.sin(t + i), 0, W, H); });
       c.remove();

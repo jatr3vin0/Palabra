@@ -9,7 +9,7 @@ let tier = 0, asked = false, raf = 0, last = 0, warm = 0, strikes = 0, list: num
 const users = new Set<() => void>();
 /** The tests run on slow computers that paint without a graphics chip: there the picture never changes by itself (check: scripts/inspect/speed.cjs asks for it). */
 const wish = () => (typeof window === "undefined" ? 0 : (window as unknown as Test).__palSpeed ?? (navigator.webdriver ? 0 : "auto"));
-/** What was learned about this phone: twice too slow = it starts light the next time. After 30 days it may try again. */
+/** What was learned about this phone: twice too slow (or once hardly moving at all) = it starts light the next time. After 30 days it may try again. */
 const kept = (): { tier: number; n: number; at: number } | null => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? "null"); return v && Date.now() - v.at < 30 * 864e5 && v.tier > 0 && v.tier < SHARP.length ? v : null; } catch { return null; } };
 function set(n: number): void {
   tier = Math.max(0, Math.min(SHARP.length - 1, n)); if (!tier) { if (typeof document !== "undefined") delete document.documentElement.dataset.light; return; } calm();
@@ -41,7 +41,7 @@ function look(t: number): void {
   strikes = mid > STUCK ? strikes + 3 : mid > SLOW ? strikes + 1 : 0; // (saving power, an iPhone shows 30 pictures a second, one every 33 ms: that is not slow)
   if (strikes < 3 || tier === SHARP.length - 1) return;
   set(mid > 2 * STUCK ? SHARP.length - 1 : tier + 1); rest();
-  try { localStorage.setItem(KEY, JSON.stringify({ tier, n: (kept()?.n ?? 0) + 1, at: Date.now() })); } catch { /* a full phone still runs */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ tier, n: (kept()?.n ?? 0) + (mid > 2 * STUCK ? 2 : 1), at: Date.now() })); } catch { /* a full phone still runs */ }
   for (const f of [...users]) f();
 }
 /** A game or a road runs: count its pictures. `changed` = draw your canvas in the new size. Gives back what ends the counting. */
