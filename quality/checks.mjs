@@ -76,6 +76,7 @@ add("result-screen", "pages", "The page after a game shows every practised word,
 add("keep", "saving", "Whatever destroys the save, it comes back; erased stays erased; a file moves to another phone", `node ${I}/keep.cjs`, { mode: "quick", end: /KEEP: 0 with/ });
 add("players", "saving", "Several players on one phone never mix", `node ${I}/players.cjs`, { end: /: 0 bad/ });
 add("names", "saving", "A family of six writes its names, finds its own faces at every start, both ways and on every size, and gets everything back after a lost store", `node ${I}/names.cjs`, { people: true, mode: "quick", limit: 900, when: ["saving", "pages"], uses: ["program", "pictures", "sounds"], end: /names: \d+ looked at: 0 bad\n*$/ });
+add("slow-show", "pages", "The smith's show follows the clock: also at three pictures a second the way out is there within seconds", `node ${I}/slow-show.cjs`, { limit: 300, when: ["pages"], cases: /^ok +(chromium|webkit): /gm, end: /slow-show: 0 faults/, fails: /^BAD.*/gm });
 add("six-full", "saving", "Six players with 5,000 words each on one phone: no answer is lost when the game ends suddenly, nothing mixes, the store stops growing, start and saving stay quick", `node ${I}/six-full.cjs`, { limit: 600, when: ["saving"], cases: /^ok +(chromium|webkit): /gm, end: /six-full: 0 faults/, fails: /^FAULT.*/gm });
 add("full-phone", "saving", "A full phone loses nothing", `node ${I}/full-phone.cjs`, {});
 add("clock", "saving", "A wrong clock gives no second gift and loses no word", `node ${I}/clock.cjs`, {});

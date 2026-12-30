@@ -53,6 +53,7 @@
    "backpack-watch",
    "result-screen",
    "players",
+   "slow-show",
    "six-full",
    "full-phone",
    "clock",
@@ -749,7 +750,8 @@
   "word-check": 430,
   "words": 5000,
   "names": 194,
-  "six-full": 28
+  "six-full": 28,
+  "slow-show": 2
  },
  "seconds": {
   "after-the-end": 2,
@@ -1103,7 +1105,8 @@
   "word-check": 0,
   "words": 0,
   "names": 330,
-  "six-full": 200
+  "six-full": 200,
+  "slow-show": 30
  },
  "chromiumOnly": {
   "hud-first": 12,
@@ -1119,6 +1122,7 @@
   "second-road": 29,
   "slow-tap": 8,
   "names": 97,
-  "six-full": 14
+  "six-full": 14,
+  "slow-show": 1
  }
 }

@@ -83,7 +83,7 @@ async function one(i,mode){
 module.exports={snapshot,cold,fields,fill}
 if(require.main===module)(async()=>{
  const rows=[]
- for(const mode of ['normal','native','after','free','solo','synthetic','offline'])for(const i of [0,1]){
+ for(const mode of (process.env.MODES||'normal,native,after,free,solo,synthetic,offline').split(','))for(const i of [0,1]){
  try{
  const r=await one(i,mode);rows.push(r)
  console.log(i,mode,r.earned.location.join(','),...[r.start,r.earned,r.spent,r.cold,r.reopened].map(s=>[s.primary[0],s.primary[4],s.primary[15]].join(':')))

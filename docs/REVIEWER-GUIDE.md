@@ -7,21 +7,21 @@ Everything needed to check this work without me. Written for somebody who has ne
 | | |
 |---|---|
 | Repository | https://github.com/jatr3vin0/Palabra |
-| Branch | `master` (the work was done on `palabra-final-review`) |
-| Exact version | the head of `master`. The game in it is byte for byte the one of `f146fd144`; after it only tests, the build of the private link and documents were changed |
-| Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52684777624 (`f146fd144`, 14 computers: 366 of 366 green, and the three phones of the family year; see `docs/FINAL-REVIEW.md`, section 5) |
+| Branch | `palabra-final-review`; `master` holds the version of the morning of 30 December (`af6d5d3e2`) until the owner says his word again |
+| Exact version | the head of `palabra-final-review`. The game in it is byte for byte the one of `dfa3b07c7`; after it only documents were changed |
+| Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52708664238 (`dfa3b07c7`, 8 computers; the family year was played on `f146fd144`: https://github.com/jatr3vin0/Palabra/actions/runs/52684777624; see `docs/FINAL-REVIEW.md`, section 5) |
 | What it is | A free game that teaches Spanish to English-speaking families: 55 small games, 40 roads, 41 stops, 5,010 words, 13,242 recordings. TypeScript, React, canvas; plays in the browser of a phone, also without signal |
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
 
-On 30 December this version was joined to `master` on the order of the owner (one step that changes no file). Later versions need his word again. Please do not push to either branch: read them, and put your own tests on a new branch.
+The names of the players, the safer saving and 115 new recordings (30 December) are not on `master` yet: that needs the word of the owner. Please do not push to either branch: read them, and put your own tests on a new branch.
 
 Three comparisons:
 
 ```
-git diff 589442bd5 f146fd144 -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (50 files, about 510 changed lines)
-git diff cb5114313 f146fd144 -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
-git log --first-parent --oneline cb5114313..f146fd144   in the order in which it happened
+git diff 589442bd5 dfa3b07c7 -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (59 files, about 610 new lines; the newest part: git diff f146fd144 dfa3b07c7 -- src, names and saving)
+git diff cb5114313 dfa3b07c7 -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
+git log --first-parent --oneline cb5114313..dfa3b07c7   in the order in which it happened
 ```
 
 `589442bd5` is the last version Codex A looked at. A's own fifth pass (`9e74bb742`) is contained in the first comparison; my review of it is `docs/final-review/A-FIFTH-PASS.md`.
@@ -69,7 +69,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 | Claim | Proof | How to attack it |
 |---|---|---|
 | Every finding of the seven others has a verdict | `docs/final-review/register.tsv` (number, who, weight, verdict, proof), counted by `python3 scripts/final/register.py` | Take 20 lines by lot, look for the complaint in the game itself, not in my text |
-| My own findings | `docs/final-review/own.tsv` (F-01 to F-56) | Put the fault back in, see whether the named check turns red |
+| My own findings | `docs/final-review/own.tsv` (F-01 to F-58) | Put the fault back in, see whether the named check turns red |
 | No old fault can come back unseen | `quality/bugs.tsv`: each kind of fault and the check that watches over it | The same: put it back |
 | Saves, restoring, interruptions, two windows | `docs/final-review/A-FIFTH-PASS.md`, `docs/ENGINEERING-A.md`; `node scripts/final/restore-road.mjs` | Kill the browser at moments I did not choose; full storage; private window; clock set back |
 | Every player on a phone keeps his own game, also after years | `scripts/inspect/names.cjs`, `players.cjs`, `six-full.cjs` (six players with 5,000 words each, 24 sudden ends, ten more days) | Seven names, the same name twice, close it while the name is being written, erase one while another plays |
@@ -106,14 +106,14 @@ One line for each finding: number, weight (High = teaches something false, loses
 
 ```
 You are the independent reviewer of Palabra, a free game that teaches Spanish to families.
-Repository: https://github.com/jatr3vin0/Palabra   Branch: master   Program checked as: f146fd144
+Repository: https://github.com/jatr3vin0/Palabra   Branch: palabra-final-review   Program checked as: dfa3b07c7
 Read docs/REVIEWER-GUIDE.md first; it tells you what was changed, how to run everything and where the author trusts the work least.
 
 Your job is to prove the author wrong. Do not repeat the author's tests and call that a review: use them only to learn how the game is started. Write your own.
 
 1. Read `git diff 589442bd5 HEAD -- src scripts/pwa` line by line. Nobody but the author has reviewed it.
 2. Play the first 30 minutes as a child who knows no Spanish, upright and sideways, on 375x667 and 430x932. Make mistakes on purpose. Then try to win without reading or listening.
-3. Attack the save: close the app at bad moments, two windows, a full phone, two children on one phone, going back to an older copy, no signal, an update in the middle.
+3. Attack the save: close the app at bad moments, two windows, a full phone, six players on one phone, going back to an older copy, no signal, an update in the middle.
 4. Attack the test system: put ten real faults into a copy of the game and see whether `npm run check:full` finds them. Look for checks that can be green without having checked anything.
 5. Take 20 lines of docs/final-review/register.tsv marked as fixed, chosen by lot, and check in the running game whether the original complaint is really gone.
 6. On a real iPhone: open the big map and the missions, leave each open for a minute, then play for 20 minutes without closing the game. Does it get hot, slow, or start again by itself? The author could only measure this in WebKit on Linux (finding F-42).

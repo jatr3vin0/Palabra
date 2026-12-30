@@ -73,13 +73,13 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const c = cv.current, b = box.current, m = mid.current; if (!c || !b || !m) return;
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
+      const real = Math.min(0.5, last ? (now - last) / 1000 : 0.016), dt = Math.min(0.05, real); last = now;
       slow = slow * 0.95 + (dt > 0.03 ? 0.05 : 0); if (slow > 0.6 && k > 1) { k = 1; slow = 0; } // a weak phone gets a softer picture, never a slow one
       const W = b.offsetWidth, H = b.offsetHeight, w = Math.round(W * k), h = Math.round(H * k);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const wide = W > H, top = m.offsetTop, room = m.offsetHeight, full = !!stage.show, feet = full && !wide ? H * 0.8 : top + room - (wide ? 46 : 58);
       stage.place(W, H, full && wide ? W / 2 : m.offsetLeft + m.offsetWidth / 2 - (full ? 0 : 10), feet, Math.min((feet - (wide ? 40 : top + 16)) * (full ? 0.88 : 1), full ? W * 1.2 : (m.clientWidth - (wide ? 315 : 302)) * 1.58));
-      stage.update(dt);
+      for (let left = real; left > 0; left -= 0.05) stage.update(Math.min(0.05, left)); // the smith's show follows the clock, not the pictures: there is no way out before it ends, and on a busy phone it took three times as long (30 Dec 2026)
       const g = c.getContext("2d")!; g.setTransform(k, 0, 0, k, 0, 0); stage.draw(g);
     };
     raf = requestAnimationFrame(frame);

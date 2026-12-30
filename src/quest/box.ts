@@ -221,6 +221,8 @@ export function bundle(entries: Map<string, string | null>, restore?: {
   line = task;
   return task;
 }
+/** Does anything of his lie in the second room? */
+export const away = (mine: (k: string) => boolean): boolean => [...over.keys()].some(mine);
 /** Brings home what lies in the second room and belongs to whoever plays now; if there is no room for it, entries of the others move out first, the biggest one first, each only after the big store has it. */
 export async function closer(mine: (k: string) => boolean, others: (k: string) => boolean): Promise<void> {
   const l = small(); if (!l) return;

@@ -9,7 +9,7 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { after, bundle, clearWhenStored, closer, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { after, away, bundle, clearWhenStored, closer, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
 import { expected, key, kid, kidEntry, MOST, nameEntry, nameOf, newKid, pre, relabel, rereadWho, setKid, signOf, who } from "./players";
 
@@ -122,7 +122,8 @@ function writeEvent(g: Map<string, string>): boolean {
 }
 /** The game begins: what belongs to this player comes into the store where every answer is safe at once (box.ts). */
 export async function near(): Promise<void> {
-  if (closed || note() === "empty" || !claim()) return;
+  // Opening the game is not playing: while he still has it open in another window, that one keeps it (the last window that WROTE owns a game), and nothing is moved under its feet.
+  if (closed || note() === "empty" || !away((k) => plain(k) !== "") || !(await alone()) || closed || !claim()) return;
   await closer((k) => plain(k) !== "", (k) => plainAny(k) && !k.endsWith(ERASED) && plain(k) === "");
   const L = store(); if (L && !closed) reserve(L);
 }
@@ -210,7 +211,7 @@ export async function recover(anyway = false): Promise<Found> {
   if (said !== "empty") {
     const f = await fill(anyway ? 50 : said === "used" ? 10000 : somebody ? 1500 : 4000, worth, poorer); sure = f.sure;
     if (!sure && said === "used" && !anyway) return { back, stuck: true };
-    if (f.more) { rereadWho(); back.push("more"); }
+    if (f.more) { rereadWho(); back.push("more"); void alone(); }
     for (const id of ids) { const his = [...f.beside].filter(([k]) => plain(k, id)); const c = his.length ? take(id) : null; if (c) { for (const [k, v] of his) c.keys[plain(k, id)] = v; await aside(id, c); } }
   }
   if (sure || said !== "used") for (const id of ids) if (!overtaken(id, snapshot)) finish(id);
@@ -389,6 +390,13 @@ function stale(): void {
   old = closed = true; window.clearTimeout(timer);
   if (document.visibilityState === "visible" && performance.now() - touched < 1500) window.setTimeout(fresh, 0); // he is touching it right now: what he sees is no longer true
 }
+/** Does no other window that somebody can see have the game open? Asked once, as soon as the store turns out to be too small, so the answer is there before he has touched his face. */
+let lonely: Promise<boolean> | null = null, here = (): void => {};
+const alone = (): Promise<boolean> => (lonely ??= new Promise((ok) => {
+  if (!radio) { ok(true); return; }
+  const t = window.setTimeout(() => ok(true), 300); here = () => { window.clearTimeout(t); ok(false); };
+  try { radio.postMessage("?"); } catch { /* nobody can answer */ }
+}));
 /** May this window write? It then owns the game. */
 function claim(): boolean {
   if (typeof window === "undefined") return true;
@@ -408,6 +416,8 @@ if (typeof window !== "undefined") {
   try {
     radio = new BroadcastChannel("palabra");
     radio.onmessage = (e) => {
+      if (e.data === "?") { if (seen && !old && !closed && document.visibilityState === "visible") radio?.postMessage("!"); return; }
+      if (e.data === "!") { here(); return; }
       if (typeof e.data !== "string" || !seen) return;
       const id = Number(e.data[0]);
       if (!seen.has(id) || e.data[1] !== ".") return;
