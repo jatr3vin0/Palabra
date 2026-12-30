@@ -111,6 +111,10 @@ async function fly(b) {
       console.log(s.phase, s.leg, s.hits, s.call, s.progress, s.lives, Math.round(s.t));
       stamp = Date.now();
     }
+    if (s.phase === "boss") {
+      const edge = Math.max(0.065, Math.min(Math.min(w, h) * 0.327, 256) * 0.48 / w);
+      assert(s.boss - s.port >= edge - 1e-6 && s.boss + s.port <= 1 - edge + 1e-6, "boss target out of reach");
+    }
     assert.equal(s.goal, 8);
     assert.deepEqual(s.outside, []);
     assert(s.asked.every((t) => met.has(t)));

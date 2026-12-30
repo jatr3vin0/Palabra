@@ -399,7 +399,10 @@ export class Mission implements Scene {
   }
   private flagship(dt: number) {
     const t = this.age;
-    this.bossX = 0.5 + this.span * 0.74 * Math.sin(t * 1.13) * Math.sin(t * 0.58);
+    // Both engines must stay inside the guide rail of the pilot's centre,
+    // even on a phone held upright, where the wings use a third of the width.
+    const sweep = Math.min(this.span * 0.74, 0.5 - this.flightEdge - this.port);
+    this.bossX = 0.5 + sweep * Math.sin(t * 1.13) * Math.sin(t * 0.58);
     this.bossY = 0.326 + 0.043 * Math.sin(t * 1.86) - 0.28 * Math.pow(limit(1 - t / 1.5), 2);
     this.attack -= dt;
     if (this.attack < 0.75 && this.warning < 0) {
@@ -430,6 +433,9 @@ export class Mission implements Scene {
   }
   get bossWidth() {
     return Math.min(this.w.u * 0.77, this.w.w * 0.68);
+  }
+  private get flightEdge() {
+    return Math.max(0.065, (this.craft * 0.48) / this.w.w);
   }
   get port() {
     return (this.bossWidth * 0.385) / this.w.w;
@@ -521,7 +527,7 @@ export class Mission implements Scene {
       this.ty = 0.54;
       this.landing = limit(this.age / 1.3);
     }
-    const min = Math.max(0.065, (this.craft * 0.48) / this.w.w);
+    const min = this.flightEdge;
     // Keep the wings above the thumb pads, especially on a short landscape phone.
     if (
       !this.round &&
