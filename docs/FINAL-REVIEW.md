@@ -185,15 +185,15 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-The result for `de177a62b`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52756472465
+The result for `7595e5de5`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52779591767
 
 | Part | Result |
 |---|---|
-| Everything that must be green before a release (`full`) | **364 of 364 checks green** |
+| Everything that must be green before a release (`full`) | **368 of 368 checks green**, all at the first try |
 | The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
 | The year of a family | <!-- year -->is being played again. All three phones had finished their 365 days without getting stuck and without losing anything, but the robot had been deaf: hardly anything counted as learned, and the check did not notice (F-62). So those years prove the way and the saving, not the learning<!-- /year --> |
 
-Two of the 364 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Both are repaired.
+In the run before (`de177a62b`, 364 of 364 green) two were red at the first try: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Neither was a fault of the game, and both are repaired.
 
 Every check with its time and number of cases: `docs/final-review/final-run.tsv`.
 
