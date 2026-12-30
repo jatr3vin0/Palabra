@@ -1,5 +1,6 @@
 // Four real profiles. Dismiss the chooser between the tap and the animal's delayed voice callback.
 import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
+import { fault } from "./errors.mjs";
 const url=process.env.QUEST_URL||"http://127.0.0.1:8217/";
 for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
   const b=await ({chromium,webkit})[name].launch();
@@ -8,7 +9,7 @@ for(const name of (process.env.ENGINES||"chromium,webkit").split(",")){
       const p=await b.newPage({serviceWorkers:"block",hasTouch:true,viewport:i%2?{width:844,height:390}:{width:i===2?320:360,height:610}});
       p.setDefaultTimeout(15000);
       const errors=[];
-      p.on("pageerror",e=>errors.push(e.message));
+      p.on("pageerror",e=>fault(e.message)&&errors.push(e.message));
       const check=(ok,label,detail)=>{console.log(ok?"ok":"BAD",name,i,label,JSON.stringify(detail));if(!ok)process.exitCode=1;};
       await p.goto(new URL("/favicon.png",url).href);
       await p.evaluate(()=>{

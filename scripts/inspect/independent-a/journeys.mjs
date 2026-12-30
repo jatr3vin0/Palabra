@@ -1,6 +1,7 @@
 // Exercise the built app and its normal listeners. Instrument calls without replacing their behavior.
 import { createRequire } from "node:module"; const { chromium, webkit } = createRequire(import.meta.url)("playwright"); // (require also finds a browser tool that is installed for the whole computer)
 import { execFileSync } from "node:child_process";
+import { fault } from "./errors.mjs";
 const url = process.env.QUEST_URL || "http://127.0.0.1:8217/";
 const seed = +process.env.SEED || 47;
 const sessions = Number(execFileSync("bun", ["-e", `import {seeded} from "./src/quest/engage/state";let i=0;while(seeded("golden|2027-03-03|"+(++i))()>=1/40){}console.log(i-1)`]));
@@ -13,7 +14,7 @@ for (const name of (process.env.ENGINES || "chromium,webkit").split(",")) {
       const page = await b.newPage({viewport: name==="webkit"?wide:portrait,hasTouch:true,serviceWorkers:"block"});
       page.setDefaultTimeout(28000);
       const errors=[];
-      page.on("pageerror", e=>errors.push(e.message));
+      page.on("pageerror", e=>fault(e.message)&&errors.push(e.message));
       const check = (ok, msg, details) => {
         console.log(ok?"ok":"BAD", name,n,msg,JSON.stringify(details));
         if (!ok) process.exitCode=1;

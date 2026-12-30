@@ -7,21 +7,21 @@ Everything needed to check this work without me. Written for somebody who has ne
 | | |
 |---|---|
 | Repository | https://github.com/jatr3vin0/Palabra |
-| Branch | `palabra-final-review` |
-| Exact version | {COMMIT} |
-| Complete check of exactly this version | {RUN} |
+| Branch | `master` (the work was done on `palabra-final-review`) |
+| Exact version | the head of `master`. The game in it is byte for byte the one of `f146fd144`; after it only tests, the build of the private link and documents were changed |
+| Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52684777624 (`f146fd144`, 14 computers: 366 of 366 green, and the three phones of the family year; see `docs/FINAL-REVIEW.md`, section 5) |
 | What it is | A free game that teaches Spanish to English-speaking families: 55 small games, 40 roads, 41 stops, 5,010 words, 13,240 recordings. TypeScript, React, canvas; plays in the browser of a phone, also without signal |
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
 
-On 30 December the owner allowed this version to be joined to `master` once its complete check is green (`master` then has the same files, joined by one step that changes nothing). Later versions need his word again. Please do not push to either branch: read them, and put your own tests on a new branch.
+On 30 December this version was joined to `master` on the order of the owner (one step that changes no file). Later versions need his word again. Please do not push to either branch: read them, and put your own tests on a new branch.
 
 Three comparisons:
 
 ```
-git diff 589442bd5 <version> -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (38 files, about 380 changed lines)
-git diff cb5114313 <version> -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
-git log --first-parent --oneline cb5114313..<version>   in the order in which it happened
+git diff 589442bd5 f146fd144 -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (50 files, about 510 changed lines)
+git diff cb5114313 f146fd144 -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
+git log --first-parent --oneline cb5114313..f146fd144   in the order in which it happened
 ```
 
 `589442bd5` is the last version Codex A looked at. A's own fifth pass (`9e74bb742`) is contained in the first comparison; my review of it is `docs/final-review/A-FIFTH-PASS.md`.
@@ -105,7 +105,7 @@ One line for each finding: number, weight (High = teaches something false, loses
 
 ```
 You are the independent reviewer of Palabra, a free game that teaches Spanish to families.
-Repository: https://github.com/jatr3vin0/Palabra   Branch: palabra-final-review   Version: {COMMIT_SHORT}
+Repository: https://github.com/jatr3vin0/Palabra   Branch: master   Program checked as: f146fd144
 Read docs/REVIEWER-GUIDE.md first; it tells you what was changed, how to run everything and where the author trusts the work least.
 
 Your job is to prove the author wrong. Do not repeat the author's tests and call that a review: use them only to learn how the game is started. Write your own.
