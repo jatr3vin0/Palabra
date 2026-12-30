@@ -1,5 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 import { observeSize } from "../observeSize";
+import { sharp, watchSpeed } from "../speed";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
@@ -83,12 +84,14 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
   const pics = useRef<Record<string, string>>({});
   const cb = useRef({ onDone, onExit, onFail });
   cb.current = { onDone, onExit, onFail };
+  /** The canvas in the sharpness this phone can carry (speed.ts); the road notices nothing, a held button stays held. */
+  const paper = useRef(() => { const c = cv.current, r = root.current; if (!c || !r) return; const q = sharp(), w = Math.round(Math.max(200, r.clientWidth) * q), h = Math.round(Math.max(200, r.clientHeight) * q); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } });
   const fit = useRef(() => {});
   fit.current = () => {
     const c = cv.current, r = root.current;
     if (!c || !r) return;
-    const w = Math.max(200, r.clientWidth), h = Math.max(200, r.clientHeight), q = Math.min(2, window.devicePixelRatio || 1);
-    if (c.width !== Math.round(w * q) || c.height !== Math.round(h * q)) { c.width = Math.round(w * q); c.height = Math.round(h * q); }
+    const w = Math.max(200, r.clientWidth), h = Math.max(200, r.clientHeight);
+    paper.current();
     setSize((o) => (o.w === w && o.h === h ? o : { w, h }));
     run.current?.frame(w, h);
   };
@@ -96,6 +99,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
     fit.current();
     return observeSize(root.current!, () => fit.current());
   }, []);
+  useEffect(() => watchSpeed(() => paper.current()), []);
   useEffect(() => {
     let dead = false, timer = 0, end = 0, link: Link | null = null;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);

@@ -8,6 +8,7 @@ import { drawPic } from "./pictos";
 import { hasClip } from "~/lib/voice";
 import { Art } from "./PicView";
 import { sound } from "./sound";
+import { sharp, watchSpeed } from "./speed";
 import { Line } from "./Told";
 
 /**
@@ -33,7 +34,7 @@ export function StagePage({ bg, aim = 0.5, floor = 0.8, room, rays = false, part
       previous = ms;
       frames++;
       if (frames === 3 || frames === 15) { checkHeroSheets(); warmHero(L); }
-      const W = c.clientWidth, H = c.clientHeight, q = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1) * (q.width / Math.max(1, W)), t = (ms - t0) / 1000;
+      const W = c.clientWidth, H = c.clientHeight, q = c.getBoundingClientRect(), d = sharp() * (q.width / Math.max(1, W)), t = (ms - t0) / 1000;
       if (c.width !== Math.round(W * d)) c.width = Math.round(W * d); if (c.height !== Math.round(H * d)) c.height = Math.round(H * d);
       const g = c.getContext("2d")!; g.setTransform(d, 0, 0, d, 0, 0);
       const x = b.offsetLeft, y = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, mid = x + w / 2, wide = W > H, foot = y + h * (wide ? 0.93 : 0.95), low = wide ? H : foot / floor, im = artPic(`bg/${bg}`), s = im ? Math.max(low / im.naturalHeight, W / im.naturalWidth / 2) : 1, iw = (im?.naturalWidth ?? 1) * s, ih = (im?.naturalHeight ?? 1) * s;
@@ -47,7 +48,7 @@ export function StagePage({ bg, aim = 0.5, floor = 0.8, room, rays = false, part
       now.current({ g, W, H, x, y, w, h, mid, foot, wide, t, d, k, L, hero, once, spot: (fx, fy) => [mid + (fx - aim) * iw, low - ih + fy * ih] });
       for (const p of bits) { const f = t * p.v + p.p; if (f > 2.2) continue; const v = f % 1; g.save(); g.translate(((p.x + Math.sin(t + p.r) * 0.02) % 1) * W, v * H * (wide ? 1 : 0.62)); g.rotate(t * 2 + p.r); g.globalAlpha = Math.min(1, (1 - v) * 3); g.fillStyle = p.c; g.fillRect(-6, -10, 12, 20 * Math.abs(Math.cos(t * 3 + p.r)) + 2); g.restore(); }
     };
-    raf = requestAnimationFrame(draw); return () => cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(draw); const rest = watchSpeed(() => {}); return () => { rest(); cancelAnimationFrame(raf); };
   }, [bg, aim, floor, room, rays, party, light]);
   return (
     <div data-page data-stage={name} className="pointer-events-auto absolute inset-0 z-30 flex flex-col overflow-hidden bg-[#0b1747] [[data-wide]_&]:flex-row">

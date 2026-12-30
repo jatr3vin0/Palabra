@@ -386,9 +386,12 @@ function overtaken(id = who(), snapshot = seen): boolean {
 }
 export function needsReload(id: number): boolean { return old || overtaken(id); }
 const fresh = (): void => { window.location.reload(); };
+/** "¿Quién juega?" is open: nothing of a game is on the glass that could be out of date, and whoever is chosen is loaded anew anyway (needsReload, playAs). While the other window went on saving, every touch here only loaded the page again
+ * and nobody could be chosen (F-74, 30 Dec 2026: test "newwhileopen"). */
+const choosing = (): boolean => !!document.querySelector("[data-players]");
 function stale(): void {
   old = closed = true; window.clearTimeout(timer);
-  if (document.visibilityState === "visible" && performance.now() - touched < 1500) window.setTimeout(fresh, 0); // he is touching it right now: what he sees is no longer true
+  if (document.visibilityState === "visible" && performance.now() - touched < 1500 && !choosing()) window.setTimeout(fresh, 0); // he is touching it right now: what he sees is no longer true
 }
 /** Does no other window that somebody can see have the game open? Asked once, as soon as the store turns out to be too small, so the answer is there before he has touched his face. */
 let lonely: Promise<boolean> | null = null, here = (): void => {};
@@ -431,6 +434,6 @@ if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => { if (seen && !old && ([SAVE, MASTERY, ENGAGE].some((k) => e.key === key(k)) || (e.key === WIN + who() && overtaken()))) stale(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") look2(); });
   window.addEventListener("pageshow", (e) => { if (e.persisted) look2(); });
-  for (const t of ["pointerdown", "keydown"] as const) window.addEventListener(t, (e) => { if (old) { e.stopPropagation(); e.preventDefault(); fresh(); } touched = performance.now(); }, { capture: true });
+  for (const t of ["pointerdown", "keydown"] as const) window.addEventListener(t, (e) => { if (old && !choosing()) { e.stopPropagation(); e.preventDefault(); fresh(); } touched = performance.now(); }, { capture: true });
   window.addEventListener("pointerup", () => { touched = performance.now(); }, { capture: true, passive: true });
 }

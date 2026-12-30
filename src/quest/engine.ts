@@ -15,6 +15,7 @@ import { artComing, artPic, warmArt } from "./art";
 import { heroComing, steer } from "./hero";
 import { picFailed, picHere, picsComing, warmPics } from "./pictos";
 import gameArt from "./data/gameart.json";
+import { sharp, watchSpeed } from "./speed";
 import { stage } from "./stage";
 import { FX, isSide, shuffle, sided, type Look } from "./draw";
 import { objectKind, type ObjectKind } from "./objects";
@@ -314,7 +315,7 @@ export class Engine {
   }
   setScale(s: number): void {
     this.scale = s;
-    this.dpr = Math.min(2, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
+    this.dpr = sharp();
     const width = Math.round(DW * s * this.dpr), height = Math.round(DH * s * this.dpr);
     if (this.canvas.width === width && this.canvas.height === height) return;
     this.canvas.width = width; this.canvas.height = height;
@@ -394,6 +395,7 @@ export class Engine {
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
+    this.offs.push(watchSpeed(() => this.setScale(this.scale)));
   }
   stop(): void {
     cancelAnimationFrame(this.raf);
