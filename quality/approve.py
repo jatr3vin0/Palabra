@@ -2,6 +2,7 @@
 """WHAT A PERSON HAS LOOKED AT AND READ. "It was changed" is never "it is right" (docena, December 2026: painted again with 8 eggs and counted as repaired).
   python3 quality/approve.py check pictures|words              ends with 0: everything is approved · 3: a person has to look (list and contact sheet in .quality/review/)
   python3 quality/approve.py add pictures docena pan --by Jorge --saw "12 eggs in two rows, bread"      after looking at it at the size of the card, next to its word
+  python3 quality/approve.py same pictures                                               before the commit, after pictures were exchanged: their untouched neighbours on the same sheet keep their approval
   python3 quality/approve.py add words docena --by Jorge --saw "meaning and sentence read"
 quality/approved/pictures.tsv: word, fingerprint of the picture as the game shows it (the cell of the finished sheet, every pixel), day, who, what was seen.  words.tsv: the same for "word | meaning | example sentence".
 An approval belongs to exactly this painting or text. Whatever is painted, cut or written again loses it by itself; what was not touched is never asked for again."""
@@ -51,6 +52,19 @@ def main(a):
         if no and kind == "pictures": print("look at", sheet(no[:120]), "(as the game paints them, also those it puts together: node quality/look.cjs " + " ".join(f"'{i}'" for i in no[:24]) + ")")
         if no and kind == "words": ref = {w["id"]: w for w in now()}; print("\n".join(f'  {i}: {ref[i]["es"]} = {ref[i]["en"]} · {ref[i]["sentence"]}' for i in no[:40]))
         print(f"then: python3 quality/approve.py add {kind} <words> --by <who> --saw \"<what is to be seen>\""); return 3
+    if cmd == "same":   # neighbours of an exchanged picture: their sheet was saved again. The same painting (its file untouched since the last commit, less than 3 of 255 away from the sheet of that commit) keeps its approval, with the old day and name
+        import io, subprocess, numpy as np
+        from PIL import Image
+        git = lambda *q: subprocess.run(["git", *q], capture_output=True).stdout; raw = {x.split("/")[-1][:-5] for x in git("status", "--porcelain", "data-src/pictos-raw").decode().split() if x.endswith(".webp")}; src = json.load(open("data-src/pictos-raw/map.json")); src.update(json.load(open("scripts/vocab/build5000/pic_overrides.json")))
+        ref, sheets, kept, no = {w["id"]: w for w in now()}, {}, 0, []; white = lambda im: (lambda b: (b.paste(im, (0, 0), im), np.asarray(b).astype(int))[1])(Image.new("RGB", im.size, "white"))
+        for i in have:
+            if i not in t or t[i][1] == have[i]: continue
+            _, s, n = ref[i]["pic"].split(":"); n = int(n); c = 192 if int(s) >= 1000 else 96; r = 576 // c
+            if s not in sheets: sheets[s] = Image.open(io.BytesIO(git("show", f"HEAD:public/pictos/s{s}.webp"))).convert("RGBA")
+            far = np.abs(white(sheets[s].crop((n % r * c, n // r * c, n % r * c + c, n // r * c + c))) - white(cell(ref[i]["pic"]).convert("RGBA"))).mean()
+            if src.get(i) in raw or far > 3: no.append(i)
+            else: t[i][1] = have[i]; kept += 1
+        write(kind, t); print(f"{kept} are the same painting, saved again; {len(no)} have to be looked at: {' '.join(no[:60])}"); return 0
     who, saw = (a[a.index(x) + 1] if x in a else "" for x in ("--by", "--saw")); ids = [x for x in a[2:] if not x.startswith("--") and x not in (who, saw)]
     if not (who and saw and ids): print("say who looked (--by) and what was seen (--saw)"); return 2
     for i in ids:

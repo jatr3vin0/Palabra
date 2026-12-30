@@ -12,7 +12,7 @@ fold = lambda s: "".join(c for c in unicodedata.normalize("NFD", s) if unicodeda
 rows = []
 def add(who, id, sev, what, key, verdict="", proof=""): rows.append(dict(source=who, id=id, severity=sev, finding=re.sub(r"\s+", " ", what).strip(), key=key, verdict=verdict, proof=proof))
 LOOK = {fold(r[0]): r for r in (l.rstrip("\n").split("\t") for l in open("scripts/pics/looked.tsv", encoding="utf8"))}
-MINE = {k for k, r in LOOK.items() if not r[3].startswith(("right beside", "shows its word"))}   # painted again in the final review
+MINE = {k for k, r in LOOK.items() if not r[3].startswith(("right beside", "shows its word", "kept:"))}   # painted again in the final review
 HEARD = {}   # text -> state of the recording that is installed today
 if os.path.exists(D + "recordings.tsv"): HEARD = {r["text"]: r for r in tsv(D + "recordings.tsv")}
 def clip(text):   # the verdict on a recording: heard again after it was made again?
@@ -30,7 +30,7 @@ for i, r in enumerate(eight, 1): add("Worker 1", f"W1-P{i:03d}", "Medium", f'Pic
 for i, r in enumerate(art, len(eight) + 1):
     k = fold(r["id"]); l = LOOK.get(k); mine = k in MINE
     add("Worker 1", f"W1-P{i:03d}", r["severity"], f'Picture of "{r["word"]}": taken for "{r["blind"]}"; wanted: {r["needed"]}', "pic:" + k,
-        "FIXED DURING FINAL REVIEW" if mine else "OUTSTANDING ASSET" if l and l[3].startswith("shows its word") else "VERIFIED FIXED" if l else "", (l[3] if mine else "Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list." if l and l[3].startswith("shows its word") else l[3] if l else ""))
+        "FIXED DURING FINAL REVIEW" if mine else "NOT A DEFECT — WITH EVIDENCE" if l and l[3].startswith("kept:") else "OUTSTANDING ASSET" if l and l[3].startswith("shows its word") else "VERIFIED FIXED" if l else "", (l[3] if mine else "Looked at: it shows its word, so nothing false is taught. A clearer painting stays on the wish list." if l and l[3].startswith("shows its word") else l[3] if l else ""))
 for i, r in enumerate(tsv(E1 + "repairs/audio.tsv"), 1): add("Worker 1", f"W1-R{i:02d}", r["severity"], f'Recording «{r["text"][:90]}»: {r["concern"]}', "clip:" + r["text"], *clip(r["text"]))
 for f, who in (("worker-1.tsv", "Worker 1"), ("workers-2-3-4b.tsv", None), ("worker-4.tsv", "Worker 4")):
     for r in tsv(D + f): add(who or {"W2": "Worker 2", "W3": "Worker 3", "W4": "Worker 4B"}[r["id"][:2]], r["id"], r["severity"], r["finding"], r["key"], "", r["fix"])

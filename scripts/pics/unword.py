@@ -5,7 +5,7 @@ import os, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../data-src/pictos-raw/")
-AT = {"own_salmo": [[(160, 442), (366, 372), (392, 470), (182, 540)]], "own_receta": [[(196, 498), (440, 432), (446, 500), (212, 566)], [(420, 230), (612, 246), (610, 322), (424, 304)]]}
+AT = {"own_impuesto": [[(686, 244), (802, 256), (802, 298), (686, 290)]], "own_probarse": [[(803, 726), (835, 708), (878, 786), (847, 804)]], "own_libreria": [[(166, 292), (221, 286), (223, 322), (168, 330)], [(692, 252), (750, 262), (748, 294), (690, 284)], [(804, 284), (862, 296), (860, 326), (802, 314)]], "own_salmo": [[(160, 442), (366, 372), (392, 470), (182, 540)]], "own_receta": [[(196, 498), (440, 432), (446, 500), (212, 566)], [(420, 230), (612, 246), (610, 322), (424, 304)]]}
 LIGHT = {"own_pasaporte": [[(385, 262), (778, 350), (755, 440), (372, 340)]]}  # light letters on a dark ground
 for name, polys, dark in [(n, q, 1) for n, q in AT.items()] + [(n, q, 0) for n, q in LIGHT.items()]:
     p = f"{R}{name}.webp"

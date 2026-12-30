@@ -63,7 +63,20 @@ def square(im):
 def thousand(im):   # owner, 26 Dec: "add the number 1,000 to mil": the jar of coins stays, the number stands before it
     im = untint(im); n = Image.open(os.path.join(H, "../../src-art/word-pics/n1000.png")).convert("RGBA"); n = n.crop(n.getbbox()); w = int(im.width * .74); n = n.resize((w, int(n.height * w / n.width)), Image.LANCZOS)
     im.alpha_composite(n, (int(im.width * .005), int(im.height * .65))); return im
+def capital(im):   # the painter put an Indian palace into Mexico: one big golden star marks the capital on the map instead
+    a = np.asarray(im).copy(); w = im.width / 1024; cut = [int(v * w) for v in (400, 110, 585, 296)]; star = Image.fromarray(a[cut[1]:cut[3], cut[0]:cut[2]]); lab, _ = nd.label(np.asarray(star)[..., 3] > 30); big = np.argmax(np.bincount(lab.ravel())[1:]) + 1
+    k = np.asarray(star).copy(); k[lab != big] = 0; star = Image.fromarray(k); star = star.crop(star.getchannel("A").getbbox()); y, x = np.where(lab == big); a[cut[1] + y, cut[0] + x] = 0; a[:int(300 * w), int(412 * w):int(628 * w)] = 0
+    o = Image.fromarray(a); z = 4; hi = o.resize((o.width * z, o.height * z), Image.LANCZOS); d = ImageDraw.Draw(hi); P = lambda *q: [(x * w * z, y * w * z) for x, y in q]; edge = P((412, 326), (446, 362), (604, 436), (640, 450)); land = im.getpixel((int(330 * w), int(480 * w)))
+    clear = np.asarray(hi).copy(); m = Image.new("L", hi.size); ImageDraw.Draw(m).polygon(P((412, 200), (660, 200), (660, 450), (604, 430), (446, 356), (412, 320)), fill=255); clear[np.asarray(m) > 0] = 0; keep = np.asarray(hi)
+    arrow = (keep[..., 0] > 200) & (keep[..., 2] < 120); arrow = nd.binary_dilation(arrow, iterations=int(9 * w * z)) & (np.arange(hi.width)[None] > 628 * w * z); clear[arrow] = keep[arrow]; hi = Image.fromarray(clear); d = ImageDraw.Draw(hi)
+    d.polygon(edge + P((640, 604), (348, 604), (348, 330)), fill=land); d.line(edge, fill=(28, 58, 30, 255), width=int(9 * w * z), joint="curve"); s = int(318 * w * z); star = star.resize((s, int(s * star.height / star.width)), Image.LANCZOS); hi.alpha_composite(star, (int(334 * w * z), int(300 * w * z)))
+    return fit(hi.resize(im.size, Image.LANCZOS))
+def blue(im):   # only what leans to violet in the sky turns blue; the sea, the clouds and the sun stay as they are
+    a = np.asarray(im).astype(float).copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; f = (np.clip((r - g + 34) / 30, 0, 1) * np.clip((b - g - 4) / 24, 0, 1))[..., None]; f[int(a.shape[0] * .42):] = 0
+    a[..., :3] = a[..., :3] * (1 - f) + np.stack([b * .50, b * .80, b * 1.0], -1) * f; return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+def tag(im): w = im.width / 1024; ImageDraw.Draw(im).polygon([(x * w, y * w) for x, y in ((587, 379), (643, 391), (641, 420), (585, 409))], fill=(247, 243, 232, 255)); return im
 FIX = {
+    "oceano": blue, "libreria": tag, "mazapan": untint, "capital": capital,
     **{n: untint for n in "lentes cinta medio whisky infusion menta acuario botar futbol gol".split()},
     "llano": lambda i: sky(untint(i)), "condor": lambda i: sky(untint(i), (200, 600, 800, 900)), "apagado": lambda i: halo(i, (460, 500, 1000, 700)), "virgen": lambda i: glow(i, 512, 330, 400), "octavo": eight, "noveno": nine, "mil": thousand, "encendido": lambda i: halo(i, (440, 60, 1024, 700)),
     "zurdo": lefty, "noreste": lambda i: load("noroeste").transpose(Image.FLIP_LEFT_RIGHT), "vientre": lambda i: skin(i, (0, 100, 1024, 400)),

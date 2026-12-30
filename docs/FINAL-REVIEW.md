@@ -7,7 +7,7 @@ The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its pro
 
 **The version:** `e89a43140` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`ad89b1610`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
 
-**In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 1 (looks only). Open pictures: 239, none of them false. Open recordings: 0.
+**In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 1 (looks only). Pictures: of the 239 that could be clearer 188 are exchanged and 34 stay with proof (30 Dec), 17 wait for another try; none is false. Open recordings: 0.
 <!-- /head -->
 
 ## 1. The numbers
@@ -17,29 +17,29 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 746 | 593 |
-| FIXED DURING FINAL REVIEW | 320 | 304 |
+| VERIFIED FIXED | 744 | 592 |
+| FIXED DURING FINAL REVIEW | 512 | 495 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
-| NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
-| OUTSTANDING ASSET | 239 | 239 |
+| NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
+| OUTSTANDING ASSET | 17 | 17 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1317** | **1148** |
+| **All** | **1319** | **1150** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Worker 1 | 407 | 125 | 39 | 0 | 0 | 4 | 239 | 0 |
+| Worker 1 | 407 | 124 | 228 | 0 | 0 | 38 | 17 | 0 |
 | Worker 2 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex A | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
+| Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 191 | 0 | 190 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 193 | 0 | 192 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **268**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **270**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -142,6 +142,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-56 | Medium | Six players with years of progress do not fit into the quick store of a browser together. Their entries went to the big store in the order they came, also those of whoever was playing; there a save takes a moment, and a game closed in that very moment lost its last answer (3 to 4 of 24 sudden ends; found by the test the owner asked for: "not lost or overwhelming even after long use") | box.ts closer, keep.ts near: whoever plays has the quick store, the others wait in the big one; six-full.cjs: 0 of 24, six full players start in 0.16 s, at most eight copies each. The complete check then found the last gap: on a very busy computer the game let him in after 1.5 s, before his entries were there (2 of 2 with a store that takes three seconds); now it waits |
 | F-57 | Medium | The smith's show (a piece of armor gets better) has no way out before it ends, and it counted painted pictures: 5 seconds normally, 32 on a device that paints three a second (found because way-out was red once on a busy computer) | Armory.tsx follows the clock: 5.3 s at three pictures a second; slow-show.cjs |
 | F-58 | Medium | The repair F-56 made a second window own the game as soon as it was opened on a phone with a full store: what he then earned in the first window did not count (my own fault, found by worker 4B's test in the complete check before anybody got this version on the main line) | keep.ts alone: whoever opens a second window moves nothing and owns nothing until he plays there; rewards-pages gate-wins 14 of 14 |
+| F-59 | Low | In the memory game (Parejas) the pictures filled less than half of their card, on a phone 54 points wide: small things in them could not be made out | brain.ts: 126 instead of 99, looked at on 18 cards at phone size |
+| F-60 | Low | The family year stopped phone A with "Unpenalized wrong word" in Pompas: a false alarm of the test. The game forgives one miss on a word that is new to him, the test asked the round (which says stage 1 in a backpack) instead of the word | game-contract.cjs asks the same question as coach.ts; the same game with only wrong answers: old test red, new test one free miss, then three hearts |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -185,7 +187,7 @@ The result for `e89a43140`, 30 December 2026, on eight computers of GitHub, in t
 | Everything that must be green before a release (`full`) | **361 of 361 checks green** |
 | The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
 | The year of a family on `c804d6afc`: phone B (6 and 14) and phone C (8) | green, 73 of 73 five-day steps each |
-| The year of phone A (5 and an adult) | <!-- year -->still running when this was written. On 29 December, on an earlier version, all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
+| The year of phone A (5 and an adult) | <!-- year -->not finished: the first try stopped after three hours with a false alarm of the test (F-60, repaired), the second one was cut off by GitHub after 350 minutes. It runs again on another computer. On 29 December, on an earlier version, all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
 
 The family year was played BEFORE the names, the safer saving, the show of the smith and the last 115 recordings. The long use of the new saving is covered by a test of its own (`six-full`: six players with years of progress in a full phone, 28 cases in both engines), not by a second year.
 
@@ -198,7 +200,7 @@ Every check with its time and number of cases: `docs/final-review/final-run.tsv`
 ## 6. What remains
 
 - **Still broken: 1.** Road 33, third stretch, phone held sideways: the upper edge cuts the head of the figure on the upper bridge (W3-O1). The figure is only there for the eye. Low weight.
-- **239 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. They need new paintings.
+- **17 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. New ideas are written (sheets t28, v43), the credit for painting is empty. Until 30 December there were 239: 188 were exchanged after old and new had been looked at side by side, 34 stay because somebody who does not know the word understands the old one (`docs/final-review/pictures-30dec.tsv`).
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
 - **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind five others stood real faults (F-47 to F-51), repaired.

@@ -4,6 +4,7 @@
 (sheet "2:gracias" = a sheet with only that picture)
 Writes <image>_check.png: every picture at game size on a light and a dark ground, and <image>_big.png.
 Names every faulty picture (cut off, touching its neighbour, missing); a faulty one is never installed, the good ones are.
+With --out <dir>: every picture by itself, nothing exchanged.
 With --install: data-src/pictos-raw/own_<word>.webp + pic_overrides.json; then run build_atlas.py and lookalikes.py."""
 import sys, os, json, re, unicodedata
 import numpy as np
@@ -84,6 +85,13 @@ for k, o in out.items():
 base = os.path.splitext(img)[0]; chk.save(base + "_check.png"); big.save(base + "_big.png")
 for k, why in sorted(faults.items()): print(f"FAULT {k+1} {rows[k][1]}: {', '.join(why)}")
 print(f"{N - len(faults)} of {N} good")
+def rim(o):                                                                                                                       # the last three points before the clear ground: the pink of the ground that shines into the edge goes away
+    a = np.asarray(o).copy(); m = (a[..., 3] > 0) & nd.binary_dilation(a[..., 3] < 20, iterations=3, border_value=1); r, g, b = [a[..., i].astype(int) for i in range(3)]
+    m &= np.minimum(r, b) - g > 10; top = (g + 10).clip(0, 255); a[..., 0] = np.where(m, np.minimum(r, top), r); a[..., 2] = np.where(m, np.minimum(b, top), b); return Image.fromarray(a)
+if not GREEN: out = {k: rim(o) for k, o in out.items()}
+if "--out" in sys.argv:                                                                                                          # every picture by itself, to be looked at beside the old one BEFORE anything is exchanged: <dir>/<sheet>_<place>.webp + faults.json
+    D = sys.argv[sys.argv.index("--out") + 1]; os.makedirs(D, exist_ok=True); [o.save(f"{D}/{sheet}_{k + 1}.webp", "WEBP", quality=94, method=6) for k, o in out.items()]
+    json.dump({str(k + 1): v for k, v in faults.items()}, open(f"{D}/{sheet}_faults.json", "w"))
 if "--install" in sys.argv:
     v5 = {}; [v5.setdefault(w["es"].lower(), w["id"]) for w in json.load(open(f"{ROOT}/src/quest/data/vocab5000.json"))]
     ov = json.load(open(B + "pic_overrides.json"))

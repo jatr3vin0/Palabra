@@ -336,7 +336,7 @@ export const parejas: GameDef = mission({
             // A face-up sound card speaks when turned. Before recognition
             // there is no need to read it or match two identical pictures.
             if (c.listening) txt(g, "🎧", 0, 0, { size: 61, color: "#145069" });
-            else ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
+            else ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, c.pic && c.w.emoji ? 126 : 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#193f69", fill2: "#041b36", border: "#e6c188", r: 22, shadow: 0 });
             if (c.tool) {

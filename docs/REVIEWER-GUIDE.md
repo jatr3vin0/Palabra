@@ -85,7 +85,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 1. **No real iPhone and no real child.** Two browser engines on Linux, imitated fingers. Heat, battery, the home button, a phone call in the middle, the silent switch: never tried.
 2. **The voice.** All recordings are made by one voice program (F5) and checked by two listening programs. They find a missing syllable, a wrong sound, a wrong accent, but only kinds of faults that somebody wrote a rule for: the owner heard a "u" in "¿Quién?" that they had passed (F-52, F-53). They do not tell whether a sentence sounds natural or friendly. No native speaker has heard them all.
 3. **Meanings and sentences** were read by machines and by me, not by a teacher of Mexican Spanish.
-4. **Pictures** were looked at by me at card size. 239 are right but could be clearer (`docs/FINAL-ASSETS.md`).
+4. **Pictures** were looked at by me at card size. 17 are right but could be clearer (`docs/FINAL-ASSETS.md`); 188 were exchanged on 30 December, and I alone judged old against new (`docs/final-review/pictures-30dec.tsv`): a second pair of eyes is welcome there.
 5. **My simulated children are my own idea of children.** Forgetting and errors in `sim-family.ts` are assumptions. They show that the engine does not stand still, not how much a child really learns.
 6. **Checks that were green only at the second try.** A busy computer makes slow tests red, and the runner tries once more alone. Eight times a real fault was hiding there (F-38, F-40, F-42, F-47, F-49, F-50, F-51, F-57). `REPORT.md` and the log ("FIRST TRY OF …") name each of them; read those first.
 7. **I judged my own repairs.** Section 2 has had no second pair of eyes.
@@ -93,7 +93,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 
 ## 6. What is open
 
-`docs/FINAL-REVIEW.md`, section 6: one flaw of looks (W3-O1), 239 pictures that could be clearer, no test on a real iPhone, with a real child or by a native speaker, and one way to lose the last seconds on a phone that refuses every write.
+`docs/FINAL-REVIEW.md`, section 6: one flaw of looks (W3-O1), 17 pictures that could be clearer, no test on a real iPhone, with a real child or by a native speaker, and one way to lose the last seconds on a phone that refuses every write.
 
 ## 7. What nobody but the owner decides
 

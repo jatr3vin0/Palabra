@@ -3,7 +3,7 @@
 Made by `python3 scripts/final/assets.py` from `docs/final-review/register.tsv`. Do not edit by hand.
 
 - False pictures still in the game: **0**
-- Pictures that show their word but could be clearer (a wish list, no child learns anything false from them): **239**
+- Pictures that show their word but could be clearer (a wish list, no child learns anything false from them): **17**
 - Recordings with a fault still in the game: **0**
 - Recordings with a real fault, repaired in this review: **230** (each heard again after the repair). Counting everything that was made again since the workers' game: 490, of which 403 were really defective (`docs/FINAL-REVIEW.md`, section 4)
 
@@ -14,25 +14,215 @@ The owner's own painting (`docs/pictures-waiting/docena.png` on `palabra-rebuild
 ## Pictures painted again or exchanged in this review
 
 - "docena": taken for "dozen": The owner's own painting instead of worker 1's drawn one; seen on the real card at phone size, 29 Dec: 12 eggs, two rows of six, 12 written on it
+- "denso": taken for "woods"; wanted: Same grove sparse then tightly packed: old beside new, new taken: two groves side by side: on the left three pale grey trees far apart, on the right in full colour very many green trees packed so tightly that no light comes through
+- "nadie": taken for "no-seating"; wanted: Empty chairs opposite identical occupied row without prohibition: old beside new, new taken: the boy stands with spread arms and shrugs beside a row of three empty chairs, above the chairs one big thick glossy red number 0 next to a small plain grey person sign
+- "retirado": taken for "fisherman"; wanted: Split retired worker leaving desk and fishing beside pension calendar: old beside new, new taken: the same old man twice, joined by a yellow arrow: left small and pale grey he works with a helmet and a hammer, right big and in full colour he rests in a deck chair under a parasol with a straw hat
+- "prado": taken for "sheep"; wanted: Wide grassy meadow with wildflowers and no animals: old beside new, new taken: a wide sunny green meadow with tall grass and very many red, yellow, white and blue wild flowers, two butterflies, no animals, no trees
+- "medicación": taken for "bedside"; wanted: Close medicine spoon and dose bottle alone: old beside new, new taken: a brown medicine bottle with a dropper lid, a spoon full of red syrup and a silver strip of white pills, close together and big
+- "sorteo": taken for "deposit"; wanted: Draw one ticket from mixed tickets before waiting children: old beside new, new taken: a hand pulls one golden ticket out of a big glass bowl full of folded white paper tickets, beside it a new red bicycle with a bow as the prize
+- "emigrar": taken for "travel"; wanted: Family moving household cases from old home onto departing ship: old beside new, new taken: a father, a mother and a child with suitcases walk away from their small old house on the left towards a big ship on the right, the sad grandmother waves goodbye at the door, a yellow arrow points to the ship
+- "bonito": taken for "music-box"; wanted: Pair plain and ornamented boxes with admiring eyes on decorated one: old beside new, new taken: two small boxes: the left one is plain, dented and pale grey, the right one is beautifully painted with flowers, with golden edges and a red bow, small sparkles, the girl looks at the right one with both hands on her cheeks, enchanted
+- "vecina": taken for "cake"; wanted: Two women greeting across adjoining yard fence with two homes: old beside new, new taken: two small houses side by side with a low wooden fence between them, from the right garden a smiling woman leans over the fence and waves to the boy in the left garden, he is pale grey, a yellow arrow touches the woman
+- "planear": taken for "geography"; wanted: Child adding itinerary stops to calendar beside suitcase: old beside new, new taken: the girl sits at a table with a pencil and draws a route on a big sheet: a dotted line from a small car to a tent to a mountain, beside her a packed backpack and a calendar on the wall
+- "psiquiatra": taken for "psychologist"; wanted: Medical specialist discussing mood chart and treatment in clinic: old beside new, new taken: a doctor in a white coat with a notebook sits beside a couch, on it lies a man who holds his head, above the man a white thought bubble with a dark storm cloud
+- "volvió": taken for "visit"; wanted: Show child leaving house then retracing steps to same door: old beside new, new taken: the same boy twice on a path in front of a small house: pale grey he walks away from the house, in full colour he comes back to the house with a smile, a big yellow U-shaped arrow turns around and points at the house
+- "olmo": taken for "tree"; wanted: Close serrated asymmetric elm leaf and winged seed beside tree: old beside new, new taken: one very big oval green elm leaf with a toothed edge and clear side veins, beside it three flat round papery light green seeds, behind them small an elm tree
+- "burlar": taken for "bullfight"; wanted: Runner sidestepping an incoming ball for dodge: old beside new, new taken: two children point their fingers and laugh with tongues out at a sad boy with one shoe missing, the sad boy looks at the ground
+- "coronel": taken for "general"; wanted: Colonel with clear Mexican rank insignia plus rank comparison: old beside new, new taken: an army officer in a dark green uniform and cap seen from head to chest, on his big shoulder strap three golden stars in a row, a yellow arrow touches the stars
+- "afilado": taken for "cut"; wanted: Knife slicing paper cleanly beside blunt knife tearing it: old beside new, new taken: two yellow pencils side by side: the left one is blunt and pale grey, the right one is in full colour with a perfectly long sharp point, a yellow arrow touches the sharp point, some curled shavings
 - "casi": taken for "target"; wanted: Dart just outside bullseye with enlarged gap: arrow in the ring beside the red centre, boy: almost
+- "líquido": taken for "chemistry"; wanted: Pour water between differently shaped clear vessels: old beside new, new taken: a thick stream of orange juice pours from a jug into a drinking glass, splashing, beside it a pale grey stone
+- "andar": taken for "elderly"; wanted: Walker mid-stride on path with trailing prints: old beside new, new taken: the girl seen from the side walks along a path with big steps and swinging arms, a long row of footprints behind her
+- "jugada": taken for "throw"; wanted: One pass and shot in a match: old beside new, new taken: a soccer move seen from above on a green field: the boy passes the ball, a curved dotted yellow line goes around a pale grey player to the girl who shoots at the goal
+- "inmigrante": taken for "travel"; wanted: Traveler arriving at new home with cases and residency papers: old beside new, new taken: a father, a mother and a child with suitcases have just come off a ship on the left and walk into a new town on the right, a woman at the town greets them with open arms, a yellow arrow points into the town
+- "orden": taken for "tools"; wanted: Mixed tools becoming neatly arranged for orderliness: old beside new, new taken: left a pale grey messy heap of tools on the ground, a yellow arrow to the right, there the same tools hang neatly in a row on a wooden board, in full colour
+- "talón": taken for "ankle"; wanted: Highlight rear underside of foot below ankle: old beside new, new taken: a bare foot seen from the side, the whole foot is pale grey, only the round heel at the back is bright orange, a yellow arrow touches the heel
+- "marítimo": taken for "waves"; wanted: Cargo ships in seaport with ocean route: old beside new, new taken: a harbour: a big cargo ship with colourful containers beside a red and white lighthouse, in front a big anchor
+- "esclavo": taken for "burden"; wanted: Historical scene showing captive forced to work under guard: old beside new, new taken: ancient Egypt: a tired sad man in a simple cloth with iron rings and a chain on his ankles pulls a big stone block with a rope, behind him a stern guard with a staff points forward
+- "océano": taken for "whale"; wanted: Sea to horizon with tiny ship and no whale: old beside new, new taken: a wide deep blue sea with huge rolling waves that fills the whole picture to a far straight horizon, one tiny white sailing ship far away on it, no land
+- "gratitud": taken for "flower"; wanted: Receiver of flower thanking giver with hand over heart: old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
+- "predilecto": taken for "love"; wanted: Girl picking same bear from several toys on two occasions: old beside new, new taken: the girl hugs one old teddy bear with a big golden star above it, behind her on a shelf stand other toys, all pale grey
+- "pasajero": taken for "van"; wanted: Seated rider with ticket behind visible driver: old beside new, new taken: a yellow bus cut open from the side: the driver at the wheel is pale grey, on the seat behind him sits the girl in full colour with a ticket in her hand, a yellow arrow touches the girl
+- "palco": taken for "puppets"; wanted: Side balcony seats overlooking actors on stage: old beside new, new taken: the inside of a theatre: high on the left wall a golden balcony box with red curtains and an elegant couple in it, in full colour, far below on the right the stage with a singer, pale grey, a yellow arrow touches the box
+- "aplaudir": taken for "audience"; wanted: Close clapping palms with motion lines: old beside new, new taken: two big hands clap together, seen very close, short yellow motion lines around the palms, blue sleeves
+- "entero": taken for "missing"; wanted: Complete uncut pizza highlighted beside dim partial pizza: old beside new, new taken: one big round whole pizza, uncut and complete, with a bright yellow ring around it, in the corner below a tiny pale grey pizza slice
+- "tejido": taken for "loom"; wanted: Magnify interwoven cloth threads just off loom: old beside new, new taken: a piece of cloth with red, yellow and blue stripes, a big magnifying glass on it shows how the thick threads cross over and under each other
+- "palacio": taken for "mosque"; wanted: Royal palace with throne and guards at entrance: old beside new, new taken: a long white royal palace with very many windows, a wide staircase and a golden crown over the gate, two guards in red uniforms with high black hats in front, no domes
+- "abonar": taken for "dig"; wanted: Scatter compost around green seedling: old beside new, new taken: two hands scatter dark brown earth crumbs from an open sack around one small green plant that grows happily, a small green arrow points up beside the plant
+- "admirar": taken for "firework"; wanted: Child gazing in admiration at finished sculpture: old beside new, new taken: the boy and the girl stand with open mouths and hands on their cheeks in front of a big beautiful white marble statue of a horse and look up to it
+- "admiración": taken for "firework"; wanted: Applauding onlookers facing finished sculpture: old beside new, new taken: the boy and the girl stand with open mouths and hands on their cheeks in front of a big beautiful white marble statue of a horse and look up to it
+- "agradecimiento": taken for "give"; wanted: Receiver thanking giver with hand over heart: old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
+- "chicharrón": taken for "walnut"; wanted: Airy curled pork rind with bubbles beside taco: old beside new, new taken: one very big airy golden brown pork rind, curled and full of bubbles, beside it a small bowl of green salsa and half a lime
+- "vio": taken for "spyglass"; wanted: Boy spotting bird then pointing back to sighting: old beside new, new taken: the boy with wide open eyes and open mouth, from his eyes two dotted yellow lines run to a small red bird on a branch
+- "nevada": taken for "village"; wanted: Snowflakes visibly falling on village: old beside new, new taken: a big grey cloud, very many big white snow flakes fall thickly from it on a small house and a snowman
+- "faja": taken for "waiter"; wanted: Isolate wide red sash wrapped around waist: old beside new, new taken: a man from chest to knees in white shirt and white trousers, everything pale grey, only the wide red sash tied around his waist with a knot at the side is in full colour, a yellow arrow touches the sash
+- "siglo": taken for "hundred"; wanted: Century timeline from 1900 to 2000 with changing city: old beside new, new taken: two old paper pages side by side, the left one with the number 1900 and a horse carriage, the right one with the number 2000 and a modern car, a long yellow arrow leads from left to right, above the arrow a big thick green number 100
+- "gratuito": taken for "sell"; wanted: Vendor rejecting coins while handing out treats: old beside new, new taken: a big ice cream cone with a large yellow price tag on a string that shows $0, beside it one golden coin crossed out by a thick red X
+- "euro": taken for "money"; wanted: Enlarge euro symbol on actual coin face: old beside new, new taken: one very big shiny coin with a golden ring and a silver middle, in the middle one thick raised euro sign €
+- "frenar": taken for "carwash"; wanted: Brake pedal pressed beside car stopping before line: old beside new, new taken: a red car stops hard right in front of a mother duck with ducklings on the road, its nose dips down, two long black skid marks behind the wheels, dust clouds with an outline
+- "mío": taken for "hug"; wanted: Child pointing to self then own named schoolbag beside others: old beside new, new taken: the boy holds a big red ball under one arm and points with the thumb of the other hand to his own chest, behind him a pale grey girl looks at the ball
+- "rebelde": taken for "angry"; wanted: Child openly defying posted rule and adult instruction: old beside new, new taken: a boy with a stubborn grin and a cap turned backwards kicks a ball right beside a round red prohibition sign with a crossed-out ball on it, behind him an upset grown-up raises his hands
+- "honesto": taken for "greet"; wanted: Return found wallet intact to grateful owner: old beside new, new taken: the boy holds out a brown wallet full of green money to an old man who has just felt in his empty pocket and is very happy, a dotted yellow line shows that the wallet had lain on the ground, a green check mark
+- "fabricante": taken for "factory"; wanted: Toymaker assembling toys at factory bench: old beside new, new taken: a man in a blue work coat proudly holds up a finished wooden toy train, beside him a factory belt with a row of the same toy trains and a small factory chimney
+- "solución": taken for "unlock"; wanted: Final puzzle piece snapping into difficult puzzle: old beside new, new taken: a big colourful puzzle of four pieces, a hand puts the last missing golden piece into the gap, a big green check mark above
+- "anoche": taken for "night"; wanted: Today marker one square after moon on calendar: old beside new, new taken: a big calendar with two squares: the right square with a sun is today and pale grey, the left square with a yellow moon and stars on dark blue is big and bright, a curved yellow arrow goes back from the sun to the moon
+- "patrón": taken for "judge"; wanted: Manager assigning tasks to employees in shop: old beside new, new taken: a man in a white shirt and a red tie with a clipboard stands in the middle and points where to go, three workers with yellow helmets around him listen
+- "confesión": taken for "jail"; wanted: Clearly show priest and penitent in church confessional: old beside new, new taken: a dark wooden church confessional with a golden cross on top, inside sits a priest with a green stole and listens, outside at the side kneels the boy with folded hands and a sorry face
+- "reconciliar": taken for "friends"; wanted: Same friends quarrelling then shaking hands: old beside new, new taken: the same two children twice, joined by a yellow arrow: left small and pale grey back to back with crossed arms, right big and in full colour hugging each other with a smile
+- "viola": taken for "violin"; wanted: Viola beside smaller violin with lowest string identified in lesson: old beside new, new taken: a big brown viola in full colour stands beside a clearly smaller pale grey violin, both with their bows, a yellow arrow touches the big one
+- "vende": taken for "market"; wanted: Seller handing goods across counter for coins: old beside new, new taken: a smiling market woman behind a small stall with oranges, she is in full colour and holds out a bag of oranges with one hand and takes a golden coin with the other hand from a pale grey customer
+- "casero": taken for "bake"; wanted: Home kitchen family cooking from scratch: old beside new, new taken: a grandmother in an apron and the girl put a steaming golden pie on a kitchen table with flour and a rolling pin, above them the roof and chimney of a small house
 - "modesto": taken for "teach"; wanted: Child downplaying applause and sharing praise with peers: girl with a medal, eyes down, hand: please do not clap
+- "tío": taken for "father"; wanted: Mother beside brother connected to child through family tree: old beside new, new taken: family tree: the uncle, big and in a gold ring, is the brother of the pale mother; the boy hangs only from the mother
+- "atrás": taken for "left"; wanted: Child facing right stepping backwards along footprints: old beside new, new taken: the boy looks at us and points with his thumb over his shoulder to a little dog that sits behind his back, a curved yellow arrow goes from the boy to the dog behind him
 - "equivocarse": taken for "missing"; wanted: Child placing wrong shape into sorter then noticing mismatch: boy, 2+2=5, red X
+- "renta": taken for "sell"; wanted: Monthly calendar and repeated key payment for same apartment: old beside new, new taken: a hand gives three golden coins, another hand gives a key with a small house on it, behind them a house and a calendar page, a round yellow arrow turns around the calendar page
+- "herencia": taken for "watch"; wanted: Family keepsake passing from deceased grandparent portrait to child: old beside new, new taken: a big golden picture frame on the wall with the portrait of a grandfather, pale grey, a yellow arrow leads down from it to the boy who holds the grandfather's golden pocket watch
+- "variado": taken for "chocolates"; wanted: Same food in several contrasting sizes shapes and colors: old beside new, new taken: two plates: the left plate has four identical grey apples, pale, the right plate in full colour has a banana, a strawberry, a pineapple, a pear and an orange, all different
+- "sucesor": taken for "race"; wanted: Outgoing captain handing armband to next captain: old beside new, new taken: an old king with a white beard takes off his golden crown and puts it on the head of a young prince in a red cloak, the old king is pale grey, a yellow arrow touches the prince
+- "horizonte": taken for "sunrise"; wanted: Arrow at exact boundary of sea and sky away from sun: old beside new, new taken: calm blue sea below and light sky above, exactly on the straight line where they meet runs a bright yellow dotted line from side to side, a yellow arrow from above touches this line, no sun, no ship
+- "molesto": taken for "insomnia"; wanted: Show bothersome buzzing fly beside annoyed awake child: old beside new, new taken: the girl tries to read a book and covers her ears, very annoyed, right beside her the boy blows a loud golden trumpet at her ear, short yellow noise lines
+- "pasada": taken for "return"; wanted: Highlight previous week beside today on calendar: old beside new, new taken: the boy stands on the right and looks back, a big curved yellow arrow goes from him back to the left to an old brown faded photograph with a white border that shows himself as a baby
+- "trabajar": taken for "jobs"; wanted: Workers actively cooking repairing and treating patient: old beside new, new taken: three grown-ups busy at work side by side: a cook stirs a big pot, a carpenter saws a wooden board, a woman farmer digs with a spade, drops of sweat
+- "gobernante": taken for "lead"; wanted: Official presiding over public council: old beside new, new taken: a woman in a dark blue suit with a golden chain of office sits at a big desk with a flag beside it and signs a paper with a red seal, a small crowd in front looks at her
+- "profesional": taken for "businesswoman"; wanted: Trained worker performing specialist task with credentials: old beside new, new taken: a woman cook in a white uniform with a tall white hat and a golden medal proudly finishes a perfect tall cake, beside her a pale grey boy with a crooked ugly cake
+- "póster": taken for "room"; wanted: Zoom poster edge and thumbtacks while reducing room: old beside new, new taken: a big paper poster with a red racing car on it, one lower corner curls up, a hand presses a red thumbtack into its upper corner on the wall
+- "imposible": taken for "strong"; wanted: Rigid square that cannot enter round opening: old beside new, new taken: the boy presses a big square wooden block with all his strength on a board with a small round hole, it cannot go in, drops of sweat, a big red X above
+- "incienso": taken for "plunger"; wanted: Burning incense stick with trailing smoke beside censer: old beside new, new taken: a thin incense stick with a glowing red tip in a small clay holder, one curled solid light grey smoke ribbon with an outline rises from it
+- "caimán": taken for "crocodile"; wanted: Show wide U-shaped snout beside narrow crocodile snout: old beside new, new taken: a dark olive caiman with a short, broad, round snout lies on a river bank with its mouth closed, seen half from above
+- "aquí": taken for "target"; wanted: Child pointing at own feet on location pin: old beside new, new taken: the boy stands inside a yellow ring on the ground and points with both hands straight down to his own feet, a big red map pin floats right above his head
+- "personaje": taken for "story"; wanted: Highlight one figure emerging repeatedly from story panels: old beside new, new taken: an open storybook, on its pages stand small pale grey castle, tree and dragon, and only one little knight in shining armour is in full colour and steps out of the book, a yellow arrow touches him
+- "dorada": taken for "princess"; wanted: Metallic gold dress beside grey version and gold swatch: old beside new, new taken: two big stars side by side: the left one is dull pale grey, the right one is shining gold, a paint brush with golden paint touches the right one
+- "llano": taken for "tree"; wanted: Flat grassland to horizon without tree: old beside new, new taken: the wide flat grass land of llanura
+- "paciente": taken for "fish"; wanted: Calm angler waiting through changing clock positions: old beside new, new taken: the girl sits calm and smiling on a bench with her hands on her knees under a big white clock, beside her a pale grey boy stamps his foot impatiently
+- "necio": taken for "branch"; wanted: Man sawing through branch he sits on with blade obvious: old beside new, new taken: a man sits on the outer end of a thick branch and saws through this very branch between himself and the tree trunk, he smiles without understanding, the cut is already deep
+- "organizar": taken for "trade"; wanted: Mixed toys sorted by shape into bins: old beside new, new taken: the girl sorts toys: on the left a pale grey messy heap, on the right three open boxes in full colour, one only with balls, one only with toy cars, one only with teddy bears
+- "novela": taken for "book"; wanted: Open illustrated narrative with same protagonists across pages: old beside new, new taken: a very thick open book, a red ribbon as bookmark, out of its pages rise small a woman in a long dress on a balcony and a man with a rose below her, a moon above
+- "el huésped": taken for "hotel"; wanted: Traveler accepting hotel key beside luggage: old beside new, new taken: a woman with a suitcase takes a key from the hotel man behind the reception desk with a golden bell, the hotel man is pale grey, a yellow arrow touches the woman
+- "herir": taken for "fall"; wanted: Fall followed by visible scraped knee: old beside new, new taken: the boy sits on the ground and holds his bare knee with a red scrape on it, a tear on his cheek, behind him a pale grey bicycle lies on its side
+- "nuestro": taken for "hug"; wanted: Both siblings pointing to shared dog and themselves: old beside new, new taken: the boy and the girl kneel on both sides of one big brown dog, each lays one arm around the dog and points with the thumb of the other hand to the own chest
+- "almorzar": taken for "breakfast"; wanted: Show substantial late morning Mexican meal beside clock: old beside new, new taken: the boy sits at a table and eats a big plate with chicken, rice and beans, a glass of water, on the wall behind him a white clock whose hands show two o'clock and a high sun in the window
+- "confesar": taken for "jail"; wanted: Penitent admitting fault before priest with stole and cross: old beside new, new taken: a dark wooden church confessional with a golden cross on top, inside sits a priest with a green stole and listens, outside at the side kneels the boy with folded hands and a sorry face
+- "poesía": taken for "story"; wanted: Short verse lines with rhyming illustrated endings and reader: old beside new, new taken: the girl stands and reads aloud from a small open book with one hand on her heart, flowers, a red heart and a small bird rise from the book, a big white feather pen beside her
+- "prestar": taken for "give"; wanted: Book going to borrower then returning to owner: old beside new, new taken: the boy hands the girl a red book, a thick yellow arrow above goes from him to her, below a dotted yellow arrow comes back from her to him with a small white clock on it
+- "exquisito": taken for "decline"; wanted: Child savoring cake with delighted closed eyes and empty fork: old beside new, new taken: the girl with closed eyes and a blissful smile has a fork in her mouth, in front of her a plate with chocolate cake and a big strawberry, two small red hearts around her head
+- "encuentro": taken for "separate"; wanted: Two friends approaching then shaking hands at meeting point: old beside new, new taken: the boy comes from the left and the girl comes from the right, both run with open arms, two dotted yellow lines on the ground meet in one point between them with a small red star
+- "forestal": taken for "forest"; wanted: Forester checking trees in managed woodland: old beside new, new taken: a forest ranger in a green uniform with a hat measures the trunk of a tall fir tree with a measuring tape, small young fir trees in a row beside him
+- "recorrer": taken for "passenger"; wanted: Journey across several marked stops viewed through train window: old beside new, new taken: a small red car drives along a long winding road that passes a village, a lake, a mountain and a forest, a dotted yellow line follows the whole road, three red map pins on it
+- "primo": taken for "child"; wanted: Family tree tracing children of two siblings: old beside new, new taken: family tree: the cousin, big and in a gold ring, hangs from the uncle, the boy from the mother
+- "arrogante": taken for "proud"; wanted: Winner sneering down at other competitors: old beside new, new taken: a man with a golden medal stands on a high pedestal with his chin up and closed eyes and turns away two smaller people below with a flat hand, they look sad
+- "mover": taken for "bounce"; wanted: Hand shifting ball between two shelf positions: old beside new, new taken: the boy pushes a red armchair to the right over the floor, on the left a dotted white outline shows where the armchair stood before, a yellow arrow points to the right
+- "otro": taken for "exchange"; wanted: Child selecting a second different ball beside first: old beside new, new taken: the boy sits on the floor with a red shoe on his left foot and only a white sock on his right foot, he reaches for the second red shoe that stands beside him, a yellow arrow touches this second shoe
+- "vivo": taken for "upstairs"; wanted: Child pointing to own family and occupied home: old beside new, new taken: the boy stands in the open door of a small house and points with one thumb to his own chest and with the other hand to the house, a doormat and his little red boots beside the door
+- "regreso": taken for "visit"; wanted: Child retracing route home after trip: old beside new, new taken: the same boy twice on a path in front of a small house: pale grey he walks away from the house, in full colour he comes back to the house with a smile, a big yellow U-shaped arrow turns around and points at the house
+- "mantarraya": taken for "stingray"; wanted: Manta with broad triangular wings and paired cephalic fins: old beside new, new taken: a big dark blue manta ray seen from above with two very wide pointed wings and two small curled fins at its head, it glides over some tiny fish
 - "cisterna": taken for "tank"; wanted: Underground water reservoir with pump leading up to rooftop tinaco: water tank under the ground below a house
+- "preparatoria": taken for "schoolmates"; wanted: Teen students in upper secondary classroom with graduation route to university: old beside new, new taken: three teenagers of sixteen years with books and backpacks stand in a school corridor with a row of blue lockers, one of them has a first small moustache, a graduation cap lies on top of the lockers
+- "cuarentena": taken for "dance"; wanted: Sick person isolated behind closed glass receiving groceries outside: old beside new, new taken: the boy in pyjamas with a white face mask looks out of a closed window and waves, outside before the door the girl puts down a basket with food and stays behind a yellow line
+- "presentador": taken for "sing"; wanted: Host introducing guest with microphone and cue cards: old beside new, new taken: a show host in a glittering blue jacket with a microphone in one hand and white cards in the other stretches his arm to a red curtain where a pale grey singer steps out
+- "cartucho": taken for "printer"; wanted: Enlarge ink cartridges being inserted into printer: old beside new, new taken: a hand pushes one big blue ink cartridge into an open grey printer, beside it stand a red, a yellow and a black cartridge
+- "prima": taken for "daughter"; wanted: Trace sister of parent to her daughter on tree: old beside new, new taken: family tree: the girl cousin, big and in a gold ring, hangs from the uncle, the boy from the mother
+- "librería": taken for "library"; wanted: Books with price tags at checkout and customer paying: old beside new, new taken: a book shop: behind the counter with a cash register a saleswoman gives the boy a book, he holds out a golden coin, behind her shelves full of colourful books with small price tags
+- "años": taken for "seasons"; wanted: Several complete annual calendars each showing twelve months: old beside new, new taken: three calendar pages standing in a row with the big numbers 2024, 2025 and 2026, one long curved yellow arrow runs over them from the left page to the right page
+- "pasado": taken for "return"; wanted: Past event in faded calendar before present marker: old beside new, new taken: the boy stands on the right and looks back, a big curved yellow arrow goes from him back to the left to an old brown faded photograph with a white border that shows himself as a baby
+- "nuestra": taken for "repair"; wanted: Two siblings jointly pointing to own house keys: old beside new, new taken: the boy and the girl stand in front of one small house with a red roof, shoulder to shoulder, both point with a thumb to the own chest, a red heart on the door of the house
+- "camionero": taken for "driver"; wanted: Show driver in clearly visible semi-truck: old beside new, new taken: a big red truck seen from the front side, the driver with a beard and a cap leans out of the cabin window with his thumb up, a yellow arrow touches the driver
+- "respaldo": taken for "ladder"; wanted: Spotter holding ladder with highlighted supporting hands and safety line: old beside new, new taken: an open laptop with a blue folder on its screen, a yellow arrow leads from it to a small black external disk with exactly the same blue folder above it, a green check mark
+- "transportar": taken for "transport"; wanted: Truck physically moving crates between buildings: old beside new, new taken: a blue open truck loaded with brown boxes drives on a road from a factory on the left to a shop on the right, a long yellow arrow above the truck
+- "discípulo": taken for "teach"; wanted: Highlight single attentive follower learning from Jesus: old beside new, new taken: Jesus in a white robe sits on a stone and teaches, he is pale grey, at his feet sits one young man in full colour who listens and writes on a scroll, a yellow arrow touches the young man
+- "lujo": taken for "taxi"; wanted: Luxury limousine interior beside basic car: old beside new, new taken: a golden sofa with red cushions on a thick red carpet under a big sparkling crystal chandelier, a servant with white gloves brings a silver tray
+- "muchas gracias": taken for "gift"; wanted: Recipient bowing with hand over heart toward giver: old beside new, new taken: the girl hugs a big wrapped present, eyes closed with joy, and three big red hearts fly from her to the smiling grandmother with open hands beside her
+- "tenemos": taken for "share"; wanted: Two children pointing to themselves while holding shared ball: old beside new, new taken: the boy and the girl together hold up one big red ball with one hand each, and with the thumb of the other hand each points to the own chest
 - "sobrino": taken for "child"; wanted: Highlight son of sibling in linked family tree: family tree, arrow from the uncle to the boy, no stain
+- "madurez": taken for "tomato"; wanted: Tomato ripening green to orange to red: old beside new, new taken: three tomatoes in a row on one green stem: a small green one, a middle orange one, a big shining red one, a yellow arrow touches the red one
+- "próximo": taken for "stop"; wanted: Bus approaching very next stop shown along route: old beside new, new taken: the queue of siguiente: the one who is next is in colour under an arrow
+- "identificar": taken for "fingerprint"; wanted: Match fingerprint to named person from several candidates: old beside new, new taken: a big magnifying glass over a fingerprint, a yellow line leads from it to three small portraits in a row: two are pale grey, one man is in full colour with a green check mark
+- "retraso": taken for "platform"; wanted: Delayed train showing scheduled and later actual arrival: old beside new, new taken: a train platform with empty rails, a man with a suitcase looks impatiently at his wristwatch, above him a very big station clock with a thick red slice marked between its two hands
+- "vender": taken for "merchant"; wanted: Handing merchandise to paying customer across stall: old beside new, new taken: a smiling market woman behind a small stall with oranges, she is in full colour and holds out a bag of oranges with one hand and takes a golden coin with the other hand from a pale grey customer
+- "copiloto": taken for "pilot"; wanted: Two seated pilots highlighting second pilot on right: old beside new, new taken: two pilots with headsets sit side by side in an airplane cockpit, seen from the front through the big window, the left one is pale grey, the right one, a woman, is in full colour, a yellow arrow touches her
+- "verdad": taken for "promise"; wanted: Child admitting broken vase beside image confirming same event: old beside new, new taken: the girl with her hand on her heart and a green check, behind her pale the boy with the long nose
 - "mudo": taken for "ok"; wanted: Person communicating without voice via signs with silent speech icon: girl signs with her hands, speech crossed out
+- "glaciar": taken for "ice"; wanted: Glacial ice flowing down valley to sea: old beside new, new taken: a huge river of white and light blue ice with cracks flows down between two dark mountains to a small lake, a long yellow arrow lies along the ice
+- "extranjero": taken for "directions"; wanted: Visitor with foreign passport entering host country: old beside new, new taken: a tourist with a suitcase speaks, in his white speech bubble the flag of Japan, two children in front of him do not understand and scratch their heads, in their white speech bubble the flag of Mexico, a yellow arrow touches the tourist
 - "equivocar": taken for "missing"; wanted: Child fitting square block into round hole with mismatch visible: boy, 2+2=5, red X
+- "jubilado": taken for "fisherman"; wanted: Older worker on final day with farewell and pension: old beside new, new taken: the same old man twice, joined by a yellow arrow: left small and pale grey he works with a helmet and a hammer, right big and in full colour he rests in a deck chair under a parasol with a straw hat
+- "premiar": taken for "trophy"; wanted: Official handing medal to winner: old beside new, new taken: a woman in a suit hangs a golden medal around the neck of the happy girl who stands on a podium
+- "gratis": taken for "refuse"; wanted: Vendor waving away coins while offering apple: old beside new, new taken: a big ice cream cone with a large yellow price tag on a string that shows $0, beside it one golden coin crossed out by a thick red X
+- "regresar": taken for "visit"; wanted: Same child departing then arriving back home: old beside new, new taken: the same boy twice on a path in front of a small house: pale grey he walks away from the house, in full colour he comes back to the house with a smile, a big yellow U-shaped arrow turns around and points at the house
+- "cráter": taken for "lava"; wanted: Highlight depression at volcano top in overhead view: old beside new, new taken: a grey mountain seen from high above, on its top one very big round deep hole, no fire, no lava, a yellow ring lies around the hole and a yellow arrow points into it
+- "acoger": taken for "family"; wanted: Family inviting traveler with luggage inside: old beside new, new taken: a mother holds the door of her warm house wide open and lays an arm around a wet traveller with a suitcase who comes in from the rain
+- "jubilarse": taken for "fisherman"; wanted: Last day at office then same worker retired at home: old beside new, new taken: the same old man twice, joined by a yellow arrow: left small and pale grey he works with a helmet and a hammer, right big and in full colour he rests in a deck chair under a parasol with a straw hat
+- "cojo": taken for "puppy"; wanted: Animal limping in motion with one paw held off ground: old beside new, new taken: a brown dog limps along on three legs, holds up one front paw with a white bandage, a pained face, uneven paw prints behind it
+- "truco": taken for "cards"; wanted: Magician revealing hidden card from empty hand: old beside new, new taken: a grinning young man pulls a golden coin from behind the ear of the astonished girl, small sparkles around the coin
+- "barata": taken for "buy"; wanted: Low price beside expensive equivalent and few coins: old beside new, new taken: two identical red toy cars with price tags: the left one is pale grey and its tag shows $100, the right one is in full colour and its tag shows $5, the happy boy hugs the right one
+- "curso": taken for "books"; wanted: Class progressing through linked lesson calendar: old beside new, new taken: a staircase of four big open books, the girl with her backpack climbs it, on the first two books lie green check marks, on top at the end waits a diploma with a red ribbon
+- "disculpa": taken for "scold"; wanted: Apologetic child returning damaged toy to friend: old beside new, new taken: the boy stands with bowed head and one hand on his heart in front of the girl and holds out to her a toy car with a white bandage on it, he is sorry that he broke it, she begins to smile
+- "agradecer": taken for "gift"; wanted: Grateful receiver looking toward giver and touching heart: old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
+- "probarse": taken for "mirror"; wanted: Customer testing fit of new jacket before mirror: old beside new, new taken: the boy puts on a new jacket in front of a standing mirror, one arm is still outside the sleeve, a price tag hangs from the jacket, two other jackets hang on a rail
+- "albergue": taken for "cabin"; wanted: Bunk beds and several travelers sharing overnight shelter: old beside new, new taken: a big room with three bunk beds, four travellers with backpacks: one sleeps, one unpacks, two eat soup together
+- "creó": taken for "world"; wanted: Creator hands shaping earth and stars in successive stages: old beside new, new taken: two huge gentle golden hands come out of white clouds and form the round blue and green planet Earth between them, a small sun, a moon and some stars are around it
+- "subtítulo": taken for "ship"; wanted: Highlight two translated caption lines under actor on movie screen: old beside new, new taken: a wide flat television shows a cowboy who speaks with an open mouth, along the bottom edge of the screen runs a black strip with big white letters HOLA, a yellow arrow touches this strip
+- "cascabel": taken for "bells"; wanted: Single spherical sleigh bell with slit and hanging loop: old beside new, new taken: one single round golden jingle bell with a slit and a loop on top, it shakes, short yellow motion lines on both sides
+- "gracias": taken for "give"; wanted: Child receiving fruit and thanking giver with hand over heart: old beside new, new taken: the boy presses a red apple to his chest with one arm, lays the other hand on his heart and bows his head to the smiling grandmother beside him, a small red heart floats from him to her
+- "nuestros": taken for "puppies"; wanted: Both siblings pointing to themselves and shared pets: old beside new, new taken: the boy and the girl kneel behind one basket with three brown puppies, both point with a thumb to the own chest and lay the other hand on the basket
+- "bronce": taken for "weigh"; wanted: Molten bronze being cast into matching brown bell and statue: old beside new, new taken: three medals hanging side by side on ribbons: a small pale one with 1, a small pale one with 2, and in front a BIG shiny brown bronze medal with 3, a yellow arrow touches the big brown one
+- "envío": taken for "throw"; wanted: Parcel visibly moving from sender to recipient by delivery truck: old beside new, new taken: a brown parcel rides on a small delivery van along a dotted yellow line from the girl on the left, who waves, to a small house on the right where the boy waits at the door
+- "la soberbia": taken for "proud"; wanted: Medalist sneering at others with chin raised: old beside new, new taken: a man with a golden medal stands on a high pedestal with his chin up and closed eyes and turns away two smaller people below with a flat hand, they look sad
+- "castigar": taken for "scold"; wanted: Consequence sequence toy confiscated after rule broken: old beside new, new taken: a stern mother locks a ball and a toy car into a glass cupboard with a key, the sad boy sits on a stool beside it, a broken vase lies on the floor
+- "ribera": taken for "duck"; wanted: Highlight grassy riverbank along clearly flowing river: old beside new, new taken: a blue river flows through the picture, its green grassy bank with reeds in front is marked by a thick yellow line along the edge of the water, a yellow arrow touches the bank
+- "jefe": taken for "judge"; wanted: Store manager supervising workers at counter: old beside new, new taken: a man in a white shirt and a red tie with a clipboard stands in the middle and points where to go, three workers with yellow helmets around him listen
+- "emigrante": taken for "travel"; wanted: Traveler leaving homeland for distant shore with luggage: old beside new, new taken: a father, a mother and a child with suitcases walk away from their small old house on the left towards a big ship on the right, the sad grandmother waves goodbye at the door, a yellow arrow points to the ship
 - "ligamento": taken for "joint"; wanted: Expose connecting band between bones at side of knee: red band between two bones, arrow on it
+- "epidemia": taken for "hospital"; wanted: Map showing illness spreading between households: old beside new, new taken: six coughing people of different ages with white face masks stand in a loose circle, small green germs with faces fly from one to the next along yellow arrows
+- "poderoso": taken for "lion"; wanted: Lion moving enormous stone using strength: old beside new, new taken: a big lion pushes a gigantic round rock away with only one paw, without effort, three small pale grey animals watch with open mouths
+- "enfermero": taken for "wheelchair"; wanted: Nurse in scrubs with medical badge checking patient: old beside new, new taken: a young man in light blue nurse clothes puts a white bandage around the arm of a pale grey girl who sits on a hospital bed, a red cross on his pocket, a yellow arrow touches him
 - "sentar": taken for "sit"; wanted: Adult lowering child into chair: mother, baby, arrow to the chair
 - "capítulo": taken for "page"; wanted: Book open to large numbered chapter heading: book, page with a large 1: chapter one
+- "zumbido": taken for "awake"; wanted: Magnify fly and vibrating lines beside ear: old beside new, new taken: a big funny bee flies close beside one big human ear, wavy yellow lines go from its wings into the ear
 - "de nada": taken for "boy"; wanted: Helper responding warmly to thanks after handing back dropped keys: girl with a gift, boy with open hands: it is nothing
+- "informativo": taken for "reporter"; wanted: Anchored TV bulletin with correspondent inset: old beside new, new taken: a big television shows a newsreader in a suit behind a desk with papers, behind him a globe and a small inset picture of a storm cloud, no letters
+- "plaga": taken for "corn"; wanted: Many insects eating visibly damaged corn leaves: old beside new, new taken: a big swarm of green locusts eats a corn field, the leaves are full of holes, a farmer holds his head in horror
+- "aplauso": taken for "audience"; wanted: Close paired hands clapping with movement lines: old beside new, new taken: two big hands clap together, seen very close, short yellow motion lines around the palms, blue sleeves
+- "zócalo": taken for "cathedral"; wanted: Central plaza with flag benches and cathedral at edge: old beside new, new taken: a very wide open city square with stone floor, in its middle a tall pole with one huge flag of Mexico, small people walk on the square, small at the back edge a pale grey cathedral
+- "enfermar": taken for "sleep"; wanted: Healthy child then fever and thermometer in bed: old beside new, new taken: the same boy twice, joined by a yellow arrow: left small, pale grey and healthy with a ball, right big and in full colour with a red hot face, a thermometer in his mouth, an ice bag on his head and a scarf
+- "frasco": taken for "potion"; wanted: Empty small lidded glass jar beside open lid: old beside new, new taken: one small empty jar of clean light blue glass with thick white shine, its round golden lid leans beside it
+- "mi": taken for "hug"; wanted: Child pointing to self and own ball beside different owner: old beside new, new taken: the boy holds a big red ball under one arm and points with the thumb of the other hand to his own chest, behind him a pale grey girl looks at the ball
+- "barato": taken for "buy"; wanted: Low versus high coin prices beside equivalent cars: old beside new, new taken: two identical red toy cars with price tags: the left one is pale grey and its tag shows $100, the right one is in full colour and its tag shows $5, the happy boy hugs the right one
+- "hasta luego": taken for "learn"; wanted: Waving departure with clock and later reunion: old beside new, new taken: the boy walks away to the right with his backpack, turns his head back and waves, the girl on the left waves back to him, between them above a small white clock with a short curved yellow arrow around it
+- "heredar": taken for "watch"; wanted: Inherited watch beside grandfather portrait and will: old beside new, new taken: a big golden picture frame on the wall with the portrait of a grandfather, pale grey, a yellow arrow leads down from it to the boy who holds the grandfather's golden pocket watch
+- "malvado": taken for "vampire"; wanted: Villain deliberately sabotaging another character’s project: old beside new, new taken: a mean man with a black hat, a curled black moustache and an evil grin kicks down the sand castle of a crying little boy
+- "infantil": taken for "child"; wanted: Child-sized clothing and toys contrasted with adults: old beside new, new taken: a small colourful chair for a little child, tiny red shoes and a rattle in full colour, beside them a big pale grey chair and big pale grey shoes of a grown-up
+- "desaparecer": taken for "magician"; wanted: Same rabbit visible then gone from overturned hat: old beside new, new taken: left a white rabbit on a small round table in full colour, a yellow arrow to the right, there the same table is empty with only a dotted white outline of the rabbit and some small stars
+- "capital": taken for "treasure"; wanted: Clear capital city marker over government building on national map: old beside new, new taken: the map of Mexico with one big gold star and an arrow
+- "la serenidad": taken for "fishing"; wanted: Calm person breathing peacefully beside still lake: old beside new, new taken: the girl lies relaxed in a hammock between two trees at a perfectly smooth lake, eyes closed, a gentle smile, a small bird sleeps on her knee
+- "el sosiego": taken for "fish"; wanted: Person resting untroubled while ripples settle to still water: old beside new, new taken: the girl lies relaxed in a hammock between two trees at a perfectly smooth lake, eyes closed, a gentle smile, a small bird sleeps on her knee
+- "mazapán": taken for "condom"; wanted: Expose crumbly beige disk with peanut halves beside opened wrapper: old beside new, new taken: a round crumbly beige disc of peanut candy, one piece broken off, on its opened clear wrapper with a red rose, two peanuts in the shell beside it
+- "la esclavitud": taken for "burden"; wanted: Enslaved laborers with broken chains in historical context: old beside new, new taken: ancient Egypt: a tired sad man in a simple cloth with iron rings and a chain on his ankles pulls a big stone block with a rope, behind him a stern guard with a staff points forward
+- "roble": taken for "tree"; wanted: Oak lobed leaf and acorns prominently beside tree: old beside new, new taken: one very big green oak leaf with round lobes and two brown acorns with caps in front, behind them small a round oak tree
+- "castigo": taken for "scold"; wanted: Lost play privileges with toys put away after misbehavior: old beside new, new taken: a stern mother locks a ball and a toy car into a glass cupboard with a key, the sad boy sits on a stool beside it, a broken vase lies on the floor
+- "retorno": taken for "visit"; wanted: Two panels same person leaving and coming home: old beside new, new taken: the same boy twice on a path in front of a small house: pale grey he walks away from the house, in full colour he comes back to the house with a smile, a big yellow U-shaped arrow turns around and points at the house
+- "demora": taken for "platform"; wanted: Waiting traveler with watch past scheduled arrival and empty track: old beside new, new taken: a train platform with empty rails, a man with a suitcase looks impatiently at his wristwatch, above him a very big station clock with a thick red slice marked between its two hands
+- "impuesto": taken for "deposit"; wanted: Pay slip showing share of wages going to public services: old beside new, new taken: a worker with a helmet holds a stack of golden coins, a yellow arrow leads two of the coins from him to a white government building with columns, behind that building a small school and a road
+- "curry": taken for "stew"; wanted: Thick turmeric curry with spice bowls and side rice: old beside new, new taken: a bowl of thick bright yellow curry with chicken pieces and a mound of white rice, in front three tiny bowls with yellow, red and brown spice powder
+- "marea": taken for "depth"; wanted: Same pier at low and high tide in paired view: old beside new, new taken: the same wooden pier twice, joined by a yellow double arrow that points up and down: left the water is very low and a boat lies on the wet sand, right the water is high and the boat floats beside the pier
 - "retroceder": taken for "taillight"; wanted: Car reversing with white lights and rearward arrow: car, arrow away from its back: backwards
+- "residir": taken for "outside"; wanted: Resident family visible in furnished home across seasons: old beside new, new taken: a small house cut open like a doll house: a mother cooks, a father reads on the sofa, a child sleeps in bed, a mailbox stands at the door
+- "jubilación": taken for "fisherman"; wanted: Worker receiving retirement farewell beside pension calendar: old beside new, new taken: the same old man twice, joined by a yellow arrow: left small and pale grey he works with a helmet and a hammer, right big and in full colour he rests in a deck chair under a parasol with a straw hat
+- "huérfano": taken for "homeless"; wanted: Child with caregiver looking at memorial portrait of both parents: old beside new, new taken: a small sad child hugs a framed photo of a mother and a father with a black ribbon on its corner, a kind nurse kneels beside and lays an arm around the child
+- "hierro": taken for "anvil"; wanted: Iron ingot attracting a magnet next to iron tools: old beside new, new taken: a stack of thick dark grey iron bars, on it a heavy iron chain and an iron horseshoe, one bar is broken and shows shiny metal
+- "rentar": taken for "sell"; wanted: Tenant paying monthly coins with calendar and borrowed keys: old beside new, new taken: a hand gives three golden coins, another hand gives a key with a small house on it, behind them a house and a calendar page, a round yellow arrow turns around the calendar page
 - "bacteria": taken for "virus"; wanted: Rod-shaped bacteria dividing under microscope without virus spikes: rod shaped germs with hairs and tails
+- "domesticar": taken for "feed"; wanted: Same animal wary then gradually accepting human touch: old beside new, new taken: the same wolf twice, joined by a yellow arrow: left small, pale grey and snarling, right big, in full colour and tame with a red collar, it licks the hand of the boy
+- "el ministerio": taken for "priest"; wanted: Pastor serving and teaching congregation across two scenes: old beside new, new taken: a pastor in a dark suit stands behind a wooden church pulpit with a cross on it and preaches from an open Bible, three people sit in front of him and listen
+- "volver": taken for "visit"; wanted: Child walking away then back toward same home: old beside new, new taken: the same boy twice on a path in front of a small house: pale grey he walks away from the house, in full colour he comes back to the house with a smile, a big yellow U-shaped arrow turns around and points at the house
+- "tía": taken for "mother"; wanted: Highlight sister of parent on linked family tree: old beside new, new taken: family tree: the aunt, big and in a gold ring, is the sister of the pale mother; the boy hangs only from the mother
 - docena (picture): The carton has eight eggs next to 12.: 12 eggs in a carton, two rows of six, counted; number 12 (the owner's own picture)
 - retroceder (picture): The headlights face the direction of the arrow. The car is moving forward out of the garage.: car, arrow away from its back: backwards
 - casi (picture): The arrow hits the bullseye. That shows success instead of almost getting there.: arrow in the ring beside the red centre, boy: almost
 - cuchilla (picture): The arrow points to the dark handle of a razor. The blade is silver.: blade, arrow on the edge, no stain
 - ligamento (picture): The arrow marks a pad between bones. A ligament should connect one bone to another.: red band between two bones, arrow on it
 - ayer (picture): The arrow marks a sunlit day without identifying today. It looks like hoy.: calendar, arrow back to the day before, no stain
+- tío (picture): The two men are linked above the child as parents. The chart gives the uncle no separate branch.: old beside new, new taken: family tree: the uncle, big and in a gold ring, is the brother of the pale mother; the boy hangs only from the mother
 - modesto (picture): A roof with holes cues disrepair. The sentence describes a person’s modesty.: girl with a medal, eyes down, hand: please do not clap
 - sobrino (picture): The adult and child look like father and son. The faded woman gives no clear family link.: family tree, arrow from the uncle to the boy, no stain
 - pestaña (picture): The arrow stops on the eyelid above the lashes.: eye, arrow on the lashes
@@ -50,242 +240,20 @@ The owner's own painting (`docs/pictures-waiting/docena.png` on `palabra-rebuild
 
 | Word | Level | A child without the word could take it for | Clearer would be |
 |---|---|---|---|
-| nadie | A1 | no-seating | Empty chairs opposite identical occupied row without prohibition |
-| vecina | A1 | cake | Two women greeting across adjoining yard fence with two homes |
-| por favor | A1 | pray | Child requesting water with outstretched hands toward pitcher |
-| volvió | A1 | visit | Show child leaving house then retracing steps to same door |
-| andar | A1 | elderly | Walker mid-stride on path with trailing prints |
-| vio | A1 | spyglass | Boy spotting bird then pointing back to sighting |
 | ve | A1 | traffic-police | Officer gesturing child onward along marked route |
-| mío | A1 | hug | Child pointing to self then own named schoolbag beside others |
-| vida | A1 | baby | Show tree life cycle seedling to full growth |
-| vende | A1 | market | Seller handing goods across counter for coins |
 | tienen | A1 | balloons | Group each holding own toy close |
-| profesional | A1 | businesswoman | Trained worker performing specialist task with credentials |
-| aquí | A1 | target | Child pointing at own feet on location pin |
 | ejemplo | A1 | pass | Teacher solving sample sum beside blank exercise |
-| paciente | A1 | fish | Calm angler waiting through changing clock positions |
-| organizar | A1 | trade | Mixed toys sorted by shape into bins |
-| nuestro | A1 | hug | Both siblings pointing to shared dog and themselves |
-| quedar | A1 | lost | Group leaving while one stays seated at same bench |
-| primo | A1 | child | Family tree tracing children of two siblings |
-| otro | A1 | exchange | Child selecting a second different ball beside first |
-| vivo | A1 | upstairs | Child pointing to own family and occupied home |
-| allí | A1 | far | Contrast near and distant identical houses with farther one selected |
-| abuela | A1 | knit | Grandchild hugging woman beside three-generation portrait |
-| prima | A1 | daughter | Trace sister of parent to her daughter on tree |
-| cerca | A1 | distance | Pair houses nearly touching beside distant third with short arrow |
-| años | A1 | seasons | Several complete annual calendars each showing twelve months |
-| pasado | A1 | return | Past event in faded calendar before present marker |
-| nuestra | A1 | repair | Two siblings jointly pointing to own house keys |
-| muchas gracias | A1 | gift | Recipient bowing with hand over heart toward giver |
 | disculpe | A1 | scold | Child apologetically interrupting adult with raised hand |
 | luego | A1 | butterfly | Ordered sequence caterpillar then chrysalis then highlighted butterfly |
-| tenemos | A1 | share | Two children pointing to themselves while holding shared ball |
-| verdad | A1 | promise | Child admitting broken vase beside image confirming same event |
-| director | A1 | teacher | Principal directing staff at school assembly |
-| hija | A1 | son | Daughter between parents with clear girl cue and family photo |
-| buenas tardes | A1 | time | Two people greeting in afternoon light beside 4 pm clock |
 | nivel | A1 | ascend | Flat terraces numbered by height with one highlighted |
-| creó | A1 | world | Creator hands shaping earth and stars in successive stages |
-| abuelo | A1 | old | Grandchild hugging older man beside three-generation portrait |
-| gracias | A1 | give | Child receiving fruit and thanking giver with hand over heart |
-| nuestros | A1 | puppies | Both siblings pointing to themselves and shared pets |
-| jefe | A1 | judge | Store manager supervising workers at counter |
-| hasta mañana | A1 | remember | Friends saying goodbye under moon and meeting next sunrise |
 | después | A1 | butterfly | Two time panels highlighting second event |
-| mi | A1 | hug | Child pointing to self and own ball beside different owner |
-| barato | A1 | buy | Low versus high coin prices beside equivalent cars |
-| hasta luego | A1 | learn | Waving departure with clock and later reunion |
-| hermana | A1 | friendship | Daughter alongside brother under shared parents on family tree |
-| capital | A1 | treasure | Clear capital city marker over government building on national map |
-| tía | A1 | mother | Highlight sister of parent on linked family tree |
-| bonito | A2 | music-box | Pair plain and ornamented boxes with admiring eyes on decorated one |
-| real | A2 | throne | Crowned ruler on throne for royal only |
-| planear | A2 | geography | Child adding itinerary stops to calendar beside suitcase |
-| coronel | A2 | general | Colonel with clear Mexican rank insignia plus rank comparison |
-| vivienda | A2 | town | Several occupied homes without office buildings |
-| orden | A2 | tools | Mixed tools becoming neatly arranged for orderliness |
 | tradición | A2 | dance | Three generations sharing same annual dance |
-| objeto | A2 | table | One isolated tangible object on otherwise empty tabletop |
-| euro | A2 | money | Enlarge euro symbol on actual coin face |
-| honesto | A2 | greet | Return found wallet intact to grateful owner |
-| solución | A2 | unlock | Final puzzle piece snapping into difficult puzzle |
-| atrás | A2 | left | Child facing right stepping backwards along footprints |
-| imposible | A2 | strong | Rigid square that cannot enter round opening |
-| personaje | A2 | story | Highlight one figure emerging repeatedly from story panels |
-| necio | A2 | branch | Man sawing through branch he sits on with blade obvious |
-| novela | A2 | book | Open illustrated narrative with same protagonists across pages |
-| el huésped | A2 | hotel | Traveler accepting hotel key beside luggage |
-| prestar | A2 | give | Book going to borrower then returning to owner |
-| encuentro | A2 | separate | Two friends approaching then shaking hands at meeting point |
-| década | A2 | ten | Calendar strip of ten consecutive years with start and end dates |
-| próximo | A2 | stop | Bus approaching very next stop shown along route |
-| identificar | A2 | fingerprint | Match fingerprint to named person from several candidates |
-| vender | A2 | merchant | Handing merchandise to paying customer across stall |
-| extranjero | A2 | directions | Visitor with foreign passport entering host country |
-| gratis | A2 | refuse | Vendor waving away coins while offering apple |
-| curso | A2 | books | Class progressing through linked lesson calendar |
-| agradecer | A2 | gift | Grateful receiver looking toward giver and touching heart |
-| marido | A2 | man | Groom wearing wedding ring with spouse and ceremony |
-| probarse | A2 | mirror | Customer testing fit of new jacket before mirror |
-| la alabanza | A2 | family | Family singing praise together facing heaven |
-| desaparecer | A2 | magician | Same rabbit visible then gone from overturned hat |
-| impuesto | A2 | deposit | Pay slip showing share of wages going to public services |
-| el ministerio | A2 | priest | Pastor serving and teaching congregation across two scenes |
-| volver | A2 | visit | Child walking away then back toward same home |
 | latín | B1 | Rome | Replace SPQR with a contextual Latin lesson and paired translation |
 | apostar | B1 | snails | Two players stake counters on a race before it begins |
-| burlar | B1 | bullfight | Runner sidestepping an incoming ball for dodge |
-| líquido | B1 | chemistry | Pour water between differently shaped clear vessels |
-| inmigrante | B1 | travel | Traveler arriving at new home with cases and residency papers |
-| esclavo | B1 | burden | Historical scene showing captive forced to work under guard |
-| océano | B1 | whale | Sea to horizon with tiny ship and no whale |
-| pasajero | B1 | van | Seated rider with ticket behind visible driver |
 | demostrar | B1 | butterfly | Hands demonstrating how to tie a knot to observer |
-| aplaudir | B1 | audience | Close clapping palms with motion lines |
-| entero | B1 | missing | Complete uncut pizza highlighted beside dim partial pizza |
-| tejido | B1 | loom | Magnify interwoven cloth threads just off loom |
-| palacio | B1 | mosque | Royal palace with throne and guards at entrance |
-| admirar | B1 | firework | Child gazing in admiration at finished sculpture |
-| admiración | B1 | firework | Applauding onlookers facing finished sculpture |
-| agradecimiento | B1 | give | Receiver thanking giver with hand over heart |
-| chicharrón | B1 | walnut | Airy curled pork rind with bubbles beside taco |
-| siglo | B1 | hundred | Century timeline from 1900 to 2000 with changing city |
-| gratuito | B1 | sell | Vendor rejecting coins while handing out treats |
-| frenar | B1 | carwash | Brake pedal pressed beside car stopping before line |
-| rebelde | B1 | angry | Child openly defying posted rule and adult instruction |
-| anoche | B1 | night | Today marker one square after moon on calendar |
-| patrón | B1 | judge | Manager assigning tasks to employees in shop |
-| confesión | B1 | jail | Clearly show priest and penitent in church confessional |
-| reconciliar | B1 | friends | Same friends quarrelling then shaking hands |
-| herencia | B1 | watch | Family keepsake passing from deceased grandparent portrait to child |
-| guapo | B1 | vanity | Neatly groomed smiling face with admiring peers without mirror |
-| horizonte | B1 | sunrise | Arrow at exact boundary of sea and sky away from sun |
-| molesto | B1 | insomnia | Show bothersome buzzing fly beside annoyed awake child |
-| pasada | B1 | return | Highlight previous week beside today on calendar |
-| trabajar | B1 | jobs | Workers actively cooking repairing and treating patient |
-| gobernante | B1 | lead | Official presiding over public council |
-| dorada | B1 | princess | Metallic gold dress beside grey version and gold swatch |
-| llano | B1 | tree | Flat grassland to horizon without tree |
-| herir | B1 | fall | Fall followed by visible scraped knee |
-| almorzar | B1 | breakfast | Show substantial late morning Mexican meal beside clock |
-| confesar | B1 | jail | Penitent admitting fault before priest with stole and cross |
-| poesía | B1 | story | Short verse lines with rhyming illustrated endings and reader |
-| viuda | B1 | nun | Surviving spouse wearing ring holding couple portrait beside memorial |
-| recorrer | B1 | passenger | Journey across several marked stops viewed through train window |
-| mover | B1 | bounce | Hand shifting ball between two shelf positions |
-| prisión | B1 | fortress | Show barred cell with guard and inmate inside high walls |
-| regreso | B1 | visit | Child retracing route home after trip |
-| presentador | B1 | sing | Host introducing guest with microphone and cue cards |
-| librería | B1 | library | Books with price tags at checkout and customer paying |
-| lujo | B1 | taxi | Luxury limousine interior beside basic car |
-| madurez | B1 | tomato | Tomato ripening green to orange to red |
-| glaciar | B1 | ice | Glacial ice flowing down valley to sea |
-| premiar | B1 | trophy | Official handing medal to winner |
-| regresar | B1 | visit | Same child departing then arriving back home |
-| cráter | B1 | lava | Highlight depression at volcano top in overhead view |
-| acoger | B1 | family | Family inviting traveler with luggage inside |
-| truco | B1 | cards | Magician revealing hidden card from empty hand |
-| barata | B1 | buy | Low price beside expensive equivalent and few coins |
-| disculpa | B1 | scold | Apologetic child returning damaged toy to friend |
-| bronce | B1 | weigh | Molten bronze being cast into matching brown bell and statue |
-| castigar | B1 | scold | Consequence sequence toy confiscated after rule broken |
-| poderoso | B1 | lion | Lion moving enormous stone using strength |
-| enfermero | B1 | wheelchair | Nurse in scrubs with medical badge checking patient |
-| informativo | B1 | reporter | Anchored TV bulletin with correspondent inset |
-| plaga | B1 | corn | Many insects eating visibly damaged corn leaves |
-| nosotros | B1 | together | Group pointing to themselves including speaker |
-| enfermar | B1 | sleep | Healthy child then fever and thermometer in bed |
-| heredar | B1 | watch | Inherited watch beside grandfather portrait and will |
-| malvado | B1 | vampire | Villain deliberately sabotaging another character’s project |
-| infantil | B1 | child | Child-sized clothing and toys contrasted with adults |
-| la serenidad | B1 | fishing | Calm person breathing peacefully beside still lake |
-| la esclavitud | B1 | burden | Enslaved laborers with broken chains in historical context |
-| castigo | B1 | scold | Lost play privileges with toys put away after misbehavior |
-| jubilación | B1 | fisherman | Worker receiving retirement farewell beside pension calendar |
-| hierro | B1 | anvil | Iron ingot attracting a magnet next to iron tools |
-| rentar | B1 | sell | Tenant paying monthly coins with calendar and borrowed keys |
-| virgen | B1 | Mary | Marian portrait with title explicitly taught as religious epithet |
-| denso | B2 | woods | Same grove sparse then tightly packed |
-| retirado | B2 | fisherman | Split retired worker leaving desk and fishing beside pension calendar |
-| prado | B2 | sheep | Wide grassy meadow with wildflowers and no animals |
-| medicación | B2 | bedside | Close medicine spoon and dose bottle alone |
-| sorteo | B2 | deposit | Draw one ticket from mixed tickets before waiting children |
-| emigrar | B2 | travel | Family moving household cases from old home onto departing ship |
-| apóstol | B2 | saint | Disciple leaving nets to follow Jesus with other disciples |
-| geología | B2 | dig | Geologist comparing rock samples to exposed strata |
-| psiquiatra | B2 | psychologist | Medical specialist discussing mood chart and treatment in clinic |
-| olmo | B2 | tree | Close serrated asymmetric elm leaf and winged seed beside tree |
-| afilado | B2 | cut | Knife slicing paper cleanly beside blunt knife tearing it |
-| jugada | B2 | throw | One pass and shot in a match |
-| tragedia | B2 | sad | Stage scene of loss beside tragic mask |
-| talón | B2 | ankle | Highlight rear underside of foot below ankle |
-| marítimo | B2 | waves | Cargo ships in seaport with ocean route |
-| gratitud | B2 | flower | Receiver of flower thanking giver with hand over heart |
-| predilecto | B2 | love | Girl picking same bear from several toys on two occasions |
-| palco | B2 | puppets | Side balcony seats overlooking actors on stage |
-| abonar | B2 | dig | Scatter compost around green seedling |
-| consultorio | B2 | hospital | Doctor consulting seated patient across desk without hospital bed |
-| nevada | B2 | village | Snowflakes visibly falling on village |
-| faja | B2 | waiter | Isolate wide red sash wrapped around waist |
-| fabricante | B2 | factory | Toymaker assembling toys at factory bench |
 | avergonzar | B2 | hide | Pointing crowd making child blush |
-| viola | B2 | violin | Viola beside smaller violin with lowest string identified in lesson |
-| casero | B2 | bake | Home kitchen family cooking from scratch |
-| muslo | B2 | pocket | Expose thigh and highlight area from hip to knee |
-| mandarina | B2 | orange | Small flattened mandarin with loose peel and segments beside orange |
-| renta | B2 | sell | Monthly calendar and repeated key payment for same apartment |
-| variado | B2 | chocolates | Same food in several contrasting sizes shapes and colors |
-| sucesor | B2 | race | Outgoing captain handing armband to next captain |
-| póster | B2 | room | Zoom poster edge and thumbtacks while reducing room |
-| incienso | B2 | plunger | Burning incense stick with trailing smoke beside censer |
-| caimán | B2 | crocodile | Show wide U-shaped snout beside narrow crocodile snout |
 | enriquecer | B2 | invest | Person adding resources to visibly improve a poor household |
-| buey | B2 | bull | Yoked ox pulling plow |
-| exquisito | B2 | decline | Child savoring cake with delighted closed eyes and empty fork |
-| forestal | B2 | forest | Forester checking trees in managed woodland |
-| arrogante | B2 | proud | Winner sneering down at other competitors |
-| mantarraya | B2 | stingray | Manta with broad triangular wings and paired cephalic fins |
-| preparatoria | B2 | schoolmates | Teen students in upper secondary classroom with graduation route to university |
-| cuarentena | B2 | dance | Sick person isolated behind closed glass receiving groceries outside |
-| cartucho | B2 | printer | Enlarge ink cartridges being inserted into printer |
 | silvestre | B2 | rabbit | Wildflowers and berries growing outside fenced cultivated garden |
-| camionero | B2 | driver | Show driver in clearly visible semi-truck |
-| respaldo | B2 | ladder | Spotter holding ladder with highlighted supporting hands and safety line |
-| transportar | B2 | transport | Truck physically moving crates between buildings |
-| discípulo | B2 | teach | Highlight single attentive follower learning from Jesus |
-| retraso | B2 | platform | Delayed train showing scheduled and later actual arrival |
-| copiloto | B2 | pilot | Two seated pilots highlighting second pilot on right |
-| jubilado | B2 | fisherman | Older worker on final day with farewell and pension |
 | chamaco | B2 | run | Highlight young schoolboy among adults |
-| erosión | B2 | waves | Before and after waves wearing away same cliff |
-| jubilarse | B2 | fisherman | Last day at office then same worker retired at home |
-| cojo | B2 | puppy | Animal limping in motion with one paw held off ground |
 | sacrificio | B2 | give | Child giving up sole lunch to hungry friend |
-| caído | B2 | slip | Person already lying on ground beside banana peel |
-| albergue | B2 | cabin | Bunk beds and several travelers sharing overnight shelter |
-| subtítulo | B2 | ship | Highlight two translated caption lines under actor on movie screen |
-| cascabel | B2 | bells | Single spherical sleigh bell with slit and hanging loop |
-| envío | B2 | throw | Parcel visibly moving from sender to recipient by delivery truck |
-| la soberbia | B2 | proud | Medalist sneering at others with chin raised |
-| ribera | B2 | duck | Highlight grassy riverbank along clearly flowing river |
 | iluminado | B2 | dark | Same cave before and after turning bright lights on |
-| emigrante | B2 | travel | Traveler leaving homeland for distant shore with luggage |
-| epidemia | B2 | hospital | Map showing illness spreading between households |
-| zumbido | B2 | awake | Magnify fly and vibrating lines beside ear |
-| aplauso | B2 | audience | Close paired hands clapping with movement lines |
-| mayordomo | B2 | knock | Uniformed household attendant receiving guest coat |
-| zócalo | B2 | cathedral | Central plaza with flag benches and cathedral at edge |
-| frasco | B2 | potion | Empty small lidded glass jar beside open lid |
-| el sosiego | B2 | fish | Person resting untroubled while ripples settle to still water |
-| mazapán | B2 | condom | Expose crumbly beige disk with peanut halves beside opened wrapper |
-| roble | B2 | tree | Oak lobed leaf and acorns prominently beside tree |
-| retorno | B2 | visit | Two panels same person leaving and coming home |
-| demora | B2 | platform | Waiting traveler with watch past scheduled arrival and empty track |
-| curry | B2 | stew | Thick turmeric curry with spice bowls and side rice |
-| marea | B2 | depth | Same pier at low and high tide in paired view |
-| residir | B2 | outside | Resident family visible in furnished home across seasons |
-| huérfano | B2 | homeless | Child with caregiver looking at memorial portrait of both parents |
-| domesticar | B2 | feed | Same animal wary then gradually accepting human touch |
-| hércules | B2 | caveman | Mythic strongman in lion skin holding club and lifting enormous boulder |

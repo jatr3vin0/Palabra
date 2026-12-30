@@ -250,7 +250,8 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         attempted.set(w.es, counts);
       }
       const hp = this.lives + this.shield + this.revive;
-      const unseen = this.curStage === 0;
+      // One miss on a word that is still new to him is free, once in a game: the same question the game asks (coach.ts: stageOf(word) === 0; in a backpack the ROUND already says stage 1).
+      const unseen = this.curStage === 0, card = q.card((args[3] ?? this.cur)?.id), forgiven = fresh && this.freeMiss && (unseen || !!card && (card.refresh === "waiting" || card.refresh === "retry" || (!card.s && card.right + card.wrong === 0)));
       // While the right answer is being shown the engine takes no second answer (two missiles in the same moment): it costs nothing and teaches nothing.
       if (this.correcting || this.over) { (window.ignored ??= []).push([id, level, args[0], !!this.correcting]); return answer.apply(this, args); }
       // A fixed board can have fewer live choices than it had when drawn.
@@ -264,7 +265,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       freeAt = this.t;
       asking = false;
       if (!args[0]) {
-        if (fresh && unseen) {
+        if (forgiven) {
           if (hp !== this.lives + this.shield + this.revive) throw Error("First meeting cost a life");
           window.freeTry = true;
           return;
