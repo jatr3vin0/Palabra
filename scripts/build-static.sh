@@ -38,4 +38,5 @@ H
 echo '<!doctype html><html lang="es"><head><meta charset="utf-8" /><title>Palabra</title><meta http-equiv="refresh" content="0;url=/" /></head><body style="background:#0f172a"></body></html>' > "$D/404.html"
 # The app on the home screen, also without signal (scripts/pwa): only this build has it, not the private link and not the test builds.
 bash scripts/pwa/add.sh "$D"
+bash scripts/speed/add.sh "$D" # only on this throw-away branch: a page that measures one phone
 echo "built $D: $(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)"
