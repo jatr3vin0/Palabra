@@ -98,7 +98,7 @@ const tests={
    assert.equal(trials.length,4)
    for(const r of trials){
     assert.equal(r.tap[0][0][1],'CANVAS')
-    assert.deepEqual(r.tap[2],['conecta','parejas','bandejas'])
+    assert.deepEqual(r.tap[2],['parejas','conecta','bandejas'])
     assert.equal(r.after.screen,'hub')
    }
   }

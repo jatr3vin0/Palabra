@@ -50,6 +50,11 @@ async function test(age) {
   })
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
   const address = 'http://127.0.0.1:' + server.address().port + '/'
+  // the lesson of the thumbs belongs to the first road, and that opens after the three games of the city (owner, 30 Dec 2026): they are won here
+  await context.addInitScript(() => {
+    const k = 'palabra.quest.save.v1'
+    if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ v: 1, stops: { ciudad: 3 } }))
+  })
   try {
     await p.goto(address)
     await p.waitForFunction(() => !!window.__quest)
