@@ -110,7 +110,7 @@ function build() { // the finished program of exactly these files; built once pe
 const copy = (a, b) => { if (spawnSync("cp", ["-al", a, b]).status !== 0) { fs.rmSync(b, { recursive: true, force: true }); execSync(`cp -r '${a}' '${b}'`); } else for (const f of walk(b)) if (!/\.(mp3|bin|webp|png|jpg)$/.test(f)) { const body = fs.readFileSync(f); fs.unlinkSync(f); fs.writeFileSync(f, body); } };
 function roadSource() { // the 40 roads are written on their own branch; two checks read that source, exactly the version this program was made from
   if (process.env.PATHS) return process.env.PATHS; const v = E.roadSource, dir = path.join(WORK, "roads-" + v.slice(0, 9)); if (fs.existsSync(path.join(dir, "road-game"))) return dir;
-  if (!git("cat-file", "-t", v)) git("fetch", "-q", "--depth", "1", "origin", v); if (!git("cat-file", "-t", v)) return ""; fs.mkdirSync(dir, { recursive: true }); return spawnSync("bash", ["-c", `git archive ${v} road-game | tar -x -C '${dir}'`], { cwd: ROOT }).status === 0 ? dir : "";
+  for (let i = 0; i < 5 && !git("cat-file", "-t", v); i++) { if (i) execSync(`sleep ${5 * 2 ** (i - 1)}`); git("fetch", "-q", "--depth", "1", "origin", v); } /* one try was not enough: on 30 Dec 2026 the line was gone for a moment on one of eight computers */ if (!git("cat-file", "-t", v)) return ""; fs.mkdirSync(dir, { recursive: true }); return spawnSync("bash", ["-c", `git archive ${v} road-game | tar -x -C '${dir}'`], { cwd: ROOT }).status === 0 ? dir : "";
 }
 
 // ---- one check --------------------------------------------------------------------------------------------------------------------
