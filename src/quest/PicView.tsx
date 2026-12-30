@@ -5,7 +5,7 @@ import { PIECE_BY_ID } from "./armor";
 import { castSrc, inCast } from "./cast";
 import { VIS } from "./engage/lines";
 import type { VisitorId } from "./engage/surprise";
-import { isPic, onPicture, picFailed, picReady, picStyle, pictureLabel } from "./pictos";
+import { cssUrl, isPic, onPicture, picFailed, picReady, picStyle, pictureLabel } from "./pictos";
 import type { Gear } from "./store";
 
 const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
@@ -34,9 +34,9 @@ export function Art({ n, px, e = "", cast = false, flat = false }: { n: string; 
 }
 export const GUEST: Record<VisitorId, [string, boolean]> = { mercader: ["mercader", true], tormenta: ["st31", false], perdido: ["temeroso", true], dorada: ["star", false], mensajero: ["pregonero", true] };
 /** A picture in grey ("not yet"), without a filter: the picture gives the light, the ground gives the colour. */
-export const Grey = ({ n, px, ground = "#2c3442" }: { n: string; px: number; ground?: string }) => <span aria-hidden className="block shrink-0 rounded-full" style={{ width: px, height: px, background: `url("${artSrc(n)}") center / contain no-repeat, ${ground}`, backgroundBlendMode: "luminosity" }} />;
+export const Grey = ({ n, px, ground = "#2c3442" }: { n: string; px: number; ground?: string }) => <span aria-hidden className="block shrink-0 rounded-full" style={{ width: px, height: px, background: `${cssUrl(artSrc(n))} center / contain no-repeat, ${ground}`, backgroundBlendMode: "luminosity" }} />;
 /** Only the outline of a picture in one colour: a star not won yet. */
-export const Shape = ({ n, px, colour = "#8593ab" }: { n: string; px: number; colour?: string }) => { const mask = `url("${artSrc(n)}") center / contain no-repeat`; return <span aria-hidden className="block shrink-0" style={{ width: px, height: px, background: colour, mask, WebkitMask: mask }} />; };
+export const Shape = ({ n, px, colour = "#8593ab" }: { n: string; px: number; colour?: string }) => { const mask = `${cssUrl(artSrc(n))} center / contain no-repeat`; return <span aria-hidden className="block shrink-0" style={{ width: px, height: px, background: colour, mask, WebkitMask: mask }} />; };
 /** Who comes to visit after a game. */
 export const Visitor = ({ id, px }: { id: VisitorId; px: number }) => <Art n={GUEST[id][0]} cast={GUEST[id][1]} px={px} e={VIS[id].icon} />;
 /** One piece of armor as a picture, at a tier. */

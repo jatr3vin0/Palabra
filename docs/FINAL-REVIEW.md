@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 743 | 591 |
-| FIXED DURING FINAL REVIEW | 516 | 496 |
+| FIXED DURING FINAL REVIEW | 517 | 497 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
 | UNVERIFIED | 1 | 1 |
-| **All** | **1323** | **1151** |
+| **All** | **1324** | **1152** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 197 | 0 | 196 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 198 | 0 | 197 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **274**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **275**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -148,6 +148,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-62 | Medium | The year of the robot family proved less than it said: since the lessons count only words that were heard (29 December), the robot tapped before each word was spoken, so an adult ended the year with 64 words instead of about 1,500, and the check was green because it never asked. A fault of the test, not of the game: the word model with the same program gave 1,510 | the robot listens like a person (a few taps are still too early), a month without learning is a fault, and the words after the year have a lower limit; all three phones played the year again |
 | F-63 | Low | The four buttons of the English help in the settings did only two things: Mucho and Algo were the same, Poco and Nada too, and nothing said what a step means (found when the owner asked how it works) | english.ts: every place that writes English asks one of three questions (pages, words, painted into a game); Poco shows a word for five seconds after a tap; one line under the buttons says and writes what the step means; english-help walks through all four, both ways, and a self-test makes two the same |
 | F-64 | Low | The year of the robot family stood still after the day its phone is full: such a game asks for a third of a second at its start whether another window is open, and the clock of the test did not run while it waited for the start. A fault of the test: with a real clock the same saved game was there after 0.7 seconds | the clock of the test runs while the robot waits; from the same evening the old robot stood still and the new one played on; six-full starts such full phones with a real clock in both engines |
+| F-65 | Low | In the private phone link only: on the big map the towns he has not reached yet were empty grey circles, and the stars not won yet were missing. Their paintings were asked for by a style with a bare address, and in the link the paintings lie in packs | PicView.tsx Grey and Shape ask through cssUrl like all other styles; css-pictures refuses a bare address; the big map of the new link looked at: 0 paintings missing instead of 38 |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
