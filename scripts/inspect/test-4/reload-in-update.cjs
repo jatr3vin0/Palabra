@@ -1,5 +1,5 @@
-// The page is loaded again (another child, a restored save, the thumb that pulls the page down) and the browser loses the request: the old page stays, the new one never comes. Chromium does that now and then right after
-// an update, while the new program's worker takes over (30 Dec 2026: 3 of 24 rounds of the update test on GitHub stood still, and nobody knew why). A page that wanted to go and is still there asks again: scripts/pwa/add.sh.
+// The page is loaded again (another child, a restored save, the thumb that pulls the page down) and the browser loses the request: the old page stays, the new one never comes. Chromium does that beside an update:
+// the old worker takes the request and is shut down for the new one in the same tenth of a second (30 Dec 2026, 0.5 to 0.7 s after "installed"; 5 of 252 reloads beside an update on GitHub, 0 of 252 without one). A page that wanted to go and is still there asks again: scripts/pwa/add.sh.
 //   BUILD=<finished site> NEXT=<folder made by next.sh> node scripts/inspect/test-4/reload-in-update.cjs      BARE=1: the page without the repair, to see that the test finds the fault
 const K = require("./kit.cjs"), fs = require("fs"), path = require("path"), NEXT = process.env.NEXT, N = +(process.env.N || 1), WIDTH = +(process.env.WIDTH || 3);
 const program = (root) => /assets\/(quest-[\w-]+\.js)/.exec(fs.readFileSync(path.join(root, "index.html"), "utf8"))[1], here = (p) => p.evaluate(() => document.querySelector("script[type=module]").src.split("/").pop());
@@ -11,7 +11,7 @@ const came = (p, ms) => p.waitForFunction(() => !window.__old && (window.__quest
     const s = K.site("lost" + lost + "x" + late), x = await K.phone(s); await bare(x); await K.put(x, K.entriesOf(1, K.rich(1))); const p = await K.open(x); await K.wait(400); let asked = 0; s.ms = (u) => (u !== "/" ? 0 : ++asked <= lost ? 1e9 : late);
     const t0 = Date.now(); await p.evaluate(() => { window.__old = 1; setTimeout(() => location.reload(), 0); }); const up = await came(p, 60000), ms = Date.now() - t0; say(up && ms <= atMost, what, up ? `the page came after ${(ms / 1000).toFixed(1)} s, asked ${asked} times` : `the page never came, asked ${asked} times`); await x.close(); });
   // 2. In every moment of a real update.
-  for (let i = 0; i < N; i++) for (const [m, w] of [["installing", 0], ["installing", 60], ["installing", 150], ["installing", 300], ["installing", 500], ["installing", 800], ["installed", 0], ["activating", 0], ["activated", 0]]) todo.push(async () => {
+  for (let i = 0; i < N; i++) for (const [m, w] of [["installing", 0], ["installing", 60], ["installing", 150], ["installing", 300], ["installing", 500], ["installing", 800], ["installed", 0], ["installed", 400], ["installed", 700], ["installed", 1000], ["activating", 0], ["activated", 0]]) todo.push(async () => {
     const s = K.site(`${m}${w}x${i}`), x = await K.phone(s, { serviceWorkers: "allow" }); await bare(x);
     await K.put(x, K.entriesOf(1, K.rich(1))); const p = await K.open(x); await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await K.wait(900); await p.reload(); await K.ready(p); await p.waitForFunction(() => navigator.serviceWorker.controller); await K.wait(500);
     s.root = NEXT; const t0 = Date.now();

@@ -21,10 +21,11 @@ if(road)h=h.replace("</head>",'<meta name="palabra-road" content="'+road+'" />\n
 // Keep the digest next to its URL even when rebuilding an existing site.
 h=h.replace(/(?:integrity="sha256-[^"]+" )?((?:src|href)="(\/assets\/[\w.-]+)")/g,
   (all,attr,url)=>integrity[url]?'integrity="'+integrity[url]+'" '+attr:all);
-// Chromium sometimes loses the request for the page while a worker is busy or has just taken over: the old page goes on, the new one never comes, and a child who touched his animal waits for ever (30 Dec 2026,
-// 1 of about 170 reloads right after an update; check: reload-lost). A page that wanted to go and is still here asks again: after 4 s, then with more patience for a slow line.
+// Beside an update Chromium can lose the request for the page: the old worker takes it, is shut down for the new one in the same moment, and nobody ever answers. The old page goes on, and a child who touched his
+// animal waits for ever (30 Dec 2026: 5 of 252 reloads beside an update, 0 of 252 without one; check: reload-lost). So a page that wanted to go and is still here asks again: at once when it gets the new worker,
+// otherwise after 4 s, then with more patience for a slow line.
 h=h.replace(/\s*<script>\/\* A reload the browser has lost[\s\S]*?<\/script>/g,"");
-h=h.replace("</head>",'    <script>/* A reload the browser has lost is asked for again. */{let n=0,t;addEventListener("beforeunload",()=>{clearTimeout(t);t=setTimeout(()=>location.reload(),[4,12,30,60][Math.min(n++,3)]*1e3)});addEventListener("pagehide",()=>clearTimeout(t))}</script>\n  </head>');
+h=h.replace("</head>",'    <script>/* A reload the browser has lost is asked for again. */{let n=0,t=0;const go=()=>location.reload(),stay=()=>{clearTimeout(t);t=0};addEventListener("beforeunload",()=>{stay();t=setTimeout(go,[4,12,30,60][Math.min(n++,3)]*1e3)});addEventListener("pagehide",stay);navigator.serviceWorker?.addEventListener("controllerchange",()=>{if(t&&n<2)go()})}</script>\n  </head>');
 h=h.replace("</head>",'  <link rel="manifest" href="/app.webmanifest" />\n    <script>/* The page keeps its own program at once: if the signal goes before the rest of an update has arrived, what he is playing now still opens. */if("serviceWorker" in navigator)addEventListener("load",()=>{const s=navigator.serviceWorker;s.register("/sw.js").catch(()=>{});if(s.controller)caches.open("shell-@@B").then(c=>document.querySelectorAll("script[src],link[rel=stylesheet]").forEach(t=>c.match(t.src||t.href).then(h=>h||c.add(new Request(t.src||t.href,{integrity:t.integrity}))).catch(()=>{}))).catch(()=>{})})</script>\n  </head>'.replace("@@B",build));fs.writeFileSync(p,h);
 console.log("app: build",build,files.length,"files in the shell");
 N
