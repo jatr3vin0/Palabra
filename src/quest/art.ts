@@ -33,7 +33,7 @@ const MOST = 150e6;
 export function trimArt(): void {
   let n = 0; for (const m of [pics, before]) for (const im of m.values()) if (im) n += im.naturalWidth * im.naturalHeight * 4;
   if (n < MOST) return;
-  before = pics; pics = new Map(); grounds.clear(); farther.clear(); for (const [p, im] of before) if (!im) { before.delete(p); pics.set(p, im); }
+  before = pics; pics = new Map(); dropSheets(); for (const [p, im] of before) if (!im) { before.delete(p); pics.set(p, im); }
 }
 /** How many paintings are on their way right now. */
 export const artComing = (): number => { let n = 0; for (const [p, im] of pics) if (!im && !quiet.has(p)) n++; return n; };
@@ -102,6 +102,8 @@ function keepSheet(all: typeof grounds, key: string, c: HTMLCanvasElement): HTML
   const now = performance.now(); for (const m of [grounds, farther]) for (const [k, v] of m) if (now - v.at > REST) { v.c.width = v.c.height = 0; m.delete(k); }
   all.set(key, { c, at: now }); return c;
 }
+/** Another road begins: the sheets of the last one go at once (an iPhone 7 has 2 GB for everything). */
+export function dropSheets(): void { for (const m of [grounds, farther]) { for (const v of m.values()) v.c.width = v.c.height = 0; m.clear(); } }
 const sheet = (all: typeof grounds, key: string): HTMLCanvasElement | undefined => { const v = all.get(key); if (v) v.at = performance.now(); return v?.c; };
 function groundSheet(name: string): HTMLCanvasElement | null {
   const have = sheet(grounds, name); if (have) return have;
@@ -126,7 +128,7 @@ function farSheet(name: string, far: number): HTMLCanvasElement | null {
   const c = document.createElement("canvas"); c.width = c.height = n; const q = c.getContext("2d")!, w = far === 2 ? n : n / 2; for (let x = 0; x < n; x += w) for (let y = 0; y < n; y += w) q.drawImage(s, x, y, w, w); return keepSheet(farther, key, c);
 }
 /** In the haze the painting is soft: from its near end on half of its dots are enough, later a quarter. */
-const hazy = (name: string): number => { const h = +(name.split("~")[4] ?? 0); return !h ? 1 : h < 0.45 ? 2 : 4; };
+const hazy = (name: string): number => { const h = +(name.split("~")[4] ?? 0); return !h ? 1 : h < 0.25 ? 2 : 4; };
 /** Lays the part u0..u1, v0..v1 of the endless ground through the matrix (a b c d e f): a piece with straight, parallel sides. */
 export function layGround(g: CanvasRenderingContext2D, name: string, a: number, b: number, c: number, d: number, e: number, f: number, u0: number, v0: number, u1: number, v1: number): boolean {
   if (!groundReady(name)) return false; if (!(u1 > u0 && v1 > v0)) return true;

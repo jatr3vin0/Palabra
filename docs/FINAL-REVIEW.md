@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 526 | 506 |
+| FIXED DURING FINAL REVIEW | 527 | 506 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1333** | **1161** |
+| **All** | **1334** | **1161** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 207 | 0 | 206 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 208 | 0 | 207 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **284**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **285**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -158,6 +158,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-72 | Medium | Beside an update nobody saw that something was being loaded, and on a slow line whoever opened the game looked at a dark page for up to ten seconds | sw.js opens the game that is in the phone at once and the newer one only when it is whole; update.js offers it with one button and a bar of real bytes, checks every file and never goes back to an older version; update-page plays it in twelve ways, also on a phone without any room |
 | F-73 | High | The first road moved one picture at a time on the iPhone 7 of the owner's son. Fifteen roads laid their painted ground in 411 to 911 pieces of a pattern for every picture, each piece prepared anew from a painting of 1280 x 1280; every test was green, because none asked how much work one picture is | The ground is laid in plain rows and cuts of one sheet, never with a pattern (art.ts layGround, layRows), for the 40 roads, the floors of the games and the pages; speed.ts draws a little coarser on a phone that still shows too few pictures, and leaves every other phone at full sharpness; speed-roads, speed-games and speed-pages count the work of one picture in all 40 roads, 55 games and the map, speed-belt plays slow and fast phones |
 | F-74 | Medium | With the game open in two windows, a touch on a face of "¿Quién juega?" only loaded the page again while the other window went on saving: nobody could be chosen | The page where a player is chosen no longer counts as out of date (keep.ts, choosing): whoever is chosen is loaded anew anyway; the scenario newwhileopen of w4-players plays it |
+| F-75 | High | Road 18 stood at 20 pictures a second on the iPhone 7 of the owner's son, at full sharpness and at the lightest, while road 1 ran at 47: every strip of the ground got its haze, its colour and its smooth edges in strokes of its own, the walls in slices with a second piece each, and a coloured light lay over the whole picture | Light, haze and colours are mixed into the ground once (art.ts groundIn); what has one colour is painted in one stroke (roadart.ts flushMarks); what will be covered is not painted: road 18 needs a quarter of its shapes and lines; the left bank of road 2, a flat green stripe until now, is painted ground as well. How fast it is on the real phone, its own next photo says |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

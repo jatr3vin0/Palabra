@@ -4,7 +4,7 @@
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
 import { checkedCell, prepareSheet } from "./pictos";
-import { paintedWidth, artPic, drawBg, drawGround, groundIn, groundMean, groundReady, inkOf, layBox, layGround, layRows, SHEET } from "./art";
+import { paintedWidth, artPic, drawBg, drawGround, dropSheets, groundIn, groundMean, groundReady, inkOf, layBox, layGround, layRows, SHEET } from "./art";
 import artJson from "./data/art.json";
 import { isLight } from "./speed";
 import { drawCast } from "./cast";
@@ -73,9 +73,10 @@ export const landOf = (road: number, room = 0): string => room === 99 ? "cave" :
 function back(g: G, w: number, h: number, road: number, room: number, scroll: number, rise: number): boolean {
   const H = h * 1.14; return drawBg(g, landOf(road, room), 0, -(H - h) * (1 - rise), w, H, -scroll);
 }
+let here = -1; // the road that was painted last
 /** The land at the end of a road that runs away from us: its horizon stands on the line `y`. */
 function far(g: G, w: number, y: number, road: number, room: number, scroll: number): boolean {
-  const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false; lots = new Map(); boxes = []; lotG = null; waits = true; // a new picture: from here to `mist` its ground is laid, and nothing but its ground
+  const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false; if (road !== here) { here = road; dropSheets(); } held = null; lots = new Map(); boxes = []; lotG = null; waits = true; // a new picture: from here to `mist` its ground is laid, and nothing but its ground
   const at = HORIZON[road] ?? 0.55, iw = paintedWidth(im), ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
   g.drawImage(im, 0, 0, im.naturalWidth, part, x, y - ih * at * s, W, part * s); return true;
 }
@@ -108,8 +109,13 @@ function flat(name: string, light: string, over = "", much = 0): string {
  * what an old phone cannot do; so they wait, colour by colour, and go onto the glass in one stroke each: when something else would lie over or under them (`clear`), and at the latest when the road paints anything that is no ground.
  */
 type Lot = { col: string; wide: number; p: number[] };
+type Strip = { g: G; road: number; col: string; name: string; a: number; b: number; d: number; h: number; z: number; p: (x: number, d: number) => { x: number; y: number; l: number }; bottom: number; w: number };
+/** The last painted strip waits one moment too: the planks of road 2 lie over a beam that nobody ever sees, row by row. */
+let held: Strip | null = null;
+const letGo = (): void => { const s = held; if (s) { held = null; strip(s); } };
 let lots = new Map<string, Lot & { at: number }>(), lotG: G | null = null, lotM: DOMMatrix | null = null, boxes: number[] = [], waits = false;
-export function flushMarks(): void {
+export function flushMarks(): void { letGo(); paintLots(); }
+function paintLots(): void {
   const g = lotG, all = lots; if (!g || !all.size) return; lots = new Map(); boxes = []; lotG = null; g.save(); g.setTransform(lotM!); g.globalAlpha = 1; g.lineCap = "butt"; g.lineJoin = "miter";
   for (const { col, wide, p } of all.values()) {
     g.beginPath();
@@ -120,10 +126,10 @@ export function flushMarks(): void {
 }
 /** Would the box x0..x1, y0..y1 come to lie over something that still waits and belongs under it? (`mine` = where its own colour stands in the order; -1 = it is painted at once.) What waits is painted first, then. */
 function clear(x0: number, x1: number, y0: number, y1: number, mine: number): void {
-  for (let i = boxes.length - 5, n = 0; i >= 0 && n < 48; i -= 5, n++) if (boxes[i + 4] > mine && boxes[i + 3] - y0 > 1.7 && y1 - boxes[i + 2] > 1.7 && boxes[i + 1] - x0 > 0.5 && x1 - boxes[i] > 0.5) return flushMarks();
+  for (let i = boxes.length - 5, n = 0; i >= 0 && n < 48; i -= 5, n++) if (boxes[i + 4] > mine && boxes[i + 3] - y0 > 1.7 && y1 - boxes[i + 2] > 1.7 && boxes[i + 1] - x0 > 0.5 && x1 - boxes[i] > 0.5) return paintLots();
 }
 function later(g: G, col: string, wide: number, ...p: number[]): void {
-  if (lotG && g !== lotG) flushMarks(); const key = `${col} ${wide}`; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
+  if (lotG && g !== lotG) paintLots(); const key = `${col} ${wide}`; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
   if (lots.size) clear(x0, x1, y0, y1, lots.get(key)?.at ?? lots.size); if (!lots.size) { lotG = g; lotM = g.getTransform(); }
   let l = lots.get(key); if (!l) lots.set(key, (l = { col, wide, p: [], at: lots.size })); for (const v of p) l.p.push(v); boxes.push(x0, x1, y0, y1, l.at);
 }
@@ -133,9 +139,13 @@ const ROW = 2;
 function band(g: G, road: number, col: string, a: number, b: number, d: number, h: number, z: number, p: (x: number, d: number) => { x: number; y: number; l: number }, bottom: number, whole?: number): boolean {
   if (b < a) { [a, b] = [b, a]; whole = whole && -whole; } // (asked from right to left: the left bank of road 2 stayed a flat green stripe)
   const w = whole ?? b - a, [land, own, light] = RUN[road] ?? ["meadow", "earth", ""], says = SAYS.has(col), name = ((w > 0.5 || col === "#456639") && GROUND.get(col)) || (w > 40 ? land : w > 2.2 || says ? own : "");
-  if (!name) { const A = p(a, d), B = p(b, d), C = p(b, d + h), D = p(a, d + h); if (Math.min(A.y, B.y, C.y, D.y) < bottom) later(g, inLight(col, light), 0, A.x, A.y + 1, B.x, B.y + 1, C.x, C.y, D.x, D.y); return true; }
+  if (!name) { letGo(); const A = p(a, d), B = p(b, d), C = p(b, d + h), D = p(a, d + h); if (Math.min(A.y, B.y, C.y, D.y) < bottom) later(g, inLight(col, light), 0, A.x, A.y + 1, B.x, B.y + 1, C.x, C.y, D.x, D.y); return true; }
   if (!waits) flushMarks(); if (!groundReady(name)) { flushMarks(); return false; }
-  const wide = w > 6.6 && w < 9 ? w : 6.6, T = ((w > 40 ? 9 : wide) / SHEET) * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return true;
+  if (held && held.g === g && held.d === d && held.h === h && a <= held.a && b >= held.b) held = null; letGo(); held = { g, road, col, name, a, b, d, h, z, p, bottom, w }; if (!waits) flushMarks(); return true;
+}
+function strip({ g, road, col, name, a, b, d, h, z, p, bottom, w }: Strip): void {
+  const light = RUN[road]?.[2] ?? "", says = SAYS.has(col);
+  const wide = w > 6.6 && w < 9 ? w : 6.6, T = ((w > 40 ? 9 : wide) / SHEET) * 2, y0 = p(a, d).y, y1 = p(a, d + h).y, tilt = p(b, d).y - y0; if (Math.min(y0, y1) + Math.min(0, tilt) > bottom || y0 === y1) return;
   // A colour over the painting: what says something (stop, go), and the snow at dusk (road 28).
   const dusk = road === 27 && w > 2, over = says ? col : dusk ? (w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4") : "", much = says ? 0.6 : dusk ? (w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32) : 0;
   // The road itself is laid in thin strips and columns, each one slanted towards the horizon: in one tall upright piece every joint of the paving was a little staircase, not a straight line.
@@ -145,7 +155,7 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const away = Math.max(0, Math.min(0.92, (e - 9) / 20)), up = A.y > D.y ? 0.8 : -0.8, v = ((z + e) % (SHEET * T)) / T, dv = (f - e) / T;
     // The path reaches a hair under the strip behind it as well: the grass of its own strip showed through the seam as a thin green line across the whole road.
     const back = open ? 0 : up;
-    if (away > 0.84) { later(g, flat(name, light, says ? col : "", 0.5), 0, A.x, A.y + up, B.x, B.y + up, C.x, C.y - back, D.x, D.y - back); continue; } // so far away it is one colour
+    if (away > 0.84 || (w < 2.2 && !says && isLight())) { later(g, flat(name, light, says ? col : "", 0.5), 0, A.x, A.y + up, B.x, B.y + up, C.x, C.y - back, D.x, D.y - back); continue; } // so far away it is one colour (and a narrow bank is, for a slow phone)
     if (lots.size) clear(Math.min(A.x, D.x), Math.max(B.x, C.x), Math.min(A.y, B.y, C.y, D.y), Math.max(A.y, B.y, C.y, D.y), -1);
     const paint = groundIn(name, light, over, much, Math.round(away * 10) / 10); // no flicker of tiny stones far away: they melt into their one colour
     const cols = open || b - a < 1.2 || e > 20 ? 1 : 4, ux = (B.x - A.x + C.x - D.x) / 2 / (b - a), uy = (B.y - A.y + C.y - D.y) / 2 / (b - a), at = open ? 0 : wide / 2;
@@ -162,7 +172,6 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
       layGround(g, paint, ux * T, uy * T, open ? 0 : vx, vy, M.x - ux * T * u - (open ? 0 : vx * v), M.y - uy * T * u - vy * v, (l + at) / T - (j ? more : 0), v - near, (r + at) / T + (j < cols - 1 ? more : 0), v + dv + (open ? 0 : near));
     }
   }
-  if (!waits) flushMarks(); return true;
 }
 /**
  * A HOLE in a road that runs away from us (owner, 26 Dec: "this hole does not look like a hole"). One painter for every road: the wall on the far side seen from the front (broken tiles, earth or stones,
@@ -343,9 +352,8 @@ function slab(g: G, x: number, y: number, w: number, h: number, u: number, road:
   const [ledge, ground, shade] = (room === 99 ? (["platstone", "cave"] as [string, string, string?]) : EARTH[road]) ?? ["platgrass", "earth"], [, top] = CAPS[ledge] ?? [0.2, 0.5];
   if (h > u * 1.6) { // the ground: earth down to the bottom, with the head of the ledge on it
     const T = u * 0.62;
-    if (!drawGround(g, ground, x, y + T * 0.4, w, h - T * 0.4, { size: u * 7, ox: -ox, oy: y })) return false;
+    if (!drawGround(g, groundIn(ground, shade), x, y + T * 0.4, w, h - T * 0.4, { size: u * 7, ox: -ox, oy: y })) return false;
     g.save(); g.beginPath(); g.rect(x, y + T * 0.4, w, h); g.clip();
-    if (shade) { g.globalCompositeOperation = "multiply"; g.fillStyle = shade; g.fillRect(x, y, w, h); g.globalCompositeOperation = "source-over"; }
     const d = g.createLinearGradient(0, y, 0, y + u * 5); d.addColorStop(0, "rgba(12,10,30,.42)"); d.addColorStop(0.16, "rgba(12,10,30,.08)"); d.addColorStop(1, "rgba(12,10,30,.5)"); g.fillStyle = d; g.fillRect(x, y, w, h); g.restore();
     return bar(g, ledge, x - u * 0.06, y - T * 0.08, w + u * 0.12, T, top);
   }
@@ -490,6 +498,6 @@ export function revealProp(g: G, k: string, size: number): boolean {
 }
 const treasure = (road: number, _wave?: number) => "apple fish coin crystal firefly bread feather star shield art:r-drop gem balloon star carrot key grape shield lamp crown dragon fish crystal bread balloon key apple gem moon grape sheep shield feather dove lamp bell butterfly flower heart dove crown".split(" ")[road];
 /** Whatever is no ground comes after everything that still waits (flushMarks): it stands on the ground. */
-const over = <A extends unknown[], R>(f: (...a: A) => R) => (...a: A): R => { if (lots.size) flushMarks(); return f(...a); };
+const over = <A extends unknown[], R>(f: (...a: A) => R) => (...a: A): R => { if (held || lots.size) flushMarks(); return f(...a); };
 export const roadPainter = { treasure, far, band, mist, edge, walled, knows, flush: flushMarks, prop: over(prop), thing: over(thing), back: over(back), slab: over(slab), pool: over(pool), wall: over(wall), solid: over(solid), ladder: over(ladder), jet: over(jet), pit: over(pit), face: over(face), rift: over(rift), shaft: over(shaft), spike: over(spike), lane: over(lane), wave: over(wave), word: over(word) };
 export type RoadPainter = typeof roadPainter;
