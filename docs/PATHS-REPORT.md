@@ -1,45 +1,45 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
-| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
-| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
-| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
-| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
-| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
-| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | 1c93d5c1 | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
+| 01 El Campo del Evangelista | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | ✓ | ✓ | ✓ | e01588cc | 5·5·3·6·7·6 | 8·9·8·8·8·8 | 24/24 |
+| 04 El Monte Sinaí | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 8·9·8·8·8·8 | 24/24 |
+| 05 La Puerta Estrecha | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 06 La Casa del Intérprete | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
+| 07 La Sala del Polvo | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·6·6 | 9·9·8·9·8·8 | 23/25 |
+| 10 El Baño del Jardín | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
+| 13 La Cruz | ✓ | ✓ | ✓ | ✓ | e01588cc | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 15 La Colina Dificultad | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
+| 16 El Cenador de la Colina | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
+| 19 El Palacio Hermoso | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
+| 20 El Valle de la Humillación | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
+| 23 La Posada de Gayo | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
+| 26 La Casa de Mnasón | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·6·7·5 | 9·9·8·9·8·8 | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
+| 28 El Pilar de Sal | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
+| 29 El Río de Dios | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 30 El Prado del Atajo | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 32 Los Montes Deleitables | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
+| 33 El Precipicio del Error | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
+| 36 La Tierra Encantada | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
+| 39 El Río de la Muerte | ✓ | ✓ | ✓ | ✓ | e01588cc | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
+| 40 La Ciudad Celestial | ✓ | ✓ | ✓ | ✓ | e01588cc | 4·2·3·6·6·4 | 9·9·8·9·9·8 | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paintings / tasks is the original asset count. Round one covers shared choices. Round two covers design, changes, both films and the twelve-question review. Round three covers touch journeys. Round four covers the comparison and fixes. A tick records the pass through a round, not child testing.
 
@@ -47,7 +47,7 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
-## Playable words and objectives · 27 December · fb80dda1
+## Playable words and objectives · 27 December · 3cc27515
 
 On Mount Sinai the clock ran while the red plate was several screens away. After a timeout the guide was offscreen in the other direction. Reproduced both missing cues. Pause beside the guide, run left to the red plate, then start the climb. Timed moves now show a pulsing direction, the destination and time remaining. Other stalled moves get help after five seconds. The arrows never pick a Spanish answer.
 
@@ -89,13 +89,13 @@ The Sinai phone photos exposed two separate faults. With no input, the live game
 - On all 25 side roads, let go to stop walking. Jump momentum and rides are physical, and the 15 rear-view roads keep their steering. A direction held into a question cannot choose, and holding an answer cannot walk or choose again. A question waits for landing. When space is tight the floor moves with the hero.
 - The gold trail above a jump and the moving coins leading to the bag were scenery. Removed both. Loose coins are real pickups in small groups. After five seconds without progress a dotted blue arrow shows the way to the takeoff or the jump. Hand and danger cues still work.
 - A one-sided brake broke the two-jump challenges. The first Chromium sweep exited 1, and an initial source replay stopped on road 8. Slow only while steering toward the jump. Recorded roads 8, 9, 13, 29, 33 and 34 again with their existing players. The browser inspector now rejects an exhausted recording even if no drawing error was reported.
-- At `4803f2ee`, `road-manual.cjs` passed 50/50 in Chromium and 50/50 in WebKit, including held controls through a jump and two word choices on Sinai. The new source test also walks, releases and reverses on every side road. Tests that relied on automatic walking now explicitly hold a direction during jumps and hand actions.
+- At `570419d6`, `road-manual.cjs` passed 50/50 in Chromium and 50/50 in WebKit, including held controls through a jump and two word choices on Sinai. The new source test also walks, releases and reverses on every side road. Tests that relied on automatic walking now explicitly hold a direction during jumps and hand actions.
 - Final results including reruns, exit 0. All 976 steps completed in order, 92 plain and equipped test runs passed, and 80 treasure hunts covered partial exit and re-entry. Full replays finished 80/80 in Chromium and 50/50 side-view runs in WebKit. No detected cuts, old figures, blank signs, unseen actions or hero overlap with the top bar. Recordings test completion, not how easily a child finds the way.
 - The Wi-Fi preview matches the rebuilt game. WebKit loaded the 40-link menu and opened roads 1, 20 and 40. On road 4 at 338 × 582, the hero stayed at 3.44 after the whistle through the delayed hint, word and rotation to 741 × 323. Physical iPhone play is unverified. Type check exited 2 with the same eight server errors as before (serve.ts and vercel-entry.ts).
 
 ## Phone audit · 27 December
 
-Built the two branches from fresh local clones at `0cc557a7` and `5cf851fd`. The rebuilt road bundle matched. See “Phone follow-up” above Bugs for the speaker, key room and review changes.
+Built the two branches from fresh local clones at `bc3c6e61` and `5cf851fd`. The rebuilt road bundle matched. See “Phone follow-up” above Bugs for the speaker, key room and review changes.
 
 | Check | Result |
 |---|---|
@@ -109,7 +109,7 @@ Built the two branches from fresh local clones at `0cc557a7` and `5cf851fd`. The
 
 ## Earlier clean replay · 27 December
 
-Built e0502d6e and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed. The sweep exited 1 for the two random wins. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
+Built 6fc47f9b and b65fe19b from new local clones. Rebuilding produced the same game file. The static build allowed missing voice as instructed. Chromium and WebKit both ran every road upright and sideways. 798 of 800 commands passed. The sweep exited 1 for the two random wins. All 160 full runs finished without a flagged cut, hidden hero, empty sign or missing action. All 480 wild runs passed.
 
 - Listening and matching won 480/480. Always left lost 480/480. Always right lost 480/480. Random lost 478/480. The two failures were 08 Chromium and 30 WebKit, both landscape, seed 1. Both scored eight of ten, including all four landings, and finished with one heart. Lucky correct inputs are indistinguishable from knowing the words. Kept both failures.
 - All 160 timing runs and 160 complete films passed. I compared both orientations in the Chromium film sheets and checked the timing logs in both browsers. The films run 180.84–191.93 seconds, with speech for 4–9% of that time. They contain 2,560 decisions and 1,280 play intervals. No overlapping speech or dropped word was logged. The minimum measured time from the end of a word to contact was 825 ms. The tests used browser clip durations. No physical iPhone listening or child retention study.
@@ -204,7 +204,7 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 
 ## Earlier check before the action rhythm
 
-Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in da02746e passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
+Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves and actual clip lengths gave 72/80 clean runs after the double-jump change. Four opening calls crossed an action boundary. The longer approaches and earlier candle cue in 5b974ce9 passed 8/8 reruns with 8/8 touch checks. Combined, 80/80 timed runs, 207.57–234.76 seconds, 23–32% speech, 1,952 sign decisions and 2,592 tunnel decisions. The app build passed with missing voice allowed. The 92 source checks passed before that last timing adjustment. Real speaker clarity and next-day learning still need people.
 
 ### Independent review · codex-join and codex-engine
 
@@ -213,7 +213,7 @@ The timing change supersedes the counts below. The opening roof sentence and oth
 - B1 fixed. Reproduced on *leche* at 19.70 s on Road 1. Present only once the signs are ready. A first try gives the correction and schedules recall without a grade, shield, heart or refill change. Applies to new tunnel words too. In the rerun the practice miss was free and the later *leche* answer counted. *Vende* also kept three hearts on its first miss, lost one on review and showed the correction on the last heart.
 - Spelling mismatch already gone in this build. The road form is kept for the voice and the canonical ID for both presentation and grading. The dictionary comparison now finds 120 differences including *fútbol*. In-memory link and store check with road-words passed all 976 presentations, 976 safe tries and 1,952 scored outcomes. A pending refresher at stage zero is taught safely. Road outcomes now pass the engine’s two-choice credit.
 - B4 fixed. Deliberately dropped below *camino*. The old arrow pointed up at the flag. The new one points left above the thumb, then rings and rising coins show where to jump. The camera and controls share that step. The object order waits. Two rings count down partner jumps. Recovery tests from below passed on 04, 07, 31, 33 and 34, as did their five landscape learner runs.
-- Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in 2a7cba99. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
+- Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in d5a5f5a4. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
 - Last three and B2 fixed. Reproduced the waiting coins. Compare canonical IDs, retain blocked questions for a later section and choose a ready word after every landing. The landscape learner heard *mucho gusto* at one gate only, with no six-second cue gaps. All four shared roads passed both hearing and matching checks.
 
 - B3 fixed. The broken replay no longer lost three hearts, but forcing a splash returned the player to x=45.58 at the lake edge. Step a stride inland on the same floor, retain the bucket and hold until a jump or turn. The bank test holds forward for 450 ticks, charges once and jumps again.

@@ -120,6 +120,6 @@ B178	F-52	The silent u of que, qui, gue, gui was said ("quién" with a u)	voice	
 B179	F-53	One letter of a recording was said as quite another one ("flonero" for "florero")	voice	found in the search after B178, 30 Dec 2026
 B180	F-54	A brother who picked up the phone played on in somebody else's game: one player was never asked who plays, and nobody had a name	names	owner, 30 Dec 2026
 B181	F-55	An erased player lost the way to his own copies when others played on the phone	players names	found while building the start page, 30 Dec 2026
-B182	F-56	With six big games on one phone the last answer of whoever was playing was lost when the game ended suddenly	six-full	red on the build before, 30 Dec 2026; the slow store: 2 of 2 on the build of ad4307a51
+B182	F-56	With six big games on one phone the last answer of whoever was playing was lost when the game ended suddenly	six-full	red on the build before, 30 Dec 2026; the slow store: 2 of 2 on the build of 676dbda12
 B183	F-57	The smith's show counted painted pictures: 32 seconds without a way out on a very slow phone	slow-show way-out	red on the build before, 30 Dec 2026
-B184	F-58	Only opening a second window took the game away from the window he was playing in (full store)	rewards-pages	red on dfa3b07c7, twice, 30 Dec 2026
+B184	F-58	Only opening a second window took the game away from the window he was playing in (full store)	rewards-pages	red on 65a3fe81f, twice, 30 Dec 2026

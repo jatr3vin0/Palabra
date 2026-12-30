@@ -1,8 +1,8 @@
 # Confirmation records
 
-The Linux production build used `bash scripts/build-static.sh` from f476d4a7385489dc9d403129e06a1b20878fbb4d. The word check had zero problems. The build contained 14,855 files. Vite warned about large chunks. The 4.8 MB main script and 1.08 MB road chunk remain a cold-load cost. No compression or bundling changes were made to the delivered game.
+The Linux production build used `bash scripts/build-static.sh` from 10115313914ba55d9ea38d6547c453629edf499b. The word check had zero problems. The build contained 14,855 files. Vite warned about large chunks. The 4.8 MB main script and 1.08 MB road chunk remain a cold-load cost. No compression or bundling changes were made to the delivered game.
 
-The page, worker, CSS and main program from port 8217 matched the output files byte for byte. The HTML and worker both named a86f251abc. The final fixture-only revision 74ce9d91ff203be0294f6d3753a3aa7fd382bcc2 used that same build. Both quality runs were fresh, with no cached passing results, no second tries and no modified source or site during execution.
+The page, worker, CSS and main program from port 8217 matched the output files byte for byte. The HTML and worker both named a86f251abc. The final fixture-only revision 0d964d2aa7f1fd08811bfeac3a7b7bf21d86febe used that same build. Both quality runs were fresh, with no cached passing results, no second tries and no modified source or site during execution.
 
 | Build component | Value |
 |---|---|
@@ -44,7 +44,7 @@ The first column of figures is the 22-check final run and the second is the targ
 | independent-reward | 2 | - |
 | independent-delivery | 9 | - |
 
-`npm run check:quick -- --plan` selected 11 checks against the immediately previous test-only change. With `--since c52b60ef` it selected 158, including all 55 games. FULL and DEEP planned 315 and 326. The plans are selection checks only. Release coverage remains with Claude.
+`npm run check:quick -- --plan` selected 11 checks against the immediately previous test-only change. With `--since 23ab7e69` it selected 158, including all 55 games. FULL and DEEP planned 315 and 326. The plans are selection checks only. Release coverage remains with Claude.
 
 ## Fresh browser contexts
 

@@ -5,7 +5,7 @@ The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its pro
 <!-- head -->
 **Recommendation: READY WITH KNOWN LIMITATIONS.** Ready for the owner's own playtest now. No open problem is known that loses progress, teaches something false or blocks the way. The limits stand in section 6; the biggest is that no real child, no native speaker and no real iPhone has tried this version.
 
-**The version:** `cdb3680cf` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`af6d5d3e2`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
+**The version:** `e89a43140` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`ad89b1610`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
 
 **In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 1 (looks only). Open pictures: 239, none of them false. Open recordings: 0.
 <!-- /head -->
@@ -53,17 +53,17 @@ A verdict means:
 | Part | Branch and commit | What it brought |
 |---|---|---|
 | Before | `path-link` `cb5114313fc8811db2dae185b7e0b58c53b890fd` | The game of 28 December: 55 games, 41 stops, 5,010 words, worker 5's 430 word faults already repaired |
-| Worker 1 | `codex-test-1` `29023fe168cbd3e5dd8226de5af5e968b0dc5feb` | Every picture graded without its word; meanings, orders, exams; what may count as "learned"; four levels nobody could reach |
-| Worker 2 | `codex-test-2` `0911e8371507e06304b09331dad8fa84e367b9e8` | The 55 games in the hand: nothing under the thumb buttons, notices never over an answer, clearer goals in eleven games |
-| Worker 3 | `codex-test-3` `eaab8ba424134662a9cdffd9bdf10a7eaea875b3` | The 40 roads and all pages as seen on small, large and sideways phones |
+| Worker 1 | `codex-test-1` `167635ec882be4d0013de285e1bd41aecca4e5d4` | Every picture graded without its word; meanings, orders, exams; what may count as "learned"; four levels nobody could reach |
+| Worker 2 | `codex-test-2` `78f7e4dc419414697dff801c740d96cf9811d987` | The 55 games in the hand: nothing under the thumb buttons, notices never over an answer, clearer goals in eleven games |
+| Worker 3 | `codex-test-3` `01f6968ba732c2ea831557c7904bd20138c51833` | The 40 roads and all pages as seen on small, large and sideways phones |
 | Worker 4A | `codex-test-4` `823adbbf9cfaa7ab9bd541693921d932a737ab5b` | The save, several children, clock, signal, updates; and eleven old checks that said "all right" when it was not |
-| Worker 4B | `codex-test-4b` `1a04954dfec8f4454c68b19ff80f2120f39f2dfc` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
-| Worker 5 | reports on `codex-repair-reports` `f97c62723aa5bf11813c9972a8b323ede11c7613` | 430 faults in words, meanings, sentences and pictures |
-| Codex A (five passes) | `codex-independent-A` `9e74bb742087580f21215027a679644f6e752095` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase; the safety copy a parent agrees to is the one that comes back; a road opens after three lost downloads. The fifth pass was attacked independently before it was joined: `docs/final-review/A-FIFTH-PASS.md` |
-| Codex B | `codex-learning-repairs` `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
-| The 40 roads | `path-doors` `d043dc69d1af55f14393c6a8424412f42eacaece` | Source of the roads; built into the joined game |
+| Worker 4B | `codex-test-4b` `bea00342b454743bd7e6ecaa8342efea8a114703` | Rewards, collections, exams and restoring a save never pay twice and never teach falsely |
+| Worker 5 | reports on `codex-repair-reports` `670ed2b28eaa40e37a9a2f104ca9884150c6f870` | 430 faults in words, meanings, sentences and pictures |
+| Codex A (five passes) | `codex-independent-A` `1ee608ad8570002789921c07a3ece88bb71d2136` | Saves that survive a second window, a full phone and an interrupted restore; an offline game that no error page can break; announcements that do not follow into the next page; a stricter test system; no choice of a child can undo another window's purchase; the safety copy a parent agrees to is the one that comes back; a road opens after three lost downloads. The fifth pass was attacked independently before it was joined: `docs/final-review/A-FIFTH-PASS.md` |
+| Codex B | `codex-learning-repairs` `c16b8514e80860df5e0aa80cf22fc92668bc31a2` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
+| The 40 roads | `path-doors` `c2b1bd78ceb8132bf495ca942e7a0ed994499930` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. In the morning of 30 December the version `af6d5d3e2` was joined to `master` on the order of the owner; what came after it is not there yet.
+All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. In the morning of 30 December the version `ad89b1610` was joined to `master` on the order of the owner; what came after it is not there yet.
 
 ### The points that needed care
 
@@ -178,13 +178,13 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-The result for `cdb3680cf`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52716310033
+The result for `e89a43140`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52716310033
 
 | Part | Result |
 |---|---|
 | Everything that must be green before a release (`full`) | **361 of 361 checks green** |
-| The older programs and wild fingers of `deep`, on `f146fd144` (run 52684777624) | 8 of 8 green |
-| The year of a family on `f146fd144`: phone B (6 and 14) and phone C (8) | green, 73 of 73 five-day steps each |
+| The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
+| The year of a family on `c804d6afc`: phone B (6 and 14) and phone C (8) | green, 73 of 73 five-day steps each |
 | The year of phone A (5 and an adult) | <!-- year -->still running when this was written. On 29 December, on an earlier version, all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
 
 The family year was played BEFORE the names, the safer saving, the show of the smith and the last 115 recordings. The long use of the new saving is covered by a test of its own (`six-full`: six players with years of progress in a full phone, 28 cases in both engines), not by a second year.

@@ -110,11 +110,11 @@ PREVIOUSLY OBSERVED CHECKPOINTS
 
 These are minimum reference points, NOT final versions:
 
-Worker 1: 29023fe1
-Worker 2: 2a5bf176
-Worker 3: eaab8ba4
+Worker 1: 167635ec
+Worker 2: 77035b1f
+Worker 3: 01f6968b
 Worker 4A: 823adbbf
-Worker 4B: 1a04954d
+Worker 4B: bea00342
 Your December 29 corrections: ff6a86f6
 
 Fetch and use the latest available versions, including any newer commits.
@@ -609,10 +609,10 @@ Codex A and B are independently investigating and implementing additional improv
 >
 > Repository: https://github.com/jatr3vin0/Palabra
 > Branch: codex-independent-A
-> Final commit: 9e74bb74
+> Final commit: 1ee608ad
 > Report: docs/ENGINEERING-A.md
 >
-> Review the changes since 589442bd, including production repairs, regression tests and supporting evidence. Challenge the assumptions, reproduce critical scenarios independently and look for remaining defects, regressions or false-positive test results.
+> Review the changes since e9504141, including production repairs, regression tests and supporting evidence. Challenge the assumptions, reproduce critical scenarios independently and look for remaining defects, regressions or false-positive test results.
 >
 > Pay particular attention to saved progress, backup restoration, interrupted downloads, offline updates and testing integrity.
 >

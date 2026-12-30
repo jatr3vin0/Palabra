@@ -1,5 +1,5 @@
 severity	id	text	concern	needed	original	status
-High	derecha	derecha	Clipped final vowel	Retain complete final a	public/voice-clips/narrator/0e83d088ac11d27e7772c8ca08f4f152909756fa.mp3	FIXED • 26c8be5e via public/voice-clips/narrator/3fe2ae95971b98a71fb19f0538850065f13ad319.mp3
+High	derecha	derecha	Clipped final vowel	Retain complete final a	public/voice-clips/narrator/0e83d088ac11d27e7772c8ca08f4f152909756fa.mp3	FIXED • 2f212f22 via public/voice-clips/narrator/3fe2ae95971b98a71fb19f0538850065f13ad319.mp3
 High	cosecha	cosecha	Clipped final vowel	Retain complete final a	public/voice-clips/narrator/d95dcd75e6ee6be04f90482f7b46b33f0c88026c.mp3	OPEN
 High	capucha	capucha	Clipped final vowel	Retain complete final a	public/voice-clips/narrator/21e0e3a8cdd6cc808d02693cab063b371f37f7e7.mp3	OPEN
 High	catorce	catorce	Clipped final vowel	Retain complete final e	public/voice-clips/narrator/eaf753d533c4026032bae5aa60f033f138161f05.mp3	OPEN
@@ -24,7 +24,7 @@ Medium	A1-30	Ana … temprano.	Gap at risk, confirm by ear	Verify consistent qui
 Medium	A1-36	… amigos están aquí.	Suspect gap	Verify consistent quiet pause at …, no extra vowel	public/voice-clips/narrator/ddf4caf47f173c2ddf7b82fe6de083b06540b42a.mp3	OPEN
 Medium	A1-43	Ayer David … a Dios.	Gap at risk, confirm by ear	Verify consistent quiet pause at …, no extra vowel	public/voice-clips/narrator/9135b2e6156c34acb596f24b926ac424cd06a141.mp3	OPEN
 Medium	A1-48	Tú … al agua hoy.	Gap at risk, confirm by ear	Verify consistent quiet pause at …, no extra vowel	public/voice-clips/narrator/24c66b64b2dfd646b023bcc02f72568be7d7bd16.mp3	OPEN
-Medium	A0-27	Toca el plato.	Unclear opening	Restore Toca with complete onset and ending	public/voice-clips/narrator/117e005f8f31e71e7917a00606040ade489ef880.mp3	FIXED • 26c8be5e via public/voice-clips/narrator/068451e7805d1819eaa25adf792079a4d5237bd5.mp3
+Medium	A0-27	Toca el plato.	Unclear opening	Restore Toca with complete onset and ending	public/voice-clips/narrator/117e005f8f31e71e7917a00606040ade489ef880.mp3	FIXED • 2f212f22 via public/voice-clips/narrator/068451e7805d1819eaa25adf792079a4d5237bd5.mp3
 Medium	A2-20	Tenemos que ser positivos.	Unclear opening	Restore Tenemos with complete onset and ending	public/voice-clips/narrator/dc7e9d5acc54a2f0f82e38e7c4162ddd17678a31.mp3	OPEN
 Medium	B2-7	Tenemos hormigas en la cocina.	Unclear opening	Restore Tenemos with complete onset and ending	public/voice-clips/narrator/6db70bb709e323572a158819ac922e4ac3a15bd2.mp3	OPEN
 Medium	B1-36	Lleva una camisa blanca de algodón.	Unclear opening	Restore Lleva with complete onset and ending	public/voice-clips/narrator/13b231acc36a9b913b22278b0438110761980c03.mp3	OPEN

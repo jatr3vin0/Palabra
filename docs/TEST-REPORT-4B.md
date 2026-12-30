@@ -213,7 +213,7 @@ Five permanent testing improvements, in priority order
 
 ## SECOND INDEPENDENT INVESTIGATION
 
-Started 2026-12-29 06:01:55 UTC from d1329b19c9e68902fc3b43b926038d1e614b9397. Same production code cb5114313fc8811db2dae185b7e0b58c53b890fd and local build on 8215. See [second assignment](../scripts/inspect/test-4b/JOB-2.md) and [new evidence](test-evidence-4b/second/). All profiles are disposable. All browser evidence below is from Linux Playwright with touch emulation. The launch helpers check the served application bundle against disk.
+Started 2026-12-29 06:01:55 UTC from 7afba36624c109896498384136b8023616333503. Same production code cb5114313fc8811db2dae185b7e0b58c53b890fd and local build on 8215. See [second assignment](../scripts/inspect/test-4b/JOB-2.md) and [new evidence](test-evidence-4b/second/). All profiles are disposable. All browser evidence below is from Linux Playwright with touch emulation. The launch helpers check the served application bundle against disk.
 
 ### Browser challenge
 
@@ -509,7 +509,7 @@ rollback.json. Give a synthetic player 96 cards and 81, 83 or 84 coins. Restore 
 
 ## REPAIR VERIFICATION
 
-The preceding report and raw baseline evidence are historical. Baseline closeout 5699ea27. No merge of other workers' production changes. Code through 9f942bd5. See the [central handoff](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-4b/REPORT.md), [replay commands](../scripts/inspect/test-4b/README.md#repair-verification) and [reduced traces](test-evidence-4b/repair/results.json). Tested in Linux Playwright Chromium and WebKit using disposable profiles. No physical device verification.
+The preceding report and raw baseline evidence are historical. Baseline closeout 605e2330. No merge of other workers' production changes. Code through 6ec7e38d. See the [central handoff](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-4b/REPORT.md), [replay commands](../scripts/inspect/test-4b/README.md#repair-verification) and [reduced traces](test-evidence-4b/repair/results.json). Tested in Linux Playwright Chromium and WebKit using disposable profiles. No physical device verification.
 
 | Findings | Verification on this branch |
 |---|---|

@@ -1,6 +1,6 @@
 # Independent play review of the 40 paths
 
-Tested **ee4333e5aee967da1415b2b2a6868e73dc6d2100**. This joins e60eca83 and 8db78d08. The incoming 98 files match the paths branch byte for byte and nothing else changed in the merge. All 40 opened with a live state. The Mac preview on port 8169 serves the joined static build. The separate source checkout 4daaf81b supplied inspector inputs, including the recorded controls. It supplied no game code to the preview.
+Tested **ee4333e5aee967da1415b2b2a6868e73dc6d2100**. This joins e60eca83 and 8db78d08. The incoming 98 files match the paths branch byte for byte and nothing else changed in the merge. All 40 opened with a live state. The Mac preview on port 8169 serves the joined static build. The separate source checkout 3e643cb7 supplied inspector inputs, including the recorded controls. It supplied no game code to the preview.
 
 ## Repair order
 

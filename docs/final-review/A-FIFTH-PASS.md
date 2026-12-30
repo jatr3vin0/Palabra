@@ -1,7 +1,7 @@
 # Independent review of Codex A's fifth pass (29 Dec 2026)
 
-Reviewed: `codex-independent-A`, `9e74bb74`, all changes since `589442bd` (report: `docs/ENGINEERING-A.md`). Reviewer: Claude, who had not written any of it.
-Method: read the whole difference; put down in writing what could be wrong; then attack it with new scenarios that use **none** of A's own tests, on the joined program and, as a control, on the program before A's repairs (`589442bd`). A test that is green on both proves nothing.
+Reviewed: `codex-independent-A`, `1ee608ad`, all changes since `e9504141` (report: `docs/ENGINEERING-A.md`). Reviewer: Claude, who had not written any of it.
+Method: read the whole difference; put down in writing what could be wrong; then attack it with new scenarios that use **none** of A's own tests, on the joined program and, as a control, on the program before A's repairs (`e9504141`). A test that is green on both proves nothing.
 
 ## Verdict
 

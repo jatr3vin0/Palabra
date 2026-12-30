@@ -21,7 +21,7 @@ def win(stem):
 shared=subprocess.run(['bun','scripts/inspect/test-4b/repair/integration.mts'],capture_output=True,text=True)
 gates=[s.split(' AssertionError')[0] for s in shared.stderr.splitlines() if ' AssertionError' in s]
 assert len(gates)+shared.stdout.count('verified')==18
-out=dict(baseline='5699ea27',production=subprocess.check_output(['git','log','-1','--format=%H','--','src/quest'],text=True).strip(),checks=checks,
+out=dict(baseline='605e2330',production=subprocess.check_output(['git','log','-1','--format=%H','--','src/quest'],text=True).strip(),checks=checks,
  unmetReceiptChecks=gates,
  victories={s:list(win(s)) for s in ['settle','settleWide','end']},
  returned=keep('returns','age view seed words presented cold'),

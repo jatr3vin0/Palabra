@@ -56,7 +56,7 @@ for key,word in [('A0-27','Toca'),('A2-20','Tenemos'),('B2-7','Tenemos'),('B1-36
  flag(key,'Unclear opening','Restore '+word+' with complete onset and ending')
 for r in done.values():
  if r[1] in ['derecha','A0-27']:
-  r[6]='FIXED • 26c8be5e via public/voice-clips/'+m['narrator']['¡Derecha!' if r[1]=='derecha' else 'Recoge el plato.']
+  r[6]='FIXED • 2f212f22 via public/voice-clips/'+m['narrator']['¡Derecha!' if r[1]=='derecha' else 'Recoge el plato.']
 with (dest/'audio.tsv').open('w') as f:
  print('severity','id','text','concern','needed','original','status',sep='\t',file=f)
  for r in done.values():print(*r,sep='\t',file=f)

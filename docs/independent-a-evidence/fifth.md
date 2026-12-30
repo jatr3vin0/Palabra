@@ -1,6 +1,6 @@
 # Fifth engineering pass | Evidence for review
 
-The [current handoff](../ENGINEERING-A.md) gives the exact revisions and application order. This investigation began with the integrated game at `589442bd`. The starting build was `4050181fd9`. I used port 8217, synthetic players, separate browser storage and disposable copies for the deliberate defects. No customer profile, approval or recording was changed.
+The [current handoff](../ENGINEERING-A.md) gives the exact revisions and application order. This investigation began with the integrated game at `e9504141`. The starting build was `4050181fd9`. I used port 8217, synthetic players, separate browser storage and disposable copies for the deliberate defects. No customer profile, approval or recording was changed.
 
 ## Parent backup and import
 

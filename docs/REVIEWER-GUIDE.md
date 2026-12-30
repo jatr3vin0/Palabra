@@ -7,9 +7,9 @@ Everything needed to check this work without me. Written for somebody who has ne
 | | |
 |---|---|
 | Repository | https://github.com/jatr3vin0/Palabra |
-| Branch | `palabra-final-review`; `master` holds the version of the morning of 30 December (`af6d5d3e2`) until the owner says his word again |
-| Exact version | the head of `palabra-final-review`. The game in it is byte for byte the one of `cdb3680cf`; after it only documents were changed |
-| Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52716310033 (`cdb3680cf`, 8 computers; the family year was played on `f146fd144`: https://github.com/jatr3vin0/Palabra/actions/runs/52684777624; see `docs/FINAL-REVIEW.md`, section 5) |
+| Branch | `palabra-final-review`; `master` holds the version of the morning of 30 December (`ad89b1610`) until the owner says his word again |
+| Exact version | the head of `palabra-final-review`. The game in it is byte for byte the one of `e89a43140`; after it only documents were changed |
+| Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52716310033 (`e89a43140`, 8 computers; the family year was played on `c804d6afc`: https://github.com/jatr3vin0/Palabra/actions/runs/52684777624; see `docs/FINAL-REVIEW.md`, section 5) |
 | What it is | A free game that teaches Spanish to English-speaking families: 55 small games, 40 roads, 41 stops, 5,010 words, 13,242 recordings. TypeScript, React, canvas; plays in the browser of a phone, also without signal |
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
@@ -19,12 +19,12 @@ The names of the players, the safer saving and 115 new recordings (30 December) 
 Three comparisons:
 
 ```
-git diff 589442bd5 cdb3680cf -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (59 files, about 610 new lines; the newest part: git diff f146fd144 cdb3680cf -- src, names and saving)
-git diff cb5114313 cdb3680cf -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
-git log --first-parent --oneline cb5114313..cdb3680cf   in the order in which it happened
+git diff e95041412 e89a43140 -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (59 files, about 610 new lines; the newest part: git diff c804d6afc e89a43140 -- src, names and saving)
+git diff cb5114313 e89a43140 -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
+git log --first-parent --oneline cb5114313..e89a43140   in the order in which it happened
 ```
 
-`589442bd5` is the last version Codex A looked at. A's own fifth pass (`9e74bb742`) is contained in the first comparison; my review of it is `docs/final-review/A-FIFTH-PASS.md`.
+`e95041412` is the last version Codex A looked at. A's own fifth pass (`1ee608ad8`) is contained in the first comparison; my review of it is `docs/final-review/A-FIFTH-PASS.md`.
 
 ## 2. What I changed after everybody else had stopped looking
 
@@ -107,12 +107,12 @@ One line for each finding: number, weight (High = teaches something false, loses
 
 ```
 You are the independent reviewer of Palabra, a free game that teaches Spanish to families.
-Repository: https://github.com/jatr3vin0/Palabra   Branch: palabra-final-review   Program checked as: cdb3680cf
+Repository: https://github.com/jatr3vin0/Palabra   Branch: palabra-final-review   Program checked as: e89a43140
 Read docs/REVIEWER-GUIDE.md first; it tells you what was changed, how to run everything and where the author trusts the work least.
 
 Your job is to prove the author wrong. Do not repeat the author's tests and call that a review: use them only to learn how the game is started. Write your own.
 
-1. Read `git diff 589442bd5 HEAD -- src scripts/pwa` line by line. Nobody but the author has reviewed it.
+1. Read `git diff e95041412 HEAD -- src scripts/pwa` line by line. Nobody but the author has reviewed it.
 2. Play the first 30 minutes as a child who knows no Spanish, upright and sideways, on 375x667 and 430x932. Make mistakes on purpose. Then try to win without reading or listening.
 3. Attack the save: close the app at bad moments, two windows, a full phone, six players on one phone, going back to an older copy, no signal, an update in the middle.
 4. Attack the test system: put ten real faults into a copy of the game and see whether `npm run check:full` finds them. Look for checks that can be green without having checked anything.

@@ -1,6 +1,6 @@
 # Third engineering round
 
-The request for one additional review came after the two original rounds. The [review and exact integration steps](../ENGINEERING-A.md) identify the four commits. I used synthetic profiles, disposable origins, Chromium and WebKit, and a static production site on 127.0.0.1 port 8217. All fault injection was limited to fixtures. The comparison starts at `53425c909887c083ffb4589a19475b22138b748a`. The final code and test revision is `6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d`.
+The request for one additional review came after the two original rounds. The [review and exact integration steps](../ENGINEERING-A.md) identify the four commits. I used synthetic profiles, disposable origins, Chromium and WebKit, and a static production site on 127.0.0.1 port 8217. All fault injection was limited to fixtures. The comparison starts at `ffae59a4ca52a8562902c7fec85002fd5ce0012d`. The final code and test revision is `455bbfb7a0349684c6ddc9c5cd6018c04d71ee5b`.
 
 ## Progress and profile boundaries
 
@@ -58,9 +58,9 @@ The independent first sample of the revised program ended with a 33 ms p95 and a
 
 ## Confirmation and overlap
 
-* At `d25803fe` the targeted runner passed 19/19 in 203 seconds. The recording retry above triggered the last inspector correction. It covered the independent checks, actual journeys, reward accounting, Worker 2 armor feedback and notices, type and save checks.
-* At `6df9fa51` the final targeted runner passed 10/10 in 59 seconds without a retry. Both browsers ran. The production files were unchanged after `653cad47`. [The compact run record](round3-checks.tsv) lists the two selections, case counts and retry.
-* Claude's integration moved from `f8a0b7df` to `255da7dd` during this review. None of the four production files had an overlapping change. Codex B's completed version `c81f7a1c` was in the latter. I applied the production changes and adapted quality proposal to a disposable archive, built it and type-checked it. Build `5bd0f11e96` had 14,857 files and all eight served-file comparisons passed. The first comparison passed 79 assertions across handoff, storage, updates and reports. After the last inspector correction the reports, recording and update fixtures passed 33 assertions on that copy. These counts overlap. A separate clean Git index reproduced all 15 resulting files exactly using the report instructions.
+* At `c1fb5c65` the targeted runner passed 19/19 in 203 seconds. The recording retry above triggered the last inspector correction. It covered the independent checks, actual journeys, reward accounting, Worker 2 armor feedback and notices, type and save checks.
+* At `455bbfb7` the final targeted runner passed 10/10 in 59 seconds without a retry. Both browsers ran. The production files were unchanged after `ca3cd79d`. [The compact run record](round3-checks.tsv) lists the two selections, case counts and retry.
+* Claude's integration moved from `2a314184` to `168d1d5d` during this review. None of the four production files had an overlapping change. Codex B's completed version `b2fe885f` was in the latter. I applied the production changes and adapted quality proposal to a disposable archive, built it and type-checked it. Build `5bd0f11e96` had 14,857 files and all eight served-file comparisons passed. The first comparison passed 79 assertions across handoff, storage, updates and reports. After the last inspector correction the reports, recording and update fixtures passed 33 assertions on that copy. These counts overlap. A separate clean Git index reproduced all 15 resulting files exactly using the report instructions.
 * Full and deep release acceptance, physical iOS, destructive device power cuts and comprehensive content reviews belong to the integrated candidate. A successful recovery still requires at least one usable durable record. The targeted checks cannot guarantee progress through an immediate kill before any write commits, storage eviction, or concurrent writers if every coordination mechanism fails.
 
 ### Reproduction

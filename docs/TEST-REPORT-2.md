@@ -3,31 +3,31 @@
 Worker branch `codex-test-2`. Fetched `origin/path-link` at **cb5114313fc8811db2dae185b7e0b58c53b890fd** into an isolated checkout. No existing worker branch. Locked Bun install and static production build succeeded (5,000 words checked, 14,855 files, build 9fa8f4a79d). Preserved the baseline separately. Local server on 8212. Debian Linux, Playwright WebKit 26.5. No native Safari, Simulator, physical phone or measurements of iOS browser chrome or notches.
 
 
-**Final repair status** · [Combined production verification](#final-production-version-d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6) · [Central repair report](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md). All 8,582 final cases passed. Earlier audit results below are retained for comparison.
+**Final repair status** · [Combined production verification](#final-production-version-b7f4d4315763c70e6c57a1345b181169cafa1103) · [Central repair report](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md). All 8,582 final cases passed. Earlier audit results below are retained for comparison.
 
 ## Original audit at a glance
 
-The first audit used production code through **30864a40**. See the [repair follow-up](#repair-follow-up-on-codex-test-2) for subsequent changes including shared drawing and arcade notices. No engine, vocabulary, recorded content, picture, path or persistence edits.
+The first audit used production code through **4cc4f0b3**. See the [repair follow-up](#repair-follow-up-on-codex-test-2) for subsequent changes including shared drawing and arcade notices. No engine, vocabulary, recorded content, picture, path or persistence edits.
 
 * Reviewed 110 baseline WebKit contact sheets, all **1,100** game, level and orientation combinations. See [the visual table](#baseline-visual-pass), [all game assessments](test-evidence-2/assessment.csv) and [scores](test-evidence-2/grades.csv). Each sample shows one moment. Later targeted frames cover a subset of game states.
 * [Baseline real-time touch](#objective-review-checkpoint) reached the result screen for every one of the **165** requested game and level pairs. Chromium, scripted touch with rendered text, visible art or playback matching and some manual decisions. 136 best wins and 29 later losses through batch l. Through p the best outcomes are **149 wins and 16 later defeats**. Retries cannot increase that coverage count. [Full run index](test-evidence-2/live/index.csv).
 * [Final contract](test-evidence-2/release/) **8,581 of 8,582** cases passed. All 1,100 normal cases won. One Comecocos 7 portrait text-pack defeat remained in the results after 120 fresh wins. No reproducible regression. Two follow-up rounds, [first](test-evidence-2/follow-1/) and [second](test-evidence-2/follow-2/), found no new significant issue within the tested scenarios.
-* The [ten lowest baseline scores](#ten-priorities) led to [ten retained improvements](#creative-comparison) in 30864a40. Show Piedras, Ladrillos, Frases, Honda and Flipper first. No human preference study or native Apple signoff.
+* The [ten lowest baseline scores](#ten-priorities) led to [ten retained improvements](#creative-comparison) in 4cc4f0b3. Show Piedras, Ladrillos, Frases, Honda and Flipper first. No human preference study or native Apple signoff.
 
 ### Ten most important repairs
 
 | Game | Consequence addressed | Commit and regression |
 |---|---|---|
-| Misiles | The right picture could fire the middle launcher and lose a heart. | a44d95c7 · [station](../scripts/inspect/test-2/station.cjs) |
-| Zona | Premature fire could override the correct picture before arming finished. | f0a98648 · [lock](../scripts/inspect/test-2/lock.cjs) |
-| Zona | The plane steered back to center during a missed final relay, preventing lateral escape. | 2465496f · [evade](../scripts/inspect/test-2/evade.cjs) |
-| Aventura | Jump intercepted a landscape gate choice. | 4da818a6 · [contact](../scripts/inspect/test-2/contact.cjs) |
-| Bloques, Columnas, Gemas, Píldoras | Rotate covered the right answer in portrait. | 0376fd03 · [rails](../scripts/inspect/test-2/rails.cjs) |
-| Bombas and Serpiente | Up covered the last tile or exit, including on cold launches. | 8e26eda4 · [edge](../scripts/inspect/test-2/edge.cjs) |
-| Selva | The lowest word overlapped both Up and the action button. | 024875ba · [crate edge](../scripts/inspect/test-2/bubble.cjs) |
-| Módulo | Up steered away from the correct lower port. | 024875ba · [port](../scripts/inspect/test-2/port.cjs) |
-| Burbujas | A thumb key took taps and tall labels extended past the canvas selection area. | 024875ba · [label edge](../scripts/inspect/test-2/bubble.cjs) |
-| Calle | Docks covered the counter and the bottom edge cut off the starting ring. | 1413d575 · [ferry](../scripts/inspect/test-2/ferry.cjs) |
+| Misiles | The right picture could fire the middle launcher and lose a heart. | 14be02d4 · [station](../scripts/inspect/test-2/station.cjs) |
+| Zona | Premature fire could override the correct picture before arming finished. | 398c77e6 · [lock](../scripts/inspect/test-2/lock.cjs) |
+| Zona | The plane steered back to center during a missed final relay, preventing lateral escape. | 3af8b995 · [evade](../scripts/inspect/test-2/evade.cjs) |
+| Aventura | Jump intercepted a landscape gate choice. | 09365f6e · [contact](../scripts/inspect/test-2/contact.cjs) |
+| Bloques, Columnas, Gemas, Píldoras | Rotate covered the right answer in portrait. | ab168c2b · [rails](../scripts/inspect/test-2/rails.cjs) |
+| Bombas and Serpiente | Up covered the last tile or exit, including on cold launches. | 33395ad5 · [edge](../scripts/inspect/test-2/edge.cjs) |
+| Selva | The lowest word overlapped both Up and the action button. | 38a13346 · [crate edge](../scripts/inspect/test-2/bubble.cjs) |
+| Módulo | Up steered away from the correct lower port. | 38a13346 · [port](../scripts/inspect/test-2/port.cjs) |
+| Burbujas | A thumb key took taps and tall labels extended past the canvas selection area. | 38a13346 · [label edge](../scripts/inspect/test-2/bubble.cjs) |
+| Calle | Docks covered the counter and the bottom edge cut off the starting ring. | ecbcf0e9 · [ferry](../scripts/inspect/test-2/ferry.cjs) |
 
 ## First visit
 
@@ -125,7 +125,7 @@ TypeScript and rebuild clean. Both Chromium contracts passed (LEVELS=1-10, 70/70
 
 ## Timing · diagnostic only
 
-The [timing table](test-evidence-2/timing.csv) and [round traces](test-evidence-2/pace.jsonl) cover 550/550 levels, once each at 393×750, Chromium with the existing game contract A driver, learned pack and simulated frames. Build 4da818a6. All 550 reached the contract goal. Use [pace.cjs](../scripts/inspect/test-2/pace.cjs) and [summary.py](../scripts/inspect/test-2/summary.py) to reproduce. No timing here is a first-time player result.
+The [timing table](test-evidence-2/timing.csv) and [round traces](test-evidence-2/pace.jsonl) cover 550/550 levels, once each at 393×750, Chromium with the existing game contract A driver, learned pack and simulated frames. Build 09365f6e. All 550 reached the contract goal. Use [pace.cjs](../scripts/inspect/test-2/pace.cjs) and [summary.py](../scripts/inspect/test-2/summary.py) to reproduce. No timing here is a first-time player result.
 
 | Measure | Minimum | p10 | Median | p90 | Maximum |
 |---|---:|---:|---:|---:|---:|
@@ -164,7 +164,7 @@ In delta.ts, an explicit picture tap can now replace only the provisional aim fr
 
 Both Chromium contracts passed 90/90. The separate level 1 landscape WebKit tap-check produced two correct answers on two taps. Reviewed both ten-level sheets again. Tight written boards at 4 and 7 and the existing shared helmet obstruction at 10 are still visible. No claim that an input repair changes those.
 
-**Batch b** · [39 additional starts](test-evidence-2/live/b/) on f0a98648 with Chromium, five pages in one browser, 156 s observation limit. 19 wins, six later defeats, seven early defeats, seven timeouts, zero page errors. Median 27.3 observed frames per wall second. The test includes real simultaneous touch on a direction and jump or attack, using the displayed buttons. The wall clock and the session clock diverge more under this load. A time limit is a harness outcome. Cumulative distinct level slots after a and b are 37 wins and six later defeats. A second win of Aventura 1 is not a new slot.
+**Batch b** · [39 additional starts](test-evidence-2/live/b/) on 398c77e6 with Chromium, five pages in one browser, 156 s observation limit. 19 wins, six later defeats, seven early defeats, seven timeouts, zero page errors. Median 27.3 observed frames per wall second. The test includes real simultaneous touch on a direction and jump or attack, using the displayed buttons. The wall clock and the session clock diverge more under this load. A time limit is a harness outcome. Cumulative distinct level slots after a and b are 37 wins and six later defeats. A second win of Aventura 1 is not a new slot.
 
 * Aventura 5 reached 9/9 in landscape with held movement. Level 1 reached victory again, now in 125.8 s rather than the 207.1 s first run. Orientation and input both changed. At 10 [repeated damage at a water gap](test-evidence-2/live/b/aventura-10-430-travel.jpg) ended the run after three answers. A tiny square above the player warrants a closer look at popup glyphs.
 * Comando 1 cleared. At 5 and 10 the player answered seven correctly before failing the fortress. At 10, three heart losses in 5.32 session seconds. [Approach](test-evidence-2/live/b/comando-10-741-travel.jpg). Selva timed out after the first question each time. A horizontal sweep reversed the character on the same stretch of the course. Replay moving forward. No game defect established.
@@ -312,7 +312,7 @@ Reviewed [20 WebKit grid views](test-evidence-2/edge-before/) at 375×560, 360×
 
 [First grid candidate](test-evidence-2/grid-after/) · inspected 40 WebKit level images. The 280 gameplay contract checks passed. Level 7 instrumented WebKit taps resolved two correct answers in each of four sessions. The third cold-start test still failed at 375×560. These results do not certify the follow-up build.
 
-[Zona follow-up](test-evidence-2/evade-follow/check.jsonl) on 2465496f. Three consecutive stock-clock WebKit repetitions. A left tap after the wrong final relay took the plane from x = 566, 384 and 566 to x = 96 each time. Two hearts remained in each. Reviewed the nine images, including the plane crossing lanes while the wave remains active. The probe stops after observing the movement, so these are steering checks only.
+[Zona follow-up](test-evidence-2/evade-follow/check.jsonl) on 3af8b995. Three consecutive stock-clock WebKit repetitions. A left tap after the wrong final relay took the plane from x = 566, 384 and 566 to x = 96 each time. Two hearts remained in each. Reviewed the nine images, including the plane crossing lanes while the wave remains active. The probe stops after observing the movement, so these are steering checks only.
 
 ## Objective review checkpoint
 
@@ -446,7 +446,7 @@ The final portrait calculation in screen.ts keeps the answer row above the measu
 
 All **1,980/1,980** cases passed for the 13 games, including all 260 normal wins. Of these, 1,520 cases cover the ten creative changes. Kept all ten cues in the comparison above. The changes clarify the current action or visible consequence. They do not change Spanish, timing, success conditions or power. This verifies contract compatibility, not a measured change in human preference.
 
-### Complete contract · production code at 30864a40
+### Complete contract · production code at 4cc4f0b3
 
 [Other 42 games](test-evidence-2/release/others-summary.jsonl) · [portrait cases](test-evidence-2/release/others/p.jsonl) · [landscape cases](test-evidence-2/release/others/l.jsonl). Combined with the priority batch, **8,581/8,582** simulated contract cases passed. All 55 games and all 550 levels completed normal runs in both views. A passed 1,102/1,102 including two extra level 9 maze route checks. B passed 3,299/3,300. C passed 1,980/1,980. D and E passed 1,100/1,100 each. No lucky-win exceptions. The portrait suite returned a nonzero exit code.
 
@@ -462,9 +462,9 @@ These are route diagnostics. The real-time touch results are separate.
 
 ### Real-time retest of the 13 priority and lower-row games
 
-[Batch m](test-evidence-2/live/m/) · 39 fresh Chromium starts on production code 30864a40. Real gestures, four pages, no simulated clock. The reader uses the painted crosshair to fire, the visible door marker to exit and checks actual ink at candidate letter centers. Reviewed the 39 end images. **30 wins, two later losses** (Bloques 10 with 17 correct and Selva 10 with seven). Defensor 5 and 10 were early losses at three and two. The five timeouts made zero taps. Adivina 5 and 10 did not yield a complete recognized row. The three Parejas boards showed printed cards when the reader expected speakers. All seven are excluded pending separate replays. Both the player script and picture choices can change results across batches. These are observations, not a controlled win-rate improvement.
+[Batch m](test-evidence-2/live/m/) · 39 fresh Chromium starts on production code 4cc4f0b3. Real gestures, four pages, no simulated clock. The reader uses the painted crosshair to fire, the visible door marker to exit and checks actual ink at candidate letter centers. Reviewed the 39 end images. **30 wins, two later losses** (Bloques 10 with 17 correct and Selva 10 with seven). Defensor 5 and 10 were early losses at three and two. The five timeouts made zero taps. Adivina 5 and 10 did not yield a complete recognized row. The three Parejas boards showed printed cards when the reader expected speakers. All seven are excluded pending separate replays. Both the player script and picture choices can change results across batches. These are observations, not a controlled win-rate improvement.
 
-Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 and 50.7 seconds respectively. No wrong answers. Simón 10 took 117.1 s and Selva 1 took 173 s. The latter is a long flight through a beginner stage even with correct choices. Combined index through m now has 146 distinct pairs with at least one win. The original baseline links remain available at commit 7da37098. The visual table above now links the best outcomes across all batches.
+Burbujas levels 1, 5 and 10 completed with 12, 16 and 20 correct in 35.8, 41.0 and 50.7 seconds respectively. No wrong answers. Simón 10 took 117.1 s and Selva 1 took 173 s. The latter is a long flight through a beginner stage even with correct choices. Combined index through m now has 146 distinct pairs with at least one win. The original baseline links remain available at commit ceab25da. The visual table above now links the best outcomes across all batches.
 
 ### Extended encounter checks
 
@@ -520,7 +520,7 @@ All changes are on the worker branch only. No merge or publication.
 
 ## Repair follow-up on codex-test-2
 
-Initial review ends at 468bba0f. The results and remaining issues above describe that snapshot. [Current integration ledger](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md).
+Initial review ends at c41361f7. The results and remaining issues above describe that snapshot. [Current integration ledger](https://github.com/jatr3vin0/Palabra/blob/codex-repair-reports/docs/repairs/codex-test-2/REPORT.md).
 
 ### Empuja · progress after a blown fuse
 
@@ -576,7 +576,7 @@ The direct version forced a synchronous flush in WebKit. Discarded before commit
 
 The [first length probe](test-evidence-2/card-length/) showed a score collision after the earlier repair. It also sampled one flip too early. Wait for the actual word, measure the outer box against the score and check both the single longest word and the longest phrase in the running vocabulary. [Before](test-evidence-2/long-before/) · the implicit grid column grew to the unbroken word width. Electrodoméstico overlapped the goal by 41, 51 and 59 CSS pixels. The phrase wrapped without collision. [After](test-evidence-2/long-after/) · reserve a wider slot for longer labels from the start, constrain its grid track, and use the existing word fitter with a final wrap safeguard. All six labels clear the score in WebKit. Compared both orientations at phone resolution. Labels on this transient reward are small on the 320 px phone. The teaching prompt and choices retain their sizes. [Repeat with full equipment](test-evidence-2/notice-final/) · all 24 assertions passed.
 
-## Combined verification on production commit 3d429c94
+## Combined verification on production commit f4e5f667
 
 [Type check](test-evidence-2/repair-release/typecheck.txt) and Vite build passed. Rebuilt with the quest config against the original static resources. [Written-row contracts](test-evidence-2/repair-release/rows-summary.jsonl) · 2,360/2,360 passed in the 13 affected games. Includes all 260 normal cases. The release wrapper runs the original game-contract CLI in two pages in one Chromium browser with simulated time. No failure filtering or changed cases.
 
@@ -600,7 +600,7 @@ Share the existing vertical scale with the layout code. Fit the last playable ed
 
 [Peak scale before](test-evidence-2/pulse-before/) and [after](test-evidence-2/pulse-after/) · hold the original CSS animation at 699 ms, confirm all 12 key scales, and probe the outer travel bounds. All four Zona and three Carrera bounds blocked before, zero after. [Repeat one](test-evidence-2/outer-final-1/), [two](test-evidence-2/outer-final-2/), [three](test-evidence-2/outer-final-3/) with unmodified animation timing · 192/192 probes clear. The scripted holds sample ordinary movement, while the projected bounds test positions that may be reached later. No spatial probe alone counts as a won level. TypeScript and Vite passed.
 
-## Final combined regression on 7411b7d343bbf5ab04853ce589bd01d7d509a0de
+## Final combined regression on 519b7ae2afa614e0f4f2f82412801d9f89293c89
 
 Type check and production build succeeded. [Affected contracts](test-evidence-2/final-release/targets-summary.jsonl) · 2,220/2,220 cases passed across Defensor, Cápsulas, Empuja, Buscaminas, Barriles, Tuberías, Comando, Neón, Carriles, Carrera, Zona, Túnel and Invasores. All 260 normal runs won.
 
@@ -636,7 +636,7 @@ Start the existing spent-charge effect in a React layout effect, before the brow
 
 [Retest evidence](test-evidence-2/guard-release/) · three consecutive rounds. 36/36 WebKit spends showed the right piece in the first updated frame. The icon cleared after the effect. 12/12 road checks preserved the large shield and helmet and removed them after the flash. All 72 checks in the three six-device suites passed. Seven additional Justa repeats passed all 28 checks including the 14 shield and helmet spends. No new significant findings in the last two rounds. Compared the normal and last-charge images in both orientations. Use guard-frame.cjs, road-guard.cjs and notices.cjs. These synthetic spends check feedback independently of damage logic.
 
-## Final production version d56c968fb3c4cc5aa80f48f87ac9d9df669f90c6
+## Final production version b7f4d4315763c70e6c57a1345b181169cafa1103
 
 Rebuilt after the last change. The [combined release](test-evidence-2/guard-release/all-summary.jsonl) passed **8,582/8,582** contract cases. [Raw results](test-evidence-2/guard-release/contract/) · 4,291/4,291 per view. Independently grouped the successful normal cases by game and level. All **1,100 distinct** level and orientation combinations won, with two additional winning runs for Comecocos 9 on the fixed route 1222. The extra runs are excluded from the coverage total. These checks use game state and accelerated time. Earlier normal-speed sessions remain identified by their build.
 

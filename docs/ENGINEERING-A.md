@@ -4,16 +4,16 @@
 
 ## Fifth pass for handoff
 
-**Review [the four new commits](https://github.com/jatr3vin0/Palabra/compare/589442bd5c3c618c246307b0d9ac94742016a6da...5225c28b75d2b2c288ec8966504d5af762fafcc9).** The integrated base already included the previous four rounds through `8425292c48a7eb6bde0419d850c743be4e48b4e4`. The fifth pass is proposed on `codex-independent-A` only. The earlier incorporation instructions below are historical. I made no merge or deployment.
+**Review [the four new commits](https://github.com/jatr3vin0/Palabra/compare/e95041412a6ec7e9a336ece92c2290db23d4c761...6025bab82c5bc27a48467dea9745d0b4e4de49bf).** The integrated base already included the previous four rounds through `2c743178ea4adb74a1b37f403ba9b5ca27230b3b`. The fifth pass is proposed on `codex-independent-A` only. The earlier incorporation instructions below are historical. I made no merge or deployment.
 
 | Milestone | Revision |
 |---|---|
-| New starting point on `origin/palabra-final-review` | `589442bd5c3c618c246307b0d9ac94742016a6da` |
-| Codex B at review | `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` |
-| Parent restore fixes and the new browser regression | `387946ed832e15d1d8cc751a91529a10b990914c` |
-| Test selection, approval, coverage and migration checks | `5f5e7c7cd531b0ba78689685b970987e7003c846` |
-| Road download recovery | `3ceef6a5bcc4f6ee43c8142a83425e9cb2cbbb20` |
-| Recovery evidence and final tested code | `5225c28b75d2b2c288ec8966504d5af762fafcc9` |
+| New starting point on `origin/palabra-final-review` | `e95041412a6ec7e9a336ece92c2290db23d4c761` |
+| Codex B at review | `c16b8514e80860df5e0aa80cf22fc92668bc31a2` |
+| Parent restore fixes and the new browser regression | `248810980feefed94fb05018a7ad8cadcc390656` |
+| Test selection, approval, coverage and migration checks | `037d01a1e4f9f306dcc6b136f344ad0b3505c819` |
+| Road download recovery | `3dd9c9d7bc9ee7595a8a76f8ca571c411c72a7a9` |
+| Recovery evidence and final tested code | `6025bab82c5bc27a48467dea9745d0b4e4de49bf` |
 | Served production build on port 8217 | `3f176a6d85`, program fingerprint `14f88b9cc72ca2c7` |
 
 ### What parents could lose
@@ -37,16 +37,16 @@ All 18 final cold starts passed, including 12 interrupted starts. With all four 
 
 ### What Claude should take
 
-1. Check ancestry and review later changes to the files above, `quality/`, and `scripts/inspect/test-4/updates.cjs`. Also inspect `scripts/inspect/dark-page.cjs`. Starting from `589442bd`, take the four commits in order. The second and fourth are separate testing proposals. Skip any already incorporated changes. The following commit contains documentation and evidence only.
+1. Check ancestry and review later changes to the files above, `quality/`, and `scripts/inspect/test-4/updates.cjs`. Also inspect `scripts/inspect/dark-page.cjs`. Starting from `e9504141`, take the four commits in order. The second and fourth are separate testing proposals. Skip any already incorporated changes. The following commit contains documentation and evidence only.
 2. Preserve newer approved content and newly verified counts when reconciling the tables. B141–B154 belong to this proposal. Keep the existing Chromium-only policy for named checks. Never use a partial two-engine report to set that minimum. Preserve the separate visual reference assets. No edits to the recording queue are needed.
 3. Use a joined build and fresh checks. The screen plan uses `fixedScreens` plus the expected game list. The migration launcher needs the six real historical builds. The revised checker must evaluate the family logs before acceptance. A prior year with 13,505 reported cases used a different unit. Do not enter that value as a checkpoint minimum.
 
 ```sh
 git fetch origin codex-independent-A
-git cherry-pick 387946ed832e15d1d8cc751a91529a10b990914c
-git cherry-pick 5f5e7c7cd531b0ba78689685b970987e7003c846
-git cherry-pick 3ceef6a5bcc4f6ee43c8142a83425e9cb2cbbb20
-git cherry-pick 5225c28b75d2b2c288ec8966504d5af762fafcc9
+git cherry-pick 248810980feefed94fb05018a7ad8cadcc390656
+git cherry-pick 037d01a1e4f9f306dcc6b136f344ad0b3505c819
+git cherry-pick 3dd9c9d7bc9ee7595a8a76f8ca571c411c72a7a9
+git cherry-pick 6025bab82c5bc27a48467dea9745d0b4e4de49bf
 bash scripts/build-static.sh
 node quality/run.mjs quick --only registry,types,approved-words,save-heal,independent-coverage,independent-restore,independent-trust,independent-reports,self-test-runner,independent-storage,keep,screens-p,screens-l,learning-evidence --fresh --site dist-quest --lanes 3
 WIDTH=3 node quality/run.mjs quick --only updates,independent-delivery,independent-handoff,players,independent-road,independent-update,dark-page,pwa,new-recording --fresh --site dist-quest --lanes 2
@@ -58,21 +58,21 @@ Claude owns release acceptance and the [remaining recording failures](https://gi
 
 ## Previous handoff for Claude and Codex (historical)
 
-**The production repairs are already present in the integration branch at `759833c1d7e629c281ad2d8d3df2a882043a3d56`.** Claude joined the fourth set of changes in `fe7627ac`. The remaining proposal covers automated checks and their evidence. Use [this comparison](https://github.com/jatr3vin0/Palabra/compare/759833c1d7e629c281ad2d8d3df2a882043a3d56...26f16ad861457112fa0e0e1f5dcde77a09fb0a43) for review. Ignore the earlier patch and incorporation notes below. I pushed only to `codex-independent-A`. I did not merge or deploy anything.
+**The production repairs are already present in the integration branch at `dd3a372f6436ac87537b44d6dd2ed77f97984459`.** Claude joined the fourth set of changes in `139988de`. The remaining proposal covers automated checks and their evidence. Use [this comparison](https://github.com/jatr3vin0/Palabra/compare/dd3a372f6436ac87537b44d6dd2ed77f97984459...279911531686b1e5695d4f14e8d747e3d8cb44c1) for review. Ignore the earlier patch and incorporation notes below. I pushed only to `codex-independent-A`. I did not merge or deploy anything.
 
 | Milestone | Revision |
 |---|---|
-| Previous report and handoff | `ee56f539469d0bcdac39b31a8fefcb67fdd9085a` |
-| Fresh combined starting point | `f75eafc5724585f518076a62025f010c8cfd45f0` with Codex B at `fb0024719fc8decf81f1c25ae80a9dbf34a56b27` |
-| Storage repair | `76de21c599224ce76f8af159a4c87cae7c958231` |
-| Final production code | `618c6021e6d4475a45b48ae2c88b5fe302d7d3b6`, served build `371ce4dabf` |
-| First test proposal in Claude’s branch | `63588e394f0e4530327b4936ebce8c57fd41106a` |
-| Combined review base | `759833c1d7e629c281ad2d8d3df2a882043a3d56` |
-| Final tested code and quality revision | `26f16ad861457112fa0e0e1f5dcde77a09fb0a43` |
+| Previous report and handoff | `dcb408cd631a0832637bc1b51b7c591cdaa46f8c` |
+| Fresh combined starting point | `51fe403d632997757a91a697018f9f2dc9a442f7` with Codex B at `c16b8514e80860df5e0aa80cf22fc92668bc31a2` |
+| Storage repair | `76203f90f69938930528c973f82a67a4c6df2678` |
+| Final production code | `6c536b63f8fa4c6a459bdec7ed0dede2b854ed12`, served build `371ce4dabf` |
+| First test proposal in Claude’s branch | `2995d4252b0c5ab19a8987cfd00126948a3454f6` |
+| Combined review base | `dd3a372f6436ac87537b44d6dd2ed77f97984459` |
+| Final tested code and quality revision | `279911531686b1e5695d4f14e8d747e3d8cb44c1` |
 
 The next commit adds documentation and evidence only. [Open the handoff measurements, reproductions and screenshots](independent-a-evidence/handoff.md).
 
-**Verification.** The first selection passed 20 of 23 checks. The phone and update tests timed out, and the blank-page test lacked an expected count. All three passed after correction. The [run log](independent-a-evidence/handoff-checks.tsv) includes 12 of 12 blank-page cases on the combined checkout and all nine final checks on `26f16ad8`, including 58 update and migration cases, 20 full-phone cases and 16 controls for the report checker. The served files still matched the production build after the run.
+**Verification.** The first selection passed 20 of 23 checks. The phone and update tests timed out, and the blank-page test lacked an expected count. All three passed after correction. The [run log](independent-a-evidence/handoff-checks.tsv) includes 12 of 12 blank-page cases on the combined checkout and all nine final checks on `27991153`, including 58 update and migration cases, 20 full-phone cases and 16 controls for the report checker. The served files still matched the production build after the run.
 
 **Recording workflow.** An inherited recording queue change triggered [a workflow](https://github.com/jatr3vin0/Palabra/actions/runs/52602184283) on an earlier push. I cancelled it before collection. GitHub reported zero uploaded artifacts. The final push leaves the queue unchanged.
 
@@ -86,8 +86,8 @@ No changes to teaching, vocabulary, rewards, game difficulty, controls, art, rec
 
 ### Incorporation
 
-1. Keep Claude’s single-browser policy and the existing production repairs. Check whether the following test commit is already an ancestor of the destination before taking it. On a clean integration checkout descended from `759833c1`, review and apply only the remaining test changes. Retain newer entries in the register and quality tables when reconciling later changes.
-2. Fetch the branch and inspect the commit with `git fetch origin codex-independent-A` and `git show 26f16ad861457112fa0e0e1f5dcde77a09fb0a43`. The reviewable test change is `git cherry-pick 26f16ad861457112fa0e0e1f5dcde77a09fb0a43`. The later evidence is available in this report. Previous round-specific integration commands are obsolete.
+1. Keep Claude’s single-browser policy and the existing production repairs. Check whether the following test commit is already an ancestor of the destination before taking it. On a clean integration checkout descended from `dd3a372f`, review and apply only the remaining test changes. Retain newer entries in the register and quality tables when reconciling later changes.
+2. Fetch the branch and inspect the commit with `git fetch origin codex-independent-A` and `git show 279911531686b1e5695d4f14e8d747e3d8cb44c1`. The reviewable test change is `git cherry-pick 279911531686b1e5695d4f14e8d747e3d8cb44c1`. The later evidence is available in this report. Previous round-specific integration commands are obsolete.
 3. Run the targeted checks below before normal release acceptance. Use both browser engines. An installed phone must first activate the new worker to use its retry and caching logic. Preserve the build-generated integrity attributes and serve the built scripts and styles without rewriting them.
 
 ```sh
@@ -99,32 +99,32 @@ Claude retains responsibility for merged release acceptance, physical device che
 
 ## Third round for Codex review (historical)
 
-**Review only the difference from `53425c909887c083ffb4589a19475b22138b748a` to `6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d`.** [Open the four commits](https://github.com/jatr3vin0/Palabra/compare/53425c909887c083ffb4589a19475b22138b748a...6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d). The next commit contains the report and evidence only. The first two rounds were already in Claude's integration branch when I started this round. These new changes are proposed for review on `codex-independent-A`. They have not been merged or deployed.
+**Review only the difference from `ffae59a4ca52a8562902c7fec85002fd5ce0012d` to `455bbfb7a0349684c6ddc9c5cd6018c04d71ee5b`.** [Open the four commits](https://github.com/jatr3vin0/Palabra/compare/ffae59a4ca52a8562902c7fec85002fd5ce0012d...455bbfb7a0349684c6ddc9c5cd6018c04d71ee5b). The next commit contains the report and evidence only. The first two rounds were already in Claude's integration branch when I started this round. These new changes are proposed for review on `codex-independent-A`. They have not been merged or deployed.
 
 | Change | What I reproduced | What the repair does |
 |---|---|---|
-| [758042a6](https://github.com/jatr3vin0/Palabra/commit/758042a662b3940afef3b2377dee5605a92da094) | A picker left open showed 70 coins after a purchase left 15. A stale tab could save 71. A reader arriving just before a database retry had the same problem. | Remember the revision of each player when the data is read, refresh stale selections and announce database commits. |
+| [041aa11c](https://github.com/jatr3vin0/Palabra/commit/041aa11ce83c35de468698ee92ef96f270025153) | A picker left open showed 70 coins after a purchase left 15. A stale tab could save 71. A reader arriving just before a database retry had the same problem. | Remember the revision of each player when the data is read, refresh stale selections and announce database commits. |
 | Same commit | A second event or a later edit could abandon an unfinished debit. Changing players during a backup could give the second child access to the first child's archived copy. | Preserve pending changes and intermediate values in the recovery note. Keep the archive and cleanup tied to the original child. |
-| [653cad47](https://github.com/jatr3vin0/Palabra/commit/653cad4704708f64758e6057ad5539ef99d7b204) | An empty script opened a blank game. An empty voice list, an empty recording and a JSON error returned for a picture survived in the offline cache. | Keep the working program and valid recording list. Reject failed media deliveries and allow another fetch. |
-| [d25803fe](https://github.com/jatr3vin0/Palabra/commit/d25803fecf35e5f0cc71ebc4d58b652431ce642f) | The quality runner accepted skipped or short results and different source trees at the same commit. | Check the saved evidence, individual plans, modes, shard numbers and source versions before giving a verdict. |
-| [6df9fa51](https://github.com/jatr3vin0/Palabra/commit/6df9fa51f320a2ec5b6bc85d4a5856b29e7cf51d) | The recording inspector read the old worker while claiming it had updated. Checking length also accepted damaged bytes. | Ask the controlling worker for its build inside the test server, await actual answers and compare the complete clip. |
+| [ca3cd79d](https://github.com/jatr3vin0/Palabra/commit/ca3cd79d0daea44fbb59221cb713e838e30d4e2f) | An empty script opened a blank game. An empty voice list, an empty recording and a JSON error returned for a picture survived in the offline cache. | Keep the working program and valid recording list. Reject failed media deliveries and allow another fetch. |
+| [c1fb5c65](https://github.com/jatr3vin0/Palabra/commit/c1fb5c652c3ad5dd41e2725243b2c72f7342d0b4) | The quality runner accepted skipped or short results and different source trees at the same commit. | Check the saved evidence, individual plans, modes, shard numbers and source versions before giving a verdict. |
+| [455bbfb7](https://github.com/jatr3vin0/Palabra/commit/455bbfb7a0349684c6ddc9c5cd6018c04d71ee5b) | The recording inspector read the old worker while claiming it had updated. Checking length also accepted damaged bytes. | Ask the controlling worker for its build inside the test server, await actual answers and compare the complete clip. |
 
 The [third-round evidence](independent-a-evidence/round3.md) includes the failures, confirmation counts, limits, paired performance sample and visible result in [Chromium portrait](independent-a-evidence/r3-cat-portrait.jpg) and [WebKit landscape](independent-a-evidence/r3-cat-landscape.jpg). No changes to vocabulary, learning rules, pictures, recordings, difficulty or save exports.
 
 ### Previous incorporation notes (superseded)
 
-I tested a disposable copy of `origin/palabra-final-review` at `255da7dd7c92a0395d72074e13f5a53fcdd6303b`. It includes Codex B at `c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f` and the earlier A work. The old instructions below cover those first two rounds only. Skip them on this version.
+I tested a disposable copy of `origin/palabra-final-review` at `168d1d5db7278cf78ff993631a07fa914333a8e2`. It includes Codex B at `b2fe885f2683b434c1b04880a146d9f3eaf75dea` and the earlier A work. The old instructions below cover those first two rounds only. Skip them on this version.
 
-1. Review the four production files in the first two commits. The exact delta from `53425c90` through `653cad47` applied to that combined source. It includes the matching initial fixtures.
+1. Review the four production files in the first two commits. The exact delta from `ffae59a4` through `ca3cd79d` applied to that combined source. It includes the matching initial fixtures.
 2. Review the two quality proposals separately. The joined branch has newer entries in quality/bugs.tsv and quality/expected/checks.json and different browser counts in quality/run.mjs. The [adapted patch](independent-a-evidence/round3-quality.patch) covers all four quality files and preserves the later work, including B101–B107, the newer browser minimums and the existing PWA count. The added faults are B120–B125. Keep Claude's Playwright loader in update.mjs.
 3. On a clean integration checkout at the version above, the following sequence stages the reviewed code in two groups. Check for later overlapping changes before using it on a newer target. The second group uses one line of context to keep the newer import in update.mjs. Do not apply the original quality commits on top of the adapted patch.
 
 ```sh
 git fetch origin codex-independent-A
-git diff 53425c90 653cad47 -- src scripts | git apply --index
+git diff ffae59a4 ca3cd79d -- src scripts | git apply --index
 git diff --cached --check
 # Review the production changes and their initial tests before staging the quality changes.
-git diff -U1 653cad47 6df9fa51 -- scripts/inspect | git apply --index
+git diff -U1 ca3cd79d 455bbfb7 -- scripts/inspect | git apply --index
 git show FETCH_HEAD:docs/independent-a-evidence/round3-quality.patch | git apply --index
 git diff --cached --check
 bash scripts/build-static.sh
@@ -137,12 +137,12 @@ Claude still owns the joined release checks, real-device review and deployment. 
 
 | Milestone | Git commit | Production build |
 |---|---|---|
-| Starting candidate | `c52b60efd9057f15f7d7619898546cec12e30450` | 3dc5ed898a |
-| First repair freeze | `c2e6f7c3460fae9ed4e66f1d567f32c02520fb55` | 424d9934eb |
-| Round two production code and complete targeted run | `f476d4a7385489dc9d403129e06a1b20878fbb4d` | a86f251abc |
-| Round two tested revision including the strengthened controls | `74ce9d91ff203be0294f6d3753a3aa7fd382bcc2` | Same served files |
+| Starting candidate | `23ab7e698db97d95d2786092a705b46a8331dbf5` | 3dc5ed898a |
+| First repair freeze | `70acee444e6b4c190f6452cdf5908f11c3c457bc` | 424d9934eb |
+| Round two production code and complete targeted run | `10115313914ba55d9ea38d6547c453629edf499b` | a86f251abc |
+| Round two tested revision including the strengthened controls | `0d964d2aa7f1fd08811bfeac3a7b7bf21d86febe` | Same served files |
 
-The report and its compact run records follow the last tested revision in a documentation-only commit. This document updates the [working notes](https://github.com/jatr3vin0/Palabra/blob/4020771ff6b318b988bf99c80541ee491fce5066/docs/ENGINEERING-A.md). The [assignment](ENGINEERING-A-JOB.md), [worker comparison](independent-a-evidence/worker-notes.md), [path matrix](independent-a-evidence/worker-diff.tsv), [deliberate faults](independent-a-evidence/challenges.md), [performance samples](independent-a-evidence/performance.md) and [confirmation evidence](independent-a-evidence/confirmation.md) are included.
+The report and its compact run records follow the last tested revision in a documentation-only commit. This document updates the [working notes](https://github.com/jatr3vin0/Palabra/blob/d204f30fbfb6d27519d07ce087cfee12b6cea24c/docs/ENGINEERING-A.md). The [assignment](ENGINEERING-A-JOB.md), [worker comparison](independent-a-evidence/worker-notes.md), [path matrix](independent-a-evidence/worker-diff.tsv), [deliberate faults](independent-a-evidence/challenges.md), [performance samples](independent-a-evidence/performance.md) and [confirmation evidence](independent-a-evidence/confirmation.md) are included.
 
 ## Original decision for integration
 
@@ -171,7 +171,7 @@ These are deliberate adverse cases. Counts are assertions within a fixture, not 
 
 ## What was joined
 
-Worker 2's 29th repair was present in the starting program. The source list contained it, but the generated summary stopped at 28. I checked all 26 changed production files, including the five with subsequent edits, and exercised the shared interactions. In WebKit the shield or helmet flashed on the spend frame even for the last charge, with 12 arcade and 4 road cases, plus 24 unobstructed notices. The ten design games also passed 20 comparisons against approved screens. No missing Worker 2 implementation was found. Claude later recorded all 29 as verified in b98c6aa4. **Skip my earlier register commit 49d8696e** on that version.
+Worker 2's 29th repair was present in the starting program. The source list contained it, but the generated summary stopped at 28. I checked all 26 changed production files, including the five with subsequent edits, and exercised the shared interactions. In WebKit the shield or helmet flashed on the spend frame even for the last charge, with 12 arcade and 4 road cases, plus 24 unobstructed notices. The ten design games also passed 20 comparisons against approved screens. No missing Worker 2 implementation was found. Claude later recorded all 29 as verified in 5a2117e5. **Skip my earlier register commit 0ccd30e7** on that version.
 
 The other merged paths include saving and account identity, grading and retakes, shared gear and receipts, road entry, pictures and speech. The comparison uses branch trees and real behavior, not a commit list. Source differences include deliberate substitutions such as the later owner-selected artwork. I found no basis for replacing generated art, vocabulary, recordings or learning rules. The individual worker release claims describe older builds. I did not recertify all of their content or every historical observation.
 
@@ -185,10 +185,10 @@ The other merged paths include saving and account identity, grading and retakes,
 
 ## First repair round
 
-1. **1f1f660b**. Made the ownership marker change on each claim independently of seeded gameplay randomness. Marked overflow before the async write, cleared completed deadline timers, validated file structure before replacing progress and abandoned the entire group on a thrown callback. Both browsers originally accepted the stale 71-coin write. Each subsequently preserved 15 in three fresh trials. Existing two-window checks also preserved 9,000 coins and maximum sword tier.
-2. **7f9aa2f3**. Validate the root page, module and stylesheet responses and reject incomplete installations. The old complete shell can serve during an interrupted upload. Returning online or going offline retained the same 719-coin profile. The starting portal and offline failures occurred on both engines. The partial JS failure occurred in Chromium on the first capture and on both engines in the repeat with the additional media requests.
-3. **5d102758**. Gate keyboard dispatch like the frame loop during loading and help. Revoke delayed daily and golden announcements on activity changes. Passive cleanup alone still failed in two of three Chromium trials. Synchronous cancellation passed three of three in each engine. The physical key was accepted after load. Rotation, blur and a subsequent lesson stayed usable.
-4. **c2e6f7c3**. First separate quality proposal. Exercise actual simulated journeys, count the 18 joined reward cases, validate real wins and case identity, widen dependency selection, bind cached evidence to the checker and compare supplied sites with a separate build. A clean Conecta transcript and isolated corruptions exposed false positives. The first repair passed targeted groups of ten and five checks. The original broad QUICK attempt was incomplete. Two recording sweeps in the larger logic self-test were stopped, some historical counts were absent and the clean-checkout road probe had no output directory. The road probe later passed all 40 cases. Three contention timeouts in the race, fuse and escape probes passed on separate retries.
+1. **bfdbc09c**. Made the ownership marker change on each claim independently of seeded gameplay randomness. Marked overflow before the async write, cleared completed deadline timers, validated file structure before replacing progress and abandoned the entire group on a thrown callback. Both browsers originally accepted the stale 71-coin write. Each subsequently preserved 15 in three fresh trials. Existing two-window checks also preserved 9,000 coins and maximum sword tier.
+2. **2bfce78f**. Validate the root page, module and stylesheet responses and reject incomplete installations. The old complete shell can serve during an interrupted upload. Returning online or going offline retained the same 719-coin profile. The starting portal and offline failures occurred on both engines. The partial JS failure occurred in Chromium on the first capture and on both engines in the repeat with the additional media requests.
+3. **f3e642ac**. Gate keyboard dispatch like the frame loop during loading and help. Revoke delayed daily and golden announcements on activity changes. Passive cleanup alone still failed in two of three Chromium trials. Synchronous cancellation passed three of three in each engine. The physical key was accepted after load. Rotation, blur and a subsequent lesson stayed usable.
+4. **70acee44**. First separate quality proposal. Exercise actual simulated journeys, count the 18 joined reward cases, validate real wins and case identity, widen dependency selection, bind cached evidence to the checker and compare supplied sites with a separate build. A clean Conecta transcript and isolated corruptions exposed false positives. The first repair passed targeted groups of ten and five checks. The original broad QUICK attempt was incomplete. Two recording sweeps in the larger logic self-test were stopped, some historical counts were absent and the clean-checkout road probe had no output directory. The road probe later passed all 40 cases. Three contention timeouts in the race, fuse and escape probes passed on separate retries.
 
 ## Independent second investigation and repairs
 
@@ -197,21 +197,21 @@ Starting from the frozen first revision I changed the failure points, browser or
 * **Storage denial and reopening.** Missing API, throwing property access and a synchronous open failure behaved differently. With a known overflow, recovery now stays uncertain on all three and can retry on the same page. Existing local-only play and the never-answering-store checks passed.
 * **Abort after a successful request.** A thrown second request left a real receipt behind even when the transaction helper reported failure. A synchronous request exception or deadline now aborts the transaction. The original primary survived a refused second write.
 * **Restoration and the two stores.** Stage the replacement and archive the current game in one transaction before local cleanup. A refused import keeps the old game and uses the existing storage warning. Reject empty records and invalid coin or route values before rendering a preview. A previous attempt put all restored data into overflow. An older reader then saw zero words. Returning committed data to normal keys where possible restored all 1,950 words and preserved gear and coins. A deletion note handles death before local cleanup, conditioned on the old value and child identity.
-* **Journal removal under quota.** Verify pending entries before removing the recovery note. When the note itself cannot fit, send the group in a single database transaction. Tests independently read the primary before closing. A visibility backup may recover a complete event, but may never conceal a partial primary. The preceding four changes are in **4020771f**.
-* **Delayed selection and small displays.** In **575a9861**, cancel the timer and invalidate the speech callback before closing the chooser. A subsequent tap still switches to child four with their own 492 coins and gear. The label Paloma was truncated in a 360-pixel portrait. It now fits, with wrapping for smaller displays. See [before](independent-a-evidence/players-before.jpg), [after](independent-a-evidence/players-after.jpg) and [landscape](independent-a-evidence/players-wide.jpg).
-* **Offline media.** Both engines returned an HTTP 206 piece of an HTML page as sound. **2c212abe** prevents those responses from entering the media cache, checks the narrator manifest, and searches only application caches for fallback. The recovered clip, picture and offline range were 7,149, 11,482 and 13 bytes. The existing replacement test observed an installed 5,805-byte clip become 7,149 bytes on all three subsequent reads.
-* **Testing assumptions.** **be9da944** is a separate review proposal for special lanes, floors, sockets, maze routes, the real loading cover, mixed deployments and actual recording-update output. It also retires unused generated build references after two days. The first live game after the keyboard change correctly rejected Enter under the cover. The simulator had cancelled animation without advancing the cover. It now paints real loading frames before input. A fresh 80-case capture passed, together with the deliberate faults. **74ce9d91** isolates later storage assertions from the balance left by a failed earlier control.
+* **Journal removal under quota.** Verify pending entries before removing the recovery note. When the note itself cannot fit, send the group in a single database transaction. Tests independently read the primary before closing. A visibility backup may recover a complete event, but may never conceal a partial primary. The preceding four changes are in **d204f30f**.
+* **Delayed selection and small displays.** In **2fdd34e5**, cancel the timer and invalidate the speech callback before closing the chooser. A subsequent tap still switches to child four with their own 492 coins and gear. The label Paloma was truncated in a 360-pixel portrait. It now fits, with wrapping for smaller displays. See [before](independent-a-evidence/players-before.jpg), [after](independent-a-evidence/players-after.jpg) and [landscape](independent-a-evidence/players-wide.jpg).
+* **Offline media.** Both engines returned an HTTP 206 piece of an HTML page as sound. **a89047e6** prevents those responses from entering the media cache, checks the narrator manifest, and searches only application caches for fallback. The recovered clip, picture and offline range were 7,149, 11,482 and 13 bytes. The existing replacement test observed an installed 5,805-byte clip become 7,149 bytes on all three subsequent reads.
+* **Testing assumptions.** **3441099d** is a separate review proposal for special lanes, floors, sockets, maze routes, the real loading cover, mixed deployments and actual recording-update output. It also retires unused generated build references after two days. The first live game after the keyboard change correctly rejected Enter under the cover. The simulator had cancelled animation without advancing the cover. It now paints real loading frames before input. A fresh 80-case capture passed, together with the deliberate faults. **0d964d2a** isolates later storage assertions from the balance left by a failed earlier control.
 
 ## Historical instructions for the original two rounds
 
-1. Fetch `codex-independent-A`. On an integration checkout based on the current candidate, take the six production commits in order, `1f1f660b`, `7f9aa2f3`, `5d102758`, `575a9861`, `2c212abe`, `4020771f`. Take the fixture correction from `74ce9d91` in `scripts/inspect/independent-a/storage.mjs`. Keep these eight production files together.
+1. Fetch `codex-independent-A`. On an integration checkout based on the current candidate, take the six production commits in order, `bfdbc09c`, `2bfce78f`, `f3e642ac`, `2fdd34e5`, `a89047e6`, `d204f30f`. Take the fixture correction from `0d964d2a` in `scripts/inspect/independent-a/storage.mjs`. Keep these eight production files together.
 
    - src/quest/box.ts, keep.ts, players.ts and KeepPanel.tsx
    - src/quest/QuestApp.tsx, engine.ts and WhoPlays.tsx
    - scripts/pwa/sw.js
 
-2. Review quality proposals `c2e6f7c3` and `be9da944` independently. Keep the game-contract.cjs change with the engine guard. The production patch and game-contract change both applied in a dry run against `b98c6aa405bd051cd3ec55c38cfe56806edbcabd`. A combined dry run of the quality changes identified conflicts in quality/bugs.tsv, checks.mjs, expected/checks.json and run.mjs. Keep Claude's stress setup, unknown-base fallback, stdout flushing, browser-specific counts, added tests, log acceptance and all newer entries. Add B090–B099 and the seven independent checks without replacing his tables. Use 27 distinct day-eight profile/model pairs for sim-journey and 18 actual verified trials for rewards-join. The 39 was a sum of input values. Keep the new game verification, selector, site verification, build isolation and cache key changes. Ensure missing WebKit evidence is clearly identified.
-3. Keep Claude's later register, status and content. Do not import the older generated totals from this branch. Use the new checks with B's pack, draft and answer changes intact. No overlapping production patch was required for B's latest discovery change at `be8065628d1bdeebeda887c5bc9c0cfdb79c5f6f`.
+2. Review quality proposals `70acee44` and `3441099d` independently. Keep the game-contract.cjs change with the engine guard. The production patch and game-contract change both applied in a dry run against `5a2117e5cf24ba08bfa8257b548c90d1c4b3f8f9`. A combined dry run of the quality changes identified conflicts in quality/bugs.tsv, checks.mjs, expected/checks.json and run.mjs. Keep Claude's stress setup, unknown-base fallback, stdout flushing, browser-specific counts, added tests, log acceptance and all newer entries. Add B090–B099 and the seven independent checks without replacing his tables. Use 27 distinct day-eight profile/model pairs for sim-journey and 18 actual verified trials for rewards-join. The 39 was a sum of input values. Keep the new game verification, selector, site verification, build isolation and cache key changes. Ensure missing WebKit evidence is clearly identified.
+3. Keep Claude's later register, status and content. Do not import the older generated totals from this branch. Use the new checks with B's pack, draft and answer changes intact. No overlapping production patch was required for B's latest discovery change at `e91db31783644778958c879f74485fdb4369e081`.
 4. Build with `bash scripts/build-static.sh`. Run `node quality/run.mjs quick --only 'independent-*,registry,types,save-heal,sim-journey,rewards-join,new-recording,w2-guard-frame,w2-road-guard,w2-notices' --site dist-quest --fresh --lanes 2`. Then use the joined branch's ordinary release checks, including both orientations, actual device interruption, installed-update review and Claude's full acceptance.
 
 ## Remaining limits

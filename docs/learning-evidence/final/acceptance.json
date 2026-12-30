@@ -1,5 +1,5 @@
 {
-  "production": "63067745e29407a3cd992449d4d55638430c3785",
+  "production": "082020b2baccbadcfe876d3c39ffb000b4cd5331",
   "scope": "Targeted evidence with unchanged components reused. Not a complete integration run. See LEARNING-REPAIRS.md for revisions, fixture changes and limitations.",
   "directExit": {
     "tsc-final": 0,
@@ -95,7 +95,7 @@
     "test-4b/repair/check.cjs:178 transfer and :132 order",
     "qa/backpack-guards.cjs:40 before audio, then month and replay contract",
     "sim-family: last two profiles missing the final observation on an absence (six and teen)",
-    "rules-w3: missing count at c52b60ef, present in b98c6aa4"
+    "rules-w3: missing count at 23ab7e69, present in 5a2117e5"
   ],
   "proposalOnly": [
     "credit-repair-proposal",
@@ -107,7 +107,7 @@
     "year-six",
     "guards-final"
   ],
-  "scoring": "Local judge applied to individual job outputs using b98c6aa4 expected counts. rewards-w4b and backpack-guards use the proposed test patch. sim-engine uses the newly extended upstream script. sim-family.revised includes the same histories with two missing end rows printed. Last two lines of family.txt come from those diagnostic runs. No expectation files changed.",
+  "scoring": "Local judge applied to individual job outputs using 5a2117e5 expected counts. rewards-w4b and backpack-guards use the proposed test patch. sim-engine uses the newly extended upstream script. sim-family.revised includes the same histories with two missing end rows printed. Last two lines of family.txt come from those diagnostic runs. No expectation files changed.",
   "scored": [
     {
       "id": "sim-engine",

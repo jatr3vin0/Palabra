@@ -1,27 +1,27 @@
 id	severity	finding	fix	key
-W1-A01	High	pictureOf	Exact lookup precedes article stripping. Zero differences for pictured canonical forms (8336bc50)	w1-1
-W1-A02	Medium	gloss.sense	Animal llama, past vino, bank and envelope. 15 contrast probes (8336bc50)	w1-2
-W1-A03	High	lessonFor	All 941 formerly barred forms eligible after opening stops in three games (8336bc50)	w1-3
-W1-A04	High	Frases	All 322 rotate at three levels. Errors, hints and one-option attempts also rotate without word credit (8336bc50, 3400ee4b)	w1-4
-W1-A05	High	store.record	Midnight alone cannot qualify as spaced recall. Three crossings (aedb2911)	w1-5
-W1-A06	High	store.record	Three rapid post-lapse hits no longer recover learned status. Spaced control passes (aedb2911)	w1-6
-W1-A07	Medium	beginPractice	First ungraded armory encounter cannot erase the absence signal. 7, 21 and 42 days (aedb2911)	w1-7
-W1-A08	High	belt and mastery API	Separate earned learning milestones and sustained mastery. Compare learning.json and thresholds (aedb2911)	w1-8
-W1-A09	High	Backpack and games	Only unresolved choices count. Three one-vs-two checks (aedb2911, 26c8be5e)	w1-9
-W1-A10	High	correction	Fresh miss then correct cannot promote immediately. Clean and assisted controls (aedb2911)	w1-10
-W1-A11	Medium	identical labels	Descriptive definitions for 26 text-only cognates. Hide identical printed target on a scored mixed meaning prompt (a6a7a83f)	w1-11
-W1-A12	Medium	p2w	Spoken picture-to-print recognition alone never sets challenge. Four, five and six choices tested (a6a7a83f)	w1-12
-W1-A13	Medium	exam challenge	Use actual choice count instead of blanket hard grade (aedb2911)	w1-13
-W1-A14	Medium	quotes/echo	Immediate transcription can earn exam points but cannot independently graduate the word (997526c3)	w1-14
-W1-A15	Medium	exam sequence	Shuffle within type while retaining instruction sequence and saved order (997526c3)	w1-15
-W1-A16	Medium	interrupted attempt	Resume validated order and counters in each profile's save. Corrupt drafts restart (997526c3)	w1-16
-W1-A17	High	reading validity	A1 reading floor 2/3, including tests at 0, 1, 2 and 3 (997526c3)	w1-17
-W1-A18	High	verse context	A1-49 full antecedent, trailing ellipsis for omitted text, one blank A0-31. Both orientations (997526c3)	w1-18
-W1-A19	Medium	score explanation	Numerical minima, failed row and longer display, including perfect results. Exam loading icon uses existing e-exam (997526c3)	w1-19
-W1-A20	High	A1-43	Remove valid alternate past-tense action. Compare oró, ora and orar (997526c3)	w1-20
-W1-A21	High	A1-45/46	Remove second audible key from both. Verify new alternatives and score counters (997526c3)	w1-21
-W1-A22	Medium	A1-3	Remove partial and homophonous options. One complete phrase (997526c3)	w1-22
-W1-A23	High	A2–B2 shortcut	69 meaning questions. All six transcript strategies below 32 expected (997526c3)	w1-23
-W1-A24	Medium	B2-21	Replace stereotype with recorded riverside example. Played by ear (997526c3)	w1-24
-W1-A25	Medium	B2-28/31	Align animal-back sense and disambiguate cliff setting. Played by ear (997526c3)	w1-25
-W1-A26	Medium	yacer	Static sense “to lie, to be situated” distinguishes the position from the action acostarse. Runtime dictionary checked (a6a7a83f)	w1-26
+W1-A01	High	pictureOf	Exact lookup precedes article stripping. Zero differences for pictured canonical forms (e9c1ded9)	w1-1
+W1-A02	Medium	gloss.sense	Animal llama, past vino, bank and envelope. 15 contrast probes (e9c1ded9)	w1-2
+W1-A03	High	lessonFor	All 941 formerly barred forms eligible after opening stops in three games (e9c1ded9)	w1-3
+W1-A04	High	Frases	All 322 rotate at three levels. Errors, hints and one-option attempts also rotate without word credit (e9c1ded9, b5485baa)	w1-4
+W1-A05	High	store.record	Midnight alone cannot qualify as spaced recall. Three crossings (2db37f1c)	w1-5
+W1-A06	High	store.record	Three rapid post-lapse hits no longer recover learned status. Spaced control passes (2db37f1c)	w1-6
+W1-A07	Medium	beginPractice	First ungraded armory encounter cannot erase the absence signal. 7, 21 and 42 days (2db37f1c)	w1-7
+W1-A08	High	belt and mastery API	Separate earned learning milestones and sustained mastery. Compare learning.json and thresholds (2db37f1c)	w1-8
+W1-A09	High	Backpack and games	Only unresolved choices count. Three one-vs-two checks (2db37f1c, 2f212f22)	w1-9
+W1-A10	High	correction	Fresh miss then correct cannot promote immediately. Clean and assisted controls (2db37f1c)	w1-10
+W1-A11	Medium	identical labels	Descriptive definitions for 26 text-only cognates. Hide identical printed target on a scored mixed meaning prompt (24e4572d)	w1-11
+W1-A12	Medium	p2w	Spoken picture-to-print recognition alone never sets challenge. Four, five and six choices tested (24e4572d)	w1-12
+W1-A13	Medium	exam challenge	Use actual choice count instead of blanket hard grade (2db37f1c)	w1-13
+W1-A14	Medium	quotes/echo	Immediate transcription can earn exam points but cannot independently graduate the word (8be5f5be)	w1-14
+W1-A15	Medium	exam sequence	Shuffle within type while retaining instruction sequence and saved order (8be5f5be)	w1-15
+W1-A16	Medium	interrupted attempt	Resume validated order and counters in each profile's save. Corrupt drafts restart (8be5f5be)	w1-16
+W1-A17	High	reading validity	A1 reading floor 2/3, including tests at 0, 1, 2 and 3 (8be5f5be)	w1-17
+W1-A18	High	verse context	A1-49 full antecedent, trailing ellipsis for omitted text, one blank A0-31. Both orientations (8be5f5be)	w1-18
+W1-A19	Medium	score explanation	Numerical minima, failed row and longer display, including perfect results. Exam loading icon uses existing e-exam (8be5f5be)	w1-19
+W1-A20	High	A1-43	Remove valid alternate past-tense action. Compare oró, ora and orar (8be5f5be)	w1-20
+W1-A21	High	A1-45/46	Remove second audible key from both. Verify new alternatives and score counters (8be5f5be)	w1-21
+W1-A22	Medium	A1-3	Remove partial and homophonous options. One complete phrase (8be5f5be)	w1-22
+W1-A23	High	A2–B2 shortcut	69 meaning questions. All six transcript strategies below 32 expected (8be5f5be)	w1-23
+W1-A24	Medium	B2-21	Replace stereotype with recorded riverside example. Played by ear (8be5f5be)	w1-24
+W1-A25	Medium	B2-28/31	Align animal-back sense and disambiguate cliff setting. Played by ear (8be5f5be)	w1-25
+W1-A26	Medium	yacer	Static sense “to lie, to be situated” distinguishes the position from the action acostarse. Runtime dictionary checked (24e4572d)	w1-26

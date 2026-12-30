@@ -97,5 +97,5 @@ print(summary)
 for c in cases:
  if c['status']!='PASS':print(c['test'],c.get('violations'),c.get('eligible'),c['missing'])
 (root/'results.json').write_text(json.dumps(dict(base='cb5114313fc8811db2dae185b7e0b58c53b890fd',
-  initialReport='d1329b19c9e68902fc3b43b926038d1e614b9397',summary=summary,checks=cases),indent=1)+'\n')
+  initialReport='7afba36624c109896498384136b8023616333503',summary=summary,checks=cases),indent=1)+'\n')
 sys.exit(2 if any(c['missing'] for c in cases) else int(bool(summary['FAIL'])))

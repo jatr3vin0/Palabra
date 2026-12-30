@@ -1,6 +1,6 @@
 {
-  "previous": "c81f7a1c64525612ce0c0fc4d3f44c3f5126d65f",
-  "candidate": "71cf6f9f2c207b5e27097cebb23f3dd9c49d1dd3",
+  "previous": "b2fe885f2683b434c1b04880a146d9f3eaf75dea",
+  "candidate": "6a723e3e9c2be6fda98e9e2f3e03cd95f60d3b2f",
   "labels": {
     "checks": "ms between four uses → progress, SRS right, game correct, peak",
     "gaps": "game then road → game correct, peak, 7-day and 14-day counts",
