@@ -133,6 +133,7 @@ add("turn-black", "engine", "Turning the phone never leaves a black board", `nod
 add("help-fits", "pages", "The \"?\" page of all 55 games fits six phones: every button on the glass, none over another", `node ${I}/help-fits.cjs`, { limit: 1200, when: ["pages", "words"], cases: LINES });
 add("hud-full", "engine", "With full armor and many coins no part of the row covers another", `node ${I}/hud-full.cjs`, { limit: 1500, when: ["engine", "pages"], cases: /^(\d+) rows/gm });
 add("blanked", "words", "What cannot be heard is not written, and nothing that is needed is wiped", `node ${I}/blanked.cjs`, { limit: 1700, when: ["words", "engine"], cases: LINES });
+for (const level of [1, 10]) add(`many-mistakes-${level}`, "games", `Level ${level} of every game comes to an end for a child in full armor who guesses, and stays about as long as it was announced`, `node ${I}/many-mistakes.cjs`, { env: { LEVEL: String(level) }, limit: 1500, when: ["games", "engine"], cases: /^(?:ok|WRONG) /gm, end: /^0 of \d+ games wrong/m });
 add("memory", "engine", "Playing one game after the other does not fill the phone", `node ${I}/memory.cjs`, { limit: 900, when: ["engine"], cases: LINES, alone: true });
 
 // ---- worker 1, 3, 4, 4B: their proofs of the repairs ------------------------------------------------------------------------------

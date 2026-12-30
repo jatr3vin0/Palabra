@@ -200,6 +200,7 @@ export function depot(c: GameCtx, radio = false) {
   let sockets: number[] = [],
     energy = 0,
     fuses = 0,
+    shorts = 0,
     wired = 0,
     job: number[] = [],
     cable = -1,
@@ -259,8 +260,11 @@ export function depot(c: GameCtx, radio = false) {
       c.sfx("power", { vol: 0.55 });
     }
     if (!ok) {
-      fuses++;
-      c.goal++; // answer publishes the new total with the penalty
+      if (shorts < Math.min(6, liftGoal / 2)) { // Every mistake is a short that has to be repaired, but six at most, and never more than half the level: a child in full armor who guessed a lot was asked for 28 answers where 14 were announced (30 Dec 2026).
+        shorts++;
+        fuses++;
+        c.goal++; // answer publishes the new total with the penalty
+      }
     }
     c.answer(ok, X(cable), Y(cable));
     call = undefined;

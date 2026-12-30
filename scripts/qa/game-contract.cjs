@@ -352,7 +352,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
     const pick = () => { const seat = options?.indexOf(asked) ?? -1; if (!window.family && seat >= 0) target = seat; return window.family ? window.family.pick(target, options, c) : (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target); };
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
-    for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
+    for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * (window.family ? 480 : 300)); frames++) { // (a player who errs a lot, in full armor, is still playing after five minutes and not stuck)
       if (!realtime && c.correcting) {
         if (captureMiss) {
           draw();
