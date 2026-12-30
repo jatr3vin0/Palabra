@@ -9,7 +9,7 @@
  *  - A copy as a file, for another phone (the parents' page). Nothing ever leaves the phone by itself: no account, no server.
  * Check: scripts/inspect/keep.cjs
  */
-import { after, away, bundle, clearWhenStored, closer, drop, fill, lay, look, mark, names, note, RESERVE, rules, tx } from "./box";
+import { after, away, bundle, clearWhenStored, closer, drop, fill, lay, look, mark, names, note, pause, RESERVE, rules, tx } from "./box";
 import { ENGAGE, heal, MASTERY, parse, poorer, SAVE, total, worth } from "./heal";
 import { expected, key, kid, kidEntry, MOST, nameEntry, nameOf, newKid, pre, relabel, rereadWho, setKid, signOf, who } from "./players";
 
@@ -123,7 +123,7 @@ function writeEvent(g: Map<string, string>): boolean {
 /** The game begins: what belongs to this player comes into the store where every answer is safe at once (box.ts). */
 export async function near(): Promise<void> {
   // Opening the game is not playing: while he still has it open in another window, that one keeps it (the last window that WROTE owns a game), and nothing is moved under its feet.
-  if (closed || note() === "empty" || !away((k) => plain(k) !== "") || !(await alone()) || closed || !claim()) return;
+  if (closed || note() === "empty" || !away((k) => plain(k) !== "") || !(await lone()) || closed || !claim()) return;
   await closer((k) => plain(k) !== "", (k) => plainAny(k) && !k.endsWith(ERASED) && plain(k) === "");
   const L = store(); if (L && !closed) reserve(L);
 }
@@ -397,6 +397,9 @@ const alone = (): Promise<boolean> => (lonely ??= new Promise((ok) => {
   const t = window.setTimeout(() => ok(true), 300); here = () => { window.clearTimeout(t); ok(false); };
   try { radio.postMessage("?"); } catch { /* nobody can answer */ }
 }));
+/** A window that was closed a moment ago can still answer: the player who was let in then had his last answer on its way to the slow store when the game ended suddenly, and it was gone (iPhone's engine, 1 of 24 sudden ends, F-61, 30 Dec 2026).
+ * So a "yes, I am here" is asked again for two and a half seconds; a window that really stands open beside this one still says it then. */
+async function lone(): Promise<boolean> { for (let i = 0; !(await alone()); i++) { if (i > 7 || closed) return false; lonely = null; await pause(300); } return true; }
 /** May this window write? It then owns the game. */
 function claim(): boolean {
   if (typeof window === "undefined") return true;

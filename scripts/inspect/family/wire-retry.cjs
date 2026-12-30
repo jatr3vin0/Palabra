@@ -31,8 +31,14 @@ async function run(attempt, age, n) {
     const good = pics.find((x) => !x.ink && x.id === img)
     if (!bad || !good || !cue || cue !== heard) throw Error('Missing opening cue')
     await wait(600)
-    await tap(p, bad)
-    await p.waitForFunction(() => window.__quest.session().wrong > 0)
+    // Look once more: on a slow computer the board may still have moved since the first look (30 Dec 2026: the tap went to the old place).
+    const now = (await p.evaluate(read)).pics.find((x) => x.id === bad.id) ?? bad
+    await tap(p, now)
+    await p.waitForFunction(() => window.__quest.session().wrong > 0).catch(async () => {
+      const s = await p.evaluate(() => { const c = window.__quest.session(); return { t: c.t, right: c.right, wrong: c.wrong, cruising: c.cruising, correcting: !!c.correcting, asked: c.cur?.es, scene: c.scene.dbg?.() } })
+      await shot(p, dir + '/' + attempt + '-tap')
+      throw Error('The tap on a wrong picture did not count: ' + JSON.stringify({ first: [bad.x, bad.y], tapped: [now.x, now.y], s, then: (await p.evaluate(read)).pics.map((x) => [x.id, x.x, x.y]) }).slice(0, 900))
+    })
     await p.waitForFunction(() => !window.__quest.session().correcting, null, { timeout: 12000 })
     // The question comes back with its word and its speaker. It is waited for, eight seconds at most: 1.4 seconds were too short for a computer that paints ten pictures a second (30 Dec 2026).
     let after

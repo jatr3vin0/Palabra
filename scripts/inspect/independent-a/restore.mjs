@@ -2,7 +2,7 @@
 // writes between showing an offer and accepting it. No app reload shortcuts.
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { fault } from "./errors.mjs";
+import { fault as real } from "./errors.mjs";
 const pw = createRequire(import.meta.url)("playwright");
 const url = process.env.QUEST_URL ?? "http://127.0.0.1:8217/";
 const save = "palabra.quest.save.v1", words = "palabra.quest.mastery.v1";
@@ -63,7 +63,7 @@ for(const engine of (process.env.ENGINES || "chromium,webkit").split(",")){
       for(const fault of ["changed","file","damaged"]){
         const p=await b.newPage({hasTouch:true,serviceWorkers:"block",viewport:i%2?{width:844,height:390}:{width:393,height:750}});
         p.setDefaultTimeout(12000);
-        const errors=[]; p.on("pageerror",e=>fault(e.message)&&errors.push(e.message.slice(0,135)));
+        const errors=[]; p.on("pageerror",e=>real(e.message)&&errors.push(e.message.slice(0,135)));
         const check=(pass,name,detail)=>{
           const ok=pass && !errors.length;
           console.log(ok?"ok":"BAD",engine,i,name,JSON.stringify({detail,errors})); if(!ok)process.exitCode=1;

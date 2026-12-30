@@ -674,7 +674,7 @@
   "second-road": 58,
   "second-runner": 25,
   "self-test-logic": 26,
-  "self-test-pages": 10,
+  "self-test-pages": 11,
   "self-test-runner": 32,
   "self-test-w4": 7,
   "sides-l": 52,
@@ -696,7 +696,7 @@
   "sim-journey": 27,
   "sim-scenarios": 6,
   "sim-srs": 20,
-  "six-full": 28,
+  "six-full": 30,
   "slow-pictures": 3,
   "slow-show": 2,
   "slow-tap": 16,
@@ -1130,7 +1130,7 @@
   "names": 97,
   "second-restore": 8,
   "second-road": 29,
-  "six-full": 14,
+  "six-full": 15,
   "slow-show": 1,
   "slow-tap": 8
  }

@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 512 | 495 |
+| FIXED DURING FINAL REVIEW | 513 | 495 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1319** | **1150** |
+| **All** | **1320** | **1150** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 193 | 0 | 192 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 194 | 0 | 193 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **270**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **271**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -144,6 +144,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-58 | Medium | The repair F-56 made a second window own the game as soon as it was opened on a phone with a full store: what he then earned in the first window did not count (my own fault, found by worker 4B's test in the complete check before anybody got this version on the main line) | keep.ts alone: whoever opens a second window moves nothing and owns nothing until he plays there; rewards-pages gate-wins 14 of 14 |
 | F-59 | Low | In the memory game (Parejas) the pictures filled less than half of their card, on a phone 54 points wide: small things in them could not be made out | brain.ts: 126 instead of 99, looked at on 18 cards at phone size |
 | F-60 | Low | The family year stopped phone A with "Unpenalized wrong word" in Pompas: a false alarm of the test. The game forgives one miss on a word that is new to him, the test asked the round (which says stage 1 in a backpack) instead of the word | game-contract.cjs asks the same question as coach.ts; the same game with only wrong answers: old test red, new test one free miss, then three hearts |
+| F-61 | Medium | Six players with years of progress on one phone, the window closed and opened again at once: the closing window still answered "I am here" for a moment, so the entries of whoever played stayed in the slow store, and his last answers were gone when the game ended suddenly (once in 24 sudden ends in the engine of the iPhone, in the complete check of 30 December; coins were kept) | keep.ts lone: the question is asked again for 2.5 seconds, a closed window falls silent; with a window that answers for 0.7 seconds 6 of 12 were lost before, 0 of 12 now; six-full plays it in both engines |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -205,6 +206,7 @@ Every check with its time and number of cases: `docs/final-review/final-run.tsv`
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
 - **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind five others stood real faults (F-47 to F-51), repaired.
+- **Four more were red at the first try in the complete check of `caad65179`** (30 December, 364 of 364 green in the end). One was a real fault, and the reason not to trust a second try: F-61, lost answers. The other three were the tests: `independent-restore` used one name for two things, `wire-retry` tapped a place that had moved since it looked, `hud-first` wanted more looks than a slow computer paints. All repaired.
 - **Speed is measured on computers without a graphics chip.** There the iPhone engine paints the games and the page after a game at 10 to 16 pictures a second, all alike; no page stands out any more. What a real iPhone does with it, only a real iPhone shows.
 - **When both stores of a phone refuse to write** and the app is closed in that very moment, what was earned since the last write is lost.
 - `sfx/sounds.bin` (the sound effects) reaches everybody on a web address of its own (Cloudflare); only the private phone link hands a `.bin` to nobody but the owner.
