@@ -749,7 +749,7 @@
   "word-check": 430,
   "words": 5000,
   "names": 194,
-  "six-full": 26
+  "six-full": 28
  },
  "seconds": {
   "after-the-end": 2,
@@ -1102,8 +1102,8 @@
   "wire-retry": 28,
   "word-check": 0,
   "words": 0,
-  "names": 130,
-  "six-full": 150
+  "names": 330,
+  "six-full": 200
  },
  "chromiumOnly": {
   "hud-first": 12,
@@ -1119,6 +1119,6 @@
   "second-road": 29,
   "slow-tap": 8,
   "names": 97,
-  "six-full": 13
+  "six-full": 14
  }
 }

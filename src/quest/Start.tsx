@@ -12,8 +12,8 @@ import { Safe, Stuck, Waiting } from "./Wait";
 
 /** From this moment the game reads what is stored: nothing read earlier (a page before the game asks for the player's language) may stay. */
 const again = (): void => { begin(); rereadStore(); rereadEngage(); };
-/** His own entries come into the quick store before he can answer anything (keep.ts, `near`). On most phones there is nothing to do; six full games take a tenth of a second; a store that hangs is not waited for. */
-const home = (): Promise<At> => Promise.race([near().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => "go" as const);
+/** His own entries come into the quick store before he can answer anything (keep.ts, `near`). On most phones there is nothing to do; six full games take a tenth of a second, a very busy computer needed more than 1.5 (30 Dec 2026: whoever was let in before lost his last answer when the game ended suddenly). Only a store that hangs is not waited for. */
+const home = (): Promise<At> => Promise.race([near().catch(() => {}), new Promise((r) => setTimeout(r, 12000))]).then(() => "go" as const);
 type At = "" | "stuck" | "who" | "new" | "go";
 const TRIED = "palabra.tried";
 async function look(anyway: boolean): Promise<At> {
@@ -37,7 +37,8 @@ export function Quest() {
   if (at === "who" || at === "new") return <Safe><PlayersPage start onGo={(id) => {
     if (needsReload(id)) { playAs(id); return; }
     if (id !== who()) become(id, false);
-    again(); void home().then(go);
+    again(); const slow = window.setTimeout(() => go(""), 250); // the page that waits, not faces that no longer answer
+    void home().then((a) => { window.clearTimeout(slow); go(a); });
   }} /></Safe>;
   return at ? <Safe><QuestApp /></Safe> : <Waiting />;
 }

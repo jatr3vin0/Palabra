@@ -46,9 +46,9 @@ fs.mkdirSync(out,{recursive:true});
      if(!clear)throw Error('obstructed point');
      trail.push({x,y:300},s);
      await p.touchscreen.tap(x,300);
-     for(let f=0;f<5;f++){
+     for(let f=0;f<60;f++){ // half a second of the GAME's clock: a busy computer paints that in several seconds
       await p.waitForTimeout(110);const v=await assess();trail.push(v);
-      if(v.over)break;
+      if(v.over||(f>4&&v.t-s.t>=.5))break;
       if(f===3)await shots('response');
      }
      const v=trail.at(-1);
