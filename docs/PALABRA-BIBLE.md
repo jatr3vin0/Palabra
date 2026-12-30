@@ -705,6 +705,7 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 ## 14. Docs index
 
 * Learning, second independent review (Codex B): [report](LEARNING-REPAIRS.md), [assignment](LEARNING-JOB.md), joined 29 Dec 2026. Its measurements and what only real children can show stand there.
+* For an independent reviewer of the whole game (exact version, what changed and why, how to run every check without help, weak spots, ready prompt): [REVIEWER-GUIDE](REVIEWER-GUIDE.md), owner's order of 29 Dec 2026.
 * Engineering, second independent review (Codex A, five passes): [report](ENGINEERING-A.md), all joined 29 Dec 2026. The independent review of the fifth pass, with what was attacked and what held: [A-FIFTH-PASS](final-review/A-FIFTH-PASS.md).
 
 `docs/PLAN-5000.md` (word plan) · `docs/PLAN-STATIONS.md` (route, kits, build order) · `docs/DESIGN-LEARNING-ENGINE.md` · `docs/DESIGN-ROAD-AND-TEACHING.md` · `docs/ROAD-GAME-BRIEF.md` + `docs/road-game-pack/` · `docs/VOICE.md` · `docs/HERO-ART.md` · `docs/LAYERED-ART-PROMPTS.md` · `docs/DEPLOY-CLOUDFLARE.md` · `docs/CURRICULUM.md` · `docs/AUDIT-AND-PLAN.md` · `docs/PLAYTEST.md` · `colab/README.md`.

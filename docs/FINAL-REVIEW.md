@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 672 | 529 |
-| FIXED DURING FINAL REVIEW | 306 | 289 |
+| FIXED DURING FINAL REVIEW | 308 | 291 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
 | UNVERIFIED | 74 | 65 |
-| **All** | **1303** | **1134** |
+| **All** | **1305** | **1136** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,9 +33,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
 | Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 177 | 0 | 176 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 179 | 0 | 178 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **254**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **256**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -124,6 +124,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-42 | High | In the iPhone engine the big map took up to 14 GB of memory and stood still: 24 of 24 openings, at stop 1, 20 and 40, upright and sideways; every place, medal and lamp had a soft shadow or grey of its own (134 to 330 filters on one page). The page of the missions had it too (43 filters, 4.9 GB) | The same look without filters (PicView.tsx: flat, Grey, Shape): 0 of 24 openings, highest 1.25 GB, open in a quarter of a second; scripts/inspect/page-memory.cjs watches 30 pages, 55 games and 40 roads. Measured in WebKit on a test computer, not on a real iPhone |
 | F-43 | Medium | In the iPhone engine the golden glow of the big button was painted again for every single picture, on almost every page: 9 to 20 pictures a second | full.ts: the glow is painted once and fades in and out; bakery sideways 13 to 37, missions 9 to 32, home page sideways 16 to 43 pictures a second on the same computer |
 | F-44 | Medium | Quality system: a test could stand still without end (second-restore, 25 minutes, no word where), and browsers it left behind slowed down the tests after it | run.mjs ends everything a test leaves behind; restore-road.mjs names the question that got no answer. The stand-still itself did not come back in 19 repetitions; its cause is not known |
+| F-45 | Medium | The page with the credits (settings, i) named music and sounds, but not the example sentences (Tatoeba, CC BY 2.0 FR), the word list (wordfreq, CC BY-SA 4.0) and the voice (F5-Spanish, CC BY-NC 4.0). Their licences ask for it as soon as the game is public. The README also claimed a permission for Bible verses that are not in the game | scripts/inspect/credits.mjs: 3 faults on the old version, 0 now; README written anew |
+| F-46 | Medium | The finished folder had no 404.html. Cloudflare Pages then answers every missing file with the start page and "200": a page that waits for its program during an update would have loaded itself again and again, and a missing recording would have looked like a good one until it was played | scripts/build-static.sh writes 404.html; scripts/inspect/web-address.mjs: 1 fault on the old folder, 0 now |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -161,6 +163,8 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 - **Still broken: 1.** Road 33, third stretch, phone held sideways: the upper edge cuts the head of the figure on the upper bridge (W3-O1). The figure is only there for the eye. Low weight.
 - **239 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. They need new paintings.
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
+- **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
+- **One stand-still of a test is not explained** (F-44): the backup test stood still once for 25 minutes on GitHub and never again in 19 repetitions. The other seven cases of the same run were right. The test now names the question that gets no answer.
 - **When both stores of a phone refuse to write** and the app is closed in that very moment, what was earned since the last write is lost.
 - `sfx/sounds.bin` (the sound effects) needs another file name before a public release: the phone link hands a `.bin` only to the owner.
 

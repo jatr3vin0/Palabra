@@ -19,7 +19,7 @@ Nothing was merged to `master` and nothing was released. Please keep it so: read
 Three comparisons:
 
 ```
-git diff 589442bd5 <version> -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (about 330 lines without the word lists)
+git diff 589442bd5 <version> -- src scripts/pwa     what nobody but me has reviewed yet: START HERE (38 files, about 380 changed lines)
 git diff cb5114313 <version> -- src                 everything since the game of 28 December (five workers, Codex A and B, me)
 git log --first-parent --oneline cb5114313..<version>   in the order in which it happened
 ```
@@ -112,7 +112,8 @@ Your job is to prove the author wrong. Do not repeat the author's tests and call
 3. Attack the save: close the app at bad moments, two windows, a full phone, two children on one phone, going back to an older copy, no signal, an update in the middle.
 4. Attack the test system: put ten real faults into a copy of the game and see whether `npm run check:full` finds them. Look for checks that can be green without having checked anything.
 5. Take 20 lines of docs/final-review/register.tsv marked as fixed, chosen by lot, and check in the running game whether the original complaint is really gone.
-6. Listen to 50 recordings and look at 50 pictures chosen by lot. Does the sound say the written word? Would a child of five name the picture with that word?
+6. On a real iPhone: open the big map and the missions, leave each open for a minute, then play for 20 minutes without closing the game. Does it get hot, slow, or start again by itself? The author could only measure this in WebKit on Linux (finding F-42).
+7. Listen to 50 recordings and look at 50 pictures chosen by lot. Does the sound say the written word? Would a child of five name the picture with that word?
 
 Rules: do not push to master or to any existing branch; put your tests on a new branch. Do not spend money. Do not change the game.
 Report each finding as section 8 of the guide asks. End with one verdict: ready for a family to try, ready with named limits, or not ready, and the three things that matter most.

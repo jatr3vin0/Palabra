@@ -98,6 +98,7 @@ add("slow-pictures", "offline", "Slow pictures never become the written word", `
 add("wire-retry", "games", "Conecta: after a miss the word can be heard again", `node ${I}/family/wire-retry.cjs {out}`, { cases: /"pass":true/g });
 add("train-cue", "games", "Frases: two wagons never sound alike", `node ${I}/family/train-cue.cjs {out}`, { cases: /"wrong":0/g });
 add("pwa", "offline", "The game can be installed, plays without signal, and a better recording reaches the player", `node ${I}/pwa.cjs {ownsite} 8216`, { end: /PWA: 0 with/, uses: ["program", "pictures", "sounds"], when: ["offline", "voice"], port: 8216 });
+add("web-address", "offline", "The finished folder is one that Cloudflare Pages takes: number and size of files, a page for \"not found\", nothing foreign, no key", "node scripts/inspect/web-address.mjs {site}", { cases: /^ok /gm, end: /^web address: 7 looks, 0 faults/m, limit: 60 });
 add("new-recording", "offline", "A recording made again reaches a phone that has the old one", `node ${I}/new-recording.cjs {site}`, { cases: /^ok \{/gm, end: /installed: true,\s+updated: true,[\s\S]*after: \[ \d+, \d+, \d+ \]/, when: ["offline", "voice"], port: 8238, uses: ["program","sounds"] });
 // A duplicated screenshot cannot replace a screen of the other size.
 const screenCoverage = orientation => (text, expected) => {
@@ -112,6 +113,7 @@ for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games
 add("exam-look", "pages", "The exam shows its whole question, both ways and on a small phone", `node ${I}/exam-look.cjs`, { cases: /then: result/g });
 for (const [k, n] of [["pages", "Every page"], ["games", "Every one of the 55 games"], ["roads", "Every one of the 40 roads"]])
   add(`memory-${k}`, k, `${n} keeps to its memory while it stands open; the big map once took 14 GB in the iPhone engine`, `node ${I}/page-memory.cjs ${k}`, { cases: /^ok /gm, end: /^memory: \d+ places, 0 faults/m, blocked: 4, limit: 1500, when: [k] });
+logic("credits", "pages", "Whoever gave us music, sounds, sentences, words or the voice is named in the settings", "node scripts/inspect/credits.mjs", { cases: /^ok /gm, end: /^credits: \d+, 0 faults/m });
 logic("endless-animations", "pages", "Whatever moves for ever only moves or fades: nothing is painted anew for every picture", "node scripts/inspect/endless.mjs", { cases: /^ok /gm, end: /^endless animations: \d+, 0 faults/m });
 add("hud-first", "pages", "The row with hearts, notices and goal lies inside the glass from the first picture of the first game, also in the golden hour", "node scripts/inspect/hud-first.cjs", { cases: /^ok +\S+ \d+x\d+/gm, when: ["pages", "games"] });
 add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { limit: 500, when: ["pages", "teaching"] });

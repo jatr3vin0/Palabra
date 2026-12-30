@@ -1119,7 +1119,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
       <div className="grid h-full grid-rows-[auto_1fr_auto] gap-6 [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[1fr_auto] [[data-wide]_&]:gap-4">
         <div className="flex flex-col justify-center gap-4 rounded-[44px] bg-indigo-950/85 p-5 shadow-xl">
           {credits ? (
-            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
+            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
           ) : <>
             <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[88px] items-center justify-center gap-4 text-[34px] active:scale-95"><Art n="bookpile" px={78} /><span>Ayuda en inglés<Gloss en="English help" className="!text-sky-100" /></span><Art n="e-sound" px={50} /></button>
             <div className="grid grid-cols-4 gap-3">

@@ -1,40 +1,45 @@
-# Palabra — a free immersive Spanish acquisition game
+# Palabra: El Camino del Peregrino
 
-Palabra is a free, family-friendly Spanish-learning GAME: a virtual village a child can
-explore — villagers to meet, spoken mini-game frames to play, scripture woven through the
-story — where Spanish is understood through context (Comprehensible Input + Immersion + TPR
-+ AI conversations), with English fading as the learner grows. Founded on conservative
-Christian values. No ads, no subscriptions, no pay-to-win, ever.
+A free, family-friendly GAME that teaches Mexican Spanish, on the road of *The Pilgrim's Progress*. The child walks from the City of Destruction to the Celestial City: 40 roads to walk, 55 arcade games of 10 levels each, a village, a market, an armory. Every spoken line is one of 13,000 checked recordings. No ads, no purchases, no account, no server: progress stays in the browser of the phone.
 
-## Status
+It works on phones and tablets, upright and sideways, can be put on the home screen and then also plays without signal.
 
-Early milestone: playable village with two mini-games, natural Spanish neural voice,
-progression and PWA install. The full design (Pilgrim's Progress journey, Armor-of-God
-avatar progression, 70 mini-game template mandate) is tracked in the team workspace.
+## Try it on a computer
 
-## Run it
+Needs [bun](https://bun.sh) 1.4 or newer and node 22.
 
 ```bash
-bun install
-bun run dev      # http://localhost:3000
-bun run build    # production build (must stay green)
+bun install --frozen-lockfile
+bash scripts/build-static.sh                              # makes the folder dist-quest: the whole game, nothing else is needed
+cd dist-quest && python3 -m http.server 8080              # http://127.0.0.1:8080
 ```
 
-## Architecture
+## Before a change
 
-- **TanStack Start + React 19 + Tailwind 4 + Bun** — one server, no backend dependencies.
-- **Frame engine** — villager-opens-frame loop: each mini-game is a parameterized template
-  (`mechanic, contentBinding, speed, difficulty, masteryThreshold`); content JSON feeds any
-  template, so the same game serves beginners and advanced learners.
-- **Voice** — kokoro-js (Apache-2.0) neural Spanish voice, lazy-loaded in a Web Worker with
-  a one-time cached download, browser speechSynthesis as instant fallback.
-- **Progress** — XP, coins, hearts, streak, immersion level (englishLevel 0–3), missed-word
-  adaptive replay; persisted behind `src/lib/storage.ts` (swappable for a database later).
-- **PWA** — installable to home screen, offline shell.
+1. [`docs/PALABRA-BIBLE.md`](docs/PALABRA-BIBLE.md): the rules, how the learning engine works, where everything is, what is decided and what is open. The only source of truth.
+2. [`CLAUDE.md`](CLAUDE.md): the short form for whoever (or whatever) writes code here.
 
-## Content & attribution
+## After a change
 
-- Spanish scripture: **Reina-Valera 1909** (public domain).
-- English scripture: **NKJV** — "Scripture taken from the New King James Version®.
-  Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved."
-- Open-source code used under its own licence; see in-file headers.
+```bash
+npm run check:quick     # what your change can have broken
+npm run check:full      # everything a release needs; GitHub runs it by itself at every push to master
+```
+
+What the checks are, why green can be believed, and what they cannot see: [`quality/README.md`](quality/README.md). What a person has to look at: [`quality/HUMAN.md`](quality/HUMAN.md).
+
+## Where it runs
+
+On Cloudflare Pages, from the branch `master`: [`docs/DEPLOY-CLOUDFLARE.md`](docs/DEPLOY-CLOUDFLARE.md).
+
+## Whose work is in it
+
+- Pictures: painted for Palabra.
+- Voice: recorded with F5-Spanish by jpgallegoar (CC BY-NC 4.0: only as long as the game earns no money).
+- Example sentences: many from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0).
+- Music: Kevin MacLeod, [incompetech.com](https://incompetech.com) (CC BY 4.0), shortened and evened out.
+- Sounds: Kenney (CC0), VCSL (CC0), sfx-kit (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0).
+
+The same names stand in the game: settings, ⓘ.
+
+`src/routes`, `src/components`, `public/eldoria`, `serve.ts`, `go-live.sh`, `publish.sh` and `SITE.md` belong to an earlier attempt. They are not part of the game and are never put on the web address.
