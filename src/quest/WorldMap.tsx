@@ -7,7 +7,7 @@ import { PALACE_STOP } from "./map";
 import { lamps, nextStep, winsAt } from "./loop";
 import { artSrc } from "./art";
 import { cssUrl } from "./pictos";
-import { Art } from "./PicView";
+import { Art, Grey } from "./PicView";
 import { T } from "./spoken";
 import { canTravelOn, route } from "./store";
 import { STATION_COUNT, STATIONS } from "./stations";
@@ -16,6 +16,7 @@ import { STATION_COUNT, STATIONS } from "./stations";
  * THE MAP OF THE WHOLE JOURNEY: 41 places on one winding road, almost no writing (a place says its own name when touched).
  * Between two places lies their road with its medal: green boot = walked (tap a place and 🏃 runs the road that leads there), lock = not yet. A place opens only when its road has been walked,
  * and that road opens when the three lamps of the place before it burn. A closed place can be touched too: the panel shows, in pictures, exactly what is missing, and the button goes and does it.
+ * NO FILTERS HERE (soft shadow, grey, glow): the map had more than 300 of them, and the iPhone engine took up to 14 GB of memory to paint them (30 Dec 2026; scripts/inspect/page-memory.cjs).
  */
 export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero }: { at: number; wide: boolean; say: (t: string) => void; onGo: (i: number, run: boolean) => void; onNext: () => void; onPalace: () => void; onClose: () => void; hero: React.ReactNode }) {
   const [pick, setPick] = useState(at), rt = route();
@@ -50,14 +51,14 @@ export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero 
           <svg className="absolute inset-0" width={W} height={rows * sy} aria-hidden>
             {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt; return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={done ? "#ffda76" : k === rt ? "#7dffcd" : "rgba(255,255,255,.65)"} strokeWidth={done ? 24 : 14} strokeLinecap="round" strokeDasharray={done ? undefined : "2 24"} />; })}
           </svg>
-          {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt, go = k === rt && ready, z = go ? 56 : 40, down = Math.abs(a.x - b.x) < 9, aside = down && !go ? (a.x < W / 2 ? 46 : -46) : 0; return <span key={k} data-road={done ? "done" : go ? "next" : "shut"} className={`absolute ${go ? "animate-bounce drop-shadow-[0_0_12px_#86efac]" : done ? "" : "opacity-75"}`} style={{ left: (a.x + b.x) / 2 - z / 2 + aside, top: (a.y + b.y) / 2 - z / 2 }}><Art n={done || go ? "mdrun" : "mdlock"} px={z} /></span>; })}
+          {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt, go = k === rt && ready, z = go ? 56 : 40, down = Math.abs(a.x - b.x) < 9, aside = down && !go ? (a.x < W / 2 ? 46 : -46) : 0; return <span key={k} data-road={done ? "done" : go ? "next" : "shut"} className={`absolute ${go ? "animate-bounce rounded-full shadow-[0_0_12px_4px_#86efac]" : done ? "" : "opacity-75"}`} style={{ left: (a.x + b.x) / 2 - z / 2 + aside, top: (a.y + b.y) / 2 - z / 2 }}><Art flat n={done || go ? "mdrun" : "mdlock"} px={z} /></span>; })}
           {STATIONS.map((s, i) => {
             const p = pos(i), seen = i <= rt, on = i === pick;
             return (
               <button key={s.id} aria-label={s.es} data-place={i} aria-pressed={on} onClick={() => choose(i)}
                 className={`absolute grid place-items-center rounded-full leading-none transition active:scale-95 ${on ? "bg-amber-300 shadow-[0_0_26px_#fde68a] ring-8 ring-white" : seen ? "bg-white shadow-lg ring-4 ring-amber-300" : "bg-slate-900/60 ring-4 ring-white/10"}`}
                 style={{ left: p.x - R, top: p.y - R, width: R * 2, height: R * 2 }}>
-                <span className={seen ? "" : i===rt+1 ? "opacity-90" : "opacity-65 grayscale"}><Art n={`st${i + 1}`} px={98} /></span>
+                <span className={seen ? "" : i===rt+1 ? "opacity-90" : "opacity-65"}>{seen || i === rt + 1 ? <Art flat n={`st${i + 1}`} px={98} /> : <Grey n={`st${i + 1}`} px={98} />}</span>
                 {seen && i > 0 && i < STATION_COUNT - 1 && <span className="absolute -bottom-6 rounded-full bg-slate-900/75 px-2 py-1"><Wins n={winsAt(i)} size={20} /></span>}
                 {i === at && <span className="absolute z-10 -right-3 -top-8 h-[66px] w-[66px]">{hero}</span>}
                 {i === rt && <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full ring-[7px] ring-emerald-300" />}
@@ -96,8 +97,8 @@ const B = "min-h-[88px] min-w-[88px] rounded-3xl px-5 text-[28px] font-extrabold
 /** Three lamps: one lights with each game won at a stop. */
 export function Wins({ n, size = 30, of = 3 }: { n: number; size?: number; of?: number }) {
   return <span className="inline-flex items-center rounded-full bg-[#0a1433]/90 px-1 align-middle" data-wins={n}>
-    {Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? "drop-shadow-[0_0_7px_#ffc846]" : "rounded-full bg-slate-500/60 brightness-125 grayscale"}>
-      <Art n="lamp" px={size} />
+    {Array.from({ length: of }, (_, i) => <span key={i} className="rounded-full" style={i < n ? { background: "radial-gradient(circle, rgba(255,200,70,.75) 25%, transparent 72%)" } : undefined}>
+      {i < n ? <Art flat n="lamp" px={size} /> : <Grey n="lamp" px={size} ground="#64748b" />}
     </span>)}
   </span>;
 }

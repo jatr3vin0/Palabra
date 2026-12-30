@@ -110,7 +110,11 @@ const screenCoverage = orientation => (text, expected) => {
 };
 for (const v of ["p", "l"]) add(`screens-${v}`, "pages", `22 pages, all 55 games and 8 roads look as a person approved them, ${v === "p" ? "upright" : "sideways"}; none is empty`, `node quality/screens.cjs check ${v}`, { verify: screenCoverage(v), inputs: ["quality/approved/screens.tsv", "quality/approved/screens", "quality/expected/things.json", "quality/fonts.conf"], cases: /^ok /gm, review: true, limit: 900, when: ["pages", "pictures", "games", "roads", "engine"] });
 add("exam-look", "pages", "The exam shows its whole question, both ways and on a small phone", `node ${I}/exam-look.cjs`, { cases: /then: result/g });
-add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { when: ["pages", "teaching"] });
+for (const [k, n] of [["pages", "Every page"], ["games", "Every one of the 55 games"], ["roads", "Every one of the 40 roads"]])
+  add(`memory-${k}`, k, `${n} keeps to its memory while it stands open; the big map once took 14 GB in the iPhone engine`, `node ${I}/page-memory.cjs ${k}`, { cases: /^ok /gm, end: /^memory: \d+ places, 0 faults/m, blocked: 4, limit: 1500, when: [k] });
+logic("endless-animations", "pages", "Whatever moves for ever only moves or fades: nothing is painted anew for every picture", "node scripts/inspect/endless.mjs", { cases: /^ok /gm, end: /^endless animations: \d+, 0 faults/m });
+add("hud-first", "pages", "The row with hearts, notices and goal lies inside the glass from the first picture of the first game, also in the golden hour", "node scripts/inspect/hud-first.cjs", { cases: /^ok +\S+ \d+x\d+/gm, when: ["pages", "games"] });
+add("chest-look", "pages", "What a chest shows is what it gives", "node scripts/final/chest-look.cjs", { limit: 500, when: ["pages", "teaching"] });
 for (const who of ["new", "good", "struggling", "month"]) add(`backpack-paths-${who}`, "roads", `Before every one of the 40 roads each word is shown, and the road asks no other (${who === "month" ? "a child that comes back after a month" : who === "new" ? "a new child" : who + " learner"})`, `node scripts/qa/backpack-paths.cjs ${who}`, { limit: 900, when: ["roads", "teaching"], cases: /"pass":true/g });
 for (const v of ["p", "l"]) {
   add(`no-giveaway-${v}`, "games", "No game shows the answer beside the question", `node ${I}/no-giveaway.cjs`, { env: { VIEW: v }, limit: 1500, when: ["games", "engine"], cases: LINES });

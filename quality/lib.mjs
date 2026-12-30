@@ -88,5 +88,7 @@ export function judge(check, run, expected) {
   if (!Number.isSafeInteger(want) || want <= 0 || !Number.isSafeInteger(cases))
     return { status: "INCOMPLETE", cases, want, why: "case counts must be positive whole numbers", bad };
   if (cases < want) return { status: "INCOMPLETE", cases, want, why: `${cases} cases done, ${want} expected`, bad };
+  // A number that was never raised protects nothing: "hud-full" did 330 cases and 1 was written down, so a run that looked at a single game would have been green (30 Dec 2026).
+  if (cases > want * 1.5 && cases > want + 5) return { status: "INCOMPLETE", cases, want, why: `${cases} cases done, but only ${want} are written down, so half a run would be green too: node quality/run.mjs accept cases ${check.id}`, bad };
   return { status: "PASS", cases, want, bad };
 }
