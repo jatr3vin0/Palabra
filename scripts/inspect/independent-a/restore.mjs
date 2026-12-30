@@ -84,7 +84,7 @@ for(const engine of (process.env.ENGINES || "chromium,webkit").split(",")){
             await copy.locator("button").tap();
             await p.locator("[data-keep=yes]").waitFor();
             await p.evaluate(async()=>{__quest.save().coins=833;await __quest.copyNow();});
-            const preview=await p.locator("[data-own]").innerText();
+            const preview=await p.locator("div[data-own]").innerText();
             if(process.env.SNAP)await p.screenshot({path:join(process.env.SNAP,engine+"-confirm-"+i+".jpg")});
             const after=await accept(p);
             check(preview.includes("719") && after.coins===719 && after.words===before.words && await archived(p,833),
@@ -107,7 +107,7 @@ for(const engine of (process.env.ENGINES || "chromium,webkit").split(",")){
             await p.evaluate(()=>window.releaseFile());
             await p.waitForFunction(()=>window.slowRead);
             await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
-            const preview=await p.locator("[data-own]").innerText();
+            const preview=await p.locator("div[data-own]").innerText();
             check(preview.includes("171"),"last selected file wins",preview);
             const after=await accept(p);
             await p.reload(); await p.waitForFunction(()=>window.__quest);

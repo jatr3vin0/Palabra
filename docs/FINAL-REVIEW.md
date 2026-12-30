@@ -17,14 +17,14 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 <!-- numbers -->
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
-| VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 513 | 495 |
+| VERIFIED FIXED | 743 | 591 |
+| FIXED DURING FINAL REVIEW | 514 | 495 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 17 | 17 |
-| UNVERIFIED | 0 | 0 |
-| **All** | **1320** | **1150** |
+| UNVERIFIED | 1 | 1 |
+| **All** | **1321** | **1150** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,13 +33,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Codex A | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Codex A | 47 | 46 | 0 | 0 | 0 | 0 | 0 | 1 |
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 194 | 0 | 193 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 195 | 0 | 194 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **271**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **272**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -145,6 +145,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-59 | Low | In the memory game (Parejas) the pictures filled less than half of their card, on a phone 54 points wide: small things in them could not be made out | brain.ts: 126 instead of 99, looked at on 18 cards at phone size |
 | F-60 | Low | The family year stopped phone A with "Unpenalized wrong word" in Pompas: a false alarm of the test. The game forgives one miss on a word that is new to him, the test asked the round (which says stage 1 in a backpack) instead of the word | game-contract.cjs asks the same question as coach.ts; the same game with only wrong answers: old test red, new test one free miss, then three hearts |
 | F-61 | Medium | Six players with years of progress on one phone, the window closed and opened again at once: the closing window still answered "I am here" for a moment, so the entries of whoever played stayed in the slow store, and his last answers were gone when the game ended suddenly (once in 24 sudden ends in the engine of the iPhone, in the complete check of 30 December; coins were kept) | keep.ts lone: the question is asked again for 2.5 seconds, a closed window falls silent; with a window that answers for 0.7 seconds 6 of 12 were lost before, 0 of 12 now; six-full plays it in both engines |
+| F-62 | Medium | The year of the robot family proved less than it said: since the lessons count only words that were heard (29 December), the robot tapped before each word was spoken, so an adult ended the year with 64 words instead of about 1,500, and the check was green because it never asked. A fault of the test, not of the game: the word model with the same program gave 1,510 | the robot listens like a person (a few taps are still too early), a month without learning is a fault, and the words after the year have a lower limit; all three phones played the year again |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -181,20 +182,15 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-The result for `e89a43140`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52716310033
+The result for `de177a62b`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52756472465
 
 | Part | Result |
 |---|---|
-| Everything that must be green before a release (`full`) | **361 of 361 checks green** |
+| Everything that must be green before a release (`full`) | **364 of 364 checks green** |
 | The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
-| The year of a family on `c804d6afc`: phone B (6 and 14) and phone C (8) | green, 73 of 73 five-day steps each |
-| The year of phone A (5 and an adult) | <!-- year -->not finished: the first try stopped after three hours with a false alarm of the test (F-60, repaired), the second one was cut off by GitHub after 350 minutes. It runs again on another computer. On 29 December, on an earlier version, all five players came through the whole year (`docs/FAMILY-YEAR.md`)<!-- /year --> |
+| The year of a family | <!-- year -->is being played again. All three phones had finished their 365 days without getting stuck and without losing anything, but the robot had been deaf: hardly anything counted as learned, and the check did not notice (F-62). So those years prove the way and the saving, not the learning<!-- /year --> |
 
-The family year was played BEFORE the names, the safer saving, the show of the smith and the last 115 recordings. The long use of the new saving is covered by a test of its own (`six-full`: six players with years of progress in a full phone, 28 cases in both engines), not by a second year.
-
-Two of the 361 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game: `w2-evade` waited 30 seconds for the page of the game to be ready, `road-13-l` waited a certain number of steps in played time while the road was still arriving in real time. Both wait longer now.
-
-What the two complete checks before this one found is repaired: F-57 (the show of the smith on a very slow phone) and F-58 (a second window on a phone with a full store).
+Two of the 364 were red at the first try and green when they ran again alone. Both were looked at until the cause had a name, and neither is a fault of the game: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Both are repaired.
 
 Every check with its time and number of cases: `docs/final-review/final-run.tsv`.
 

@@ -263,6 +263,9 @@ add("updates", "offline", "From the real older programs v02 to v07 to today's: n
 // Count five-day checkpoints, not the sum 5 + 10 + ... + 365. The
 // simulator can advance the calendar even when a filter excludes everyone.
 const families = { A:["five","adult"], B:["six","teen"], C:["eight"] };
+// Words after the year: about half of what a listening robot reached (docs/FAMILY-YEAR.md). Until 30 Dec 2026 nobody
+// asked this question: a robot that tapped before each word was said ended a "green" year with 64 words (F-62).
+const LEARNED = { five:100, six:170, eight:500, teen:220, adult:750 };
 for (const [phone,players] of Object.entries(families)) add("family-year-"+phone, "teaching",
   "A year with phone "+phone+" of the family: nobody gets stuck, words keep coming, nothing is lost",
   "node "+I+"/family-year.cjs "+phone+" 365", {
@@ -277,7 +280,11 @@ for (const [phone,players] of Object.entries(families)) add("family-year-"+phone
         total=Number(games[1]);
       }
       if (!total) return "No games played on "+phone;
-      for (const player of players) if (!rows[72].includes(player+": stop ")) return "Missing family member "+player;
+      for (const player of players) {
+        const end=new RegExp(player+": stop \\d+, words (\\d+)/").exec(rows[72]);
+        if (!end) return "Missing family member "+player;
+        if (Number(end[1])<LEARNED[player]) return player+" knows only "+end[1]+" words after a year, at least "+LEARNED[player]+" expected";
+      }
     }
   });
 add("wild-fingers", "engine", "Random touches, turning, sleeping and going back on four phones, four minutes each: nothing breaks, nothing shrinks, there is always a way back to the map", "bash quality/suites/wild.sh {out}", { mode: "deep", limit: 1500, cases: /^\d+x\d+ seed \d+ stop \d+: 0 faults/gm, fails: /^(FAULT|CRASH|\d+x\d+ seed \d+ stop \d+: [1-9]).*/gm, when: ["engine", "pages"] });
