@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # add.sh <folder of the built site>: manifest, service worker, and the lines in index.html that switch them on
-set -euo pipefail; H="$(cd "$(dirname "$0")" && pwd)"; D="$1"; cp "$H/app.webmanifest" "$D/"
+set -euo pipefail; H="$(cd "$(dirname "$0")" && pwd)"; D="$1"; cp --remove-destination "$H/app.webmanifest" "$D/" 2>/dev/null || cp "$H/app.webmanifest" "$D/"
 node - "$H" "$D" <<'N'
 const fs=require("fs"),path=require("path"),[,,H,D]=process.argv,crypto=require("crypto");
 const files=["/","/app.webmanifest","/icons/icon-192.png",...fs.readdirSync(path.join(D,"assets")).map(f=>"/assets/"+f)];
@@ -11,6 +11,8 @@ const integrity=Object.fromEntries(files.filter(f=>/\.(?:js|css)$/.test(f)).map(
 // The time of the last commit: it tells the newer of two versions, on every computer the same.
 let at=0;try{at=+require("child_process").execSync("git log -1 --format=%ct",{cwd:H,stdio:["ignore","pipe","ignore"]}).toString()}catch{}at=at||Math.floor(Date.now()/1000);
 const build=crypto.createHash("sha1").update(files.join()+fs.readFileSync(path.join(D,"voice-clips/manifest.json"))+Date.now()).digest("hex").slice(0,10);
+// (Taken away first: in a test copy it is a link, and writing would go through it into public/sw.js of the repository, 30 Dec 2026.)
+fs.rmSync(path.join(D,"sw.js"),{force:true});
 fs.writeFileSync(path.join(D,"sw.js"),fs.readFileSync(path.join(H,"sw.js"),"utf8").replace("@@BUILD",build).replace("@@AT",String(at)).replace("@@FILES",JSON.stringify(files)).replace("@@INTEGRITY",JSON.stringify(integrity)));
 const p=path.join(D,"index.html");let h=fs.readFileSync(p,"utf8").replace(/<link rel="manifest"[^>]*>/,"").replace("/icons/icon-192.png\" />","/icons/apple-180.png\" />");
 // Give retries the exact lazy module URL without preloading it or depending on resource timings.
