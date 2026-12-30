@@ -9,9 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - "fps2|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; timeout 1500 node scripts/inspect/fps-trial.cjs; pkill -f http.server; true"
-          - "fps1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=1 timeout 1500 node scripts/inspect/fps-trial.cjs; pkill -f http.server; true"
-          - "town1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; export WIDTHS=375,667,640; mkdir -p scripts/inspect/test-3/.work; for i in 1 2; do timeout 500 node scripts/inspect/test-3/repairs.cjs town; echo end $i $?; done; pkill -f http.server; true"
+          - "mem1|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=1 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
+          - "mem2|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=2 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
+          - "mem3|(cd dist-quest && python3 -m http.server 8301 >/dev/null 2>&1 &) ; sleep 2; export QUEST_URL=http://127.0.0.1:8301/; DPR=3 timeout 600 node scripts/inspect/mem-trial.cjs; pkill -f http.server; true"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
