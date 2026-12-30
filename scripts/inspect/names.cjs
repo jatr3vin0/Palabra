@@ -1,6 +1,7 @@
 // THE START PAGE the way a family meets it (owner, 30 Dec 2026): a name as soon as the game is opened, the round faces at every start, "Editar" behind the parents' PIN. Nothing here uses the shortcut of the other tests (quality/direct.cjs).
 //   QUEST_URL=http://127.0.0.1:8150/ [SHOTS=<dir>] node scripts/inspect/names.cjs [WxH ...]
 const { chromium, webkit } = require("playwright"), U = process.env.QUEST_URL, SH = process.env.SHOTS, SIZES = process.argv.slice(2).length ? process.argv.slice(2) : ["440x830", "844x390", "320x568", "568x320", "820x1180"];
+const fault = (m) => !/due to access control checks/.test(m); // WebKit says so when a load is cut off because the page is left (independent-a/errors.mjs)
 const SK = "palabra.quest.save.v1"; let bad = 0, n = 0; const say = (what, ok, x = "") => { n++; if (!ok) bad++; console.log(`${ok ? "ok  " : "BAD "} ${what} ${x}`); };
 /** Whatever can be touched lies whole on the glass, is big enough for a finger, and covers no other. */
 const layout = () => { const box = [...document.querySelectorAll("[data-players] button, [data-players] input")].filter((e) => e.offsetParent).map((e) => ({ n: e.dataset.player || e.dataset.animal || e.dataset.key || e.ariaLabel || e.textContent.slice(0, 12), r: e.getBoundingClientRect(), e })), out = [];
@@ -11,7 +12,7 @@ const layout = () => { const box = [...document.querySelectorAll("[data-players]
   if (document.querySelector("[data-name]") && document.querySelector("[data-name]").getBoundingClientRect().bottom > innerHeight * 0.47) out.push("the keyboard would cover the line"); return out; };
 const family = async (engine) => {
   const b = await ({ chromium, webkit })[engine].launch(), errs = [], sent = [], NAMES = ["María José", "Papá", "Ñandú", "Tía", "Wendolín Ma.", "Ana"], ANIMAL = ["gato", "león", "perro", "oveja", "pez", "caballo"];
-  const phone = async (W = 440, H = 830) => { const x = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, deviceScaleFactor: 1 }), p = await x.newPage(); p.on("pageerror", (e) => errs.push(e.message)); p.on("request", (r) => sent.push(decodeURIComponent(r.url()) + (r.postData() ?? ""))); return { x, p }; };
+  const phone = async (W = 440, H = 830) => { const x = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, deviceScaleFactor: 1 }), p = await x.newPage(); p.on("pageerror", (e) => fault(e.message) && errs.push(e.message)); p.on("request", (r) => sent.push(decodeURIComponent(r.url()) + (r.postData() ?? ""))); return { x, p }; };
   const page = (p, name) => p.waitForSelector(`[data-players=${name}]`, { timeout: 20000 }), up = (p) => p.waitForFunction(() => window.__quest, null, { timeout: 30000 }), wait = (p, t) => p.waitForTimeout(t);
   const store = (p, k) => p.evaluate((k) => localStorage.getItem(k), k), table = async (p, k) => JSON.parse(await store(p, k) ?? "{}");
   const write = async (p, name) => { await page(p, "name"); await p.locator("[data-name]").fill(name); await p.locator("[data-name-done]").tap(); }, animal = async (p, a) => { await page(p, "new"); await p.locator(`[data-animal=${a}]`).tap(); };

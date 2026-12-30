@@ -3,6 +3,7 @@
 //   What it proves: nothing lost, nothing mixed, the names stay, the store stops growing, and start and saving stay quick.
 //   QUEST_URL=... [ENGINES=chromium] node scripts/inspect/six-full.cjs
 const pw = require("playwright"), fs = require("node:fs"), path = require("node:path"), U = process.env.QUEST_URL, WORDS = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/quest/data/vocab5000.json"), "utf8")).map((w) => w.id);
+const fault = (m) => !/due to access control checks/.test(m); // WebKit says so when a load is cut off because the page is left (independent-a/errors.mjs)
 const SK = "palabra.quest.save.v1", MK = "palabra.quest.mastery.v1", EK = "palabra.quest.engage.v1", EV = "palabra.quest.events.v1", NAMES = ["Ana", "Leo", "Mía", "Papá", "Tía Lupe", "Abuelo"], SIGNS = ["gato", "león", "perro", "oveja", "pez", "caballo"]; let bad = 0;
 const say = (ok, what, more = "") => { if (!ok) bad++; console.log(ok ? "ok   " : "FAULT", what, more); }, DAY = 864e5;
 /** The fullest save there can be: every list at its limit. `id` stands in every card, so that a card of another player shows at once. */
@@ -13,7 +14,7 @@ const full = (id) => { const now = Date.now(), m = {}, w = {}, games = ["conecta
     engage: { v: 1, words: w, sinceDrop: 0, ink: id, miles: 10, milesTotal: 9000 + id, chestsOpened: 400, days: 700, lastDay: key(0), sessions: 900, sessionsToday: { day: key(0), n: 1 }, goldenUntil: 0, nextSurprise: 3, visitor: null, firstDone: 1, hist: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [key(i), 90])), visits: Array.from({ length: 90 }, (_, i) => [key(89 - i), 9, key(89 - i)]) }, events }; };
 (async () => {
   for (const engine of (process.env.ENGINES || "chromium,webkit").split(",")) {
-    const b = await pw[engine].launch(), x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" }), errs = []; let p = await x.newPage(); const listen = (q) => q.on("pageerror", (e) => errs.push(e.message)); listen(p);
+    const b = await pw[engine].launch(), x = await b.newContext({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" }), errs = []; let p = await x.newPage(); const listen = (q) => q.on("pageerror", (e) => fault(e.message) && errs.push(e.message)); listen(p);
     const wait = (ms) => p.waitForTimeout(ms), ready = () => p.waitForFunction(() => window.__quest && !document.querySelector("[data-players]"), null, { timeout: 40000 });
     await p.goto(U + "favicon.png"); await p.evaluate(({ NAMES, SIGNS }) => { localStorage.setItem("familia.names", JSON.stringify(Object.fromEntries(NAMES.map((n, i) => [i + 1, n])))); localStorage.setItem("familia.signs", JSON.stringify(Object.fromEntries(SIGNS.map((n, i) => [i + 1, n])))); }, { NAMES, SIGNS });
     // what does not fit into the small store lies in the second room (box.ts), as the game itself puts it there
