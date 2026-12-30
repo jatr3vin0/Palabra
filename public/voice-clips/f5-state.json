@@ -2427,7 +2427,7 @@
 "text": "jueves",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 8
 },
 "narrator/faeffe8759add71d2ed7bd3ad6ae401fe1093fe7.mp3": {
 "text": "servir",
@@ -4174,7 +4174,7 @@
 "text": "tener sed",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/3dd3a87e2e0187dbed6548951c274f0f2456afc6.mp3": {
 "text": "las joyas",
@@ -11116,7 +11116,7 @@
 "narrator/f0404633adf69ac10e4e7bd777178ec2e781c7dd.mp3": {
 "text": "Obstinado. ¡No quiero ir! Atrápame si puedes.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "villagerF/749107af8666e801925e27553030667483a49282.mp3": {
@@ -11686,7 +11686,7 @@
 "narrator/64cf5d4e48f6308ac3a10e3d3652f4dfc496e068.mp3": {
 "text": "Temeroso. La colina es muy alta. ¡Sube con valor!",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/69f369a8888411d0f299e5b76732410d9e3e1cd8.mp3": {
@@ -13559,8 +13559,8 @@
 "elder/e8714c23dd0a48c3e5545f5477ed0585b55ff901.mp3": {
 "text": "En el hielo resbalas y chocas. Apúntate antes de empujar.",
 "status": "f5",
-"score": 0.98,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "hero/37d75a80989e77f53b85b43fda0622e993cf778a.mp3": {
 "text": "¡Mi amigo es Capitán Rico! Él tiene un jet. ¡Un jet azul!",
@@ -13854,7 +13854,7 @@
 "text": "Mira este libro. Es la Biblia. Aquí está la Palabra de Dios.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "villagerM/17966ca9c74b9a687752d9a858b666146e290cb6.mp3": {
 "text": "Empieza por el bosque, al oeste. Evangelista sabe el camino.",
@@ -13973,13 +13973,13 @@
 "narrator/f3ce653d19e21f347fe731594b348a19cb9cfd63.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de oro celestial.",
 "status": "f5",
-"score": 0.94,
-"tries": 1
+"score": 0.99,
+"tries": 4
 },
 "elder/43b8a4f32da241355251e57c5e568048a6cb7960.mp3": {
 "text": "Corta la hierba alta y tendrás corazones. Truco de Evangelista.",
 "status": "f5",
-"score": 0.96,
+"score": 1.0,
 "tries": 1
 },
 "elder/958db8363b9f11eeac31e47625c23024a96064c4.mp3": {
@@ -14285,8 +14285,8 @@
 "elder/a66103f3c46c78e6250c334454b33060c807a61d.mp3": {
 "text": "¡Ah! ¡Despertaste por fin! Llevas un peso en la espalda, peregrino. Lo sé.",
 "status": "f5",
-"score": 0.94,
-"tries": 2
+"score": 1.0,
+"tries": 1
 },
 "elder/c0907c551784720f590538c7af3078d8e98f77ae.mp3": {
 "text": "Faltan cuatro bellotas, amigo. Si traes las doce, mi mejor tesoro es tuyo.",
@@ -14447,7 +14447,7 @@
 "narrator/9deb31d72f6600936a72891002da09c85f7d849b.mp3": {
 "text": "Busca los tres sellos. Cruza el río. La Ciudad Celestial te espera. ¡Ve, peregrino!",
 "status": "f5",
-"score": 0.95,
+"score": 0.98,
 "tries": 1
 },
 "villain/ad54761eca73cc162804f8f62b4d01299c44294d.mp3": {
@@ -14489,8 +14489,8 @@
 "villagerM/2eedfb9bb97a09a11d37abdb2eb28ac67f65b1e9.mp3": {
 "text": "¡Alto! Es broma. ¡Hola! El paso del norte es peligroso. Lobos, hielo y rocas gruñonas.",
 "status": "f5",
-"score": 0.99,
-"tries": 5
+"score": 1.0,
+"tries": 2
 },
 "elder/a402e3fa229ead5a69c5010f93435b073440fdf4.mp3": {
 "text": "¡Un visitante! ¿AQUÍ arriba? La cueva del oeste es el Hueco del Glaciar, con roca rota.",
@@ -14537,8 +14537,8 @@
 "elder/34fe37cba8799b27c9d3a21fc0caa76cf1ee7b65.mp3": {
 "text": "Doce bellotas doradas están ocultas por toda la tierra. Tráemelas y tendrás premios reales.",
 "status": "f5",
-"score": 0.98,
-"tries": 1
+"score": 0.99,
+"tries": 2
 },
 "narrator/f7c6cc3cffd186b4260156817613ccad0cd0132a.mp3": {
 "text": "Oeste: Puerta Angosta. Este: lago. Norte: Colina de la Dificultad. Sur: pantano y desierto.",
@@ -15055,7 +15055,7 @@
 "narrator/8039c2d0d9ce5c778762dd133ba6a12cd95debf8.mp3": {
 "text": "Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.",
 "status": "f5",
-"score": 0.92,
+"score": 0.96,
 "tries": 2
 },
 "narrator/2c80f471647d3ff7824d6d4ec5d410f84ed3fbdb.mp3": {
@@ -16058,7 +16058,7 @@
 "text": "giro",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/4cc450ff582cfcabca1dc1e1d0c7c48a8064f1d0.mp3": {
 "text": "cola",
@@ -16495,8 +16495,8 @@
 "narrator/82f0c217bdc317d9b747053b1316c365827694ef.mp3": {
 "text": "jugo",
 "status": "f5",
-"score": 0.86,
-"tries": 1
+"score": 1.0,
+"tries": 8
 },
 "narrator/838b4adcd2ea469df45a4c4b1316a17fbcf8f383.mp3": {
 "text": "vago",
@@ -18506,7 +18506,7 @@
 "text": "girar",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 6
 },
 "narrator/49e20b68b8e1454d95dca6895237ea91d29ba59c.mp3": {
 "text": "pesca",
@@ -22353,7 +22353,7 @@
 "text": "juntar",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 5
 },
 "narrator/4e8bec3e3fe232210992e0893ffbba9909d704f9.mp3": {
 "text": "mínimo",
@@ -33909,7 +33909,7 @@
 "text": "jengibre",
 "status": "f5",
 "score": 1.0,
-"tries": 3
+"tries": 1
 },
 "narrator/f5ff9056b2be382588a2466747c9ab457f8119cb.mp3": {
 "text": "personal",
@@ -39998,7 +39998,7 @@
 "narrator/05b32a07dfa715c2b2ae5dbb0ad620bb435c3ef5.mp3": {
 "text": "Gemas Rompedoras",
 "status": "f5",
-"score": 0.94,
+"score": 1.0,
 "tries": 1
 },
 "narrator/4ac6a0d66a32c70d09361d52aac0f537878e2bc0.mp3": {
@@ -43689,7 +43689,7 @@
 "narrator/9af63b44a5860da98d6e30b4a0a183da44fc1800.mp3": {
 "text": "Trazá una línea en el papel.",
 "status": "f5",
-"score": 0.96,
+"score": 1.0,
 "tries": 1
 },
 "narrator/9c3c1e4f345882dcd6cb379339423be3425c6060.mp3": {
@@ -46917,7 +46917,7 @@
 "narrator/06d669108c1fda6978e0d9352055be3af131e599.mp3": {
 "text": "Cerrá los ojos por tres minutos.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/075e184eaeeb34f6a6e60bcb5768a45917725cba.mp3": {
@@ -48057,7 +48057,7 @@
 "narrator/363c1229691e93043bcb75e6d76b6e346cd8b075.mp3": {
 "text": "Él heredó el negocio de su padre.",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "narrator/37cb87e7e391e4425b09bd3d5341079454134965.mp3": {
@@ -48334,7 +48334,7 @@
 "text": "Algunas personas no usan pijamas.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/8679543ddc670d8116f2b26b237afe7c54fd5e05.mp3": {
 "text": "Fui muy, pero que muy afortunado.",
@@ -49011,7 +49011,7 @@
 "narrator/3e4d71a6db033fff7e233b0e3e364c41b08a315a.mp3": {
 "text": "Trazó una línea recta en la pared.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/3e687dee1e054543cf2ff2c74da28e4d919c23a1.mp3": {
@@ -50476,7 +50476,7 @@
 "narrator/ff4698f9680ee9bea1b4bad8e874933236b5754b.mp3": {
 "text": "Él no especificó cuándo regresaría.",
 "status": "f5",
-"score": 0.96,
+"score": 1.0,
 "tries": 1
 },
 "narrator/ff8ce26afd85b87f214267173f0f774dfd3642e8.mp3": {
@@ -50639,7 +50639,7 @@
 "text": "El autobús pasó sobre el acantilado.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/38e8b01184772cdba7e345539fee8d1d63e81130.mp3": {
 "text": "Los mandos del avión no funcionaban.",
@@ -53345,7 +53345,7 @@
 "text": "Él llevaba una bata encima de su pijama.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/d5230433913c6ea1cdfcd0a05ba558347ce508c8.mp3": {
 "text": "Él no tuvo dinero para comprar la finca.",
@@ -54958,8 +54958,8 @@
 "narrator/a7175e8039bfe521e5947c3fb9f27752bbc8719e.mp3": {
 "text": "También debes respetar las opiniones de la minoría.",
 "status": "f5",
-"score": 1.0,
-"tries": 1
+"score": 0.99,
+"tries": 5
 },
 "narrator/b4d2937575e741bf2434a3fc427e4d78e3372326.mp3": {
 "text": "Nosotros tenemos el derecho exclusivo de venderlos.",
@@ -55163,7 +55163,7 @@
 "text": "Tenemos algunos nuevos productos que nos gustaría mostrarte.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/33f749b3a9a03f634b1441f5bb1d5136e676c745.mp3": {
 "text": "Por ahora he conseguido acabarme los tres primeros capítulos.",
@@ -56015,7 +56015,7 @@
 "text": "Diez",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 5
 },
 "narrator/5bb5b4a0501232221b22c9626d1fcbb123086e43.mp3": {
 "text": "Rayo",
@@ -56986,8 +56986,8 @@
 "narrator/7a89bed3d69e353acee87e993385e1f2d8cf9ccd.mp3": {
 "text": "¿Cómo se juega? Completa líneas. Usa la palabra que oyes para frenar la caída.",
 "status": "f5",
-"score": 0.99,
-"tries": 1
+"score": 0.97,
+"tries": 3
 },
 "narrator/20ffa28be5d57fde41f49397d9adb96366f8db9c.mp3": {
 "text": "¿Cómo se juega? Lleva cada pedido al cliente antes de que se acabe su paciencia.",
@@ -57875,13 +57875,13 @@
 "narrator/c4dd080af6032b6f07fb2a94bcda449851a0e5f5.mp3": {
 "text": "Cuenta peligros vecinos. La señal indica una casilla segura.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/729a490bd458a9a6d04ba9c57ce471e1d2497447.mp3": {
 "text": "Junta tres gemas iguales. La palabra correcta frena la caída.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/93fc01e96d1f4a81d77d984e2c5f9272d84c21b3.mp3": {
@@ -57929,7 +57929,7 @@
 "narrator/6e9473d045ee41cca17f290557e31ea825bcccda.mp3": {
 "text": "Alinea la mira. Desactiva la torre indicada para evitar refuerzos.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 2
 },
 "narrator/3c6a15f36c211043069670501d6366c22b68b73e.mp3": {
@@ -57959,8 +57959,8 @@
 "narrator/a456c5e5ee5acec91ddeed3038458385df706be3.mp3": {
 "text": "Atrapa la mejora indicada, cambia de disparo y destruye tres núcleos.",
 "status": "f5",
-"score": 0.99,
-"tries": 2
+"score": 1.0,
+"tries": 1
 },
 "narrator/d4cbbbde35969eeee18dbf649aee84eaf985b7dd.mp3": {
 "text": "Derrota a la nodriza. Atrapa la carga nombrada para activar el láser.",
@@ -58151,7 +58151,7 @@
 "narrator/e81ec9472bee7322b29b0fd3136cb5c5fbc5e469.mp3": {
 "text": "¿Cómo se juega? Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/b044a6a5409fee27013c8e35e8457c7e534f43eb.mp3": {
@@ -63995,7 +63995,7 @@
 "narrator/5c29b6ecfd357d3fc66b6b2eaebcd26c8b62d369.mp3": {
 "text": "Bucea para escapar.",
 "status": "f5",
-"score": 1.0,
+"score": 0.94,
 "tries": 1
 },
 "narrator/601dfcac25dda544b75e4ef3e65f4c5d324e3ca9.mp3": {
@@ -66510,7 +66510,7 @@
 "text": "El león ruge. Protégete.",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/6da6806127b4d14e7dce57f1a754fbbee5dc0683.mp3": {
 "text": "El altillo de las cestas",
@@ -69107,7 +69107,7 @@
 "narrator/792360b0f30aab96724591ac2e4f42e086d6b476.mp3": {
 "text": "Llueve. Bucea para tomar la gota.",
 "status": "f5",
-"score": 0.98,
+"score": 0.97,
 "tries": 1
 },
 "narrator/7f6824264aae487aed90d300b15d104da8061d78.mp3": {
@@ -80164,6 +80164,18 @@
 },
 "narrator/5e912d4b7b8175416b544cc424077c7ea2cc0e2c.mp3": {
 "text": "La cisterna está llena de agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0290ede7d0708faaad06487efb0ff222b8044a3c.mp3": {
+"text": "Elige tu animal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7553806302ac26b388b339fd43f4ba703d7be157.mp3": {
+"text": "Editar",
 "status": "f5",
 "score": 1.0,
 "tries": 1

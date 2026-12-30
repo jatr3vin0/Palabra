@@ -10,7 +10,7 @@ Everything needed to check this work without me. Written for somebody who has ne
 | Branch | `master` (the work was done on `palabra-final-review`) |
 | Exact version | the head of `master`. The game in it is byte for byte the one of `f146fd144`; after it only tests, the build of the private link and documents were changed |
 | Complete check of exactly this version | https://github.com/jatr3vin0/Palabra/actions/runs/52684777624 (`f146fd144`, 14 computers: 366 of 366 green, and the three phones of the family year; see `docs/FINAL-REVIEW.md`, section 5) |
-| What it is | A free game that teaches Spanish to English-speaking families: 55 small games, 40 roads, 41 stops, 5,010 words, 13,240 recordings. TypeScript, React, canvas; plays in the browser of a phone, also without signal |
+| What it is | A free game that teaches Spanish to English-speaking families: 55 small games, 40 roads, 41 stops, 5,010 words, 13,242 recordings. TypeScript, React, canvas; plays in the browser of a phone, also without signal |
 | What I was asked to do | `docs/FINAL-JOB.md`, `docs/QUALITY-JOB.md` (the owner's words) |
 | The rules of the game | `docs/PALABRA-BIBLE.md`, `CLAUDE.md` |
 
@@ -39,7 +39,7 @@ git log --first-parent --oneline cb5114313..f146fd144   in the order in which it
 | A short tap on the pad of a road lasts 0.42 s of the road's own pictures, not of the clock | `paths/PathGame.tsx` (`frames`, `stopAfter`) | A tap that never ends, or steers on after the pad has changed its shape (a door, a sign) |
 | Empuja adds six more answers for mistakes at most, never more than half the level | `games/depot.ts` | Nothing left to lose after the sixth mistake? (Hearts still count) |
 | A page that wanted to load again and is still there asks again: at once when the new worker takes over, otherwise after 4, 12, 30, 60 s | `scripts/pwa/add.sh` | A page that loads itself again although nobody wanted to leave (a download, a link that opens another program) |
-| 375 recordings made again | `public/voice-clips`, `scripts/voice-f5` | Heard by programs, not by a native speaker. See section 5 |
+| 490 recordings made again | `public/voice-clips`, `scripts/voice-f5` | Heard by programs, not by a native speaker. See section 5 |
 | The listening program measures an "e" instead of guessing | `scripts/voice-f5/sounds.py` `second()` | The limit of 2,300 Hz comes from this one voice |
 | The simulated family counts words for each visit, with its own calendar | `scripts/sim-family.ts`, `quality/checks.mjs` | I changed a limit that was red. Reason and proof: line B159 in `quality/bugs.tsv`; the example `slow-year` shows that it still finds a lesson with one word less |
 | Expected number of `rewards-w4b` lowered from 10,010 to 7,516 | `quality/expected/checks.json`, `test-4b/repair/check.cjs` | 2,496 sentences were counted one by one, now they are one case: "not one of them is ever handed out as a card". The test itself still looks at all of them |
@@ -57,7 +57,7 @@ npm run check:full         everything a release needs. Two to six hours on one c
 npm run check:deep         and the year of a family of five, and the way from six older programs
 node quality/run.mjs full --plan                  only shows what would run
 node quality/run.mjs full --only "game-calle-*,keep" --fresh     a part of it
-node quality/selftest.mjs logic                   puts 24 real old faults into copies; every one must be found
+node quality/selftest.mjs logic                   puts 26 real old faults into copies; every one must be found
 node scripts/final/challenge-runner.mjs           25 tricks against the test system
 ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh && (cd dist-quest && python3 -m http.server 8080)      to play it: http://127.0.0.1:8080
 ```
@@ -69,9 +69,10 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 | Claim | Proof | How to attack it |
 |---|---|---|
 | Every finding of the seven others has a verdict | `docs/final-review/register.tsv` (number, who, weight, verdict, proof), counted by `python3 scripts/final/register.py` | Take 20 lines by lot, look for the complaint in the game itself, not in my text |
-| My own findings | `docs/final-review/own.tsv` (F-01 to F-51) | Put the fault back in, see whether the named check turns red |
+| My own findings | `docs/final-review/own.tsv` (F-01 to F-56) | Put the fault back in, see whether the named check turns red |
 | No old fault can come back unseen | `quality/bugs.tsv`: each kind of fault and the check that watches over it | The same: put it back |
 | Saves, restoring, interruptions, two windows | `docs/final-review/A-FIFTH-PASS.md`, `docs/ENGINEERING-A.md`; `node scripts/final/restore-road.mjs` | Kill the browser at moments I did not choose; full storage; private window; clock set back |
+| Every player on a phone keeps his own game, also after years | `scripts/inspect/names.cjs`, `players.cjs`, `six-full.cjs` (six players with 5,000 words each, 24 sudden ends, ten more days) | Seven names, the same name twice, close it while the name is being written, erase one while another plays |
 | All 550 levels and 40 roads can be won, both ways | checks `game-<name>-p`, `game-<name>-l`, `road-*` | My player knows the answers. Play with your own hands, with wrong answers, slowly |
 | It cannot be won without knowing Spanish | `scripts/inspect/family/`, `random` checks in `quality/checks.mjs` | Your own cheating: always left, always the biggest picture, by the sound's length |
 | Every recording says its whole text | `python3 scripts/voice-check.py --strict`; what was heard: `scripts/voice-f5/heard.jsonl` | Listen to 100 by lot. `docs/final-review/remade.tsv` lists the ones made again and why |
@@ -82,7 +83,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 ## 5. Where I trust my own work least
 
 1. **No real iPhone and no real child.** Two browser engines on Linux, imitated fingers. Heat, battery, the home button, a phone call in the middle, the silent switch: never tried.
-2. **The voice.** All recordings are made by one voice program (F5) and checked by two listening programs. They find a missing syllable, a wrong sound, a wrong accent. They do not tell whether a sentence sounds natural or friendly. No native speaker has heard them all.
+2. **The voice.** All recordings are made by one voice program (F5) and checked by two listening programs. They find a missing syllable, a wrong sound, a wrong accent, but only kinds of faults that somebody wrote a rule for: the owner heard a "u" in "¿Quién?" that they had passed (F-52, F-53). They do not tell whether a sentence sounds natural or friendly. No native speaker has heard them all.
 3. **Meanings and sentences** were read by machines and by me, not by a teacher of Mexican Spanish.
 4. **Pictures** were looked at by me at card size. 239 are right but could be clearer (`docs/FINAL-ASSETS.md`).
 5. **My simulated children are my own idea of children.** Forgetting and errors in `sim-family.ts` are assumptions. They show that the engine does not stand still, not how much a child really learns.

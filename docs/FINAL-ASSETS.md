@@ -5,7 +5,7 @@ Made by `python3 scripts/final/assets.py` from `docs/final-review/register.tsv`.
 - False pictures still in the game: **0**
 - Pictures that show their word but could be clearer (a wish list, no child learns anything false from them): **239**
 - Recordings with a fault still in the game: **0**
-- Recordings with a real fault, repaired in this review: **230** (each heard again after the repair). Counting everything that was made again since the workers' game: 375, of which 293 were really defective (`docs/FINAL-REVIEW.md`, section 4)
+- Recordings with a real fault, repaired in this review: **230** (each heard again after the repair). Counting everything that was made again since the workers' game: 490, of which 403 were really defective (`docs/FINAL-REVIEW.md`, section 4)
 
 ## The docena
 

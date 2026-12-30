@@ -14,13 +14,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 745 | 592 |
-| FIXED DURING FINAL REVIEW | 313 | 297 |
+| FIXED DURING FINAL REVIEW | 318 | 302 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 1 | 1 |
 | NOT A DEFECT — WITH EVIDENCE | 11 | 11 |
 | OUTSTANDING ASSET | 239 | 239 |
 | UNVERIFIED | 1 | 1 |
-| **All** | **1310** | **1141** |
+| **All** | **1315** | **1146** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,9 +33,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 418 | 12 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 184 | 0 | 183 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 189 | 0 | 188 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **261**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **266**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -131,6 +131,11 @@ These were found by none of the five workers. They were found by reading the joi
 | F-49 | Low | The first game after opening, on a busy phone: for about a third of a second the row with hearts and goal could reach 47 to 65 pixels over the right edge (the goal under the "?"), because the glass got its final width after the row had been measured. The repair of 29 Dec only knew the other order | fitRow.ts watches the shell from its first moment, its class, and the arrival of the "?"; hud-first.cjs now also plays "a busy phone" (class and size news late): 4 of 12 wrong before, 0 now. Seen in the first try of w2-notices on GitHub (412 pixels on a screen of 360) |
 | F-50 | Medium | Roads, thumb pad: a short tap to the left or right was timed with the clock (0.42 s). On a phone that paints nothing for half a second just then (a road that is still loading, an old phone) the hero went a third of the way or did not move at all | paths/PathGame.tsx: a tap is counted in pictures of the road, 85 ms each at most; scripts/inspect/slow-tap.cjs: 0.35 to 0.48 instead of 1.49 before, 1.54 with and without the stand-still now. Seen in the first try of w3-movement on GitHub |
 | F-51 | High | Right after an update, on phones with Chrome: a child touches his animal (or somebody pulls the page down) in the second in which the new version takes over, and the page never comes. The browser shuts the old worker down with the request still in its hand. 5 of 252 reloads beside an update on GitHub, 0 of 252 without one; it had been taken for a slow test computer | scripts/pwa/add.sh: a page that wanted to go and is still here asks again, at once when the new worker takes over, otherwise after 4 s, then with more patience; new check reload-lost: one request lost 4.7 s, two lost 16.6 s, a slow line, twelve moments of a real update |
+| F-52 | High | The silent u of que, qui, gue, gui was SAID in 42 recordings ("cu-ién", "cu-iero"; found by the owner in "¿Quién?"). The ear had written it down, but no rule asked for it, and the spelling that prevents it was only used for newer recordings | sounds.py silent_u + Ear.says_u (how sure the ear is of a u between k/g and e/i: below 0.06 in right ones, above 0.4 in wrong ones); all recordings asked; voice-check.py --strict is red with one of them |
+| F-53 | High | In 68 recordings one letter was said as quite another one ("kranquilízate", "flonero", "pirar" for "girar", "musea" for "bucea"): every rule before knew only faults that somebody had complained about | sounds.py other + Ear.odd: a letter that three hearings take for another one; asked of all old recordings (RULES in sounds.py, listen.py due); voice-check.py --strict |
+| F-54 | High | The game opened in the last player's place without asking when only one played on the phone, had no names, and only four players fitted: a brother who picked up the phone played on in somebody else's game (owner, 30 Dec 2026) | WhoPlays.tsx, players.ts, gate.ts: name, animal, round faces at every start, Editar behind the PIN, six players; names.cjs on the real start, both ways, five sizes |
+| F-55 | Medium | Whoever was erased by his parents while others played on the same phone got another place when he began again, and his copies ("Copias") could not be found from there | EngageUI.tsx: he begins again in his own place; players.cjs and names.cjs |
+| F-56 | Medium | Six players with years of progress do not fit into the quick store of a browser together. Their entries went to the big store in the order they came, also those of whoever was playing; there a save takes a moment, and a game closed in that very moment lost its last answer (3 to 4 of 24 sudden ends; found by the test the owner asked for: "not lost or overwhelming even after long use") | box.ts closer, keep.ts near: whoever plays has the quick store, the others wait in the big one; six-full.cjs: 0 of 24, six full players start in 0.16 s, at most eight copies each |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -140,20 +145,26 @@ Two things exist only when the repairs are joined. Every worker's branch was rig
 
 ## 4. Recordings
 
-Every one of the 13,235 spoken lines (13,240 files) was listened to from the first to the last sound by a program that writes down sounds, not words, so it cannot guess. Today: **0 with a missing, wrong or extra sound**, 0 with the weight on the wrong syllable, 0 missing.
+Every one of the 13,237 spoken lines (13,242 files) was listened to from the first to the last sound by a program that writes down sounds, not words, so it cannot guess. Today: **0 with a fault of a kind the program knows**, 0 with the weight on the wrong syllable, 0 missing.
 
-**375 recordings were made again** since the workers' game. What was wrong with the old ones, measured with today's better ear (`docs/final-review/remade.tsv`, made by `scripts/final/remade.py`):
+An earlier version of this report said "0 with a missing, wrong or extra sound". That was too much: the program only finds what it has a rule for. On 30 December the owner heard a "u" in "¿Quién?". The program had written that u down, and no rule asked for it. 42 recordings had it, and 68 more had one letter that sounded like another. All of them were asked again with the new rules, not only the new ones, and that is now a law of its own (`docs/VOICE.md`).
+
+<!-- remade -->
+**490 recordings were made again** since the workers' game. What was wrong with the old ones, measured with today's better ear (`docs/final-review/remade.tsv`, made by `scripts/final/remade.py`):
 
 | | Recordings |
 |---|---:|
 | The end or a part of a word missing ("derech"), or lisped as in Spain | 110 |
 | A strange or missing sound at the beginning ("engo" for "tengo", a leftover breath of another sentence) | 85 |
 | Another first vowel ("ol es" for "Él es") | 98 |
-| **Really defective** | **293** |
-| Marked by a worker or a sentence with a gap; the ear found nothing | 14 |
-| Called wrong by the ear, but right after all: a short "e", measured afterwards (F-39) | 68 |
+| The silent u of que, qui, gue, gui is said ("cu-ién" for "¿Quién?"; found by the owner) | 42 |
+| One letter said as another one ("flonero" for "florero") | 68 |
+| **Really defective** | **403** |
+| Marked by a worker or a sentence with a gap; the ear found nothing | 20 |
+| Called wrong by the ear, but right after all: a short "e", measured afterwards (F-39) | 67 |
+<!-- /remade -->
 
-The last vowel, the first sound, the first vowel, missing syllables, the lisp, "ch" and hard "g", and the strong syllable are checked by `voice-check.py --strict` for every recording, by name and by the fingerprint of its bytes: a new or changed one that nobody has listened to makes it red.
+The last vowel, the first sound, the first vowel, missing syllables, the lisp, "ch" and hard "g", the silent u, letters said as others, and the strong syllable are checked by `voice-check.py --strict` for every recording, by name and by the fingerprint of its bytes: a new or changed one that nobody has listened to makes it red.
 
 What this does not say: whether a sentence sounds natural. No native speaker has listened to all of them.
 

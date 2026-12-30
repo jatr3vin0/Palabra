@@ -22,6 +22,12 @@ This is enforced by `scripts/voice-check.py --strict` (also `bun run voice:check
 4. `python scripts/voice-f5/again.py choose /tmp/takes --install` (in the F5 environment, `scripts/voice-f5/setup.sh`) listens to the old and the new take and keeps the better one. New lines: `python3 scripts/voice-f5/f5_install.py --out /tmp/takes`.
 5. `python scripts/voice-f5/listen.py measure && python scripts/voice-f5/listen.py join`, then `python3 scripts/voice-check.py --strict` must be green. A recording nobody listened to, or whose last vowel or first sound is missing, is red.
 
+## A new rule for the voice is asked of the OLD recordings too
+The ear (`scripts/voice-f5/sounds.py`) writes down sounds and finds only what it has a rule for. When a person hears something wrong ("¿Quién?" with a u, 30 Dec 2026):
+1. Write the rule for the whole KIND of fault, not for the one word, in `sounds.py`; raise `RULES` by one.
+2. `listen.py measure` then listens again to every old recording that looks doubtful to the new rule, not only to new ones, and `voice-check.py --strict` stays red until it has.
+3. Record what it finds, and plant the fault in `quality/selftest.mjs`, so that nobody can lose the rule.
+
 ## Facts to know
 * Model: `jpgallegoar/F5-Spanish` — **CC-BY-NC 4.0 (non-commercial)**. Fine for a free app; if Palabra is ever sold, swap the engine before shipping
   (the pipeline is isolated in `scripts/voice-f5/`).
