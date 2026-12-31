@@ -1,3 +1,4 @@
+import { relief } from "./relief";
 import { windows } from "./glass";
 import { grotto } from "./grotto";
 import * as T from "three";
@@ -5,7 +6,7 @@ import { type Art, Actor } from "./load";
 import type { Game } from "./game";
 import { crate } from "./props";
 import { breakable, tile, type Vault, type Mark } from "./vault";
-import { Batch, glow, painted, pi, rng, shade, tau } from "./valley";
+import { Batch, clamp, glow, painted, pi, rng, shade, tau } from "./valley";
 
 const brass = 0xd9933a,
   gold = 0xffcf66;
@@ -447,12 +448,21 @@ function stoneHall(v: Vault, art: Art, soft: T.Texture, group: T.Group, sconces:
   group.add(tiles, masonry, ornament.mesh());
   return (_time: number, tier: number) => cull(tier);
 }
-function hall(v: Vault, art: Art, soft: T.Texture) {
+function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
   const group = new T.Group(),
     rand = rng(v.level * 6467);
   const sconces: T.Sprite[] = [],
     steps: T.Sprite[] = [];
   const surroundings = (v.level === 2 ? grotto : stoneHall)(v, art, soft, group, sconces);
+  const lock = v.seal
+    ? relief(
+        v.seal,
+        v.seal.kind === "glass" ? g.pack.glass.map((w) => w.emoji) : [g.task.word.emoji],
+        soft,
+        v.exit.x,
+      )
+    : undefined;
+  if (lock) group.add(lock.group);
   const things = v.marks
     .filter((m) => !"BSGM".includes(m.kind))
     .map((m) => {
@@ -500,12 +510,21 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
         p.visible = !!pt && !v.foe;
         if (pt) p.position.set(pt.x, 0.23, pt.z);
       });
+      const lift = v.seal
+        ? clamp((v.seal.opening - 0.72) * 4.9, 0, 5.5)
+        : v.unlocked
+          ? clamp(5.8 - v.cooldown * 3.3, 0, 5.5)
+          : 0;
+      if (lock) {
+        lock.group.visible = Math.hypot(v.x - v.exit.x, v.z - v.exit.z) < 12;
+        if (lock.group.visible) lock.step(t, lift);
+      }
       for (const { b, m } of things) {
         b.visible = (!m.done || m.kind === "T") && Math.hypot(v.x - m.x, v.z - m.z) < 18;
         if (!b.visible) continue;
         if (m.kind === "D") {
           b.position.z = m.z - 1.52;
-          b.position.y = v.unlocked ? Math.min(5.5, Math.max(0, 5.8 - v.cooldown * 3.3)) : 0;
+          b.position.y = lift;
         } else {
           if (!breakable(m)) b.rotation.y = Math.atan2(v.x - m.x, v.z - m.z);
           if ("RK".includes(m.kind)) {
@@ -527,6 +546,7 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
       group.traverse((o) => {
         if (o instanceof T.Mesh || o instanceof T.Points || o instanceof T.Sprite) {
           if (o.material.map instanceof T.CanvasTexture && o.material.map !== soft) o.material.map.dispose();
+          if (o instanceof T.InstancedMesh) o.dispose();
           if (!(o instanceof T.Sprite)) o.geometry.dispose();
           o.material.dispose();
         }
@@ -565,7 +585,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         room = undefined;
         current = v;
         if (v) {
-          room = hall(v, art, soft);
+          room = hall(v, art, soft, g);
           scene.add(room.group);
         }
       }

@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import { directions, sealLines } from "./seal";
 import { guideUrl, takesByText } from "./guide";
 import { camps } from "./path";
 import { narration, promptUrl } from "./prompts";
@@ -164,7 +165,7 @@ export async function lesson(previewVerse: string | null) {
   const audio = new Speech();
   for (let i = 0; i < 150 && !hasClip(line.play); i++) await new Promise((r) => setTimeout(r, 100));
   beginPractice("secreto", false);
-  const { rounds, tasks, scripture, solution, pictures, challenge } = planAdventure(
+  const { rounds, tasks, scripture, solution, pictures, challenge, glass } = planAdventure(
     pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
     rec,
     previewVerse,
@@ -174,10 +175,13 @@ export async function lesson(previewVerse: string | null) {
   const tiles = [...boards.flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
   await Promise.all([
     preparePics(tiles),
-    audio.prepare([...Object.values(line), ...targets, solution.es], scripture),
+    audio.prepare(
+      [...Object.values(line), ...Object.values(sealLines), ...directions, ...targets, solution.es],
+      scripture,
+    ),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
-  return { audio, rounds, tasks, scripture, solution, pictures, challenge };
+  return { audio, rounds, tasks, scripture, solution, pictures, challenge, glass };
 }
 export type Lesson = Awaited<ReturnType<typeof lesson>>;
 
@@ -274,5 +278,18 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
       draw(learnedWords, 1)[0] ??
       draw(practice, 1, [solution, ...door])[0]);
   const challenge = review ? board(review, true) : undefined;
-  return { rounds, tasks, scripture, solution, pictures, challenge };
+  return { rounds, tasks, scripture, solution, pictures, challenge, glass: galleryPictures(tasks) };
+}
+
+// The ray should recall the three delivered objects. A pair like fruta
+// and manzana can both be right, so prefer an earned key tile to a clash.
+export function galleryPictures(tasks: { word: Word; choices: Word[] }[]) {
+  const target = tasks[4];
+  const pictures = [target.word];
+  for (const i of [0, 2, 1, 3, 5]) {
+    const word = tasks[i].word;
+    if (pictures.every((other) => !clash(other, word))) pictures.push(word);
+    if (pictures.length === 3) return pictures;
+  }
+  return [target.word, ...target.choices.filter((w) => w !== target.word)];
 }

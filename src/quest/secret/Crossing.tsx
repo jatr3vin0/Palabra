@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { breakable, type Vault, tile } from "./vault";
+import { directions, mirrors, sealLines } from "./seal";
 import { Game, boxX, boxZ } from "./game";
 import { lesson, locks } from "./lesson";
 import { load, type Outfit } from "./load";
@@ -29,6 +30,7 @@ const icons = {
   key: "M8 14a6 6 0 1 1 3 2L5 22H2v-4l5-5M15 7h.01",
   scroll:
     "M6 3h13a2 2 0 0 1 2 2v2h-4M6 3a2 2 0 0 0-2 2v12h11v2a2 2 0 0 0 4 0V5M4 17a2 2 0 0 0 0 4h13M8 8h7M8 12h5",
+  bulb: "M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 7 0 0114 0c0 5-4 5-4 8ZM12 15V9l-2-2m2 2 2-2",
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
   diamond: "M12 1L22 12 12 23 2 12Z",
@@ -74,6 +76,24 @@ export function setup(
     if (k === "Enter" && document.activeElement instanceof HTMLButtonElement) return;
     if (k === "Space" || k.startsWith("Arrow")) e.preventDefault();
     if (e.repeat) return;
+    if (g.seal && k !== "Escape" && k !== "KeyP") {
+      if (e.target instanceof HTMLButtonElement && (k === "Space" || k === "Enter")) {
+        if (k === "Space") e.target.click();
+        return;
+      }
+      if (k === "KeyH") g.operate("hint");
+      if (k === "KeyR") g.repeat();
+      if (k === "Backspace") {
+        e.preventDefault();
+        g.operate("reset");
+      }
+      const d = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft", "KeyW", "KeyD", "KeyS", "KeyA"].indexOf(
+        k,
+      );
+      if (d >= 0 && g.seal.kind === "slide") g.operate(d % 4);
+      if (g.seal.kind === "glass" && /^Digit[1-5]$/.test(k)) g.operate(Number(k.slice(-1)) - 1);
+      return;
+    }
     down.add(k);
     updateAxes();
     if (!g.puzzle && !g.suspended && g.vault && ["KeyQ", "KeyE"].includes(k)) {
@@ -205,7 +225,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   : k === "K"
                     ? "#4ca0ff"
                     : k === "D"
-                      ? v.unlocked
+                      ? v.hasKey
                         ? "#66ffad"
                         : "#deba80"
                       : k === "F"
@@ -282,6 +302,121 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
     </div>
   );
 }
+function SealPanel({ g, pause }: { g: Game; pause: () => void }) {
+  const seal = g.seal!;
+  const touch = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
+  const glass = seal.kind === "glass";
+  const supplied = seal.hinted >= 0;
+  const word = g.task.word;
+  return (
+    <div className="sw-seal" data-kind={seal.kind} data-solved={seal.solved || undefined}>
+      <button type="button" className="sw-round sw-pause" aria-label={L.pause} onClick={pause}>
+        <Icon name="pause" />
+      </button>
+      {seal.solved ? (
+        <div className="sw-freed">
+          <Icon name="check" />
+          {L.victory}
+        </div>
+      ) : (
+        <>
+          <div className="sw-instrument">
+            {glass ? (
+              mirrors.map(([x, y], i) => (
+                <button
+                  key={i}
+                  className="sw-mirror"
+                  data-move={i}
+                  data-hint={seal.hinted === i || undefined}
+                  style={{
+                    left: "calc(50% + var(--sw-unit) * " + (x - 2) + ")",
+                    top: "calc(50% + var(--sw-unit) * " + (y - 2) + ")",
+                  }}
+                  aria-label={sealLines.glass + " " + (i + 1)}
+                  onClick={() => g.operate(i)}
+                />
+              ))
+            ) : (
+              <div
+                className="sw-push"
+                onPointerDown={(e) => {
+                  if (g.suspended || touch.current) return;
+                  touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onLostPointerCapture={() => {
+                  touch.current = undefined;
+                }}
+                onPointerCancel={() => {
+                  touch.current = undefined;
+                }}
+                onPointerUp={(e) => {
+                  const a = touch.current;
+                  if (!a || a.id !== e.pointerId) return;
+                  touch.current = undefined;
+                  const dx = e.clientX - a.x,
+                    dy = e.clientY - a.y;
+                  if (Math.max(Math.abs(dx), Math.abs(dy)) > 11)
+                    g.operate(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0);
+                }}
+              />
+            )}
+          </div>
+          <div className="sw-brief">
+            <button className="sw-recall" onClick={() => g.repeat()}>
+              <span>{sealLines[seal.kind]}</span>
+              <strong>
+                <Icon name="voice" />
+                {word.es}
+              </strong>
+            </button>
+            <button
+              className="sw-clue"
+              aria-label={sealLines.hint}
+              aria-pressed={supplied}
+              onClick={() => g.operate("hint")}
+            >
+              <Icon name="bulb" />
+              <span>{sealLines.hint}</span>
+            </button>
+          </div>
+          <div className="sw-engine">
+            {!glass && (
+              <div className="sw-arrows">
+                {directions.map((text, i) => (
+                  <button
+                    key={i}
+                    className="sw-round"
+                    aria-label={text}
+                    data-move={i}
+                    data-hint={seal.hinted === i || undefined}
+                    onClick={() => g.operate(i)}
+                  >
+                    <svg viewBox="0 0 24 24" style={{ transform: "rotate(" + i * 90 + "deg)" }}>
+                      <path
+                        d="M12 21V3m-8 8 8-8 8 8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="3"
+                      />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            )}
+            <button className="sw-restart" onClick={() => g.operate("reset")}>
+              <Icon name="again" />
+              {L.again}
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function Crossing() {
   const stage = useRef<HTMLElement>(null);
   useLayoutEffect(() => fitGame(stage.current!), []);
@@ -380,7 +515,7 @@ export default function Crossing() {
   const hint =
     promptWord && g?.presenting ? <span className="sw-carry" style={picStyle(promptWord.emoji, 32)} /> : null;
   function start(e: PointerEvent, kind = "field") {
-    if (!g || g.suspended || g.puzzle) return;
+    if (!g || g.suspended || g.puzzle || g.seal) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -412,7 +547,7 @@ export default function Crossing() {
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || g.suspended) return;
+    if (!a || !g || g.suspended || g.seal) return;
     const px = a.space.x(e.clientX),
       py = a.space.y(e.clientY);
     const x = px - a.x,
@@ -466,7 +601,7 @@ export default function Crossing() {
           ? "blade"
           : g.vault.close?.kind === "U" || g.text === P.chest
             ? "chest"
-            : g.vault.unlocked || g.vault.carrying
+            : g.vault.hasKey || g.vault.carrying
               ? "key"
               : "play"
     : p === "trail"
@@ -533,7 +668,17 @@ export default function Crossing() {
               </div>
             </div>
           )}
-          {p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
+          {g.seal && (
+            <SealPanel
+              g={g}
+              pause={() => {
+                cancelTouches();
+                g.pause(true);
+                update();
+              }}
+            />
+          )}
+          {p !== "seal" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
               {g.vault && !modal && (
                 <DungeonMap v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />

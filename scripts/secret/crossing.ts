@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { Game, boxZ } from "../../src/quest/secret/game";
+import { directions, sealLines, Seal, trace } from "../../src/quest/secret/seal";
 import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
 import { fitGame, pointerSpace } from "../../src/quest/secret/viewport";
@@ -9,7 +10,7 @@ import { narration, prompts, promptUrl } from "../../src/quest/secret/prompts";
 import { chooseScroll, scrolls } from "../../src/quest/secret/scripture";
 import { pool, clash } from "../../src/quest/store";
 import { newCard } from "../../src/quest/srs";
-import { planAdventure, type Lesson } from "../../src/quest/secret/lesson";
+import { galleryPictures, planAdventure, type Lesson } from "../../src/quest/secret/lesson";
 const page = Object.assign(new EventTarget(), { hidden: false });
 Object.assign(globalThis, {
   window: Object.assign(new EventTarget(), { setTimeout: () => 1, clearTimeout: () => {} }),
@@ -224,6 +225,80 @@ check(
   "the journey between the first and last crates spans at least 120 metres",
 );
 
+// A hint must work after an arbitrary mistake, not just on the ideal path.
+for (const glass of [false, true])
+  for (const flip of [false, true])
+    for (const variant of [false, true]) {
+      const s = new Seal(glass, flip, variant);
+      const starts = Array.from({ length: glass ? 32 : 25 }, (_, i) => i).filter((i) => !s.rocks.includes(i));
+      const lengths = starts.map((position) => {
+        let state = position;
+        for (let n = 0; n <= 10; n++) {
+          if (s.matches(state)) return n;
+          s.state = state;
+          const hint = s.advice();
+          if (hint < 0) return -1;
+          state = s.next(state, hint);
+        }
+        return -1;
+      });
+      check(
+        lengths.every((count) => count >= 0) && lengths[starts.indexOf(s.start)] === (glass ? 3 : 5),
+        "one-step hints recover every " + s.kind + " position in " + flip + "/" + variant,
+      );
+    }
+const canal = new Seal(false, false, false);
+check(
+  !canal.move(2) && canal.state === 20 && canal.move(1) && Number(canal.state) === 24 && !canal.move(0),
+  "the crate stops on the rim and ignores a second push in motion",
+);
+check(
+  canal.next(13, 3) === 12 && canal.next(7, 2) === 22 && !canal.matches(22),
+  "the plate only takes weight on a stop, even when a slide crosses it",
+);
+check(
+  [8, 0, 20].every((mask, i) => trace(mask).window === i) && trace(2).window === -1,
+  "distinct mirror routes reach each picture and a stray ray stays locked",
+);
+for (const level of [2, 3]) {
+  const g = fight();
+  g.phase = "vault";
+  const v = (g.vault = new Vault(level));
+  g.inspectSeal();
+  check(!g.seal && !v.unlocked, "the seal cannot replace a key in hall " + level);
+  v.count = v.need;
+  v.delivered = v.earned = true;
+  g.inspectSeal();
+  const s = v.seal!;
+  const initial = s.state,
+    hp = g.hp,
+    tries = g.tries;
+  g.tick(0.5);
+  g.operate("hint");
+  const move = s.hinted;
+  g.strike();
+  g.start();
+  g.choose(0);
+  check(
+    s.state === initial && move >= 0 && !v.unlocked && !v.exitTime && hp === g.hp && tries === g.tries,
+    "asking for help or tapping a weapon cannot bypass a puzzle or spend a life in hall " + level,
+  );
+  g.operate(move);
+  const position = s.state,
+    remaining = s.motion;
+  g.interrupt("hidden", true);
+  g.tick(2);
+  g.operate("reset");
+  check(
+    position !== initial && s.state === position && s.motion === remaining,
+    "a call preserves an unfinished move in hall " + level,
+  );
+  g.interrupt("hidden", false);
+  g.tick(0.7);
+  g.operate("reset");
+  check(s.state === initial && s.hinted === -1 && v.hasKey, "reset keeps the earned key in hall " + level);
+}
+
 // Exercise actual navigation, collisions, attacks and locks, including the
 // reflected floor plans. No teleporting, damage overrides or shortcut exits.
 function cross(level: number, mirror: boolean, gear: number) {
@@ -241,7 +316,12 @@ function cross(level: number, mirror: boolean, gear: number) {
   let fights = 0;
   let fighting = false;
   for (let frame = 0; frame < 60 * 180 && g.vault; frame++) {
-    if (g.puzzle) {
+    if (g.seal) {
+      if (!g.seal.busy && g.age > 0.4) {
+        g.operate("hint");
+        g.operate(g.seal.hinted);
+      }
+    } else if (g.puzzle) {
       screens.add(g.phase);
       if (g.delay <= 0 && g.lock <= 0) {
         const good = g.options.findIndex((w) => w.id === g.clue.word.id);
@@ -443,6 +523,25 @@ check(
   "every engine board has three distinct unambiguous pictures",
 );
 
+const ambiguous = tasks.map((t, i) => ({
+  ...t,
+  word: SPELLED.get(["manzana", "espada", "leche", "corona", "fruta", "agua"][i])!,
+}));
+const display = galleryPictures(ambiguous);
+check(
+  display[0] === ambiguous[4].word &&
+    display.length === 3 &&
+    !display.includes(ambiguous[0].word) &&
+    display.every((w) => ambiguous.some((t) => t.word === w)),
+  "a fruit target replaces a confusing apple with a different earned tile",
+);
+const recordings = JSON.parse(readFileSync("public/voice-clips/manifest.json", "utf8")).clips.narrator;
+check(
+  [...directions, ...Object.values(sealLines)].every(
+    (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+  ),
+  "each instruction, direction and hint has a playable narrator file",
+);
 const otherLearned = new Set([...eligible].filter((id) => id !== deck.solution.id));
 const unmatched = planAdventure(
   knownCards,

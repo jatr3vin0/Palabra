@@ -1,3 +1,4 @@
+import { Seal } from "./seal";
 import type { Game } from "./game";
 import { prompts as P } from "./prompts";
 import { crossing as L } from "../spoken";
@@ -119,17 +120,21 @@ export class Vault {
   delivered = false;
   earned = false;
   private pending?: Mark;
+  readonly seal?: Seal;
   get unlocked() {
+    return this.hasKey && (!this.seal || this.seal.solved);
+  }
+  get hasKey() {
     return this.delivered && this.earned && this.count === this.need;
   }
   get destination() {
     return this.level === 1 ? this.want : this.level === 2 ? "T" : String(this.count + 1);
   }
   get objective() {
-    return this.unlocked ? "D" : this.delivered || this.carrying ? this.destination : "U";
+    return this.hasKey ? "D" : this.delivered || this.carrying ? this.destination : "U";
   }
   highlight(k: string) {
-    if (this.objective === "U" || this.unlocked) return k === this.objective;
+    if (this.objective === "U" || this.hasKey) return k === this.objective;
     if (this.level === 1) return k === "K" || k === "R";
     if (this.level === 3) return "123".includes(k);
     return k === "T";
@@ -140,7 +145,7 @@ export class Vault {
   get goal() {
     if (this.carrying) return this.instruction;
     if (!this.delivered) return this.close?.kind === "U" ? L.treasure : P.chest;
-    if (this.unlocked) return L.door;
+    if (this.hasKey) return L.door;
     if (this.level === 1) return this.want === "K" ? L.keyBlue : L.keyRed;
     if (this.level === 2) return this.count === 1 ? P.twoLamps : P.lastLamp;
     return L.order;
@@ -165,7 +170,7 @@ export class Vault {
     return nearest;
   }
   get doorReady() {
-    return this.unlocked && dist(this, this.exit) < 2.95;
+    return this.hasKey && dist(this, this.exit) < 2.95;
   }
   get defend() {
     return this.foe?.kind === "M" ? L.jump : L.block;
@@ -185,6 +190,7 @@ export class Vault {
   }
   constructor(level: number, red = false, flip = false) {
     this.level = level;
+    if (level === 2 || level === 3) this.seal = new Seal(level === 3, flip, red);
     this.want = red ? "R" : "K";
     this.need = level === 1 ? 1 : 3;
     this.map = plans[level - 1].map((s) => (flip ? [...s].reverse().join("") : s));
@@ -327,7 +333,7 @@ export class Vault {
       return;
     }
     if (k === "D") {
-      if (this.unlocked) this.leave(g);
+      if (this.hasKey) this.leave(g);
       else {
         g.cue(this.goal);
         g.audio.fx("lock");
@@ -389,6 +395,14 @@ export class Vault {
   }
   private leave(g: Game) {
     if (this.exitTime) return;
+    if (!this.unlocked) {
+      if (this.hasKey) {
+        this.target = [];
+        this.picked = undefined;
+        g.inspectSeal();
+      }
+      return;
+    }
     this.exitTime = 0.001;
     g.flash = 0.22;
     g.audio.fx("warp", 0.91);

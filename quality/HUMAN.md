@@ -43,6 +43,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 - H05. Hold the shield through a slime splash and tap the sword with another finger. Check the blue block, the gold damage number and the visible enemy. Break a crate or pot after losing a heart and check for a single refill.
 - H06. Compare the final pictures on a returning profile and an empty preview. Can a child remember the earlier pictures, complete the verse, and explain how to recover a heart?
+- H05. After earning the flooded hall key, swipe the crate across the water. Try the arrows too. Rotate during a push, interrupt a mirror turn with a call, and check that the position, audio and touch targets recover. Try a hint, a reset and a different route with no change to hearts or key.
+- H06. Let a child explore both gates without explaining the stops or reflections. Can they figure out where the crate must stop and which picture needs the light? After a detour, can they find the bulb, use just one hint and keep playing on their own?
 
 ## Written down
 

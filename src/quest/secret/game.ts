@@ -6,6 +6,7 @@ import { grade, mix, type Lesson, locks } from "./lesson";
 import type { Outfit } from "./load";
 import { clamp, pi } from "./valley";
 
+import { directions, sealLines } from "./seal";
 import { Vault, entrances } from "./vault";
 import { camps, startZ, trials, springs, breadth, bridge } from "./path";
 
@@ -13,6 +14,7 @@ export type Phase =
   | "portal"
   | "pull"
   | "vault"
+  | "seal"
   | "fetch"
   | "riddle"
   | "trail"
@@ -89,6 +91,52 @@ export class Game {
     return springs[this.round - 1];
   }
   vault?: Vault;
+  get seal() {
+    return this.phase === "seal" ? this.vault?.seal : undefined;
+  }
+  inspectSeal() {
+    const s = this.vault?.seal;
+    if (!s || this.phase !== "vault" || !this.vault?.hasKey || s.solved) return;
+    this.dx = this.dz = 0;
+    this.next("seal");
+    this.audio.fx("creak", 0.65);
+    this.cue(sealLines[s.kind], false, this.task.word.es);
+  }
+  operate(move: number | "hint" | "reset") {
+    const s = this.seal;
+    if (!s || this.suspended || s.busy || this.age < 0.32) return;
+    if (move === "hint") {
+      s.hinted = s.advice();
+      this.audio.fx("bell", 0.68);
+      this.audio.say(sealLines.hint, false, s.kind === "slide" ? directions[s.hinted] : sealLines.glass);
+    } else if (move === "reset") {
+      s.reset();
+      this.audio.fx("creak");
+      this.audio.say(L.again);
+    } else if (s.move(move)) {
+      this.audio.fx(s.kind === "slide" ? "plank" : "key", 0.93, s.kind === "slide" ? -2 : 2);
+    } else {
+      this.audio.fx("lock", 0.53);
+    }
+    this.changed++;
+  }
+  private advanceSeal(dt: number) {
+    const s = this.seal!;
+    if (s.tick(dt)) {
+      this.changed++;
+      if (s.solved) {
+        this.audio.fx("power");
+        this.audio.fx("gate", 0.95, -1, 0.65);
+        this.cue(L.victory);
+      } else if (s.wrongWindow) {
+        this.audio.fx("lock", 0.5);
+        this.audio.say(this.task.word.es);
+      } else {
+        this.audio.fx(s.kind === "slide" ? "woodbig" : "sparkle", 0.58);
+      }
+    }
+    if (s.opening > 2.42) this.leaveVault();
+  }
   visited = 0;
   cleared = false;
   leaveVault() {
@@ -260,7 +308,9 @@ export class Game {
   }
   repeat() {
     if (this.suspended || !this.text) return;
-    if (this.phase === "question" || this.phase === "scroll") {
+    if (this.seal && !this.seal.solved) {
+      this.audio.say(this.text, false, this.task.word.es);
+    } else if (this.phase === "question" || this.phase === "scroll") {
       this.audio.say(this.pack.scripture.verse);
     } else if (this.puzzle && !this.delay) {
       this.audio.say(this.instruction, false, this.clue.word.es);
@@ -846,7 +896,8 @@ export class Game {
       }
     }
     if (this.vault) {
-      if (!this.puzzle) this.vault.tick(this, dt);
+      if (this.seal) this.advanceSeal(dt);
+      else if (!this.puzzle) this.vault.tick(this, dt);
       return;
     }
     if (this.moving) this.walkTo(dt);

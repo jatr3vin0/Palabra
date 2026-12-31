@@ -4,6 +4,7 @@ import { Actor, type Art } from "./load";
 import { crate, effects, gate, vortex } from "./props";
 import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
+import { focusSeal } from "./relief";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
@@ -113,10 +114,15 @@ export function sceneFor(
     revision = -1,
     previous = "",
     combo = 0;
+  let sealPixels = 1;
   function resize() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     if (!w || !h) return;
+    const side = w >= 1.5 * h || (h >= 540 && w >= 780 && w >= 1.15 * h);
+    sealPixels = Math.min(w * (side ? 0.6 : 0.888), h * (side ? 0.812 : 0.548)) / 5.56;
+    canvas.parentElement!.style.setProperty("--sw-unit", sealPixels + "px");
+    canvas.parentElement!.dataset.dock = side ? "side" : "top";
     const scale = pace.scale(w * h);
     view.setSize(Math.round(w * scale), Math.round(h * scale), false);
     camera.aspect = w / h;
@@ -209,6 +215,15 @@ export function sceneFor(
       fov = 69 + portrait * 16;
       if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
       if (v.foe?.kind === "F") pitch -= 0.081;
+      if (g.seal) {
+        const lock = focusSeal(g.seal.kind === "glass", v.exit.x, h, sealPixels, g.seal.opening);
+        cx = lock.x;
+        cy = lock.y;
+        cz = lock.z;
+        pitch = lock.pitch;
+        fov = lock.fov;
+        yaw = 0;
+      }
       if (v.asleep > 0) {
         cy = 0.62;
         pitch = 0.41;
@@ -225,9 +240,9 @@ export function sceneFor(
     }
     const snap =
       previous === "" ||
-      ["vault", "fetch", "riddle"].includes(previous) !== !!g.vault ||
+      ["vault", "fetch", "riddle", "seal"].includes(previous) !== !!g.vault ||
       (previous === "pull" && g.phase === "hunt");
-    const k = snap ? 1 : 1 - Math.exp(-dt * (g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
+    const k = snap ? 1 : 1 - Math.exp(-dt * (g.seal ? 12 : g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
     camera.position.lerp(new T.Vector3(cx, cy, cz), k);
     camera.rotation.order = "YXZ";
     camera.rotation.x += (-pitch - camera.rotation.x) * k;
@@ -349,7 +364,7 @@ export function sceneFor(
     world.sky.visible = !g.vault;
     scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
-    (scene.fog as T.FogExp2).density = g.vault ? 0.083 : 0.043;
+    (scene.fog as T.FogExp2).density = g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
     if (g.vault) {
       const loc = document.getElementById("vault-arrow"),
         v = g.vault;
@@ -386,6 +401,12 @@ export function sceneFor(
     warp.step(t, p === "pull" ? g.portal : p === "lost" ? Math.min(g.age * 0.5, 1) : 0);
     world.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
 
+    // The same ring that pulled us in reopens a way back to the path.
+    if (g.seal && g.seal.opening > 0.86) {
+      warp.group.visible = true;
+      warp.group.position.set(g.vault!.exit.x, 1.65, -1.43);
+      warp.group.scale.setScalar(0.705 * clamp((g.seal.opening - 0.86) * 1.64, 0, 1));
+    }
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
     if (scroll.visible) {
@@ -465,6 +486,7 @@ export function sceneFor(
       g.start();
       return;
     }
+    if (g.seal) return;
     if (g.vault) {
       const v = g.vault;
       if (v.foe || v.close) {
