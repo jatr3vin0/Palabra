@@ -5,6 +5,8 @@
 
 ---
 
+**31 Dec 2026, family report.** The adult's full browser moved a save to IndexedDB and restored it. The year report now reads both locations, distinguishes the player, and flags missing or conflicting entries. See age-storage.
+
 **31 Dec 2026, one free miss on reintroduction.** The shared session checks the actual word before recording an answer. A word waiting for a reminder or retry can use the single grace miss even when a backpack round displays stage one. Duplicate taps during correction still count once. Exam scoring is unchanged. The family driver now recognizes the 3D campaign's visible Salir button on the way back to the map.
 
 **31 Dec 2026, returning from interruptions on codex-worlds-3d, unmerged.** Keep lost focus, hidden pages and page restoration separate in tests. The ordinary game engine holds play, clears stale input and offers a single play button after hiding. Roads pause even on a blur or during loading. The 3D campaigns own their pause screen. See B249–B251 in quality/bugs.tsv. [Five separate age profiles](AGE-YEAR.md) exercise a full calendar year with the existing family driver and report saved learning evidence separately from route completion. Use physical play for children's understanding and phone speed.

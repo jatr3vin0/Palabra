@@ -188,3 +188,4 @@ B250	Calls-2	A road kept running during a phone alert that only took focus	retur
 B251	Calls-3	The general pause and 3D pause stacked on the same call	worlds-hold worlds-flight	Check one resume per interruption and unchanged question, score and time, with and without a preceding blur.
 B252	Family-teen	A word needing reintroduction used up a shield or life on the first miss in Invasores	first-retry	In three games charge only one of two misses. Distinguish a reminder that has already been shown and ignore a tap during the correction.
 B253	Family-five	The family simulator overlooked the visible exit in the 3D hangar	worlds-people family-year-A	Leave the hangar through Salir at 375 by 548 and reach the station.
+B254	Family-full	An annual report failed while a full browser was keeping progress in IndexedDB	age-storage	Use the correct player and accept identical copies. Flag missing or conflicting copies.

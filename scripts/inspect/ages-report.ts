@@ -22,6 +22,20 @@ function totals(cards) {
   }
   return { met, known, strong, right, wrong };
 }
+// See box.ts. Full phones move entries to the copies store. If the phone
+// stopped midway through a write, let the app reconcile it before certifying.
+export function readYearEntry(origin, key) {
+  const name = "palabra.quest." + key + ".v1";
+  const small = origin.localStorage.find((v) => v.name === name)?.value;
+  const copies = origin.indexedDB
+    ?.find((v) => v.name === "palabra-keep")
+    ?.stores.find((v) => v.name === "copies");
+  const big = copies?.records.find((v) => v.key === "over|" + name)?.value;
+  if (small == null && big == null) throw Error("missing " + name);
+  if (small != null && big != null && big !== small)
+    throw Error("conflicting copies of " + name);
+  return JSON.parse(small ?? big);
+}
 function report(path) {
   const rows = read(path)
     .trim()
@@ -70,7 +84,11 @@ function report(path) {
       const road = a.road != null;
       // Earlier traces used the furthest station as the index on replay.
       // Keep those attempts, but never invent a 41st road.
-      const key = road ? (a.road > 40 ? "Road replay" : "Road " + a.road) : a.id + " " + a.level;
+      const key = road
+        ? a.road > 40
+          ? "Road replay"
+          : "Road " + a.road
+        : a.id + " " + a.level;
       const item = ((road ? roads : games)[key] ??= {
         won: 0,
         lost: 0,
@@ -111,12 +129,7 @@ function report(path) {
     if (!finished && v.route === 40 && v.stops === 123) finished = day;
     series.push({ day, stop: v.route + 1, lamps: v.stops, ...last });
   }
-  const stored = (k) =>
-    JSON.parse(
-      save.phone.origins[0].localStorage.find(
-        (v) => v.name === "palabra.quest." + k + ".v1",
-      ).value,
-    );
+  const stored = (k) => readYearEntry(save.phone.origins[0], k);
   const s = stored("save"),
     endCards = stored("mastery");
   if (
@@ -174,4 +187,5 @@ function report(path) {
     series,
   };
 }
-console.log(JSON.stringify(process.argv.slice(2).map(report)));
+if (import.meta.main)
+  console.log(JSON.stringify(process.argv.slice(2).map(report)));

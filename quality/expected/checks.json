@@ -1,6 +1,7 @@
 {
  "checks": {
   "quick": [
+   "age-storage",
    "worlds",
    "worlds-people",
    "inventory",
@@ -435,6 +436,7 @@
  },
  "cases": {
   "after-the-end": 3,
+  "age-storage": 5,
   "ahead-complete": 41,
   "all-pictures": 3938,
   "approved-pictures": 3938,
@@ -863,6 +865,7 @@
  },
  "seconds": {
   "after-the-end": 2,
+  "age-storage": 0,
   "ahead-complete": 4,
   "all-pictures": 11,
   "approved-pictures": 5,

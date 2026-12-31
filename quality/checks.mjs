@@ -17,6 +17,7 @@ const logic = (id, area, proves, cmd, o = {}) => add(id, area, proves, cmd, { mo
 const last = (text, re) => { let r = null; for (const m of text.matchAll(re)) r = m; return r; };
 
 // ---- the system itself, and what must exist --------------------------------------------------------------------------------------
+logic("age-storage","tests","Annual reporting reads the correct player's overflow save on a full phone and flags missing or conflicting copies.", "bun scripts/inspect/ages-storage.ts", { inputs: ["scripts/inspect/ages-report.ts"],when:["saving","tests"] });
 add("first-retry","teaching","Every game uses one allowance on a word awaiting reintroduction, with no penalty on duplicate taps or extra credit.", "node scripts/inspect/first-retry.cjs", {cases:/^ok /gm,end:/^costs verified$/m,when:["games","teaching","engine"]});
 add("return-to-play","engine","Calls, offline rotation, page restoration and loss of focus hold the board until a safe return, including during correction.", "node scripts/inspect/return-to-play.cjs", {cases:/^ok /gm,end:/^return complete$/m,fails:/^BAD.*/gm,limit:1000,when:["games","engine","pages"]});
 add("return-roads","roads","All 40 roads pause on interruptions and can continue after rotating.", "node scripts/inspect/return-roads.cjs", {cases:/^ok /gm,end:/^roads returned$/m,fails:/^BAD.*/gm,limit:900,when:["roads","engine"]});
