@@ -1,5 +1,15 @@
 import { Run, idle } from "../../src/quest/worlds/run";
 export function drive(s: Run) {
+  if (s.duel.active) {
+    const g = s.duel.target;
+    return {
+      aim: true,
+      x: g.x,
+      z: g.z,
+      down: g.action && g.inside && g.open,
+      fire: g.action && g.inside && g.open,
+    };
+  }
   const { id, x, z, target: q, t, foes } = s;
   const u = idle();
   u.aim = true;

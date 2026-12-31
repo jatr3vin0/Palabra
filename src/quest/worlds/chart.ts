@@ -91,4 +91,10 @@ export function chart(id: Id, level: number) {
 }
 
 export type Launch = { id: Id; level: number; stop: number };
+// The ten short games at a stop have their own stars. Never use those
+// as a cursor in the fifteen mission campaign.
+export function nextMission(id: Id, cleared?: Record<string, number>) {
+  for (let level = 1; level < 15; level++) if (!cleared?.[stamp(id, level)]) return level;
+  return 15;
+}
 export const stamp = (id: string, n: number) => "worlds|" + id + "|" + n;

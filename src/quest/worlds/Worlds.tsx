@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { maps, ids, stamp, type Launch, type Id } from "./chart";
+import { maps, ids, stamp, nextMission, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
+import { techniques } from "./duel";
 import { View } from "./view";
 import { FlightLog } from "./performance";
 import { GAME_BY_ID, GAMES } from "../games";
@@ -29,7 +30,7 @@ const measure = query.get("fps") === "1";
 const two = (n: number) => ("0" + n).slice(-2);
 
 const stars = (id: Id, n: number) => S().cleared?.[stamp(id, n)] || 0;
-const next = (id: Id) => Array.from({ length: 15 }, (_, i) => i + 1).find((n) => !stars(id, n)) ?? 15;
+const next = (id: Id) => nextMission(id, S().cleared);
 function stationIndex(id: Id, launch?: Launch) {
   if (!launch) return -1;
   const i = launch.stop;
@@ -52,10 +53,16 @@ function settle(id: Id, n: number, r: Result, launch?: Launch) {
     const i = stationIndex(id, launch),
       station = STATIONS[i];
     if (r.win) {
+      const nextAtStop = n === nextMission(id, cl);
       cl[stamp(id, n)] = Math.max(cl[stamp(id, n)] ?? 0, r.stars);
-      if (station && nextLevel(i, id) === n) {
-        const key = stationLevelKey(station.id, id, n);
-        if (!cl[key]) countWin(i);
+      const short = station ? nextLevel(i, id) : 0;
+      const credit = station && station.id + "|" + stamp(id, n);
+      if (station && credit && !cl[credit] && (nextAtStop || short === n)) {
+        const key = stationLevelKey(station.id, id, short);
+        if (!cl[key]) {
+          cl[credit] = 1;
+          countWin(i);
+        }
         cl[key] = Math.max(cl[key] ?? 0, r.stars);
         cl[station.id] = Math.max(cl[station.id] ?? 0, r.stars);
       }
@@ -75,6 +82,7 @@ type Deal = {
   when: number;
   echo: boolean;
   rig: number;
+  last: boolean;
 };
 function delivery(r: Round, echo: boolean) {
   const order = echo ? shuffle(r.options) : r.options;
@@ -96,6 +104,7 @@ function Radio({ deal, choose }: { deal: Deal; choose: (i: number) => void }) {
     <section className="wRadio" data-turn={size} data-rig={pix ? deal.rig : 0}>
       <button
         className="wBeacon"
+        disabled={r.mode === "e2w"}
         aria-label="Escuchar otra vez"
         onClick={() => {
           if (r.mode !== "e2w") speakSpanish(r.target.es);
@@ -197,6 +206,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const aim = useRef<Input>(idle()),
     contact = useRef(-1),
     thumb = useRef(-1);
+  const feedback = useRef(0);
+  const repeat = useRef<string[]>([]);
   const waiting = useRef<Deal | null>(null),
     hold = useRef(false),
     power = useRef(false);
@@ -213,7 +224,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     pause(yes);
     scene.current?.quality.interrupt();
     if (yes) stopSpeaking();
-    else if (waiting.current && waiting.current.round.mode !== "e2w") speakSpanish(waiting.current.round.target.es);
+    else if (waiting.current && waiting.current.round.mode !== "e2w")
+      speakSpanish(waiting.current.round.target.es);
   };
   useEffect(() => {
     setGames(GAMES.map((g) => g.id));
@@ -264,6 +276,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     return () => cancelAnimationFrame(raf);
   }, [at, n, id, easy]);
   function home(menu = false) {
+    if (menu && launch) return back();
+    feedback.current = 0;
     freeze(false);
     stopSpeaking();
     releasePictures();
@@ -280,6 +294,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     if (busy.current || !scene.current) return;
     busy.current = true;
     set("busy");
+    feedback.current = 0;
+    repeat.current = [];
     notifyUserGesture();
     stopSpeaking();
     warmSounds();
@@ -339,17 +355,14 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       speakSpanish(r.target.es);
     }
     if (ok) {
-      w.run.power();
+      w.run.power(d.last);
       w.run.impact(w.run.x, w.run.z, 12);
     }
-    w.run.inv = 1.58;
+    w.run.inv = Math.max(w.run.inv, 1.58);
     if (!ok && d.echo) {
-      const game = w.run;
       correct(r.target);
-      game.inv = 2.85;
-      window.setTimeout(() => {
-        if (scene.current?.run === game && pilot.current?.session === e && !e.correcting) correct(null);
-      }, 1250);
+      feedback.current = 1.25;
+      if (!repeat.current.includes(r.target.id)) repeat.current.push(r.target.id);
     }
   };
   useEffect(() => {
@@ -369,33 +382,56 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       done = false,
       last = "",
       was = -1;
-    const known: Round[] = [];
+    const known: { r: Round; p: Prompt | null }[] = [];
+    const recent: string[] = [];
     beginGame(id, false);
     s.event = (name) => sfx(name, { vol: 0.4 });
     const update = (dt: number) => {
       if (hold.current || done || session.over || power.current || waiting.current) return;
-      if (s.ended) {
+      if (feedback.current > 0) {
+        feedback.current = Math.max(0, feedback.current - dt);
+        if (!feedback.current) correct(null);
+        return;
+      }
+      // An early guardian defeat must not cut an open recall pair in half.
+      if (s.ended && !(s.won && attempts === 1 && session.progress >= session.goal)) {
         session.finish(s.won && session.progress >= session.goal);
         return;
       }
       if ((delay -= dt) <= 0 && !session.cruising) {
         const recap = session.progress >= session.goal;
-        if (!recap || (known.length && s.stage < 4)) {
-          const r = recap
-            ? known[echo++ % known.length]
-            : session.round(n >= 2 && session.combo >= 2 && session.pool().length >= 4 ? 4 : 3);
+        if (!recap || known.length) {
+          // After the graded pack, recall only material actually dealt.
+          // Never add mastery, lives, stars or words to the engine on review.
+          let r: Round;
           if (recap) {
-            speakSpanish(r.target.es);
-            delay = 27;
+            const due = repeat.current.findIndex((key) => !recent.includes(key));
+            const retry = due < 0 ? undefined : repeat.current.splice(due, 1)[0];
+            let item = known.find((a) => a.r.target.id === retry);
+            if (!item) {
+              for (let j = 0; j < known.length; j++) {
+                item = known[echo++ % known.length];
+                if (!recent.includes(item.r.target.id)) break;
+              }
+            }
+            const board = item ?? known[0];
+            r = board.r;
+            prompt = board.p;
+            if (r.mode !== "e2w") speakSpanish(r.target.es);
           } else {
-            if (r.mode === "w2p" && r.options.every((o) => o.emoji)) known.push(r);
-            delay = ++attempts % 3 === 0 ? 18 : 1.3;
+            r = session.round(n >= 2 && session.combo >= 2 && session.pool().length >= 4 ? 4 : 3);
+            if (!known.some((a) => a.r.target.id === r.target.id)) known.push({ r, p: prompt });
           }
+          recent.push(r.target.id);
+          if (recent.length > Math.min(2, known.length - 1)) recent.shift();
+          if (++attempts >= (recap ? 2 : 3)) attempts = 0;
+          delay = attempts ? 1.3 : 18;
           const d = {
             round: delivery(r, recap),
             when: performance.now(),
-            p: recap ? { say: r.target.es } : prompt,
+            p: prompt,
             echo: recap,
+            last: !attempts,
             rig: (s.map.index + s.stage + attempts + echo) % 4,
           };
           // A control held through the spoken call must not act as a new tap.
@@ -409,7 +445,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           ask(d);
           return;
         }
-        delay = 29;
+        delay = 1;
       }
       const u = aim.current;
       const kx = Number(e.held("right")) - Number(e.held("left")),
@@ -418,14 +454,22 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       const input = kx || kz ? { ...u, aim: false, x: kx, z: kz } : point ? { ...u, ...point, aim: true } : u;
       if (u.down) {
         s.trigger(
-          input.aim ? input.x : id === "honda" ? s.target.vx : s.x,
+          id === "flipper" && !point ? 0 : input.aim ? input.x : id === "honda" ? s.target.vx : s.x,
           input.aim ? input.z : id === "honda" ? s.target.vz : s.z,
         );
         u.down = false;
         tapPoint.current = null;
       }
       const prev = s.stage;
+      const dueling = s.duel.active;
       s.step(dt, input);
+      if (dueling && !s.duel.active) {
+        // Keep the steering pointer captured on the way back. Its next
+        // movement must work without making the player lift their thumb.
+        thumb.current = -1;
+        u.fire = u.down = false;
+        tapPoint.current = null;
+      }
       if (prev !== s.stage && (s.stage === 2 || s.stage === 4)) {
         power.current = true;
         reset();
@@ -434,7 +478,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     };
     const draw = () => {
       if (hold.current) return;
-      const ms = w.quality.frame(performance.now());
+      const moving = !waiting.current && !power.current && !feedback.current && !session.correcting;
+      const ms = w.quality.frame(performance.now(), moving);
       if (measure)
         record.record(
           ms,
@@ -442,17 +487,18 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           s.stage,
           w.renderScale,
         );
-      if ((!waiting.current && !power.current) || was !== w.w || w.w !== innerWidth || w.h !== innerHeight) {
+      if (moving || was !== w.w || w.w !== innerWidth || w.h !== innerHeight) {
         w.render();
         was = w.w;
       }
-      const course = s.course;
+      const duel = s.duel.active ? s.duel : null;
+      const course = duel ? duel.target : s.course;
       const hand = guide.current;
       if (hand) {
         const cue = !!course || (s.timeSincePoint > 4.5 && easy);
         if (cue) {
           const hint = s.hint();
-          hand.style.left = hint.action ? "auto" : (0.5 + (hint.x / 11) * w.width) * 100 + "%";
+          hand.style.left = hint.action ? "auto" : w.screenX(hint.x, hint.z) * 100 + "%";
           hand.style.right = hint.action ? "6%" : "auto";
           hand.style.top = hint.action ? "auto" : (w.near + w.step * hint.z) * 100 + "%";
           hand.style.bottom = hint.action ? "5%" : "auto";
@@ -478,13 +524,18 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         s.phasePoints,
         s.quota,
         s.overheat ? 1 : 0,
-        course ? s.marks + 1 : 0,
-        (course?.inside && course.action) ||
-        (id === "selva" && s.releaseWindow) ||
-        (id === "flipper" && s.flipCue)
+        duel ? duel.part + 1 : course ? s.marks + 1 : 0,
+        (
+          duel
+            ? duel.hint().action
+            : (course?.inside && course.action) ||
+              (id === "selva" && s.releaseWindow) ||
+              (id === "flipper" && s.flipCue)
+        )
           ? 1
           : 0,
-        course ? Math.min(10, Math.floor((10 * s.heldFor) / course.hold)) : 0,
+        course ? Math.min(10, Math.floor((10 * (duel ? duel.charge : s.heldFor)) / course.hold)) : 0,
+        s.damage,
       ].join("/");
       if (label !== last) {
         last = label;
@@ -503,7 +554,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             update,
             draw,
             act: () => {
-              if (!hold.current && !power.current && !waiting.current) aim.current.down = true;
+              if (!hold.current && !power.current && !waiting.current && !feedback.current)
+                aim.current.down = true;
             },
             hint: () => {
               if (waiting.current) paint((h) => h + "/");
@@ -535,7 +587,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         freeze(!hold.current);
         return;
       }
-      if (hold.current) return;
+      if (hold.current || feedback.current || session.correcting) return;
       if (power.current && /^[12]$/.test(ev.key)) {
         selectPower(ev.key === "1");
         return;
@@ -565,7 +617,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       view.worldCheck = () => ({
         id,
         n,
-        t: s.t,
+        t: s.t + s.duel.elapsed,
+        duel: s.duel.active ? s.duel.mode : null,
         stage: s.stage,
         age: s.age,
         x: s.x,
@@ -577,7 +630,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         hearts: s.hearts,
         shots: s.shots.length,
         controls: aim.current,
-        course: s.course,
+        course: s.duel.active ? { ...s.duel.target, action: s.duel.hint().action } : s.course,
         marks: s.marks,
         raid: s.raid.active ? s.raid.kind : null,
         goal: session.goal,
@@ -623,11 +676,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     Object.assign(aim.current, p, { aim: true });
   };
   const grip = (ev: React.PointerEvent) => {
-    if (at !== "play" || paused || deal || power.current || contact.current !== -1) return;
+    if (at !== "play" || paused || deal || mistake || power.current || contact.current !== -1) return;
     ev.currentTarget.setPointerCapture(ev.pointerId);
     contact.current = ev.pointerId;
     move(ev);
-    if (["calle", "honda", "flipper", "selva", "piedras"].includes(id)) {
+    if (!scene.current?.run.duel.active && ["calle", "honda", "flipper", "selva", "piedras"].includes(id)) {
       aim.current.down = true;
       tapPoint.current = { x: aim.current.x, z: aim.current.z };
     }
@@ -669,7 +722,19 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const [, , , tool] = maps[id];
   const run = scene.current?.run;
   return (
-    <main className="w3">
+    <main
+      className="w3"
+      onKeyDown={(ev) => {
+        // Give the focused button its native keyboard click before the
+        // canvas engine consumes Enter and Space as sport actions.
+        if (
+          (ev.key === "Enter" || ev.key === " ") &&
+          ev.target instanceof HTMLButtonElement &&
+          ev.target.id !== "wAction"
+        )
+          ev.stopPropagation();
+      }}
+    >
       <canvas
         ref={plane}
         className="wView"
@@ -720,7 +785,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         <>
           <div className="wSkyhead">
             <button className="wDisc" onClick={() => home(true)} aria-label="Juegos">
-              ▦
+              {launch ? "↩" : "▦"}
             </button>
             <div>
               <small>3D　 /　{two(n)}　/　15</small>
@@ -816,7 +881,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <progress max={5} value={(stage || 0) + Math.min(1, (age || 0) / (run?.span || 49))} />
             </div>
             <div className="wGear">
-              {shield ? "🛡" + shield : "✚" + (health || 5)}
+              {shield ? "🛡" + shield : "✚" + (health ?? 5)}
+              {!shield && !!run?.damage && <progress value={run.resistance - run.damage} max={run.resistance} />}
               <small>{heat > 0 ? "🔥" + heat : boost > 0 ? "⚡" + boost : " " + two(n)}</small>
             </div>
           </div>
@@ -828,8 +894,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <div className="wGrip">
                 {waypoint ? (
                   <div className="wStar">
-                    ★<br />
-                    {waypoint}/{run?.routeLength}
+                    {run?.duel.active ? techniques[run.duel.style] : "★"}
+                    <br />
+                    {waypoint}/{run?.duel.active ? run.duel.count : run?.routeLength}
                     <progress value={charge} max={10} />
                   </div>
                 ) : (
@@ -851,14 +918,14 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                 onPointerCancel={drop}
                 onLostPointerCapture={drop}
               >
-                {cool ? cool : tool}
+                {run?.duel.active ? techniques[run.duel.mode] : cool ? cool : tool}
               </button>
-              {!!hot && (
+              {!!hot && !run?.duel.active && (
                 <div className="wCold" style={{ left: run?.side === 1 ? "75%" : "25%" }}>
                   ❄
                 </div>
               )}
-              {age < 3 && (
+              {age < 3 && !run?.duel.active && (
                 <div className="wCue">
                   {stage === 4 ? "♛" : two(stage + 1)}　·　{conditions[rule]}　{tool}
                 </div>
@@ -911,18 +978,27 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       {at === "finish" && result && (
         <div className="wCurtain" data-finish={result.win ? "win" : "loss"}>
           <div className="wStars">
-            {result.win ? "★".repeat(result.stars) : "↻"}　{result.correct} / {result.goal}
+            {result.win
+              ? "★".repeat(result.stars)
+              : !run?.hearts
+                ? "✚ 0"
+                : run.duel.active
+                  ? techniques[run.duel.style] + " " + run.duel.part + "/" + run.duel.count
+                  : result.correct < (result.goal ?? 8)
+                    ? "♥ 0"
+                    : "◇ " + run.seals + "/3"}
+            　◆ {result.correct} / {result.goal}
           </div>
           {measure && <Meter log={log.current} />}
           <div className="wRow">
             <button className="wDisc" onClick={() => home(true)}>
-              ▦
+              {launch ? "↩" : "▦"}
             </button>
             <button
               className="wLaunch"
               onClick={() => {
                 if (result.win && n < 15) {
-                  level(n + 1);
+                  level(launch ? next(id) : n + 1);
                   home();
                 } else start(!result.win);
               }}

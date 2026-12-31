@@ -4,7 +4,7 @@
 
 ## How to try the branch
 
-Open `?mundos=all&fps=1` for all 18 campaigns or use the 3D button beside an unlocked game at a stop. The campaign selector has 15 missions. The short version at the stop retains its original ten so existing progress and short practice sessions remain available. Campaign stars live on the current player's profile. A station entrance can count its next unbeaten level toward that stop. A direct practice link does not advance a stop.
+Open `?mundos=all&fps=1` for all 18 campaigns or use the 3D button beside an unlocked game at a stop. The campaign selector has 15 missions. The short version at the stop retains its original ten so existing progress and short practice sessions remain available. Campaign stars live on the current player's profile. Both entrances select the first missing campaign star, even with ten old short-game wins. A station entrance can count its next unbeaten level toward that stop once. Leaving that selector returns to the same stop, respecting its locks. A direct practice link does not advance a stop.
 
 The tables below are the design brief. The field guide above gives the shipped controls. The sling fires on tap, the pressure jump uses an approaching platform, and four radio layouts present the existing lesson choices. Gameplay rewards are shared across the sports. Shield restores armor, lightning extends power, and later picture recalls give a boost without another vocabulary score. No new speech, recordings, purchased art or external accounts.
 
@@ -73,9 +73,15 @@ The numbered encounters below describe Escuadrilla in order. The other campaigns
 | 14 | Wall citadel, gunship | Take the marked targets in order | Bastion fires rotating batteries |
 | 15 | Eclipse, starfighter | Chain multiple rules with fewer safe gaps | Crown changes attacks through the duel |
 
+## Guardian interceptions
+
+Stages 2, 4 and 5 interrupt the sport with a short maneuver. Steer into the marker, follow moving wakes or hold position, and tap when the action button lights. The guardian uses three different tactics per mission. The 270 sequences share 15 tactics, including a four-part finale. Failing the clock loses the run. After clearing an interception, the sport resumes with the same ball or traffic and brief protection.
+
+The five hearts can run out. Brief protection after a hit and limited repairs between stages leave room to learn. Flipper remembers a quick tap until contact. Selva and the moving landing points allow for travel time.
+
 ## Learning and release tests
 
-Use the normal first meeting, checked pictures, recorded Mexican Spanish, review and correction. Keep decisions safe from collision and hold attacks until the answer is resolved. After three attempts give 18 seconds clear. A correct picture confers a gameplay advantage. A miss returns through Palabra. No physical skill awards vocabulary credit. An unanswered word cannot expire. Carry the same pack through retry.
+Use the normal first meeting, checked pictures, recorded Mexican Spanish, review and correction. Keep decisions safe from collision and hold attacks until the answer is resolved. After each group of up to three graded attempts give 18 seconds clear. Once the lesson is complete, keep playing in 18-second intervals between pairs of practice calls from this run. Practice never grants extra learning credit. A correct group finish grants a shield. Freeze the action throughout corrections. A miss returns through Palabra. No physical skill awards vocabulary credit. An unanswered word cannot expire. Carry the same pack through retry.
 
 Aim for about five minutes for a successful ordinary player, longer for the last encounter. Separate play time from initial teaching and time spent thinking. Require actual sport performance and Spanish success. Never win by idling. A late boss cannot hold a child forever.
 

@@ -117,6 +117,25 @@ async function station(browser, url) {
     const g = __quest,
       c = (g.save().cleared ??= {});
     for (let i = 1; i <= 10; i++) c[g.stations[12].id + "|aventura|" + i] = 3;
+    g.closeAll();
+  });
+  await q.waitForTimeout(180);
+  await q.evaluate(() => __quest.openStation(12));
+  await enter.waitFor();
+  assert.match(await enter.textContent(), /\b1\s*\/\s*15/, "Classic wins must not skip the 3D campaign");
+  await enter.tap();
+  await q.waitForSelector("#wStart");
+  assert.equal(await q.locator('[data-level="1"]').getAttribute("aria-pressed"), "true");
+  await q.tap(".wSkyhead button:first-child");
+  await q.waitForSelector('[data-game="aventura"],[data-world]');
+  assert.equal(
+    await q.locator("[data-world]").count(),
+    0,
+    "A station cannot take a child into unrestricted practice",
+  );
+  await q.evaluate(() => {
+    const g = window.__quest,
+      c = g.save().cleared;
     for (let i = 1; i <= 11; i++) c["worlds|aventura|" + i] = 2;
     g.closeAll();
   });

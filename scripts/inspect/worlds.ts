@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { Run, idle } from "../../src/quest/worlds/run";
 import { ids, maps } from "../../src/quest/worlds/chart";
+import { checkRepairs } from "./worlds-repairs";
 import { drive } from "./worlds-input";
 import { createHash } from "node:crypto";
 import { guardian, player } from "../../src/quest/worlds/cast";
@@ -111,6 +112,7 @@ function test() {
   assert.deepEqual(catches, [0, 0], "Misses credited as hits in the jungle or sling");
   for (const seed of [25493, 981163]) compareNeighbours(seed);
   checkCast();
+  checkRepairs();
   // The original test missed players constantly sweeping and mashing.
   // Use legal stick and action input, never inspect or follow an objective.
   for (const id of ids)

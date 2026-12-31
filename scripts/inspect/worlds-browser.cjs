@@ -40,7 +40,11 @@ const wk = !!process.env.WK,
       phase = -1,
       prev = 0;
     const start = Date.now();
-    let sideways = false;
+    let sideways = false,
+      recalled = false,
+      lastCall = -1,
+      group = 0,
+      groups = 0;
     while (Date.now() - start < (process.env.SMOKE ? 108000 : 530000)) {
       assert.deepEqual(errors, []);
       const state = await p.evaluate(() => {
@@ -56,7 +60,10 @@ const wk = !!process.env.WK,
             m: true,
             a: d && [d.x + d.width / 2, d.y + d.height / 2],
             speaker: r && r.width,
-            low: Math.max(0, ...[...m.querySelectorAll("[data-find]")].map((e) => e.getBoundingClientRect().bottom)),
+            low: Math.max(
+              0,
+              ...[...m.querySelectorAll("[data-find]")].map((e) => e.getBoundingClientRect().bottom),
+            ),
           };
         }
         return {
@@ -85,6 +92,7 @@ const wk = !!process.env.WK,
         );
         assert.equal(state.end, "win");
         assert(answers >= 8);
+        assert(recalled && groups >= 10 && group >= 2, "Need repeated pairs through the boss");
         await p.reload();
         await p.waitForSelector('[data-level="' + level + '"] sup', { timeout: 9000 });
         return;
@@ -122,19 +130,46 @@ const wk = !!process.env.WK,
         assert(boxes.every(Boolean), "Unreachable picture");
         console.log("radio", Math.round(state.t), state.progress, state.mode, state.options.length);
         assert.deepEqual(state.outside, []);
-        if (answers >= 27) throw Error("Too many deals");
+        if (lastCall >= 0 && state.t - lastCall > 6) {
+          assert(group >= 2 && group <= 3, "One call or too many in a group");
+          assert(state.t - lastCall >= 15 && state.t - lastCall <= 20.2, "Play window out of range");
+          groups++;
+          group = 0;
+        }
+        group++;
+        lastCall = state.t;
+        if (answers >= 3 * (1 + Math.floor(state.t / 15))) throw Error("Too many deals for elapsed play");
         if (!process.env.HOLD) {
           await p.mouse.up();
           held = false;
         }
         await p.waitForTimeout(400);
-        if (answers === 0) await snap("question");
+        if (answers === 0) {
+          await snap("question");
+          await p.locator(".wBeacon").evaluate((el) => {
+            el.focus();
+            el.addEventListener("click", () => (el.dataset.count = String(1 + Number(el.dataset.count || 0))));
+          });
+          await p.keyboard.press("Enter");
+          await p.keyboard.press("Space");
+          assert.equal(await p.locator(".wBeacon").getAttribute("data-count"), "2");
+        }
         let i = state.options.indexOf(state.target);
         if (process.env.MISS && !wrong) {
           i = (i + 1) % state.options.length;
           wrong = true;
         }
+        const missEcho = state.echo && !recalled;
+        if (missEcho) i = (i + 1) % state.options.length;
         await p.tap('[data-pick="' + i + '"]', { timeout: 4000 });
+        if (missEcho) {
+          await p.waitForSelector(".wFeedback");
+          const start = await p.evaluate(() => worldCheck().t);
+          await p.waitForTimeout(520);
+          assert.equal(await p.evaluate(() => worldCheck().t), start, "The course moved under feedback");
+          await p.waitForSelector(".wFeedback", { state: "detached" });
+          recalled = true;
+        }
         answers++;
         await p.waitForTimeout(250);
         continue;
@@ -161,7 +196,15 @@ const wk = !!process.env.WK,
         await snap("phase" + phase);
       }
       if (state.t >= prev) {
-        console.log(Math.round(state.t), state.stage, state.points, state.need, state.progress, state.draws, state.tri);
+        console.log(
+          Math.round(state.t),
+          state.stage,
+          state.points,
+          state.need,
+          state.progress,
+          state.draws,
+          state.tri,
+        );
         prev = state.t + 10;
       }
       if (sideways && answers >= 3) {

@@ -167,3 +167,13 @@ B229	W-25	Even a one-way replay of a neighbour could win on a different street r
 B230	W-26	Falling off a vine could award a nearby gem without a forward swing	worlds	Release outside the arc in Selva 1. Contact while falling must score zero. Verify linked swings on the caldera.
 B231	W-27	A stone sailing over a sentry counted as a hit	worlds	Overshoot the near sentry in Honda 2. Score zero unless the stone arrives at the target on its descent.
 B232	W-28	On Linux the same input could win pinball 7 and 6 on gentle	worlds	Verify magnetic catch, hold and aimed second stroke versus immediate rebound at four frame rates and reject every adjacent replay on either seed.
+B233	W-29	A quick tap on green had decayed by the time the ball reached the paddle	worlds	Press for 80 ms after a 220 ms reaction on all tables and both speeds at 20 to 120 Hz. Require scored returns and the independent second stroke.
+B234	W-30	The station grid opened locked games in the unrestricted gallery	worlds-people	Use the grid from a station. Return to the same station without a single gallery item.
+B235	W-31	The first correction stopped play but the incorrect bonus kept moving under the sheet	worlds-flight	Deliberately miss a bonus. Measure zero play time behind the visible correction.
+B236	W-32	Ten short-game wins started an untouched 3D campaign at ten	worlds-people	Enter with ten classic stars and no 3D wins. Expect one and then twelve with eleven campaign wins.
+B237	W-33	The canvas consumed Enter and Space on the focused speaker	worlds-flight worlds-hold	Focus the speaker during a live question and require two native activations.
+B238	W-34	After the graded goal bonus calls became single questions 27 seconds apart	worlds-flight	Measure the entire flight. Require groups of two or three with 15 to 20 seconds of play between groups through the guardian.
+B239	W-35	The last heart was inexhaustible and some abilities shortened damage protection	worlds	Run repeated unshielded hits to defeat on both settings for every game. Require legitimate controllers to still finish.
+B240	W-36	A static radio could tell a slow phone it could render at full detail	worlds worlds-views	Drive sustained slow frames then idle at 60 Hz with a still background. Require real gameplay to recover detail.
+B241	W-37	Every phase used the same interception and ordinary finger drift broke cover	worlds worlds-views	Move with hand jitter. Play all three encounters in each mission with delayed input. Check all combinations and render the opening interception both ways.
+B242	W-38	A moving dock could stop charging while a player kept steering at it	worlds	Check Aventura 15 with immediate and delayed input through all five sections at 20, 30 and 60 Hz.

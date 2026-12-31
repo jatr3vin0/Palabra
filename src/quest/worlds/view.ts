@@ -73,7 +73,8 @@ export class View {
     this.width = min(1, (forward.has(id) ? 1.51 : id === "tunel" ? 0.66 : lateral.has(id) ? 1.25 : 0.97) / wide);
     this.eye.aspect = wide;
     this.tilt = forward.has(id)
-      ? 0.323 + [0, 0.055, 0.14, 0.05, 0.18, 0.115, 0.06, 0.078, 0.25, 0.09, 0.072, 0.085, 0.065, 0.15, 0.033][map.land]
+      ? 0.323 +
+        [0, 0.055, 0.14, 0.05, 0.18, 0.115, 0.06, 0.078, 0.25, 0.09, 0.072, 0.085, 0.065, 0.15, 0.033][map.land]
       : lateral.has(id)
         ? 1.25
         : id === "defensor"
@@ -95,10 +96,19 @@ export class View {
     this.foot = h < 410 ? 0.86 : 0.835;
     this.step = (this.foot - this.near) / 12;
   }
+  private offset(z: number) {
+    if (this.run.id !== "carrera") return 0;
+    const a = limit((10 - z) / 10, 0, 1);
+    return a * (a * this.run.bend + (1 - a) * 4 * this.run.chicane);
+  }
+  screenX(x: number, z: number) {
+    return 0.5 + ((x + this.offset(z)) / 11) * this.width;
+  }
   input(x: number, y: number) {
+    const depth = limit((y / this.h - this.near) / this.step, 0, 12);
     return {
-      x: limit(((x / this.w - 0.5) * 11) / this.width, -4.65, 4.65),
-      z: limit((y / this.h - this.near) / this.step, 0, 12),
+      x: limit(((x / this.w - 0.5) * 11) / this.width - this.offset(depth), -4.65, 4.65),
+      z: depth,
     };
   }
   private mesh(k: string) {
@@ -146,7 +156,7 @@ export class View {
   project(x: number, z: number) {
     const y = (0.5 - (this.near + z * this.step)) * this.f;
     const len = 9 / max(0.07, this.s - y * this.c);
-    this.sx = (x / 11) * this.width * this.eye.aspect * this.f * len;
+    this.sx = ((x + this.offset(z)) / 11) * this.width * this.eye.aspect * this.f * len;
     this.sy = -(this.c + y * this.s) * len;
     this.modelScale = (len * this.f * min(this.eye.aspect * this.width, 0.98)) / 11;
   }
@@ -178,10 +188,11 @@ export class View {
   }
   scenery() {
     const s = this.run,
-      t = s.t,
+      t = s.t + s.duel.elapsed,
       u = this.floor.material.uniforms;
     u.time.value = t;
-    u.drive.value = forward.has(s.id) ? s.travel : lateral.has(s.id) ? t * 0.4 : 0;
+    u.bends.value.set(s.bend, s.chicane, this.near, this.step);
+    u.drive.value = forward.has(s.id) ? s.travel + 6 * s.duel.elapsed : lateral.has(s.id) ? t * 0.4 : 0;
     u.simple.value = this.quality.tier >= 2 ? 1 : 0;
     const screen = this.eye.aspect;
     if (s.id === "tunel") {
@@ -229,7 +240,7 @@ export class View {
         m.scale.setScalar(1.26 + 0.85 * cos(i * 1.46));
         m.rotation.y = i * 5;
       }
-    if (s.map.land === 11 || s.map.land === 3 || s.map.land === 6) {
+    if (!s.duel.active && (s.map.land === 11 || s.map.land === 3 || s.map.land === 6)) {
       for (let i = 0; i < 2; i++) {
         const z = cycle(t * 2.9 + i * 8, 16) - 3;
         this.line(-5.3, z, 5.3, z, "313853", 0.5);
@@ -255,7 +266,11 @@ export class View {
     for (const [key, p] of this.pool) {
       const actors = p.objects;
       const grouped =
-        this.canBatch && p.count <= 64 && key !== "hero" && !key.startsWith("cliff") && (p.count >= 3 || !!p.batch);
+        this.canBatch &&
+        p.count <= 64 &&
+        key !== "hero" &&
+        !key.startsWith("cliff") &&
+        (p.count >= 3 || !!p.batch);
       if (grouped && p.count) {
         if (!p.batch) {
           p.batch = new T.InstancedMesh(actors[0].geometry, actors[0].material, 64);
@@ -320,7 +335,9 @@ export class View {
     );
     if (s.id === "defensor") {
       const o = this.obj("rotor");
-      o.position.copy(hero.position).add(new T.Vector3(0, 0.88 * hero.scale.x, 0).applyQuaternion(hero.quaternion));
+      o.position
+        .copy(hero.position)
+        .add(new T.Vector3(0, 0.88 * hero.scale.x, 0).applyQuaternion(hero.quaternion));
       o.quaternion.copy(hero.quaternion);
       o.rotateY(time * 24);
       o.scale.copy(hero.scale);
@@ -441,12 +458,119 @@ export class View {
       }
     }
   }
+  private interception() {
+    const s = this.run,
+      d = s.duel,
+      g = d.target;
+    const { x, z, mode: k, part: i } = d,
+      t = d.t * d.speed;
+    const tx = g.x,
+      tz = g.z,
+      rad = g.radius;
+    const gold = "ffd743",
+      mint = "42ffd8",
+      red = "ff3139",
+      white = "fff8ba";
+    const tint = !g.open ? red : g.inside ? mint : gold;
+    const shipX = 2.4 * sin(t * 0.78);
+    this.shadow(shipX, 1.24, 1.6);
+    this.put("boss", shipX, 1.24, 0.93, 0.95, 0.32 * sin(t), 0.1 * sin(t * 3), 0.12);
+    // A row of shield shards falls from the guardian, one per manoeuvre.
+    for (let j = i; j < d.count; j++)
+      this.put("gem", shipX + (j - (d.count - 1) / 2) * 0.7, 2.46, 0.32, 0.46, t + j);
+    const wave = d.cycle / 2.6;
+    switch (k) {
+      case 0:
+        this.put(i ? "carrier" : "person", tx, tz, 0.92, 0.4);
+        if (i) this.put("person", x, z + 0.93, 0.48, 0.63);
+        break;
+      case 1:
+      case 7:
+      case 9: {
+        const lead = k === 1 ? "sweeper" : k === 7 ? "driver" : "carrier";
+        this.put(lead, tx, tz - 1.82, 0.71, 0.7, 0.17 * cos(t));
+        for (const a of [-1, 1]) this.line(tx + a * 0.36, tz - 1.4, tx + a * 1.16, tz + 1.4, mint, 0.14);
+        if (k === 9) {
+          for (const a of [-1, 1]) this.put("shell", tx + a * (4 - 3 * wave), tz, 0.64, 0.5, (-a * PI) / 2);
+          if (d.protectedFor) this.ring(x, z, 1.74, mint);
+        }
+        break;
+      }
+      case 2:
+      case 10: {
+        this.line(tx, 3, tx, 10, tint, 0.14);
+        const m = k === 2 ? 3.8 : 2.4 + wave * 5.9;
+        this.put(k === 2 ? "rock" : "shell", tx, m, 0.81, 0.78, k === 2 ? t : PI);
+        if (k === 2) this.ring(tx, m, 0.93, red);
+        else this.line(tx, 2.3, tx, m - 0.2, red, 0.26);
+        break;
+      }
+      case 3: {
+        const h = 2.65 + wave * 7.52;
+        for (const a of [-1, 1]) {
+          this.line(a * 5, h, tx + a * rad, h, red, 0.33);
+          this.put("mine", tx + a * rad, h, 0.56, 0.43, t);
+        }
+        this.line(tx - rad, h, tx + rad, h, mint, 0.12);
+        break;
+      }
+      case 4:
+      case 13:
+        for (const a of [-1, 1]) {
+          const q = k === 4 ? 7.3 : a * d.side > 0 ? 3.34 : 8.4;
+          this.put(k === 4 ? "core" : "guard", a * 3, q, 0.8);
+          this.line(a * 3, q, 0, k === 4 ? 3.5 : 6, i === 2 ? mint : gold);
+        }
+        break;
+      case 5:
+        this.ring(0, 6.4, 2.52, "a6b6cd");
+        this.put("rock", 0, 6.4, 0.91, 0.7, t);
+        this.put("mine", -tx, 12.8 - tz, 0.75, 0.41, -t);
+        this.put("gem", tx, tz, 0.52, 0.51, t);
+        break;
+      case 6:
+        this.line(shipX, 1.38, sin(t * 2.8) * 5, 11, red, 0.21);
+        this.put("guard", tx, tz - 1, 0.75);
+        break;
+      case 8:
+        for (let j = i; j < 3; j++)
+          this.put("mine", [-2.84, 2.84, 0][j] * d.side, j === 2 ? 3.6 : 7.4, 0.77, 0.49, t);
+        this.ring(tx, tz, rad * (2 - wave), red);
+        break;
+      case 11:
+        this.line(0, 2, 0, 11, red, 1.36);
+        for (let j = 0; j < 6; j++)
+          this.put("sparkfb7b14", sin(j * 5 + t) * 0.6, 2 + j * 1.6, 0.28, 0.75 + 0.55 * sin(j + t * 4), t);
+        this.put("gem", tx, tz, 0.73, 0.68, t);
+        break;
+      case 12:
+        this.line(-4.6, tz, 4.6, tz, tint, 0.14);
+        this.put("sweeper", 3.3 * d.side, tz, 0.83, 0.71, (d.side * PI) / 2);
+        break;
+    }
+    const ax = k === 12 ? x : tx,
+      az = [2, 3, 10].includes(k) ? z : tz;
+    this.ring(ax, az, rad, tint);
+    if (g.inside) this.ring(ax, az, max(0.11, rad * (1 - d.charge / g.hold)), white);
+    else this.line(x, z, ax, az, gold, 0.12);
+    if (d.protectedFor && i) this.line(x, z, shipX, 1.24, mint, d.protectedFor * 0.48);
+    this.shadow(x, z, 0.95);
+    this.put("hero", x, z, 0.82, 0.78 + 0.07 * sin(t * 5), 0, 0.13 * sin(t * 3));
+    if (d.recoil) this.ring(x, z, 1.8 - d.recoil * 2, red);
+    this.line(-3.2 + 6.4 * (1 - d.t / d.limit), 11.6, 3.2, 11.6, "081133", 0.16);
+    this.line(-3.2, 11.6, -3.2 + 6.4 * (1 - d.t / d.limit), 11.6, d.limit - d.t < 5 ? red : mint, 0.16);
+  }
   render() {
     this.layout();
     for (const p of this.pool.values()) p.count = 0;
     const s = this.run,
       { x, z, y, foes, id, target: q, t, rule: k } = s;
     this.scenery();
+    if (s.duel.active) {
+      this.interception();
+      this.flush();
+      return;
+    }
     if (k === 1 || k === 7 || k === 9) {
       this.line(s.lane, 3, s.lane, 11, "00bca8", 0.19);
       this.ring(s.lane, 8, 1.22, "4effd6");
@@ -485,7 +609,9 @@ export class View {
         o.scale.y = this.modelScale * 0.72;
         o.scale.z = this.modelScale * w.d;
       }
-    const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(id);
+    const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(
+      id,
+    );
     if (id === "comando") for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
     if (id === "calle") {
       const goalZ = s.island ? s.refuge : 1.25;

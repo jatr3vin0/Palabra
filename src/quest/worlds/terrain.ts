@@ -65,6 +65,7 @@ export function floor(s: Run) {
       noise: { value: noise },
       time: { value: 0 },
       lens: { value: new T.Vector4() },
+      bends: { value: new T.Vector4() },
       drive: { value: 0 },
       wide: { value: 1 },
       simple: { value: 0 },
@@ -75,7 +76,7 @@ export function floor(s: Run) {
  #define LAND ${s.map.land}
  varying vec2 p;
  uniform vec3 sky,haze,deep,surf,lit;
- uniform vec4 lens;
+ uniform vec4 lens,bends;
  uniform float time,drive,wide,simple;
  uniform sampler2D noise;
  float cloud(vec2 u){
@@ -173,7 +174,8 @@ export function floor(s: Run) {
  vec2 uv=vec2((p.x-.5)*wide,p.y);
  float edge=abs(uv.x);
  #if MODE == 2
- edge=abs(uv.x-.085*sin(1.38*(1.-p.y)+drive*.095)*p.y);
+ float top=clamp((10.-(1.-p.y-bends.z)/bends.w)*.1,0.,1.);
+ edge=abs(uv.x-top*(top*bends.x+4.*(1.-top)*bends.y)/11.);
  #endif
  vec3 road=vec3(.098,.132,.18)+texture2D(noise,q*.037).rgb*.075;
  float line=1.-smoothstep(.002,.006,abs(edge-.147));

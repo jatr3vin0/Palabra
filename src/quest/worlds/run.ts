@@ -1,3 +1,4 @@
+import { Duel } from "./duel";
 import { Sortie } from "./sortie";
 import { chart, type Id } from "./chart";
 export const limit = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
@@ -95,6 +96,7 @@ const streets = [
 // pointer projection share this surface. The vocabulary session owns its clock.
 export class Run {
   raid: Sortie;
+  duel = new Duel(this);
   map: ReturnType<typeof chart>;
   id: Id;
   x = 0;
@@ -116,6 +118,9 @@ export class Run {
   hits = 0;
   total = 0;
   damage = 0;
+  get resistance() {
+    return this.gentle ? 4 : 3;
+  }
   hearts = 5;
   inv = 1;
   active = 0;
@@ -161,6 +166,7 @@ export class Run {
   }
   private previousFlip = false;
   private timedBat = false;
+  private batMask = 0;
   // Magnetic tables hold a clean catch. Release the control and tap
   // again to shoot at the highlighted bumper as the bank turns.
   magnet = 0;
@@ -169,7 +175,7 @@ export class Run {
     return this.map.level % 2 ? 5.25 : 4.05;
   }
   get flipCue() {
-    return this.magnet > 0 ? this.magnet > 0.38 : this.ball.z > 7.5 && this.ball.vz > 0;
+    return this.magnet > 0 ? this.magnet > 0.38 : this.ball.z > 7.5 && this.ball.z < 11.1 && this.ball.vz > 0;
   }
   get litPin() {
     return (this.stage + this.returns + Math.floor(this.magnet / 0.86)) % this.pins;
@@ -245,7 +251,10 @@ export class Run {
           aventura: 2,
         } as Partial<Record<Id, number>>
       )[this.id] ?? 3;
-    return Math.max(1, Math.round(r * (this.boss ? 1.5 : 1) * (1 + this.map.level * 0.026) * (this.gentle ? 0.65 : 1)));
+    return Math.max(
+      1,
+      Math.round(r * (this.boss ? 1.5 : 1) * (1 + this.map.level * 0.026) * (this.gentle ? 0.65 : 1)),
+    );
   }
   get rule() {
     return this.map.rule === 14 ? Math.floor(this.t / 14 + this.map.index * 3) % 14 : this.map.rule;
@@ -352,6 +361,13 @@ export class Run {
   get anchor() {
     return -1 + 0.72 * sin(this.map.land * 1.46 + this.stage + this.hits * 0.76 + 0.42 * this.current);
   }
+  get spokeSpeed() {
+    return (
+      (0.43 + 0.146 * this.phase) *
+      this.difficulty *
+      (this.part === 0 ? 1 : this.part === 1 ? -1 : 2 * sin(this.t * 1.6))
+    );
+  }
   get platformSpeed() {
     return (this.part === 2 ? 3.8 : 3.18) * this.difficulty * (1 + this.current * 0.165);
   }
@@ -417,7 +433,7 @@ export class Run {
     );
   }
   get course() {
-    if (!this.patrol || this.age < 9 || this.marks >= this.routeLength) return null;
+    if (this.duel.active || !this.patrol || this.age < 9 || this.marks >= this.routeLength) return null;
     const i = this.marks,
       clock = (this.age - 9) * (this.dogfight ? 1 : 0.47),
       m = this.map.level - 1;
@@ -514,7 +530,8 @@ export class Run {
         x = i === 0 && k === 6 ? 0 : (i % 2 ? -1 : 1) * side * 3;
       }
       // Collect a final drafting boost or dock between the banks.
-      if (i === 2 && m < 13 && (id === "carrera" || id === "carriles")) x = this.part === 1 || k === 4 ? 0 : 3 * side;
+      if (i === 2 && m < 13 && (id === "carrera" || id === "carriles"))
+        x = this.part === 1 || k === 4 ? 0 : 3 * side;
       x = this.dock ?? x;
       z = id === "carrera" ? 8.6 : 10;
       d = abs(this.x - x);
@@ -556,7 +573,9 @@ export class Run {
     // the charge. Keys have no target coordinates, only the actual position.
     const track = race || this.id === "carriles" || this.id === "aventura" || this.id === "capsulas";
     const aligning = !track || !u.aim || abs(this.id === "capsulas" ? u.z - c.z : u.x - c.x) < c.radius;
-    const near = c.inside && this.inputTime > 0 && (!race || u.fire) && aligning;
+    // Keep charging when the stick has arrived and is still pointing at the
+    // dock. An expired input timer used to pin a moving pickup forever.
+    const near = c.inside && (this.inputTime > 0 || (track && u.aim)) && (!race || u.fire) && aligning;
     // Anchor a moving pickup on arrival so a child can finish charging it.
     if (track && near && this.dock === undefined) this.dock = this.id === "capsulas" ? c.z : c.x;
     this.heldFor = near ? this.heldFor + dt : Math.max(0, this.heldFor - 1.38 * dt);
@@ -588,6 +607,7 @@ export class Run {
   }
   // A rescue hint only points to the physical goal. No lesson data enters the scene.
   hint() {
+    if (this.duel.active) return this.duel.hint();
     const { id, x, z, target: q } = this;
     const goal = this.course;
     if (goal) return { x: goal.x, z: goal.z, action: goal.inside && goal.action };
@@ -636,7 +656,14 @@ export class Run {
         action = q.z > z - 0.84 * this.platformSpeed && q.z < z - 0.14 * this.platformSpeed;
         break;
       case "tunel":
-        action = true;
+        {
+          // Aim where a spoke will be when a human reacts, rather than
+          // asking them to chase the trailing edge on the faster setting.
+          const lead = this.gentle ? 0 : 0.27 * this.spokeSpeed;
+          a = 3.65 * cos(q.vx + lead);
+          b = 6 + 3.65 * sin(q.vx + lead);
+          action = true;
+        }
         break;
       case "capsulas":
         a = -2.8;
@@ -667,6 +694,18 @@ export class Run {
     }
     return { x: a, z: b, action };
   }
+  // Two bends, expressed in lane coordinates. The projected verge, cars
+  // and steering share this profile, including on short landscape screens.
+  get bend() {
+    if (this.id !== "carrera" || this.duel.active) return 0;
+    const k = this.rule;
+    const yaw = this.travel * (0.045 + 0.006 * (k % 5));
+    return (k % 3 === 0 ? 1.35 : k % 3 === 1 ? -0.86 : 1.17) * sin(yaw + k * 0.41);
+  }
+  get chicane() {
+    if (this.id !== "carrera" || this.duel.active) return 0;
+    return 0.15 * (this.rule % 4) * cos(this.travel * 0.103 + this.rule);
+  }
   get gateIndex() {
     return (this.beat % 3) - 1;
   }
@@ -689,6 +728,21 @@ export class Run {
   }
   get role() {
     return this.boss ? this.map.boss : this.rule;
+  }
+  private shiftDoors() {
+    // Sliding sluices. Never close a doorway around a character in transit.
+    for (let j = 0; j < 3; j++) {
+      const a = this.walls[2 * j],
+        b = this.walls[2 * j + 1];
+      if (Math.abs(this.z - a.z) < 1.02) continue;
+      const lane = 2.94 * sin(j * 2.6 + this.map.land * 1.639 + this.stage * 1.27 + this.map.rule * 0.57 * j);
+      const drift = 0.32 * (this.rule % 4) * sin(0.59 * this.age + j * 2.1);
+      const gap = limit(lane + drift, -3.28, 3.28);
+      a.w = gap + 3.86;
+      b.w = 3.86 - gap;
+      a.x = a.w / 2 - 5;
+      b.x = 5 - b.w / 2;
+    }
   }
   maze() {
     for (let row = 0; row < 3; row++) {
@@ -767,7 +821,13 @@ export class Run {
     } else if (id === "meteoros" || id === "neon") {
       for (let j = 0; j < (i === 0 ? 5 : 2); j++)
         this.foes.push(
-          body(4.55 * cos(p * 2 + j * 2.3), 6 + 5.7 * sin(p * 2 + j * 2.3), sin(p + j) * 1.3, cos(p - j) * 1.7, j % 3),
+          body(
+            4.55 * cos(p * 2 + j * 2.3),
+            6 + 5.7 * sin(p * 2 + j * 2.3),
+            sin(p + j) * 1.3,
+            cos(p - j) * 1.7,
+            j % 3,
+          ),
         );
     }
   }
@@ -779,7 +839,7 @@ export class Run {
   }
   strike() {
     if (this.inv > 0 || this.ended || this.t < 3) return;
-    this.inv = 2.35;
+    this.inv = this.gentle ? 6 : 5.4;
     this.impact(this.arenaX, this.arenaZ);
     this.event("ouch");
     this.chain = 0;
@@ -787,17 +847,10 @@ export class Run {
       this.shield--;
       return;
     }
-    // Young players can finish a section with one heart. They still
-    // need to earn the objectives and finish their actual Spanish pack.
-    this.damage++;
-    if (this.damage >= (this.gentle ? 6 : 4)) {
+    if (++this.damage >= this.resistance) {
       this.damage = 0;
-      this.hearts = Math.max(1, this.hearts - 1);
       this.boost = 0;
-      if (this.hearts === 1) {
-        this.points = Math.max(0, this.points - 1);
-        this.inv = 4;
-      }
+      if (--this.hearts === 0) this.lost = true;
     }
   }
   score(x: number, z: number) {
@@ -808,6 +861,8 @@ export class Run {
       if (this.phasePoints >= this.quota) {
         this.phasePoints = 0;
         this.seals++;
+        // Scoring in the new wave buys a brief escape from the crossfire.
+        this.inv = Math.max(this.inv, this.gentle ? 7 : 6);
         this.flash = 0.6;
         this.event(this.boss ? "shatter" : "sparkle");
         if (this.boss) this.impact(this.weakX, this.bossZ, 17);
@@ -829,9 +884,9 @@ export class Run {
       this.next();
     }
   }
-  power() {
+  power(repair = true) {
     this.boost = 10;
-    this.shield = Math.min(3, this.shield + 1);
+    if (repair) this.shield = Math.min(3, this.shield + 1);
     this.upgrade = Math.min(3, this.upgrade + 1);
   }
   // Called by a fresh pointer or key. Keeping a finger on a button only
@@ -896,7 +951,8 @@ export class Run {
     }
     if (k === 12) for (let l = -2; l <= 2; l++) shot(x + l, z - abs(l) * 0.48, l * 0.2, 1.1);
     if (k === 13) {
-      for (const s of [-1, 1]) for (let q = 0; q < 3; q++) shot(s * 4.6, 1 + q * 1.7, -s * 0.67, 0.52 + 0.45 * sin(i));
+      for (const s of [-1, 1])
+        for (let q = 0; q < 3; q++) shot(s * 4.6, 1 + q * 1.7, -s * 0.67, 0.52 + 0.45 * sin(i));
     }
     // Guardians develop a counter to the pilot's position in the second wave.
     // In the third wave they fire a second pattern from their wings.
@@ -971,7 +1027,8 @@ export class Run {
         }
       }
     }
-    this.waveAt = this.t + ((this.boss ? 1.74 - 0.12 * this.phase : 3.4) * (k === 10 ? 0.44 : 1)) / this.difficulty;
+    this.waveAt =
+      this.t + ((this.boss ? 1.74 - 0.12 * this.phase : 3.4) * (k === 10 ? 0.44 : 1)) / this.difficulty;
   }
   private field(dt: number, u: Input) {
     const k = this.rule,
@@ -991,9 +1048,10 @@ export class Run {
         if ((k === 5 || this.pulse > 2.3) && hypot(m.x - x, m.z - z) < 0.78 && this.y < 0.45) this.strike();
       }
     if (k === 6) {
-      this.charge = hypot(this.vx, this.vz) < 1 ? Math.min(2, this.charge + dt) : Math.max(0, this.charge - dt * 0.4);
+      this.charge =
+        hypot(this.vx, this.vz) < 1 ? Math.min(2, this.charge + dt) : Math.max(0, this.charge - dt * 0.4);
       if (this.charge > 1.6) {
-        this.shield = Math.min(2, this.shield + 1);
+        this.shield = Math.min(3, this.shield + 1);
         this.charge = 0;
         this.event("guard");
       }
@@ -1240,12 +1298,12 @@ export class Run {
     if (tap && split) {
       this.shift = !this.shift;
       this.event("flip");
-      this.inv = 0.4;
+      this.inv = Math.max(this.inv, 0.4);
     }
     if (tap && !split && this.cool <= 0) {
       this.cool = 2;
       this.active = 0.65;
-      this.inv = 0.83;
+      this.inv = Math.max(this.inv, 0.83);
       this.event("jump");
     }
     this.roll = this.active > 0 ? (this.active / 0.65) * TAU : -this.vx * 0.067;
@@ -1262,7 +1320,8 @@ export class Run {
       if (mode === 2 || mode === 1 || (this.upgrade >= 2 && (!split || this.shift))) {
         for (const s of [-1, 1]) this.fire(this.x + s * gap, this.z - 0.3, s * (mode === 1 ? 2.35 : 0), -11, mode);
       }
-      if (mode !== 2 || (this.boost > 0 && !split)) this.fire(this.x, this.z - 0.4, 0, mode === 3 ? -20 : -12, mode);
+      if (mode !== 2 || (this.boost > 0 && !split))
+        this.fire(this.x, this.z - 0.4, 0, mode === 3 ? -20 : -12, mode);
       this.fireAt = (mode === 5 ? 0.52 : mode === 3 ? 0.41 : 0.285) * (this.boost > 0 ? 0.55 : 1);
     }
     for (const b of this.foes) {
@@ -1334,7 +1393,7 @@ export class Run {
         break;
       case "carrera": {
         this.vx = limit(
-          this.vx + (dx * 26 - this.vx * 3.5 + 5.5 * sin(this.travel * 0.095 + this.rule) + 4 * this.current) * dt,
+          this.vx + (dx * 26 - this.vx * 3.5 + 4.7 * this.bend + 2.4 * this.chicane + 4 * this.current) * dt,
           -8,
           8,
         );
@@ -1416,8 +1475,7 @@ export class Run {
         const radius = this.rail(this.angle);
         this.x = radius * cos(this.angle);
         this.z = 6 + radius * sin(this.angle);
-        q.vx +=
-          dt * (0.43 + 0.146 * this.phase) * d * (this.part === 0 ? 1 : this.part === 1 ? -1 : 2 * sin(this.t * 1.6));
+        q.vx += dt * this.spokeSpeed;
         const r = 1.45 + cycle(this.t * 1.1, 2.6);
         q.x = cos(q.vx) * r;
         q.z = 6 + sin(q.vx) * r;
@@ -1436,7 +1494,8 @@ export class Run {
           const step = u.aim ? Math.sign(u.z - this.z) : dz || -1;
           if (side) this.x = limit(this.x + 1.45 * Math.sign(dx), -4.35, 4.35);
           else if (!u.aim || abs(u.z - this.z) > 0.32 || tap) {
-            const stop = (this.island ? this.z < this.refuge + 1.8 : this.z < 3.1) && abs(this.x - this.crossing) > 1;
+            const stop =
+              (this.island ? this.z < this.refuge + 1.8 : this.z < 3.1) && abs(this.x - this.crossing) > 1;
             if (!stop || step > 0) this.z = limit(this.z + step * 1.6, 1.25, 10.85);
           }
           this.clock = 0.24;
@@ -1446,10 +1505,11 @@ export class Run {
           this.strike();
           // Leave a child a clear attempt after a collision. The central
           // refuge and the exit may be four horizontal steps apart.
-          if (this.gentle) this.inv = 4.8;
+          if (this.gentle) this.inv = Math.max(this.inv, 4.8);
           this.z = 10.85;
         }
-        if (this.z <= 1.4 && abs(this.x - this.crossing) < 1 && this.weak && this.score(this.x, this.z)) this.z = 10.85;
+        if (this.z <= 1.4 && abs(this.x - this.crossing) < 1 && this.weak && this.score(this.x, this.z))
+          this.z = 10.85;
         break;
       }
       case "aventura":
@@ -1469,11 +1529,12 @@ export class Run {
         }
         break;
       case "laberinto": {
+        this.shiftDoors();
         const speed = tap || this.active > 0 ? 8 : 5 + 0.95 * this.current;
         if (tap && this.cool === 0) {
           this.cool = 2;
           this.active = 0.46;
-          this.inv = 0.65;
+          this.inv = Math.max(this.inv, 0.65);
         }
         const oldX = this.x,
           oldZ = this.z;
@@ -1489,7 +1550,8 @@ export class Run {
         break;
       }
       case "piedras":
-        if (!this.active && this.part) q.x = limit(q.x + dt * (0.85 * sin(this.t * 2.7) + this.current * 0.68), -4, 4);
+        if (!this.active && this.part)
+          q.x = limit(q.x + dt * (0.85 * sin(this.t * 2.7) + this.current * 0.68), -4, 4);
         if (this.active <= 0 && tap) {
           this.from = this.x;
           this.takeoff = this.z;
@@ -1552,7 +1614,8 @@ export class Run {
         }
         // Match the landing in the rendered arc. Early in the flight
         // the stone can pass over a nearer sentry without hitting it.
-        if (this.shots.some((b) => Math.abs(b.t - 0.56) <= 0.085 && hypot(b.x - q.x, b.z - q.z) < 1.25)) this.success();
+        if (this.shots.some((b) => Math.abs(b.t - 0.56) <= 0.085 && hypot(b.x - q.x, b.z - q.z) < 1.25))
+          this.success();
         break;
       }
       case "meteoros":
@@ -1607,7 +1670,7 @@ export class Run {
         if (tap && this.cool === 0) {
           this.active = 0.68;
           this.cool = 1.35;
-          this.inv = 0.9;
+          this.inv = Math.max(this.inv, 0.9);
           this.event("jump");
         }
         for (const b of this.foes) {
@@ -1653,8 +1716,10 @@ export class Run {
           // react. The player still chooses the release and has to land.
           this.swing +=
             dt *
-            (this.gentle && this.releaseWindow
-              ? 0.6
+            (this.releaseWindow
+              ? this.gentle
+                ? 0.6
+                : 0.74
               : 1.92 + 0.16 * this.part + 0.38 * this.current + 0.24 * this.approach);
           this.rope = sin(this.swing) * 1.15;
           this.x = this.anchor + 3.6 * sin(this.rope);
@@ -1712,8 +1777,16 @@ export class Run {
       if (this.tapX <= 0) this.left = 1;
       if (this.tapX >= 0) this.right = 1;
     }
-    this.left = smooth(this.left, (u.aim ? u.x < 0 : u.x < 0) || u.fire || (tap && this.tapX < 0) ? 1 : 0, dt * 11);
-    this.right = smooth(this.right, (u.aim ? u.x >= 0 : u.x > 0) || u.fire || (tap && this.tapX >= 0) ? 1 : 0, dt * 11);
+    this.left = smooth(
+      this.left,
+      (u.aim ? u.x < 0 : u.x < 0) || u.fire || (tap && this.tapX < 0) ? 1 : 0,
+      dt * 11,
+    );
+    this.right = smooth(
+      this.right,
+      (u.aim ? u.x >= 0 : u.x > 0) || u.fire || (tap && this.tapX >= 0) ? 1 : 0,
+      dt * 11,
+    );
     this.loft = b.z > 8.85 ? 0 : this.loft + dt;
     const release = this.loft > this.dropAfter;
     if (release) b.vz = Math.max(b.vz, 6);
@@ -1748,7 +1821,17 @@ export class Run {
         : Math.max(0, this.swingReady - dt);
     // A timed stroke sends the ball into the bumpers. An early press
     // can still save it, but leaving a bat raised won't farm points.
-    if (press) this.timedBat = b.vz > 0 && b.z > (this.gentle ? 6.8 : 7.35);
+    if (press) {
+      this.timedBat = b.vz > 0 && b.z > (this.gentle ? 6.8 : 7.35);
+      const side = u.fire ? 0 : tap ? this.tapX : u.x;
+      this.batMask = side === 0 ? 3 : side < 0 ? 1 : 2;
+    }
+    // Keep a deliberate stroke raised until the ball arrives. Remember
+    // which bat was actually struck, even after a single-frame touch.
+    if (this.timedBat && this.swingReady > 0 && b.vz > 0) {
+      if (this.batMask & 1) this.left = 1;
+      if (this.batMask & 2) this.right = 1;
+    }
     // An extra stroke while the ball is still climbing disarms the
     // lit bank. Wait for the next green signal before pressing again.
     if (press && !this.timedBat && this.returns) {
@@ -1761,7 +1844,7 @@ export class Run {
     if (!release && b.z < 8.2) b.vx = limit(b.vx + dt * (3.9 * this.current + 0.82 * this.approach), -10, 10);
     // A child sees the ball descend into the return zone before tapping.
     // Keep the ball in view for half a second after the cue.
-    if (this.gentle && b.z > 7.2 && b.vz > 0) b.vz = Math.min(4.08, b.vz);
+    if (b.z > 7.2 && b.vz > 0) b.vz = Math.min(this.gentle ? 4.08 : 4.65, b.vz);
     b.vz += dt * (8.6 + 1.24 * this.approach + 0.8 * this.current);
     b.x += dt * b.vx;
     b.z += dt * b.vz;
@@ -1806,6 +1889,7 @@ export class Run {
       }
     }
     if (b.z > 12.2) {
+      this.swingReady = 0;
       this.strike();
       this.returns = 0;
       this.lastFlip = 0;
@@ -1816,10 +1900,32 @@ export class Run {
     return 3 + ((this.map.land + this.stage) % 4);
   }
   bumper(i: number) {
-    const a = (i * TAU) / this.pins + this.rule * 0.87 + this.part * 0.15 * sin(this.t * 0.71) + 0.36 * this.current;
+    const a =
+      (i * TAU) / this.pins + this.rule * 0.87 + this.part * 0.15 * sin(this.t * 0.71) + 0.36 * this.current;
     // The reef bank expands and folds back in the wake.
     const surge = this.rule === 7 ? 0.52 * cos(this.age * 1.45 + i) : 0;
     const r = 2.65 + 0.37 * cos(i * 1.34 + this.map.level) + surge;
+    // Magnetic banks can slide, hinge, or fan out. The second shot must
+    // follow the same moving centre the player sees on the table.
+    if (this.map.level % 2 === 0) {
+      const sweep = sin(this.age * 1.22 + i);
+      switch (this.map.level) {
+        case 2:
+          return { x: 2.25 * sin(a) + 0.93 * sweep, z: 3.96 + 1.62 * cos(a) };
+        case 4:
+          return { x: 3.2 * cos(a), z: 3.9 + sin(a) * (1.73 + 0.55 * sweep) };
+        case 6:
+          return { x: 3.5 * sin(a + 0.25 * sweep), z: 3.67 + 1.94 * cos(a) };
+        case 8:
+          return { x: 3.5 * sin(a), z: 4.42 + 1.53 * cos(a * 2 + 0.44 * sweep) };
+        case 10:
+          return { x: 3.36 * sin(a), z: 4.12 + 1.54 * cos(a) + 0.54 * sweep };
+        case 12:
+          return { x: (2.64 + 0.71 * sweep) * cos(a), z: 3.83 + 1.9 * sin(a) };
+        case 14:
+          return { x: 3.26 * sin(a + this.age * 0.21), z: 4.2 + 1.88 * cos(a + this.age * 0.21) };
+      }
+    }
     // Clear the whole return lane. A rebound from the bottom row
     // used to hit a raised bat before a child could react to green.
     if (this.map.level % 2) return { x: r * sin(a), z: 4.85 + r * cos(a) };
@@ -1827,6 +1933,10 @@ export class Run {
   }
   step(dt: number, u: Input) {
     if (this.ended) return;
+    if (this.duel.step(dt, u)) {
+      this.lastTap = 0;
+      return;
+    }
     this.t += dt;
     this.age += dt;
     this.current = smooth(this.current, this.weather(), dt * (this.gentle ? 1.45 : 2.13));
@@ -1885,7 +1995,8 @@ export class Run {
       if (this.burst && this.foes.length < 12) this.spawn();
       this.burst =
         this.t +
-        (this.id === "aviones" || this.id === "escuadron" ? 4.3 : this.id === "neon" ? 2.5 : 1.93) / this.difficulty;
+        (this.id === "aviones" || this.id === "escuadron" ? 4.3 : this.id === "neon" ? 2.5 : 1.93) /
+          this.difficulty;
     }
     const tap = this.lastTap > 0;
     this.arcade(dt, u, tap);
@@ -1897,6 +2008,7 @@ export class Run {
       const b = this.foes[i];
       if (this.id === "capsulas" ? b.x < -6 : b.z > 13.5) this.foes.splice(i, 1);
     }
+    if (this.lost) return;
     if (this.age >= this.span || this.shell) {
       if (this.mastery) {
         if (this.boss) {
@@ -1909,14 +2021,13 @@ export class Run {
         this.marks = this.heldFor = 0;
         this.age = this.points = this.seals = this.phasePoints = 0;
         this.danger = [];
-        this.inv = 2;
-        this.hearts = Math.min(5, this.hearts + 1);
+        this.inv = Math.max(this.inv, 2);
+        this.hearts = Math.min(5, this.hearts + 2);
         this.event(this.boss ? "gong" : "levelup");
         this.foes = [];
         if (!this.boss || !(this.id === "aviones" || this.id === "escuadron")) this.spawn();
         this.shots = [];
         this.waveAt = this.t + 0.82;
-        this.hearts = Math.max(3, this.hearts);
         // The anchor moves between groves. Keep the landing gem in
         // reach on the new branch, including a jump across the boundary.
         if (this.id === "selva") {

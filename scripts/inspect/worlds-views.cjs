@@ -48,8 +48,8 @@ window.checkResolution=()=>{
 window.shoot=(id,n)=>{
  const s=new Run(id,n),v=new View(canvas,s)
  let max=0,t=0,count=0,pixels=0
- if(n===1){sheet.width=5*470;sheet.height=3*480;ctx.fillStyle='#021323';ctx.fillRect(0,0,sheet.width,sheet.height)}
- const left=(n-1)%5*470,top=Math.floor((n-1)/5)*480
+ if(n===1){sheet.width=5*470;sheet.height=3*710;ctx.fillStyle='#021323';ctx.fillRect(0,0,sheet.width,sheet.height)}
+ const left=(n-1)%5*470,top=Math.floor((n-1)/5)*710
  ctx.fillStyle='white';ctx.font='bold 16px monospace';ctx.fillText(id+' / '+n,left,top+17)
  function snap(row){
   for(let i=0;i<2;i++){
@@ -68,7 +68,7 @@ window.shoot=(id,n)=>{
    for(let j=0;j<d.length;j+=16){lo=Math.min(lo,d[j]);hi=Math.max(hi,d[j])}
    if(hi-lo<12)throw Error('Flat image '+id+' '+n+' '+row+' '+i)
    count++;pixels+=w*h
-   if(id==='carriles'&&n===10&&row===1&&i===1&&!v.legacy){
+   if(id==='carriles'&&n===10&&row===2&&i===1&&!v.legacy){
     const full=info.triangles
     v.quality.tier=3;v.render()
     const light=v.renderer.info.render.triangles
@@ -79,14 +79,15 @@ window.shoot=(id,n)=>{
   }
  }
  try{
- let start=false
+ let start=false,intercepted=false
  for(let j=0;j<12400&&!s.ended;j++){
    const u=drive(s);if(u.down)s.trigger(u.x,u.z)
    s.step(1/30,u)
    if(!start&&s.t>3.25){snap(0);start=true}
-   if(s.boss&&s.age>6.25){snap(1);break}
+   if(!intercepted&&s.duel.active&&s.duel.t>.25){snap(1);intercepted=true}
+   if(s.boss&&s.age>6.25){snap(2);break}
  }
- if(!s.boss||count!==4)throw Error('No boss '+id+' '+n)
+ if(!s.boss||count!==6)throw Error('No boss '+id+' '+n)
  return {count,max,t,pixels,pic:n===15?sheet.toDataURL('image/jpeg',.90).split(',')[1]:''}
  }finally{v.dispose()}
 }
@@ -125,7 +126,7 @@ window.shoot=(id,n)=>{
       for (let n = 1; n <= 15; n++) {
         const o = await p.evaluate(([id, n]) => window.shoot(id, n), [id, n]);
         assert.deepEqual(errors, []);
-        assert.equal(o.count, 4);
+        assert.equal(o.count, 6);
         assert(o.max <= 90, id + " " + n + " too many draws: " + o.max);
         if (o.pic) fs.writeFileSync(path.join(dir, id + ".jpg"), Buffer.from(o.pic, "base64"));
         console.log("ok", id, n, o.count, o.max, o.t);

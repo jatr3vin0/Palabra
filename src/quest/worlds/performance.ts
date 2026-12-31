@@ -16,10 +16,16 @@ export class FlightQuality {
     this.last = -1;
     this.frames = this.time = this.slow = this.stable = 0;
   }
-  frame(now: number) {
+  frame(now: number, moving = true) {
     const ms = this.last >= 0 ? now - this.last : 0;
     this.last = now;
     if (ms <= 0) return 0;
+    // The diagnostic log includes the radio, but a still backdrop cannot
+    // demonstrate GPU headroom. Start a fresh sample when moving again.
+    if (!moving) {
+      this.time = this.frames = this.slow = 0;
+      return ms;
+    }
     this.time += ms;
     this.frames++;
     if (ms > 35) this.slow++;

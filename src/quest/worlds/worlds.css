@@ -600,3 +600,14 @@
   background: linear-gradient(#a4ffdd, #17d9aa);
   box-shadow: 0 5px 0 #00625a, 0 0 0 4px #fff;
 }
+.wGear progress {
+  width: 32px;
+  height: 4px;
+  margin: 2px auto;
+  display: block;
+  accent-color: #ffad37;
+}
+.w3 button:focus-visible {
+  outline: 3px solid #fff275;
+  outline-offset: 2px;
+}

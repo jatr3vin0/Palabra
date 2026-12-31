@@ -1,4 +1,4 @@
-import { maps as campaigns, stamp, type Launch, type Id as WorldId } from "./worlds/chart";
+import { maps as campaigns, nextMission, type Launch, type Id as WorldId } from "./worlds/chart";
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
 import { drawAt } from "./speed";
@@ -1030,10 +1030,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
                       const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game, shut = !gameOpen(i, gid);
                       const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
                       const campaign = !shut && !!onWorld && Object.hasOwnProperty.call(campaigns, gid);
-                      let mission = level;
-                      if (campaign && level === LEVELS && stars(level)) {
-                        while (mission < 15 && S().cleared?.[stamp(gid, mission)]) mission++;
-                      }
+                      const mission = campaign ? nextMission(gid as WorldId, S().cleared) : level;
                       const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
                       return (
                         <div key={gid} className="relative min-w-0 rounded-3xl bg-indigo-50 p-2">
