@@ -4,6 +4,7 @@ import { pace } from "~/quest/games/playHelp";
 import { voicePhase } from "~/lib/voice";
 import { clamp, limit, tau, World } from "./world";
 import { Cockpit } from "./overlay";
+import type { FlightLog } from "./performance";
 
 type Phase = "sortie" | "supply" | "chase" | "boss" | "fall" | "deck" | "landed";
 type Point = { x: number; y: number };
@@ -32,9 +33,12 @@ export class Mission implements Scene {
   gap = 0.5;
   waveHit = false;
   lock = 0;
+  private flightStart = 0;
   turbo = 0;
   get quota() {
-    return [0, 6, 12, 6][this.leg] ?? 0;
+    // At the default pace four rings and eight intercepts fit the timed runs.
+    // The final storm has no pending call. All six crossings are required.
+    return this.leg === 1 ? 4 : this.leg === 2 ? 8 : 6;
   }
   get cargo() {
     return Math.min(3, Math.floor(this.c.progress / 2));
@@ -78,7 +82,15 @@ export class Mission implements Scene {
   private lastDirection = 0;
   cool = 0;
   nextRaid = 0.48;
-  enemies: Raider[] = Array.from({ length: 6 }, () => ({ home: 0.5, x: 0, y: 0, age: 0, hp: 1, shot: false, live: false }));
+  enemies: Raider[] = Array.from({ length: 6 }, () => ({
+    home: 0.5,
+    x: 0,
+    y: 0,
+    age: 0,
+    hp: 1,
+    shot: false,
+    live: false,
+  }));
   missiles: Missile[] = [];
   leftRing = { x: 0, y: 0 };
   rightRing = { x: 0, y: 0 };
@@ -97,6 +109,7 @@ export class Mission implements Scene {
   constructor(
     public w: World,
     canvas: HTMLCanvasElement,
+    readonly log?: FlightLog,
   ) {
     this.panel = new Cockpit(canvas);
   }
@@ -136,7 +149,7 @@ export class Mission implements Scene {
       h = canvas.clientHeight;
     if (!w || !h) return;
     this.w.resize(w, h);
-    this.panel.resize(w, h);
+    this.panel.resize(w, h, this.w.quality.tier);
   }
   change(phase: Phase) {
     this.phase = phase;
@@ -197,22 +210,18 @@ export class Mission implements Scene {
         /* optional */
       }
     }
-    if (this.c.progress >= this.c.goal) {
-      this.change("boss");
-      this.attack = 2.4;
-      this.c.sfx("thunder");
-      this.cool = 1.45;
-      this.banked = Math.max(1, this.banked);
-    } else if (this.c.progress >= (this.leg + 1) * 2 || this.c.cruising) {
-      if (this.c.progress >= (this.leg + 1) * 2) {
-        this.leg++;
-        this.stageHits = 0;
-        this.wave = 0;
-        this.waveHit = false;
-        this.gap = this.x < 0.5 ? 0.75 : 0.25;
-        this.c.sfx(this.leg === 3 ? "thunder" : this.leg === 2 ? "gong" : "jet", { delay: 0.25 });
-      }
+    if (this.c.over) return;
+    // Session owns the burst boundary (three attempts, misses included).
+    // Never start a second play break based on correct answers alone.
+    if (this.c.cruising || this.c.progress >= this.c.goal) {
+      this.leg = this.c.progress >= this.c.goal ? 3 : (this.leg % 2) + 1;
+      this.stageHits = 0;
+      this.wave = 0;
+      this.waveHit = false;
+      this.gap = this.x < 0.5 ? 0.75 : 0.25;
+      this.c.sfx(this.leg === 3 ? "thunder" : this.leg === 2 ? "gong" : "jet", { delay: 0.25 });
       this.change("chase");
+      this.flightStart = this.c.t;
       this.nextRaid = 0.39;
       this.hoopCount = 0;
       this.hoopY = 0.18;
@@ -222,6 +231,16 @@ export class Mission implements Scene {
       this.change("sortie");
       this.nextRaid = 0.23;
     }
+  }
+  private startBoss() {
+    this.lock = 0;
+    this.change("boss");
+    this.attack = 2.4;
+    this.c.sfx("thunder");
+    this.cool = 1.45;
+    this.banked = Math.max(1, this.banked);
+    for (const e of this.enemies) e.live = false;
+    this.missiles.length = 0;
   }
   private hit() {
     if (this.inv || this.rolling || this.c.over) return;
@@ -538,7 +557,7 @@ export class Mission implements Scene {
         if (enemy.hp <= 0) {
           enemy.live = false;
           this.kills++;
-          if (this.phase === "chase" && this.leg === 2 && this.stageHits < 12) {
+          if (this.phase === "chase" && this.leg === 2 && this.objective) {
             this.stageHits++;
             if (this.stageHits % 4 === 0) {
               this.banked = Math.min(3, this.banked + 1);
@@ -616,6 +635,7 @@ export class Mission implements Scene {
     this.rolling = Math.max(0, this.rolling - dt);
     this.inv = Math.max(0, this.inv - dt);
     this.power = Math.max(0, this.power - dt);
+    if (!this.rollButton?.isConnected) this.rollButton = document.getElementById("roll");
     this.rollButton?.toggleAttribute("data-cool", !!this.recharge);
     if (this.phase === "sortie" || this.phase === "chase") {
       if (this.phase === "sortie" || this.leg !== 3) this.jets(dt);
@@ -628,20 +648,25 @@ export class Mission implements Scene {
             this.panel.burst(0.5, 0.35, "#65ffbc", 52);
           }
         }
-        if (!this.objective) this.lock += dt;
-      }
-      const ready =
-        this.phase === "chase"
-          ? !this.c.cruising && !this.objective && this.lock > 1.5 && this.age >= (this.c.progress % 2 ? 9 : 16)
-          : this.age > (this.callNo ? 2.74 : 10.5);
-      if (ready) {
-        this.lock = 0;
-        this.ask();
-      }
+        if (this.c.progress >= this.c.goal) {
+          // All eight words are in. Fly the storm, fight the flagship, then land.
+          if (!this.objective) this.lock += dt;
+          if (this.lock > 1.5) this.startBoss();
+        } else if (!this.c.cruising && this.c.t - this.flightStart >= 18) {
+          // The engine's free-play minimum has expired. The timed run awards
+          // shields and coins; missed rings never strand the next radio call.
+          this.ask();
+        }
+      } else if (!this.c.cruising && this.age > (this.callNo ? 2.74 : 10.5)) this.ask();
     } else if (this.phase === "boss") this.flagship(dt);
     else if (this.phase === "fall") {
       if (this.age < 1.36 && Math.random() < dt * 9)
-        this.panel.burst(this.bossX + (Math.random() - 0.5) * this.port * 2, this.bossY + this.age * 0.22, "#ff8438", 21);
+        this.panel.burst(
+          this.bossX + (Math.random() - 0.5) * this.port * 2,
+          this.bossY + this.age * 0.22,
+          "#ff8438",
+          21,
+        );
       if (this.age > 1.85) {
         this.change("deck");
         this.c.sfx("wave");
@@ -687,14 +712,16 @@ export class Mission implements Scene {
       this.x - 0.5,
     );
   };
-  private last = 0;
   draw = () => {
-    const now = performance.now(),
-      dt = Math.min(0.06, (now - this.last) / 1000);
-    this.last = now;
-    if (document.body.dataset.palHelp) return;
-    this.resize();
     const w = this.w;
+    if (document.body.dataset.palHelp || document.hidden) {
+      w.quality.interrupt();
+      return;
+    }
+    const interval = this.clock > 0 ? w.quality.frame(performance.now()) : 0;
+    const dt = Math.min(0.06, interval / 1000);
+    if (this.clock > 0) this.log?.record(interval, this.phase, this.leg, w.quality.scale);
+    this.resize();
     w.place(w.plane, this.x, this.y, 8, this.craft * (1 - this.landing * 0.55), 6.3);
     w.plane.rotation.set(
       0.16 + Math.sin(this.clock * 3) * 0.034 + (this.y - this.ty) * 0.45,
@@ -745,7 +772,14 @@ export class Mission implements Scene {
       }
     }
     if (this.phase === "deck" || this.phase === "landed") {
-      w.place(w.ship, this.deckX, 0.26 + 0.3 * (this.phase === "landed" ? 1 : limit(this.age / 1.6)), 15, w.u * 0.38, 10);
+      w.place(
+        w.ship,
+        this.deckX,
+        0.26 + 0.3 * (this.phase === "landed" ? 1 : limit(this.age / 1.6)),
+        15,
+        w.u * 0.38,
+        10,
+      );
       w.ship.rotation.x = 0.33;
     }
     w.render();

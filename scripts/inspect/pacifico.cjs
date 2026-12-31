@@ -7,6 +7,8 @@ const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const base = new URL("/pacifico/", process.env.QUEST_URL || "http://127.0.0.1:8194/");
 const shots = process.env.SHOTS;
+const meter = process.env.PILOT === "performance",
+  load = process.env.PILOT === "load";
 const keys = process.env.PILOT === "keys",
   loss = process.env.PILOT === "loss";
 const browser = process.env.BROWSER === "webkit" ? webkit : chromium;
@@ -20,7 +22,8 @@ async function steer(page, w, h, view) {
     y = 0.76;
   const point = () => ({ x: x * w, y: y * h, id: 1, radiusX: 5, radiusY: 5, force: 0.8 });
   async function pointer(type) {
-    if (cdp) await cdp.send("Input.dispatchTouchEvent", { type, touchPoints: /End|Cancel/.test(type) ? [] : [point()] });
+    if (cdp)
+      await cdp.send("Input.dispatchTouchEvent", { type, touchPoints: /End|Cancel/.test(type) ? [] : [point()] });
     else if (type === "touchStart") {
       await page.mouse.move(x * w, y * h);
       await page.mouse.down();
@@ -199,7 +202,18 @@ async function precision(page, w, h, view, photo) {
 
 async function fly(b) {
   let [w, h] = initial;
-  const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: !keys });
+  const p = await b.newPage({
+    viewport: { width: w, height: h },
+    hasTouch: true,
+    isMobile: !keys,
+    deviceScaleFactor: meter || load ? 2 : 1,
+  });
+  if (meter)
+    await p.addInitScript(() => {
+      // The iOS 15 canvas API has no native rounded rectangles.
+      delete CanvasRenderingContext2D.prototype.roundRect;
+      delete Path2D.prototype.roundRect;
+    });
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
   p.on("console", (m) => {
@@ -216,6 +230,28 @@ async function fly(b) {
       return route.fulfill({ path: path.join(out, rel) });
     });
   }
+  // Force a real gap between renders to test adaptation. This does not
+  // estimate hardware FPS. The full performance flight uses the native clock.
+  if (load) {
+    await p.addInitScript(() => {
+      const raf = requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (fn) =>
+        raf((t) => {
+          if (!window.slowSince) window.slowSince = t;
+          setTimeout(() => fn(performance.now()), 49);
+        });
+    });
+    await p.goto(base.href, { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => document.querySelector("#sea")?.width === 750 && window.slowSince);
+    await p.waitForTimeout(2300);
+    const width = await p.locator("#sea").evaluate((c) => c.width);
+    assert(width < 750 && width >= 375, "sustained slow frames should reduce the 750px 3D buffer; got " + width);
+    assert.equal(await p.locator("#sea").evaluate((c) => c.clientWidth), 375);
+    assert.equal(await p.locator("#fps").count(), 0);
+    assert.deepEqual(errors, []);
+    console.log("ok reduced work", width);
+    return;
+  }
   const seen = new Set();
   async function photo(label) {
     if (seen.has(label)) return;
@@ -228,7 +264,7 @@ async function fly(b) {
   }
   const touch = (x, y) => p.touchscreen.tap(x * w, y * h);
   const view = () => p.evaluate(() => window.flightCheck?.());
-  await p.goto(base + "?inspect", { waitUntil: "domcontentloaded" });
+  await p.goto(base + (meter ? "?inspect&fps=1" : "?inspect"), { waitUntil: "domcontentloaded" });
   await p.waitForSelector("#start");
   await p.waitForTimeout(900);
   await photo("launch");
@@ -273,7 +309,13 @@ async function fly(b) {
     console.log("ok steering");
     return;
   }
-  let stamp = 0;
+
+  let stamp = 0,
+    lastPhase = "",
+    firstCall = 0,
+    playStarted = 0;
+  const breaks = [];
+  const misses = new Set();
   let held = "",
     turned = false,
     paused = false,
@@ -289,11 +331,55 @@ async function fly(b) {
       await photo("end");
       const score = await p.locator(".tally").innerText();
       assert.equal(score, loss ? "0 / 8" : "8 / 8");
-      assert(seen.has("correction"));
+      if (!meter) assert(seen.has("correction"));
       if (!loss) {
-        assert(turned && paused && retaught);
+        assert(turned && paused && (meter || retaught));
+        assert.deepEqual(breaks, [3, 6]);
+        if (meter) {
+          assert.equal(last, 8);
+          await p.tap(".chart");
+          await p.waitForSelector("#readings");
+          await photo("summary");
+          const rows = await p.locator("#readings tbody tr").allInnerTexts();
+          assert.equal(rows.length, 7);
+          assert(
+            await p
+              .locator("#readings")
+              .evaluate(
+                (el) =>
+                  el.getBoundingClientRect().top >= 0 &&
+                  el.getBoundingClientRect().bottom < innerHeight &&
+                  el.scrollWidth <= el.clientWidth,
+              ),
+          );
+          for (const row of rows) assert(!row.includes("—"), "missing measurements " + row);
+          console.log("ok meter", rows.join(" / "));
+          await p.tap(".chart");
+          assert.equal(await p.locator(".tally").innerText(), score);
+        }
         for (const part of ["chase1", "chase2", "chase3", "boss", "deck", "landed"]) assert(seen.has(part), part);
       }
+      assert.deepEqual(errors, []);
+      const saved = await p.evaluate(() => {
+        const progress = JSON.parse(localStorage.getItem("palabra.quest.save.v1"));
+        const records = Object.values(JSON.parse(localStorage.getItem("palabra.quest.mastery.v1")));
+        return {
+          plays: progress.plays.aviones,
+          stars: progress.stars.aviones,
+          seen: records.flatMap((r) => r.lesson || []),
+          missed: records.some((r) => r.wrong > 0),
+        };
+      });
+      assert.equal(saved.plays, 1);
+      assert(
+        first.words.every((t) => saved.seen.includes(t)),
+        "lesson forms absent from local save",
+      );
+      if (!loss) assert(saved.stars > 0);
+      // All targets in this fresh profile were just introduced in the lesson.
+      // Score the flight and its recap, without grading those words twice.
+      assert.equal(saved.missed, false, "practice changed long-term recall");
+      assert.equal(await p.locator(".recap button.miss").count(), misses.size, "wrong recap cards");
       const clips = await p.evaluate(() => window.__palabraClips);
       assert(clips.hits >= first.words.length);
       assert.equal(clips.errors + clips.misses + clips.fallbacks, 0);
@@ -304,6 +390,31 @@ async function fly(b) {
       }
       console.log("ok result", score, Math.round((Date.now() - start) / 1000), "seconds", clips.hits, "clips");
       return;
+    }
+    if (!loss && s.phase !== lastPhase) {
+      if (s.phase === "chase" && s.progress < s.goal) {
+        assert(s.cruising, "chase must start with engine play time");
+        assert.equal(s.call - firstCall, 3, "flight disagrees with engine burst");
+        firstCall = s.call;
+        playStarted = s.active;
+      }
+      if (lastPhase === "chase" && s.phase === "supply") {
+        const seconds = s.active - playStarted;
+        console.log("uninterrupted flight", firstCall, seconds.toFixed(1));
+        assert(seconds >= 15 && seconds <= 20, "expected 15–20 active seconds");
+        breaks.push(firstCall);
+      }
+      lastPhase = s.phase;
+    }
+    if (s.phase === "supply") assert(!s.cruising);
+    if (s.phase === "chase" && s.progress === s.goal) {
+      assert.equal(s.leg, 3);
+      assert.equal(s.call - firstCall, meter ? 2 : 3);
+    }
+    if (s.phase === "chase") assert(!s.target);
+    if (s.phase === "boss") {
+      assert.equal(s.progress, s.goal);
+      assert.equal(s.hits, 6, "bypassed storm");
     }
     if (Date.now() - stamp > 15000) {
       console.log(s.phase, s.leg, s.hits, s.call, s.progress, s.lives, Math.round(s.t));
@@ -320,6 +431,7 @@ async function fly(b) {
     if (s.correction) {
       await photo("correction");
       assert(s.lives < first.lives);
+      assert(s.wrong > 0 && s.asked.includes(wrong), "miss did not reach the session");
       await p.waitForTimeout(180);
       continue;
     }
@@ -329,8 +441,23 @@ async function fly(b) {
       assert(s.options.every((t) => met.has(t)));
       assert(s.options.includes(s.target));
       if (!paused) {
+        if (meter) assert.match(await p.locator("#fps").innerText(), /^\d+ FPS$/);
         await p.tap(".pause");
         await p.waitForSelector(".shade");
+        if (meter) {
+          await p.waitForSelector("#readings");
+          await photo("paused");
+          assert(
+            await p
+              .locator("#readings")
+              .evaluate(
+                (el) =>
+                  el.getBoundingClientRect().top >= 0 &&
+                  el.getBoundingClientRect().bottom < innerHeight &&
+                  el.scrollWidth <= el.clientWidth,
+              ),
+          );
+        }
         const t = (await view()).t;
         await p.waitForTimeout(475);
         assert.equal((await view()).t, t);
@@ -348,9 +475,10 @@ async function fly(b) {
       }
       await photo("radio" + s.progress);
       let i = s.options.indexOf(s.target);
-      if (loss || s.call === 2) {
+      if (loss || (!meter && s.call === 2)) {
         i = (i + 1) % 3;
         wrong = s.target;
+        misses.add(wrong);
       } else if (s.target === wrong) retaught = true;
       last = s.call;
       if (keys) await p.keyboard.press(String(i + 1));

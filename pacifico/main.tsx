@@ -14,11 +14,15 @@ import { commit, flushMastery, introduceForm, S } from "~/quest/store";
 import { primeVoice, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 import { preload, warmSounds } from "~/quest/sound";
 import { World } from "./world";
+import { FlightLog } from "./performance";
 import { Mission } from "./mission";
 import { Yoke } from "./yoke";
 import { Pic } from "~/quest/PicView";
+import { releasePictures } from "~/quest/pictos";
 
 const game = GAME_BY_ID.aviones;
+const query = new URLSearchParams(location.search);
+const measure = query.get("fps") === "1";
 older();
 begin();
 primeVoice();
@@ -39,6 +43,50 @@ function Icon({ id }: { id: keyof typeof path }) {
     </svg>
   );
 }
+function Readings({ log }: { log: FlightLog }) {
+  const icons = ["Σ", "✈︎", "📻", "◎", "⚔︎", "⛈", "🚢"];
+  return (
+    <section className="readings" id="readings">
+      <header>
+        <strong>✈︎ 01</strong>
+        <span>
+          {innerWidth} × {innerHeight} @{devicePixelRatio}
+        </span>
+        <span>3D ↓ {Math.round(100 * log.minScale)}%</span>
+      </header>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>s</th>
+            <th>FPS</th>
+            <th>P95 ms</th>
+            <th>MAX ms</th>
+            <th>&gt;50 ms</th>
+          </tr>
+        </thead>
+        <tbody>
+          {log.rows.map((row, i) => (
+            <tr key={i}>
+              <th>{icons[i]}</th>
+              {row.frames ? (
+                <>
+                  <td>{Math.round(row.ms / 1000)}</td>
+                  <td className={row.fps < 29.5 ? "low" : row.fps >= 50 ? "fast" : "fair"}>{row.fps.toFixed(1)}</td>
+                  <td>{row.p95}</td>
+                  <td>{Math.round(row.worst)}</td>
+                  <td>{row.stalls}</td>
+                </>
+              ) : (
+                <td colSpan={5}>—</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
 function App() {
   const world = useRef<World | null>(null),
     sky = useRef<HTMLCanvasElement>(null),
@@ -49,6 +97,8 @@ function App() {
   const [lesson, teach] = useState<Lesson>(),
     [result, end] = useState<Result>(),
     [radio, call] = useState(false);
+  const [showStats, displayStats] = useState(false);
+  const report = useRef<FlightLog | undefined>(undefined);
   const mission = useRef<Mission | null>(null),
     busy = useRef(false);
   useEffect(() => {
@@ -77,17 +127,16 @@ function App() {
     const w = world.current;
     if (!w || at !== "intro") return;
     w.reset();
-    let now = performance.now(),
-      id = 0;
+    let id = 0;
     const frame = (t: number) => {
-      w.attract(Math.min(0.05, (t - now) / 1e3));
-      now = t;
+      w.attract(t);
       id = requestAnimationFrame(frame);
     };
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
   }, [at]);
   function back() {
+    releasePictures();
     busy.current = false;
     pause(false);
     stopSpeaking();
@@ -96,6 +145,8 @@ function App() {
   async function launch() {
     if (busy.current) return;
     busy.current = true;
+    displayStats(false);
+    if (at === "result") releasePictures();
     notifyUserGesture();
     warmSounds();
     preload(["jet", "warp", "boombig", "swoop", "zap", "power", "boom", "bell", "guard"]);
@@ -117,7 +168,8 @@ function App() {
     const w = world.current!,
       pack = lesson.pack;
     const e = new Engine(controls.current!);
-    const m = (mission.current = new Mission(w, glass.current!));
+    report.current = measure ? new FlightLog() : undefined;
+    const m = (mission.current = new Mission(w, glass.current!, report.current));
     beginGame(game.id, false);
     const s = new Session(
       e,
@@ -133,6 +185,7 @@ function App() {
           flushMastery();
           finishGame({ ...r, game: game.id, level: 1 });
           const save = S();
+          save.last.aviones = Date.now();
           save.plays.aviones = (save.plays.aviones || 0) + 1;
           save.stars.aviones = Math.max(r.stars, save.stars.aviones || 0);
           save.coins += r.coins;
@@ -150,7 +203,7 @@ function App() {
     // Read-only, opt-in snapshots for testing this standalone build. No controls,
     // answer injection or shortcuts into the learning session.
     const view = window as Window & { flightCheck?: () => unknown };
-    if (location.search === "?inspect")
+    if (query.has("inspect"))
       view.flightCheck = () => ({
         words: pack.words.map((w) => w.es),
         outside: [...pack.outside],
@@ -160,6 +213,9 @@ function App() {
         hoop: m.hoopX,
         gap: m.gap,
         phase: m.phase,
+        cruising: s.cruising,
+        active: s.t,
+        scale: w.quality.scale,
         t: m.clock,
         age: m.age,
         call: m.callNo,
@@ -199,6 +255,7 @@ function App() {
     };
   }, [at, lesson]);
   useEffect(() => {
+    if (at === "play") world.current?.quality.interrupt();
     if (paused) {
       document.body.dataset.palHelp = "1";
       window.dispatchEvent(new Event("palabra:pause"));
@@ -262,6 +319,7 @@ function App() {
       {at === "play" && !paused && (
         <>
           <Yoke mission={mission} />
+          {measure && <output id="fps">– FPS</output>}
           <button className="metal pause" aria-label="Pausa" onClick={() => pause(true)}>
             <Icon id="pause" />
           </button>
@@ -288,7 +346,8 @@ function App() {
       )}
       {(paused || at === "result" || at === "lost") && (
         <section className="shade">
-          {at === "result" && result && (
+          {(paused || showStats) && report.current && <Readings log={report.current} />}
+          {at === "result" && result && !showStats && (
             <>
               <div className="stars">
                 {[0, 1, 2].map((i) => (
@@ -317,6 +376,11 @@ function App() {
             </>
           )}
           <div className="actions">
+            {measure && at === "result" && (
+              <button className="metal chart" aria-pressed={showStats} onClick={() => displayStats(!showStats)}>
+                {showStats ? "★" : "FPS"}
+              </button>
+            )}
             {at !== "lost" && (
               <button className="metal" onClick={back} aria-label="Salir">
                 <Icon id="exit" />

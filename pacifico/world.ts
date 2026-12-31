@@ -1,8 +1,16 @@
 import * as T from "three";
+import { FlightQuality } from "./performance";
+
+function fleet(build: () => T.Mesh, count: number) {
+  const first = build();
+  return Array.from({ length: count }, (_, i) => (i ? first.clone() : first));
+}
 import { skiff, fortress, deck, drone, interceptor, island, leviathan } from "./models";
 
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(n, b));
 const tau = Math.PI * 2;
+const farLimits = [-182, -161, -139, -120];
+const detailLimits = [-65, -53, -40, -34];
 export const limit = (n: number) => clamp(n, 0, 1);
 // One ocean and sky pass, with tiled waves, a moving sun path and reef shallows.
 // No offscreen reflection buffers or dynamic shadow maps on a phone.
@@ -42,6 +50,7 @@ function backdrop() {
       wind: { value: 0 },
       storm: { value: 0 },
       yaw: { value: 0 },
+      light: { value: false },
     },
     vertexShader: `varying vec2 uv0;
     void main(){uv0=position.xy;gl_Position=vec4(position.xy,1.,1.);}`,
@@ -50,6 +59,7 @@ function backdrop() {
     uniform vec2 lens;
     uniform float time,travel,wind,storm,yaw;
     uniform sampler2D grain;
+    uniform bool light;
     float noise(vec2 p){return texture2D(grain,p/256.).x;}
     void main(){
       vec2 d=uv0*lens;
@@ -86,14 +96,17 @@ function backdrop() {
         vec2 v=ray.xz*t;
         v.y+=travel;
         float near=1.-smoothstep(75.,210.,t);
-        float n=texture2D(grain,v*.009).g+.16*noise(v*.22);
+        float n=texture2D(grain,v*.009).g;
+        if(!light) n+=.16*noise(v*.22);
         vec2 a=v*vec2(1.85,4.5);
-        float w=noise(a*.46+time*.46)*.57+noise(a-vec2(time*.68,0.))*.27+noise(a*1.8)*.16;
+        float w=noise(a*.46+time*.46);
+        if(light) w=w*.7+noise(a-vec2(time*.68,0.))*.3;
+        else w=w*.57+noise(a-vec2(time*.68,0.))*.27+noise(a*1.8)*.16;
         c=mix(vec3(.008,.22,.51),vec3(.024,.819,.802),smoothstep(.29,.974,n));
         c=mix(c,vec3(.065,.45,.75),.37*smoothstep(-.3,-.028,ray.y));
-        float ripple=noise(a*2.7+time*.66);
+        float ripple=light ? w : noise(a*2.7+time*.66);
         c+=near*(.175*w-.086+smoothstep(.81,.91,w+.099*ripple)*.53+.083*(ripple-.5));
-        c+=smoothstep(.745,.838,n)*vec3(.44,.248,.071)*near*smoothstep(.44,.79,texture2D(grain,a*.003).g);
+        if(!light) c+=smoothstep(.745,.838,n)*vec3(.44,.248,.071)*near*smoothstep(.44,.79,texture2D(grain,a*.003).g);
         c=mix(c,vec3(.16,.16,.43)+w*.15,dusk*.77);
         float glint=max(0.,1.-abs(ray.x-.133+.46*(w-.5))*4.);
         c+=vec3(1.,.84,.56)*pow(glint,4.)*(smoothstep(.61,.75,w+.09*ripple)+.124)*smoothstep(-.85,-.05,ray.y);
@@ -117,11 +130,11 @@ export class World {
   plane = interceptor();
   boss = leviathan();
   ship = deck();
-  boats = [skiff(), skiff(), skiff()];
+  boats = fleet(skiff, 3);
   guns = fortress();
   rain = 0;
   yaw = 0;
-  enemy = Array.from({ length: 6 }, () => drone());
+  enemy = fleet(drone, 6);
   islands: T.Mesh[] = [];
   private detail: T.BufferGeometry[] = [];
   private far: T.BufferGeometry[] = [];
@@ -133,9 +146,7 @@ export class World {
   time = 0;
   storm = 0;
   private dpi = 0;
-  private budget = 1480000;
-  private elapsed = 0;
-  private frames = 0;
+  readonly quality = new FlightQuality();
   private temp = new T.Vector3();
   private fog = new T.FogExp2(0x9ce5fb, 0.0117);
   private glow = new T.Color(0x9ce5fb);
@@ -192,12 +203,16 @@ export class World {
     };
   }
   resize(w: number, h: number) {
-    const dpi = Math.min(2, devicePixelRatio, Math.sqrt(this.budget / (w * h)));
+    if (!w || !h) return;
+    // Cut the pixels the phone actually renders, not an unused upper limit.
+    const full = Math.min(2, devicePixelRatio, Math.sqrt(1480000 / (w * h)));
+    const dpi = full * this.quality.scale;
     if (this.w === w && this.h === h && this.dpi === dpi) return;
     this.w = w;
     this.h = h;
     this.u = Math.min(w, h);
     this.dpi = dpi;
+    this.sky.material.uniforms.light.value = this.quality.tier >= 2;
     this.renderer.setSize(Math.round(w * dpi), Math.round(h * dpi), false);
     this.cam.aspect = w / h;
     this.cam.updateProjectionMatrix();
@@ -240,37 +255,36 @@ export class World {
     f.wind.value = this.storm;
     f.storm.value = this.rain;
     f.yaw.value = -this.yaw;
+    const farZ = farLimits[this.quality.tier];
+    const detailZ = detailLimits[this.quality.tier];
     for (const m of this.islands) {
       m.position.z += dt * speed;
       m.visible =
-        m.position.z > -182 &&
+        m.position.z > farZ &&
         m.position.z < 15 &&
         Math.abs(m.position.x - this.yaw * m.position.z) < m.scale.x * 2 - m.position.z * 0.64 * this.cam.aspect;
-      m.geometry = (m.position.z < -65 ? this.far : this.detail)[m.userData.index];
+      m.geometry = (m.position.z < detailZ ? this.far : this.detail)[m.userData.index];
       if (m.position.z > 22) {
         m.position.z -= 272;
         m.position.x = Math.sign(m.position.x) * (m.scale.x + 6 + Math.random() * 27);
         m.rotation.y += 1.1;
       }
     }
-    if (dt > 0 && dt < 0.1) {
-      this.elapsed += dt;
-      this.frames++;
-      if (this.elapsed > 2.4) {
-        if (this.frames / this.elapsed < 40 && this.budget > 345000) this.budget *= 0.72;
-        this.elapsed = 0;
-        this.frames = 0;
-      }
-    }
   }
   render() {
     this.renderer.render(this.scene, this.cam);
   }
-  attract(dt: number) {
+  attract(now: number) {
+    const dt = Math.min(0.05, this.quality.frame(now) / 1000);
+    this.resize(this.w, this.h);
     this.step(dt, 5, 0);
     const t = this.time;
     this.place(this.plane, 0.5, 0.535 + Math.sin(t) * 0.024, 8, this.u * 0.8, 6.3);
-    this.plane.rotation.set(0.21 + Math.sin(t * 0.9) * 0.07, 2.43 + Math.sin(t * 0.44) * 0.44, 0.26 + Math.cos(t) * 0.1);
+    this.plane.rotation.set(
+      0.21 + Math.sin(t * 0.9) * 0.07,
+      2.43 + Math.sin(t * 0.44) * 0.44,
+      0.26 + Math.cos(t) * 0.1,
+    );
     for (let i = 0; i < 2; i++) {
       const d = this.enemy[i];
       this.place(
@@ -286,6 +300,7 @@ export class World {
     this.render();
   }
   reset() {
+    this.quality.interrupt();
     for (const m of [this.plane, ...this.enemy, ...this.boats, this.guns, this.boss, this.ship]) m.visible = false;
   }
   dispose() {

@@ -19,6 +19,8 @@ export class Cockpit {
   h = 0;
   u = 0;
   dpi = 0;
+  private tier = 0;
+  private halos = new Map<string, HTMLCanvasElement>();
   bits = Array.from({ length: 210 }, () => ({ x: 0, y: 0, a: 0, v: 0, c: "", ttl: 0, size: 0 }));
   next = 0;
   blasts = Array.from({ length: 14 }, () => ({ x: 0, y: 0, age: 1, scale: 1, color: "" }));
@@ -33,9 +35,13 @@ export class Cockpit {
   constructor(public canvas: HTMLCanvasElement) {
     this.g = canvas.getContext("2d")!;
   }
-  resize(w: number, h: number) {
-    if (this.w === w && this.h === h) return;
-    const dpi = (this.dpi = Math.min(devicePixelRatio, 2, Math.sqrt(2000000 / w / h)));
+  resize(w: number, h: number, tier: number) {
+    this.tier = tier;
+    // The radio pictures keep at least 1.5x density on a retina phone,
+    // even at the lowest 3D setting. CSS hit areas never change.
+    const dpi = Math.min(devicePixelRatio, tier >= 2 ? 1.5 : 2, Math.sqrt(2000000 / w / h));
+    if (this.w === w && this.h === h && this.dpi === dpi) return;
+    this.dpi = dpi;
     this.w = w;
     this.h = h;
     this.u = Math.min(w, h);
@@ -52,7 +58,8 @@ export class Cockpit {
       f.scale = Math.min(0.28, 0.004 * n);
       f.color = c;
     }
-    for (let i = 0; i < n; i++) {
+    const count = this.tier < 2 ? n : Math.ceil(n * 0.55);
+    for (let i = 0; i < count; i++) {
       const b = this.bits[this.next++ % this.bits.length];
       b.x = x;
       b.y = y;
@@ -142,8 +149,25 @@ export class Cockpit {
     g.restore();
   }
   private glow(x: number, y: number, r: number, c: string) {
-    const g = this.g,
-      v = g.createRadialGradient(x, y, 0, x, y, r);
+    const g = this.g;
+    if (this.tier) {
+      // Reuse the same soft light for exhaust, explosions and pickups.
+      let tile = this.halos.get(c);
+      if (!tile) {
+        tile = document.createElement("canvas");
+        tile.width = tile.height = 96;
+        const ctx = tile.getContext("2d")!;
+        const gradient = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+        gradient.addColorStop(0, c);
+        gradient.addColorStop(1, c.slice(0, 7) + "00");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 96, 96);
+        this.halos.set(c, tile);
+      }
+      g.drawImage(tile, x - r, y - r, 2 * r, 2 * r);
+      return;
+    }
+    const v = g.createRadialGradient(x, y, 0, x, y, r);
     v.addColorStop(0, c);
     v.addColorStop(1, c.slice(0, 7) + "00");
     this.orb(x, y, r, v);
@@ -197,21 +221,31 @@ export class Cockpit {
       g.stroke();
     }
     if (m.power || m.rolling) {
-      for (let i = 0; i < 22; i++) {
+      g.beginPath();
+      for (let i = 0; i < (this.tier >= 2 ? 13 : 22); i++) {
         const s = (t * 1.6 + i * 0.349) % 1,
           a = i * 2.4;
         const v = Math.cos(a) * s * w * 0.81,
           z = Math.abs(Math.sin(a)) * s * h * 0.87;
-        this.line(0.5 * w + v, h * 0.28 + z, 0.5 * w + v * 1.09, h * 0.28 + z * 1.09, "#f2fff852", u * 0.004);
+        g.moveTo(0.5 * w + v, h * 0.28 + z);
+        g.lineTo(0.5 * w + v * 1.09, h * 0.28 + z * 1.09);
       }
+      g.strokeStyle = "#f2fff852";
+      g.lineWidth = u * 0.004;
+      g.stroke();
     }
     if (m.w.rain > 0.015) {
       g.globalAlpha = m.w.rain;
-      for (let i = 0; i < 65; i++) {
+      g.beginPath();
+      for (let i = 0; i < (this.tier >= 2 ? 32 : 65); i++) {
         const q = (i * 0.761 + t * 1.42) % 1,
           xp = w * ((i * 0.618034 - 0.06 * q + 1) % 1);
-        this.line(xp, q * h, xp - 5, q * h + u * 0.06, "#cbf6ff66", 1.12);
+        g.moveTo(xp, q * h);
+        g.lineTo(xp - 5, q * h + u * 0.06);
       }
+      g.strokeStyle = "#cbf6ff66";
+      g.lineWidth = 1.12;
+      g.stroke();
       g.globalAlpha = 1;
     }
     if (m.objective && m.leg === 3) {
@@ -252,10 +286,13 @@ export class Cockpit {
       }
       const bossY = m.bossY * h,
         ww = m.bossWidth;
-      const room = 18 + Math.min(w * 0.354, 154 * Math.min(1.16, u / 390));
-      const barY = w * 0.275 < room ? Math.max(26 + 69 * Math.min(1.16, u / 390), h * 0.112) : h * 0.112;
-      this.rect(w * 0.275, barY, w * 0.45, 10, 5, navy, "#eef4ff92");
-      this.rect(w * 0.275 + 2, barY + 2, ((w * 0.45 - 4) * (m.left + m.right + m.core)) / 82, 6, 3, red);
+      // On a short landscape screen the old bar crossed the engine sights.
+      // The radio is gone now, so use its space between lives and pause.
+      const left = Math.min(w * 0.354, 154 * Math.min(1.16, u / 390)) + 22;
+      const width = Math.min(w * 0.45, w - left - 83);
+      const barX = Math.max(left, (w - width) * 0.5);
+      this.rect(barX, 29, width, 10, 5, navy, "#eef4ff92");
+      this.rect(barX + 2, 31, ((width - 4) * (m.left + m.right + m.core)) / 82, 6, 3, red);
       for (const side of [-1, 0, 1]) {
         const active = side < 0 ? m.left : side > 0 ? m.right : !m.left && !m.right;
         const pos = side < 0 ? m.leftRing : side > 0 ? m.rightRing : { x: m.bossX * w, y: m.bossY * h };
@@ -327,7 +364,7 @@ export class Cockpit {
       const tint = fire ? "#ff5615" : f.color;
       this.glow(x, y, r * (1.4 + k), tint);
       this.orb(x, y, r * (0.39 + k * 1.27), "transparent", fire ? "#ffcd50" : "#f3ffff", 3);
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < (this.tier >= 2 ? 5 : 9); i++) {
         const q = i * 2.4,
           xx = x + r * k * Math.cos(q),
           yy = y + r * k * Math.sin(q) - k * k * 0.42 * r;
@@ -423,7 +460,11 @@ export class Cockpit {
         }
         if (lit) this.orb(0, 0, d * 0.526, "#ffffbb30", gold, 4);
       }
-      m.c.item(g, r.options[i], r.mode, 0, 0, d * (painted ? 0.876 : 0.72), { box: d * 0.87, bare: true, hl: lit ? 1 : 0 });
+      m.c.item(g, r.options[i], r.mode, 0, 0, d * (painted ? 0.876 : 0.72), {
+        box: d * 0.87,
+        bare: true,
+        hl: lit ? 1 : 0,
+      });
       if (m.steered && m.selected < 0 && m.aim === i)
         this.mark(arrow, 0, d * (0.65 + 0.031 * Math.sin(t * 6)), d * 0.127, navy);
       if (m.steered && m.selected < 0 && m.aim === i)
@@ -480,7 +521,7 @@ export class Cockpit {
     for (let i = 0; i < hud.goal; i++)
       this.rect(21 + i * len, y + 30 * z, len - 2, 6 * z, 2, i < hud.progress ? gold : "#69859e");
     if (m.objective) {
-      const len = m.leg === 2 ? 12 : 6,
+      const len = m.quota,
         wide = Math.min(w * 0.5, 275),
         cx = w / 2;
       const y = wide / 2 + ww + 18 > cx ? Math.max(38 + 69 * z, h * 0.14) : 38;

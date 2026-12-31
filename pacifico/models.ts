@@ -7,10 +7,16 @@ const rock = new T.IcosahedronGeometry(1, 1),
   cube = new T.BoxGeometry();
 const distant = new T.IcosahedronGeometry(1, 0);
 const tubes = new Map<number, T.CylinderGeometry>();
-export const hull = new T.MeshPhongMaterial({ vertexColors: true, shininess: 45, specular: 0x425366, side: T.DoubleSide });
+export const hull = new T.MeshPhongMaterial({
+  vertexColors: true,
+  shininess: 45,
+  specular: 0x425366,
+  side: T.DoubleSide,
+});
 const land = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 class Builder {
   detail = true;
+  indices: number[] = [];
   p: number[] = [];
   c: number[] = [];
   n: number[] = [];
@@ -36,8 +42,11 @@ class Builder {
       color = new T.Color(col);
     const pos = g.attributes.position as T.BufferAttribute,
       ns = g.attributes.normal as T.BufferAttribute;
-    for (let j = 0; j < (g.index?.count ?? pos.count); j++) {
-      const i = g.index ? g.index.getX(j) : j;
+    // Keep shared vertices within each part. Its original index order
+    // preserves the triangles, normals and hard edges exactly.
+    const base = this.p.length / 3;
+    for (let j = 0; j < (g.index?.count ?? pos.count); j++) this.indices.push(base + (g.index ? g.index.getX(j) : j));
+    for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).applyMatrix4(m);
       this.p.push(v.x, v.y, v.z);
       v.fromBufferAttribute(ns, i).applyNormalMatrix(norm);
@@ -64,6 +73,8 @@ class Builder {
       w = new T.Vector3().fromArray(c);
     const n = v.sub(u).cross(w.sub(u)).normalize(),
       k = new T.Color(col);
+    const base = this.p.length / 3;
+    this.indices.push(base, base + 1, base + 2);
     this.p.push(...a, ...b, ...c);
     for (let i = 0; i < 3; i++) {
       this.n.push(n.x, n.y, n.z);
@@ -78,6 +89,7 @@ class Builder {
       ["color", this.c],
     ] as const)
       g.setAttribute(key, new T.Float32BufferAttribute(arr, 3));
+    g.setIndex(this.indices);
     return new T.Mesh(g, mat);
   }
 }
@@ -268,7 +280,8 @@ export function island(seed: number, spire: boolean, far = false) {
     b.detail = i % 3 === 0 && !far;
     const y = h * (0.72 + r() * 0.36),
       k = 0.425 + r() * 0.1;
-    if (i % 2 === 0 && !far) b.piece(i % 4 ? 0x6b6353 : 0x506052, k * x, 0.11, k * z, 0.118, y * 0.75, 0.106, 0, -a, 0.2);
+    if (i % 2 === 0 && !far)
+      b.piece(i % 4 ? 0x6b6353 : 0x506052, k * x, 0.11, k * z, 0.118, y * 0.75, 0.106, 0, -a, 0.2);
     const shadow = i % 3 ? 0x175837 : 0x227238;
     if (!far || i % 3 === 0) b.piece(shadow, 0.701 * x, 0.108, 0.701 * z, 0.13, 0.078 + r() * 0.12, 0.135, a);
     if (!far || i % 3 === 0)
@@ -306,7 +319,8 @@ export function island(seed: number, spire: boolean, far = false) {
     }
   }
   if (spire) {
-    for (let j = 0; j < 5; j++) b.tube(j % 2 ? 0xff4314 : white, 0, h + 0.05 + j * 0.092, 0, 0.09 - 0.006 * j, 0.093, 0.94);
+    for (let j = 0; j < 5; j++)
+      b.tube(j % 2 ? 0xff4314 : white, 0, h + 0.05 + j * 0.092, 0, 0.09 - 0.006 * j, 0.093, 0.94);
     b.tube(ink, 0, h + 0.49, 0, 0.098, 0.035);
     b.tube(gold, 0, h + 0.56, 0, 0.052, 0.13);
     b.tube(orange, 0, h + 0.66, 0, 0.094, 0.081, 0.04);

@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { FlightQuality, FlightLog } from "../../pacifico/performance.ts";
+
+const q = new FlightQuality();
+let now = 0;
+const frames = (count, ms) => {
+  for (let i = 0; i < count; i++) q.frame((now += ms));
+};
+q.frame(now);
+frames(360, 1000 / 60);
+frames(1, 180);
+frames(180, 1000 / 30);
+assert.equal(q.scale, 1, "spike or regular 30 Hz cut quality");
+console.log("ok steady");
+frames(140, 50);
+assert(q.scale <= 0.6 && q.scale >= 0.5);
+console.log("ok pressure");
+q.interrupt();
+assert.equal(q.frame((now += 45000)), 0, "background time counted");
+frames(60, 1000 / 60);
+assert(q.scale <= 0.6, "oscillating quality");
+frames(1500, 1000 / 60);
+assert.equal(q.scale, 1, "device never regained full detail");
+console.log("ok recovery");
+const log = new FlightLog();
+log.record(0, "chase", 3, 1);
+for (let i = 0; i < 19; i++) log.record(20, "chase", 3, 1);
+log.record(100, "boss", 3, 0.82);
+assert.equal(log.rows[5].frames, 20);
+assert.equal(log.rows[6].frames, 0);
+assert.equal(log.rows[0].p95, "20");
+assert.equal(log.rows[0].stalls, 1);
+assert.equal(log.rows[0].worst, 100);
+assert.equal(log.rows[0].fps, 1000 / 24);
+assert.equal(log.minScale, 0.82);
+console.log("ok measurement");
