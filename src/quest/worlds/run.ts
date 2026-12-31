@@ -515,6 +515,9 @@ export class Run {
     // The course must live on each sport's controllable surface. A tunnel
     // runner follows an angle, a water runner has exactly three lanes, etc.
     const { id } = this;
+    // Airborne pickups alternate between a dive and a high pass. A pilot
+    // sweeping the horizon has to break formation and change depth.
+    if (this.dogfight && this.stage % 2 === 1) z = 17.84 - z;
     let d = hypot(this.x - x, this.z - z);
     if (!this.dogfight) {
       // The second recovery is a change of lane or depth. Keep it well
@@ -545,10 +548,22 @@ export class Run {
       hold = 1.85;
     } else if (id === "neon" || id === "comando" || id === "zona") {
       // Duck back into the bunker, or pull out of the bombing dive.
-      z = id === "zona" ? (i % 2 ? 7.1 : 10.62) : id === "comando" ? (i % 2 ? 4.4 : 9.86) : limit(z - 3, 2, 8);
+      z =
+        id === "zona"
+          ? i % 2
+            ? 7.1
+            : 10.62
+          : id === "comando"
+            ? i % 2
+              ? 4.4
+              : 9.86
+            : limit(z + (this.stage % 2 ? 1 : -3), 2, 10.3);
       d = hypot(this.x - x, this.z - z);
     } else if (id === "tunel") {
-      const angle = x * 0.54 - 1.58;
+      // Send the return through the top of the loop instead of letting
+      // a left-right sweep collect both ends at the tunnel rim.
+      // The final multi-point routes already cross the entire loop.
+      const angle = x * (i % 2 && m < 13 ? 0.27 : 0.54) - 1.58;
       const radiusHere = this.rail(angle);
       x = radiusHere * cos(angle);
       z = 6 + radiusHere * sin(angle);
@@ -1764,6 +1779,11 @@ export class Run {
       }
     }
   }
+  // Build a controlled two-return rally before the first upgrade. The
+  // upper tables light on the third return, including a magnetic release.
+  private lightBank() {
+    this.lastFlip = this.returns >= (this.stage < 2 ? 2 : 3) ? 3 : 0;
+  }
   private pinball(dt: number, u: Input, tap: boolean) {
     const b = this.ball;
     // Keep tiny platform differences in trig from changing the side
@@ -1802,7 +1822,7 @@ export class Run {
         const v = 14 / hypot(dx, dz);
         b.vx = dx * v;
         b.vz = dz * v;
-        this.lastFlip = this.returns >= 2 ? 3 : 0;
+        this.lightBank();
         this.magnet = 0;
         this.event("jump");
       } else if ((this.magnet += dt) > (this.gentle ? 1.95 : 1.55)) {
@@ -1879,7 +1899,7 @@ export class Run {
       // The first controlled return lights the table. Keep the rally
       // going to enable the bumpers; a drain means lighting it again.
       this.returns = this.swingReady > 0 && this.timedBat ? this.returns + 1 : 0;
-      this.lastFlip = this.returns >= 2 ? 3 : 0;
+      this.lightBank();
       this.swingReady = 0;
       if (this.returns && this.map.level % 2 === 0) {
         this.magnet = dt;

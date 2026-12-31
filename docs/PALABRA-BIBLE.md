@@ -5,7 +5,7 @@
 
 ---
 
-**31 Dec 2026, codex-worlds-3d only, unmerged.** The 18 campaigns share station lock and replay rules, finite health, three guardian maneuvers per mission and adaptive 3D detail. A stop and its campaign menu agree on the next 3D star, independently of old short-game wins. The existing lesson still grades the words. After it, practice in pairs separated by 18 seconds of play, with no extra credit. All corrections suspend movement. See [WORLDS.md](WORLDS.md) and protections B233–B242. Before release, check the latest candidate with children and adults on real phones, including the iPhone 7.
+**31 Dec 2026, codex-worlds-3d only, unmerged.** The 18 campaigns share station lock and replay rules, finite health, three guardian maneuvers per mission and adaptive 3D detail. A stop and its campaign menu agree on the next 3D star, independently of old short-game wins. The existing lesson still grades the words. After it, practice in pairs separated by 18 seconds of play, with no extra credit. All corrections suspend movement. See [WORLDS.md](WORLDS.md) and protections B233–B243. Before release, check the latest candidate with children and adults on real phones, including the iPhone 7.
 
 ## 1. What Palabra is
 

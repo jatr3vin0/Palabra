@@ -177,3 +177,4 @@ B239	W-35	The last heart was inexhaustible and some abilities shortened damage p
 B240	W-36	A static radio could tell a slow phone it could render at full detail	worlds worlds-views	Drive sustained slow frames then idle at 60 Hz with a still background. Require real gameplay to recover detail.
 B241	W-37	Every phase used the same interception and ordinary finger drift broke cover	worlds worlds-views	Move with hand jitter. Play all three encounters in each mission with delayed input. Check all combinations and render the opening interception both ways.
 B242	W-38	A moving dock could stop charging while a player kept steering at it	worlds	Check Aventura 15 with immediate and delayed input through all five sections at 20, 30 and 60 Hz.
+B243	W-39	Solving the guardian hid blind wins in five sports	worlds	Play the guardian correctly and sweep or tap one spot through the sport with six input patterns per mission.

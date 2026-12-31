@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { Run, idle } from "../../src/quest/worlds/run";
 import { FlightQuality } from "../../src/quest/worlds/performance";
 import { ids } from "../../src/quest/worlds/chart";
+import { drive } from "./worlds-input";
 
 // Hit the actual cue and lift the finger before contact. A one-frame
 // paddle animation by itself says nothing about returning the ball.
@@ -78,6 +79,31 @@ export function checkRepairs() {
       combinations.add(order.join("/"));
     }
   assert.equal(combinations.size, 270);
+  // Isolate the sport. Winning the guardian maneuvers must not conceal
+  // an entire course completed by sweeping or tapping one spot on repeat.
+  const automatic: string[] = [];
+  for (const id of ids)
+    for (let n = 1; n <= 15; n++)
+      for (let style = 0; style < 6; style++) {
+        const s = new Run(id, n, style % 2 === 0, 7513 + n);
+        for (let j = 0; j < 14000 && !s.ended; j++) {
+          const u = s.duel.active
+            ? drive(s)
+            : {
+                ...idle(),
+                aim: true,
+                x: style > 3 ? 0 : 4 * Math.sin(s.t * 1.1),
+                z: style < 2 ? 10 : 6.5,
+                fire: style < 2,
+                down: j % (style < 2 ? 19 : 11) === 0,
+              };
+          if (u.down) s.trigger(u.x, u.z);
+          s.step(1 / 30, u);
+        }
+        if (!s.lost) automatic.push([id, n, style].join("/"));
+      }
+  console.log("Blind sport wins or hangs", automatic.length);
+  assert.deepEqual(automatic, []);
   const q = new FlightQuality();
   for (let i = 0; i < 142; i++) q.frame(50 * i);
   if (q.tier !== 3) failures.push("slow");

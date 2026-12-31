@@ -77,7 +77,7 @@ The numbered encounters below describe Escuadrilla in order. The other campaigns
 
 Stages 2, 4 and 5 interrupt the sport with a short maneuver. Steer into the marker, follow moving wakes or hold position, and tap when the action button lights. The guardian uses three different tactics per mission. The 270 sequences share 15 tactics, including a four-part finale. Failing the clock loses the run. After clearing an interception, the sport resumes with the same ball or traffic and brief protection.
 
-The five hearts can run out. Brief protection after a hit and limited repairs between stages leave room to learn. Flipper remembers a quick tap until contact. Selva and the moving landing points allow for travel time.
+The five hearts can run out. Brief protection after a hit and limited repairs between stages leave room to learn. Flipper remembers a quick tap until contact. Selva and the moving landing points allow for travel time. The second audit also isolates the main sport by playing the interceptions correctly while sweeping or tapping through the sport. Flight routes and Neon change depth, the Tunnel returns through the upper arc, and later Flipper banks need three controlled returns.
 
 ## Learning and release tests
 
