@@ -77,6 +77,8 @@ async function station(browser, url) {
     isMobile: true,
     serviceWorkers: "block",
   });
+  const errors = [];
+  q.on("pageerror", e => errors.push(e.message));
   q.setDefaultTimeout(12000);
   await q.addInitScript(() => {
     window.__palDirect = 1;
@@ -176,6 +178,8 @@ async function station(browser, url) {
   await q.getByRole("button", { name: "×", exact: true }).tap();
   await q.getByRole("button", { name: "✓", exact: true }).tap();
   await q.waitForSelector("[data-world-round]", { state: "detached" });
+  await q.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.deepEqual(errors, [], "No render after the station releases its WebGL context");
   await q.close();
   console.log("ok station entry, resume beyond level ten and return");
 }

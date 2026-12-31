@@ -205,7 +205,10 @@ export class View {
   put(k: string, x: number, z: number, r = 1, height = 0.45, rot = 0, roll = 0, pitch = 0, stretch = 1) {
     this.project(x, z);
     const o = this.obj(k),
-      h = min(4.5, height * this.modelScale);
+      // The pilgrim faces the lens. Raise the centre along the viewing ray so
+      // the feet clear the planks without moving the controls or hit position.
+      feet = k === "hero" && this.portrait ? 2.7 * (0.865 - 0.5) * r * this.c : 0,
+      h = min(4.5, (height + max(0, feet - 0.3)) * this.modelScale);
     o.position.set(this.sx * (1 - h / 9), h, this.sy * (1 - h / 9));
     o.rotation.set(pitch, -rot, roll, "YXZ");
     o.scale.setScalar(this.modelScale * r * max(0.2, 1 - h / 9));

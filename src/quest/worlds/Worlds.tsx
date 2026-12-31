@@ -464,7 +464,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       scene.current = null;
     };
   }, [id, n, active, easy]);
-  useEffect(() => {
+  // Both frame loops must be cancelled in the same commit as the GL context.
+  useLayoutEffect(() => {
     if (at !== "intro" || !scene.current) return;
     if (regular) { void start(); return; }
     const v = scene.current;
@@ -589,7 +590,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       if (!repeat.current.includes(r.target.id)) repeat.current.push(r.target.id);
     }
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (at !== "play" || !scene.current || !lesson?.pack) return;
     const w = scene.current,
       s = w.run,

@@ -45,6 +45,26 @@ window.checkResolution=()=>{
   return widths
  }finally{v.dispose()}
 }
+// A toy model can clear the bridge while the selected character loses
+// both legs to the deck. Check the foot anchor with the real billboard.
+window.checkBridge=()=>{
+ const v=new View(canvas,new Run("aventura",1))
+ try{
+   v.dress=()=>true
+   for(const [w,h] of frames){
+     canvas.style.cssText='width:'+w+'px;height:'+h+'px'
+     v.render()
+     const o=v.pool.get('hero').objects[0]
+     if(!o.material.map)throw Error('Missing pilgrim')
+     const foot=o.position.clone().set(0,-2.7*(.865-.5),0).applyMatrix4(o.matrixWorld)
+     const planks=v.pool.get('plank')
+     // Compare at the player's projected depth. Far planks are much taller.
+     const distance=a=>Math.abs(a.position.z/(9-a.position.y)-o.position.z/(9-o.position.y))
+     const deck=planks.objects.slice(0,planks.count).reduce((a,b)=>distance(a)<distance(b)?a:b)
+     if(foot.y<deck.position.y+.22*deck.scale.y)throw Error('Boots under the deck '+w+' '+foot.y+' vs '+(deck.position.y+.22*deck.scale.y))
+   }
+ }finally{v.dispose()}
+}
 window.shoot=(id,n)=>{
  const s=new Run(id,n),v=new View(canvas,s)
  let max=0,t=0,count=0,pixels=0
@@ -111,6 +131,7 @@ window.shoot=(id,n)=>{
     await retina.setContent("<html><body></body></html>");
     await retina.addScriptTag({ content: script });
     assert.deepEqual(await retina.evaluate(() => window.checkResolution()), [750, 525, 375, 375, 413, 750]);
+    await retina.evaluate(() => window.checkBridge());
     await retina.close();
     const p = await browser.newPage({ viewport: { width: 850, height: 710 } });
     const errors = [];
