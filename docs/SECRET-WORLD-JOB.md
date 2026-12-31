@@ -134,6 +134,7 @@ Checked and free: Salmo 40:2 "E hízome sacar de un lago de miseria, del lodo ce
 - Start: `git fetch origin secret-world-start`, then `git checkout -b codex-secret-world FETCH_HEAD`. Push only to `codex-secret-world`, after every finished step. **Never to `master`** (families play it), no pull request, never force.
 - Cloudflare builds a preview of a branch by itself, probably `https://codex-secret-world.palabra-f4g.pages.dev`. Open it yourself before you give it to the owner. A preview has its own save.
 - Code in `src/quest/secret/`, loaded only when needed; finished files in `public/secret/`; sources in `src-art/secret/`, no file over 10 MB. Shared files get only the few lines that hook it in: `QuestApp.tsx` (`settle` is where every game ends, the map is the screen "hub"), `Start.tsx`, `store.ts`, `heal.ts` (every new saved field needs its rule there; up to six players on one phone). Another worker changes the same files on `codex-worlds-3d`: keep your lines few and together, list them in your report, number bugs from B300 on.
+- Every new folder needs its place in `quality/areas.mjs`, or the check `registry` is red.
 - While it runs, `document.body.dataset.screen` must be `"play"`, or the update page may jump in.
 - Doors for testing: `?secreto=1&level=1..20&gear=0..8&hero=boy|girl&fps=1`. The surprise must not appear in the other automatic tests.
 - On the owner's Mac you may use his Blender in the background (normally `/Applications/Blender.app/Contents/MacOS/Blender --background --python <script>`). Do not change his settings or files.
