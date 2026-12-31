@@ -41,6 +41,9 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H06. Can a new player pick the requested tile, bring it to the right spot and answer for the key without help? Ask which place had waterfalls and which had stained glass. Have them explain how the scroll helped them beat the dragon.
 - H06. Can a player find a branch, use the map, open a chest, discover the right key and fight back without help? Time one experienced run through all three halls to the final door.
 
+- H05. Hold the shield through a slime splash and tap the sword with another finger. Check the blue block, the gold damage number and the visible enemy. Break a crate or pot after losing a heart and check for a single refill.
+- H06. Compare the final pictures on a returning profile and an empty preview. Can a child remember the earlier pictures, complete the verse, and explain how to recover a heart?
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

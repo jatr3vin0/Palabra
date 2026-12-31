@@ -5,7 +5,7 @@ import { crate, effects, gate, vortex } from "./props";
 import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { crypt } from "./crypt";
-import { tile, heading } from "./vault";
+import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
 import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
@@ -207,7 +207,7 @@ export function sceneFor(
       pitch = 0.054 + g.tilt;
       yaw = v.yaw;
       fov = 69 + portrait * 16;
-      if (v.foe?.kind === "M") pitch += 0.18;
+      if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
       if (v.foe?.kind === "F") pitch -= 0.081;
       if (v.asleep > 0) {
         cy = 0.62;
@@ -300,7 +300,7 @@ export function sceneFor(
       ];
       dragon.play(clip, g.duration, false);
       if (g.attack === "bomb") boss.position.y = 0.75 * Math.sin((pi * g.beat) / g.duration);
-    } else if (p === "stagger" || p === "finish" || p === "question" || p === "retry") {
+    } else if (p === "stagger" || p === "finish" || p === "challenge" || p === "question" || p === "retry") {
       dragon.play("Hit", 2.2, false);
       boss.scale.y = 1.12;
     } else {
@@ -355,7 +355,13 @@ export function sceneFor(
         v = g.vault;
       loc?.setAttribute(
         "transform",
-        "translate(" + (v.x / tile + 0.5) + " " + (v.z / tile + 0.5) + ") rotate(" + (-v.yaw * 180) / pi + ")",
+        "translate(" +
+          (v.x / tile + 0.5) +
+          " " +
+          (v.z / tile + 0.5) +
+          ") rotate(" +
+          (-v.yaw * 180) / pi +
+          ")",
       );
     }
     country(t, pace.tier);
@@ -445,7 +451,7 @@ export function sceneFor(
     if (g.burst) {
       const b = g.burst;
       const v = g.vault ? b : at(b.x, b.z, b.y);
-      fx.blast(v.x, v.y, v.z, b.color, b.wood);
+      fx.blast(v.x, v.y, v.z, b.color, b.wood, b.pottery);
       g.burst = undefined;
     }
     fx.step(dt);
@@ -465,6 +471,18 @@ export function sceneFor(
         g.strike();
         return;
       }
+      const supply = v.marks.find(
+        (m) =>
+          !m.done &&
+          breakable(m) &&
+          Math.hypot(v.x - m.x, v.z - m.z) < 12 &&
+          ray.ray.distanceToPoint(new T.Vector3(m.x, 0.65, m.z)) < 0.8 &&
+          v.visible(m),
+      );
+      if (supply) {
+        v.travel(supply);
+        return;
+      }
       const pt = new T.Vector3();
       if (
         ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), pt) &&
@@ -475,7 +493,9 @@ export function sceneFor(
       else {
         const dest = v.marks
           .filter((m) => !m.done && "DRKCT123U".includes(m.kind) && Math.hypot(v.x - m.x, v.z - m.z) < 12)
-          .sort((a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)))
+          .sort(
+            (a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)),
+          )
           .find((m) => Math.cos(heading(v, m) - v.yaw) > 0.86);
         if (dest) v.travel(dest);
         else g.strike();

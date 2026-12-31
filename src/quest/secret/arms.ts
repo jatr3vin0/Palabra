@@ -265,13 +265,14 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     const carry = 0.68 + v * 0.27;
     const t = hit ? g.position : 0;
     const lift = hit ? Math.sin(Math.min(1, t / 0.31) * pi) * 0.089 : 0;
-    up += ((g.guard ? 1 : 0) - up) * (1 - Math.exp(-dt * 24));
+    up += ((g.defending ? 1 : 0) - up) * (1 - Math.exp(-dt * 24));
     const recoil = g.parry * 2.9;
+    const brace = up * (1 - slash);
     grip.scale.setScalar(carry);
     const sweep = rising ? Math.sin(pi * t) * Math.sin(pi * (t - 0.28)) * 0.124 : 0;
     grip.position.set(
-      right * (1 - slash * 0.82) + up * 0.07,
-      -0.206 + bob + (rising ? -lift : lift) + slash * 0.102 + sweep - up * 0.088,
+      right * (1 - slash * 0.82) + brace * 0.07,
+      -0.206 + bob + (rising ? -lift : lift) + slash * 0.102 + sweep - brace * 0.088,
       -0.586 - 0.18 * slash,
     );
     grip.rotation.order = "ZXY";
@@ -324,14 +325,15 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     shield.visible = !!gear("shield");
     shield.scale.setScalar(0.74 + 0.26 * v);
     shield.position.set(
-      (-aspect * 0.33 - 0.055) * (1 - up) + (-0.045 - 0.138 * v) * up,
+      (-aspect * 0.33 - 0.055) * (1 - up) + (-0.165 - 0.13 * Math.min(2, aspect)) * up,
       -0.384 + (0.137 - 0.103 * v) * up - bob + 0.028 * recoil,
       -0.624 + up * 0.067 + recoil * 0.07,
     );
     shield.rotation.set(-0.46 + 0.35 * up + 0.18 * recoil, 0.76 * (1 - up) + 0.13, 0.23 - up * 0.32);
     flash.visible = recoil > 0;
     flash.material.opacity = recoil;
-    blaze.visible = !staff && (g.phase === "finish" || g.counter > 0);
+    blaze.visible =
+      !staff && (g.phase === "finish" || g.counter > 0 || !!(g.vault?.riposte && g.vault.blocked > 0));
     blaze.material.opacity = 0.74 + Math.sin(g.time * 15) * 0.14;
     sword.material.emissive.setHex(blaze.visible ? 0xffb416 : 0x000000);
     renderer.autoClear = false;

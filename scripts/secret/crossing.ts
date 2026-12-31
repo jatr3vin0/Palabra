@@ -7,13 +7,15 @@ import { setup } from "../../src/quest/secret/Crossing";
 import { fitGame, pointerSpace } from "../../src/quest/secret/viewport";
 import { narration, prompts, promptUrl } from "../../src/quest/secret/prompts";
 import { chooseScroll, scrolls } from "../../src/quest/secret/scripture";
-import type { Lesson } from "../../src/quest/secret/lesson";
+import { pool, clash } from "../../src/quest/store";
+import { newCard } from "../../src/quest/srs";
+import { planAdventure, type Lesson } from "../../src/quest/secret/lesson";
 const page = Object.assign(new EventTarget(), { hidden: false });
 Object.assign(globalThis, {
   window: Object.assign(new EventTarget(), { setTimeout: () => 1, clearTimeout: () => {} }),
   document: page,
 });
-import { ALL_WORDS } from "../../src/quest/words";
+import { ALL_WORDS, SPELLED } from "../../src/quest/words";
 const pictures = ALL_WORDS.filter((w) => w.emoji).slice(0, 3);
 const tasks = Array.from({ length: 6 }, (_, i) => ({ word: pictures[i % 3], choices: pictures.slice() }));
 const calls: string[][] = [];
@@ -109,7 +111,10 @@ check(
 visible.offsetLeft = 104;
 visible.offsetTop = 36;
 visible.dispatchEvent(new Event("scroll"));
-check(stage.style.transform === "translate(104px, 36px) scale(0.625)", "the controls follow a panned viewport");
+check(
+  stage.style.transform === "translate(104px, 36px) scale(0.625)",
+  "the controls follow a panned viewport",
+);
 const space = pointerSpace({
   clientWidth: 852,
   clientHeight: 345,
@@ -214,7 +219,10 @@ b.aimZ = b.z;
 b.strike();
 for (let i = 0; i < 35; i++) b.tick(1 / 60);
 check(b.dragon === 100, "a blind attack into a wind-up does not win");
-check(boxZ[0] - boxZ.at(-1)! >= 120, "the journey between the first and last crates spans at least 120 metres");
+check(
+  boxZ[0] - boxZ.at(-1)! >= 120,
+  "the journey between the first and last crates spans at least 120 metres",
+);
 
 // Exercise actual navigation, collisions, attacks and locks, including the
 // reflected floor plans. No teleporting, damage overrides or shortcut exits.
@@ -281,6 +289,203 @@ for (const level of [1, 2, 3]) {
   check(
     runs.every((r) => r.clear),
     "both heroes can fight, solve and leave dungeon " + level,
+  );
+}
+
+function ambush(kind: string) {
+  const g = fight();
+  g.phase = "vault";
+  const v = (g.vault = new Vault(2));
+  const m = v.marks.find((m) => m.kind === kind)!;
+  m.x = v.x - 2.54;
+  m.z = v.z;
+  v.foe = m;
+  v.max = v.life = 3;
+  v.enemyTime = 2.04;
+  return { g, v, m };
+}
+for (const kind of ["M", "G", "F", "B"]) {
+  const { g, v, m } = ambush(kind);
+  const hp = g.hp;
+  v.life = 1;
+  g.guard = true;
+  for (let i = 0; i < 24; i++) g.tick(1 / 60);
+  check(g.hp === hp && g.parry > 0 && v.blocked > 0, "held shield stops " + kind);
+  g.strike();
+  for (let i = 0; i < 20; i++) g.tick(1 / 60);
+  check(m.done && !v.foe && g.hp === hp, "sword answers the block with the shield still held " + kind);
+}
+const slime = ambush("M");
+slime.v.life = 1;
+slime.v.enemyTime = 0;
+slime.g.strike();
+for (let i = 0; i < 20; i++) slime.g.tick(1 / 60);
+check(slime.m.done, "the slime never has an invulnerable last heart");
+const bare = ambush("M");
+const hpBefore = bare.g.hp;
+for (let i = 0; i < 20; i++) bare.g.tick(1 / 60);
+check(bare.g.hp === hpBefore - 1, "an undefended splash still costs one heart");
+const bomb = fight();
+bomb.attack = "bomb";
+bomb.warn = 1.95;
+bomb.beat = 1.72;
+bomb.aimZ = bomb.z;
+const charges = bomb.blocks;
+const hearts = bomb.hp;
+bomb.guard = true;
+for (let i = 0; i < 18; i++) bomb.tick(1 / 60);
+check(
+  bomb.hp === hearts && bomb.blocks === charges - 1 && bomb.counter > 0,
+  "a charged shield stops falling fire and opens a counter",
+);
+bomb.strike();
+for (let i = 0; i < 14; i++) bomb.tick(1 / 60);
+check(bomb.dragon < 100, "a guarded counter hits the dragon");
+
+for (const level of [1, 2, 3]) {
+  for (const flipped of [false, true]) {
+    const g = fight();
+    const v = (g.vault = new Vault(level, false, flipped));
+    g.phase = "vault";
+    const loot = v.marks.filter((m) => "HV".includes(m.kind));
+    const item = v.close;
+    check(
+      loot.some((m) => m.kind === "H") &&
+        loot.some((m) => m.kind === "V") &&
+        loot.every((m) => v.path(m).length) &&
+        !!item &&
+        loot.includes(item),
+      "visible heart container and reachable pots and boxes in " + level + "/" + flipped,
+    );
+    const hp = --g.hp;
+    g.strike();
+    for (let i = 0; i < 35; i++) g.tick(1 / 60);
+    g.strike();
+    for (let i = 0; i < 30; i++) g.tick(1 / 60);
+    check(
+      !!item?.done && g.hp === hp + 1 && g.bonus === 0 && !v.count && !v.unlocked,
+      "one sword break heals once, without solving a puzzle " + level + "/" + flipped,
+    );
+  }
+}
+
+// Known and merely attempted vocabulary are deliberately interleaved.
+// A returning child and a new preview must never be given the same fake history.
+const knownCards = [
+  "pan",
+  "olla",
+  "leche",
+  "uva",
+  "árbol",
+  "rojo",
+  "casa",
+  "estrella",
+  "caballo",
+  "corona",
+  "campo",
+  "azul",
+  "verde",
+  "piedra",
+  "ventana",
+  "puerta",
+  "sal",
+  "oveja",
+  "cesta",
+  "castillo",
+  "mesa",
+  "ciudad",
+  "agua",
+  "fuego",
+].map((es) => SPELLED.get(es)!);
+const eligible = new Set(knownCards.map((w) => w.id));
+const onlyBread = (id: string) => ({
+  ...newCard(),
+  right: eligible.has(id) ? 5 : 1,
+  box: eligible.has(id) ? 3 : 0,
+});
+const deck = planAdventure([...knownCards, ...pool(), SPELLED.get("camino")!], onlyBread, null);
+const door = deck.rounds.slice(boxZ.length);
+check(
+  deck.solution.es === "pan" &&
+    deck.scripture.missing === scrolls.mateo.missing &&
+    deck.pictures.every((w) => eligible.has(w.id)),
+  "only the learned verse word and familiar pictures reach the dragon",
+);
+check(
+  door.length === 7 &&
+    new Set(door.map((r) => r.word.id)).size === 7 &&
+    door.every((r) => r.choices.every((w) => eligible.has(w.id))),
+  "seven distinct door words and pictures use learned cards",
+);
+const starter = planAdventure(pool(), () => newCard(), null);
+const first = [...starter.rounds.slice(0, boxZ.length), ...starter.tasks];
+const solved = new Set(first.map((r) => r.word.id));
+check(
+  first[0].word === starter.solution &&
+    solved.size === 10 &&
+    starter.rounds.slice(boxZ.length).every((r) => solved.has(r.word.id)),
+  "a blank preview can only be tested on words already required to pass the halls",
+);
+check(
+  starter.pictures.every((w) => solved.has(w.id)) &&
+    starter.rounds.slice(boxZ.length).every((r) => r.choices.every((w) => solved.has(w.id))),
+  "a new player knows every picture used for the final tests",
+);
+check(
+  [deck, starter].every((d) =>
+    [...d.rounds, ...d.tasks].every(
+      (r) =>
+        r.choices.length === 3 &&
+        r.choices.includes(r.word) &&
+        r.choices.every((a, i) => r.choices.slice(i + 1).every((b) => !clash(a, b))),
+    ),
+  ),
+  "every engine board has three distinct unambiguous pictures",
+);
+
+const otherLearned = new Set([...eligible].filter((id) => id !== deck.solution.id));
+const unmatched = planAdventure(
+  knownCards,
+  (id) => ({ ...newCard(), right: 5, box: otherLearned.has(id) ? 3 : 0 }),
+  null,
+);
+check(
+  !deck.challenge &&
+    !!unmatched.challenge &&
+    unmatched.challenge.choices.every((w) => otherLearned.has(w.id)),
+  "if neither scroll contains a learned word the dragon also asks a learned picture before the verse",
+);
+check(
+  !!starter.challenge &&
+    starter.challenge.word !== starter.solution &&
+    starter.challenge.choices.every((w) => solved.has(w.id)),
+  "even a blank preview has to recall an earlier answer at the dragon",
+);
+const finalTest = new Game({ ...pack, ...unmatched }, { hero: "girl", gear: () => 2 });
+finalTest.phase = "stagger";
+finalTest.age = 1.3;
+finalTest.tick(1 / 60);
+check(
+  String(finalTest.phase) === "challenge" && finalTest.clue.word === unmatched.challenge?.word,
+  "the dragon presents the engine's challenge first",
+);
+if (String(finalTest.phase) === "challenge") {
+  const answer = () => finalTest.options.indexOf(finalTest.clue.word);
+  const waitForTurn = () => {
+    for (let i = 0; i < 150; i++) finalTest.tick(1 / 60);
+  };
+  waitForTurn();
+  finalTest.choose((answer() + 1) % 3);
+  waitForTurn();
+  check(
+    String(finalTest.phase) === "challenge",
+    "a wrong vocabulary answer cannot unlock the dragon's last blow",
+  );
+  finalTest.choose(answer());
+  waitForTurn();
+  check(
+    String(finalTest.phase) === "question" && finalTest.options === unmatched.pictures,
+    "a learned answer opens the exact verse from the scroll",
   );
 }
 

@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { type Vault, tile } from "./vault";
+import { breakable, type Vault, tile } from "./vault";
 import { Game, boxX, boxZ } from "./game";
 import { lesson, locks } from "./lesson";
 import { load, type Outfit } from "./load";
 import { sceneFor } from "./scene";
-import { S } from "../store";
+import { S, markSeen, rec } from "../store";
 import { begin } from "../keep";
 import { tierOf } from "../armor";
 import { picStyle } from "../pictos";
@@ -196,7 +196,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
               z = m.z / tile + 0.5,
               k = m.kind;
             if (m.done || "BGMS".includes(k)) return null;
-            if (k === "C" && !v.found.has(m.index)) return null;
+            if ((k === "C" || breakable(m)) && !v.found.has(m.index)) return null;
             const c =
               k === "U"
                 ? "#9bffeb"
@@ -214,7 +214,14 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             return (
               <g key={m.index} data-mark={k} transform={`translate(${x} ${z})`}>
                 {v.highlight(k) && <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />}
-                {k === "D" ? (
+                {breakable(m) ? (
+                  <path
+                    d="M0 .48C-1 -.12 -.35 -.73 0 -.32C.35 -.73 1 -.12 0 .48Z"
+                    fill="#ff314f"
+                    stroke="#ffebbb"
+                    strokeWidth=".1"
+                  />
+                ) : k === "D" ? (
                   <path
                     d="M-.42 .48V0 A.42 .42 0 0 1 .42 0 V.48Z"
                     fill="#0a1829"
@@ -222,7 +229,12 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                     strokeWidth=".17"
                   />
                 ) : k === "R" || k === "K" ? (
-                  <path d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28" stroke={c} fill="#111d33" strokeWidth=".165" />
+                  <path
+                    d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28"
+                    stroke={c}
+                    fill="#111d33"
+                    strokeWidth=".165"
+                  />
                 ) : k === "U" ? (
                   <path
                     d="M-.48 .39V-.17Q-.48 -.43 -.23 -.43H.23Q.48 -.43 .48 -.17V.39ZM-.48 0H.48M0 -.12V.22"
@@ -346,6 +358,27 @@ export default function Crossing() {
     };
   }, []);
   const g = ref.current;
+  const promptWord =
+    g && (g.puzzle || g.phase === "door" || (g.phase === "hunt" && g.text === g.clue.word.es))
+      ? g.clue.word
+      : undefined;
+  // Present the picture with the audio before a refresher. The normal
+  // engine owns the review state, including a retry after a miss.
+
+  useLayoutEffect(() => {
+    if (!g || !promptWord || g.picked >= 0) return;
+    const card = rec(promptWord.id);
+    if (!card.refresh && (card.right || card.wrong || g.phase === "door")) return;
+    markSeen(promptWord.id, true);
+    g.presenting = true;
+    g.lock = Math.max(g.lock, 1.05);
+    g.changed++;
+    return () => {
+      g.presenting = false;
+    };
+  }, [g, promptWord, g?.picked]);
+  const hint =
+    promptWord && g?.presenting ? <span className="sw-carry" style={picStyle(promptWord.emoji, 32)} /> : null;
   function start(e: PointerEvent, kind = "field") {
     if (!g || g.suspended || g.puzzle) return;
     e.preventDefault();
@@ -429,7 +462,7 @@ export default function Crossing() {
       ? "shield"
       : g.text === L.jump
         ? "jump"
-        : g.vault.foe
+        : g.vault.foe || breakable(g.vault.close)
           ? "blade"
           : g.vault.close?.kind === "U" || g.text === P.chest
             ? "chest"
@@ -444,15 +477,17 @@ export default function Crossing() {
           : g?.obstacle === "strike"
             ? "blade"
             : "play"
-      : g?.counter || g?.attack === "rest"
-        ? "blade"
-        : g?.attack === "tail"
-          ? "jump"
-          : g?.attack === "bite"
-            ? "duck"
-            : g?.attack === "bomb"
-              ? "dodge"
-              : "shield";
+      : p === "fight" && g?.text === L.nice
+        ? "check"
+        : g?.counter || g?.attack === "rest"
+          ? "blade"
+          : g?.attack === "tail"
+            ? "jump"
+            : g?.attack === "bite"
+              ? "duck"
+              : g?.attack === "bomb"
+                ? "dodge"
+                : "shield";
   return (
     <main ref={stage} className="sw" data-phase={p} onContextMenu={(e) => e.preventDefault()}>
       <canvas className="sw-world" ref={canvas} onPointerDown={(e) => start(e)} {...handlers} />
@@ -562,7 +597,8 @@ export default function Crossing() {
                     <i
                       style={{
                         width:
-                          (g.vault.foe ? g.vault.life / g.vault.max : g.vault.count / g.vault.need) * 100 + "%",
+                          (g.vault.foe ? g.vault.life / g.vault.max : g.vault.count / g.vault.need) * 100 +
+                          "%",
                         background: g.vault.foe ? undefined : "#4ee7ee",
                       }}
                     />
@@ -607,12 +643,29 @@ export default function Crossing() {
               {g.moving && !modal && !mapOpen && (g.vault || p === "fight") && (
                 <i className="sw-aim" aria-hidden="true" />
               )}
+              {g.feedback && !modal && (
+                <div aria-hidden="true" key={g.feedback.id} className={"sw-pop sw-pop-" + g.feedback.kind}>
+                  {g.feedback.kind === "heart" ? (
+                    <>
+                      <img src="/hero/art/e-heart.webp" alt="" />
+                      {g.feedback.amount ? "+1" : <Icon name="check" />}
+                    </>
+                  ) : g.feedback.kind === "hit" ? (
+                    "−" + g.feedback.amount
+                  ) : (
+                    <>
+                      <Icon name="shield" />
+                      <Icon name={g.feedback.kind === "block" ? "check" : "close"} />
+                    </>
+                  )}
+                </div>
+              )}
               {!modal && g.text && (
                 <button
                   className={
                     "sw-cue " +
                     (p === "fight"
-                      ? g.counter
+                      ? g.counter || prompt === "check"
                         ? "sw-rest"
                         : "sw-" + g.attack
                       : g.vault?.foe
@@ -624,11 +677,12 @@ export default function Crossing() {
                   onClick={() => g.repeat()}
                   key={g.text}
                 >
-                  {g.vault?.carrying && !g.vault.foe ? (
-                    <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
-                  ) : (
-                    (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
-                  )}
+                  {hint ??
+                    (g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
+                      <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
+                    ) : (
+                      (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
+                    ))}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
                   {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
                   <Icon name="voice" />
@@ -682,7 +736,10 @@ export default function Crossing() {
                       "sw-round sw-strike " +
                       (p === "finish" ||
                       g.obstacle === "strike" ||
-                      (g.vault && (g.vault.foe || g.vault.close) && prompt !== "shield" && prompt !== "jump") ||
+                      (g.vault &&
+                        (g.vault.foe || g.vault.close) &&
+                        prompt !== "shield" &&
+                        prompt !== "jump") ||
                       (p === "fight" && prompt === "blade")
                         ? "sw-hot"
                         : "")
@@ -702,7 +759,10 @@ export default function Crossing() {
                             ? "play"
                             : g.vault && !g.vault.foe && g.vault.close?.kind === "U"
                               ? "chest"
-                              : g.vault?.carrying && g.vault.close && !g.vault.foe
+                              : g.vault?.carrying &&
+                                  g.vault.close &&
+                                  !g.vault.foe &&
+                                  !breakable(g.vault.close)
                                 ? "check"
                                 : "blade"
                       }
@@ -712,9 +772,16 @@ export default function Crossing() {
                     <>
                       <button
                         className={
-                          "sw-round sw-guard" + (g.guard ? " sw-held" : prompt === "shield" ? " sw-expect" : "")
+                          "sw-round sw-guard" +
+                          (p === "fight" && g.blocks === 0
+                            ? " sw-spent"
+                            : g.defending
+                              ? " sw-held"
+                              : prompt === "shield" || (prompt === "jump" && g.vault?.foe?.kind === "M")
+                                ? " sw-expect"
+                                : "")
                         }
-                        aria-pressed={g.guard}
+                        aria-pressed={g.defending}
                         aria-label={L.block}
                         onPointerDown={(e) => start(e, "guard")}
                         {...handlers}
@@ -724,7 +791,8 @@ export default function Crossing() {
                       </button>
                       <button
                         className={
-                          "sw-round sw-skip" + (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
+                          "sw-round sw-skip" +
+                          (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
                         }
                         aria-label={
                           p !== "fight" || prompt === "jump" ? L.jump : prompt === "duck" ? L.duck : L.run
@@ -758,15 +826,18 @@ export default function Crossing() {
             </>
           )}
           {modal && (
-            <section className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}>
+            <section
+              className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}
+            >
               {g.puzzle ? (
                 <>
                   <div className="sw-task-title">
-                    <Icon name={p === "fetch" ? "chest" : "key"} />
-                    {p === "fetch" ? P.bring : P.quiz}
+                    <Icon name={p === "challenge" ? "blade" : p === "fetch" ? "chest" : "key"} />
+                    {g.instruction}
                   </div>
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
+                    {hint}
                     {g.clue.word.es}
                   </button>
                 </>
@@ -783,6 +854,7 @@ export default function Crossing() {
                   </div>
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
+                    {hint}
                     {g.clue.word.es}
                   </button>
                 </>

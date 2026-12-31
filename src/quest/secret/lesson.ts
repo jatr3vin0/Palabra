@@ -1,16 +1,16 @@
 import { clipAddress, hasClip, primeVoice } from "~/lib/voice";
 import { clash } from "../clash";
 import { isOwn, picHere, preparePics } from "../pictos";
-import { newCard, plan } from "../srs";
+import { learned, plan } from "../srs";
 import { crossing as line } from "../spoken";
-import { flushMastery, rec, record, S } from "../store";
+import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
-import { ALL_WORDS, BY_ID, SPELLED, type Word } from "../words";
+import { BY_ID, SPELLED, type Word } from "../words";
 
 import { guideUrl, takesByText } from "./guide";
 import { camps } from "./path";
 import { narration, promptUrl } from "./prompts";
-import { chooseScroll } from "./scripture";
+import { chooseScroll, scrolls } from "./scripture";
 
 export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
 export function mix<A>(items: A[]) {
@@ -163,58 +163,116 @@ export async function lesson(previewVerse: string | null) {
   preload(takes);
   const audio = new Speech();
   for (let i = 0; i < 150 && !hasClip(line.play); i++) await new Promise((r) => setTimeout(r, 100));
-  const pictured = ALL_WORDS.filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21);
-  const learned = pictured.filter((w) => rec(w.id).right > 0);
-  // A fresh branch preview has no past games. Give the planner a demonstration
-  // pool without adding any right answers or imaginary lessons to the save.
-  const demo = learned.length < 27;
-  const bank = mix(demo ? pictured.slice(0, 68) : learned);
-  const pool = bank.map((w) => w.id);
-  const deliveries = camps.length - 1;
-  const pick = (pool: string[], n: number, exclude: string[] = []) =>
-    plan({
-      n,
-      exclude,
-      pool,
-      current: pool,
-      cards: (id) => {
-        const card = rec(id);
-        return demo && !card.right && !card.wrong ? { ...newCard(), right: 1 } : card;
-      },
-      now: Date.now(),
-    });
-  // Use real portable things whenever the learner knows enough of them.
-  // A narrower vocabulary can still send a picture tile to the right place.
-  const goods =
-    /^(?:(?:el|la) )?(?:pan|queso|leche|sal|huevo|miel|uva|agua|fruta|plátano|manzana|naranja|limón|tomate|cebolla|zanahoria|pera|pescado|galleta|pastel|taza|botella|corona|olla|cesta|campana|moneda|cinturón|hielo|flor|bota|piedra|libro|plato|cuchara|reloj|sombrero|espada|escudo|casco|zapato|vaso|lápiz|pelota|vela|lámpara|caja|bolsa|anillo|cuerda|cuchillo|tesoro|martillo|panecillo)$/i;
-  const cargo = bank.filter((w) => goods.test(w.es)).map((w) => w.id);
-  const items = pick(cargo.length >= deliveries ? cargo : pool, deliveries);
-  const other = pick(pool, locks[0] + camps.length + deliveries, items);
-  const questions = other.splice(locks[0] + camps.length);
-  const targets = [...other, ...items.flatMap((id, i) => [id, questions[i]])].map((id) => BY_ID[id]);
-  const options = (target: Word) => {
-    const choices = [target];
-    for (const w of mix(bank.slice(0, 27))) {
-      if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
-      if (choices.length === 3) break;
-    }
-    if (choices.length < 3) throw Error("pictures");
-    return mix(choices);
-  };
-  const rounds = targets.map((word) => ({ word, choices: options(word) }));
-  const tasks = rounds.splice(locks[0] + camps.length);
-  const scripture = chooseScroll(previewVerse);
-  const solution = SPELLED.get(scripture.es)!;
-  const pictures = mix([
-    solution,
-    ...mix(scripture.distractors.map((es) => SPELLED.get(es)!).filter((w) => w && isOwn(w.emoji))).slice(0, 2),
-  ]);
-  const tiles = [...[...rounds, ...tasks].flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
+  beginPractice("secreto", false);
+  const { rounds, tasks, scripture, solution, pictures, challenge } = planAdventure(
+    pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
+    rec,
+    previewVerse,
+  );
+  const boards = challenge ? [...rounds, ...tasks, challenge] : [...rounds, ...tasks];
+  const targets = boards.map((r) => r.word.es);
+  const tiles = [...boards.flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
   await Promise.all([
     preparePics(tiles),
-    audio.prepare([...Object.values(line), ...targets.map((w) => w.es), solution.es], scripture),
+    audio.prepare([...Object.values(line), ...targets, solution.es], scripture),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
-  return { audio, rounds, tasks, scripture, solution, pictures };
+  return { audio, rounds, tasks, scripture, solution, pictures, challenge };
 }
 export type Lesson = Awaited<ReturnType<typeof lesson>>;
+
+// Draw once. Only real cards go into the engine. The live profile supplies
+// the active station and any words met earlier on other roads.
+export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null) {
+  const bank = [...new Map(available.map((w) => [w.id, w])).values()];
+  const known = (w: Word) => learned(cards(w.id));
+  const passed = (w: Word) => cards(w.id).right > 0;
+  const learnedWords = bank.filter(known);
+  const familiar = bank.filter(passed);
+  const draw = (from: Word[], n: number, exclude: Word[] = []) => {
+    const ids = mix(from.map((w) => w.id));
+    return plan({
+      n,
+      pool: ids,
+      current: ids,
+      cards,
+      exclude: exclude.map((w) => w.id),
+      now: Date.now(),
+    }).map((id) => BY_ID[id]);
+  };
+  // Keep the exact verse and recording. The planner chooses a word that
+  // actually occurs in it. A new player's first crate teaches the answer.
+  const verses =
+    previewVerse === "mateo" || previewVerse === "salmo"
+      ? [chooseScroll(previewVerse)]
+      : Object.values(scrolls);
+  const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
+  const solution =
+    draw(learnedWords.filter(matches), 1)[0] ??
+    draw(familiar.filter(matches), 1)[0] ??
+    draw(
+      verses.map((v) => SPELLED.get(v.es)!),
+      1,
+    )[0];
+  const reading = verses.find((v) => v.blanks.includes(solution.es))!;
+  const blank = solution.es === "la lámpara" ? "Lámpara" : solution.es;
+  const scripture = { ...reading, es: blank, missing: reading.verse.replace(blank, "___") };
+
+  const deliveries = camps.length - 1;
+  const count = camps.length + deliveries * 2;
+  const goods =
+    /^(?:(?:el|la) )?(?:pan|queso|leche|sal|huevo|miel|uva|agua|fruta|plátano|manzana|naranja|limón|tomate|cebolla|zanahoria|pera|pescado|galleta|pastel|taza|botella|corona|olla|cesta|campana|moneda|cinturón|hielo|flor|bota|piedra|libro|plato|cuchara|reloj|sombrero|espada|escudo|casco|zapato|vaso|lápiz|pelota|vela|lámpara|caja|bolsa|anillo|cuerda|cuchillo|tesoro|martillo|panecillo)$/i;
+  // Reserve the first crate for the scroll when it needs introducing.
+  // Ask for portable things at the chests before drawing general vocabulary.
+  const words: Word[] = known(solution) && !cards(solution.id).refresh ? [] : [solution];
+  const items: Word[] = [];
+  function fill(group: Word[], n: number, sources: Word[][]) {
+    for (const source of sources) {
+      while (group.length < n) {
+        const more = draw(source, n - group.length, [...words, ...items]);
+        if (!more.length) break;
+        group.push(...more);
+      }
+    }
+  }
+  const portable = (w: Word) => goods.test(w.es);
+  const sources = familiar.length >= count ? [familiar] : [familiar, bank];
+  fill(items, deliveries, [...sources.map((ws) => ws.filter(portable)), ...sources]);
+  fill(words, count - deliveries, sources);
+  const practice = [...words, ...items];
+  if (practice.length < count || items.length < deliveries) throw Error("missing practice pictures");
+  const hunts = words.slice(0, camps.length);
+  const errands = items.flatMap((word, i) => [word, words[camps.length + i]]);
+
+  // The first ten targets all require a correct answer to proceed. On a
+  // short profile those are the only fallback for missing learned cards.
+  const door = draw(learnedWords, locks[0]);
+  while (door.length < locks[0]) {
+    const more = draw(practice, locks[0] - door.length, door);
+    if (!more.length) throw Error("missing review pictures");
+    door.push(...more);
+  }
+  const board = (word: Word, exam: boolean) => {
+    const choices = [word];
+    const sources = exam ? [learnedWords, practice] : [familiar, practice, bank];
+    for (const src of sources) {
+      for (const w of mix(src)) {
+        if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
+        if (choices.length === 3) return { word, choices: mix(choices) };
+      }
+    }
+    throw Error("ambiguous pictures");
+  };
+  const rounds = [...hunts.map((w) => board(w, false)), ...door.map((w) => board(w, true))];
+  const tasks = errands.map((w) => board(w, false));
+  const pictures = board(solution, true).choices;
+  // When neither verse fits this profile, require a separate learned
+  // word before the scripture. A first visit reviews a solved puzzle.
+  const review = known(solution)
+    ? undefined
+    : (draw(learnedWords, 1, door)[0] ??
+      draw(learnedWords, 1)[0] ??
+      draw(practice, 1, [solution, ...door])[0]);
+  const challenge = review ? board(review, true) : undefined;
+  return { rounds, tasks, scripture, solution, pictures, challenge };
+}

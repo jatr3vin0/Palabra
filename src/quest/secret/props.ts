@@ -32,7 +32,16 @@ export function vortex(soft: T.Texture, rock: T.Texture) {
     metal = new Batch();
   for (let i = 0; i < 32; i++) {
     const a = (i * tau) / 32;
-    b.block(Math.sin(a) * 2.05, Math.cos(a) * 2.05, -0.18, 0.39, i % 4 === 0 ? 0.52 : 0.372, 0.5, 0xb6c8ff, -a);
+    b.block(
+      Math.sin(a) * 2.05,
+      Math.cos(a) * 2.05,
+      -0.18,
+      0.39,
+      i % 4 === 0 ? 0.52 : 0.372,
+      0.5,
+      0xb6c8ff,
+      -a,
+    );
     for (const r of [1.91, 2.22])
       metal.block(Math.sin(a) * r, Math.cos(a) * r, 0.087, 0.198 * r, 0.038, 0.032, 0xdca04f, -a, 0, false);
     if (!(i % 2))
@@ -121,7 +130,8 @@ export function gate(scene: T.Group, soft: T.Texture) {
   // Give the enamel panels, hinge straps and hammered brass their own grain.
   for (const side of [-1, 1])
     for (const y of [0.54, 1.21, 3.14]) {
-      for (const x of [1.78, 2.04]) g.block(x * side, y, 0.3, 0.073, 0.073, 0.085, 0xffdf88, pi / 4, 0, false);
+      for (const x of [1.78, 2.04])
+        g.block(x * side, y, 0.3, 0.073, 0.073, 0.085, 0xffdf88, pi / 4, 0, false);
     }
   const brass = g.mesh(wood());
   brass.material.onBeforeCompile = (shader) => {
@@ -195,6 +205,7 @@ export function crate(emoji: string) {
     }
   }
   box.add(frame.mesh());
+  if (!emoji) return box;
   const sign = painted(256, (c, n) => {
     c.beginPath();
     c.arc(128, 128, 124, 0, tau);
@@ -286,10 +297,11 @@ export function effects(scene: T.Scene, soft: T.Texture) {
     beam,
     cut,
     bubble,
-    blast(x: number, y: number, z: number, color: number, chips = false) {
+    blast(x: number, y: number, z: number, color: number, chips = false, pottery = false) {
       life = 0.74;
       dots.material.color.setHex(color);
       debris.visible = chips;
+      debris.material.color.setHex(pottery ? 0x31d2d3 : 0xb86a39);
       for (let i = 0; i < points.length; i += 3) {
         points.set([x, y, z], i);
         const a = Math.random() * tau,

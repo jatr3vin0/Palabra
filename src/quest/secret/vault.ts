@@ -55,6 +55,29 @@ export const plans = [
 ];
 export type Point = { x: number; z: number };
 export type Mark = Point & { kind: string; done: boolean; index: number };
+export const breakable = (m?: Mark) => m?.kind === "H" || m?.kind === "V";
+// Cell, offset inside the cell, and shape. Keep the middle of each path
+// free. One is within sword reach at each entrance, others reward exploring.
+const supplies: [number, number, number, number, string][][] = [
+  [
+    [5, 8, 1.05, 1.67, "H"],
+    [7, 9, 0, 1.12, "V"],
+    [5, 5, 1.1, -1.1, "V"],
+    [4, 1, 0, 1.1, "H"],
+  ],
+  [
+    [5, 11, 1.67, 0.93, "V"],
+    [4, 7, 0, -0.94, "H"],
+    [9, 9, 0, 0.94, "V"],
+    [4, 1, 0, -0.94, "H"],
+  ],
+  [
+    [7, 11, 1.05, 1.67, "H"],
+    [10, 12, 0, 1.1, "V"],
+    [9, 5, 1.1, -1.1, "H"],
+    [2, 8, 0, 1.1, "V"],
+  ],
+];
 const mobile = (m: Mark) => "BGMF".includes(m.kind);
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 export const heading = (a: Point, b: Point) => Math.atan2(a.x - b.x, a.z - b.z);
@@ -87,6 +110,7 @@ export class Vault {
   exitTime = 0;
   cooldown = 0;
   blocked = 0;
+  riposte = false;
   victory = 0;
   steer = 0;
   visited = new Set<number>();
@@ -127,6 +151,12 @@ export class Vault {
     for (const m of this.marks) {
       if (m.done || mobile(m) || m.kind === "S") continue;
       const d = dist(this, m);
+      if (
+        breakable(m) &&
+        m !== this.picked &&
+        (this.target.length || Math.abs(wrap(heading(this, m) - this.yaw)) > 1.1)
+      )
+        continue;
       if (d < radius && this.visible(m)) {
         nearest = m;
         radius = d;
@@ -143,19 +173,15 @@ export class Vault {
   get armored() {
     return (
       this.blocked <= 0 &&
-      (this.foe?.kind === "F" ||
-        (this.foe?.kind === "G" && this.level >= 2 && this.life <= 2) ||
-        (this.foe?.kind === "M" && this.life <= 1))
+      (this.foe?.kind === "F" || (this.foe?.kind === "G" && this.level >= 2 && this.life <= 2))
     );
   }
   get request() {
-    return this.foe
-      ? this.armored || (this.enemyTime > 1.12 && !this.hit)
-        ? this.defend
-        : L.hit
-      : this.close?.kind === "C"
-        ? L.treasure
-        : this.goal;
+    if (this.foe) return this.armored || (this.enemyTime > 1.12 && !this.hit) ? this.defend : L.hit;
+    const kind = this.close?.kind;
+    if (kind === "H") return L.break;
+    if (kind === "V") return L.hit;
+    return kind === "C" ? L.treasure : this.goal;
   }
   constructor(level: number, red = false, flip = false) {
     this.level = level;
@@ -170,6 +196,11 @@ export class Vault {
           this.marks.push({ kind, x: i * tile, z: j * tile, done: false, index: j * this.width + i });
       }),
     );
+    for (const [col, row, dx, dz, kind] of supplies[level - 1]) {
+      const x = (flip ? this.width - 1 - col : col) * tile + (flip ? -dx : dx);
+      const z = row * tile + dz;
+      this.marks.push({ x, z, kind, index: this.index(x, z), done: false });
+    }
     this.start = this.marks.find((m) => m.kind === "S")!;
     this.exit = this.marks.find((m) => m.kind === "D")!;
     this.x = this.start.x;
@@ -192,7 +223,7 @@ export class Vault {
       for (const b of [-margin, margin]) if (!this.floor(x + a, z + b)) return false;
     return true;
   }
-  private visible(m: Point, from: Point = this) {
+  visible(m: Point, from: Point = this) {
     const n = Math.ceil(dist(m, from) * 3);
     for (let i = 1; i < n; i++)
       if (!this.floor(from.x + ((m.x - from.x) * i) / n, from.z + ((m.z - from.z) * i) / n)) return false;
@@ -245,13 +276,17 @@ export class Vault {
       // deliberately should never hit an enemy behind the pilgrim.
       if (Math.abs(wrap(heading(this, foe) - this.yaw)) > 1.2) return;
       if (this.armored) {
+        g.signal("armor");
         g.audio.fx("metal", 0.73);
         g.burst = { x: foe.x, y: 1.15, z: foe.z, color: 0x58daff, wood: false };
         g.shake = 0.08;
         if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
-      this.life--;
+      const damage = Math.min(this.life, this.blocked > 0 && this.riposte ? 2 : 1);
+      this.riposte = false;
+      this.life -= damage;
+      g.signal("hit", damage);
       this.foeHit = 0.24;
       g.burst = { x: foe.x, y: 1, z: foe.z, color: 0xffcc55, wood: false };
       g.freeze = 0.045;
@@ -273,6 +308,24 @@ export class Vault {
     this.target = [];
     this.picked = undefined;
     const k = item.kind;
+    if (breakable(item)) {
+      item.done = true;
+      g.burst = {
+        x: item.x,
+        y: 0.73,
+        z: item.z,
+        color: k === "H" ? 0xffbe51 : 0x73edff,
+        wood: true,
+        pottery: k === "V",
+      };
+      g.audio.fx(k === "H" ? "woodbig" : "shatter", 0.96, k === "H" ? -2 : 3);
+      g.freeze = 0.062;
+      g.shake = 0.15;
+      g.heal();
+      g.cue(L.nice);
+      this.cooldown = 0.67;
+      return;
+    }
     if (k === "D") {
       if (this.unlocked) this.leave(g);
       else {
@@ -289,6 +342,7 @@ export class Vault {
     if (k === "C") {
       g.bonus++;
       g.hp++;
+      g.signal("heart", 1);
       g.cue(L.nice);
       g.audio.fx("power");
     } else if ((!this.carrying && !this.delivered) || k !== this.destination) {
@@ -344,7 +398,7 @@ export class Vault {
     this.foe = m;
     this.life = this.max = m.kind === "B" ? 2 : m.kind === "G" ? 4 : 3;
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
-    this.hit = false;
+    this.hit = this.riposte = false;
     g.tilt = 0;
     g.cue(L.warning, true);
     g.audio.fx(m.kind === "B" ? "flap" : "growl", 0.61, 4);
@@ -357,13 +411,17 @@ export class Vault {
       m.x += (this.x - m.x) * step;
       m.z += (this.z - m.z) * step;
     }
-    if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
+    if (!g.aiming && this.steer <= 0)
+      this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
     if (d > 3.69 && m.kind !== "F") return;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (m.kind === "M" ? g.move === "jump" : g.guard || (m.kind === "B" && g.move === "jump")) {
+      if (g.guard || ((m.kind === "M" || m.kind === "B") && g.move === "jump")) {
         this.blocked = 2.14;
+        this.riposte = true;
+        g.signal("block");
+        this.foeHit = 0.28;
         g.burst = { x: m.x, y: 1.42, z: m.z, color: 0x77faff, wood: false };
         g.parry = 0.29;
         g.shake = 0.18;
@@ -442,6 +500,7 @@ export class Vault {
       const to = this.target[0],
         d = dist(this, to);
       const arrive = this.picked && this.target.length === 1 && dist(this, this.picked) < 2.92;
+      if (arrive && breakable(this.picked)) this.yaw = heading(this, this.picked!);
       if (arrive || d < 0.16) {
         this.target.shift();
         if (!this.target.length) {
@@ -470,13 +529,18 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    const d = (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
+    const d =
+      (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a
     // stationary tower around a corner, or walking into a creature's mesh.
     const can = (x: number, z: number) => {
       if (!this.fits(x, z)) return false;
+      for (const m of this.marks) {
+        if (m.done || !breakable(m) || Math.abs(m.x - x) > 1 || Math.abs(m.z - z) > 1) continue;
+        if (Math.hypot(m.x - x, m.z - z) < (m.kind === "H" ? 0.86 : 0.72)) return false;
+      }
       if (!focus) return true;
       const position = { x, z },
         next = dist(focus, position),
@@ -497,7 +561,7 @@ export class Vault {
       this.visited.add(cell);
       // Optional loot appears on the map only after the player spots its room.
       for (const item of this.marks) {
-        if (item.kind === "C" && dist(this, item) < tile * 2.6 && this.visible(item))
+        if ((item.kind === "C" || breakable(item)) && dist(this, item) < tile * 2.6 && this.visible(item))
           this.found.add(item.index);
       }
       g.changed++;

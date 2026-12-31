@@ -3,18 +3,94 @@ import { grotto } from "./grotto";
 import * as T from "three";
 import { type Art, Actor } from "./load";
 import type { Game } from "./game";
-import { tile, type Vault, type Mark } from "./vault";
+import { crate } from "./props";
+import { breakable, tile, type Vault, type Mark } from "./vault";
 import { Batch, glow, painted, pi, rng, shade, tau } from "./valley";
 
 const brass = 0xd9933a,
   gold = 0xffcf66;
+// A solid enamel heart on each breakable, distinct from the vocabulary seals.
+function supply(root: T.Group, trim: Batch, pot: boolean) {
+  const ground = shade(2.14, 1.85);
+  ground.position.y = 0.032;
+  root.add(ground);
+  if (pot) {
+    const shape = [
+      [0.31, 0],
+      [0.34, 0.09],
+      [0.3, 0.14],
+      [0.46, 0.39],
+      [0.53, 0.62],
+      [0.51, 0.78],
+      [0.45, 0.91],
+      [0.27, 1.05],
+      [0.26, 1.16],
+      [0.34, 1.21],
+      [0.34, 1.29],
+      [0.25, 1.29],
+      [0.22, 1.14],
+      [0.2, 1.05],
+    ];
+    const glaze = new T.Mesh(
+      new T.LatheGeometry(
+        shape.map(([x, y]) => new T.Vector2(x, y)),
+        24,
+      ),
+      new T.MeshPhongMaterial({ color: 0x14b8b8, emissive: 0x032e39, specular: 0xc6ffff, shininess: 32 }),
+    );
+    root.add(glaze);
+    trim.post(0, 1.08, 0, 0.23, 0.23, 0.03, 0x1b1320, 20, false);
+    for (const [y, r, width] of [
+      [0.08, 0.33, 0.046],
+      [0.34, 0.442, 0.019],
+      [0.91, 0.451, 0.028],
+      [0.97, 0.383, 0.018],
+      [1.15, 0.27, 0.03],
+      [1.26, 0.337, 0.045],
+    ]) {
+      trim.put(new T.TorusGeometry(r, width, 5, 24), 0, y, 0, gold, 0, 0, pi / 2);
+    }
+    for (const s of [-1, 1])
+      trim.put(new T.TorusGeometry(0.18, 0.043, 6, 16), s * 0.43, 1, 0, brass, s * 0.21);
+  } else {
+    root.add(crate(""));
+  }
+  const heart = new T.Shape();
+  heart.moveTo(0, -0.235);
+  heart.bezierCurveTo(-0.46, 0.06, -0.17, 0.34, 0, 0.153);
+  heart.bezierCurveTo(0.17, 0.34, 0.46, 0.06, 0, -0.235);
+  const z = pot ? 0.536 : 0.676;
+  for (const [size, offset, color] of [
+    [1.24, -0.048, 0x692332],
+    [1.15, 0, 0xffdf86],
+    [0.91, 0.04, 0xfe2443],
+  ]) {
+    const plate = new T.ExtrudeGeometry(heart, {
+      depth: 0.044,
+      bevelThickness: 0.011,
+      bevelSize: 0.011,
+      bevelSegments: 1,
+      curveSegments: 7,
+    });
+    trim.put(plate.scale(size, size, 1), 0, 0.64, z + offset, color, 0, 0, 0, false);
+  }
+  trim.put(new T.SphereGeometry(0.042, 7, 5), -0.112, 0.764, z + 0.095, 0xffeee1, 0, 0, 0, false);
+}
 function token(m: Mark, soft: T.Texture) {
   const root = new T.Group(),
     wood = new Batch(),
     metal = new Batch();
   const k = m.kind,
     red = k === "R";
-  if (k === "K" || red) {
+  if (breakable(m)) {
+    supply(root, metal, k === "V");
+    root.rotation.y = Math.atan2(Math.round(m.x / tile) * tile - m.x, Math.round(m.z / tile) * tile - m.z);
+    // Aim the entrance seals down the approach, away from the wall.
+    if (Math.abs(m.z / tile - Math.round(m.z / tile)) > 0.34)
+      root.rotation.y = -Math.sign(m.x / tile - Math.round(m.x / tile)) * 0.23;
+    if (Math.abs(m.x / tile - Math.round(m.x / tile)) > 0.34)
+      root.rotation.y = Math.sign(m.x / tile - Math.round(m.x / tile)) * (pi / 2 + 0.23);
+  } else if (k === "K" || red) {
     metal.put(new T.TorusGeometry(0.27, 0.077, 7, 28), 0, 0.46, 0, gold, 0, 0, 0, false);
     metal.post(0, -0.16, 0, 0.072, 0.068, 0.82, brass, 8, false);
     for (const y of [-0.24, -0.51]) metal.block(0.113, y, 0, 0.32, 0.115, 0.13, gold, 0, 0, false);
@@ -386,7 +462,8 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
     });
   const mist = new T.BufferGeometry(),
     points = [];
-  for (let i = 0; i < 4800; i++) points.push(rand() * v.width * tile, rand() * 5, rand() * v.map.length * tile);
+  for (let i = 0; i < 4800; i++)
+    points.push(rand() * v.width * tile, rand() * 5, rand() * v.map.length * tile);
   mist.setAttribute("position", new T.Float32BufferAttribute(points, 3));
   const specks = new T.Points(
     mist,
@@ -430,7 +507,7 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
           b.position.z = m.z - 1.52;
           b.position.y = v.unlocked ? Math.min(5.5, Math.max(0, 5.8 - v.cooldown * 3.3)) : 0;
         } else {
-          b.rotation.y = Math.atan2(v.x - m.x, v.z - m.z);
+          if (!breakable(m)) b.rotation.y = Math.atan2(v.x - m.x, v.z - m.z);
           if ("RK".includes(m.kind)) {
             b.position.y = 1.43 + 0.105 * Math.sin(t * 3);
             b.rotation.y += Math.sin(t * 2) * 0.35;

@@ -22,6 +22,7 @@ export type Phase =
   | "arrive"
   | "fight"
   | "stagger"
+  | "challenge"
   | "question"
   | "retry"
   | "finish"
@@ -49,8 +50,12 @@ export class Game {
   aiming = false;
   aimHold = 0;
   foundScroll = false;
+  private reviewed = false;
   get puzzle() {
-    return this.phase === "fetch" || this.phase === "riddle";
+    return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
+  }
+  get instruction() {
+    return this.phase === "challenge" ? L.listen : this.phase === "fetch" ? P.bring : P.quiz;
   }
   get task() {
     return this.pack.tasks[2 * ((this.vault?.level ?? 1) - 1)];
@@ -109,10 +114,32 @@ export class Game {
   private openingHits = 0;
   private strikeCanHit = false;
   private strikeTarget = false;
+  feedback?: { kind: "block" | "hit" | "armor" | "heart"; amount: number; at: number; id: number };
+  signal(kind: NonNullable<Game["feedback"]>["kind"], amount = 0) {
+    this.feedback = { kind, amount, at: this.time, id: ++this.changed };
+  }
+  heal() {
+    // A full heart bar can bank two extra hearts. Healing below full
+    // restores a missing heart instead of adding an empty slot.
+    if (this.hp >= this.skills.lives + this.bonus) {
+      if (this.bonus >= 2) {
+        this.signal("heart");
+        return false;
+      }
+      this.bonus++;
+    }
+    this.hp++;
+    this.signal("heart", 1);
+    this.audio.fx("power", 0.93);
+    return true;
+  }
   private blockStart = 0;
   private guarding = false;
   get guard() {
     return this.guarding;
+  }
+  get defending() {
+    return this.guard && (this.phase !== "fight" || this.blocks > 0);
   }
   set guard(value: boolean) {
     if (value === this.guarding) return;
@@ -172,9 +199,10 @@ export class Game {
   flash = 0;
   hurt = 0;
   unlocked = 0;
+  presenting = false;
   lock = 0;
   wrong = false;
-  burst?: { x: number; y: number; z: number; color: number; wood: boolean };
+  burst?: { x: number; y: number; z: number; color: number; wood: boolean; pottery?: boolean };
   changed = 0;
   readonly skills;
   readonly order = Array.from({ length: locks[0] }, (_, i) => i);
@@ -193,9 +221,20 @@ export class Game {
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
-    return ["arrive", "fight", "stagger", "question", "retry", "finish", "flee", "wake"].includes(this.phase);
+    return [
+      "arrive",
+      "fight",
+      "stagger",
+      "challenge",
+      "question",
+      "retry",
+      "finish",
+      "flee",
+      "wake",
+    ].includes(this.phase);
   }
   get clue() {
+    if (this.phase === "challenge") return this.pack.challenge!;
     if (this.puzzle) return this.pack.tasks[2 * (this.vault!.level - 1) + Number(this.phase === "riddle")];
     return this.pack.rounds[this.phase === "door" ? this.order[0] + boxZ.length : this.round];
   }
@@ -224,7 +263,7 @@ export class Game {
     if (this.phase === "question" || this.phase === "scroll") {
       this.audio.say(this.pack.scripture.verse);
     } else if (this.puzzle && !this.delay) {
-      this.audio.say(this.phase === "fetch" ? P.bring : P.quiz, false, this.clue.word.es);
+      this.audio.say(this.instruction, false, this.clue.word.es);
     } else
       this.audio.say(
         this.text,
@@ -234,6 +273,7 @@ export class Game {
   }
   private next(p: Phase, text = "") {
     this.phase = p;
+    this.feedback = undefined;
     this.attacking = this.aiming = false;
     this.aimHold = this.look = this.tilt = 0;
     this.queued = false;
@@ -310,7 +350,6 @@ export class Game {
     if (this.suspended || !this.moving || (this.move !== "slash" && this.motion > 0.11)) return;
     this.queued = false;
     if (this.phase === "vault") {
-      this.guard = false;
       const v = this.vault;
       const leap = v?.foe?.kind === "M" && !v.hit && v.enemyTime >= 1.08;
       this.action("jump", leap ? 2.56 - v.enemyTime : 0.82);
@@ -325,7 +364,6 @@ export class Game {
       return;
     }
     this.go = undefined;
-    this.guard = false;
     // A first-level learner can react as soon as the word is heard.
     if (
       this.phase === "fight" &&
@@ -373,7 +411,7 @@ export class Game {
   }
   private slashBox = -1;
   strike() {
-    if (!this.moving || this.suspended || this.delay > 0 || this.guard) return;
+    if (!this.moving || this.suspended || this.delay > 0 || (this.phase === "hunt" && this.lock > 0)) return;
     if (this.vault?.asleep && this.vault.asleep > 0) return;
     if (this.motion > 0) {
       if (this.move === "slash" && (this.battle || this.vault) && this.position > 0.21) this.queued = true;
@@ -455,16 +493,22 @@ export class Game {
       this.next("flee");
     } else if (this.phase === "fight") {
       if (Math.hypot(this.x - this.bx, this.z - this.bz) > 4.54) return;
-      const open = this.strikeCanHit && (this.attack === "rest" || this.counter > 0);
+      const open = this.counter > 0 || (this.strikeCanHit && this.attack === "rest");
       this.impact(this.bx, this.bz + 1.22, open ? 0xffc557 : 0x6cdfff, false, 1.69);
       this.audio.fx(open ? "thud" : "block", 1, -3);
+      if (!open) this.signal("armor");
       if (open) {
         this.recoil = 0.31;
         const riposte = this.counter > 0;
         this.counter = 0;
-        this.dragon = Math.max(0, this.dragon - (riposte ? 13 : 8.6) - this.outfit.gear("sword") * 0.46);
+        const damage = Math.min(this.dragon, (riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46);
+        this.dragon -= damage;
+        this.signal("hit", Math.ceil(damage));
         this.audio.fx("punch", 0.96, -4);
-        if (riposte) this.audio.fx("sparkle");
+        if (riposte) {
+          this.audio.fx("sparkle");
+          if (this.dragon > 0) this.cue(L.nice);
+        }
         this.bz -= 0.13;
         this.changed++;
         // The wyvern beats its wings and retreats after a three-hit combo.
@@ -486,11 +530,18 @@ export class Game {
     this.audio.fx("lock");
     this.lock = 0.45;
   }
-  ask(phase: "fetch" | "riddle") {
+  private lastTest() {
+    if (this.pack.challenge && !this.reviewed) this.ask("challenge");
+    else {
+      this.next("question", P.missing);
+      this.lock = 0.51;
+    }
+  }
+  ask(phase: "fetch" | "riddle" | "challenge") {
     this.dx = this.dz = 0;
     this.next(phase);
-    this.cue(phase === "fetch" ? P.bring : P.quiz, false, this.clue.word.es);
-    this.audio.fx(phase === "fetch" ? "creak" : "lock");
+    this.cue(this.instruction, false, this.clue.word.es);
+    this.audio.fx(phase === "fetch" ? "creak" : phase === "challenge" ? "gong" : "lock");
     this.lock = 0.38;
   }
   choose(i: number) {
@@ -526,7 +577,11 @@ export class Game {
     const i = this.picked;
     this.picked = this.miss = -1;
     this.changed++;
-    if (this.puzzle) {
+    if (this.phase === "challenge") {
+      if (this.wrong) this.clue.choices = mix(this.clue.choices);
+      else this.reviewed = true;
+      this.lastTest();
+    } else if (this.puzzle) {
       if (this.wrong) {
         const phase = this.phase === "fetch" ? "fetch" : "riddle";
         this.clue.choices = mix(this.clue.choices);
@@ -617,15 +672,15 @@ export class Game {
       if (avoid || this.steered) this.earnedOpening = true;
       return;
     }
-    if (this.guard && this.blocks > 0 && this.attack !== "bomb") {
+    if (this.defending) {
       this.earnedOpening = true;
       this.blocks--;
       this.parry = 0.28;
-      if (this.time - this.blockStart < 1.55) {
-        this.counter = 0.86;
-        this.cue(L.hit);
-        this.audio.fx("metal", 0.69, 4);
-      }
+      this.signal("block");
+      this.counter = 1.22;
+      this.duration = Math.max(this.duration, this.beat + this.counter);
+      this.cue(L.hit);
+      if (this.time - this.blockStart < 1.55) this.audio.fx("metal", 0.69, 4);
       this.audio.fx("block");
       this.impact(this.x, this.z - 0.7, 0x87ffff);
       this.changed++;
@@ -719,6 +774,7 @@ export class Game {
         this.gems.add(this.round);
         this.bonus++;
         this.hp++;
+        this.signal("heart", 1);
         this.audio.fx("power", 0.91);
         this.impact(this.x, this.z, 0x79faff);
         this.changed++;
@@ -756,10 +812,19 @@ export class Game {
     this.parry = Math.max(0, this.parry - dt);
     this.counter = Math.max(0, this.counter - dt);
     this.aimHold -= dt;
-    if (this.attacking && !this.motion && (this.vault?.foe || this.phase === "fight")) this.strike();
+    if (this.attacking && !this.guard && !this.motion && (this.vault?.foe || this.phase === "fight"))
+      this.strike();
+    if (this.feedback && this.time - this.feedback.at > 1.26) {
+      this.feedback = undefined;
+      this.changed++;
+    }
     this.time += dt;
     this.age += dt;
     this.lock -= dt;
+    if (this.presenting && this.lock < 0.14) {
+      this.presenting = false;
+      this.changed++;
+    }
     this.stepClock -= dt;
     this.shake = Math.max(0, this.shake - dt);
     this.flash = Math.max(0, this.flash - dt);
@@ -795,7 +860,8 @@ export class Game {
         }
         break;
       case "hunt":
-        if (this.delay <= 0 && this.age > 1.52 && this.text !== this.clue.word.es) this.cue(this.clue.word.es);
+        if (this.delay <= 0 && this.age > 1.52 && this.text !== this.clue.word.es)
+          this.cue(this.clue.word.es);
         break;
       case "arrive":
         this.z -= Math.min(dt * 2.21, Math.max(0, this.z + 3.82));
@@ -808,7 +874,8 @@ export class Game {
         break;
       case "fight": {
         this.bx += clamp(this.x - this.bx, -dt * 1.88, dt * 1.88);
-        const targetZ = this.attack === "tail" || this.attack === "bite" ? Math.min(-5.21, this.z - 3.34) : -8;
+        const targetZ =
+          this.attack === "tail" || this.attack === "bite" ? Math.min(-5.21, this.z - 3.34) : -8;
         this.bz += clamp(targetZ - this.bz, -dt * 2, dt * 2);
         const before = this.beat;
         this.beat += dt;
@@ -838,10 +905,7 @@ export class Game {
         }
         break;
       case "stagger":
-        if (this.age > 1.2) {
-          this.next("question", P.missing);
-          this.lock = 0.51;
-        }
+        if (this.age > 1.2) this.lastTest();
         break;
       case "retry":
         if (this.age > 2 && !this.audio.busy) {
