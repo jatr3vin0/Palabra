@@ -1,3 +1,4 @@
+import { missionCue } from "./courses";
 import type { Run } from "./run";
 
 // Same compact instrument in the real lesson and on the six-minute run.
@@ -37,6 +38,7 @@ export function readout(el: HTMLElement | null, s: Run) {
       label = "Sala " + (s.floorNo + 1) + "    ·    " + (s.hasKey ? "Busca la salida" : "Busca la llave");
       if (s.hasKey) mode = "power";
     }
+    if (!label || s.room?.plates?.length) label = missionCue(s);
     if (hit && s.id !== "carrera" && !s.fallTime) {
       mode = hit.kind;
       label =

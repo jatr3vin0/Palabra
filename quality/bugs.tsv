@@ -155,6 +155,12 @@ B264	W-rail	Late recall offered no playable steering	worlds-contract worlds-flig
 B265	W-drag	A held steering pointer interfered with opening a reward	worlds-flight	Release the drag on the result and open the earned chest by touch across two reloads.
 B266	Q-mac	The macOS runner could leave a detached child holding both pipes open	self-test-runner	Use the real child isolation check with the local Node runner.
 B277	W-compass	The decorative compass sent an upward thumb press to the bottom left corner	worlds-yoke H07	Press up then right and release, without blocking a direct drag.
+B279	W-variety	Several sports repeated the same action despite changes of backdrop	worlds worlds-views H07	Play all numbered routes and compare wave sequences, deliveries and distinct connected mazes.
+B280	W-walk	Steering early on a cliff bend put the runner over empty ground	worlds H07	Turn before the landing and verify support along the approach.
+B281	W-racing	The road offered little to steer for after passing the field	worlds H07	Reach an acceleration strip and compare gravel and clear tarmac.
+B282	W-extinguish	Crossing fire with an empty tank did nothing	worlds H07	Try contact with and without water on the same route.
+B283	W-sampling	The six-scene performance test left thirteen sports unplayed	worlds-tour H07	Require three more six-minute sets covering every sport exactly once.
+B284	Q-next	Replacing asset names in the offline upgrade fixture could exceed the test timeout on macOS	self-test-pages	Use literal byte substitutions without editing hard-linked originals.
 B278	Q-parts	The miniature checkout for independent reports was missing the macOS child monitor	independent-reports	Run both report shards and check their output before the corruption cases.
 B273	W-contact	Protected hits swallowed all feedback and some aircraft wings passed through projectiles	worlds-tour worlds-views H07	Strike all 18 worlds and test wing contact away from the fuselage.
 B274	W-maze	Four sluices made the explorer retrace the same short strip	worlds-tour worlds H07	Solve connected rooms by reading physical walls and verify every mission.

@@ -1,3 +1,5 @@
+import { features, lane, targetMesh } from "./courseArt";
+import { ford, signal } from "./courses";
 import * as T from "three";
 import { sceneryProp } from "./props";
 import { effects, forest, speedway, vault } from "./stages";
@@ -382,7 +384,14 @@ export class View {
       o.quaternion.copy(this.eye.quaternion);
       let pose: HeroPose | undefined;
       const inPlay = !s.duel.active;
-      if (inPlay && s.id === "selva") {
+      if (
+        inPlay &&
+        ["piedras", "aventura", "calle", "carriles"].includes(s.id) &&
+        (s.fallTime || s.y > 0.1)
+      ) {
+        pose = s.fallTime ? POSES.hurt : s.vy > 0 ? POSES.rise : s.vy < 0 ? POSES.fall : POSES.top;
+        if (s.fallTime) o.rotateZ(s.fallTime * 2.4);
+      } else if (inPlay && s.id === "selva") {
         if (s.fallTime) {
           pose = POSES.hurt;
           o.rotateZ(min(2.36, s.fallTime * 3.15));
@@ -728,8 +737,7 @@ export class View {
       "honda",
       "carriles",
     ].includes(id);
-    if (id === "comando")
-      for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
+    features(this);
     if (id === "calle") {
       const goalZ = s.island ? s.refuge : 1.25;
       this.ring(s.crossing, goalZ, 1.13, s.weak ? "ffcf32" : "f93856");
@@ -738,29 +746,23 @@ export class View {
     }
     if (id === "piedras") {
       this.put("stone", s.active ? s.from : x, s.active ? s.takeoff : z, 1, 0.09);
-      for (const sign of [-1, 1])
-        this.put("stone", limit(q.x + sign * 3.25, -5.5, 5.5), q.z + 0.5, 0.66, 0.02);
     }
-    if (["aventura", "piedras", "zona", "comando", "tunel", "defensor", "meteoros", "honda"].includes(id)) {
-      const kind =
-        id === "defensor"
-          ? s.carrying
-            ? "guard"
-            : "person"
-          : id === "piedras" || id === "aventura" || s.springboard
-            ? "stone"
-            : id === "zona" || id === "honda" || id === "comando"
-              ? "core"
-              : "gem";
-      this.ring(q.x, q.z, 1.09 + 0.1 * sin(t * 6), s.weak ? "ffcf32" : "f93856");
-      this.put(
-        kind,
-        q.x,
-        q.z,
-        kind === "stone" ? 1.1 : 0.82,
-        kind === "stone" ? 0.06 : 0.51,
-        kind === "gem" ? t * 2 : kind === "person" ? PI : 0,
-      );
+    if (
+      ["piedras", "zona", "comando", "tunel", "defensor", "meteoros", "honda"].includes(id) &&
+      !(id === "piedras" && s.pan)
+    ) {
+      const kind = targetMesh(this);
+      if (id !== "honda" && !(id === "zona" && s.task === 2 && !s.watch)) {
+        this.ring(q.x, q.z, 1.09 + 0.1 * sin(t * 6), s.weak ? "ffcf32" : "f93856");
+        this.put(
+          kind,
+          q.x,
+          q.z,
+          kind === "stone" ? 1.1 : 0.82,
+          kind === "stone" ? 0.06 : 0.51,
+          kind === "gem" ? t * 2 : kind === "person" ? PI : 0,
+        );
+      } else if (id === "zona") this.put("glow16cceb", q.x, q.z, 0.88, 0.11);
       if (id === "defensor" && s.lock > 0) this.ring(x, z, 1.55 - s.lock, "26ffce");
       if (id === "tunel") this.line(x, z, 0, 6, "34c5e3", 0.048);
       if (id === "honda") {
@@ -777,14 +779,25 @@ export class View {
       for (const b of foes) {
         if (marked === b) this.ring(b.x, b.z, 1.01 + 0.17 * sin(t * 5));
         if (b.z < -0.25 || b.kind < 0 || abs(b.x) > 5.8) continue;
+        if (id === "carriles") {
+          lane(this, b);
+          continue;
+        }
+        if (id === "calle") {
+          if ((s.task === 3 && abs(b.z - ford(s)) < 0.45) || (s.task === 1 && signal(s))) continue;
+          if (s.task === 2 && abs(b.z - s.refuge) < 0.4) {
+            this.put("railCar", b.x, b.z, 1, 0.56);
+            continue;
+          }
+        }
         const car = id === "calle",
-          pickup = id === "carriles" || id === "capsulas";
+          pickup = id === "capsulas";
         this.shadow(b.x, b.z, 0.68);
         this.put(
           car ? "driver" : id === "meteoros" ? "rock" : pickup ? (b.kind ? "gem" : "mine") : "foe",
           b.x,
           b.z,
-          car ? 0.82 : 0.67,
+          car ? 0.82 : id === "meteoros" && b.kind === 4 ? 0.32 : 0.67,
           0.58,
           car
             ? id === "calle"
@@ -852,9 +865,18 @@ export class View {
         this.line(sign * 4.74, 1, 0, 0.12, "ffc344", 0.18);
         this.line(sign * 4.74, 9.15, sign * 2.42, 10.25, "8c55fc", 0.2);
       }
+      if (s.task === 2) {
+        for (let j = 0; j < 5; j++) {
+          const dz = 8.95 - j * 1.26;
+          this.line(3.72, dz, 4.15, dz - 0.52, "37ffe0", 0.15);
+          this.line(4.56, dz, 4.15, dz - 0.52, "37ffe0", 0.15);
+        }
+      }
       for (let j = 0; j < s.pins; j++) {
         const p = s.bumper(j);
-        this.put("guard", p.x, p.z, 0.82, 0.23);
+        if (s.task === 1 && s.pinLights & (1 << j)) continue;
+        this.put(s.task === 1 ? "breakable" : s.task === 3 ? "switchPad" : "guard", p.x, p.z, 0.82, 0.23);
+        if (s.pinLights & (1 << j)) this.ring(p.x, p.z, 1.27, "30ffaf");
         if (s.magnet && s.litPin === j) {
           const tint = s.flipCue ? "42ffd8" : "ffbc3f";
           this.line(s.ball.x, s.ball.z, p.x, p.z, tint, 0.12);
@@ -897,7 +919,7 @@ export class View {
         : id === "selva"
           ? 1.17
           : human
-            ? 1.02
+            ? 1.22
             : id === "aviones" || id === "escuadron" || id === "zona"
               ? 0.85
               : 0.88;
@@ -924,7 +946,15 @@ export class View {
     }
     if (id === "defensor") {
       this.put("rotor", x, z, 1, 1.51, t * 33);
-      if (s.carrying) this.put("person", x, z + 0.69, 0.48, 0.45, PI);
+      if (s.carrying)
+        this.put(
+          s.task === 1 ? "waterTank" : s.task === 2 ? "freight" : "person",
+          x,
+          z + 0.79,
+          0.48,
+          0.45,
+          PI,
+        );
     }
     if (id === "escuadron")
       for (const a of [-1, 1]) this.put("hero", x + a * (s.shift ? 1.5 : 0.52), z + 0.52, 0.37, 0.61);

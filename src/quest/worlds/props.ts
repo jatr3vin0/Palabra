@@ -34,7 +34,106 @@ export function sceneryProp(k: string, n: number) {
         [0x086242, 0x1b9f54, 0x59bd21, 0x99dc24][i % 4],
       );
   };
-  if (k === "stand") {
+  if (k === "switchPad" || k === "plate" || k === "lift") {
+    const c = k === "switchPad" ? 0xf88927 : k === "plate" ? 0x05ebbd : 0x70d4ff;
+    b.tube(ink, 0, 0, 0, 0.68, 0.17);
+    b.tube(c, 0, 0.1, 0, 0.56, 0.09);
+    b.tube(ink, 0, 0.16, 0, 0.42, 0.06);
+    b.box(c, 0, 0.21, 0, 0.37, 0.08, 0.37, 0, 0.79);
+  } else if (k === "lily" || k === "cracked") {
+    const rock = k === "cracked";
+    b.tube(rock ? 0x522e32 : 0x006443, 0, 0, 0, 1.04, 0.21);
+    b.tube(rock ? 0xf58f5e : 0x76dd47, 0, 0.13, 0, 1, 0.09);
+    if (rock) {
+      for (const i of [-1, 1]) {
+        b.box(0x70172c, i * 0.24, 0.2, 0, 0.12, 0.04, 1.61, 0, i * 0.69);
+        b.box(0xffdfb3, i * 0.32, 0.21, 0, 0.04, 0.04, 1.55, 0, i * 0.69);
+      }
+    } else {
+      for (let i = 0; i < 6; i++) leaf(0, 0.2, 0, i * 1.03, 0.89, 0.22, 0x29aa6c);
+      for (let i = 0; i < 7; i++) leaf(0.46, 0.25, -0.31, i * 0.88, 0.35, 0.13, 0xff6793);
+      b.piece(gold, 0.46, 0.35, -0.31, 0.21, 0.18, 0.21);
+    }
+  } else if (k === "timber" || k === "raft" || k === "plank") {
+    const n = k === "raft" ? 5 : 1;
+    for (let i = 0; i < n; i++) {
+      const z = (i - (n - 1) / 2) * 0.38;
+      if (k === "plank") {
+        b.box(0x784235, 0, 0.02, 0, 2.96, 0.3, 0.61);
+        b.box(0xe3a359, 0, 0.19, 0, 2.98, 0.06, 0.62);
+      } else {
+        b.tube(i % 2 ? 0x814123 : 0xc06731, 0, 0, z, 0.23, 2.82, 1, 0, PI / 2);
+        for (const a of [-1, 1]) b.tube(0xffd78b, 1.43 * a, 0, z, 0.19, 0.04, 1, 0, PI / 2);
+      }
+      for (const a of [-1, 1]) b.box(k === "plank" ? ink : gold, 0.98 * a, 0.22, z, 0.12, 0.09, 0.41);
+    }
+  } else if (k === "post") {
+    b.tube(0xf7e6ca, 0, 0.33, 0, 0.077, 1.45);
+    b.box(0xfa4a47, 0, 0.78, 0, 0.44, 0.41, 0.15);
+    b.box(shine, 0, 0.75, 0, 0.47, 0.12, 0.17);
+    b.piece(ink, 0, -0.05, 0, 0.27, 0.23, 0.27);
+  } else if (k === "drop") {
+    b.piece(0x167de7, 0, 0, 0, 0.62, 0.68, 0.62);
+    b.tube(0x35cbff, 0, 0.42, 0, 0.54, 0.92, 0.04);
+    b.piece(0xedfcff, -0.21, 0.25, 0.45, 0.15, 0.22, 0.16);
+  } else if (k === "waterTank" || k === "freight") {
+    b.box(k === "freight" ? 0xcc6326 : 0x109df4, 0, 0, 0, 1, 0.86, 1);
+    for (const a of [-1, 1]) {
+      b.box(ink, a * 0.33, 0, 0, 0.11, 0.91, 1.05);
+      b.box(shine, 0, 0.35 * a, 0, 1.08, 0.1, 1.06);
+    }
+    b.box(gold, 0, 0, 0.53, 0.28, 0.26, 0.05);
+  } else if (k === "flame") {
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * 0.21;
+      b.tube(0xf53815, x, 0, 0.16 * sin(i * 4), 0.37, 2 - 0.5 * abs(i - 2), 0.02, 0, -0.31 * sin(i));
+      b.piece(gold, x, -0.22, 0.31, 0.21, 0.53, 0.22);
+    }
+  } else if (k === "parachute") {
+    for (let i = -2; i <= 2; i++) {
+      b.oval(i % 2 ? 0xff5c44 : 0xfff9d9, i * 0.35, 1.02 - 0.08 * i * i, 0, 0.29, 0.32, 0.44);
+    }
+    for (const a of [-1, 1]) b.tube(shine, 0.37 * a, 0.4, 0, 0.032, 1.02, 1, 0, -a * 0.89);
+  } else if (k === "turret" || k === "sub") {
+    if (k === "sub") {
+      b.oval(0x20355b, 0, 0, 0, 0.58, 0.44, 1.37);
+      b.box(0xfe7635, 0, 0.17, 0, 1.08, 0.13, 1.56);
+      b.box(0x049bca, 0, 0.49, 0, 0.59, 0.67, 0.72);
+      b.box(gold, 0, 0.78, 0, 0.52, 0.14, 0.61);
+      b.box(0xff6453, 0, 0, -0.96, 1.55, 0.14, 0.36);
+    } else {
+      for (const a of [-1, 1]) b.box(ink, a * 0.56, -0.12, 0, 0.28, 0.41, 1.5);
+      b.box(0xa22a45, 0, 0, 0, 1.19, 0.43, 1.35);
+      b.tube(0xf2483b, 0, 0.37, 0, 0.52, 0.4, 0.81);
+      b.tube(ink, 0, 0.46, 0.56, 0.15, 0.94, 1, 1.57);
+      b.box(gold, 0, 0.59, 0, 0.36, 0.08, 0.33);
+    }
+  } else if (k === "lighthouse") {
+    b.tube(ink, 0, 0, 0, 0.91, 0.3, 0.83);
+    for (let i = 0; i < 4; i++)
+      b.tube(i % 2 ? 0xe33833 : 0xf9e8ce, 0, 0.26 + i * 0.33, 0, 0.65 - i * 0.065, 0.35, 0.9);
+    b.tube(ink, 0, 1.51, 0, 0.56, 0.18);
+    b.tube(shine, 0, 1.81, 0, 0.39, 0.42);
+    b.tube(0xec3522, 0, 2.16, 0, 0.58, 0.37, 0.12);
+  } else if (k === "railCar") {
+    b.box(0x133657, 0, 0, 0, 4.7, 0.71, 1.19);
+    b.box(0xf44639, 0, 0.42, 0, 4.63, 0.47, 1.22);
+    b.box(0xf8d9a5, 0, 0.73, 0, 4.68, 0.15, 1.16);
+    for (let i = -3; i <= 3; i++) b.box(0x62cdeb, i * 0.59, 0.28, 0.03, 0.42, 0.31, 1.24);
+    for (const a of [-1, 1]) b.box(shine, 2.34 * a, 0.21, 0, 0.13, 0.34, 0.88);
+  } else if (k === "bunker" || k === "breakable") {
+    const c = k === "bunker" ? 0x457997 : 0xff6334;
+    b.box(ink, 0, 0, 0, 1.94, 0.66, 0.66);
+    for (const a of [-1, 0, 1]) {
+      b.box(c, 0.62 * a, 0.17, 0, 0.54, 0.69, 0.69);
+      b.box(shine, 0.62 * a, 0.19, 0.37, 0.16, 0.44, 0.05, 0, 0, -0.53);
+    }
+  } else if (k === "spire") {
+    b.tube(0x68365c, 0, 0.08, 0, 0.68, 1, 0.86);
+    b.tube(0xffaf67, 0, 0.53, 0, 0.68, 0.26);
+    for (let i = 0; i < 7; i++)
+      b.box(0xb3564b, 0.57 * cos(i * 0.9), 0.78, 0.57 * sin(i * 0.9), 0.33, 0.37, 0.31);
+  } else if (k === "stand") {
     // Stepped grandstand with a sun canopy and team pennants.
     b.box(ink, 0, 0, 0, 1.92, 0.38, 3.6);
     for (let i = 0; i < 4; i++) {

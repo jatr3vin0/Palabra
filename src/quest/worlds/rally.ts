@@ -19,12 +19,26 @@ export function grid(s: Run) {
     s.foes.push({ x: line[lane], z: s.z - ahead * 0.33, vx: ahead, vz: 6, t: 0, kind: i });
   }
 }
+// Strips and loose gravel are fixed in road metres. Their location cannot
+// jump at a change of wave or when the camera follows a skid.
+export function strip(s: Run, distance = s.distance) {
+  const interval = 78 + 4 * (s.map.level % 4);
+  const i = Math.floor(distance / interval) + 1;
+  const at = i * interval;
+  if (at >= s.finish - 24 || at - distance > 33) return null;
+  const route = (s.map.level + s.stage * 2) % 3;
+  const lane = (route + i * (1 + (s.map.level % 2)) + Math.floor(i / 3) + 1) % 3;
+  const gravel = s.map.level >= 3 && i % 3 === 0;
+  return { at, x: line[lane], gravel, z: s.z - (at - distance) * 0.33 };
+}
 export function passingLane(s: Run) {
   // Pick space that will still be open when we draw level.
   let best = -Infinity,
     lane = 0;
+  const zone = strip(s);
   for (const x of line) {
     let safety = -0.24 * abs(x - s.x);
+    if (zone && zone.x === x) safety += zone.gravel ? -4 : 3;
     for (const b of s.foes)
       if (abs(b.x - x) < 1.64 && b.z < s.z + 1.45) {
         safety -= max(0, 13 - (s.z - b.z));
@@ -69,6 +83,22 @@ export function race(s: Run, dt: number, u: Input, tap: boolean, dx: number) {
   s.distance += s.speed * dt;
   s.travel += s.speed * dt;
   s.z = 10.68 - s.speed * 0.118;
+  const zone = strip(s, previous);
+  if (zone && zone.at <= s.distance && abs(s.x - zone.x) < 1.28) {
+    if (zone.gravel) {
+      s.speed *= 0.79;
+      s.boost = 0;
+      s.skid = 0.42;
+      s.spin = sign(s.x - zone.x) || 1;
+      s.blast(s.x, s.z, "chip");
+      s.event("ouch");
+    } else {
+      s.boostPads++;
+      s.boost = max(s.boost, 2.15);
+      s.event("power");
+      s.impact(s.x, s.z, 5);
+    }
+  }
   let rank = 1;
   for (const b of s.foes) {
     const k = b.kind;

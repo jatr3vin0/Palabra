@@ -11,10 +11,14 @@ import { readout } from "./readout";
 import { Track } from "./Yoke";
 import { View } from "./view";
 import type { Deal } from "./checkpoint";
-import { AutoPilot, Sample, tour, legMs, prompts, radioMs, type Row } from "./tour";
+import { AutoPilot, Sample, tours, legMs, prompts, radioMs, type Row } from "./tour";
 import "./phone-test.css";
 
-const book = "palabra.phone-test.1";
+const requested = Number(new URLSearchParams(location.search).get("serie"));
+const series = Number.isInteger(requested) && requested > 0 && requested < tours.length ? requested : 0;
+const tour = tours[series];
+const checkTurns = tour[0][0] === "aviones";
+const book = "palabra.phone-test.1" + (series ? "." + series : "");
 const look = {
   who: "girl" as const,
   skin: SKINS[1],
@@ -55,7 +59,9 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
   const pad = useRef<HTMLDivElement>(null),
     action = useRef<HTMLDivElement>(null);
   const [radio, setRadio] = useState<{ view: View; deal: Deal }>();
-  const [, level, label] = tour[index];
+  const [id, level, label] = tour[index];
+  const compass = ["laberinto", "comando", "defensor", "meteoros", "neon"].includes(id);
+  const slider = compass || ["aviones", "carrera", "carriles", "aventura", "escuadron", "zona"].includes(id);
   useEffect(() => {
     const el = canvas.current!,
       log = new Sample();
@@ -147,7 +153,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
           }
           if (pilot.run.ended) {
             const event = pilot.run.event;
-            pilot = new AutoPilot(index);
+            pilot = new AutoPilot(index, tour);
             view.run = pilot.run;
             pilot.run.event = event;
             log.restarts++;
@@ -159,7 +165,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
             if (pad.current) {
               const x = pilot.axis;
               pad.current.style.setProperty("--travel", (x * 68).toFixed(1) + "%");
-              if (index === 4) pad.current.style.setProperty("--rise", (pilot.depth * 68).toFixed(1) + "%");
+              if (compass) pad.current.style.setProperty("--rise", (pilot.depth * 68).toFixed(1) + "%");
               pad.current.dataset.turn = Math.abs(x) < 0.04 ? "" : x < 0 ? "left" : "right";
             }
             if (action.current) action.current.dataset.ready = String(pilot.action);
@@ -181,7 +187,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
     window.addEventListener("pageshow", resume);
     document.addEventListener("visibilitychange", visibility);
     try {
-      pilot = new AutoPilot(index);
+      pilot = new AutoPilot(index, tour);
       pilot.run.event = (name) => sfx(name, { vol: 0.35 });
       view = new View(el, pilot.run);
       view.dress = (c, t, m, f, p) => drawPilot(c, t, m, f, look, p);
@@ -220,12 +226,16 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
       {!radio && (
         <>
           <span ref={gauge} className="wReadout" />
-          {index === 0 || index === 2 || index === 4 || index === 5 ? (
-            <div ref={pad} id="yoke" data-compass={index === 4 || undefined}>
-              <Track compass={index === 4} />
+          {slider ? (
+            <div ref={pad} id="yoke" data-compass={compass || undefined}>
+              <Track compass={compass} />
             </div>
           ) : (
-            index === 1 && <div className="wGrip">⇆</div>
+            ["flipper", "tunel", "calle", "capsulas"].includes(id) && (
+              <div className="wGrip">
+                {id === "capsulas" ? "↕" : id === "tunel" ? "⟳" : id === "calle" ? "✥" : "⇆"}
+              </div>
+            )
           )}
           <div className="wAction" ref={action}>
             ↑
@@ -241,7 +251,9 @@ function Results({ rows, again }: { rows: Row[]; again: () => void }) {
   const total = (k: "missing" | "pauses" | "restarts" | "prompts" | "radioSlow") =>
     rows.reduce((n, r) => n + r[k], 0);
   const os = navigator.userAgent.match(/OS ([0-9_]+)/)?.[1]?.replace(/_/g, ".");
-  const alerts = rows.filter((r, i) => r.issue || r.missing || (i === 0 && r.turns !== 3)).length;
+  const alerts = rows.filter(
+    (r, i) => r.issue || r.missing || (checkTurns && i === 0 && r.turns !== 3),
+  ).length;
   return (
     <div className="testCard testResults" data-report>
       <h1>{alerts ? "Test ended · " + alerts + " flagged" : "Test complete"}</h1>
@@ -278,7 +290,8 @@ function Results({ rows, again }: { rows: Row[]; again: () => void }) {
           {total("radioSlow")} &gt;50
         </strong>
         <span>
-          Auto turns {rows[0].turns}/3 · Pauses {total("pauses")} · Restarts {total("restarts")}
+          {checkTurns ? "Auto turns " + rows[0].turns + "/3" : "Set " + series + "/3"} · Pauses{" "}
+          {total("pauses")} · Restarts {total("restarts")}
         </span>
         <span>
           Missing art {total("missing")} · {os ? "iOS " + os : "Web"} · {innerWidth}×{innerHeight} @
@@ -348,8 +361,12 @@ export default function PhoneTest() {
       ) : (
         <div className="testCard">
           <small>PALABRA &nbsp; / &nbsp; 3D</small>
-          <h1>Phone test</h1>
-          <p>Six one-minute scenes with Spanish, from takeoff to the last boss.</p>
+          <h1>Phone test{series ? " · " + series + "/3" : ""}</h1>
+          <p>
+            {series
+              ? tour.map(([, n, title]) => title + " " + n).join(" · ")
+              : "Six one-minute scenes with Spanish, from takeoff to the last boss."}
+          </p>
           <div className="testStats">
             <strong>The game plays itself.</strong>
             <span>Keep this page open and the screen awake. If it dims, tap the timer.</span>

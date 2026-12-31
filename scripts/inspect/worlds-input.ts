@@ -1,3 +1,5 @@
+import { ferry, signal, nextRelay, bay, pass, cover, slingReady } from "../../src/quest/worlds/courses";
+import { strip } from "../../src/quest/worlds/rally";
 import { Run, idle } from "../../src/quest/worlds/run";
 export function drive(s: Run) {
   if (s.duel.active) {
@@ -10,7 +12,7 @@ export function drive(s: Run) {
       fire: g.action && g.inside && g.open,
     };
   }
-  const { id, x, z, target: q, t, foes } = s;
+  const { id, x, z, target: q, foes } = s;
   const u = idle();
   u.aim = true;
   u.x = q.x;
@@ -26,15 +28,23 @@ export function drive(s: Run) {
       u.x = s.dogfight && s.rule === 11 && s.heat > 0.42 ? s.safeX : s.boss ? s.weakX : (ahead?.x ?? s.lane);
       u.z = 10.7;
       fire = id === "aviones" && s.cool === 0;
+      if (s.rescue.kind >= 0 && !s.boss) {
+        u.x = s.rescue.x;
+        if (id === "escuadron")
+          fire = s.shift !== (s.task === 0 || s.task === 3 || (s.task === 2 && s.rescue.vx > 0));
+        else if (s.task === 3 && s.rescue.z > 5.5) u.x = s.rescue.x > 0 ? -3 : 3;
+      }
       break;
     }
-    case "carrera":
+    case "carrera": {
+      const band = strip(s);
       // Read traffic in the three lanes. A car jammed against the rail no longer earns passes.
       u.x = [-3.12, 0, 3.12]
         .map((lane) => ({
           lane,
           score:
             Math.abs(lane - x) * 0.24 +
+            (band && Math.abs(band.x - lane) < 1 ? (band.gravel ? 4 : -3) : 0) +
             foes.reduce(
               (sum, b) =>
                 sum + (Math.abs(lane - b.x) < 1.64 && b.z < z + 1.5 ? Math.max(0, 14 - (z - b.z)) : 0),
@@ -44,26 +54,33 @@ export function drive(s: Run) {
         .sort((a, b) => a.score - b.score)[0].lane;
       u.fire = true;
       break;
-    case "carriles":
-      u.x = foes.find((b) => b.z < 10)?.x ?? 0;
-      fire = foes.some((b) => b.z > 7.6 && b.z < 9);
+    }
+    case "carriles": {
+      const f = foes.find((b) => b.kind >= 0 && b.z < 10);
+      u.x = f?.x ?? 0;
+      fire = !!f && f.kind === 2 && f.z > z - f.vz * s.difficulty * 0.68 && !s.y;
       break;
+    }
     case "defensor":
     case "tunel":
-      u.fire = true;
+      u.fire = id === "defensor" || s.task === 0 || s.task === 2 || !!s.lock;
       break;
     case "calle": {
       u.aim = false;
       u.x = Math.abs(s.crossing - x) > 1 ? Math.sign(s.crossing - x) : 0;
-      const blocked = foes.some(
-        (b) => Math.abs(b.z - z + 1.6) < 0.6 && Math.abs(b.x + b.vx * 0.16 - x) < 1.43,
-      );
+      const raft = s.task === 3 && Math.abs(s.refuge + 3.2 - z) < 0.48;
+      const blocked = raft
+        ? Math.abs(ferry(s) - x) > 1.28
+        : s.task === 1
+          ? !signal(s)
+          : foes.some((b) => Math.abs(b.z - z + 1.6) < 0.6 && Math.abs(b.x + b.vx * 0.16 - x) < 1.43);
       u.z = blocked || u.x ? 0 : -1;
       break;
     }
-    case "aventura":
-      fire = q.z > 7.92 && q.z < 9;
+    case "aventura": {
+      fire = (s.task === 0 || s.task === 3) && z - q.z < s.platformSpeed * 0.69 && !s.y;
       break;
+    }
     case "laberinto": {
       // Solve from visible barriers independently of the in-game hint.
       const r = s.room!,
@@ -106,26 +123,49 @@ export function drive(s: Run) {
     case "piedras":
       fire = !s.active;
       break;
-    case "honda":
-      fire = true;
+    case "honda": {
+      if (s.task === 1) u.z += 1.26;
+      if (s.task === 2) u.x += q.x > 0 ? -1.35 : 1.35;
+      fire = slingReady(s);
       break;
+    }
     case "meteoros":
+      u.fire = (s.task === 3 || s.carrying) && Math.hypot(x - q.x, z - q.z) < 1.08;
       u.x = q.x - s.vx * 0.39;
       u.z = q.z - s.vz * 0.39;
       break;
-    case "neon":
-      u.x = Math.cos(t);
-      u.z = 6 + Math.sin(t);
-      u.fire = true;
+    case "neon": {
+      const f = foes.slice().sort((a, b) => Math.hypot(x - a.x, z - a.z) - Math.hypot(x - b.x, z - b.z))[0];
+      if (s.task === 0) {
+        u.x = f?.x ?? 0;
+        u.z = f?.z ?? 6;
+        fire = !!f && Math.hypot(x - u.x, z - u.z) < 2.64;
+      } else {
+        const p = nextRelay(s);
+        u.x = p.x;
+        u.z = p.z;
+        u.fire = s.task === 2;
+        fire = s.task === 1 && s.carrying;
+      }
       break;
-    case "capsulas":
-      u.z = foes.find((b) => b.x > -3.45)?.z ?? 6;
-      fire = foes.some((b) => b.x > -1.8 && b.x < 0.5);
+    }
+    case "capsulas": {
+      const f = foes.find((b) => b.x > -3.45);
+      u.z = s.carrying ? bay(s) : (f?.z ?? 6);
+      fire = !!f && !f.kind && !s.carrying && f.x < 0.25;
       break;
-    case "comando":
+    }
+    case "comando": {
       u.z = 7;
       u.fire = true;
+      if (s.task === 3 && !s.lock) {
+        u.x = cover(s);
+        u.z = 10;
+        u.fire = false;
+      }
+      if (s.task === 2 && !s.carrying) Object.assign(u, pass(s));
       break;
+    }
     case "zona":
       u.z = q.z + 4.5;
       u.fire = true;

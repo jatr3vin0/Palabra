@@ -2,13 +2,27 @@
 
 [All 270 missions, controls, challenges, quotas and attacks in this build](WORLDS-LEVELS.md)
 
+## Checking the full campaign
+
+The [field guide](WORLDS-LEVELS.md) lists the order of play in every mission. The 15 sports outside Race, Maze and Jungle rotate four tasks each. A task may be a second objective during a wave, such as rescuing a falling pilot during a patrol. A flight guardian takes priority over rescue tasks. The helper text follows the task and the contents of the sling or hold. The shared environment, Spanish lesson, guardian timing and rewards remain.
+
+The controls test completes every mission. It compares maze connections on room entry, checks for actual keys and exits and replays a winning input sequence against both adjacent levels. The result says whether those exact actions transfer. Judge pacing and readability by hand.
+
 ## Three courses to try by hand
 
 * In `?mundos=selva&level=4`, wait for the forward swing and tap when the action turns green. Try jumping early. Watch where the child lands and where the next attempt starts.
 * In `?mundos=carrera&level=7`, hold the accelerator, steer into open space, then follow the green markers. The instruments show place, speed and metres left. Try a bumper hit and a clean pass on the same circuit.
-* In `?mundos=laberinto&level=8`, drag around the walls to the key, then find the gate. Tap to dash past a sentry. Each unlocked room has a new layout.
+* In `?mundos=laberinto&level=8`, step on any marked switches and drag around the walls to the key, then find the gate. Tap to dash past a sentry. Each unlocked room has a new layout.
 
 ## Six-minute phone test
+
+Keep the original six-scene run for comparing frame rates. For a full tour, open each set separately. Each takes six minutes, and the three reports resume independently on the same tab. Each set plays one minute from each game with test words. Use the mission selector for the complete lesson and finish screen.
+
+* `?prueba=6&serie=1` plays Flight, Race, Runner, Rescue, Tunnel and Street.
+* `?prueba=6&serie=2` plays Cliffs, Maze, Stones, Sling, Squad and Rocks.
+* `?prueba=6&serie=3` plays Neon, Pods, Cover, Sonar, Pinball and Jungle.
+
+The following instructions describe the original run.
 
 A driving mistake and an early jump are intentional. Look for the speed drop, recovery, fall and return to the last perch. A good frame rate alone says nothing about whether an impact was clear.
 
@@ -22,7 +36,7 @@ For a real thumb check, open `?mundos=aviones&level=7&fps=1`. Press the right en
 
 Open `?mundos=all&fps=1` for all 18 campaigns or use the 3D button beside an unlocked game at a stop. The campaign selector has 15 missions. The short version at the stop retains its original ten so existing progress and short practice sessions remain available. Campaign stars live on the current player's profile. Both entrances select the first missing campaign star, even with ten old short-game wins. A station entrance can count its next unbeaten level toward that stop once. Leaving that selector returns to the same stop, respecting its locks. A direct practice link does not advance a stop.
 
-The tables below are the design brief. The field guide above gives the shipped controls. The sling fires on tap, the pressure jump uses an approaching platform, and four radio layouts present the existing lesson choices. Gameplay rewards are shared across the sports. Shield restores armor, lightning extends power, and later picture recalls give a boost without another vocabulary score. No new speech, recordings, purchased art or external accounts.
+The tables below are the design brief. The field guide above gives the shipped controls. The sling fires on tap, the cliff trail uses guardrails, gaps and low crossings, and four radio layouts present the existing lesson choices. Gameplay rewards are shared across the sports. Shield restores armor, lightning extends power, and later picture recalls give a boost without another vocabulary score. No new speech, recordings, purchased art or external accounts.
 
 ## What must change
 

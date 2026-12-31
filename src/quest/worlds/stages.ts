@@ -1,3 +1,4 @@
+import { strip } from "./rally";
 import type { View } from "./view";
 import { center, sentry } from "./labyrinth";
 import { obstacle, perch, windowStart } from "./jungle";
@@ -46,7 +47,13 @@ export function vault(v: View) {
   const end = center(r, r.exit);
   if (!s.hasKey) {
     v.put("arch", end.x, end.z, 0.83, 0.34);
-    v.put("key", s.target.x, s.target.z, 0.94, 0.5 + 0.14 * sin(s.t * 3), -0.71 + 0.2 * sin(s.t * 3));
+    const location = center(r, r.key);
+    for (const i of r.plates ?? []) {
+      const p = center(r, i);
+      v.put("switchPad", p.x, p.z, 0.79, 0.18);
+    }
+    if (r.plates?.length) v.put("arch", location.x, location.z, 0.65, 0.39);
+    v.put("key", location.x, location.z, 0.94, 0.5 + 0.14 * sin(s.t * 3), -0.71 + 0.2 * sin(s.t * 3));
   } else {
     for (let j = 0; j < 3; j++) v.ring(end.x, end.z, 0.22 + (0.54 * ((j + s.t * 1.8) % 3)) / 3, "1ffada");
     v.put("gem", end.x, end.z, 0.53, 0.5, s.t * 2);
@@ -156,6 +163,23 @@ export function speedway(v: View) {
       }
       if (i % 4 === 1) v.put("apex", 5.48 * a, z, 0.93 * v.roadScale(z), 0.17, (a * PI) / 2);
     }
+  }
+  const zone = strip(s);
+  if (zone) {
+    const { x, z, gravel } = zone;
+    if (gravel) {
+      for (let i = 0; i < 5; i++) {
+        const dz = z + (i - 2) * 0.39;
+        v.line(x - 1.14, dz, x + 1.14, dz, i % 2 ? "ac5634" : "d68c3f", 0.48);
+      }
+      for (let i = 0; i < 9; i++)
+        v.put("rock", x + ((i % 3) - 1) * 0.76 + 0.14 * sin(i), z + 0.65 * cos(i * 4), 0.16, 0.16);
+    }
+    for (let i = 0; i < 3; i++)
+      for (const d of [-1, 1]) {
+        const dz = z + (i - 1) * 0.62;
+        v.line(x + d * 1.07, dz + 0.4, x, dz - 0.14, gravel ? "ffe192" : "24ffcd", 0.24);
+      }
   }
   const left = (s.finish - s.distance) * 0.33;
   if (left < 11) v.put("flag", 0, s.z - left, v.roadScale(s.z - left), 0.08);

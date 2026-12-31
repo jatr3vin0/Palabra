@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { AutoPilot, Sample, legMs, tour, radioMs, prompts } from "../../src/quest/worlds/tour";
+import { AutoPilot, Sample, legMs, tours, tour, radioMs, prompts } from "../../src/quest/worlds/tour";
 assert.equal(legMs * tour.length, 360000);
 assert(prompts[prompts.length - 1] + radioMs < legMs);
 const sample = new Sample();
@@ -36,6 +36,24 @@ for (let i = 0; i < tour.length; i++) {
 // Check both the effect and game state, including during spawn protection.
 import { Run, idle, body } from "../../src/quest/worlds/run";
 import { ids } from "../../src/quest/worlds/chart";
+const series = tours.slice(1);
+assert.deepEqual(
+  series
+    .flat()
+    .map(([id]) => id)
+    .sort(),
+  [...ids].sort(),
+);
+for (const route of series) {
+  assert.equal(legMs * route.length, 360000);
+  for (let i = 0; i < route.length; i++) {
+    const p = new AutoPilot(i, route);
+    assert.equal(p.run.id, route[i][0]);
+    assert.equal(p.run.map.level, route[i][1]);
+    for (let j = 0; j < (legMs - radioMs * prompts.length) * 0.06; j++) p.step();
+    assert(!p.run.ended && p.run.total > 0 && Number.isFinite(p.run.x + p.run.z), "stuck on " + p.run.id);
+  }
+}
 const missing: string[] = [];
 for (const id of ids) {
   const s = new Run(id, 3);

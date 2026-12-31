@@ -5,6 +5,8 @@
 
 ---
 
+**31 Dec 2026, full campaign replay on codex-worlds-3d.** [The 270-mission guide](WORLDS-LEVELS.md) lists wave orders, opening maze rooms, race features and jungle approaches. The other fifteen sports now rotate four tasks each. Some maze rooms require switches before the key from mission 4 onward. The race adds speed strips and loose gravel. The controls run at 30 Hz completed all 270 and saw 327 distinct room layouts with seed 184721. Neither seed produced a neighbouring replay win. Browser controls are automated. The family's earlier phone numbers predate this version. H07 still needs a physical playthrough. The original six-minute test remains available, and [three separate test sets](WORLDS.md) sample all 18 sports. Keep these changes on preview.
+
 **31 Dec 2026, steering follow-up.** On codex-worlds-3d the maze, helicopter, command, meteor and neon controls now have a two-axis thumbstick alongside direct dragging. The maze thumb test presses up, turns and lets go. The small quality runner fixture now copies the macOS process monitor it loads. See B277–B278.
 
 **31 Dec 2026, hands-on 3D review on codex-worlds-3d.** The family's original iPhone 7 run at 375 × 548 recorded 29.7–30 FPS and zero restarts. The photos exposed silent impacts, scenery in traffic, a short maze and a stationary runner. B273–B276 cover the replacement. Race five persistent rivals to a podium, cross a scrolling canopy by vine, log and spring leaf, and unlock connected rooms. Hits, blocks and misses have distinct feedback. The phone test now includes a driving error and a missed jump. See H07 for the physical replay still needed on this build. This is a separate preview.

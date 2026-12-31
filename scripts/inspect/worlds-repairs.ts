@@ -6,7 +6,9 @@ import { drive } from "./worlds-input";
 
 // Hit the actual cue and lift the finger before contact. A one-frame
 // paddle animation by itself says nothing about returning the ball.
+import { checkPlay } from "./worlds-play";
 export function checkRepairs() {
+  checkPlay();
   const failures: string[] = [];
   for (const hz of [20, 30, 60, 120])
     for (const gentle of [true, false])

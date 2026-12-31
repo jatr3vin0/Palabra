@@ -10,6 +10,7 @@ export type Room = {
   start: number;
   key: number;
   exit: number;
+  plates?: number[];
   coins: { x: number; z: number }[];
   traps: { a: number; b: number; cool: number }[];
 };
@@ -88,7 +89,18 @@ export function buildRoom(s: Run) {
   };
   room.key = far(start, start);
   room.exit = far(room.key, start);
-  room.way = path(room, room.key);
+  // Place switches at side branches off the key path, then open a shortcut.
+  const toKey = path(room, room.key);
+  const branches = links.flatMap((adj, i) =>
+    adj.length === 1 && ![room.key, room.exit, start].includes(i) ? [i] : [],
+  );
+  room.plates = [];
+  if (s.map.level >= 4 && (s.floorNo + s.stage + s.map.level) % 3 !== 1) {
+    const count = s.map.level >= 11 && s.floorNo % 2 ? 2 : 1;
+    for (let j = 0; j < count && branches.length; j++)
+      room.plates.push(branches.splice(pick(branches.length), 1)[0]);
+  }
+  room.way = room.plates.length ? path(room, room.plates[0]) : toKey;
   s.walls = [];
   const w = 9.6 / cols,
     d = 10.9 / rows;
@@ -101,19 +113,19 @@ export function buildRoom(s: Run) {
   }
   const candidates = links.flatMap((adj, a) =>
     adj
-      .filter((b) => b > a && ![room.key, room.exit, start].some((i) => i === a || i === b))
+      .filter((b) => b > a && ![room.key, room.exit, start, ...room.plates!].some((i) => i === a || i === b))
       .map((b) => ({ a, b, cool: 0 })),
   );
   for (let j = 0; j < (s.map.level < 3 ? 1 : s.map.level < 9 ? 2 : 3); j++)
     room.traps.push(candidates.splice(pick(candidates.length), 1)[0]);
   for (let i = 0; i < n; i++) {
-    if (links[i].length === 1 && i !== start && i !== room.exit && i !== room.key)
+    if (links[i].length === 1 && i !== start && i !== room.exit && i !== room.key && !room.plates.includes(i))
       room.coins.push(center(room, i));
   }
   s.room = room;
   s.hasKey = false;
   Object.assign(s, center(room, start), { vx: 0, vz: 0 });
-  Object.assign(s.target, center(room, room.key));
+  Object.assign(s.target, center(room, room.plates[0] ?? room.key));
 }
 export function route(s: Run) {
   const r = s.room!,
@@ -182,7 +194,40 @@ export function explore(s: Run, dt: number, u: Input, tap: boolean) {
     }
   });
   if (Math.hypot(s.target.x - s.x, s.target.z - s.z) < 0.56 && s.score(s.target.x, s.target.z)) {
-    if (s.hasKey) {
+    if (room.plates?.length) {
+      const plate = room.plates.shift()!;
+      const dest = room.plates[0] ?? room.key;
+      const w = 9.6 / room.cols;
+      const a = center(room, plate);
+      // Open a real passage between two cells. Keep the geometry, pathfinder
+      // and collision array identical after saving and reloading.
+      const near = [plate + 1, plate - 1, plate + room.cols, plate - room.cols].filter(
+        (i) =>
+          i >= 0 &&
+          i < room.links.length &&
+          !room.links[plate].includes(i) &&
+          Math.abs(center(room, i).x - a.x) < w + 0.01,
+      );
+      const goal = center(room, dest);
+      const gap = (i: number) => Math.hypot(center(room, i).x - goal.x, center(room, i).z - goal.z);
+      const j = near.sort((i, j) => gap(i) - gap(j))[0];
+      if (j !== undefined) {
+        const b = center(room, j);
+        const k = s.walls.findIndex(
+          (t) => Math.abs(t.x - (a.x + b.x) / 2) < 0.01 && Math.abs(t.z - (a.z + b.z) / 2) < 0.01,
+        );
+        if (k >= 0) {
+          const [wall] = s.walls.splice(k, 1);
+          room.links[plate].push(j);
+          room.links[j].push(plate);
+          s.blast(wall.x, wall.z, "chip");
+        }
+      }
+      room.way = path(room, dest);
+      Object.assign(s.target, goal);
+      s.event("shatter");
+    } else if (s.hasKey) {
+      s.opened++;
       s.floorNo++;
       buildRoom(s);
       s.event("levelup");
