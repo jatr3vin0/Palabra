@@ -1,15 +1,15 @@
 /** @jsxImportSource ~/quest/paint */
 /** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then (in the browser of a phone) how Palabra comes onto the home screen, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { rereadEngage } from "./engage/state";
 import { homeFirst, HomeSteps } from "./HomeApp";
 import { begin, near, needsReload, recover } from "./keep";
-import { become, mustAsk, who } from "./players";
+import { become, direct, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
 import { QuestApp } from "./QuestApp";
 import { older } from "./older";
 import { loadPaths } from "./paths/link";
-import { rereadStore } from "./store";
+import { S, rereadStore } from "./store";
 import { Safe, Stuck, Waiting } from "./Wait";
 
 older(); // what an older iPhone does not know yet
@@ -32,7 +32,9 @@ async function look(anyway: boolean): Promise<At> {
 }
 let first: Promise<At> | null = null;
 
+const Worlds = lazy(() => import("./worlds/Worlds"));
 export function Quest() {
+  const [chosen, setChosen] = useState(false);
   const [at, go] = useState<At>(""), [install, setInstall] = useState(false);
   useEffect(() => { void (first ??= look(false)).then((a) => { setInstall(homeFirst()); go(a); }); }, []);
   // The roads are a file of their own. Fetched early and quietly: an update that arrives while he plays can then not take the next road away.
@@ -45,5 +47,10 @@ export function Quest() {
     again(); const slow = window.setTimeout(() => go(""), 250); // the page that waits, not faces that no longer answer
     void home().then((a) => { window.clearTimeout(slow); go(a); });
   }} /></Safe>;
+  if (at === "go" && new URLSearchParams(location.search).has("mundos")) {
+    // Player slots exist only after the standard pilgrim choice commits.
+    if (!chosen && !direct() && !S().gender) return <Safe><QuestApp onChosen={() => setChosen(true)} /></Safe>;
+    return <Safe><Suspense fallback={<Waiting />}><Worlds /></Suspense></Safe>;
+  }
   return at ? <Safe><QuestApp /></Safe> : <Waiting />;
 }

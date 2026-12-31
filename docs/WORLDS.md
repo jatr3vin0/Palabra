@@ -1,5 +1,13 @@
 # Eighteen 3D campaigns for Palabra
 
+[All 270 missions, controls, challenges, quotas and attacks in this build](WORLDS-LEVELS.md)
+
+## How to try the branch
+
+Open `?mundos=all&fps=1` for all 18 campaigns or use the 3D button beside an unlocked game at a stop. The campaign selector has 15 missions. The short version at the stop retains its original ten so existing progress and short practice sessions remain available. Campaign stars live on the current player's profile. A station entrance can count its next unbeaten level toward that stop. A direct practice link does not advance a stop.
+
+The tables below are the design brief. The field guide above gives the shipped controls. The sling fires on tap, the pressure jump uses an approaching platform, and four radio layouts present the existing lesson choices. Gameplay rewards are shared across the sports. Shield restores armor, lightning extends power, and later picture recalls give a boost without another vocabulary score. No new speech, recordings, purchased art or external accounts.
+
 ## What must change
 
 In the earlier flight preview, different routes still began with the same flight over water and converged on the same engine and core fight. A win on every route concealed that problem. Start by comparing the first 20 seconds of 01 and 12, then do the same across all fifteen starts and finales. Cover the number and remove the color. A player should still be able to tell where they are, what they control, and which action earns progress. A color swap, speed bump or new name alone fails.

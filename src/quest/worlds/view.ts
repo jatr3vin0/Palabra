@@ -1,0 +1,540 @@
+import * as T from "three";
+import { forward, limit, lateral, Run, cycle } from "./run";
+import { guardian, player, prop } from "./cast";
+import { floor, landmark, palette } from "./terrain";
+import { FlightQuality } from "./performance";
+import { hull, land } from "./bake";
+const { PI, sin, cos, abs, min, max } = Math;
+const common = new Set<T.Material>([hull, land]);
+export class View {
+  quality = new FlightQuality();
+  scene = new T.Scene();
+  eye = new T.PerspectiveCamera(56, 1, 0.15, 180);
+  renderer: T.WebGLRenderer;
+  pool = new Map<string, { objects: T.Mesh[]; count: number; batch?: T.InstancedMesh }>();
+  readonly legacy = /(iPhone|iPad).*OS 1[0-5]_/.test(navigator.userAgent);
+  canBatch = false;
+  floor: ReturnType<typeof floor>;
+  w = 0;
+  h = 0;
+  size = 0;
+  tilt = 0;
+  span = 1;
+  field = 1;
+  near = 0;
+  foot = 0;
+  step = 0;
+  sx = 0;
+  sy = 0;
+  modelScale = 1;
+  c = Math.cos(0.4);
+  s = Math.sin(0.4);
+  f = 1;
+  width = 1;
+  constructor(
+    public canvas: HTMLCanvasElement,
+    public run: Run,
+  ) {
+    this.renderer = new T.WebGLRenderer({
+      canvas,
+      antialias: !this.legacy,
+      alpha: false,
+      powerPreference: "high-performance",
+      stencil: false,
+    });
+    this.canBatch = this.renderer.capabilities.isWebGL2 || this.renderer.extensions.has("ANGLE_instanced_arrays");
+    this.floor = floor(run);
+    this.scene.add(this.floor);
+    const [, haze, , , lit] = palette(run);
+    this.scene.fog = new T.FogExp2(haze, 0.0155);
+    const key = new T.DirectionalLight(0xffecd6, 2.58),
+      back = new T.DirectionalLight(lit, 1.25);
+    key.position.set(-5, 9, 5);
+    back.position.set(2, 4, -6);
+    this.scene.add(new T.HemisphereLight(0xf7faff, 0x83a6de, 1.64), key, back);
+    this.layout();
+  }
+  layout() {
+    const w = this.canvas.clientWidth || innerWidth,
+      h = this.canvas.clientHeight || innerHeight;
+    if (w === this.w && h === this.h && this.size === this.quality.scale) return;
+    this.w = w;
+    this.h = h;
+    const dpi = min(2, devicePixelRatio, Math.sqrt(2360000 / (w * h))) * (this.size = this.quality.scale);
+    this.renderer.setSize(Math.round(w * dpi), Math.round(h * dpi), false);
+    const { id, map } = this.run;
+    const wide = w / h;
+    this.width = min(1, (forward.has(id) ? 1.51 : id === "tunel" ? 0.66 : lateral.has(id) ? 1.25 : 0.97) / wide);
+    this.eye.aspect = wide;
+    this.tilt = forward.has(id)
+      ? 0.323 + [0, 0.055, 0.14, 0.05, 0.18, 0.115, 0.06, 0.078, 0.25, 0.09, 0.072, 0.085, 0.065, 0.15, 0.033][map.land]
+      : lateral.has(id)
+        ? 1.25
+        : id === "defensor"
+          ? 0.76
+          : id === "honda"
+            ? 0.7
+            : 1.18;
+    this.c = cos(this.tilt);
+    this.s = sin(this.tilt);
+    this.eye.position.set(0, 9, 0);
+    this.eye.rotation.x = -this.tilt;
+    this.eye.updateProjectionMatrix();
+    this.eye.updateMatrixWorld();
+    this.f = 2 * Math.tan((this.eye.fov * PI) / 360);
+    const u = this.floor.material.uniforms;
+    u.lens.value.set(this.c, this.s, wide, this.f);
+    u.wide.value = 1 / this.width;
+    this.near = forward.has(id) ? 0.308 : h < 410 ? 0.224 : 0.188;
+    this.foot = h < 410 ? 0.86 : 0.835;
+    this.step = (this.foot - this.near) / 12;
+  }
+  input(x: number, y: number) {
+    return {
+      x: limit(((x / this.w - 0.5) * 11) / this.width, -4.65, 4.65),
+      z: limit((y / this.h - this.near) / this.step, 0, 12),
+    };
+  }
+  private mesh(k: string) {
+    const r = this.run,
+      n = r.map.land;
+    if (k === "hero") return player(r.id, r.map.level - 1);
+    if (k === "boss") return guardian(r.map.boss, r.map.index);
+    if (k.startsWith("cliff")) return landmark(r, Number(k.slice(5)), this.legacy);
+    if (k.startsWith("ring") || k.startsWith("glow") || k.startsWith("line") || k.startsWith("spark")) {
+      const col = Number("0x" + k.replace(/^(ring|glow|line|spark)/, ""));
+      const mat = new T.MeshBasicMaterial({
+        color: col,
+        transparent: true,
+        opacity: k.startsWith("glow") ? 0.31 : 0.96,
+        depthWrite: false,
+        side: T.DoubleSide,
+      });
+      const geom = k.startsWith("ring")
+        ? new T.RingGeometry(0.82, 1, 32)
+        : k.startsWith("glow")
+          ? new T.CircleGeometry(1, 20)
+          : k.startsWith("line")
+            ? new T.BoxGeometry()
+            : new T.OctahedronGeometry(1);
+      if (k.startsWith("ring") || k.startsWith("glow")) geom.rotateX(-PI / 2);
+      return new T.Mesh(geom, mat);
+    }
+    return prop(k, n);
+  }
+  obj(k: string) {
+    let p = this.pool.get(k);
+    if (!p) {
+      p = { objects: [], count: 0 };
+      this.pool.set(k, p);
+    }
+    let o = p.objects[p.count++];
+    if (!o) {
+      o = p.objects.length ? p.objects[0].clone() : this.mesh(k);
+      p.objects.push(o);
+      this.scene.add(o);
+    }
+    o.visible = true;
+    return o;
+  }
+  project(x: number, z: number) {
+    const y = (0.5 - (this.near + z * this.step)) * this.f;
+    const len = 9 / max(0.07, this.s - y * this.c);
+    this.sx = (x / 11) * this.width * this.eye.aspect * this.f * len;
+    this.sy = -(this.c + y * this.s) * len;
+    this.modelScale = (len * this.f * min(this.eye.aspect * this.width, 0.98)) / 11;
+  }
+  put(k: string, x: number, z: number, r = 1, height = 0.45, rot = 0, roll = 0, pitch = 0, stretch = 1) {
+    this.project(x, z);
+    const o = this.obj(k),
+      h = min(4.5, height * this.modelScale);
+    o.position.set(this.sx * (1 - h / 9), h, this.sy * (1 - h / 9));
+    o.rotation.set(pitch, -rot, roll, "YXZ");
+    o.scale.setScalar(this.modelScale * r * max(0.2, 1 - h / 9));
+    o.scale.z *= stretch;
+    return o;
+  }
+  line(x1: number, z1: number, x2: number, z2: number, color: string, w = 0.08) {
+    this.project(x1, z1);
+    const x = this.sx,
+      z = this.sy;
+    this.project(x2, z2);
+    const obj = this.obj("line" + color);
+    obj.position.set((this.sx + x) * 0.5, 0.038, (this.sy + z) * 0.5);
+    obj.scale.set(Math.hypot(x - this.sx, z - this.sy), 0.052, this.modelScale * w);
+    obj.rotation.y = Math.atan2(z - this.sy, this.sx - x);
+  }
+  ring(x: number, z: number, size: number, hex = "ffda38") {
+    this.put("ring" + hex, x, z, size, 0.074, 0, 0, 0, min(2, 1 / this.s));
+  }
+  shadow(x: number, z: number, r: number) {
+    this.put("glow081133", x + 0.063, z + 0.36, r, 0.04);
+  }
+  scenery() {
+    const s = this.run,
+      t = s.t,
+      u = this.floor.material.uniforms;
+    u.time.value = t;
+    u.drive.value = forward.has(s.id) ? s.travel : lateral.has(s.id) ? t * 0.4 : 0;
+    u.simple.value = this.quality.tier >= 2 ? 1 : 0;
+    const screen = this.eye.aspect;
+    if (s.id === "tunel") {
+      // Each track has a different perimeter. The actual gondola rides it.
+      const edges = 48;
+      for (let i = 0; i < edges; i++) {
+        const a = (i * 2 * PI) / edges,
+          b = ((i + 1) * 2 * PI) / edges,
+          r = s.rail(a),
+          q = s.rail(b);
+        this.line(r * cos(a), 6 + r * sin(a), q * cos(b), 6 + q * sin(b), i % 4 ? "42bbca" : "ffa646", 0.16);
+      }
+      for (let i = 0; i < 3; i++) {
+        const radius = cycle(i + t * 0.81, 3) * 1.31;
+        this.ring(0, 6, radius, "397ca4");
+      }
+      return;
+    }
+    const maxCliffs = this.quality.tier >= 2 || this.legacy ? 6 : 10;
+    for (let j = 0; j < maxCliffs; j++) {
+      for (const sign of [-1, 1]) {
+        const m = this.obj("cliff" + (j % 3));
+        let z = -cycle(j * 8 + (sign === 1 ? 3.5 : 0) - (forward.has(s.id) ? s.travel % 80 : t * 0.55), 80) - 1;
+        if (!forward.has(s.id)) z = -j * 4.54 + 4;
+        const sz = (0.83 + 0.41 * sin(j * 5 + sign)) * (screen < 0.9 ? 0.82 : 1);
+        const d = (this.s * 9 - this.c * z) * this.f * screen * this.width;
+        m.position.set(sign * (0.476 * d + sz * (1.17 + 0.31 * sin(j * 3.7))), -0.24, z);
+        m.rotation.y = j * 1.42;
+        m.scale.setScalar(sz);
+        if (!forward.has(s.id) && j > 4) m.visible = false;
+        if (lateral.has(s.id)) {
+          const row = sign === 1 ? -7.82 : 1.72;
+          m.visible = j < 6;
+          m.position.set(cycle(j * 4.25 - t * 1.8, 25.5) - 12.75, -0.44, row);
+          m.scale.setScalar(0.48);
+        }
+      }
+    }
+    if (forward.has(s.id))
+      for (let i = 0; i < 7; i++) {
+        const m = this.obj("cliff" + (i % 3));
+        m.position.set((i - 3) * screen * 9, -1, -61 + sin(i * 3.55) * 11);
+        m.scale.setScalar(1.26 + 0.85 * cos(i * 1.46));
+        m.rotation.y = i * 5;
+      }
+    if (s.map.land === 11 || s.map.land === 3 || s.map.land === 6) {
+      for (let i = 0; i < 2; i++) {
+        const z = cycle(t * 2.9 + i * 8, 16) - 3;
+        this.line(-5.3, z, 5.3, z, "313853", 0.5);
+        this.line(-5, z + 0.15, 5, z + 0.15, s.map.land === 11 ? "fa7620" : "56ffef", 0.045);
+      }
+    }
+    if (s.id === "calle") {
+      for (let j = 0; j < 6; j++) this.line(-5, 2.05 + j * 1.6, 5, 2.05 + j * 1.6, "fff6c6", 0.045);
+      this.line(-4.8, 1.27, 4.8, 1.27, "33efbe", 0.5);
+    }
+    if (s.id === "carrera" || s.id === "carriles") {
+      for (const k of [-1, 1])
+        for (let j = 0; j < 10; j++) {
+          const z = cycle(j * 1.5 + s.travel * 0.38, 15) - 1;
+          this.line(4.77 * k, z, 4.77 * k, z + 0.72, j % 2 ? "ff4234" : "fff4db", 0.23);
+        }
+    }
+  }
+  private flush() {
+    // Batch only like meshes. Keep the individual hero and its shadow for
+    // the camera and hit cues. No per-frame geometry or shader generation.
+    for (const [key, p] of this.pool) {
+      const actors = p.objects;
+      const grouped =
+        this.canBatch && p.count <= 64 && key !== "hero" && !key.startsWith("cliff") && (p.count >= 3 || !!p.batch);
+      if (grouped && p.count) {
+        if (!p.batch) {
+          p.batch = new T.InstancedMesh(actors[0].geometry, actors[0].material, 64);
+          p.batch.frustumCulled = false;
+          p.batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          this.scene.add(p.batch);
+        }
+        for (let i = 0; i < p.count; i++) {
+          const o = actors[i];
+          o.updateMatrix();
+          p.batch.setMatrixAt(i, o.matrix);
+        }
+        p.batch.count = p.count;
+        p.batch.instanceMatrix.needsUpdate = true;
+      }
+      if (p.batch) p.batch.visible = grouped && p.count > 0;
+      for (let i = grouped ? 0 : p.count; i < actors.length; i++) actors[i].visible = false;
+    }
+    this.renderer.render(this.scene, this.eye);
+  }
+  // A close fly-by shows the actual craft and its opponent before takeoff.
+  showcase(time: number) {
+    this.layout();
+    for (const p of this.pool.values()) p.count = 0;
+    const s = this.run;
+    s.t = time;
+    s.travel = time * 1.13;
+    this.scenery();
+    const wide = this.w > this.h;
+    const actor = (k: string, xy: number, y: number, scale: number, angle: number, pitch: number) => {
+      const o = this.obj(k),
+        dist = 8;
+      const size = dist * this.f * min(this.eye.aspect, 1.4) * scale;
+      o.position
+        .set(xy * dist * this.f * this.eye.aspect, (0.5 - y) * dist * this.f, -dist)
+        .applyMatrix4(this.eye.matrixWorld);
+      o.quaternion
+        .copy(this.eye.quaternion)
+        .multiply(new T.Quaternion().setFromEuler(new T.Euler(pitch, angle, 0.077 * sin(time * 1.51), "XYZ")));
+      o.scale.setScalar(size);
+      return o;
+    };
+    const dy = this.h < 580 ? 0.373 : 0.413;
+    actor(
+      "boss",
+      wide ? 0.188 : 0.154,
+      wide ? 0.375 : dy - 0.097,
+      wide ? 0.051 : 0.085,
+      -0.5 + 0.32 * sin(time * 0.83),
+      0.29,
+    );
+    const person = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(
+      s.id,
+    );
+    const hero = actor(
+      "hero",
+      wide ? -0.139 : -0.088,
+      (wide ? 0.459 : dy + 0.046) + 0.017 * sin(time * 1.3),
+      wide ? 0.118 : person ? 0.254 : 0.214,
+      (person ? PI + 0.42 : -0.73) + 0.37 * sin(time * 0.84),
+      person ? 0.19 : 0.43,
+    );
+    if (s.id === "defensor") {
+      const o = this.obj("rotor");
+      o.position.copy(hero.position).add(new T.Vector3(0, 0.88 * hero.scale.x, 0).applyQuaternion(hero.quaternion));
+      o.quaternion.copy(hero.quaternion);
+      o.rotateY(time * 24);
+      o.scale.copy(hero.scale);
+    }
+    this.flush();
+  }
+  render() {
+    this.layout();
+    for (const p of this.pool.values()) p.count = 0;
+    const s = this.run,
+      { x, z, y, foes, id, target: q, t, rule: k } = s;
+    this.scenery();
+    if (k === 1 || k === 7 || k === 9) {
+      this.line(s.lane, 3, s.lane, 11, "00bca8", 0.19);
+      this.ring(s.lane, 8, 1.22, "4effd6");
+      if (k === 9) this.put("driver", s.lane, 7, 0.65);
+    }
+    if (k === 3) {
+      for (const a of [-1, 1]) this.line(a * 5, s.waveZ, s.gate + a * 1.68, s.waveZ, "ff4831", 0.39);
+    }
+    if (k === 4 || k === 11 || k === 13) {
+      const a = k === 13 ? (s.beat % 3) - 1 : s.side;
+      this.line(a * 3, 1, a * 3, 12, "00bdd6", 0.46);
+      for (let j = 0; j < 4; j++) this.ring(a * 3, cycle(3 * j + t * 2, 12), 0.52, "8bfff8");
+    }
+    if (k === 5 || k === 8)
+      for (let j = 0; j < 4; j++) {
+        const m = s.mine(j);
+        this.ring(m.x, m.z, 0.83, k === 8 && s.pulse < 2.3 ? "ffc224" : "ff3139");
+        if (k === 5 || s.pulse > 1.35) this.put("mine", m.x, m.z, 0.54, 0.41, t);
+      }
+    if (k === 12) this.line(-4.9, s.waveZ, 4.9, s.waveZ, "ff5322", 0.28);
+    if (s.boss && !s.won) {
+      const bx = s.bossX,
+        bz = s.bossZ;
+      this.shadow(bx, bz, 1.8);
+      this.put("boss", bx, bz, 1.08 + 0.06 * s.phase, 1.1, 0.15 * sin(t), sin(t * 2.4) * 0.135, 0.21);
+      if (s.dogfight) this.ring(s.weakX, bz, 0.7 + 0.11 * sin(t * 5.5), "fff276");
+      for (let j = s.seals; j < 3; j++) {
+        const a = t * 1.22 + j * 2.094;
+        this.put("sparkff8d2a", bx + 1.93 * cos(a), bz + 1.46 * sin(a), 0.26, 0.84, t);
+      }
+      if (s.reward > 0.38) this.ring(bx, bz, 2.2, "fff5bc");
+    }
+    if (id === "laberinto")
+      for (const w of s.walls) {
+        const o = this.put("bar", w.x, w.z, w.w, 0.19);
+        o.scale.y = this.modelScale * 0.72;
+        o.scale.z = this.modelScale * w.d;
+      }
+    const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(id);
+    if (id === "comando") for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
+    if (id === "piedras") {
+      this.put("stone", s.active ? s.from : x, z, 1, 0.09);
+      for (const sign of [-1, 1]) this.put("stone", limit(q.x + sign * 3.25, -5.5, 5.5), q.z + 0.5, 0.66, 0.02);
+    }
+    if (id === "selva" && s.latched) {
+      this.line(s.anchor, 1.6, x, z, "ffbd59", 0.12);
+      this.put("guard", s.anchor, 1.6, 0.5, 0.29);
+    }
+    if (
+      [
+        "aventura",
+        "piedras",
+        "zona",
+        "comando",
+        "selva",
+        "tunel",
+        "laberinto",
+        "defensor",
+        "meteoros",
+        "honda",
+      ].includes(id)
+    ) {
+      const kind =
+        id === "defensor"
+          ? s.carrying
+            ? "guard"
+            : "person"
+          : id === "piedras" || id === "aventura"
+            ? "stone"
+            : id === "zona" || id === "honda" || id === "comando"
+              ? "core"
+              : "gem";
+      this.ring(q.x, q.z, 1.09 + 0.1 * sin(t * 6), s.weak ? "ffcf32" : "f93856");
+      this.put(
+        kind,
+        q.x,
+        q.z,
+        kind === "stone" ? 1.1 : 0.82,
+        kind === "stone" ? 0.06 : 0.51,
+        kind === "gem" ? t * 2 : kind === "person" ? PI : 0,
+      );
+      if (id === "defensor" && s.lock > 0) this.ring(x, z, 1.55 - s.lock, "26ffce");
+      if (id === "tunel") this.line(x, z, 0, 6, "34c5e3", 0.048);
+      if (id === "honda") {
+        for (let i = 1; i <= 8; i++) {
+          const f = i / 8;
+          this.put("sparkffec9d", x + (q.vx - x) * f, z + (q.vz - z) * f, 0.104, 0.48 + sin(f * PI) * 1.74);
+        }
+        this.ring(q.vx, q.vz, 0.58, "ffffff");
+      }
+      if (id === "zona") this.ring(x, z - 3, 0.82, "ffffff");
+    }
+    const marked = s.dogfight ? s.pilotTarget : null;
+    for (const b of foes) {
+      if (marked === b) this.ring(b.x, b.z, 1.01 + 0.17 * sin(t * 5));
+      if (b.z < -0.25 || b.kind < 0 || abs(b.x) > 5.8) continue;
+      const car = id === "calle" || id === "carrera",
+        pickup = id === "carriles" || id === "capsulas";
+      this.shadow(b.x, b.z, 0.68);
+      this.put(
+        car ? "driver" : id === "meteoros" ? "rock" : pickup ? (b.kind ? "gem" : "mine") : "foe",
+        b.x,
+        b.z,
+        car ? 0.82 : 0.67,
+        0.58,
+        car
+          ? id === "calle"
+            ? (Math.sign(b.vx) * PI) / 2
+            : 0
+          : pickup || id === "meteoros"
+            ? b.t * 1.69
+            : sin(b.t) * 0.35,
+        0.12 * sin(b.t * 4),
+      );
+      if (pickup && b.kind === 1) this.ring(b.x, b.z, 0.77);
+    }
+    for (const b of s.shots) {
+      const bullet = b.kind === 7 ? "rock" : b.kind === 6 ? "mine" : b.kind === 5 ? "gem" : "sparkacffff";
+      this.put(
+        bullet,
+        b.x,
+        b.z,
+        b.kind >= 5 ? 0.313 : 0.148,
+        b.kind === 7 ? 0.4 + sin((b.t / 0.56) * PI) * 1.88 : 0.53,
+        0,
+        0,
+        0,
+        b.kind === 3 ? 6 : b.kind >= 5 ? 1 : 2.6,
+      );
+      if (b.kind === 4) this.ring(b.x, b.z, 0.271, "56ffc9");
+    }
+    for (const b of s.danger) {
+      this.put("hazard" + b.kind, b.x, b.z, 1, 0.37, Math.atan2(b.vx, b.vz), 0, b.kind === 5 ? t * 4 : 0);
+      if (this.quality.tier < 2) this.put("glowff2d18", b.x, b.z, 0.45, 0.12);
+    }
+    if (id === "flipper") {
+      for (const sign of [-1, 1]) {
+        this.line(sign * 4.74, 1, sign * 4.74, 10, "e43754", 0.18);
+        this.line(sign * 4.74, 1, 0, 0.12, "ffc344", 0.18);
+        this.line(sign * 4.74, 9.15, sign * 2.42, 10.25, "8c55fc", 0.2);
+      }
+      for (let j = 0; j < s.pins; j++) {
+        const p = s.bumper(j);
+        this.put("guard", p.x, p.z, 0.82, 0.23);
+        this.ring(p.x, p.z, 1.07);
+      }
+      for (const a of [-1, 1])
+        this.line(a * 4.25, 10.2, a * 0.14, 11.22 - 2.15 * (a < 0 ? s.left : s.right), "ffe84a", 0.43);
+    }
+    const px = s.arenaX,
+      pz = s.arenaZ;
+    this.shadow(px, pz, 1);
+    if (s.shield || s.inv > 0.5 || s.block > 0) this.ring(px, pz, 1.14, "26f7fb");
+    if (!s.weak) this.ring(px, pz, 1.44, "ff3855");
+    if (id === "neon" && s.active > 0) this.ring(x, z, 3.14 - s.active * 3, "54ffec");
+    if (s.flash > 0) this.ring(px, pz, 1.35 + (0.6 - s.flash) * 2, "ffe951");
+    const scale = human ? 1.02 : id === "aviones" || id === "escuadron" || id === "zona" ? 0.85 : 0.88;
+    const rot = id === "tunel" ? s.angle - PI / 2 : id === "capsulas" ? PI / 2 : s.angle;
+    const o = this.put("hero", px, pz, scale, 0.74 + y, rot, s.roll);
+    if (id === "flipper") o.rotation.set(-t * 2.5, t * 1.7, px * 0.46);
+    if (human && !s.active && id !== "selva" && id !== "honda") {
+      const stride = Math.min(1, Math.hypot(s.vx, s.vz) * 0.18 + (id === "aventura" ? 0.8 : 0));
+      o.rotation.z += stride * 0.088 * sin(t * 12);
+      o.position.y += stride * 0.067 * Math.abs(sin(t * 12)) * this.modelScale;
+    }
+    if (y > 0) {
+      this.project(px, pz);
+      o.position.y += y * this.modelScale * 0.69;
+    }
+    if (id === "defensor") {
+      this.put("rotor", x, z, 1, 1.51, t * 33);
+      if (s.carrying) this.put("person", x, z + 0.69, 0.48, 0.45, PI);
+    }
+    if (id === "escuadron")
+      for (const a of [-1, 1]) this.put("hero", x + a * (s.shift ? 1.5 : 0.52), z + 0.52, 0.37, 0.61);
+    if (id === "aviones" || id === "carrera" || id === "zona") {
+      for (const a of [-1, 1])
+        for (let j = 0; j < 3; j++)
+          this.put(
+            "spark80faff",
+            x + 0.32 * a,
+            z + 1.07 + j * 0.32,
+            0.13 - j * 0.026,
+            0.53,
+            0,
+            0,
+            0,
+            (s.boost ? 3 : 1.46) + cos(t * 24) * 0.45,
+          );
+    }
+    for (const b of s.sparks)
+      this.put(
+        b.kind ? "sparkffefad" : "sparkfb7b14",
+        b.x,
+        b.z,
+        (0.5 - b.t) * 0.4,
+        0.44 + sin(b.t * 6) * 0.88,
+        b.t * 13,
+      );
+    this.flush();
+  }
+  dispose() {
+    for (const p of this.pool.values()) {
+      p.batch?.dispose();
+      p.objects[0].geometry.dispose();
+      const mat = p.objects[0].material as T.Material;
+      if (!common.has(mat)) mat.dispose();
+    }
+    this.floor.material.uniforms.noise.value.dispose();
+    this.floor.material.dispose();
+    this.floor.geometry.dispose();
+    this.renderer.dispose();
+  }
+}

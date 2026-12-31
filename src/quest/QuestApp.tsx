@@ -1,3 +1,4 @@
+import { maps as campaigns } from "./worlds/chart";
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
 import { drawAt } from "./speed";
@@ -99,7 +100,7 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
   return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
-export function QuestApp(): ReactNode {
+export function QuestApp({ onChosen }: { onChosen?: () => void } = {}): ReactNode {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
@@ -758,7 +759,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { if (!played(S())) S().stage = 0; confirmSign(); commit(); goHub(); doNext(nextStep()); }} />}
+            {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { if (!played(S())) S().stage = 0; confirmSign(); commit(); if (onChosen) { onChosen(); return; } goHub(); doNext(nextStep()); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
@@ -1036,6 +1037,7 @@ export function QuestApp(): ReactNode {
                             </span>
                             {shut ? <Art n="mdlock" px={64} e="🔒" /> : <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>}
                           </button>
+                          {!shut && Object.hasOwnProperty.call(campaigns, gid) && <button className="pointer-events-auto mt-2 min-h-[84px] w-full rounded-2xl bg-indigo-900 text-[30px] font-bold text-white" onClick={() => { stopSpeaking(); location.assign("?mundos=" + gid + "&stop=" + i + "&level=" + level); }}>3D　·　{level}/15　▶</button>}
                           {replay.length > 0 && (
                             <details className="pointer-events-auto mt-2">
                               <summary className="flex min-h-[94px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>

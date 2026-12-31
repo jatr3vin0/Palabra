@@ -1,0 +1,1295 @@
+import { chart, type Id } from "./chart";
+export const limit = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
+export const cycle = (a: number, b: number) => ((a % b) + b) % b;
+const { abs, sin, cos, hypot, PI, atan2 } = Math,
+  TAU = 2 * PI;
+export type Input = { x: number; z: number; aim: boolean; fire: boolean; down: boolean };
+export const idle = (): Input => ({ x: 0, z: 0, aim: false, fire: false, down: false });
+type Body = { x: number; z: number; vx: number; vz: number; t: number; kind: number };
+export const body = (x: number, z: number, vx = 0, vz = 0, kind = 0): Body => ({ x, z, vx, vz, t: 0, kind });
+export const smooth = (a: number, b: number, d: number) => a + limit(b - a, -d, d);
+export const forward = new Set<Id>(["aviones", "carrera", "carriles", "zona", "aventura", "escuadron"]);
+export const lateral = new Set<Id>(["capsulas", "selva"]);
+// Simulation is in metres, positive Z towards the player. The renderer and
+// pointer projection share this surface. The vocabulary session owns its clock.
+export class Run {
+  map: ReturnType<typeof chart>;
+  id: Id;
+  x = 0;
+  z = 10;
+  y = 0;
+  vx = 0;
+  vz = 0;
+  vy = 0;
+  angle = 0;
+  roll = 0;
+  t = 0;
+  age = 0;
+  travel = 0;
+  stage = 0;
+  seals = 0;
+  phasePoints = 0;
+  flash = 0;
+  points = 0;
+  hits = 0;
+  total = 0;
+  damage = 0;
+  hearts = 5;
+  inv = 1;
+  active = 0;
+  cool = 0;
+  boost = 0;
+  reward = 0;
+  upgrade = 0;
+  target = body(0, 3);
+  foes: Body[] = [];
+  shots: Body[] = [];
+  danger: Body[] = [];
+  sparks: Body[] = [];
+  walls: { x: number; z: number; w: number; d: number }[] = [];
+  ball = body(0, 6);
+  lock = 0;
+  heat = 0;
+  clock = 0;
+  fireAt = 0;
+  wave = 0;
+  cd = 0;
+  burst = 0;
+  beat = 0;
+  inputTime = 0;
+  private lastInput = idle();
+  won = false;
+  lost = false;
+  carrying = false;
+  shift = false;
+  lastTap = 0;
+  tapX = 0;
+  tapZ = 0;
+  charge = 0;
+  shield = 0;
+  chain = 0;
+  block = 0;
+  lastFlip = 0;
+  rope = 0;
+  swing = 0;
+  latched = true;
+  dest = 0;
+  from = 0;
+  left = 0;
+  right = 0;
+  waveAt = 1;
+  timeSincePoint = 0;
+  event: (s: string) => void = () => {};
+  constructor(
+    id: Id,
+    level: number,
+    public gentle = false,
+  ) {
+    this.id = id;
+    this.map = chart(id, level);
+    this.x = id === "capsulas" ? -3 : 0;
+    if (id === "calle") this.z = 10.85;
+    if (id === "flipper") {
+      this.ball = body(0, 8, 3.1, -9);
+      this.z = 11;
+    }
+    if (id === "honda") this.z = 10.9;
+    if (id === "selva") {
+      this.x = -3;
+      this.z = 6;
+      this.swing = -0.9;
+    }
+    if (id === "laberinto") this.maze();
+    if (id === "tunel") {
+      this.angle = PI / 2;
+      this.z = 10.5;
+    }
+    this.next();
+    this.spawn();
+  }
+  get boss() {
+    return this.stage === 4;
+  }
+  get span() {
+    return this.boss ? (this.map.final ? 83 : 55) : this.map.final ? 59 : 52;
+  }
+  get difficulty() {
+    return (this.gentle ? 0.72 : 1) * (0.78 + 0.028 * this.map.level + 0.045 * this.stage);
+  }
+  get need() {
+    const r =
+      (
+        {
+          laberinto: 2,
+          defensor: 2,
+          selva: 4,
+          calle: 2,
+          flipper: 3,
+          aviones: 9,
+          escuadron: 9,
+          carrera: 5,
+          tunel: 6,
+          honda: 5,
+          neon: 5,
+          comando: 5,
+          piedras: 6,
+          aventura: 2,
+        } as Partial<Record<Id, number>>
+      )[this.id] ?? 3;
+    return Math.max(1, Math.round(r * (this.boss ? 1.5 : 1) * (1 + this.map.level * 0.026) * (this.gentle ? 0.65 : 1)));
+  }
+  get rule() {
+    return this.map.rule === 14 ? Math.floor(this.t / 14 + this.map.index * 3) % 14 : this.map.rule;
+  }
+  get bossX() {
+    return [
+      sin(this.age * 0.94) * 3,
+      sin(this.age * 0.5) * 2.3,
+      cos(this.age * 1.7) * 1.2,
+      0,
+      sin(this.age * 1.1) * 2.7,
+      cos(this.age * 0.7) * 2,
+      sin(this.age * 0.4) * 3,
+      2.8 * Math.tanh(sin(this.age) * 3),
+      cos(this.age * 0.88) * 3,
+      sin(this.age * 1.8) * 1.8,
+      sin(this.age * 0.95) * 2.6,
+      sin(this.age * 0.52) * 3.2,
+      cos(this.age) * 2.4,
+      0,
+      sin(this.age * 1.2) * 2,
+    ][this.map.boss];
+  }
+  get bossZ() {
+    return this.map.boss === 12
+      ? 2.3 + Math.pow(Math.max(0, sin(this.age * 1.6)), 5) * 4
+      : 1.35 + 0.65 * sin(this.age * 1.3);
+  }
+  // Width, teeth and rotational phase change the orbit and firing distance.
+  rail(a: number) {
+    const k = this.map.land,
+      teeth = [1, 2, 3, 4, 5, 6, 3, 2, 5, 4, 7, 6, 3, 2, 5][k];
+    return (
+      4.04 +
+      0.69 * cos(teeth * a + k * 0.65 + this.stage * 0.72) +
+      0.19 * sin(a * 3 + k) +
+      0.16 * sin(this.t * 0.88 + a)
+    );
+  }
+  get anchor() {
+    return -1 + 0.72 * sin(this.map.land * 1.46 + this.stage + this.hits * 0.76);
+  }
+  get lane() {
+    return 3.05 * sin(this.t * 0.82 + this.stage);
+  }
+  get side() {
+    return Math.floor(this.t / 4) % 2 === 0 ? -1 : 1;
+  }
+  get pulse() {
+    return this.t % 3.6;
+  }
+  get waveZ() {
+    return (this.t % 4.5) * 3 - 1;
+  }
+  get weak() {
+    return this.rule !== 2 || this.pulse > 1.17;
+  }
+  get gate() {
+    return Math.sin(this.t * 1.4) * 2.6;
+  }
+  get arenaX() {
+    return this.id === "flipper" ? this.ball.x : this.x;
+  }
+  get arenaZ() {
+    return this.id === "flipper" ? this.ball.z : this.z;
+  }
+  // Three different waves must be engaged. A missed crest can still be
+  // recovered later. The last one opens during the final third of the fight.
+  get phase() {
+    return Math.min(2, Math.floor((this.age * 3) / this.span));
+  }
+
+  get part() {
+    return (this.phase + this.stage + this.map.rule) % 3;
+  }
+  get dogfight() {
+    return this.id === "aviones" || this.id === "escuadron";
+  }
+  get quota() {
+    return Math.max(1, Math.ceil(this.need / 3));
+  }
+  get mastery() {
+    return (
+      this.points >= this.need && this.seals === 3 && (!this.boss || this.age - this.timeSincePoint >= this.span * 0.86)
+    );
+  }
+  get weakX() {
+    const f = this.map.boss;
+    const d = [0, 1.42, 0.52, 1.55, 1.16, 1.42, 1.05, 0.46, 0, 1.28, 1.62, 0, 0.33, 1.68, 1.23][f];
+    return this.bossX + d * (f === 10 ? 1 : Math.floor(this.age / 4.5) % 2 === 0 ? -1 : 1);
+  }
+  get shell() {
+    return this.boss && this.mastery && this.age >= this.span * 0.86;
+  }
+  // A rescue hint only points to the physical goal. No lesson data enters the scene.
+  hint() {
+    const { id, x, z, target: q } = this;
+    let a = q.x,
+      b = q.z,
+      action = false;
+    switch (id) {
+      case "aviones":
+      case "escuadron":
+        a = this.overheat ? this.safeX : this.boss ? this.weakX : (this.command?.x ?? this.lane);
+        b = 9.6;
+        break;
+      case "carrera":
+        a = (this.foes.find((f) => f.z > 5)?.x ?? 0) > 0 ? -3 : 3;
+        b = 9;
+        action = true;
+        break;
+      case "carriles": {
+        const f = this.foes.find((f) => f.z < 10);
+        a = f?.x ?? 0;
+        b = 9;
+        action = !!f && !f.kind && f.z > 7;
+        break;
+      }
+      case "calle":
+        a = x;
+        b = z - 1.6;
+        break;
+      case "comando":
+        b = 7.15;
+        action = abs(x - a) < 1;
+        break;
+      case "zona":
+        b = limit(q.z + 4.5, 7, 10);
+        action = abs(x - a) < 1;
+        break;
+      case "neon":
+        a = 0;
+        b = 6;
+        action = true;
+        break;
+      case "aventura":
+        b = 9.2;
+        action = q.z > 7 && q.z < 9.8;
+        break;
+      case "tunel":
+        action = true;
+        break;
+      case "capsulas":
+        a = -2.8;
+        b = this.foes.find((f) => f.x > -3)?.z ?? 6;
+        action = true;
+        break;
+      case "flipper":
+        a = this.ball.x < 0 ? -2 : 2;
+        b = 10;
+        action = this.ball.z > 7.5;
+        break;
+      case "selva":
+        a = x;
+        b = z;
+        action = sin(this.swing) > 0.18 && cos(this.swing) > 0;
+        break;
+      case "laberinto": {
+        const sign = Math.sign(q.z - z);
+        const wall = this.walls
+          .filter((w) => w.x < 0 && (w.z - z) * sign > -0.66 && (q.z - w.z) * sign > 0.5)
+          .sort((c, d) => sign * (c.z - d.z))[0];
+        if (wall) {
+          a = wall.w - 5 + 1.14;
+          b = abs(a - x) < 0.54 ? wall.z + sign * 0.96 : z;
+        }
+        break;
+      }
+    }
+    return { x: a, z: b, action };
+  }
+  get gateIndex() {
+    return (this.beat % 3) - 1;
+  }
+  get overheat() {
+    return this.dogfight && this.rule === 11 && this.heat > 0.88;
+  }
+
+  get safeX() {
+    return (this.rule === 13 ? this.gateIndex : this.side) * 3;
+  }
+  get command() {
+    return this.foes.filter((f) => f.z > 0 && f.z < 11.75).sort((a, b) => b.z - a.z)[0];
+  }
+  get pilotTarget() {
+    return this.rule === 13 || this.rule === 9 ? this.command : null;
+  }
+
+  get ended() {
+    return this.won || this.lost;
+  }
+  get role() {
+    return this.boss ? this.map.boss : this.rule;
+  }
+  maze() {
+    for (let row = 0; row < 3; row++) {
+      const gap = 2.94 * sin(row * 2.6 + this.map.land * 1.639 + this.stage * 1.27);
+      const z = 3 + row * 2.85;
+      this.walls.push(
+        { x: (gap - 1.14 - 5) / 2, z, w: gap - 1.14 + 5, d: 0.52 },
+        { x: (gap + 1.14 + 5) / 2, z, w: 5 - gap - 1.14, d: 0.52 },
+      );
+    }
+  }
+  next() {
+    const k = this.hits + this.stage * 2,
+      seed = this.map.rule * 3 + this.map.index * 7 + k * 5 + this.map.land + this.phase * 3;
+    this.target = body(((seed % 7) - 3) * 1.15, 2 + (seed % 3));
+    if (this.id === "laberinto") this.target.z = [1.45, 10.6, 4.45, 7.16][k % 4];
+    if (this.id === "defensor") {
+      this.target.z = 1.7 + (seed % 5);
+      this.carrying = false;
+    }
+    if (this.id === "piedras") {
+      this.target.x = limit(
+        this.x + (this.x > 2 ? -1 : this.x < -2 ? 1 : seed % 2 ? 1 : -1) * (1.6 + 0.55 * (seed % 3)),
+        -3.95,
+        3.95,
+      );
+      this.target.z = this.z - 2.6;
+    }
+    if (this.id === "tunel") {
+      this.target.vx = cycle(seed * 1.27, TAU);
+      this.target.x = 3.65 * cos(this.target.vx);
+      this.target.z = 6 + 3.65 * sin(this.target.vx);
+    }
+    if (this.id === "zona") this.target.z = 0;
+    if (this.id === "aventura") this.target.z = 0.5;
+    if (this.id === "selva") {
+      this.target.x = this.anchor + 2.65 + 0.26 * (seed % 4);
+      this.target.z = 4.6 + 0.64 * (seed % 3);
+    }
+    this.lock = 0;
+  }
+  spawn() {
+    const id = this.id,
+      m = (this.map.rule + this.stage * 4 + this.phase * (1 + (this.map.index % 3))) % 15,
+      i = this.wave++,
+      p = i + m + this.stage;
+    if (id === "aviones" || id === "escuadron") {
+      const n = [5, 3, 4, 5, 4, 6, 3, 4, 5, 3, 4, 5, 3, 4, 6][m];
+      for (let k = 0; k < n; k++) this.foes.push(body(0, -1, k, n, m));
+    } else if (id === "carrera") this.foes.push(body(((p % 3) - 1) * 2.9, -1, 0, 1.4 + (i % 3) * 0.27, p % 3));
+    else if (id === "carriles" || id === "capsulas")
+      this.foes.push(
+        id === "carriles"
+          ? body(((p % 3) - 1) * 3, -1, 0, 3.6, i % 2)
+          : body(5.4, 2.2 + ((i * 5 + m) % 8), -3, 0, i % 2),
+      );
+    else if (id === "calle") {
+      for (let j = 0; j < 5; j++)
+        this.foes.push(
+          body(
+            cycle(p * 1.6 + 3 * j, 13) - 6.5,
+            9.25 - j * 1.6,
+            ((j + this.map.land + this.stage) % 2 ? -1 : 1) * (1.95 + 0.32 * ((j + m) % 5)),
+            0,
+            j % 3,
+          ),
+        );
+    } else if (id === "meteoros" || id === "neon") {
+      for (let j = 0; j < (i === 0 ? 5 : 2); j++)
+        this.foes.push(
+          body(4.55 * cos(p * 2 + j * 2.3), 6 + 5.7 * sin(p * 2 + j * 2.3), sin(p + j) * 1.3, cos(p - j) * 1.7, j % 3),
+        );
+    }
+  }
+  impact(x: number, z: number, n = 7) {
+    for (let i = 0; i < n; i++) {
+      if (this.sparks.length > 36) this.sparks.shift();
+      this.sparks.push(body(x, z, 3 * cos(i * 2.4), 3 * sin(i * 2.4), i % 2));
+    }
+  }
+  strike() {
+    if (this.inv > 0 || this.ended || this.t < 3) return;
+    this.inv = 2.35;
+    this.impact(this.arenaX, this.arenaZ);
+    this.event("ouch");
+    this.chain = 0;
+    if (this.shield > 0) {
+      this.shield--;
+      return;
+    }
+    // Young players can finish a section with one heart. They still
+    // need to earn the objectives and finish their actual Spanish pack.
+    this.damage++;
+    if (this.damage >= (this.gentle ? 6 : 4)) {
+      this.damage = 0;
+      this.hearts = Math.max(1, this.hearts - 1);
+      this.boost = 0;
+      if (this.hearts === 1) {
+        this.points = Math.max(0, this.points - 1);
+        this.inv = 4;
+      }
+    }
+  }
+  score(x: number, z: number) {
+    if (this.inputTime <= 0 || !this.weak || this.ended || this.reward > 0.31) return false;
+    this.points++;
+    if (this.seals <= this.phase) {
+      this.phasePoints++;
+      if (this.phasePoints >= this.quota) {
+        this.phasePoints = 0;
+        this.seals++;
+        this.flash = 0.6;
+        this.event(this.boss ? "shatter" : "sparkle");
+        if (this.boss) this.impact(this.weakX, this.bossZ, 17);
+      }
+    }
+    this.hits++;
+    this.total++;
+    this.chain++;
+    this.reward = 0.52;
+    this.timeSincePoint = 0;
+    this.impact(x, z);
+    this.event(this.boss ? "boom" : "pop");
+    if (this.chain % 5 === 0) this.boost = Math.max(4, this.boost);
+    return true;
+  }
+  success() {
+    if (this.score(this.target.x, this.target.z)) {
+      this.shots = [];
+      this.next();
+    }
+  }
+  power() {
+    this.boost = 10;
+    this.shield = Math.min(3, this.shield + 1);
+    this.upgrade = Math.min(3, this.upgrade + 1);
+  }
+  // Called by a fresh pointer or key. Keeping a finger on a button only
+  // sustains actions that make sense held down.
+  trigger(x: number, z: number) {
+    this.inputTime = 4;
+    this.lastTap = 0.2;
+    this.tapX = x;
+    this.tapZ = z;
+  }
+  private volley() {
+    const k = this.boss ? (this.map.boss === 14 ? Math.floor(this.age / 6) % 14 : this.map.boss) : this.rule;
+    const x = this.boss ? this.bossX : sin(this.t * 1.6) * 3,
+      z = this.boss ? this.bossZ : 1;
+    const i = this.beat++,
+      v = (this.boss ? 2.45 + 0.26 * this.phase : 2.15) * this.difficulty;
+    if (this.shell) {
+      this.waveAt = this.t + 0.5;
+      return;
+    }
+    const shot = (a: number, b: number, dx: number, dz: number, kind = k) => {
+      if (this.danger.length < 25) this.danger.push(body(a, b, dx * v, dz * v, kind));
+    };
+    if (k === 0) {
+      for (let q = -1; q <= 1; q++) shot(x, z, q * 0.38, 1);
+    }
+    if (k === 1) {
+      for (const s of [-1, 1]) shot(4.8 * s, 1, -s * 0.57, 1);
+    }
+    if (k === 2) {
+      for (let l = -4; l <= 4; l += 2) if ((l / 2 + i) % 2 === 0) shot(l, 0, 0, 1.2);
+    }
+    if (k === 3) {
+      for (const s of [-1, 1]) shot(s * 5, 3 + ((i * 3) % 7), -s, 0);
+    }
+    if (k === 4) {
+      shot(-3, 1, 0.12, 1);
+      shot(3, 1, -0.12, 1);
+      shot(0, 1, 0, 1.35);
+    }
+    if (k === 5) {
+      for (let l = 0; l < 6; l++) {
+        const a = (l * TAU) / 6 + i * 0.84;
+        shot(x, z + 1, cos(a), sin(a) + 0.35);
+      }
+    }
+    if (k === 6) {
+      for (let l = -4; l <= 4; l += 2) if (l !== (i % 5) * 2 - 4) shot(l, z, 0, 1);
+    }
+    if (k === 7) {
+      for (const s of [-1, 1]) shot(x + s * 0.52, z, (this.x - x) / 8, 1.25);
+    }
+    if (k === 8) {
+      for (let q = 0; q < 3; q++) shot(this.x + 0.35 * (q - 1), 12 + q * 0.5, 0, -1.3);
+    }
+    if (k === 9) {
+      for (const s of [-1, 1]) for (let l = 0; l < 2; l++) shot(s * 4.5, 1 + l, -s * 0.39, 1.1);
+    }
+    if (k === 10) shot(x, z, 0, 1.35);
+    if (k === 11) {
+      for (let q = 0; q < 5; q++) shot(x, z - q * 0.52, sin(i) * 0.25, 1.55);
+    }
+    if (k === 12) for (let l = -2; l <= 2; l++) shot(x + l, z - abs(l) * 0.48, l * 0.2, 1.1);
+    if (k === 13) {
+      for (const s of [-1, 1]) for (let q = 0; q < 3; q++) shot(s * 4.6, 1 + q * 1.7, -s * 0.67, 0.52 + 0.45 * sin(i));
+    }
+    // Guardians develop a counter to the pilot's position in the second wave.
+    // In the third wave they fire a second pattern from their wings.
+    if (this.boss && this.phase >= 1 && i % 2 === 0) {
+      const a = atan2(this.arenaX - x, this.arenaZ - z);
+      shot(x, z, 1.17 * sin(a), 1.17 * cos(a), 7);
+      if (this.phase === 2) {
+        // Keep the guardian's signature volley, then challenge the specific
+        // manoeuvre of this sport. Attacks start away from the player.
+        const side = i % 4 ? 1 : -1,
+          q = this.target;
+        switch (this.id) {
+          case "aviones":
+            for (const wing of [-1, 1]) shot(x + 1.2 * wing, z, sin(a + wing * 0.39), cos(a + wing * 0.39), 5);
+            break;
+          case "carrera": // cut off the outside passing lane
+            shot(4.1 * side, 0, 0, 1.3, 12);
+            shot(3.4 * side, -0.8, 0, 1.3, 12);
+            break;
+          case "carriles": // leave a chute free
+            for (const col of [-1, 0, 1]) if (col !== side) shot(col * 3, 0, 0, 1, 6);
+            break;
+          case "defensor": // chase the rescue pad
+            shot(-5 * side, 0, (q.x + 5 * side) * 0.1, 1, 1);
+            break;
+          case "tunel": // two opposite spokes, travelling out
+            for (const d of [-1, 1]) shot(0, 6, d * cos(this.angle), d * sin(this.angle), 4);
+            break;
+          case "calle": // counterflow in the gaps between cars
+            for (const d of [-1, 1]) shot(5.3 * d, 6.85 + 1.6 * d, -1.31 * d, 0, 3);
+            break;
+          case "aventura": // jump a staggered pair
+            shot(q.x, 0, 0, 1.2, 5);
+            shot(q.x + side, 0, 0, 1, 5);
+            break;
+          case "laberinto": // sweep through a doorway
+            shot(5.3 * side, side === 1 ? 3 : 8.7, -side, 0, 13);
+            break;
+          case "piedras":
+            shot(q.x, 0, 0, 1.2, 8);
+            shot(this.x, 0, 0, 0.75, 8);
+            break;
+          case "honda":
+            for (const d of [-1, 1]) shot(4.9 * d, 0, -d * 0.32, 1.24, 0);
+            break;
+          case "escuadron": // collapse the two wing lanes
+            for (const d of [-1, 1]) shot(this.x + d * 2, 0, -d * 0.21, 1.19, 1);
+            break;
+          case "meteoros": // lead a fast tug, forcing it to brake
+            shot(5 * side, 0, limit((this.x + this.vx * 0.61 - 5 * side) * 0.14, -1, 1), 1, 7);
+            break;
+          case "neon":
+            for (const d of [-1, 1]) shot(5 * d, 6, -d, 0.19 * side, 10);
+            break;
+          case "capsulas":
+            shot(5.35, this.z, -1.1, 0, 11);
+            shot(5.35, this.z + 2 * side, -0.8, 0, 11);
+            break;
+          case "comando":
+            for (const d of [-1, 1]) shot(2.25 * d, 0, 0, 1.21, 2);
+            break;
+          case "zona":
+            shot(q.x, 12.5, 0, -1.05, 8);
+            break;
+          case "flipper":
+            for (const d of [-1, 1]) shot(4.6 * d, 2, -0.61 * d, 1.05, 6);
+            break;
+          case "selva":
+            shot(this.anchor, 0, 0, 0.95, 10);
+            shot(this.anchor + 2.7, 0, 0, 1.16, 10);
+            break;
+        }
+      }
+    }
+    this.waveAt = this.t + ((this.boss ? 1.74 - 0.12 * this.phase : 3.4) * (k === 10 ? 0.44 : 1)) / this.difficulty;
+  }
+  private field(dt: number, u: Input) {
+    const k = this.rule,
+      x = this.arenaX,
+      z = this.arenaZ;
+    this.block = Math.max(0, this.block - dt);
+    if (this.t > this.waveAt) this.volley();
+    if (k === 1) {
+      this.vx += sin(this.t * 0.85) * 9 * dt;
+      if (abs(x - this.lane) < 1.5) this.boost = Math.max(this.boost, 0.32);
+    }
+    if (k === 3 && abs(z - this.waveZ) < 0.28 && abs(x - this.gate) > 1.68 && this.y < 0.6) this.strike();
+    if (k === 4 && x * this.side > 1) this.boost = Math.max(this.boost, 0.5);
+    if (k === 5 || k === 8)
+      for (let j = 0; j < 4; j++) {
+        const m = this.mine(j);
+        if ((k === 5 || this.pulse > 2.3) && hypot(m.x - x, m.z - z) < 0.78 && this.y < 0.45) this.strike();
+      }
+    if (k === 6) {
+      this.charge = hypot(this.vx, this.vz) < 1 ? Math.min(2, this.charge + dt) : Math.max(0, this.charge - dt * 0.4);
+      if (this.charge > 1.6) {
+        this.shield = Math.min(2, this.shield + 1);
+        this.charge = 0;
+        this.event("guard");
+      }
+    }
+    if (k === 7 && hypot(x - this.lane, z - 8) < 1.86) this.boost = Math.max(this.boost, 2);
+    if (k === 9 && abs(x - this.lane) < 1.6 && z > 6) this.block = 0.55;
+    if (k === 10 && (u.fire || this.lastTap > 0) && this.cd <= 0) {
+      this.block = 0.69;
+      this.cd = 1.4;
+    }
+    if (k === 11) {
+      const safe = x * this.side > 1.05;
+      this.heat = limit(this.heat + dt * (safe ? -1.4 : 0.37), 0, 1);
+      if (this.heat >= 1) {
+        this.strike();
+        if (!this.dogfight) this.heat = 0.1;
+      }
+      if (safe) this.boost = Math.max(this.boost, 0.5);
+    }
+    if (k === 12 && abs(z - this.waveZ) < 0.45 && this.y < 0.45) this.strike();
+    if (k === 13 && abs(x - ((this.beat % 3) - 1) * 3) < 1.2) this.boost = Math.max(this.boost, 0.35);
+    for (let j = this.danger.length - 1; j >= 0; j--) {
+      const b = this.danger[j];
+      b.t += dt;
+      b.x += b.vx * dt;
+      b.z += b.vz * dt;
+      if (b.kind === 10) b.x += dt * 3.3 * cos(3.8 * b.t);
+      if (hypot(b.x - x, b.z - z) < (b.kind === 11 ? 0.69 : 0.51) && this.y < 0.58) {
+        if (this.block > 0) {
+          this.impact(x, z);
+          this.boost = Math.max(2, this.boost);
+        } else this.strike();
+        this.danger.splice(j, 1);
+      } else if (abs(b.x) > 5.4 || b.z > 13.5 || b.z < -2.5 || b.t > 10) this.danger.splice(j, 1);
+    }
+  }
+  mine(j: number) {
+    const a = this.t * 0.86 + (j * PI) / 2;
+    return this.rule === 5
+      ? { x: 3.35 * sin(a), z: 6 + 3.7 * cos(a) }
+      : { x: 3.4 * sin(j * 2 + this.beat), z: 3 + j * 2.2 };
+  }
+  private formation(b: Body) {
+    const i = b.vx,
+      n = b.vz,
+      p = i - (n - 1) / 2,
+      t = b.t * this.difficulty,
+      a = (i * TAU) / n,
+      w = 1.74 * t;
+    // V, gust riders, shield wheel, zipper, split, vortex, sentries,
+    // pursuit, iceberg, escort, counters, dragon train, dive, fortress, helix.
+    switch (b.kind) {
+      case 0:
+        b.x = p * 1.58 + 0.58 * sin(w);
+        b.z = t * 1.87 - abs(p) * 0.95;
+        break;
+      case 1:
+        b.x = sin(w * 0.65) * 2 + p * 1.54;
+        b.z = 2 * t - p * 0.5;
+        break;
+      case 2:
+        b.x = cos(a + w) * 3;
+        b.z = 1.5 * t + sin(a + w) * 2;
+        break;
+      case 3:
+        b.x = (i % 2 ? 1 : -1) * (3.7 - 2 * sin(w + i));
+        b.z = 2 * t - i;
+        break;
+      case 4:
+        b.x = p * 2.1 * cos(t * 0.73);
+        b.z = 1.85 * t - sin(a) * 1.65;
+        break;
+      case 5:
+        b.x = sin(w + a) * (1 + 0.39 * t);
+        b.z = 1.72 * t + cos(w + a);
+        break;
+      case 6:
+        b.x = p * 3.3;
+        b.z = 2 + Math.max(0, t - 2.45) * 2.25 + sin(w + i) * 0.47;
+        break;
+      case 7:
+        b.x = 3.45 * sin((t - 0.43 * i) * 1.55);
+        b.z = 2.32 * t - i * 0.8;
+        break;
+      case 8:
+        b.x = cos(a) * 3.24;
+        b.z = 1.7 * t - abs(p) * 1.4;
+        break;
+      case 9:
+        b.x = p * 2.35 + sin(t);
+        b.z = t * 1.7 + (i === 1 ? 0 : 1.8);
+        break;
+      case 10:
+        b.x = sin(t * 0.9 + a) * 3.45;
+        b.z = 1.6 * t + cos(a) * 1.7;
+        break;
+      case 11:
+        b.x = (i % 2 ? 1 : -1) * (2.55 + 0.67 * cos(w + i));
+        b.z = t * 2.22 - i * 1.14;
+        break;
+      case 12:
+        b.x = p * 2.7 + sin(t);
+        b.z = t * t * 0.47 + i * 0.21;
+        break;
+      case 13:
+        b.x = (i % 2 ? 1 : -1) * 2.2;
+        b.z = 1.67 * t - (i > 1 ? 2 : 0);
+        break;
+      default:
+        b.x = cos(w + a) * 3.6;
+        b.z = t * 2.1 - i * 0.79;
+    }
+  }
+  private fire(x: number, z: number, vx: number, vz: number, k = 0) {
+    if (this.shots.length < 20) this.shots.push(body(x, z, vx, vz, k));
+  }
+  private squad(dt: number, u: Input, tap: boolean) {
+    const split = this.id === "escuadron";
+    this.drive(dt, u, split ? 8 : 7, true);
+    if (tap && split) {
+      this.shift = !this.shift;
+      this.event("flip");
+      this.inv = 0.4;
+    }
+    if (tap && !split && this.cool <= 0) {
+      this.cool = 2;
+      this.active = 0.65;
+      this.inv = 0.83;
+      this.event("jump");
+    }
+    this.roll = this.active > 0 ? (this.active / 0.65) * TAU : -this.vx * 0.067;
+    if ((this.inputTime > 0 || u.aim || u.fire) && this.fireAt <= 0 && !this.overheat) {
+      const r = this.rule,
+        mode = split
+          ? this.shift
+            ? 2
+            : (r + this.stage) % 2
+              ? 3
+              : 0
+          : [0, 1, 3, 0, 2, 4, 3, 1, 2, 0, 4, 5, 1, 3, 5][r];
+      const gap = split ? 1.48 : 0.49;
+      if (mode === 2 || mode === 1 || (this.upgrade >= 2 && (!split || this.shift))) {
+        for (const s of [-1, 1]) this.fire(this.x + s * gap, this.z - 0.3, s * (mode === 1 ? 2.35 : 0), -11, mode);
+      }
+      if (mode !== 2 || (this.boost > 0 && !split)) this.fire(this.x, this.z - 0.4, 0, mode === 3 ? -20 : -12, mode);
+      this.fireAt = (mode === 5 ? 0.52 : mode === 3 ? 0.41 : 0.285) * (this.boost > 0 ? 0.55 : 1);
+    }
+    for (const b of this.foes) this.formation(b);
+    const commander = this.pilotTarget;
+    for (const b of this.shots) if (b.kind === 4) b.vx = cos(b.t * 12) * 4;
+    for (let i = this.foes.length - 1; i >= 0; i--) {
+      const b = this.foes[i];
+      if (b.z > 13 || b.t > 13) {
+        this.foes.splice(i, 1);
+        continue;
+      }
+      if (hypot(this.x - b.x, this.z - b.z) < 0.82) this.strike();
+      const j = this.shots.findIndex((a) => b.z > 0 && hypot(a.x - b.x, a.z - b.z) < (a.kind === 5 ? 1.07 : 0.74));
+      if (j >= 0 && this.weak && !this.boss && (!commander || b === commander)) {
+        this.score(b.x, b.z);
+        if (this.shots[j].kind !== 3) this.shots.splice(j, 1);
+        this.foes.splice(i, 1);
+      }
+    }
+    if (this.boss)
+      for (let j = this.shots.length - 1; j >= 0; j--) {
+        const b = this.shots[j];
+        if (abs(b.x - this.weakX) < (this.gentle ? 1.16 : 0.94) && abs(b.z - this.bossZ) < 0.75 && this.weak) {
+          this.score(b.x, b.z);
+          this.shots.splice(j, 1);
+        }
+      }
+  }
+  private drive(dt: number, u: Input, v: number, behind = false) {
+    const dx = u.aim ? limit((u.x - this.x) * 2, -1, 1) : u.x,
+      dz = u.aim ? limit((u.z - this.z) * 2, -1, 1) : u.z;
+    this.vx = smooth(this.vx, dx * v, dt * 34);
+    this.vz = smooth(this.vz, dz * v, dt * 34);
+    this.x = limit(this.x + this.vx * dt, -4.48, 4.48);
+    this.z = limit(this.z + this.vz * dt, behind ? 6.8 : 1, 11.55);
+  }
+  private arcade(dt: number, u: Input, tap: boolean) {
+    const q = this.target,
+      dist = () => hypot(q.x - this.x, q.z - this.z),
+      d = this.difficulty;
+    const dx = u.aim ? limit((u.x - this.x) * 2, -1, 1) : u.x,
+      dz = u.aim ? limit((u.z - this.z) * 2, -1, 1) : u.z;
+    const jump = (v: number) => {
+      if (this.y <= 0.001) {
+        this.vy = v;
+        this.event("jump");
+      }
+    };
+    const fall = () => {
+      this.y += this.vy * dt;
+      this.vy -= 11 * dt;
+      if (this.y < 0) this.y = this.vy = 0;
+    };
+    switch (this.id) {
+      case "aviones":
+      case "escuadron":
+        this.squad(dt, u, tap);
+        break;
+      case "carrera": {
+        this.vx = limit(this.vx + (dx * 26 - this.vx * 3.5 + 5.5 * sin(this.travel * 0.095 + this.rule)) * dt, -8, 8);
+        this.x = limit(this.x + this.vx * dt, -4.14, 4.14);
+        this.angle = -this.vx * 0.08;
+        this.z = smooth(this.z, u.fire ? 8.6 : 10.6, dt * 4);
+        if (this.foes.some((b) => abs(b.x - this.x) < 0.92 && b.z < this.z - 1.1 && b.z > this.z - 4))
+          this.charge = Math.min(2, this.charge + dt);
+        if (tap && this.charge > 0.2) {
+          this.boost = 2 + this.charge * 2;
+          this.charge = 0;
+        }
+        for (const b of this.foes) {
+          b.x +=
+            dt *
+            (this.part === 0
+              ? 0.66 * cos(b.t + this.rule)
+              : this.part === 1
+                ? 1.38 * cos(1.65 * b.t + this.rule)
+                : -b.x * 0.22);
+          b.z += dt * (b.vz * d + (u.fire ? 1.45 : 0) + (this.boost > 0 ? 2 : 0));
+          if (abs(b.z - this.z) < 1.2 && abs(b.x - this.x) < 1.02) {
+            this.strike();
+            b.kind = -1;
+          }
+          if (b.z > this.z + 1.2 && b.kind >= 0) {
+            this.score(b.x, b.z);
+            b.kind = -1;
+          }
+        }
+        break;
+      }
+      case "carriles":
+        this.dest = limit(u.aim ? Math.round(u.x / 3) * 3 : this.dest, -3, 3);
+        if (!u.aim && abs(dx) > 0.1 && this.clock <= 0) {
+          this.dest = limit(this.dest + 3 * Math.sign(dx), -3, 3);
+          this.clock = 0.2;
+        }
+        this.x = smooth(this.x, this.dest, dt * 12);
+        this.roll = (this.x - this.dest) * 0.12;
+        if (tap) jump(5.4);
+        fall();
+        for (const b of this.foes) {
+          b.z += dt * b.vz * d;
+          if (this.part === 1 && b.z > 4.3 && !b.vx) b.vx = b.x > 0 ? -1 : 1;
+          if (b.vx && b.z < 6.9) b.x = limit(b.x + dt * 4.15 * b.vx * d, -3, 3);
+          if (b.kind >= 0 && b.z > this.z - 0.4 && abs(b.x - this.x) < 1.3) {
+            if (b.kind === 1 || this.y > 0.55) this.score(b.x, b.z);
+            else this.strike();
+            b.kind = -1;
+          }
+        }
+        break;
+      case "defensor":
+        this.drive(dt, u, 5.6);
+        this.roll = -this.vx * 0.05;
+        if (!this.carrying && this.part > 0)
+          q.x = limit(q.x + dt * 1.64 * cos(this.t * 1.35 + this.map.level), -3.8, 3.8);
+        if (dist() < 1.3) {
+          this.lock += dt * (u.fire ? 2.2 : 1);
+          if (this.lock > 0.62) {
+            if (this.carrying) this.success();
+            else {
+              this.carrying = true;
+              this.lock = 0;
+              q.x = q.x >= 0 ? -3.42 : 3.42;
+              q.z = 10.1;
+              this.event("flip");
+            }
+          }
+        } else this.lock = 0;
+        break;
+      case "tunel": {
+        this.angle +=
+          dt *
+          (u.aim
+            ? limit(atan2(sin(atan2(u.z - 6, u.x) - this.angle), cos(atan2(u.z - 6, u.x) - this.angle)) * 6, -3, 3)
+            : dx * 2.66);
+        const radius = this.rail(this.angle);
+        this.x = radius * cos(this.angle);
+        this.z = 6 + radius * sin(this.angle);
+        q.vx +=
+          dt * (0.43 + 0.146 * this.phase) * d * (this.part === 0 ? 1 : this.part === 1 ? -1 : 2 * sin(this.t * 1.6));
+        const r = 1.45 + cycle(this.t * 1.1, 2.6);
+        q.x = cos(q.vx) * r;
+        q.z = 6 + sin(q.vx) * r;
+        if ((tap || u.fire) && this.fireAt <= 0) {
+          this.fire(this.x, this.z, -this.x * 3, (6 - this.z) * 3);
+          this.fireAt = 0.24;
+        }
+        if (this.shots.some((b) => hypot(b.x - q.x, b.z - q.z) < 0.86)) this.success();
+        break;
+      }
+      case "calle": {
+        for (const b of this.foes) b.x = cycle(b.x + dt * d * b.vx + 6.5, 13) - 6.5;
+        if (this.clock <= 0 && (tap || u.aim || abs(dx) + abs(dz) > 0.1)) {
+          const side = u.aim ? abs(u.x - this.x) > 1 : !!dx;
+          const step = u.aim ? Math.sign(u.z - this.z) : dz || -1;
+          if (side) this.x = limit(this.x + 1.45 * Math.sign(dx), -4.35, 4.35);
+          else if (!u.aim || abs(u.z - this.z) > 0.32 || tap) this.z = limit(this.z + step * 1.6, 1.25, 10.85);
+          this.clock = 0.24;
+        }
+        this.y = 0.47 * sin((PI * this.clock) / 0.24);
+        if (this.foes.some((b) => abs(b.x - this.x) < 1.1 && abs(b.z - this.z) < 0.45) && this.inv === 0) {
+          this.strike();
+          this.z = 10.85;
+        }
+        if (this.z <= 1.4 && this.weak && this.score(this.x, this.z)) this.z = 10.85;
+        break;
+      }
+      case "aventura":
+        this.x = limit(this.x + dt * dx * 6, -4.45, 4.45);
+        if (tap) jump(5.8);
+        fall();
+        if (this.part === 1) q.x = limit(q.x + dt * 2.1 * cos(q.z), -3.65, 3.65);
+        q.z += dt * (this.part === 2 ? 3.8 : 3.18) * d;
+        if (abs(q.z - this.z) < 0.9 && abs(q.x - this.x) < 1.6 && this.y > 0.42) this.success();
+        else if (q.z > 12) {
+          q.z = 0;
+          this.strike();
+        }
+        break;
+      case "laberinto": {
+        const speed = tap || this.active > 0 ? 8 : 5;
+        if (tap && this.cool === 0) {
+          this.cool = 2;
+          this.active = 0.46;
+          this.inv = 0.65;
+        }
+        const oldX = this.x,
+          oldZ = this.z;
+        const blocked = () =>
+          this.walls.some((w) => abs(this.x - w.x) < w.w / 2 + 0.34 && abs(this.z - w.z) < w.d / 2 + 0.34);
+        this.drive(dt, u, speed);
+        const goalZ = this.z;
+        this.z = oldZ;
+        if (blocked()) this.x = oldX;
+        this.z = goalZ;
+        if (blocked()) this.z = oldZ;
+        if (dist() < 0.83) this.success();
+        break;
+      }
+      case "piedras":
+        if (!this.active && this.part) q.x = limit(q.x + dt * 0.85 * sin(this.t * 2.7), -4, 4);
+        if (this.active <= 0 && tap) {
+          this.from = this.x;
+          this.dest = u.aim ? u.x : limit(this.x + (dx || Math.sign(q.x - this.x)) * 2.5, -4.5, 4.5);
+          this.active = 0.59;
+          this.event("jump");
+        }
+        if (this.active > 0) {
+          const f = 1 - this.active / 0.59;
+          this.x = this.from + (this.dest - this.from) * f;
+          this.y = 1.65 * sin(f * PI);
+          if (this.active <= dt) {
+            this.active = 0;
+            this.y = 0;
+            this.x = this.dest;
+            if (abs(this.x - q.x) < 1.35) {
+              if (this.score(q.x, q.z)) {
+                this.z -= 2.6;
+                if (this.z < 4) this.z = 10;
+                this.next();
+              }
+            } else {
+              this.x = this.from;
+              this.strike();
+            }
+          }
+        }
+        break;
+      case "honda": {
+        if (u.aim || tap) {
+          q.vx = this.tapX;
+          q.vz = this.tapZ;
+          if (u.aim) {
+            q.vx = u.x;
+            q.vz = u.z;
+          }
+        } else {
+          q.vx = limit(q.vx + u.x * dt * 6, -5, 5);
+          q.vz = limit(q.vz + u.z * dt * 6, 0, 8);
+        }
+        q.z = 3 + this.part * 0.84 * sin(this.t * d * 1.33);
+        q.x += cos(this.t * d) * dt * (1.4 + this.part * 0.74) * d;
+        q.x = limit(q.x, -4, 4);
+        if (tap && this.fireAt <= 0) {
+          this.fire(this.x, this.z, (q.vx - this.x) / 0.56, (q.vz - this.z) / 0.56, 7);
+          this.fireAt = 0.36;
+        }
+        if (this.shots.some((b) => b.t > 0.36 && b.t < 0.72 && hypot(b.x - q.x, b.z - q.z) < 1.25)) this.success();
+        break;
+      }
+      case "meteoros":
+        this.vx = limit(this.vx + dx * dt * 7, -5.8, 5.8);
+        this.vz = limit(this.vz + dz * dt * 7, -5.8, 5.8);
+        if (u.fire || tap) {
+          this.vx *= Math.exp(-13 * dt);
+          this.vz *= Math.exp(-13 * dt);
+        }
+        this.x += this.vx * dt;
+        this.z += this.vz * dt;
+        if (abs(this.x) > 4.5) {
+          this.x = Math.sign(this.x) * 4.5;
+          this.vx *= -0.62;
+        }
+        if (this.z < 1 || this.z > 11.5) {
+          this.z = limit(this.z, 1, 11.5);
+          this.vz *= -0.62;
+        }
+        this.angle = atan2(this.vx, -this.vz);
+        q.x = limit(q.x + dt * (0.6 + this.part * 0.5) * sin(this.t), -4, 4);
+        q.z = limit(q.z + dt * 1.35 * cos(this.t * 0.9), 1.25, 10);
+        if (dist() < 1.02) this.success();
+        for (const b of this.foes) {
+          b.x = cycle(b.x + b.vx * dt + 5, 10) - 5;
+          b.z = cycle(b.z + b.vz * dt, 12);
+          if (hypot(b.x - this.x, b.z - this.z) < 0.85) this.strike();
+        }
+        break;
+      case "neon":
+        this.drive(dt, u, 5.4);
+        for (const b of this.foes) {
+          const a = atan2(this.z - b.z, this.x - b.x);
+          b.x += dt * cos(a + this.part * 0.39) * 2 * d;
+          b.z += dt * sin(a + this.part * 0.39) * 2 * d;
+        }
+        if ((u.fire || tap) && this.cool <= 0) {
+          this.cool = this.boost > 0 ? 0.7 : 1.36;
+          this.active = 0.4;
+          this.event("jump");
+        }
+        this.foes = this.foes.filter((b) => {
+          const r = hypot(this.x - b.x, this.z - b.z);
+          if (this.active > 0 && r < 3.14 && this.score(b.x, b.z)) return false;
+          if (r < 0.68) this.strike();
+          return true;
+        });
+        break;
+      case "capsulas":
+        this.z = limit(this.z + dt * dz * 6, 1.4, 11.3);
+        this.x = smooth(this.x, this.active > 0 ? 2.4 : -3, dt * 13);
+        if (tap && this.cool === 0) {
+          this.active = 0.68;
+          this.cool = 1.35;
+          this.inv = 0.9;
+          this.event("jump");
+        }
+        for (const b of this.foes) {
+          b.x += dt * b.vx * d;
+          if (this.part) b.z += dt * this.part * 1.46 * sin(b.t * 3);
+          if (abs(this.z - b.z) < 1 && abs(this.x - b.x) < 1) {
+            if (b.kind === 1 || this.active > 0) this.score(b.x, b.z);
+            else this.strike();
+            b.x = -7;
+          }
+        }
+        break;
+      case "comando":
+        this.drive(dt, u, 5.2);
+        if (this.part) q.x = limit(q.x + dt * this.part * 1.6 * sin(this.t * 1.35), -4, 4);
+        this.block = this.z > 8.6 && abs(this.x) > 1.75 ? 0.2 : 0;
+        if (!this.block && (u.fire || tap) && this.fireAt <= 0) {
+          this.fire(this.x, this.z, 0, -12, 1);
+          this.fireAt = this.boost > 0 ? 0.15 : 0.27;
+        }
+        if (this.shots.some((b) => hypot(b.x - q.x, b.z - q.z) < 1.12)) this.success();
+        break;
+      case "zona":
+        this.drive(dt, u, 6.1, true);
+        q.z += dt * 2 * d;
+        if (this.part) q.x = limit(q.x + dt * 1.28 * sin(q.z), -4, 4);
+        if ((u.fire || tap) && this.fireAt <= 0) {
+          this.fire(this.x, this.z, 0, -4, 6);
+          this.fireAt = 0.73;
+        }
+        if (this.shots.some((b) => b.t > 0.55 && b.t < 0.95 && hypot(b.x - q.x, b.z - q.z) < 1.31)) this.success();
+        if (q.z > 11.6) {
+          this.strike();
+          q.z = 0;
+        }
+        break;
+      case "flipper":
+        this.pinball(dt, u, tap);
+        break;
+      case "selva": {
+        if (this.latched) {
+          this.swing += dt * (2.07 + 0.175 * this.part);
+          this.rope = sin(this.swing) * 1.15;
+          this.x = this.anchor + 3.6 * sin(this.rope);
+          this.z = 1.6 + 4.3 * cos(this.rope);
+          if (tap) {
+            this.latched = false;
+            this.vx = 9 * cos(this.rope) * cos(this.swing);
+            this.vz = -6 * sin(this.rope) * cos(this.swing);
+            this.event("jump");
+          }
+        } else {
+          this.x += dt * this.vx;
+          this.z += dt * this.vz;
+          this.vz += 10 * dt;
+          if (dist() < 1.42 && this.score(q.x, q.z)) {
+            this.latched = true;
+            this.swing = -1.28;
+            this.next();
+          } else if (this.z > 11.6 || abs(this.x) > 5) {
+            this.strike();
+            this.latched = true;
+            this.swing = -1.28;
+          }
+        }
+        break;
+      }
+    }
+  }
+  private pinball(dt: number, u: Input, tap: boolean) {
+    const b = this.ball;
+    // Keep a very short tap long enough to swing, including at 120 Hz.
+    if (tap) {
+      if (this.tapX <= 0) this.left = 1;
+      if (this.tapX >= 0) this.right = 1;
+    }
+    this.left = smooth(this.left, (u.aim ? u.x < 0 : u.x < 0) || u.fire || (tap && this.tapX < 0) ? 1 : 0, dt * 11);
+    this.right = smooth(this.right, (u.aim ? u.x >= 0 : u.x > 0) || u.fire || (tap && this.tapX >= 0) ? 1 : 0, dt * 11);
+    b.vz += dt * 8.6;
+    b.x += dt * b.vx;
+    b.z += dt * b.vz;
+    if (abs(b.x) > 4.47) {
+      b.vx = -Math.sign(b.x) * abs(b.vx);
+      b.x = Math.sign(b.x) * 4.47;
+    }
+    if (b.z < 1) {
+      b.z = 1;
+      b.vz = abs(b.vz);
+    }
+    for (let j = 0; j < this.pins; j++) {
+      const a = this.bumper(j),
+        l = hypot(b.x - a.x, b.z - a.z);
+      if (l < 1.14 && l > 0.001) {
+        const nx = (b.x - a.x) / l,
+          nz = (b.z - a.z) / l;
+        if (b.vx * nx + b.vz * nz < 0) {
+          b.vx = nx * 9;
+          b.vz = nz * 9;
+          this.impact(a.x, a.z);
+          if (this.lastFlip > 0) this.score(a.x, a.z);
+        }
+      }
+    }
+    if (b.vz > 0 && b.z > 9.65 && b.z < 11.1 && (b.x < 0 ? this.left : this.right) > 0.26) {
+      b.vz = -13.7;
+      b.vx = limit(-b.x * 1.9 + 1.5 * sin(this.t * 5), -6, 6);
+      this.event("jump");
+      this.lastFlip = 3;
+    }
+    if (b.z > 12.2) {
+      this.strike();
+      this.ball = body(0, 8, 4 * cos(this.t), -10);
+    }
+  }
+  get pins() {
+    return 3 + ((this.map.land + this.stage) % 4);
+  }
+  bumper(i: number) {
+    const a = (i * TAU) / this.pins + this.rule * 0.87 + this.part * 0.15 * sin(this.t * 0.71);
+    const r = 2.65 + 0.37 * cos(i * 1.34 + this.map.level);
+    return { x: r * sin(a), z: 4.85 + r * cos(a) };
+  }
+  step(dt: number, u: Input) {
+    if (this.ended) return;
+    this.t += dt;
+    this.age += dt;
+    this.timeSincePoint += dt;
+    // A held finger keeps steering and firing. Only a fresh action or
+    // intentional steering can engage the next wave, even on the easy setting.
+    const prev = this.lastInput;
+    if (u.down || (u.fire && !prev.fire) || (u.aim && !prev.aim) || abs(u.x - prev.x) + abs(u.z - prev.z) > 0.32) {
+      this.inputTime = 7;
+      prev.x = u.x;
+      prev.z = u.z;
+    }
+    prev.aim = u.aim;
+    prev.fire = u.fire;
+    this.travel += dt * (this.id === "carrera" ? (u.fire || this.boost > 0 ? 16 : 9) : 6);
+    for (const k of [
+      "flash",
+      "inputTime",
+      "cd",
+      "cool",
+      "fireAt",
+      "inv",
+      "active",
+      "reward",
+      "boost",
+      "clock",
+      "lastFlip",
+    ] as const)
+      this[k] = Math.max(0, this[k] - dt);
+    for (const a of [this.shots, this.sparks])
+      for (let j = a.length - 1; j >= 0; j--) {
+        const b = a[j];
+        b.t += dt;
+        b.x += b.vx * dt;
+        b.z += b.vz * dt;
+        if (
+          b.t > (a === this.sparks ? 0.48 : b.kind === 6 ? 0.95 : b.kind === 7 ? 0.72 : 1.6) ||
+          abs(b.x) > 7 ||
+          b.z < -2 ||
+          b.z > 14
+        )
+          a.splice(j, 1);
+      }
+    for (const b of this.foes) b.t += dt;
+    if (
+      (this.id === "aviones" ||
+        this.id === "escuadron" ||
+        this.id === "carrera" ||
+        this.id === "carriles" ||
+        this.id === "capsulas" ||
+        this.id === "neon") &&
+      this.t >= this.burst &&
+      !((this.id === "aviones" || this.id === "escuadron") && this.boss)
+    ) {
+      if (this.burst && this.foes.length < 12) this.spawn();
+      this.burst =
+        this.t +
+        (this.id === "aviones" || this.id === "escuadron" ? 4.3 : this.id === "neon" ? 2.5 : 1.93) / this.difficulty;
+    }
+    const tap = this.lastTap > 0;
+    this.arcade(dt, u, tap);
+    this.field(dt, u);
+    this.lastTap = 0;
+    for (let i = this.foes.length - 1; i >= 0; i--) {
+      const b = this.foes[i];
+      if (this.id === "capsulas" ? b.x < -6 : b.z > 13.5) this.foes.splice(i, 1);
+    }
+    if (this.age >= this.span || this.shell) {
+      if (this.mastery) {
+        if (this.boss) {
+          this.won = true;
+          this.impact(this.bossX, this.bossZ, 30);
+          this.event("giantfall");
+          return;
+        }
+        this.stage++;
+        this.age = this.points = this.seals = this.phasePoints = 0;
+        this.danger = [];
+        this.inv = 2;
+        this.hearts = Math.min(5, this.hearts + 1);
+        this.event(this.boss ? "gong" : "levelup");
+        this.foes = [];
+        if (!this.boss || !(this.id === "aviones" || this.id === "escuadron")) this.spawn();
+        this.shots = [];
+        this.waveAt = this.t + 0.82;
+        this.hearts = Math.max(3, this.hearts);
+        if (this.id === "laberinto") {
+          this.walls = [];
+          this.maze();
+          this.z = 10.6;
+        }
+      } else if (this.age > this.span + (this.gentle ? 35 : 21)) this.lost = true;
+    }
+  }
+}

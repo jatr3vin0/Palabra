@@ -139,3 +139,14 @@ B197	F-72	Beside an update nobody saw that something was being loaded, and on a 
 B198	F-73	Fifteen roads were so much work to paint that an iPhone 7 showed one picture a second	speed-roads-1-p speed-roads-2-p speed-roads-3-p speed-roads-4-p speed-roads-1-l speed-roads-2-l speed-roads-3-l speed-roads-4-l speed-games-1 speed-games-2 speed-games-3 speed-pages speed-belt speed-seams-p speed-seams-l	the owner's son on his own phone, 30 Dec 2026
 B199	F-74	In a second window nobody could be chosen while the first one went on saving	w4-players	red on GitHub, 30 Dec 2026
 B200	F-75	The roads with an evening or night light and the walled roads stayed at 20 pictures a second on an iPhone 7, however coarsely they were drawn	speed-roads-1-p speed-roads-2-p speed-roads-3-p speed-roads-4-p speed-roads-1-l speed-roads-2-l speed-roads-3-l speed-roads-4-l speed-seams-p speed-seams-l speed-memory	the owner's photo of the measuring page on his son's phone, 30 Dec 2026
+B205	W-01	The Pacific preview repeated five opening formations over 15 flights	worlds	Player compared the first and twelfth flights
+B206	W-02	A 15 second burst could pay for an entire long section of flight	worlds	Level 12 idle-after-attack run
+B207	W-03	A star was saved but its cleared marker had zero height after reload	worlds-flight	Normal speed level 12 with a missed answer
+B208	W-04	Entering a campaign directly skipped the first pilgrim choice needed to own a save	worlds-people	New player in an empty browser profile
+B209	W-05	A held steering pointer could suppress the click on the radio in WebKit	worlds-hold	Flight 1 with the first pointer still down
+B210	W-06	Single-frame taps at 60 Hz fell short of the pinball contact threshold	worlds	Right flipper peak 0.18, required above 0.26
+B211	W-07	Repeated props, sparks and markers sent up to 170 drawing commands per sample	worlds-views	92 of 270 exceeded 90 commands before batching
+B212	W-08	A parked finger could clear missions in eight sports	worlds	189 wins across two parked inputs on 270 missions
+B213	W-09	27 repeated combinations including 18 matching finales	worlds	Keep the course, land and guardian triple unique across 270
+B214	W-10	The 3D vendor bundle included an optional OffscreenCanvas constructor	old-code	iOS 15 compatibility scan flagged the texture-resize path before building for regular canvas
+B215	W-11	Moving the last battles had left eleven titles opening at the eclipse	worlds	Try the first level of every campaign and expect all fifteen landscapes

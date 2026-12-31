@@ -830,3 +830,5 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 - Voices: the 2,067 lines of this batch are recorded, checked and installed (24 Dec); the work is committed and on the private link.
 
 **El Camino, checked at `road-game` `1fff1316`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
+
+**30 Dec 2026 · 3D campaign branch only.** See [the plan](WORLDS.md) and [the 270-mission guide](WORLDS-LEVELS.md). `?mundos=all&fps=1` opens 18 optional, fifteen-level campaigns through the normal player selection. They share checkedLesson, Meet, Session, the saved player and existing recordings. The ten-level short games remain. The quality registry includes worlds, worlds-people, worlds-hold, worlds-views and worlds-flight. A simulated win checks the physical objective. Browser tests check learning and saving separately. Family review H07, device speed and a green full suite are still required. No merge or release.

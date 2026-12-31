@@ -1,0 +1,91 @@
+// The course, terrain and adversary are authored independently. Each column
+// is a mission. A–O refer to the field rule, skyline and guardian respectively.
+export const maps = {
+  aviones: ["ABCDEFGHIJKLMNO", "ABCDEFGHIJKLMNO", "ABCDEFGHIJKLMNO", "⟳", "✈️"],
+  carrera: ["BHDAJEFCIKMGLNO", "MDOHABKCLNIFEJG", "JBHNFDLKACGIOEM", "⚡", "🏁"],
+  carriles: ["DMABHCJKIFELGNO", "JHMAIOBEFKCLGND", "DHGLKMEOINACBFJ", "↑", "🌊"],
+  defensor: ["JACGEBKIMHLDNFO", "CEBIAFOHDJNGMLK", "ONGFMEBKJIHALDC", "⌖", "🚁"],
+  tunel: ["FCADEBIGNHJMKLO", "EGONCHLABDKFMJI", "FGDCMKBJHAOILEN", "✦", "🌀"],
+  calle: ["ABMDCHJEGIFNLKO", "IGKHMJBCLEONFAD", "NCDJMEFLGKOIHAB", "↑", "🚦"],
+  aventura: ["MBHDEACFLIGJNKO", "KOEABICJMNFLDGH", "KHEGADNBMILOJCF", "↑", "🥾"],
+  laberinto: ["NEADICBHLKMGFJO", "GEDKOBICHMAFJLN", "GJAIBNFKMHOCDEL", "✦", "🗝️"],
+  piedras: ["ACHBIMEDFGJLNKO", "NOKIHEFMBLCGDAJ", "MBEOHFNILCJGADK", "↗", "🌱"],
+  honda: ["GCENAHFJMDBILKO", "BNFHOGEAJLKCIDM", "HCOJNMLGIABKEDF", "➶", "☄️"],
+  escuadron: ["EANFCJHIBDGKLMO", "DLNICBEAOKFJMHG", "EMODJICNKGALBFH", "↔", "🛰️"],
+  meteoros: ["HFBDCIAMGJLKENO", "OCMFBJLHNGKDEAI", "IFCADBHOKJLGMNE", "◉", "🪐"],
+  neon: ["KAFICGEMNDJBLHO", "HGIENCDFKMABJOL", "LAICHEGBMFDJNKO", "✹", "💠"],
+  capsulas: ["BLHACMFIGENKDJO", "LMCOIHKNBAEJDGF", "OLCIFAEMJNKDGHB", "➠", "🧬"],
+  comando: ["CGJNDKAEIBFMLHO", "FOGEKLCMDJIAHBN", "DJGAHEBIFNCLKOM", "▥", "🛡️"],
+  zona: ["JNBEGDCLAMIFHKO", "HBODNMEFKGJCILA", "MJDKNCEGFAOIBHL", "◎", "🎯"],
+  flipper: ["AGFCMEBDHNLJIKO", "GMFJOIDNACLKBHE", "GBEJONHDKMFLACI", "↖", "⭐"],
+  selva: ["HMBFKDICAEJNGLO", "BAHJOCIMEDNGLFK", "KJFLINGEHCBDMOA", "↝", "🌿"],
+} as const;
+export type Id = keyof typeof maps;
+export const ids = Object.keys(maps) as Id[];
+export const scenes = [
+  "reef",
+  "needles",
+  "glacier",
+  "harbour",
+  "temple",
+  "basalt",
+  "arcology",
+  "bridge",
+  "crystal",
+  "lagoon",
+  "forest",
+  "foundry",
+  "mesa",
+  "fortress",
+  "eclipse",
+];
+export const bosses = [
+  "manta",
+  "hammerhead",
+  "owl",
+  "crane",
+  "twins",
+  "scorpion",
+  "orbiter",
+  "hornet",
+  "orca",
+  "crab",
+  "serpent",
+  "dragon",
+  "falcon",
+  "bastion",
+  "crown",
+];
+export const trials = [
+  "intercept",
+  "wind",
+  "pulse",
+  "slalom",
+  "alternate",
+  "orbit",
+  "charge",
+  "chase",
+  "mines",
+  "escort",
+  "parry",
+  "coolant",
+  "jump",
+  "sequence",
+  "gauntlet",
+];
+export function chart(id: Id, level: number) {
+  const key = maps[id],
+    index = ids.indexOf(id);
+  const read = (i: number) => key[i].charCodeAt(level - 1) - 65;
+  return {
+    id,
+    index,
+    level,
+    rule: read(0),
+    land: read(1),
+    boss: read(2),
+    tool: key[3],
+    icon: key[4],
+    final: level === 15,
+  };
+}

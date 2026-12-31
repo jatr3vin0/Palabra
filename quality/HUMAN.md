@@ -26,6 +26,9 @@ Before every release, ten minutes, on a real iPhone, upright and sideways, with 
 ### H06 Is it fun?
 Before every release: a child plays 20 minutes without help. Where does it stop, ask, or look away? Which game does it choose again? The next day, without the game: hold up a real apple or spoon and ask for its name, say "salta", say "yo tengo" and see who holds the thing. Pointing is a good answer too. No help, and stop when the child wants to stop.
 
+### H07 3D campaigns
+On a branch preview compare flights 1 and 12 with a new player. Cover the number. Can the player tell what changed in the first volley, use the cooling lane and find the boss target? Repeat with a jumping game and a precision game. On the iPhone 7, a newer phone, tablet and laptop, play through the lesson and rotate at four choices. Record the result panel with `fps=1`, especially the radio onset row. Include actual comfort, stalls, clipping and replay interest. Simulation wins cannot close this review.
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

@@ -1,6 +1,8 @@
 {
  "checks": {
   "quick": [
+   "worlds",
+   "worlds-people",
    "inventory",
    "registry",
    "approved-pictures",
@@ -44,6 +46,9 @@
    "second-runner"
   ],
   "full": [
+   "worlds-flight",
+   "worlds-hold",
+   "worlds-views",
    "self-test-logic",
    "self-test-pages",
    "self-test-w4",
@@ -425,6 +430,11 @@
   ]
  },
  "cases": {
+  "worlds": 270,
+  "worlds-views": 270,
+  "worlds-hold": 1,
+  "worlds-people": 7,
+  "worlds-flight": 1,
   "after-the-end": 3,
   "ahead-complete": 41,
   "all-pictures": 3938,
