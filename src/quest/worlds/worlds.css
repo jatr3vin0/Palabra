@@ -743,3 +743,89 @@
     gap: 9px;
   }
 }
+/* Keep an existing thumb captured across a radio question. New touches
+   land on the choices. A route counter must never replace the steering pad. */
+#yoke ~ .wCue {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + clamp(56px, 16vmin, 74px) + 8px);
+}
+#yoke[data-covered="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.wGrip.wMarker {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + clamp(56px, 16vmin, 74px) + 8px);
+  width: 52px;
+  height: 52px;
+}
+@media (max-width: 431px) {
+  .w3 #yoke ~ #fps {
+    left: 60%;
+    padding: 4px 6px;
+  }
+}
+#yoke {
+  position: absolute;
+  box-sizing: border-box;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: clamp(134px, 39vmin, 178px);
+  height: clamp(56px, 16vmin, 74px);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  border-radius: 99px;
+  border: 2px solid #bbf3fff0;
+  background: linear-gradient(#0b4167be, #011e45d4);
+  box-shadow:
+    inset 0 2px 4px #b3f8ff38,
+    0 2px 6px #04264b80;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+}
+#yoke svg,
+#yoke i {
+  position: absolute;
+  pointer-events: none;
+}
+#yoke svg {
+  stroke: #dcfaff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#yoke .track {
+  stroke: #031d38;
+  stroke-width: 10;
+}
+#yoke i {
+  height: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #c4fbff;
+  background: radial-gradient(circle at 40% 28%, #85f6ff, #16b0cc 45%, #025b87 88%);
+  box-shadow:
+    0 3px 4px #001736ae,
+    inset 0 -3px 2px #013e74ad;
+  transform: translateX(var(--travel, 0%));
+}
+#yoke i:after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  border: 2px solid #0740627a;
+  box-shadow: 0 1px 0 #ffffffaa;
+}
+#yoke[data-turn="left"] {
+  background: linear-gradient(90deg, #039ebedf, #031f4bcc 70%);
+}
+#yoke[data-turn="right"] {
+  background: linear-gradient(-90deg, #039ebedf, #031f4bcc 70%);
+}
+#yoke[data-turn="left"] i,
+#yoke[data-turn="right"] i {
+  border-color: #fffbbb;
+  background: radial-gradient(circle at 40% 28%, #fffad3, #ffce31 52%, #f5880a 90%);
+}

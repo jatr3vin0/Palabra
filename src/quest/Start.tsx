@@ -34,7 +34,14 @@ async function look(anyway: boolean): Promise<At> {
 let first: Promise<At> | null = null;
 
 const Worlds = lazy(() => import("./worlds/Worlds"));
+// The phone test never opens a player, lesson, reward or save.
+const PhoneTest = lazy(() => import("./worlds/PhoneTest"));
 export function Quest() {
+  if (new URLSearchParams(location.search).get("prueba") === "6")
+    return <Safe><Suspense fallback={<Waiting />}><PhoneTest /></Suspense></Safe>;
+  return <FamilyGame />;
+}
+function FamilyGame() {
   const [launch, enter] = useState<Launch>();
   const [returnTo, setReturn] = useState<number>();
   const [chosen, setChosen] = useState(false);

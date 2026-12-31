@@ -1331,6 +1331,9 @@ export class Run {
   }
   private squad(dt: number, u: Input, tap: boolean) {
     const split = this.id === "escuadron";
+    // The yoke commands a direction. Do not carry a full fifth of a
+    // second of unwanted travel into a reversal or a return to neutral.
+    if (!u.aim && this.vx * u.x <= 0) this.vx = 0;
     this.drive(dt, u, split ? 8 : 7, true);
     if (tap && this.special <= 0) {
       this.wingAction();

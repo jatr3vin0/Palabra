@@ -154,6 +154,8 @@ B263	W-habitat	Floating table props and missing ramps, second ball, canopy, clif
 B264	W-rail	Late recall offered no playable steering	worlds-contract worlds-flight	Use the player's steering track as well as direct answer buttons.
 B265	W-drag	A held steering pointer interfered with opening a reward	worlds-flight	Release the drag on the result and open the earned chest by touch across two reloads.
 B266	Q-mac	The macOS runner could leave a detached child holding both pipes open	self-test-runner	Use the real child isolation check with the local Node runner.
+B269	W-turn	The aircraft drifted in the old direction for twelve frames when the pilot reversed	worlds-tour	The flight must reverse on the first step after crossing the stop.
+B268	W-pad	The small direction badge steered toward its screen position even on its right edge	worlds-yoke	Failed on the 62 by 62 badge. Hold the right edge, fire, reverse outside and release.
 B267	Q-path	The rewards suite could not create its report on macOS	rewards-pages updates	Resolve the output directory before writing or checking evidence.
 B156	F-31	"sube" stood at the bottom and "baja" on top in the games that stack their answers	sides-up-p sides-up-l	same rule, other way
 B157	F-32	Two numbers at once beside a number word: "🎧2 cuatro" with a socket called 4 (Conecta), "cuatro ×2" (market), "×4" beside every card (Misiles)	numbers-p numbers-l	the first draft of this check was green on the broken game: it listened to the wrong drawing function

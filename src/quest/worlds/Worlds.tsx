@@ -15,6 +15,7 @@ import { maps, ids, stamp, nextMission, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
 import { techniques } from "./duel";
 import { View } from "./view";
+import { Yoke } from "./Yoke";
 import { FlightLog } from "./performance";
 import { GAME_BY_ID, GAMES } from "../games";
 import { Engine, Session, sfx, type Result, type Round, type Solution, type Prompt } from "../engine";
@@ -120,7 +121,7 @@ function appearance() {
   const a = S();
   return { who: a.gender ?? "boy", skin: SKINS[a.skin] ?? SKINS[1], stage: a.stage, gear: a.gear ?? {} };
 }
-function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face = 1) {
+export function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face = 1, look = appearance()) {
   const g = c.getContext("2d")!;
   g.clearRect(0, 0, c.width, c.height);
   g.save();
@@ -130,7 +131,7 @@ function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face = 1) {
   const ok = paintHero(
     g,
     moving ? { view: "side", f: Math.floor(t * 10) % 8 } : { view: "front", f: 1 },
-    appearance(),
+    look,
     t,
   );
   g.restore();
@@ -147,7 +148,7 @@ function Pilot() {
   }, []);
   return <canvas className="wPilot" width={144} height={144} ref={ref} aria-hidden />;
 }
-function Radio({
+export function Radio({
   deal,
   choose,
   view,
@@ -1000,6 +1001,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     errors,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
+  const withYoke = directions[ids.indexOf(id)] === "↔";
   const run = scene.current?.run;
   return (
     <main
@@ -1171,12 +1173,15 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <small>{heat > 0 ? "🔥" + heat : boost > 0 ? "⚡" + boost : " " + two(n)}</small>
             </div>
           </div>
+          {withYoke && !paused && !pickPower && (
+            <Yoke input={aim} contact={contact} covered={!!deal || !!mistake} />
+          )}
           {!deal && !mistake && !pickPower && !paused && (
             <>
               <span ref={guide} hidden className="wGuide" aria-hidden>
                 ☝️
               </span>
-              <div className="wGrip">
+              {(!withYoke || !!waypoint) && <div className={withYoke ? "wGrip wMarker" : "wGrip"}>
                 {waypoint ? (
                   <div className="wStar">
                     {run?.duel.active ? techniques[run.duel.style] : "★"}
@@ -1187,7 +1192,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                 ) : (
                   directions[ids.indexOf(id)]
                 )}
-              </div>
+              </div>}
               <button
                 className="wAction"
                 id="wAction"

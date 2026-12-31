@@ -51,7 +51,7 @@ export class FlightQuality {
 
 // Only allocated by the optional diagnostic URL. Fixed size, no event log,
 // no saves or words, no network. The histogram avoids sorting during play.
-class Times {
+export class Times {
   frames = 0;
   ms = 0;
   worst = 0;

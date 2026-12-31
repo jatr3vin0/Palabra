@@ -2,6 +2,14 @@
 
 [All 270 missions, controls, challenges, quotas and attacks in this build](WORLDS-LEVELS.md)
 
+## Six-minute phone test
+
+Open `?prueba=6` in Safari and tap **Start 6-minute test**. Keep the screen awake. Tapping the timer is safe. The phone steers through a minute each of Flight 1, Pinball 9, Race 7, Jungle 4, Maze 8 and the Flight 12 boss. Send a screenshot of the final report. The route uses the real Run, View, adaptive resolution and Radio with test words and a sample pilot. It does not enter a campaign. The same tab keeps completed rows in session storage. An interrupted page can restart the unfinished minute. A hidden page pauses the clock.
+
+FPS covers active animation. P95 and Max are frame intervals in milliseconds. The >50 column counts intervals over 50 ms. 3D% is the lowest render scale. The questions line separately measures the first half second of each of 42 prompts. Auto turns checks three aircraft movements using the slider math. This cannot tell whether the slider feels right to a player. INIT, GPU, ERR and GAP flag setup failure, lost graphics, a runtime error and missed samples respectively.
+
+For a real thumb check, open `?mundos=aviones&level=7&fps=1`. Press the right end of the slider, slide out past its edge, reverse without lifting and press the action button with a second finger. Repeat across a radio prompt. Returning to the middle or lifting should stop the turn. Direct dragging on the game still works.
+
 ## How to try the branch
 
 Open `?mundos=all&fps=1` for all 18 campaigns or use the 3D button beside an unlocked game at a stop. The campaign selector has 15 missions. The short version at the stop retains its original ten so existing progress and short practice sessions remain available. Campaign stars live on the current player's profile. Both entrances select the first missing campaign star, even with ten old short-game wins. A station entrance can count its next unbeaten level toward that stop once. Leaving that selector returns to the same stop, respecting its locks. A direct practice link does not advance a stop.
