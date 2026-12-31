@@ -1,4 +1,4 @@
-import { decent } from "./decent";
+import { decent, strays } from "./decent";
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
 import { actor } from "./field";
 import { rows, stage } from "../stage";
@@ -1391,12 +1391,7 @@ export const deletrea: GameDef = mission({
       runner = side();
       feet = 430;
       guard = 0;
-      const keys = word.slice();
-      for (const w of rd.options)
-        if (w !== rd.target && keys.length < 12) {
-          const extra = Array.from(w.es).find((ch) => !word.includes(ch) && ch.trim());
-          if (extra) keys.push(extra);
-        }
+      const keys = [...word, ...strays(word, rd.options.filter((w) => w !== rd.target).map((w) => w.es), 12 - word.length)];
       // Repeated or single letters still need a distinct, selectable wrong tile.
       if (keys.every((k) => k === keys[0])) keys.push(keys[0] === "a" ? "e" : "a");
 

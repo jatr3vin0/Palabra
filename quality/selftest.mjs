@@ -21,6 +21,7 @@ const sheet = (d, rel, code) => { own(d, rel); py(d, `from PIL import Image\nim 
 
 const LOGIC = [ // name, the old fault, what is broken, the check that must find it, what it must name
   ["rude-letters", "the wheels of Adivina may write a rude word again (B203, 31 Dec 2026)", (d) => edit(d, "src/quest/games/decent.ts", "for (let hit = found(); hit; hit = found()) {", "for (let hit = found(); hit && secret === \"\"; hit = found()) {"), "decent-letters", /can write/],
+  ["loud-letter", "a wrong tile of Deletrea may be a capital among small letters again (B204, 31 Dec 2026)", (d) => edit(d, "src/quest/games/decent.ts", "[...o.toLowerCase()]", "[...o]"), "decent-letters", /gives itself away/],
   ["docena", "the dozen with 8 eggs (reported as repaired, 28 Dec 2026)", (d) => sheet(d, "public/pictos/s3706.webp", `im.paste(Image.open("${at("quality/broken/docena-with-8-eggs.webp")}").convert("RGBA"), (0, 0))`), "approved-pictures", /docena/, "REVIEW"],
   ["neighbour", "a word shows the picture of its neighbour in the sheet", (d) => sheet(d, "public/pictos/s1202.webp", `a = im.crop((0, 0, 192, 192)); b = im.crop((192, 0, 384, 192)); im.paste(b, (0, 0)); im.paste(a, (192, 0))`), "approved-pictures", /not what was approved/, "REVIEW"],
   ["meaning", "\"docena\" explained as \"ten\"", (d) => json(d, "src/quest/data/vocab5000.json", (l) => { l.find((w) => w.id === "docena").en = "ten"; }), "approved-words", /docena/, "REVIEW"],

@@ -24,3 +24,9 @@ export function decentWheels(wheels: string[][], secret: string, more: (right: s
   wheels.forEach((o, i) => { for (const k of more(secret[i])) { if (o.length >= size[i]) break; if (o.includes(k)) continue; o.push(k); if (found()) o.pop(); } });
   return wheels;
 }
+/** The wrong letters among the tiles, one out of each other word. Always small: a capital among small letters gives itself away as wrong ("m m a á D i", 31 Dec 2026, F-79). Never the accented twin of a letter of the word ("á" beside "casa"): nobody can hear that one. */
+export function strays(word: string[], others: string[], room: number): string[] {
+  const own = new Set(word.map(fold)), out: string[] = [];
+  for (const o of others) { if (out.length >= room) break; const ch = [...o.toLowerCase()].find((k) => /\p{L}/u.test(k) && !own.has(fold(k))); if (ch) out.push(ch); }
+  return out;
+}

@@ -5,7 +5,7 @@ The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its pro
 <!-- head -->
 **Recommendation: READY WITH KNOWN LIMITATIONS.** Ready for the owner's own playtest now. No open problem is known that loses progress, teaches something false or blocks the way. The limits stand in section 6; the biggest is that no real child, no native speaker and no real iPhone has tried this version.
 
-**The version:** `e89a43140` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`ad89b1610`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
+**The version:** what stands on `master` is what the family plays (https://palabra-f4g.pages.dev). It is prepared on `palabra-final-review` and reaches `master` only as the same commit, after its full run was green on all eight computers (owner, 30 Dec 2026: "have it merged and published and On cloudflare"). `git log master` lists every version since.
 
 **In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 0. Pictures: of the 239 that could be clearer 203 are exchanged and 34 stay with proof (30 and 31 Dec), 2 stay for now (después, luego); none is false. Open recordings: 0.
 <!-- /head -->
@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 546 | 524 |
+| FIXED DURING FINAL REVIEW | 547 | 524 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 0 | 0 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 2 | 2 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1337** | **1163** |
+| **All** | **1338** | **1163** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 211 | 0 | 210 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 212 | 0 | 211 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **288**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **289**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -63,7 +63,7 @@ A verdict means:
 | Codex B | `codex-learning-repairs` `c16b8514e80860df5e0aa80cf22fc92668bc31a2` | Only an independent choice counts as learned; old words get their turn; exams that cannot be copied; a slow thumb is no longer a word mistake; no exam can be won by comparing the buttons |
 | The 40 roads | `path-doors` `c2b1bd78ceb8132bf495ca942e7a0ed994499930` | Source of the roads; built into the joined game |
 
-All of it lies on the branch `palabra-final-review`. No worker's branch was changed and nothing was forced. In the morning of 30 December the version `ad89b1610` was joined to `master` on the order of the owner; what came after it is not there yet.
+All of it lies on the branch `palabra-final-review` and, since 30 December 2026, on `master`. No worker's branch was changed and nothing was forced.
 
 ### The points that needed care
 
@@ -162,6 +162,7 @@ These were found by none of the five workers. They were found by reading the joi
 | F-76 | High | On the iPhone 7 of the owner's son the painted ground of fifteen roads still cost up to 128 thousandths of a second for one picture (road 30) where 33 are there: a cut laid SLANTED costs that phone 0.21 to 0.30, a straight one 0.009 to 0.015, about twenty times less; the ground of a lane, a wall and a bank was laid in up to 524 slanted ones | Measured on his phone with a page that asks for the price of every single stroke (scripts/speed/cost.js), then: all ground lies in straight rows (art.ts layRows, both directions), a leaning wall or bank is painted straight on a glass of its own and laid down once (roadart.ts), the braid of the girl is cut once. By the prices of that phone the worst road needs 18 thousandths now, before 128. speed.cjs counts slanted cuts and adds up the prices (`slanted`, `ms`) for 40 roads, 55 games and the pages; self-test slanted-ground |
 | F-77 | Medium | Sideways the clue picture of Adivina, Crucigrama and Ahorcado, the only thing beside the voice that says which word is meant, was a stamp of 23 to 26 points in the middle of empty space | The card takes the room that is there: 38 to 44 points; the floor of picture-size for these three is raised |
 | F-78 | High | By pure chance the loose letters of the letter games could stand as a rude word: the wheels of Adivina began on a vulgar one, seen in a photo of level 1 | src/quest/games/decent.ts: Adivina, Crucigrama, Ahorcado and Deletrea deal again until the row is clean, and the wheels cannot be turned to one either. Tried with every word of the game: 30,978 sets of wheels, 61,956 rows, none |
+| F-79 | Medium | Deletrea took its wrong letters from the other words as they are written, so beside a name like Dios a capital stood among the small tiles (or an accented twin of a letter of the word) and gave itself away as wrong | strays() in src/quest/games/decent.ts: always small, never a twin; tried with every word of the game |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
