@@ -100,7 +100,7 @@ export class View {
       n = r.map.land;
     if (k === "hero") return player(r.id, r.map.level - 1);
     if (k === "boss") return guardian(r.map.boss, r.map.index);
-    if (k.startsWith("cliff")) return landmark(r, Number(k.slice(5)), this.legacy);
+    if (k.startsWith("cliff")) return landmark(r, Number(k.slice(-1)), k.startsWith("cliffLite"));
     if (k.startsWith("ring") || k.startsWith("glow") || k.startsWith("line") || k.startsWith("spark")) {
       const col = Number("0x" + k.replace(/^(ring|glow|line|spark)/, ""));
       const mat = new T.MeshBasicMaterial({
@@ -194,10 +194,12 @@ export class View {
       }
       return;
     }
-    const maxCliffs = this.quality.tier >= 2 || this.legacy ? 6 : 10;
+    const lean = this.quality.tier >= 2 || this.legacy;
+    const maxCliffs = lean ? 6 : 10;
+    const cliff = lean ? "cliffLite" : "cliff";
     for (let j = 0; j < maxCliffs; j++) {
       for (const sign of [-1, 1]) {
-        const m = this.obj("cliff" + (j % 3));
+        const m = this.obj(cliff + (j % 3));
         let z = -cycle(j * 8 + (sign === 1 ? 3.5 : 0) - (forward.has(s.id) ? s.travel % 80 : t * 0.55), 80) - 1;
         if (!forward.has(s.id)) z = -j * 4.54 + 4;
         const sz = (0.83 + 0.41 * sin(j * 5 + sign)) * (screen < 0.9 ? 0.82 : 1);
@@ -216,7 +218,7 @@ export class View {
     }
     if (forward.has(s.id))
       for (let i = 0; i < 7; i++) {
-        const m = this.obj("cliff" + (i % 3));
+        const m = this.obj(cliff + (i % 3));
         m.position.set((i - 3) * screen * 9, -1, -61 + sin(i * 3.55) * 11);
         m.scale.setScalar(1.26 + 0.85 * cos(i * 1.46));
         m.rotation.y = i * 5;

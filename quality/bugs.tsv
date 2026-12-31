@@ -153,3 +153,4 @@ B215	W-11	Moving the last battles had left eleven titles opening at the eclipse	
 B216	W-12	Landscape cut off the station campaign control and opening it restarted the family picker	worlds-people	Four screen sizes, continued from eleven wins, same tab and return to the station
 B217	W-13	Reused player and boss geometry hidden by different palettes	worlds	Compare position buffers without colour across the full cast. Visual distinction still needs H07.
 B218	W-14	The tunnel kept turning just four degrees after a hit. The next rescue always came on the same row	worlds	Check angular clearance and row variety at all fifteen levels
+B219	W-15	Reduced resolution kept dense scenery in Corre por el Carril 10	worlds-views	Bound the light scene geometry and restore the full scene on the same frame

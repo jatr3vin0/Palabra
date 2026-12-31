@@ -42,6 +42,14 @@ window.shoot=(id,n)=>{
    for(let j=0;j<d.length;j+=16){lo=Math.min(lo,d[j]);hi=Math.max(hi,d[j])}
    if(hi-lo<12)throw Error('Flat image '+id+' '+n+' '+row+' '+i)
    count++;pixels+=w*h
+   if(id==='carriles'&&n===10&&row===1&&i===1&&!v.legacy){
+    const full=info.triangles
+    v.quality.tier=3;v.render()
+    const light=v.renderer.info.render.triangles
+    v.quality.tier=0;v.render()
+    if(light>45000||light>=full*.65)throw Error('Scenery overload '+full+' -> '+light)
+    if(v.renderer.info.render.triangles!==full)throw Error('Full detail did not recover')
+   }
   }
  }
  try{
