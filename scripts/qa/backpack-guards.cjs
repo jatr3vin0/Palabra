@@ -1,15 +1,16 @@
 // Regression for a real first miss, immediate retry, transfer, forbidden draws and exams.
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
-const { play } = require("./game-contract.cjs"),
-  { install } = require("./backpack.cjs");
+const { install } = require("./backpack.cjs");
 (async () => {
   const b = await chromium.launch();
   try {
     const p = await b.newPage({ viewport: { width: 393, height: 750 }, hasTouch: true, serviceWorkers: "block" });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
-    await p.goto(process.env.QUEST_URL);
+    const url = new URL(process.env.QUEST_URL);
+    url.searchParams.set("inspect", "1");
+    await p.goto(url.href);
     await p.waitForFunction(() => window.__quest);
     await p.evaluate(install);
     await p.evaluate(() => {
@@ -37,8 +38,38 @@ const { play } = require("./game-contract.cjs"),
     });
     assert(cold.some(t=>t.r===15));
     for(const t of cold)assert.equal(t.r,t.w||t.choices<2?14:15);
-    const result = await p.evaluate(play, { id: "aviones", level: 1, test: "A", profile: "month" });
-    assert.ok(result.pass);
+    // Fly the regular 3D route. Advance the engine in small steps between
+    // questions, using the guide for steering and the actual supply buttons.
+    const result = await p.evaluate(async () => {
+      await window.openPack({ id: "aviones", level: 1, profile: "month" });
+      const c = __quest.session();
+      if (worldCheck().id !== "aviones" || worldCheck().n !== 1) throw Error("Wrong route");
+      const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+      let held = false;
+      for (let i = 0; i < 18000 && !c.over; i++) {
+        const w = worldCheck();
+        if (w.options) {
+          await wait(350);
+          document.querySelector('[data-pick="' + w.options.indexOf(w.target) + '"]').click();
+          await wait(40);
+          continue;
+        }
+        if (document.querySelector("[data-power]")) {
+          document.querySelector('[data-power="2"]').click();
+          await wait(40);
+          continue;
+        }
+        const { x, z, action } = w.hint;
+        Object.assign(w.controls, { aim: true, x, z, fire: action, down: action && !held });
+        held = action;
+        c.tick(1/30);
+        c.scene.update(1/30);
+        if (i % 60 === 0) await wait(10);
+      }
+      if (!c.over || !c.endWin || c.progress !== c.goal || c.wrong) throw Error("Flight failed "+JSON.stringify(worldCheck()));
+      return c.progress;
+    });
+    assert.equal(result, 8);
     const data = await p.evaluate(() => {
       const q = __quest,
         c = q.session(),
@@ -98,6 +129,7 @@ const { play } = require("./game-contract.cjs"),
         c = q.session(),
         pack = q.pack(),
         other = q.words.find((w) => !pack.forms.has(w.es));
+      if (pack !== c.pack) throw Error("Restored pack disconnected from flight");
       const rd = c.round(3, { from: [other] });
       const prev = c.progress;
       c.setPrompt({ say: other.es });
@@ -112,9 +144,10 @@ const { play } = require("./game-contract.cjs"),
     assert.ok(denied.inside && denied.unchanged);
     assert.deepEqual(denied.flags, [denied.es, denied.es, denied.es]);
     console.log("forbidden round, prompt and answer caught OK");
-    const exam = await p.evaluate(() => {
+    const exam = await p.evaluate(async () => {
       const q = __quest;
       q.launch("examen_a1");
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return [q.session().def.id, !!q.pack(), !!document.querySelector("[data-meet]")];
     });
     assert.deepEqual(exam, ["examen_a1", false, false]);

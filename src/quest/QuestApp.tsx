@@ -781,7 +781,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
       {screen === "play" && journey && createPortal(
         <Suspense fallback={<Waiting leave={exitGame} />}>
           <JourneyWorld key={journey.book} launch={{ id: journey.id, level: journey.level, stop: -1 }} onBack={exitGame}
-            regular={{ ...journey, engine: journeyEngine, finish: (r, pack) => {
+            regular={{ ...journey, engine: journeyEngine, resume: (pack) => { currentPack.current = pack; }, finish: (r, pack) => {
               currentPack.current = pack;
               setJourney(null);
               settle(journey.id, r);

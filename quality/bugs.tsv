@@ -228,3 +228,5 @@ B286	W-join	A normal level could still open an old moving scene beside its 3D ca
 B287	W-join-voice	Stopping the 3D engine could silence the reward sentence that just began	worlds-contract worlds-people	Retain the spoken result when the completed round releases its own engine.
 B288	W-bridge	The dressed pilgrim lost both legs under the planks on Adventure	worlds-views	Project the actual foot anchor above the bridge in both orientations.
 B289	W-dispose	A final frame could render on a released WebGL context on return to the map	worlds-people	Cancel both animation loops during layout cleanup and check errors past two frames on return.
+B290	W-speed	The phone test read the screen ratio outside the common speed module	speed-belt	Use the raw screen ratio from speed.ts for the report and keep the shared cap on every canvas.
+B291	W-pack	A restored regular flight and its parent could hold different word packs	backpack-guards	Fly the normal route to a win and retry a loss. Check the same restored pack catches every forbidden word.

@@ -355,6 +355,7 @@ type Regular = {
   book: string;
   pack: NonNullable<Lesson["pack"]>;
   engine: { current: Engine | null };
+  resume: (pack: NonNullable<Lesson["pack"]>) => void;
   finish: (r: Result, pack: NonNullable<Lesson["pack"]>) => void;
 };
 export default function Worlds({ launch, onBack, regular }: { launch?: Launch; onBack?: () => void; regular?: Regular }) {
@@ -514,6 +515,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         beginPractice(id, false);
         await preparePics(saved.log.pack.targets.map((w) => w.emoji));
         if (!scene.current) return;
+        regular?.resume(saved.log.pack);
         scene.current.run = saved.run;
         scene.current.render();
         teach({ id, pack: saved.log.pack, basics: [], items: [], how: [], again: true });
@@ -957,6 +959,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         hearts: s.hearts,
         shots: s.shots.length,
         controls: aim.current,
+        hint: s.hint(),
         course: s.duel.active ? { ...s.duel.target, action: s.duel.hint().action } : s.course,
         marks: s.marks,
         raid: s.raid.active ? s.raid.kind : null,

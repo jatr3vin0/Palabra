@@ -1,3 +1,4 @@
+import { glassRatio } from "../speed";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { notifyUserGesture, primeVoice, speakSpanish, stopSpeaking } from "~/lib/voice";
 import { SKINS } from "../draw";
@@ -295,7 +296,7 @@ function Results({ rows, again }: { rows: Row[]; again: () => void }) {
         </span>
         <span>
           Missing art {total("missing")} · {os ? "iOS " + os : "Web"} · {innerWidth}×{innerHeight} @
-          {devicePixelRatio}
+          {glassRatio()}
         </span>
       </div>
       <small>P95 and Max in ms · 3D% is the lowest scale</small>
