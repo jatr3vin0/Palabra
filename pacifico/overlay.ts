@@ -9,6 +9,8 @@ const navy = "#042142",
   cyan = "#57fcff",
   good = "#38ffc0",
   red = "#ff4247";
+const shield = new Path2D("M0 -1L.88 -.71Q.93 .46 0 1Q-.93 .46 -.88 -.71ZM0 -.66V.6Q.55 .14 .54 -.45Z");
+const bolt = new Path2D("M.06 -1H.78L.2 -.15H.66L-.47 1L-.19 .18H-.72Z");
 const heart = new Path2D("M0 9 C-20 -4 -6 -15 0 -7 C6 -15 20 -4 0 9");
 const spark = new Path2D("M0 -1L.19 -.24 1 0 .19 .24 0 1 -.19 .24 -1 0 -.19 -.24Z");
 const arrow = new Path2D("M-1 .4L0 -.55 1 .4 .98 .85 0 .23 -.98 .85Z");
@@ -292,7 +294,7 @@ export class Cockpit {
       const width = Math.min(w * 0.45, w - left - 83);
       const barX = Math.max(left, (w - width) * 0.5);
       this.rect(barX, 29, width, 10, 5, navy, "#eef4ff92");
-      this.rect(barX + 2, 31, ((width - 4) * (m.left + m.right + m.core)) / 82, 6, 3, red);
+      this.rect(barX + 2, 31, ((width - 4) * (m.left + m.right + m.core)) / m.bossTotal, 6, 3, red);
       for (const side of [-1, 0, 1]) {
         const active = side < 0 ? m.left : side > 0 ? m.right : !m.left && !m.right;
         const pos = side < 0 ? m.leftRing : side > 0 ? m.rightRing : { x: m.bossX * w, y: m.bossY * h };
@@ -314,9 +316,12 @@ export class Cockpit {
         this.mark(arrow, px, y + ww * 0.129, ww * 0.042, aligned ? good : gold);
       }
       if (m.warning >= 0) {
-        const xx = m.warningX * w;
-        this.rect(xx - w * 0.05, bossY, w * 0.1, h - bossY, 10, "#ff242434");
-        this.line(xx, bossY, xx, h, "#ff372fbb", 2);
+        for (const v of m.targets) {
+          const xx = v * w;
+          this.rect(xx - w * 0.039, bossY, w * 0.078, h - bossY, 10, "#ff24243e");
+          this.line(xx, bossY, xx, h, "#ff705cbb", 2);
+          this.mark(arrow, xx, h * 0.56, u * 0.028, "#ffca5f", Math.PI);
+        }
       }
     }
     if (m.phase === "deck") {
@@ -400,11 +405,46 @@ export class Cockpit {
       g.globalAlpha = 1;
     }
   }
+  private canopy = (() => {
+    const image = document.createElement("canvas"),
+      d = 320;
+    image.width = d * 1.2;
+    image.height = d * 0.5;
+    const g = image.getContext("2d")!;
+    g.translate(0.6 * d, d);
+    for (let n = 0; n < 5; n++) {
+      const a = Math.PI * (1 + n / 5),
+        b = a + Math.PI / 5;
+      const k = d * 0.56;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * k, -k);
+      g.lineTo(Math.cos(a) * k, -k + Math.sin(a) * d * 0.36);
+      g.ellipse(0, -k, k, d * 0.36, 0, a, b);
+      g.lineTo(Math.cos(b) * k, -k);
+      g.quadraticCurveTo(((Math.cos(a) + Math.cos(b)) * k) / 2, -k - 0.072 * d, Math.cos(a) * k, -k);
+      const canopy = g.createLinearGradient(0, -d * 0.57, 0, -d * 0.93);
+      canopy.addColorStop(0, n % 2 ? "#ffc761" : "#af2707");
+      canopy.addColorStop(0.5, n % 2 ? "#fffbd1" : "#ff620c");
+      canopy.addColorStop(1, n % 2 ? "#ffffff" : "#ffdc61");
+      g.fillStyle = canopy;
+      g.fill();
+    }
+    return image;
+  })();
+  private mine(x: number, y: number, d: number) {
+    for (let j = 0; j < 8; j++) {
+      const a = (j * Math.PI) / 4;
+      this.line(x, y, x + Math.cos(a) * d * 1.23, y + Math.sin(a) * d * 1.23, navy, d * 0.19);
+    }
+    this.orb(x, y, d, "#17284c", red, 2);
+    this.orb(x, y, d * 0.78, "#375275", navy, 2);
+    this.orb(x, y, d * 0.36, red, "#fff3cf", 1.5);
+  }
   private cargo(m: Mission) {
     const { w, h, g, t, u } = this,
       r = m.round!,
       d = m.bubble;
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < r.options.length; i++) {
       const x = m.px(i) * w,
         y = m.py(i) * h,
         lit = m.selected === i || (m.c.hintOn && r.target === r.options[i]);
@@ -415,23 +455,29 @@ export class Cockpit {
       g.scale(approach, approach);
       if (m.cargo === 0) {
         for (const a of [-1, 1]) this.line(a * d * 0.54, -d * 0.57, a * d * 0.3, 0, navy, 1.6);
-        for (let n = 0; n < 5; n++) {
-          const a = Math.PI * (1 + n / 5),
-            b = a + Math.PI / 5;
-          const k = d * 0.56;
-          g.beginPath();
-          g.moveTo(Math.cos(a) * k, -k);
-          g.lineTo(Math.cos(a) * k, -k + Math.sin(a) * d * 0.36);
-          g.ellipse(0, -k, k, d * 0.36, 0, a, b);
-          g.lineTo(Math.cos(b) * k, -k);
-          g.quadraticCurveTo(((Math.cos(a) + Math.cos(b)) * k) / 2, -k - 0.072 * d, Math.cos(a) * k, -k);
-          const canopy = g.createLinearGradient(0, -d * 0.57, 0, -d * 0.93);
-          canopy.addColorStop(0, n % 2 ? "#ffc761" : "#af2707");
-          canopy.addColorStop(0.5, n % 2 ? "#fffbd1" : "#ff620c");
-          canopy.addColorStop(1, n % 2 ? "#ffffff" : "#ffdc61");
-          g.fillStyle = canopy;
-          g.fill();
+        g.drawImage(this.canopy, -0.6 * d, -d, 1.2 * d, 0.5 * d);
+      } else if (m.cargo === 4) {
+        for (const sign of [-1, 1]) {
+          this.line(sign * d * 0.54, -d * 0.32, sign * d * 0.12, d * 0.54, "#02516f", 4);
+          this.line(sign * d * 0.54, -d * 0.32, 0, -d * 0.69, sign < 0 ? gold : cyan, 6);
+          this.line(
+            sign * d * 0.11,
+            d * 0.51,
+            sign * d * 0.17 + Math.sin(t * 5 + i) * d * 0.08,
+            d * 0.81,
+            "#ff7849",
+            3,
+          );
         }
+      } else if (m.cargo === 5) {
+        this.mine(0, 0, d * 0.5);
+      } else if (m.cargo === 6) {
+        this.glow(0, 0, d * 0.74, "#44dfff80");
+        for (const v of [-1, 1]) {
+          this.line(-d * 0.32, v * d * 0.47, d * 0.32, v * d * 0.47, navy, d * 0.105);
+          this.line(-d * 0.27, v * d * 0.47, d * 0.27, v * d * 0.47, cyan, d * 0.035);
+        }
+        this.orb(0, -d * 0.57, d * 0.055, gold);
       } else if (m.cargo === 1) {
         // Wake and rescue line.
         for (const a of [-1, 1]) this.line(a * d * 0.25, d * 0.54, a * d * 0.44, d * 1.01, "#c4ffff8a", 4);
@@ -497,11 +543,102 @@ export class Cockpit {
     if ((m.callNo === 1 && m.age > 0.88) || m.age > 5) {
       // A ripple on each supply shows the gesture without giving away the answer.
       const k = (t * 1.32) % 1;
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < r.options.length; i++) {
         g.globalAlpha = 1 - k;
         this.orb(m.px(i) * w, m.py(i) * h, d * (0.52 + k * 0.113), "transparent", "#fff", 3);
       }
       g.globalAlpha = 1;
+    }
+  }
+  private upgrade(m: Mission) {
+    const { w, h, u } = this,
+      r = u * 0.094;
+    const y = h * (0.23 + 0.44 * limit(m.age / 2.8));
+    for (const side of [-1, 1]) {
+      const x = w * (0.5 + 0.227 * side);
+      const chosen = (m.x - 0.5) * side > 0.085;
+      const color = side < 0 ? cyan : gold;
+      this.glow(x, y, r * 1.68, side < 0 ? "#17eeffbe" : "#ffbb44be");
+      this.orb(x, y, r, navy, color, chosen ? 5 : 2);
+      this.mark(side < 0 ? shield : bolt, x, y, r * 0.64, color);
+      this.mark(arrow, x, y + r * 1.39, r * 0.34, color, Math.PI);
+    }
+  }
+  private encounter(m: Mission) {
+    const { w, h, u, g, t } = this;
+    const x = m.objectiveX * w,
+      y = m.objectiveY * h,
+      r = u * 0.09;
+    const near = Math.abs(m.x - m.objectiveX) < (m.task === "mines" ? 0.147 : m.task === "raid" ? 0.113 : 0.125);
+    const color = near ? good : gold;
+    const compact = w / h < 1.3;
+    const size = Math.min(w * (compact ? 0.52 : 0.39), 243),
+      top = compact ? Math.max(104, h * 0.16) : 31;
+    const left = w * 0.5 - size / 2;
+    this.rect(left, top - 10, size, 23, 11, navy + "d9", "#daffff8c");
+    for (let i = 0; i < m.sectionSlots; i++) {
+      const bx = left + ((i + 0.5) * size) / m.sectionSlots;
+      this.orb(
+        bx,
+        top + 1,
+        Math.min(5, (size / m.sectionSlots) * 0.31),
+        i < m.successes ? good : i === m.checkpoint ? gold : "#597491",
+        i < m.required ? "#ebfbff" : "",
+      );
+    }
+    if (m.charge === 1) {
+      this.mark(spark, x, y, r * 0.64, good, t);
+      return;
+    }
+    if (m.task === "mines") {
+      for (let j = 0.055; j < 1; j += 0.128) if (Math.abs(j - m.objectiveX) > 0.148) this.mine(j * w, y, u * 0.047);
+    }
+    if (m.task === "current") {
+      for (let k = 0; k < 9; k++) {
+        const time = m.age + k * 0.18;
+        const px = (0.5 + 0.29 * Math.sin(time * 0.73 + m.sector) * Math.cos(time * 0.29)) * w;
+        this.mark(arrow, px, h * (0.71 - k * 0.053), u * (0.052 - 0.003 * k), k === 0 ? gold : "#64ffedad");
+      }
+    }
+    if (m.task === "twin") {
+      this.orb(w - x, y, r * 0.67, "#2000369a", red, 3);
+      this.mine(w - x, y, r * 0.4);
+    }
+    if (m.task === "flare") {
+      this.glow(x, y, r * 1.6, "#ff8d2cce");
+      this.mark(spark, x, y, r, "#fff39d", t * 2);
+    }
+    if (m.task === "buoys" || m.task === "twin") {
+      for (const sign of [-1, 1]) {
+        this.line(x + sign * r, y + r * 0.48, x + sign * r, y - r * 0.86, navy, 7);
+        this.line(x + sign * r, y + r * 0.24, x + sign * r, y - r * 0.86, cyan, 3);
+        this.orb(x + sign * r, y - r * 0.86, r * 0.17, gold, navy, 1.5);
+      }
+    }
+    if (m.task === "lifeline") {
+      this.orb(x, y, r * 0.57, "transparent", "#fff6dc", 7);
+      for (let i = 0; i < 4; i++) {
+        const a = i * Math.PI * 0.5;
+        this.orb(x + r * 0.57 * Math.cos(a), y + r * 0.57 * Math.sin(a), 4, "#fa4d32");
+      }
+      if (near) this.line(x, y, m.x * w, m.y * h, "#98ffe7", 3);
+    }
+    if (m.armed || m.task === "lifeline") {
+      this.orb(x, y, r * 1.28, "transparent", navy + "a6", 5);
+      g.beginPath();
+      g.arc(x, y, r * 1.28, -Math.PI / 2, -Math.PI / 2 + tau * Math.max(0.01, m.charge));
+      g.strokeStyle = color;
+      g.lineWidth = 4;
+      g.stroke();
+    }
+    if (!m.armed || !near) {
+      this.orb(x, h * 0.68, r, "#70fff123", color, 2);
+      this.mark(arrow, x, h * 0.68, r * 0.45, color);
+    }
+    if (!near) {
+      const s = Math.sign(x - m.x * w);
+      this.mark(arrow, m.x * w + s * r * 1.68, m.y * h - u * 0.05, r * 0.42, navy, (s * Math.PI) / 2);
+      this.mark(arrow, m.x * w + s * r * 1.68, m.y * h - u * 0.056, r * 0.38, gold, (s * Math.PI) / 2);
     }
   }
   private stats(m: Mission) {
@@ -550,6 +687,17 @@ export class Cockpit {
     g.clearRect(0, 0, w, h);
     g.lineCap = "round";
     this.air(m);
+    if (m.phase === "operation") this.encounter(m);
+    if (m.phase === "upgrade") this.upgrade(m);
+    if (m.echo) {
+      const x = w * 0.81,
+        y = Math.max(100, h * 0.21),
+        d = Math.min(70, u * 0.167);
+      this.orb(x, y, d * 0.54, "#eeffff", gold, 2);
+      drawPic(g, m.echo.emoji, x, y, d * 0.89);
+    }
+    if (m.pulse > 0)
+      this.orb(m.x * w, m.y * h, u * (0.13 + 0.94 * (1 - m.pulse / 0.48)), "transparent", cyan, 1 + 7 * m.pulse);
     this.sparks(dt);
     if (m.flash > 0) {
       g.fillStyle = "rgba(255,15,30," + m.flash + ")";

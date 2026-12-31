@@ -1,3 +1,4 @@
+import { airColors } from "./routes";
 import * as T from "three";
 
 // Bake static pieces into one vertex-coloured mesh per actor, including the markings.
@@ -14,7 +15,7 @@ export const hull = new T.MeshPhongMaterial({
   side: T.DoubleSide,
 });
 const land = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
-class Builder {
+export class Builder {
   detail = true;
   indices: number[] = [];
   p: number[] = [];
@@ -97,10 +98,11 @@ const ink = 0x102943,
   aqua = 0x18cbec,
   white = 0xfff8e5,
   orange = 0xff5621,
-  gold = 0xffbf17,
-  blue = 0x0960c9;
+  gold = 0xffbf17;
 // Nose points toward -Z. Tapered airfoils, twin turbines, swept stabilisers and glass canopy.
-export function interceptor() {
+export function interceptor(frame = 0) {
+  const blue = airColors[frame],
+    wingSweep = [0, 0.34, -0.27, 0.16, 0.07][frame];
   const b = new Builder();
   b.oval(white, 0, 0, -0.14, 0.46, 0.42, 2.36);
   b.oval(blue, 0, 0.112, -0.15, 0.42, 0.4, 2.28);
@@ -113,9 +115,9 @@ export function interceptor() {
   for (let i = 0; i < 5; i++) b.box(0x79a7bc, 0, 0.5 - i * 0.02, 0.48 + i * 0.13, 0.43, 0.03, 0.053);
   for (const s of [-1, 1]) {
     function wing(a: number, c: number, col: number) {
-      const front = (x: number) => [x * s, 0.025 * x, -1.37 + 0.55 * x],
-        back = (x: number) => [x * s, 0.025 * x, 0.65 + 0.16 * x];
-      const edge = (x: number) => [x * s, 0.165, -0.52 + 0.4 * x];
+      const front = (x: number) => [x * s, 0.025 * x, -1.37 + (0.55 + wingSweep) * x],
+        back = (x: number) => [x * s, 0.025 * x, 0.65 + (0.16 + wingSweep) * x];
+      const edge = (x: number) => [x * s, 0.165, -0.52 + (0.4 + wingSweep) * x];
       for (const [f, h] of [
         [front, edge],
         [edge, back],
@@ -130,12 +132,27 @@ export function interceptor() {
     wing(2.32, 2.57, blue);
     wing(2.57, 2.96, gold);
     wing(2.96, 3.12, ink);
-    b.box(blue, 1.87 * s, 0.123, 0.54, 1.0, 0.045, 0.08, 0, -0.16 * s);
-    b.tube(blue, 1.92 * s, 0.147, 0.13, 0.31, 0.025);
-    b.tube(white, 1.92 * s, 0.164, 0.13, 0.245, 0.02);
-    b.tube(orange, 1.92 * s, 0.181, 0.13, 0.16, 0.02);
-    b.oval(gold, 3.08 * s, 0.13, 0.69, 0.085, 0.1, 0.64);
-    b.box(ink, s * 2.55, 0.05, -0.12, 0.105, 0.11, 0.87);
+    b.box(blue, 1.87 * s, 0.123, 0.54 + wingSweep * 1.87, 1.0, 0.045, 0.08, 0, -(0.16 + wingSweep) * s);
+    b.tube(blue, 1.92 * s, 0.147, 0.13 + wingSweep * 1.92, 0.31, 0.025);
+    b.tube(white, 1.92 * s, 0.164, 0.13 + wingSweep * 1.92, 0.245, 0.02);
+    b.tube(orange, 1.92 * s, 0.181, 0.13 + wingSweep * 1.92, 0.16, 0.02);
+    b.oval(gold, 3.08 * s, 0.13, 0.69 + wingSweep * 3.08, 0.085, 0.1, 0.64);
+    b.box(ink, s * 2.55, 0.05, -0.12 + wingSweep * 2.55, 0.105, 0.11, 0.87);
+    if (frame === 1 || frame === 4) {
+      b.tri(blue, [s * 0.22, 0.02, -1.88], [s * 1.48, 0.06, -0.63], [s * 0.22, 0.1, -0.9]);
+      b.box(blue, s * 2.92, 0.33, 0.68 + wingSweep * 3, 0.12, 0.85, 0.63, 0.35, 0, -0.38 * s);
+    }
+    if (frame === 2 || frame === 4) {
+      b.oval(ink, s * 2.36, 0.06, wingSweep * 2.3, 0.19, 0.2, 1.18);
+      b.tube(aqua, s * 2.36, 0.06, 0.94 + wingSweep * 2.3, 0.18, 0.16, 1, Math.PI / 2);
+      b.box(white, s * 2.36, 0.22, wingSweep * 2.3, 0.1, 0.1, 1.3);
+    }
+    if (frame === 3) {
+      b.tube(ink, s * 2.36, 0.09, 0.71, 0.67, 0.21);
+      b.tube(aqua, s * 2.36, 0.09, 0.71, 0.54, 0.23);
+      b.tube(blue, s * 2.36, 0.09, 0.71, 0.43, 0.25);
+      b.box(white, s * 2.36, 0.24, 0.71, 0.13, 0.04, 0.93);
+    }
     b.oval(blue, s * 0.89, 0.04, 0.12, 0.395, 0.39, 1.79);
     b.oval(white, s * 0.89, 0.12, 0.04, 0.346, 0.351, 1.49);
     b.box(gold, s * 0.89, 0.45, 0.09, 0.135, 0.035, 1.04);

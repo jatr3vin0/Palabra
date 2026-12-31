@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const base = new URL("/pacifico/", process.env.QUEST_URL || "http://127.0.0.1:8194/");
 const shots = process.env.SHOTS;
+const level = Number(process.env.FLIGHT || 1);
 const meter = process.env.PILOT === "performance",
   load = process.env.PILOT === "load";
 const keys = process.env.PILOT === "keys",
@@ -214,6 +215,21 @@ async function fly(b) {
       delete CanvasRenderingContext2D.prototype.roundRect;
       delete Path2D.prototype.roundRect;
     });
+  if (meter)
+    await p.addInitScript(() => {
+      window.cutouts = 0;
+      const draw = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (...args) {
+        if (
+          this.canvas.width === 216 &&
+          this.canvas.height === 216 &&
+          this.canvas === args[0] &&
+          document.querySelector("#hud")?.dataset.phase === "supply"
+        )
+          window.cutouts++;
+        return draw.apply(this, args);
+      };
+    });
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
   p.on("console", (m) => {
@@ -267,9 +283,18 @@ async function fly(b) {
   await p.goto(base + (meter ? "?inspect&fps=1" : "?inspect"), { waitUntil: "domcontentloaded" });
   await p.waitForSelector("#start");
   await p.waitForTimeout(900);
+  if (level > 1) {
+    await p.locator(".mapKey").first().tap();
+    const routes = p.locator(".route");
+    assert.equal(await routes.count(), 15);
+    await photo("chart");
+    await routes.nth(level - 1).tap();
+    await p.waitForTimeout(750);
+  }
   await photo("launch");
   await p.tap("#start");
-  const met = new Set();
+  const met = new Set(),
+    layoutErrors = new Set();
   for (let i = 0; i < 96; i++) {
     const a = await p.evaluate(() => {
       const q = document.querySelector("[data-meet]");
@@ -285,6 +310,32 @@ async function fly(b) {
     if (a === "go") break;
     if (a) {
       await photo("lesson-" + a.phase);
+      if (meter && a.phase === "find") {
+        const layout = await p.evaluate(() => {
+          const svg = document.querySelector(".meet-speaker svg");
+          if (!svg) return "";
+          const r = svg.getBoundingClientRect();
+          // Older WebKit sometimes stretched the flex child to its available space.
+          // Challenge the actual SVG inside a separate copy with a wide parent.
+          const probe = svg.parentElement.cloneNode(true);
+          probe.style.cssText = "position:fixed;visibility:hidden;left:0;top:0;width:300px;height:210px";
+          svg.parentElement.after(probe);
+          const test = probe.firstElementChild.getBoundingClientRect();
+          probe.remove();
+          if (test.width > 57 || test.height > 43) return "stretched speaker " + test.width + "×" + test.height;
+          const boxes = [...document.querySelectorAll("[data-find]")].map((el) => el.getBoundingClientRect());
+          if (
+            r.width > 57 ||
+            r.height > 43 ||
+            r.width < 35 ||
+            getComputedStyle(svg).width !== "56px" ||
+            boxes.some((b) => b.bottom > innerHeight + 1 || b.right > innerWidth + 1 || b.left < 0 || b.top < 0)
+          )
+            return [r.width, r.height, boxes.length, boxes.at(-1)?.bottom].join("/");
+          return "";
+        });
+        if (layout) layoutErrors.add(layout);
+      }
       if (a.phase === "see" || a.phase === "recap") met.add(a.word);
       await p.touchscreen.tap(a.x, a.y);
     }
@@ -292,11 +343,13 @@ async function fly(b) {
   }
   const first = await view();
   assert(first, "lesson did not lead to flight");
+  assert.equal(first.level, level);
   assert(
     first.words.every((t) => met.has(t)),
     "missing introduction",
   );
   console.log("ok lesson");
+  if (meter) console.log("speaker overflow", ...layoutErrors);
   if (process.env.PILOT === "precision") {
     await precision(p, w, h, view, photo);
     assert.deepEqual(errors, []);
@@ -341,7 +394,7 @@ async function fly(b) {
           await p.waitForSelector("#readings");
           await photo("summary");
           const rows = await p.locator("#readings tbody tr").allInnerTexts();
-          assert.equal(rows.length, 7);
+          assert.equal(rows.length, 9);
           assert(
             await p
               .locator("#readings")
@@ -357,7 +410,8 @@ async function fly(b) {
           await p.tap(".chart");
           assert.equal(await p.locator(".tally").innerText(), score);
         }
-        for (const part of ["chase1", "chase2", "chase3", "boss", "deck", "landed"]) assert(seen.has(part), part);
+        for (const part of ["chase1", "chase2", "chase3", "operation", "boss", "deck", "landed"])
+          assert(seen.has(part), part);
       }
       assert.deepEqual(errors, []);
       const saved = await p.evaluate(() => {
@@ -406,6 +460,7 @@ async function fly(b) {
       }
       lastPhase = s.phase;
     }
+    if (s.echo) assert(met.has(s.echo) && s.progress === 8);
     if (s.phase === "supply") assert(!s.cruising);
     if (s.phase === "chase" && s.progress === s.goal) {
       assert.equal(s.leg, 3);
@@ -413,6 +468,7 @@ async function fly(b) {
     }
     if (s.phase === "chase") assert(!s.target);
     if (s.phase === "boss") {
+      assert(s.upgrades > 0);
       assert.equal(s.progress, s.goal);
       assert.equal(s.hits, 6, "bypassed storm");
     }
@@ -435,11 +491,20 @@ async function fly(b) {
       await p.waitForTimeout(180);
       continue;
     }
-    if (s.age > 1.64 || s.phase === "landed") await photo(s.phase + (s.phase === "chase" ? s.leg : ""));
+    if (s.age > 1.64 || s.phase === "landed")
+      await photo(s.phase + (s.phase === "chase" ? s.leg : s.phase === "operation" && s.sector ? s.sector : ""));
     if (s.phase === "supply" && s.selected < 0 && s.age > 1.2 && last !== s.call) {
-      assert.equal(new Set(s.options).size, 3);
+      assert.equal(new Set(s.options).size, level > 1 && meter && s.call > 2 ? 4 : 3);
+      for (const [x, y] of s.points) assert(x > 0.09 && x < 0.91 && y > 0.25 && y < 0.64);
+
       assert(s.options.every((t) => met.has(t)));
       assert(s.options.includes(s.target));
+      if (meter) {
+        const prepared = await p.evaluate(() => window.cutouts);
+        console.log("late picture outlines", prepared);
+        assert.deepEqual([...layoutErrors], [], "lesson speaker size / clipped pictures");
+        assert.equal(prepared, 0, "picture outlines should be ready before a call");
+      }
       if (!paused) {
         if (meter) assert.match(await p.locator("#fps").innerText(), /^\d+ FPS$/);
         await p.tap(".pause");
@@ -482,19 +547,26 @@ async function fly(b) {
       } else if (s.target === wrong) retaught = true;
       last = s.call;
       if (keys) await p.keyboard.press(String(i + 1));
-      else await touch(0.5 + (i - 1) * s.span, 0.445);
+      else if (level === 1) await touch(0.5 + (i - 1) * s.span, 0.445);
+      else await touch(...s.points[i]);
     }
-    if (["boss", "deck", "chase", "sortie"].includes(s.phase)) {
+    if (["operation", "upgrade", "boss", "deck", "chase", "sortie"].includes(s.phase)) {
       const x =
-        s.phase === "boss"
-          ? s.boss + (s.left ? -1 : s.right ? 1 : 0) * s.port
-          : s.phase === "deck"
-            ? s.deck
-            : s.phase === "chase" && s.leg === 1
-              ? s.hoop
-              : s.phase === "chase" && s.leg === 3
-                ? s.gap
-                : 0.5 + 0.283 * Math.sin(s.age * 2);
+        s.phase === "upgrade"
+          ? s.sector % 2
+            ? 0.74
+            : 0.26
+          : s.phase === "operation"
+            ? s.objectiveX
+            : s.phase === "boss"
+              ? s.boss + (s.left ? -1 : s.right ? 1 : 0) * s.port
+              : s.phase === "deck"
+                ? s.deck
+                : s.phase === "chase" && s.leg === 1
+                  ? s.hoop
+                  : s.phase === "chase" && s.leg === 3
+                    ? s.gap
+                    : 0.5 + 0.283 * Math.sin(s.age * 2);
       if (keys) {
         const d = Math.abs(x - s.x) < 0.045 ? "" : x > s.x ? "ArrowRight" : "ArrowLeft";
         if (d !== held) {

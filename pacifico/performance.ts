@@ -71,13 +71,22 @@ class Times {
   }
 }
 export class FlightLog {
-  rows = Array.from({ length: 7 }, () => new Times());
+  rows = Array.from({ length: 9 }, () => new Times());
   minScale = 1;
   private count = 0;
   private interval = 0;
   private previous = 1;
+  private onset = 0;
   record(ms: number, phase: string, leg: number, scale: number) {
+    // This extra row overlaps the others. Include the interval that
+    // constructed the prompt and the first half second of its rendering.
+    if (phase === "supply" && this.previous !== 2) this.onset = 500;
     if (ms > 0) {
+      if (this.onset > 0) {
+        this.rows[8].add(ms);
+        this.onset -= ms;
+      }
+
       this.rows[0].add(ms);
       this.rows[this.previous].add(ms);
       this.interval += ms;
@@ -88,7 +97,16 @@ export class FlightLog {
         this.count = this.interval = 0;
       }
     }
-    this.previous = phase === "supply" ? 2 : phase === "chase" ? leg + 2 : phase === "boss" || phase === "fall" ? 6 : 1;
+    this.previous =
+      phase === "operation" || phase === "upgrade"
+        ? 7
+        : phase === "supply"
+          ? 2
+          : phase === "chase"
+            ? leg + 2
+            : phase === "boss" || phase === "fall"
+              ? 6
+              : 1;
     this.minScale = Math.min(scale, this.minScale);
   }
 }

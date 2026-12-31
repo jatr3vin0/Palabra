@@ -20,6 +20,37 @@ import { Yoke } from "./yoke";
 import { Pic } from "~/quest/PicView";
 import { releasePictures } from "~/quest/pictos";
 
+import { key as profileKey } from "~/quest/players";
+import { look, lay } from "~/quest/box";
+import { paintObject } from "~/quest/objects";
+import { routes, frames, airColors, maxFrame } from "./routes";
+
+const badge = (n: number) => profileKey("pacifico.flight." + n);
+const stars = (n: number) => Math.max(0, Math.min(3, Number(look(badge(n))) || 0));
+const code = (n: number) => String(n).padStart(2, "0");
+const tint = (hex: number) => "#" + hex.toString(16).padStart(6, "0");
+function initialLevel() {
+  const n = Number(query.get("level"));
+  if (Number.isInteger(n) && n >= 1 && n <= routes.length) return n;
+  const next = routes.findIndex((_, i) => !stars(i + 1));
+  return next < 0 ? 1 : next + 1;
+}
+
+// Use the checked lesson's exact picture handles. Only prepare the shared
+// renderer cache. No round is drawn from the engine until the radio calls.
+async function prepare(l: Lesson) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 96;
+  const g = canvas.getContext("2d");
+  if (!g) return;
+  for (const word of l.pack?.words ?? []) {
+    if (!word.emoji) continue;
+    await new Promise(requestAnimationFrame);
+    paintObject(g, word.emoji, "cargo", 48, 48, 84, 0, false);
+  }
+  canvas.width = canvas.height = 1;
+}
+
 const game = GAME_BY_ID.aviones;
 const query = new URLSearchParams(location.search);
 const measure = query.get("fps") === "1";
@@ -27,6 +58,23 @@ older();
 begin();
 primeVoice();
 setGames(GAMES.map((g) => g.id));
+// Small shapes reflect the wing geometry of each aircraft. Keep these local
+// to the hangar, apart from the shared lesson's inline speaker.
+function Jet({ index }: { index: number }) {
+  const wings = [
+    "M20 3L24 15L38 23V27L24 25L23 31L28 35V37L20 35L12 37V35L17 31L16 25L2 27V23L16 15Z",
+    "M20 2L26 19L38 32L24 28L27 37L20 34L13 37L16 28L2 32L14 19Z",
+    "M20 3L24 16L35 10L38 16L25 24L25 29L31 36L20 33L9 36L15 29L15 24L2 16L5 10L16 16Z",
+    "M20 3L25 15L32 13L39 20L34 29L25 26L26 36L20 33L14 36L15 26L6 29L1 20L8 13L15 15Z",
+    "M20 2L25 15L29 10L32 19L38 17L38 29L26 26L29 37L20 34L11 37L14 26L2 29L2 17L8 19L11 10L15 15Z",
+  ];
+  return (
+    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden>
+      <path d={wings[index]} fill={tint(airColors[index])} stroke="#ecffff" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M20 11L22 22L20 26L18 22Z" fill="#fff7cc" />
+    </svg>
+  );
+}
 const path = {
   play: "M7 4L21 12L7 20Z",
   pause: "M6 5H10V19H6ZM14 5H18V19H14Z",
@@ -43,12 +91,12 @@ function Icon({ id }: { id: keyof typeof path }) {
     </svg>
   );
 }
-function Readings({ log }: { log: FlightLog }) {
-  const icons = ["Σ", "✈︎", "📻", "◎", "⚔︎", "⛈", "🚢"];
+function Readings({ log, level }: { log: FlightLog; level: number }) {
+  const icons = ["Σ", "✈︎", "📻", "◎", "⚔︎", "⛈", "🚢", "⚓", "📻↗"];
   return (
     <section className="readings" id="readings">
       <header>
-        <strong>✈︎ 01</strong>
+        <strong>✈︎ {code(level)}</strong>
         <span>
           {innerWidth} × {innerHeight} @{devicePixelRatio}
         </span>
@@ -88,6 +136,14 @@ function Readings({ log }: { log: FlightLog }) {
   );
 }
 function App() {
+  const [level, select] = useState(initialLevel);
+  const [hangar, openHangar] = useState(false);
+  const [frame, equip] = useState(() => maxFrame(level));
+  function selectRoute(n: number) {
+    select(n);
+    equip(maxFrame(n));
+    openHangar(false);
+  }
   const world = useRef<World | null>(null),
     sky = useRef<HTMLCanvasElement>(null),
     glass = useRef<HTMLCanvasElement>(null),
@@ -126,15 +182,16 @@ function App() {
   useEffect(() => {
     const w = world.current;
     if (!w || at !== "intro") return;
+    w.configure(level, frame);
     w.reset();
     let id = 0;
-    const frame = (t: number) => {
+    const renderIntro = (t: number) => {
       w.attract(t);
-      id = requestAnimationFrame(frame);
+      id = requestAnimationFrame(renderIntro);
     };
-    id = requestAnimationFrame(frame);
+    id = requestAnimationFrame(renderIntro);
     return () => cancelAnimationFrame(id);
-  }, [at]);
+  }, [at, level, frame]);
   function back() {
     releasePictures();
     busy.current = false;
@@ -142,19 +199,40 @@ function App() {
     stopSpeaking();
     set("intro");
   }
-  async function launch() {
+  async function launch(n = level) {
     if (busy.current) return;
     busy.current = true;
     displayStats(false);
+    if (n !== level) selectRoute(n);
     if (at === "result") releasePictures();
     notifyUserGesture();
     warmSounds();
-    preload(["jet", "warp", "boombig", "swoop", "zap", "power", "boom", "bell", "guard"]);
+    preload([
+      "jet",
+      "warp",
+      "boombig",
+      "swoop",
+      "zap",
+      "power",
+      "boom",
+      "bell",
+      "guard",
+      "cloth",
+      "coins",
+      "thunder",
+      "servo",
+      "zapbig",
+      "wave",
+      "land",
+    ]);
     set("wait");
     try {
       const l = await checkedLesson(
-        lessonFor(game.id, { level: 1, replay: at === "result" && !result?.win ? lesson?.pack : undefined })!,
+        lessonFor(game.id, { level: n, replay: at === "result" && !result?.win ? lesson?.pack : undefined })!,
       );
+      world.current!.configure(n, n === level ? frame : maxFrame(n));
+      world.current!.warm();
+      await prepare(l);
       teach(l);
       set(l.pack?.review.length ? "lesson" : "play");
     } catch {
@@ -183,7 +261,8 @@ function App() {
         hud: (h) => (m.hud = h),
         finish: (r) => {
           flushMastery();
-          finishGame({ ...r, game: game.id, level: 1 });
+          finishGame({ ...r, game: game.id, level });
+          if (r.win) lay(badge(level), String(Math.max(1, stars(level), r.stars)));
           const save = S();
           save.last.aviones = Date.now();
           save.plays.aviones = (save.plays.aviones || 0) + 1;
@@ -195,7 +274,7 @@ function App() {
         },
       },
       null,
-      1,
+      level,
       pack.targets,
       pack,
     );
@@ -208,6 +287,17 @@ function App() {
         words: pack.words.map((w) => w.es),
         outside: [...pack.outside],
         asked: [...pack.asked],
+        echo: m.echo?.es,
+        upgrades: m.upgrades,
+        level,
+        frame,
+        task: m.task,
+        sector: m.sector,
+        objectiveX: m.objectiveX,
+        successes: m.successes,
+        arsenal: m.rank,
+        pattern: m.pattern,
+        points: m.round?.options.map((_, i) => [m.px(i), m.py(i)]),
         leg: m.leg,
         hits: m.stageHits,
         hoop: m.hoopX,
@@ -268,10 +358,15 @@ function App() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.repeat || e.defaultPrevented) return;
+      if (at === "intro" && e.key === "Escape") openHangar(false);
+      if (at === "intro" && !hangar && (e.key === "ArrowLeft" || e.key === "ArrowRight"))
+        selectRoute(((level - 1 + (e.key === "ArrowLeft" ? 14 : 1)) % 15) + 1);
       if (e.key === "Escape" && at === "play") pause((x) => !x);
       if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) {
-        if (at === "intro" || at === "result") void launch();
-        else if (paused) pause(false);
+        if (at === "intro" || at === "result") {
+          openHangar(false);
+          void launch();
+        } else if (paused) pause(false);
       }
     };
     window.addEventListener("keydown", key);
@@ -280,7 +375,7 @@ function App() {
   return (
     <main className="flight">
       <canvas id="sea" ref={sky} />
-      {at === "intro" && (
+      {at === "intro" && !hangar && (
         <section className="poster">
           <button
             className="emblem"
@@ -297,8 +392,66 @@ function App() {
             <span>{game.name.es.split(" Pac")[0]}</span>
             <strong>{game.name.es.split(" ").at(-1)}</strong>
           </button>
-          <button id="start" className="fly" aria-label="Jugar" onClick={launch}>
-            <Icon id="play" />
+          <div className="launchBar">
+            <button className="mapKey" aria-label="Mapa" onClick={() => openHangar(true)}>
+              <svg width="21" height="21" viewBox="0 0 18 18" fill="#90ffff" aria-hidden>
+                {Array.from({ length: 9 }, (_, i) => (
+                  <rect key={i} x={(i % 3) * 6} y={Math.floor(i / 3) * 6} width="4.5" height="4.5" rx="1.4" />
+                ))}
+              </svg>{" "}
+              {code(level)}
+            </button>
+            <button id="start" className="fly" aria-label="Jugar" onClick={() => void launch()}>
+              <Icon id="play" />
+            </button>
+            <button className="mapKey" aria-label="Avión" onClick={() => openHangar(true)}>
+              <Jet index={frame} /> {code(frame + 1)}
+            </button>
+          </div>
+        </section>
+      )}
+      {at === "intro" && hangar && (
+        <section className="shade hangar">
+          <div className="routeChart">
+            {routes.map((route, i) => (
+              <button
+                key={route.boss}
+                className="route"
+                aria-label={String(i + 1)}
+                aria-pressed={i + 1 === level}
+                style={{
+                  borderColor: tint(route.trim),
+                  background: "linear-gradient(155deg," + tint(route.sky) + "88,#042247 75%)",
+                }}
+                onClick={() => selectRoute(i + 1)}
+              >
+                <span aria-hidden className="biome">
+                  {["🌴", "⛰️", "❄️", "⚓", "🌙", "🌋", "🌃", "🌊", "🧊", "🐚", "🌿", "🔥", "☀️", "🏰", "🌘"][i]}
+                </span>
+                {code(i + 1)}
+                <small>{"★".repeat(stars(i + 1)) || "·"}</small>
+              </button>
+            ))}
+          </div>
+          <div className="fleet">
+            {frames.map((name, i) => (
+              <button
+                key={name}
+                aria-pressed={frame === i}
+                disabled={i > maxFrame(level)}
+                onClick={() => {
+                  equip(i);
+                  openHangar(false);
+                }}
+                style={{ color: tint(airColors[i]) }}
+              >
+                <Jet index={i} />
+                <small>{code(i * 3 + 1)}</small>
+              </button>
+            ))}
+          </div>
+          <button className="metal" aria-label="Salir" onClick={() => openHangar(false)}>
+            ×
           </button>
         </section>
       )}
@@ -346,7 +499,7 @@ function App() {
       )}
       {(paused || at === "result" || at === "lost") && (
         <section className="shade">
-          {(paused || showStats) && report.current && <Readings log={report.current} />}
+          {(paused || showStats) && report.current && <Readings level={level} log={report.current} />}
           {at === "result" && result && !showStats && (
             <>
               <div className="stars">
@@ -384,6 +537,11 @@ function App() {
             {at !== "lost" && (
               <button className="metal" onClick={back} aria-label="Salir">
                 <Icon id="exit" />
+              </button>
+            )}
+            {at === "result" && result?.win && level < routes.length && (
+              <button className="metal next" aria-label="Siguiente" onClick={() => void launch(level + 1)}>
+                ▶{code(level + 1)}
               </button>
             )}
             <button

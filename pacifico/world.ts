@@ -1,4 +1,6 @@
 import * as T from "three";
+import { routes } from "./routes";
+import { flagship, landmark } from "./arsenal";
 import { FlightQuality } from "./performance";
 
 function fleet(build: () => T.Mesh, count: number) {
@@ -51,6 +53,9 @@ function backdrop() {
       storm: { value: 0 },
       yaw: { value: 0 },
       light: { value: false },
+      zenith: { value: new T.Color() },
+      lagoon: { value: new T.Color() },
+      season: { value: new T.Vector3() },
     },
     vertexShader: `varying vec2 uv0;
     void main(){uv0=position.xy;gl_Position=vec4(position.xy,1.,1.);}`,
@@ -60,6 +65,7 @@ function backdrop() {
     uniform float time,travel,wind,storm,yaw;
     uniform sampler2D grain;
     uniform bool light;
+    uniform vec3 zenith,lagoon,season;
     float noise(vec2 p){return texture2D(grain,p/256.).x;}
     void main(){
       vec2 d=uv0*lens;
@@ -69,6 +75,9 @@ function backdrop() {
       float dusk=wind;
       vec3 horizon=mix(vec3(1.,.926,.75),vec3(1.,.65,.45),dusk);
       vec3 top=mix(vec3(.035,.39,.84),vec3(.265,.175,.51),dusk);
+      float night=season.x;
+      top=mix(top,zenith*(.77-night*.60),season.y*.83);
+      horizon=mix(horizon,zenith*.58+vec3(.084,.04,.09),night);
       vec3 c;
       if(ray.y>0.){
         c=mix(horizon,mix(vec3(.27,.825,1.),vec3(.64,.39,.69),dusk),smoothstep(.0,.156,ray.y));
@@ -79,7 +88,12 @@ function backdrop() {
         float cover=smoothstep(.45,.61,layer+.16*storm)*smoothstep(0.,.042,ray.y);
         vec3 lit=mix(vec3(.99,.976,.94),vec3(.49,.706,.943),smoothstep(.42,.84,sh));
         lit=mix(lit,lit*vec3(1.,.7,.68),dusk*.65);
-        c=mix(c,lit,cover);
+        c=mix(c,zenith*(.88-night*.54),season.y*smoothstep(.01,.18,ray.y)*.54);
+        c=mix(c,lit*(1.-night*.63),cover);
+        if(night>.45) {
+          float stars=texture2D(grain,floor(ray.xy*260.)/256.).r;
+          c+=smoothstep(.985,1.,stars)*night*(1.-cover)*smoothstep(.02,.14,ray.y);
+        }
         c=mix(c,vec3(.047,.114,.265)+.28*layer,storm*(.48+cover*.43));
         c+=vec3(1.,.63,.20)*pow(max(0.,1.-shine),8.)*(1.-storm*.82)
           +vec3(1.,.89,.61)*(1.-smoothstep(.028,.033,shine))*(1.-storm);
@@ -90,6 +104,7 @@ function backdrop() {
           float rim=hill*.167*min(1.,abs(ray.x)*3.+.21)-k*.014;
           c=mix(c,mix(vec3(.365,.639,.74),vec3(.356,.247,.491),dusk),(1.-smoothstep(rim-.004,rim+.002,ray.y))*(.33+.127*k));
         }
+        if(season.z>.5) c=mix(c,vec3(.052,.025,.12),1.-smoothstep(.026,.029,shine));
         c=mix(mix(horizon,vec3(.23,.34,.49),storm),c,smoothstep(.0,.025,ray.y));
       } else {
         float t=13./max(.001,-ray.y);
@@ -104,6 +119,7 @@ function backdrop() {
         else w=w*.57+noise(a-vec2(time*.68,0.))*.27+noise(a*1.8)*.16;
         c=mix(vec3(.008,.22,.51),vec3(.024,.819,.802),smoothstep(.29,.974,n));
         c=mix(c,vec3(.065,.45,.75),.37*smoothstep(-.3,-.028,ray.y));
+        c=mix(c,lagoon*(.5+.56*n)*(.95-night*.44),season.y*.66);
         float ripple=light ? w : noise(a*2.7+time*.66);
         c+=near*(.175*w-.086+smoothstep(.81,.91,w+.099*ripple)*.53+.083*(ripple-.5));
         if(!light) c+=smoothstep(.745,.838,n)*vec3(.44,.248,.071)*near*smoothstep(.44,.79,texture2D(grain,a*.003).g);
@@ -130,7 +146,53 @@ export class World {
   plane = interceptor();
   boss = leviathan();
   ship = deck();
-  boats = fleet(skiff, 3);
+  boats = fleet(skiff, 4);
+  level = 0;
+  frame = 0;
+  marks: T.Mesh[] = [];
+  configure(n: number, frame: number) {
+    if (this.frame !== frame) {
+      this.plane.geometry.dispose();
+      this.plane.geometry = interceptor(frame).geometry;
+      this.frame = frame;
+    }
+    if (this.level === n) return;
+    this.level = n;
+    const r = routes[n - 1],
+      uniforms = this.sky.material.uniforms;
+    uniforms.zenith.value.set(r.sky).convertLinearToSRGB();
+    uniforms.lagoon.value.set(r.sea).convertLinearToSRGB();
+    uniforms.season.value.set(r.night, n === 1 ? 0 : 1, r.terrain === "eclipse" ? 1 : 0);
+    this.glow.set(0x9ce5fb).lerp(new T.Color(r.sky), r.night * 0.8);
+    this.rose.set(0xffb19b).lerp(new T.Color(r.sky), r.night);
+    if (n !== 1 || this.marks.length) {
+      this.boss.geometry.dispose();
+      this.boss.geometry = flagship(r).geometry;
+    }
+    this.marks[0]?.geometry.dispose();
+    for (const m of this.marks) this.scene.remove(m);
+    this.marks = fleet(() => landmark(r), 4);
+    this.marks.forEach((m, i) => {
+      m.position.set(i % 2 ? -9.5 : 9.5, 0, -48 - i * 68);
+      m.scale.setScalar(0.55 + (i % 3) * 0.16);
+      this.scene.add(m);
+    });
+  }
+  // Force the one-time WebGL uploads off the first question and boss frame.
+  warm() {
+    this.reset();
+    const renderer = this.renderer;
+    for (const mesh of [this.boats[0], this.guns, this.boss, this.ship, this.plane, this.enemy[0]])
+      this.place(mesh, 0.5, 0.5, 16, 40, 4);
+    renderer.setScissor(0, 0, 1, 1);
+    renderer.setScissorTest(true);
+    try {
+      this.render();
+    } finally {
+      renderer.setScissorTest(false);
+      this.reset();
+    }
+  }
   guns = fortress();
   rain = 0;
   yaw = 0;
@@ -257,6 +319,11 @@ export class World {
     f.yaw.value = -this.yaw;
     const farZ = farLimits[this.quality.tier];
     const detailZ = detailLimits[this.quality.tier];
+    for (const m of this.marks) {
+      m.position.z += dt * speed;
+      if (m.position.z > 14) m.position.z -= 272;
+      m.visible = m.position.z > farZ && m.position.z < -3;
+    }
     for (const m of this.islands) {
       m.position.z += dt * speed;
       m.visible =
