@@ -153,3 +153,8 @@ B304	secret-accent	The owner heard an accent from Spain on the first crossing	H0
 B305	secret-mash	A strong sword could scatter the wyvern with a stream of taps after the first volley	secret-crossing H06	The opening now needs a deliberate defense and the wyvern breaks a long combo
 B306	secret-landscape	The point of the weapon covered the right-hand picture and the raised shield hid most of the opponent in landscape	H05	Inspect the third picture with both weapons and block in the courtyard at 667 by 331
 B307	secret-grip	The unarmored staff floated without a hand, used a glowing jewel and came apart from the sleeve during a swing	H05	A shared wooden staff and a grip with an articulated wrist in both phone orientations
+B308	secret-audio	After an incoming call the player heard nothing even though play had resumed	secret-crossing H05	Test a call with the screen still visible and another from the lock screen
+B309	secret-fetch	The dungeons could be completed without answering any questions	secret-crossing H06	Bring a picture tile and answer a second question in each hall before receiving its key
+B310	secret-aim	Holding the attack pad lost the ability to aim and a slow camera drag raised the shield	secret-crossing H05	Move and drag the held sword or shield at the same time
+B311	secret-cavern	The second hall looked much like the first	H05 H06	Check that the flooded bridges and cascades are unmistakable from the entrance
+B312	secret-verse	The scripture question could repeat its title but the child could not hear the found verse again	secret-crossing H02 H06	Open the scroll in the fight and replay the same verse at the last blow

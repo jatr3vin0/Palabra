@@ -1,3 +1,5 @@
+import { windows } from "./glass";
+import { grotto } from "./grotto";
 import * as T from "three";
 import { type Art, Actor } from "./load";
 import type { Game } from "./game";
@@ -19,7 +21,7 @@ function token(m: Mark, soft: T.Texture) {
     const color = red ? 0xff3447 : 0x37ecff;
     metal.put(new T.OctahedronGeometry(0.154), 0, 0.46, 0, color, 0, 0, 0, false);
     root.add(glow(soft, color, 2.38, 2.8, 0.91));
-  } else if (k === "C") {
+  } else if (k === "C" || k === "U") {
     wood.block(0, 0.4, 0, 1.42, 0.8, 0.89, 0x673018);
     for (let i = 0; i < 6; i++)
       wood.block(0, 0.1 + i * 0.128, 0.461, 1.39, 0.108, 0.064, i % 2 ? 0x995123 : 0x86411d);
@@ -52,6 +54,15 @@ function token(m: Mark, soft: T.Texture) {
     for (const y of [0.12, 0.74]) metal.block(0, y, 0.511, 1.45, 0.081, 0.035, gold, 0, 0, false);
     metal.block(0, 0.69, 0.566, 0.26, 0.26, 0.085, gold, pi / 4, 0, false);
     metal.block(0, 0.68, 0.626, 0.097, 0.097, 0.039, 0x112139, pi / 4, 0, false);
+    if (k === "U") {
+      metal.block(0, 0.69, 0.649, 0.22, 0.22, 0.06, 0x43fff7, pi / 4, 0, false);
+      for (const side of [-1, 1])
+        for (const y of [0.26, 0.56, 0.9])
+          metal.put(new T.OctahedronGeometry(0.054), side * 0.48, y, 0.536, gold, 0, 0, 0, false);
+      const jewel = glow(soft, 0x30eaff, 1.35);
+      jewel.position.set(0, 0.68, 0.7);
+      root.add(jewel);
+    }
     const flare = glow(soft, gold, 1.47, 0.9);
     flare.position.y = 0.93;
     root.add(flare);
@@ -125,14 +136,12 @@ function token(m: Mark, soft: T.Texture) {
   root.position.set(m.x, 0, m.z);
   return root;
 }
-function hall(v: Vault, art: Art, soft: T.Texture) {
-  const group = new T.Group(),
+function stoneHall(v: Vault, art: Art, soft: T.Texture, group: T.Group, sconces: T.Sprite[]) {
+  const w = tile * 0.5,
     stone = new Batch(),
     ornament = new Batch(),
     rand = rng(v.level * 6467);
-  const w = tile * 0.5,
-    sconces: T.Sprite[] = [],
-    steps: T.Sprite[] = [];
+  const glass = v.level === 3 ? windows() : undefined;
   const walls = [0xb19486, 0xb49e81, 0xb39a87, 0xab9b95, 0xa98a78];
   const ceilingY = 5.58;
   const color = [0x18469f, 0x115d70, 0x612683][v.level - 1];
@@ -155,7 +164,7 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
       floor.put(new T.PlaneGeometry(tile + 0.01, tile + 0.01, 4, 4), x, 0, z, 0xffffff, 0, 0, -pi / 2, false);
       // The mosaic is fixed in the floor, so a solved station remains an
       // identifiable landmark on the way back through a fork.
-      if ("KRT123CD".includes(v.map[j][i])) {
+      if ("KRT123CDU".includes(v.map[j][i])) {
         for (const [r, tint] of [
           [1.63, brass],
           [1.56, 0x112547],
@@ -232,6 +241,14 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
           }
           for (const y of [0.17, 3.89, 4.29]) {
             stone.block(dx, y, dz, tile, 0.26, 0.49, 0xd3bb9e, 0, a);
+          }
+          if (glass && ((i + j + d) % 3 !== 0 || open)) {
+            glass.place(dx + s * 0.207, dz + c * 0.207, a);
+            const pool = glow(soft, 0xff7735, 3.75, 4.2);
+            pool.position.set(dx + s * 0.28, 1.93, dz + c * 0.28);
+            sconces.push(pool);
+            group.add(pool);
+            continue;
           }
           if (!lamp && (open || (j + i) % 2 === 0)) {
             const px = dx + s * 0.45,
@@ -314,7 +331,14 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
           ? `outgoingLight=outgoingLight*(ambient*1.1+ember*1.42*exp(-.56*pow(abs(masonryPos.y-2.72),2.)));outgoingLight*=.52+.48*smoothstep(0.,.63,masonryPos.y);`
           : `
       outgoingLight=pow(max(outgoingLight,vec3(.001)),vec3(1.85))*(ambient+ember)+.016;
-      outgoingLight+=.19*pool*vec3(1.,.37,.07);`
+      outgoingLight+=.19*pool*vec3(1.,.37,.07);
+      if(hallLight.r>.26) {
+        float hem=abs(d-.91);
+        vec3 weave=vec3(.237,.013,.054)*(.87+.14*sin(masonryPos.x*66.)*sin(masonryPos.z*38.));
+        if (hem<.082)weave=hem<.044?vec3(.81,.37,.105):vec3(.105,.009,.024);
+        if(d<1.)outgoingLight=weave*(.62+.69*pool)+outgoingLight*.15;
+        outgoingLight+=pool*vec3(.32,.05,.113);
+      }`
       }
       #include <opaque_fragment>`,
         );
@@ -343,7 +367,16 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
     masonry.geometry.setDrawRange(0, count);
     ix.needsUpdate = true;
   }
+  if (glass) group.add(glass.mesh());
   group.add(tiles, masonry, ornament.mesh());
+  return (_time: number, tier: number) => cull(tier);
+}
+function hall(v: Vault, art: Art, soft: T.Texture) {
+  const group = new T.Group(),
+    rand = rng(v.level * 6467);
+  const sconces: T.Sprite[] = [],
+    steps: T.Sprite[] = [];
+  const surroundings = (v.level === 2 ? grotto : stoneHall)(v, art, soft, group, sconces);
   const things = v.marks
     .filter((m) => !"BSGM".includes(m.kind))
     .map((m) => {
@@ -375,12 +408,15 @@ function hall(v: Vault, art: Art, soft: T.Texture) {
   return {
     group,
     step(t: number, tier: number) {
-      cull(tier);
+      surroundings(t, tier);
       specks.visible = tier < 3;
       specks.position.y = 0.31 * Math.cos(t);
       for (const l of sconces) {
         l.visible = Math.hypot(l.position.x - v.x, l.position.z - v.z) < (tier < 3 ? 11 : 7);
-        l.material.opacity = 0.76 + 0.15 * Math.sin(l.position.x + t * 8);
+        l.material.opacity =
+          v.level === 2
+            ? 0.52 + 0.12 * Math.sin(l.position.z + t * 1.5)
+            : 0.76 + 0.15 * Math.sin(l.position.x + t * 8);
       }
       steps.forEach((p, i) => {
         const pt = v.target[i];

@@ -196,7 +196,8 @@ export function sceneFor(
       yaw = hunt
         ? at(0, boxZ[g.round]).yaw - Math.atan2(g.x, g.z - boxZ[g.round] + 0.56)
         : Math.atan2(cx - aim.x, cz - aim.z) + g.look;
-      if (!hunt) pitch += g.tilt;
+      if (hunt) yaw += g.look;
+      pitch += g.tilt;
     }
     if (g.vault) {
       const v = g.vault;
@@ -214,13 +215,19 @@ export function sceneFor(
       }
       if (g.move === "slash") fov -= 4 * Math.sin(g.position * pi);
     }
+    if (g.battle) {
+      yaw += g.look;
+      pitch += g.tilt;
+    }
     if (g.walk) {
       cy += 0.028 * Math.sin(g.time * 13);
       pitch += 0.004 * Math.cos(g.time * 6.5);
     }
     const snap =
-      previous === "" || (previous === "vault") !== !!g.vault || (previous === "pull" && g.phase === "hunt");
-    const k = snap ? 1 : 1 - Math.exp(-dt * (portal || g.vault ? 25 : 9.5));
+      previous === "" ||
+      ["vault", "fetch", "riddle"].includes(previous) !== !!g.vault ||
+      (previous === "pull" && g.phase === "hunt");
+    const k = snap ? 1 : 1 - Math.exp(-dt * (g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
     camera.position.lerp(new T.Vector3(cx, cy, cz), k);
     camera.rotation.order = "YXZ";
     camera.rotation.x += (-pitch - camera.rotation.x) * k;
@@ -340,7 +347,7 @@ export function sceneFor(
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
     world.sky.visible = !g.vault;
-    scene.fog!.color.setHex(g.vault ? [0x10172c, 0x092428, 0x241531][g.vault.level - 1] : 0x47759e);
+    scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
     (scene.fog as T.FogExp2).density = g.vault ? 0.083 : 0.043;
     if (g.vault) {
@@ -467,7 +474,7 @@ export function sceneFor(
         v.travel(pt);
       else {
         const dest = v.marks
-          .filter((m) => !m.done && "DRKCT123".includes(m.kind) && Math.hypot(v.x - m.x, v.z - m.z) < 12)
+          .filter((m) => !m.done && "DRKCT123U".includes(m.kind) && Math.hypot(v.x - m.x, v.z - m.z) < 12)
           .sort((a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)))
           .find((m) => Math.cos(heading(v, m) - v.yaw) > 0.86);
         if (dest) v.travel(dest);

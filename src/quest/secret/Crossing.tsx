@@ -9,6 +9,8 @@ import { begin } from "../keep";
 import { tierOf } from "../armor";
 import { picStyle } from "../pictos";
 import { mixer } from "../sound";
+import { recoverSound } from "./recover";
+import { prompts as P } from "./prompts";
 import { crossing as L } from "../spoken";
 import "./Crossing.css";
 
@@ -22,6 +24,10 @@ const icons = {
   duck: "M4 12l8 8 8-8M12 4v16",
   dodge: "M7 6l-6 6 6 6M1 12h22M17 6l6 6-6 6",
   exit: "M7 8V3h13v18H7v-5M14 12H2l4-4M2 12l4 4",
+  chest: "M3 11V8q0-4 4-4h10q4 0 4 4v3m-18 0h18v9H3zM8 4v16M16 4v16M12 11v4",
+  key: "M8 14a6 6 0 1 1 3 2L5 22H2v-4l5-5M15 7h.01",
+  scroll:
+    "M6 3h13a2 2 0 0 1 2 2v2h-4M6 3a2 2 0 0 0-2 2v12h11v2a2 2 0 0 0 4 0V5M4 17a2 2 0 0 0 0 4h13M8 8h7M8 12h5",
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
   diamond: "M12 1L22 12 12 23 2 12Z",
@@ -52,6 +58,7 @@ export function setup(
   tap: (x: number, y: number) => void,
   update: () => void,
   clearTouches = () => {},
+  context = mixer(),
 ) {
   const down = new Set<string>();
   const updateAxes = () => {
@@ -68,7 +75,7 @@ export function setup(
     if (e.repeat) return;
     down.add(k);
     updateAxes();
-    if (g.vault && ["KeyQ", "KeyE"].includes(k)) {
+    if (!g.puzzle && !g.suspended && g.vault && ["KeyQ", "KeyE"].includes(k)) {
       g.vault.turn(k === "KeyQ" ? -Math.PI / 2 : Math.PI / 2, 0, g);
       return;
     }
@@ -116,6 +123,14 @@ export function setup(
     g.interrupt("hidden", document.hidden);
     update();
   };
+  const cleanup = recoverSound(context, (on) => {
+    if (on) {
+      down.clear();
+      clearTouches();
+    }
+    g.interrupt("interrupted", on);
+    update();
+  });
   window.addEventListener("keydown", press);
   window.addEventListener("keyup", up);
   window.addEventListener("blur", blur);
@@ -123,6 +138,7 @@ export function setup(
   return {
     tap,
     close() {
+      cleanup();
       window.removeEventListener("keydown", press);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
@@ -181,19 +197,22 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             if (m.done || "BGMS".includes(k)) return null;
             if (k === "C" && !v.found.has(m.index)) return null;
             const c =
-              k === "R"
-                ? "#ff5649"
-                : k === "K"
-                  ? "#4ca0ff"
-                  : k === "D"
-                    ? v.unlocked
-                      ? "#66ffad"
-                      : "#deba80"
-                    : k === "F"
-                      ? "#fb6834"
-                      : "#ffcf5b";
+              k === "U"
+                ? "#9bffeb"
+                : k === "R"
+                  ? "#ff5649"
+                  : k === "K"
+                    ? "#4ca0ff"
+                    : k === "D"
+                      ? v.unlocked
+                        ? "#66ffad"
+                        : "#deba80"
+                      : k === "F"
+                        ? "#fb6834"
+                        : "#ffcf5b";
             return (
-              <g key={m.index} transform={`translate(${x} ${z})`}>
+              <g key={m.index} data-mark={k} transform={`translate(${x} ${z})`}>
+                {v.highlight(k) && <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />}
                 {k === "D" ? (
                   <path
                     d="M-.42 .48V0 A.42 .42 0 0 1 .42 0 V.48Z"
@@ -203,6 +222,13 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   />
                 ) : k === "R" || k === "K" ? (
                   <path d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28" stroke={c} fill="#111d33" strokeWidth=".165" />
+                ) : k === "U" ? (
+                  <path
+                    d="M-.48 .39V-.17Q-.48 -.43 -.23 -.43H.23Q.48 -.43 .48 -.17V.39ZM-.48 0H.48M0 -.12V.22"
+                    fill="#72351c"
+                    stroke="#ffda75"
+                    strokeWidth=".14"
+                  />
                 ) : k === "C" ? (
                   <rect
                     x="-.41"
@@ -261,16 +287,13 @@ export default function Crossing() {
         kind: string;
         holding?: boolean;
         turning?: boolean;
-        timer?: number;
-        done?: boolean;
       }
     >(),
   );
   function cancelTouches() {
-    for (const a of pointers.current.values()) clearTimeout(a.timer);
     pointers.current.clear();
     if (stick.current) stick.current.style.transform = "";
-    if (ref.current) ref.current.guard = false;
+    if (ref.current) ref.current.guard = ref.current.aiming = ref.current.attacking = false;
   }
   const params = new URLSearchParams(location.search);
   useEffect(() => {
@@ -314,13 +337,13 @@ export default function Crossing() {
       });
     return () => {
       active = false;
-      for (const p of pointers.current.values()) clearTimeout(p.timer);
+
       release?.();
     };
   }, []);
   const g = ref.current;
   function start(e: PointerEvent, kind = "field") {
-    if (!g || g.suspended) return;
+    if (!g || g.suspended || g.puzzle) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -330,8 +353,6 @@ export default function Crossing() {
       y: e.clientY,
       kind,
       holding: false,
-      timer: undefined as number | undefined,
-      done: false,
     };
     pointers.current.set(e.pointerId, a);
     if (kind === "stick") {
@@ -340,25 +361,19 @@ export default function Crossing() {
       a.y = b.y + b.height / 2;
       drag(e);
     } else if (kind === "guard" || e.button === 2) {
-      a.holding = a.done = true;
+      a.holding = true;
+      a.kind = "guard";
       g.guard = true;
       update();
     } else if (kind === "attack") {
-      a.done = true;
+      g.attacking = !!g.vault?.foe || g.phase === "fight";
       g.strike();
       update();
-    } else if (g.moving)
-      a.timer = window.setTimeout(() => {
-        if (!g.suspended && g.moving) {
-          a.holding = a.done = true;
-          g.guard = true;
-          update();
-        }
-      }, 260);
+    }
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || a.done || g.suspended) return;
+    if (!a || !g || g.suspended) return;
     const x = e.clientX - a.x,
       y = e.clientY - a.y,
       d = Math.hypot(x, y);
@@ -366,33 +381,29 @@ export default function Crossing() {
       g.dx = x / Math.max(d, 23);
       g.dz = y / Math.max(d, 23);
       if (stick.current) stick.current.style.transform = "translate(" + g.dx * 23 + "px," + g.dz * 23 + "px)";
-    } else if (a.kind === "field" && (g.vault || g.phase === "trail") && (a.turning || d > 7)) {
-      clearTimeout(a.timer);
+    } else if ((g.onRoad || g.vault || g.phase === "fight") && !g.puzzle && (a.turning || d > 4)) {
+      // A finger can start on either action and keep aiming past its edge.
+      // Scale by the short edge so a long phone doesn't need extra swipes.
       a.turning = true;
-      if (g.vault) g.vault.turn((x * 3.53) / innerWidth, (y * 1.58) / innerHeight, g);
-      else {
-        g.look = Math.max(-2.55, Math.min(2.55, g.look - (x * 3.2) / innerWidth));
-        g.tilt = Math.max(-0.59, Math.min(0.59, g.tilt + (y * 1.6) / innerHeight));
-      }
+      const scale = 1 / Math.max(305, Math.min(innerHeight, innerWidth));
+      const speed = Math.min(1, d / 18);
+      g.lookBy(x * scale * (1.71 + 0.61 * speed), y * scale * 1.32);
       a.x = e.clientX;
       a.y = e.clientY;
-    } else if (d > 29) {
-      clearTimeout(a.timer);
-      a.done = true;
-      g.evade(Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : y > 0 ? "down" : "up");
     }
   }
   function end(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
     if (!a || !g) return;
     pointers.current.delete(e.pointerId);
-    clearTimeout(a.timer);
+    if (a.turning) g.aiming = [...pointers.current.values()].some((pt) => pt.turning);
+    if (a.kind === "attack") g.attacking = [...pointers.current.values()].some((pt) => pt.kind === "attack");
     if (a.kind === "stick") {
       g.dx = g.dz = 0;
       if (stick.current) stick.current.style.transform = "";
     } else {
       if (a.holding && ![...pointers.current.values()].some((point) => point.holding)) g.guard = false;
-      if (!a.turning && !a.done && !g.suspended && e.type === "pointerup") {
+      if (a.kind === "field" && !a.turning && !g.suspended && e.type === "pointerup") {
         binding.current?.tap(a.x, a.y);
       }
       update();
@@ -404,7 +415,7 @@ export default function Crossing() {
     update();
   };
   const p = g?.phase,
-    modal = p === "door" || p === "question" || p === "scroll" || p === "retry";
+    modal = g?.puzzle || p === "door" || p === "question" || p === "scroll" || p === "retry";
   const prompt = g?.vault
     ? g.text === L.block
       ? "shield"
@@ -412,7 +423,11 @@ export default function Crossing() {
         ? "jump"
         : g.vault.foe
           ? "blade"
-          : "play"
+          : g.vault.close?.kind === "U" || g.text === P.chest
+            ? "chest"
+            : g.vault.unlocked || g.vault.carrying
+              ? "key"
+              : "play"
     : p === "trail"
       ? g?.obstacle === "jump"
         ? "jump"
@@ -477,7 +492,7 @@ export default function Crossing() {
           )}
           {p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
-              {g.vault && (
+              {g.vault && !modal && (
                 <DungeonMap v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />
               )}
               {g.onRoad && (
@@ -562,6 +577,28 @@ export default function Crossing() {
                   <Icon name="pause" />
                 </button>
               </div>
+              {g.vault?.earned && g.text === P.earned && (
+                <div className="sw-key-prize">
+                  <Icon name="key" />
+                </div>
+              )}
+              {g.foundScroll && p === "fight" && (
+                <button
+                  className="sw-round sw-read"
+                  aria-label={L.scroll}
+                  onClick={() => {
+                    cancelTouches();
+                    g.pause(true);
+                    g.audio.say(g.pack.scripture.verse!);
+                    update();
+                  }}
+                >
+                  <Icon name="scroll" />
+                </button>
+              )}
+              {g.moving && !modal && !mapOpen && (g.vault || p === "fight") && (
+                <i className="sw-aim" aria-hidden="true" />
+              )}
               {!modal && g.text && (
                 <button
                   className={
@@ -579,7 +616,11 @@ export default function Crossing() {
                   onClick={() => g.repeat()}
                   key={g.text}
                 >
-                  {(p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />}
+                  {g.vault?.carrying && !g.vault.foe ? (
+                    <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
+                  ) : (
+                    (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
+                  )}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
                   {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
                   <Icon name="voice" />
@@ -645,7 +686,19 @@ export default function Crossing() {
                       if (e.detail === 0) g.strike();
                     }}
                   >
-                    <Icon name={p === "gate" || p === "cache" ? "play" : "blade"} />
+                    <Icon
+                      name={
+                        p === "cache"
+                          ? "scroll"
+                          : p === "gate"
+                            ? "play"
+                            : g.vault && !g.vault.foe && g.vault.close?.kind === "U"
+                              ? "chest"
+                              : g.vault?.carrying && g.vault.close && !g.vault.foe
+                                ? "check"
+                                : "blade"
+                      }
+                    />
                   </button>
                   {(p === "fight" || p === "trail" || p === "vault") && (
                     <>
@@ -697,8 +750,19 @@ export default function Crossing() {
             </>
           )}
           {modal && (
-            <section className={"sw-panel " + (p === "door" ? "sw-locks" : "sw-paper")}>
-              {p === "door" ? (
+            <section className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}>
+              {g.puzzle ? (
+                <>
+                  <div className="sw-task-title">
+                    <Icon name={p === "fetch" ? "chest" : "key"} />
+                    {p === "fetch" ? P.bring : P.quiz}
+                  </div>
+                  <button className="sw-word" onClick={() => g.repeat()}>
+                    <Icon name="voice" />
+                    {g.clue.word.es}
+                  </button>
+                </>
+              ) : p === "door" ? (
                 <>
                   <div className="sw-count">
                     {Array.from({ length: locks[0] }, (_, i) => (
@@ -718,9 +782,14 @@ export default function Crossing() {
                 <>
                   <button className="sw-caption" onClick={() => g.repeat()}>
                     <Icon name="voice" />
-                    {p === "question" ? L.question : g.pack.scripture.reference?.split(" (")[0]}
+                    {p === "question"
+                      ? P.missing
+                      : p === "scroll"
+                        ? P.found
+                        : g.pack.scripture.reference?.split(" (")[0]}
                   </button>
                   <p>{p === "question" ? g.pack.scripture.missing : g.pack.scripture.verse}</p>
+                  {p === "scroll" && <small>{g.pack.scripture.reference?.split(" (")[0]}</small>}
                 </>
               )}
               {p === "scroll" && (
@@ -729,7 +798,7 @@ export default function Crossing() {
                   {L.go}
                 </button>
               )}
-              {(p === "question" || p === "door") && (
+              {(g.puzzle || p === "question" || p === "door") && (
                 <div className="sw-options">
                   {g.options.map((w, i) => (
                     <button
@@ -751,9 +820,31 @@ export default function Crossing() {
               )}
             </section>
           )}
+          {g.interrupted && !g.hidden && (
+            <button
+              className="sw-round sw-audio"
+              aria-label={L.listen}
+              onClick={() =>
+                void mixer()
+                  ?.resume()
+                  .catch(() => {})
+              }
+            >
+              <Icon name="voice" />
+            </button>
+          )}
           {(g.paused || p === "win" || p === "lost") && (
             <section className={"sw-result " + (g.paused ? "sw-paused" : "")}>
-              <h1>{g.paused ? L.pause : g.text}</h1>
+              {g.paused && g.foundScroll && p === "fight" ? (
+                <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse!)}>
+                  <strong>
+                    <Icon name="voice" /> {g.pack.scripture.reference?.split(" (")[0]}
+                  </strong>
+                  {g.pack.scripture.verse}
+                </button>
+              ) : (
+                <h1>{g.paused ? L.pause : g.text}</h1>
+              )}
               <div className="sw-select">
                 <button className="sw-round" aria-label={L.leave} onClick={() => location.assign("/")}>
                   <Icon name="exit" />

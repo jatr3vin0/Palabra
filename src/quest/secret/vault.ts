@@ -1,4 +1,5 @@
 import type { Game } from "./game";
+import { prompts as P } from "./prompts";
 import { crossing as L } from "../spoken";
 import { clamp } from "./valley";
 
@@ -17,7 +18,7 @@ export const plans = [
     "#.###.###.#",
     "#R#...G..K#",
     "###.#.#####",
-    "#...#S....#",
+    "#...#S..U.#",
     "###########",
   ],
   [
@@ -32,7 +33,7 @@ export const plans = [
     "###.#####.#.#",
     "#...#T.M..#.#",
     "#.###.#####.#",
-    "#C....S.....#",
+    "#C.U..S.....#",
     "#############",
   ],
   [
@@ -48,7 +49,7 @@ export const plans = [
     "#.#...#G###.###",
     "#.###...#...#M#",
     "#.M.#.#.#.###.#",
-    "###...#S......#",
+    "###...#S...U..#",
     "###############",
   ],
 ];
@@ -90,10 +91,31 @@ export class Vault {
   steer = 0;
   visited = new Set<number>();
   found = new Set<number>();
+  carrying = false;
+  delivered = false;
+  earned = false;
+  private pending?: Mark;
   get unlocked() {
-    return this.count === this.need;
+    return this.delivered && this.earned && this.count === this.need;
+  }
+  get destination() {
+    return this.level === 1 ? this.want : this.level === 2 ? "T" : String(this.count + 1);
+  }
+  get objective() {
+    return this.unlocked ? "D" : this.delivered || this.carrying ? this.destination : "U";
+  }
+  highlight(k: string) {
+    if (this.objective === "U" || this.unlocked) return k === this.objective;
+    if (this.level === 1) return k === "K" || k === "R";
+    if (this.level === 3) return "123".includes(k);
+    return k === "T";
+  }
+  get instruction() {
+    return this.level === 1 ? (this.want === "K" ? P.blue : P.red) : this.level === 2 ? P.lamp : P.one;
   }
   get goal() {
+    if (this.carrying) return this.instruction;
+    if (!this.delivered) return this.close?.kind === "U" ? L.treasure : P.chest;
     return this.unlocked
       ? L.door
       : this.level === 1
@@ -105,7 +127,17 @@ export class Vault {
           : L.order;
   }
   get close() {
-    return this.marks.find((m) => !m.done && !mobile(m) && m.kind !== "S" && dist(this, m) < 3.18);
+    let nearest: Mark | undefined;
+    let radius = 3.18;
+    for (const m of this.marks) {
+      if (m.done || mobile(m) || m.kind === "S") continue;
+      const d = dist(this, m);
+      if (d < radius && this.visible(m)) {
+        nearest = m;
+        radius = d;
+      }
+    }
+    return nearest;
   }
   get doorReady() {
     return this.unlocked && dist(this, this.exit) < 2.95;
@@ -160,7 +192,9 @@ export class Vault {
     return i >= 0 && i < this.width && j >= 0 && j < this.map.length && this.map[j][i] !== "#";
   }
   private fits(x: number, z: number) {
-    for (const a of [-0.41, 0.41]) for (const b of [-0.41, 0.41]) if (!this.floor(x + a, z + b)) return false;
+    const margin = this.level === 2 ? 1.04 : 0.41;
+    for (const a of [-margin, margin])
+      for (const b of [-margin, margin]) if (!this.floor(x + a, z + b)) return false;
     return true;
   }
   private visible(m: Point, from: Point = this) {
@@ -205,13 +239,16 @@ export class Vault {
     this.target = [];
     this.picked = undefined;
     this.yaw -= dx;
-    this.steer = 1;
+    this.steer = this.foe ? 0.42 : 1.7;
     g.tilt = clamp(g.tilt + dy, -0.62, 0.57);
   }
   act(g: Game) {
     const foe = this.foe;
     if (foe) {
       if (dist(this, foe) > 3.62 || !this.visible(foe)) return;
+      // A broad melee arc leaves room for a thumb to drift. Turning away
+      // deliberately should never hit an enemy behind the pilgrim.
+      if (Math.abs(wrap(heading(this, foe) - this.yaw)) > 1.2) return;
       if (this.armored) {
         g.audio.fx("metal", 0.73);
         g.burst = { x: foe.x, y: 1.15, z: foe.z, color: 0x58daff, wood: false };
@@ -249,23 +286,54 @@ export class Vault {
       }
       return;
     }
+    if (k === "U") {
+      this.pending = item;
+      g.ask("fetch");
+      return;
+    }
     if (k === "C") {
       g.bonus++;
       g.hp++;
       g.cue(L.nice);
       g.audio.fx("power");
-    } else if ((this.level === 1 && k !== this.want) || (this.level === 3 && Number(k) !== this.count + 1)) {
+    } else if ((!this.carrying && !this.delivered) || k !== this.destination) {
       g.cue(this.goal);
       g.audio.fx("wrong");
       this.cooldown = 0.85;
       return;
     } else {
+      this.carrying = false;
+      this.delivered = true;
+      if (this.count + 1 === this.need) {
+        this.pending = item;
+        g.ask("riddle");
+        return;
+      }
       this.count++;
       g.audio.fx(k === "T" ? "fire" : "key", 0.96, this.count);
-      g.cue(this.unlocked ? (this.level === 1 ? L.unlock : L.victory) : L.nice);
-      if (this.unlocked) g.audio.fx("gate", 0.81, 0, 0.38);
+      g.cue(L.nice);
     }
-    this.cooldown = 1.5;
+    this.complete(item, g);
+    this.cooldown = 1.2;
+  }
+  accept(g: Game) {
+    const item = this.pending!;
+    this.pending = undefined;
+    this.complete(item, g);
+    if (item.kind === "U") {
+      this.carrying = true;
+      this.cooldown = 0.34;
+      g.cue(this.instruction);
+    } else {
+      this.count++;
+      this.earned = true;
+      this.cooldown = 1.94;
+      g.cue(P.earned);
+      g.audio.fx("gate", 0.81, 0, 0.38);
+      if (item.kind === "T") g.audio.fx("fire");
+    }
+  }
+  private complete(item: Mark, g: Game) {
     item.done = true;
     g.burst = { x: item.x, z: item.z, y: 1.35, color: 0x72faff, wood: false };
     g.changed++;
@@ -294,7 +362,7 @@ export class Vault {
       m.x += (this.x - m.x) * step;
       m.z += (this.z - m.z) * step;
     }
-    if (this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
+    if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
     if (d > 3.69 && m.kind !== "F") return;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
@@ -394,6 +462,7 @@ export class Vault {
       }
     } else if (
       !this.foe &&
+      !g.aiming &&
       this.steer <= 0 &&
       this.close &&
       !this.target.length &&
@@ -403,7 +472,8 @@ export class Vault {
     ) {
       this.yaw += wrap(heading(this, this.close) - this.yaw) * (1 - Math.exp(-dt * 8));
     }
-    if (this.steer < 0) g.tilt *= Math.exp(-dt * 3);
+    if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
+      g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
     const d = (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
@@ -425,7 +495,7 @@ export class Vault {
     g.walk = !!(f || r);
     if (g.walk && g.stepClock <= 0) {
       g.stepClock = 0.34;
-      g.audio.fx("stepstone", 0.46);
+      g.audio.fx(this.level === 2 ? "stepwood" : "stepstone", 0.46);
     }
     const cell = this.index(this.x, this.z);
     if (!this.visited.has(cell)) {
@@ -437,6 +507,6 @@ export class Vault {
       }
       g.changed++;
     }
-    if (this.doorReady && !this.foe) this.leave(g);
+    if (this.doorReady && !this.foe && this.cooldown <= 0) this.leave(g);
   }
 }

@@ -1,5 +1,6 @@
 import { perks } from "../armor";
 import { mixer } from "../sound";
+import { prompts as P } from "./prompts";
 import { crossing as L } from "../spoken";
 import { grade, mix, type Lesson, locks } from "./lesson";
 import type { Outfit } from "./load";
@@ -12,6 +13,8 @@ export type Phase =
   | "portal"
   | "pull"
   | "vault"
+  | "fetch"
+  | "riddle"
   | "trail"
   | "hunt"
   | "cache"
@@ -41,8 +44,30 @@ export class Game {
   paused = false;
   lostContext = false;
   hidden = false;
+  interrupted = false;
+  attacking = false;
+  aiming = false;
+  aimHold = 0;
+  foundScroll = false;
+  get puzzle() {
+    return this.phase === "fetch" || this.phase === "riddle";
+  }
+  get task() {
+    return this.pack.tasks[2 * ((this.vault?.level ?? 1) - 1)];
+  }
+  lookBy(x: number, y: number) {
+    this.aiming = true;
+    if (this.vault) {
+      this.vault.turn(x, y, this);
+      return;
+    }
+    this.aimHold = 0.38;
+    const limit = this.battle ? 0.85 : this.phase === "hunt" ? 0.68 : 2.72;
+    this.look = clamp(this.look - x, -limit, limit);
+    this.tilt = clamp(this.tilt + y, this.battle ? -0.38 : -0.55, this.battle ? 0.38 : 0.61);
+  }
   get suspended() {
-    return this.paused || this.hidden || this.lostContext;
+    return this.paused || this.hidden || this.lostContext || this.interrupted;
   }
   get onRoad() {
     return this.phase === "trail" || this.phase === "hunt";
@@ -66,7 +91,7 @@ export class Game {
     this.visited = this.round;
     this.x = this.look = this.tilt = 0;
     this.z = entrances[this.round - 1] - 1.72;
-    this.next("trail", L.follow);
+    this.next("trail", this.round === 3 ? P.seek : L.follow);
     this.flash = 0.21;
   }
   bonus = 0;
@@ -171,6 +196,7 @@ export class Game {
     return ["arrive", "fight", "stagger", "question", "retry", "finish", "flee", "wake"].includes(this.phase);
   }
   get clue() {
+    if (this.puzzle) return this.pack.tasks[2 * (this.vault!.level - 1) + Number(this.phase === "riddle")];
     return this.pack.rounds[this.phase === "door" ? this.order[0] + boxZ.length : this.round];
   }
   get options() {
@@ -187,11 +213,19 @@ export class Game {
   }
   cue(s: string, deep = false, next = "") {
     this.text = s;
-    this.audio.say(s, deep, next);
+    if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse!);
+    else if (this.phase === "scroll" && s === P.found)
+      this.audio.say(s, false, P.remember, this.pack.scripture.verse!);
+    else this.audio.say(s, deep, next);
     this.changed++;
   }
   repeat() {
-    if (!this.suspended && this.text)
+    if (this.suspended || !this.text) return;
+    if (this.phase === "question" || this.phase === "scroll") {
+      this.audio.say(this.pack.scripture.verse!);
+    } else if (this.puzzle && !this.delay) {
+      this.audio.say(this.phase === "fetch" ? P.bring : P.quiz, false, this.clue.word.es);
+    } else
       this.audio.say(
         this.text,
         this.phase === "flee" || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
@@ -200,6 +234,8 @@ export class Game {
   }
   private next(p: Phase, text = "") {
     this.phase = p;
+    this.attacking = this.aiming = false;
+    this.aimHold = this.look = this.tilt = 0;
     this.queued = false;
     this.age = 0;
     this.text = text;
@@ -216,14 +252,17 @@ export class Game {
   }
   // Loss of focus (including the browser toolbar) isn't a request to pause.
   // Visibility and the graphics driver suspend simulation independently.
-  interrupt(source: "hidden" | "lostContext", on: boolean) {
+  interrupt(source: "hidden" | "lostContext" | "interrupted", on: boolean) {
     if (this[source] === on) return;
     this[source] = on;
     if (on) {
+      this.attacking = this.aiming = this.guard = this.queued = false;
       this.dx = this.dz = 0;
       this.audio.stop();
     } else if (!this.suspended) {
-      void mixer()?.resume();
+      void mixer()
+        ?.resume()
+        .catch(() => {});
       if (this.phase === "fight" && this.beat < this.warn && this.attack !== "rest") {
         this.beat = Math.min(this.beat, 0.12);
       }
@@ -236,18 +275,19 @@ export class Game {
     if (this.lostContext && !on) return;
     this.queued = false;
     this.paused = on;
+    this.attacking = this.aiming = false;
     this.dx = this.dz = 0;
     this.guard = false;
     this.go = undefined;
     this.audio.stop();
-    if (!on) {
+    if (!on && !this.suspended) {
       void mixer()?.resume();
       this.repeat();
     }
     this.changed++;
   }
   start() {
-    if (this.paused) return;
+    if (this.suspended) return;
     if (this.phase === "portal") {
       void mixer()?.resume();
       this.audio.fx("warp", 1, -3);
@@ -446,11 +486,18 @@ export class Game {
     this.audio.fx("lock");
     this.lock = 0.45;
   }
+  ask(phase: "fetch" | "riddle") {
+    this.dx = this.dz = 0;
+    this.next(phase);
+    this.cue(phase === "fetch" ? P.bring : P.quiz, false, this.clue.word.es);
+    this.audio.fx(phase === "fetch" ? "creak" : "lock");
+    this.lock = 0.38;
+  }
   choose(i: number) {
-    if (this.paused || this.delay > 0 || this.lock > 0 || i < 0 || i >= 3) return;
-    if (this.phase !== "question" && this.phase !== "door") return;
+    if (this.suspended || this.delay > 0 || this.lock > 0 || i < 0 || i >= 3) return;
+    if (!this.puzzle && this.phase !== "question" && this.phase !== "door") return;
     const door = this.phase === "door",
-      word = door ? this.clue.word : this.pack.solution;
+      word = door || this.puzzle ? this.clue.word : this.pack.solution;
     const correct = this.options.findIndex((w) => w.id === word.id);
     this.wrong = i !== correct;
     this.picked = i;
@@ -479,7 +526,16 @@ export class Game {
     const i = this.picked;
     this.picked = this.miss = -1;
     this.changed++;
-    if (this.phase === "hunt") {
+    if (this.puzzle) {
+      if (this.wrong) {
+        const phase = this.phase === "fetch" ? "fetch" : "riddle";
+        this.clue.choices = mix(this.clue.choices);
+        this.ask(phase);
+      } else {
+        this.next("vault");
+        this.vault!.accept(this);
+      }
+    } else if (this.phase === "hunt") {
       if (this.wrong) {
         this.cue(this.clue.word.es);
       } else if (this.round < boxZ.length - 1) {
@@ -589,7 +645,7 @@ export class Game {
     if (this.phase === "fight" && (this.dx || this.dz)) this.steered = true;
     let x = this.dx,
       z = this.dz;
-    if (this.motion > 0 && this.move !== "jump") {
+    if (this.motion > 0 && this.move !== "jump" && !(this.battle && this.move === "slash")) {
       x = z = 0;
     } else if (x || z) this.go = undefined;
     else if (this.go) {
@@ -608,7 +664,11 @@ export class Game {
       this.x += (this.bx - this.x) * step;
       this.z += (this.bz - this.z) * step;
     }
-    if (this.phase === "trail" && this.dz < 0) {
+    if (
+      !this.aiming &&
+      this.aimHold <= 0 &&
+      ((this.phase === "trail" && this.dz < 0) || this.battle || this.phase === "hunt")
+    ) {
       this.look *= Math.exp(-dt * 3.9);
       this.tilt *= Math.exp(-dt * 3.9);
     }
@@ -681,7 +741,8 @@ export class Game {
     }
     if (this.phase === "cache" && Math.hypot(this.x - this.scrollX, this.z - this.scrollZ) < 1.24) {
       this.audio.fx("page");
-      this.next("scroll", this.pack.scripture.verse!);
+      this.foundScroll = true;
+      this.next("scroll", P.found);
     }
     if (this.phase === "gate" && this.z < -10.52 && Math.abs(this.x) < 2.6) this.enterDoor();
   }
@@ -694,6 +755,8 @@ export class Game {
     this.recoil = Math.max(0, this.recoil - dt);
     this.parry = Math.max(0, this.parry - dt);
     this.counter = Math.max(0, this.counter - dt);
+    this.aimHold -= dt;
+    if (this.attacking && !this.motion && (this.vault?.foe || this.phase === "fight")) this.strike();
     this.time += dt;
     this.age += dt;
     this.lock -= dt;
@@ -718,7 +781,7 @@ export class Game {
       }
     }
     if (this.vault) {
-      this.vault.tick(this, dt);
+      if (!this.puzzle) this.vault.tick(this, dt);
       return;
     }
     if (this.moving) this.walkTo(dt);
@@ -776,7 +839,7 @@ export class Game {
         break;
       case "stagger":
         if (this.age > 1.2) {
-          this.next("question", L.question);
+          this.next("question", P.missing);
           this.lock = 0.51;
         }
         break;

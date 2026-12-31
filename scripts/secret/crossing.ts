@@ -4,8 +4,27 @@ import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
 import type { Lesson } from "../../src/quest/secret/lesson";
 const page = Object.assign(new EventTarget(), { hidden: false });
-Object.assign(globalThis, { window: new EventTarget(), document: page });
-const pack = { audio: { say() {}, fx() {}, stop() {} } } as unknown as Lesson;
+Object.assign(globalThis, {
+  window: Object.assign(new EventTarget(), { setTimeout: () => 1, clearTimeout: () => {} }),
+  document: page,
+});
+import { ALL_WORDS } from "../../src/quest/words";
+const pictures = ALL_WORDS.filter((w) => w.emoji).slice(0, 3);
+const tasks = Array.from({ length: 6 }, (_, i) => ({ word: pictures[i % 3], choices: pictures.slice() }));
+const calls: string[][] = [];
+const pack = {
+  tasks,
+  scripture: { verse: "Danos hoy nuestro pan cotidiano." },
+  pictures,
+  solution: pictures[1],
+  audio: {
+    say(t: string, _deep: boolean, ...next: string[]) {
+      calls.push([t, ...next]);
+    },
+    fx() {},
+    stop() {},
+  },
+} as unknown as Lesson;
 function fight() {
   const g = new Game(pack, { hero: "boy", gear: () => 7 });
   g.phase = "fight";
@@ -43,6 +62,46 @@ page.hidden = false;
 page.dispatchEvent(new Event("visibilitychange"));
 check(g.paused, "a manual pause belongs to the player");
 input.close();
+const call = fight();
+const context = Object.assign(new EventTarget(), {
+  state: "running",
+  currentTime: 1,
+  attempts: 0,
+  resume() {
+    this.attempts++;
+    return Promise.resolve();
+  },
+});
+const lifecycle = setup(
+  call,
+  () => {},
+  () => {},
+  () => {},
+  context as unknown as AudioContext,
+);
+context.state = "interrupted";
+context.dispatchEvent(new Event("statechange"));
+const time = call.time;
+call.tick(0.05);
+window.dispatchEvent(new Event("pointerdown"));
+check(
+  context.attempts > 0 && call.time === time && !call.paused,
+  "a call without a hidden page stops damage and a touch wakes audio",
+);
+context.state = "running";
+const spoken = calls.length;
+context.dispatchEvent(new Event("statechange"));
+call.tick(0.05);
+check(
+  !call.suspended && call.time > time && calls.length === spoken + 1,
+  "returning sound replays the current cue once",
+);
+lifecycle.close();
+const held = fight();
+held.attacking = true;
+for (let i = 0; i < 63; i++) held.tick(1 / 60);
+held.attacking = false;
+check(held.combo >= 2, "a held attack chains swings without waiting for another touch");
 const a = fight();
 a.strike();
 check(a.move === "slash" && !a.go, "sword responds before moving into reach");
@@ -69,11 +128,24 @@ function cross(level: number, mirror: boolean, gear: number) {
   g.round = level;
   g.vault = v;
   const goals = [v.want, "TTT", "123"][level - 1] + "D";
+  const screens = new Set<string>(),
+    missed = new Set<string>();
+  let stayed = true;
+
   const open = v.floor(v.x - Math.sin(v.yaw) * tile, v.z - Math.cos(v.yaw) * tile);
   let fights = 0;
   let fighting = false;
   for (let frame = 0; frame < 60 * 180 && g.vault; frame++) {
-    if (v.foe) {
+    if (g.puzzle) {
+      screens.add(g.phase);
+      if (g.delay <= 0 && g.lock <= 0) {
+        const good = g.options.findIndex((w) => w.id === g.clue.word.id);
+        const wrong = !missed.has(g.phase);
+        g.choose(wrong ? (good + 1) % 3 : good);
+        if (wrong) missed.add(g.phase);
+      }
+      if (g.wrong && (v.unlocked || (String(g.phase) === "fetch" && v.carrying))) stayed = false;
+    } else if (v.foe) {
       if (!fighting) fights++;
       fighting = true;
       const warning = v.enemyTime > 1.17 && !v.hit;
@@ -83,7 +155,9 @@ function cross(level: number, mirror: boolean, gear: number) {
     } else {
       fighting = false;
       g.guard = false;
-      const dest = v.marks.find((m) => !m.done && m.kind === goals[v.count]);
+      const dest = v.marks.find(
+        (m) => !m.done && m.kind === (!v.carrying && !v.delivered ? "U" : goals[v.count]),
+      );
       if (!dest) break;
       if (v.close === dest && v.cooldown <= 0) g.strike();
       if (!v.target.length && dest !== v.close && !v.exitTime) v.travel(dest);
@@ -91,10 +165,18 @@ function cross(level: number, mirror: boolean, gear: number) {
     g.tick(1 / 60);
     if (!v.floor(v.x, v.z)) break;
   }
-  return { open, clear: g.visited === level && !g.vault && v.unlocked && fights > 0 };
+  return {
+    open,
+    solved: stayed && screens.size === 2 && missed.size === 2 && v.delivered && v.earned,
+    clear: g.visited === level && !g.vault && v.unlocked && fights > 0,
+  };
 }
 for (const level of [1, 2, 3]) {
   const runs = [false, true].flatMap((mirror) => [0, 7].map((gear) => cross(level, mirror, gear)));
+  check(
+    runs.every((r) => r.solved),
+    "a wrong pickup or answer grants nothing and a delivery and answer earn key " + level,
+  );
   check(
     runs.every((r) => r.open),
     "the entrance faces an open hall in dungeon " + level,
@@ -105,6 +187,22 @@ for (const level of [1, 2, 3]) {
   );
 }
 
+const thief = fight();
+thief.phase = "vault";
+const locked = (thief.vault = new Vault(1));
+const key = locked.marks.find((m) => m.kind === locked.want)!;
+locked.x = key.x;
+locked.z = key.z;
+locked.act(thief);
+check(!locked.unlocked && !key.done, "the key cannot be taken before bringing the named object");
+const scroll = fight();
+scroll.phase = "question";
+scroll.text = "Completa el versículo";
+scroll.repeat();
+check(
+  calls.at(-1)?.includes(pack.scripture.verse!) === true,
+  "the final question lets a child hear the verse on the found scroll",
+);
 const explorer = fight();
 explorer.phase = "vault";
 const room = (explorer.vault = new Vault(1));
