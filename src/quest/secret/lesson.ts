@@ -1,94 +1,167 @@
-import {clipAddress,hasClip,primeVoice} from "~/lib/voice";
-import {clash} from "../clash";
+import { clipAddress, hasClip, primeVoice } from "~/lib/voice";
+import { clash } from "../clash";
 import exams from "../data/exams.json";
-import {isOwn,picHere,preparePics} from "../pictos";
-import {newCard,plan} from "../srs";
-import {crossing as line} from "../spoken";
-import {flushMastery,rec,record,S} from "../store";
-import {mixer,preload,sound,warmSounds,type SoundName} from "../sound";
-import {ALL_WORDS,BY_ID,SPELLED,type Word} from "../words";
+import { isOwn, picHere, preparePics } from "../pictos";
+import { newCard, plan } from "../srs";
+import { crossing as line } from "../spoken";
+import { flushMastery, rec, record, S } from "../store";
+import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
+import { ALL_WORDS, BY_ID, SPELLED, type Word } from "../words";
 
-export const locks=[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,27];
-export function mix<A>(items:A[]){
-  const a=items.slice();
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
+export function mix<A>(items: A[]) {
+  const a = items.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
   return a;
 }
-export function grade(word:Word,hit:boolean) {
-  record(word.id,hit,false,3,false,false,"picture");
+export function grade(word: Word, hit: boolean) {
+  record(word.id, hit, false, 3, false, false, "picture");
   flushMastery();
 }
-const takes:SoundName[]=["warp","wind","sword","whoosh","woodbig","plank","stepstone","sparkle","page","boombig","boom","fire","land","growl","block","ouch","swoop","magic","gate","key","lock","giantlaugh","wrong","power","flap","win","draw","jump","swish","thunder","thud","gong","bell"];
+const takes: SoundName[] = [
+  "warp",
+  "wind",
+  "sword",
+  "whoosh",
+  "woodbig",
+  "plank",
+  "stepstone",
+  "sparkle",
+  "page",
+  "boombig",
+  "boom",
+  "fire",
+  "land",
+  "growl",
+  "block",
+  "ouch",
+  "swoop",
+  "magic",
+  "gate",
+  "key",
+  "lock",
+  "giantlaugh",
+  "wrong",
+  "power",
+  "flap",
+  "win",
+  "draw",
+  "jump",
+  "swish",
+  "thunder",
+  "thud",
+  "gong",
+  "bell",
+];
 export class Speech {
-  private clips=new Map<string,AudioBuffer>();
-  private playing:AudioBufferSourceNode[]=[];
-  private until=0;
-  async prepare(texts:string[]){
-    const ac=mixer();
-    if(!ac)throw Error("audio");
-    const all=Array.from(new Set(texts));
+  private clips = new Map<string, AudioBuffer>();
+  private playing: AudioBufferSourceNode[] = [];
+  private until = 0;
+  async prepare(texts: string[]) {
+    const ac = mixer();
+    if (!ac) throw Error("audio");
+    const all = Array.from(new Set(texts));
     // The warning is local before the fight starts. A slow connection can never
     // turn it into an instruction that arrives after the blow.
-    const worker=async()=>{
-      while(all.length){
-        const t=all.pop()!;
-        const path=clipAddress(t);
-        if(!path)throw Error("clip: "+t);
-        const buf=await (await fetch(path)).arrayBuffer();
-        this.clips.set(t,await ac.decodeAudioData(buf));
+    const worker = async () => {
+      while (all.length) {
+        const t = all.pop()!;
+        const path = clipAddress(t);
+        if (!path) throw Error("clip: " + t);
+        const buf = await (await fetch(path)).arrayBuffer();
+        this.clips.set(t, await ac.decodeAudioData(buf));
       }
     };
-    await Promise.all(Array.from({length:5},worker))
+    await Promise.all(Array.from({ length: 5 }, worker));
   }
-  stop(){for(const a of this.playing)a.stop();this.playing=[];this.until=0}
-  say(text:string,deep=false,next=""){
-    const ac=mixer(); if(!ac)return;
+  stop() {
+    for (const a of this.playing) a.stop();
+    this.playing = [];
+    this.until = 0;
+  }
+  say(text: string, deep = false, next = "") {
+    const ac = mixer();
+    if (!ac) return;
     this.stop();
-    let at=ac.currentTime;
-    const gain=ac.createGain();gain.gain.value=S().muted?0:1;gain.connect(ac.destination);
-    for(const t of [text,next]){
-      const b=this.clips.get(t);if(!b)continue;
-      const src=ac.createBufferSource();src.buffer=b;
-      src.playbackRate.value=deep?.75:1;src.connect(gain);src.start(at);
-      at+=b.duration/src.playbackRate.value;this.playing.push(src);
+    let at = ac.currentTime;
+    const gain = ac.createGain();
+    gain.gain.value = S().muted ? 0 : 1;
+    gain.connect(ac.destination);
+    for (const t of [text, next]) {
+      const b = this.clips.get(t);
+      if (!b) continue;
+      const src = ac.createBufferSource();
+      src.buffer = b;
+      src.playbackRate.value = deep ? 0.75 : 1;
+      src.connect(gain);
+      src.start(at);
+      at += b.duration / src.playbackRate.value;
+      this.playing.push(src);
     }
-    this.until=at;
+    this.until = at;
   }
-  get busy(){return (mixer()?.currentTime??Infinity)<this.until}
-  fx(name:SoundName,vol=1,pitch=0,delay=0){sound(name,{vol:vol*(this.busy?.34:.84),pitch,delay})}
+  get busy() {
+    return (mixer()?.currentTime ?? Infinity) < this.until;
+  }
+  fx(name: SoundName, vol = 1, pitch = 0, delay = 0) {
+    sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
+  }
 }
-export async function lesson(){
-  primeVoice();warmSounds();preload(takes);
-  const audio=new Speech();
-  for(let i=0;i<150&&!hasClip(line.play);i++)await new Promise(r=>setTimeout(r,100));
-  const pictured=ALL_WORDS.filter(w=>isOwn(w.emoji)&&hasClip(w.es)&&w.es.length<=21);
-  const learned=pictured.filter(w=>rec(w.id).right>0);
+export async function lesson() {
+  primeVoice();
+  warmSounds();
+  preload(takes);
+  const audio = new Speech();
+  for (let i = 0; i < 150 && !hasClip(line.play); i++) await new Promise((r) => setTimeout(r, 100));
+  const pictured = ALL_WORDS.filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21);
+  const learned = pictured.filter((w) => rec(w.id).right > 0);
   // A fresh branch preview has no past games. Give the planner a demonstration
   // pool without adding any right answers or imaginary lessons to the save.
-  const demo=learned.length<27;
-  const bank=mix(demo?pictured.slice(0,68):learned);
-  const pool=bank.map(w=>w.id);
-  const targets=plan({n:locks[0]+2,pool,current:pool,cards:id=>{
-    const card=rec(id);
-    return demo&&!card.right&&!card.wrong?{...newCard(),right:1}:card;
-  },now:Date.now()}).map(id=>BY_ID[id]);
-  const options=(target:Word)=>{
-    const choices=[target];
-    for(const w of mix(bank.slice(0,27))){
-      if(choices.every(a=>a.id!==w.id&&!clash(a,w)))choices.push(w);
-      if(choices.length===3)break;
+  const demo = learned.length < 27;
+  const bank = mix(demo ? pictured.slice(0, 68) : learned);
+  const pool = bank.map((w) => w.id);
+  const targets = plan({
+    n: locks[0] + 2,
+    pool,
+    current: pool,
+    cards: (id) => {
+      const card = rec(id);
+      return demo && !card.right && !card.wrong ? { ...newCard(), right: 1 } : card;
+    },
+    now: Date.now(),
+  }).map((id) => BY_ID[id]);
+  const options = (target: Word) => {
+    const choices = [target];
+    for (const w of mix(bank.slice(0, 27))) {
+      if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
+      if (choices.length === 3) break;
     }
-    if(choices.length<3)throw Error("pictures");
+    if (choices.length < 3) throw Error("pictures");
     return mix(choices);
   };
-  const rounds=targets.map(word=>({word,choices:options(word)}));
-  const verse=exams.A0.items.find(i=>i.reference==="Salmo 119:105 (RV1909)")!;
-  const scripture= Math.random()<.68?verse:exams.A0.items.find(i=>i.reference==="Mateo 6:11 (RV1909)")!;
-  const solution=SPELLED.get(scripture.es)!;
-  const pictures=mix([solution,...mix(scripture.options.slice(1).map(es=>SPELLED.get(es)!).filter(w=>w&&isOwn(w.emoji))).slice(0,2)]);
-  const tiles=[...rounds.flatMap(r=>r.choices),...pictures].map(w=>w.emoji);
-  await Promise.all([preparePics(tiles),audio.prepare([...Object.values(line),...targets.map(w=>w.es),scripture.verse!,solution.es])]);
-  if(!tiles.every(picHere)||pictures.length!==3)throw Error("pictures");
-  return {audio,rounds,scripture,solution,pictures};
+  const rounds = targets.map((word) => ({ word, choices: options(word) }));
+  const verse = exams.A0.items.find((i) => i.reference === "Salmo 119:105 (RV1909)")!;
+  const scripture =
+    Math.random() < 0.68 ? verse : exams.A0.items.find((i) => i.reference === "Mateo 6:11 (RV1909)")!;
+  const solution = SPELLED.get(scripture.es)!;
+  const pictures = mix([
+    solution,
+    ...mix(
+      scripture.options
+        .slice(1)
+        .map((es) => SPELLED.get(es)!)
+        .filter((w) => w && isOwn(w.emoji)),
+    ).slice(0, 2),
+  ]);
+  const tiles = [...rounds.flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
+  await Promise.all([
+    preparePics(tiles),
+    audio.prepare([...Object.values(line), ...targets.map((w) => w.es), scripture.verse!, solution.es]),
+  ]);
+  if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
+  return { audio, rounds, scripture, solution, pictures };
 }
-export type Lesson=Awaited<ReturnType<typeof lesson>>;
+export type Lesson = Awaited<ReturnType<typeof lesson>>;
