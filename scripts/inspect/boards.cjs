@@ -114,6 +114,20 @@ async function check() {
         }
       }
     }
+    // These direction placements left the player trapped on the way to
+    // word seven after clearing the second maze. Keep the full chase.
+    await p.setViewportSize({ width: 741, height: 323 });
+    await p.evaluate(() => {
+      window.packs.sides = ["derecha", "izquierda", "salta", "casa", "pan"].map((es) => __quest.words.find((w) => w.es === es));
+    });
+    for (const mazeRoute of ["0001", "1002", "1020", "1100", "1201", "2001", "2101", "2201"]) {
+      await p.evaluate(() => {
+        let seed = 3347;
+        Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+      });
+      const run = await p.evaluate(play, { id: "comecocos", test: "A", level: 9, pack: "sides", mazeRoute });
+      assert(run.win && run.pass && !run.wrong, "maze return " + mazeRoute + " " + JSON.stringify(run).slice(0, 350));
+    }
     await p.setViewportSize({ width: 375, height: 548 });
     await p.evaluate(() => {
       window.checkTill = true;

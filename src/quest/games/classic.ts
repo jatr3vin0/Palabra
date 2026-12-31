@@ -109,7 +109,9 @@ export function chase(c: GameCtx, radio = false) {
     a = from = start;
     want = d = -1;
     elapsed = enemyT = fright = 0;
-    grace = 2;
+    // A live question can be on the far side of the central crossing.
+    // Give a returning player one corridor to pass the ambush on the way back.
+    grace = call ? 13 * rate : 2;
     dead = false;
     hunters.splice(0, hunters.length, ...[6, 84, 0, 12].slice(0, Math.min(4, 1 + Math.floor(level/2) + map - 1)).map((a) => ({ a, from: a, retreat: 0 })));
   }
@@ -125,9 +127,11 @@ export function chase(c: GameCtx, radio = false) {
     delay = 1.25,
     read = 0;
   function drop(dt: number) {
-    if (c.cruising || !radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
+    if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
+    // The between-bites delay runs inside the bonus. Otherwise the last
+    // three seconds cost hearts on an empty board with no fruit to reach.
     delay -= dt;
-    if (delay > 0) return;
+    if (delay > 0 || c.cruising) return;
     // Never put a word on a through route. Players turn into an alcove to bite.
     fruit = [];
     for (const b of alcoves.sort((m,n) => gap(a,m)-gap(a,n))) {
@@ -142,6 +146,9 @@ export function chase(c: GameCtx, radio = false) {
     call = c.round(3);
     fruit = placed(fruit, X, Y, call.options.map((w) => w.es)); // "derecha" is the fruit furthest to the right, "arriba" the highest
     read = 3.2;
+    // Reading holds both clocks. Allow a turn before a hunter that was
+    // already next to the player can move on the first unfrozen frame.
+    grace = Math.max(grace, 5 * rate);
     want = -1;
     elapsed = 0;
     from = a;
