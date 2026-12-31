@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The real older programs v02 to v07, built from the history of this repository, for updates.cjs (final review, 29 Dec 2026).
 #   bash scripts/inspect/test-4/old-builds.sh <folder>      then: OLD=<folder> node quality/run.mjs deep --only updates
-set -u; cd "$(dirname "$0")/../../.."; R=$PWD; O=$(realpath -m "${1:?folder}"); mkdir -p "$O"; export ALLOW_MISSING_VOICE=1; bad=0
+set -u; cd "$(dirname "$0")/../../.."; R=$PWD; O=$(node -p 'require("path").resolve(process.argv[1])' -- "${1:?folder}"); mkdir -p "$O"; export ALLOW_MISSING_VOICE=1; bad=0
 while read -r v c; do [ -d "$O/$v/assets" ] && continue; W="$O/src-$v"; git worktree add -f --no-checkout --detach "$W" "$c" -q || { bad=1; continue; }
   cd "$W"; git sparse-checkout set --no-cone '/*' '!/docs' '!/src-art' '!/data-src' > /dev/null; git checkout -q; ln -s "$R/node_modules" node_modules
   timeout 300 bash scripts/build-static.sh > "$O/$v.log" 2>&1

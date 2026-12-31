@@ -1,3 +1,4 @@
+import { decent, strays } from "./decent";
 import { plinth, token } from "./relief";
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
 import { actor } from "./field";
@@ -1391,19 +1392,14 @@ export const deletrea: GameDef = mission({
       runner = side();
       feet = 430;
       guard = 0;
-      const keys = word.slice();
-      for (const w of rd.options)
-        if (w !== rd.target && keys.length < 12) {
-          const extra = Array.from(w.es).find((ch) => !word.includes(ch) && ch.trim());
-          if (extra) keys.push(extra);
-        }
+      const keys = [...word, ...strays(word, rd.options.filter((w) => w !== rd.target).map((w) => w.es), 12 - word.length)];
       // Repeated or single letters still need a distinct, selectable wrong tile.
       if (keys.every((k) => k === keys[0])) keys.push(keys[0] === "a" ? "e" : "a");
 
       reveal = false;
       const per = Math.min(keys.length, Math.max(columns, Math.ceil(keys.length / 3)));
       keyboard = Math.min(96, Math.floor(676 / per) - 3);
-      tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
+      tiles = decent(() => shuffle(keys.map((ch, i) => ({ ch, i }))), (l) => l.map((q) => q.ch).join("")).map((o, k) => {
         const row = Math.floor(k / per),
           inRow = Math.min(per, keys.length - row * per),
           col = k % per;

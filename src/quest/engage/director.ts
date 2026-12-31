@@ -96,7 +96,7 @@ export function reportMilestone(m: Milestone, t = now()): Grant[] {
   const mult = ctx.featured ? CFG.miles.featuredMult : 1;
   if (m.win) out.push(...addMiles((CFG.miles.perWin + m.stars * CFG.miles.perStar) * mult, "win"));
   const key = `${m.game}|${m.level ?? 1}`, firstClear = m.win && !e.cleared.includes(key);
-  if (firstClear) { e.cleared.push(key); if (e.cleared.length > 600) e.cleared.shift(); }
+  if (firstClear) { e.cleared.push(key); if (e.cleared.length > 1200) e.cleared.shift(); }
   const prev = e.pb[m.game] ?? 0, pb = m.score > prev && prev > 0;
   if (m.score > prev) e.pb[m.game] = m.score;
   if (pb) { ctx.pts += earn("personalBest", 1, t); track("pb", m.game, m.score); }

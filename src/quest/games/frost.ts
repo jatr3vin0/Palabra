@@ -630,9 +630,9 @@ export function frost(c: GameCtx, radio = false) {
     for (const a of ice) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
       let full=true;
-      plinth(g,a.left,a.y+20,a.right-a.left,22,5,15);
       for(let i=0;i<parts;i++) if(!fill(g,terrain,a.left+i*w-1,a.y-12,w+2,62)) full=false;
       if(full) continue;
+      plinth(g,a.left,a.y,a.right-a.left,18,5,9);
       slab(g, a.left, a.y, a.right - a.left, 23, "#417ec3");
       for (let x = a.left + 19; x < a.right - 9; x += 53)
         line(g, x, a.y, x, a.y + 23 + Math.abs(Math.sin(x) * 22), "#639cdb", 9);

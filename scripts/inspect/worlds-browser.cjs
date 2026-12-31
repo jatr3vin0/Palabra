@@ -58,7 +58,11 @@ const wk = !!process.env.WK,
         return worldCheck();
       });
       assert.deepEqual([frozen.t, frozen.target, frozen.progress], [before.t, before.target, before.progress]);
-      assert.equal(await p.locator(".wCurtain .wLaunch:visible, [data-return-game]:visible").count(), 1, "One resume button");
+      assert.equal(
+        await p.locator(".wCurtain .wLaunch:visible, [data-return-game]:visible").count(),
+        1,
+        "One resume button",
+      );
       await p.tap(".wCurtain .wLaunch", { timeout: 4000 });
       await p.waitForSelector(".wCurtain .wLaunch, [data-return-game]", { state: "detached", timeout: 3000 });
     };
@@ -98,7 +102,21 @@ const wk = !!process.env.WK,
         continue;
       }
       if (state.end) {
+        await p.mouse.up();
+        held = false;
         await snap("result");
+        if (process.env.LATE) {
+          assert.equal(state.end, "loss");
+          assert(answers > 8 && answers < 31);
+          assert.equal(await p.locator(".wTreasure").count(), 0);
+          await p.locator(".wCurtain .wLaunch").first().click();
+          await p.waitForFunction(() => window.worldCheck?.().progress >= 8);
+          const a = await p.evaluate(() => worldCheck());
+          assert(a.t > 35 && a.wrong >= 3 && a.reviews[1] === a.wrong);
+          assert(a.echo || !a.options);
+          console.log("ok late loss and retry", a.t, a.wrong);
+          return;
+        }
         console.log(
           "result",
           state.end,
@@ -110,7 +128,20 @@ const wk = !!process.env.WK,
         assert.equal(state.end, "win");
         assert(answers >= 8);
         assert(recalled && groups >= 10 && group >= 2, "Need repeated pairs through the boss");
+        assert(await p.locator(".wPraise").textContent());
+        const chest = p.locator(".wTreasure .pal-next").filter({hasText:"Abrir"});
+        await chest.first().tap({ timeout: 9000 });
+        const reward = p.locator(".wTreasure button").filter({ hasText: "Genial" });
+        await reward.first().waitFor();
+        const prize = await p.locator(".wTreasure").innerText();
         await p.reload();
+        await reward.first().waitFor({ timeout: 9000 });
+        assert.equal(await p.locator(".wTreasure").innerText(), prize);
+        await reward.first().click();
+        await p.locator(".wTreasure").waitFor({ state: "detached" });
+        await p.reload();
+        await p.waitForSelector("#wStart");
+        assert.equal(await p.locator(".wTreasure").count(), 0);
         await p.waitForSelector('[data-level="' + level + '"] sup', { timeout: 9000 });
         return;
       }
@@ -178,14 +209,26 @@ const wk = !!process.env.WK,
           i = (i + 1) % state.options.length;
           wrong = true;
         }
-        const missEcho = state.echo && !recalled;
+        const missEcho = state.echo && (!recalled || process.env.LATE);
         if (missEcho) i = (i + 1) % state.options.length;
-        await p.tap('[data-pick="' + i + '"]', { timeout: 4000 });
+        if (state.echo && (await p.locator(".wRail").count())) {
+          const b = await p.locator(".wRail").boundingBox();
+          const c = await p.locator('[data-pick="' + i + '"]').boundingBox();
+          if (!recalled) await snap("lanes");
+          await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+          await p.mouse.down();
+          await p.mouse.move(c.x + c.width / 2, b.y + b.height / 2, { steps: 4 });
+          await p.mouse.up();
+        } else await p.tap('[data-pick="' + i + '"]', { timeout: 4000 });
         if (missEcho) {
           await p.waitForSelector(".wFeedback");
+          const charged = await p.evaluate(() => worldCheck());
+          assert.equal(charged.wrong, state.wrong + 1);
+          assert.equal(charged.reviews[1], state.reviews[1] + 1);
           const start = await p.evaluate(() => worldCheck().t);
           await p.waitForTimeout(520);
-          assert.equal(await p.evaluate(() => worldCheck().t), start, "The course moved under feedback");
+          if (!process.env.LATE || charged.wrong < 3)
+            assert.equal(await p.evaluate(() => worldCheck().t), start, "The course moved under feedback");
           await p.waitForSelector(".wFeedback", { state: "detached" });
           recalled = true;
         }

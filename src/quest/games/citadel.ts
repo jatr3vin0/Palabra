@@ -487,7 +487,7 @@ export function siege(c: GameCtx, radio = false) {
       const h = ((i * 210 + t * 116) % 1260) - 160;
       for (let u = j < 0 ? 25 : 695; u > stage.l - 75 && u < stage.r + 75; u += j * 230){
         plinth(g,u-32,h-28,64,49,4,11);
-        art(g, rail, u, h, 83, {alpha: 0.68});}
+        art(g, rail, u, h-3, 47,{alpha:0.85});}
     }
     if (strike >= 0 && capture > 0 && capture < 0.54) {
       const end = nodes[nodes.length-1];

@@ -28,21 +28,25 @@ export function floor(s: Run) {
   const sea = [0, 1, 2, 3, 7, 8, 9, 10].includes(s.map.land);
   const space = ["meteoros", "escuadron", "neon", "tunel", "flipper"].includes(s.id);
   const mode =
-    s.id === "tunel"
-      ? 4
-      : s.id === "carrera"
-        ? 2
-        : s.id === "calle"
-          ? 3
-          : s.id === "carriles"
-            ? 6
-            : space
-              ? 5
-              : s.map.land === 11 || s.map.land === 5
-                ? 1
-                : sea
-                  ? 0
-                  : 7;
+    s.id === "aventura"
+      ? 8
+      : s.id === "laberinto" || s.id === "selva"
+        ? 7
+        : s.id === "tunel"
+          ? 4
+          : s.id === "carrera"
+            ? 2
+            : s.id === "calle"
+              ? 3
+              : s.id === "carriles"
+                ? 6
+                : space
+                  ? 5
+                  : s.map.land === 11 || s.map.land === 5
+                    ? 1
+                    : sea
+                      ? 0
+                      : 7;
   let seed = 97;
   const a = new Uint8Array(256 * 256 * 4);
   for (let j = 0; j < a.length; j++) {
@@ -182,6 +186,18 @@ export function floor(s: Run) {
  float border=1.-smoothstep(.008,.023,abs(edge-.435));
  col=mix(road+.5*line*step(.51,fract(q.y*.12)),col,smoothstep(.439,.463,edge));
  col+=border*mix(lit,vec3(.84),step(.5,fract(q.y*.24)));
+ #endif
+ #if MODE == 8
+ // Worn ochre steps on a narrow shelf with sheer strata at the edge.
+ float ledge=abs((p.x-.5)*wide);
+ vec2 stone=q*vec2(.72,.94);
+ stone.x+=floor(stone.y)*.5;
+ vec2 lip=abs(fract(stone)-.5);
+ float grout=smoothstep(.44,.5,max(lip.x,lip.y));
+ vec3 path=mix(vec3(.45,.22,.14),vec3(.87,.67,.38),texture2D(noise,q*.057).g);
+ path*=1.-.28*grout;
+ path+=vec3(.18,.15,.11)*smoothstep(.41,.44,ledge);
+ col=mix(path,col,smoothstep(.44,.46,ledge));
  #endif
  col=mix(col,haze,h*.85);
  }

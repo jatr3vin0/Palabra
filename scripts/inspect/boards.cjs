@@ -106,7 +106,20 @@ async function check() {
           }
           assert(r.pass && r.win, "win " + JSON.stringify(r).slice(0, 205));
           assert(count > 0, "no visible models");
-          if (!["empuja", "bandejas", "burbujas"].includes(id)) assert(r.bonus >= 35.7, "short play " + r.bonus);
+          if (!["empuja", "bandejas", "burbujas"].includes(id)) {
+            // Both complete windows, checked independently of the implementation.
+            const seconds =
+              id === "campanas"
+                ? 10
+                : ["invasores", "rayo", "modulo", "tuberias", "ciempies", "misiles"].includes(id)
+                  ? 12
+                  : ["ladrillos", "pompas", "justa", "bombas", "vuelo"].includes(id)
+                    ? 15
+                    : 18;
+            assert.equal(r.windows.length, 2, id + " missing play windows");
+            for (const time of r.windows) assert(Math.abs(time - seconds) < 0.12, id + " wrong interval " + time);
+            assert(Math.abs(r.bonus - 2 * seconds) < 0.21, "wrong play duration " + r.bonus);
+          }
           console.log("ok", id, level, count);
         } catch (e) {
           bad++;
@@ -118,7 +131,9 @@ async function check() {
     // word seven after clearing the second maze. Keep the full chase.
     await p.setViewportSize({ width: 741, height: 323 });
     await p.evaluate(() => {
-      window.packs.sides = ["derecha", "izquierda", "salta", "casa", "pan"].map((es) => __quest.words.find((w) => w.es === es));
+      window.packs.sides = ["derecha", "izquierda", "salta", "casa", "pan"].map((es) =>
+        __quest.words.find((w) => w.es === es),
+      );
     });
     for (const mazeRoute of ["0001", "1002", "1020", "1100", "1201", "2001", "2101", "2201"]) {
       await p.evaluate(() => {
@@ -126,7 +141,10 @@ async function check() {
         Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
       });
       const run = await p.evaluate(play, { id: "comecocos", test: "A", level: 9, pack: "sides", mazeRoute });
-      assert(run.win && run.pass && !run.wrong, "maze return " + mazeRoute + " " + JSON.stringify(run).slice(0, 350));
+      assert(
+        run.win && run.pass && !run.wrong,
+        "maze return " + mazeRoute + " " + JSON.stringify(run).slice(0, 350),
+      );
     }
     await p.setViewportSize({ width: 375, height: 548 });
     await p.evaluate(() => {

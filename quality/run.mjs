@@ -121,14 +121,15 @@ const sweep = (sign) => { if (process.platform !== "linux") return; for (const n
 function go(c, ctx, dir) {
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); let own = "";
   if (c.cmd.includes("{ownsite}")) { own = path.join(dir, "site"); copy(ctx.site, own); }
-  const sign = `QUALITY_SIGN=${process.pid}-${c.id}-${Date.now()}`, line = c.cmd.replace("{ownsite}", own).replace("{site}", ctx.site).replace("{out}", dir).replace("{games}", E.games.join(" ")), env = { ...ctx.env, QUEST_URL: ctx.url, BUILD: ctx.site, SHOTS: dir, OUT: dir, PATHS: ctx.roads, ...Object.fromEntries(Object.entries(c.env ?? {}).map(([k, v]) => [k, v === "{port}" ? String(freePort++) : v])), QUALITY_SIGN: sign.slice(13), ...(c.people || !fs.existsSync(path.join(ROOT, "quality/direct.cjs")) ? {} : { NODE_OPTIONS: `${ctx.env.NODE_OPTIONS ?? ""} --require ${path.join(ROOT, "quality/direct.cjs")}`.trim() }) }; if (c.prepare) spawnSync("bash", ["-c", c.prepare], { cwd: ROOT });
+  const sign = `QUALITY_SIGN=${process.pid}-${c.id}-${Date.now()}`, line = c.cmd.replace("{ownsite}", own).replace("{site}", ctx.site).replace("{out}", dir).replace("{games}", E.games.join(" ")), env = { ...ctx.env, QUEST_URL: ctx.url, BUILD: ctx.site, SHOTS: dir, OUT: dir, PATHS: ctx.roads, ...Object.fromEntries(Object.entries(c.env ?? {}).map(([k, v]) => [k, v === "{port}" ? String(freePort++) : v])), QUALITY_SIGN: sign.slice(13), ...(c.people || !fs.existsSync(path.join(ROOT, "quality/direct.cjs")) ? {} : { NODE_OPTIONS: `${ctx.env.NODE_OPTIONS ?? ""} --require ${path.join(ROOT, "quality/direct.cjs")}`.trim() }) }; if (process.platform === "darwin") env.NODE_OPTIONS = ((env.NODE_OPTIONS || "") + " --require " + JSON.stringify(at("quality/reap.cjs"))).trim();
+  if (c.prepare) spawnSync("bash", ["-c", c.prepare], { cwd: ROOT });
   return new Promise((done) => {
     const t0 = Date.now(), p = spawn("bash", ["-c", line], { cwd: ROOT, env, detached: true, stdio: ["ignore", "pipe", "pipe"] }); let text = "", timeout = false; const eat = (b) => { text += b; if (text.length > 4e7) text = text.slice(-3e7); }; p.stdout.on("data", eat); p.stderr.on("data", eat);
     const clock = setTimeout(() => { timeout = true; kill(p); }, c.limit * 1000 * (ctx.slow || 1)); p.on("exit", () => { setTimeout(() => sweep(sign), 3000).unref(); setTimeout(() => { p.stdout.destroy(); p.stderr.destroy(); }, 15000).unref(); }); /* a leftover of the test that holds its output open would keep "close" away for ever */ p.on("close", (code) => { clearTimeout(clock); kill(p); sweep(sign); if (own) fs.rmSync(own, { recursive: true, force: true }); fs.writeFileSync(path.join(dir, "output.txt"), text); done({ code, text, timeout, seconds: Math.round((Date.now() - t0) / 1000), line, env: c.env }); });
   });
 }
 const assets = ["public/voice-clips", "public/pictos", "data-src/pictos-raw", "scripts/voice-f5", "scripts/pics", "scripts/vocab", "docs/WORD-CHECK.csv"];
-const checker = ["quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs", "quality/areas.mjs"];
+const checker = ["quality/reap.cjs", "quality/checks.mjs", "quality/lib.mjs", "quality/run.mjs", "quality/areas.mjs"];
 const dependencies = c => [...(c.inputs ?? []), ...filesOf(c.cmd).map(f => path.relative(ROOT, f))];
 const keyOf = (c, ctx) => sha(JSON.stringify([
   c.id, c.cmd, c.env ?? {}, E.cases?.[c.id], printOf(checker), printOf(dependencies(c)),

@@ -8,6 +8,7 @@ import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { line, oval, ring, runner, slab, tau, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
+import { decent } from "./decent";
 import { shuffle } from "./rope";
 import { plain } from "./codes";
 export const crucigrama: GameDef = {
@@ -101,12 +102,12 @@ export function crossings(c: GameCtx) {
     beams.push({ x: flat ? mid.x - Math.floor(n / 2) : mid.x, y: flat ? mid.y - 1 : mid.y - n, flat, word, code, at: t });
   }
   function deal() {
-    tiles = shuffle([
+    tiles = decent(() => shuffle([
       ...Array.from(need, (k) => ({ k, pop: 0, hot: 0 })),
       ...shuffle(Array.from("AEOSRNLTIMDCPB").filter((k) => !need.includes(k)))
         .slice(0, Math.min(8 - need.length, Math.max(3 - need.length, new Set(need).size === 1 ? 1 : 0, Math.floor((level + 1) / 3))))
         .map((k) => ({ k, pop: 0, hot: 0 })),
-    ]);
+    ]), (l) => l.map((q) => q.k).join(""), true);
     trace = [];
   }
   function setup() {
@@ -407,10 +408,11 @@ export function crossings(c: GameCtx) {
     g.restore();
     // picture
     const w = call.target;
-    shaped(g, 84, 219, () => {
-    if (!fill(g, "tile", 16, 154, 136, 138)) { slab(g, 20, 156, 128, 128, "#6b452b", 18); slab(g, 27, 163, 114, 114, "#fff6dc", 14); }
-    }, 1.22);
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 219, 98);
+    const big = glass.wide ? 1.7 : 1, cy = glass.wide ? 292 : 219; // sideways there is room beside the bridge for a picture one can make out (F-77)
+    shaped(g, 84, cy, () => {
+    if (!fill(g, "tile", 16, cy - 65, 136, 138)) { slab(g, 20, cy - 63, 128, 128, "#6b452b", 18); slab(g, 27, cy - 56, 114, 114, "#fff6dc", 14); }
+    }, 1.22 * big);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, cy, 98 * big);
     // wheel
     slab(g, -20, 598, 760, 430, "#1a1020", 0);
     line(g, -20, 600, 740, 600, look.top, 5);

@@ -73,15 +73,23 @@ The numbered encounters below describe Escuadrilla in order. The other campaigns
 | 14 | Wall citadel, gunship | Take the marked targets in order | Bastion fires rotating batteries |
 | 15 | Eclipse, starfighter | Chain multiple rules with fewer safe gaps | Crown changes attacks through the duel |
 
+## Playing and coming back
+
+The speaker on the mission selector demonstrates the controls with short recorded cues. During a guardian maneuver, the cue follows the move, including holding position, crossing, charging, protecting and firing. Tap the instruction to hear it again. On level one the first seconds leave room to try steering. For a later picture recall, steer on the strip below the supplies and release under a painting, tap the painting directly or use arrows and Enter. Number keys also work. Other question formats keep their existing controls. No danger advances during the choice.
+
+The actor in the walking sports uses the same animated layers as the road. The selected player remains visible in the pilot portrait when a vehicle is the main actor. The forge still delivers armor at the map. Flipper rewards two successful returns with a bonus ball down a side ramp. A successful bonus return restores a shield. The jungle, cliff and maze have their own terrain.
+
+A call pauses play. After a discarded page, choose the same profile, mission and speed and tap Seguir. The save holds the current question and its options. A sudden exit without a page event may go back to the last periodic save. The per-player logbook drops the oldest entries when space runs short. The retry keeps the lesson's mistakes and restores health at a safe point before a guardian or partway through the course. Completing the mission deletes that run. The first clear of a classic stage and a 3D mission can each earn a chest. Close the chest to see the score and hear the result. An interrupted reveal reopens without paying twice.
+
 ## Guardian interceptions
 
-Stages 2, 4 and 5 interrupt the sport with a short maneuver. Steer into the marker, follow moving wakes or hold position, and tap when the action button lights. The guardian uses three different tactics per mission. The 270 sequences share 15 tactics, including a four-part finale. Failing the clock loses the run. After clearing an interception, the sport resumes with the same ball or traffic and brief protection.
+Stages 2, 4 and 5 interrupt the sport with a short maneuver. Steer into the marker, follow moving wakes or hold position, and tap when the action button lights. The guardian uses three different tactics per mission. The 270 sequences share 15 tactics, including a four-part finale. Running out of time ends the attempt. Choose Seguir to retry from a checkpoint. After clearing an interception, the sport resumes with the same ball or traffic and brief protection.
 
 The five hearts can run out. Brief protection after a hit and limited repairs between stages leave room to learn. Flipper remembers a quick tap until contact. Selva and the moving landing points allow for travel time. The second audit also isolates the main sport by playing the interceptions correctly while sweeping or tapping through the sport. Flight routes and Neon change depth, the Tunnel returns through the upper arc, and later Flipper banks need three controlled returns.
 
 ## Learning and release tests
 
-Use the normal first meeting, checked pictures, recorded Mexican Spanish, review and correction. Keep decisions safe from collision and hold attacks until the answer is resolved. After each group of up to three graded attempts give 18 seconds clear. Once the lesson is complete, keep playing in 18-second intervals between pairs of practice calls from this run. Practice never grants extra learning credit. A correct group finish grants a shield. Freeze the action throughout corrections. A miss returns through Palabra. No physical skill awards vocabulary credit. An unanswered word cannot expire. Carry the same pack through retry.
+Use the normal first meeting, checked pictures, recorded Mexican Spanish, review and correction. Keep decisions safe from collision and hold attacks until the answer is resolved. After each group of up to three graded attempts give 18 seconds clear. Once the lesson is complete, keep playing in 18-second intervals between pairs of practice calls from this run. Practice never grants extra learning credit. A correct group finish grants a shield. Freeze the action throughout corrections. A missed recall takes a life or protection, adds to the error count, counts against stars and puts the word back into practice. A correct recall cannot farm new mastery. No physical skill awards vocabulary credit. An unanswered word cannot expire. Carry the same pack through retry.
 
 Aim for about five minutes for a successful ordinary player, longer for the last encounter. Separate play time from initial teaching and time spent thinking. Require actual sport performance and Spanish success. Never win by idling. A late boss cannot hold a child forever.
 

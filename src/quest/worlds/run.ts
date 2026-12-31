@@ -136,6 +136,14 @@ export class Run {
   sparks: Body[] = [];
   walls: { x: number; z: number; w: number; d: number }[] = [];
   ball = body(0, 6);
+  bonusBall: Body | null = null;
+  get rampHeight() {
+    const b = this.bonusBall;
+    return b && b.t < 1.3 ? 1.48 * Math.sin((Math.PI * b.t) / 1.3) : 0;
+  }
+  get training() {
+    return this.gentle && this.map.level === 1 && this.t < 9;
+  }
   lock = 0;
   heat = 0;
   clock = 0;
@@ -146,6 +154,10 @@ export class Run {
   beat = 0;
   inputTime = 0;
   private lastInput = idle();
+  releaseControls() {
+    this.lastInput = idle();
+    this.lastTap = 0;
+  }
   won = false;
   lost = false;
   carrying = false;
@@ -329,7 +341,7 @@ export class Run {
       case 12:
         return 1 - (2 * Math.abs((t % 3) - 1.5)) / 1.5; // dive and pull out
       case 13:
-        return this.gateIndex; // marked lane
+        return this.training ? this.gateIndex * (0.45 + 0.32 * cos(t * 1.5)) : this.gateIndex; // ease into the first marked lane
       default:
         return sin(t * 1.24 + 1.47 * sin(t * 1.5)); // vortex
     }
@@ -746,7 +758,7 @@ export class Run {
   }
   private shiftDoors() {
     // Sliding sluices. Never close a doorway around a character in transit.
-    for (let j = 0; j < 3; j++) {
+    for (let j = 0; j < 4; j++) {
       const a = this.walls[2 * j],
         b = this.walls[2 * j + 1];
       if (Math.abs(this.z - a.z) < 1.02) continue;
@@ -757,16 +769,30 @@ export class Run {
       b.w = 3.86 - gap;
       a.x = a.w / 2 - 5;
       b.x = 5 - b.w / 2;
+      // A second route around a freestanding column on the wider banks.
+      if (this.walls[8 + j].d > 0) {
+        b.w = 1.9 - gap;
+        b.x = gap + 1.14 + b.w / 2;
+      }
     }
   }
   maze() {
-    for (let row = 0; row < 3; row++) {
+    for (let row = 0; row < 4; row++) {
       const gap = 2.94 * sin(row * 2.6 + this.map.land * 1.639 + this.stage * 1.27 + this.map.rule * 0.57 * row);
-      const z = 3 + row * 2.85;
+      const z = 2.65 + row * 2.24;
       this.walls.push(
         { x: (gap - 1.14 - 5) / 2, z, w: gap - 1.14 + 5, d: 0.52 },
         { x: (gap + 1.14 + 5) / 2, z, w: 5 - gap - 1.14, d: 0.52 },
       );
+    }
+    for (let j = 0; j < 4; j++) {
+      const b = this.walls[j * 2 + 1],
+        split = b.w > 4.1;
+      if (split) {
+        b.w -= 1.96;
+        b.x -= 0.98;
+      }
+      this.walls.push({ x: 4.96, z: b.z, w: 0.08, d: split ? 0.54 : 0 });
     }
   }
   next() {
@@ -774,7 +800,7 @@ export class Run {
     const k = this.hits + this.stage * 2,
       seed = this.map.rule * 3 + this.map.index * 7 + k * 5 + this.map.land + this.phase * 3;
     this.target = body(((seed % 7) - 3) * 1.15, 2 + (seed % 3));
-    if (this.id === "laberinto") this.target.z = [1.45, 10.6, 4.45, 7.16][k % 4];
+    if (this.id === "laberinto") this.target.z = [1.33, 10.6, 3.77, 6.01, 8.25][k % 5];
     if (this.id === "defensor") {
       this.target.z = 1.7 + ((seed + 2 * k) % 5);
       this.carrying = false;
@@ -813,7 +839,7 @@ export class Run {
       i = this.wave++,
       p = i + m + this.stage;
     if (id === "aviones" || id === "escuadron") {
-      const n = [5, 3, 4, 5, 4, 6, 3, 4, 5, 3, 4, 5, 3, 4, 6][m];
+      const n = this.training ? 2 : [5, 3, 4, 5, 4, 6, 3, 4, 5, 3, 4, 5, 3, 4, 6][m];
       for (let k = 0; k < n; k++) this.foes.push(body(0, -1, k, n, m));
     } else if (id === "carrera") this.foes.push(body(((p % 3) - 1) * 2.9, -1, 0, 1.4 + (i % 3) * 0.27, p % 3));
     else if (id === "carriles" || id === "capsulas")
@@ -1050,6 +1076,7 @@ export class Run {
       x = this.arenaX,
       z = this.arenaZ;
     this.block = Math.max(0, this.block - dt);
+    if (this.training) return;
     if (this.t > this.waveAt) this.volley();
     if (k === 1) {
       this.vx += sin(this.t * 0.85) * 9 * dt;
@@ -1554,7 +1581,9 @@ export class Run {
         const oldX = this.x,
           oldZ = this.z;
         const blocked = () =>
-          this.walls.some((w) => abs(this.x - w.x) < w.w / 2 + 0.34 && abs(this.z - w.z) < w.d / 2 + 0.34);
+          this.walls.some(
+            (w) => w.d > 0 && abs(this.x - w.x) < w.w / 2 + 0.34 && abs(this.z - w.z) < w.d / 2 + 0.34,
+          );
         this.drive(dt, u, speed);
         const goalZ = this.z;
         this.z = oldZ;
@@ -1786,6 +1815,48 @@ export class Run {
   }
   private pinball(dt: number, u: Input, tap: boolean) {
     const b = this.ball;
+    const extra = this.bonusBall;
+    if (extra) {
+      extra.t += dt;
+      if (extra.t < 1.3) {
+        // Rising return rail. No collision with lower bumpers until it lands.
+        const u = extra.t / 1.3;
+        extra.x = 3.85 - 0.86 * Math.sin(u * PI);
+        extra.z = 9 - 7.25 * u;
+      } else {
+        extra.x += extra.vx * dt;
+        extra.z += extra.vz * dt;
+        extra.vz += dt * 1.65;
+        if (abs(extra.x) > 4.4) {
+          extra.x = limit(extra.x, -4.4, 4.4);
+          extra.vx *= -1;
+        }
+        if (extra.z < 1) extra.vz = abs(extra.vz);
+        for (let j = 0; j < this.pins; j++) {
+          const p = this.bumper(j),
+            dx = extra.x - p.x,
+            dz = extra.z - p.z,
+            l = hypot(dx, dz);
+          if (l < 1.1 && l > 0.001 && dx * extra.vx + dz * extra.vz < 0) {
+            extra.vx = (7 * dx) / l;
+            extra.vz = (7 * dz) / l;
+            this.impact(p.x, p.z, 5);
+          }
+        }
+        if (
+          extra.vz > 0 &&
+          extra.z > 9.25 &&
+          extra.z < 11.1 &&
+          (tap || (extra.x < 0 ? this.left : this.right) > 0.26)
+        ) {
+          extra.vz = -8;
+          extra.vx = -extra.x;
+          this.shield = Math.min(3, this.shield + 1);
+          this.event("guard");
+        }
+        if (extra.z > 12 || extra.t > 11) this.bonusBall = null;
+      }
+    }
     // Keep tiny platform differences in trig from changing the side
     // of a bumper after a long series of deflections.
     b.x = Math.round(b.x * 1e6) / 1e6;
@@ -1900,6 +1971,7 @@ export class Run {
       // going to enable the bumpers; a drain means lighting it again.
       this.returns = this.swingReady > 0 && this.timedBat ? this.returns + 1 : 0;
       this.lightBank();
+      if (this.returns >= 2 && !this.bonusBall) this.bonusBall = body(3.85, 9, -4.7, 3.8);
       this.swingReady = 0;
       if (this.returns && this.map.level % 2 === 0) {
         this.magnet = dt;
@@ -2021,7 +2093,7 @@ export class Run {
     const tap = this.lastTap > 0;
     this.arcade(dt, u, tap);
     this.field(dt, u);
-    this.raid.step(this, dt, u);
+    if (!this.training || !this.raid.active) this.raid.step(this, dt, u);
     if (this.patrol) this.navigate(dt, u);
     this.lastTap = 0;
     for (let i = this.foes.length - 1; i >= 0; i--) {

@@ -731,7 +731,8 @@ export function mine(c: GameCtx, radio = false) {
     for (const a of rocks) {
       const x = X(a.pos) + (a.warn ? Math.sin(time * 39) * 6 : 0),
         y = Y(a.pos) + (a.fall * 61) / S;
-      if (!token(g,39,x,y,75) && !art(g, "boulder", x, y, 74)) {
+      oval(g,x,y,34,33,a.warn?"#ff8841":"#ffd481");
+      if (!art(g, "boulder", x, y, 71)) {
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");

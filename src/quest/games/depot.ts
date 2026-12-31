@@ -695,13 +695,11 @@ export function depot(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i);
       if (blocked(i)) {
-        plinth(g,x-45,y-45,90,83,1,10);
-        if (!wall(x, y)) {
-        slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
-        slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
-        line(g, x - 34, y - 36, x + 31, y - 36, "#748499", 6);
+        plinth(g,x-46,y-46,88,77,yard%2?1:4,14);
+        if(i!==gate){
+          line(g,x-33,y-28,x+29,y-28,"#eefaff91",4);
+          for(const a of [-1,1])slab(g,x+a*30-3,y+14,6,6,"#172344",2);
         }
-        plinth(g,x-44,y+18,88,15,yard%6,10);
         if (i===gate && call) token(g,7,x,y,88,0,.47);
         if (i === gate && !art(g, "grate", x, y, 88)) for (let dx = -29; dx <= 30; dx += 19) line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
       } else {

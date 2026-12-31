@@ -755,7 +755,7 @@ export function chime(c: GameCtx, radio = false) {
       oval(g, s.x, s.y, 8, 8, "#fff486");
     }
     if (wings) for (const j of [-1, 1]) oval(g, x + 64 * j, y, 13, 22, "#ffde68");
-    if (!token(g,31,x,y,116) && !art(g, "beeplane", x, y, 112)) {
+    if (!token(g,31,x,y,158) && !art(g, "beeplane", x, y, 112)) {
     for (const j of [-1, 1]) oval(g, x + 26 * j, y + 14 * Math.sin(t * 21), 26, 24, "#e2f9ff");
     oval(g, x, y, 25, 38, duo ? "#4ed9ff" : "#ffcb45");
     slab(g, x - 22, y - 16, 44, 23, "#213c57", 10);

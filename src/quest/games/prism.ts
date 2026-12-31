@@ -683,8 +683,8 @@ export function prism(c: GameCtx, radio = false) {
         v = y(a.h),
         w = a.right - a.left;
       if (v < 80 || v > 940) continue;
-      plinth(g,a.left,v+29,w,24,frost>0?5:4,14);
       if (!fill(g, platform, a.left, v - 7, w, 55)) {
+      plinth(g,a.left,v,w,24,frost>0?5:4,14);
       for (let j = 0; j < 6; j++)
         oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
       slab(g, a.left, v, w, 31, "#826088", 13);

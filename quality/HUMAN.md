@@ -29,6 +29,10 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 ### H07 3D campaigns
 On the branch preview compare each adjacent pair from 1–2 through 14–15 for all 18 games. Cover the number. Record the change in movement, what the player does in response, the ambush warning, the counter and the boss. Reopen any pair explained only by colour or speed. Include a new reader and a pre-reader, then repeat on the faster setting. Check the gold star, the action prompt, avoiding bombs and finding the boss target. Flag blind sweeps, steep difficulty jumps and any repeated tactic that wins without attention. On the iPhone 7, a newer phone, tablet and laptop, play through the lesson and rotate at four choices. Record the result panel with `fps=1`, especially the radio onset row. Include actual comfort, stalls, clipping and replay interest. Simulation wins cannot close this review.
 
+### H08 Returning to a 3D mission
+
+Dress the girl and boy differently on one device. Check their portraits and moving figures. Try a level-one flight and follow a guardian using only the voice and the marker. Try the shield and power choices. Drag to a painting and try one wrong choice. Take a real call during a question, then force a page reload. Compare the pilot, armor, question, picture order and score after Seguir. Close the app during the chest reveal and confirm the same prize appears once. Check the boulder, plane, wall and ice ledge on both phone orientations.
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

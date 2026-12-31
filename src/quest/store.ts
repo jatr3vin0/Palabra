@@ -35,6 +35,7 @@ export type Save = {
   road?: number; // (old free-walk road, unused)
   route?: number; // furthest station reached on the 41-station journey (0-based); words are unlocked up to here
   stops?: Record<string, number>; // station id → games won there (three open the road onward)
+  flights?: Record<string,string>; // interrupted missions, inside this player's backed-up save
   cleared?: Record<string, number>; // station id → best stars on its levels
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)

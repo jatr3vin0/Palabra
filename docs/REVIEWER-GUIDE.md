@@ -93,7 +93,7 @@ Ends with 0 green, 1 broken, 2 something was not checked (counts like broken), 3
 
 ## 6. What is open
 
-`docs/FINAL-REVIEW.md`, section 6: one flaw of looks (W3-O1), 17 pictures that could be clearer, no test on a real iPhone, with a real child or by a native speaker, and one way to lose the last seconds on a phone that refuses every write.
+`docs/FINAL-REVIEW.md`, section 6: two pictures that could be clearer (después, luego), no test on a real iPhone, with a real child or by a native speaker, and one way to lose the last seconds on a phone that refuses every write.
 
 ## 7. What nobody but the owner decides
 

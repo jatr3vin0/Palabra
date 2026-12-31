@@ -139,8 +139,14 @@ B197	F-72	Beside an update nobody saw that something was being loaded, and on a 
 B198	F-73	Fifteen roads were so much work to paint that an iPhone 7 showed one picture a second	speed-roads-1-p speed-roads-2-p speed-roads-3-p speed-roads-4-p speed-roads-1-l speed-roads-2-l speed-roads-3-l speed-roads-4-l speed-games-1 speed-games-2 speed-games-3 speed-pages speed-belt speed-seams-p speed-seams-l	the owner's son on his own phone, 30 Dec 2026
 B199	F-74	In a second window nobody could be chosen while the first one went on saving	w4-players	red on GitHub, 30 Dec 2026
 B200	F-75	The roads with an evening or night light and the walled roads stayed at 20 pictures a second on an iPhone 7, however coarsely they were drawn	speed-roads-1-p speed-roads-2-p speed-roads-3-p speed-roads-4-p speed-roads-1-l speed-roads-2-l speed-roads-3-l speed-roads-4-l speed-seams-p speed-seams-l speed-memory	the owner's photo of the measuring page on his son's phone, 30 Dec 2026
-B205	W-01	The Pacific preview repeated five opening formations over 15 flights	worlds	Player compared the first and twelfth flights
-B206	W-02	A 15 second burst could pay for an entire long section of flight	worlds	Level 12 idle-after-attack run
+B201	F-76	Ground, walls and banks of the roads were laid in slanted cuts, each twenty times dearer than a straight one on an iPhone 7: up to 128 ms for one picture	speed-roads-1-p speed-roads-2-p speed-roads-3-p speed-roads-4-p speed-roads-1-l speed-roads-2-l speed-roads-3-l speed-roads-4-l speed-games-1 speed-games-2 speed-games-3 speed-pages speed-seams-p speed-seams-l speed-memory	the owner's photo of the price page on his son's phone, 31 Dec 2026
+B202	F-77	Sideways the clue picture of Adivina, Crucigrama and Ahorcado was a stamp of 23 to 26 points	picture-size-l	looking at the 13 games that stay as they are, 31 Dec 2026
+B203	F-78	Loose letters stood as a rude word by chance (the wheels of Adivina at the start of level 1)	decent-letters	looking at the 13 games that stay as they are, 31 Dec 2026
+B204	F-79	A wrong tile of Deletrea gave itself away: a capital among small letters, or the accented twin of a letter of the word	decent-letters	looking at the 13 games that stay as they are, 31 Dec 2026
+B205	F-80	Slits in the walls beside a road, the grass shone through	speed-seams-p speed-seams-l	looking at the roads in the old iPhone engine, 31 Dec 2026; never went out
+B206	F-81	Something that stands behind a wall came out under it on the side of the player	behind-walls	looking at road 12, 31 Dec 2026
+B255	W-01	The Pacific preview repeated five opening formations over 15 flights	worlds	Player compared the first and twelfth flights
+B256	W-02	A 15 second burst could pay for an entire long section of flight	worlds	Level 12 idle-after-attack run
 B207	W-03	A star was saved but its cleared marker had zero height after reload	worlds-flight	Normal speed level 12 with a missed answer
 B208	W-04	Entering a campaign directly skipped the first pilgrim choice needed to own a save	worlds-people	New player in an empty browser profile
 B209	W-05	A held steering pointer could suppress the click on the radio in WebKit	worlds-hold	Flight 1 with the first pointer still down
@@ -189,3 +195,14 @@ B251	Calls-3	The general pause and 3D pause stacked on the same call	worlds-hold
 B252	Family-teen	A word needing reintroduction used up a shield or life on the first miss in Invasores	first-retry	In three games charge only one of two misses. Distinguish a reminder that has already been shown and ignore a tap during the correction.
 B253	Family-five	The family simulator overlooked the visible exit in the 3D hangar	worlds-people family-year-A	Leave the hangar through Salir at 375 by 548 and reach the station.
 B254	Family-full	An annual report failed while a full browser was keeping progress in IndexedDB	age-storage	Use the correct player and accept identical copies. Flag missing or conflicting copies.
+B257	W-quit	A discarded page, graphics reset or lost section erased the entire mission	worlds-recovery worlds-contract	Drop the page and context on a question. Preserve answer order and the preceding safe position.
+B258	W-credit	Repeated wrong answers after a full pack could earn a perfect 3D win	worlds-contract worlds-flight worlds-late	Check the actual review, accuracy and life charge after the eighth word.
+B259	W-finish	3D chests waited for another game and shared first wins with classic levels	worlds-contract worlds-flight	Check a separate first-clear identifier, immediately usable reveal and voiced results.
+B260	W-signal	Guardians and power choices were silent. Four hands stayed over the action button	worlds-contract worlds	Follow the marks and check guardian cues, equipment, quieter starts and mission outcomes.
+B261	W-screen	The page used phone symbols, tiny landscape buttons and a generic hat figure	worlds-contract worlds-people worlds-recovery	Check the dressed pilgrim, art renderer and small landscape target sizes.
+B262	W-relief	Stacked obstacles, a tiny plane, dim falling stones and floating ice bases	boards worlds-contract	Exercise the twenty-four games in two orientations. Verify distinct play intervals and single surfaces.
+B263	W-habitat	Floating table props and missing ramps, second ball, canopy, cliff and choices of maze passage	worlds worlds-contract worlds-views	Control a rally, inspect geometry and win in every habitat.
+B264	W-rail	Late recall offered no playable steering	worlds-contract worlds-flight	Use the player's steering track as well as direct answer buttons.
+B265	W-drag	A held steering pointer interfered with opening a reward	worlds-flight	Release the drag on the result and open the earned chest by touch across two reloads.
+B266	Q-mac	The macOS runner could leave a detached child holding both pipes open	self-test-runner	Use the real child isolation check with the local Node runner.
+B267	Q-path	The rewards suite could not create its report on macOS	rewards-pages updates	Resolve the output directory before writing or checking evidence.

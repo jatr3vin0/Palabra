@@ -19,7 +19,7 @@ import { sharp, watchSpeed } from "./speed";
 import { stage } from "./stage";
 import { FX, isSide, shuffle, sided, type Look } from "./draw";
 import { boardMeter } from "./games/boardMeter";
-import { mounting } from "./games/relief";
+import { boardBreak, mounting } from "./games/relief";
 import { objectKind, type ObjectKind } from "./objects";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
@@ -862,7 +862,7 @@ export class Session implements GameCtx {
       this.hooks.prompt(null);
       // Delay the next deal, never the level. There is no hidden question,
       // second world, clock rewind or input handoff when the break ends.
-      this.nextCall = this.t + (mounting(this.def.id) ? 18 : 8.1 / pace());
+      this.nextCall = this.t + (mounting(this.def.id) ? boardBreak(this.def.id) : 8.1 / pace());
     }
     this.pushHud();
   }
@@ -927,7 +927,55 @@ export class Session implements GameCtx {
     this.pushHud();
     return true;
   }
-  /** Called by games when a new round starts so the hint resets. */
+  // A late recall is still a real decision. Never farm positive memory,
+  // loot or streaks by cycling the same eight targets.
+  reviewHits = 0;
+  reviewMisses = 0;
+  reviewAnswer(r: Round, correct: boolean) {
+    const w = r.target;
+    if (this.over || this.correcting || !this.manualEnd || this.progress < this.goal ||
+      !this.pack?.targets.some(t => t.id === w.id) || r.options.length < 2) return;
+    const pr = this.practiced.get(w.es) ?? {id:w.id, es:w.es, en:w.en, emoji:w.emoji, right:0, wrong:0};
+    if (correct) {
+      pr.right++; this.reviewHits++; sfx("good");
+    } else {
+      pr.wrong++; this.wrong++; this.reviewMisses++; this.combo=0;
+      this.pack.missed.add(w.es);
+      record(w.id,false,false,r.options.length,r.mode==="w2p",r.mode==="p2w");
+      onAnswer(w.id,false,{game:this.def.id,practice:true});
+      this.loseLife(360,482);
+    }
+    this.practiced.set(w.es,pr);
+    this.pushHud();
+  }
+  // Save the lesson state, never the engine/canvas or callbacks. A correction
+  // resumes from its beginning. Failed sections refill lives without erasing errors.
+  flightState() {
+    return {progress:this.progress,correct:this.correct,wrong:this.wrong,score:this.score,
+      reviewHits:this.reviewHits, reviewMisses:this.reviewMisses,combo:this.combo,
+      lives:this.lives,shield:this.shield,revive:this.revive,freeMiss:this.freeMiss,
+      recent:this.recent, cur:this.cur,curMode:this.curMode,curStage:this.curStage,
+      assisted:this.assisted,practiced:[...this.practiced],returns:[...this.returns],
+      correction:this.correction?.word,playLeft:this.playLeft};
+  }
+  restoreFlight(a: ReturnType<Session["flightState"]>, retry:boolean) {
+    this.progress=a.progress; this.correct=a.correct; this.wrong=a.wrong;
+    this.score=a.score; this.reviewHits=a.reviewHits; this.reviewMisses=a.reviewMisses;
+    this.combo=retry?0:a.combo;
+    if(!retry){this.lives=a.lives; this.shield=a.shield; this.revive=a.revive}
+    this.freeMiss=a.freeMiss; this.recent=a.recent; this.cur=a.cur; this.curMode=a.curMode;
+    this.curStage=a.curStage; this.assisted=a.assisted;
+    for(const [k,p] of a.practiced)this.practiced.set(k,p);
+    for(const [k,d] of a.returns)this.returns.set(k,d);
+    if(a.correction&&!retry)this.correction={word:a.correction,age:0,shown:false};
+    this.nextCall=this.t+a.playLeft;
+    this.pushHud();
+  }
+  // If the page goes away in the half-second result animation, pay the
+  // already-decided outcome exactly once. Never infer a win on exit.
+  flushFlight(): void {
+    if(this.manualEnd && this.over && !this.done) { this.endAt=this.t; this.tick(0); }
+  }
   /** Restore the counters without replaying rewards, mistakes or word credit. */
   resumeExam(answers: readonly boolean[]) {
     if (!this.def.exam || this.correct || this.wrong) return;
@@ -976,7 +1024,8 @@ export class Session implements GameCtx {
     this.t += dt;
     if (this.over && !this.done && this.t >= this.endAt) {
       this.done = true;
-      const acc = this.correct + this.wrong ? this.correct / (this.correct + this.wrong) : 0;
+      const right = this.correct + this.reviewHits;
+      const acc = right + this.wrong ? right / (right + this.wrong) : 0;
       const stars = !this.endWin ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
       const base = this.endWin ? 6 + stars * 3 : Math.min(4, this.correct);
       this.hooks.finish({

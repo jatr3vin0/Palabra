@@ -1,5 +1,6 @@
 // El Ahorcado Amable: a friend hangs from balloons above a crocodile. Pop the letters of the word to
 // lift them; a letter that is not in the word costs a balloon and drops them toward the jaws.
+import { decent } from "./decent";
 import { art, fill, scene, squeeze, who } from "./paint";
 import { rows as glass, shaped, stage } from "../stage";
 import { onSurge } from "./surge";
@@ -120,7 +121,7 @@ export function rescue(c: GameCtx) {
       size = Math.max(level > 6 ? 15 : 10, Math.ceil((need.length + 3) / 5) * 5); // full rows
     // Likely letters make better decoys than Q, X or W.
     const extra = shuffle(Array.from("AEIOURSNTLCDMPBGVFH").filter((k) => !need.includes(k))).slice(0, size - need.length);
-    balloons = shuffle([...need, ...extra]).map((k, i) => ({ k, hue: (i * 3 + done) % 7, pop: 0, bad: false }));
+    balloons = decent(() => shuffle([...need, ...extra]), (l) => l.join("")).map((k, i) => ({ k, hue: (i * 3 + done) % 7, pop: 0, bad: false }));
     glass.now = [130, 985];
     warned = false;
     cursor = 0;
@@ -518,7 +519,8 @@ export function rescue(c: GameCtx) {
     const w = call.target;
     g.save();
     g.translate(stage.wide ? 128 : 86, 284);
-    g.scale(1 / Math.max(1, squeeze(g)), 1);
+    const big = stage.wide ? 1.7 : 1; // sideways the cliff has room for a picture one can make out (F-77)
+    g.scale(big / Math.max(1, squeeze(g)), big);
     g.translate(-128, -284);
     line(g, 128, 226, 128, 180, "#6b452b", 6);
     slab(g, 58, 214, 140, 140, "#6b452b", 18);

@@ -583,10 +583,8 @@ export function orchard(c: GameCtx, radio = false) {
       g.fillRect(x - 28, y - 24, 56, 48);
       g.globalAlpha = 1;
       if(bridges.has(i))plinth(g,x-26,y-16,52,28,3,6);
-      if(rocks.has(i))plinth(g,x-25,y-18,50,36,2,10);
       if (rocks.has(i) && !art(g, obstacle, x, y + 24, 56, { at: 1 })) {
-        slab(g, x - 27, y - 26, 54, 54, "#263339", 8);
-        slab(g, x - 26, y - 22, 52, 39, "#748384", 8);
+        plinth(g,x-25,y-22,50,39,2,10);
         line(g, x - 18, y - 18, x + 14, y - 18, "#b9c8b9", 5);
       }
     }

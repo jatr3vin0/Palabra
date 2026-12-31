@@ -29,6 +29,24 @@ const sockets: Record<string, Mount> = {
   misiles: [1, 8],
   bombas: [0, 8],
 };
+// Short counters and taps can turn over sooner than climbs and long banks.
+const intervals: Record<string, number> = {
+  bandejas: 10,
+  campanas: 10,
+  invasores: 12,
+  rayo: 12,
+  modulo: 12,
+  tuberias: 12,
+  ciempies: 12,
+  burbujas: 12,
+  misiles: 12,
+  ladrillos: 15,
+  pompas: 15,
+  justa: 15,
+  bombas: 15,
+  vuelo: 15,
+};
+export const boardBreak = (id: string) => intervals[id] ?? 18;
 export const boards = new Set(Object.keys(sockets));
 export const mounting = (id: string) => (boards.has(id) ? sockets[id] : undefined);
 export const loadCast = () => artPic("art/board-cast-v1");
@@ -51,8 +69,14 @@ export function token(g: G, model: number, x: number, y: number, size: number, a
     d = size * Math.min(1, (1.16 * sx) / sy);
   g.save();
   g.setTransform(m.d * hand, -m.c * hand, m.c, m.d, m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f);
-  if (angle) g.rotate(angle);
   if (opacity !== 1) g.globalAlpha *= opacity;
+  // Ground the pieces without scaling their contact areas or rotating the shadow
+  // with the barrel. Cache the penumbra rather than invoking shadowBlur on iOS.
+  if (d >= 40 && opacity >= 0.7 && model !== 55) {
+    const s = (contactShade ??= bakeShade());
+    g.drawImage(s, -0.39 * d, 0.18 * d, 0.85 * d, 0.31 * d);
+  }
+  if (angle) g.rotate(angle);
   g.drawImage(
     im,
     cell * (model % 8) + 1,
@@ -68,6 +92,19 @@ export function token(g: G, model: number, x: number, y: number, size: number, a
   return true;
 }
 
+let contactShade: HTMLCanvasElement | undefined;
+function bakeShade() {
+  const el = document.createElement("canvas");
+  el.width = el.height = 64;
+  const g = el.getContext("2d")!,
+    ink = g.createRadialGradient(32, 32, 1, 32, 32, 32);
+  ink.addColorStop(0, "#110c29b5");
+  ink.addColorStop(0.46, "#110c296a");
+  ink.addColorStop(1, "#110c2900");
+  g.fillStyle = ink;
+  g.fillRect(0, 0, 64, 64);
+  return el;
+}
 // Rim, sunlit face, occluded face, base. Project down from the collision
 // surface so the visible edge and the actual landing point always agree.
 const surfaces = [
@@ -128,6 +165,18 @@ function cast(w: number, h: number, z: number, k: number, light: boolean) {
   c.lineWidth = 1.35;
   c.stroke();
   if (!light && h > 12) {
+    // Inset top, polished rail, corner joins and a shaded underside.
+    const inset = c.createLinearGradient(0, 2, 0, h - 2);
+    inset.addColorStop(0, shade);
+    inset.addColorStop(0.12, day);
+    inset.addColorStop(0.92, shade);
+    inset.addColorStop(1, rim);
+    c.fillStyle = inset;
+    c.fillRect(4, 3, w - 8, h - 6);
+    c.fillStyle = base;
+    c.fillRect(5, h + z * 0.5, w - 4, 1.7);
+    c.fillStyle = rim;
+    c.fillRect(6, 1, w - 12, 1.3);
     c.fillStyle = "#ffffff32";
     c.fillRect(b, 2, w - 2 * b, h * 0.33);
     c.fillStyle = base;
@@ -207,7 +256,8 @@ function mint([color, sides]: Mount, light: boolean) {
     g.fillStyle = paint;
     g.fill();
   };
-  face(54, 7, "#0b122ba8");
+  face(56, 7, "#0b122ba8");
+  face(54, 7, base);
   face(54, 5, base);
   for (let i = 0; i < sides / 2; i++) {
     g.beginPath();

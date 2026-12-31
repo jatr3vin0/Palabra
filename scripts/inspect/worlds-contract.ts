@@ -1,0 +1,90 @@
+import { position, restore } from "../../src/quest/worlds/checkpoint";
+import { deepStrictEqual } from "node:assert";
+import { opening, powers, tasks } from "../../src/quest/worlds/guidance";
+import { Run } from "../../src/quest/worlds/run";
+import { drive } from "./worlds-input";
+import { ids } from "../../src/quest/worlds/chart";
+import { readFileSync } from "node:fs";
+const read = (p: string) => readFileSync("src/quest/" + p, "utf8");
+let fails = 0;
+function check(ok: unknown, name: string) {
+  if (!ok) fails++;
+  console.log(ok ? "ok" : "FAIL", name);
+}
+const w = read("worlds/Worlds.tsx"),
+  v = read("worlds/view.ts"),
+  engine = read("engine.ts");
+check(w.includes("reviewAnswer(") && engine.includes("reviewAnswer("), "late answer enters session");
+check(
+  w.includes("ChestReveal") && w.includes("worlds|") && w.includes("winLine("),
+  "independent result and chest",
+);
+check(
+  w.includes("@jsxImportSource ~/quest/paint") && w.includes("paintHero("),
+  "dressed character and painted controls",
+);
+check(w.includes("coach(") && w.includes("directive(") && w.includes("reasonFor("), "guardian and outcome cues");
+check(w.includes("laneChoice") && w.includes("ArrowLeft"), "control a supply lane");
+check(v.includes("canopy") && v.includes("causeway"), "canopy and cliff path");
+check(v.includes("forceContextLoss") || w.includes("forceContextLoss"), "release graphics on exit");
+check(new Run("laberinto", 8).walls.length > 6, "branching maze");
+const ball = new Run("flipper", 1, true);
+let dual = false,
+  ramp = false;
+for (let i = 0; i < 5400 && !ball.ended; i++) {
+  const u = drive(ball);
+  if (u.down) ball.trigger(u.x, u.z);
+  ball.step(1 / 30, u);
+  dual ||= !!(ball as any).bonusBall;
+  ramp ||= (ball as any).rampHeight > 0;
+}
+check(dual && ramp, "timed return activates ramp and multiball");
+check(!engine.includes("mounting(this.def.id) ? 18"), "varied board breaks");
+check(!read("games/frost.ts").includes("plinth(g,a.left,a.y+20"), "snow platform is joined");
+check(!read("games/burrow.ts").includes("token(g,39,x,y,75"), "falling stone model");
+check(!read("games/belfry.ts").includes("token(g,31,x,y,116"), "full plane");
+check(!read("games/depot.ts").includes("plinth(g,x-45,y-45,90,83,1,10)"), "single piece on depot walls");
+for (const id of ids) {
+  const a = new Run(id, 1, true);
+  for (let i = 0; i < 200; i++) a.step(1 / 30, drive(a));
+  check(!a.danger.length && a.raid.age === 0, id + " gentle opening");
+}
+for (const id of ids)
+  for (let level = 1; level <= 15; level++) {
+    const gentle = level % 2 !== 0;
+    const a = new Run(id, level, gentle, 785);
+    for (let i = 0; i < 1800 && !a.ended; i++) {
+      const u = drive(a);
+      if (u.down) a.trigger(u.x, u.z);
+      a.step(1 / 30, u);
+      if (a.duel.active && a.duel.elapsed > 1.3) break;
+    }
+    if (a.ended) {
+      check(false, id + " ended before save " + level);
+      continue;
+    }
+    a.releaseControls();
+    const b = restore(position(a), id, level, gentle);
+    for (let i = 0; i < 45; i++) {
+      const u = drive(a);
+      if (u.down) {
+        a.trigger(u.x, u.z);
+        b.trigger(u.x, u.z);
+      }
+      b.step(1 / 30, { ...u });
+      a.step(1 / 30, u);
+    }
+    deepStrictEqual(JSON.parse(position(b)), JSON.parse(position(a)), id + " diverged at " + level);
+    check(true, "restore " + id + " " + level);
+  }
+const clips = JSON.parse(readFileSync("public/voice-clips/manifest.json", "utf8")).clips.narrator;
+const script = [
+  ...Object.values(opening),
+  ...tasks.map((t) => t[1]),
+  ...powers,
+  "sin tiempo sin vida lleva al barco toca ahora centro dispara",
+];
+for (const word of script.join(" ").split(" "))
+  if (!clips[word]) throw Error("missing spoken instruction " + word);
+if (tasks.length !== 14 || ids.some((k) => !opening[k])) throw Error("missing instruction");
+if (fails) process.exit(1);

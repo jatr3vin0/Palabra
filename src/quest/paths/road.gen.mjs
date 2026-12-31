@@ -7937,14 +7937,8 @@ function sideView(c                         ,g                            ,W    
   }
  }
  if(s.paired&&s.abyss&&!s.n&&painter){
-  if(X(18)<W+size&&X(24)>-size){
-   for(let j=0;j<3;j++){
-    c.save();c.translate(X(18+j*.14),Y(2.31-j*.44));c.rotate(Math.PI/2)
-    painter.prop(c,'art:r-ropeblue',size*1.52,size*6,t);c.restore()
-   }
-  }
   if(X(24.5)<W+size*2&&X(24.5)>-size*2){
-   c.save();c.translate(X(24.5),Y(6));c.scale(-1,1)
+   c.save();c.translate(X(24.5),Y(6));c.scale(-1,1);c.globalAlpha=clamp((Y(6)-size*2.62)/(size*.5),0,1)
    painter.prop(c,'cast:vigilante',size*1.9,size*2.7,t);c.restore()
   }
  }
@@ -8568,13 +8562,14 @@ function vista(c                         ,g                       ,W       ,H   
  const flood=!!painted&&!!s.front&&(s.fog||s.meadow)&&painter .wave(c,W,H*.5,H*clamp(.2+.03*(s.wave-z%28),.16,.46),t)
  world("flush",c,true)
  if(s.level<2&&!painted)lightRoad(c,W,H,sky+H*.053,wet)
- const list                            =[];
+ const list                            =[],walls=painted&&painter .walled(s.level);
+ if(walls)list.push({d:900,paint:()=>{for(const side of [-1,1])painter .wall(c,s.level,side,z,project)}})
  function place(x       ,y       ,d       ,k       ,fn         ){
   if(d< -2.1||d>48)return;
   if(Math.abs(x)>3.16&&d<.85)return;
   const p=project(x,y,d);
   if(p.x< -2*p.l*k||p.x>W+2*p.l*k)return;
-  list.push({d,paint:()=>at(p.x,p.y,p.l*k/100,fn)})
+  list.push({d:walls&&Math.abs(x)>4.3?d+1000:d,paint:()=>at(p.x,p.y,p.l*k/100,fn)})
  }
  function tree(i       ){
   if(painted){draw(s.level===1||s.level===20||s.level===29?'pine':'tree');return}
@@ -8589,7 +8584,6 @@ function vista(c                         ,g                       ,W       ,H   
  if(maze&&painted)for(let i=Math.ceil(z+1);i<z+34;i++)if(i%28<16&&i%28>6)for(const v of s.n===6?[-1,1]:[0])place(v+.05*Math.sin(i*2.3),0,i-z,.3+.05*Math.cos(i*1.7),()=>draw('art:bush:150'))
  for(let i=Math.floor(z/3)*3;i<z+43;i+=3)for(let side of [-1,1]){
   const v=s.mine?i:i+(side+1)*.8;
-  if(painted&&painter .walled(s.level)&&i-z>-6)list.push({d:Math.max(0,i-z+1.5),paint:()=>painter .wall(c,s.level,side,i,z,project)})
   if(painted){const own=painter .edge(s.level,i,side);if(own!==false){if(own)place(side*own[1],0,v-z,own[2],()=>{if(side<0)c.scale(-1,1);draw(own[0],t)});continue}}
   if(s.crossing){if(i<140||i>=560||i%28>23)place(side*3.65,0,v-z,1.57,()=>draw(i%3===0&&i%2?'palm':'lamp'));continue}
 

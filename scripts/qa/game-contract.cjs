@@ -91,6 +91,7 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
     rounds = 0,
     options;
   const schedule = [], calls = [], hitTimes = [];
+  const windows=[];
   let interval = 0, playTime = 0, protectedState;
   const shown = new Set(), found = new Set();
   // Frases teaches the individual words, then calls the recorded sentence.
@@ -374,6 +375,7 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
         if (!protectedState) {
           protectedState = { lives:c.lives, progress:c.progress, correct:c.correct, wrong:c.wrong, score:c.score, rounds };
           interval = c.t;
+          windows.push(c.playLeft);
         }
         if (captureRun && c.t - interval >= 3) { draw(); return {free:c.t - interval}; }
         if (!realtime) playTime += stepSeconds;
@@ -1295,7 +1297,7 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
       penalties,
       rounds,
       ...(lesson && {shown:[...shown],schedule,hitTimes,calls}),
-      bonus: +playTime.toFixed(2),
+      bonus: +playTime.toFixed(2), windows,
       longestPlay: +longestPlay.toFixed(2),
       qpm: +(60 * rounds / (c.t)).toFixed(2),
       evidence,

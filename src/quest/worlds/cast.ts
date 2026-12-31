@@ -162,7 +162,8 @@ export function player(id: Id, n: number) {
     case "capsulas":
       b.oval(c, 0, 0, 0, 0.68, 0.62, 1.05);
       glass(b, 0, 0.4, -0.03, 0.44, 0.59);
-      for (let j = 0; j < 5; j++) b.tube(j % 2 ? sun : steel, 0, 0, -0.67 - j * 0.21, 0.53 - 0.095 * j, 0.26, 0.62, -h);
+      for (let j = 0; j < 5; j++)
+        b.tube(j % 2 ? sun : steel, 0, 0, -0.67 - j * 0.21, 0.53 - 0.095 * j, 0.26, 0.62, -h);
       for (const s of signs) {
         jet(b, 0.39 * s, -0.08, 0.72, 0.236, steel);
         for (let f = 0; f <= i % 4; f++) b.tube(pale, s * 0.65, 0, 0.41 - f * 0.31, 0.11, 0.64, 0.18, 0, s * 0.66);
@@ -247,7 +248,8 @@ export function player(id: Id, n: number) {
         b.oval(pale, 0, -0.607, -0.23, 0.4, 0.118, 1.24);
       }
       if (id === "comando") b.box(dark, 0.42, 0.086, -0.33, 0.21, 0.17, 0.92);
-      if (id === "honda") for (const s of signs) b.box(0x865027, s * 0.35, 0.3, -0.7, 0.13, 1.4, 0.1, 0, 0, -s * 0.4);
+      if (id === "honda")
+        for (const s of signs) b.box(0x865027, s * 0.35, 0.3, -0.7, 0.13, 1.4, 0.1, 0, 0, -s * 0.4);
   }
   return b.mesh();
 }
@@ -421,7 +423,8 @@ export function prop(k: string, n: number) {
       for (const s of signs) b.box(m, 0.15 * s, 0, -0.13, 0.12, 0.13, 0.57, 0, s * 0.78);
     if (type === 3 || type === 8 || type === 13) b.box(m, 0, 0, -0.07, 0.62, 0.11, 0.121);
     if (type === 2 || type === 4 || type === 10) b.tube(m, 0, 0, -0.12, 0.179, 1.04, 0.86, h);
-    if (type === 5 || type === 6) for (let j = 0; j < 4; j++) b.box(m, 0, 0, 0, 0.81, 0.14, 0.115, 0, j * PI * 0.25);
+    if (type === 5 || type === 6)
+      for (let j = 0; j < 4; j++) b.box(m, 0, 0, 0, 0.81, 0.14, 0.115, 0, j * PI * 0.25);
     if (type === 11) {
       b.tube(m, 0, 0, -0.12, 0.36, 0.92, 0.09, -h);
       b.oval(sun, 0, 0.195, 0, 0.177, 0.162, 0.262);
@@ -527,6 +530,46 @@ export function prop(k: string, n: number) {
       b.piece(steel, 0, 0, 0, 0.94, 0.82, 0.86);
       b.piece(0x96654f, 0.32, 0.29, 0, 0.64, 0.5, 0.76);
       break;
+    case "canopy":
+      b.detail = false;
+      for (let j = 0; j < 8; j++) {
+        const a = j * 2.4;
+        b.piece(
+          [0x0b5138, 0x23935b, 0x89bf3a, 0x42ae42][j % 4],
+          cos(a) * 0.92,
+          0.22 + j * 0.057,
+          sin(a) * 0.53,
+          1.08,
+          0.43,
+          0.52,
+          0,
+          a,
+          0.18,
+        );
+      }
+      b.tube(0x695329, 0, 0.09, 1, 0.045, 1.32, 1, h);
+      b.oval(0xff8953, 0, 0.17, 1.5, 0.13, 0.17, 0.13);
+      break;
+    case "causeway":
+      b.detail = false;
+      b.piece(0x845348, 0, 0.1, 0, 0.61, 0.48, 1.12);
+      b.piece(0xda9c68, 0, 0.48, 0, 0.61, 0.21, 1.13);
+      b.piece(0x4e9855, 0.08, 0.62, 0.22, 0.59, 0.15, 0.7);
+      b.tube(0xd08e4a, -0.27, 0.88, 0, 0.105, 1.1);
+      b.tube(0xffdda6, -0.27, 1.37, 0, 0.12, 0.14);
+      b.tube(0xf7c989, -0.27, 1.13, 0, 0.054, 2.28, 1, h);
+      break;
+    case "ramp":
+      for (const side of signs) {
+        b.box(0x174463, 0.34 * side, 0, 0, 0.13, 0.2, 1.18);
+        b.box(0x53f4eb, 0.34 * side, 0.1, 0, 0.08, 0.06, 1.18);
+      }
+      b.box(sun, 0, -0.08, 0, 0.64, 0.06, 0.12);
+      break;
+    case "goldBall":
+      b.oval(sun, 0, 0, 0, 0.68, 0.68, 0.68);
+      b.tube(pale, 0, 0, 0, 0.7, 0.13);
+      break;
     case "bar":
       b.box(c, 0, 0, 0, 1, 0.65, 1);
       b.box(pale, 0, 0.35, 0, 1.03, 0.097, 1.03);
@@ -580,7 +623,18 @@ function outfit(b: B, i: number, c: number) {
       break;
     case 5: // flame
       for (let j = -2; j < 3; j++)
-        b.oval(j % 2 ? sun : red, j * 0.125, 1.15, 0.07, 0.12, 0.36 - 0.075 * Math.abs(j), 0.15, -0.55, 0, -j * 0.22);
+        b.oval(
+          j % 2 ? sun : red,
+          j * 0.125,
+          1.15,
+          0.07,
+          0.12,
+          0.36 - 0.075 * Math.abs(j),
+          0.15,
+          -0.55,
+          0,
+          -j * 0.22,
+        );
       break;
     case 6: // courier
       b.box(steel, 0, 0.8, 0.025, 0.82, 0.5, 0.72);
@@ -734,7 +788,8 @@ function regalia(b: B, team: number, c: number) {
         break;
       case 5: // traffic arrows
         b.box(dark, s * 1.15, 0.49, 0.157, 1.61, 0.162, 0.86);
-        for (const a of signs) b.box(sun, s * 1.26, 0.586, 0.162 + a * 0.13, 0.961, 0.052, 0.138, 0, s * a * 0.339);
+        for (const a of signs)
+          b.box(sun, s * 1.26, 0.586, 0.162 + a * 0.13, 0.961, 0.052, 0.138, 0, s * a * 0.339);
         break;
       case 6: // banners
         b.box(sun, x, 0.425, 0, 0.084, 1.695, 0.085);
@@ -786,7 +841,17 @@ function regalia(b: B, team: number, c: number) {
         break;
       case 13: // augers
         for (let j = 0; j < 5; j++)
-          b.tube(j % 2 ? c : steel, s * (0.62 + j * 0.339), 0.314, 0.084, 0.62 - j * 0.122, 0.379, 0.735, 0, -s * h);
+          b.tube(
+            j % 2 ? c : steel,
+            s * (0.62 + j * 0.339),
+            0.314,
+            0.084,
+            0.62 - j * 0.122,
+            0.379,
+            0.735,
+            0,
+            -s * h,
+          );
         break;
       case 14: // field guns
         b.box(steel, s * 0.794, 0.321, 0, 1.337, 0.521, 0.71);

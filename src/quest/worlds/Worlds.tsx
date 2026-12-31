@@ -1,3 +1,15 @@
+/** @jsxImportSource ~/quest/paint */
+import { loadFlight, saveFlight, position, slot, type Deal } from "./checkpoint";
+import { directive, opening, powers } from "./guidance";
+import { BY_ID } from "../words";
+import { ChestReveal } from "../EngageUI";
+import { E } from "../engage/state";
+import { openGrantedChest, leaveSession } from "../engage/director";
+import { T, winLine } from "../spoken";
+import { paintHero, warmHero } from "../hero";
+import { SKINS } from "../draw";
+import { beginPractice } from "../store";
+import { preparePics } from "../pictos";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { maps, ids, stamp, nextMission, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
@@ -71,25 +83,111 @@ function settle(id: Id, n: number, r: Result, launch?: Launch) {
     save.last[id] = Date.now();
     save.coins += r.coins;
     save.stars[id] = Math.max(save.stars[id] || 0, r.stars);
-    finishGame({ ...r, game: id, level: n });
+    finishGame({ ...r, game: "worlds|" + id, level: n });
     flushEngage();
     commit();
   });
 }
-type Deal = {
-  round: Round;
-  p: Prompt | null;
-  when: number;
-  echo: boolean;
-  rig: number;
-  last: boolean;
-};
+
 function delivery(r: Round, echo: boolean) {
   const order = echo ? shuffle(r.options) : r.options;
   // These options always sit left to right, including the vertical classics.
   return { ...r, options: sided(order, (w) => w.es) };
 }
-function Radio({ deal, choose }: { deal: Deal; choose: (i: number) => void }) {
+// Short verified clips work offline even without a system voice. An ended
+// instruction must never speak over a new question or a different page.
+let voiceTurn = 0;
+function coach(sounds: string[]) {
+  const turn = ++voiceTurn;
+  const next = (i: number) => {
+    if (turn === voiceTurn && sounds[i]) speakSpanish(sounds[i], undefined, () => next(i + 1));
+  };
+  next(0);
+}
+function reasonFor(s: Run) {
+  if (!s.lost) return { line: "♥ 0 · " + T.tapWord, sounds: ["sin", "vida", T.tapWord] };
+  if (!s.hearts) return { line: "✚ 0 · " + T.shieldCh, sounds: [T.shieldCh, T.lose] };
+  if (s.duel.active) {
+    const clue = directive(s);
+    return { line: "Sin tiempo · " + clue.line, sounds: ["sin", "tiempo", ...clue.sounds] };
+  }
+  return {
+    line: "Sin tiempo · " + s.seals + "/3 ◆ · " + T.lose,
+    sounds: ["sin", "tiempo", ...opening[s.id].split(" ")],
+  };
+}
+function appearance() {
+  const a = S();
+  return { who: a.gender ?? "boy", skin: SKINS[a.skin] ?? SKINS[1], stage: a.stage, gear: a.gear ?? {} };
+}
+function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face = 1) {
+  const g = c.getContext("2d")!;
+  g.clearRect(0, 0, c.width, c.height);
+  g.save();
+  g.translate(c.width / 2, c.height * 0.865);
+  const f = c.width / 228;
+  g.scale(face * f, f);
+  const ok = paintHero(
+    g,
+    moving ? { view: "side", f: Math.floor(t * 10) % 8 } : { view: "front", f: 1 },
+    appearance(),
+    t,
+  );
+  g.restore();
+  return ok;
+}
+function Pilot() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let ticks = 0;
+    const id = window.setInterval(() => {
+      if (ref.current && drawPilot(ref.current, 0) && ++ticks > 12) clearInterval(id);
+    }, 180);
+    return () => clearInterval(id);
+  }, []);
+  return <canvas className="wPilot" width={144} height={144} ref={ref} aria-hidden />;
+}
+function Radio({
+  deal,
+  choose,
+  view,
+  paused,
+}: {
+  view: View;
+  deal: Deal;
+  choose: (i: number) => void;
+  paused: boolean;
+}) {
+  const laneChoice = deal.echo && deal.round.mode === "w2p" && !deal.round.ink;
+  const [lane, steer] = useState(-1);
+  const drag = useRef<number | null>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const columns = deal.round.options.length;
+  useEffect(() => {
+    if (paused || !laneChoice) {
+      drag.current = null;
+      return;
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.repeat || document.activeElement?.tagName === "BUTTON") return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight")
+        steer((i) =>
+          i < 0
+            ? e.key === "ArrowLeft"
+              ? columns - 1
+              : 0
+            : (i + columns + (e.key === "ArrowLeft" ? -1 : 1)) % columns,
+        );
+      if ((e.key === "Enter" || e.code === "Space") && lane >= 0) choose(lane);
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [lane, laneChoice, paused, choose]);
+  const laneAt = (x: number) => {
+    const r = zone.current!.getBoundingClientRect();
+    return Math.min(columns - 1, Math.max(0, Math.floor(((x - r.left) * columns) / r.width)));
+  };
   const { round: r, p } = deal;
   const pix = r.mode === "w2p" && !r.ink;
   const [size, resize] = useState(0);
@@ -98,10 +196,26 @@ function Radio({ deal, choose }: { deal: Deal; choose: (i: number) => void }) {
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, []);
+  useLayoutEffect(() => {
+    if (!laneChoice || paused || !zone.current || !rail.current) return;
+    const boxes = Array.from(zone.current.children, (b) => b.getBoundingClientRect());
+    const rack = rail.current.getBoundingClientRect();
+    view.supply(
+      boxes.map((b) => b.left + b.width / 2),
+      Math.max(...boxes.map((b) => b.bottom)) + 12,
+      rack.top + rack.height / 2,
+      lane,
+    );
+  }, [view, laneChoice, paused, lane, size]);
   const px = Math.round(Math.min(112, (innerWidth - 24) / r.options.length - 13, innerHeight * 0.23));
   const order = r.options.map((word, i) => ({ word, i }));
   return (
-    <section className="wRadio" data-turn={size} data-rig={pix ? deal.rig : 0}>
+    <section
+      className="wRadio"
+      data-turn={size}
+      data-rig={laneChoice ? 0 : pix ? deal.rig : 0}
+      data-lanes={laneChoice}
+    >
       <button
         className="wBeacon"
         disabled={r.mode === "e2w"}
@@ -112,11 +226,12 @@ function Radio({ deal, choose }: { deal: Deal; choose: (i: number) => void }) {
       >
         {p?.emoji ? <Pic e={p.emoji} px={42} /> : r.mode === "e2w" ? "◆" : "🔊"} {p?.sub || p?.es || p?.en}
       </button>
-      <div className={"wChoices " + (pix ? "" : "wText")} data-echo={deal.echo}>
+      <div ref={zone} className={"wChoices " + (pix ? "" : "wText")} data-echo={deal.echo}>
         {order.map(({ word: w, i }, pos) => (
           <button
             key={i}
             data-pick={i}
+            data-steered={lane === i}
             onPointerUp={(ev) => {
               if (ev.pointerType !== "touch") return;
               const rect = ev.currentTarget.getBoundingClientRect();
@@ -139,6 +254,37 @@ function Radio({ deal, choose }: { deal: Deal; choose: (i: number) => void }) {
           </button>
         ))}
       </div>
+      {laneChoice && (
+        <div
+          ref={rail}
+          className="wRail"
+          style={{ width: Math.min(innerWidth * 0.96, (px + 21) * columns) }}
+          onPointerDown={(ev) => {
+            if (drag.current !== null || paused) return;
+            drag.current = ev.pointerId;
+            ev.currentTarget.setPointerCapture(ev.pointerId);
+            steer(laneAt(ev.clientX));
+          }}
+          onPointerMove={(ev) => {
+            if (drag.current === ev.pointerId) steer(laneAt(ev.clientX));
+          }}
+          onPointerUp={(ev) => {
+            if (drag.current === ev.pointerId) {
+              drag.current = null;
+              const b = ev.currentTarget.getBoundingClientRect();
+              if (ev.clientY < b.top + b.height + 16 && ev.clientX >= b.left - 8 && ev.clientX <= b.right + 8)
+                choose(laneAt(ev.clientX));
+            }
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+            steer(-1);
+          }}
+        >
+          <span>‹</span>
+          <span>›</span>
+        </div>
+      )}
     </section>
   );
 }
@@ -194,6 +340,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const [hud, paint] = useState("0/0/0/0/0/5/3/0/8/0/0/0/0/0/0/0/1/0"),
     [pickPower, upgrade] = useState(false);
   const [confirm, leave] = useState(false);
+  const book = slot(id, n, easy);
+  const restored = useRef<ReturnType<typeof loadFlight>>(undefined);
+  const saveNow = useRef<((retry?: boolean) => void) | null>(null);
+  const [chests, showChests] = useState(() => E().pendingChests?.length ?? 0);
+  const [reviewed, review] = useState(0);
   const guide = useRef<HTMLSpanElement>(null);
   const plane = useRef<HTMLCanvasElement>(null),
     pad = useRef<HTMLCanvasElement>(null);
@@ -213,6 +364,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     power = useRef(false);
   const def = GAME_BY_ID[id];
   const reset = () => {
+    // A drag can still own the next pointer-up when pause or a reward appears.
+    const surface = plane.current;
+    if(contact.current>=0 && surface?.hasPointerCapture(contact.current)) surface.releasePointerCapture(contact.current);
     tapPoint.current = null;
     aim.current = idle();
     contact.current = thumb.current = -1;
@@ -223,8 +377,13 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     hold.current = yes;
     pause(yes);
     scene.current?.quality.interrupt();
-    if (yes) stopSpeaking();
-    else if (pilot.current?.session?.correcting) pilot.current.session.repeatAfterCall();
+    if (yes) {
+      scene.current?.run.releaseControls();
+      pilot.current?.session?.flushFlight();
+      voiceTurn++;
+      stopSpeaking();
+      saveNow.current?.();
+    } else if (pilot.current?.session?.correcting) pilot.current.session.repeatAfterCall();
     else if (waiting.current && waiting.current.round.mode !== "e2w")
       speakSpanish(waiting.current.round.target.es);
   };
@@ -232,6 +391,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     setGames(GAMES.map((g) => g.id));
     primeVoice();
     return () => {
+      voiceTurn++;
       stopSpeaking();
       releasePictures();
     };
@@ -242,7 +402,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     let w: View;
     const c = plane.current;
     try {
+      warmHero(appearance(), ["front", "side"]);
       w = new View(c, new Run(id, n, easy));
+      w.dress = drawPilot;
       scene.current = w;
       w.showcase(0);
     } catch (err) {
@@ -252,12 +414,15 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     }
     const lost = (e: Event) => {
       e.preventDefault();
+      freeze(true);
       set("error");
     };
     c.addEventListener("webglcontextlost", lost);
     return () => {
       c.removeEventListener("webglcontextlost", lost);
       w.dispose();
+      // A new canvas is mounted for a new WebGL context.
+      if (!w.renderer.getContext().isContextLost()) w.renderer.forceContextLoss();
       scene.current = null;
     };
   }, [id, n, active, easy]);
@@ -292,7 +457,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     set(menu ? "select" : "intro");
   }
   async function start(retry = false) {
-    if (busy.current || !scene.current) return;
+    if (chests || busy.current || !scene.current) return;
     busy.current = true;
     set("busy");
     feedback.current = 0;
@@ -303,6 +468,18 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     try {
       const i = stationIndex(id, launch);
       setNoNew(i >= 0 && reviewOnly(STATIONS[i]));
+      restored.current = loadFlight(id, n, easy);
+      const saved = restored.current;
+      if (saved) {
+        beginPractice(id, false);
+        await preparePics(saved.log.pack.targets.map((w) => w.emoji));
+        if (!scene.current) return;
+        scene.current.run = saved.run;
+        scene.current.render();
+        teach({ id, pack: saved.log.pack, basics: [], items: [], how: [], again: true });
+        set("play");
+        return;
+      }
       const l = await checkedLesson(lessonFor(id, { level: n, replay: retry ? lesson?.pack : undefined })!);
       scene.current.run = new Run(id, n, easy, (Math.random() * 4294967296) >>> 0);
       scene.current.render();
@@ -315,9 +492,16 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       busy.current = false;
     }
   }
+  useEffect(() => {
+    if (at !== "play" || paused) return;
+    if (pickPower) coach(powers);
+    else if (scene.current && scene.current.run.t < 0.25) coach(opening[id].split(" "));
+  }, [at, paused, pickPower]);
   const selectPower = (shield: boolean) => {
     const s = scene.current?.run;
     if (!s || !power.current) return;
+    voiceTurn++;
+    stopSpeaking();
     if (shield) {
       s.shield = 3;
       s.hearts = 5;
@@ -352,7 +536,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     ask(null);
     if (!d.echo) e.answer(ok, 360, 482, r.target, false, r.options.length);
     else {
-      sfx(ok ? "good" : "bad");
+      e.reviewAnswer(r, ok);
       speakSpanish(r.target.es);
     }
     if (ok) {
@@ -386,9 +570,16 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       echo = 0,
       done = false,
       last = "",
-      was = -1;
+      was = -1,
+      said = "";
+    let helpAt = -10;
     const known: { r: Round; p: Prompt | null }[] = [];
     const recent: string[] = [];
+    let anchor = position(s),
+      savedAt = 0,
+      anchorTime = s.t;
+    const resumed = restored.current?.log;
+    restored.current = undefined;
     beginGame(id, false);
     s.event = (name) => sfx(name, { vol: 0.4 });
     const update = (dt: number) => {
@@ -407,7 +598,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         const recap = session.progress >= session.goal;
         if (!recap || known.length) {
           // After the graded pack, recall only material actually dealt.
-          // Never add mastery, lives, stars or words to the engine on review.
+          // Successful practice gives a field power, never duplicate mastery.
+          voiceTurn++;
           let r: Round;
           if (recap) {
             const due = repeat.current.findIndex((key) => !recent.includes(key));
@@ -475,11 +667,21 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         u.fire = u.down = false;
         tapPoint.current = null;
       }
+      if (
+        prev !== s.stage ||
+        (!dueling && s.duel.active) ||
+        (dueling && !s.duel.active) ||
+        (!s.duel.active && s.t - anchorTime >= 20 && s.age < s.span - 8 && s.hearts >= 2 && s.points > 0)
+      ) {
+        anchor = position(s);
+        anchorTime = s.t;
+      }
       if (prev !== s.stage && (s.stage === 2 || s.stage === 4)) {
         power.current = true;
         reset();
         upgrade(true);
       }
+      if (!s.ended && (prev !== s.stage || dueling !== s.duel.active || s.t - savedAt >= 15)) saveNow.current?.();
     };
     const draw = () => {
       if (hold.current) return;
@@ -492,21 +694,35 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           s.stage,
           w.renderScale,
         );
-      if (moving || was !== w.w || w.w !== innerWidth || w.h !== innerHeight) {
+      const dock = waiting.current;
+      if (
+        !(dock?.echo && dock.round.mode === "w2p" && !dock.round.ink) &&
+        (moving || was !== w.w || w.w !== innerWidth || w.h !== innerHeight)
+      ) {
         w.render();
         was = w.w;
       }
       const duel = s.duel.active ? s.duel : null;
       const course = duel ? duel.target : s.course;
       const hand = guide.current;
+      if (moving && course) {
+        const key = duel ? "g" + s.stage + "-" + duel.part : "path" + s.stage;
+        // Repeat only if the child is still stuck on the same step.
+        if (s.t + s.duel.elapsed - helpAt > (key === said ? 12 : 3.2)) {
+          said = key;
+          helpAt = s.t + s.duel.elapsed;
+          coach(directive(s).sounds);
+        }
+      }
       if (hand) {
-        const cue = !!course || (s.timeSincePoint > 4.5 && easy);
+        const cue = !!course || ((s.timeSincePoint > 4.5 || (s.map.level === 1 && s.t < 4)) && easy);
         if (cue) {
           const hint = s.hint();
-          hand.style.left = hint.action ? "auto" : w.screenX(hint.x, hint.z) * 100 + "%";
-          hand.style.right = hint.action ? "6%" : "auto";
-          hand.style.top = hint.action ? "auto" : (w.near + w.step * hint.z) * 100 + "%";
-          hand.style.bottom = hint.action ? "5%" : "auto";
+          const pointAtButton = hint.action && (course || !["carrera", "tunel", "neon", "capsulas"].includes(id));
+          hand.style.left = pointAtButton ? "auto" : w.screenX(hint.x, hint.z) * 100 + "%";
+          hand.style.right = pointAtButton ? "6%" : "auto";
+          hand.style.top = pointAtButton ? "auto" : (w.near + w.step * hint.z) * 100 + "%";
+          hand.style.bottom = pointAtButton ? "5%" : "auto";
         }
         hand.hidden = !cue;
       }
@@ -541,6 +757,10 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           : 0,
         course ? Math.min(10, Math.floor((10 * (duel ? duel.charge : s.heldFor)) / course.hold)) : 0,
         s.damage,
+        s.hint().action ? 1 : 0,
+        duel?.target.open ? 1 : 0,
+        session.reviewHits,
+        session.wrong,
       ].join("/");
       if (label !== last) {
         last = label;
@@ -576,8 +796,19 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         correction: correct,
         finish: (r) => {
           if (done) return;
+          if (r.win) delete S().flights?.[book];
+          else saveNow.current?.(true);
           done = true;
+          reset();
+          voiceTurn++;
+          // Practice retries never pay a second consolation for the same pack.
+          if (!r.win && resumed) r.coins = 0;
           settle(id, n, r, launch);
+          review(session.reviewHits);
+          showChests(E().pendingChests?.length ?? 0);
+          stopSpeaking();
+          if (r.win) speakSpanish(winLine(r.coins));
+          else coach(reasonFor(s).sounds);
           end(r);
           set("finish");
         },
@@ -587,6 +818,51 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       pack.targets,
       pack,
     );
+    if (resumed) {
+      session.restoreFlight(resumed.session, resumed.retry);
+      anchor = resumed.anchor;
+      known.push(...resumed.known);
+      recent.push(...resumed.recent);
+      repeat.current = resumed.repeat;
+      echo = resumed.echo;
+      attempts = resumed.attempts;
+      delay = resumed.retry ? 1.4 : resumed.delay;
+      if (resumed.retry) {
+        s.hearts = 5;
+        s.damage = 0;
+        s.inv = 3;
+      }
+      if (resumed.power) {
+        power.current = true;
+        upgrade(true);
+      }
+      const d = resumed.deal;
+      if (d) {
+        d.when = performance.now();
+        waiting.current = d;
+        ask(d);
+        if (d.round.mode !== "e2w") speakSpanish(d.round.target.es);
+      }
+    }
+    saveNow.current = (retry = false) => {
+      if (done || (!retry && (s.ended || session.over))) return;
+      savedAt = s.t;
+      saveFlight(book, {
+        pack,
+        session: session.flightState(),
+        known,
+        recent,
+        repeat: repeat.current,
+        echo,
+        attempts,
+        delay,
+        deal: retry ? null : waiting.current,
+        power: !retry && power.current,
+        retry,
+        anchor,
+        position: retry ? anchor : position(s),
+      });
+    };
     const down = (ev: KeyboardEvent) => {
       if (ev.key === "Escape" && !ev.repeat) {
         freeze(!hold.current);
@@ -634,6 +910,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         goal: session.goal,
         progress: session.progress,
         wrong: session.wrong,
+        reviews: [session.reviewHits, session.reviewMisses],
         outside: pack.outside,
         mode: waiting.current?.round.mode,
         target: waiting.current?.round.target.es,
@@ -648,6 +925,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     window.addEventListener("blur", blur);
     e.start();
     return () => {
+      saveNow.current = null;
+      if (!done) leaveSession();
       delete view.worldCheck;
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
@@ -714,6 +993,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     waypoint,
     actionHint,
     charge,
+    ,
+    actionReady,
+    ,
+    recalls,
+    errors,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
   const run = scene.current?.run;
@@ -732,6 +1016,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       }}
     >
       <canvas
+        key={book + String(active)}
         ref={plane}
         className="wView"
         onPointerDown={grip}
@@ -812,10 +1097,10 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <button className="wDisc" onClick={() => ease(!easy)} aria-label="Velocidad">
                 {easy ? "🐢" : "⚡"}
               </button>
-              <button id="wStart" className="wLaunch" onClick={() => start()}>
-                ▶
+              <button id="wStart" data-resume={!!S().flights?.[book]} className="wLaunch" onClick={() => start()}>
+                {S().flights?.[book] ? "▶ Seguir" : "▶"}
               </button>
-              <button className="wDisc" onClick={() => speakSpanish(def.name.es)} aria-label="Escuchar">
+              <button className="wDisc" onClick={() => coach(opening[id].split(" "))} aria-label="Escuchar">
                 🔊
               </button>
             </div>
@@ -847,7 +1132,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             <button className="wDisc" onClick={back}>
               ↩
             </button>
-            <button className="wLaunch" onClick={() => home()}>
+            <button className="wLaunch" data-recover onClick={() => home()}>
               ↻
             </button>
           </div>
@@ -859,6 +1144,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             <button className="wDisc" aria-label="Pausa" onClick={() => freeze(true)}>
               Ⅱ
             </button>
+            <Pilot />
             <div className="wMission">
               <div>
                 <span>
@@ -871,7 +1157,10 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                   {seals <= wave ? (part || 0) + "/" + (quota || 1) : stage === 4 && seals === 3 ? "◎" : "✓"}
                 </span>
                 <span>
-                  ♥ {lives || 0}　◆ {progress || 0}/{goal || 8}
+                  ♥ {lives || 0}　◆{" "}
+                  {progress >= goal && goal
+                    ? progress + (recalls || 0) + "/" + (progress + (recalls || 0) + (errors || 0))
+                    : (progress || 0) + "/" + (goal || 8)}
                 </span>
               </div>
               <progress max={5} value={(stage || 0) + Math.min(1, (age || 0) / (run?.span || 49))} />
@@ -902,7 +1191,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <button
                 className="wAction"
                 id="wAction"
-                data-ready={actionHint === 1}
+                data-ready={actionHint === 1 || actionReady === 1}
                 aria-label="Acción"
                 onPointerDown={(ev) => {
                   if (thumb.current !== -1) return;
@@ -921,7 +1210,12 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                   ❄
                 </div>
               )}
-              {age < 3 && !run?.duel.active && (
+              {run && !!waypoint && (
+                <button className="wCoach" onClick={() => coach(directive(run).sounds)}>
+                  {directive(run).line}
+                </button>
+              )}
+              {age < 3 && !waypoint && !run?.duel.active && n !== 1 && (
                 <div className="wCue">
                   {stage === 4 ? "♛" : two(stage + 1)}　·　{conditions[rule]}　{tool}
                 </div>
@@ -929,7 +1223,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             </>
           )}
           {measure && <output id="fps">– FPS</output>}
-          {deal && <Radio deal={deal} choose={choose} />}
+          {deal && scene.current && (
+            <Radio key={deal.when} view={scene.current} paused={paused} deal={deal} choose={choose} />
+          )}
           {mistake && (
             <div className="wCurtain">
               <div className="wFeedback">
@@ -941,11 +1237,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           {pickPower && (
             <div className="wCurtain">
               <div className="wRow">
-                <button className="wLaunch" data-power="1" onClick={() => selectPower(true)}>
-                  🛡
+                <button className="wLaunch wOption" data-power="1" onClick={() => selectPower(true)}>
+                  🛡 <small>Escudo · 3 bloqueos</small>
                 </button>
-                <button className="wLaunch" data-power="2" onClick={() => selectPower(false)}>
-                  ⚡
+                <button className="wLaunch wOption" data-power="2" onClick={() => selectPower(false)}>
+                  ⚡ <small>Más potencia · 25 s</small>
                 </button>
               </div>
             </div>
@@ -953,6 +1249,16 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           {paused && (
             <div className="wCurtain">
               {measure && <Meter log={log.current} />}
+              {run && !measure && !deal && !mistake && !pickPower && (
+                <button
+                  className="wPraise"
+                  onClick={() =>
+                    coach(run.duel.active || run.course ? directive(run).sounds : opening[id].split(" "))
+                  }
+                >
+                  🔊 {run.duel.active || run.course ? directive(run).line : def.name.es}
+                </button>
+              )}
               <div className="wRow">
                 <button className="wDisc" onClick={() => (confirm ? home() : leave(true))}>
                   {confirm ? "✓" : "×"}
@@ -984,10 +1290,18 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                   : result.correct < (result.goal ?? 8)
                     ? "♥ 0"
                     : "◇ " + run.seals + "/3"}
-            　◆ {result.correct} / {result.goal}
+            　◆ {result.correct + reviewed} / {result.correct + reviewed + result.wrong}
           </div>
+          <button
+            className="wPraise"
+            onClick={() =>
+              result.win ? speakSpanish(winLine(result.coins)) : run && coach(reasonFor(run).sounds)
+            }
+          >
+            {result.win ? winLine(result.coins) : run ? reasonFor(run).line : T.lose}
+          </button>
           {measure && <Meter log={log.current} />}
-          <div className="wRow">
+          <div className="wRow" inert={chests > 0 ? true : undefined}>
             <button className="wDisc" onClick={() => home(true)}>
               {launch ? "↩" : "▦"}
             </button>
@@ -1000,12 +1314,38 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                 } else start(!result.win);
               }}
             >
-              {result.win && n < 15 ? "▶" : "↻"}
+              {result.win && n < 15 ? "▶" : !result.win ? "↻ Seguir" : "↻"}
             </button>
             <button className="wDisc" onClick={() => home()}>
               ×
             </button>
           </div>
+        </div>
+      )}
+      {chests > 0 && E().pendingChests?.[0] && (
+        <div className="wTreasure">
+          <ChestReveal
+            key={chests}
+            grant={E().pendingChests![0]}
+            revealed={E().revealed}
+            onOpen={() => {
+              const state = E();
+              const contents = (state.revealed ??= openGrantedChest(state.pendingChests![0]));
+              flushEngage();
+              const card = contents.find((g) => g.type === "card");
+              speakSpanish((card && BY_ID[card.id]?.es) || T.chestOpen);
+              return contents;
+            }}
+            onClose={() => {
+              const state = E();
+              delete state.revealed;
+              state.pendingChests?.shift();
+              flushEngage();
+              showChests(state.pendingChests?.length ?? 0);
+              if (state.pendingChests?.length) speakSpanish(T.chestFound);
+              else if (result) speakSpanish(result.win ? winLine(result.coins) : T.lose);
+            }}
+          />
         </div>
       )}
     </main>

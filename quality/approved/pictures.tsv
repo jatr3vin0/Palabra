@@ -10,7 +10,7 @@ abismo	0d0c59529c79006a	2026-12-29	worker 1, without knowing the word	seen as "r
 abogada	d0ae0f69e936c4b6	2026-12-29	worker 1, without knowing the word	seen as "lawyer", grade A
 abogado	967563169ffb62db	2026-12-29	worker 1, without knowing the word	seen as "trial", grade B
 abonar	5a8aa66225715e9c	2026-12-30	Claude	old beside new, new taken: two hands scatter dark brown earth crumbs from an open sack around one small green plant that grows happily, a small green arrow points up beside the plant
-abono	e69604e4e2c2c3a3	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+abono	0bbdcd91783cd64a	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 abrazar	c34174968e323959	2026-12-29	worker 1, without knowing the word	seen as "hug", grade A
 abrazo	4583d4dd1ae47542	2026-12-29	worker 1, without knowing the word	seen as "hug", grade A
 abre	3db90ce980702be9	2026-12-29	worker 1, without knowing the word	seen as "knock", grade B
@@ -18,13 +18,13 @@ abrelatas	4898c150add1a9b4	2026-12-29	worker 1, without knowing the word	seen as
 abrigo	3ac6941393b57ad2	2026-12-29	worker 1, without knowing the word	seen as "coat", grade A
 abril	036516e847e42d57	2026-12-29	worker 1, without knowing the word	seen as "april", grade A
 abrir	d13fe22845863786	2026-12-29	worker 1, without knowing the word	seen as "open", grade A
-absorber	e1c1309e150cde78	2026-12-29	worker 1, without knowing the word	seen as "sponge", grade B
+absorber	23548e2e55ec8f3d	2026-12-29	worker 1, without knowing the word	seen as "sponge", grade B
 abuela	6a8b31eac83c7543	2026-12-29	final review	shows its word; could be clearer: Grandchild hugging woman beside three-generation portrait
 abuelo	aac20aceacfa2eec	2026-12-29	final review	shows its word; could be clearer: Grandchild hugging older man beside three-generation portrait
 aburrido	187c94cabc4ad3a0	2026-12-29	worker 1, without knowing the word	seen as "bored", grade A
 aburrimiento	64c0bc4873463e40	2026-12-29	worker 1, without knowing the word	seen as "bored", grade A
 aburrir	e52adc71ee92185a	2026-12-29	worker 1, without knowing the word	seen as "bored", grade B
-acabar	4e66cfb6b29721da	2026-12-29	worker 1, without knowing the word	seen as "puzzle", grade B
+acabar	2c262dd3bad68350	2026-12-29	worker 1, without knowing the word	seen as "puzzle", grade B
 acampar	e8b63405cf817edc	2026-12-29	worker 1, without knowing the word	seen as "camp", grade A
 acantilado	8aa8c73645ff2a2d	2026-12-29	worker 1, without knowing the word	seen as "cliff", grade A
 acariciar	a99063252c221143	2026-12-29	worker 1, without knowing the word	seen as "pet", grade A
@@ -47,7 +47,7 @@ acostar	95962bd4d2790619	2026-12-29	worker 1, without knowing the word	seen as "
 actor	ce7eeeecb6f1c9ea	2026-12-29	worker 1, without knowing the word	seen as "magic", grade B
 actriz	39bdf13d7cab6513	2026-12-29	worker 1, without knowing the word	seen as "play", grade B
 actualidad	1e93a581d639d0df	2026-12-29	worker 1, without knowing the word	seen as "news", grade B
-actuar	af03e95b3695b911	2026-12-29	worker 1, without knowing the word	seen as "play", grade B
+actuar	4f3e5c44c21db419	2026-12-29	worker 1, without knowing the word	seen as "play", grade B
 acuarela	f8df02837ba2e369	2026-12-29	worker 1, without knowing the word	seen as "watercolor", grade A
 acuario	16a7b4557999aab5	2026-12-29	worker 1, without knowing the word	seen as "fishbowl", grade B
 acueducto	0d254e9f9e9670be	2026-12-29	worker 1, without knowing the word	seen as "aqueduct", grade A
@@ -79,7 +79,7 @@ afecto	e8b905b1ce0acfde	2026-12-29	worker 1, without knowing the word	seen as "c
 afeitar	b00aec62d78a57fe	2026-12-29	worker 1, without knowing the word	seen as "shave", grade A
 aficion	a6cd760a3ecfe436	2026-12-29	worker 1, without knowing the word	seen as "cheer", grade B
 aficionado	37d4a7765fdb865e	2026-12-29	worker 1, without knowing the word	seen as "cheer", grade B
-afilado	7109e4e0c26c01d5	2026-12-30	Claude	old beside new, new taken: two yellow pencils side by side: the left one is blunt and pale grey, the right one is in full colour with a perfectly long sharp point, a yellow arrow touches the sharp point, some curled shavings
+afilado	64098747eeafa8b2	2026-12-30	Claude	old beside new, new taken: two yellow pencils side by side: the left one is blunt and pale grey, the right one is in full colour with a perfectly long sharp point, a yellow arrow touches the sharp point, some curled shavings
 afilar	2c56e9cb2b525ac2	2026-12-29	worker 1, without knowing the word	seen as "sharpen", grade A
 aflojar	9b8bdd1741c03439	2026-12-29	worker 1, without knowing the word	seen as "loosen", grade A
 afortunado	00bfdd75cbfbc5e3	2026-12-29	worker 1, without knowing the word	seen as "luck", grade B
@@ -92,7 +92,7 @@ agil	b6bc67bea827418f	2026-12-29	worker 1, without knowing the word	seen as "acr
 agitar	4ff1d35230c7edf9	2026-12-29	worker 1, without knowing the word	seen as "shake", grade A
 agosto	b5ca7f526b2bb836	2026-12-29	worker 1, without knowing the word	seen as "august", grade A
 agradecer	3eb1332094052322	2026-12-30	Claude	old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
-agradecimiento	561e624507809e21	2026-12-30	Claude	old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
+agradecimiento	621a0fd703a7a9aa	2026-12-30	Claude	old beside new, new taken: the girl holds a bunch of flowers in one arm, lays the other hand on her heart, closes her eyes and bows to the boy who gave it to her, a big red heart floats from her to him
 agrandar	65315c21ae44ac08	2026-12-29	worker 1, without knowing the word	seen as "enlarge", grade A
 agregar	2ab9573a0ec2c778	2026-12-29	worker 1, without knowing the word	seen as "add", grade A
 agricultor	513de15d4b14790b	2026-12-29	worker 1, without knowing the word	seen as "farmer", grade A
@@ -109,7 +109,7 @@ ahogar	93d3f2a027d54ca8	2026-12-29	worker 1, without knowing the word	seen as "d
 ahorrar	8947fafefb7ec0c1	2026-12-29	worker 1, without knowing the word	seen as "save", grade A
 ahorro	901ee2ff5504b76e	2026-12-29	worker 1, without knowing the word	seen as "save", grade A
 aire	6f98e0812cbd281a	2026-12-29	worker 1, without knowing the word	seen as "wind", grade B
-aislamiento	6bcf8f73c423dc52	2026-12-29	worker 1, without knowing the word	seen as "isolate", grade A
+aislamiento	06dd961c5881c04e	2026-12-29	worker 1, without knowing the word	seen as "isolate", grade A
 aislar	8ff510bec7ad3d20	2026-12-29	worker 1, without knowing the word	seen as "isolate", grade A
 ajedrez	be9232dc951e830c	2026-12-29	worker 1, without knowing the word	seen as "chess", grade A
 ajo	1360a3c763314ecf	2026-12-29	worker 1, without knowing the word	seen as "garlic", grade A
@@ -192,7 +192,7 @@ anfitrion	636992dcf3e70e92	2026-12-29	worker 1, without knowing the word	seen as
 angel	ef08ede25bbc854d	2026-12-29	worker 1, without knowing the word	seen as "angel", grade A
 angelito	9370c25370fffa89	2026-12-29	worker 1, without knowing the word	seen as "angel", grade A
 anguila	df270ce572d17d61	2026-12-29	worker 1, without knowing the word	seen as "eel", grade A
-angulo	0beec1c18612e311	2026-12-29	worker 1, without knowing the word	seen as "angle", grade A
+angulo	bd149d2a8e4fd1ce	2026-12-29	worker 1, without knowing the word	seen as "angle", grade A
 angustia	299c2f002010eae2	2026-12-29	worker 1, without knowing the word	seen as "worry", grade A
 animal	9ce2019142c786be	2026-12-29	worker 1, without knowing the word	seen as "animals", grade B
 aniversario	005ca3bfb1e54d3c	2026-12-29	worker 1, without knowing the word	seen as "anniversary", grade A
@@ -215,7 +215,7 @@ apertura	15f9b1f8e43d4baa	2026-12-29	worker 1, without knowing the word	seen as 
 aplastar	b9fac1f40e6b3a5d	2026-12-29	worker 1, without knowing the word	seen as "crush", grade A
 aplaudir	c40dc1e923e761f0	2026-12-30	Claude	old beside new, new taken: two big hands clap together, seen very close, short yellow motion lines around the palms, blue sleeves
 aplauso	f4b28bf0ed0320f9	2026-12-30	Claude	old beside new, new taken: two big hands clap together, seen very close, short yellow motion lines around the palms, blue sleeves
-apostar	059ec29afbfe9a6e	2026-12-29	final review	shows its word; could be clearer: Two players stake counters on a race before it begins
+apostar	266ed3af1b4ea97e	2026-12-31	Claude	a hand puts a pile of gold coins on a green table with two dice
 apostol	6523a66dc686f1c8	2026-12-29	final review	shows its word; could be clearer: Disciple leaving nets to follow Jesus with other disciples
 apoyar	4685f9f67eaba651	2026-12-29	worker 1, without knowing the word	seen as "help", grade B
 apoyo	f5ff877168f5d001	2026-12-29	worker 1, without knowing the word	seen as "ladder", grade B
@@ -248,15 +248,15 @@ armadillo	fa4286aa4bf080bf	2026-12-29	worker 1, without knowing the word	seen as
 armadura	c034b339d4ebe1da	2026-12-29	worker 1, without knowing the word	seen as "armor", grade A
 armario	427202d55237d058	2026-12-29	worker 1, without knowing the word	seen as "wardrobe", grade A
 armonica	96e616742fbc20dd	2026-12-29	worker 1, without knowing the word	seen as "harmonica", grade A
-aro	ffa32e62ed7e1cc0	2026-12-29	worker 1, without knowing the word	seen as "hula-hoop", grade B
+aro	8035826f897a988a	2026-12-29	worker 1, without knowing the word	seen as "hula-hoop", grade B
 arpa	ca8bf8e3c0f5d9d9	2026-12-29	worker 1, without knowing the word	seen as "harp", grade A
 arqueologia	daba6601a0177aef	2026-12-29	worker 1, without knowing the word	seen as "archaeologist", grade B
 arqueologo	cf8268b065951f06	2026-12-29	worker 1, without knowing the word	seen as "archaeologist", grade A
-arquero	46ef8e146c81c57d	2026-12-29	worker 1, without knowing the word	seen as "archer", grade A
+arquero	852c2e4aee16b2c5	2026-12-29	worker 1, without knowing the word	seen as "archer", grade A
 arquitecto	719e619d87697490	2026-12-29	worker 1, without knowing the word	seen as "engineer", grade B
 arrancar	c5227966d3f7d199	2026-12-29	worker 1, without knowing the word	seen as "ignition", grade A
 arrastrar	5d171c6fb0942446	2026-12-29	worker 1, without knowing the word	seen as "drag", grade A
-arreglar	e59836250987d168	2026-12-29	worker 1, without knowing the word	seen as "carpenter", grade B
+arreglar	bec4bd8eeaac5044	2026-12-29	worker 1, without knowing the word	seen as "carpenter", grade B
 arreglo	30809c59c845537f	2026-12-29	worker 1, without knowing the word	seen as "repair", grade B
 arrepentirse	6026ea1fe074be8c	2026-12-29	worker 1, without knowing the word	seen as "kneel", grade B
 arrestar	1acd2d4406255166	2026-12-29	worker 1, without knowing the word	seen as "arrest", grade A
@@ -290,7 +290,7 @@ asustar	50857b33649e7050	2026-12-29	worker 1, without knowing the word	seen as "
 atacar	005a92308c1cdb29	2026-12-29	worker 1, without knowing the word	seen as "knight", grade B
 atajar	10176d3f4b7533df	2026-12-29	worker 1, without knowing the word	seen as "goalkeeper", grade B
 atajo	22f09fa74dd26c86	2026-12-29	worker 1, without knowing the word	seen as "way", grade B
-atar	6d4694832d362431	2026-12-29	worker 1, without knowing the word	seen as "tie", grade A
+atar	0b623afeabe730db	2026-12-29	worker 1, without knowing the word	seen as "tie", grade A
 atardecer	ed5f10478012599b	2026-12-29	worker 1, without knowing the word	seen as "sunset", grade A
 atascar	f7c5894eb4743b40	2026-12-29	worker 1, without knowing the word	seen as "clogged", grade B
 ataud	7cb92319223a5fd2	2026-12-29	worker 1, without knowing the word	seen as "coffin", grade A
@@ -330,8 +330,8 @@ avenida	75cf6339848fbcd2	2026-12-29	worker 1, without knowing the word	seen as "
 aventar	0515673292cc7e3c	2026-12-29	worker 1, without knowing the word	seen as "throw", grade A
 aventura	b280f256603c3a59	2026-12-29	worker 1, without knowing the word	seen as "swing", grade B
 aventurero	a9897335bb965061	2026-12-29	worker 1, without knowing the word	seen as "swing", grade B
-avergonzar	825541a82ff3c3ae	2026-12-29	final review	shows its word; could be clearer: Pointing crowd making child blush
-averiguar	ab09ec5c546a363c	2026-12-29	worker 1, without knowing the word	seen as "investigate", grade B
+avergonzar	a258f39ace5c948e	2026-12-31	Claude	a boy with a red face hides it behind his hand, his dinner lies on the floor, three others look on
+averiguar	f1dec0c6dcf63a96	2026-12-29	worker 1, without knowing the word	seen as "investigate", grade B
 avestruz	979bf806b6d69cbf	2026-12-29	worker 1, without knowing the word	seen as "ostrich", grade A
 avion	be322eb403f6b722	2026-12-29	worker 1, without knowing the word	seen as "airplane", grade A
 avioneta	37ef7ad0cfc9c107	2026-12-29	worker 1, without knowing the word	seen as "plane", grade A
@@ -360,7 +360,7 @@ bajó	a41236a58b95c5b6	2026-12-29	worker 1, without knowing the word	seen as "de
 bala	2454a3b52ccd8a96	2026-12-29	worker 1, without knowing the word	seen as "bullet", grade A
 balancear	695cb0abbc3372a8	2026-12-29	worker 1, without knowing the word	seen as "swing", grade A
 balanza	6eea5720f4bcec2c	2026-12-29	worker 1, without knowing the word	seen as "scales", grade A
-balcon	6c70a8c73f90894c	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+balcon	4e23c6c6fb1b9276	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 balero	cf6f7633f8be244e	2026-12-29	worker 1, without knowing the word	seen as "balero", grade A
 ballena	36d8c7a2ade1445b	2026-12-29	worker 1, without knowing the word	seen as "whale", grade A
 ballesta	00e0ee769eb71487	2026-12-29	worker 1, without knowing the word	seen as "crossbow", grade A
@@ -414,11 +414,11 @@ baul	8986bffcc43553f7	2026-12-29	worker 1, without knowing the word	seen as "che
 bautizar	54f98ac5519b018b	2026-12-29	worker 1, without knowing the word	seen as "baptism", grade A
 bautizo	77b47129f193cb96	2026-12-29	worker 1, without knowing the word	seen as "baptism", grade A
 bazar	b4f79c095b658cc6	2026-12-29	worker 1, without knowing the word	seen as "market", grade A
-bebe	ceddde14efe5bba7	2026-12-29	worker 1, without knowing the word	seen as "drink", grade B
+bebe	9821097547a0dc3c	2026-12-29	worker 1, without knowing the word	seen as "drink", grade B
 bebe_2	31bbe190e1eb7745	2026-12-29	worker 1, without knowing the word	seen as "baby", grade A
 beber	9d103a4bcb4fa750	2026-12-29	worker 1, without knowing the word	seen as "drink", grade A
 bebida	a827c0279ca58973	2026-12-29	worker 1, without knowing the word	seen as "juice", grade B
-bebo	5f771202a68042f5	2026-12-29	worker 1, without knowing the word	seen as "drink", grade B
+bebo	607365fe5f3a7a88	2026-12-29	worker 1, without knowing the word	seen as "drink", grade B
 becerro	440d9e645960ae72	2026-12-29	worker 1, without knowing the word	seen as "calf", grade A
 beisbol	390eb2cd159dd752	2026-12-29	worker 1, without knowing the word	seen as "baseball", grade A
 belen	2906d54a74482fb7	2026-12-29	worker 1, without knowing the word	seen as "nativity", grade A
@@ -437,7 +437,7 @@ bibliotecario	1f43849ac45ced9d	2026-12-29	worker 1, without knowing the word	see
 bicho	64c5beee0f6e2818	2026-12-29	worker 1, without knowing the word	seen as "insects", grade B
 bici	d5ee12697abef5f3	2026-12-29	worker 1, without knowing the word	seen as "bike", grade A
 bicicleta	e1aa48e12a8556b5	2026-12-29	worker 1, without knowing the word	seen as "bicycle", grade A
-bien	15231db7efc41f35	2026-12-29	worker 1, without knowing the word	seen as "correct", grade A
+bien	e8179b0935a46c3b	2026-12-29	worker 1, without knowing the word	seen as "correct", grade A
 bienvenido	e719070a66ea99c1	2026-12-29	worker 1, without knowing the word	seen as "family", grade B
 bigote	837c00a27379b831	2026-12-29	worker 1, without knowing the word	seen as "mustache", grade A
 bikini	d595e3f4bb3be607	2026-12-29	worker 1, without knowing the word	seen as "swimsuit", grade A
@@ -483,7 +483,7 @@ botana	feb56da11c55170d	2026-12-29	worker 1, without knowing the word	seen as "s
 botar	99c80ca322c0fbe8	2026-12-29	worker 1, without knowing the word	seen as "dribble", grade B
 bote	55310eeda6ba5cd4	2026-12-29	worker 1, without knowing the word	seen as "boat", grade A
 botella	89c14cde9f4f6215	2026-12-29	worker 1, without knowing the word	seen as "bottle", grade A
-botin	b8d2ddc88e1c041b	2026-12-29	worker 1, without knowing the word	seen as "loot", grade A
+botin	a209f7504895aeba	2026-12-29	worker 1, without knowing the word	seen as "loot", grade A
 boton	49c4fc3911caf339	2026-12-29	worker 1, without knowing the word	seen as "button", grade A
 boveda	4cdb80aef7a4334f	2026-12-29	worker 1, without knowing the word	seen as "vault", grade A (sheet saved again since, same painting: 0.75 of 255)
 boxeador	bd0d74f4d29dddb5	2026-12-29	worker 1, without knowing the word	seen as "boxer", grade A
@@ -501,7 +501,7 @@ broma	f793f98b6a39935a	2026-12-29	worker 1, without knowing the word	seen as "pr
 bronce	c5703fcd9437d62c	2026-12-30	Claude	old beside new, new taken: three medals hanging side by side on ribbons: a small pale one with 1, a small pale one with 2, and in front a BIG shiny brown bronze medal with 3, a yellow arrow touches the big brown one
 brotar	214c67b49d3e14b9	2026-12-29	worker 1, without knowing the word	seen as "seed", grade B
 brujo	a48988c9d7834e5f	2026-12-29	worker 1, without knowing the word	seen as "wizard", grade A
-brujula	e7b7a25b7365904e	2026-12-29	worker 1, without knowing the word	seen as "compass", grade A
+brujula	59282675d3e5df2c	2026-12-29	worker 1, without knowing the word	seen as "compass", grade A
 buda	09a00ef2ee7e3cb7	2026-12-29	worker 1, without knowing the word	seen as "Buddha", grade A
 buenas noches	ecb91a4a21e25917	2026-12-29	worker 1, without knowing the word	seen as "sleep", grade B
 buenas tardes	2249f681ed5f70ac	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
@@ -544,7 +544,7 @@ cacerola	043b8bba7743b1f5	2026-12-29	worker 1, without knowing the word	seen as 
 cachar	de425a52520ec9d2	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 cachorro	fd18f37e54c93dee	2026-12-29	worker 1, without knowing the word	seen as "puppy", grade A (sheet saved again since, same painting: 0.54 of 255)
 cada	99587da0603df1bd	2026-12-29	worker 1, without knowing the word	seen as "each", grade B
-cadera	5deec21a12760c03	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+cadera	8ebb191afd6464c7	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 caducidad	ab683fb934b77183	2026-12-29	worker 1, without knowing the word	seen as "expired", grade B
 caer	5f342a3741120f00	2026-12-29	worker 1, without knowing the word	seen as "slip", grade B
 cafe	8628e9478b5c53df	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
@@ -634,10 +634,10 @@ capitolio	ee68e93b5b557650	2026-12-29	worker 1, without knowing the word	seen as
 capitulo	3c044ed4b485e072	2026-12-29	final review	book, page with a large 1: chapter one
 capsula	a4797ab6d3a6c3a7	2026-12-29	worker 1, without knowing the word	seen as "pill", grade A
 captura	403ff828c6458e5c	2026-12-29	worker 1, without knowing the word	seen as "arrest", grade B
-capucha	bd2202beb162bf7c	2026-12-29	worker 1, without knowing the word	seen as "hood", grade A
+capucha	4826306727fb8113	2026-12-29	worker 1, without knowing the word	seen as "hood", grade A
 capullo	e07dd61fdcc2544b	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 cara	36cd795c34754a7c	2026-12-29	worker 1, without knowing the word	seen as "face", grade A
-cara a cara	4d605a5fecbf0a65	2026-12-29	worker 1, without knowing the word	seen as "face-to-face", grade A
+cara a cara	f28162a41be6a807	2026-12-29	worker 1, without knowing the word	seen as "face-to-face", grade A
 caracol	9875204ab8763a6c	2026-12-29	worker 1, without knowing the word	seen as "snail", grade A
 caramelo	3f3b2903d0bd0522	2026-12-29	worker 1, without knowing the word	seen as "candy", grade B
 caravana	1946d8c696d9c359	2026-12-29	worker 1, without knowing the word	seen as "trailer", grade A
@@ -647,7 +647,7 @@ carcajada	58889dccee1cc758	2026-12-29	worker 1, without knowing the word	seen as
 carcel	65947dd5a9cb94da	2026-12-29	worker 1, without knowing the word	seen as "prison", grade A
 cardenal	3c24764caf5b6e57	2026-12-29	worker 1, without knowing the word	seen as "cardinal", grade B
 careta	112a81d571b87211	2026-12-29	worker 1, without knowing the word	seen as "tiger-mask", grade A
-cargador	5450c919f1fe8bcd	2026-12-29	worker 1, without knowing the word	seen as "charge", grade B
+cargador	01ab7d9c6cd881ea	2026-12-29	worker 1, without knowing the word	seen as "charge", grade B
 cargar	2490787eac1490f8	2026-12-29	worker 1, without knowing the word	seen as "carry", grade A
 caricia	04649842dace9679	2026-12-29	worker 1, without knowing the word	seen as "cheeks", grade B
 carino	eb62982ba3fe9539	2026-12-29	worker 1, without knowing the word	seen as "cheeks", grade B
@@ -658,7 +658,7 @@ carniceria	69cacea42c1a4191	2026-12-29	worker 1, without knowing the word	seen a
 carnicero	18abcbf753a297bc	2026-12-29	worker 1, without knowing the word	seen as "butcher", grade A
 caro	cf371d204ece4270	2026-12-29	worker 1, without knowing the word	seen as "poor", grade B
 carpa	b1a3fe12335f9d06	2026-12-29	worker 1, without knowing the word	seen as "tent", grade A
-carpeta	ec3b669f9cb7cb62	2026-12-29	worker 1, without knowing the word	seen as "folder", grade A
+carpeta	27bba836c2c8950d	2026-12-29	worker 1, without knowing the word	seen as "folder", grade A
 carpinteria	ac5aecbc8603ad7f	2026-12-29	worker 1, without knowing the word	seen as "workshop", grade A
 carpintero	faf96ca49ee9366f	2026-12-29	worker 1, without knowing the word	seen as "carpenter", grade A
 carrera	4055f4261e3fdb95	2026-12-29	worker 1, without knowing the word	seen as "race", grade A
@@ -740,7 +740,7 @@ ceramica	b2d56a8864c912fd	2026-12-29	worker 1, without knowing the word	seen as 
 cerca	73e9dba7fdd54f36	2026-12-29	final review	shows its word; could be clearer: Pair houses nearly touching beside distant third with short arrow
 cerda	d68ecdf881a0ea2b	2026-12-29	worker 1, without knowing the word	seen as "piglets", grade B
 cerdo	9d1e99c05c7af8a7	2026-12-29	worker 1, without knowing the word	seen as "pig", grade A
-cereal	4b7871b4eec86b81	2026-12-29	worker 1, without knowing the word	seen as "cereal", grade A
+cereal	cec26fbb0f820d48	2026-12-29	worker 1, without knowing the word	seen as "cereal", grade A
 cerebro	7cecd57940979496	2026-12-29	worker 1, without knowing the word	seen as "brain", grade A
 ceremonia	b29e25f637c62d51	2026-12-29	worker 1, without knowing the word	seen as "wedding", grade B
 cereza	6551a95e7f383619	2026-12-29	worker 1, without knowing the word	seen as "cherries", grade B
@@ -756,12 +756,12 @@ certificado	1940975240b53381	2026-12-29	worker 1, without knowing the word	seen 
 cesta	e36ead388f2cd54c	2026-12-29	worker 1, without knowing the word	seen as "basket", grade A
 chaleco	97420ff293009947	2026-12-29	worker 1, without knowing the word	seen as "vest", grade A
 chalet	e8c246e3fa1b3112	2026-12-29	worker 1, without knowing the word	seen as "cabin", grade B
-chamaco	3c17a1208c57362a	2026-12-29	final review	shows its word; could be clearer: Highlight young schoolboy among adults
+chamaco	d4c7db0d52b9f917	2026-12-31	Claude	a cheeky little boy with wild hair, a missing tooth, a football and a frog on his head
 chamarra	acfdb8a450ec1b67	2026-12-29	worker 1, without knowing the word	seen as "denim", grade A
 champinon	701b23bb1dfca889	2026-12-29	worker 1, without knowing the word	seen as "mushrooms", grade A
 champu	e0f67888ae0a050a	2026-12-29	worker 1, without knowing the word	seen as "wash", grade A
 chanclas	0d8cc3eea12a87f8	2026-12-29	worker 1, without knowing the word	seen as "sandals", grade A
-chapa	fab8313c3901f43d	2026-12-29	worker 1, without knowing the word	seen as "lock", grade A
+chapa	b38ea6730de46684	2026-12-29	worker 1, without knowing the word	seen as "lock", grade A
 chapulin	1c03f7d0429cf5c0	2026-12-29	worker 1, without knowing the word	seen as "grasshopper", grade A
 charca	286619c670c35f49	2026-12-29	worker 1, without knowing the word	seen as "swamp", grade B
 charco	58219847b724ecde	2026-12-29	worker 1, without knowing the word	seen as "splash", grade B
@@ -817,7 +817,7 @@ circo	c5d0e252d307b0c1	2026-12-29	worker 1, without knowing the word	seen as "ci
 circuito	aa5c39873ebc76ac	2026-12-29	worker 1, without knowing the word	seen as "circuit", grade A
 circulacion	0133cb3634ad0f1c	2026-12-29	worker 1, without knowing the word	seen as "traffic", grade B
 circulo	443494238d7ac6a1	2026-12-29	worker 1, without knowing the word	seen as "ring", grade B
-circunferencia	07cff81fafda7ed9	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+circunferencia	f8b7af026fc282e3	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 ciruela	51bfa42d2a7b8345	2026-12-29	worker 1, without knowing the word	seen as "plum", grade A
 cirugia	f1f5bb5b57258195	2026-12-29	worker 1, without knowing the word	seen as "surgery", grade A
 cirujano	d77e7e1ed428599e	2026-12-29	worker 1, without knowing the word	seen as "surgeon", grade A
@@ -875,9 +875,9 @@ colmena	3ac526c66c81c509	2026-12-29	worker 1, without knowing the word	seen as "
 colmillo	c8cb7691e2d22092	2026-12-29	worker 1, without knowing the word	seen as "fangs", grade A
 colocar	e7091df49b772352	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 color	ac92d6cef08f88a4	2026-12-29	worker 1, without knowing the word	seen as "colors", grade B
-colorear	412c6d674b5593da	2026-12-29	worker 1, without knowing the word	seen as "color", grade A
+colorear	e02b3c586d90fbc3	2026-12-29	worker 1, without knowing the word	seen as "color", grade A
 columna	762f114908cfc06e	2026-12-29	worker 1, without knowing the word	seen as "column", grade A
-columpio	d841547d98cc02b4	2026-12-29	worker 1, without knowing the word	seen as "swing", grade A
+columpio	ed369f9e724e0f21	2026-12-29	worker 1, without knowing the word	seen as "swing", grade A
 coma	8f6be5fb25b7a1ff	2026-12-29	worker 1, without knowing the word	seen as "comma", grade A
 comal	690ef2b44eacd861	2026-12-29	worker 1, without knowing the word	seen as "tortillas", grade B
 combate	244b7a63c465c978	2026-12-29	worker 1, without knowing the word	seen as "fight", grade A
@@ -930,7 +930,7 @@ conexion	5e7d451383e5c9b7	2026-12-29	worker 1, without knowing the word	seen as 
 confeccion	4199d8d08d49b386	2026-12-29	worker 1, without knowing the word	seen as "sew", grade B
 conferencia	65408754b19b73f5	2026-12-29	worker 1, without knowing the word	seen as "speech", grade B
 confesar	90cc6e9c02114faa	2026-12-30	Claude	old beside new, new taken: a dark wooden church confessional with a golden cross on top, inside sits a priest with a green stole and listens, outside at the side kneels the boy with folded hands and a sorry face
-confesion	96a2715262f849b5	2026-12-30	Claude	old beside new, new taken: a dark wooden church confessional with a golden cross on top, inside sits a priest with a green stole and listens, outside at the side kneels the boy with folded hands and a sorry face
+confesion	a4159ff2bc5502ec	2026-12-30	Claude	old beside new, new taken: a dark wooden church confessional with a golden cross on top, inside sits a priest with a green stole and listens, outside at the side kneels the boy with folded hands and a sorry face
 confianza	4ec1cd18f7bd896f	2026-12-29	worker 1, without knowing the word	seen as "rescue", grade B
 confiar	e60a29c4e2d4d077	2026-12-29	worker 1, without knowing the word	seen as "save", grade B
 confidencial	e17cc587ba7561a5	2026-12-29	worker 1, without knowing the word	seen as "locked", grade B
@@ -948,7 +948,7 @@ conquistador	479b718391b8f099	2026-12-29	worker 1, without knowing the word	seen
 conquistar	07f13f4e41f43b41	2026-12-29	worker 1, without knowing the word	seen as "conquest", grade B
 conseguir	2dd6a202a48c21ac	2026-12-29	worker 1, without knowing the word	seen as "reach", grade B
 consejo	dfeb2c74094e4f6f	2026-12-29	worker 1, without knowing the word	seen as "counsel", grade B
-consola	3222a3ac7a4c3fc0	2026-12-29	worker 1, without knowing the word	seen as "console", grade A
+consola	40565363b893398c	2026-12-29	worker 1, without knowing the word	seen as "console", grade A
 consolar	bf024ced68bd3846	2026-12-29	worker 1, without knowing the word	seen as "console", grade A
 constelacion	1c93305bf284157a	2026-12-29	worker 1, without knowing the word	seen as "constellation", grade A
 construccion	3c59341f3e24afd4	2026-12-29	worker 1, without knowing the word	seen as "construction", grade A
@@ -1003,7 +1003,7 @@ correr	94eb9f619e2759f0	2026-12-29	worker 1, without knowing the word	seen as "r
 correspondencia	25d5bc88798b6c9f	2026-12-29	worker 1, without knowing the word	seen as "mail", grade A
 corriente	e72917146ba26841	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 cortar	de693a5b5c6daaf2	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A (sheet saved again since, same painting: 0.15 of 255)
-corte	c74af5b5dafebb62	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A
+corte	ceebddc2b0c5e7ac	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A
 corteza	cbc9dfb8dc1b44eb	2026-12-29	worker 1, without knowing the word	seen as "touch", grade B
 cortina	caaa4157defbf874	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 corto	bc38d9a4cd1530c6	2026-12-29	worker 1, without knowing the word	seen as "short", grade A
@@ -1035,10 +1035,10 @@ creó	d73e2dd0f729db6c	2026-12-30	Claude	old beside new, new taken: two huge gen
 cria	6079090404037aa3	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 criado	fdca307a48bed818	2026-12-29	worker 1, without knowing the word	seen as "wash-feet", grade B
 criar	54dde49f4c69fcec	2026-12-29	worker 1, without knowing the word	seen as "hen", grade B
-criatura	1806c3774016b974	2026-12-29	worker 1, without knowing the word	seen as "monster", grade B
+criatura	4495ad56c3dd51c7	2026-12-29	worker 1, without knowing the word	seen as "monster", grade B
 crimen	2174cdc041093669	2026-12-29	worker 1, without knowing the word	seen as "catch", grade B
 cristalino	a711b24c968e085a	2026-12-29	worker 1, without knowing the word	seen as "submerged", grade B
-cristiano	6b6973f2e04fe99e	2026-12-29	worker 1, without knowing the word	seen as "bible", grade B
+cristiano	f140dc4a08f62e5a	2026-12-29	worker 1, without knowing the word	seen as "bible", grade B
 cruce	836e09ebc2f2e554	2026-12-29	worker 1, without knowing the word	seen as "crossroads", grade A
 crucero	6754a083544217a6	2026-12-29	worker 1, without knowing the word	seen as "cruise", grade A
 crudo	794707bcbd1f14ce	2026-12-29	worker 1, without knowing the word	seen as "raw", grade A
@@ -1103,9 +1103,9 @@ dado	abcf3969b66104ab	2026-12-29	final review	right beside its word (looked at l
 dano	f5370fdd7960a867	2026-12-29	worker 1, without knowing the word	seen as "crash", grade B
 danza	cc3d30ce3a8e97ee	2026-12-29	worker 1, without knowing the word	seen as "ballet", grade B (sheet saved again since, same painting: 0.08 of 255)
 dar	1e1a7deea97225f0	2026-12-29	worker 1, without knowing the word	seen as "gift", grade B
-dar fruto	cf38f5522bb5e925	2026-12-29	worker 1, without knowing the word	seen as "harvest", grade B
+dar fruto	30d61abff6140271	2026-12-29	worker 1, without knowing the word	seen as "harvest", grade B
 dar gracias	84e9a03e11fff83e	2026-12-29	worker 1, without knowing the word	seen as "meal", grade B
-dar la mano	9094bba48bd16431	2026-12-29	Claude	two hands shake
+dar la mano	92118c97bd27d7d3	2026-12-29	Claude	two hands shake
 dardo	81a0ed36e29d48eb	2026-12-29	worker 1, without knowing the word	seen as "target", grade B
 de nada	7b4acfdd6eed813d	2026-12-29	final review	girl with a gift, boy with open hands: it is nothing
 de repente	f8f913fe2d44729e	2026-12-29	worker 1, without knowing the word	seen as "surprise", grade B
@@ -1115,7 +1115,7 @@ decada	ec605b3c45ed50ec	2026-12-29	final review	shows its word; could be clearer
 decena	afb5aee5311ff509	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 decidir	44d3c684084de149	2026-12-29	worker 1, without knowing the word	seen as "choose", grade B
 decir	8af2ece4de2064f4	2026-12-29	worker 1, without knowing the word	seen as "speak", grade B
-decision	ce876af30c9871e8	2026-12-29	worker 1, without knowing the word	seen as "choose", grade B
+decision	c93500d56eea8c0d	2026-12-29	worker 1, without knowing the word	seen as "choose", grade B
 decoracion	1bd130089ae48479	2026-12-29	worker 1, without knowing the word	seen as "decorate", grade A
 decorar	c52a14c5f1ed1559	2026-12-29	worker 1, without knowing the word	seen as "decorate", grade A
 dedal	612f5adb679edaae	2026-12-29	worker 1, without knowing the word	seen as "thimble", grade A
@@ -1124,7 +1124,7 @@ defender	5f46bce2a315bee6	2026-12-29	worker 1, without knowing the word	seen as 
 defensa	f8d3a341cb1948f0	2026-12-29	worker 1, without knowing the word	seen as "shield", grade A
 defensor	06a63bc82a38f541	2026-12-29	worker 1, without knowing the word	seen as "defend", grade A
 dejar	40b1a30cd75da1f4	2026-12-29	worker 1, without knowing the word	seen as "forget", grade B
-delante	b7c6c69013b3f41f	2026-12-29	worker 1, without knowing the word	seen as "front", grade B
+delante	ddbf6535e33be448	2026-12-29	worker 1, without knowing the word	seen as "front", grade B
 delfin	ea4cc77f8ea68fad	2026-12-29	worker 1, without knowing the word	seen as "dolphin", grade A
 delgado	e016c34297ed5527	2026-12-29	worker 1, without knowing the word	seen as "thin", grade A
 delicado	52e8d7b809c30be4	2026-12-29	worker 1, without knowing the word	seen as "delicate", grade B
@@ -1133,8 +1133,8 @@ delta	83cea0253421a219	2026-12-29	worker 1, without knowing the word	seen as "ri
 demasiado	471cd29734c22160	2026-12-29	worker 1, without knowing the word	seen as "excessive", grade A
 demoler	35241094a2431336	2026-12-29	worker 1, without knowing the word	seen as "demolish", grade A
 demora	765240dd64d12669	2026-12-30	Claude	old beside new, new taken: a train platform with empty rails, a man with a suitcase looks impatiently at his wristwatch, above him a very big station clock with a thick red slice marked between its two hands
-demostrar	1301d059df9f7f23	2026-12-29	final review	shows its word; could be clearer: Hands demonstrating how to tie a knot to observer
-denso	5e681a3230f7298d	2026-12-30	Claude	old beside new, new taken: two groves side by side: on the left three pale grey trees far apart, on the right in full colour very many green trees packed so tightly that no light comes through
+demostrar	2abe416c64006222	2026-12-31	Claude	a teacher in a white coat shows three watching children how a magnet draws nails
+denso	ea063b8825dd95d1	2026-12-30	Claude	old beside new, new taken: two groves side by side: on the left three pale grey trees far apart, on the right in full colour very many green trees packed so tightly that no light comes through
 dentista	e136e7dc84ada8f8	2026-12-29	worker 1, without knowing the word	seen as "dentist", grade A
 dentro	20892357774ac448	2026-12-29	worker 1, without knowing the word	seen as "inside", grade A
 departamento	5a9d0ec500f0d71c	2026-12-29	worker 1, without knowing the word	seen as "apartments", grade B
@@ -1161,7 +1161,7 @@ desayuno	8a98267f654dd7f0	2026-12-29	worker 1, without knowing the word	seen as 
 desbordar	aa73643a459efd56	2026-12-29	worker 1, without knowing the word	seen as "overflow", grade A
 descalzo	fc7ad4dfc9e7efd2	2026-12-29	worker 1, without knowing the word	seen as "barefoot", grade A
 descansar	861633448305c813	2026-12-29	worker 1, without knowing the word	seen as "relax", grade A (sheet saved again since, same painting: 0.38 of 255)
-descanso	abd1d4f001a372b2	2026-12-29	worker 1, without knowing the word	seen as "rest", grade A
+descanso	541665af8a112ec5	2026-12-29	worker 1, without knowing the word	seen as "rest", grade A
 descarga	4966bc784c8b104f	2026-12-29	worker 1, without knowing the word	seen as "download", grade A
 descargar	36060be426e31fc7	2026-12-29	worker 1, without knowing the word	seen as "download", grade A
 descartar	2bca5bcae6a80c3d	2026-12-29	worker 1, without knowing the word	seen as "discard", grade A
@@ -1214,7 +1214,7 @@ detener	dd5b60902b5b0d4d	2026-12-29	worker 1, without knowing the word	seen as "
 detergente	3f7591870ead305f	2026-12-29	worker 1, without knowing the word	seen as "detergent", grade A
 detrás	29b242d598ac2ea3	2026-12-29	worker 1, without knowing the word	seen as "hide", grade A
 devolver	b4c798787af16f3b	2026-12-29	worker 1, without knowing the word	seen as "borrow", grade B
-diabetes	ad65e34712089f5b	2026-12-29	worker 1, without knowing the word	seen as "diabetes", grade A
+diabetes	271924ae1727c512	2026-12-29	worker 1, without knowing the word	seen as "diabetes", grade A
 diablo	fcf75b25c1e04e06	2026-12-29	worker 1, without knowing the word	seen as "devil", grade A
 diabolico	8f01b02c93cf31fb	2026-12-29	worker 1, without knowing the word	seen as "devil", grade B
 diadema	5695f26ba70ca77d	2026-12-29	worker 1, without knowing the word	seen as "headband", grade A
@@ -1248,8 +1248,8 @@ dinero	d53717ad1c8048ee	2026-12-29	worker 1, without knowing the word	seen as "m
 dinosaurio	9633e93fe4e4e1d5	2026-12-29	worker 1, without knowing the word	seen as "dinosaur", grade A
 diploma	66e902e0c5f1ac37	2026-12-29	worker 1, without knowing the word	seen as "diploma", grade A
 dique	6780b0f67089a7bc	2026-12-29	worker 1, without knowing the word	seen as "coast", grade B
-direccion	c0181ef7e84bfd2d	2026-12-29	worker 1, without knowing the word	seen as "address", grade B
-director	909e801da5407d11	2026-12-29	final review	shows its word; could be clearer: Principal directing staff at school assembly
+direccion	e967aa33a8e88806	2026-12-29	worker 1, without knowing the word	seen as "address", grade B
+director	759e703f8edf0a93	2026-12-29	final review	shows its word; could be clearer: Principal directing staff at school assembly
 dirigente	3252e8c3847f01bb	2026-12-29	worker 1, without knowing the word	seen as "lead", grade B
 dirigible	4c3a7587d8d0d86e	2026-12-29	worker 1, without knowing the word	seen as "blimp", grade A
 dirigir	a8980de07b25ee2a	2026-12-29	worker 1, without knowing the word	seen as "conductor", grade B
@@ -1258,7 +1258,7 @@ discipulo	ab7e552ee24b981e	2026-12-30	Claude	old beside new, new taken: Jesus in
 disco	57e51db50fc7f48d	2026-12-29	worker 1, without knowing the word	seen as "record", grade A
 discoteca	1c49b58731fbae96	2026-12-29	worker 1, without knowing the word	seen as "party", grade B
 disculpa	d8b72933646729ac	2026-12-30	Claude	old beside new, new taken: the boy stands with bowed head and one hand on his heart in front of the girl and holds out to her a toy car with a white bandage on it, he is sorry that he broke it, she begins to smile
-disculpe	01ff21b759b7bdcc	2026-12-29	final review	shows its word; could be clearer: Child apologetically interrupting adult with raised hand
+disculpe	405bf0e03c88eac7	2026-12-31	Claude	a girl squeezes past two seated people in a cinema and holds up a hand politely
 discurso	46246f50297b434d	2026-12-29	worker 1, without knowing the word	seen as "speech", grade A
 discutir	afb4b8d63210e4a1	2026-12-29	worker 1, without knowing the word	seen as "argue", grade A (sheet saved again since, same painting: 0.40 of 255)
 disenador	99adcebc040d29fa	2026-12-29	worker 1, without knowing the word	seen as "tailor", grade B
@@ -1292,7 +1292,7 @@ domicilio	c094af1e257a6828	2026-12-29	worker 1, without knowing the word	seen as
 domingo	cd44ae354f238a3b	2026-12-29	worker 1, without knowing the word	seen as "Sunday", grade A
 domino	ec767b195322d695	2026-12-29	worker 1, without knowing the word	seen as "dominoes", grade A
 dorada	5c7ac4b30af1a840	2026-12-30	Claude	old beside new, new taken: two big stars side by side: the left one is dull pale grey, the right one is shining gold, a paint brush with golden paint touches the right one
-dorado	736bdd4879e521ae	2026-12-29	worker 1, without knowing the word	seen as "gold", grade A
+dorado	8e7133b36384cea7	2026-12-29	worker 1, without knowing the word	seen as "gold", grade A
 dormir	0b1446991802432e	2026-12-29	worker 1, without knowing the word	seen as "sleep", grade A
 dos	19af34b979cc6309	2026-12-29	worker 1, without knowing the word	seen as "two", grade A
 doscientos	df690f5ca8a6e6fc	2026-12-29	worker 1, without knowing the word	seen as "two-hundred", grade A
@@ -1324,7 +1324,7 @@ educacion	21e8e57e1495a643	2026-12-29	worker 1, without knowing the word	seen as
 educar	38474ee8d3599c72	2026-12-29	worker 1, without knowing the word	seen as "tutor", grade B
 egoísta	94503e682b1690c6	2026-12-29	worker 1, without knowing the word	seen as "selfish", grade A
 eje	795eb0836fd1e3b7	2026-12-29	worker 1, without knowing the word	seen as "axle", grade A
-ejemplo	46857e7d358088a2	2026-12-29	final review	shows its word; could be clearer: Teacher solving sample sum beside blank exercise
+ejemplo	3aebd9c5c7271d8c	2026-12-31	Claude	a framed coloured flower as the model, below it the same flower is being coloured after it; the old one was an origami boat
 ejercicio	a5ee143f1e1da720	2026-12-29	worker 1, without knowing the word	seen as "exercise", grade A
 ejote	67397fcbd0492c25	2026-12-29	worker 1, without knowing the word	seen as "beans", grade B
 ejército	6114b7374ca41c6a	2026-12-29	worker 1, without knowing the word	seen as "army", grade A
@@ -1349,17 +1349,17 @@ el girasol	34a08bdb798c4dc7	2026-12-29	worker 1, without knowing the word	seen a
 el globo	607e82be908e6d4c	2026-12-29	worker 1, without knowing the word	seen as "balloon", grade A (sheet saved again since, same painting: 0.11 of 255)
 el guardia	cdc397f10377a854	2026-12-29	worker 1, without knowing the word	seen as "guard", grade A
 el huésped	866cf2290b5625b3	2026-12-30	Claude	old beside new, new taken: a woman with a suitcase takes a key from the hotel man behind the reception desk with a golden bell, the hotel man is pale grey, a yellow arrow touches the woman
-el júbilo	f76b8ebe1d8c397e	2026-12-29	worker 1, without knowing the word	seen as "jump", grade B
+el júbilo	ebd59652b5835bf5	2026-12-29	worker 1, without knowing the word	seen as "jump", grade B
 el manto	5931bbae473696ef	2026-12-29	worker 1, without knowing the word	seen as "cape", grade A (sheet saved again since, same painting: 0.34 of 255)
 el mapa	7fdc42a7a9db228a	2026-12-29	worker 1, without knowing the word	seen as "treasure", grade A
 el miedo	52c12ebd3407962c	2026-12-29	worker 1, without knowing the word	seen as "scared", grade A (sheet saved again since, same painting: 0.24 of 255)
 el ministerio	5b2cda0f3cd95fe3	2026-12-30	Claude	old beside new, new taken: a pastor in a dark suit stands behind a wooden church pulpit with a cross on it and preaches from an open Bible, three people sit in front of him and listen
 el mosquito	bcdbf3c6fbd4f373	2026-12-29	worker 1, without knowing the word	seen as "mosquito", grade A
 el murciélago	2dc9bcd8ca662bad	2026-12-29	worker 1, without knowing the word	seen as "bat", grade A
-el pastor	de7c30be30acf575	2026-12-29	worker 1, without knowing the word	seen as "shepherd", grade A
+el pastor	2b979de7ff587054	2026-12-29	worker 1, without knowing the word	seen as "shepherd", grade A
 el perdón	623133065fba013a	2026-12-29	worker 1, without knowing the word	seen as "hug", grade B
 el piano	185be8da72026761	2026-12-29	worker 1, without knowing the word	seen as "piano", grade A (sheet saved again since, same painting: 0.20 of 255)
-el polvo	4ba9eb24609ab152	2026-12-29	worker 1, without knowing the word	seen as "dust", grade A
+el polvo	265de77ecf3ef692	2026-12-29	worker 1, without knowing the word	seen as "dust", grade A
 el prójimo	c64620583eadcca3	2026-12-29	worker 1, without knowing the word	seen as "help", grade B
 el pueblo	93fa26d862029f2b	2026-12-29	worker 1, without knowing the word	seen as "crowd", grade B
 el reloj	6a02f2d05da657e8	2026-12-29	worker 1, without knowing the word	seen as "alarm", grade A (sheet saved again since, same painting: 0.48 of 255)
@@ -1372,16 +1372,16 @@ el sudor	34c07e617d3a1725	2026-12-29	worker 1, without knowing the word	seen as 
 el tambor	220f41c07abb4592	2026-12-29	worker 1, without knowing the word	seen as "drum", grade A
 el telescopio	882cf5a25f9020bc	2026-12-29	worker 1, without knowing the word	seen as "telescope", grade A (sheet saved again since, same painting: 0.11 of 255)
 el trueno	9fb3feb9b9eff87e	2026-12-29	worker 1, without knowing the word	seen as "noise", grade B
-el vestido	1b53ec1bd2f4fd6a	2026-12-29	worker 1, without knowing the word	seen as "dress", grade A
+el vestido	38e8fece8f148c13	2026-12-29	worker 1, without knowing the word	seen as "dress", grade A
 el viajero	6bd28693127b8416	2026-12-29	worker 1, without knowing the word	seen as "hike", grade B
 el viento	8215f4e2defd1c73	2026-12-29	worker 1, without knowing the word	seen as "wind", grade A
-el violín	158bee42e553551c	2026-12-29	worker 1, without knowing the word	seen as "violin", grade A
+el violín	2647da1a64841fb6	2026-12-29	worker 1, without knowing the word	seen as "violin", grade A
 el_2	f7bb0772ef0e5ffa	2026-12-29	worker 1, without knowing the word	seen as "him", grade B
 elastico	98356caf8b94d706	2026-12-29	worker 1, without knowing the word	seen as "stretch", grade A
 electricidad	fd33340c2018869d	2026-12-29	worker 1, without knowing the word	seen as "electricity", grade A
 electricista	f14c0fe005ba2e00	2026-12-29	worker 1, without knowing the word	seen as "electrician", grade A
-electrico	4310c6fc89322d78	2026-12-29	worker 1, without knowing the word	seen as "electricity", grade B
-electrodomestico	4b2ad79f18a812f9	2026-12-29	worker 1, without knowing the word	seen as "appliances", grade B
+electrico	5cc3cf87ff2d2086	2026-12-29	worker 1, without knowing the word	seen as "electricity", grade B
+electrodomestico	5e5fed4b96bfe881	2026-12-29	worker 1, without knowing the word	seen as "appliances", grade B
 elefante	2afffb49b6b343e3	2026-12-29	worker 1, without knowing the word	seen as "elephant", grade A
 elegante	3cde952d04875e30	2026-12-29	worker 1, without knowing the word	seen as "gentleman", grade B (sheet saved again since, same painting: 0.35 of 255)
 elegido	91c15420bbedeb2c	2026-12-29	worker 1, without knowing the word	seen as "select", grade B
@@ -1420,7 +1420,7 @@ enchilada	b05ea7f466ad8911	2026-12-29	worker 1, without knowing the word	seen as
 enchufar	08950e58d3fdfd82	2026-12-29	worker 1, without knowing the word	seen as "plug", grade A
 enchufe	ea26fcbc0ba3179c	2026-12-29	worker 1, without knowing the word	seen as "plug", grade A
 encierro	13278ff5e5f0ae00	2026-12-29	worker 1, without knowing the word	seen as "bulls", grade B
-encima	8795d4d80332dc76	2026-12-29	worker 1, without knowing the word	seen as "on", grade A
+encima	008712ae5ebbc4e3	2026-12-29	worker 1, without knowing the word	seen as "on", grade A
 encontrar	497e704447589376	2026-12-29	worker 1, without knowing the word	seen as "key", grade B
 encuentro	74f1813c6121abd9	2026-12-30	Claude	old beside new, new taken: the boy comes from the left and the girl comes from the right, both run with open arms, two dotted yellow lines on the ground meet in one point between them with a small red star
 enemigo	3b28ff5a25095bff	2026-12-29	worker 1, without knowing the word	seen as "versus", grade B
@@ -1443,7 +1443,7 @@ engrapadora	b4dcc40758592556	2026-12-29	worker 1, without knowing the word	seen 
 enojado	3d9440354bfd3c53	2026-12-29	worker 1, without knowing the word	seen as "angry", grade A
 enojar	5e961c612f556b06	2026-12-29	worker 1, without knowing the word	seen as "bully", grade B
 enorme	eaebbf1f5b29ebe5	2026-12-29	worker 1, without knowing the word	seen as "sizes", grade B
-enriquecer	40c0fc1665e8c5d9	2026-12-29	final review	shows its word; could be clearer: Person adding resources to visibly improve a poor household
+enriquecer	866f8cee7113c781	2026-12-31	Claude	the same man twice: small with empty pockets, an arrow, big and laughing with a crown behind a heap of money
 ensalada	cbe66c3d5777e844	2026-12-29	worker 1, without knowing the word	seen as "salad", grade A
 ensenanza	0b997a52c160c064	2026-12-29	worker 1, without knowing the word	seen as "plant", grade B
 ensenar	a041c879b1519edd	2026-12-29	worker 1, without knowing the word	seen as "plant", grade B
@@ -1501,7 +1501,7 @@ escribir	b0bbbea4025ae03f	2026-12-29	worker 1, without knowing the word	seen as 
 escritor	b6c9c25b77d1e11b	2026-12-29	worker 1, without knowing the word	seen as "writer", grade A
 escritora	ff1e7fa769a8cc9a	2026-12-29	worker 1, without knowing the word	seen as "study", grade B
 escritorio	f54f8b1325dd6ef9	2026-12-29	worker 1, without knowing the word	seen as "desk", grade A
-escritura	b96872da3512ec92	2026-12-29	worker 1, without knowing the word	seen as "write", grade A
+escritura	0144a9dc3751168d	2026-12-29	worker 1, without knowing the word	seen as "write", grade A
 escucha	01341761c9807e5f	2026-12-29	worker 1, without knowing the word	seen as "listen", grade A
 escuchar	2bf49ab388df4100	2026-12-29	worker 1, without knowing the word	seen as "listen", grade A
 escucharon	257eaff9428c10f0	2026-12-29	worker 1, without knowing the word	seen as "story", grade B
@@ -1516,7 +1516,7 @@ esforzar	641f36cf6aafab3f	2026-12-29	worker 1, without knowing the word	seen as 
 esfuerzo	b8c5860ed06f79e5	2026-12-29	worker 1, without knowing the word	seen as "uphill", grade B
 esgrima	a1d830303715cca2	2026-12-29	worker 1, without knowing the word	seen as "fencing", grade A
 esmalte	d6d9cd78fad0c324	2026-12-29	worker 1, without knowing the word	seen as "manicure", grade B
-espacial	8b1520a624f6d097	2026-12-29	worker 1, without knowing the word	seen as "spaceship", grade B
+espacial	14704e307b83e73f	2026-12-29	worker 1, without knowing the word	seen as "spaceship", grade B
 espacio	70b1e6feefc33d0d	2026-12-29	worker 1, without knowing the word	seen as "space", grade A
 espada	91c72ff6ad6574c6	2026-12-29	worker 1, without knowing the word	seen as "sword", grade A
 espalda	55c1c0cce8fbb6a0	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
@@ -1533,7 +1533,7 @@ espina	3d4b692c82511919	2026-12-29	worker 1, without knowing the word	seen as "t
 espiral	f1f6eaa812836ee6	2026-12-29	worker 1, without knowing the word	seen as "spiral", grade A
 espiritu	0542f3b4c6e21923	2026-12-29	worker 1, without knowing the word	seen as "dove", grade B
 esponja	d4c58c2b3bd8d112	2026-12-29	worker 1, without knowing the word	seen as "sponge", grade A
-esposa	787b8e860da92de8	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+esposa	63163beee5025f06	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 esposo	4cc2ade1cd58d67f	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 espuma	4608e9d97d11f23b	2026-12-29	worker 1, without knowing the word	seen as "bathtub", grade B
 esqueleto	2b7de0b82ad5c839	2026-12-29	worker 1, without knowing the word	seen as "skeleton", grade A
@@ -1575,7 +1575,7 @@ estufa	b5b52988f3ee3e80	2026-12-29	worker 1, without knowing the word	seen as "s
 etiqueta	f4f114eb468f9f80	2026-12-29	worker 1, without knowing the word	seen as "tag", grade A (sheet saved again since, same painting: 0.27 of 255)
 etiquetar	7378e60b6bc44295	2026-12-29	worker 1, without knowing the word	seen as "tag", grade B
 euro	391f5390dda3c376	2026-12-30	Claude	old beside new, new taken: one very big shiny coin with a golden ring and a silver middle, in the middle one thick raised euro sign €
-evacuacion	3d98542c19baefc5	2026-12-29	worker 1, without knowing the word	seen as "exit", grade B
+evacuacion	a59e22d41739b88f	2026-12-29	worker 1, without knowing the word	seen as "exit", grade B
 evacuar	e2d74178a1f204b1	2026-12-29	worker 1, without knowing the word	seen as "exit", grade B
 evangelio	c91439e24af9739e	2026-12-29	worker 1, without knowing the word	seen as "Gospel", grade B
 evitar	bcd7502809b0964f	2026-12-29	worker 1, without knowing the word	seen as "avoid", grade A
@@ -1606,7 +1606,7 @@ expresion	5702c99b460ba2c4	2026-12-29	worker 1, without knowing the word	seen as
 expulsar	5072e544f2d1a4ff	2026-12-29	worker 1, without knowing the word	seen as "expel", grade A
 expulsion	80b4c23abbde3aa4	2026-12-29	worker 1, without knowing the word	seen as "expel", grade B
 exquisito	e97e610ec834aa79	2026-12-30	Claude	old beside new, new taken: the girl with closed eyes and a blissful smile has a fork in her mouth, in front of her a plate with chocolate cake and a big strawberry, two small red hearts around her head
-extender	a909009ddf24f40f	2026-12-29	worker 1, without knowing the word	seen as "unroll", grade A
+extender	bd010d27dc3486e9	2026-12-29	worker 1, without knowing the word	seen as "unroll", grade A
 extenso	56817978e30ed19c	2026-12-29	worker 1, without knowing the word	seen as "length", grade B
 exterior	db720875a119e2f9	2026-12-29	worker 1, without knowing the word	seen as "house", grade B
 extinguir	61d81838a00dfae6	2026-12-29	worker 1, without knowing the word	seen as "extinguish", grade A
@@ -1630,13 +1630,13 @@ fallar	e39f6eaa49914d6f	2026-12-29	worker 1, without knowing the word	seen as "c
 fallecer	31ce484767fd411e	2026-12-29	worker 1, without knowing the word	seen as "grave", grade B
 fallecido	7f3778658687a81c	2026-12-29	worker 1, without knowing the word	seen as "memorial", grade B
 falso	6703f62e455d9db0	2026-12-29	worker 1, without knowing the word	seen as "pretend", grade B
-falta	595a04600efd9260	2026-12-29	worker 1, without knowing the word	seen as "missing", grade B
+falta	c3ccc1bf820053dd	2026-12-29	worker 1, without knowing the word	seen as "missing", grade B
 familia	de18be18c60ad33b	2026-12-29	worker 1, without knowing the word	seen as "family", grade A (sheet saved again since, same painting: 0.63 of 255)
 familiar	579b10c268ad0e20	2026-12-29	worker 1, without knowing the word	seen as "family-tree", grade B
 famoso	2dc41284ce4162dd	2026-12-29	worker 1, without knowing the word	seen as "famous", grade A
 fantasma	f2608416ba57ce18	2026-12-29	worker 1, without knowing the word	seen as "ghost", grade A
 faraon	e1f20fac665cf35f	2026-12-29	worker 1, without knowing the word	seen as "pharaoh", grade A
-farmaceutico	258c42f219e474b3	2026-12-29	worker 1, without knowing the word	seen as "pharmacy", grade B
+farmaceutico	538c87f4e5f5ea3a	2026-12-29	worker 1, without knowing the word	seen as "pharmacy", grade B
 farmacia	422ea7b1df51d037	2026-12-29	worker 1, without knowing the word	seen as "pharmacy", grade A
 faro	f2748d09658873df	2026-12-29	worker 1, without knowing the word	seen as "lighthouse", grade A
 favorito	6be35a108e82aca8	2026-12-29	worker 1, without knowing the word	seen as "hug", grade B
@@ -1651,7 +1651,7 @@ feria	83e90d3246ee5dd6	2026-12-29	worker 1, without knowing the word	seen as "fa
 ferrocarril	f95742e8b85e7d7e	2026-12-29	worker 1, without knowing the word	seen as "tracks", grade B
 ferry	ebcc4f5e241c59a5	2026-12-29	worker 1, without knowing the word	seen as "ferry", grade A
 fertilizante	e0e25c9849ca45ee	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
-festival	ba6232d59ad42c95	2026-12-29	worker 1, without knowing the word	seen as "festival", grade A
+festival	dad5ad9de9739778	2026-12-29	worker 1, without knowing the word	seen as "festival", grade A
 ficha	8d43af05dc7e6e08	2026-12-29	worker 1, without knowing the word	seen as "pieces", grade B
 fiebre	81edfb5cf9ad9575	2026-12-29	worker 1, without knowing the word	seen as "fever", grade A
 fiel	fb902c3e932417c6	2026-12-29	worker 1, without knowing the word	seen as "visit", grade B
@@ -1779,7 +1779,7 @@ geografia	8648c317b9b12ac5	2026-12-29	worker 1, without knowing the word	seen as
 geologia	0301c37009d9c8fb	2026-12-29	final review	shows its word; could be clearer: Geologist comparing rock samples to exposed strata
 gerente	70a6361c2e5d02fc	2026-12-29	worker 1, without knowing the word	seen as "instruct", grade B
 gestacion	418f54301a145ebe	2026-12-29	worker 1, without knowing the word	seen as "pregnant", grade A
-gesto	1d592f2b0d602798	2026-12-29	worker 1, without knowing the word	seen as "count", grade B
+gesto	9543bbbc2ed66861	2026-12-29	worker 1, without knowing the word	seen as "count", grade B
 gimnasio	f052b71f4dd698c7	2026-12-29	worker 1, without knowing the word	seen as "gym", grade A
 gira	90817a9013bfb54f	2026-12-29	worker 1, without knowing the word	seen as "spin", grade B
 girar	f586d29357a90854	2026-12-29	worker 1, without knowing the word	seen as "steer", grade A
@@ -1953,20 +1953,20 @@ hundimiento	c3719cbf6880e874	2026-12-29	worker 1, without knowing the word	seen 
 hundir	56aa1cd8f6612575	2026-12-29	worker 1, without knowing the word	seen as "sinking", grade A
 huracan	bf4139862187ed68	2026-12-29	worker 1, without knowing the word	seen as "hurricane", grade A
 iceberg	33ef5156b37b3ad1	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
-icono	cf223bc9ea842cff	2026-12-29	worker 1, without knowing the word	seen as "apps", grade B
+icono	c41ff4487f877577	2026-12-29	worker 1, without knowing the word	seen as "apps", grade B
 idea	b911ce5770d7576c	2026-12-29	worker 1, without knowing the word	seen as "idea", grade A
 identico	483f54e26d224c14	2026-12-29	worker 1, without knowing the word	seen as "equal", grade A
-identificar	a8bccbc209e6ca33	2026-12-30	Claude	old beside new, new taken: a big magnifying glass over a fingerprint, a yellow line leads from it to three small portraits in a row: two are pale grey, one man is in full colour with a green check mark
+identificar	5883445337a69476	2026-12-30	Claude	old beside new, new taken: a big magnifying glass over a fingerprint, a yellow line leads from it to three small portraits in a row: two are pale grey, one man is in full colour with a green check mark
 idioma	0bbc1ad748ef4693	2026-12-29	worker 1, without knowing the word	seen as "languages", grade A
-idolo	5b9d7853db7fbfd2	2026-12-29	worker 1, without knowing the word	seen as "idol", grade A
+idolo	58c783fedad654c1	2026-12-29	worker 1, without knowing the word	seen as "idol", grade A
 iglesia	572388f3a802073a	2026-12-29	worker 1, without knowing the word	seen as "church", grade A
 ignorar	a9c0d5eed868c36e	2026-12-29	worker 1, without knowing the word	seen as "ignore", grade A
 igual	1d63aa4746d500fe	2026-12-29	worker 1, without knowing the word	seen as "equal", grade A (sheet saved again since, same painting: 0.03 of 255)
 iguana	67ad2d0962d846ba	2026-12-29	worker 1, without knowing the word	seen as "iguana", grade A
 ilegal	a7f5c75e1ba67255	2026-12-29	worker 1, without knowing the word	seen as "prohibit", grade B
-iluminado	b5142d3e58e07892	2026-12-29	final review	shows its word; could be clearer: Same cave before and after turning bright lights on
+iluminado	9e851083fd1bf899	2026-12-31	Claude	two houses at night, the left one dark, the right one lit in every window with a string of lights
 iluminar	c605623b659ad68b	2026-12-29	worker 1, without knowing the word	seen as "cave", grade B
-ilustrar	902bd9288e735641	2026-12-29	worker 1, without knowing the word	seen as "draw", grade B
+ilustrar	3d44fad43a2866eb	2026-12-29	worker 1, without knowing the word	seen as "draw", grade B
 imagen	ec55adeb221dd82c	2026-12-29	worker 1, without knowing the word	seen as "photograph", grade A
 imaginacion	9fa81ef0462bc1af	2026-12-29	worker 1, without knowing the word	seen as "imagine", grade B
 imaginar	7b5d7a1d4f9e1d93	2026-12-29	worker 1, without knowing the word	seen as "dream", grade B
@@ -1975,7 +1975,7 @@ imitar	65c4780bb93bc9df	2026-12-29	worker 1, without knowing the word	seen as "i
 impermeable	9420349acf48ce6d	2026-12-29	worker 1, without knowing the word	seen as "raincoat", grade A
 importe	5ca3f16eeab35a40	2026-12-29	worker 1, without knowing the word	seen as "price", grade B
 imposible	353ea685077149d5	2026-12-30	Claude	old beside new, new taken: the boy presses a big square wooden block with all his strength on a board with a small round hole, it cannot go in, drops of sweat, a big red X above
-imprenta	811182e03a0cf034	2026-12-29	worker 1, without knowing the word	seen as "press", grade A
+imprenta	eae9a48447a6f3bf	2026-12-29	worker 1, without knowing the word	seen as "press", grade A
 impresora	a4f4d5129e8cb819	2026-12-29	worker 1, without knowing the word	seen as "printer", grade A
 imprimir	02bd601491454d9b	2026-12-29	worker 1, without knowing the word	seen as "printer", grade B
 impuesto	9b543272c076cbdb	2026-12-30	Claude	old beside new, new taken: a worker with a helmet holds a stack of golden coins, a yellow arrow leads two of the coins from him to a white government building with columns, behind that building a small school and a road
@@ -2041,7 +2041,7 @@ invasion	01dcd2405cd05694	2026-12-29	worker 1, without knowing the word	seen as 
 inventar	80a79c38e02898f4	2026-12-29	worker 1, without knowing the word	seen as "invent", grade A
 invento	ce184a056b4b46e9	2026-12-29	worker 1, without knowing the word	seen as "invent", grade B
 invernadero	f6c922972cf44568	2026-12-29	worker 1, without knowing the word	seen as "greenhouse", grade A
-investigar	3871586e2b54289d	2026-12-29	worker 1, without knowing the word	seen as "clues", grade B
+investigar	06539d99a6aaf114	2026-12-29	worker 1, without knowing the word	seen as "clues", grade B
 invierno	1da67aabe1f80401	2026-12-29	worker 1, without knowing the word	seen as "winter", grade A
 invisible	0848931ba4b63f01	2026-12-29	worker 1, without knowing the word	seen as "invisible", grade A
 invitacion	afd859e9d454cd15	2026-12-29	worker 1, without knowing the word	seen as "invitation", grade A
@@ -2066,7 +2066,7 @@ jaguar	cf0939c55c01dada	2026-12-29	worker 1, without knowing the word	seen as "j
 jala	833ce162029dcc85	2026-12-29	worker 1, without knowing the word	seen as "pull", grade A
 jalar	a9ebb08711b93622	2026-12-29	worker 1, without knowing the word	seen as "pull", grade A
 jamon	5939c92905df37d5	2026-12-29	worker 1, without knowing the word	seen as "ham", grade A
-japones	ea7303d84beed1d7	2026-12-29	worker 1, without knowing the word	seen as "Japanese", grade B
+japones	1a13473860298553	2026-12-29	worker 1, without knowing the word	seen as "Japanese", grade B
 jarabe	0565f9164c443065	2026-12-29	worker 1, without knowing the word	seen as "syrup", grade A
 jardineria	91a2c7dade8a8884	2026-12-29	worker 1, without knowing the word	seen as "gardening", grade A
 jardinero	c0009a14746a9a31	2026-12-29	worker 1, without knowing the word	seen as "trim", grade B
@@ -2078,10 +2078,10 @@ jefe	f394c6dc6c57201b	2026-12-30	Claude	old beside new, new taken: a man in a wh
 jengibre	08163ee07b605c95	2026-12-29	worker 1, without knowing the word	seen as "ginger", grade A
 jeringa	a5a6ba4a48d8b45b	2026-12-29	worker 1, without knowing the word	seen as "syringe", grade A
 jicama	771f032dcd9ea659	2026-12-29	worker 1, without knowing the word	seen as "jicama", grade A
-jinete	77ed6aaff77e4155	2026-12-29	worker 1, without knowing the word	seen as "ride", grade B
+jinete	42d4d7a59db1bc3d	2026-12-29	worker 1, without knowing the word	seen as "ride", grade B
 jirafa	3fe2309897548bf8	2026-12-29	worker 1, without knowing the word	seen as "giraffe", grade A
 jitomate	9000a63d81f70c0b	2026-12-29	worker 1, without knowing the word	seen as "tomato", grade A
-joven	108014e713e93436	2026-12-29	worker 1, without knowing the word	seen as "young", grade B
+joven	99f4b2228b7b490a	2026-12-29	worker 1, without knowing the word	seen as "young", grade B
 joya	596cfe7bc1adf20d	2026-12-29	worker 1, without knowing the word	seen as "diamond", grade B
 joyeria	f0a3056a303df3eb	2026-12-29	worker 1, without knowing the word	seen as "jewelry", grade A
 jubilacion	aa22dab5af0edb80	2026-12-30	Claude	old beside new, new taken: the same old man twice, joined by a yellow arrow: left small and pale grey he works with a helmet and a hammer, right big and in full colour he rests in a deck chair under a parasol with a straw hat
@@ -2101,11 +2101,11 @@ julio	149b5cec34185c83	2026-12-29	worker 1, without knowing the word	seen as "ju
 junio	f4ca488e99c01b4e	2026-12-29	worker 1, without knowing the word	seen as "june", grade A
 juntar	ac527629bb0bd226	2026-12-29	worker 1, without knowing the word	seen as "center", grade B
 junto	c7d2e7cad6eb96d9	2026-12-29	worker 1, without knowing the word	seen as "friends", grade B (sheet saved again since, same painting: 0.49 of 255)
-junto a	5dc97c4d6dda45b8	2026-12-29	worker 1, without knowing the word	seen as "beside", grade A
+junto a	2dbc5e024a0f16c3	2026-12-29	worker 1, without knowing the word	seen as "beside", grade A
 jurado	d3bb90f416e7cea3	2026-12-29	worker 1, without knowing the word	seen as "jury", grade A
 juramento	51ebec5f2468c9ec	2026-12-29	worker 1, without knowing the word	seen as "oath", grade A
 jurar	f0dda407c4aede29	2026-12-29	worker 1, without knowing the word	seen as "oath", grade A
-justicia	d5af6fc7cd696a79	2026-12-29	worker 1, without knowing the word	seen as "justice", grade A
+justicia	6c9ca70c17f6bc50	2026-12-29	worker 1, without knowing the word	seen as "justice", grade A
 justo	484a93408d2e199a	2026-12-29	worker 1, without knowing the word	seen as "judge", grade B
 juventud	7ffe6dee4c1bec1d	2026-12-29	worker 1, without knowing the word	seen as "young", grade B
 juzgado	cc8289c523f72222	2026-12-29	worker 1, without knowing the word	seen as "court", grade A
@@ -2118,7 +2118,7 @@ koala	9d3fb387badf6ef7	2026-12-29	worker 1, without knowing the word	seen as "ko
 la abeja	425bce7f44e39553	2026-12-29	worker 1, without knowing the word	seen as "bee", grade A
 la aflicción	6e7a956e8a838ad0	2026-12-29	worker 1, without knowing the word	seen as "sad", grade B
 la alabanza	b3903b90f50399ce	2026-12-29	final review	shows its word; could be clearer: Family singing praise together facing heaven
-la araña	91ada51d3aa551e6	2026-12-29	worker 1, without knowing the word	seen as "spider", grade A
+la araña	587196b838902d9f	2026-12-29	worker 1, without knowing the word	seen as "spider", grade A
 la avaricia	128453722f8a9dcd	2026-12-29	worker 1, without knowing the word	seen as "greed", grade B
 la ayuda	7fb5f748e81df691	2026-12-29	worker 1, without knowing the word	seen as "help", grade A
 la bandera	9cbd170da3854cdf	2026-12-29	worker 1, without knowing the word	seen as "flag", grade A
@@ -2143,41 +2143,41 @@ la fe	b4e56cdeb54e9822	2026-12-29	worker 1, without knowing the word	seen as "pr
 la fidelidad	f2e14aece8e19b6a	2026-12-29	worker 1, without knowing the word	seen as "visit", grade B
 la flecha	8d04846cf20c5d2f	2026-12-29	worker 1, without knowing the word	seen as "arrow", grade A
 la fuente	f127a00d1bf3591d	2026-12-29	worker 1, without knowing the word	seen as "fountain", grade A
-la generosidad	17f517a4e0d49e5f	2026-12-29	worker 1, without knowing the word	seen as "share", grade B
+la generosidad	549cf98ad0fc68d2	2026-12-29	worker 1, without knowing the word	seen as "share", grade B
 la hierba	d078a313f3c496a4	2026-12-29	worker 1, without knowing the word	seen as "agave", grade B
 la hospitalidad	64830869600ec6ce	2026-12-29	worker 1, without knowing the word	seen as "family", grade B
 la humildad	c09497bc064acec7	2026-12-29	worker 1, without knowing the word	seen as "wash-feet", grade B
 la ley	3622a8ef355b4290	2026-12-29	worker 1, without knowing the word	seen as "law", grade B
 la limosna	fe2b8b03987fbb63	2026-12-29	worker 1, without knowing the word	seen as "beg", grade B
 la llave	f4550f205565789e	2026-12-29	worker 1, without knowing the word	seen as "key", grade A
-la lámpara	705e3386d662934b	2026-12-29	worker 1, without knowing the word	seen as "lamp", grade A
+la lámpara	091d391121e70754	2026-12-29	worker 1, without knowing the word	seen as "lamp", grade A
 la maleta	61ce12680f3939b2	2026-12-29	worker 1, without knowing the word	seen as "suitcase", grade A
 la manzana	bde90b60f09e6126	2026-12-29	worker 1, without knowing the word	seen as "apple", grade A
 la mariposa	2c70484b099f690c	2026-12-29	worker 1, without knowing the word	seen as "butterfly", grade A
 la misericordia	7a36b69325dc7d37	2026-12-29	worker 1, without knowing the word	seen as "help", grade B
-la máscara	d35e6d5420c23194	2026-12-29	worker 1, without knowing the word	seen as "mask", grade A
+la máscara	8f38195ca32c2610	2026-12-29	worker 1, without knowing the word	seen as "mask", grade A
 la niebla	231fbdb3d4a0b3d6	2026-12-29	worker 1, without knowing the word	seen as "fog", grade A
-la nube	3904edca81f00c57	2026-12-29	worker 1, without knowing the word	seen as "cloud", grade A
+la nube	2758d5876369a4e4	2026-12-29	worker 1, without knowing the word	seen as "cloud", grade A
 la ofrenda	43c456b7bf25cdc6	2026-12-29	worker 1, without knowing the word	seen as "donate", grade B
 la paciencia	5fa98cb70440c9a3	2026-12-29	worker 1, without knowing the word	seen as "wait", grade B
 la peregrinación	eeedf2fff3f29e6f	2026-12-29	worker 1, without knowing the word	seen as "pilgrims", grade B
 la posada	b399a4dbc08f4900	2026-12-29	worker 1, without knowing the word	seen as "inn", grade B
 la promesa	bbd2a7cf7f523d57	2026-12-29	worker 1, without knowing the word	seen as "promise", grade B (sheet saved again since, same painting: 0.29 of 255)
 la salvación	e4d50db43c28f2d5	2026-12-29	worker 1, without knowing the word	seen as "rescue", grade B
-la senda	08c4a7fe902f53de	2026-12-29	worker 1, without knowing the word	seen as "forest", grade B
+la senda	b787d4f299523727	2026-12-29	worker 1, without knowing the word	seen as "forest", grade B
 la sequía	5e4cfd1a4bd0700c	2026-12-29	worker 1, without knowing the word	seen as "drought", grade A
 la serenidad	e9bbcb66947d98c5	2026-12-30	Claude	old beside new, new taken: the girl lies relaxed in a hammock between two trees at a perfectly smooth lake, eyes closed, a gentle smile, a small bird sleeps on her knee
 la soberbia	2a2485b5f136d972	2026-12-30	Claude	old beside new, new taken: a man with a golden medal stands on a high pedestal with his chin up and closed eyes and turns away two smaller people below with a flat hand, they look sad
 la talla	266fc10500832cb1	2026-12-29	worker 1, without knowing the word	seen as "sizes", grade B
-la tentación	8598d11ec3a3295c	2026-12-29	worker 1, without knowing the word	seen as "tempt", grade A
+la tentación	4f63c3e8786e5307	2026-12-29	worker 1, without knowing the word	seen as "tempt", grade A
 la ternura	b0f59735df5a0d2d	2026-12-29	worker 1, without knowing the word	seen as "lick", grade B
 la traición	354340dea58c0736	2026-12-29	worker 1, without knowing the word	seen as "deal", grade B
 la tristeza	3bd2194819a383d2	2026-12-29	worker 1, without knowing the word	seen as "depressed", grade B
 la túnica	6b72ea5ad44e54da	2026-12-29	worker 1, without knowing the word	seen as "robe", grade A
 la vela	5dcac6053b3ddcf2	2026-12-29	worker 1, without knowing the word	seen as "candle", grade A
-la venda	9488ea975ef36dac	2026-12-29	worker 1, without knowing the word	seen as "bandage", grade A
+la venda	64d966a8fa5ab2eb	2026-12-29	worker 1, without knowing the word	seen as "bandage", grade A
 la zanahoria	82ac8a389d4f63e4	2026-12-29	worker 1, without knowing the word	seen as "carrot", grade A
-laberinto	bd648feab85812b5	2026-12-29	worker 1, without knowing the word	seen as "maze", grade A
+laberinto	1ae419cf6c2c6e5a	2026-12-29	worker 1, without knowing the word	seen as "maze", grade A
 labio	da07c485a0d1da2c	2026-12-29	worker 1, without knowing the word	seen as "smile", grade B
 labor	e2f7a7e9d3d442b5	2026-12-29	worker 1, without knowing the word	seen as "jobs", grade B
 laboratorio	290ebf563ff89021	2026-12-29	worker 1, without knowing the word	seen as "lab", grade A
@@ -2207,10 +2207,10 @@ larva	e73c69d5e26d7091	2026-12-29	worker 1, without knowing the word	seen as "gr
 las joyas	c78f8637f8af8e6c	2026-12-29	worker 1, without knowing the word	seen as "treasure", grade B (sheet saved again since, same painting: 0.73 of 255)
 lata	f83c8db44db2ce76	2026-12-29	worker 1, without knowing the word	seen as "can", grade A
 lateral	750cb4f676b37efd	2026-12-29	worker 1, without knowing the word	seen as "right", grade B
-latin	e7e31b319e4a4305	2026-12-29	final review	shows its word; could be clearer: Replace SPQR with a contextual Latin lesson and paired translation
+latin	9fb6cf8db7975eba	2026-12-31	Claude	a Roman in a toga with a laurel wreath holds a scroll that says ROMA, behind him the Colosseum: the language of old Rome
 laurel	63c0b715d52b7b15	2026-12-29	worker 1, without knowing the word	seen as "laurel", grade A
 lava	66a31826f273fcfd	2026-12-29	worker 1, without knowing the word	seen as "lava", grade A
-lavabo	f98d99d3151d2eca	2026-12-29	worker 1, without knowing the word	seen as "sink", grade A
+lavabo	69c67147f8f742d7	2026-12-29	worker 1, without knowing the word	seen as "sink", grade A
 lavadero	8fa5a13270fe9985	2026-12-29	worker 1, without knowing the word	seen as "wash", grade B
 lavadora	5cd4579994bd3827	2026-12-29	worker 1, without knowing the word	seen as "washer", grade A
 lavanderia	c9f0db4d79bc1085	2026-12-29	worker 1, without knowing the word	seen as "laundry", grade B
@@ -2224,7 +2224,7 @@ leche	33cd2bec45bc7144	2026-12-29	worker 1, without knowing the word	seen as "mi
 lechuga	ab70e7d02bd400a0	2026-12-29	worker 1, without knowing the word	seen as "lettuce", grade A
 lector	fcdb9594cfd37f99	2026-12-29	worker 1, without knowing the word	seen as "read", grade B
 lectura	e19fec0dbdff4687	2026-12-29	worker 1, without knowing the word	seen as "read", grade A
-lee	e06ccc1e9ba5c940	2026-12-29	worker 1, without knowing the word	seen as "read", grade B
+lee	77c2fea670fb888b	2026-12-29	worker 1, without knowing the word	seen as "read", grade B
 leer	308e5008cb525f5c	2026-12-29	worker 1, without knowing the word	seen as "read", grade A
 legal	10664fc91903988e	2026-12-29	worker 1, without knowing the word	seen as "justice", grade B
 legumbre	d1f57411bb770481	2026-12-29	worker 1, without knowing the word	seen as "beans", grade A (sheet saved again since, same painting: 0.49 of 255)
@@ -2232,9 +2232,9 @@ lejano	5774c9828b6cff40	2026-12-29	worker 1, without knowing the word	seen as "d
 lejos	fcdad7b74223f46a	2026-12-29	worker 1, without knowing the word	seen as "distance", grade B
 lenador	16c5b7bfc64249d5	2026-12-29	worker 1, without knowing the word	seen as "lumberjack", grade A
 lengua	af7739f0da64acb3	2026-12-29	worker 1, without knowing the word	seen as "tongue", grade A
-lenguaje	85bbb661e5aed558	2026-12-29	worker 1, without knowing the word	seen as "languages", grade B
-lente	164118b0f58ccef4	2026-12-29	worker 1, without knowing the word	seen as "lens", grade A
-lenteja	8030f748f3c916a5	2026-12-29	worker 1, without knowing the word	seen as "lentils", grade A
+lenguaje	b206a6ef7be70a61	2026-12-29	worker 1, without knowing the word	seen as "languages", grade B
+lente	b7c934a86bb407b9	2026-12-29	worker 1, without knowing the word	seen as "lens", grade A
+lenteja	98d4df6889c6d783	2026-12-29	worker 1, without knowing the word	seen as "lentils", grade A
 lentes	e320fa6ed687e0c1	2026-12-29	worker 1, without knowing the word	seen as "glasses", grade A
 lento	2c857da35e5ab5b1	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 leopardo	0b9b4b77dccee89e	2026-12-29	worker 1, without knowing the word	seen as "leopard", grade A
@@ -2256,13 +2256,13 @@ licuadora	eec98ca5709a5012	2026-12-29	worker 1, without knowing the word	seen as
 lider	36f72b0f4295dc4a	2026-12-29	worker 1, without knowing the word	seen as "lead", grade B
 liderar	452eeae66db0da13	2026-12-29	worker 1, without knowing the word	seen as "lead", grade B
 liebre	cd636ac98978d115	2026-12-29	worker 1, without knowing the word	seen as "rabbit", grade B
-lienzo	f0630ff26d4c46c8	2026-12-29	worker 1, without knowing the word	seen as "easel", grade B
+lienzo	9547b25f408a4f9a	2026-12-29	worker 1, without knowing the word	seen as "easel", grade B
 liga	15fe426da463f589	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 ligamento	e392d854c1c0e099	2026-12-29	final review	red band between two bones, arrow on it
 ligero	036d866f824e2016	2026-12-29	worker 1, without knowing the word	seen as "light", grade A
 lila	6ff6d57d656a0fd0	2026-12-29	worker 1, without knowing the word	seen as "lilac", grade A
 limon	09a702581bd2064e	2026-12-29	worker 1, without knowing the word	seen as "lemon", grade B
-limonada	c34d897a5fab0372	2026-12-29	worker 1, without knowing the word	seen as "lemonade", grade A
+limonada	e49641e2e95a96ce	2026-12-29	worker 1, without knowing the word	seen as "lemonade", grade A
 limpia	9b6eaddff05cade3	2026-12-29	worker 1, without knowing the word	seen as "clean", grade B
 limpiador	c0fc292e1d5f2bef	2026-12-29	worker 1, without knowing the word	seen as "clean", grade B
 limpiar	7a0779fc6399f046	2026-12-29	worker 1, without knowing the word	seen as "clean", grade A
@@ -2289,7 +2289,7 @@ llamar	d858bfb38c789edb	2026-12-29	worker 1, without knowing the word	seen as "p
 llamó	34e54feb7787805a	2026-12-29	worker 1, without knowing the word	seen as "phone", grade B
 llano	3cd4323a52b30d81	2026-12-30	Claude	old beside new, new taken: the wide flat grass land of llanura
 llanta	0a6ef0d1e663b91f	2026-12-29	worker 1, without knowing the word	seen as "tire", grade A
-llanto	b735954be0887b2b	2026-12-29	worker 1, without knowing the word	seen as "cry", grade A
+llanto	b9615253b2fd8846	2026-12-29	worker 1, without knowing the word	seen as "cry", grade A
 llanura	e658118dbc418754	2026-12-29	worker 1, without knowing the word	seen as "savanna", grade A
 llegada	164dd9df60715087	2026-12-29	worker 1, without knowing the word	seen as "meet", grade B
 llegar	6c525d1d8a93ace1	2026-12-29	worker 1, without knowing the word	seen as "here", grade B
@@ -2317,10 +2317,10 @@ longitud	c5fb165174007bd5	2026-12-29	worker 1, without knowing the word	seen as 
 loro	3b26c30497cae5be	2026-12-29	worker 1, without knowing the word	seen as "parrot", grade A
 los celos	76c5f53da201c8f7	2026-12-29	worker 1, without knowing the word	seen as "jealous", grade A
 los zapatos	a3dbaa76a46c1170	2026-12-29	worker 1, without knowing the word	seen as "shoes", grade A
-loteria	92aba19b3d83e814	2026-12-29	worker 1, without knowing the word	seen as "lottery", grade B
+loteria	949da4ff7f71633b	2026-12-29	worker 1, without knowing the word	seen as "lottery", grade B
 lucha	f996e43af2cba454	2026-12-29	worker 1, without knowing the word	seen as "tooth", grade B
 luchador	eb93199d363b6004	2026-12-29	worker 1, without knowing the word	seen as "wrestler", grade B
-luchar	830f57e81c497e9c	2026-12-29	worker 1, without knowing the word	seen as "wrestle", grade A
+luchar	e3bceebe3552ab6c	2026-12-29	worker 1, without knowing the word	seen as "wrestle", grade A
 luciernaga	95761df7f61f5a0b	2026-12-29	worker 1, without knowing the word	seen as "firefly", grade A
 luego	85b15e37f6fcde3b	2026-12-29	final review	shows its word; could be clearer: Ordered sequence caterpillar then chrysalis then highlighted butterfly
 lujo	12b88ddd7c954b65	2026-12-30	Claude	old beside new, new taken: a golden sofa with red cushions on a thick red carpet under a big sparkling crystal chandelier, a servant with white gloves brings a silver tray
@@ -2333,7 +2333,7 @@ maceta	477c23e7c69e3feb	2026-12-29	worker 1, without knowing the word	seen as "p
 machete	b8f69b7752022bbb	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A
 macho	40ed457888f0cb25	2026-12-29	worker 1, without knowing the word	seen as "lion", grade B
 madera	5b7212c8a2f46b17	2026-12-29	worker 1, without knowing the word	seen as "boards", grade B
-madre	122275662f5ba404	2026-12-29	worker 1, without knowing the word	seen as "mother", grade A
+madre	e7a6e2edb8c201be	2026-12-29	worker 1, without knowing the word	seen as "mother", grade A
 madriguera	8780539b3aba296c	2026-12-29	worker 1, without knowing the word	seen as "burrow", grade A
 madrugada	60aa9b7fa8b329b3	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 madurez	919b7da4ee843226	2026-12-30	Claude	old beside new, new taken: three tomatoes in a row on one green stem: a small green one, a middle orange one, a big shining red one, a yellow arrow touches the red one
@@ -2343,7 +2343,7 @@ magia	47bf7d52dff2b89f	2026-12-29	worker 1, without knowing the word	seen as "ma
 magistrado	4107958b630416c4	2026-12-29	worker 1, without knowing the word	seen as "judge", grade A
 mago	dbacc9d36acfdb7b	2026-12-29	worker 1, without knowing the word	seen as "wizard", grade B
 maguey	af7e0043edaf87c1	2026-12-29	worker 1, without knowing the word	seen as "agave", grade A
-mal	1218164817e80a2c	2026-12-29	worker 1, without knowing the word	seen as "wrong", grade B
+mal	d37888244704d366	2026-12-29	worker 1, without knowing the word	seen as "wrong", grade B
 malabarista	ade51cfb24404018	2026-12-29	worker 1, without knowing the word	seen as "juggle", grade B
 maletin	f8c66f49e0ab9c7c	2026-12-29	worker 1, without knowing the word	seen as "briefcase", grade A
 malo	4e91435700e46f52	2026-12-29	worker 1, without knowing the word	seen as "dislike", grade B
@@ -2352,8 +2352,8 @@ mama	22aee8f11c55bd6b	2026-12-29	worker 1, without knowing the word	seen as "kis
 mamey	b81f9ff342db7903	2026-12-29	worker 1, without knowing the word	seen as "mamey", grade A
 manada	a33ec43edf26f8f5	2026-12-29	worker 1, without knowing the word	seen as "elephants", grade B
 manantial	b104f8d299effd4e	2026-12-29	final review	water coming out of the ground, no stain
-mancha	eccc6cc48379d138	2026-12-29	worker 1, without knowing the word	seen as "stain", grade A
-manchar	3d3dd015cf68b7fc	2026-12-29	worker 1, without knowing the word	seen as "stain", grade A
+mancha	ec1c0faf7badfdd5	2026-12-29	worker 1, without knowing the word	seen as "stain", grade A
+manchar	fc430e317bc0c808	2026-12-29	worker 1, without knowing the word	seen as "stain", grade A
 mandarina	33e14d9bb2160403	2026-12-29	final review	shows its word; could be clearer: Small flattened mandarin with loose peel and segments beside orange
 mandibula	58bd3eaa48f6747a	2026-12-29	worker 1, without knowing the word	seen as "jaw", grade A
 mandil	de1e4ddcfe880aa0	2026-12-29	worker 1, without knowing the word	seen as "apron", grade A
@@ -2387,7 +2387,7 @@ marear	6b44657ea8c68d0e	2026-12-29	worker 1, without knowing the word	seen as "d
 mareo	7c6fc8c6446c9cc8	2026-12-29	worker 1, without knowing the word	seen as "dizzy", grade A
 marfil	bae88bc29ffbc267	2026-12-29	worker 1, without knowing the word	seen as "tusks", grade B
 margarita	d5b9025c71479e80	2026-12-29	worker 1, without knowing the word	seen as "butterfly", grade B
-mariachi	5a63dbc888b8e7f5	2026-12-29	worker 1, without knowing the word	seen as "mariachi", grade A
+mariachi	f8c84deabefb6b84	2026-12-29	worker 1, without knowing the word	seen as "mariachi", grade A
 marido	9d038a332691b252	2026-12-29	final review	shows its word; could be clearer: Groom wearing wedding ring with spouse and ceremony
 marimba	5d8604f7d788a863	2026-12-29	worker 1, without knowing the word	seen as "marimba", grade A
 marina	924cbe58a595f18c	2026-12-29	worker 1, without knowing the word	seen as "sailors", grade B
@@ -2407,9 +2407,9 @@ mascota	94335de00abf0568	2026-12-29	worker 1, without knowing the word	seen as "
 masticar	68ff3494bd69f344	2026-12-29	worker 1, without knowing the word	seen as "chew", grade A
 matar	ab5477bffb3262dc	2026-12-29	worker 1, without knowing the word	seen as "swat", grade B
 material	2ca0b460a1c51462	2026-12-29	worker 1, without knowing the word	seen as "materials", grade B
-matricula	7c16fafb7450a2ac	2026-12-29	worker 1, without knowing the word	seen as "registration", grade B
+matricula	83478d0cd3cc0ca0	2026-12-29	worker 1, without knowing the word	seen as "registration", grade B
 matrimonio	03008df9a3ca4999	2026-12-29	worker 1, without knowing the word	seen as "marry", grade A
-maximo	9106592704faf123	2026-12-29	worker 1, without knowing the word	seen as "rise", grade B
+maximo	39b0965bd484264b	2026-12-29	worker 1, without knowing the word	seen as "rise", grade B
 mayo	7dfb72ecae232edc	2026-12-29	worker 1, without knowing the word	seen as "may", grade A
 mayonesa	e8ddae92dc0ef634	2026-12-29	worker 1, without knowing the word	seen as "mayonnaise", grade A
 mayor	305e9ac13792942a	2026-12-29	worker 1, without knowing the word	seen as "older", grade B
@@ -2437,9 +2437,9 @@ mecer	f5dce7f9ff43d1f5	2026-12-29	worker 1, without knowing the word	seen as "ro
 medalla	45fc7e3e3ecd1758	2026-12-29	worker 1, without knowing the word	seen as "medal", grade A
 mediano	5352fa6f873632fb	2026-12-29	worker 1, without knowing the word	seen as "middle", grade A
 medicacion	1a93e42fda6fbb2c	2026-12-30	Claude	old beside new, new taken: a brown medicine bottle with a dropper lid, a spoon full of red syrup and a silver strip of white pills, close together and big
-medicamento	54645a40189d55f9	2026-12-29	worker 1, without knowing the word	seen as "medicine", grade A
+medicamento	aa3bd41983e301c0	2026-12-29	worker 1, without knowing the word	seen as "medicine", grade A
 medicina	431626a967f97899	2026-12-29	worker 1, without knowing the word	seen as "medicine", grade A
-medicion	271cfc55f1aaa732	2026-12-29	worker 1, without knowing the word	seen as "measure", grade A
+medicion	87efeffe27309ccf	2026-12-29	worker 1, without knowing the word	seen as "measure", grade A
 medida	899da8d791e3fb78	2026-12-29	worker 1, without knowing the word	seen as "measure", grade A
 medio	0b94f91c9a3245b6	2026-12-29	worker 1, without knowing the word	seen as "half", grade A
 mediodia	50fbf4a8a89eef87	2026-12-29	worker 1, without knowing the word	seen as "noon", grade A
@@ -2453,7 +2453,7 @@ melon	456394037184ccc5	2026-12-29	worker 1, without knowing the word	seen as "me
 mendigo	33b6f88d40219862	2026-12-29	worker 1, without knowing the word	seen as "beg", grade A
 menor	530312a7b4284e62	2026-12-29	worker 1, without knowing the word	seen as "small", grade B
 menos	2a55039de000f4ff	2026-12-29	worker 1, without knowing the word	seen as "subtract", grade A
-mensaje	0c1c19f7b2882848	2026-12-29	worker 1, without knowing the word	seen as "love-letter", grade B
+mensaje	b56f6c44ac395141	2026-12-29	worker 1, without knowing the word	seen as "love-letter", grade B
 menta	0f5851c010292d0e	2026-12-29	worker 1, without knowing the word	seen as "mint-tea", grade B
 mente	a7a6806fe6056ea4	2026-12-29	worker 1, without knowing the word	seen as "mind", grade A
 mentir	d0c97072fb195b04	2026-12-29	worker 1, without knowing the word	seen as "lie", grade A
@@ -2490,7 +2490,7 @@ microscopio	298c0b147afd590e	2026-12-29	worker 1, without knowing the word	seen 
 miel	ab8c93d3949dd22d	2026-12-29	worker 1, without knowing the word	seen as "honey", grade A
 miga	c9a3e66a97350fe7	2026-12-29	worker 1, without knowing the word	seen as "crumbs", grade B
 mijo	02a05234ef1100ce	2026-12-29	worker 1, without knowing the word	seen as "millet", grade A
-mil	899d360228573616	2026-12-29	worker 1, without knowing the word	seen as "thousand", grade A
+mil	36aecd64ff238fca	2026-12-29	worker 1, without knowing the word	seen as "thousand", grade A
 milagro	9b94940465e3a7f3	2026-12-29	worker 1, without knowing the word	seen as "Jesus", grade B
 millon	179396620dc65c8d	2026-12-29	worker 1, without knowing the word	seen as "million", grade A
 millonario	5240755687e2783d	2026-12-29	worker 1, without knowing the word	seen as "rich", grade B
@@ -2514,7 +2514,7 @@ mochila	a7706b28925633a8	2026-12-29	worker 1, without knowing the word	seen as "
 moco	d9eaa01aceb4d950	2026-12-29	worker 1, without knowing the word	seen as "cold", grade B
 moda	1c2839816800ee61	2026-12-29	worker 1, without knowing the word	seen as "famous", grade B
 modelar	5b421de777edb296	2026-12-29	worker 1, without knowing the word	seen as "sculpt", grade A
-modelo	65756c12e265d45a	2026-12-29	worker 1, without knowing the word	seen as "ship-in-bottle", grade B
+modelo	f0dd157958c62e7d	2026-12-29	worker 1, without knowing the word	seen as "ship-in-bottle", grade B
 modem	64a0299b152d95be	2026-12-29	worker 1, without knowing the word	seen as "internet", grade B
 moderno	ddf26f6427bd6922	2026-12-29	worker 1, without knowing the word	seen as "upgrade", grade B
 modesto	2b8b2ebc09a1178d	2026-12-29	final review	girl with a medal, eyes down, hand: please do not clap
@@ -2533,7 +2533,7 @@ molusco	cf9a37af06c63f81	2026-12-29	worker 1, without knowing the word	seen as "
 momia	9796a8f827132d70	2026-12-29	worker 1, without knowing the word	seen as "mummy", grade A
 monarca	88e6026cc4d1a58d	2026-12-29	worker 1, without knowing the word	seen as "king", grade A
 monarquia	11c4409e2d1fae69	2026-12-29	worker 1, without knowing the word	seen as "royalty", grade B
-monasterio	22f44f3a818da87e	2026-12-29	worker 1, without knowing the word	seen as "monastery", grade B
+monasterio	c56c225d88d62cb9	2026-12-29	worker 1, without knowing the word	seen as "monastery", grade B
 moneda	4c7f12ed593c624f	2026-12-29	worker 1, without knowing the word	seen as "coin", grade A
 monedero	6ccd46bfb5ec5950	2026-12-29	worker 1, without knowing the word	seen as "wallet", grade A
 monitor	3146e7181eb5ace5	2026-12-29	worker 1, without knowing the word	seen as "monitor", grade A
@@ -2570,14 +2570,14 @@ movimiento	1ce38aac33ec8ca6	2026-12-29	worker 1, without knowing the word	seen a
 mozo	b439ec7b6450298f	2026-12-29	worker 1, without knowing the word	seen as "porter", grade A
 muchacha	2e0adc35d636a22f	2026-12-29	worker 1, without knowing the word	seen as "schoolgirl", grade B
 muchacho	5a8204d0f6f66f93	2026-12-29	worker 1, without knowing the word	seen as "wave", grade B
-muchas gracias	c642f831f2135585	2026-12-30	Claude	old beside new, new taken: the girl hugs a big wrapped present, eyes closed with joy, and three big red hearts fly from her to the smiling grandmother with open hands beside her
+muchas gracias	f474837f719ac27a	2026-12-30	Claude	old beside new, new taken: the girl hugs a big wrapped present, eyes closed with joy, and three big red hearts fly from her to the smiling grandmother with open hands beside her
 muchedumbre	d73f7c2ae0a53d4c	2026-12-29	worker 1, without knowing the word	seen as "crowd", grade A
-muchisimo	b614ee17d5de1dd6	2026-12-29	worker 1, without knowing the word	seen as "rich", grade B
+muchisimo	91a6106b53924a54	2026-12-29	worker 1, without knowing the word	seen as "rich", grade B
 mucho	b1a536984e922a04	2026-12-29	worker 1, without knowing the word	seen as "rich", grade B
 mucho gusto	f74b9b56d2f98f50	2026-12-29	worker 1, without knowing the word	seen as "handshake", grade B
 mudar	841493619cab9529	2026-12-29	worker 1, without knowing the word	seen as "move", grade A
 mudo	385d80bc7f97152a	2026-12-29	final review	girl signs with her hands, speech crossed out
-mueble	6183d6ffd5619bc8	2026-12-29	worker 1, without knowing the word	seen as "furniture", grade B
+mueble	f2ea0350e76c6449	2026-12-29	worker 1, without knowing the word	seen as "furniture", grade B
 muela	8966eef8c62ddaa7	2026-12-29	worker 1, without knowing the word	seen as "one", grade B
 muelle	fe362c4a7edafb3f	2026-12-29	worker 1, without knowing the word	seen as "dock", grade A
 muerta	7d3f3deaf1264d40	2026-12-29	worker 1, without knowing the word	seen as "wilt", grade B
@@ -2642,7 +2642,7 @@ nieve	ab938b510462409d	2026-12-29	worker 1, without knowing the word	seen as "sn
 nina	20fcd42d4b1ee5c3	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
 ninez	9fd9d4c44b6153c5	2026-12-29	worker 1, without knowing the word	seen as "play", grade B
 nino	c60fd165238ffdfa	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
-nivel	990d8b2789a73ca3	2026-12-29	final review	shows its word; could be clearer: Flat terraces numbered by height with one highlighted
+nivel	5fce27c9b6b5ed0f	2026-12-31	Claude	the map of a video game with three round buttons, the boy stands on the shining 2, 1 is ticked, 3 is locked
 no	36511095b25cc280	2026-12-29	worker 1, without knowing the word	seen as "refuse", grade A
 noche	08ccc673d587e5c3	2026-12-29	worker 1, without knowing the word	seen as "night", grade A (sheet saved again since, same painting: 0.43 of 255)
 nochebuena	3a43ab3ad69d240a	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
@@ -2651,7 +2651,7 @@ nogal	e54bf937cef74fc6	2026-12-29	worker 1, without knowing the word	seen as "wa
 nomada	6f0f39d7f2a3ecc8	2026-12-29	worker 1, without knowing the word	seen as "desert", grade B
 nombre	88b7791319540647	2026-12-29	worker 1, without knowing the word	seen as "name", grade A
 nopal	7625216305089422	2026-12-29	worker 1, without knowing the word	seen as "cactus", grade A
-nordeste	d2c29f2918c709b8	2026-12-29	worker 1, without knowing the word	seen as "northeast", grade B
+nordeste	d09e6758e327b3ca	2026-12-29	worker 1, without knowing the word	seen as "northeast", grade B
 noreste	fdb8fc248b621e88	2026-12-29	worker 1, without knowing the word	seen as "northeast", grade B
 noroeste	f805bf096deba59d	2026-12-29	worker 1, without knowing the word	seen as "northwest", grade A
 norte	da713d063eb12971	2026-12-29	worker 1, without knowing the word	seen as "north", grade A
@@ -2687,7 +2687,7 @@ obediente	b0191e020278c165	2026-12-29	worker 1, without knowing the word	seen as
 obelisco	0078c841479ed630	2026-12-29	worker 1, without knowing the word	seen as "monument", grade A
 obispo	14edb61d69a99f48	2026-12-29	worker 1, without knowing the word	seen as "bishop", grade A
 objeto	13b118cf4ecc9a05	2026-12-29	final review	shows its word; could be clearer: One isolated tangible object on otherwise empty tabletop
-obra	163a8dc38c8e2290	2026-12-29	worker 1, without knowing the word	seen as "construction", grade A
+obra	90928f5f4b6046af	2026-12-29	worker 1, without knowing the word	seen as "construction", grade A
 obrero	383e0651f80e6227	2026-12-29	worker 1, without knowing the word	seen as "worker", grade A
 observador	4110fe9a9417999b	2026-12-29	worker 1, without knowing the word	seen as "observe", grade B
 observatorio	b5d9bf4c1a093cf0	2026-12-29	worker 1, without knowing the word	seen as "observatory", grade A
@@ -2700,7 +2700,7 @@ octubre	df76489373a45ca6	2026-12-29	worker 1, without knowing the word	seen as "
 odiar	e8d6c0865359b3a6	2026-12-29	worker 1, without knowing the word	seen as "refuse", grade B
 odio	a462e60d06d011b5	2026-12-29	worker 1, without knowing the word	seen as "refuse", grade B
 oeste	325733de94da13d5	2026-12-29	worker 1, without knowing the word	seen as "west", grade A
-oferta	6e0940d42202483b	2026-12-29	worker 1, without knowing the word	seen as "sale", grade A
+oferta	e6c94176d39413f4	2026-12-29	worker 1, without knowing the word	seen as "sale", grade A
 oficina	944e2d4642b1d618	2026-12-29	worker 1, without knowing the word	seen as "office", grade A
 ofrecer	ab84ffe814320d7d	2026-12-29	worker 1, without knowing the word	seen as "refuse", grade B
 oido	380469d8459f4359	2026-12-29	worker 1, without knowing the word	seen as "ear", grade A
@@ -2754,7 +2754,7 @@ oxigeno	3f1e3ef1af571a20	2026-12-29	worker 1, without knowing the word	seen as "
 paciente	34d26b5cb6a96650	2026-12-30	Claude	old beside new, new taken: the girl sits calm and smiling on a bench with her hands on her knees under a big white clock, beside her a pale grey boy stamps his foot impatiently
 padecer	52713a4c66791b08	2026-12-29	worker 1, without knowing the word	seen as "sick", grade B
 padre	d291d8aebaec1a23	2026-12-29	worker 1, without knowing the word	seen as "dad", grade A
-paella	912c7d16e0c8271d	2026-12-29	worker 1, without knowing the word	seen as "paella", grade A
+paella	c5eb5cde69b3253e	2026-12-29	worker 1, without knowing the word	seen as "paella", grade A
 paga	642924967c8a2c20	2026-12-29	Claude	man gives a worker a bag of money, calendar above
 pagar	1fc46fddb6e00788	2026-12-29	worker 1, without knowing the word	seen as "pay", grade A (sheet saved again since, same painting: 0.36 of 255)
 pagina	dc46221acd8d3200	2026-12-29	worker 1, without knowing the word	seen as "read", grade B
@@ -2777,7 +2777,7 @@ palomitas	eecc07baebb55faa	2026-12-29	worker 1, without knowing the word	seen as
 pan	9d5fcaab377371e2	2026-12-29	worker 1, without knowing the word	seen as "bread", grade A
 panaderia	f391f5c13535958d	2026-12-29	worker 1, without knowing the word	seen as "bakery", grade A
 panadero	ea817395896eb58d	2026-12-29	worker 1, without knowing the word	seen as "baker", grade A
-panal	4c9d0b65e26ed336	2026-12-29	worker 1, without knowing the word	seen as "diaper", grade A
+panal	3d2426cb067dedac	2026-12-29	worker 1, without knowing the word	seen as "diaper", grade A
 panal_2	480f94c0129d9ce1	2026-12-29	worker 1, without knowing the word	seen as "honey", grade B
 pancreas	da1245072a92c19c	2026-12-29	worker 1, without knowing the word	seen as "pancreas", grade A
 panda	f18e67e5d210ae7e	2026-12-29	worker 1, without knowing the word	seen as "panda", grade A
@@ -2823,7 +2823,7 @@ parrilla	5b2ca64eb198f4fc	2026-12-29	worker 1, without knowing the word	seen as 
 parte	aaeff33ce73777d4	2026-12-29	worker 1, without knowing the word	seen as "slice", grade A
 partida	dcfaacb528ede90d	2026-12-29	worker 1, without knowing the word	seen as "exit", grade B
 partir	89353c3f5d7b4dee	2026-12-29	worker 1, without knowing the word	seen as "passengers", grade B
-partitura	9786951e1be6dc12	2026-12-29	worker 1, without knowing the word	seen as "notes", grade A
+partitura	183fa5ec9a4f409b	2026-12-29	worker 1, without knowing the word	seen as "notes", grade A
 pasada	fcc151a6589b8845	2026-12-30	Claude	old beside new, new taken: the boy stands on the right and looks back, a big curved yellow arrow goes from him back to the left to an old brown faded photograph with a white border that shows himself as a baby
 pasado	d482893549345e9a	2026-12-30	Claude	old beside new, new taken: the boy stands on the right and looks back, a big curved yellow arrow goes from him back to the left to an old brown faded photograph with a white border that shows himself as a baby
 pasaje	4a5691280b7d1103	2026-12-29	worker 1, without knowing the word	seen as "pay", grade B
@@ -2834,7 +2834,7 @@ pasear	cbea6d6333e2a97d	2026-12-29	worker 1, without knowing the word	seen as "w
 paseo	f21ab2d1a7cf50d3	2026-12-29	worker 1, without knowing the word	seen as "family", grade B
 pasillo	0434c3fc54f3c806	2026-12-29	worker 1, without knowing the word	seen as "hallway", grade A
 paso	06ec027e14542c9a	2026-12-29	worker 1, without knowing the word	seen as "footprint", grade B
-paso a paso	4eee09c829227341	2026-12-29	worker 1, without knowing the word	seen as "ascend", grade B
+paso a paso	82c13e6dfc0f0b0d	2026-12-29	worker 1, without knowing the word	seen as "ascend", grade B
 pasta	2b46cf95e52a14a2	2026-12-29	worker 1, without knowing the word	seen as "spaghetti", grade A
 pastel	edb6fda7b437fc2f	2026-12-29	worker 1, without knowing the word	seen as "birthday", grade A
 pastilla	bb5ef324740d31ab	2026-12-29	worker 1, without knowing the word	seen as "pill", grade A
@@ -2909,14 +2909,14 @@ peregrino	e0aeedfc35c0cdcf	2026-12-29	worker 1, without knowing the word	seen as
 perejil	815130901691c10f	2026-12-29	worker 1, without knowing the word	seen as "cilantro", grade B
 perezoso	30c5df23067415b2	2026-12-29	worker 1, without knowing the word	seen as "sloth", grade A
 perfecto	a4e4b4243c388a6c	2026-12-29	worker 1, without knowing the word	seen as "medal", grade B
-perfil	fc2b8f1af5b8a657	2026-12-29	worker 1, without knowing the word	seen as "profile", grade A
+perfil	75a0259b94c3b7a1	2026-12-29	worker 1, without knowing the word	seen as "profile", grade A
 perfume	c92dd5d85d09ba1e	2026-12-29	worker 1, without knowing the word	seen as "perfume", grade A
 pergamino	b0f3dbc66f82bf1f	2026-12-29	worker 1, without knowing the word	seen as "scroll", grade A
 perico	e7df05b071b65822	2026-12-29	worker 1, without knowing the word	seen as "parakeet", grade A
 periodico	93f61cc4e53c4c4a	2026-12-29	worker 1, without knowing the word	seen as "newspaper", grade A
 periodista	f82548b9bc7512bc	2026-12-29	worker 1, without knowing the word	seen as "interview", grade B
 perla	0245eb45921cc24a	2026-12-29	worker 1, without knowing the word	seen as "pearl", grade A
-permiso	f7d9cb7be8d98d7b	2026-12-29	worker 1, without knowing the word	seen as "agreement", grade B
+permiso	823057fdcdaa81bb	2026-12-29	worker 1, without knowing the word	seen as "agreement", grade B
 perro	29cfbee8595797ae	2026-12-29	worker 1, without knowing the word	seen as "puppy", grade B
 perseguir	ff53c1819f324c2e	2026-12-29	worker 1, without knowing the word	seen as "chase", grade A
 persiana	7ac1462a37f24c10	2026-12-29	worker 1, without knowing the word	seen as "blinds", grade A
@@ -2937,9 +2937,9 @@ pestana	04222b16d691bee4	2026-12-29	final review	eye, arrow on the lashes
 petalo	21c89e91a34ed22d	2026-12-29	worker 1, without knowing the word	seen as "petal", grade A
 petate	57c15d8be1caf360	2026-12-29	worker 1, without knowing the word	seen as "mat", grade A
 petroleo	092be7b7ce998e4c	2026-12-29	worker 1, without knowing the word	seen as "oil", grade A
-petrolero	a7cb343d1a743be8	2026-12-29	worker 1, without knowing the word	seen as "ship", grade B
+petrolero	4cce34720f214363	2026-12-29	worker 1, without knowing the word	seen as "ship", grade B
 pez	86f398d83cc6f059	2026-12-29	worker 1, without knowing the word	seen as "goldfish", grade A
-picante	956719f735cd7b7e	2026-12-29	worker 1, without knowing the word	seen as "spicy", grade A
+picante	0c146995c03a6e01	2026-12-29	worker 1, without knowing the word	seen as "spicy", grade A
 pico	d7415070c02bf943	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 pie	afa60f201947e773	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
 piedra	d3057b9061e4ffe6	2026-12-29	final review	piedra: one large and two small grey stones; mano: one open hand, palm to the front, five fingers; both on the real card
@@ -2979,9 +2979,9 @@ plaga	09d98627f91e2466	2026-12-30	Claude	old beside new, new taken: a big swarm 
 plan	d017be900a53e9b6	2026-12-29	worker 1, without knowing the word	seen as "blueprint", grade A
 plancha	547eb9c437218438	2026-12-29	worker 1, without knowing the word	seen as "iron", grade A (sheet saved again since, same painting: 0.39 of 255)
 planear	6012751383c383fb	2026-12-30	Claude	old beside new, new taken: the girl sits at a table with a pencil and draws a route on a big sheet: a dotted line from a small car to a tent to a mountain, beside her a packed backpack and a calendar on the wall
-planeta	9c61db56c10b84f0	2026-12-29	worker 1, without knowing the word	seen as "planets", grade B
+planeta	e68965762587ed0f	2026-12-29	worker 1, without knowing the word	seen as "planets", grade B
 planetario	e09d7a443826365d	2026-12-29	worker 1, without knowing the word	seen as "planetarium", grade A
-plano	41d4bef95e49ced4	2026-12-29	worker 1, without knowing the word	seen as "blueprint", grade A
+plano	2f61e41565269f07	2026-12-29	worker 1, without knowing the word	seen as "blueprint", grade A
 planta	7f4282dfdc67a822	2026-12-29	worker 1, without knowing the word	seen as "plant", grade A
 plantar	b1d22474edd401a1	2026-12-29	worker 1, without knowing the word	seen as "plant", grade A
 plastico	3688f5b58d8872e0	2026-12-29	worker 1, without knowing the word	seen as "plastic", grade A
@@ -3003,7 +3003,7 @@ poblado	a45809912f0650f8	2026-12-29	worker 1, without knowing the word	seen as "
 pobre	4355b0bfe76ccd81	2026-12-29	worker 1, without knowing the word	seen as "beggar", grade B
 pobreza	ad159dc3368daea1	2026-12-29	worker 1, without knowing the word	seen as "poor", grade B
 poco	e18fbce8c145b306	2026-12-29	worker 1, without knowing the word	seen as "little", grade B
-poco a poco	ab10f008c61e57e2	2026-12-29	worker 1, without knowing the word	seen as "fill", grade B
+poco a poco	f9746807bf006e87	2026-12-29	worker 1, without knowing the word	seen as "fill", grade B
 podadora	9ba4995c252581c2	2026-12-29	worker 1, without knowing the word	seen as "mower", grade A
 podar	9e46201461fced6e	2026-12-29	worker 1, without knowing the word	seen as "prune", grade A
 poderoso	04063ace9632816f	2026-12-30	Claude	old beside new, new taken: a big lion pushes a gigantic round rock away with only one paw, without effort, three small pale grey animals watch with open mouths
@@ -3024,7 +3024,7 @@ popote	12382920ebe40536	2026-12-29	worker 1, without knowing the word	seen as "s
 por favor	98bf450c9a5a2328	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
 porche	9304a0b62031d7b8	2026-12-29	worker 1, without knowing the word	seen as "cabin", grade B
 portatil	31b520116ac57612	2026-12-29	worker 1, without knowing the word	seen as "carry", grade B
-porteria	a761f937efe2c927	2026-12-29	worker 1, without knowing the word	seen as "miss", grade A
+porteria	79880dbc4086deb0	2026-12-29	worker 1, without knowing the word	seen as "miss", grade A
 portero	f56b173ef1c9ec07	2026-12-29	worker 1, without knowing the word	seen as "save", grade A
 posar	e89de62890a33f96	2026-12-29	worker 1, without knowing the word	seen as "photograph", grade B
 postal	a5d9c255575c1acd	2026-12-29	worker 1, without knowing the word	seen as "mail", grade B
@@ -3073,7 +3073,7 @@ princesa	9762f4c19a1fde40	2026-12-29	worker 1, without knowing the word	seen as 
 principe	8e1eaf5f1fbc91ff	2026-12-29	worker 1, without knowing the word	seen as "prince", grade A
 prision	b957c4e7703339cd	2026-12-29	final review	shows its word; could be clearer: Show barred cell with guard and inmate inside high walls
 prisionero	7a325f999d0f78a2	2026-12-29	worker 1, without knowing the word	seen as "prisoner", grade A
-prisma	11c6707a0382552d	2026-12-29	worker 1, without knowing the word	seen as "prism", grade A
+prisma	2e2b97da39cb9526	2026-12-29	worker 1, without knowing the word	seen as "prism", grade A
 privado	2204690ff89b8d60	2026-12-29	worker 1, without knowing the word	seen as "locked", grade B
 probar	a15accabd7851b46	2026-12-29	worker 1, without knowing the word	seen as "chef", grade A
 probarse	15013ef98907219c	2026-12-30	Claude	old beside new, new taken: the boy puts on a new jacket in front of a standing mirror, one arm is still outside the sleeve, a price tag hangs from the jacket, two other jackets hang on a rail
@@ -3191,7 +3191,7 @@ recibo	cdd72787bbdf6b0f	2026-12-29	final review	right beside its word (looked at
 reciclaje	5af9d942272c781d	2026-12-29	worker 1, without knowing the word	seen as "recycle", grade A
 reciclar	5a5ca3a434e86eac	2026-12-29	worker 1, without knowing the word	seen as "recycle", grade A
 recipiente	f2bb32e47fce12d2	2026-12-29	worker 1, without knowing the word	seen as "containers", grade B
-reclamacion	f5c977d268c455de	2026-12-29	worker 1, without knowing the word	seen as "complain", grade B
+reclamacion	d93b2649f01bddc8	2026-12-29	worker 1, without knowing the word	seen as "complain", grade B
 reclamo	3f6d307abc7fda65	2026-12-29	worker 1, without knowing the word	seen as "complain", grade A
 recluso	3a794bd7191fca66	2026-12-29	worker 1, without knowing the word	seen as "prison", grade B
 recoge	674cc0182da55f2f	2026-12-29	worker 1, without knowing the word	seen as "pick-up", grade A
@@ -3202,7 +3202,7 @@ recompensa	dc56114eb0d776cf	2026-12-29	worker 1, without knowing the word	seen a
 reconciliar	19013747a5a8dca2	2026-12-30	Claude	old beside new, new taken: the same two children twice, joined by a yellow arrow: left small and pale grey back to back with crossed arms, right big and in full colour hugging each other with a smile
 recordar	aec42d2c144f8bd6	2026-12-29	worker 1, without knowing the word	seen as "remember", grade A
 recorrer	e41b187cebfb1a1a	2026-12-30	Claude	old beside new, new taken: a small red car drives along a long winding road that passes a village, a lake, a mountain and a forest, a dotted yellow line follows the whole road, three red map pins on it
-recorrido	b7d33509d0a5b987	2026-12-29	worker 1, without knowing the word	seen as "map", grade A
+recorrido	7a1dcec3dbf26089	2026-12-29	worker 1, without knowing the word	seen as "map", grade A
 recortar	a445c4b973774b7b	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A
 recorte	5e045c5940ec6a4e	2026-12-29	worker 1, without knowing the word	seen as "cut", grade A
 recreo	8ef1580b11994820	2026-12-29	worker 1, without knowing the word	seen as "playground", grade B
@@ -3268,14 +3268,14 @@ resolver	d7ea5bcbc4c7dad7	2026-12-29	worker 1, without knowing the word	seen as 
 resortera	4ee06af725f38fc7	2026-12-29	worker 1, without knowing the word	seen as "slingshot", grade A
 respaldar	115f0dc2afa9daec	2026-12-29	worker 1, without knowing the word	seen as "help", grade B
 respaldo	241c53c9800a2b45	2026-12-30	Claude	old beside new, new taken: an open laptop with a blue folder on its screen, a yellow arrow leads from it to a small black external disk with exactly the same blue folder above it, a green check mark
-respetar	f23fb137c9fcb66f	2026-12-29	worker 1, without knowing the word	seen as "bow", grade B
+respetar	941998baf0da41d2	2026-12-29	worker 1, without knowing the word	seen as "bow", grade B
 respeto	fefb447c17a36315	2026-12-29	worker 1, without knowing the word	seen as "bow", grade B
 respirar	55e837050e768834	2026-12-29	worker 1, without knowing the word	seen as "exhale", grade B
 responder	d37f30b238c9cd35	2026-12-29	worker 1, without knowing the word	seen as "correct", grade B
 respondió	a9838d6da57ac745	2026-12-29	worker 1, without knowing the word	seen as "correct", grade B
 respuesta	5e27139d66a7e6fc	2026-12-29	worker 1, without knowing the word	seen as "correct", grade B
 resta	72692359e798fc57	2026-12-29	worker 1, without knowing the word	seen as "subtract", grade A
-restar	09d6188900c2a0f7	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
+restar	f0cfd5075a82d88d	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 restauracion	67db4eef9984df87	2026-12-29	worker 1, without knowing the word	seen as "restore", grade A
 restaurante	fc47950ab11d4d7f	2026-12-29	worker 1, without knowing the word	seen as "waiter", grade B
 restaurar	f1696723e2eacb98	2026-12-29	worker 1, without knowing the word	seen as "restore", grade A
@@ -3309,7 +3309,7 @@ ritmo	e769e67ea6175421	2026-12-29	worker 1, without knowing the word	seen as "dr
 rival	e8750b64ad0f8600	2026-12-29	worker 1, without knowing the word	seen as "rivalry", grade A
 rizar	f7940034160325ea	2026-12-29	worker 1, without knowing the word	seen as "hair", grade A
 rizo	9e6ca9bd85e7db2e	2026-12-29	worker 1, without knowing the word	seen as "forehead", grade B
-robar	6bd9d79ad40f5048	2026-12-29	worker 1, without knowing the word	seen as "chase", grade B
+robar	62ba53048ad5eaed	2026-12-29	worker 1, without knowing the word	seen as "chase", grade B
 roble	94c4d159aaaf1c28	2026-12-30	Claude	old beside new, new taken: one very big green oak leaf with round lobes and two brown acorns with caps in front, behind them small a round oak tree
 robo	3818b90b457a98d3	2026-12-29	worker 1, without knowing the word	seen as "thief", grade B
 robot	78b24aa3e19d5e4d	2026-12-29	worker 1, without knowing the word	seen as "robot", grade A
@@ -3342,7 +3342,7 @@ rubi	164af4408a996f40	2026-12-29	worker 1, without knowing the word	seen as "rub
 rubia	2acf9108dd2e052b	2026-12-29	worker 1, without knowing the word	seen as "blonde", grade A
 rubio	f0fcb1110eab1d7a	2026-12-29	worker 1, without knowing the word	seen as "blond", grade A
 rueda	82067e84ba4a6b86	2026-12-29	worker 1, without knowing the word	seen as "tire", grade B
-rugby	b42a89b9edd33e39	2026-12-29	worker 1, without knowing the word	seen as "chase", grade A
+rugby	ac5212d0f75c7b6a	2026-12-29	worker 1, without knowing the word	seen as "chase", grade A
 ruido	9b5dd0f00843ee7b	2026-12-29	worker 1, without knowing the word	seen as "noise", grade A
 ruidoso	a35fa44543e21101	2026-12-29	worker 1, without knowing the word	seen as "noise", grade B
 ruina	ade3e82b83fd5de3	2026-12-29	worker 1, without knowing the word	seen as "ruins", grade A
@@ -3352,7 +3352,7 @@ rural	6bcbd7f8a358303b	2026-12-29	worker 1, without knowing the word	seen as "fi
 ruta	3937229ac5e2f04c	2026-12-29	worker 1, without knowing the word	seen as "map", grade A
 rápido	b4d07a29f3d4a406	2026-12-29	worker 1, without knowing the word	seen as "fast", grade A
 río	ffc7e140bfd2ee15	2026-12-29	worker 1, without knowing the word	seen as "river", grade A
-sabana	4c0eab811358caf0	2026-12-29	worker 1, without knowing the word	seen as "sheet", grade B
+sabana	137a4ec743314367	2026-12-29	worker 1, without knowing the word	seen as "sheet", grade B
 sabana_2	8528ace250706ff1	2026-12-29	worker 1, without knowing the word	seen as "savanna", grade A
 sabiduria	9f29cf5f7c65ff19	2026-12-29	worker 1, without knowing the word	seen as "wise", grade B
 sabio	be15b9f8b4e8a906	2026-12-29	worker 1, without knowing the word	seen as "wise", grade A
@@ -3362,7 +3362,7 @@ sacapuntas	91c8d80371be0994	2026-12-29	worker 1, without knowing the word	seen a
 sacar	451699cf3cabb92f	2026-12-29	worker 1, without knowing the word	seen as "unpack", grade A
 sacerdote	95b1dc0457082f23	2026-12-29	worker 1, without knowing the word	seen as "priest", grade A
 saco	f4d3eb3188b6e947	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
-sacrificio	97a58751d44c3ea9	2026-12-29	final review	shows its word; could be clearer: Child giving up sole lunch to hungry friend
+sacrificio	215f6a8a9f478dee	2026-12-31	Claude	a white lamb rests on an altar of stones with wood, an old man kneels and prays beside it
 sacudir	0ce93a7eaa6d562c	2026-12-29	worker 1, without knowing the word	seen as "shake-rug", grade A
 sagrado	3fc8e0763eaef607	2026-12-29	worker 1, without knowing the word	seen as "bible", grade B
 sal	f46c0dbf5abd1003	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
@@ -3373,7 +3373,7 @@ salida	a5b4320fdd3d9d43	2026-12-29	worker 1, without knowing the word	seen as "e
 salir	ebc87c11dd8c4d2e	2026-12-29	worker 1, without knowing the word	seen as "leave", grade A
 saliva	6e10f6775922ee89	2026-12-29	worker 1, without knowing the word	seen as "drool", grade A
 salió	cfd0c4adccd52f10	2026-12-29	worker 1, without knowing the word	seen as "leave", grade B
-salmo	2cac9ec52075b86d	2026-12-29	worker 1, without knowing the word	seen as "psalms", grade B
+salmo	0970388f228db39b	2026-12-29	worker 1, without knowing the word	seen as "psalms", grade B
 salmon	88c02cabebe684c1	2026-12-29	worker 1, without knowing the word	seen as "salmon", grade A
 salon	acf63800f1b010da	2026-12-29	worker 1, without knowing the word	seen as "hall", grade B
 salpicar	711a9a2264196c04	2026-12-29	worker 1, without knowing the word	seen as "splash", grade A
@@ -3398,7 +3398,7 @@ sano	3a12f7d732fd5313	2026-12-29	worker 1, without knowing the word	seen as "hea
 santo	abe83ddc57228147	2026-12-29	worker 1, without knowing the word	seen as "god", grade B
 santuario	4052259fa63ff723	2026-12-29	worker 1, without knowing the word	seen as "treasure", grade B
 sapo	b62eff93a288ba6f	2026-12-29	worker 1, without knowing the word	seen as "toad", grade A
-sarape	0b8884d734f5f8f8	2026-12-29	worker 1, without knowing the word	seen as "blanket", grade A
+sarape	318622066116684f	2026-12-29	worker 1, without knowing the word	seen as "blanket", grade A
 sardina	d32b1eb10a9384cb	2026-12-29	worker 1, without knowing the word	seen as "sardines", grade B
 sarten	bd39dff0c7863916	2026-12-29	worker 1, without knowing the word	seen as "pan", grade A
 sastre	8fc334a76124ef01	2026-12-29	worker 1, without knowing the word	seen as "tailor", grade A (sheet saved again since, same painting: 0.79 of 255)
@@ -3426,7 +3426,7 @@ semana	200203f82f3bf35d	2026-12-29	worker 1, without knowing the word	seen as "w
 sembrar	4fdfc8de8a85021f	2026-12-29	worker 1, without knowing the word	seen as "sow", grade A
 semilla	9fe3759456d1131f	2026-12-29	worker 1, without knowing the word	seen as "seeds", grade B
 senal	bdd3c75ef21987fd	2026-12-29	worker 1, without knowing the word	seen as "signs", grade B
-senalar	1afbd007f4d5da00	2026-12-29	worker 1, without knowing the word	seen as "point", grade A
+senalar	179c199ae4a7f4dd	2026-12-29	worker 1, without knowing the word	seen as "point", grade A
 senalizacion	ad58eb3c239321ab	2026-12-29	worker 1, without knowing the word	seen as "signs", grade A
 sencillo	6dafe77cb57e83fd	2026-12-29	worker 1, without knowing the word	seen as "draw", grade B
 sendero	3ba5cafc4571d35f	2026-12-29	worker 1, without knowing the word	seen as "path", grade A
@@ -3450,7 +3450,7 @@ sexto	3362cb0b8278a1cb	2026-12-29	worker 1, without knowing the word	seen as "si
 señala	f3dca13a8283c2e0	2026-12-29	worker 1, without knowing the word	seen as "point", grade A
 si_2	a01f1517660c7329	2026-12-29	worker 1, without knowing the word	seen as "correct", grade B
 sidra	f7905c0d2e93c18a	2026-12-29	worker 1, without knowing the word	seen as "juice", grade B
-siembra	bd8edc6f32d5081c	2026-12-29	worker 1, without knowing the word	seen as "sow", grade A
+siembra	bb321379da30af94	2026-12-29	worker 1, without knowing the word	seen as "sow", grade A
 sierra	70736b3d40accfb3	2026-12-29	worker 1, without knowing the word	seen as "mountains", grade A
 siesta	aad019bdcd808b9e	2026-12-29	worker 1, without knowing the word	seen as "rest", grade B
 siete	9a102aca8e96560b	2026-12-29	worker 1, without knowing the word	seen as "seven", grade A
@@ -3466,7 +3466,7 @@ silla	e85cdaaf1475417d	2026-12-29	final review	the same painting as before, save
 sillon	394b795a6fcb3808	2026-12-29	worker 1, without knowing the word	seen as "chair", grade A
 silo	e9569127b1a3be5a	2026-12-29	worker 1, without knowing the word	seen as "silo", grade A
 silueta	dc1367337f2828a4	2026-12-29	worker 1, without knowing the word	seen as "silhouette", grade A
-silvestre	6e9964a77377d821	2026-12-29	final review	shows its word; could be clearer: Wildflowers and berries growing outside fenced cultivated garden
+silvestre	5961afbb27ca29b3	2026-12-31	Claude	a pale grey flower in a pot, beside it in full colour wild flowers and strawberries between rocks with a bee
 simpatico	b72b2787a6251083	2026-12-29	worker 1, without knowing the word	seen as "shelter", grade B
 simulador	553916046b7b498e	2026-12-29	worker 1, without knowing the word	seen as "drive", grade B
 sinagoga	69967933f6b8f042	2026-12-29	worker 1, without knowing the word	seen as "synagogue", grade A
@@ -3523,7 +3523,7 @@ submarino	69abbb2ada689643	2026-12-29	worker 1, without knowing the word	seen as
 subrayar	4ed52cf07ea11048	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 subterraneo	9e7045d56389c229	2026-12-29	worker 1, without knowing the word	seen as "subway", grade B
 subtitulo	ff534f14c53c96f3	2026-12-30	Claude	old beside new, new taken: a wide flat television shows a cowboy who speaks with an open mouth, along the bottom edge of the screen runs a black strip with big white letters HOLA, a yellow arrow touches this strip
-sucesor	ad1d6369d7ae972f	2026-12-30	Claude	old beside new, new taken: an old king with a white beard takes off his golden crown and puts it on the head of a young prince in a red cloak, the old king is pale grey, a yellow arrow touches the prince
+sucesor	28fd68bccc593d18	2026-12-30	Claude	old beside new, new taken: an old king with a white beard takes off his golden crown and puts it on the head of a young prince in a red cloak, the old king is pale grey, a yellow arrow touches the prince
 suciedad	4fc0a9e3ee08b93b	2026-12-29	worker 1, without knowing the word	seen as "mop", grade B
 sucio	62520c8604df9c60	2026-12-29	worker 1, without knowing the word	seen as "dirty", grade A
 sudadera	04ccadfb9b69ff84	2026-12-29	worker 1, without knowing the word	seen as "hoodie", grade A
@@ -3539,7 +3539,7 @@ suero	98428edf8c4214bd	2026-12-29	worker 1, without knowing the word	seen as "ho
 suerte	2d0e292b1a46bdbd	2026-12-29	worker 1, without knowing the word	seen as "luck", grade A
 sueter	29a9046d30f8088b	2026-12-29	worker 1, without knowing the word	seen as "sweater", grade A
 sufrimiento	9cf739232f9f4f2c	2026-12-29	worker 1, without knowing the word	seen as "sick", grade B
-sufrir	43565dd196aa270d	2026-12-29	worker 1, without knowing the word	seen as "sick", grade B
+sufrir	69c7b39475ad25c2	2026-12-29	worker 1, without knowing the word	seen as "sick", grade B
 sujetar	f6b2b759bf1372c8	2026-12-29	worker 1, without knowing the word	seen as "heavy", grade B
 sultan	c4cde118ad621e8b	2026-12-29	worker 1, without knowing the word	seen as "sultan", grade A
 sumar	31d50db9770c96fc	2026-12-29	worker 1, without knowing the word	seen as "addition", grade B
@@ -3561,9 +3561,9 @@ tachar	786078acf7f7a5fb	2026-12-29	final review	right beside its word (looked at
 taco	d356c469391cf213	2026-12-29	worker 1, without knowing the word	seen as "taco", grade A
 taekwondo	860b2cb7d82d6d26	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 taladro	e19d9325b0618061	2026-12-29	worker 1, without knowing the word	seen as "drill", grade A
-talar	4d5c564a1698e091	2026-12-29	worker 1, without knowing the word	seen as "chop", grade A
+talar	3cb4e373dbb5621c	2026-12-29	worker 1, without knowing the word	seen as "chop", grade A
 tallar	469e38612d80b1c3	2026-12-29	worker 1, without knowing the word	seen as "carve", grade A
-talle	d6b1278981506034	2026-12-29	worker 1, without knowing the word	seen as "mannequin", grade B
+talle	35ab6077af6a17b9	2026-12-29	worker 1, without knowing the word	seen as "mannequin", grade B
 taller	c958c72654681870	2026-12-29	worker 1, without knowing the word	seen as "garage", grade B
 tallo	f5b7fb932a740b83	2026-12-29	worker 1, without knowing the word	seen as "stem", grade A
 talon	e160681011f2bec5	2026-12-30	Claude	old beside new, new taken: a bare foot seen from the side, the whole foot is pale grey, only the round heel at the back is bright orange, a yellow arrow touches the heel
@@ -3585,7 +3585,7 @@ tatuar	f351df824f1a3c4c	2026-12-29	worker 1, without knowing the word	seen as "t
 taxi	8a54ff941a2d2d9d	2026-12-29	worker 1, without knowing the word	seen as "taxi", grade A
 taxista	4509ae2d9cccd1f0	2026-12-29	worker 1, without knowing the word	seen as "taxi", grade B
 taza	d035bb37280bdd6c	2026-12-29	worker 1, without knowing the word	seen as "cup", grade A
-tazon	3cc621b850649c9f	2026-12-29	worker 1, without knowing the word	seen as "bowl", grade A
+tazon	f133e69eac5ad961	2026-12-29	worker 1, without knowing the word	seen as "bowl", grade A
 te duele	d010d37226489437	2026-12-29	worker 1, without knowing the word	seen as "pain", grade B
 te levantas	2d682ed49a21817f	2026-12-29	worker 1, without knowing the word	seen as "wake", grade B
 teatro	e37a57a0a5c721e4	2026-12-29	worker 1, without knowing the word	seen as "theater", grade A
@@ -3631,7 +3631,7 @@ termo	3f9f66e1cdcf5c4f	2026-12-29	worker 1, without knowing the word	seen as "th
 termometro	2f1eb4d6735c9fbd	2026-12-29	worker 1, without knowing the word	seen as "temperature", grade A
 ternero	a6a245d13cf4d0dd	2026-12-29	worker 1, without knowing the word	seen as "calf", grade A
 terraza	e3519638309113e2	2026-12-29	worker 1, without knowing the word	seen as "terrace", grade A
-terremoto	9d884f1c9d464f7a	2026-12-29	worker 1, without knowing the word	seen as "earthquake", grade A
+terremoto	d6a5d2ec3ac20f3d	2026-12-29	worker 1, without knowing the word	seen as "earthquake", grade A
 terreno	1cc90fcfe0072edd	2026-12-29	worker 1, without knowing the word	seen as "plot", grade A
 tesoro	44c9c99b6deba8bd	2026-12-29	worker 1, without knowing the word	seen as "treasure", grade A
 testigo	81f9f36c1d1a7f0c	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
@@ -3641,7 +3641,7 @@ tibia	ead0bad6c35e65a8	2026-12-29	worker 1, without knowing the word	seen as "bo
 tiburon	7499d7301c9f661c	2026-12-29	worker 1, without knowing the word	seen as "shark", grade A
 tiempo	934797b7c601364d	2026-12-29	worker 1, without knowing the word	seen as "weather", grade B
 tienda	cdb22e6943e43cbf	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
-tienen	3810bfc7a2a9c4d8	2026-12-29	final review	shows its word; could be clearer: Group each holding own toy close
+tienen	4a28d63a28ab90c3	2026-12-31	Claude	two children hold one big red ball high up together, an arrow points at both
 tierno	8ebb2f168b16980a	2026-12-29	worker 1, without knowing the word	seen as "lick", grade B
 tierra	5158eb18fd138c40	2026-12-29	final review	the same painting as before, saved again with its sheet; looked at large
 tigre	014d3d7084200100	2026-12-29	worker 1, without knowing the word	seen as "tiger", grade A
@@ -3664,7 +3664,7 @@ toalla	9a0b5114bcc9104c	2026-12-29	worker 1, without knowing the word	seen as "t
 tobillo	5084c2ae81cb97ad	2026-12-29	worker 1, without knowing the word	seen as "ankle", grade A
 toca	98e5336e45cbf966	2026-12-29	worker 1, without knowing the word	seen as "nose", grade B
 tocar	eacf6896437424f0	2026-12-29	worker 1, without knowing the word	seen as "touch", grade A
-tocino	889d96625bff5b64	2026-12-29	worker 1, without knowing the word	seen as "bacon", grade A
+tocino	64a12e4583aeb882	2026-12-29	worker 1, without knowing the word	seen as "bacon", grade A
 todo	d03188f7d99ce4a9	2026-12-29	worker 1, without knowing the word	seen as "all", grade B
 toma	d1d1562d4e37dc6b	2026-12-29	worker 1, without knowing the word	seen as "pick", grade B
 tomar	22886dfd6bb5d1ca	2026-12-29	worker 1, without knowing the word	seen as "take", grade B
@@ -3695,8 +3695,8 @@ trabajar	6706ffc21dd779e7	2026-12-30	Claude	old beside new, new taken: three gro
 trabajo_2	5177f2f9d931684b	2026-12-29	worker 1, without knowing the word	seen as "professions", grade B
 trabajó	0eb29f24957b0aec	2026-12-29	worker 1, without knowing the word	seen as "hammer", grade B
 tractor	69a289ff73fcd9d5	2026-12-29	worker 1, without knowing the word	seen as "tractor", grade A
-tradicion	0d75e3cff8f3d2bf	2026-12-29	final review	shows its word; could be clearer: Three generations sharing same annual dance
-tradicional	7e730aecb0043887	2026-12-29	worker 1, without knowing the word	seen as "Mexican", grade B
+tradicion	ed0d3fe89b2c220e	2026-12-31	Claude	grandfather, father and little son as mariachis, a yellow arrow leads from the oldest to the youngest
+tradicional	d502ca6486ca7d87	2026-12-31	Claude	grandfather, father and little son as mariachis, a yellow arrow leads from the oldest to the youngest
 traducir	a80b9c8ebf35088d	2026-12-29	worker 1, without knowing the word	seen as "translate", grade A
 traductor	982eb614429b3999	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 traer	614e57a1d37479c3	2026-12-29	worker 1, without knowing the word	seen as "dog", grade B
@@ -3711,7 +3711,7 @@ trajinera	cde43a7d564c8749	2026-12-29	worker 1, without knowing the word	seen as
 trampa	a08a586e03629fe5	2026-12-29	worker 1, without knowing the word	seen as "trap", grade A
 tranquilizar	ee9ad3e3a7bc9c0b	2026-12-29	worker 1, without knowing the word	seen as "mother", grade B
 tranquilo	78e562070d44e479	2026-12-29	worker 1, without knowing the word	seen as "fish", grade B
-transbordador	af47e35a00eb26eb	2026-12-29	worker 1, without knowing the word	seen as "launch", grade B
+transbordador	cbfb0d277924999f	2026-12-29	worker 1, without knowing the word	seen as "launch", grade B
 transferencia	f96839f843e08710	2026-12-29	worker 1, without knowing the word	seen as "transfer", grade A
 transformar	d4ed59af745db5da	2026-12-29	worker 1, without knowing the word	seen as "transform", grade A
 transparente	c99884b260c8963a	2026-12-29	worker 1, without knowing the word	seen as "inside", grade B
@@ -3721,7 +3721,7 @@ tranvia	dbcee4dc9faee7fb	2026-12-29	worker 1, without knowing the word	seen as "
 trapeador	f79111ecf644b553	2026-12-29	worker 1, without knowing the word	seen as "mop", grade A
 trapecista	e5b537f3b277cfe7	2026-12-29	worker 1, without knowing the word	seen as "trapeze", grade A
 trapo	c603a6194804ad6c	2026-12-29	worker 1, without knowing the word	seen as "wipe", grade B
-travesura	800ddfc8a5368cd1	2026-12-29	worker 1, without knowing the word	seen as "spill", grade B
+travesura	28006509c9ce4671	2026-12-29	worker 1, without knowing the word	seen as "spill", grade B
 trayecto	25d7009cf618fd77	2026-12-29	worker 1, without knowing the word	seen as "map", grade B
 trayectoria	438bc098312cdcad	2026-12-29	worker 1, without knowing the word	seen as "basket", grade B
 trazar	43c29539cc131b7d	2026-12-29	worker 1, without knowing the word	seen as "ruler", grade B
@@ -3746,7 +3746,7 @@ trompa	78a75c04cf67b6b0	2026-12-29	final review	right beside its word (looked at
 trompeta	4b8a20b7082b5e12	2026-12-29	worker 1, without knowing the word	seen as "trumpet", grade A
 trompo	e14acb6884861e4d	2026-12-29	worker 1, without knowing the word	seen as "top", grade A
 tronco	431a731210102a92	2026-12-29	worker 1, without knowing the word	seen as "log", grade B
-trono	395a4e91e29615bb	2026-12-29	worker 1, without knowing the word	seen as "throne", grade A
+trono	fb4cebe376c159bd	2026-12-29	worker 1, without knowing the word	seen as "throne", grade A
 tropezar	d45296e165d9168a	2026-12-29	worker 1, without knowing the word	seen as "trip", grade A
 trozo	f3e9220cd7c6f975	2026-12-29	worker 1, without knowing the word	seen as "loaf", grade B
 trucha	c343bbdc6c0ead89	2026-12-29	worker 1, without knowing the word	seen as "leap", grade B
@@ -3757,7 +3757,7 @@ tuberia	2eec0007187bd7f5	2026-12-29	worker 1, without knowing the word	seen as "
 tubo	2ecfb28a592f0c8e	2026-12-29	worker 1, without knowing the word	seen as "pipe", grade A
 tucan	febae92153986526	2026-12-29	worker 1, without knowing the word	seen as "toucan", grade A
 tuerca	506d2bbd40fc67ae	2026-12-29	worker 1, without knowing the word	seen as "bolt", grade B
-tuerto	9859b9e73d0c3682	2026-12-29	worker 1, without knowing the word	seen as "patch", grade B
+tuerto	b862420fbe5542ec	2026-12-29	worker 1, without knowing the word	seen as "patch", grade B
 tulipan	fe12030d2b4bf247	2026-12-29	worker 1, without knowing the word	seen as "tulip", grade A
 tumba	24d8d2958f6422f1	2026-12-29	worker 1, without knowing the word	seen as "grave", grade A
 tumbar	3ab3e29b561dc8c1	2026-12-29	worker 1, without knowing the word	seen as "demolish", grade A
@@ -3769,7 +3769,7 @@ tía	4636ae04dbe583b3	2026-12-30	Claude	family tree: the aunt, big and in a gold
 tío	a6b8abd2ee10486e	2026-12-30	Claude	family tree: the uncle, big and in a gold ring, is the brother of the pale mother; the boy hangs only from the mother
 tú	6b4d86ca772325ee	2026-12-29	worker 1, without knowing the word	seen as "you", grade B
 ultimo	85706b0ea03a5c62	2026-12-29	worker 1, without knowing the word	seen as "first", grade B
-una	4a324748c3721736	2026-12-29	worker 1, without knowing the word	seen as "nail", grade A
+una	7be85573183e6dba	2026-12-29	worker 1, without knowing the word	seen as "nail", grade A
 une	25b9fc7b0d8fe86c	2026-12-29	worker 1, without knowing the word	seen as "join", grade A
 unico	417282c68dbeef60	2026-12-29	worker 1, without knowing the word	seen as "unique", grade A
 unicornio	3fabc202729fd429	2026-12-29	worker 1, without knowing the word	seen as "unicorn", grade A
@@ -3783,7 +3783,7 @@ urbano	a0cf279b06d33b30	2026-12-29	worker 1, without knowing the word	seen as "c
 usted	d327c635113c85eb	2026-12-29	worker 1, without knowing the word	seen as "greet", grade B
 ustedes	39c13f6579355116	2026-12-29	final review	right beside its word (looked at large, all 138 of the list)
 uva	f9d92e8091da694c	2026-12-29	worker 1, without knowing the word	seen as "grapes", grade B
-va	5fab2d95e2289ba3	2026-12-29	worker 1, without knowing the word	seen as "leave", grade B
+va	2c6ab9ca844105de	2026-12-29	worker 1, without knowing the word	seen as "leave", grade B
 vaca	a5bd30bb5c920fe8	2026-12-29	worker 1, without knowing the word	seen as "cow", grade A
 vacaciones	bb2d6221f67f2ccc	2026-12-29	worker 1, without knowing the word	seen as "beach", grade B
 vaciar	1595a8249cd53afb	2026-12-29	worker 1, without knowing the word	seen as "pour", grade B
@@ -3796,7 +3796,7 @@ valiente	2ff70e00cdd4aff0	2026-12-29	worker 1, without knowing the word	seen as 
 vallar	c12b3c35a962b8b8	2026-12-29	worker 1, without knowing the word	seen as "fence", grade A
 valle	eb8061a4e0ff6288	2026-12-29	worker 1, without knowing the word	seen as "valley", grade A
 valor	842a4b4444e7af66	2026-12-29	worker 1, without knowing the word	seen as "brave", grade B
-vamos	1b0ef83bc1620b1f	2026-12-29	worker 1, without knowing the word	seen as "lead", grade B
+vamos	ddc9e5b2a5ee756e	2026-12-29	worker 1, without knowing the word	seen as "lead", grade B
 vampiro	93bf2995c71ce2a1	2026-12-29	worker 1, without knowing the word	seen as "vampire", grade A
 van	37ccf45f18f0b380	2026-12-29	worker 1, without knowing the word	seen as "walk", grade B
 vapor	19a06db9d34c2ae7	2026-12-29	worker 1, without knowing the word	seen as "spout", grade B
@@ -3807,19 +3807,19 @@ varita	3e1cfe6fbc86abb0	2026-12-29	worker 1, without knowing the word	seen as "w
 varon	2f27200805d74371	2026-12-29	worker 1, without knowing the word	seen as "man", grade A
 vaso	dd3a107b662bdad0	2026-12-29	worker 1, without knowing the word	seen as "empty", grade A
 vaticano	6f41b33358bbfe6c	2026-12-29	worker 1, without knowing the word	seen as "Vatican", grade A
-ve	1dffc4458734be7e	2026-12-29	final review	shows its word; could be clearer: Officer gesturing child onward along marked route
+ve	98ce09e997f98a00	2026-12-31	Claude	a mother at the door points far out, the boy with his bag runs off, an arrow leads away from the house
 vecina	9b10b68b4594452a	2026-12-30	Claude	old beside new, new taken: two small houses side by side with a low wooden fence between them, from the right garden a smiling woman leans over the fence and waves to the boy in the left garden, he is pale grey, a yellow arrow touches the woman
 vecindario	7e83a31549c7145e	2026-12-29	worker 1, without knowing the word	seen as "neighbors", grade B
 vecino	4e9971657f198512	2026-12-29	worker 1, without knowing the word	seen as "neighbor", grade A
-vegetal	55ab29c17136bcdf	2026-12-29	worker 1, without knowing the word	seen as "vegetables", grade B
+vegetal	e0766f92b0b26ce6	2026-12-29	worker 1, without knowing the word	seen as "vegetables", grade B
 vegetariano	088ba0d82f27715d	2026-12-29	worker 1, without knowing the word	seen as "vegetarian", grade A
-vehiculo	0b7b0df5590484a3	2026-12-29	worker 1, without knowing the word	seen as "transport", grade B
+vehiculo	5fb152b86cde596e	2026-12-29	worker 1, without knowing the word	seen as "transport", grade B
 veinte	bc2f96b8369fc69a	2026-12-29	worker 1, without knowing the word	seen as "twenty", grade A
 veinticinco	116aee380195eee2	2026-12-29	worker 1, without knowing the word	seen as "twenty-five", grade A
 veinticuatro	a28829545db30018	2026-12-29	worker 1, without knowing the word	seen as "twenty-four", grade A
 veintidos	aceb17ed45c289dc	2026-12-29	worker 1, without knowing the word	seen as "twenty-two", grade A
 vejez	2393d884fdc2f1ab	2026-12-29	worker 1, without knowing the word	seen as "old", grade B
-vejiga	415cb817cdbaf014	2026-12-29	worker 1, without knowing the word	seen as "bladder", grade A
+vejiga	a8b47407b413e40d	2026-12-29	worker 1, without knowing the word	seen as "bladder", grade A
 veladora	b717ec37cd5bf6b8	2026-12-29	worker 1, without knowing the word	seen as "candle", grade A
 velero	e90330efd20b5f2f	2026-12-29	worker 1, without knowing the word	seen as "sail", grade A
 velocidad	2f43b27639688f16	2026-12-29	worker 1, without knowing the word	seen as "speed", grade A
@@ -3884,7 +3884,7 @@ visitante	c3651e3ab2275ec4	2026-12-29	worker 1, without knowing the word	seen as
 visitar	5377345b697188de	2026-12-29	worker 1, without knowing the word	seen as "welcome", grade B
 visor	7127fa57263f9205	2026-12-29	worker 1, without knowing the word	seen as "goggles", grade B
 vista	7c8c9d1e9d4f9b35	2026-12-29	worker 1, without knowing the word	seen as "summit", grade B
-vistazo	d276bca399a84d00	2026-12-29	worker 1, without knowing the word	seen as "watch", grade B
+vistazo	d7ba3d1ef751a439	2026-12-29	worker 1, without knowing the word	seen as "watch", grade B
 vitamina	d09fb2daebdebdd8	2026-12-29	worker 1, without knowing the word	seen as "vitamins", grade A
 vitral	364ad2ff444bd508	2026-12-29	worker 1, without knowing the word	seen as "stained-glass", grade A
 vitrina	3647a2497356d9e0	2026-12-29	worker 1, without knowing the word	seen as "trophies", grade B
@@ -3933,7 +3933,7 @@ zorrillo	4a8dda459b67d25a	2026-12-29	worker 1, without knowing the word	seen as 
 zorro	6d17e77ca1f77a4d	2026-12-29	worker 1, without knowing the word	seen as "fox", grade A
 zumbido	848cbd569800ccf9	2026-12-30	Claude	old beside new, new taken: a big funny bee flies close beside one big human ear, wavy yellow lines go from its wings into the ear
 zurdo	514abd56f112f181	2026-12-29	worker 1, without knowing the word	seen as "write", grade B
-¿Cómo está el tiempo?	d8e0f142c71f6f8b	2026-12-29	worker 1, without knowing the word	seen as "weather", grade B
-¿Cómo se llama usted?	d90a2126dfac2509	2026-12-29	worker 1, without knowing the word	seen as "ask", grade B
-¿Cómo te llamas?	b812f568103e2bae	2026-12-29	worker 1, without knowing the word	seen as "ask", grade B
+¿Cómo está el tiempo?	fa959485bceddcbd	2026-12-29	worker 1, without knowing the word	seen as "weather", grade B
+¿Cómo se llama usted?	79c6f958ea0bde42	2026-12-29	worker 1, without knowing the word	seen as "ask", grade B
+¿Cómo te llamas?	3ad04336e1b9a9cc	2026-12-29	worker 1, without knowing the word	seen as "ask", grade B
 árbol	ec846d61c8b922a7	2026-12-29	worker 1, without knowing the word	seen as "tree", grade A

@@ -144,16 +144,39 @@ export function layGround(g: CanvasRenderingContext2D, name: string, a: number, 
 }
 /**
  * A strip of ground that lies on a road running away from us, from `far` (x, y, how long one unit of the painting is there) to `near`, row by row: every row of the glass has its own width, so the edges and the joints of the
- * paving run straight to the horizon. `u0`..`u1` across, `v0` at the far side to `v1` at the near one (v falls towards us); `row` = how high a row is; `first` and `last` (the ends of the whole piece) reach over
- * the seam, no row below `bottom`.
+ * paving run straight to the horizon. `u0`..`u1` across, `v0` at the far side to `v1` at the near one (v falls towards us, and rises where he runs towards us: roads 21 and 30); `row` = how high a row is; `first` and `last` (the ends of the whole piece) reach over
+ * the seam, to a line of `unit`: the same for every layer of a road, or one looks out from under the other as a dark hair (road 28 had stone in rows of 2 under snow in rows of 3); no row below `bottom`.
  */
-export function layRows(g: CanvasRenderingContext2D, name: string, far: { x: number; y: number; k: number }, near: { x: number; y: number; k: number }, u0: number, u1: number, v0: number, v1: number, row: number, first: boolean, last: boolean, bottom: number): boolean {
-  const q = 1 / hazy(name), s = q < 1 ? farSheet(name, 1 / q) : groundSheet(name); if (!s) return false; const P = SHEET, a = first ? Math.floor(far.y / row + 1e-6) : Math.round(far.y / row), b = Math.min(Math.ceil(bottom / row), last ? Math.ceil(near.y / row - 1e-6) : Math.round(near.y / row)), H = near.y - far.y; if (b <= a || !(u1 > u0)) return true; const turn = Math.floor(u0 / P) * P;
-  for (let j = a; j < b; j++) {
-    const t = Math.max(0, Math.min(1, ((j + 0.5) * row - far.y) / H)), k = far.k + (near.k - far.k) * t, x = far.x + (near.x - far.x) * t, dv = ((v0 - v1) * row) / H; let v = -(v0 + (v1 - v0) * t) - dv / 2; v = ((v % P) + P) % P; if (v + dv > P) v = P - dv; // (the sheet is its own mirror: read from the other side it runs down the glass like the road)
-    g.drawImage(s, (u0 - turn) * q, v * q, (u1 - u0) * q, dv * q, x + u0 * k, j * row, (u1 - u0) * k, row);
+export function layRows(g: CanvasRenderingContext2D, name: string, far: { x: number; y: number; k: number }, near: { x: number; y: number; k: number }, u0: number, u1: number, v0: number, v1: number, row: number, first: boolean, last: boolean, bottom: number, unit = row): boolean {
+  const q = 1 / hazy(name), s = q < 1 ? farSheet(name, 1 / q) : groundSheet(name); if (!s) return false; const P = SHEET, a = first ? Math.floor(far.y / unit + 1e-6) * unit : Math.round(far.y / row) * row, b = Math.min(Math.ceil(bottom / unit) * unit, last ? Math.ceil(near.y / unit - 1e-6) * unit : Math.round(near.y / row) * row), H = near.y - far.y, hair = unit * 1e-3; if (b - a < hair || !(u1 > u0)) return true;
+  const part: number[] = []; for (let i = Math.floor(u0 / P); i * P < u1; i++) { const l = Math.max(u0, i * P), r = Math.min(u1, (i + 1) * P); if (r - l > 1e-3) part.push(l, r, i * P); } // a lane may lie over the end of the sheet: two cuts then, the first reaches a hair under the second
+  const m = g.getTransform(), left = -m.e / m.a, right = left + g.canvas.width / m.a, up = v0 > v1 ? -1 : 1, one = Math.abs(v0 - v1) / H;
+  for (let j = Math.floor(a / row + 1e-6); j * row < b - hair; j++) {
+    const y0 = Math.max(a, j * row), h = Math.min(b, (j + 1) * row) - y0; if (h < hair) continue; const dv = one * h, t = Math.max(0, Math.min(1, (y0 + h / 2 - far.y) / H)), k = far.k + (near.k - far.k) * t, x = far.x + (near.x - far.x) * t; if (x + u1 * k < left || x + u0 * k > right) continue; let v = up * (v0 + (v1 - v0) * t) - dv / 2; v = ((v % P) + P) % P; if (v + dv > P) v = P - dv; // (the sheet is its own mirror: read from the other side it runs down the glass like the road)
+    for (let i = 0; i < part.length; i += 3) { const l = part[i], r = part[i + 1]; if (x + r * k < left || x + l * k > right) continue; g.drawImage(s, (l - part[i + 2]) * q, v * q, (r - l) * q, dv * q, x + l * k, y0, (r - l) * k + (r < u1 ? unit * 0.35 : 0), h); }
   }
   return true;
+}
+/** One side of an upright wall on the glass: its foot, its top, how long one step is there, and where in the painting it is. */
+export type Side = { x: number; y: number; top: number; l: number; u: number };
+/**
+ * A WALL THAT RUNS AWAY FROM US, from `a` to `b`, column by column of the glass: each column has its own height, so the wall leans without one leaning piece (a cut laid slanted costs an iPhone 7 twenty times a straight one).
+ * `s` = the painting, a canvas; `P` = after how many of its dots it begins anew; `v0`..`v1` = the part of it from the top of the wall to its foot; `wide` = dots of the glass for one column (a wall that climbs 45 degrees looks sawn with 2).
+ */
+export function layColumns(g: CanvasRenderingContext2D, s: HTMLCanvasElement, P: number, a: Side, b: Side, v0: number, v1: number, wide = 1): void {
+  // Both ends are rounded to one dot of the glass, however wide the columns are: two pieces of a wall with columns of 2 and of 3 dots each rounded their common end in their own way, and the grass shone through (31 Dec 2026, F-80).
+  if (a.x > b.x) [a, b] = [b, a]; const m = g.getTransform(), W = b.x - a.x, from = Math.max(0, Math.round(a.x * m.a + m.e)), to = Math.min(g.canvas.width, Math.round(b.x * m.a + m.e)); if (!(W > 0)) return;
+  const at = (x: number) => { const t = Math.max(0, Math.min(1, (x - a.x) / W)), p = a.l * (1 - t), q = b.l * t; return (a.u * p + b.u * q) / (p + q); }; // (what is near takes more room on the glass)
+  for (let j = from, u = at((from - m.e) / m.a); j < to; j += wide) {
+    const x = (j - m.e) / m.a, col = Math.min(wide, to - j) / m.a, t = Math.max(0, Math.min(1, (x + col / 2 - a.x) / W)), n = at(x + col), du = Math.max(0.5, Math.abs(n - u)), top = a.top + (b.top - a.top) * t, y = a.y + (b.y - a.y) * t; let c = Math.min(u, n); c -= Math.floor(c / P) * P; if (c + du > P) c = P - du; u = n;
+    g.drawImage(s, c, v0, du, v1 - v0, x, top, col, y - top);
+  }
+}
+/** The sheet of a ground for `layColumns` (null = not here yet), and any other painting as a canvas: a cut out of a photo costs five times a cut out of a canvas. */
+export const groundCanvas = (name: string): HTMLCanvasElement | null => (groundReady(name) ? groundSheet(name) : null);
+export function picCanvas(name: string): HTMLCanvasElement | null {
+  const have = sheet(grounds, "pic " + name); if (have) return have; const im = artPic(name); if (!im) return null;
+  const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d")!.drawImage(im, 0, 0); return keepSheet(grounds, "pic " + name, c);
 }
 /** The same in an upright box: `a`, `d` = the size of one unit, (e, f) = where the painting begins. */
 export const layBox = (g: CanvasRenderingContext2D, name: string, a: number, d: number, e: number, f: number, x: number, y: number, w: number, h: number): boolean =>
