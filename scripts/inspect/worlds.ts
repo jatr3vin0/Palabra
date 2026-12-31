@@ -52,9 +52,9 @@ function checkHint(s: Run, hz: number, lag: number) {
 }
 // Replay exactly the stick and action stream that won each mission into
 // both neighbours, on the same clock and seed. Some skill carries over.
-// A pair solved both ways, or one route working throughout a series, calls
-// for a design review. Always print the one-way exceptions for human play.
-function compareNeighbours() {
+// These fixed trials compare complete runs. Even a one-way success on either
+// seed is cause to look again. Only a real player can judge the experience.
+function compareNeighbours(seed: number) {
   let total = 0;
   const exceptions: string[] = [];
   for (const id of ids)
@@ -66,7 +66,7 @@ function compareNeighbours() {
         game.step(1 / 30, input);
       };
       for (let n = 1; n <= 15; n++) {
-        const make = (m: number) => new Run(id, m, gentle, 25493);
+        const make = (m: number) => new Run(id, m, gentle, seed);
         const original = make(n),
           others = [n - 1, n + 1].filter((m) => m >= 1 && m <= 15).map(make);
         for (let j = 0; j < 12300 && !original.ended; j++) {
@@ -89,10 +89,27 @@ function compareNeighbours() {
       assert(wins.size < 4, "Repeated route in " + id + ": " + [...wins].join(", "));
     }
   assert.equal(total, 1008);
-  console.error("Neighbour replays won", exceptions.length, "of", total, exceptions.join(", "));
+  console.error("Neighbour replays won", exceptions.length, "of", total, "seed", seed, exceptions.join(", "));
+  assert.deepEqual(exceptions, [], "A whole recorded win worked on another mission");
 }
 function test() {
-  compareNeighbours();
+  // A swing released too late still overlapped a gem on the next frame.
+  // A stone aimed several metres beyond the sentry scored while overhead.
+  const catches = [];
+  for (const [id, n, frames] of [
+    ["selva", 1, 42],
+    ["honda", 2, 95],
+  ] as const) {
+    const s = new Run(id, n, true);
+    for (let i = 0; i < frames; i++) s.step(1 / 30, idle());
+    s.trigger(s.target.x, s.target.z - 3.6);
+    s.step(1 / 30, idle());
+    if (id === "selva") assert(!s.latched && Math.abs(s.vx) <= 0.5);
+    for (let i = 0; i < 24; i++) s.step(1 / 30, idle());
+    catches.push(s.total);
+  }
+  assert.deepEqual(catches, [0, 0], "Misses credited as hits in the jungle or sling");
+  for (const seed of [25493, 981163]) compareNeighbours(seed);
   checkCast();
   // The original test missed players constantly sweeping and mashing.
   // Use legal stick and action input, never inspect or follow an objective.

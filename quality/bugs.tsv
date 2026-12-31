@@ -163,3 +163,6 @@ B225	W-21	Aventura 7 ledge could synchronise with closed shields and block every
 B226	W-22	Flipper 9 could keep the ball bouncing above the bats for over twenty seconds	worlds	Bound uninterrupted loft between returns on the affected board at three frame rates and require active strokes.
 B227	W-23	Different missions could be completed with the very same controls	worlds	Replay the winning inputs unchanged on both neighbours for every game and speed. Reject interchangeable pairs and report one-way wins.
 B228	W-24	A change of branch left an unreachable jungle gem behind	worlds	Complete all sections at both speeds including gentle Selva 8 at 30 Hz with a secondary seed and delayed guide checks.
+B229	W-25	Even a one-way replay of a neighbour could win on a different street route or at the reef, mesa or caldera	worlds	Reject any winning adjacent replay across 2 seeds, 2 settings, 18 sports and 14 boundaries in both directions.
+B230	W-26	Falling off a vine could award a nearby gem without a forward swing	worlds	Release outside the arc in Selva 1. Contact while falling must score zero. Verify linked swings on the caldera.
+B231	W-27	A stone sailing over a sentry counted as a hit	worlds	Overshoot the near sentry in Honda 2. Score zero unless the stone arrives at the target on its descent.

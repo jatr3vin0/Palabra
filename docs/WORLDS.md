@@ -47,7 +47,9 @@ The tunnel now switches spokes relative to the moving target after a hit. Replac
 
 ## Replaying a neighbour’s moves
 
-Record a complete successful control stream, then replay it unchanged against each adjacent mission on the same clock and random seed. Do this in both directions at both settings. The original 1,008 replays won 246 times at 588a144c3. That exposed interchangeable jumps, returns and approaches even though the mesh and motion checks passed. After changing the approaches, firing depth, crossing refuge, release arcs, timed returns and landing points, eight still succeed in one direction. No pair works both ways at either setting. The eight are street crossing on gentle 7→6, 12→11 and 15→14, pinball on gentle 8→9, and sling and swing 15→14 on both settings. Check these first in H07. A replay is evidence about one control stream, not a verdict on the experience.
+Record a complete successful control stream, then replay it unchanged against each adjacent mission on the same clock and random seed. Do this in both directions at both settings. The original 1,008 replays won 246 times at 588a144c3. That exposed interchangeable jumps, returns and approaches even though the mesh and motion checks passed. Changing the approaches, firing depth, release arcs, timed returns and landing points reduced that to eight one-way wins at 5cc7b4fbd. A second seed exposed five street wins alone on gentle. Each street now has its own turns and two physical gates. The reef bumpers surge, the caldera requires linked swings and the mesa changes range. The stricter check requires zero transfers. It recorded zero of 1,008 on seed 25493 and zero of 1,008 on seed 981163.
+
+A replay can fail because of a small timing change. For H07 also play each side of a boundary, name the new decision and check whether a child sees the warning in time.
 
 ## Campaign score
 

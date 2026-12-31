@@ -146,7 +146,7 @@ Rotate around the rim. Fire inward through the moving gem. Opposite spokes in th
 
 ## 06 · [¡Cruza la Calle!](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=calle&level=1&fps=1)
 
-Reach the lit refuge in the middle of the street, then change sides to reach the marked exit. Wait for the correct gap. Counterflow between cars in the last wave.
+Follow the beacon to the gold refuge stripe, then line up with the exit on the green curb. Both gates must be crossed in the marked lane. The turns and refuge row vary by route. Wait for the correct gap. Counterflow between cars in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ Tap the marked stone, accounting for a short hop or a long leap. The destination
 
 ## 10 · [La Honda de David](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=honda&level=1&fps=1)
 
-Aim above or below the previous row as the sentry changes height. Tap to lead the moving target. With a keyboard aim with the arrows and release a shot with space. Narrowing fire in the last wave.
+Aim above or below the previous row as the sentry changes height. Tap to lead the moving target. With a keyboard aim with the arrows and release a shot with space. Narrowing fire in the last wave. On mission 15 open with two distant rows, then alternate far and near. A stone must land on the target.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -388,7 +388,7 @@ Move into position and release the charge ahead of the ground marker. Rear ambus
 
 ## 17 · [Mesa de estrellas](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=flipper&level=1&fps=1)
 
-Use left and right separately or action for both. Flip as the bat turns green. One controlled return lights the bumpers and the second starts scoring. Diagonal crossfire in the last wave.
+Use left and right separately or action for both. Flip as the bat turns green. One controlled return lights the bumpers and the second starts scoring. On mission 9 wait for the reef bumpers to surge out before aiming at the gap. Diagonal crossfire in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -410,7 +410,7 @@ Use left and right separately or action for both. Flip as the bat turns green. O
 
 ## 18 · [Vigías de la selva](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=selva&level=1&fps=1)
 
-Release in the green arc on the forward swing. Time the launch to the height of the target. Swing and release lanes in the last wave.
+Release in the green arc on the forward swing. Time the launch to the height of the target. On mission 14 link two releases, first to the stepping stone and then to the gem. Falling breaks the chain. Swing and release lanes in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|

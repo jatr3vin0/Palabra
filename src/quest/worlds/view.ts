@@ -239,6 +239,7 @@ export class View {
     if (s.id === "calle") {
       for (let j = 0; j < 6; j++) this.line(-5, 2.05 + j * 1.6, 5, 2.05 + j * 1.6, "fff6c6", 0.045);
       this.line(-4.8, 1.27, 4.8, 1.27, "33efbe", 0.5);
+      this.line(-4.8, s.refuge, 4.8, s.refuge, "e8b548", 0.29);
     }
     if (s.id === "carrera" || s.id === "carriles") {
       for (const k of [-1, 1])
@@ -487,7 +488,7 @@ export class View {
     const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(id);
     if (id === "comando") for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
     if (id === "calle") {
-      const goalZ = s.island ? 6.05 : 1.25;
+      const goalZ = s.island ? s.refuge : 1.25;
       this.ring(s.crossing, goalZ, 1.13, s.weak ? "ffcf32" : "f93856");
       this.put("beacon", s.crossing, goalZ, 0.8, 0.58, 0.52 * sin(t * 2), 0, -0.66);
       this.line(x, z, s.crossing, goalZ, "ffce46", 0.09);
@@ -530,7 +531,7 @@ export class View {
           ? s.carrying
             ? "guard"
             : "person"
-          : id === "piedras" || id === "aventura"
+          : id === "piedras" || id === "aventura" || s.springboard
             ? "stone"
             : id === "zona" || id === "honda" || id === "comando"
               ? "core"

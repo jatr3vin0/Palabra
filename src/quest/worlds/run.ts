@@ -11,6 +11,86 @@ export const body = (x: number, z: number, vx = 0, vz = 0, kind = 0): Body => ({
 export const smooth = (a: number, b: number, d: number) => a + limit(b - a, -d, d);
 export const forward = new Set<Id>(["aviones", "carrera", "carriles", "zona", "aventura", "escuadron"]);
 export const lateral = new Set<Id>(["capsulas", "selva"]);
+// Column pairs at the refuge and the far curb, in order of arrival.
+const refugeRows = [0, 1, 0, -1, 0, 1, -1, 0, 1, -1, 0, 1, 0, -1, 0] as const;
+const streets = [
+  [
+    [0, 1],
+    [1, 0],
+  ],
+  [
+    [1, -1],
+    [-1, 1],
+  ],
+  [
+    [0, 2],
+    [1, 2],
+  ],
+  [
+    [1, -2],
+    [2, -1],
+  ],
+  [
+    [2, 1],
+    [1, 2],
+    [2, 0],
+  ],
+  [
+    [2, -2],
+    [1, -1],
+  ],
+  [
+    [0, 1],
+    [0, 2],
+    [0, -1],
+  ],
+  [
+    [2, -1],
+    [-1, 2],
+    [1, -2],
+  ],
+  [
+    [2, 0],
+    [-1, 0],
+    [1, 0],
+  ],
+  [
+    [-1, 2],
+    [2, -1],
+    [-2, 1],
+  ],
+  [
+    [1, 0],
+    [2, 1],
+    [1, 2],
+    [2, 0],
+  ],
+  [
+    [1, -2],
+    [-2, 2],
+    [2, -2],
+    [-2, 1],
+  ],
+  [
+    [-2, 0],
+    [0, 2],
+    [2, 0],
+    [0, -2],
+  ],
+  [
+    [2, -2],
+    [2, -1],
+    [1, -2],
+    [2, -2],
+  ],
+  [
+    [0, 2],
+    [1, 0],
+    [-1, -2],
+    [-2, 0],
+    [1, 2],
+  ],
+] as const;
 // Simulation is in metres, positive Z towards the player. The renderer and
 // pointer projection share this surface. The vocabulary session owns its clock.
 export class Run {
@@ -75,6 +155,10 @@ export class Run {
   lastFlip = 0;
   loft = 0;
   swingReady = 0;
+  relay = false;
+  get springboard() {
+    return this.id === "selva" && this.map.rule === 11 && !this.relay;
+  }
   private previousFlip = false;
   private timedBat = false;
   returns = 0;
@@ -234,13 +318,19 @@ export class Run {
     const pattern = [10, 21, 6, 25, 12, 19, 9, 22, 2, 29, 14, 17, 8, 23, 5];
     return (pattern[this.map.level - 1] >> this.stage) & 1 ? 1 : -1;
   }
+  // Each street has a painted route. A pair names columns in steps
+  // from the centre, first at the refuge, then at the far curb. Later
+  // crossings bend back or use a different side on the next lap.
+  get refuge() {
+    return 6.05 + 1.6 * refugeRows[this.map.level - 1];
+  }
   get island() {
-    return this.z > 6.25;
+    return this.z > this.refuge + 0.2;
   }
   get crossing() {
-    // The bright exit switches curbs after each successful crossing.
-    const entry = this.approach * [2.9, 1.45, 2.9, 1.45][(this.hits + this.part) % 4];
-    return this.island ? entry : -entry;
+    const turns = streets[this.map.level - 1];
+    const pair = turns[(this.hits + this.stage) % turns.length];
+    return 1.45 * this.approach * pair[this.island ? 0 : 1];
   }
   get branch() {
     // The bough changes how far into the swing the next jump works.
@@ -511,7 +601,7 @@ export class Run {
       }
       case "calle":
         a = this.crossing;
-        b = this.island ? 6.05 : 1.25;
+        b = this.island ? this.refuge : 1.25;
         break;
       case "comando":
         b = 7.15;
@@ -1199,9 +1289,11 @@ export class Run {
     this.x = limit(this.x + this.vx * dt, -4.48, 4.48);
     this.z = limit(this.z + this.vz * dt, behind ? 6.8 : 1, 11.55);
   }
-  // Each mission alternates between a high target and a low crossing
-  // shot. The player can aim directly at either target.
+  // The mesa opens with two rows of distant targets. Then the sentry
+  // changes elevation after every hit, including within a section.
   get altitude() {
+    if (this.map.final && this.stage < 2)
+      return this.stage === 0 ? 1.92 + 0.39 * sin(this.hits * 2.4) : this.hits % 2 ? 1.24 : 2.51;
     const high = this.map.final ? this.hits % 2 === 0 : this.approach > 0;
     return (high ? 6.27 : 2.23) + 0.35 * sin(this.hits * 1.78);
   }
@@ -1331,7 +1423,7 @@ export class Run {
           const step = u.aim ? Math.sign(u.z - this.z) : dz || -1;
           if (side) this.x = limit(this.x + 1.45 * Math.sign(dx), -4.35, 4.35);
           else if (!u.aim || abs(u.z - this.z) > 0.32 || tap) {
-            const stop = this.island && this.z < 8 && abs(this.x - this.crossing) > 1;
+            const stop = (this.island ? this.z < this.refuge + 1.8 : this.z < 3.1) && abs(this.x - this.crossing) > 1;
             if (!stop || step > 0) this.z = limit(this.z + step * 1.6, 1.25, 10.85);
           }
           this.clock = 0.24;
@@ -1437,14 +1529,17 @@ export class Run {
           q.vx = limit(q.vx + u.x * dt * 6, -5, 5);
           q.vz = limit(q.vz + u.z * dt * 6, 0, 8);
         }
-        q.z = this.altitude + this.part * 0.6 * sin(this.t * d * 1.33);
+        const ridge = this.map.final && this.stage < 2;
+        q.z = this.altitude + (ridge ? 0 : this.part * 0.6 * sin(this.t * d * 1.33));
         q.x += (cos(this.t * d) * (1.4 + this.part * 0.74) + this.current * 1.42) * dt * d;
         q.x = limit(q.x, -4, 4);
         if (tap && this.fireAt <= 0) {
           this.fire(this.x, this.z, (q.vx - this.x) / 0.56, (q.vz - this.z) / 0.56, 7);
           this.fireAt = 0.36;
         }
-        if (this.shots.some((b) => b.t > 0.36 && b.t < 0.72 && hypot(b.x - q.x, b.z - q.z) < 1.25)) this.success();
+        // Match the landing in the rendered arc. Early in the flight
+        // the stone can pass over a nearer sentry without hitting it.
+        if (this.shots.some((b) => Math.abs(b.t - 0.56) <= 0.085 && hypot(b.x - q.x, b.z - q.z) < 1.25)) this.success();
         break;
       }
       case "meteoros":
@@ -1564,14 +1659,27 @@ export class Run {
           this.x += dt * this.vx;
           this.z += dt * this.vz;
           this.vz += 10 * dt;
-          if (dist() < 1.42 && this.score(q.x, q.z)) {
+          // With a nearby gem the failed jump used to overlap it before
+          // falling. Require forward launch speed as well as contact.
+          if (this.vx > 0.5 && dist() < 1.42 && this.weak) {
+            // On the caldera the first vine is a springboard. Link two
+            // releases to collect a gem. Falling breaks the sequence.
+            if (this.springboard) {
+              this.relay = true;
+              this.impact(q.x, q.z, 6);
+              this.event("sparkle");
+            } else {
+              if (!this.score(q.x, q.z)) break;
+              this.relay = false;
+            }
             this.latched = true;
-            this.swing = -1.06 + this.approach * 0.45 + 0.25 * this.current;
+            this.swing = this.relay ? -0.77 : -1.06 + this.approach * 0.45 + 0.25 * this.current;
             this.next();
           } else if (this.z > 11.6 || abs(this.x) > 5) {
             this.strike();
             this.latched = true;
             this.swing = -1.28;
+            this.relay = false;
           }
         }
         break;
@@ -1656,7 +1764,9 @@ export class Run {
   }
   bumper(i: number) {
     const a = (i * TAU) / this.pins + this.rule * 0.87 + this.part * 0.15 * sin(this.t * 0.71) + 0.36 * this.current;
-    const r = 2.65 + 0.37 * cos(i * 1.34 + this.map.level);
+    // The reef bank expands and folds back in the wake.
+    const surge = this.rule === 7 ? 0.52 * cos(this.age * 1.45 + i) : 0;
+    const r = 2.65 + 0.37 * cos(i * 1.34 + this.map.level) + surge;
     return { x: r * sin(a), z: 4.85 + r * cos(a) };
   }
   step(dt: number, u: Input) {
@@ -1755,6 +1865,7 @@ export class Run {
         // reach on the new branch, including a jump across the boundary.
         if (this.id === "selva") {
           this.latched = true;
+          this.relay = false;
           this.swing = -1.07 + this.approach * 0.44;
           this.next();
         }
