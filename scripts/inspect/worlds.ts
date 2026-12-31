@@ -27,6 +27,29 @@ function checkCast() {
     "Repeated 3D forms without paint (players, guardians)",
   );
 }
+// Evaluate the directions supplied to the hand, independently of the
+// specialist pilot. Guide the stick, press on an action cue, and tap again
+// for the three games where the same gesture can be repeated in place.
+function checkHint(s: Run, hz: number, lag: number) {
+  const pending: ReturnType<typeof idle>[] = [];
+  let down = false;
+  const repeat = ["honda", "piedras", "neon"].includes(s.id);
+  for (let i = 0; i < hz * 400 && !s.ended; i++) {
+    const h = s.hint();
+    pending.push({
+      aim: true,
+      x: h.x,
+      z: h.z,
+      fire: h.action,
+      down: (h.action && !down) || (repeat && i % Math.round(hz * 0.83) === 0),
+    });
+    down = h.action;
+    const u = pending.length > lag ? pending.shift()! : idle();
+    if (u.down) s.trigger(u.x, u.z);
+    s.step(1 / hz, u);
+  }
+  assert(s.won, "Guide missed " + s.id + " " + s.map.level + " at " + hz + " Hz with " + lag + " frames of delay");
+}
 function test() {
   checkCast();
   for (let level = 1; level <= 15; level++) {
@@ -65,6 +88,10 @@ function test() {
     let min = Infinity,
       max = 0;
     for (let n = 1; n <= 15; n++) {
+      for (const lag of [0, 12]) checkHint(new Run(id, n, true), 30, lag);
+      if (id === "selva" || id === "aventura") {
+        for (const hz of [20, 60]) checkHint(new Run(id, n, true), hz, Math.round(hz * 0.35));
+      }
       const s = new Run(id, n),
         none = new Run(id, n),
         dt = 1 / 30;

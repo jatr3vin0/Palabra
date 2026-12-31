@@ -154,3 +154,4 @@ B216	W-12	Landscape cut off the station campaign control and opening it restarte
 B217	W-13	Reused player and boss geometry hidden by different palettes	worlds	Compare position buffers without colour across the full cast. Visual distinction still needs H07.
 B218	W-14	The tunnel kept turning just four degrees after a hit. The next rescue always came on the same row	worlds	Check angular clearance and row variety at all fifteen levels
 B219	W-15	Reduced resolution kept dense scenery in Corre por el Carril 10	worlds-views	Bound the light scene geometry and restore the full scene on the same frame
+B220	W-16	The hand prompted late swings in Selva and early jumps on slow platforms in Aventura	worlds	Follow the guide with immediate and delayed input on all missions. Check both jump windows at 20 and 60 Hz too

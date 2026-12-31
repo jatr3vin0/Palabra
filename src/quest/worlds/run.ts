@@ -179,6 +179,13 @@ export class Run {
   get anchor() {
     return -1 + 0.72 * sin(this.map.land * 1.46 + this.stage + this.hits * 0.76);
   }
+  get platformSpeed() {
+    return (this.part === 2 ? 3.8 : 3.18) * this.difficulty;
+  }
+  get releaseWindow() {
+    const forward = sin(this.swing);
+    return this.latched && forward > 0.18 && forward < 0.59 && cos(this.swing) > 0;
+  }
   get lane() {
     return 3.05 * sin(this.t * 0.82 + this.stage);
   }
@@ -274,7 +281,9 @@ export class Run {
         break;
       case "aventura":
         b = 9.2;
-        action = q.z > 7 && q.z < 9.8;
+        // The jump lasts just over one second. Use time to contact,
+        // since the same gap can take far longer on a slow approach.
+        action = q.z > z - 0.84 * this.platformSpeed && q.z < z - 0.14 * this.platformSpeed;
         break;
       case "tunel":
         action = true;
@@ -292,7 +301,7 @@ export class Run {
       case "selva":
         a = x;
         b = z;
-        action = sin(this.swing) > 0.18 && cos(this.swing) > 0;
+        action = this.releaseWindow;
         break;
       case "laberinto": {
         const sign = Math.sign(q.z - z);
@@ -949,7 +958,7 @@ export class Run {
         if (tap) jump(5.8);
         fall();
         if (this.part === 1) q.x = limit(q.x + dt * 2.1 * cos(q.z), -3.65, 3.65);
-        q.z += dt * (this.part === 2 ? 3.8 : 3.18) * d;
+        q.z += dt * this.platformSpeed;
         if (abs(q.z - this.z) < 0.9 && abs(q.x - this.x) < 1.6 && this.y > 0.42) this.success();
         else if (q.z > 12) {
           q.z = 0;
@@ -1121,7 +1130,9 @@ export class Run {
         break;
       case "selva": {
         if (this.latched) {
-          this.swing += dt * (2.07 + 0.175 * this.part);
+          // Stay in the indicated launch arc long enough for a child to
+          // react. The player still chooses the release and has to land.
+          this.swing += dt * (this.gentle && this.releaseWindow ? 0.68 : 2.07 + 0.175 * this.part);
           this.rope = sin(this.swing) * 1.15;
           this.x = this.anchor + 3.6 * sin(this.rope);
           this.z = 1.6 + 4.3 * cos(this.rope);
