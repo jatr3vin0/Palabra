@@ -1128,6 +1128,11 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
         <div className={`flex min-h-0 flex-col justify-center rounded-[44px] bg-indigo-950/85 shadow-xl ${tight ? "gap-2 px-4 py-2" : "gap-4 p-5"}`}>
           {credits ? (
             <div data-en="always" className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
+          ) : null}
+          {credits ? (
+            <details className="text-center text-[22px]"><summary>Créditos · 3D</summary>
+              <p>Medieval Villager, Elf, Wyvern · Grab3D, CC0. Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
+            </details>
           ) : <>
             <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[86px] items-center justify-center gap-4 text-[34px] leading-tight active:scale-95"><Art n="bookpile" px={70} /><span data-own>Ayuda en inglés<span data-en="always" className="block text-[20px] font-semibold text-sky-100">English help</span></span><Art n="e-sound" px={50} /></button>
             <div className="grid grid-cols-4 gap-3">

@@ -379,3 +379,13 @@ export const SAY_AS_LINES: string[] = [...new Set([
   ...[1, 2, 3, 4, 5].flatMap((n) => [hintsLine(n), forgiveLine(n)]), ...[1, 2, 3, 4].map(livesLine), ...[1, 2, 3].map(againLine), ...[0, 1, 2].map(coinsLine),
   ...FIXED.map(([, line]) => line), "Sin jugar", "Puntos atrás", "Cargando", "A la aldea", "Aprobado", "Práctica, no dan insignia",
 ])];
+
+// Secret crossing. Reuse the exact recordings already in the narrator's vocabulary.
+export const crossing = {
+  play:"¡Jugar!", go:"¡Vamos!", listen:"¡Escucha!", break:"Rompe la caja.", run:"¡Corre!",
+  block:"Escudo", jump:"¡Salta!", duck:"¡Agáchate!", hit:"¡Ataca!", warning:"¡Cuidado!",
+  dragon:"el dragón", door:"La puerta", victory:"Camino abierto", again:"Otra vez",
+  nice:"muy bien", back:"regreso", soon:"pronto", pause:"PAUSA", leave:"Salir",
+  question:"Completa el versículo", scroll:"pergamino", follow:"Sigue el camino.",
+  fail:"Volvemos al camino.", read:"¡Escucha!", now:"¡Ahora!", ok:"Listo",
+} as const;

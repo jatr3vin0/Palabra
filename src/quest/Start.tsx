@@ -1,6 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 /** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then (in the browser of a phone) how Palabra comes onto the home screen, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { rereadEngage } from "./engage/state";
 import { homeFirst, HomeSteps } from "./HomeApp";
 import { begin, near, needsReload, recover } from "./keep";
@@ -32,7 +32,14 @@ async function look(anyway: boolean): Promise<At> {
 }
 let first: Promise<At> | null = null;
 
+const Crossing = lazy(() => import("./secret/Crossing"));
 export function Quest() {
+  if (typeof location !== "undefined" && new URLSearchParams(location.search).get("secreto") === "1")
+    return <Safe><Suspense fallback={<Waiting />}><Crossing /></Suspense></Safe>;
+  return <Journey />;
+}
+
+function Journey() {
   const [at, go] = useState<At>(""), [install, setInstall] = useState(false);
   useEffect(() => { void (first ??= look(false)).then((a) => { setInstall(homeFirst()); go(a); }); }, []);
   // The roads are a file of their own. Fetched early and quietly: an update that arrives while he plays can then not take the next road away.

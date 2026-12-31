@@ -73,8 +73,8 @@ export const goalNeed = (g: Gear, tier: number): number => PIECE_BY_ID[g].goal.n
 const PART: Partial<Record<Gear, Table>> = { breastplate: [0, 0.25, 0.5, 0, 0.5, 0, 0.5, 0], belt: [0, 0.5, 0, 0.5, 0, 0.5, 0, 0], shield: [0, 0.5, 0, 0.5, 0, 0.5, 0, 0], helmet: [0, 0.25, 0.5, 0, 0.25, 0.5, 0, 0.5] };
 export type Perks = { lives: number; hints: number; slow: number; shield: number; revive: number; coinBonus: number };
 /** Play help only. Reads the tiers; never touches mastery, and exams ignore it (see GameDef.exam). */
-export function perks(better?: Gear): Perks { // `better` = as if this piece were one tier higher (the armory shows what he would win)
-  const t = (g: Gear) => Math.min(MAX_TIER, tierOf(g) + (g === better ? 1 : 0));
+export function perks(better?: Gear, read = tierOf): Perks { // `better` = as if this piece were one tier higher (the armory shows what he would win)
+  const t = (g: Gear) => Math.min(MAX_TIER, read(g) + (g === better ? 1 : 0));
   const at = (tab: Table, g: Gear, none: number) => (t(g) > 0 ? tab[t(g) - 1] : none);
   return {
     lives: 3 + at(LIVES, "breastplate", 0),

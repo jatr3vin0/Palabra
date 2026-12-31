@@ -11,6 +11,8 @@ D=dist-quest
 if [[ ${1:-} == --quality ]]; then D=$(mktemp -d .quality/build-XXXXXXXX); fi
 $RUN vite build -c vite.quest.config.ts --outDir "$D"
 mv "$D/quest.html" "$D/index.html"
+mkdir -p "$D/secret"
+cp -r public/secret/. "$D/secret/"
 cp -r public/voice-clips public/icons public/hero public/pictos public/sfx public/music public/favicon.png "$D/"
 # Cloudflare Pages: long cache for the hashed bundle and the (immutable, hash-named) voice clips; always-fresh html + manifest
 cat > "$D/_headers" <<'H'
