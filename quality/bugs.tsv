@@ -183,3 +183,6 @@ B245	Boards-2	A full game header could shrink the exit control to 26 pixels	boar
 B246	Boards-3	Moving the paddle through another door could select it during a slow frame	boards	Play the ten Ladrillos boards with short and long frames and require a win without accidental answers.
 B247	Boards-4	A wrong order covered the market ice purchase with penalty markers	boards	Send the wrong goods repeatedly and verify the markers stay inside the till.
 B248	Boards-5	The second maze could trap players returning to the seventh call after a bonus	boards	Win level 9 with eight sequences of direction placements that stranded correct players on the empty board.
+B249	Calls-1	Games could keep advancing behind a call and leave a player without the word they were hearing	return-to-play	Check all games across two engines during blur, app switching and page restoration, then resume the same turn. Repeat an interrupted correction.
+B250	Calls-2	A road kept running during a phone alert that only took focus	return-roads	Hold the road clock through blur, restore or hiding and let the player continue after rotation.
+B251	Calls-3	The general pause and 3D pause stacked on the same call	worlds-hold worlds-flight	Check one resume per interruption and unchanged question, score and time, with and without a preceding blur.

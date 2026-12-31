@@ -224,6 +224,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     pause(yes);
     scene.current?.quality.interrupt();
     if (yes) stopSpeaking();
+    else if (pilot.current?.session?.correcting) pilot.current.session.repeatAfterCall();
     else if (waiting.current && waiting.current.round.mode !== "e2w")
       speakSpanish(waiting.current.round.target.es);
   };
@@ -371,7 +372,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       s = w.run,
       pack = lesson.pack;
     w.quality.interrupt();
-    const e = new Engine(pad.current!);
+    // Use one resume control for blur, pagehide and hidden, in any order.
+    const e = new Engine(pad.current!, () => {
+      freeze(true);
+      flushMastery();
+    });
     pilot.current = e;
     e.setScale(0.08);
     const record = (log.current = new FlightLog());
@@ -604,13 +609,6 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     const up = (ev: KeyboardEvent) => {
       if (ev.code === "Space") aim.current.fire = false;
     };
-    const away = () => {
-      if (document.hidden) {
-        freeze(true);
-        session.flushWin();
-        flushMastery();
-      }
-    };
     const blur = () => freeze(true);
     const view = window as Window & { worldCheck?: () => unknown };
     if (query.has("inspect"))
@@ -648,13 +646,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", blur);
-    document.addEventListener("visibilitychange", away);
     e.start();
     return () => {
       delete view.worldCheck;
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
-      document.removeEventListener("visibilitychange", away);
       window.removeEventListener("blur", blur);
       reset();
       e.stop();
@@ -963,6 +959,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                 </button>
                 <button
                   className="wLaunch"
+                  aria-label="Seguir"
                   onClick={() => {
                     leave(false);
                     freeze(false);

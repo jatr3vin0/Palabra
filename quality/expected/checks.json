@@ -46,6 +46,8 @@
    "second-runner"
   ],
   "full": [
+   "return-to-play",
+   "return-roads",
    "boards",
    "worlds-flight",
    "worlds-hold",
@@ -655,6 +657,8 @@
   "registry": 2731,
   "reload-lost": 15,
   "result-screen": 24,
+  "return-roads": 80,
+  "return-to-play": 332,
   "rewards-join": 18,
   "rewards-pages": 24,
   "rewards-w4b": 7516,
@@ -1063,6 +1067,8 @@
   "registry": 1,
   "reload-lost": 27,
   "result-screen": 255,
+  "return-roads": 53,
+  "return-to-play": 173,
   "rewards-join": 2,
   "rewards-pages": 1318,
   "rewards-w4b": 16,

@@ -102,6 +102,9 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
   useEffect(() => watchSpeed(() => paper.current()), []);
   useEffect(() => {
     let dead = false, timer = 0, end = 0, link: Link | null = null;
+    // A call can arrive while the road bundle or the pictures are loading.
+    // Remember it through the first frame, even if visibility has returned.
+    let interrupted = document.hidden;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);
     // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
     Promise.all([loadPaths(), warmRoad(k)]).then(async ([m]) => {
@@ -120,7 +123,7 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
       fit.current();
       eng.current.setScene(new PadScene(eng.current, g));
       g.start();
-      if (document.hidden) { g.pause(); setPaused(true); }
+      if (interrupted || document.hidden) { g.pause(); setPaused(true); }
       const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, heroH: h, ...rest } = g.state(), card = g.state().card, part = cut.current(card || rest.line, card ? "" : rest.word, !!card).at, n = { ...rest, part } as PathState & { part: number };
         const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
         if (c && v) chipBox.current!.style.opacity = c.bottom - v.top > 80 && x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - h < c.bottom - v.top ? ".3" : ""; // the camera keeps the hero below the words (safeTop in the roads' art.ts); if a scene cannot, the words step back
@@ -130,12 +133,24 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
       timer = window.setInterval(poll, 100);
       (window as unknown as { __path: unknown }).__path = { run: g, link, win: () => { const own = l.config.host.nextWords(99); for (const w of own) l.config.host.report(w.id, true, false); cb.current.onDone(l.result({ win: true, stars: 3, coins: 60, shards: 3, deaths: 0, seconds: 90, wordsHeard: own.map((w) => w.es) })); } }; // QA: finish the road through the real result code
     }).catch((e) => { console.error("path", e); if (!dead) { dead = true; cb.current.onFail(); } });
-    const hide = () => { if (document.hidden && run.current) { run.current.pause(); hush(); stopSpeaking(); setPaused(true); } };
+    const pause = () => {
+      interrupted = true;
+      if (!run.current || dead || end) return;
+      run.current.pause();
+      hush();
+      stopSpeaking();
+      setPaused(true);
+    };
+    const hide = () => { if (document.hidden) pause(); };
+    window.addEventListener("blur", pause);
+    window.addEventListener("pagehide", pause);
     document.addEventListener("visibilitychange", hide);
     return () => {
       dead = true;
       window.clearTimeout(slow); window.clearTimeout(end); window.clearInterval(timer);
       document.removeEventListener("visibilitychange", hide);
+      window.removeEventListener("blur", pause);
+      window.removeEventListener("pagehide", pause);
       run.current?.destroy(); run.current = null;
       hush();
       eng.current?.dpadHeld.clear();
@@ -223,10 +238,12 @@ export function PathGame({ pack, k, fromStart, eng, onDone, onExit, onFail }: { 
       actionTimers.current.forEach(id => window.clearTimeout(id));
     };
     window.addEventListener("blur", releaseAll);
+    window.addEventListener("pagehide", releaseAll);
     document.addEventListener("visibilitychange", releaseAll);
     return () => {
       releaseAll();
       window.removeEventListener("blur", releaseAll);
+      window.removeEventListener("pagehide", releaseAll);
       document.removeEventListener("visibilitychange", releaseAll);
     };
   }, [eng]);

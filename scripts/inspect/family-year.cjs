@@ -45,7 +45,7 @@ function hands(voices) {
   /** hears the word that is asked now, to the first syllables, and thinks for a moment. The robot once tapped before a word was said: in a whole year almost nothing counted as learned, and nobody noticed (30 Dec 2026) */
   let tapped = -1; F.listen = async (now, hasty) => { const same = () => document.querySelector("[data-meet]")?.dataset.now === now; if (rnd() >= hasty) for (const from = vt; vt - from < 5200;) { if (!same()) return false; const last = timeline.findLast((x) => x[1] === "start"); if (last && last[0] - 1000 > tapped && last[2].toLowerCase() === now.toLowerCase() && vt - (last[0] - 1000) > 380) break; await F.run(66); } if (!same()) return false; tapped = vt; return true; };
   F.name = (b) => (b.getAttribute("aria-label") || b.dataset.line || b.innerText || b.dataset.option || "?").replace(/\s+/g, " ").trim().slice(0, 40);
-  F.where = () => { const d = document; if (d.querySelector("[data-players]")) return "players"; if (d.querySelector("[data-pilgrim]")) return "title"; if (d.querySelector("[data-meet]")) return "meet"; if (d.querySelector("[data-path]")) return window.__path && window.__path !== window.oldPath && window.__path.run.debug().s ? "road" : "loading"; const s = window.__quest?.session?.(); if (s && !s.over && d.querySelector("[data-goal]")) return "game"; if (d.querySelector("[data-stage]")) return "stage:" + d.querySelector("[data-stage]").dataset.stage; if (d.querySelector("[data-page],.pal-veil,.pal-card,dialog[open]")) return "page"; if (d.querySelector("[aria-label='Ajustes']")) return "hub"; return d.body.dataset.screen && d.body.dataset.screen !== "boot" ? "between" : "boot"; };
+  F.where = () => { const d = document; if (!d.body) return 'boot'; if (d.querySelector("[data-players]")) return "players"; if (d.querySelector("[data-pilgrim]")) return "title"; if (d.querySelector("[data-meet]")) return "meet"; if (d.querySelector("[data-path]")) return window.__path && window.__path !== window.oldPath && window.__path.run.debug().s ? "road" : "loading"; const s = window.__quest?.session?.(); if (s && !s.over && d.querySelector("[data-goal]")) return "game"; if (d.querySelector("[data-stage]")) return "stage:" + d.querySelector("[data-stage]").dataset.stage; if (d.querySelector("[data-page],.pal-veil,.pal-card,dialog[open]")) return "page"; if (d.querySelector("[aria-label='Ajustes']")) return "hub"; return d.body.dataset.screen && d.body.dataset.screen !== "boot" ? "between" : "boot"; };
   F.state = () => { const s = __quest.save(), g = (k) => { try { const p = +(localStorage.getItem("familia.who") || 1); return JSON.parse(localStorage.getItem((p > 1 ? `p${p}:` : "") + k) || "{}"); } catch { return { damaged: 1 }; } }, m = g("palabra.quest.mastery.v1"), e = g("palabra.quest.engage.v1"), cards = Object.values(m); let size = 0; for (const k of Object.keys(localStorage)) size += k.length + localStorage.getItem(k).length;
     return { waiting: Object.entries(m).filter(([, c]) => c.parked).map(([k, c]) => k + (c.parkedAt ?? "")).slice(0, 12), gender: s.gender, coins: s.coins, route: s.route ?? 0, stage: s.stage, stars: Object.keys(s.cleared ?? {}).length, starSum: Object.values(s.cleared ?? {}).reduce((a, b) => a + b, 0), gear: Object.values(s.gear ?? {}).reduce((a, b) => a + b, 0), stops: Object.values(s.stops ?? {}).reduce((a, b) => a + b, 0), met: cards.length, right: cards.reduce((a, c) => a + (c.right || 0), 0), wrong: cards.reduce((a, c) => a + (c.wrong || 0), 0), boxes: cards.reduce((a, c) => (a[c.parked ? 8 : c.box]++, a), Array(9).fill(0)).join(" "), firm: cards.filter((c) => c.box >= 3).length, strong: cards.filter((c) => c.box >= 5).length, album: Object.values(e.words ?? {}).filter((x) => x.col).length, days: e.days ?? 0, miles: Math.round(e.milesTotal ?? 0), weeks: e.ws?.n ?? 0, chests: e.chestsOpened ?? 0, pin: !!localStorage.getItem("familia.pin"), size }; };
 }
@@ -86,7 +86,7 @@ async function road({ err, stop, seed }) {
   return out({ stuck: true });
 }
 // ------------------------------------------------------------------------------------------------ the year
-async function family(phone, days, from) {
+async function family(phone, days, from, observe = false) {
   const H = PHONE[phone], browser = await chromium.launch(), keep = path.join(OUT, `state-${phone}.json`), back = process.env.RESUME && fs.existsSync(keep) ? JSON.parse(fs.readFileSync(keep)) : null, // RESUME=1 goes on from the last evening that was kept
     x = await browser.newContext({ viewport: { width: H.size[0], height: H.size[1] }, hasTouch: true, deviceScaleFactor: 1, ...(back ? { storageState: back.phone } : {}) });
   let r32 = 1 + phone.charCodeAt(0) * 977 + (+process.env.SEED || 0) * 7919; const rnd = () => { r32 = (r32 * 48271) % 2147483647; return r32 / 2147483647; }, between = ([a, b]) => a + rnd() * (b - a);
@@ -203,6 +203,7 @@ async function family(phone, days, from) {
     }
     return done;
   }
+  const observed = new Map();
   const t00 = Date.now() - (back?.spent ?? 0); let total = back?.total ?? 0; for (const [k, n] of back?.found ?? []) found.set(k, n); /* a year that goes on keeps its games, its time and its faults */ const month = back?.month ?? {}; // a year without learning is a fault too: until 30 Dec 2026 nobody asked, and the robot had been deaf for a year (F-62)
   for (let day = from; day < from + days; day++) {
     const wd = new Date(START + day * DAY).getUTCDay(), holiday = [75, 76, 77, 78, 79, 330, 331, 332].includes(day);
@@ -237,16 +238,34 @@ async function family(phone, days, from) {
         const dead = rnd() < P.dead, s = await quiet(() => { try { return fam.state(); } catch { return null; } });
         await quiet((dead) => { if (dead) { for (const t of ["pagehide", "visibilitychange", "beforeunload"]) for (const w of [window, document]) w.addEventListener(t, (e) => e.stopImmediatePropagation(), true); } }, dead);
         // what counts is what is written on the phone when the screen goes dark
+        if (observe && s && !s.gone) {
+          // Observe the player's actual recorded answers. Do not write to the save,
+          // drain pending writes, change the player's decisions or give credit.
+          const seen = await quiet(() => {
+            const p = +(localStorage.getItem("familia.who") || 1);
+            const cards = JSON.parse(localStorage.getItem((p > 1 ? "p" + p + ":" : "") + "palabra.quest.mastery.v1") || "{}");
+            return { at: fam.vt(), cards };
+          });
+          if (!seen?.cards) await fault("missing visit observation", { day, name });
+          else {
+            const changed = {};
+            for (const [id, c] of Object.entries(seen.cards)) {
+              const prior = observed.get(id), value = JSON.stringify(c);
+              if (value !== prior) { observed.set(id, value); changed[id] = c; }
+            }
+            note({ record: name, day, ms: seen.at, changed });
+          }
+        }
         if (s && !s.gone) last[name] = { ...s, how: dead ? "phone went off" : "closed" }; note({ day, name, when: new Date(when).toISOString(), wide, dead, did, ...s });
         if (s && !s.gone && !process.env.DRILL) { const m = (month[name] ??= { day, visits: 0, met: s.met, right: s.right }); if (++m.visits > 8 && day - m.day >= 30) { const n = m.visits - 1, more = [s.met - m.met, s.right - m.right]; if (more[1] < 3 * n || more[0] < n / 4) await fault(`${name}: learning stands still`, { visits: n, "new words": more[0], "right answers": more[1] }); month[name] = { day, visits: 0, met: s.met, right: s.right }; } }
         if (day % 30 === 0 || (s && last["pic" + name] !== s.route && s.route % 10 === 0)) { last["pic" + name] = s?.route; await p.screenshot({ path: path.join(OUT, `${name}-day${String(day).padStart(3, "0")}-stop${s?.route}.png`), timeout: 9000 }).catch(() => {}); }
         await p.goto(U + "favicon.png");
-      } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3) }, !/crashed|closed/.test(e.message)); if (/crashed|closed/.test(e.message)) { p = await x.newPage(); p.setDefaultTimeout(45000); } await p.goto(U + "favicon.png").catch(() => {}); }
+      } catch (e) { await x.setOffline(false); await fault(`${name} the visit broke off: ${e.message.split("\n")[0].slice(0, 200)}`, { day, did: did.slice(-3), stack: String(e.stack).slice(0,850) }, !/crashed|closed/.test(e.message)); if (/crashed|closed/.test(e.message)) { p = await x.newPage(); p.setDefaultTimeout(45000); } await p.goto(U + "favicon.png").catch(() => {}); }
     }
-    if (day % 2 === 1) fs.writeFileSync(keep, JSON.stringify({ day, r32, last, born, month, total, spent: Date.now() - t00, found: [...found], ids: Object.fromEntries(H.who.map((n) => [n, WHO[n].id])), phone: await x.storageState({ indexedDB: true }) }));
+    if (day % 2 === 1 || (observe && day === from + days - 1)) fs.writeFileSync(keep, JSON.stringify({ day, r32, last, born, month, total, spent: Date.now() - t00, found: [...found], ids: Object.fromEntries(H.who.map((n) => [n, WHO[n].id])), phone: await x.storageState({ indexedDB: true }) }));
     if (day % 5 === 4) console.log(phone, "day", day + 1, H.who.map((n) => last[n] ? `${n}: stop ${last[n].route + 1}, words ${last[n].met}/${last[n].firm}, coins ${last[n].coins}` : `${n}: -`).join(" | "), `${total} games ${Math.round((Date.now() - t00) / 1000)} s`);
   }
   note({ end: 1, found: [...found] }); console.log(phone, "END", JSON.stringify([...found].map(([k, n]) => `${n}x ${k}`))); await browser.close();
 }
 if (require.main === module) { fs.mkdirSync(OUT, { recursive: true }); family(process.argv[2], +(process.argv[3] || 365), +(process.argv[4] || 0)).catch((e) => { console.log("CRASH", e); process.exit(2); }); }
-module.exports = { WHO, PHONE, VOICES, thumb, fair, hands, mind, road, play, START, DAY };
+module.exports = { family, WHO, PHONE, VOICES, thumb, fair, hands, mind, road, play, START, DAY };

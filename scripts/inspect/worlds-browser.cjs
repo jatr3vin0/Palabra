@@ -45,6 +45,23 @@ const wk = !!process.env.WK,
       lastCall = -1,
       group = 0,
       groups = 0;
+    const returnFromCall = async (blur) => {
+      const before = await p.evaluate((first) => {
+        const snapshot = worldCheck();
+        if (first) window.dispatchEvent(new Event("blur"));
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        return snapshot;
+      }, blur);
+      await p.waitForTimeout(350);
+      const frozen = await p.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+        return worldCheck();
+      });
+      assert.deepEqual([frozen.t, frozen.target, frozen.progress], [before.t, before.target, before.progress]);
+      assert.equal(await p.locator(".wCurtain .wLaunch:visible, [data-return-game]:visible").count(), 1, "One resume button");
+      await p.tap(".wCurtain .wLaunch", { timeout: 4000 });
+      await p.waitForSelector(".wCurtain .wLaunch, [data-return-game]", { state: "detached", timeout: 3000 });
+    };
     while (Date.now() - start < (process.env.SMOKE ? 108000 : 530000)) {
       assert.deepEqual(errors, []);
       const state = await p.evaluate(() => {
@@ -108,6 +125,8 @@ const wk = !!process.env.WK,
         continue;
       }
       if (state.options) {
+        // Keep HOLD uninterrupted until all three simultaneous taps have been tried.
+        if (!process.env.HOLD && answers < 2) await returnFromCall(answers === 0);
         if (process.env.TURN && !sideways) {
           await p.setViewportSize({ width: 667, height: 320 });
           sideways = true;
@@ -184,6 +203,10 @@ const wk = !!process.env.WK,
         assert.equal(a, await p.evaluate(() => window.worldCheck().t));
         await p.tap(".wCurtain .wLaunch");
         paused = true;
+        if (process.env.HOLD) {
+          await returnFromCall(true);
+          await returnFromCall(false);
+        }
         if (process.env.SMOKE) {
           assert(state.progress > 0 && answers >= 3);
           assert.deepEqual(state.outside, []);

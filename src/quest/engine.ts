@@ -179,6 +179,49 @@ export class Engine {
   private raf = 0;
   private last = 0;
   private finger: number | null = null;
+  private unfocused = false;
+  private returnPanel?: HTMLDialogElement;
+
+  private dismissReturn(): void {
+    this.returnPanel?.remove();
+    this.returnPanel = undefined;
+    this.unfocused = false;
+    this.last = performance.now();
+  }
+
+  // A phone call may first take focus, then hide the page or leave it
+  // in the back/forward cache. Do not turn coming back into a shot.
+  private suspendGame(): void {
+    const session = this.session;
+    session?.flushWin();
+    if (!session || session !== this.session || session.over || this.returnPanel) return;
+    if (this.onSuspend) { this.onSuspend(); return; }
+    if (document.body.dataset.palHelp) return;
+    this.meter?.tick(0, false, false);
+    const panel = this.returnPanel = document.createElement("dialog");
+    panel.setAttribute("aria-label", "Pausa");
+    panel.style.cssText = "position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0;background:rgba(4,13,45,.68);display:grid;place-items:center;z-index:1800";
+    const play = document.createElement("button");
+    play.setAttribute("aria-label", "Seguir");
+    play.dataset.returnGame = "";
+    play.type = "button";
+    play.style.cssText = "display:grid;place-items:center;width:112px;height:112px;border-radius:50%;border:4px solid #fff;background:linear-gradient(#ffe95c,#ffb31c);box-shadow:0 7px #ce6419,0 12px 36px #02194590;touch-action:manipulation";
+    const triangle = document.createElement("span");
+    triangle.style.cssText = "border:23px solid transparent;border-left:36px solid #0d2752;border-right:0;margin-left:9px;pointer-events:none";
+    play.append(triangle);
+    play.onclick = () => {
+      if (document.hidden || this.returnPanel !== panel || session !== this.session) return;
+      this.dismissReturn();
+      notifyUserGesture();
+      session.repeatAfterCall();
+    };
+    panel.oncancel = (e) => { e.preventDefault(); play.click(); };
+    panel.append(play);
+    document.body.append(panel);
+    if (typeof panel.showModal === "function") panel.showModal();
+    else { panel.open = true; play.focus(); }
+    stopSpeaking();
+  }
   private sx = 0;
   private sy = 0;
   private st = 0;
@@ -202,7 +245,7 @@ export class Engine {
     g.globalAlpha = 1;
   }
 
-  constructor(public canvas: HTMLCanvasElement) {
+  constructor(public canvas: HTMLCanvasElement, private readonly onSuspend?: () => void) {
     steer.x = () => (this.held("left") ? -1 : this.held("right") ? 1 : 0); // the hero looks where the thumb sends him (hero.ts, heading)
     this.g = canvas.getContext("2d", { alpha: false })!;
     // Inside a game, only text that can be heard is drawn (heard.ts).
@@ -231,7 +274,7 @@ export class Engine {
       () => window.removeEventListener("click", guard, true));
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
-      if (this.session?.correcting || (this.gate && !this.gate.open) || this.finger != null) return;
+      if (document.hidden || this.returnPanel || this.session?.correcting || (this.gate && !this.gate.open) || this.finger != null) return;
       if (e.isTrusted) canvas.setPointerCapture?.(e.pointerId);
       this.finger = e.pointerId;
       const p = this.toL(e);
@@ -279,19 +322,37 @@ export class Engine {
     const interrupt = () => {
       this.keys.clear();
       this.dpadHeld.clear();
+      this.padDirs.clear();
+      this.padBtn = this.padPower = false;
+      this.padRepeat = 0;
       cancel();
     };
-    on(window, "blur", interrupt);
+    on(window, "blur", () => {
+      interrupt();
+      this.unfocused = !!this.session;
+      this.meter?.tick(0, false, false);
+    });
+    const focus = () => {
+      if (!this.unfocused) return;
+      this.unfocused = false;
+      this.last = performance.now();
+    };
+    on(window, "focus", focus);
+    on(window, "pageshow", focus);
+    on(window, "pointerdown", focus);
     on(window, "palabra:pause", interrupt);
     on(document, "visibilitychange", () => {
       interrupt();
-      if(this.meter && document.hidden)this.meter.tick(0,false,false);
-      if (document.hidden) this.session?.flushWin();
+      if (document.hidden) this.suspendGame();
+      else focus();
     });
-    on(window, "pagehide", () => this.session?.flushWin());
+    on(window, "pagehide", () => {
+      window.dispatchEvent(new Event("palabra:pause"));
+      this.suspendGame();
+    });
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
-      if (this.session?.correcting || (this.gate && !this.gate.open) || document.body.dataset.palHelp) return;
+      if (document.hidden || this.returnPanel || this.unfocused || this.session?.correcting || (this.gate && !this.gate.open) || document.body.dataset.palHelp) return;
       if (e.key === "Enter" && this.scene?.listening?.()) {
         e.preventDefault();
         if (!e.repeat) this.scene.resume?.();
@@ -334,6 +395,7 @@ export class Engine {
     if (this.gate) this.cover(g, now);
   }
   setScene(sc: Scene | null): void {
+    this.dismissReturn();
     this.meter?.reset();
     this.scene?.destroy?.();
     this.scene = sc;
@@ -385,8 +447,14 @@ export class Engine {
   start(): void {
     if (this.raf) return;
     this.last = performance.now();
+    if (document.hidden) this.suspendGame();
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - this.last) / 1000);
+      if (this.session && (this.returnPanel || this.unfocused || document.hidden)) {
+        this.last = now;
+        this.raf = requestAnimationFrame(loop);
+        return;
+      }
+      const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
       this.last = now;
       const wait = (this.gate && !this.gate.open) || document.body.dataset.palHelp; // the pictures are still coming, or the help page is open
       this.t += dt;
@@ -405,6 +473,7 @@ export class Engine {
     this.offs.push(watchSpeed(() => this.setScale(this.scale)));
   }
   stop(): void {
+    this.dismissReturn();
     this.meter?.hide();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
@@ -544,6 +613,15 @@ export class Session implements GameCtx {
     this.correction = undefined;
     if (this.over) return;
     if (this.afterCorrection) { const say = this.afterCorrection; this.afterCorrection = undefined; say(); }
+  }
+  repeatAfterCall(): void {
+    if (this.over || this.cruising) return;
+    if (this.correction) {
+      // A cancelled audio callback belongs to the old card. A non-reader
+      // needs a complete repeat before the answer is dismissed.
+      this.correction = { word: this.correction.word, age: .38, shown: false };
+    } else if (this.scene.replay) this.scene.replay();
+    else if (this.displayed && this.curMode !== "e2w") this.say(this.displayed);
   }
   private afterCorrection?: () => void;
   deferCall(text: string): boolean {
