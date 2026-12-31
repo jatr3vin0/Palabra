@@ -154,5 +154,8 @@ export function track(k: string, a?: string, b?: string | number, c?: number): v
 }
 export function flushEvents(): void {
   if (evTimer) { clearTimeout(evTimer); evTimer = null; }
-  put(EV, log);
+  // Hiding the page can happen before player selection, or on a phone
+  // test that never reads a player's history. The empty buffer then has
+  // nothing to save and would erase the previous activity on this phone.
+  if (loaded) put(EV, log);
 }

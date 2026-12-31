@@ -5,6 +5,8 @@
 
 ---
 
+**31 Dec 2026, unread history.** Hiding a page before any events are loaded leaves the existing history alone. The phone test checks a previous session and a clean browser before timing six scenes. See B270.
+
 **31 Dec 2026, phone test on codex-worlds-3d.** The wide Escuadrilla slider is back for the six horizontal controls. The other games keep their own gestures. Open `?prueba=6` on the preview and start the [six-minute phone test](WORLDS.md). It runs independently of player selection, words due, scores and rewards. Measure real speed on the device and check the slider with a real thumb separately. No merge.
 
 **31 Dec 2026, campaign repairs on codex-worlds-3d.** The game now saves the active lesson, choices, section, ship and equipped player by profile, game, mission and speed. On loss, Seguir goes back to a safe point with the same words and error history. Complete the sport and lesson for the win. Late errors affect lives, accuracy and review. The chest opens in the game and has a first-clear key separate from the short level. Use the [worlds guide](WORLDS.md) for controls, voice and device checks. This branch carries the released road, wall and picture changes through d0261626c. Keep it separate until the owner asks to integrate. Run the complete suite again on any future integration.

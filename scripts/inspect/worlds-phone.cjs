@@ -29,6 +29,20 @@ const { webkit } = require("playwright"),
       );
     await p.waitForSelector("[data-begin]");
     const before = await save();
+    // A separate, unopened history must survive a hide even before Start.
+    const intact = await p.evaluate(() => {
+      const key = "palabra.quest.events.v1";
+      const earlier = JSON.stringify([{ k: "session-end", t: Date.now(), b: 32 }]);
+      const previous = localStorage.getItem(key);
+      localStorage.setItem(key, earlier);
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      const kept = localStorage.getItem(key) === earlier;
+      if (previous === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, previous);
+      return kept;
+    });
+    assert(intact, "Closing an unopened game erased the previous event log");
     await shot("start");
     const start = Date.now();
     await p.tap("[data-begin]");
@@ -46,6 +60,7 @@ const { webkit } = require("playwright"),
         );
         const time = await p.locator(".testBar strong").innerText();
         await p.waitForTimeout(1500);
+        assert.deepEqual(await save(), before, "save changed on page hide");
         assert.equal(await p.locator(".testBar strong").innerText(), time);
         await p.evaluate(() =>
           window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })),
