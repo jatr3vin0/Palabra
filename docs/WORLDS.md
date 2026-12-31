@@ -37,6 +37,12 @@ Three approaches considered were extending the original sprite scenes, building 
 | Mesa de estrellas | Work two independent flippers and anticipate rebounds | Gravity, bumper contacts and drains control the ball | Light a bumper |
 | Vigías de la selva | Swing under a branch and release into the next arc | The rope stores speed and the next anchor sets the rhythm | Claim a canopy pack |
 
+## Cast and controls check
+
+The first geometry audit found just 98 different player meshes and 15 guardian meshes across the 270 missions. The new build changes pilot headgear and packs, road chassis, rail spinners, rescue equipment, wings, drills and rolling cores. The 15 guardian families have equipment specific to the sport, such as the mariner’s floats, pinball bumpers and orbital armour. Their third attack uses that sport’s movement and targets. The geometry test ignores all colours. It can flag a direct repeat. A player still needs to judge the difference in motion at phone size.
+
+The tunnel now switches spokes relative to the moving target after a hit. Replacement rescues cover five depths. Both failed the original spacing check. The station keeps its current player, has a separate landscape button and can resume after mission ten.
+
 ## Campaign score
 
 The numbered encounters below describe Escuadrilla in order. The other campaigns get their own ordering of these spatial rules and opponents. Combine the sport above with the encounter, changing the required movement, the environment and the end fight. Do not let the boss replace the sport. The campaign data is the source of the exact combinations.

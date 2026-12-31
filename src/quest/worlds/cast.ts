@@ -100,8 +100,7 @@ function person(b: B, c: number, n: number) {
   b.oval(dark, 0, 0.76, 0.095, 0.36, 0.34, 0.32);
   b.oval(c, 0, 0.92, 0, 0.39, 0.24, 0.39);
   b.tube(sun, 0, 0.87, 0, 0.395, 0.07);
-  if (n % 3 === 1) b.oval(pale, 0.2, 1.2, 0.1, 0.1, 0.27, 0.075, 0, 0, -0.4);
-  if (n % 3 === 2) for (const side of signs) b.tube(pale, 0.28 * side, 1.08, 0, 0.111, 0.32, 0.03, 0, -side * 0.5);
+  outfit(b, n, c);
   b.box(0x7c3a24, 0, 0.2, 0.238, 0.48, 0.5, 0.25);
   b.box(sun, 0, 0.32, 0.368, 0.38, 0.075, 0.04);
   for (const side of signs) {
@@ -136,9 +135,11 @@ export function player(id: Id, n: number) {
   const b = new B(),
     c = colors[n],
     i = n % 15;
+  if (id === "defensor" || id === "meteoros" || id === "capsulas" || id === "neon") wingKit(b, i, c);
   switch (id) {
     case "carrera":
       car(b, c, i);
+      roadKit(b, i, c);
       break;
     case "aviones":
       air(b, i, c);
@@ -186,6 +187,18 @@ export function player(id: Id, n: number) {
       for (const s of signs) jet(b, s * 0.65, 0.066, 0, 0.215, c);
       break;
     case "tunel":
+      for (let j = 0; j < 3 + (i % 5); j++) {
+        const a = (T * j) / (3 + (i % 5)),
+          x = sin(a),
+          z = cos(a);
+        b.box(c, x * 0.676, 0.021, z * 0.676, 0.31, 0.187, 0.83, 0, a + 0.18);
+        b.tube(cyan, x, 0.178, z, 0.16, 0.198);
+        if (i >= 5) b.box(pale, x * 0.815, 0.355, z * 0.815, 0.212, 0.082, 0.286, 0, a);
+        if (i >= 10) b.tube(sun, x * 0.56, 0.355, z * 0.56, 0.121, 0.55, 0.01);
+      }
+      b.oval(steel, 0, 0, 0, 0.583, 0.324, 0.583);
+      b.oval(pale, 0, 0.31, 0, 0.293, 0.233, 0.293);
+      break;
     case "neon":
       b.tube(dark, 0, 0, 0, 0.74, 0.29, 0.68);
       b.tube(cyan, 0, 0.151, 0, 0.46, 0.035);
@@ -198,6 +211,8 @@ export function player(id: Id, n: number) {
     case "flipper":
       b.oval(pale, 0, 0, 0, 0.62, 0.62, 0.62);
       b.tube(c, 0, 0, 0, 0.635, 0.2);
+      if (i >= 5) for (const s of signs) b.tube(sun, 0, 0, 0, 0.64, 0.066, 1, s * 0.73);
+      if (i >= 10) for (const s of signs) b.tube(visor, 0, 0.48 * s, 0, 0.433, 0.091);
       for (let j = 0; j < 3 + (i % 5); j++) {
         const a = (T * j) / (3 + (i % 5));
         b.oval(i < 5 ? dark : i < 10 ? c : sun, 0.41 * sin(a), 0.467, 0.41 * cos(a), 0.086, 0.072, 0.086);
@@ -387,6 +402,7 @@ export function guardian(i: number, team: number) {
       eye(j * 0.92, 0.62, 0.42, 0.2);
     }
   }
+  regalia(b, team, c);
   return b.mesh();
 }
 export function prop(k: string, n: number) {
@@ -473,4 +489,291 @@ export function prop(k: string, n: number) {
       break;
   }
   return b.mesh();
+}
+
+// Silhouettes read from behind and above. All equipment is baked into the
+// actor, including paired appendages, with no extra material or draw calls.
+function outfit(b: B, i: number, c: number) {
+  switch (i) {
+    case 0: // pioneer
+      b.tube(0xc87c39, 0, 0.91, 0, 0.56, 0.07);
+      b.tube(0x8f3a14, 0, 1.08, 0, 0.31, 0.28, 0.86);
+      break;
+    case 1: // eagle
+      for (const s of signs)
+        for (let f = 0; f < 3; f++)
+          b.oval(
+            f === 2 ? sun : pale,
+            s * (0.33 + 0.073 * f),
+            1.12 - f * 0.056,
+            0.11 * f,
+            0.094,
+            0.3,
+            0.08,
+            0.25,
+            0,
+            -s * (0.4 + f * 0.25),
+          );
+      break;
+    case 2: // polar bear
+      for (const s of signs) {
+        b.oval(pale, s * 0.31, 1.09, 0.035, 0.17, 0.16, 0.12);
+        b.oval(visor, s * 0.31, 1.1, 0.13, 0.1, 0.091, 0.04);
+      }
+      b.tube(pale, 0, 0.51, 0, 0.39, 0.12);
+      break;
+    case 3: // harbour diver
+      for (const s of signs) {
+        b.tube(sun, s * 0.16, 0.24, 0.38, 0.131, 0.68);
+        b.oval(steel, s * 0.35, 0.83, 0, 0.14, 0.21, 0.16);
+      }
+      b.tube(dark, -0.36, 1.18, 0, 0.045, 0.52);
+      b.box(sun, -0.36, 1.45, 0, 0.13, 0.09, 0.11);
+      break;
+    case 4: // crescent
+      for (const s of signs) b.tube(sun, s * 0.28, 1.23, 0, 0.155, 0.64, 0.04, 0, -s * 0.37);
+      b.oval(red, 0, 1.14, 0.17, 0.17, 0.19, 0.18);
+      break;
+    case 5: // flame
+      for (let j = -2; j < 3; j++)
+        b.oval(j % 2 ? sun : red, j * 0.125, 1.15, 0.07, 0.12, 0.36 - 0.075 * Math.abs(j), 0.15, -0.55, 0, -j * 0.22);
+      break;
+    case 6: // courier
+      b.box(steel, 0, 0.8, 0.025, 0.82, 0.5, 0.72);
+      b.box(cyan, 0, 0.84, 0.393, 0.57, 0.082, 0.03);
+      for (const s of signs) b.tube(pale, 0.28 * s, 1.22, 0, 0.035, 0.42, 1, 0, -s * 0.37);
+      break;
+    case 7: // fox
+      for (const s of signs) {
+        b.tube(c, s * 0.28, 1.14, 0, 0.165, 0.42, 0.02, 0, -s * 0.33);
+        b.oval(pale, s * 0.23, 0.7, 0.24, 0.17, 0.135, 0.12);
+      }
+      b.oval(c, 0.28, 0.12, 0.61, 0.19, 0.15, 0.34, -0.23, 0.5);
+      break;
+    case 8: // geode
+      for (let j = 0; j < 6; j++) {
+        const a = (T * j) / 6;
+        b.tube(
+          j % 2 ? cyan : pale,
+          0.365 * sin(a),
+          1.05,
+          0.365 * cos(a),
+          0.105,
+          0.35,
+          0.02,
+          0.41 * cos(a),
+          -0.41 * sin(a),
+        );
+      }
+      break;
+    case 9: // mariner
+      b.tube(pale, 0, 1.01, 0, 0.433, 0.18, 1.2);
+      b.tube(visor, 0, 0.95, 0, 0.445, 0.084);
+      for (const s of signs) b.box(pale, 0.225 * s, 0.35, 0.405, 0.14, 0.1, 0.54, 0, -s * 0.48);
+      break;
+    case 10: // forest canopy
+      for (let j = 0; j < 6; j++) {
+        const a = (T * j) / 6;
+        b.oval(j % 2 ? 0x098751 : 0x8ad440, 0.335 * sin(a), 1.079, 0.335 * cos(a), 0.154, 0.081, 0.344, 0.15, a);
+      }
+      b.oval(sun, 0, 1.195, 0, 0.224, 0.126, 0.213);
+      break;
+    case 11: // mechanic
+      b.tube(sun, 0, 0.941, 0, 0.477, 0.11);
+      b.box(steel, 0, 1.12, 0, 0.122, 0.138, 0.71);
+      for (const s of signs) b.box(sun, s * 0.439, 0.265, 0.12, 0.29, 0.275, 0.42);
+      break;
+    case 12: // glider pack
+      for (const s of signs) {
+        b.tri(cyan, [s * 0.08, 0.45, 0.34], [s * 0.93, 0.45, 0.66], [s * 0.22, -0.21, 0.51]);
+        b.box(pale, s * 0.49, 0.456, 0.485, 0.886, 0.058, 0.073, 0, -s * 0.38);
+      }
+      break;
+    case 13: // knight
+      b.tube(steel, 0, 0.88, 0, 0.406, 0.455, 0.88);
+      b.oval(red, 0, 1.228, 0.164, 0.104, 0.206, 0.423, -0.25);
+      for (const s of signs) b.box(sun, s * 0.37, 0.392, 0.077, 0.269, 0.138, 0.39);
+      break;
+    case 14: // solar crown
+      b.tube(sun, 0, 1.02, 0, 0.403, 0.179);
+      for (let j = 0; j < 5; j++) {
+        const a = (T * j) / 5;
+        b.tube(sun, 0.35 * sin(a), 1.237, 0.35 * cos(a), 0.136, 0.36, 0.02, 0.25 * cos(a), -0.25 * sin(a));
+      }
+      b.oval(pale, 0, 1.193, 0, 0.243, 0.205, 0.25);
+  }
+}
+function roadKit(b: B, i: number, c: number) {
+  for (const s of signs) {
+    switch (Math.floor(i / 3)) {
+      case 0:
+        b.box(pale, 0.28 * s, 0.303, -0.78, 0.082, 0.047, 0.66);
+        break;
+      case 1: // rally lamps, brush guard and spare
+        b.box(steel, 0, -0.018, -1.263, 1.54, 0.11, 0.17);
+        b.oval(sun, 0.22 * s, 0.625, -0.131, 0.16, 0.147, 0.13);
+        b.box(dark, 0.394 * s, 0.53, 0.035, 0.06, 0.18, 0.99);
+        break;
+      case 2: // twin turbine sprint car
+        jet(b, 0.705 * s, 0.322, 0.48, 0.204, steel);
+        b.box(c, 0.73 * s, 0.36, 0.936, 0.061, 0.6, 0.413, 0.37);
+        break;
+      case 3: // six-wheel desert truck
+        b.tube(rubber, s * 0.725, -0.039, 0, 0.27, 0.299, 1, 0, h);
+        b.box(steel, 0.58 * s, 0.251, 0.46, 0.089, 0.39, 1.06);
+        b.box(sun, 0.52 * s, 0.296, -0.84, 0.35, 0.255, 0.43);
+        break;
+      case 4: // open-wing prototype
+        b.tri(c, [s * 0.24, 0.22, -1.24], [s * 1.16, 0.2, -0.82], [s * 0.44, 0.1, -0.32]);
+        b.box(dark, s * 0.883, 0.31, 0.872, 0.11, 0.71, 0.61, 0.36);
+        b.box(pale, s * 0.677, 0.62, 0.958, 0.684, 0.086, 0.316);
+    }
+  }
+  if (i % 3 === 1) b.oval(steel, 0, 0.323, 0.73, 0.25, 0.187, 0.489);
+  if (i % 3 === 2) b.tube(rubber, 0, 0.287, 0.687, 0.364, 0.175);
+}
+function wingKit(b: B, i: number, c: number) {
+  // Five different chassis, each offered as scout, carrier and twin-boom.
+  for (const s of signs) {
+    switch (i % 5) {
+      case 0:
+        b.tri(pale, [s * 0.3, 0.09, -0.65], [s * 1.36, 0.08, 0.4], [s * 0.32, 0.13, 0.58]);
+        break;
+      case 1:
+        b.tube(steel, s * 0.88, 0.093, 0.05, 0.31, 0.38, 0.76);
+        b.tube(cyan, s * 0.88, 0.313, 0.05, 0.19, 0.05);
+        break;
+      case 2:
+        b.box(sun, s * 0.72, 0.078, -0.12, 0.15, 0.18, 1.51);
+        b.oval(pale, s * 0.72, 0.077, -0.91, 0.125, 0.12, 0.2);
+        break;
+      case 3:
+        b.oval(c, s * 0.81, 0.061, -0.26, 0.63, 0.11, 0.29, 0, s * 0.55);
+        b.oval(pale, s * 0.69, 0.049, 0.385, 0.554, 0.11, 0.246, 0, -s * 0.45);
+        break;
+      case 4:
+        b.tri(c, [s * 0.29, 0.16, -0.71], [s * 0.83, 0.24, -1.18], [s * 1.18, 0.11, 0.69]);
+        b.tube(sun, s * 1.02, 0.11, 0.103, 0.094, 1.35, 0.05, -h);
+        break;
+    }
+    if (i >= 5 && i < 10) b.box(steel, 0.453 * s, -0.031, 0.76, 0.54, 0.395, 0.58);
+    if (i >= 10) b.box(pale, s * 0.64, 0.24, 0.68, 0.105, 0.66, 0.75, 0.34, 0, -s * 0.37);
+  }
+}
+function regalia(b: B, team: number, c: number) {
+  // Attachments identify the sport even if two guardians share a creature.
+  for (const s of signs) {
+    const x = s * 1.46;
+    switch (team) {
+      case 0:
+        break;
+      case 1: // suspension, road wheels
+        for (const z of [-0.66, 0.66]) {
+          b.tube(rubber, x, -0.17, z, 0.61, 0.427, 1, 0, h);
+          b.tube(sun, x + s * 0.23, -0.17, z, 0.35, 0.073, 1, 0, h);
+        }
+        b.box(steel, s * 0.868, -0.143, 0, 1.566, 0.35, 1.681);
+        break;
+      case 2: // catamaran
+        b.oval(pale, x, -0.32, 0, 0.309, 0.33, 1.735);
+        b.box(c, s * 0.75, -0.14, 0.05, 1.51, 0.251, 0.45);
+        break;
+      case 3: // rescue winches
+        b.box(steel, s * 0.776, 0.31, 0, 1.62, 0.165, 0.375);
+        b.tube(steel, x, 0.38, 0, 0.434, 0.335);
+        b.box(sun, x, 0.64, 0, 1.774, 0.076, 0.177, 0, -s * 0.48);
+        b.box(dark, x, 0.64, 0, 0.177, 0.08, 1.774, 0, -s * 0.48);
+        break;
+      case 4: // forked outer prongs
+        for (const f of [1, 1.47]) b.tube(cyan, s * f, 0.24, 0.523, 0.178, 1.86, 0.04, h);
+        b.box(steel, s * 0.78, 0.12, -0.26, 1.8, 0.344, 0.449);
+        break;
+      case 5: // traffic arrows
+        b.box(dark, s * 1.15, 0.49, 0.157, 1.61, 0.162, 0.86);
+        for (const a of signs) b.box(sun, s * 1.26, 0.586, 0.162 + a * 0.13, 0.961, 0.052, 0.138, 0, s * a * 0.339);
+        break;
+      case 6: // banners
+        b.box(sun, x, 0.425, 0, 0.084, 1.695, 0.085);
+        b.tri(red, [x, 1.25, 0], [x, 0.636, 0], [s * 2.396, 0.882, -0.331]);
+        b.box(steel, 0.75 * s, 0.048, 0, 1.62, 0.293, 0.174);
+        break;
+      case 7: // keys
+        b.box(sun, s * 1.146, 0.223, -0.017, 2.11, 0.19, 0.207);
+        b.tube(sun, 1.888 * s, 0.223, 0, 0.427, 0.19);
+        b.tube(dark, 1.888 * s, 0.34, 0, 0.22, 0.03);
+        for (const j of [1, 1.293]) b.box(sun, s * j, 0.22, 0.213, 0.133, 0.156, 0.337);
+        break;
+      case 8: // lily pads
+        for (let j = -2; j < 3; j++)
+          b.oval(
+            j % 2 ? 0x4d963a : 0xacdd4f,
+            s * (1.47 - 0.217 * Math.abs(j)),
+            0.18,
+            j * 0.45,
+            0.765,
+            0.138,
+            0.276,
+            0,
+            -s * j * 0.482,
+          );
+        break;
+      case 9: // trebuchet arms
+        b.box(0x98502a, 1.161 * s, 0.78, 0, 0.263, 2.4, 0.316, 0, 0, -s * 0.43);
+        b.oval(steel, 1.575 * s, 1.815, 0, 0.331, 0.331, 0.331);
+        break;
+      case 10:
+        jet(b, x, 0.276, -0.064, 0.365, steel);
+        b.tri(pale, [s * 0.316, 0.39, -0.45], [x, 0.36, -0.59], [x, 0.39, 0.487]);
+        break;
+      case 11: // asteroid shields
+        for (const j of [-1, 0, 1])
+          b.tube(steel, s * (1.636 - 0.38 * Math.abs(j)), 0.117, j * 0.653, 0.491, 0.851, 0.59, 0.22, -s * 0.41);
+        break;
+      case 12: // neon saw
+        for (let j = 0; j < 5; j++) {
+          const a = (j - 2) * 0.544;
+          b.tri(
+            cyan,
+            [s * 0.282, 0.33, 0],
+            [s * 2.284 * cos(a), 0.292, 1.75 * sin(a)],
+            [s * 1.499 * cos(a + 0.49), 0.611, 1.185 * sin(a + 0.49)],
+          );
+        }
+        break;
+      case 13: // augers
+        for (let j = 0; j < 5; j++)
+          b.tube(j % 2 ? c : steel, s * (0.62 + j * 0.339), 0.314, 0.084, 0.62 - j * 0.122, 0.379, 0.735, 0, -s * h);
+        break;
+      case 14: // field guns
+        b.box(steel, s * 0.794, 0.321, 0, 1.337, 0.521, 0.71);
+        for (const j of [1, 1.321]) b.tube(dark, s * j, 0.364, 0.69, 0.138, 1.86, 1, h);
+        break;
+      case 15: // hangar bays
+        b.box(dark, s * 1.078, -0.128, 0.066, 1.83, 0.652, 1.413);
+        for (const j of [0.744, 1.176, 1.606]) b.box(sun, s * j, -0.096, 0.801, 0.18, 0.343, 0.15);
+        break;
+      case 16: // bumpers
+        for (const j of [-1, 1]) {
+          b.tube(red, x, 0.22, j * 0.729, 0.536, 0.381);
+          b.tube(pale, x, 0.43, j * 0.729, 0.386, 0.067);
+        }
+        b.box(steel, s * 0.885, 0.029, 0, 1.753, 0.136, 1.365);
+        break;
+      case 17: // branches
+        b.box(0x654420, s * 1.18, 0.278, 0.044, 2.48, 0.21, 0.198, 0, s * 0.329);
+        for (const j of [0, 1, 2])
+          b.oval(
+            j % 2 ? 0x199761 : 0x99d23b,
+            s * (1.272 + j * 0.483),
+            0.411,
+            0.441 - j * 0.236,
+            0.25,
+            0.156,
+            0.674,
+            0,
+            s * 0.391,
+          );
+        break;
+    }
+  }
 }

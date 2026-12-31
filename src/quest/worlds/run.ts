@@ -342,12 +342,13 @@ export class Run {
     }
   }
   next() {
+    const previousAngle = this.target.vx;
     const k = this.hits + this.stage * 2,
       seed = this.map.rule * 3 + this.map.index * 7 + k * 5 + this.map.land + this.phase * 3;
     this.target = body(((seed % 7) - 3) * 1.15, 2 + (seed % 3));
     if (this.id === "laberinto") this.target.z = [1.45, 10.6, 4.45, 7.16][k % 4];
     if (this.id === "defensor") {
-      this.target.z = 1.7 + (seed % 5);
+      this.target.z = 1.7 + ((seed + 2 * k) % 5);
       this.carrying = false;
     }
     if (this.id === "piedras") {
@@ -359,7 +360,11 @@ export class Run {
       this.target.z = this.z - 2.6;
     }
     if (this.id === "tunel") {
-      this.target.vx = cycle(seed * 1.27, TAU);
+      // Advance relative to the last moving socket. Multiplying the old
+      // seed stride by 1.27 landed within four degrees of a full turn.
+      const gap = 1.18 + (seed % 7) * 0.216;
+      const direction = this.part === 1 || (this.part === 2 && k % 2) ? -1 : 1;
+      this.target.vx = cycle(this.hits ? previousAngle + direction * gap : seed * 1.27, TAU);
       this.target.x = 3.65 * cos(this.target.vx);
       this.target.z = 6 + 3.65 * sin(this.target.vx);
     }

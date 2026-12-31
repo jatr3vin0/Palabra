@@ -2,7 +2,47 @@ import assert from "node:assert/strict";
 import { Run, idle } from "../../src/quest/worlds/run";
 import { ids, maps } from "../../src/quest/worlds/chart";
 import { drive } from "./worlds-input";
+import { createHash } from "node:crypto";
+import { guardian, player } from "../../src/quest/worlds/cast";
+
+// Ignore the palette. A different mesh is necessary, never sufficient for a
+// recognisable silhouette or different play (see H07).
+function checkCast() {
+  const shapes = [new Set<string>(), new Set<string>()];
+  for (const [team, id] of ids.entries()) {
+    for (let n = 0; n < 15; n++) {
+      [player(id, n), guardian(n, team)].forEach(({ geometry }, i) => {
+        const vertices = geometry.getAttribute("position").array;
+        const hash = createHash("sha256")
+          .update(new Uint8Array(vertices.buffer, vertices.byteOffset, vertices.byteLength))
+          .digest("hex");
+        shapes[i].add(hash);
+        geometry.dispose();
+      });
+    }
+  }
+  assert.deepEqual(
+    shapes.map((s) => s.size),
+    [270, 270],
+    "Repeated 3D forms without paint (players, guardians)",
+  );
+}
 function test() {
+  checkCast();
+  for (let level = 1; level <= 15; level++) {
+    const tunnel = new Run("tunel", level),
+      rescue = new Run("defensor", level);
+    const distances = new Set<number>();
+    for (let hit = 1; hit < 10; hit++) {
+      const a = tunnel.target.vx;
+      tunnel.hits = rescue.hits = hit;
+      tunnel.next();
+      rescue.next();
+      distances.add(rescue.target.z);
+      assert(Math.cos(a - tunnel.target.vx) < 0.68, "Tunnel targets repeat under a stationary shot");
+    }
+    assert(distances.size >= 4, "Every rescue spawns on the same row");
+  }
   const failures: string[] = [];
   for (const hz of [20, 30, 60, 120]) {
     const pin = new Run("flipper", 2);
