@@ -287,7 +287,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       const i = stationIndex(id, launch);
       setNoNew(i >= 0 && reviewOnly(STATIONS[i]));
       const l = await checkedLesson(lessonFor(id, { level: n, replay: retry ? lesson?.pack : undefined })!);
-      scene.current.run = new Run(id, n, easy);
+      scene.current.run = new Run(id, n, easy, (Math.random() * 4294967296) >>> 0);
       scene.current.render();
       teach(l);
       set(l.pack?.review.length ? "lesson" : "play");
@@ -446,9 +446,10 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         w.render();
         was = w.w;
       }
+      const course = s.course;
       const hand = guide.current;
       if (hand) {
-        const cue = s.timeSincePoint > 4.5 && easy;
+        const cue = !!course || (s.timeSincePoint > 4.5 && easy);
         if (cue) {
           const hint = s.hint();
           hand.style.left = hint.action ? "auto" : (0.5 + (hint.x / 11) * w.width) * 100 + "%";
@@ -477,6 +478,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         s.phasePoints,
         s.quota,
         s.overheat ? 1 : 0,
+        course ? s.marks + 1 : 0,
+        course?.inside && course.action ? 1 : 0,
+        course ? Math.min(10, Math.floor((10 * s.heldFor) / course.hold)) : 0,
       ].join("/");
       if (label !== last) {
         last = label;
@@ -569,6 +573,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         hearts: s.hearts,
         shots: s.shots.length,
         controls: aim.current,
+        course: s.course,
+        marks: s.marks,
+        raid: s.raid.active ? s.raid.kind : null,
         goal: session.goal,
         progress: session.progress,
         wrong: session.wrong,
@@ -651,6 +658,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     part,
     quota,
     hot,
+    waypoint,
+    actionHint,
+    charge,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
   const run = scene.current?.run;
@@ -811,10 +821,21 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <span ref={guide} hidden className="wGuide" aria-hidden>
                 ☝️
               </span>
-              <div className="wGrip">{directions[ids.indexOf(id)]}</div>
+              <div className="wGrip">
+                {waypoint ? (
+                  <div className="wStar">
+                    ★<br />
+                    {waypoint}/{run?.routeLength}
+                    <progress value={charge} max={10} />
+                  </div>
+                ) : (
+                  directions[ids.indexOf(id)]
+                )}
+              </div>
               <button
                 className="wAction"
                 id="wAction"
+                data-ready={actionHint === 1}
                 aria-label="Acción"
                 onPointerDown={(ev) => {
                   if (thumb.current !== -1) return;

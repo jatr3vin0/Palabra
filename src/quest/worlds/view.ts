@@ -324,7 +324,121 @@ export class View {
       o.rotateY(time * 24);
       o.scale.copy(hero.scale);
     }
+    // Submit both instanced materials and the ordinary transparent pass
+    // once during the hangar. Offscreen positions keep the preview intact.
+    // compile() alone leaves pipeline creation until the first draw on ANGLE.
+    if (time === 0 && this.canBatch) {
+      for (const key of ["hazard" + s.rule, "glowff2d18", "sparkacffff", "glow081133"]) {
+        for (let j = 0; j < 3; j++) this.put(key, -48 - j, 6, 0.05);
+      }
+      if (s.dogfight) for (let j = 0; j < 3; j++) this.put("foe", -48 - j, 6, 0.05);
+      const marker = this.put("ringffda38", -48, 6, 0.05);
+      marker.frustumCulled = false;
+      this.flush();
+      marker.frustumCulled = true;
+      return;
+    }
     this.flush();
+  }
+  private raid() {
+    const s = this.run,
+      r = s.raid;
+    if (!r.active) return;
+    const t = r.age,
+      w = r.warning,
+      side = r.side;
+    // The courier crosses the upper field, clear of the pilot and HUD.
+    // Keep one flight path projected even in the lowest detail preset.
+    const path = t / (w * 0.86);
+    if (path < 1) {
+      const x = side * (path * 12 - 6),
+        z = 2.1 + r.sweep * 0.7 + sin(PI * path * 2) * 0.86;
+      const plane = s.dogfight || s.id === "zona" || s.id === "defensor";
+      const road = s.id === "calle" || s.id === "carrera";
+      const key = plane ? "sweeper" : road ? "driver" : s.id === "meteoros" ? "rock" : "carrier";
+      const size = plane ? 0.72 : 0.78;
+      this.put(key, x, z, size, road ? 0.35 : 1.03, (side * PI) / 2, cos(path * PI * 2) * 0.27);
+      if (!road) this.shadow(x, z, size);
+      if (plane) {
+        for (const q of [-1, 1])
+          this.line(x - side * 0.84, z + 0.42 * q, x - side * 1.95, z + 0.42 * q, "abf8ff", 0.082);
+        if (r.kind === 1 || r.kind === 8 || r.kind === 12 || r.kind === 14) {
+          this.put(key, -x, z + 1.68, 0.48, 0.92, (-side * PI) / 2, -cos(path * PI * 2) * 0.39);
+        }
+      }
+    }
+    for (let i = 0; i < r.locks.length; i++) {
+      const a = r.locks[i],
+        left = a.at - t,
+        tag = a.effect;
+      const upcoming = (tag === "relay" || tag === "switch") && r.order !== i;
+      if (a.spent) {
+        if (left > -0.41 && left <= 0 && !a.friendly && tag !== "quiet" && tag !== "gate" && tag !== "ripple") {
+          this.ring(a.x, a.z, a.r * (0.58 - left * 1.82), "ffb63b");
+          this.put("glowff2d18", a.x, a.z, a.r * (1 + left * 2), 0.2);
+        }
+        continue;
+      }
+      if (left > w + 0.22 && tag !== "relay" && tag !== "switch") continue;
+      const safe = a.friendly || tag === "gate" || (tag === "quiet" && r.still);
+      const c = upcoming ? "a6b6cd" : safe ? "47ffd4" : left < 0.61 ? "fff05b" : "ff303b";
+      const rad = r.radius(a),
+        x = a.x,
+        z = a.z;
+      if (r.lane(a) && !r.fixed) {
+        const edges = (dist: number, col: string, width: number) => {
+          if (r.vertical) this.line(-5, z + dist, 5, z + dist, col, width);
+          else this.line(x + dist, 1, x + dist, 11.9, col, width);
+        };
+        for (const dir of [-1, 1]) edges(dir * rad, c, 0.107);
+        if (tag === "gate" && !r.vertical) {
+          for (const dir of [-1, 1]) {
+            const d = dir > 0 ? 4.95 - x - rad : x - rad + 4.95;
+            if (d > 0.05) this.line(x + dir * rad, z, x + dir * (rad + d), z, "ff3725", 0.34);
+          }
+        } else if (!safe) edges(0, "ff6533", 0.19);
+      }
+      if (tag === "ghost" && left < 0.72 && !s.gentle) {
+        this.ring(x, z, 0.18, "ff634a");
+        continue;
+      }
+      this.ring(x, z, rad, c);
+      if (upcoming) continue;
+      if (tag === "ripple") {
+        this.ring(x, z, max(0.1, rad - 0.25), "fff8ba");
+        if (left > 0.8) this.put("mine", x, z, 0.56, 0.31, t * 3);
+      } else if (a.friendly) {
+        this.put(tag === "ice" ? "gem" : "guard", x, z, 0.68, 0.68 + 0.16 * sin(5 * t), t * 2.3);
+        if (tag === "relay" || tag === "switch")
+          for (let j = 0; j <= i; j++) this.put("sparkffec9d", x + 0.39 * (j - i / 2), z - 0.6, 0.13, 0.63);
+      } else if (tag === "quiet") {
+        this.ring(x, z, rad * (0.4 + (0.6 * max(0, left)) / w), "f9ffff");
+        this.line(x - 0.34, z, x - 0.34, z + 0.62, "ffffff", 0.23);
+        this.line(x + 0.34, z, x + 0.34, z + 0.62, "ffffff", 0.23);
+      } else if (tag !== "gate") {
+        const f = limit(left / w, 0, 1);
+        this.ring(x, z, max(0.13, rad * f), "fff6e1");
+        if (tag === "skim") {
+          this.put("sweeper", x - side * f * 5, z, 0.62, 0.66, (side * PI) / 2, 0.24);
+          this.line(x - side * 3.7, z, x, z, c, 0.15);
+        } else {
+          const ax = x + side * 0.85 * f,
+            az = z - min(3.1, z) * f;
+          this.put(
+            tag === "return" ? "guard" : "shell",
+            ax,
+            az,
+            0.63,
+            0.39 + f * 1.55,
+            side * t * 3,
+            0,
+            0.26 + f * 0.84,
+          );
+          if (tag === "return") this.ring(x, z, rad * 0.64, "42faed");
+          if (tag === "seeker" || tag === "nova") this.line(x - 1.68, z, x + 1.68, z, "ff6533", 0.072);
+        }
+      }
+    }
   }
   render() {
     this.layout();
@@ -449,6 +563,23 @@ export class View {
       if (pickup && b.kind === 1) this.ring(b.x, b.z, 0.77);
     }
     for (const b of s.shots) {
+      if (b.kind >= 20) {
+        const k = b.kind - 20;
+        const size = k === 8 || k === 11 ? 0.299 : 0.178;
+        this.put(
+          k === 11 ? "gem" : k === 8 ? "guard" : k % 2 ? "spark8dffea" : "sparkfff4a2",
+          b.x,
+          b.z,
+          size,
+          0.54,
+          Math.atan2(b.vx, -b.vz),
+          k === 8 ? t * 4 : 0,
+          0,
+          k === 6 ? 7 : k === 2 ? 4 : k === 8 ? 1 : 2.06,
+        );
+        if (k === 10 || k === 2 || k === 8) this.ring(b.x, b.z, 0.39, "65ffdf");
+        continue;
+      }
       const bullet = b.kind === 7 ? "rock" : b.kind === 6 ? "mine" : b.kind === 5 ? "gem" : "sparkacffff";
       this.put(
         bullet,
@@ -481,6 +612,17 @@ export class View {
       for (const a of [-1, 1])
         this.line(a * 4.25, 10.2, a * 0.14, 11.22 - 2.15 * (a < 0 ? s.left : s.right), "ffe84a", 0.43);
     }
+    this.raid();
+    const course = s.course;
+    if (course) {
+      const { x: tx, z: tz, radius, inside, hold } = course;
+      const col = inside ? "42ffd8" : "ffc128";
+      this.ring(tx, tz, radius, col);
+      if (!inside) this.line(s.x, s.z, tx, tz, "ffce46", 0.12);
+      else this.ring(tx, tz, radius * (1 - min(0.98, s.heldFor / hold)), "ffffff");
+      this.put("beacon", tx, tz, 0.62, 0.71 + 0.08 * sin(t * 5), 0.52 * sin(t * 2), 0, -0.66);
+    }
+    if (id === "flipper" && s.loft > 5.25) this.line(s.ball.x, s.ball.z, s.ball.x, 10, "ffef82", 0.18);
     const px = s.arenaX,
       pz = s.arenaZ;
     this.shadow(px, pz, 1);

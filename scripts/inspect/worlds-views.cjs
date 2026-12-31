@@ -24,6 +24,20 @@ window.checkResolution=()=>{
  canvas.style.cssText='width:375px;height:647px'
  const v=new View(canvas,new Run('aviones',12))
  try{
+  // The previously unbatched first volley stalled desktop Chromium for
+  // a quarter second. Check the real renderer, never a wall-clock limit.
+  v.showcase(0)
+  const programs=()=>v.renderer.info.programs.length
+  const ready=programs()
+  const cached=[...v.pool.values()].filter(p=>p.batch)
+  v.showcase(0.5)
+  if(cached.some(p=>p.batch.visible && p.count===0))throw Error('Stray volley in hangar')
+  v.run=new Run('aviones',12)
+  v.render()
+  for(let i=0;i<34;i++)v.run.step(1/30,drive(v.run))
+  if(!v.run.danger.length)throw Error('Volley was never fired')
+  v.render()
+  if(programs()!==ready)throw Error('Compiling shaders during first volley: '+ready+' -> '+programs())
   const widths=[canvas.width]
   for(const [shared,local] of [[1,0],[2,0],[2,3],[0,3],[0,0]]){
    drawAt(shared);v.quality.tier=local;v.render();widths.push(canvas.width)

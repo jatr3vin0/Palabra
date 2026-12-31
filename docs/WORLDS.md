@@ -14,6 +14,8 @@ In the earlier flight preview, different routes still began with the same flight
 
 Three approaches considered were extending the original sprite scenes, building a single endless flight with themes, and sharing rendering and learning infrastructure while giving each sport its own physics and goals. Use the third. Retain the original short games, IDs, profiles, lesson packs and scores. Put extended campaigns behind a separate 3D entrance. A young player can first see a demonstration of the action. Give older players precision bonuses and extra routes. No reading prerequisite for moving.
 
+Judge each adjacent pair across the full run of fifteen. The changes have to affect what the player actually does. Each campaign mixes fifteen hazards with its own moving targets or course physics. Flights add fifteen maneuvers and special attacks. A player must respond to signals in the arena. Test the same missions with idle controls, fixed presses, four blind sweeping patterns and deliberate, delayed inputs. A successful automated route establishes reachability. Have players try to beat the new challenges without understanding them, and check whether they can explain how a new opponent changed their choices.
+
 ## Each campaign
 
 | Game | What the hands do | How the world reacts | Why listen |

@@ -52,6 +52,90 @@ function checkHint(s: Run, hz: number, lag: number) {
 }
 function test() {
   checkCast();
+  // The original test missed players constantly sweeping and mashing.
+  // Use legal stick and action input, never inspect or follow an objective.
+  for (const id of ids)
+    for (let n = 1; n <= 15; n++)
+      for (let style = 0; style < 4; style++) {
+        const s = new Run(id, n, style % 2 === 0, 135 + style * 296357);
+        for (let j = 0; j < 12000 && !s.ended; j++) {
+          const u = {
+            ...idle(),
+            aim: true,
+            x: 4 * Math.sin(s.t * 1.1),
+            z: 10,
+            fire: style > 1,
+            down: style > 1 && j % 19 === 0,
+          };
+          if (u.down) s.trigger(u.x, u.z);
+          s.step(1 / 30, u);
+        }
+        assert(s.lost, "Blind sweep cleared " + id + " " + n + " " + style);
+      }
+  // Give the helpless player control back even on a crowded pinball table.
+  for (const hz of [20, 30, 60]) {
+    const pin = new Run("flipper", 9);
+    for (let i = 0; i < 380 * hz && !pin.ended; i++) {
+      const u = drive(pin);
+      pin.step(1 / hz, u);
+      assert(pin.loft < 7, "Pinball never came back to the flippers");
+    }
+  }
+  // Same controls and same situation. A late departure must actually
+  // trigger damage, a dodge must escape it, and a retry must be able to
+  // change the attacking side. No score for a successful dodge alone.
+  const sides = new Set<number>();
+  for (const seed of [1, 47, 92, 271, 905, 120777])
+    for (const dodge of [true, false]) {
+      const s = new Run("aviones", 1, true, seed);
+      s.inv = 0; // isolated encounter, skip spawn immunity without running the rest of the sport
+      for (let j = 0; j < 196; j++) {
+        if (s.raid.active) sides.add(s.raid.side);
+        s.raid.step(s, 1 / 30, idle());
+        s.t = s.age = (j + 1) / 30;
+        if (s.raid.active && dodge) s.x = 3.2;
+      }
+      assert.equal(s.damage, dodge ? 0 : 1);
+      assert.equal(s.total, 0);
+    }
+  assert.equal(sides.size, 2);
+  // Inspect actual attacks, target timing and motion, independent of the
+  // chart names, colours, actors, level number and quota.
+  const weapons = new Set<string>();
+  for (const id of ids) {
+    const styles = new Set<string>(),
+      routes = new Set<string>();
+    let previous = 0,
+      lastWarning = Infinity;
+    for (let n = 1; n <= 15; n++) {
+      const s = new Run(id, n, true, 739);
+      assert(s.difficulty > previous && s.difficulty - previous < (n === 1 ? 1 : 0.03));
+      previous = s.difficulty;
+      const curve: number[] = [];
+      for (let i = 0; i < 103; i++) {
+        s.step(1 / 30, idle());
+        if (i % 10 === 0) curve.push(Math.round(s.current * 10));
+      }
+      assert(s.raid.active && s.raid.locks.length > 0, id + " " + n + " has no encounter");
+      routes.add(curve.join(","));
+      styles.add(s.raid.locks.map((b) => b.effect).join(","));
+      assert(s.raid.warning < lastWarning && s.raid.warning > 2.29, "Reversed or too short warning");
+      lastWarning = s.raid.warning;
+      assert(s.raid.strikes === 0);
+      if (id === "aviones") {
+        s.trigger(s.x, s.z);
+        s.step(1 / 30, { ...idle(), down: true });
+        const rack = s.shots
+          .filter((b) => b.kind >= 20)
+          .map((b) => [b.x, b.z, b.vx, b.vz].map((x) => Math.round(x * 10)));
+        assert(rack.length || s.block > 0);
+        weapons.add(JSON.stringify(rack));
+      }
+    }
+    assert.equal(styles.size, 15, id + " repeats an opening attack");
+    assert.equal(routes.size, 15, id + " repeats a motion pattern");
+  }
+  assert.equal(weapons.size, 15, "Repeated wing action");
   for (let level = 1; level <= 15; level++) {
     const tunnel = new Run("tunel", level),
       rescue = new Run("defensor", level);

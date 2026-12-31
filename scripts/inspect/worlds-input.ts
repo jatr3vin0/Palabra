@@ -6,6 +6,8 @@ export function drive(s: Run) {
   u.x = q.x;
   u.z = q.z;
   let fire = false;
+  const c = s.course;
+  if (c) return { ...idle(), aim: true, x: c.x, z: c.z, down: c.action && c.inside, fire: c.action && c.inside };
   switch (id) {
     case "aviones":
     case "escuadron": {

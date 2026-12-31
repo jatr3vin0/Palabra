@@ -580,3 +580,23 @@
     animation: none;
   }
 }
+
+.wStar {
+  color: var(--gold);
+  font-size: clamp(14px, 3vmin, 18px);
+  font-weight: 850;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 1px 3px #071930;
+}
+.wStar progress {
+  display: block;
+  width: 37px;
+  height: 6px;
+  margin-top: 2px;
+  accent-color: #51ffe0;
+}
+.wAction[data-ready="true"] {
+  background: linear-gradient(#a4ffdd, #17d9aa);
+  box-shadow: 0 5px 0 #00625a, 0 0 0 4px #fff;
+}

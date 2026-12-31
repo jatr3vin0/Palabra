@@ -466,6 +466,50 @@ export function prop(k: string, n: number) {
       b.box(steel, 0, 0, 0, 3, 0.042, 0.103);
       b.box(pale, 0, 0, 0, 0.084, 0.054, 3);
       break;
+    case "beacon": {
+      for (let j = 0; j < 10; j++) {
+        const tip = (k: number) => {
+          const a = (k * PI) / 5,
+            r = k % 2 ? 0.43 : 0.95;
+          return [sin(a) * r, 0, -cos(a) * r];
+        };
+        b.tri(j % 2 ? 0xffb61c : 0xffed87, tip(j), tip(j + 1), [0, 0.29, 0]);
+        b.tri(0xfb7c18, tip(j), tip(j + 1), [0, -0.24, 0]);
+      }
+      break;
+    }
+    case "sweeper": {
+      // Low flying interceptor with a different planform in every theatre.
+      const sweep = [0.08, 0.85, 0.22, -0.42, 0.53, 0.98, 0.43, 0.1, 0.71, -0.32, 0.25, 0.62, 0.95, 0.14, 0.86][n];
+      const width = 1.1 + 0.175 * (n % 5),
+        tail = n % 3 === 2 ? 0.89 : 0.43;
+      b.piece(dark, 0, 0, 0, 0.23, 0.26, 1.26);
+      b.piece(0xd32943, 0, 0.06, -0.23, 0.22, 0.22, 1.19);
+      glass(b, 0, 0.215, -0.32, 0.18, 0.42);
+      for (const dir of signs) {
+        const tip = [dir * width, 0.05 + tail * 0.25, sweep];
+        b.tri(red, [0, 0, -0.88], tip, [dir * 0.16, 0.16, 0.62]);
+        b.tri(steel, [0, 0, -0.88], [dir * 0.16, -0.08, 0.62], tip);
+        b.tri(sun, [dir * width * 0.83, 0.19, sweep * 0.82], tip, [dir * width, 0.48, sweep + 0.21]);
+        b.tri(dark, [dir * tail, 0.12, 0.51], [dir * tail, 0.69, 1.13], [dir * tail, 0.12, 1.22]);
+        if (n % 2 === 0) b.box(pale, dir * width * 0.61, 0.03, sweep * 0.53, 0.1, 0.12, 0.82);
+        b.tube(steel, dir * 0.295, 0.01, 0.49, 0.155, 1.05, 0.74, h);
+        b.piece(sun, dir * 0.295, 0.01, 1.03, 0.13, 0.13, 0.28);
+      }
+      break;
+    }
+    case "carrier":
+      b.piece(steel, 0, 0.04, 0, 0.58, 0.36, 0.58);
+      b.tube(dark, 0, 0.02, 0, 0.93, 0.13);
+      b.tube(sun, 0, 0.075, 0, 0.84, 0.068);
+      for (let k = 0; k < 4; k++) b.piece(cyan, 0.78 * sin(k * h), 0.09, 0.78 * cos(k * h), 0.13, 0.14, 0.13);
+      break;
+    case "shell":
+      b.piece(rubber, 0, 0, 0, 0.38, 0.38, 0.52);
+      b.tube(red, 0, 0, -0.17, 0.39, 0.16, 1, h);
+      b.piece(sun, 0, 0.09, -0.39, 0.2, 0.2, 0.24);
+      for (const dir of signs) b.box(pale, dir * 0.22, 0, 0.46, 0.09, 0.28, 0.33, 0, dir * 0.44);
+      break;
     case "foe": {
       const wing = 0.35 + 0.12 * (n % 6);
       b.piece(red, 0, 0, 0, 0.51, 0.43, 0.74);

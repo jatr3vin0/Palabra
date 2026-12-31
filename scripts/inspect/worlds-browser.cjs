@@ -168,15 +168,23 @@ const wk = !!process.env.WK,
         await p.setViewportSize({ width: 375, height: 647 });
         sideways = false;
       }
+      const width = sideways ? 667 : 375,
+        height = sideways ? 320 : 647;
+      // Steer to the same gold beacon the pilot sees, through pointer input.
+      const beacon = state.course;
       await p.mouse.move(
-        sideways ? 320 : 187 + 112 * Math.sin(state.t * (state.stage === 4 ? 0.69 : 1.3)),
-        sideways ? 234 : 479,
+        beacon
+          ? width * (0.5 + (beacon.x / 11) * Math.min(1, (1.51 * height) / width))
+          : sideways
+            ? 320
+            : 187 + 112 * Math.sin(state.t * (state.stage === 4 ? 0.69 : 1.3)),
+        beacon ? height * (0.308 + (beacon.z * ((sideways ? 0.86 : 0.835) - 0.308)) / 12) : sideways ? 234 : 479,
       );
       if (!held) {
         await p.mouse.down();
         held = true;
       }
-      if (j++ % 17 === 0) await p.keyboard.press("Space");
+      if ((beacon?.action && beacon.inside) || j++ % 17 === 0) await p.keyboard.press("Space");
       await p.waitForTimeout(142);
     }
     await snap("timeout");
