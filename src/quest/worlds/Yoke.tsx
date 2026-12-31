@@ -14,10 +14,12 @@ export function Yoke({
   input,
   contact,
   covered,
+  compass = false,
 }: {
   input: RefObject<Input>;
   contact: RefObject<number>;
   covered: boolean;
+  compass?: boolean;
 }) {
   const pad = useRef<HTMLDivElement>(null);
   const hold = useRef({ id: -1, center: 0, top: 0, radius: 1, landscape: false });
@@ -25,7 +27,8 @@ export function Yoke({
     const el = pad.current;
     if (el) {
       el.style.setProperty("--travel", (axis * 68).toFixed(1) + "%");
-      el.dataset.turn = !axis ? "" : axis < 0 ? "left" : "right";
+      if (compass) el.style.setProperty("--rise", (depth * 68).toFixed(1) + "%");
+      el.dataset.turn = axis ? (axis < 0 ? "left" : "right") : depth ? "vertical" : "";
     }
     input.current.aim = false;
     input.current.x = axis;
@@ -43,6 +46,17 @@ export function Yoke({
     const grip = hold.current;
     if (e.pointerId !== grip.id || contact.current !== grip.id) return;
     e.preventDefault();
+    if (compass) {
+      // A radial dead zone gives a true centre. Snap near a cardinal
+      // direction so following a corridor does not snag an adjacent wall.
+      const x = e.clientX - grip.center,
+        z = e.clientY - grip.top;
+      const r = Math.hypot(x, z);
+      if (r < 5) return drive(0);
+      const scale = Math.min(1, (r - 5) / (grip.radius - 5)) / r;
+      drive(Math.abs(x) < 0.35 * r ? 0 : x * scale, Math.abs(z) < 0.35 * r ? 0 : z * scale);
+      return;
+    }
     // Once the thumb slides past a stop, move the centre with it. It only
     // takes one short stroke to reverse even a long way outside the pad.
     const axis = turn(grip, e.clientX);
@@ -57,7 +71,7 @@ export function Yoke({
     const rect = e.currentTarget.getBoundingClientRect();
     hold.current = {
       id: e.pointerId,
-      top: e.clientY,
+      top: compass ? rect.top + rect.height / 2 : e.clientY,
       center: rect.left + rect.width / 2,
       radius: Math.min(36, rect.width / 4),
       landscape: innerWidth > innerHeight,
@@ -85,6 +99,7 @@ export function Yoke({
     <div
       id="yoke"
       data-covered={covered}
+      data-compass={compass || undefined}
       ref={pad}
       onPointerDown={press}
       onPointerMove={move}
@@ -92,12 +107,21 @@ export function Yoke({
       onLostPointerCapture={release}
       onPointerCancel={release}
     >
-      <Track />
+      <Track compass={compass} />
     </div>
   );
 }
 
-export function Track() {
+export function Track({ compass = false }: { compass?: boolean }) {
+  if (compass)
+    return (
+      <>
+        <svg width="100%" height="100%" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M36 16 45 8l9 8 M36 74l9 8 9-8 M16 36 8 45l8 9 M74 36l8 9-8 9" />
+        </svg>
+        <i />
+      </>
+    );
   return (
     <>
       <svg width="100%" height="100%" viewBox="0 0 144 60" aria-hidden="true">

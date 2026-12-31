@@ -42,6 +42,7 @@ try {
   write("quality/expected/checks.json",{games:[],roads:0,checks:{quick:["save"],full:["reward"],deep:["extended"]},
     cases:{save:3,reward:3,extended:3}});
   for(const f of ["run","lib","areas"])fs.copyFileSync("quality/"+f+".mjs",join(d,"quality",f+".mjs"));
+  fs.copyFileSync("quality/reap.cjs",join(d,"quality/reap.cjs"));
   for(const args of [["init","-q"],["add","."],["-c","user.name=fixture","-c","user.email=fixture@example.invalid","commit","-qm","example"]]){
     const r=run("git",...args);if(r.status!==0)throw Error(r.stderr);
   }

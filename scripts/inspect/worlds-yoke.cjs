@@ -78,12 +78,50 @@ async function check(engine, width, height) {
     const stopped = (await snap()).x;
     await page.waitForTimeout(180);
     assert(Math.abs((await snap()).x - stopped) < 0.04, "still moving after release");
+    await checkThumb(page);
     assert.deepEqual(errors, []);
     console.log("ok", engine.name(), width, height, "reversal, capture and stop");
   } finally {
     await browser.close();
   }
 }
+async function checkThumb(page) {
+  // A compass painted on top of the canvas used to count as a tap on the
+  // bottom-left corner of the maze, even on the upper edge of the control.
+  await page.goto(process.env.QUEST_URL + "?mundos=laberinto&level=8&inspect=1&fps=1");
+  await page.tap("#wStart");
+  await page.waitForFunction(
+    () => {
+      if (window.worldCheck) return true;
+      const m = document.querySelector("[data-meet]");
+      if (!m) return false;
+      [...m.querySelectorAll("[data-word],[data-find],[data-match],[data-skip]")]
+        .find(
+          (el) =>
+            el.hasAttribute("data-skip") ||
+            [el.dataset.word, el.dataset.find, el.dataset.match].includes(m.dataset.now),
+        )
+        ?.click();
+      return false;
+    },
+    null,
+    { polling: 250, timeout: 40000 },
+  );
+  const pad = await page.locator("#yoke,.wGrip").first().boundingBox();
+  const x = pad.x + pad.width / 2,
+    y = pad.y + pad.height / 2;
+  await page.mouse.move(x, pad.y + 8);
+  await page.mouse.down();
+  const controls = () => page.evaluate(() => window.worldCheck().controls);
+  const up = await controls();
+  assert(!up.aim && up.z < -0.6 && Math.abs(up.x) < 0.05, "Maze compass did not steer up");
+  await page.mouse.move(pad.x + pad.width - 5, y);
+  assert((await controls()).x > 0.5, "Maze compass failed to turn");
+  await page.mouse.up();
+  const rest = await controls();
+  assert(!rest.aim && !rest.x && !rest.z, "Maze compass stuck");
+}
+
 (async () => {
   await check(chromium, 375, 548);
   await check(webkit, 667, 320);

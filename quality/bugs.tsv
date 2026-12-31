@@ -154,6 +154,8 @@ B263	W-habitat	Floating table props and missing ramps, second ball, canopy, clif
 B264	W-rail	Late recall offered no playable steering	worlds-contract worlds-flight	Use the player's steering track as well as direct answer buttons.
 B265	W-drag	A held steering pointer interfered with opening a reward	worlds-flight	Release the drag on the result and open the earned chest by touch across two reloads.
 B266	Q-mac	The macOS runner could leave a detached child holding both pipes open	self-test-runner	Use the real child isolation check with the local Node runner.
+B277	W-compass	The decorative compass sent an upward thumb press to the bottom left corner	worlds-yoke H07	Press up then right and release, without blocking a direct drag.
+B278	Q-parts	The miniature checkout for independent reports was missing the macOS child monitor	independent-reports	Run both report shards and check their output before the corruption cases.
 B273	W-contact	Protected hits swallowed all feedback and some aircraft wings passed through projectiles	worlds-tour worlds-views H07	Strike all 18 worlds and test wing contact away from the fuselage.
 B274	W-maze	Four sluices made the explorer retrace the same short strip	worlds-tour worlds H07	Solve connected rooms by reading physical walls and verify every mission.
 B275	W-grid	Traffic vanished on contact without losing speed or a place	worlds-tour worlds H07	Rivals must survive a collision and race to the line.

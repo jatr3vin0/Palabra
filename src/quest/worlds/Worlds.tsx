@@ -1043,7 +1043,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     errors,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
-  const withYoke = directions[ids.indexOf(id)] === "↔";
+  const compass = ["laberinto", "comando", "defensor", "meteoros", "neon"].includes(id);
+  const withYoke = compass || directions[ids.indexOf(id)] === "↔";
   const run = scene.current?.run;
   return (
     <main
@@ -1223,7 +1224,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             </div>
           </div>
           {withYoke && !paused && !pickPower && (
-            <Yoke input={aim} contact={contact} covered={!!deal || !!mistake} />
+            <Yoke compass={compass} input={aim} contact={contact} covered={!!deal || !!mistake} />
           )}
           {!deal && !mistake && !pickPower && !paused && (
             <>
@@ -1231,7 +1232,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <span ref={guide} hidden className="wGuide" aria-hidden>
                 ☝️
               </span>
-              {(!withYoke || !!waypoint) && (
+              {((!withYoke && id !== "selva") || !!waypoint) && (
                 <div className={withYoke ? "wGrip wMarker" : "wGrip"}>
                   {waypoint ? (
                     <div className="wStar">

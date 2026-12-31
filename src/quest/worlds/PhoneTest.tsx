@@ -159,6 +159,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
             if (pad.current) {
               const x = pilot.axis;
               pad.current.style.setProperty("--travel", (x * 68).toFixed(1) + "%");
+              if (index === 4) pad.current.style.setProperty("--rise", (pilot.depth * 68).toFixed(1) + "%");
               pad.current.dataset.turn = Math.abs(x) < 0.04 ? "" : x < 0 ? "left" : "right";
             }
             if (action.current) action.current.dataset.ready = String(pilot.action);
@@ -219,12 +220,12 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
       {!radio && (
         <>
           <span ref={gauge} className="wReadout" />
-          {index === 0 || index === 2 || index === 5 ? (
-            <div ref={pad} id="yoke">
-              <Track />
+          {index === 0 || index === 2 || index === 4 || index === 5 ? (
+            <div ref={pad} id="yoke" data-compass={index === 4 || undefined}>
+              <Track compass={index === 4} />
             </div>
           ) : (
-            <div className="wGrip">{index === 4 ? "✥" : index === 3 ? "↝" : "⇆"}</div>
+            index === 1 && <div className="wGrip">⇆</div>
           )}
           <div className="wAction" ref={action}>
             ↑

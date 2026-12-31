@@ -829,6 +829,23 @@
   border-color: #fffbbb;
   background: radial-gradient(circle at 40% 28%, #fffad3, #ffce31 52%, #f5880a 90%);
 }
+#yoke[data-compass] {
+  width: clamp(76px, 21vmin, 104px);
+  height: clamp(76px, 21vmin, 104px);
+  cursor: move;
+}
+#yoke[data-compass] svg {stroke-width: 4}
+#yoke[data-compass] i {
+  height: 43%;
+  transform: translate(var(--travel, 0%),var(--rise, 0%));
+}
+#yoke[data-compass] ~ .wGrip.wMarker {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + clamp(76px, 21vmin, 104px) + 7px);
+}
+.wReadout:not(:empty) ~ .wCoach {top: calc(98px + env(safe-area-inset-top))}
+@media (orientation: landscape) and (max-height:440px) {
+  .wReadout:not(:empty) ~ .wCoach {top: auto;bottom: max(40px, calc(env(safe-area-inset-bottom) + 38px))}
+}
 .wReadout:not(:empty) {
   position:absolute;
   pointer-events:none;

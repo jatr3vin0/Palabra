@@ -23,6 +23,7 @@ export class AutoPilot {
   private grip = { center: 0, radius: 36 };
   private ticks = 0;
   private x = 0;
+  depth = 0;
   axis = 0;
   action = false;
   turns = 0;
@@ -51,6 +52,7 @@ export class AutoPilot {
     }
     this.last = u.fire;
     this.action = u.fire;
+    this.depth = Math.max(-1, Math.min(1, (u.z - s.z) * 2));
     this.axis = Math.max(-1, Math.min(1, (u.x - s.x) * 2));
     if (u.down) s.trigger(u.x, u.z);
     s.step(dt, u);
