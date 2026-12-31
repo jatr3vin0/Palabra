@@ -340,7 +340,7 @@ const EDGE: Record<number, (i: number, side: number) => Edge> = {
   },
   11: (i, side) => {
     const tower = every(i, 24, side < 0 ? 0 : 12);
-    if (tower) return ["art:r-castle:384", 5.8, 1.32];
+    if (tower) return ["art:r-castle:384", 5.8, 1.1];
     if (i < 140) return every(i, 9) ? ["art:oak:310", 6.2, 1.2] : null;
     if (i < 280) return every(i, 9) ? ["art:r-hillflag:260", 5.4, 1.3] : null;
     if (i < 420) return every(i, 6) ? ["art:boulder:170", 5.1, 1.26] : null;
@@ -361,7 +361,8 @@ const EDGE: Record<number, (i: number, side: number) => Edge> = {
 };
 const GLOWS = /torch|mushroom|crystal/;
 const edge = (road: number, i: number, side: number): Edge => {
-  if (!EDGE[road]) return false; const e = EDGE[road](i, side), light = RUN[road]?.[2]; if (!e) return e;
+  if (!EDGE[road]) return false; let e = EDGE[road](i, side); const light = RUN[road]?.[2]; if (!e) return e;
+  if (walled(road) && e[1] > 4.3) e = [e[0], Math.max(e[1], 4.35 + (+(e[0].split(":")[2] ?? 0) * e[2]) / 200), e[2]]; // behind a wall means wholly behind it: the foot of a castle came out under the wall on our side (31 Dec 2026)
   return light && e[0].startsWith("art:") && !GLOWS.test(e[0]) ? [`~${light}~${e[0]}`, e[1], e[2]] : e;
 };
 // ---- ledges and ground, seen from the side --------------------------------------------------------------------------------------------------------------------------------------

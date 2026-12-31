@@ -18,13 +18,13 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 547 | 524 |
+| FIXED DURING FINAL REVIEW | 549 | 526 |
 | PARTIALLY FIXED | 0 | 0 |
 | STILL BROKEN | 0 | 0 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
 | OUTSTANDING ASSET | 2 | 2 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1338** | **1163** |
+| **All** | **1340** | **1165** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 212 | 0 | 211 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 214 | 0 | 213 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **289**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **291**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -163,6 +163,8 @@ These were found by none of the five workers. They were found by reading the joi
 | F-77 | Medium | Sideways the clue picture of Adivina, Crucigrama and Ahorcado, the only thing beside the voice that says which word is meant, was a stamp of 23 to 26 points in the middle of empty space | The card takes the room that is there: 38 to 44 points; the floor of picture-size for these three is raised |
 | F-78 | High | By pure chance the loose letters of the letter games could stand as a rude word: the wheels of Adivina began on a vulgar one, seen in a photo of level 1 | src/quest/games/decent.ts: Adivina, Crucigrama, Ahorcado and Deletrea deal again until the row is clean, and the wheels cannot be turned to one either. Tried with every word of the game: 30,978 sets of wheels, 61,956 rows, none |
 | F-79 | Medium | Deletrea took its wrong letters from the other words as they are written, so beside a name like Dios a capital stood among the small tiles (or an accented twin of a letter of the word) and gave itself away as wrong | strays() in src/quest/games/decent.ts: always small, never a twin; tried with every word of the game |
+| F-80 | High | The walls of roads 12 and 18, painted anew the same day for speed, had slits of up to three dots with the grass behind them in nine pictures of ten: two neighbouring pieces rounded their common end differently. Seen by eye in the old iPhone engine before the version went out | Both ends are rounded to one dot, however wide the columns are (layColumns); the test looks at the walls too now (400 walls a road) |
+| F-81 | Low | On road 12 the foot of a castle that stands behind the wall came out under the wall, on the side of the player | What stands behind a wall is moved out by half its own width (edge() in src/quest/roadart.ts), for every road with walls |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:

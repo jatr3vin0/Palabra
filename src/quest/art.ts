@@ -164,10 +164,11 @@ export type Side = { x: number; y: number; top: number; l: number; u: number };
  * `s` = the painting, a canvas; `P` = after how many of its dots it begins anew; `v0`..`v1` = the part of it from the top of the wall to its foot; `wide` = dots of the glass for one column (a wall that climbs 45 degrees looks sawn with 2).
  */
 export function layColumns(g: CanvasRenderingContext2D, s: HTMLCanvasElement, P: number, a: Side, b: Side, v0: number, v1: number, wide = 1): void {
-  if (a.x > b.x) [a, b] = [b, a]; const m = g.getTransform(), col = wide / m.a, off = m.e / m.a, W = b.x - a.x, from = Math.max(0, Math.round((a.x + off) / col)), to = Math.min(Math.ceil(g.canvas.width / wide), Math.round((b.x + off) / col)); if (!(W > 0)) return;
+  // Both ends are rounded to one dot of the glass, however wide the columns are: two pieces of a wall with columns of 2 and of 3 dots each rounded their common end in their own way, and the grass shone through (31 Dec 2026, F-80).
+  if (a.x > b.x) [a, b] = [b, a]; const m = g.getTransform(), W = b.x - a.x, from = Math.max(0, Math.round(a.x * m.a + m.e)), to = Math.min(g.canvas.width, Math.round(b.x * m.a + m.e)); if (!(W > 0)) return;
   const at = (x: number) => { const t = Math.max(0, Math.min(1, (x - a.x) / W)), p = a.l * (1 - t), q = b.l * t; return (a.u * p + b.u * q) / (p + q); }; // (what is near takes more room on the glass)
-  for (let j = from, u = at(from * col - off); j < to; j++) {
-    const x = j * col - off, t = Math.max(0, Math.min(1, (x + col / 2 - a.x) / W)), n = at(x + col), du = Math.max(0.5, Math.abs(n - u)), top = a.top + (b.top - a.top) * t, y = a.y + (b.y - a.y) * t; let c = Math.min(u, n); c -= Math.floor(c / P) * P; if (c + du > P) c = P - du; u = n;
+  for (let j = from, u = at((from - m.e) / m.a); j < to; j += wide) {
+    const x = (j - m.e) / m.a, col = Math.min(wide, to - j) / m.a, t = Math.max(0, Math.min(1, (x + col / 2 - a.x) / W)), n = at(x + col), du = Math.max(0.5, Math.abs(n - u)), top = a.top + (b.top - a.top) * t, y = a.y + (b.y - a.y) * t; let c = Math.min(u, n); c -= Math.floor(c / P) * P; if (c + du > P) c = P - du; u = n;
     g.drawImage(s, c, v0, du, v1 - v0, x, top, col, y - top);
   }
 }
