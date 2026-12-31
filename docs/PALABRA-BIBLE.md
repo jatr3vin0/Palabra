@@ -749,7 +749,7 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 
 ## 14. Docs index
 
-* **The secret world** (owner, 31 Dec 2026): a 3D adventure that pulls the pilgrim through a portal after every 7 to 12 games once he has passed the Cross: 20 levels, sword against bats, dragons and Apollyon, a scripture for the last blow, a door of 20 words. Assignment for a new worker on branch `codex-secret-world`: [SECRET-WORLD-JOB](SECRET-WORLD-JOB.md). Not begun; nothing of it is in the game.
+* **The secret world** (owner, 31 Dec 2026): a 3D adventure that pulls the pilgrim through a portal after every 7 to 12 games once he has passed the Cross: 20 levels, sword against bats, dragons and Apollyon, a scripture for the last blow, a door with a word test (7 words in level 1, one more each level, 27 in the last). Assignment for a new worker on branch `codex-secret-world`: [SECRET-WORLD-JOB](SECRET-WORLD-JOB.md). Not begun; nothing of it is in the game.
 * Learning, second independent review (Codex B): [report](LEARNING-REPAIRS.md), [assignment](LEARNING-JOB.md), joined 29 Dec 2026. Its measurements and what only real children can show stand there.
 * For an independent reviewer of the whole game (exact version, what changed and why, how to run every check without help, weak spots, ready prompt): [REVIEWER-GUIDE](REVIEWER-GUIDE.md), owner's order of 29 Dec 2026.
 * Engineering, second independent review (Codex A, five passes): [report](ENGINEERING-A.md), all joined 29 Dec 2026. The independent review of the fifth pass, with what was attacked and what held: [A-FIFTH-PASS](final-review/A-FIFTH-PASS.md).
