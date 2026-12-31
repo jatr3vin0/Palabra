@@ -33,20 +33,41 @@ const board = "document.querySelector('[data-path] canvas') || document.querySel
   const phone = async (init, arg, more = {}) => { const x = await b.newContext({ ...size, ...more }); if (init) await x.addInitScript(init, arg); const p = await x.newPage(); p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message.slice(0, 160))); await p.goto(U); await p.waitForFunction(() => window.__quest); await wait(600); return { x, p }; };
   if (KIND === "belt") {
     { const dir = require("path").join(__dirname, "../../src"), own = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(tsx?|mjs)$/.test(f) && !/speed\.ts$/.test(f)).filter((f) => /devicePixelRatio|\.createPattern\(/.test(fs.readFileSync(require("path").join(dir, f), "utf8"))); say(!own.length, "every canvas asks speed.ts how sharp it may be, and no ground is a pattern", own.join(", ")); }
-    // the phone's own clock for pictures: it shows only every so-many-th
-    const clock = (o) => { window.__palSpeed = "auto"; const raf = window.requestAnimationFrame.bind(window); let k = 0, list = [], id = 0; const go = (t) => { raf(go); if (++k % o.every) return; const l = list; list = []; for (const f of l) f[1](t); }; raf(go); window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); }; if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 })); };
-    const now = (p) => p.evaluate((c) => { const e = eval(c); return { light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed") }; }, board);
+    // Pace by elapsed time on both 60 Hz and 120 Hz displays. Forward the
+    // real timestamp to the game, without making up time or catch-up frames.
+    const clock = (o) => {
+      window.__palSpeed = "auto";
+      const raf = window.requestAnimationFrame.bind(window), period = 1000 / o.hz;
+      let next = -1, list = [], id = 0, start = -1, frames = 0;
+      const go = (t) => {
+        raf(go);
+        if (t + 1 < next) return;
+        if (next < 0 || t - next > period * 0.75) next = t;
+        next += period;
+        if (start < 0) start = t;
+        else if (t - start >= 1000) {
+          window.__beltHz = Math.round(10000 * (frames + 1) / (t - start)) / 10;
+          start = t; frames = 0;
+        } else frames++;
+        const l = list; list = []; for (const f of l) f[1](t);
+      };
+      raf(go);
+      window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; };
+      window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); };
+      if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 }));
+    };
+    const now = (p) => p.evaluate((c) => { const e = eval(c); return { light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed"), hz: window.__beltHz }; }, board);
     const road = async (p, ms) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(0); __quest.path(0, true); }); await p.waitForFunction(() => window.__path?.run, null, { timeout: 30000 }); await wait(ms); return now(p); };
     const on = (o, act) => phone(clock, o).then(async ({ x, p }) => { const r = await act(p), wrong = p.errs.join(); await x.close(); return { ...r, wrong }; });
-    const [fair, saver] = await Promise.all([on({ every: 1 }, (p) => road(p, 6000)), on({ every: 2 }, (p) => road(p, 8000))]); // alone: a crowded computer is itself a slow phone
-    const [slow, hiccup, game] = await Promise.all([on({ every: 10 }, (p) => road(p, 9000)), on({ every: 1 }, async (p) => { await road(p, 2500); await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); }); await wait(3500); return now(p); }),
-      on({ every: 5 }, async (p) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("globos"); }); await wait(500); const full = (await now(p)).wide; await wait(9000); const r = await now(p); return { ...r, full }; })]);
-    const [known, once, old] = await Promise.all([on({ every: 1, kept: 2 }, (p) => road(p, 300)), on({ every: 1, kept: 1 }, (p) => road(p, 300)), on({ every: 1, kept: 3, days: 31 }, (p) => road(p, 300))]);
+    const [fair, saver] = await Promise.all([on({ hz: 60 }, (p) => road(p, 6000)), on({ hz: 30 }, (p) => road(p, 8000))]); // alone: a crowded computer is itself a slow phone
+    const [slow, hiccup, game] = await Promise.all([on({ hz: 6 }, (p) => road(p, 9000)), on({ hz: 60 }, async (p) => { await road(p, 2500); await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); }); await wait(3500); return now(p); }),
+      on({ hz: 12 }, async (p) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("globos"); }); await wait(500); const full = (await now(p)).wide; await wait(9000); const r = await now(p); return { ...r, full }; })]);
+    const [known, once, old] = await Promise.all([on({ hz: 60, kept: 2 }, (p) => road(p, 300)), on({ hz: 60, kept: 1 }, (p) => road(p, 300)), on({ hz: 60, kept: 3, days: 31 }, (p) => road(p, 300))]);
     const t = (r) => JSON.stringify(r);
     say(slow.light === 2 && slow.wide < 1.05 && !slow.wrong && JSON.parse(slow.kept)?.tier === 2, "6 pictures a second on a road: after a moment the lightest drawing, and the phone is remembered", t(slow));
     say(fair.light === 0 && fair.wide > 1.95 && !fair.kept, "a phone that keeps up stays at full sharpness", t(fair)); say(saver.light === 0 && saver.wide > 1.95, "an iPhone that saves power (30 pictures a second) stays at full sharpness", t(saver));
     say(hiccup.light === 0, "one long moment is not a slow phone", t(hiccup)); say(known.light === 2 && known.wide < 1.05, "slow twice: the next game starts light at once", t(known)); say(once.light === 0, "slow once: the next game tries again at full sharpness", t(once));
-    say(old.light === 0, "after 30 days it may try again", t(old)); say(game.light > 0 && game.wide < 0.75 * game.full && !game.wrong, "the same in a game: 12 pictures a second", t(game));
+    say(old.light === 0, "after 30 days it may try again", t(old)); say(game.hz >= 10 && game.hz <= 14 && game.light > 0 && game.wide < 0.75 * game.full && !game.wrong, "the same in a game: 12 pictures a second", t(game));
   } else if (KIND === "memory") {
     // An iPhone 7 has 2 GB for everything, and a sheet of ground takes 6.5 MB. Every canvas that is still alive counts, seen or not. (No handle may leave the page: a road that a test holds is never let go.)
     const { x, p } = await phone(() => { window.__C = []; const make = Document.prototype.createElement; Document.prototype.createElement = function (t, ...r) { const e = make.call(this, t, ...r); if (t === "canvas") window.__C.push(new WeakRef(e)); return e; }; }), c = await x.newCDPSession(p), all = [];

@@ -156,3 +156,4 @@ B218	W-14	The tunnel kept turning just four degrees after a hit. The next rescue
 B219	W-15	Reduced resolution kept dense scenery in Corre por el Carril 10	worlds-views	Bound the light scene geometry and restore the full scene on the same frame
 B220	W-16	The hand prompted late swings in Selva and early jumps on slow platforms in Aventura	worlds	Follow the guide with immediate and delayed input on all missions. Check both jump windows at 20 and 60 Hz too
 B221	W-17	The 3D canvas ignored the sharpness saved for a slow phone	speed-belt worlds-views	Use the lower ceiling without applying two reductions. Change the budget and restore full sharpness without a resize
+B222	W-18	The 12 FPS probe actually ran at 24 FPS on a 120 Hz display	speed-belt	Pace callbacks by elapsed time and verify the delivered rate before accepting the game result
