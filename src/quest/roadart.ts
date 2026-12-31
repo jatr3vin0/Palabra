@@ -4,7 +4,7 @@
  * picture is on the way, and then the road draws its old simple shape for that moment.
  */
 import { checkedCell, prepareSheet } from "./pictos";
-import { paintedWidth, artPic, drawBg, drawGround, dropSheets, groundIn, groundMean, groundReady, inkOf, layBox, layGround, layRows, SHEET } from "./art";
+import { paintedWidth, artPic, drawBg, drawGround, dropSheets, groundIn, groundMean, groundReady, groundCanvas, inkOf, layBox, layColumns, layGround, layRows, picCanvas, SHEET, type Side } from "./art";
 import artJson from "./data/art.json";
 import { isLight } from "./speed";
 import { drawCast } from "./cast";
@@ -76,7 +76,7 @@ function back(g: G, w: number, h: number, road: number, room: number, scroll: nu
 let here = -1; // the road that was painted last
 /** The land at the end of a road that runs away from us: its horizon stands on the line `y`. */
 function far(g: G, w: number, y: number, road: number, room: number, scroll: number): boolean {
-  const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false; if (road !== here) { here = road; dropSheets(); } held = null; lots = new Map(); boxes = []; lotG = null; waits = true; // a new picture: from here to `mist` its ground is laid, and nothing but its ground
+  const name = landOf(road, room), im = artPic(`bg/${name}`); if (!im) return false; if (road !== here) { here = road; dropSheets(); dropLean(); } held = null; lean = false; lots = new Map(); boxes = []; cores = []; lotG = null; waits = true; // a new picture: from here to `mist` its ground is laid, and nothing but its ground
   const at = HORIZON[road] ?? 0.55, iw = paintedWidth(im), ih = im.naturalHeight, s = Math.max((y + 4) / (ih * at), (w * 1.1) / iw), W = iw * s, room2 = (W - w) / 2, x = -room2 - Math.max(-room2, Math.min(room2, scroll)), part = Math.min(ih, ih * at + 40 / s);
   g.drawImage(im, 0, 0, im.naturalWidth, part, x, y - ih * at * s, W, part * s); return true;
 }
@@ -113,10 +113,29 @@ type Strip = { g: G; road: number; col: string; name: string; a: number; b: numb
 /** The last painted strip waits one moment too: the planks of road 2 lie over a beam that nobody ever sees, row by row. */
 let held: Strip | null = null;
 const letGo = (): void => { const s = held; if (s) { held = null; strip(s); } };
-let lots = new Map<string, Lot & { at: number }>(), lotG: G | null = null, lotM: DOMMatrix | null = null, boxes: number[] = [], waits = false;
-export function flushMarks(): void { letGo(); paintLots(); }
+let lots = new Map<string, Lot & { at: number }>(), lotG: G | null = null, lotM: DOMMatrix | null = null, boxes: number[] = [], /** the same without the slanted sides: x0 x1 */ cores: number[] = [], waits = false;
+export function flushMarks(): void { letGo(); layLean(); paintLots(); }
+/**
+ * GROUND THAT LEANS TO ONE SIDE (the bank of road 35) is painted straight, row by row, on a glass of its own, and that glass is laid down once, leaning. An iPhone 7 needs 0.013 ms for a straight cut, 0.26 ms for a slanted one and
+ * 0.07 ms for a whole slanted glass (the owner's photo, 30 Dec 2026): 400 slanted pieces were 79 ms for one picture.
+ */
+let leanC: HTMLCanvasElement | null = null, leanG: G | null = null, leanK = 0, leanOff = 0, lean = false, leanAt: number[] = []; // (lean = something on it is not laid yet, leanAt = where, as it lies there: x0 x1 y0 y1, between its slanted sides)
+const dropLean = (): void => { for (const c of [leanC, ...wallC]) if (c) c.width = c.height = 0; leanC = wallC[0] = wallC[1] = null; lean = false; };
+/** The glass for ground that rises `k` points for each point to the right; what is painted there has its height of the middle of the picture (`straight`). */
+function leaning(g: G, k: number): G {
+  if (lean && (leanG !== g || Math.abs(leanK - k) > 1e-3)) layLean(); const W = g.canvas.width, m = g.getTransform(), off = Math.ceil((Math.abs(k) * (m.d / m.a) * W) / 2), H = g.canvas.height + 2 * off;
+  if (!leanC) leanC = document.createElement("canvas"); const q = leanC.getContext("2d")!;
+  if (!lean) { if (leanC.width !== W || leanC.height !== H) { leanC.width = W; leanC.height = H; } else { q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); } q.setTransform(m.a, 0, 0, m.d, m.e, m.f + off); leanG = g; leanK = k; leanOff = off; lean = true; }
+  return q;
+}
+const middle = (g: G): number => { const m = g.getTransform(); return (g.canvas.width / 2 - m.e) / m.a; };
+/** Does something that waits lie ON the leaning ground? Then that is laid first. */
+const onLean = (): boolean => { const mid = middle(leanG!); for (let i = 0; i < boxes.length; i += 5) for (let j = 0; j < leanAt.length; j += 4) { const x0 = Math.max(cores[(i / 5) * 2], leanAt[j]), x1 = Math.min(cores[(i / 5) * 2 + 1], leanAt[j + 1]); if (x1 - x0 < 0.5) continue; const l = leanK * (x0 - mid), r = leanK * (x1 - mid); if (boxes[i + 3] - leanAt[j + 2] - Math.min(l, r) > 1.7 && leanAt[j + 3] + Math.max(l, r) - boxes[i + 2] > 1.7) return true; } return false; };
+function layLean(): void {
+  const g = leanG; if (!lean || !g || !leanC) return; lean = false; leanAt = []; const m = g.getTransform(), x0 = middle(g); g.save(); g.transform(1, leanK, 0, 1, 0, -leanK * x0); g.drawImage(leanC, -m.e / m.a, (-leanOff - m.f) / m.d, leanC.width / m.a, leanC.height / m.d); g.restore();
+}
 function paintLots(): void {
-  const g = lotG, all = lots; if (!g || !all.size) return; lots = new Map(); boxes = []; lotG = null; g.save(); g.setTransform(lotM!); g.globalAlpha = 1; g.lineCap = "butt"; g.lineJoin = "miter";
+  const g = lotG, all = lots; if (!g || !all.size) return; if (lean && onLean()) layLean(); lots = new Map(); boxes = []; cores = []; lotG = null; g.save(); g.setTransform(lotM!); g.globalAlpha = 1; g.lineCap = "butt"; g.lineJoin = "miter";
   for (const { col, wide, p } of all.values()) {
     g.beginPath();
     if (wide) { for (let i = 0; i < p.length; i += 4) { if (p[i] !== p[i - 2] || p[i + 1] !== p[i - 1]) g.moveTo(p[i], p[i + 1]); g.lineTo(p[i + 2], p[i + 3]); } g.strokeStyle = col; g.lineWidth = wide; g.stroke(); }
@@ -125,16 +144,16 @@ function paintLots(): void {
   g.restore();
 }
 /** Would the box x0..x1, y0..y1 come to lie over something that still waits and belongs under it? (`mine` = where its own colour stands in the order; -1 = it is painted at once.) What waits is painted first, then. */
-function clear(x0: number, x1: number, y0: number, y1: number, mine: number): void {
-  for (let i = boxes.length - 5, n = 0; i >= 0 && n < 48; i -= 5, n++) if (boxes[i + 4] > mine && boxes[i + 3] - y0 > 1.7 && y1 - boxes[i + 2] > 1.7 && boxes[i + 1] - x0 > 0.5 && x1 - boxes[i] > 0.5) return paintLots();
+function clear(x0: number, x1: number, y0: number, y1: number, mine: number, tips = 0, mid = 0): void { // (a piece that leans: y0..y1 as if it lay straight)
+  for (let i = boxes.length - 5, n = 0; i >= 0 && n < 48; i -= 5, n++) if (boxes[i + 4] > mine && boxes[i + 1] - x0 > 0.5 && x1 - boxes[i] > 0.5) { const l = tips * (Math.max(x0, boxes[i]) - mid), r = tips * (Math.min(x1, boxes[i + 1]) - mid); if (boxes[i + 3] - y0 - Math.min(l, r) > 1.7 && y1 + Math.max(l, r) - boxes[i + 2] > 1.7) return paintLots(); }
 }
 function later(g: G, col: string, wide: number, ...p: number[]): void {
   if (lotG && g !== lotG) paintLots(); const key = `${col} ${wide}`; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }
   if (lots.size) clear(x0, x1, y0, y1, lots.get(key)?.at ?? lots.size); if (!lots.size) { lotG = g; lotM = g.getTransform(); }
-  let l = lots.get(key); if (!l) lots.set(key, (l = { col, wide, p: [], at: lots.size })); for (const v of p) l.p.push(v); boxes.push(x0, x1, y0, y1, l.at);
+  let l = lots.get(key); if (!l) lots.set(key, (l = { col, wide, p: [], at: lots.size })); for (const v of p) l.p.push(v); boxes.push(x0, x1, y0, y1, l.at); if (p.length === 8) { const x = [p[0], p[2], p[4], p[6]].sort((a, b) => a - b); cores.push(x[1], x[2]); } else cores.push(x0, x1);
 }
-/** The height of one row of a road, in points of the canvas. */
-const ROW = 2;
+/** The height of one row of a road, in dots of the canvas: two where the ground has straight joints (stones, planks), three where it has none and nobody can see a step. */
+const JOINTS = new Set(["brick", "marble", "wood", "roof", "dungeon"]), rowOf = (name: string): number => (JOINTS.has(name) || isLight() ? 2 : 3);
 /** One strip of a road that runs away from us, from `a` to `b` across and from `d` to `d + h` ahead. False = a small coloured mark, the road draws it itself. */
 function band(g: G, road: number, col: string, a: number, b: number, d: number, h: number, z: number, p: (x: number, d: number) => { x: number; y: number; l: number }, bottom: number, whole?: number): boolean {
   if (b < a) { [a, b] = [b, a]; whole = whole && -whole; } // (asked from right to left: the left bank of road 2 stayed a flat green stripe)
@@ -156,20 +175,26 @@ function strip({ g, road, col, name, a, b, d, h, z, p, bottom, w }: Strip): void
     // The path reaches a hair under the strip behind it as well: the grass of its own strip showed through the seam as a thin green line across the whole road.
     const back = open ? 0 : up;
     if (away > 0.84 || (w < 2.2 && !says && isLight())) { later(g, flat(name, light, says ? col : "", 0.5), 0, A.x, A.y + up, B.x, B.y + up, C.x, C.y - back, D.x, D.y - back); continue; } // so far away it is one colour (and a narrow bank is, for a slow phone)
-    if (lots.size) clear(Math.min(A.x, D.x), Math.max(B.x, C.x), Math.min(A.y, B.y, C.y, D.y), Math.max(A.y, B.y, C.y, D.y), -1);
     const paint = groundIn(name, light, over, much, Math.round(away * 10) / 10); // no flicker of tiny stones far away: they melt into their one colour
-    const cols = open || b - a < 1.2 || e > 20 ? 1 : 4, ux = (B.x - A.x + C.x - D.x) / 2 / (b - a), uy = (B.y - A.y + C.y - D.y) / 2 / (b - a), at = open ? 0 : wide / 2;
-    if (!open && !uy && A.y > D.y && (a + at) / T >= 0 && (b + at) / T <= SHEET) {
-      layRows(g, paint, { x: D.x - (a + at) * ((C.x - D.x) / (b - a)), y: D.y, k: ((C.x - D.x) / (b - a)) * T }, { x: A.x - (a + at) * ((B.x - A.x) / (b - a)), y: A.y, k: ((B.x - A.x) / (b - a)) * T }, (a + at) / T, (b + at) / T, v + dv, v, (ROW * bottom) / g.canvas.height, i === n - 1, i === 0, bottom);
+    const cols = open || b - a < 1.2 || e > 20 ? 1 : 4, ux = (B.x - A.x + C.x - D.x) / 2 / (b - a), uy = (B.y - A.y + C.y - D.y) / 2 / (b - a), tips = Math.abs(uy) > 0.01 * ux ? uy / ux : 0, at = open ? 0 : wide / 2;
+    const x0 = tips ? middle(g) : 0, yD = D.y - tips * (D.x - x0), yA = A.y - tips * (A.x - x0); if (lots.size) clear(Math.min(A.x, D.x), Math.max(B.x, C.x), Math.min(yA, yD), Math.max(yA, yD), -1, tips, x0);
+    if (!open) {
+      // Straight on the glass; where it leans, straight on the glass for that.
+      const q = tips ? leaning(g, tips) : g; if (tips) leanAt.push(Math.max(A.x, D.x), Math.min(B.x, C.x), Math.min(yA, yD), Math.max(yA, yD)); // (what only touches its edge does not lie on it)
+      const low = tips ? bottom + (Math.abs(tips) * sight) / 2 : bottom;
+      const back = { x: D.x - (a + at) * ((C.x - D.x) / (b - a)), y: yD, k: ((C.x - D.x) / (b - a)) * T }, front = { x: A.x - (a + at) * ((B.x - A.x) / (b - a)), y: yA, k: ((B.x - A.x) / (b - a)) * T }, dot = bottom / g.canvas.height, row = rowOf(name) * dot;
+      if (yA > yD) layRows(q, paint, back, front, (a + at) / T, (b + at) / T, v + dv, v, row, i === n - 1, i === 0, low, 2 * dot); else layRows(q, paint, front, back, (a + at) / T, (b + at) / T, v, v + dv, row, i === 0, i === n - 1, low, 2 * dot); // (where he runs towards us, what is ahead of him lies nearer to us)
       // Rows end in tiny steps: one fine line along both edges, in the ground's own colour, and they are as smooth as cut with a knife.
-      if (!isLight()) { const edge = flat(name, light, over, much), W = (1.6 * bottom) / g.canvas.height; later(g, edge, W, A.x, A.y, D.x, D.y); later(g, edge, W, B.x, B.y, C.x, C.y); }
+      if (!isLight()) { const edge = flat(name, light, over, much), W = (1.6 * bottom) / g.canvas.height;
+        if (!tips) { later(g, edge, W, A.x, A.y, D.x, D.y); later(g, edge, W, B.x, B.y, C.x, C.y); } else { q.beginPath(); q.moveTo(A.x, yA); q.lineTo(D.x, yD); q.moveTo(B.x, yA); q.lineTo(C.x, yD); q.strokeStyle = edge; q.lineWidth = W; q.stroke(); }
+      }
     }
     // Where the ground leans to one side: in columns. The two outer ones lie on the edges of the road, the inner ones over their inner sides.
     else    for (const j of cols === 1 ? [0] : [0, 3, 1, 2]) {
       let l = a + ((b - a) * j) / cols, r = a + ((b - a) * (j + 1)) / cols; const c0 = open ? Math.max(a, Math.min(b, 0)) : cols === 1 ? (l + r) / 2 : j === 0 ? a : j === 3 ? b : (l + r) / 2, M = p(c0, e), K = p(c0, f), vx = (K.x - M.x) / dv, vy = (K.y - M.y) / dv; if (!vy) continue;
       if (open && ux > 0) { l = Math.max(l, c0 + (-8 - Math.max(M.x, K.x)) / ux); r = Math.min(r, c0 + (sight + 8 - Math.min(M.x, K.x)) / ux); } // only what the glass shows
       const u = (c0 + at) / T, more = cols > 1 && ux ? 0.5 / Math.abs(ux) / T : 0, near = 0.8 / Math.abs(vy); // the painting is nailed to the road: it comes nearer as he runs
-      layGround(g, paint, ux * T, uy * T, open ? 0 : vx, vy, M.x - ux * T * u - (open ? 0 : vx * v), M.y - uy * T * u - vy * v, (l + at) / T - (j ? more : 0), v - near, (r + at) / T + (j < cols - 1 ? more : 0), v + dv + (open ? 0 : near));
+      layGround(g, paint, ux * T, tips && uy * T, open ? 0 : vx, vy, M.x - ux * T * u - (open ? 0 : vx * v), M.y - (tips && uy * T * u) - vy * v, (l + at) / T - (j ? more : 0), v - near, (r + at) / T + (j < cols - 1 ? more : 0), v + dv + (open ? 0 : near));
     }
   }
 }
@@ -178,7 +203,7 @@ function strip({ g, road, col, name, a, b, d, h, z, p, bottom, w }: Strip): void
  * scripts/art: strip-edges), both side walls, the dark below, and a broken rim. `a`..`b` across, `near`..`far` ahead; `z` = where he is, so that the breaks stay where they are.
  */
 function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
-  flushMarks(); const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
+  flushMarks(); const im = artPic(`art/edge-${look}`), wood = picCanvas(`art/edge-${look}`); if (!im || !wood) return false; if (far < -4 || near >= far) return true;
   const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / paintedWidth(im), up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
   const rim: { x: number; y: number; l: number }[] = [], nA = Math.max(2, Math.round(wide / 0.4)), jx = Math.min(0.16, wide * 0.1), bump = look === "roof" ? 0.2 : 0.08;
   for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? (rnd(i * 3.1 + a) > 0.72 ? 0.42 : rnd(i * 5.3 + a) * 0.12) : 0)));
@@ -194,9 +219,7 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
   if (F.l * wide > 3) for (let x = Math.floor(a / W) * W; x < b; x += W) { const q = p(x, 0, far); g.drawImage(im, 0, 0, iw, ih, q.x, q.y - up * q.l, W * q.l + 0.6, deep * q.l); } // the far wall
   for (const [x, s] of [[a - jx * 0.6, 1], [b + jx * 0.6, -1]] as const) { const dark: number[] = []; for (let v = Math.floor(z + Math.min(far, from + 26)); v >= z + from - 1; v--) { // the two side walls, one step at a time
     const e = Math.max(from - 0.4, v - z), f = Math.min(far, v + 1 - z); if (f <= e) continue; const A = p(x, 0, e), B = p(x, 0, f), D = p(x, -deep, e), C = p(x, -deep, f); if (Math.abs(B.y - A.y) < 0.3) continue;
-    const sw = iw / W, sx = (((v % W) + W) % W) * sw, q0 = e - (v - z), part = f - e, n = part > 0.5 && A.l > 60 ? 3 : 1;
-    for (let k = n - 1; k >= 0; k--) { const t0 = k / n, t1 = (k + 1) / n, P0 = p(x, 0, e + part * t0), P1 = p(x, 0, e + part * t1), P3 = p(x, -deep, e + part * t0), P2 = p(x, -deep, e + part * t1), w0 = (sw * part) / n;
-      g.save(); g.transform(/* from the far end to the near one: each covers the slanted edge of the one behind it, so none has to be cut out */ (P1.x - P0.x) / w0, (P1.y - P0.y) / w0, ((P3.x - P0.x) / ih + (P2.x - P1.x) / ih) / 2, ((P3.y - P0.y) / ih + (P2.y - P1.y) / ih) / 2, P0.x, P0.y - up * P0.l); g.drawImage(im, sx + sw * (q0 + part * t0), 0, w0, ih, -0.6, 0, w0 + 1.2, ih * 1.04); g.restore(); }
+    layColumns(g, wood, iw, { x: A.x, y: D.y + (D.y - A.y) * 0.04, top: A.y - up * A.l, l: A.l, u: ((z + e) * iw) / W }, { x: B.x, y: C.y + (C.y - B.y) * 0.04, top: B.y - up * B.l, l: B.l, u: ((z + f) * iw) / W }, 0, ih);
     dark.push(A.x, A.y - up * A.l, B.x, B.y - up * B.l, C.x, C.y, D.x, D.y);
   }
     g.beginPath(); for (let i = 0; i < dark.length; i += 8) { g.moveTo(dark[i], dark[i + 1]); g.lineTo(dark[i + 2], dark[i + 3]); g.lineTo(dark[i + 4], dark[i + 5]); g.lineTo(dark[i + 6], dark[i + 7]); g.closePath(); } g.fillStyle = s > 0 ? "rgba(8,4,16,.5)" : "rgba(8,4,16,.34)"; g.fill(); } // their shade in one stroke
@@ -250,22 +273,35 @@ function mist(g: G, road: number, w: number, h: number, y: number): void {
 /** Roads between two walls: [stones, how high, the cap's colour]. */
 const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11: ["brick", 1.32, "#f5d295"], 17: ["dungeon", 0.85, "#5f6fa6"] };
 const walled = (road: number): boolean => !!WALLS[road];
-/** A piece of the wall beside the road, 3 steps long, from `v` on; `z` = where he is. */
-function wall(g: G, road: number, side: number, v: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }): void {
-  const W = WALLS[road]; if (!W) return; const T = 5 / SHEET, X = side * 3.72, X2 = side * 4.2, from = Math.max(-4, v - z), to = v + 3 - z; if (!groundReady(W[0]) || to <= from) return;
-  const n = to < 6 ? 4 : to < 14 ? 2 : 1, high = W[1], stones = groundIn(W[0], "", "#141028", 0.2), cap: number[] = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const e = from + ((to - from) * i) / n, f = from + ((to - from) * (i + 1)) / n, A = p(X, 0, e), B = p(X, 0, f), C = p(X, high, f), D = p(X, high, e), H = p(X2, high, f), K = p(X2, high, e), dx = (B.x - A.x) / (f - e), dy = (B.y - A.y) / (f - e), ux = (D.x - A.x) / high, uy = (D.y - A.y) / high, s = (z + e) % (SHEET * T), m = Math.max(1, Math.min(24, Math.ceil(Math.abs(B.x - A.x) / (isLight() ? 10 : 5))));
-    // upright slices, each as high as the wall is in its middle
-    for (let k = m - 1; k >= 0; k--) {
-      const t = (k + 0.5) / m, o = t * (f - e), hx = ux * (1 - t) + ((C.x - B.x) / high) * t, hy = uy * (1 - t) + ((C.y - B.y) / high) * t, slope = (dy + (C.y - D.y) / (f - e)) / 2, half = (f - e) / m / 2 + 0.5 / Math.max(1e-3, Math.abs(dx)), foot = 0.02 * Math.hypot(hx, hy); // (the painting ends exactly at the foot: a hair below it would be a second piece for every slice)
-      layGround(g, stones, dx * T, slope * T, -hx * T * (1 + 0.02 / high), -hy * T * (1 + 0.02 / high), A.x + dx * o - dx * (s + o), A.y + dy * o - slope * (s + o) + foot, (s + o - half) / T, -high / T, (s + o + half) / T, 0);
+/** Two glasses, one for each wall: see `leaning`. */
+const wallC: [HTMLCanvasElement | null, HTMLCanvasElement | null] = [null, null];
+/** One of the two walls, from the far end to us; `z` = where he is. It climbs some 45 degrees on the glass: painted there column by column it looked sawn, so it is painted as good as level on a glass of its own, and that lies down leaning. */
+function wall(g: G, road: number, side: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }): void {
+  const W = WALLS[road], T = 5 / SHEET, X = side * 3.72, X2 = side * 4.2, high = W?.[1], stones = W && groundCanvas(groundIn(W[0], "", "#141028", 0.2)); if (!W || !stones) return;
+  const m = g.getTransform(), left = -m.e / m.a, wide = g.canvas.width / m.a, x0 = left + wide / 2, parts: { a: Side; b: Side }[] = [], caps: { d: number; cap: number[]; l: number }[] = [];
+  for (let v = Math.floor((z + 42) / 3) * 3; v > z - 6; v -= 3) {
+    const from = Math.max(-4, v - z), to = v + 3 - z; if (to <= from) continue; const n = to < 6 ? 4 : to < 14 ? 2 : 1, cap: number[] = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const e = from + ((to - from) * i) / n, f = from + ((to - from) * (i + 1)) / n, A = p(X, 0, e), B = p(X, 0, f), C = p(X, high, f), D = p(X, high, e), H = p(X2, high, f), K = p(X2, high, e);
+      if (Math.max(A.x, B.x) > left && Math.min(A.x, B.x) < left + wide) parts.push({ a: { x: A.x, y: A.y, top: D.y, l: A.l, u: (z + e) / T }, b: { x: B.x, y: B.y, top: C.y, l: B.l, u: (z + f) / T } });
+      cap.push(D.x, D.y, K.x, K.y, C.x, C.y, H.x, H.y);
     }
-    cap.push(D.x, D.y, K.x, K.y, C.x, C.y, H.x, H.y);
+    caps.push({ d: from, cap, l: p(X, 0, from).l });
   }
-  // the top of the wall: one shape for the whole piece, its bright side and its edge
-  const N = cap.length / 8, l = p(X, 0, from).l; g.beginPath(); g.moveTo(cap[cap.length - 8], cap[cap.length - 7] + 1); for (let i = N - 1; i >= 0; i--) g.lineTo(cap[i * 8 + 4], cap[i * 8 + 5]); for (let i = 0; i < N; i++) g.lineTo(cap[i * 8 + 6], cap[i * 8 + 7]); g.lineTo(cap[cap.length - 6], cap[cap.length - 5] + 1); g.closePath(); g.fillStyle = W[2]; g.fill();
-  g.strokeStyle = "rgba(30,20,40,.35)"; g.lineWidth = Math.max(0.6, l * 0.012); g.beginPath(); g.moveTo(cap[cap.length - 6], cap[cap.length - 5]); g.lineTo(cap[cap.length - 8], cap[cap.length - 7]); for (let i = N - 1; i >= 0; i--) g.lineTo(cap[i * 8 + 4], cap[i * 8 + 5]); g.stroke();
+  // The glass is as high as the wall needs, once its lean is taken out: the one with which the whole wall takes the fewest columns (the less a piece still leans, the wider they may be).
+  if (parts.length) {
+    const cols = (s: number, k: number) => Math.max(1, Math.min(6, Math.floor(0.7 / Math.abs(s - k)))), all = parts.map(({ a, b }) => [(a.y - b.y) / (a.x - b.x || 1), Math.abs(a.x - b.x)]), k = all.map(([q]) => [all.reduce((n, [s, w]) => n + w / cols(s, q), 0), q]).sort((a, b) => a[0] - b[0])[0][1], flat = (s: Side): Side => ({ ...s, y: s.y - k * (s.x - x0), top: s.top - k * (s.x - x0) }), on = parts.map(({ a, b }) => { const c = flat(a), d = flat(b), t = c.x < left ? (left - c.x) / (d.x - c.x) : c.x > left + wide ? (c.x - left - wide) / (c.x - d.x) : 0; return { a: c, b: d, y0: Math.min(d.top, c.top + (d.top - c.top) * t), y1: Math.max(d.y, c.y + (d.y - c.y) * t) }; });
+    let y0 = Infinity, y1 = -Infinity; for (const o of on) { y0 = Math.min(y0, o.y0); y1 = Math.max(y1, o.y1); } const i = side < 0 ? 0 : 1, c = (wallC[i] ??= document.createElement("canvas")), H = Math.min(4096, Math.ceil((y1 - y0) * m.d) + 6), q = c.getContext("2d")!;
+    if (c.width !== g.canvas.width || c.height < H) { c.width = g.canvas.width; c.height = Math.ceil(H / 128) * 128; } else { q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, c.width, c.height); }
+    const top = Math.floor(y0 * m.d) - 3; q.setTransform(m.a, 0, 0, m.d, m.e, -top);
+    for (const { a, b } of on) layColumns(q, stones, SHEET, a, b, SHEET - high / T, SHEET, cols((a.y - b.y) / (a.x - b.x || 1), 0));
+    g.save(); g.transform(1, k, 0, 1, 0, -k * x0); g.drawImage(c, left, top / m.d, c.width / m.a, c.height / m.d); g.restore();
+  }
+  // the top of the wall: one shape for each piece, its bright side and its edge
+  for (const { cap, l } of caps) {
+    const N = cap.length / 8; g.beginPath(); g.moveTo(cap[cap.length - 8], cap[cap.length - 7] + 1); for (let i = N - 1; i >= 0; i--) g.lineTo(cap[i * 8 + 4], cap[i * 8 + 5]); for (let i = 0; i < N; i++) g.lineTo(cap[i * 8 + 6], cap[i * 8 + 7]); g.lineTo(cap[cap.length - 6], cap[cap.length - 5] + 1); g.closePath(); g.fillStyle = W[2]; g.fill();
+    g.strokeStyle = "rgba(30,20,40,.35)"; g.lineWidth = Math.max(0.6, l * 0.012); g.beginPath(); g.moveTo(cap[cap.length - 6], cap[cap.length - 5]); g.lineTo(cap[cap.length - 8], cap[cap.length - 7]); for (let i = N - 1; i >= 0; i--) g.lineTo(cap[i * 8 + 4], cap[i * 8 + 5]); g.stroke();
+  }
 }
 /** A big flat shape of a chapter (a wall, a slope): the path is set, it gets the stones or planks of its road under its own colour. */
 function solid(g: G, road: number, col: string, u: number, x: number, y: number): boolean {

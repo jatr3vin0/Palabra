@@ -8,6 +8,7 @@ import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
 import { actor, line, oval, ring, runner, slab, tau, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
+import { decentWheels } from "./decent";
 import { shuffle } from "./rope";
 export const adivina: GameDef = {
   id: "adivina",
@@ -118,10 +119,11 @@ export function codes(c: GameCtx) {
       size = 4 + Math.floor(level / 5);
     slot = zone === 1 || zone === 4 || (level === 6 && boss()) ||
       (zone === 3 && (round % 2 === (level === 7 ? 1 : 0) || boss()));
-    dials = Array.from(secret, (k, i) => {
-      if (!open.has(i)) return { opts: [k], at: 0, view: 0, fixed: true, mark: 2, spin: false, tick: 0 };
-      const near = "AEIOU".includes(k) ? "AEIOU" : "RSNTLCDMPBGVFJ";
-      const opts = [k, ...shuffle(Array.from(near).filter((x) => x !== k)).slice(0, size - 1)];
+    const near = (k: string) => shuffle(Array.from("AEIOU".includes(k) ? "AEIOU" : "RSNTLCDMPBGVFJ").filter((x) => x !== k));
+    const wheels = decentWheels(Array.from(secret, (k, i) => (open.has(i) ? [k, ...near(k).slice(0, size - 1)] : [k])), secret, (k) => near(k).join("")); // (31 Dec 2026: they stood on a vulgar word by chance)
+    dials = wheels.map((opts, i) => {
+      const k = secret[i];
+      if (!open.has(i)) return { opts, at: 0, view: 0, fixed: true, mark: 2, spin: false, tick: 0 };
       shuffle(opts);
       const right = opts.indexOf(k),
         at = (right + 1 + Math.floor(Math.random() * (opts.length - 1))) % opts.length;
@@ -450,9 +452,11 @@ export function codes(c: GameCtx) {
     const heroX = 226 + (success ? ((round >= c.goal ? 2.8 : 2) - wait) * 20 : 0);
     runner(g, heroX, 398, t, "#18bbb6", {at: heroX, face: 1, size: stage.wide ? 1 : 1.31});
     const w = call.target;
-    slab(g, 14, 208, 168, 152, "#6b452b", 18);
-    slab(g, 21, 215, 154, 138, "#fff6dc", 14);
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 98, 284, 92, { box: 151 });
+    // Sideways the glass is low: the card takes the whole height above the vault, or the only clue is a stamp (F-77).
+    const [cy, ch, big] = stage.wide ? [264, 250, 176] : [284, 152, 92];
+    slab(g, 14, cy - ch / 2, 168, ch, "#6b452b", 18);
+    slab(g, 21, cy - ch / 2 + 7, 154, ch - 14, "#fff6dc", 14);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 98, cy, big, { box: 151 });
     // vault
     const final = round >= c.goal;
     const travel = success ? Math.min(1, ((final ? 2.8 : 2) - wait - 0.35) / 0.75, final ? 1 : wait / 0.55) : 0;
@@ -595,6 +599,7 @@ export function codes(c: GameCtx) {
     },
     dbg: () => ({
       secret,
+      wheels: dials.map((d) => d.opts.join("")),
       dials: dials.map((d, i) => ({ at: d.spin ? visible(d) : d.at, letter: d.opts[visible(d)], want: wanted(i), fixed: d.fixed, spin: d.spin, x: dx(i), y: rows[i] })),
       cursor,
       slot,

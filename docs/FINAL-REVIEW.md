@@ -7,7 +7,7 @@ The owner's assignment is `docs/FINAL-JOB.md`. Every single finding with its pro
 
 **The version:** `e89a43140` on the branch `palabra-final-review`. After it only two tests, which had asked too early on a busy computer, and documents were changed. `master` still holds the version of the morning of 30 December (`ad89b1610`): without the names of the players, the safer saving and the last 115 new recordings. The next step onto `master` needs the word of the owner.
 
-**In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 1 (looks only). Pictures: of the 239 that could be clearer 188 are exchanged and 34 stay with proof (30 Dec), 17 wait for another try; none is false. Open recordings: 0.
+**In short:** the five workers, Codex A and Codex B are all joined with their latest commits (section 2). Every finding and its verdict is counted in section 1. Still broken: 0. Pictures: of the 239 that could be clearer 203 are exchanged and 34 stay with proof (30 and 31 Dec), 2 stay for now (después, luego); none is false. Open recordings: 0.
 <!-- /head -->
 
 ## 1. The numbers
@@ -18,28 +18,28 @@ They are counted from the register by `python3 scripts/final/register.py`, never
 | Verdict | Findings | Underlying problems |
 |---|---:|---:|
 | VERIFIED FIXED | 744 | 592 |
-| FIXED DURING FINAL REVIEW | 527 | 506 |
+| FIXED DURING FINAL REVIEW | 546 | 524 |
 | PARTIALLY FIXED | 0 | 0 |
-| STILL BROKEN | 1 | 1 |
+| STILL BROKEN | 0 | 0 |
 | NOT A DEFECT — WITH EVIDENCE | 45 | 45 |
-| OUTSTANDING ASSET | 17 | 17 |
+| OUTSTANDING ASSET | 2 | 2 |
 | UNVERIFIED | 0 | 0 |
-| **All** | **1334** | **1161** |
+| **All** | **1337** | **1163** |
 
 | Found by | Findings | Verified fixed | Fixed during final review | Partially fixed | Still broken | Not a defect — with evidence | Outstanding asset | Unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Worker 1 | 407 | 124 | 228 | 0 | 0 | 38 | 17 | 0 |
+| Worker 1 | 407 | 124 | 243 | 0 | 0 | 38 | 2 | 0 |
 | Worker 2 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Worker 3 | 50 | 42 | 3 | 0 | 1 | 4 | 0 | 0 |
+| Worker 3 | 50 | 42 | 4 | 0 | 0 | 4 | 0 | 0 |
 | Worker 4B | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Worker 4 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex A | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Codex B | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Worker 5 | 430 | 417 | 13 | 0 | 0 | 0 | 0 | 0 |
 | Claude, 28 Dec | 77 | 0 | 75 | 0 | 0 | 2 | 0 | 0 |
-| Final review | 208 | 0 | 207 | 0 | 0 | 1 | 0 | 0 |
+| Final review | 211 | 0 | 210 | 0 | 0 | 1 | 0 | 0 |
 
-Findings the workers reported: **1049**. Found before or during this review by Claude: **285**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
+Findings the workers reported: **1049**. Found before or during this review by Claude: **288**. The same fault described twice counts once under "underlying problems"; every original number stays in the list.
 <!-- /numbers -->
 
 A verdict means:
@@ -159,6 +159,9 @@ These were found by none of the five workers. They were found by reading the joi
 | F-73 | High | The first road moved one picture at a time on the iPhone 7 of the owner's son. Fifteen roads laid their painted ground in 411 to 911 pieces of a pattern for every picture, each piece prepared anew from a painting of 1280 x 1280; every test was green, because none asked how much work one picture is | The ground is laid in plain rows and cuts of one sheet, never with a pattern (art.ts layGround, layRows), for the 40 roads, the floors of the games and the pages; speed.ts draws a little coarser on a phone that still shows too few pictures, and leaves every other phone at full sharpness; speed-roads, speed-games and speed-pages count the work of one picture in all 40 roads, 55 games and the map, speed-belt plays slow and fast phones |
 | F-74 | Medium | With the game open in two windows, a touch on a face of "¿Quién juega?" only loaded the page again while the other window went on saving: nobody could be chosen | The page where a player is chosen no longer counts as out of date (keep.ts, choosing): whoever is chosen is loaded anew anyway; the scenario newwhileopen of w4-players plays it |
 | F-75 | High | Road 18 stood at 20 pictures a second on the iPhone 7 of the owner's son, at full sharpness and at the lightest, while road 1 ran at 47: every strip of the ground got its haze, its colour and its smooth edges in strokes of its own, the walls in slices with a second piece each, and a coloured light lay over the whole picture | Light, haze and colours are mixed into the ground once (art.ts groundIn); what has one colour is painted in one stroke (roadart.ts flushMarks); what will be covered is not painted: road 18 needs a quarter of its shapes and lines; the left bank of road 2, a flat green stripe until now, is painted ground as well. How fast it is on the real phone, its own next photo says |
+| F-76 | High | On the iPhone 7 of the owner's son the painted ground of fifteen roads still cost up to 128 thousandths of a second for one picture (road 30) where 33 are there: a cut laid SLANTED costs that phone 0.21 to 0.30, a straight one 0.009 to 0.015, about twenty times less; the ground of a lane, a wall and a bank was laid in up to 524 slanted ones | Measured on his phone with a page that asks for the price of every single stroke (scripts/speed/cost.js), then: all ground lies in straight rows (art.ts layRows, both directions), a leaning wall or bank is painted straight on a glass of its own and laid down once (roadart.ts), the braid of the girl is cut once. By the prices of that phone the worst road needs 18 thousandths now, before 128. speed.cjs counts slanted cuts and adds up the prices (`slanted`, `ms`) for 40 roads, 55 games and the pages; self-test slanted-ground |
+| F-77 | Medium | Sideways the clue picture of Adivina, Crucigrama and Ahorcado, the only thing beside the voice that says which word is meant, was a stamp of 23 to 26 points in the middle of empty space | The card takes the room that is there: 38 to 44 points; the floor of picture-size for these three is raised |
+| F-78 | High | By pure chance the loose letters of the letter games could stand as a rude word: the wheels of Adivina began on a vulgar one, seen in a photo of level 1 | src/quest/games/decent.ts: Adivina, Crucigrama, Ahorcado and Deletrea deal again until the row is clean, and the wheels cannot be turned to one either. Tried with every word of the game: 30,978 sets of wheels, 61,956 rows, none |
 <!-- /missed -->
 
 Two things exist only when the repairs are joined. Every worker's branch was right by itself:
@@ -209,9 +212,8 @@ Every check with its time and number of cases: `docs/final-review/final-run.tsv`
 
 ## 6. What remains
 
-- **Still broken: 1.** Road 33, third stretch, phone held sideways: the upper edge cuts the head of the figure on the upper bridge (W3-O1). The figure is only there for the eye. Low weight.
-- **17 pictures** show their word, but could be clearer: `docs/FINAL-ASSETS.md`. None of them teaches anything false. New ideas are written (sheets t28, v43), the credit for painting is empty. Until 30 December there were 239: 188 were exchanged after old and new had been looked at side by side, 34 stay because somebody who does not know the word understands the old one (`docs/final-review/pictures-30dec.tsv`).
-- **Sideways on a small phone the pictures are small.** Measured in 54 games on 30 December (`picture-size-p`, `picture-size-l`): upright a picture is 46 to 80 points wide, sideways on a glass only 323 points high it is 26 to 45 in most games (the smallest: Calle, Nieve, Adivina, Crucigrama, Honda). Everything is asked by voice as well, but a family tree cannot be made out there. Upright is better. The size of today is the floor: the check goes red if a picture ever gets smaller.
+- **2 pictures**, después and luego, could be clearer: `docs/FINAL-ASSETS.md`. They teach nothing false; every other idea was understood as "before". Until 30 December there were 239: 203 were exchanged after old and new had been looked at side by side, 34 stay because somebody who does not know the word understands the old one (`docs/final-review/pictures-30dec.tsv`).
+- **Sideways on a small phone the pictures are small.** Measured in 54 games on 30 December (`picture-size-p`, `picture-size-l`): upright a picture is 46 to 80 points wide, sideways on a glass only 323 points high it is 26 to 45 in most games (the smallest: Calle, Nieve, Honda; Adivina, Crucigrama and Ahorcado were made bigger on 31 December). Everything is asked by voice as well, but a family tree cannot be made out there. Upright is better. The size of today is the floor: the check goes red if a picture ever gets smaller.
 - **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
 - **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind five others stood real faults (F-47 to F-51), repaired.

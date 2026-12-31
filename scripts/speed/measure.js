@@ -1,5 +1,5 @@
-/* A page for one phone (medir.html): runs every road that runs away from us, some seen from the side, a few games and the map for a moment each, and shows how many pictures a second this phone manages and how long the program
- * itself works on one; then it takes the slowest road apart (without pictures, without shapes, lighter ..). At the end the first road once more: has the phone become slower meanwhile?
+/* A page for one phone (the start page of a preview of its own): runs every road that runs away from us at two places (the slower one counts), some seen from the side, the 13 games that stay as they are and the map for a moment each, and shows how many pictures a second this phone manages and how long the program
+ * itself works on one. At the end the first road once more: has the phone become slower meanwhile?
  * Nothing is sent anywhere: the numbers stand on the screen, and whoever holds the phone takes a photo. Made by scripts/speed/add.sh; not part of the game. */
 (function () {
   window.__palDirect = 1; window.__palSpeed = 0; // no question for a name; the sharpness never changes by itself
@@ -14,25 +14,23 @@
   function wait(ms) { return new Promise(function (ok) { var end = performance.now() + ms, t = setTimeout(ok, ms); (function go() { if (performance.now() >= end) { clearTimeout(t); ok(); } else raf(go); })(); }); }
   /** Pictures a second over `ms`, after a short start, and the milliseconds the program worked on each. */
   function pace(ms) {
-    return new Promise(function (ok) { var t0 = performance.now(), from = 0, last = 0, n = 0, b = 0;
-      (function go() { raf(function () { var t = performance.now(); if (t - t0 > 350) { if (!from) { from = t; b = busy; } else n++; last = t; } if (t - t0 < ms + 350 || (n < 3 && t - t0 < 9000)) go(); else ok({ fps: n / ((last - from) / 1000), js: (busy - b) / Math.max(1, n) }); }); })(); });
+    return new Promise(function (ok) { var t0 = performance.now(), from = 0, last = 0, n = 0, b = 0, gone = false, hide = function () { gone = true; }; document.addEventListener("visibilitychange", hide);
+      (function go() { raf(function () { var t = performance.now(); if (t - t0 > 350) { if (!from) { from = t; b = busy; } else n++; last = t; } if (t - t0 < ms + 350 || (n < 3 && t - t0 < 9000)) go(); else { document.removeEventListener("visibilitychange", hide); if (gone) wait(1500).then(function () { return pace(ms); }).then(ok); /* the screen was locked meanwhile: once more */ else ok({ fps: n / ((last - from) / 1000), js: (busy - b) / Math.max(1, n) }); } }); })(); });
   }
   async function one(name, ms) { var r = await pace(ms || 1500); rows.push([name, r.fps, r.js]); return r.fps; }
   async function leave() { __quest.closeAll(); __quest.hub(); await wait(350); }
   async function open(k) { await leave(); window.__path = undefined; __quest.learn(k - 1); __quest.path(k - 1, true); for (var i = 0; i < 100 && !(window.__path && window.__path.run); i++) await wait(100); await wait(500); try { __path.run.steer(0); } catch (e) { /* it stands */ } await wait(900); }
-  var RUN = [1, 2, 5, 12, 18, 20, 21, 24, 27, 28, 30, 35, 36, 38, 39], SIDE = [3, 16, 33, 40], GAMES = ["globos", "carriles", "aventura"];
-  if (only) { RUN = only[1].split(",").map(Number); SIDE = [40]; GAMES = ["globos"]; }
+  var RUN = [1, 2, 5, 12, 18, 20, 21, 24, 27, 28, 30, 35, 36, 38, 39], SIDE = [3, 16, 33, 40], GAMES = ["conecta", "simon", "bloques", "gemas", "buscaminas", "deletrea", "frases", "ahorcado", "columnas", "adivina", "parejas", "pildoras", "crucigrama"];
+  if (only) { RUN = only[1].split(",").map(Number); SIDE = [40]; GAMES = ["simon"]; }
   async function part(name, f) { show(name); try { await f(); } catch (e) { rows.push([String(e && e.message).slice(0, 12), 0, 0]); } }
   async function all() {
     box = document.createElement("div"); box.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#0b1747;color:#fff;font:800 22px/1.3 system-ui;padding:14px;text-align:center"; box.innerHTML = "<div>Getting ready ...</div>"; document.body.appendChild(box);
     for (var i = 0; i < 200 && !window.__quest; i++) await wait(150);
-    await wait(1200); __quest.sharpness(0); var slow = null, least = 1e9, of = RUN.length + SIDE.length + GAMES.length + 3, n = 0, step = function () { return "Part " + (++n) + " of " + of + " ..."; };
-    for (const k of RUN) await part(step(), async function () { await open(k); var f = await one("road " + k); if (f < least) { least = f; slow = k; } });
+    await wait(1200); __quest.sharpness(0); var of = RUN.length + SIDE.length + GAMES.length + 2, n = 0, step = function () { return "Part " + (++n) + " of " + of + " ..."; };
+    for (const k of RUN) await part(step(), async function () { await open(k); var a = await pace(1300), s = __path.run.debug().s, b = a; if (typeof s.z === "number") { s.z = 340; s.n = 12; await wait(700); b = await pace(1300); } var r = b.fps < a.fps ? b : a; rows.push(["road " + k, r.fps, r.js]); });
     for (const k of SIDE) await part(step(), async function () { await open(k); await one("road " + k); });
     for (const g of GAMES) await part(step(), async function () { await leave(); __quest.play(g); for (var i = 0; i < 60 && !(__quest.ready() && __quest.session()); i++) await wait(100); await wait(900); await one(g); });
     await part(step(), async function () { await leave(); await wait(700); await one("map"); });
-    await part(step(), async function () { await open(slow); __quest.sharpness(1); await one(slow + " light", 1200); __quest.sharpness(2); await one(slow + " lightest", 1200); __quest.sharpness(0); await wait(200);
-      off = { shadow: 1 }; await one(slow + " no glow", 1200); off = { pictures: 1 }; await one(slow + " no pics", 1200); off = { shapes: 1 }; await one(slow + " no shapes", 1200); off = { all: 1 }; await one(slow + " nothing", 1200); off = {}; });
     await part(step(), async function () { await open(1); await one("1 again"); });
     var ios = /OS (\d+[_\d]*)/.exec(navigator.userAgent), h = Math.ceil(rows.length / 2);
     box.id = "medir"; box.style.cssText += ";bottom:0;overflow:auto;padding:8px 6px";

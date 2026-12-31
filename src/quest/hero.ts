@@ -222,15 +222,17 @@ export function burden(g: CanvasRenderingContext2D, x: number, y: number, t: num
 const BUN: Record<HeroView, [number, number]> = { side: [-37, 16], act: [-33, 18], rear: [0, 27], front: [24, 24] }, RIM: Record<HeroView, [number, number]> = { side: [-23, 25], act: [-23, 27], rear: [0, 37], front: [24, 34] };
 /** The painted braid (scripts/hero-art/braid.py) bent in slices along a curve that swings with the run. `lean`: 0 hangs straight down, more flies out behind her. */
 const FLY: Record<number, number> = { 8: 0.42, 9: 0.6, 10: 0.5, 11: 1, 12: 1.7, 13: 0.7, 14: 1.25, 15: 0.42 }, FLY_ACT: Record<number, number> = { 0: 1.2, 1: 0.9, 2: 0.45, 4: 0.5, 7: 0.5, 8: 0.45, 9: 0.45, 10: 0.7, 11: 0.8, 12: 0.42, 13: 1.1, 14: 0.45, 15: 0.42 }; // the run (and every frame not named) 1.15
+let braidCut: HTMLCanvasElement[] = []; // its slices, each a small picture of its own: a cut laid slanted costs an old phone 0.3 ms, a whole small picture 0.014 (scripts/speed/cost.js)
 function braid(g: CanvasRenderingContext2D, x: number, y: number, t: number, lean: number): void {
   let im = items.get("braid");
   if (im === undefined) { items.set("braid", null); void pic("pose/braid.webp").then((p) => { if (p) items.set("braid", p); else items.delete("braid"); }); im = null; }
   if (!im) return;
   const N = 9, w = im.naturalWidth, h = im.naturalHeight / N, z = 0.37;
+  if (!braidCut.length) braidCut = Array.from({ length: N }, (_, i) => { const c = document.createElement("canvas"); c.width = w; c.height = Math.ceil(Math.min(h + 3, im.naturalHeight - i * h)); c.getContext("2d")!.drawImage(im, 0, -i * h); return c; });
   let px = x, py = y, a = lean;
   for (let i = 0; i < N; i++) {
     a += Math.sin(t * 9 - i * 0.45) * 0.07 * (lean ? 1 : 0.6) - (i > 1 ? lean * 0.05 : 0);
-    g.save(); g.translate(px, py); g.rotate(a); g.drawImage(im, 0, i * h, w, Math.min(h + 3, im.naturalHeight - i * h), (-w / 2) * z, 0, w * z, Math.min(h + 3, im.naturalHeight - i * h) * z); g.restore();
+    g.save(); g.translate(px, py); g.rotate(a); g.drawImage(braidCut[i], (-w / 2) * z, 0, w * z, braidCut[i].height * z); g.restore();
     px -= Math.sin(a) * h * z; py += Math.cos(a) * h * z;
   }
 }

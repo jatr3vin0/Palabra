@@ -1,3 +1,4 @@
+import { decent } from "./decent";
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
 import { actor } from "./field";
 import { rows, stage } from "../stage";
@@ -1402,7 +1403,7 @@ export const deletrea: GameDef = mission({
       reveal = false;
       const per = Math.min(keys.length, Math.max(columns, Math.ceil(keys.length / 3)));
       keyboard = Math.min(96, Math.floor(676 / per) - 3);
-      tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
+      tiles = decent(() => shuffle(keys.map((ch, i) => ({ ch, i }))), (l) => l.map((q) => q.ch).join("")).map((o, k) => {
         const row = Math.floor(k / per),
           inRow = Math.min(per, keys.length - row * per),
           col = k % per;
