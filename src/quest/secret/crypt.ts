@@ -1,0 +1,499 @@
+import * as T from "three";
+import { type Art, Actor } from "./load";
+import type { Game } from "./game";
+import { tile, type Vault, type Mark } from "./vault";
+import { Batch, glow, painted, pi, rng, shade, tau } from "./valley";
+
+const brass = 0xd9933a,
+  gold = 0xffcf66;
+function token(m: Mark, soft: T.Texture) {
+  const root = new T.Group(),
+    wood = new Batch(),
+    metal = new Batch();
+  const k = m.kind,
+    red = k === "R";
+  if (k === "K" || red) {
+    metal.put(new T.TorusGeometry(0.27, 0.077, 7, 28), 0, 0.46, 0, gold, 0, 0, 0, false);
+    metal.post(0, -0.16, 0, 0.072, 0.068, 0.82, brass, 8, false);
+    for (const y of [-0.24, -0.51]) metal.block(0.113, y, 0, 0.32, 0.115, 0.13, gold, 0, 0, false);
+    const color = red ? 0xff3447 : 0x37ecff;
+    metal.put(new T.OctahedronGeometry(0.154), 0, 0.46, 0, color, 0, 0, 0, false);
+    root.add(glow(soft, color, 2.38, 2.8, 0.91));
+  } else if (k === "C") {
+    wood.block(0, 0.4, 0, 1.42, 0.8, 0.89, 0x673018);
+    for (let i = 0; i < 6; i++)
+      wood.block(0, 0.1 + i * 0.128, 0.461, 1.39, 0.108, 0.064, i % 2 ? 0x995123 : 0x86411d);
+    for (let i = 0; i < 11; i++) {
+      const a = ((i + 0.5) * pi) / 11;
+      wood.put(
+        new T.BoxGeometry(1.44, 0.115, 0.154),
+        0,
+        0.76 + Math.sin(a) * 0.439,
+        Math.cos(a) * 0.439,
+        0x96421c,
+        0,
+        0,
+        pi / 2 - a,
+      );
+      for (const side of [-1, 1])
+        metal.put(
+          new T.BoxGeometry(0.133, 0.141, 0.161),
+          side * 0.48,
+          0.76 + Math.sin(a) * 0.46,
+          Math.cos(a) * 0.46,
+          gold,
+          0,
+          0,
+          pi / 2 - a,
+          false,
+        );
+    }
+    for (const side of [-1, 1]) metal.block(0.48 * side, 0.45, 0.49, 0.136, 0.86, 0.06, brass, 0, 0, false);
+    for (const y of [0.12, 0.74]) metal.block(0, y, 0.511, 1.45, 0.081, 0.035, gold, 0, 0, false);
+    metal.block(0, 0.69, 0.566, 0.26, 0.26, 0.085, gold, pi / 4, 0, false);
+    metal.block(0, 0.68, 0.626, 0.097, 0.097, 0.039, 0x112139, pi / 4, 0, false);
+    const flare = glow(soft, gold, 1.47, 0.9);
+    flare.position.y = 0.93;
+    root.add(flare);
+  } else if (k === "T" || k === "F") {
+    const trap = k === "F";
+    for (let i = 0; i < 7; i++)
+      wood.post(0, 0.11 + i * 0.207, 0, 0.5 - i * 0.045, 0.54 - i * 0.045, 0.213, 0x9a785e, 8);
+    for (const y of [0.25, 0.9, 1.39])
+      metal.post(0, y, 0, 0.49 - y * 0.142, 0.53 - y * 0.142, 0.09, brass, 8, false);
+    metal.post(0, 1.57, 0, 0.5, 0.26, 0.26, brass, 8, false);
+    metal.post(0, 1.71, 0, 0.54, 0.51, 0.075, gold, 8, false);
+    const tint = trap ? 0xff5719 : 0x41f4ff;
+    for (let i = 0; i < 6; i++) {
+      const a = (tau * i) / 6;
+      metal.put(
+        new T.OctahedronGeometry(0.093),
+        0.33 * Math.sin(a),
+        1.36,
+        0.33 * Math.cos(a),
+        tint,
+        0,
+        0,
+        0,
+        false,
+      );
+    }
+    const flame = glow(soft, tint, 1.94, 3.35);
+    flame.position.y = 2;
+    flame.name = "flame";
+    root.add(flame);
+    const core = glow(soft, 0xfff4ab, 0.82, 1.72);
+    core.position.y = 1.92;
+    core.name = "flameCore";
+    root.add(core);
+  } else if (k === "D") {
+    for (let i = -6; i <= 6; i++) {
+      const h = 2.88 + Math.sqrt(2.03 ** 2 - (i * 0.306) ** 2);
+      wood.block(i * 0.306, h * 0.5, 0, 0.302, h, 0.22, 0x472a22);
+      if (i % 3 === 0) metal.block(i * 0.306, h * 0.5, 0.14, 0.062, h, 0.12, 0x593a23, 0, 0, false);
+    }
+    for (const y of [0.3, 1.41, 3.1]) metal.block(0, y, 0.17, 4, 0.152, 0.05, brass, 0, 0, false);
+    for (const r of [0.65, 0.78])
+      metal.put(new T.TorusGeometry(r, 0.059, 5, 28), 0, 2.23, 0.2, gold, 0, 0, 0, false);
+    metal.block(0, 2.25, 0.24, 0.68, 0.68, 0.12, 0x16364e, pi / 4, 0, false);
+    metal.block(0, 2.25, 0.31, 0.35, 0.35, 0.08, 0x73ecff, pi / 4, 0, false);
+  } else {
+    wood.post(0, 0.5, 0, 0.44, 0.65, 1, 0x7a6364, 8);
+    for (const y of [0.22, 0.91]) metal.post(0, y, 0, 0.58, 0.6, 0.08, brass, 8, false);
+    const mat = new T.MeshBasicMaterial({
+      map: painted(256, (c) => {
+        c.fillStyle = "#082341";
+        c.fillRect(0, 0, 256, 256);
+        c.strokeStyle = "#ffd676";
+        c.lineWidth = 13;
+        c.strokeRect(8, 8, 240, 240);
+        c.strokeStyle = "#d67d2a";
+        c.lineWidth = 3;
+        c.strokeRect(21, 21, 214, 214);
+        c.fillStyle = "#ffda80";
+        c.font = "bold 186px Georgia";
+        c.textAlign = "center";
+        c.fillText(k, 128, 192);
+      }),
+    });
+    const sign = new T.Mesh(new T.BoxGeometry(1.13, 1.13, 0.15), mat);
+    sign.position.y = 1.59;
+    root.add(sign);
+  }
+  if (wood.p.length) root.add(wood.mesh());
+  if (metal.p.length) root.add(metal.mesh());
+  root.position.set(m.x, 0, m.z);
+  return root;
+}
+function hall(v: Vault, art: Art, soft: T.Texture) {
+  const group = new T.Group(),
+    stone = new Batch(),
+    ornament = new Batch(),
+    rand = rng(v.level * 6467);
+  const w = tile * 0.5,
+    sconces: T.Sprite[] = [],
+    steps: T.Sprite[] = [];
+  const walls = [0xb19486, 0xb49e81, 0xb39a87, 0xab9b95, 0xa98a78];
+  const ceilingY = 5.58;
+  const color = [0x18469f, 0x115d70, 0x612683][v.level - 1];
+  const enamel = [0x246ec7, 0x139380, 0x923169][v.level - 1];
+  const inlay = [0x8ddcff, 0x80ffe8, 0xffc0d2][v.level - 1];
+  const ambient = [
+    new T.Vector3(0.11, 0.25, 0.42),
+    new T.Vector3(0.075, 0.34, 0.28),
+    new T.Vector3(0.32, 0.14, 0.36),
+  ][v.level - 1];
+  // A single set of floor tiles with the baked light of the wall sconces.
+  const floor = new Batch();
+  const sections: { x: number; z: number; first: number; last: number }[] = [];
+
+  for (let j = 0; j < v.map.length; j++)
+    for (let i = 0; i < v.width; i++) {
+      const x = i * tile,
+        z = j * tile;
+      if (!v.floor(x, z)) continue;
+      floor.put(new T.PlaneGeometry(tile + 0.01, tile + 0.01, 4, 4), x, 0, z, 0xffffff, 0, 0, -pi / 2, false);
+      // The mosaic is fixed in the floor, so a solved station remains an
+      // identifiable landmark on the way back through a fork.
+      if ("KRT123CD".includes(v.map[j][i])) {
+        for (const [r, tint] of [
+          [1.63, brass],
+          [1.56, 0x112547],
+          [1.4, enamel],
+          [1.33, 0x0e1935],
+          [0.87, brass],
+          [0.82, color],
+        ]) {
+          ornament.put(
+            new T.CircleGeometry(r, 24),
+            x,
+            0.021 + (1.7 - r) * 0.009,
+            z,
+            tint,
+            0,
+            0,
+            -pi / 2,
+            false,
+          );
+        }
+        for (let spoke = 0; spoke < 16; spoke++) {
+          const a = (spoke * tau) / 16;
+          ornament.put(
+            new T.PlaneGeometry(0.19, 0.19),
+            x + Math.sin(a) * 1.11,
+            0.04,
+            z + Math.cos(a) * 1.11,
+            spoke % 2 ? brass : inlay,
+            pi / 4,
+            a,
+            -pi / 2,
+            false,
+          );
+        }
+      }
+      const first = stone.idx.length;
+      const open = v.map[j][i] !== "." || (j + i * 3) % 7 === 1;
+      if (!open) stone.block(x, ceilingY, z, tile + 0.02, 0.27, tile + 0.02, 0x4b4347);
+      else {
+        stone.block(x, ceilingY + 0.36, z, tile + 0.01, 0.19, tile + 0.01, color);
+        for (let t = -2; t <= 2; t++)
+          ornament.block(x + t * 0.83, ceilingY, z, 0.081, 0.16, tile, 0x231c26, 0, 0, false);
+        const halo = glow(soft, color, 5.9, 6.6, 0.56);
+        halo.position.set(x, 4.3, z);
+        sconces.push(halo);
+        group.add(halo);
+      }
+      let lamp = false;
+      for (let d = 0; d < 4; d++) {
+        const a = (d * pi) / 2,
+          c = Math.cos(a),
+          s = Math.sin(a),
+          dx = x - w * s,
+          dz = z - w * c;
+        const blocked = !v.floor(x - tile * s, z - tile * c);
+        if (blocked) {
+          // Relief comes from the rock texture, the recessed joints and alternating courses.
+          for (let n = 0; n < 8; n++) {
+            const count = n % 2 ? 3 : 4;
+            for (let k = 0; k < count; k++) {
+              const q = ((k + 0.5) / count - 0.5) * tile;
+              stone.block(
+                dx + c * q,
+                0.349 + n * 0.7,
+                dz - s * q,
+                tile / count - 0.022,
+                0.688,
+                0.23 + rand() * 0.13,
+                walls[Math.floor(rand() * 5)],
+                0,
+                a,
+              );
+            }
+          }
+          for (const y of [0.17, 3.89, 4.29]) {
+            stone.block(dx, y, dz, tile, 0.26, 0.49, 0xd3bb9e, 0, a);
+          }
+          if (!lamp && (open || (j + i) % 2 === 0)) {
+            const px = dx + s * 0.45,
+              pz = dz + c * 0.45;
+            ornament.post(px, 1.87, pz, 0.076, 0.122, 1.03, 0x402115, 7, false);
+            ornament.post(px, 2.35, pz, 0.229, 0.113, 0.24, brass, 8, false);
+            ornament.post(px, 2.63, pz, 0.143, 0.218, 0.35, 0xffda74, 7, false);
+            for (const [scale, tint] of [
+              [3.75, 0xff6416],
+              [1.27, 0xffad36],
+              [0.48, 0xffe888],
+            ]) {
+              const sprite = glow(soft, tint, scale, scale * 1.51, 0.9);
+              sprite.position.set(px + s * 0.097, 2.83, pz + c * 0.097);
+              sconces.push(sprite);
+              group.add(sprite);
+            }
+            lamp = true;
+          }
+          if (open && d % 2 === 1) {
+            const px = dx + 0.23 * s + 1.22 * c,
+              pz = dz + 0.23 * c - 1.22 * s;
+            ornament.block(px, 2.57, pz, 0.68, 2.25, 0.045, color, 0, a, false);
+            ornament.block(px, 2.36, pz, 0.332, 0.332, 0.075, gold, pi / 4, a, false);
+            ornament.block(px, 2.36, pz, 0.21, 0.21, 0.081, enamel, pi / 4, a, false);
+            ornament.block(px, 2.36, pz, 0.084, 0.084, 0.086, inlay, pi / 4, a, false);
+            for (const q of [-0.31, 0.31])
+              ornament.block(px + c * q, 2.57, pz - s * q, 0.035, 2.26, 0.075, brass, 0, a, false);
+          }
+        } else if (d < 2) {
+          for (const side of [-1, 1]) {
+            const px = dx + side * c * (w - 0.24),
+              pz = dz - side * s * (w - 0.24);
+            stone.post(px, 1.68, pz, 0.235, 0.295, 3.41, 0xb49887, 7);
+            for (const y of [0.22, 3.15]) stone.post(px, y, pz, 0.38, 0.4, 0.27, 0xd8bb9b, 7);
+          }
+          for (let k = 0; k < 11; k++) {
+            const b = ((k + 0.5) * pi) / 11,
+              r = 2.04 * Math.cos(b);
+            stone.block(
+              dx + r * c,
+              3.25 + 1.81 * Math.sin(b),
+              dz - r * s,
+              0.565,
+              0.47,
+              0.52,
+              0xe2c79e,
+              b - pi / 2,
+              a,
+            );
+          }
+        }
+      }
+      sections.push({ x, z, first, last: stone.idx.length });
+    }
+  const tiles = floor.mesh(art.stones),
+    masonry = stone.mesh(art.rock);
+  const mod = (m: T.MeshBasicMaterial, isWall: boolean) => {
+    m.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        "varying vec3 masonryPos;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\n masonryPos=position;",
+        );
+      shader.uniforms.hallLight = { value: ambient };
+      shader.fragmentShader =
+        "uniform vec3 hallLight;varying vec3 masonryPos;\n" +
+        shader.fragmentShader.replace(
+          "#include <opaque_fragment>",
+          `
+      vec2 lane=abs(mod(masonryPos.xz+2.275,4.55)-2.275);
+      float x=max(lane.x,lane.y),d=min(lane.x,lane.y);
+      float pool=exp(-d*d*.88)*exp(-.59*(x-1.82)*(x-1.82));
+      float f=length(masonryPos-cameraPosition);
+      vec3 ambient=hallLight+hallLight*1.45/(1.+f*.34);
+      vec3 ember=vec3(2.6,.81,.15)*pool;
+      ${
+        isWall
+          ? `outgoingLight=outgoingLight*(ambient*1.1+ember*1.42*exp(-.56*pow(abs(masonryPos.y-2.72),2.)));outgoingLight*=.52+.48*smoothstep(0.,.63,masonryPos.y);`
+          : `
+      outgoingLight=pow(max(outgoingLight,vec3(.001)),vec3(1.85))*(ambient+ember)+.016;
+      outgoingLight+=.19*pool*vec3(1.,.37,.07);`
+      }
+      #include <opaque_fragment>`,
+        );
+    };
+    m.customProgramCacheKey = () => (isWall ? "vault-stones" : "vault-floor");
+  };
+  mod(tiles.material, false);
+  mod(masonry.material, true);
+  const ix = masonry.geometry.getIndex()!,
+    all = ix.array.slice();
+  ix.setUsage(T.DynamicDrawUsage);
+  let lastCell = -1,
+    lastTier = -1;
+  // A single draw. Only update the visible masonry when entering a new tile.
+  function cull(tier: number) {
+    const cell = v.index(v.x, v.z);
+    if (cell === lastCell && lastTier === tier) return;
+    lastCell = cell;
+    lastTier = tier;
+    let count = 0;
+    for (const s of sections) {
+      if (Math.hypot(s.x - v.x, s.z - v.z) > (tier >= 2 ? 15.8 : 20)) continue;
+      ix.array.set(all.subarray(s.first, s.last), count);
+      count += s.last - s.first;
+    }
+    masonry.geometry.setDrawRange(0, count);
+    ix.needsUpdate = true;
+  }
+  group.add(tiles, masonry, ornament.mesh());
+  const things = v.marks
+    .filter((m) => !"BSGM".includes(m.kind))
+    .map((m) => {
+      const b = token(m, soft);
+      group.add(b);
+      return { b, m };
+    });
+  const mist = new T.BufferGeometry(),
+    points = [];
+  for (let i = 0; i < 4800; i++) points.push(rand() * v.width * tile, rand() * 5, rand() * v.map.length * tile);
+  mist.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+  const specks = new T.Points(
+    mist,
+    new T.PointsMaterial({
+      map: soft,
+      size: 0.106,
+      transparent: true,
+      depthWrite: false,
+      color: 0xffd45e,
+      blending: T.AdditiveBlending,
+    }),
+  );
+  group.add(specks);
+  for (let i = 0; i < 6; i++) {
+    const a = glow(soft, 0x47eaff, 0.36);
+    group.add(a);
+    steps.push(a);
+  }
+  return {
+    group,
+    step(t: number, tier: number) {
+      cull(tier);
+      specks.visible = tier < 3;
+      specks.position.y = 0.31 * Math.cos(t);
+      for (const l of sconces) {
+        l.visible = Math.hypot(l.position.x - v.x, l.position.z - v.z) < (tier < 3 ? 11 : 7);
+        l.material.opacity = 0.76 + 0.15 * Math.sin(l.position.x + t * 8);
+      }
+      steps.forEach((p, i) => {
+        const pt = v.target[i];
+        p.visible = !!pt && !v.foe;
+        if (pt) p.position.set(pt.x, 0.23, pt.z);
+      });
+      for (const { b, m } of things) {
+        b.visible = (!m.done || m.kind === "T") && Math.hypot(v.x - m.x, v.z - m.z) < 18;
+        if (!b.visible) continue;
+        if (m.kind === "D") {
+          b.position.z = m.z - 1.52;
+          b.position.y = v.unlocked ? Math.min(5.5, Math.max(0, 5.8 - v.cooldown * 3.3)) : 0;
+        } else {
+          b.rotation.y = Math.atan2(v.x - m.x, v.z - m.z);
+          if ("RK".includes(m.kind)) {
+            b.position.y = 1.43 + 0.105 * Math.sin(t * 3);
+            b.rotation.y += Math.sin(t * 2) * 0.35;
+          }
+          if ("TF".includes(m.kind)) {
+            for (const id of ["flame", "flameCore"]) {
+              const flame = b.getObjectByName(id)!;
+              flame.visible = m.done || m.kind === "F";
+              flame.position.y = 2.06 + 0.08 * Math.sin(t * 11);
+            }
+          }
+        }
+      }
+    },
+    release() {
+      group.removeFromParent();
+      group.traverse((o) => {
+        if (o instanceof T.Mesh || o instanceof T.Points || o instanceof T.Sprite) {
+          if (o.material.map instanceof T.CanvasTexture && o.material.map !== soft) o.material.map.dispose();
+          if (!(o instanceof T.Sprite)) o.geometry.dispose();
+          o.material.dispose();
+        }
+      });
+    },
+  };
+}
+export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
+  const enemies = { G: new Actor(art.scout), B: new Actor(art.wing), M: new Actor(art.blob) };
+  const shadow = shade(1.93, 1.2),
+    fire = glow(soft, 0xff4a0c, 1.91),
+    hot = glow(soft, 0xffe887, 0.94);
+  scene.add(shadow, fire, hot);
+  const bounds = new T.Box3(),
+    scales = { G: 1, B: 1, M: 1 };
+  for (const k of ["G", "B", "M"] as const) {
+    const actor = enemies[k];
+    actor.step(0.15);
+    actor.body.updateMatrixWorld(true);
+    const box = bounds.setFromObject(actor.body, true);
+    const height = box.max.y - box.min.y,
+      width = box.max.x - box.min.x;
+    scales[k] = k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
+    actor.body.visible = false;
+    scene.add(actor.body);
+  }
+  let current: Vault | undefined, room: ReturnType<typeof hall> | undefined;
+  return {
+    dispose() {
+      room?.release();
+    },
+    step(dt: number, tier: number) {
+      const v = g.vault;
+      if (v !== current) {
+        room?.release();
+        room = undefined;
+        current = v;
+        if (v) {
+          room = hall(v, art, soft);
+          scene.add(room.group);
+        }
+      }
+      shadow.visible = fire.visible = hot.visible = false;
+      for (const actor of Object.values(enemies)) actor.body.visible = false;
+      if (!v) return;
+      room?.step(g.time, tier);
+      const f = v.foe;
+      if (!f) return;
+      const attack = v.enemyTime > 1.12 && v.enemyTime < 2.63;
+      if (f.kind === "F") {
+        const progress = Math.min(1, (v.enemyTime - 1.12) / 1.12);
+        fire.visible = hot.visible = attack && !v.hit;
+        fire.position.set(f.x + (v.x - f.x) * progress, 1.89 - 0.67 * progress, f.z + (v.z - f.z) * progress);
+        hot.position.copy(fire.position);
+        return;
+      }
+      const k = f.kind as keyof typeof enemies,
+        actor = enemies[k],
+        body = actor.body;
+      body.visible = shadow.visible = true;
+      body.scale.setScalar(scales[k]);
+      const closeness = Math.hypot(v.x - f.x, v.z - f.z);
+      const pull = attack ? 0.62 * Math.max(0, Math.sin((v.enemyTime - 1.61) * 3.1)) : 0;
+      const step = (pull - v.foeHit * 2) / Math.max(0.1, closeness);
+      body.position.set(
+        f.x + (v.x - f.x) * step,
+        k === "B" ? 0.28 + 0.16 * Math.sin(g.time * 5) : 0,
+        f.z + (v.z - f.z) * step,
+      );
+      body.rotation.y = Math.atan2(v.x - f.x, v.z - f.z);
+      const run = closeness > 2.62;
+      if (v.foeHit > 0) actor.play("Hit", 0.37, false);
+      else if (attack) actor.play(k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
+      else
+        actor.play(
+          k === "B" ? "Fly_Loop" : k === "G" ? (run ? "Run" : "Tease") : run ? "Hop" : "Wobble",
+          run ? 0.69 : 1.36,
+        );
+      actor.step(dt);
+      shadow.position.set(body.position.x, 0.038, body.position.z);
+    },
+  };
+}

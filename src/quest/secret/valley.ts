@@ -85,7 +85,17 @@ export class Batch {
   colors: number[] = [];
   idx: number[] = [];
   private rand = rng(918);
-  put(geo: T.BufferGeometry, x: number, y: number, z: number, tint: number, rz = 0, ry = 0, rx = 0, lit = true) {
+  put(
+    geo: T.BufferGeometry,
+    x: number,
+    y: number,
+    z: number,
+    tint: number,
+    rz = 0,
+    ry = 0,
+    rx = 0,
+    lit = true,
+  ) {
     const m = new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz, "YXZ"));
     const a = geo.attributes,
       base = this.p.length / 3,
@@ -160,14 +170,15 @@ function floor(art: Art) {
       lights: { value: lamps.map(([x, z]) => new T.Vector2(x, z)) },
       clock: { value: 0 },
       magic: { value: new T.Vector3() },
+      truncate: { value: 0 },
     },
     vertexShader: `varying vec3 pos;
     void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
     fragmentShader: `varying vec3 pos;
     uniform sampler2D tiles,earth,relief;
-    uniform vec2 lights[10];uniform float clock;uniform vec3 magic;
+    uniform vec2 lights[10];uniform float clock;uniform vec3 magic;uniform float truncate;
     void main(){
-      vec2 xz=pos.xz;
+      if(truncate>.5 && pos.z>10.)discard;vec2 xz=pos.xz;
       vec2 t=xz*vec2(.188,-.188);
       vec3 e=texture2D(earth,t*.86).rgb;
       vec3 stone=texture2D(tiles,t).rgb;
@@ -209,7 +220,7 @@ function floor(art: Art) {
   plane.position.z = 3;
   return plane;
 }
-export function valley(scene: T.Scene, art: Art, soft: T.Texture) {
+export function valley(scene: T.Group, art: Art, soft: T.Texture) {
   const rand = rng(3872),
     stone = new Batch(),
     trim = new Batch(),
@@ -237,7 +248,7 @@ export function valley(scene: T.Scene, art: Art, soft: T.Texture) {
   );
   sky.frustumCulled = false;
   sky.renderOrder = -10;
-  scene.add(sky);
+  scene.parent!.add(sky);
   function tower(x: number, z: number, h: number, r: number) {
     far.post(x, h * 0.5 - 3, z, r, r * 1.2, h + 6, 0xb5a6a0, 8);
     far.post(x, h - 0.3, z, r * 1.15, r, 0.86, 0xa29b90, 8);
@@ -370,7 +381,8 @@ export function valley(scene: T.Scene, art: Art, soft: T.Texture) {
         trim.block(bx, h - 0.27, z, 2.1, 0.06, 0.06, 0xd6b76f);
         trim.block(bx, h - 1.45, z, 0.84, 2.37, 0.044, 0xb4263c);
         trim.block(bx, h - 2.6, z, 0.59, 0.59, 0.044, 0xb4263c, 0.785);
-        for (const side of [-1, 1]) trim.block(bx + 0.374 * side, h - 1.49, z + 0.031, 0.029, 2.3, 0.02, 0xfdd095);
+        for (const side of [-1, 1])
+          trim.block(bx + 0.374 * side, h - 1.49, z + 0.031, 0.029, 2.3, 0.02, 0xfdd095);
         trim.block(bx, h - 1.42, z + 0.04, 0.43, 0.43, 0.026, 0xffca6a, 0.785);
         trim.block(bx, h - 1.42, z + 0.07, 0.28, 0.28, 0.024, 0x96213e, 0.785);
       }
@@ -437,9 +449,14 @@ export function valley(scene: T.Scene, art: Art, soft: T.Texture) {
   scene.add(sparks);
   return {
     ground,
-    step(time: number, camera: T.PerspectiveCamera, tier: number) {
+    sky,
+    step(time: number, camera: T.PerspectiveCamera, tier: number, travel: number) {
       sky.material.uniforms.aspect.value = camera.aspect;
-      sky.material.uniforms.pan.value = camera.position.x * 0.006;
+      sky.material.uniforms.pan.value =
+        clamp(0.16 * camera.rotation.y + camera.position.x * 0.003, -0.21, 0.21) *
+        (1 - 0.92 * clamp(camera.aspect, 0, 1));
+      if (!scene.visible) return;
+      ground.material.uniforms.truncate.value = Number(travel > 0);
       ground.material.uniforms.clock.value = time;
       fire.forEach((f, i) => {
         const v = Math.sin(time * 9 + i * 4) + 0.44 * Math.sin(time * 16 - i);

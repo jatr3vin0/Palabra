@@ -2,29 +2,49 @@
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
-## Play
+## Inside the portal
 
-Tap a painted box to run up and break it, or walk with the left thumb and strike with the right. The floating blue jewel on a side path adds a heart. Follow the second sound to the scroll. In the fight, hold to guard, swipe sideways to roll, up to jump or down to duck. The smaller buttons also work. Leave the marked fire, then rush in when the circle turns gold. Complete the verse and deliver the last blow yourself. The seven blue stones light as the door opens. A helmet mistake costs a try, shows the right picture and returns that word to the queue.
+The camera takes the pilgrim's point of view so the player can see the sword swing, the shield rise and the enemy react on a small screen. Equipped players carry a sword and shield. A new pilgrim can hit and block with the staff.
 
-On a keyboard use WASD or arrows, Space to act, Shift to guard, Q/E to roll, J to jump, C to duck, R to listen, 1–3 to choose and Escape to pause. With a mouse use the same buttons as touch, or right-click and hold to guard.
+Tap the crate with the right picture. Tap the road or the up arrow to follow it, or steer with the left thumb. Search the shoulders of the road for blue gems. Break a barricade, jump a bridge barrier and block the fire. The four crate clearings span 173 metres along a winding path.
 
-## Decisions
+Each of the three arches leads into a different part of one dungeon. Walk with the left thumb and drag the scene with the right to look around. Tap a turn arrow for a quarter turn. For hands-off walking, open the map and tap an open square. Steering takes over at any time. The route waits during fights. Follow the blue trail and use the sword button near an object.
 
-- Touching a crate steers and strikes because a small screen makes aiming and walking together hard. The camera follows without needing another thumb.
-- Psalm 119:105 and Matthew 6:11 already have exact readings and picture questions in Palabra's RV1909 exam bank. The scroll draws one of these, with a new draw of words and attack order. The wyvern speaks two existing Spanish words through the mixer at a lower pitch.
-- The shared planner draws the two hunts and the door once. A preview without 27 learned pictures supplies starter candidates to the planner without writing any made-up results. Every actual choice uses record and flushMastery. A lost fight resets at the lamp. Only the wrong scripture question heals the enemy by 25 points.
-- Render time drives resolution, followed by particles and detail. Append `&fps=1` for rate, 95th-percentile frame time, tier, triangles and draw calls. An interruption clears the timing window. WebGL loss and backgrounding pause play.
-- Shared changes are the lazy preview in Start, credits in QuestApp, the optional tier reader in armor, existing recording keys in spoken, model fitting in wear, and build routing in vite.quest.config and build-static. The 3D chunk, styles and models stay outside the main offline shell. The dependency files pin Three 0.160.1. The quality registry includes the new folders.
+1. Find the key of the color you heard. Check the side rooms for a chest.
+2. Ignite three lamps in any order. Block a fire tower before hitting it.
+3. Strike the numbered stones in order. Watch for goblins, bats and slimes on the way back.
+
+Chests and gems add hearts for the run. Losing all hearts in a hall wakes the player at its entrance with solved puzzles and cleared enemies intact. Each layout can be reflected. The floor plan in `vault.ts` controls the map, collisions, available routes and scenery. The renderer keeps one hall at a time and draws nearby stonework in a single batch.
+
+Open the scroll after the fourth crate. In the courtyard, swipe sideways to roll, up to jump or down to duck. The smaller buttons work too. Hold the shield to guard and release to strike back. A late block opens a counterattack. The sword responds on press, closes the last step, then makes contact. Tap again during the swing to chain attacks. Complete the verse and land the finishing blow yourself. The seven blue stones light as the word door opens. A helmet try shows and speaks the right answer, then returns the missed word to the queue.
+
+Use WASD or arrows to walk, Space to act, Shift to guard, Q/E to turn inside or roll outside, J to jump, C to duck, R to listen, 1–3 to choose and Escape to pause. A mouse uses the same buttons, with right-click to guard.
+
+## Integration
+
+- Psalm 119:105 and Matthew 6:11 use the exact readings and picture questions from Palabra's RV1909 exam bank. The verse, vocabulary and attack order can change on each run.
+- The shared planner draws the four hunts and the door once. A preview with fewer than 27 learned pictures supplies starter candidates without inventing any learning results. Every actual vocabulary choice uses `record` and `flushMastery`. A missed scripture question restores 25 points to the wyvern.
+- Only the pause button, P or Escape opens the pause screen. Losing browser focus resets held keys. Hiding the page or losing WebGL freezes simulation until both recover. Manual pause survives either interruption. The player gets time to react to a pending attack on return.
+- Frame timing lowers resolution, then particle and scenery detail. Append `&fps=1` for rate, 95th-percentile frame time, tier, triangles and draw calls. An interruption clears the timing window.
+- Shared changes for this revision are the credits in QuestApp and existing recording keys in spoken. The first version added the lazy preview in Start, the optional tier reader in armor, model fitting in wear and build routing in vite.quest.config and build-static. The 3D chunk, styles, recordings and models stay outside the mandatory shell. Three remains at 0.160.1.
 
 ## Art and audio
 
-Medieval Villager, Elf and Wyvern by [Grab3D](https://grab3d.com), CC0. Rigging and motion from [vinish.dev](https://vinish.dev/free-3d-models/), also Castle Knight, Rolled Scroll and Twisted Dead Oak, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted geometry, rigging, size, animation timing and materials. Original source and copyright in the supplied GLBs. [Poly Haven](https://polyhaven.com/license) CC0 textures in JPEG format are [Cobblestone Floor 08](https://polyhaven.com/a/cobblestone_floor_08) diffuse and normal, [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) and [Rock Face 03](https://polyhaven.com/a/rock_face_03). Night sky, word paintings, Spanish clips and effects are from Palabra. The portal, masonry, door, crates, effects and lighting use custom geometry and shaders.
+Medieval Villager, Elf and Wyvern by [Grab3D](https://grab3d.com), CC0. Bat by [nevinera](https://github.com/nevinera/monster-models), CC0. Rigging and motion from [vinish.dev](https://vinish.dev/free-3d-models/), also Goblin, Slime, Castle Knight, Rolled Scroll and Twisted Dead Oak, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted geometry, rigging, size, animation timing and materials. Original source and copyright in the supplied GLBs. [Poly Haven](https://polyhaven.com/license) CC0 textures in JPEG format are [Cobblestone Floor 08](https://polyhaven.com/a/cobblestone_floor_08) diffuse and normal, [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) and [Rock Face 03](https://polyhaven.com/a/rock_face_03). Night sky, word paintings, Spanish clips and effects are from Palabra. The portal, masonry, door, crates, road, weapons, effects and lighting use custom geometry and shaders.
+
+The regular narrator reads the scripture and the vocabulary. A separate 299 KB recording contains Mexican Spanish directions, reactions and a monster warning. The timing table in `guide.ts` selects takes. The monster warning and the existing recorded words “regreso” and “pronto” play lower with a short filtered echo. Original recordings are available if the extra audio fails to load. The standard strict check covers the original recordings. The new performances require a listening check.
 
 ## Limits
 
-One place, one enemy. The live counter after the Cross, persistent checkpoint and lock state across closing the app, offline download, complete armor and skin fitting and permanent test suite belong to Stage 2. Reloading restarts this demonstration. No physical iPhone 7, Android or iPad measurements yet. Browser frame rates on a Mac cannot certify mobile performance.
+One adventure, three halls, one wyvern. The live counter after the Cross, persistent checkpoint and lock state across closing the app, offline download, complete armor and skin fitting and the full test suite belong to Stage 2. Reloading restarts this demonstration. No physical iPhone 7, Android or iPad measurements yet. Browser frame rates on a Mac cannot certify mobile performance.
 
-## Stage 1 evidence
+## Revised Stage 1 checks
+
+In phone-size browsers on a Mac, two accelerated local runs went through all the halls, the verse, the last strike and seven locks without a page error. Chromium used 375 × 594 with an armored boy and WebKit used 667 × 331 with a girl carrying the staff. Six blur events left play live. The portrait run also lost and restored WebGL at the first crate with the word and hearts intact. The test used map taps and the on-screen controls. These runs exercise game logic and layout. They do not measure how long a person needs or how well the game runs on a phone.
+
+The registered `secret-crossing` check includes 17 assertions. It exercises the interruption handlers, immediate strikes, follow-up, guard, a closed attack window, sidestepping, distance, entrance direction and completion of both orientations of the three plans with the staff and sword. Physical phone testing, the regional accent and unaided play remain on the human checklist.
+
+## Earlier Stage 1 checks
 
 The local portrait run on Chromium covered both wrong answers (the verse restored 25 points, a helmet try returned the missed door word) and the personal last strike. The landscape WebKit run without armor got through seven words. Both reached the open gate. Context loss on the first hunt kept the target, the options and the three hearts. The preview loaded over HTTPS in both browser engines. These are browser runs on a Mac.
 

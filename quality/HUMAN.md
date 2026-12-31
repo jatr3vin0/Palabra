@@ -26,6 +26,12 @@ Before every release, ten minutes, on a real iPhone, upright and sideways, with 
 ### H06 Is it fun?
 Before every release: a child plays 20 minutes without help. Where does it stop, ask, or look away? Which game does it choose again? The next day, without the game: hold up a real apple or spoon and ask for its name, say "salta", say "yo tengo" and see who holds the thing. Pointing is a good answer too. No help, and stop when the child wants to stop.
 
+### Secret crossing preview
+
+- H02 and H05. Listen to the regular scripture and picture words, the new Mexican Spanish calls and the lower monster replies. Can each word be understood over a hit or a crackling fire?
+- H05. In both the in-app browser and Safari, move the browser bar during a fight. Try two thumbs, an incoming call and a screen rotation. The shield should rise on contact. Only an intentional pause should require a tap to resume.
+- H06. Can a player find a branch, use the map, open a chest, discover the right key and fight back without help? Time one experienced run through all three halls to the final door.
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

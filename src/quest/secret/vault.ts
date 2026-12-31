@@ -1,0 +1,422 @@
+import type { Game } from "./game";
+import { crossing as L } from "../spoken";
+import { clamp } from "./valley";
+
+// A floor square is a room-sized unit. Collision, route finding, the map
+// and the rendered walls share this plan. A row runs west to east.
+export const tile = 4.55;
+export const entrances = [132, 74, 18];
+export const plans = [
+  [
+    "#####D#####",
+    "#..G...#..#",
+    "#.###.##.B#",
+    "#..C#..#..#",
+    "###.##.#.##",
+    "#...B.....#",
+    "#.###.###.#",
+    "#R#...G..K#",
+    "###.#.#####",
+    "#...#S....#",
+    "###########",
+  ],
+  [
+    "#####D#######",
+    "#......#..T.#",
+    "#.##.###.##.#",
+    "#..G.#..B.#.#",
+    "###.##.##.#.#",
+    "#T..#..#..#C#",
+    "#.#.#.###.###",
+    "#.M..F...G..#",
+    "###.#####.#.#",
+    "#...#T.M..#.#",
+    "#.###.#####.#",
+    "#C....S.....#",
+    "#############",
+  ],
+  [
+    "#######D#######",
+    "#...#..G..#...#",
+    "#.B.#.###.#.#.#",
+    "#.###.#3#.#.#1#",
+    "#..G..#.#.F.#.#",
+    "###.#.M...###.#",
+    "#C..#.###.#...#",
+    "###F#...#.#.###",
+    "#2..###.#.B..C#",
+    "#.#...#G###.###",
+    "#.###...#...#M#",
+    "#.M.#.#.#.###.#",
+    "###...#S......#",
+    "###############",
+  ],
+];
+export type Point = { x: number; z: number };
+export type Mark = Point & { kind: string; done: boolean; index: number };
+const mobile = (m: Mark) => "BGMF".includes(m.kind);
+const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
+export const heading = (a: Point, b: Point) => Math.atan2(a.x - b.x, a.z - b.z);
+const wrap = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
+export class Vault {
+  readonly marks: Mark[] = [];
+  readonly map: string[];
+  readonly width: number;
+  readonly cells: number;
+  readonly start: Mark;
+  readonly exit: Mark;
+  readonly initialYaw: number;
+  readonly want: string;
+  readonly need: number;
+  readonly level: number;
+  x = 0;
+  z = 0;
+  yaw = 0;
+  target: Point[] = [];
+  picked?: Mark;
+  foe?: Mark;
+  life = 0;
+  max = 0;
+  enemyTime = 0;
+  foeHit = 0;
+  hit = false;
+  count = 0;
+  clock = 0;
+  asleep = 0;
+  exitTime = 0;
+  cooldown = 0;
+  blocked = 0;
+  victory = 0;
+  steer = 0;
+  visited = new Set<number>();
+  get unlocked() {
+    return this.count === this.need;
+  }
+  get goal() {
+    return this.unlocked
+      ? L.door
+      : this.level === 1
+        ? this.want === "K"
+          ? L.keyBlue
+          : L.keyRed
+        : this.level === 2
+          ? L.lit
+          : L.order;
+  }
+  get close() {
+    return this.marks.find((m) => !m.done && !mobile(m) && m.kind !== "S" && dist(this, m) < 3.18);
+  }
+  get doorReady() {
+    return this.unlocked && dist(this, this.exit) < 2.95;
+  }
+  get request() {
+    return this.foe
+      ? this.enemyTime > 1.12 && !this.hit
+        ? L.block
+        : L.hit
+      : this.close?.kind === "C"
+        ? L.treasure
+        : this.goal;
+  }
+  constructor(level: number, red = false, flip = false) {
+    this.level = level;
+    this.want = red ? "R" : "K";
+    this.need = level === 1 ? 1 : 3;
+    this.map = plans[level - 1].map((s) => (flip ? [...s].reverse().join("") : s));
+    this.width = this.map[0].length;
+    this.cells = this.width * this.map.length;
+    this.map.forEach((row, j) =>
+      [...row].forEach((kind, i) => {
+        if (kind !== "#" && kind !== ".")
+          this.marks.push({ kind, x: i * tile, z: j * tile, done: false, index: j * this.width + i });
+      }),
+    );
+    this.start = this.marks.find((m) => m.kind === "S")!;
+    this.exit = this.marks.find((m) => m.kind === "D")!;
+    this.x = this.start.x;
+    this.z = this.start.z;
+    // The lamp gallery starts at a T-junction. Face down the hall, toward
+    // the chest, even if the layout is reflected.
+    this.yaw = this.initialYaw = this.floor(this.x, this.z - tile) ? 0 : ((flip ? -1 : 1) * Math.PI) / 2;
+  }
+  index(x: number, z: number) {
+    return Math.round(x / tile) + this.width * Math.round(z / tile);
+  }
+  floor(x: number, z: number) {
+    const i = Math.round(x / tile),
+      j = Math.round(z / tile);
+    return i >= 0 && i < this.width && j >= 0 && j < this.map.length && this.map[j][i] !== "#";
+  }
+  private fits(x: number, z: number) {
+    for (const a of [-0.41, 0.41]) for (const b of [-0.41, 0.41]) if (!this.floor(x + a, z + b)) return false;
+    return true;
+  }
+  private visible(m: Point, from: Point = this) {
+    const n = Math.ceil(dist(m, from) * 3);
+    for (let i = 1; i < n; i++)
+      if (!this.floor(from.x + ((m.x - from.x) * i) / n, from.z + ((m.z - from.z) * i) / n)) return false;
+    return true;
+  }
+  path(to: Point) {
+    if (!this.floor(to.x, to.z)) return [];
+    const from = this.index(this.x, this.z),
+      end = this.index(to.x, to.z);
+    const queue = [from],
+      prev = new Map([[from, -1]]);
+    for (let i = 0; i < queue.length && !prev.has(end); i++) {
+      const a = queue[i];
+      for (const k of [a - this.width, a + 1, a - 1, a + this.width]) {
+        if (!prev.has(k) && this.floor((k % this.width) * tile, Math.floor(k / this.width) * tile)) {
+          queue.push(k);
+          prev.set(k, a);
+        }
+      }
+    }
+    if (!prev.has(end)) return [];
+    const steps: Point[] = [];
+    for (let k = end; k !== -1; k = prev.get(k)!)
+      steps.unshift({ x: (k % this.width) * tile, z: Math.floor(k / this.width) * tile });
+    if (steps.length === 1) steps[0] = to;
+    return steps;
+  }
+  travel(to: Point) {
+    if (this.foe) return;
+    const steps = this.path(to);
+    if (!steps.length) return;
+    if (steps.length > 1 && dist(this, steps[0]) < 0.62) steps.shift();
+    this.target = steps;
+    const m = this.marks.find((item) => !item.done && item.index === this.index(to.x, to.z));
+    this.picked = m && !mobile(m) && m.kind !== "S" ? m : undefined;
+    this.steer = 0;
+  }
+  turn(dx: number, dy: number, g: Game) {
+    this.target = [];
+    this.picked = undefined;
+    this.yaw -= dx;
+    this.steer = 1;
+    g.tilt = clamp(g.tilt + dy, -0.62, 0.57);
+  }
+  act(g: Game) {
+    const foe = this.foe;
+    if (foe) {
+      if (dist(this, foe) > 3.62 || !this.visible(foe)) return;
+      if (foe.kind === "F" && this.blocked <= 0) {
+        g.audio.fx("metal", 0.73);
+        g.cue(L.block);
+        return;
+      }
+      this.life--;
+      this.foeHit = 0.24;
+      g.burst = { x: foe.x, y: 1, z: foe.z, color: 0xffcc55, wood: false };
+      g.freeze = 0.045;
+      g.shake = 0.16;
+      g.audio.fx(foe.kind === "M" ? "squish" : "thud", 0.91, -1);
+      if (this.life <= 0) {
+        foe.done = true;
+        this.foe = undefined;
+        this.cooldown = 0.74;
+        this.victory = 0.52;
+        g.audio.fx("shatter", 0.63);
+        g.cue(L.nice);
+      }
+      g.changed++;
+      return;
+    }
+    const item = this.close;
+    if (!item || this.cooldown > 0 || !this.visible(item)) return;
+    this.target = [];
+    this.picked = undefined;
+    const k = item.kind;
+    if (k === "D") {
+      if (this.unlocked) this.leave(g);
+      else {
+        g.cue(this.goal);
+        g.audio.fx("lock");
+      }
+      return;
+    }
+    if (k === "C") {
+      g.bonus++;
+      g.hp++;
+      g.cue(L.nice);
+      g.audio.fx("power");
+    } else if ((this.level === 1 && k !== this.want) || (this.level === 3 && Number(k) !== this.count + 1)) {
+      g.cue(this.goal);
+      g.audio.fx("wrong");
+      this.cooldown = 0.85;
+      return;
+    } else {
+      this.count++;
+      g.audio.fx(k === "T" ? "fire" : "key", 0.96, this.count);
+      g.cue(this.unlocked ? (this.level === 1 ? L.unlock : L.victory) : L.nice);
+      if (this.unlocked) g.audio.fx("gate", 0.81, 0, 0.38);
+    }
+    this.cooldown = 1.5;
+    item.done = true;
+    g.burst = { x: item.x, z: item.z, y: 1.35, color: 0x72faff, wood: false };
+    g.changed++;
+  }
+  private leave(g: Game) {
+    if (this.exitTime) return;
+    this.exitTime = 0.001;
+    g.flash = 0.22;
+    g.audio.fx("warp", 0.91);
+    g.cue(L.victory);
+  }
+  private awake(g: Game, m: Mark) {
+    this.foe = m;
+    this.life = this.max = m.kind === "B" ? 2 : m.kind === "G" ? 4 : 3;
+    this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
+    this.hit = false;
+    g.tilt = 0;
+    g.cue(L.warning, true);
+    g.audio.fx(m.kind === "B" ? "flap" : "growl", 0.61, 4);
+  }
+  private combat(g: Game, m: Mark, dt: number) {
+    const d = dist(this, m);
+    this.foeHit = Math.max(0, this.foeHit - dt);
+    if (m.kind !== "F" && d > 2.36) {
+      const step = Math.min((d - 2.36) / d, (dt * (m.kind === "B" ? 4.1 : 3.19)) / d);
+      m.x += (this.x - m.x) * step;
+      m.z += (this.z - m.z) * step;
+    }
+    if (this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
+    if (d > 3.69 && m.kind !== "F") return;
+    this.enemyTime += dt;
+    if (!this.hit && this.enemyTime >= 2.18) {
+      this.hit = true;
+      if (g.guard || (g.move === "jump" && m.kind !== "F")) {
+        this.blocked = 2.14;
+        g.parry = 0.29;
+        g.shake = 0.18;
+        g.audio.fx("block", 1);
+      } else {
+        g.hp--;
+        g.hurt = 0.43;
+        g.shake = 0.22;
+        g.audio.fx("ouch");
+        if (!g.hp) {
+          this.asleep = 1.46;
+          this.foe = undefined;
+          this.target = [];
+          this.picked = undefined;
+          g.guard = false;
+          g.cue(L.again);
+          return;
+        }
+      }
+      g.changed++;
+    }
+    if (this.enemyTime >= 3.38) {
+      this.enemyTime = 0;
+      this.hit = false;
+    }
+    if (this.enemyTime >= 1.12 && !this.hit && g.text !== L.block) {
+      g.cue(L.block);
+      g.audio.fx(m.kind === "F" ? "fire" : "swoop", 0.74);
+    } else if (this.hit && g.text !== L.hit) g.cue(L.hit);
+    else if (this.enemyTime < 1.12 && this.blocked > 0 && g.text !== L.hit) g.cue(L.hit);
+  }
+  tick(g: Game, dt: number) {
+    this.clock += dt;
+    this.cooldown -= dt;
+    this.blocked -= dt;
+    this.steer -= dt;
+    this.victory -= dt;
+    if (this.exitTime) {
+      this.exitTime += dt;
+      if (this.exitTime > 0.81) g.leaveVault();
+      return;
+    }
+    if (this.asleep > 0) {
+      this.asleep -= dt;
+      if (this.asleep <= 0) {
+        this.x = this.start.x;
+        this.z = this.start.z;
+        this.yaw = this.initialYaw;
+        g.hp = g.skills.lives + g.bonus;
+        g.flash = 0.22;
+        g.cue(this.goal);
+        g.changed++;
+      }
+      return;
+    }
+    if (this.foe) {
+      this.combat(g, this.foe, dt);
+      if (this.asleep > 0) return;
+    } else if (this.cooldown <= 0) {
+      for (const m of this.marks) {
+        if (m.done || !mobile(m) || dist(this, m) > (m.kind === "F" ? 3.43 : 6.65) || !this.visible(m))
+          continue;
+        this.awake(g, m);
+        break;
+      }
+      if (!this.foe && g.text !== this.request) g.cue(this.request);
+    }
+    const focus = this.foe ?? this.picked;
+    let f = -g.dz,
+      r = g.dx;
+    if (f || r) {
+      this.target = [];
+      this.picked = undefined;
+    }
+    if (!this.foe && this.target.length) {
+      const to = this.target[0],
+        d = dist(this, to);
+      const arrive = this.picked && this.target.length === 1 && dist(this, this.picked) < 2.92;
+      if (arrive || d < 0.16) {
+        this.target.shift();
+        if (!this.target.length) {
+          this.picked = undefined;
+          g.changed++;
+        }
+      } else {
+        const yaw = heading(this, to);
+        this.yaw += wrap(yaw - this.yaw) * (1 - Math.exp(-dt * 9));
+        const a = wrap(yaw - this.yaw);
+        f = Math.cos(a);
+        r = -Math.sin(a);
+      }
+    } else if (
+      !this.foe &&
+      this.steer <= 0 &&
+      this.close &&
+      !this.target.length &&
+      !f &&
+      !r &&
+      dist(this, this.close) > 0.36
+    ) {
+      this.yaw += wrap(heading(this, this.close) - this.yaw) * (1 - Math.exp(-dt * 8));
+    }
+    if (this.steer < 0) g.tilt *= Math.exp(-dt * 3);
+    if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
+    const d = (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
+    const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
+      dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
+    // Keep the enemy in sight while the player sidesteps. Avoid pulling a
+    // stationary tower around a corner, or walking into a creature's mesh.
+    const can = (x: number, z: number) => {
+      if (!this.fits(x, z)) return false;
+      if (!focus) return true;
+      const position = { x, z },
+        next = dist(focus, position),
+        before = dist(focus, this);
+      if (next < (this.foe ? 1.86 : 1.24) && next <= before) return false;
+      if (!this.foe) return true;
+      return next <= Math.max(before, 3.48) && this.visible(focus, position);
+    };
+    if (can(this.x + dx, this.z)) this.x += dx;
+    if (can(this.x, this.z + dz)) this.z += dz;
+    g.walk = !!(f || r);
+    if (g.walk && g.stepClock <= 0) {
+      g.stepClock = 0.34;
+      g.audio.fx("stepstone", 0.46);
+    }
+    const cell = this.index(this.x, this.z);
+    if (!this.visited.has(cell)) {
+      this.visited.add(cell);
+      g.changed++;
+    }
+    if (this.doorReady && !this.foe) this.leave(g);
+  }
+}

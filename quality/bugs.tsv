@@ -145,3 +145,8 @@ B203	F-78	Loose letters stood as a rude word by chance (the wheels of Adivina at
 B204	F-79	A wrong tile of Deletrea gave itself away: a capital among small letters, or the accented twin of a letter of the word	decent-letters	looking at the 13 games that stay as they are, 31 Dec 2026
 B205	F-80	Slits in the walls beside a road, the grass shone through	speed-seams-p speed-seams-l	looking at the roads in the old iPhone engine, 31 Dec 2026; never went out
 B206	F-81	Something that stands behind a wall came out under it on the side of the player	behind-walls	looking at road 12, 31 Dec 2026
+B300	secret-focus	The phone could show PAUSA during a fight after a harmless change of focus	secret-crossing H05	Check a real interruption as well as toolbar focus
+B301	secret-strike	A sword tap started a walk instead of a swing and a second tap was dropped	secret-crossing H06	Guard can interrupt a swing
+B302	secret-route	The scroll came a few steps after entering and there was no dungeon to explore	secret-crossing H06	Walk both mirrored layouts of each hall with staff and sword
+B303	secret-gallery	The lamp gallery began facing a wall and the player could not sidestep during an encounter	secret-crossing H05	Test the first view after waking as well
+B304	secret-accent	The owner heard an accent from Spain on the first crossing	H02 H05	Compare the new Mexican Spanish warnings with the regular readings

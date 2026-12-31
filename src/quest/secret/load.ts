@@ -4,6 +4,9 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import boy from "../../../src-art/secret/ready/heroes/boy.glb?url";
 import girl from "../../../src-art/secret/ready/heroes/girl.glb?url";
 import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
+import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
+import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
+import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
 import wyvern from "../../../src-art/secret/ready/villains/wyvern.glb?url";
 import scroll from "../../../src-art/secret/ready/places/rolled-scroll.glb?url";
 import oak from "../../../src-art/secret/ready/places/twisted-dead-oak.glb?url";
@@ -16,7 +19,7 @@ export async function load(outfit: Outfit, report: (p: number) => void) {
     tex = new T.TextureLoader();
   let count = 0;
   const ready = <A>(thing: A) => {
-    report(++count / 10);
+    report(++count / 13);
     return thing;
   };
   const get = (url: string) => loader.loadAsync(url).then(ready);
@@ -26,20 +29,25 @@ export async function load(outfit: Outfit, report: (p: number) => void) {
     t.anisotropy = 2;
     return ready(t);
   };
-  const [player, knight, monster, paper, tree, stones, normal, rock, earth, night] = await Promise.all([
-    get(outfit.hero === "boy" ? boy : girl),
-    outfit.gear("sword") || Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
-      ? get(armor)
-      : ready(null),
-    get(wyvern),
-    get(scroll),
-    get(oak),
-    surface("/secret/stones-7c6e0650.jpg"),
-    surface("/secret/relief-98728ebf.jpg"),
-    surface("/secret/rock-ea21137a.jpg"),
-    surface("/secret/earth-2c176cd4.jpg"),
-    surface("/hero/bg/night.webp"),
-  ]);
+  const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob] =
+    await Promise.all([
+      get(outfit.hero === "boy" ? boy : girl),
+      outfit.gear("sword") ||
+      Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
+        ? get(armor)
+        : ready(null),
+      get(wyvern),
+      get(scroll),
+      get(oak),
+      surface("/secret/stones-7c6e0650.jpg"),
+      surface("/secret/relief-98728ebf.jpg"),
+      surface("/secret/rock-ea21137a.jpg"),
+      surface("/secret/earth-2c176cd4.jpg"),
+      surface("/hero/bg/night.webp"),
+      get(goblin),
+      get(bat),
+      get(slime),
+    ]);
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;
   if (knight) {
     const suit: Record<string, string> = {};
@@ -94,7 +102,7 @@ export async function load(outfit: Outfit, report: (p: number) => void) {
     staff.name = "staff";
     player.scene.getObjectByName("RightHand")!.add(staff);
   }
-  return { player, monster, paper, tree, stones, normal, rock, earth, night };
+  return { player, knight, scout, wing, blob, monster, paper, tree, stones, normal, rock, earth, night };
 }
 export type Art = Awaited<ReturnType<typeof load>>;
 export class Actor {
@@ -107,7 +115,7 @@ export class Actor {
     this.body.traverse((o) => {
       if (o instanceof T.SkinnedMesh) o.frustumCulled = false;
     });
-    this.play("Idle");
+    this.play(art.animations.some((a) => a.name === "Idle") ? "Idle" : art.animations[0].name);
   }
   play(name: string, seconds = 0, loop = true, force = false) {
     if (!force && this.action?.getClip().name === name) return;

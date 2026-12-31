@@ -94,7 +94,7 @@ export function vortex(soft: T.Texture, rock: T.Texture) {
   };
 }
 
-export function gate(scene: T.Scene, soft: T.Texture) {
+export function gate(scene: T.Group, soft: T.Texture) {
   const doors = new T.Group(),
     g = new Batch();
   for (let i = -7; i <= 7; i++) {

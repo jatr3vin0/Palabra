@@ -1131,7 +1131,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
           ) : null}
           {credits ? (
             <details className="text-center text-[22px]"><summary>Créditos · 3D</summary>
-              <p>Medieval Villager, Elf, Wyvern · Grab3D, CC0. Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
+              <p>Medieval Villager, Elf, Wyvern · Grab3D, CC0. Bat · nevinera, CC0. Goblin, Slime, Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
             </details>
           ) : <>
             <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[86px] items-center justify-center gap-4 text-[34px] leading-tight active:scale-95"><Art n="bookpile" px={70} /><span data-own>Ayuda en inglés<span data-en="always" className="block text-[20px] font-semibold text-sky-100">English help</span></span><Art n="e-sound" px={50} /></button>

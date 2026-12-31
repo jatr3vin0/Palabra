@@ -2,6 +2,11 @@ import * as T from "three";
 import { Game, boxX, boxZ } from "./game";
 import { Actor, type Art } from "./load";
 import { crate, effects, gate, vortex } from "./props";
+import { at, startZ } from "./path";
+import { putOnRoad, trail } from "./trail";
+import { crypt } from "./crypt";
+import { tile, heading } from "./vault";
+import { arms } from "./arms";
 import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
 
@@ -24,8 +29,19 @@ function dragonDetail(body: T.Group) {
     };
   });
 }
-export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: () => void) {
-  const view = new T.WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: "high-performance" });
+export function sceneFor(
+  canvas: HTMLCanvasElement,
+  g: Game,
+  art: Art,
+  refresh: () => void,
+  cancelTouches: () => void,
+) {
+  const view = new T.WebGLRenderer({
+    canvas,
+    alpha: false,
+    antialias: true,
+    powerPreference: "high-performance",
+  });
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(61, 1, 0.08, 82);
   scene.fog = new T.FogExp2(0x47759e, 0.043);
@@ -37,11 +53,16 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
   const key = new T.DirectionalLight(0xffd199, 2.06);
   key.position.set(4, 4, 4);
   scene.add(rim, key);
+  const close = new T.Group();
+  scene.add(close);
   const soft = halo(),
-    world = valley(scene, art, soft),
+    world = valley(close, art, soft),
     warp = vortex(soft, art.rock),
-    door = gate(scene, soft),
+    door = gate(close, soft),
     fx = effects(scene, soft);
+  const chambers = crypt(scene, art, soft, g);
+  const weapon = arms(art, g, soft);
+  const country = trail(scene, art, soft, g);
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -52,10 +73,10 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
   const hilt = glow(soft, 0xffdf43, 2);
   hero.body.getObjectByName("RightHand")!.add(hilt);
   hilt.position.y = 0.06;
-  const boxes = g.pack.rounds.slice(0, 2).map((r, j) =>
+  const boxes = g.pack.rounds.slice(0, boxZ.length).map((r, j) =>
     r.choices.map((w, i) => {
       const b = crate(w.emoji);
-      b.position.set(boxX[i], 0, boxZ[j]);
+      putOnRoad(b, boxX[i], boxZ[j]);
       const sh = shade(2.21, 1.89);
       sh.position.y = 0.023;
       b.add(sh);
@@ -72,7 +93,10 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
   );
   const loops = new T.Group();
   for (const tilt of [-0.84, 0.84]) {
-    const band = new T.Mesh(new T.TorusGeometry(0.43, 0.019, 5, 28), new T.MeshBasicMaterial({ color: 0xffcf71 }));
+    const band = new T.Mesh(
+      new T.TorusGeometry(0.43, 0.019, 5, 28),
+      new T.MeshBasicMaterial({ color: 0xffcf71 }),
+    );
     band.rotation.x = tilt;
     loops.add(band);
   }
@@ -117,40 +141,90 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       tx = 0;
       fov += t * 22;
     } else if (battle) {
-      cx = clamp(0.58 * g.x + 0.26 * g.bx + 1.22 - portrait * 0.45, -2.68, 2.68);
-      cz = g.z + 4.53 + portrait * 0.8;
-      cy = 2.81 + portrait * 0.65;
-      tx = 0.64 * g.x + 0.36 * g.bx - 0.3;
-      pitch = 0.193 + portrait * 0.07;
-      if (g.phase === "arrive") pitch -= 0.21 * (1 - clamp(g.age / 2.1, 0, 1));
-      if (g.phase === "flee") pitch -= 0.28 * clamp(g.age * 0.76, 0, 1);
-      if (g.phase === "stagger") fov -= 8;
+      const dx = g.bx - g.x,
+        dz = g.bz - g.z;
+      cx = g.x;
+      cy = 1.57;
+      cz = g.z + 0.84;
+      tx = cx;
+      pitch = -0.154;
+      fov = 69 + portrait * 14;
+      if (g.phase === "arrive") pitch -= 0.46 * (1 - clamp(g.age / 1.75, 0, 1));
+      if (g.phase === "flee") pitch -= 0.9 * clamp(g.age * 0.6, 0, 1);
+      if (g.phase === "stagger" || g.phase === "finish") fov -= 5;
+      if (g.move === "slash") {
+        cz -= 0.27 * Math.sin(pi * g.position);
+        fov -= 3 * Math.sin(pi * g.position);
+      }
+      if (g.move === "roll") cy -= 0.32 * Math.sin(pi * g.position);
+      if (g.move === "duck") cy -= 0.69 * Math.sin(pi * g.position);
+      if (g.move === "jump") cy += 0.73 * Math.sin(pi * g.position);
+      tx = cx + (dx * 7) / Math.max(0.9, -dz + 0.36);
     } else if (far) {
       cx = tx = 0;
       cy = 2.23;
       cz = -6.44;
       pitch = g.phase === "win" ? 0.095 : -0.004;
     } else if (g.phase === "cache" || g.phase === "scroll") {
-      cx = g.scrollX + 1.05;
+      cx = g.x;
+      cz = g.z + 0.82;
       tx = g.scrollX;
-      cy = 3.3;
-      pitch = 0.29;
-      cz = g.z + 4.12;
-    } else if (g.phase === "hunt") {
-      const near = clamp((g.z - boxZ[g.round] - 1) / 2.6, 0, 1);
-      cx = g.x * (0.45 + 0.22 * near);
-      tx = cx * 0.37;
-      cy = 4.87 + (1 - near) * 1.55;
-      cz = g.z + 3.75 + portrait * 0.43;
-      pitch = 0.455 + (1 - near) * 0.11;
-      fov += 5.5;
+      cy = 1.49;
+      pitch = -0.104;
+    } else if (g.phase === "gate") {
+      cx = g.x;
+      tx = 0;
+      cz = g.z + 0.46;
+      cy = 1.6;
+      pitch = -0.09;
     }
-    const snap = previous === "" || (previous === "pull" && g.phase === "hunt");
-    const k = snap ? 1 : 1 - Math.exp(-dt * (portal ? 25 : 6.5));
+    let yaw = Math.atan2(cx - tx, 7);
+    if (g.onRoad) {
+      const hunt = g.phase === "hunt";
+      const follow = at(g.x, g.z + 0.24);
+      const aim = at(hunt ? 0 : g.x * 0.86, g.z - (hunt ? 4 : 5.3));
+      cx = follow.x;
+      cz = follow.z;
+      const grade = clamp((follow.y - aim.y) / 5.2, -0.24, 0.3);
+      const near = clamp((g.z - boxZ[g.round] - 1.6) / 2.38, 0, 1);
+      cy = follow.y + 1.62 + (g.move === "jump" ? 1.09 * Math.sin(pi * g.position) : 0);
+      pitch = (hunt ? 0.21 + (1 - near) * 0.31 : 0.095) + grade * 0.8;
+      fov = hunt
+        ? Math.max(62, Math.min(111, (2 * Math.atan(0.744 / camera.aspect) * 180) / pi))
+        : 67 + portrait * 14;
+      yaw = hunt
+        ? at(0, boxZ[g.round]).yaw - Math.atan2(g.x, g.z - boxZ[g.round] + 0.56)
+        : Math.atan2(cx - aim.x, cz - aim.z) + g.look;
+      if (!hunt) pitch += g.tilt;
+    }
+    if (g.vault) {
+      const v = g.vault;
+      cx = v.x;
+      cz = v.z;
+      cy = 1.53 + (g.move === "jump" ? 0.61 * Math.sin(g.position * pi) : 0);
+      pitch = 0.054 + g.tilt;
+      yaw = v.yaw;
+      fov = 69 + portrait * 16;
+      if (v.foe?.kind === "M") pitch += 0.18;
+      if (v.foe?.kind === "F") pitch -= 0.081;
+      if (v.asleep > 0) {
+        cy = 0.62;
+        pitch = 0.41;
+      }
+      if (g.move === "slash") fov -= 4 * Math.sin(g.position * pi);
+    }
+    if (g.walk) {
+      cy += 0.028 * Math.sin(g.time * 13);
+      pitch += 0.004 * Math.cos(g.time * 6.5);
+    }
+    const snap =
+      previous === "" || (previous === "vault") !== !!g.vault || (previous === "pull" && g.phase === "hunt");
+    const k = snap ? 1 : 1 - Math.exp(-dt * (portal || g.vault ? 25 : 9.5));
     camera.position.lerp(new T.Vector3(cx, cy, cz), k);
     camera.rotation.order = "YXZ";
     camera.rotation.x += (-pitch - camera.rotation.x) * k;
-    camera.rotation.y += (Math.atan2(cx - tx, 7) - camera.rotation.y) * k;
+    const turn = yaw - camera.rotation.y;
+    camera.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * k;
     camera.rotation.z = g.shake * 0.082 * Math.sin(g.time * 79);
     camera.fov += (fov - camera.fov) * k;
     camera.updateProjectionMatrix();
@@ -164,12 +238,13 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       boss = dragon.body;
     const run = g.move === "roll";
     const angle = run ? (g.roll * pi) / 2 : p === "win" ? 0 : p === "portal" ? pi - 0.55 : g.angle;
-    const delta = angle - player.rotation.y;
+    const frame = g.onRoad ? at(g.x, g.z) : { x: g.x, z: g.z, y: 0, yaw: 0 };
+    const delta = angle + frame.yaw - player.rotation.y;
     player.rotation.y += Math.atan2(Math.sin(delta), Math.cos(delta)) * (last ? 1 - Math.exp(-dt * 24) : 1);
     player.position.set(
-      g.x,
-      g.move === "jump" ? Math.sin(pi * g.position) * 0.68 : p === "pull" ? g.portal * 0.51 : 0,
-      g.z,
+      frame.x,
+      frame.y + (g.move === "jump" ? Math.sin(pi * g.position) * 1.09 : p === "pull" ? g.portal * 0.51 : 0),
+      frame.z,
     );
     player.scale.y = g.move === "duck" ? 0.68 : 1;
     if (p === "wake") hero.play("Kneel", 1.4, false);
@@ -183,9 +258,12 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     else if (walk) hero.play("Run", 0.68);
     else hero.play(g.battle || g.outfit.gear("sword") ? "Sword Idle" : "Idle");
     combo = g.combo;
-    hero.step(dt);
-    foot.position.set(g.x, 0.027, g.z);
-    foot.visible = player.visible = p !== "door" && p !== "opening";
+    if (p === "portal" || p === "pull" || p === "win") hero.step(dt);
+    foot.position.set(frame.x, frame.y + 0.049, frame.z);
+    foot.rotation.order = "YXZ";
+    foot.rotation.y = frame.yaw;
+    foot.rotation.x = -pi / 2 - (at(0, g.z + 0.5).y - at(0, g.z - 0.5).y);
+    foot.visible = player.visible = p === "portal" || p === "pull" || p === "win";
     if (p === "win") {
       player.position.set(0, 0, -10.4);
       foot.position.set(0, 0.03, -10.4);
@@ -195,6 +273,8 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     boss.visible = beast.visible = g.battle;
     boss.position.set(g.bx, 0, g.bz);
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
+    boss.position.z -= g.recoil * 1.53;
+    boss.rotation.x = -g.recoil * 0.56;
     if (p === "arrive") {
       const flight = clamp(1 - g.age / 1.52, 0, 1);
       boss.position.y = flight * flight * 7;
@@ -220,32 +300,57 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       boss.scale.y = 1.36;
     }
     if (p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
-    dragon.step(p === "stagger" ? dt * 0.44 : dt);
+    if (boss.visible) dragon.step(p === "stagger" ? dt * 0.44 : dt);
     beast.position.set(g.bx, 0.025, g.bz);
     blue.visible = p === "fight" && g.attack !== "rest";
     blue.position.set(g.bx, 1.9, g.bz + 0.97);
     blue.material.opacity = 0.32;
-    const open = (p === "fight" && g.attack === "rest") || p === "finish";
+    const open = (p === "fight" && (g.attack === "rest" || g.counter > 0)) || p === "finish";
     gold.visible = open || p === "cache";
     gold.material.opacity = 0.72 + Math.sin(t * 8) * 0.21;
     gold.position.set(g.bx, 2.1, g.bz + 1.18);
-    fx.cut.visible = g.move === "slash" && g.position >= 0.18 && g.position < 0.78;
+    fx.cut.visible = player.visible && g.move === "slash";
     if (fx.cut.visible) {
-      const angle = g.angle + (g.position - 0.43) * 3;
-      fx.cut.position.set(g.x, 1.07, g.z);
+      const angle = frame.yaw + g.angle + (g.position - 0.43) * 3;
+      fx.cut.position.set(frame.x, frame.y + 1.07, frame.z);
       fx.cut.rotation.set(-pi / 2 + 0.18, g.combo % 2 ? 0.55 : -0.55, angle - pi / 2 - 1.42, "YXZ");
       fx.cut.scale.setScalar(1.83 + g.position * 0.54);
       fx.cut.material.opacity = Math.sin(((g.position - 0.18) * pi) / 0.6);
     }
-    fx.bubble.visible = g.guard;
-    fx.bubble.position.set(g.x, 0.98, g.z);
+    fx.bubble.visible = false;
+    fx.bubble.position.set(frame.x, frame.y + 0.98, frame.z);
   }
   function visuals(dt: number) {
     const p = g.phase,
       t = g.time;
-    world.step(t, camera, pace.tier);
-    loops.visible = p === "hunt" && g.round === 1 && !g.bonus;
-    loops.position.set(g.findX, 1.15 + 0.16 * Math.sin(2.83 * t), 4.4);
+    close.visible = !g.vault && (!g.onRoad || g.z < 27);
+    chambers.step(dt, pace.tier);
+    world.sky.visible = !g.vault;
+    scene.fog!.color.setHex(g.vault ? [0x10172c, 0x092428, 0x241531][g.vault.level - 1] : 0x47759e);
+    scene.background = g.vault ? scene.fog!.color : null;
+    (scene.fog as T.FogExp2).density = g.vault ? 0.083 : 0.043;
+    if (g.vault) {
+      const loc = document.getElementById("vault-arrow"),
+        v = g.vault;
+      loc?.setAttribute(
+        "transform",
+        "translate(" + (v.x / tile + 0.5) + " " + (v.z / tile + 0.5) + ") rotate(" + (-v.yaw * 180) / pi + ")",
+      );
+    }
+    country(t, pace.tier);
+    world.step(t, camera, pace.tier, g.onRoad ? g.z : 0);
+    if (g.onRoad) {
+      const way = document.getElementById("sw-way") as SVGPathElement | null,
+        dot = document.getElementById("sw-location");
+      if (way && dot) {
+        const pct = clamp(1 - g.z / startZ, 0, 1);
+        const u = way.getPointAtLength(pct * way.getTotalLength());
+        dot.setAttribute("cx", String(u.x));
+        dot.setAttribute("cy", String(u.y));
+      }
+    }
+    loops.visible = p === "trail" && !g.gems.has(g.round) && Math.abs(g.z - g.spring) < 18;
+    if (loops.visible) putOnRoad(loops, g.findX, g.spring, 1.25 + 0.16 * Math.sin(2.83 * t));
     loops.rotation.y = t * 1.7;
 
     const opening = p === "opening" || p === "win";
@@ -253,7 +358,7 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     warp.group.position.set(0, 1.94, opening ? -14.1 : p === "lost" ? camera.position.z - 3.5 : 13.4);
     warp.step(t, p === "pull" ? g.portal : p === "lost" ? Math.min(g.age * 0.5, 1) : 0);
     world.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
-    if (loops.visible) world.ground.material.uniforms.magic.value.set(g.findX, 4.4, 0.61);
+
     door(g.unlocked, g.open);
     scroll.visible = p === "cache" || p === "scroll";
     if (scroll.visible) {
@@ -266,9 +371,10 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       row.forEach(({ b, id }) => {
         const i = g.pack.rounds[j].choices.findIndex((w) => w.id === id);
         b.visible = p === "hunt" && j === g.round && !(g.round === j && g.picked === i);
-        b.position.x = boxX[i];
+        if (!b.visible) return;
+        putOnRoad(b, boxX[i], boxZ[j]);
         b.scale.setScalar(j === 1 && g.round === 1 ? 0.13 + 0.87 * clamp(g.age * 2.6, 0, 1) : 1);
-        b.rotation.y = clamp((camera.position.x - b.position.x) * 0.075, -0.25, 0.25);
+        b.rotation.y -= boxX[i] * 0.102;
       }),
     );
     const ring = fx.safe;
@@ -281,9 +387,10 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     if (ring.visible) {
       const x = p === "gate" ? 0 : p === "hunt" ? boxX[g.miss] : p === "cache" ? g.scrollX : g.bx;
       const z = p === "gate" ? -11.84 : p === "hunt" ? boxZ[g.round] : p === "cache" ? g.scrollZ : g.bz;
-      ring.position.set(x, 0.047, z);
+      const mark = at(x, z);
+      ring.position.set(mark.x, mark.y + 0.055, mark.z);
       ring.scale.setScalar((g.battle ? 2.18 : 1.02) + 0.05 * Math.sin(t * 6));
-      fx.beam.position.set(x, 1.38, z);
+      fx.beam.position.set(mark.x, mark.y + 1.38, mark.z);
       fx.beam.position.z -= 0.51;
       fx.beam.material.opacity = g.battle ? 0.27 : 0.38;
     }
@@ -316,7 +423,8 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     }
     if (g.burst) {
       const b = g.burst;
-      fx.blast(b.x, b.y, b.z, b.color, b.wood);
+      const v = g.vault ? b : at(b.x, b.z, b.y);
+      fx.blast(v.x, v.y, v.z, b.color, b.wood);
       g.burst = undefined;
     }
     fx.step(dt);
@@ -330,11 +438,47 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       g.start();
       return;
     }
-    if (g.phase === "hunt") {
-      if (loops.visible && ray.intersectObject(loops, true).length) {
-        g.route({ x: g.findX, z: 4.4 });
+    if (g.vault) {
+      const v = g.vault;
+      if (v.foe || v.close) {
+        g.strike();
         return;
       }
+      const pt = new T.Vector3();
+      if (
+        ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), pt) &&
+        v.floor(pt.x, pt.z) &&
+        Math.hypot(v.x - pt.x, v.z - pt.z) < 16
+      )
+        v.travel(pt);
+      else {
+        const dest = v.marks
+          .filter((m) => !m.done && "DRKCT123".includes(m.kind) && Math.hypot(v.x - m.x, v.z - m.z) < 12)
+          .sort((a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)))
+          .find((m) => Math.cos(heading(v, m) - v.yaw) > 0.86);
+        if (dest) v.travel(dest);
+        else g.strike();
+      }
+      return;
+    }
+    if (g.phase === "trail") {
+      if (loops.visible && ray.intersectObject(loops, true).length) {
+        g.route({ x: g.findX, z: g.spring });
+        return;
+      }
+      if (g.obstacle === "strike") {
+        g.strike();
+        return;
+      }
+      if (g.obstacle === "jump") {
+        g.evade("up");
+        return;
+      }
+      g.look = g.tilt = 0;
+      g.advance(clamp((x / w - 0.5) * 5, -2.3, 2.3));
+      return;
+    }
+    if (g.phase === "hunt") {
       const hit = ray
         .intersectObjects(
           boxes[g.round].map((a) => a.b),
@@ -342,7 +486,7 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
         )
         .find((a) => a.object.visible && a.object.parent?.visible);
       if (hit) {
-        const i = boxX.indexOf(hit.object.parent!.position.x);
+        const i = boxes[g.round].findIndex((item) => item.b === hit.object.parent);
         if (i >= 0) {
           g.route({ x: boxX[i], z: boxZ[g.round] + 1.22, box: i });
           return;
@@ -353,18 +497,15 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       g.strike();
       return;
     }
-    const pt = ray.intersectObject(world.ground)[0]?.point;
-    if (pt) g.route({ x: pt.x, z: pt.z });
-    else g.strike();
   }
   const lost = (e: Event) => {
     e.preventDefault();
-    g.lostContext = true;
-    g.pause(true);
+    cancelTouches();
+    g.interrupt("lostContext", true);
     refresh();
   };
   const restored = () => {
-    g.lostContext = false;
+    g.interrupt("lostContext", false);
     resize();
     refresh();
   };
@@ -375,7 +516,7 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
     const ms = last ? now - last : 0;
     // Avoid burning through a phone battery on a 90 or 120 Hz screen.
     if (ms > 0 && ms < 14) return;
-    if (g.paused || document.hidden) {
+    if (g.suspended || document.hidden) {
       last = 0;
       pace.clear();
       return;
@@ -390,17 +531,29 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       revision = g.changed;
       refresh();
     }
-    if (g.freeze <= 0) {
+    if (g.freeze <= 0 || g.burst) {
       drawCamera(dt);
       actors(dt);
       visuals(dt);
     }
+    view.info.autoReset = false;
+    view.info.reset();
     view.render(scene, camera);
+    if (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger")
+      weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {
       const info = view.info.render;
       metrics.textContent =
-        pace.fps + " fps · p95 " + pace.p95 + " ms · " + pace.tier + " · " + info.triangles + " △ · " + info.calls;
+        pace.fps +
+        " fps · p95 " +
+        pace.p95 +
+        " ms · " +
+        pace.tier +
+        " · " +
+        info.triangles +
+        " △ · " +
+        info.calls;
     }
   }
   hero.body.rotation.y = pi;
@@ -426,6 +579,8 @@ export function sceneFor(canvas: HTMLCanvasElement, g: Game, art: Art, refresh: 
       });
       for (const a of Object.values(art)) if (a instanceof T.Texture) resources.add(a);
       for (const r of resources) r.dispose();
+      chambers.dispose();
+      weapon.dispose();
       view.dispose();
     },
   };

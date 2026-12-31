@@ -8,6 +8,8 @@ import { flushMastery, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { ALL_WORDS, BY_ID, SPELLED, type Word } from "../words";
 
+import { guideUrl, takesByText } from "./guide";
+import { camps } from "./path";
 export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
 export function mix<A>(items: A[]) {
   const a = items.slice();
@@ -22,6 +24,18 @@ export function grade(word: Word, hit: boolean) {
   flushMastery();
 }
 const takes: SoundName[] = [
+  "creak",
+  "squish",
+  "zap",
+  "anvil",
+  "drip",
+  "guard",
+  "metal",
+  "stepwood",
+  "punch",
+  "chain",
+  "wave",
+  "bird",
   "warp",
   "wind",
   "sword",
@@ -57,6 +71,7 @@ const takes: SoundName[] = [
   "bell",
 ];
 export class Speech {
+  private guide?: AudioBuffer;
   private clips = new Map<string, AudioBuffer>();
   private playing: AudioBufferSourceNode[] = [];
   private until = 0;
@@ -64,6 +79,14 @@ export class Speech {
     const ac = mixer();
     if (!ac) throw Error("audio");
     const all = Array.from(new Set(texts));
+    const dub = fetch(guideUrl)
+      .then((r) => r.arrayBuffer())
+      .then((buf) => ac.decodeAudioData(buf))
+      .then((buffer) => {
+        this.guide = buffer;
+      })
+      .catch(() => {});
+
     // The warning is local before the fight starts. A slow connection can never
     // turn it into an instruction that arrives after the blow.
     const worker = async () => {
@@ -75,7 +98,7 @@ export class Speech {
         this.clips.set(t, await ac.decodeAudioData(buf));
       }
     };
-    await Promise.all(Array.from({ length: 5 }, worker));
+    await Promise.all([dub, ...Array.from({ length: 5 }, worker)]);
   }
   stop() {
     for (const a of this.playing) a.stop();
@@ -91,14 +114,27 @@ export class Speech {
     gain.gain.value = S().muted ? 0 : 1;
     gain.connect(ac.destination);
     for (const t of [text, next]) {
-      const b = this.clips.get(t);
+      const cut = this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined;
+      const b = cut ? this.guide : this.clips.get(t);
       if (!b) continue;
       const src = ac.createBufferSource();
       src.buffer = b;
-      src.playbackRate.value = deep ? 0.75 : 1;
+      src.playbackRate.value = deep ? (cut ? 0.86 : 0.74) : 1;
       src.connect(gain);
-      src.start(at);
-      at += b.duration / src.playbackRate.value;
+      const start = cut?.[0] ?? 0,
+        length = cut?.[1] ?? b.duration;
+      src.start(at, start, length);
+      if (deep) {
+        const echo = ac.createGain();
+        echo.gain.value = 0.18;
+        const low = ac.createBiquadFilter();
+        low.type = "lowpass";
+        low.frequency.value = 930;
+        const delay = ac.createDelay();
+        delay.delayTime.value = 0.088;
+        src.connect(low).connect(delay).connect(echo).connect(gain);
+      }
+      at += length / src.playbackRate.value;
       this.playing.push(src);
     }
     this.until = at;
@@ -124,7 +160,7 @@ export async function lesson() {
   const bank = mix(demo ? pictured.slice(0, 68) : learned);
   const pool = bank.map((w) => w.id);
   const targets = plan({
-    n: locks[0] + 2,
+    n: locks[0] + camps.length,
     pool,
     current: pool,
     cards: (id) => {

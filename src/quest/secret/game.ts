@@ -3,11 +3,16 @@ import { mixer } from "../sound";
 import { crossing as L } from "../spoken";
 import { grade, mix, type Lesson, locks } from "./lesson";
 import type { Outfit } from "./load";
-import { clamp, width, pi } from "./valley";
+import { clamp, pi } from "./valley";
+
+import { Vault, entrances } from "./vault";
+import { camps, startZ, trials, springs, breadth, bridge } from "./path";
 
 export type Phase =
   | "portal"
   | "pull"
+  | "vault"
+  | "trail"
   | "hunt"
   | "cache"
   | "scroll"
@@ -28,19 +33,82 @@ type Attack = "fire" | "tail" | "bomb" | "bite" | "rest";
 type Motion = "jump" | "roll" | "duck" | "slash" | "hit" | "none";
 type Target = { x: number; z: number; box?: number };
 const commands = { fire: L.block, tail: L.jump, bomb: L.run, bite: L.duck, rest: L.hit };
-export const boxZ = [8, -0.25],
+export const boxZ = camps,
   boxX = [-1.69, 0, 1.69];
 const ease = (x: number) => x * x * (3 - 2 * x);
 export class Game {
   phase: Phase = "portal";
   paused = false;
   lostContext = false;
+  hidden = false;
+  get suspended() {
+    return this.paused || this.hidden || this.lostContext;
+  }
+  get onRoad() {
+    return this.phase === "trail" || this.phase === "hunt";
+  }
+  get trial() {
+    return trials[this.round - 1];
+  }
+  get obstacle() {
+    return this.phase === "trail" && this.trial && !this.cleared && this.z - this.trial.z < 6.8
+      ? this.trial.act
+      : null;
+  }
+  get spring() {
+    return springs[this.round - 1];
+  }
+  vault?: Vault;
+  visited = 0;
+  cleared = false;
+  leaveVault() {
+    this.vault = undefined;
+    this.visited = this.round;
+    this.x = this.look = this.tilt = 0;
+    this.z = entrances[this.round - 1] - 1.72;
+    this.next("trail", L.follow);
+    this.flash = 0.21;
+  }
+  bonus = 0;
+  gems = new Set<number>();
+  readonly side = Math.random() < 0.5 ? 1 : -1;
+  get findX() {
+    return this.side * (this.round % 2 ? 1 : -1) * 3.42;
+  }
+  queued = false;
+  recoil = 0;
+  parry = 0;
+  counter = 0;
+  private strikeCanHit = false;
+  private strikeTarget = false;
+  private blockStart = 0;
+  private guarding = false;
+  get guard() {
+    return this.guarding;
+  }
+  set guard(value: boolean) {
+    if (value === this.guarding) return;
+    if (value) {
+      if (this.suspended || !this.moving) return;
+      this.queued = false;
+      if (this.move === "slash") {
+        this.motion = 0;
+        this.move = "none";
+      }
+      this.blockStart = this.time;
+      this.audio.fx("guard", 0.68);
+    }
+    this.guarding = value;
+    this.changed++;
+  }
   time = 0;
   age = 0;
   text: string = L.play;
   x = 0;
   z = 17;
   angle = pi;
+  look = 0;
+  tilt = 0;
   dx = 0;
   dz = 0;
   walk = false;
@@ -48,7 +116,6 @@ export class Game {
   move: Motion = "none";
   motion = 0;
   span = 0;
-  guard = false;
   roll = 1;
   combo = 0;
   go?: Target;
@@ -95,13 +162,13 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    return ["hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
+    return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
     return ["arrive", "fight", "stagger", "question", "retry", "finish", "flee", "wake"].includes(this.phase);
   }
   get clue() {
-    return this.pack.rounds[this.phase === "door" ? this.order[0] + 2 : this.round];
+    return this.pack.rounds[this.phase === "door" ? this.order[0] + boxZ.length : this.round];
   }
   get options() {
     return this.phase === "question" ? this.pack.pictures : this.clue.choices;
@@ -115,17 +182,22 @@ export class Game {
   get open() {
     return this.phase === "win" ? 1 : this.phase === "opening" ? ease(clamp(this.age / 2.6, 0, 1)) : 0;
   }
-  private cue(s: string, deep = false, next = "") {
+  cue(s: string, deep = false, next = "") {
     this.text = s;
     this.audio.say(s, deep, next);
     this.changed++;
   }
   repeat() {
-    if (!this.paused && this.text)
-      this.audio.say(this.text, this.phase === "flee", this.phase === "flee" ? L.soon : "");
+    if (!this.suspended && this.text)
+      this.audio.say(
+        this.text,
+        this.phase === "flee" || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
+        this.phase === "flee" ? L.soon : "",
+      );
   }
   private next(p: Phase, text = "") {
     this.phase = p;
+    this.queued = false;
     this.age = 0;
     this.text = text;
     this.go = undefined;
@@ -137,10 +209,29 @@ export class Game {
     this.picked = -1;
     this.delay = 0;
     this.miss = -1;
-    if (text) this.cue(text);
+    if (text) this.cue(text, p === "arrive" && text === L.warning);
+  }
+  // Loss of focus (including the browser toolbar) isn't a request to pause.
+  // Visibility and the graphics driver suspend simulation independently.
+  interrupt(source: "hidden" | "lostContext", on: boolean) {
+    if (this[source] === on) return;
+    this[source] = on;
+    if (on) {
+      this.dx = this.dz = 0;
+      this.audio.stop();
+    } else if (!this.suspended) {
+      void mixer()?.resume();
+      if (this.phase === "fight" && this.beat < this.warn && this.attack !== "rest") {
+        this.beat = Math.min(this.beat, 0.12);
+      }
+      if (this.vault?.foe && !this.vault.hit) this.vault.enemyTime = Math.min(0.68, this.vault.enemyTime);
+      if (this.phase !== "portal") this.repeat();
+    }
+    this.changed++;
   }
   pause(on: boolean) {
     if (this.lostContext && !on) return;
+    this.queued = false;
     this.paused = on;
     this.dx = this.dz = 0;
     this.guard = false;
@@ -165,6 +256,7 @@ export class Game {
       this.bx = 0;
       this.bz = -8;
     } else if (this.phase === "win" || this.phase === "lost") location.reload();
+    else if (this.phase === "trail") this.advance();
     else this.strike();
   }
   private action(what: Motion, duration: number) {
@@ -172,7 +264,20 @@ export class Game {
     this.span = this.motion = duration;
   }
   evade(dir: "left" | "right" | "up" | "down") {
-    if (this.paused || !this.moving || this.motion > 0.11) return;
+    if (this.suspended || !this.moving || (this.move !== "slash" && this.motion > 0.11)) return;
+    this.queued = false;
+    if (this.phase === "vault") {
+      this.action("jump", 0.82);
+      this.audio.fx("jump");
+      return;
+    }
+    if (this.obstacle === "jump" && dir === "up") {
+      this.action("jump", 0.91);
+      this.clearTrial();
+      this.audio.fx("jump", 0.86);
+      this.go = { x: this.x, z: boxZ[this.round] + 4.09 };
+      return;
+    }
     this.go = undefined;
     this.guard = false;
     // A first-level learner can react as soon as the word is heard.
@@ -201,11 +306,35 @@ export class Game {
   route(target: Target) {
     if (this.moving && !this.paused && this.move !== "slash") this.go = target;
   }
-  readonly findX = Math.random() > 0.5 ? 2.76 : -2.76;
-  bonus = false;
+  advance(lane = 0) {
+    if (this.phase !== "trail" || this.suspended) return;
+    this.look = this.tilt = 0;
+    this.go = { x: lane, z: boxZ[this.round] + 4.05 };
+  }
+  private clearTrial() {
+    this.cleared = true;
+    this.impact(
+      this.x,
+      this.trial.z,
+      this.trial.act === "guard" ? 0x46ffff : 0xfad076,
+      this.trial.act === "strike",
+      1,
+    );
+    this.audio.fx(this.trial.act === "strike" ? "woodbig" : this.trial.act === "guard" ? "block" : "whoosh");
+    this.cue(L.nice);
+    this.age = 0;
+    this.changed++;
+  }
   private slashBox = -1;
   strike() {
-    if (!this.moving || this.paused || this.delay > 0 || this.motion > 0 || this.guard) return;
+    if (!this.moving || this.suspended || this.delay > 0 || this.guard) return;
+    if (this.vault?.asleep && this.vault.asleep > 0) return;
+    if (this.motion > 0) {
+      if (this.move === "slash" && (this.battle || this.vault) && this.position > 0.21) this.queued = true;
+      return;
+    }
+    this.strikeCanHit = false;
+    this.strikeTarget = false;
     if (this.phase === "hunt") {
       const close = boxX
         .map((x, i) => ({ i, d: Math.hypot(x - this.x, this.z - boxZ[this.round]) }))
@@ -217,6 +346,9 @@ export class Game {
       }
       this.slashBox = i;
       this.angle = Math.atan2(boxX[i] - this.x, boxZ[this.round] - this.z);
+    } else if (this.phase === "trail") {
+      this.strikeTarget = this.obstacle === "strike";
+      if (this.strikeTarget) this.z = Math.min(this.z, this.trial.z + 2.68);
     } else if (this.phase === "cache") {
       this.go = { x: this.scrollX, z: this.scrollZ + 0.55 };
       return;
@@ -225,15 +357,19 @@ export class Game {
       return;
     } else if (this.phase === "fight" || this.phase === "finish") {
       const d = Math.hypot(this.x - this.bx, this.z - this.bz);
-      if (d > 3.74) {
-        this.go = { x: this.bx, z: this.bz + 2.75 };
-        return;
+      // Input moves the blade now. A short step closes the last gap during
+      // the wind-up. A distant strike still swings but cannot hit through air.
+      this.strikeCanHit = this.attack === "rest" || this.counter > 0 || this.phase === "finish";
+      if (this.phase === "finish" && d > 4.6) {
+        this.x = this.bx;
+        this.z = this.bz + 4.4;
       }
     }
-    this.go = undefined;
+    if (this.phase !== "trail") this.go = undefined;
     this.combo++;
-    this.action("slash", 0.59);
+    this.action("slash", this.phase === "finish" ? 0.73 : this.battle || this.vault ? 0.435 : 0.49);
     this.audio.fx(this.outfit.gear("sword") ? "sword" : "whoosh", 0.87, this.combo % 2 ? 0 : -3);
+    this.changed++;
   }
   private impact(x: number, z: number, color: number, wood = false, y = 1.14) {
     this.burst = { x, y, z, color, wood };
@@ -241,6 +377,10 @@ export class Game {
     this.shake = 0.19;
   }
   private connect() {
+    if (this.vault) {
+      this.vault.act(this);
+      return;
+    }
     if (this.phase === "hunt") {
       const i = this.slashBox,
         ok = this.clue.choices[i].id === this.clue.word.id;
@@ -253,12 +393,14 @@ export class Game {
       this.wrong = !ok;
       if (ok) {
         this.audio.fx("sparkle", 0.66);
-        this.cue(this.round === 0 ? L.nice : L.scroll);
+        this.cue(this.round < boxZ.length - 1 ? L.nice : L.scroll);
       } else {
         this.audio.fx("wrong", 0.7);
         this.miss = this.clue.choices.findIndex((w) => w.id === this.clue.word.id);
         this.cue(this.clue.word.es);
       }
+    } else if (this.phase === "trail" && this.strikeTarget && this.obstacle === "strike") {
+      this.clearTrial();
     } else if (this.phase === "finish") {
       this.impact(this.bx, this.bz, 0xffffa4, false, 2.3);
       this.flash = 0.48;
@@ -266,11 +408,17 @@ export class Game {
       this.audio.fx("boombig");
       this.next("flee");
     } else if (this.phase === "fight") {
-      const open = this.attack === "rest";
+      if (Math.hypot(this.x - this.bx, this.z - this.bz) > 4.54) return;
+      const open = this.strikeCanHit && (this.attack === "rest" || this.counter > 0);
       this.impact(this.bx, this.bz + 1.22, open ? 0xffc557 : 0x6cdfff, false, 1.69);
       this.audio.fx(open ? "thud" : "block", 1, -3);
       if (open) {
-        this.dragon = Math.max(0, this.dragon - (12 + this.outfit.gear("sword") * 0.78));
+        this.recoil = 0.31;
+        const riposte = this.counter > 0;
+        this.counter = 0;
+        this.dragon = Math.max(0, this.dragon - (riposte ? 13 : 8.6) - this.outfit.gear("sword") * 0.46);
+        this.audio.fx("punch", 0.96, -4);
+        if (riposte) this.audio.fx("sparkle");
         this.bz -= 0.13;
         this.changed++;
         if (this.dragon === 0) {
@@ -282,7 +430,7 @@ export class Game {
   }
   private enterDoor() {
     this.tries = this.skills.revive;
-    this.next("door", this.pack.rounds[2].word.es);
+    this.next("door", this.pack.rounds[boxZ.length].word.es);
     this.audio.fx("lock");
     this.lock = 0.45;
   }
@@ -322,9 +470,10 @@ export class Game {
     if (this.phase === "hunt") {
       if (this.wrong) {
         this.cue(this.clue.word.es);
-      } else if (!this.round) {
+      } else if (this.round < boxZ.length - 1) {
         this.round++;
-        this.next("hunt", L.follow);
+        this.cleared = false;
+        this.next("trail", L.follow);
         this.angle = pi;
       } else {
         this.scrollX = boxX[i];
@@ -377,6 +526,7 @@ export class Game {
       this.blocks = this.skills.shield + 1;
       this.audio.fx("growl", 0.59, -8);
     }
+    this.counter = 0;
     this.cue(commands[this.attack]);
     this.audio.fx(this.attack === "fire" ? "fire" : this.attack === "bomb" ? "thunder" : "swoop", 0.53, -3);
   }
@@ -389,10 +539,17 @@ export class Game {
       (this.move === "duck" && this.attack === "bite");
     const safe = this.attack === "bomb" ? d > 1.58 : this.attack === "fire" ? d > 1.18 : near > 4.74;
     this.audio.fx(this.attack === "bomb" ? "boombig" : this.attack === "fire" ? "boom" : "swish", 1, -3);
-    if (this.attack === "bomb" || this.attack === "fire") this.impact(this.aimX, this.aimZ, 0xff641a, false, 0.4);
+    if (this.attack === "bomb" || this.attack === "fire")
+      this.impact(this.aimX, this.aimZ, 0xff641a, false, 0.4);
     if (safe || avoid) return;
     if (this.guard && this.blocks > 0 && this.attack !== "bomb") {
       this.blocks--;
+      this.parry = 0.28;
+      if (this.time - this.blockStart < 1.55) {
+        this.counter = 0.86;
+        this.cue(L.hit);
+        this.audio.fx("metal", 0.69, 4);
+      }
       this.audio.fx("block");
       this.impact(this.x, this.z - 0.7, 0x87ffff);
       this.changed++;
@@ -417,14 +574,6 @@ export class Game {
     else if (this.go) {
       x = this.go.x - this.x;
       z = this.go.z - this.z;
-      if (this.phase === "hunt" && this.round && this.z > 4.5 && this.go.z < 4) {
-        x = -this.x;
-        z = 3.4 - this.z;
-      }
-      if (this.phase === "hunt" && this.round && this.z <= 4.5 && this.z > 2.65 && this.go.z < 2) {
-        x = -this.x;
-        z = 1.6 - this.z;
-      }
       if (Math.hypot(x, z) < 0.25) {
         const act = this.go.box !== undefined || this.battle;
         if (act) this.strike();
@@ -432,7 +581,17 @@ export class Game {
         x = z = 0;
       }
     }
-    const speed = (this.guard ? 1.56 : 4.14) * (2 - this.skills.slow);
+    if (this.battle && this.move === "slash" && this.position < 0.4) {
+      const d = Math.hypot(this.bx - this.x, this.bz - this.z);
+      const step = Math.min(dt * 10, Math.max(0, d - 3.55)) / Math.max(1, d);
+      this.x += (this.bx - this.x) * step;
+      this.z += (this.bz - this.z) * step;
+    }
+    if (this.phase === "trail" && this.dz < 0) {
+      this.look *= Math.exp(-dt * 3.9);
+      this.tilt *= Math.exp(-dt * 3.9);
+    }
+    const speed = (this.guard ? 2.35 : this.phase === "trail" ? 4.62 : 4.14) * (2 - this.skills.slow);
     const distance = (dt * speed) / Math.max(1, Math.hypot(x, z));
     this.walk = Math.hypot(x, z) > 0.12;
     this.x += x * distance;
@@ -446,28 +605,58 @@ export class Game {
           ? -12.5
           : this.phase === "cache"
             ? -1.85
-            : boxZ[this.round] + 1.05,
-      this.battle ? -0.94 : 11.7,
+            : this.phase === "trail" && !this.cleared
+              ? this.trial.z + 1.46
+              : boxZ[this.round] + 1.05,
+      this.battle
+        ? -0.94
+        : this.phase === "hunt"
+          ? boxZ[this.round] + 4.3
+          : this.phase === "trail"
+            ? boxZ[this.round - 1] + 1.7
+            : 2.8,
     );
-    const limit = this.battle ? 3.6 : width(this.z);
+    const limit = this.battle ? 3.6 : breadth(this.z);
     this.x = clamp(this.x, -limit, limit);
     if (this.battle) this.angle = Math.atan2(this.bx - this.x, this.bz - this.z);
     else if (this.walk) this.angle = Math.atan2(x, z);
     if (this.walk && this.stepClock <= 0) {
       this.stepClock = 0.295;
-      this.audio.fx("stepstone", 0.47);
+      this.audio.fx(bridge(this.z) ? "stepwood" : "stepstone", 0.45);
     }
-    if (
-      this.phase === "hunt" &&
-      this.round === 1 &&
-      !this.bonus &&
-      Math.hypot(this.x - this.findX, this.z - 4.4) < 0.98
-    ) {
-      this.bonus = true;
-      this.hp++;
-      this.audio.fx("power", 0.94);
-      this.impact(this.x, this.z, 0x79faff);
-      this.changed++;
+    if (this.phase === "trail") {
+      if (this.visited < this.round && this.z <= entrances[this.round - 1] + 0.12) {
+        this.vault = new Vault(this.round, Math.random() < 0.5, Math.random() < 0.5);
+        this.tilt = this.look = 0;
+        this.dx = this.dz = 0;
+        this.next("vault", this.vault.goal);
+        this.audio.fx("creak", 0.82);
+        this.flash = 0.26;
+        return;
+      }
+      if (!this.gems.has(this.round) && Math.hypot(this.x - this.findX, this.z - this.spring) < 1.15) {
+        this.gems.add(this.round);
+        this.bonus++;
+        this.hp++;
+        this.audio.fx("power", 0.91);
+        this.impact(this.x, this.z, 0x79faff);
+        this.changed++;
+      }
+      if (this.obstacle) {
+        const cmd = this.obstacle === "jump" ? L.jump : this.obstacle === "guard" ? L.block : L.hit;
+        if (this.text !== cmd) {
+          this.cue(cmd);
+          this.audio.fx(this.obstacle === "guard" ? "fire" : "chain");
+        }
+        if (this.guard && this.obstacle === "guard") {
+          this.parry = 0.3;
+          this.clearTrial();
+        }
+      } else if (this.cleared && this.age > 1.35 && this.text === L.nice) this.cue(L.follow);
+      if (this.z <= boxZ[this.round] + 4.38) {
+        this.angle = pi;
+        this.next("hunt", L.break);
+      }
     }
     if (this.phase === "cache" && Math.hypot(this.x - this.scrollX, this.z - this.scrollZ) < 1.24) {
       this.audio.fx("page");
@@ -476,11 +665,14 @@ export class Game {
     if (this.phase === "gate" && this.z < -10.52 && Math.abs(this.x) < 2.6) this.enterDoor();
   }
   tick(dt: number) {
-    if (this.paused) return;
+    if (this.suspended) return;
     if (this.freeze > 0) {
       this.freeze -= dt;
       return;
     }
+    this.recoil = Math.max(0, this.recoil - dt);
+    this.parry = Math.max(0, this.parry - dt);
+    this.counter = Math.max(0, this.counter - dt);
     this.time += dt;
     this.age += dt;
     this.lock -= dt;
@@ -495,22 +687,31 @@ export class Game {
     if (this.motion > 0) {
       const before = this.position;
       this.motion = Math.max(0, this.motion - dt);
-      if (this.move === "slash" && before < 0.41 && this.position >= 0.41) this.connect();
-      if (!this.motion) this.move = "none";
+      if (this.move === "slash" && before < 0.39 && this.position >= 0.39) this.connect();
+      if (!this.motion) {
+        this.move = "none";
+        if (this.queued) {
+          this.queued = false;
+          if (this.phase === "fight" || this.vault?.foe) this.strike();
+        }
+      }
+    }
+    if (this.vault) {
+      this.vault.tick(this, dt);
+      return;
     }
     if (this.moving) this.walkTo(dt);
     switch (this.phase) {
       case "pull":
         this.z = 17 - 4.52 * this.portal ** 1.6;
         if (this.age > 1.54) {
-          this.z = 11.62;
+          this.z = startZ;
           this.flash = 0.38;
           this.next("hunt", L.break);
         }
         break;
       case "hunt":
-        if (this.delay <= 0 && this.age > (this.round ? 1.34 : 1.19) && this.text !== this.clue.word.es)
-          this.cue(this.clue.word.es);
+        if (this.delay <= 0 && this.age > 1.52 && this.text !== this.clue.word.es) this.cue(this.clue.word.es);
         break;
       case "arrive":
         this.z -= Math.min(dt * 2.21, Math.max(0, this.z + 3.82));

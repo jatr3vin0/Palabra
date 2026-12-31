@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { type Vault, tile } from "./vault";
 import { Game, boxX, boxZ } from "./game";
 import { lesson, locks } from "./lesson";
 import { load, type Outfit } from "./load";
@@ -46,7 +47,12 @@ function urlPick(p: Record<string, string>) {
   for (const [k, v] of Object.entries(p)) url.searchParams.set(k, v);
   location.replace(url.href);
 }
-function setup(g: Game, tap: (x: number, y: number) => void, update: () => void) {
+export function setup(
+  g: Game,
+  tap: (x: number, y: number) => void,
+  update: () => void,
+  clearTouches = () => {},
+) {
   const down = new Set<string>();
   const updateAxes = () => {
     const held = (...keys: string[]) => Number(keys.some((k) => down.has(k)));
@@ -62,13 +68,21 @@ function setup(g: Game, tap: (x: number, y: number) => void, update: () => void)
     if (e.repeat) return;
     down.add(k);
     updateAxes();
+    if (g.vault && ["KeyQ", "KeyE"].includes(k)) {
+      g.vault.turn(k === "KeyQ" ? -Math.PI / 2 : Math.PI / 2, 0, g);
+      return;
+    }
     if (k === "Escape" || k === "KeyP") {
       g.pause(!g.paused);
       update();
       return;
     }
-    if (g.paused) return;
-    if (k === "Space" || k === "Enter" || k === "KeyF") g.start();
+    if (g.suspended) return;
+    if (k === "Space" || k === "Enter" || k === "KeyF") {
+      if (g.phase === "trail" && g.obstacle === "strike") g.strike();
+      else if (g.phase === "trail" && g.obstacle === "jump") g.evade("up");
+      else g.start();
+    }
     if (k === "ShiftLeft" || k === "ShiftRight" || k === "KeyG") g.guard = true;
     if (k === "KeyQ" || k === "KeyE") g.evade(k === "KeyQ" ? "left" : "right");
     if (k === "KeyJ" || k === "KeyC") g.evade(k === "KeyJ" ? "up" : "down");
@@ -84,43 +98,179 @@ function setup(g: Game, tap: (x: number, y: number) => void, update: () => void)
     updateAxes();
     if (e.code.startsWith("Shift") || e.code === "KeyG") g.guard = false;
   };
-  const suspend = () => {
+  const blur = () => {
+    const keyGuard = down.has("ShiftLeft") || down.has("ShiftRight") || down.has("KeyG");
     down.clear();
     updateAxes();
-    if (g.phase !== "portal" && !g.paused) {
-      g.pause(true);
-      update();
-    }
+    // The toolbar or an in-app browser may take focus while a thumb is down.
+    // Keep touch capture. Only a hidden document stops the clock.
+    if (keyGuard) g.guard = false;
   };
-  const hidden = () => {
-    if (document.hidden) suspend();
+  const visibility = () => {
+    if (document.hidden) {
+      down.clear();
+      updateAxes();
+      clearTouches();
+      g.guard = false;
+    }
+    g.interrupt("hidden", document.hidden);
+    update();
   };
   window.addEventListener("keydown", press);
   window.addEventListener("keyup", up);
-  window.addEventListener("blur", suspend);
-  document.addEventListener("visibilitychange", hidden);
+  window.addEventListener("blur", blur);
+  document.addEventListener("visibilitychange", visibility);
   return {
     tap,
     close() {
       window.removeEventListener("keydown", press);
       window.removeEventListener("keyup", up);
-      window.removeEventListener("blur", suspend);
-      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("blur", blur);
+      document.removeEventListener("visibilitychange", visibility);
     },
   };
 }
 
+function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () => void }) {
+  const route = v.target.map((p) => p.x / tile + 0.5 + "," + (p.z / tile + 0.5)).join(" ");
+  const plan = v.map;
+  return (
+    <div className={"sw-map" + (wide ? " sw-map-open" : "")}>
+      <button
+        className="sw-drawing"
+        aria-label={L.follow}
+        onClick={(e) => {
+          if (!wide) {
+            toggle();
+            return;
+          }
+          const box = e.currentTarget.querySelector("svg")!.getBoundingClientRect();
+          const x = ((e.clientX - box.left) * v.width) / box.width,
+            z = ((e.clientY - box.top) * v.map.length) / box.height;
+          const cell = { x: Math.floor(x) * tile, z: Math.floor(z) * tile };
+          if (v.floor(cell.x, cell.z)) {
+            v.travel(cell);
+            toggle();
+          }
+        }}
+      >
+        <svg
+          viewBox={`0 0 ${v.width} ${v.map.length}`}
+          style={{ aspectRatio: v.width + "/" + v.map.length }}
+          aria-hidden="true"
+        >
+          {plan.map((row, j) =>
+            [...row].map((k, i) =>
+              k === "#" ? null : (
+                <rect
+                  x={i}
+                  y={j}
+                  key={i}
+                  width="1.035"
+                  height="1.035"
+                  fill={v.visited.has(i + j * v.width) ? "#92805e" : "#3c5061"}
+                />
+              ),
+            ),
+          )}
+          <polyline points={route} fill="none" stroke="#82edff" strokeWidth=".12" />
+          {v.marks.map((m) => {
+            const x = m.x / tile + 0.5,
+              z = m.z / tile + 0.5,
+              k = m.kind;
+            if (m.done || "BGMS".includes(k)) return null;
+            const c =
+              k === "R"
+                ? "#ff5649"
+                : k === "K"
+                  ? "#4ca0ff"
+                  : k === "D"
+                    ? v.unlocked
+                      ? "#66ffad"
+                      : "#deba80"
+                    : k === "F"
+                      ? "#fb6834"
+                      : "#ffcf5b";
+            return (
+              <g key={m.index} transform={`translate(${x} ${z})`}>
+                {k === "D" ? (
+                  <path
+                    d="M-.42 .48V0 A.42 .42 0 0 1 .42 0 V.48Z"
+                    fill="#0a1829"
+                    stroke={c}
+                    strokeWidth=".17"
+                  />
+                ) : k === "R" || k === "K" ? (
+                  <path d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28" stroke={c} fill="#111d33" strokeWidth=".165" />
+                ) : k === "C" ? (
+                  <rect
+                    x="-.41"
+                    y="-.28"
+                    width=".82"
+                    height=".56"
+                    fill="#6b3612"
+                    stroke={c}
+                    strokeWidth=".12"
+                  />
+                ) : k === "T" || k === "F" ? (
+                  <path d="M0 -.54Q.88 .38 0 .49Q-.77 .47 0 -.54Z" fill={c} />
+                ) : (
+                  <>
+                    <circle r=".49" fill="#10192e" />
+                    <text y=".34" textAnchor="middle" fontSize=".95" fill={c}>
+                      {k}
+                    </text>
+                  </>
+                )}
+              </g>
+            );
+          })}
+          <path
+            id="vault-arrow"
+            d="M0 -.65 L.45 .42 L0 .24 L-.45 .42 Z"
+            fill="#29efff"
+            stroke="white"
+            strokeWidth=".12"
+          />
+        </svg>
+      </button>
+      {wide && (
+        <button className="sw-round" aria-label={L.leave} onClick={toggle}>
+          <Icon name="close" />
+        </button>
+      )}
+    </div>
+  );
+}
 export default function Crossing() {
   const canvas = useRef<HTMLCanvasElement>(null),
     stick = useRef<HTMLSpanElement>(null);
   const ref = useRef<Game | null>(null),
     binding = useRef<ReturnType<typeof setup> | null>(null);
+  const [mapOpen, setMapOpen] = useState(false);
   const [progress, report] = useState(0),
     [, invalidate] = useState(0);
   const update = () => invalidate((i) => i + 1);
   const pointers = useRef(
-    new Map<number, { x: number; y: number; kind: string; timer?: number; done?: boolean }>(),
+    new Map<
+      number,
+      {
+        x: number;
+        y: number;
+        kind: string;
+        holding?: boolean;
+        turning?: boolean;
+        timer?: number;
+        done?: boolean;
+      }
+    >(),
   );
+  function cancelTouches() {
+    for (const a of pointers.current.values()) clearTimeout(a.timer);
+    pointers.current.clear();
+    if (stick.current) stick.current.style.transform = "";
+    if (ref.current) ref.current.guard = false;
+  }
   const params = new URLSearchParams(location.search);
   useEffect(() => {
     document.body.dataset.screen = "play";
@@ -145,9 +295,9 @@ export default function Crossing() {
         ]);
         if (!active) return;
         const game = new Game(pack, outfit);
-        const scene = sceneFor(canvas.current!, game, art, update);
+        const scene = sceneFor(canvas.current!, game, art, update, cancelTouches);
         ref.current = game;
-        binding.current = setup(game, scene.tap, update);
+        binding.current = setup(game, scene.tap, update, cancelTouches);
         release = () => {
           binding.current?.close();
           scene.dispose();
@@ -169,12 +319,19 @@ export default function Crossing() {
   }, []);
   const g = ref.current;
   function start(e: PointerEvent, kind = "field") {
-    if (!g || g.paused) return;
+    if (!g || g.suspended) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
     el.setPointerCapture(e.pointerId);
-    const a = { x: e.clientX, y: e.clientY, kind, timer: undefined as number | undefined, done: false };
+    const a = {
+      x: e.clientX,
+      y: e.clientY,
+      kind,
+      holding: false,
+      timer: undefined as number | undefined,
+      done: false,
+    };
     pointers.current.set(e.pointerId, a);
     if (kind === "stick") {
       const b = el.getBoundingClientRect();
@@ -182,13 +339,17 @@ export default function Crossing() {
       a.y = b.y + b.height / 2;
       drag(e);
     } else if (kind === "guard" || e.button === 2) {
-      a.done = true;
+      a.holding = a.done = true;
       g.guard = true;
+      update();
+    } else if (kind === "attack") {
+      a.done = true;
+      g.strike();
       update();
     } else if (g.moving)
       a.timer = window.setTimeout(() => {
-        if (!g.paused && g.moving) {
-          a.done = true;
+        if (!g.suspended && g.moving) {
+          a.holding = a.done = true;
           g.guard = true;
           update();
         }
@@ -196,7 +357,7 @@ export default function Crossing() {
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || a.done || g.paused) return;
+    if (!a || !g || a.done || g.suspended) return;
     const x = e.clientX - a.x,
       y = e.clientY - a.y,
       d = Math.hypot(x, y);
@@ -204,6 +365,16 @@ export default function Crossing() {
       g.dx = x / Math.max(d, 23);
       g.dz = y / Math.max(d, 23);
       if (stick.current) stick.current.style.transform = "translate(" + g.dx * 23 + "px," + g.dz * 23 + "px)";
+    } else if (a.kind === "field" && (g.vault || g.phase === "trail") && (a.turning || d > 7)) {
+      clearTimeout(a.timer);
+      a.turning = true;
+      if (g.vault) g.vault.turn((x * 3.53) / innerWidth, (y * 1.58) / innerHeight, g);
+      else {
+        g.look = Math.max(-2.55, Math.min(2.55, g.look - (x * 3.2) / innerWidth));
+        g.tilt = Math.max(-0.59, Math.min(0.59, g.tilt + (y * 1.6) / innerHeight));
+      }
+      a.x = e.clientX;
+      a.y = e.clientY;
     } else if (d > 29) {
       clearTimeout(a.timer);
       a.done = true;
@@ -219,10 +390,9 @@ export default function Crossing() {
       g.dx = g.dz = 0;
       if (stick.current) stick.current.style.transform = "";
     } else {
-      g.guard = false;
-      if (!a.done && !g.paused && e.type === "pointerup") {
-        if (a.kind === "attack") g.strike();
-        else binding.current?.tap(a.x, a.y);
+      if (a.holding && ![...pointers.current.values()].some((point) => point.holding)) g.guard = false;
+      if (!a.turning && !a.done && !g.suspended && e.type === "pointerup") {
+        binding.current?.tap(a.x, a.y);
       }
       update();
     }
@@ -234,16 +404,29 @@ export default function Crossing() {
   };
   const p = g?.phase,
     modal = p === "door" || p === "question" || p === "scroll" || p === "retry";
-  const prompt =
-    g?.attack === "rest"
-      ? "blade"
-      : g?.attack === "tail"
+  const prompt = g?.vault
+    ? g.text === L.block
+      ? "shield"
+      : g.vault.foe
+        ? "blade"
+        : "play"
+    : p === "trail"
+      ? g?.obstacle === "jump"
         ? "jump"
-        : g?.attack === "bite"
-          ? "duck"
-          : g?.attack === "bomb"
-            ? "dodge"
-            : "shield";
+        : g?.obstacle === "guard"
+          ? "shield"
+          : g?.obstacle === "strike"
+            ? "blade"
+            : "play"
+      : g?.counter || g?.attack === "rest"
+        ? "blade"
+        : g?.attack === "tail"
+          ? "jump"
+          : g?.attack === "bite"
+            ? "duck"
+            : g?.attack === "bomb"
+              ? "dodge"
+              : "shield";
   return (
     <main className="sw" data-phase={p} onContextMenu={(e) => e.preventDefault()}>
       <canvas className="sw-world" ref={canvas} onPointerDown={(e) => start(e)} {...handlers} />
@@ -291,12 +474,72 @@ export default function Crossing() {
           )}
           {p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
+              {g.vault && (
+                <DungeonMap v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />
+              )}
+              {g.onRoad && (
+                <svg className="sw-route" viewBox="0 0 72 114" aria-hidden="true">
+                  <path
+                    d="M36 104 C38 87 4 88 24 69 S65 57 48 42 S12 23 36 9"
+                    stroke="#031225"
+                    strokeWidth="9"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    id="sw-way"
+                    d="M36 104 C38 87 4 88 24 69 S65 57 48 42 S12 23 36 9"
+                    stroke="#ffc772"
+                    strokeWidth="2.8"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                  {[
+                    [36, 104],
+                    [24, 69],
+                    [48, 42],
+                    [36, 9],
+                  ].map(([x, y], i) => (
+                    <rect
+                      key={i}
+                      x={x - 4}
+                      y={y - 4}
+                      width="8"
+                      height="8"
+                      transform={`rotate(45 ${x} ${y})`}
+                      stroke="#ffda90"
+                      strokeWidth="2"
+                      fill={g.round > i ? "#4dffe9" : "#18213b"}
+                    />
+                  ))}
+                  <circle
+                    id="sw-location"
+                    cx="36"
+                    cy="104"
+                    r="6"
+                    fill="#4ffbff"
+                    stroke="#fff"
+                    strokeWidth="2"
+                  />
+                </svg>
+              )}
               <div className="sw-top">
                 {p !== "door" && (
                   <div className="sw-health" aria-label={String(g.hp)}>
                     {Array.from({ length: g.skills.lives + Number(g.bonus) }, (_, i) => (
                       <img key={i} className={i < g.hp ? "" : "sw-empty"} src="/hero/art/e-heart.webp" />
                     ))}
+                  </div>
+                )}
+                {g.vault && (
+                  <div className="sw-life sw-crypt-life">
+                    <i
+                      style={{
+                        width:
+                          (g.vault.foe ? g.vault.life / g.vault.max : g.vault.count / g.vault.need) * 100 + "%",
+                        background: g.vault.foe ? undefined : "#4ee7ee",
+                      }}
+                    />
                   </div>
                 )}
                 {g.battle && (
@@ -308,6 +551,7 @@ export default function Crossing() {
                   className="sw-round sw-pause"
                   aria-label={L.pause}
                   onClick={() => {
+                    cancelTouches();
                     g.pause(true);
                     update();
                   }}
@@ -317,11 +561,20 @@ export default function Crossing() {
               </div>
               {!modal && g.text && (
                 <button
-                  className={"sw-cue " + (p === "fight" ? "sw-" + g.attack : "")}
+                  className={
+                    "sw-cue " +
+                    (p === "fight"
+                      ? "sw-" + g.attack
+                      : g.vault?.foe
+                        ? prompt === "shield"
+                          ? "sw-fire"
+                          : "sw-rest"
+                        : "")
+                  }
                   onClick={() => g.repeat()}
                   key={g.text}
                 >
-                  {p === "fight" && <Icon name={prompt} />}
+                  {(p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
                   <Icon name="voice" />
                 </button>
@@ -348,10 +601,36 @@ export default function Crossing() {
                     <i />
                     <span ref={stick} />
                   </div>
+                  {g.vault && !g.vault.foe && (
+                    <div className="sw-turn">
+                      {[-1, 1].map((u) => (
+                        <button
+                          key={u}
+                          className="sw-round"
+                          aria-label={u < 0 ? "Izquierda" : "Derecha"}
+                          onClick={() => g.vault?.turn((u * Math.PI) / 2, 0, g)}
+                        >
+                          <svg viewBox="0 0 24 24">
+                            <path fill="currentColor" d={u < 0 ? "M18 3 6 12 18 21Z" : "M6 3 18 12 6 21Z"} />
+                          </svg>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {p === "trail" && (
+                    <button className="sw-round sw-next" aria-label={L.follow} onClick={() => g.advance()}>
+                      <Icon name="jump" />
+                    </button>
+                  )}
                   <button
                     className={
                       "sw-round sw-strike " +
-                      (p === "finish" || (p === "fight" && g.attack === "rest") ? "sw-hot" : "")
+                      (p === "finish" ||
+                      g.obstacle === "strike" ||
+                      (g.vault && (g.vault.foe || g.vault.close) && prompt !== "shield") ||
+                      (p === "fight" && prompt === "blade")
+                        ? "sw-hot"
+                        : "")
                     }
                     aria-label={L.hit}
                     onPointerDown={(e) => start(e, "attack")}
@@ -360,29 +639,48 @@ export default function Crossing() {
                       if (e.detail === 0) g.strike();
                     }}
                   >
-                    <Icon name={p === "gate" || p === "cache" ? "play" : g.guard ? "shield" : "blade"} />
+                    <Icon name={p === "gate" || p === "cache" ? "play" : "blade"} />
                   </button>
-                  {p === "fight" && (
+                  {(p === "fight" || p === "trail" || p === "vault") && (
                     <>
                       <button
-                        className="sw-round sw-guard"
+                        className={
+                          "sw-round sw-guard" + (g.guard ? " sw-held" : prompt === "shield" ? " sw-expect" : "")
+                        }
+                        aria-pressed={g.guard}
                         aria-label={L.block}
                         onPointerDown={(e) => start(e, "guard")}
                         {...handlers}
                       >
                         <Icon name="shield" />
-                        <small>{g.blocks}</small>
+                        {p === "fight" && <small>{g.blocks}</small>}
                       </button>
                       <button
-                        className="sw-round sw-skip"
+                        className={
+                          "sw-round sw-skip" + (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
+                        }
                         aria-label={L.run}
                         onClick={() =>
                           g.evade(
-                            prompt === "jump" ? "up" : prompt === "duck" ? "down" : g.x > 0 ? "left" : "right",
+                            p === "vault" || p === "trail" || prompt === "jump"
+                              ? "up"
+                              : prompt === "duck"
+                                ? "down"
+                                : g.x > 0
+                                  ? "left"
+                                  : "right",
                           )
                         }
                       >
-                        <Icon name={prompt === "jump" || prompt === "duck" ? prompt : "dodge"} />
+                        <Icon
+                          name={
+                            p === "vault" || p === "trail"
+                              ? "jump"
+                              : prompt === "jump" || prompt === "duck"
+                                ? prompt
+                                : "dodge"
+                          }
+                        />
                       </button>
                     </>
                   )}
