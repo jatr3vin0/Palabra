@@ -89,3 +89,6 @@ export function chart(id: Id, level: number) {
     final: level === 15,
   };
 }
+
+export type Launch = { id: Id; level: number; stop: number };
+export const stamp = (id: string, n: number) => "worlds|" + id + "|" + n;

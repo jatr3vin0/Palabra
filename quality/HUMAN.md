@@ -36,5 +36,6 @@ On a branch preview compare flights 1 and 12 with a new player. Cover the number
 | 29 Dec 2026 | H01 all 3,938 pictures | worker 1 without knowing the words, final review the criticised and the new ones | quality/approved/pictures.tsv |
 | 29 Dec 2026 | H01 all 3,938 pictures once more, small as on the card | final review | "piedra" and "mano" changed, nothing else found |
 | 29 Dec 2026 | H02 all 5,010 words | worker 5, worker 1, final review the changed ones | quality/approved/words.tsv |
+| 31 Dec 2026 UTC | H04 station 12 | campaign worker, screenshot inspection | Compared upright and landscape with previous pictures. Saw the landscape button cut off and checked the repair at 667×320, 741×323, 375×548 and 393×750. Device checks remain open. |
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |

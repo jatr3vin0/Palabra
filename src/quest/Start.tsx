@@ -6,6 +6,7 @@ import { homeFirst, HomeSteps } from "./HomeApp";
 import { begin, near, needsReload, recover } from "./keep";
 import { become, direct, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
+import type { Launch } from "./worlds/chart";
 import { QuestApp } from "./QuestApp";
 import { older } from "./older";
 import { loadPaths } from "./paths/link";
@@ -34,6 +35,8 @@ let first: Promise<At> | null = null;
 
 const Worlds = lazy(() => import("./worlds/Worlds"));
 export function Quest() {
+  const [launch, enter] = useState<Launch>();
+  const [returnTo, setReturn] = useState<number>();
   const [chosen, setChosen] = useState(false);
   const [at, go] = useState<At>(""), [install, setInstall] = useState(false);
   useEffect(() => { void (first ??= look(false)).then((a) => { setInstall(homeFirst()); go(a); }); }, []);
@@ -47,10 +50,13 @@ export function Quest() {
     again(); const slow = window.setTimeout(() => go(""), 250); // the page that waits, not faces that no longer answer
     void home().then((a) => { window.clearTimeout(slow); go(a); });
   }} /></Safe>;
+  // Station play is an in-app transition. A fresh navigation would ask the family
+  // for a player again, with the old player's destination still in the URL.
+  if (at === "go" && launch) return <Safe><Suspense fallback={<Waiting />}><Worlds launch={launch} onBack={() => { setReturn(launch.stop); enter(undefined); }} /></Suspense></Safe>;
   if (at === "go" && new URLSearchParams(location.search).has("mundos")) {
     // Player slots exist only after the standard pilgrim choice commits.
     if (!chosen && !direct() && !S().gender) return <Safe><QuestApp onChosen={() => setChosen(true)} /></Safe>;
     return <Safe><Suspense fallback={<Waiting />}><Worlds /></Suspense></Safe>;
   }
-  return at ? <Safe><QuestApp /></Safe> : <Waiting />;
+  return at ? <Safe><QuestApp onWorld={enter} returnTo={returnTo} /></Safe> : <Waiting />;
 }

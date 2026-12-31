@@ -1,4 +1,4 @@
-import { maps as campaigns } from "./worlds/chart";
+import { maps as campaigns, stamp, type Launch, type Id as WorldId } from "./worlds/chart";
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
 import { drawAt } from "./speed";
@@ -100,7 +100,7 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
   return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
-export function QuestApp({ onChosen }: { onChosen?: () => void } = {}): ReactNode {
+export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => void; onWorld?: (v: Launch) => void; returnTo?: number } = {}): ReactNode {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
@@ -522,7 +522,10 @@ export function QuestApp({ onChosen }: { onChosen?: () => void } = {}): ReactNod
     const pending = engageState().pendingChests;
     if (S().gender && Array.isArray(pending) && pending.length) {
       setChestQ(pending); setScreen("result");
-    } else if (S().gender) goHub();
+    } else if (S().gender) {
+      goHub();
+      if (returnTo !== undefined && returnTo <= route()) { hub.current?.setFrozen(true); setStation(returnTo); }
+    }
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
       music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, pack:()=>currentPack.current, card:rec,
@@ -1026,18 +1029,25 @@ export function QuestApp({ onChosen }: { onChosen?: () => void } = {}): ReactNod
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
                       const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game, shut = !gameOpen(i, gid);
                       const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
+                      const campaign = !shut && !!onWorld && Object.hasOwnProperty.call(campaigns, gid);
+                      let mission = level;
+                      if (campaign && level === LEVELS && stars(level)) {
+                        while (mission < 15 && S().cleared?.[stamp(gid, mission)]) mission++;
+                      }
                       const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
                       return (
-                        <div key={gid} className="min-w-0 rounded-3xl bg-indigo-50 p-2">
+                        <div key={gid} className="relative min-w-0 rounded-3xl bg-indigo-50 p-2">
                           <button data-game={gid} data-level={level} data-shut={shut ? "" : undefined} aria-disabled={shut || undefined} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 [[data-wide]_&]:flex-col ${shut ? "bg-slate-300 text-slate-600 grayscale" : `shadow-md active:scale-95 ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`}`} onClick={() => shut ? say(T.greenFirst) : go(gid, level)}>
-                            <Art n={`icon-${gid}`} px={wide ? 104 : 126} e={gd.icon} />
+                            <span style={campaign && wide ? {paddingRight: 138} : undefined}><Art n={`icon-${gid}`} px={wide ? 104 : 126} e={gd.icon} /></span>
                             <span className="min-w-0 flex-1 [[data-wide]_&]:w-full">
                               <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
                               {menuEn() && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
                             </span>
                             {shut ? <Art n="mdlock" px={64} e="🔒" /> : <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>Nivel {level}/{LEVELS} ▶</span>}
                           </button>
-                          {!shut && Object.hasOwnProperty.call(campaigns, gid) && <button className="pointer-events-auto mt-2 min-h-[84px] w-full rounded-2xl bg-indigo-900 text-[30px] font-bold text-white" onClick={() => { stopSpeaking(); location.assign("?mundos=" + gid + "&stop=" + i + "&level=" + level); }}>3D　·　{level}/15　▶</button>}
+                          {campaign && <button data-campaign={gid} className={`pointer-events-auto rounded-2xl bg-indigo-900 text-[30px] font-bold leading-none text-white shadow-md active:scale-95 ${wide ? "absolute right-5 top-5 h-[104px] w-[144px]" : "mt-2 min-h-[94px] w-full"}`} onClick={() => { stopSpeaking(); onWorld?.({id: gid as WorldId, level: mission, stop: i}); }}>
+                            3D ▶{wide ? <br /> : "　"}{mission}/15
+                          </button>}
                           {replay.length > 0 && (
                             <details className="pointer-events-auto mt-2">
                               <summary className="flex min-h-[94px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>

@@ -4,7 +4,11 @@ const base = process.env.QUEST_URL || "http://127.0.0.1:8227/";
 (async () => {
   const browser = await (process.env.WK ? webkit : chromium).launch();
   try {
-    const p = await browser.newPage({ viewport: { width: 375, height: 647 }, hasTouch: true, serviceWorkers: "block" });
+    const p = await browser.newPage({
+      viewport: { width: 375, height: 647 },
+      hasTouch: true,
+      serviceWorkers: "block",
+    });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.setDefaultTimeout(11000);
@@ -57,6 +61,7 @@ const base = process.env.QUEST_URL || "http://127.0.0.1:8227/";
     await p.waitForSelector('[data-world="aviones"]');
     assert.deepEqual(errors, []);
     console.log("ok player reload");
+    await station(browser, base);
   } finally {
     await browser.close();
   }
@@ -64,3 +69,74 @@ const base = process.env.QUEST_URL || "http://127.0.0.1:8227/";
   console.error(e);
   process.exitCode = 1;
 });
+
+async function station(browser, url) {
+  const q = await browser.newPage({
+    viewport: { width: 667, height: 320 },
+    hasTouch: true,
+    isMobile: true,
+    serviceWorkers: "block",
+  });
+  q.setDefaultTimeout(12000);
+  await q.addInitScript(() => {
+    window.__palDirect = 1;
+  });
+  await q.goto(url);
+  await q.waitForFunction(() => window.__quest);
+  await q.evaluate(() => {
+    const g = window.__quest;
+    g.fresh(12);
+    g.closeAll();
+    g.hub();
+    g.openStation(12);
+  });
+  const enter = q.locator("button").filter({ hasText: /^3D/ }).first();
+  await enter.waitFor();
+  for (const [width, height] of [
+    [667, 320],
+    [375, 548],
+    [741, 323],
+    [393, 750],
+  ]) {
+    await q.setViewportSize({ width, height });
+    await q.waitForTimeout(440);
+    const b = await enter.boundingBox();
+    const accessible = await enter.evaluate((e) => {
+      const b = e.getBoundingClientRect();
+      return [0.15, 0.5, 0.85].every((f) =>
+        e.contains(document.elementFromPoint(b.x + b.width * 0.5, b.y + b.height * f)),
+      );
+    });
+
+    assert(
+      b.width >= 40 && b.height >= 38 && accessible,
+      "Station 12, campaign clipped on " + width + "x" + height + " " + JSON.stringify(b),
+    );
+  }
+  await q.evaluate(() => {
+    const g = __quest,
+      c = (g.save().cleared ??= {});
+    for (let i = 1; i <= 10; i++) c[g.stations[12].id + "|aventura|" + i] = 3;
+    for (let i = 1; i <= 11; i++) c["worlds|aventura|" + i] = 2;
+    g.closeAll();
+  });
+  await q.waitForTimeout(180);
+  await q.evaluate(() => __quest.openStation(12));
+  await enter.waitFor();
+  assert.match(await enter.textContent(), /12\s*\/\s*15/);
+  await q.evaluate(() => {
+    window.samePlayerSession = 1;
+  });
+  await enter.tap();
+  await q.waitForSelector("#wStart");
+  assert.equal(
+    await q.evaluate(() => window.samePlayerSession),
+    1,
+    "Station should not restart the app and ask who is playing again",
+  );
+  assert.equal(await q.locator('[data-level="12"]').getAttribute("aria-pressed"), "true");
+  await q.tap(".wSkyhead button:last-child");
+  await q.waitForSelector('[data-game="aventura"]');
+  await q.close();
+  console.log("ok station entry, resume beyond level ten and return");
+}

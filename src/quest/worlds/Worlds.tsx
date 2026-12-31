@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { maps, ids, type Id } from "./chart";
+import { maps, ids, stamp, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
 import { View } from "./view";
 import { FlightLog } from "./performance";
@@ -24,16 +24,16 @@ import { reviewOnly, stationGames, stationLevelKey } from "../kits";
 import "./worlds.css";
 
 const query = new URLSearchParams(location.search);
-const requested = query.get("mundos") as Id;
+
 const measure = query.get("fps") === "1";
 const two = (n: number) => ("0" + n).slice(-2);
-const stamp = (id: Id, n: number) => "worlds|" + id + "|" + n;
+
 const stars = (id: Id, n: number) => S().cleared?.[stamp(id, n)] || 0;
 const next = (id: Id) => Array.from({ length: 15 }, (_, i) => i + 1).find((n) => !stars(id, n)) ?? 15;
-function stationIndex(id: Id) {
-  const i = Number(query.get("stop"));
-  return query.has("stop") &&
-    requested === id &&
+function stationIndex(id: Id, launch?: Launch) {
+  if (!launch) return -1;
+  const i = launch.stop;
+  return launch.id === id &&
     Number.isInteger(i) &&
     STATIONS[i] &&
     i <= route() &&
@@ -42,14 +42,14 @@ function stationIndex(id: Id) {
     ? i
     : -1;
 }
-const back = () => location.assign(location.pathname);
-function settle(id: Id, n: number, r: Result) {
+
+function settle(id: Id, n: number, r: Result, launch?: Launch) {
   flushMastery();
   atomic(() => {
     comeback(id, r.win);
     const save = S(),
       cl = (save.cleared ??= {});
-    const i = stationIndex(id),
+    const i = stationIndex(id, launch),
       station = STATIONS[i];
     if (r.win) {
       cl[stamp(id, n)] = Math.max(cl[stamp(id, n)] ?? 0, r.stars);
@@ -69,7 +69,13 @@ function settle(id: Id, n: number, r: Result) {
     commit();
   });
 }
-type Deal = { round: Round; p: Prompt | null; when: number; echo: boolean; rig: number };
+type Deal = {
+  round: Round;
+  p: Prompt | null;
+  when: number;
+  echo: boolean;
+  rig: number;
+};
 function delivery(r: Round, echo: boolean) {
   const order = echo ? shuffle(r.options) : r.options;
   // These options always sit left to right, including the vertical classics.
@@ -160,11 +166,13 @@ function Meter({ log }: { log: FlightLog }) {
 const conditions = ["⤒", "≋", "◉", "⇆", "⇄", "⟳", "⌛", "➠", "✹", "⚑", "🛡", "❄", "↑", "①", "♛"];
 const directions = ["↔", "↔", "↔", "✥", "⟳", "✥", "↔", "✥", "☝", "➶", "↔", "✥", "✥", "↕", "✥", "↔", "⇆", "☝"];
 type At = "select" | "intro" | "lesson" | "busy" | "play" | "finish" | "error";
-export default function Worlds() {
+export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: () => void }) {
+  const requested = launch?.id ?? (query.get("mundos") as Id);
+  const back = onBack ?? (() => location.assign(location.pathname));
   const initial = ids.includes(requested) ? requested : "aviones";
   const [id, pick] = useState<Id>(initial),
     [n, level] = useState(() => {
-      const v = Number(query.get("level"));
+      const v = launch?.level ?? Number(query.get("level"));
       return Number.isInteger(v) && v > 0 && v < 16 ? v : next(initial);
     });
   const [at, set] = useState<At>(ids.includes(requested) ? "intro" : "select");
@@ -276,7 +284,7 @@ export default function Worlds() {
     stopSpeaking();
     warmSounds();
     try {
-      const i = stationIndex(id);
+      const i = stationIndex(id, launch);
       setNoNew(i >= 0 && reviewOnly(STATIONS[i]));
       const l = await checkedLesson(lessonFor(id, { level: n, replay: retry ? lesson?.pack : undefined })!);
       scene.current.run = new Run(id, n, easy);
@@ -504,7 +512,7 @@ export default function Worlds() {
         finish: (r) => {
           if (done) return;
           done = true;
-          settle(id, n, r);
+          settle(id, n, r, launch);
           end(r);
           set("finish");
         },
