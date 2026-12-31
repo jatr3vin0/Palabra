@@ -157,6 +157,23 @@ async function station(browser, url) {
   await q.setViewportSize({ width: 375, height: 548 });
   await q.tap(".w3 [aria-label=Salir]");
   await q.waitForSelector('[data-game="aventura"]');
+  // The ordinary stop button must enter the same renderer with its own pack.
+  await q.tap('[data-game="aventura"]');
+  await q.waitForFunction(() => {
+    const m = document.querySelector("[data-meet]");
+    if (m) {
+      if (m.dataset.meet === "see") m.querySelector("[data-word]")?.click();
+      if (m.dataset.meet === "find")
+        Array.from(m.querySelectorAll("[data-find]")).find(x => x.dataset.find === m.dataset.now)?.click();
+      if (m.dataset.meet === "how") m.querySelector("[data-skip]")?.click();
+    }
+    return document.querySelector('[data-journey="aventura"] #wAction') && __quest.session();
+  }, null, { polling: 150, timeout: 35000 });
+  assert.equal(await q.locator("#arcade-controls").count(), 0);
+  await q.tap('[aria-label="Pausa"]');
+  await q.getByRole("button", { name: "×", exact: true }).tap();
+  await q.getByRole("button", { name: "✓", exact: true }).tap();
+  await q.waitForSelector("[data-journey]", { state: "detached" });
   await q.close();
   console.log("ok station entry, resume beyond level ten and return");
 }

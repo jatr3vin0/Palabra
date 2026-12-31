@@ -1,4 +1,4 @@
-import { maps as campaigns, nextMission, type Launch, type Id as WorldId } from "./worlds/chart";
+import { journeyWorld, maps as campaigns, nextMission, type Launch, type Id as WorldId } from "./worlds/chart";
 import { Pack } from "./pack";
 /** @jsxImportSource ~/quest/paint */
 import { drawAt } from "./speed";
@@ -7,7 +7,7 @@ import { observeSize } from "./observeSize";
 import { createPortal } from "react-dom";
 import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Solution, type Prompt, type Result } from "./engine";
 import { artPic } from "./art";
 import { TitleScene } from "./hub";
@@ -100,10 +100,16 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
   return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
+const JourneyWorld = lazy(() => import("./worlds/Worlds"));
+type Journey = NonNullable<ReturnType<typeof journeyWorld>> & { book: string; pack: Pack };
+
 export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => void; onWorld?: (v: Launch) => void; returnTo?: number } = {}): ReactNode {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
+  const journeyEngine = useRef<Engine | null>(null);
+  const [journey, setJourney] = useState<Journey | null>(null);
+  const lastLevel = useRef(1);
   const hub = useRef<MapScene | null>(null);
   const pendingLight = useRef<number | null>(null);
   const pendingTravel = useRef<{ from: number; to: number } | null>(null); // a stretch was just won: walk to the next station
@@ -215,6 +221,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
     returnVillage.current = null;
     setVill(null);
     setPathRun(null);
+    setJourney(null);
     setMissionsOpen(false);
     setWorldMap(false);
     e.session = null;
@@ -338,7 +345,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
   useEffect(() => { music(place); }, [place]);
   useEffect(() => { if (screen === "result") stay(); }, [screen]); // there is something to lose now
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
-  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, _fixture = false, opening?:Pack, replay?:Pack) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, _fixture = false, opening?:Pack, replay?:Pack, entry?:Journey) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
     if (_fixture) beginPractice(id, false); // the checks' own way in: it has no lesson, which is what ends the road that was played before
@@ -348,7 +355,15 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
       setDialog(null); setPicker(false); setResult(null);
       if (lesson.how.length) { S().told = { ...S().told, [id]: (S().told?.[id] ?? 0) + 1 }; commit(); }
       currentPack.current=lesson.pack;
-      const go = () => startGame(id,focus,mission,level,true,false,lesson.pack);
+      // Keep the route's word pack, level credit and rewards around the 3D round.
+      // A road's emergency platformer is still part of the road.
+      const lr = levelRef.current?.game === id ? levelRef.current : null;
+      const number = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : lr?.level ?? level;
+      const course = roadRef.current == null && journeyWorld(id, number);
+      const source = mission?.id ?? missionRef.current?.id ?? returnVillage.current ?? lr?.station ?? "free";
+      const round = course && lesson.pack ? { ...course, pack: lesson.pack,
+        book: ["journey", source, id, number].join("|") } : undefined;
+      const go = () => startGame(id,focus,mission,level,true,false,lesson.pack,undefined,round);
       if (!lesson.pack?.review.length) go();
       else setMeet({ lesson, focus: focus ?? focusRef.current, game: id, go });
       return;
@@ -368,6 +383,15 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
     openSession(id, !!def.exam);
     setCorrection(null);
     currentPack.current=opening;
+    setJourney(entry ?? null);
+    lastLevel.current = level;
+    if (entry) {
+      e.session = null;
+      e.swipe = false;
+      e.setScene(null);
+      setDpadOn(false);
+      return;
+    }
     new Session(e, def, {
       correction: setCorrection,
       prompt: (p) => setPrompt(p),
@@ -530,8 +554,8 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
     (window as unknown as { __quest: unknown }).__quest = {
       music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, pack:()=>currentPack.current, card:rec,
       study:(id:string)=>record(id,true), lostPictures: async (list: string[]) => { await preparePics(list); const lost = list.filter((e) => !picHere(e)); releasePictures(); return lost; }, hub: goHub, engine: e,
-      session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
-      scene: () => e.scene, backpack: (words: Word[], room = 12) => new Pack(room, words, []), games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
+      session: () => (journeyEngine.current ?? e).session, solve: () => ((journeyEngine.current ?? e).session?.scene ?? e.scene)?.solve?.(), save: S,
+      scene: () => e.scene, backpack: (words: Word[], room = 12) => new Pack(room, words, []), games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => (journeyEngine.current ?? e).ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told, told); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
@@ -550,7 +574,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
         else if (k === "card") showGrant([{ type: "card", id: v ?? "casa", dup: false, rarity: "golden" } as never]);
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
-      sharpness: drawAt, road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setMeet(null); setWorld(false); setStation(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      sharpness: drawAt, road: (k: number) => startRoad(k), path: (k: number, met = true) => startPath(k, met), closeAll: () => { setJourney(null); setMeet(null); setWorld(false); setStation(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => startGame(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -657,6 +681,8 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
       onGo={() => { close(); doNext(n); }} />;
   };
   const exitGame = () => {
+    journeyEngine.current?.session?.flushWin();
+    setJourney(null);
     eng.current?.session?.flushWin(); // a win that was already decided is paid before he goes
     window.clearTimeout(goldenTimer.current);
     stopSpeaking(); leaveSession(); flushEngage(); const owed = engageState().pendingChests;
@@ -752,6 +778,15 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
       {screen === "play" && curGame === "frases" && !currentPack.current && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
         <SentenceCard key={prompt.say} line={prompt.say} />}
       <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet || !!showingResult} />
+      {screen === "play" && journey && createPortal(
+        <Suspense fallback={<Waiting leave={exitGame} />}>
+          <JourneyWorld key={journey.book} launch={{ id: journey.id, level: journey.level, stop: -1 }} onBack={exitGame}
+            regular={{ ...journey, engine: journeyEngine, finish: (r, pack) => {
+              currentPack.current = pack;
+              setJourney(null);
+              settle(journey.id, r);
+            } }} />
+        </Suspense>, document.body)}
       {onPath && (
         <PathGame pack={pathRun.pack} fromStart={pathRun.fromStart} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
@@ -759,7 +794,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
       )}
       <div style={{ width: DW * scale, height: DH * scale }} className={`relative ${onPath ? "pointer-events-none" : ""}`}>
         <div style={{ width: DW, height: DH, transform: `scale(${scale})`, transformOrigin: "0 0" }} ref={shell} data-wide={wide || undefined} className={`pal-shell absolute left-0 top-0 overflow-hidden rounded-[28px] ${onPath ? "" : "bg-black shadow-2xl"}`}>
-          <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
+          <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath || journey ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
             {screen === "title" && <Title onPeople={players().length ? () => setPeople(true) : undefined} onStart={() => { if (!played(S())) S().stage = 0; confirmSign(); commit(); if (onChosen) { onChosen(); return; } goHub(); doNext(nextStep()); }} />}
@@ -847,7 +882,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
             {fed.length > 0 && <div data-fed className="pal-fed pointer-events-none absolute inset-x-0 top-[38%] z-40 flex justify-center gap-4">{fed.map((f) => <div key={f.id} className="flex items-center gap-2 rounded-[30px] bg-white/95 px-5 py-3 text-[64px] font-extrabold text-emerald-700 shadow-2xl ring-8 ring-amber-300">{f.icon}<span className="text-[44px]">+1</span><Art n={f.pic} px={72} /></div>)}</div>}
 
             {/* ------------------------------------------------ PLAY HUD */}
-            {screen === "play" && !pathRun && (
+            {screen === "play" && !pathRun && !journey && (
               <>
                 <div ref={hudRow} className="absolute left-3 right-3 top-3 flex items-center gap-2 [[data-wide]_&]:gap-1.5">
                   <button aria-label="Salir" className={`${BTN2} !min-h-0 !min-w-[70px] shrink-0 !px-0 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
@@ -914,7 +949,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
             {showingResult && result && (() => {
-              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const retry = result.win ? undefined : currentPack.current, k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,retry); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1,false,false,undefined,retry); } };
+              const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const retry = result.win ? undefined : currentPack.current, k = pathOf(result.gameId); if (k != null) startPath(k,false,undefined,retry); else { if(adv) levelPicked.current=true; startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? lastLevel.current,false,false,undefined,retry); } };
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];

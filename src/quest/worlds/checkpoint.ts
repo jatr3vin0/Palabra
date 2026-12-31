@@ -92,8 +92,8 @@ export function saveFlight(key: string, log: Logbook) {
   flushEngage();
   commit();
 }
-export function loadFlight(id: Id, n: number, easy: boolean) {
-  const raw = S().flights?.[slot(id, n, easy)];
+export function loadFlight(id: Id, n: number, easy: boolean, key = slot(id, n, easy)) {
+  const raw = S().flights?.[key];
   if (!raw) return;
   try {
     const log: Logbook = JSON.parse(raw, (k, v) =>

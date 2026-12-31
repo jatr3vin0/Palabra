@@ -201,15 +201,17 @@ What this does not say: whether a sentence sounds natural. No native speaker has
 
 `node quality/run.mjs full` runs everything (`deep` adds the family year and the older programs). A check that did not run, or did fewer cases than it is known to have, is never called good.
 
-The result for `7595e5de5`, 30 December 2026, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit): https://github.com/jatr3vin0/Palabra/actions/runs/52779591767
+The result for `d0261626c`, 31 December 2026, the version that is live, on eight computers of GitHub, in the engines of Android (Chromium) and iPhone (WebKit, also the one of iOS 15.4): https://github.com/jatr3vin0/Palabra/actions/runs/52897828693
 
 | Part | Result |
 |---|---|
-| Everything that must be green before a release (`full`) | **368 of 368 checks green**, all at the first try |
+| Everything that must be green before a release (`full`) | **408 of 408 checks green**, 404 at the first try, 4 only alone at the second (`rewards-pages`, `memory-roads`, `old-phone-update`, `chest-look`: read, a busy computer each time; the memory goes up and down between 1.1 and 2.4 GB in the test engine and after 160 roads stands where it stood after 20) |
 | The older programs and wild fingers of `deep`, on `c804d6afc` (run 52684777624) | 8 of 8 green |
 | The year of a family | <!-- year -->was played again to the end on 30 December: three phones, five players, 365 days each, 73 evenings a phone looked at, 0 faults, nobody stuck, nothing lost (`docs/FAMILY-YEAR.md`, "The second year"). It was played with the start from before "one thing to do at a time"; two of the phones went on after the repair F-64<!-- /year --> |
 
-In the run before (`de177a62b`, 364 of 364 green) two were red at the first try: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Neither was a fault of the game, and both are repaired.
+The same program had two runs before that were not green, and neither was a fault of the game: once the list did not know the new examples of the self-test, once `old-phone-first` asked for the same page twice within a second. After the release the step from the version before to this one was played on the finished files, in the newest Android engine and the one of iOS 15.4: the button, the bar, the new version, the same child, the same coins.
+
+In an earlier run (`de177a62b`, 364 of 364 green) two were red at the first try: `lesson-cards` took "no" (which is "no" in English too) for a Spanish word on a card, and `independent-restore` looked for the question on the page while a second text of the same kind was still there. Neither was a fault of the game, and both are repaired.
 
 Every check with its time and number of cases: `docs/final-review/final-run.tsv`.
 
@@ -217,7 +219,7 @@ Every check with its time and number of cases: `docs/final-review/final-run.tsv`
 
 - **2 pictures**, después and luego, could be clearer: `docs/FINAL-ASSETS.md`. They teach nothing false; every other idea was understood as "before". Until 30 December there were 239: 203 were exchanged after old and new had been looked at side by side, 34 stay because somebody who does not know the word understands the old one (`docs/final-review/pictures-30dec.tsv`).
 - **Sideways on a small phone the pictures are small.** Measured in 54 games on 30 December (`picture-size-p`, `picture-size-l`): upright a picture is 46 to 80 points wide, sideways on a glass only 323 points high it is 26 to 45 in most games (the smallest: Calle, Nieve, Honda; Adivina, Crucigrama and Ahorcado were made bigger on 31 December). Everything is asked by voice as well, but a family tree cannot be made out there. Upright is better. The size of today is the floor: the check goes red if a picture ever gets smaller.
-- **A real iPhone, a real child, a native speaker**: not one of them has tried this version. Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
+- **A real iPhone, a real child, a native speaker**: not one of them has tried THIS version. (An iPhone 7 of the family stood still on the first road with the version of 30 December. What each kind of stroke costs on that phone was measured on it, and by those prices the heaviest road needs 18 thousandths of a second a picture now, where 33 are there; that it runs is shown only by that phone.) Everything here was played by programs in the browser engines of iPhone and Android, and looked at by me.
 - **The memory of a real iPhone is not measured.** The big map took up to 14 GB in the iPhone engine of the test computer and is repaired there (F-42: 24 of 24 openings bad before, 0 of 24 after). On a real iPhone somebody has to open the map and the missions and leave each open for a minute (`quality/HUMAN.md`, H05).
 - **Checks that were red once and green at the second try** are explained now. The backup test stood still because the browser on GitHub's computers lost a "close" (F-44); the armory, the race and road 27 were asked while three heavy neighbours took 8 to 11 processors where there are 4: alone they were right 24 of 24 times, and now they always run alone. Behind five others stood real faults (F-47 to F-51), repaired.
 - **Four more were red at the first try in the complete check of `caad65179`** (30 December, 364 of 364 green in the end). One was a real fault, and the reason not to trust a second try: F-61, lost answers. The other three were the tests: `independent-restore` used one name for two things, `wire-retry` tapped a place that had moved since it looked, `hud-first` wanted more looks than a slow computer paints. All repaired.

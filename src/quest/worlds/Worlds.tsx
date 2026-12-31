@@ -351,7 +351,13 @@ const directions = [
   "☝",
 ];
 type At = "select" | "intro" | "lesson" | "busy" | "play" | "finish" | "error";
-export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: () => void }) {
+type Regular = {
+  book: string;
+  pack: NonNullable<Lesson["pack"]>;
+  engine: { current: Engine | null };
+  finish: (r: Result, pack: NonNullable<Lesson["pack"]>) => void;
+};
+export default function Worlds({ launch, onBack, regular }: { launch?: Launch; onBack?: () => void; regular?: Regular }) {
   const requested = launch?.id ?? (query.get("mundos") as Id);
   const back = onBack ?? (() => location.assign(location.pathname));
   const initial = ids.includes(requested) ? requested : "aviones";
@@ -370,10 +376,10 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const [hud, paint] = useState("0/0/0/0/0/5/3/0/8/0/0/0/0/0/0/0/1/0"),
     [pickPower, upgrade] = useState(false);
   const [confirm, leave] = useState(false);
-  const book = slot(id, n, easy);
+  const book = regular?.book ?? slot(id, n, easy);
   const restored = useRef<ReturnType<typeof loadFlight>>(undefined);
   const saveNow = useRef<((retry?: boolean) => void) | null>(null);
-  const [chests, showChests] = useState(() => E().pendingChests?.length ?? 0);
+  const [chests, showChests] = useState(() => regular ? 0 : E().pendingChests?.length ?? 0);
   const [reviewed, review] = useState(0);
   const gauge = useRef<HTMLSpanElement>(null);
   const guide = useRef<HTMLSpanElement>(null);
@@ -424,7 +430,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     primeVoice();
     return () => {
       voiceTurn++;
-      stopSpeaking();
+      if (!regular) stopSpeaking();
       releasePictures();
     };
   }, []);
@@ -460,6 +466,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   }, [id, n, active, easy]);
   useEffect(() => {
     if (at !== "intro" || !scene.current) return;
+    if (regular) { void start(); return; }
     const v = scene.current;
     let raf = 0,
       last = 0;
@@ -474,7 +481,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     return () => cancelAnimationFrame(raf);
   }, [at, n, id, easy]);
   function home(menu = false) {
-    if (menu && launch) return back();
+    if ((menu && launch) || (regular && at !== "error")) return back();
     feedback.current = 0;
     freeze(false);
     stopSpeaking();
@@ -499,8 +506,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     warmSounds();
     try {
       const i = stationIndex(id, launch);
-      setNoNew(i >= 0 && reviewOnly(STATIONS[i]));
-      restored.current = loadFlight(id, n, easy);
+      if (!regular) setNoNew(i >= 0 && reviewOnly(STATIONS[i]));
+      restored.current = loadFlight(id, n, easy, book);
       const saved = restored.current;
       if (saved) {
         beginPractice(id, false);
@@ -512,11 +519,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         set("play");
         return;
       }
-      const l = await checkedLesson(lessonFor(id, { level: n, replay: retry ? lesson?.pack : undefined })!);
+      const l: Lesson = regular ? { id, pack: regular.pack, basics: [], items: [], how: [], again: false } : await checkedLesson(lessonFor(id, { level: n, replay: retry ? lesson?.pack : undefined })!);
       scene.current.run = new Run(id, n, easy, (Math.random() * 4294967296) >>> 0);
       scene.current.render();
       teach(l);
-      set(l.pack?.review.length ? "lesson" : "play");
+      set(!regular && l.pack?.review.length ? "lesson" : "play");
     } catch (err) {
       console.error(err);
       set("error");
@@ -612,7 +619,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       anchorTime = s.t;
     const resumed = restored.current?.log;
     restored.current = undefined;
-    beginGame(id, false);
+    if (regular) regular.engine.current = e;
+    else beginGame(id, false);
     s.event = (name) => sfx(name, { vol: 0.4 });
     const update = (dt: number) => {
       if (hold.current || done || session.over || power.current || waiting.current) return;
@@ -846,6 +854,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           voiceTurn++;
           // Practice retries never pay a second consolation for the same pack.
           if (!r.win && resumed) r.coins = 0;
+          if (regular) return regular.finish(r, pack);
           settle(id, n, r, launch);
           review(session.reviewHits);
           showChests(E().pendingChests?.length ?? 0);
@@ -969,7 +978,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     e.start();
     return () => {
       saveNow.current = null;
-      if (!done) leaveSession();
+      if (regular) regular.engine.current = null;
+      else if (!done) leaveSession();
       delete view.worldCheck;
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
@@ -1049,6 +1059,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   return (
     <main
       className="w3"
+      data-journey={regular && id}
+      style={regular ? { zIndex: 1500 } : undefined}
       onKeyDown={(ev) => {
         // Give the focused button its native keyboard click before the
         // canvas engine consumes Enter and Space as sport actions.
@@ -1107,7 +1119,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           </div>
         </div>
       )}
-      {at === "intro" && (
+      {at === "intro" && !regular && (
         <>
           <div className="wSkyhead">
             <button className="wDisc" onClick={() => home(true)} aria-label="Juegos">

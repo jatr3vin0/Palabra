@@ -14,3 +14,7 @@ scripts/voice-f5/heard.part-*.jsonl
 
 # results of the quality system (quality/README.md)
 .quality/
+
+# tools of the secret world
+scripts/secret/work/
+scripts/secret/node_modules

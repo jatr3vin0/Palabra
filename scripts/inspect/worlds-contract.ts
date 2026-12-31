@@ -6,6 +6,25 @@ import { drive } from "./worlds-input";
 import { ids } from "../../src/quest/worlds/chart";
 import { readFileSync } from "node:fs";
 const read = (p: string) => readFileSync("src/quest/" + p, "utf8");
+import { journeyWorld } from "../../src/quest/worlds/chart";
+import { boards } from "../../src/quest/games/relief";
+import { stationGames } from "../../src/quest/kits";
+import { STATIONS } from "../../src/quest/stations";
+import { strict as assert } from "node:assert";
+assert.equal(boards.size, 24);
+const moving = new Set(ids);
+for (const game of boards) assert(!moving.has(game as typeof ids[number]));
+for (const game of [...ids, ...boards, ...STATIONS.flatMap(stationGames)])
+  for (let level = 1; level <= (game === "aventura" ? 32 : 10); level++) {
+    const entry = journeyWorld(game, level);
+    assert.equal(!!entry, moving.has(game as typeof ids[number]), game);
+    if (entry) {
+      assert.equal(entry.id, game);
+      assert.equal(entry.level, 1 + ((level - 1) % 15));
+      assert.equal(entry.original, level);
+    }
+  }
+assert(read("QuestApp.tsx").includes("<JourneyWorld"));
 let fails = 0;
 function check(ok: unknown, name: string) {
   if (!ok) fails++;

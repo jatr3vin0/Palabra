@@ -22,6 +22,11 @@ export const maps = {
 } as const;
 export type Id = keyof typeof maps;
 export const ids = Object.keys(maps) as Id[];
+// The adventure album has 32 independent scores and a 15-course rotation.
+export function journeyWorld(game: string, level: number) {
+  if (!Object.prototype.hasOwnProperty.call(maps, game)) return;
+  return { id: game as Id, level: 1 + ((level - 1) % 15), original: level };
+}
 export const scenes = [
   "reef",
   "needles",
