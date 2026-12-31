@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { across, first, more, stage } from "../stage";
 import { art, fill, floor, scene } from "./paint";
 import { navigate, reading } from "./listening";
@@ -449,7 +450,7 @@ export function prism(c: GameCtx, radio = false) {
     // The tide rises between calls. Listening is safe even during a replay.
     if (!cache && frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
     for (const a of arcs) {
-      a.life -= dt;
+      a.life -= dt*(frost>0?.55:1);
       if (a.life <= 0 && !a.sink) a.sink = 1;
       if (a.sink) {
         if (!a.paid) {
@@ -682,6 +683,7 @@ export function prism(c: GameCtx, radio = false) {
         v = y(a.h),
         w = a.right - a.left;
       if (v < 80 || v > 940) continue;
+      plinth(g,a.left,v+29,w,24,frost>0?5:4,14);
       if (!fill(g, platform, a.left, v - 7, w, 55)) {
       for (let j = 0; j < 6; j++)
         oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
@@ -706,7 +708,7 @@ export function prism(c: GameCtx, radio = false) {
       if (ride) {
         const v = y(land[destination].h);
         ring(g, landing, v, 34 + 12 * Math.sin(ride * Math.PI), "#fef7a5");
-        art(g, "gemyellow", landing, v - 14, 44, { alpha: 1 - ride });
+        token(g,43,landing,v-14,54,ride*3,1-ride)||art(g, "gemyellow", landing, v - 14, 44, { alpha: 1 - ride });
       }
       for (let k = 0; k < 7; k++) {
         g.beginPath();
@@ -801,7 +803,7 @@ export function prism(c: GameCtx, radio = false) {
       }
     slab(g, 0, 162, 720, 52, "#112744", 0);
     text(g, "▲ " + peak + " / " + peaks, 103, 189);
-    for (let j = 0; j < 3; j++) art(g, "gemblue", 318 + j * 42, 189, 34, { alpha: j < integrity ? 1 : 0.2 });
+    for (let j = 0; j < 3; j++) token(g,41,318+j*42,189,37,time*.6,j<integrity?1:.2)||art(g, "gemblue", 318 + j * 42, 189, 34, { alpha: j < integrity ? 1 : 0.2 });
     text(
       g,
       "≈ " + Math.max(0, Math.floor((hero.h - sea) / 10)) + " m",

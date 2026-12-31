@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { across, more, stage } from "../stage";
 import { art, scene } from "./paint";
 import { navigate } from "./listening";
@@ -73,19 +74,21 @@ export function chime(c: GameCtx, radio = false) {
     queued = false,
     queuedBlast = false,
     finale = 0;
+  let harmony=false;
   function chimeWave(atX: number, atY: number) {
     ex = atX;
     ey = atY;
+    harmony=c.combo>0 && c.combo%3===0;
     echo = 1.46;
-    for (let i = -1; i <= 1; i++) notes.push({ x: clamp(atX + i * 101, 54, 666), y: atY - 126, life: 3.4 });
+    for (let i = harmony?-2:-1; i <= (harmony?2:1); i++) notes.push({ x: clamp(atX + i * 101, 54, 666), y: atY - 126, life: 3.4 });
     cue("bell", atX, 0.6);
   }
   function music(dt: number) {
     if (echo > 0) {
       echo -= dt;
-      const r = (1.46 - echo) * 524;
-      if (r > 200 && r - 524 * dt <= 200) cue("triangle", ex, 0.38);
-      if (r > 375 && r - 524 * dt <= 375) cue("sleigh", ex, 0.38);
+      const r = (1.46 - echo) * (harmony?695:524);
+      if (r > 200 && r - (harmony?695:524) * dt <= 200) cue("triangle", ex, 0.38);
+      if (r > 375 && r - (harmony?695:524) * dt <= 375) cue("sleigh", ex, 0.38);
       for (const b of sparks)
         if (b.y < 948 && Math.abs(Math.hypot(b.x - ex, b.y - ey) - r) < 38) {
           notes.push({ x: b.x, y: b.y, life: 3.4 });
@@ -683,13 +686,14 @@ export function chime(c: GameCtx, radio = false) {
     g.clip();
     if (echo > 0)
       for (let k = 0; k < 5; k++) {
-        const r = (1.46 - echo) * 524;
+        const r = (1.46 - echo) * (harmony?695:524);
         if (r > k * 31) ring(g, ex, ey, r - k * 31, k % 2 ? glow + "81" : glow);
       }
     if (broken > 0)
       for (let j = 0; j < 8; j++)
         line(g, x, y, x + 185 * broken * Math.cos(j * 0.785), y + 185 * broken * Math.sin(j * 0.785), "#ff6952", 8);
     for (const a of notes) {
+      token(g,32,a.x,a.y,43,Math.sin(t*6)*.34);
       oval(g, a.x, a.y, 14, 10, glow);
       line(g, a.x + 11, a.y, a.x + 11, a.y - 33, glow, 6);
       line(g, a.x + 11, a.y - 33, a.x + 26, a.y - 25, glow, 6);
@@ -703,6 +707,7 @@ export function chime(c: GameCtx, radio = false) {
       if (m.f < 1.2 && m.y < 711) ring(g, m.x, m.y, 47 + m.f * 14, "#ffac64", 1 - m.f / 1.2);
       const wing = Math.sin(t * 14) > 0;
       const body = wing && flyer === "owlred1" ? "owlred2" : flyer;
+      if(m.ground)plinth(g,m.x-46,m.y+16,92,20,3,12);
       if (art(g, m.ground ? turret : body, m.x, m.y, m.ground ? 88 : 72, { rot: m.ground ? 0 : m.v * 0.0018, flip: m.v < 0 })) continue;
       if (m.ground) {
         slab(g, m.x - 36, m.y - 34, 72, 68, "#472942", 16);
@@ -737,7 +742,7 @@ export function chime(c: GameCtx, radio = false) {
     if (blast > 0) ring(g, px, py, 110 * (1 - blast / 0.51), "#ffdf66");
     if (bell) {
       const color = turns % 2 ? "#ffe467" : "#93eaff";
-      if (art(g, "bell", bx, by, 116, { rot: 0.16 * Math.sin(t * 9) })) ring(g, bx, by, 64, color);
+      if (token(g,32,bx,by,123,.31*Math.sin(t*9))||art(g, "bell", bx, by, 116, { rot: 0.16 * Math.sin(t * 9) })) ring(g, bx, by, 64, color);
       else {
       oval(g, bx, by + 35, 12, 16, "#582646");
       oval(g, bx, by, 39, 46, color);
@@ -750,7 +755,7 @@ export function chime(c: GameCtx, radio = false) {
       oval(g, s.x, s.y, 8, 8, "#fff486");
     }
     if (wings) for (const j of [-1, 1]) oval(g, x + 64 * j, y, 13, 22, "#ffde68");
-    if (!art(g, "beeplane", x, y, 112)) {
+    if (!token(g,31,x,y,116) && !art(g, "beeplane", x, y, 112)) {
     for (const j of [-1, 1]) oval(g, x + 26 * j, y + 14 * Math.sin(t * 21), 26, 24, "#e2f9ff");
     oval(g, x, y, 25, 38, duo ? "#4ed9ff" : "#ffcb45");
     slab(g, x - 22, y - 16, 44, 23, "#213c57", 10);

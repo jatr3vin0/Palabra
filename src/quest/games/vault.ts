@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { vista, closeWalker } from "./distance";
 import { placed } from "../draw";
 import { stage as glass, surround } from "../stage";
@@ -380,6 +381,7 @@ export function vault(c: GameCtx, radio = false) {
   }
   function burst(a: Seed, n = 1) {
     if (n > 1) {
+      frozen=Math.max(frozen,1.1+.2*n);
       c.extraCoins += n;
       c.fx.popup(X(a.pos), Y(a.pos), numbers[n] ?? "×" + n, "#fff");
       if (radio && !call) c.say(numbers[Math.min(10, n)]);
@@ -786,14 +788,15 @@ export function vault(c: GameCtx, radio = false) {
         y = Y(i);
       if (!painted) slab(g, x - 35, y - 30, 70, 60, i % 2 ? tones[(sector + stage - 1) % 5] : "#242342", 8);
       else if (i % 2) { g.fillStyle = "#00000018"; g.fillRect(x - 36, y - 30.5, 72, 61); }
-      if (wall[i] === 1 && fill(g, pillar, x - 36, y - 31, 72, 62)) {
+      if(wall[i]===1)plinth(g,x-34,y-30,68,49,1+sector%5,12);
+      if (wall[i] === 1 && fill(g, pillar, x - 30, y - 27, 60, 46)) {
         // a stone nobody can blow up
       } else if (wall[i] === 1) {
         slab(g, x - 33, y - 29, 66, 59, "#555b89");
         slab(g, x - 30, y - 27, 60, 45, "#8491bf");
         slab(g, x - 17, y - 21, 34, 26, "#59648f");
       } else if (wall[i] === 2) {
-        const box = fill(g, "crate", x - 34, y - 31, 68, 62, { one: true });
+        const box = token(g,0,x,y,72)||fill(g, "crate", x - 34, y - 31, 68, 62, { one: true });
         if (!box) slab(g, x - 33, y - 29, 66, 58, "#bc7347");
         if (!box) slab(g, x - 26, y - 26, 52, 52, "#763947");
         if (!box) for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
@@ -859,7 +862,7 @@ export function vault(c: GameCtx, radio = false) {
     for (const a of seeds) {
       const x = X(a.pos),
         y = Y(a.pos);
-      const pic = art(g, "bomb", x + 3, y - 3, 60 + 5 * Math.sin(time * 14));
+      const pic = token(g,3,x,y,66+5*Math.sin(time*14),time*.74)||art(g, "bomb", x + 3, y - 3, 60 + 5 * Math.sin(time * 14));
       if (!pic) oval(g, x, y, 26, 26, "#ce4685");
       ring(g, x, y, 32, "#ffe884", a.wait / 1.85);
       if (!pic) label(g, "✦", x, y, 32);
@@ -870,6 +873,7 @@ export function vault(c: GameCtx, radio = false) {
       if (guarded) ring(g, x, y, 32 + pulse, "#ffba63");
       else if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
       if (frozen) ring(g, x, y, 35, "#8bfcff");
+      if(!frozen && a.delay<.24)token(g,55,x,y-32,21,time*4);
       if (art(g, a.kind && level <= 2 ? "horned3" : sentry, x, y + 30, 64, { at: 1, flip: X(a.prev) > X(a.pos) })) continue;
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");
       slab(g, x - 25, y - 12, 50, 21, "#40224e");

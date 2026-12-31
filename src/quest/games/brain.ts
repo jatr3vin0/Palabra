@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
 import { actor } from "./field";
 import { rows, stage } from "../stage";
@@ -1846,6 +1847,7 @@ export const bandejas: GameDef = mission({
     let speed = 1,
       counter = 0,
       day = 0;
+    let soup=0, delivery=1;
     let inspector = false, perfect = true,
       conveyor = -1;
     let firstCustomer = -1;
@@ -1933,6 +1935,7 @@ export const bandejas: GameDef = mission({
       const aimed = dragY > 0 && dragY < 432 && Math.abs(dragX - bellX(i)) <= 74;
       if (j === active && qty[j] > 1) conveyor = j;
       if (j !== active) {
+        soup=Math.min(3,soup+1);
         perfect = false;
         conveyor = -1;
         chain = 0;
@@ -1955,7 +1958,9 @@ export const bandejas: GameDef = mission({
       originY = dragY || y[j];
       dragX = dragY = 0;
       cart = 1;
-      arm = 0.86 / speed;
+      delivery=speed*(soup===3?.72:1+Math.min(4,chain)*.08);
+      if(soup===3)soup=0;
+      arm = 0.86 / delivery;
       receipt = (timer[i] > 0.5 ? 3 : 1) * (hot > 0 ? 2 : 1) * (chain >= 4 ? 2 : 1);
       timer[i] = 1;
       if (tip) receipt += 2;
@@ -2008,7 +2013,7 @@ export const bandejas: GameDef = mission({
         perk = Math.max(0, perk - dt);
         misfire = Math.max(0, misfire - dt);
         const rolling = cart > 0;
-        cart = Math.max(0, cart - (dt * speed) / 0.86);
+        cart = Math.max(0, cart - (dt * delivery) / 0.86);
         if (rolling && !cart && served >= 0) ctx.sfx("coin", { vol: 0.46, pan: (served - 1) * 0.5 });
         if (parade > 0) {
           const old = parade;
@@ -2162,7 +2167,13 @@ export const bandejas: GameDef = mission({
           art(g, inspector ? "r-manastar" : "coin", 242, baseline, wide ? 93 : 48);
           txt(g, String(counter), 319, baseline, { size: wide ? 50 : 34 });
         }
-        art(g, hot ? "pbfire" : vehicle, 410, baseline, wide ? 86 : 45);
+        if (!soup) art(g, hot ? "pbfire" : vehicle, 410, baseline, wide ? 86 : 45);
+        else {
+          // Keep the pot inside the till. The ice purchase begins at 514.
+          const lip = baseline + (wide ? 2 : 5);
+          plinth(g, 379, lip, 62, wide ? 24 : 14, soup === 3 ? 6 : 0, 7);
+          for (let i = 0; i < soup; i++) token(g, 8, 393 + i * 17, lip - (wide ? 18 : 10), wide ? 32 : 24);
+        }
         txt(g, "×" + (hot ? 2 : 1) * (chain >= 4 ? 2 : 1) * (level >= 7 && chain >= 2 ? 2 : 1), 481, baseline, { size: wide ? 40 : 28 });
         if (rebate > 0) {
           const u = rebate / (1.1 * ctx.speed);
@@ -2193,7 +2204,7 @@ export const bandejas: GameDef = mission({
           fill(g, "tray", a - 84, b - (wide ? 54 : 23), 168, 118);
           const w = wave.options[j];
           ctx.item(g, w, w.emoji ? "w2p" : "w2e", a, b - 8, 100, { box: 122 });
-          if (held < 0) art(g, "wagon", a, b + 58, 100, { wide: true });
+          if (held < 0 && !token(g,5,a,b+53,96)) art(g, "wagon", a, b + 58, 100, { wide: true });
         }
         for (let j = 0; j < order.length; j++) {
           if (active < 0 || held === j) continue;
@@ -2209,6 +2220,7 @@ export const bandejas: GameDef = mission({
           // Set the upper edge from the plate depth so goods sit ON the tray.
           const dish = level === 5 || level === 10;
           const lip = dish ? (wide ? 8 : 23) : wide ? -64 : -29;
+          plinth(g,px-105,py+lip+10,210,dish?40:106,dish?5:0,19);
           fill(g, dish ? "bigplate" : "tray", px - 103, py + lip, 206, dish ? 60 : 132);
           const w = wave.options[j];
           ctx.item(g, w, w.emoji ? "w2p" : "w2e", px, py, 127, { box: 169, hl: ctx.hintOn && j === active ? 1 : 0 });

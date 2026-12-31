@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { setPiece } from "./scenery";
 import { art, scene } from "./paint";
 import { artPic } from "../art";
@@ -139,7 +140,7 @@ export const burbujas: GameDef = mission({
     });
     function bub(g: CanvasRenderingContext2D, x: number, y: number, k: number, a = 1) {
       const ball = `ball${["red", "yellow", "blue", "green", "violet"][k % 5]}`;
-      if (art(g, ball, x, y, glass.wide ? 88 : 57, { alpha: a })) return; // sideways the rows lie half a ball apart, so round balls of this size just touch
+      if (token(g,[8,11,9,10,12][k%5],x,y,glass.wide?88:59,0,a)||art(g, ball, x, y, glass.wide ? 88 : 57, { alpha: a })) return; // sideways the rows lie half a ball apart, so round balls of this size just touch
       g.globalAlpha = a;
       g.drawImage(stamps[k], x - RAD, y - RAD, 72, 72);
       g.globalAlpha = 1;
@@ -447,6 +448,7 @@ export const burbujas: GameDef = mission({
         score += seen.size * (bank + 1) * 100;
         ctx.fx.burst(shot.x, shot.y, "#6effcb", 32);
         if (bank) {
+          if(charge)freeze=Math.max(freeze,Math.min(5,2+bank));
           ctx.extraCoins += bank;
           ctx.fx.burst(shot.x, shot.y, "#ffd369", 34);
         }
@@ -679,6 +681,7 @@ export const burbujas: GameDef = mission({
           if (seals) {
             for (let y = 246; y < cy(anchorRow) - 25; y += 28)
               ring(g, x, y, 14, "#ffc954", 6);
+            plinth(g,360-27*seals,256,54*seals,42,1,11);
             for (let j = 0; j < seals; j++) art(g, "e-anchor", 360 + 54 * (j - (seals - 1) / 2), 282, 53);
             for (let j = 0; j < 4; j++) ring(g, 300 + j * 40, 552, 11, j < misses ? "#ff513d" : "#ffe7a8", 6);
           }
@@ -718,7 +721,7 @@ export const burbujas: GameDef = mission({
         g.save();
         g.translate(360, 700 + recoil * 66);
         g.rotate(a + Math.PI / 2);
-        if (!art(g, "cannon", 0, 26, 176)) for (const side of [-1, 1]) {
+        if (!token(g,38,0,24,148) && !art(g, "cannon", 0, 26, 176)) for (const side of [-1, 1]) {
           g.fillStyle = "#102637";
           rr(g, side * 55 - 18, -54, 36, 99, 16);
           g.fill();

@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { across, more, stage } from "../stage";
 import { art, scene } from "./paint";
 import { navigate, reading } from "./listening";
@@ -172,6 +173,7 @@ export function skyline(c: GameCtx, radio = false) {
     }
     call = undefined;
     if (ok) ammo[chosen] += 3;
+    if(ok && streak>0 && cities[chosen]){refill(chosen,1);c.fx.burst(center(chosen),base,"#7affeb",12);}
     return ok ? chosen : -1;
   }
   function setup() {
@@ -548,8 +550,12 @@ export function skyline(c: GameCtx, radio = false) {
     for (const s of stars) {
       line(g, s.ox, s.oy, s.x, s.y, "#f18e684d", 4);
       line(g, s.x - s.vx * 0.21, s.y - s.vy * 0.21, s.x, s.y, "#ff9045", 9);
+      if(!s.smart)for(let i=1;i<7;i++){
+        const d=i*.17, y=s.y+d*s.vy;
+        if(y<644)oval(g,s.x+d*s.vx,y,3.6,3.6,"#ffdb97af");
+      }
       const angle = Math.atan2(s.vy, s.vx);
-      if (!art(g, threat, s.x, s.y, s.split ? 68 : 55, { wide: true,
+      if (!token(g,39,s.x,s.y,s.split?68:55,angle+clock) && !art(g, threat, s.x, s.y, s.split ? 68 : 55, { wide: true,
         rot: threat === "missile" ? angle : threat === "e-comet" ? angle - 2.36 : clock * 1.6 })) {
       oval(g, s.x, s.y, 15, 15, "#f85442");
       oval(g, s.x, s.y, 9, 9, "#fff6a3");
@@ -600,6 +606,7 @@ export function skyline(c: GameCtx, radio = false) {
     label(g, "× " + combo, 608, 187);
     for (let j = 0; j < 3; j++) {
       const x = center(j);
+      plinth(g,x-99,690,198,110,j===chosen?2:1,18);
       glass(g, x - 98, 691, 196, 114, j === chosen ? "#196676" : "#33345c");
       const w = call?.options[pads.indexOf(j)];
       if (w && call) c.item(g, w, call.mode, x - 24, 746, 94, { box: 98, hl: +(c.hintOn && call.target === w) });
@@ -609,7 +616,8 @@ export function skyline(c: GameCtx, radio = false) {
       label(g, ["×", "◆", "◆◆"][cities[j]], x + 59, 768, 26, cities[j] ? "#ffda78" : "#ff645c");
       line(g, x - 83, 694, x + 83, 694, colors[j], 5);
       if (!w) {
-        label(g, ["↔", "◎", "↕"][j], x - 24, 746, 52, colors[j]);
+        token(g,38,x-44,745,89);
+        label(g, ["↔", "◎", "↕"][j], x + 12, 746, 44, colors[j]);
       }
       if (dark[j]) art(g, "campfire", x + 61, 669, 43);
       if (w) {

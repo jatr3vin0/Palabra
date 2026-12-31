@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { stage } from "../stage";
 import { placed } from "../draw";
 import { art, fill, floor } from "./paint";
@@ -369,6 +370,7 @@ export function chase(c: GameCtx, radio = false) {
         to = h.from;
       for (const b of roads[h.a]) {
         if (b < 0 || b === h.from) continue;
+        if(fright>0 && Math.abs(b-h.a)===12)continue;
         const cost = fright ? -dist[b][a] : dist[b][target];
         if (cost < best) {
           best = cost;
@@ -551,14 +553,16 @@ export function chase(c: GameCtx, radio = false) {
     counts.fill(0);
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
-    slab(g, 31, 232, 658, 533, "#04132eb0", 24);
+    plinth(g,27,228,662,531,fright>0?3:1,20);
+    slab(g, 31, 232, 658, 533, "#07182bef", 24);
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
-        if (!fill(g, land[1], X(n) - 26, Y(n) - 23, 53, 48)) {
+        plinth(g,X(n)-25,Y(n)-21,50,37,1+level%5,8);
+        if (!fill(g, land[1], X(n) - 20, Y(n) - 18, 40, 29)) {
           slab(g, X(n) - 24, Y(n) - 21, 48, 42, "#437ee0", 10);
           slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
         }
-      } else if (stars.has(n)) { if (!art(g, "star", X(n), Y(n), 46 + 4 * Math.sin(c.t * 5))) label(g, "★", X(n), Y(n), 42, "#ffde61"); }
+      } else if (stars.has(n)) { if (!token(g,23,X(n),Y(n),46,.12*Math.sin(c.t*4)) && !art(g, "star", X(n), Y(n), 46 + 4 * Math.sin(c.t * 5))) label(g, "★", X(n), Y(n), 42, "#ffde61"); }
       else if (dots.has(n))
         oval(g, X(n), Y(n), quadrant(n) === safe ? 7 : 5, 5, quadrant(n) === safe ? "#6fffff" : "#ffeaba");
     }
@@ -573,7 +577,7 @@ export function chase(c: GameCtx, radio = false) {
         oval(g, X(n), Y(n), 7, 7, "white");
       }
     g.globalAlpha = 1;
-    for (const row of passages) for (const u of [18, 702]) label(g, "↔", u, Y(row * N), 28, "#75ebd8");
+    for (const row of passages) for (const u of [18, 702]) fright>0?token(g,54,u,Y(row*N),34):label(g, "↔", u, Y(row * N), 28, "#75ebd8");
     if (bonus > 0) art(g, appear === 1 ? "gemred" : "gemgreen", X(110), Y(110), 39);
     function render(n: number, prev: number, f: number) {
       g.save();

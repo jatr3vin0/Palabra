@@ -1,3 +1,4 @@
+import { curb, token } from "./relief";
 import { across, more, stage } from "../stage";
 import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
@@ -455,7 +456,7 @@ export function lagoon(c: GameCtx, radio = false) {
       } else if (!b.caught && b.age < 0.42) b.x += b.vx * dt;
       else {
         b.y = Math.max(247, b.y - dt * (b.caught ? 49 : b.moon ? 155 : 88));
-        b.x += dt * (wind * 42 + 21 * Math.sin(clock * 2 + b.y * 0.01));
+        b.x += dt * ((wave>0?Math.sign(b.x-wx)*92:0)+wind * 42 + 21 * Math.sin(clock * 2 + b.y * 0.01));
       }
       b.x = clamp(b.x, 40, 680);
       if (!b.caught) {
@@ -743,13 +744,13 @@ export function lagoon(c: GameCtx, radio = false) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
       let painted = true;
       for (let i = 0; i < parts; i++) if (!fill(g, platform, a.left + i * w - 1, a.y - 5, w + 2, stage.wide ? 56 : 40)) painted = false;
-      if (painted) continue;
+      if (painted) {curb(g,a.left,a.y,a.right-a.left,wave>0?3:5);continue;}
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
       slab(g, a.left, a.y, a.right - a.left, 8, deck);
       for (let x = a.left + 19; x < a.right - 12; x += 35) line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
     }
     for (const a of pearls) {
-      if (a.fruit !== undefined || art(g, pearl, a.x, a.y, 36)) continue;
+      if (a.fruit !== undefined || token(g,15,a.x,a.y,38)||art(g, pearl, a.x, a.y, 36)) continue;
       oval(g, a.x, a.y, 15, 15, "#f4a046");
       oval(g, a.x - 3, a.y - 4, 9, 9, "#fff5ae");
     }
@@ -810,6 +811,7 @@ export function lagoon(c: GameCtx, radio = false) {
       const r = b.caught ? 39 : 29;
       if (b.element !== undefined) text(g, ["♨", "≈", "ϟ"][b.element], b.x, b.y - 42, 30);
       if (hp) ring(g, b.x, b.y, r + 4, b.color ? "#42aaff" : "#ff4e5c");
+      token(g,b.moon?11:b.color?9:13,b.x,b.y,2.17*r,clock*.35,.55);
       const pic = art(g, "e-bubble", b.x, b.y, r * 2.15, { alpha: 0.92 });
       if (b.caught) art(g, swimmer, b.x, b.y, r * 1.38, { rot: Math.sin(clock * 4) * 0.28 });
       else if (b.moon) art(g, "star", b.x, b.y, 35);
@@ -873,7 +875,7 @@ export function lagoon(c: GameCtx, radio = false) {
     text(g, "◉ " + beasts.length, 441, 183);
     for (let i = 0; i < need(); i++) {
       const x = 605 + (i - (need() - 1) / 2) * 34;
-      if (i < charge) art(g, pearl, x, 183, 32);
+      if (i < charge) token(g,15,x,183,34)||art(g, pearl, x, 183, 32);
       else if (i < -charge) art(g, "r-crack", x, 183, 26);
       else ring(g, x, 183, 11, "#acdefe");
     }

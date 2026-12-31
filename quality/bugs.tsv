@@ -178,3 +178,7 @@ B240	W-36	A static radio could tell a slow phone it could render at full detail	
 B241	W-37	Every phase used the same interception and ordinary finger drift broke cover	worlds worlds-views	Move with hand jitter. Play all three encounters in each mission with delayed input. Check all combinations and render the opening interception both ways.
 B242	W-38	A moving dock could stop charging while a player kept steering at it	worlds	Check Aventura 15 with immediate and delayed input through all five sections at 20, 30 and 60 Hz.
 B243	W-39	Solving the guardian hid blind wins in five sports	worlds	Play the guardian correctly and sweep or tap one spot through the sport with six input patterns per mission.
+B244	Boards-1	An angled launcher could receive aspect correction twice and warp on a narrow screen	boards	Measure the final projected size of every visible model and play the ten levels at two frame rates.
+B245	Boards-2	A full game header could shrink the exit control to 26 pixels	boards	Check the actual button on every board in phone portrait and landscape with the live score.
+B246	Boards-3	Moving the paddle through another door could select it during a slow frame	boards	Play the ten Ladrillos boards with short and long frames and require a win without accidental answers.
+B247	Boards-4	A wrong order covered the market ice purchase with penalty markers	boards	Send the wrong goods repeatedly and verify the markers stay inside the till.

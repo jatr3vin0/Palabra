@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { across, more, stage } from "../stage";
 import { art, fill, scene, who } from "./paint";
 import { navigate, reading } from "./listening";
@@ -93,6 +94,7 @@ export function frost(c: GameCtx, radio = false) {
     shield = false,
     falls = 0;
   const stages = 5;
+  let splitReady=false;
   let chase:Foe|undefined, stop=0, combo=0, repairs=0;
   const finalCall=()=>round===stages && c.progress===c.goal-1;
   const emergency = () => finalCall() && foes.length===0;
@@ -152,6 +154,7 @@ export function frost(c: GameCtx, radio = false) {
       c.answer(ok, b.x, screenY(b.y - 55), w);
       stop=0.055;
       combo=ok ? combo+1 : 0;
+      splitReady=ok;
       if (ok) {
         run=post===lastPost ? run+1 : 1;
         lastPost=post;
@@ -237,7 +240,7 @@ export function frost(c: GameCtx, radio = false) {
     ride = potion = undefined;
     gate = false;
     duration = 0;
-    power = -1;
+    power = -1;splitReady=false;
     saves = 0;
   }
   setup();
@@ -267,6 +270,11 @@ export function frost(c: GameCtx, radio = false) {
     a.gone = true;
     launches++;
     rolls.push({ x: a.x, y: a.ice.y, dx: hero.dir * 504, dy: 0, life: 3.1, hits: 0, marked: a.mark });
+    if(splitReady){
+      splitReady=false;
+      rolls.push({x:a.x,y:a.ice.y,dx:-hero.dir*504,dy:0,life:2.2,hits:0,marked:false});
+      c.fx.burst(a.x,screenY(a.ice.y-36),"#8de9ff",14);
+    }
     loot.push({ x: a.x, y: a.ice.y - 36 });
     iceSound("roll", a.x, 0.6);
   }
@@ -622,6 +630,7 @@ export function frost(c: GameCtx, radio = false) {
     for (const a of ice) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
       let full=true;
+      plinth(g,a.left,a.y+20,a.right-a.left,22,5,15);
       for(let i=0;i<parts;i++) if(!fill(g,terrain,a.left+i*w-1,a.y-12,w+2,62)) full=false;
       if(full) continue;
       slab(g, a.left, a.y, a.right - a.left, 23, "#417ec3");
@@ -685,12 +694,13 @@ export function frost(c: GameCtx, radio = false) {
     for (const a of rolls) {
       const r = size(a);
       for (let j = 1; j <= 5; j++) oval(g, a.x - j * a.dx * 0.026, a.y - 10 - j * 2, 22 - j * 3, 11, "#c7f8ff88");
-      if (art(g, "snowball", a.x, a.y - r, r * 2.2, { rot: clock * 9 * Math.sign(a.dx || 1) })) continue;
+      if (token(g,47,a.x,a.y-r,r*2.22,clock*8*Math.sign(a.dx))||art(g, "snowball", a.x, a.y - r, r * 2.2, { rot: clock * 9 * Math.sign(a.dx || 1) })) continue;
       oval(g, a.x, a.y - r, r, r, "#bfe2ff");
       oval(g, a.x, a.y - r - 5, r - 6, r - 7, "white");
       line(g, a.x, a.y - 37, a.x + 26 * Math.cos(clock * 15), a.y - 37 + 26 * Math.sin(clock * 15), "#75c2f4", 9);
     }
-    for (const p of snow) if (!art(g, "snowball", p.x, p.y, 34, { rot: clock * 8 })) oval(g, p.x, p.y, 13, 13, "#fff");
+    if(splitReady)for(const dir of [-1,1])token(g,47,hero.x+dir*28,hero.y-81,31,dir*clock);
+    for (const p of snow) if (!token(g,47,p.x,p.y,34,clock*8) && !art(g, "snowball", p.x, p.y, 34, { rot: clock * 8 })) oval(g, p.x, p.y, 13, 13, "#fff");
     for (const p of shots) oval(g, p.x, p.y, 14, 14, "#ff9864");
     if (!retry) {
       g.save();

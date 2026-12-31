@@ -18,6 +18,8 @@ import gameArt from "./data/gameart.json";
 import { sharp, watchSpeed } from "./speed";
 import { stage } from "./stage";
 import { FX, isSide, shuffle, sided, type Look } from "./draw";
+import { boardMeter } from "./games/boardMeter";
+import { mounting } from "./games/relief";
 import { objectKind, type ObjectKind } from "./objects";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
@@ -162,6 +164,7 @@ export class Held<T> extends Set<T> {
 }
 
 export class Engine {
+  private meter=boardMeter();
   g: CanvasRenderingContext2D;
   scene: Scene | null = null;
   scale = 1;
@@ -282,6 +285,7 @@ export class Engine {
     on(window, "palabra:pause", interrupt);
     on(document, "visibilitychange", () => {
       interrupt();
+      if(this.meter && document.hidden)this.meter.tick(0,false,false);
       if (document.hidden) this.session?.flushWin();
     });
     on(window, "pagehide", () => this.session?.flushWin());
@@ -330,6 +334,7 @@ export class Engine {
     if (this.gate) this.cover(g, now);
   }
   setScene(sc: Scene | null): void {
+    this.meter?.reset();
     this.scene?.destroy?.();
     this.scene = sc;
     this.gate = sc && this.session ? { from: performance.now(), till: Date.now() + 7000, end: Date.now() + 30000, last: 0, frames: 0, most: 0, open: 0 } : null;
@@ -392,12 +397,15 @@ export class Engine {
       this.dpadHeld.seen(); this.keys.seen();
       this.session?.fx.update(dt);
       this.paint(now);
+      if(this.meter && this.session && mounting(this.session.def.id))
+        this.meter.tick(now,!wait&&!this.session.correcting,this.session.over);
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
     this.offs.push(watchSpeed(() => this.setScale(this.scale)));
   }
   stop(): void {
+    this.meter?.hide();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.offs.forEach((f) => f());
@@ -588,7 +596,7 @@ export class Session implements GameCtx {
     if (this.pack && !this.pack.forms.has(w.es)) w=this.pack.find(w.es);
     // A picture, or the meaning; never the Spanish word itself: that is the answer (29 Dec 2026: Deletrea showed the word to be spelled, Parejas the same word twice).
     if (mode === "w2p" || (mode === "w2e" && this.pack)) mode = w.emoji && !picFailed(w.emoji) && !this.boards.get(w)?.ink ? "w2p" : "w2e";
-    drawItem(g, w, mode, x, y, size, o, this.objectKind, this.t);
+    drawItem(g, w, mode, x, y, size, o, this.objectKind, this.t, mounting(this.def.id));
   }
   sfx(k: GameSound, o?: SoundOpts): void {
     this.noisy = this.t;
@@ -747,7 +755,7 @@ export class Session implements GameCtx {
       this.progress++;
       this.combo++;
       this.score += 10 + Math.min(this.combo, 10) * 2;
-      if (!this.def.exam) this.fx.burst(x, y, "#ffd93d", 18);
+      if (!this.def.exam) this.fx.burst(x, y, "#ffd93d", 18, !!mounting(this.def.id));
       // Early on the written word appears only now, after the child has matched the sound to the picture.
       const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
@@ -772,7 +780,7 @@ export class Session implements GameCtx {
       this.hooks.prompt(null);
       // Delay the next deal, never the level. There is no hidden question,
       // second world, clock rewind or input handoff when the break ends.
-      this.nextCall = this.t + 8.1 / pace();
+      this.nextCall = this.t + (mounting(this.def.id) ? 18 : 8.1 / pace());
     }
     this.pushHud();
   }

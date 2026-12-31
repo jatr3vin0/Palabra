@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { stage } from "../stage";
 import { art, fill, scene } from "./paint";
 import { clamp } from "../draw";
@@ -361,6 +362,7 @@ export function kitchen(c: GameCtx, radio = false) {
       return;
     }
     pepper--;
+    if(streak>=2){steam=0;shield=Math.max(shield,.9);}
 
     burst = 0.65;
     cue("shaker", px(player));
@@ -467,7 +469,7 @@ export function kitchen(c: GameCtx, radio = false) {
       a.rest = Math.max(0, a.rest - dt);
       a.stun -= dt;
       const r = distance(a);
-      if (burst > 0 && r < 142) a.stun = 3.2;
+      if (burst > 0 && r < (streak>=2?198:142)) a.stun = 3.2;
       if (a.stun > 0) continue;
       const leader = a === foes[0];
       const skates = leader && level === 6 && Math.floor(a.at / width) % 2 === 0;
@@ -559,6 +561,7 @@ export function kitchen(c: GameCtx, radio = false) {
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
       if (painted && [0, 1, 2].every((j) => fill(g, beam, 14 + j * 230, y - 6, 233, 44))) {
+        plinth(g,14,y,688,8,shift===1?3:6,6);
         for (const x of ladders[i] ?? []) fill(g, "ladder", X(x) - 25, y + 2, 50, pitch);
         continue;
       }
@@ -583,6 +586,7 @@ export function kitchen(c: GameCtx, radio = false) {
     }
     for (let j = 0; j < 3; j++) {
       const x = X(2 + 4 * j);
+      plinth(g,x-101,plateY+22,202,18,shift%2?3:6,14);
       if (fill(g, "bigplate", x - 104, plateY - 14, 208, 56)) continue;
       oval(g, x, plateY + 10, 98, 14, "#87a1cb");
       oval(g, x, plateY + 5, 98, 10, "#e3f8ff");
@@ -658,7 +662,7 @@ export function kitchen(c: GameCtx, radio = false) {
       }
       if (shield > 0) ring(g, x, y - 36, 45, "#80fff4");
       if (burst > 0) {
-        ring(g, x, y - 36, 142, "#ffdc76");
+        ring(g, x, y - 36, streak>=2?198:142, "#ffdc76");
         for (let i = 0; i < 35; i++)
           oval(g, x + Math.cos(i * 7) * i * 4, y - 36 + Math.sin(i * 7) * i * 4, 4, 4, "#ffe591");
       }
@@ -677,6 +681,7 @@ export function kitchen(c: GameCtx, radio = false) {
     for (const layer of layers) if (layer.row === base) plated++;
     art(g, "w-hamburguesa", 272, 182, 38);
     label(g, plated + " / " + layers.length, 356, 182);
+    token(g,49,424,182,46,streak>=2?time*5:0);
     label(g, "✦ " + pepper, 480, 182, 20);
     label(g, rush > 0 ? "⚡ " + Math.ceil(rush) : "↳ × " + combo, 601, 182);
     if (!call && !win) {

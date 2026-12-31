@@ -13,7 +13,13 @@ function fit(row: HTMLElement): void {
   row.style.setProperty("--fit", "1"); goal.style.flex = "0 0 auto"; // the goal plate normally takes what is left: now its own size counts
   const need = last.offsetLeft + last.offsetWidth - first.offsetLeft, have = row.clientWidth;
   goal.style.flex = "";
-  const k = have > 0 && need > have ? Math.max(0.5, have / need) : 1, now = k.toFixed(3);
+  // Leave a real 38px touch target even when armor and a long score
+  // squeeze the other plates. Only the surplus width can be shrunk.
+  const exit = parseFloat(getComputedStyle(row).getPropertyValue("--h1-exit")) || 0;
+  let k = have > 0 && need > have ? have / need : 1;
+  if (k * first.offsetWidth < exit && need > first.offsetWidth)
+    k = (have - exit) / (need - first.offsetWidth);
+  const now = Math.max(0.5, k).toFixed(3);
   row.style.setProperty("--fit", now === old ? old : now);
 }
 export function useFitRow(): (el: HTMLDivElement | null) => void {

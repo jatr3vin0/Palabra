@@ -3,6 +3,7 @@
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
 import { displayName } from "./labels";
+import { jewel, socket, type mounting } from "./games/relief";
 import { paintObject, type ObjectKind } from "./objects";
 import { drawBg } from "./art";
 import { count, paintHero, POSES, running, type HeroPose } from "./hero";
@@ -253,7 +254,7 @@ type ItemStyle = { hl?: number; alpha?: number; tint?: string; box?: number; bar
 export const rowCard = (row: readonly number[], highlight = false, box?: number): ItemStyle => ({ row, hl: +highlight, box });
 
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: ItemStyle = {}, kind?: ObjectKind, time = 0): void {
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: ItemStyle = {}, kind?: ObjectKind, time = 0, mount?: ReturnType<typeof mounting>): void {
   if (mode === "w2p" && (!w.emoji || !picWanted(w.emoji))) mode = "w2e"; // its picture is still on the way: its meaning, never an empty ball and never the answer itself
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
@@ -271,6 +272,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       if (q > 1.05) {
         g.translate(x,y); g.scale(1/q, 1); g.translate(-x,-y);
       }
+      if(mount)socket(g,mount,x,y,size,time);
       if (paintObject(g,w.emoji,kind,x,y,size,time,!!o.hl)) {
         notePlate(g,x,y,size*.82,size*.82,true,w.es,undefined,kind);
         g.restore();
@@ -378,10 +380,10 @@ type P = { x: number; y: number; vx: number; vy: number; life: number; max: numb
 export class FX {
   ps: P[] = [];
   pops: Array<{ x: number; y: number; t: string; c: string; life: number }> = [];
-  burst(x: number, y: number, c = "#ffd93d", n = 16): void {
+  burst(x: number, y: number, c = "#ffd93d", n = 16, reward = false): void {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.283, v = 90 + Math.random() * 260;
-      this.ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: 0, max: 0.6 + Math.random() * 0.5, c, s: 4 + Math.random() * 6, rot: 0, vr: 0, shape: 0 });
+      this.ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: 0, max: 0.6 + Math.random() * 0.5, c, s: 4 + Math.random() * 6, rot: 0, vr: 0, shape: reward && i < 2 ? 2 : 0 });
     }
   }
   confetti(W: number): void {
@@ -411,7 +413,8 @@ export class FX {
       g.translate(p.x, p.y);
       g.rotate(p.rot);
       g.fillStyle = p.c;
-      if (p.shape) g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      if (p.shape === 2) jewel(g, 14 + p.s, p.life);
+      else if (p.shape) g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
       else {
         g.beginPath();
         g.arc(0, 0, p.s * (1 - p.life / p.max * 0.5), 0, 6.283);

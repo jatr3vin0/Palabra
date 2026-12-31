@@ -184,6 +184,7 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
     : [{ l: 8, t: 6, r: w * 0.46, z: 0.84 * k }, { l: w * 0.46 + 8, t: 2, r: w - 8, z: 0.68 * k }];
   rows.forEach((r, i) => {
     const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
+    if (!i) set("exit", 38 / r.z, "px");
     set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
 }
@@ -284,8 +285,9 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body.testing:has(.pal-display) #toolbar{background:none;pointer-events:none;padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left))}
  body.testing:has(.pal-display) #toolbar button{pointer-events:auto;background:#07152780;color:#fff;border:1px solid #b6fcff54;border-radius:24px;font-size:13px;min-height:38px;padding:0 12px;text-shadow:0 1px 3px #00152a}
  body.testing:has(.pal-display) #playing{visibility:hidden}
- body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc((var(--h1-w) - var(--dock,0)*var(--h1-d))/var(--fit,1));transform:translateY(calc(27px*var(--h1-y)*(1 - var(--fit,1)))) scale(calc(var(--h1-x)*var(--fit,1)),calc(var(--h1-y)*var(--fit,1)));transform-origin:0 0}
+ body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;height:52px;width:calc((var(--h1-w) - var(--dock,0)*var(--h1-d))/var(--fit,1));transform:translateY(calc(27px*var(--h1-y)*(1 - var(--fit,1)))) scale(calc(var(--h1-x)*var(--fit,1)),calc(var(--h1-y)*var(--fit,1)));transform-origin:0 0}
  
+ body[data-screen=play] .pal-display button[aria-label="Salir"]{--target:calc(var(--h1-exit,0px)/var(--fit,1));width:max(70px,var(--target));height:max(50px,var(--target))}
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
  @media(orientation:portrait){
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:max(0px,calc(env(safe-area-inset-bottom) - env(safe-area-inset-top)))!important}

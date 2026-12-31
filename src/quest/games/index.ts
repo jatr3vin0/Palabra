@@ -1,3 +1,4 @@
+import { boards, loadCast } from "./relief";
 import { actionGames } from "./runs";
 import { withListening } from "./listening";
 import { flipper } from "./table";
@@ -34,6 +35,6 @@ export const GAMES: GameDef[] = [
   // Mission packs depend on array position. Append to preserve existing assignments.
   justa, piramide, excava, hamburguesa, pompas, arcoiris, nieve,
   selva, zona, misiles, bombas, buscaminas, adivina, crucigrama, flipper,
-].map(game => withListening({...game, action: actionGames.has(game.id)}));
+].map(game => withListening({...game, action: actionGames.has(game.id), make(c) { if (boards.has(game.id)) loadCast(); return game.make(c); }}));
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
 export { EXAM_GAMES };

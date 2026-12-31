@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 // Ladrillos de Palabras: break into Doubting Castle. Steer the rally at the named door; the ball
 // catches fire and brings the wall down above it. Then break Giant Despair's lock and free the pilgrims.
 import { chosen, navigate } from "./listening";
@@ -46,6 +47,7 @@ export function masonry(c: GameCtx) {
     zone = Math.min(4, Math.floor((level - 1) / 2)),
     look = LOOK[zone],
     bits = debris();
+  let ledge=0, ledgeX=0;
   const [land, tower, masonry, keeper, missile] = [
     ["g1", "keep", "brick", "guardia", "ironball"],
     ["r28", "r-windmill", "crate", "r-crow", "ballgreen"],
@@ -260,6 +262,10 @@ export function masonry(c: GameCtx) {
     shut = { i, age: 0, ok };
     if (ok) {
       streak++;
+      if(streak%3===0){
+        ledgeX=Math.max(95,Math.min(625,p.x)); ledge=t+4.5;
+        for(const q of bricks) if(!q.fall && Math.abs(q.x-ledgeX)<78)q.fall=.001+Math.abs(q.y-420)*.0007;
+      }
       if (finalShot) {
         free = .001;
         drops.length = extras.length = 0;
@@ -391,6 +397,10 @@ export function masonry(c: GameCtx) {
       }
       // Use the same intersection as landing() and the projected aim dots.
       // Even a few pixels of integration past the beam can turn a save into an answer.
+      if(t<ledge && c.cruising && ball.vy>0 && ball.y>=680 && ball.y-ball.vy*dt/steps<680 && Math.abs(ball.x-ledgeX)<88){
+        ball.vy=-Math.abs(ball.vy);ball.y=679;ledge=0;fire=Math.max(fire,2);
+        c.fx.burst(ball.x,680,"#ffdb66",12);
+      }
       if (ball.vy > 0 && ball.y >= py - 28 && ball.y - ball.vy * dt / steps < py - 28) {
         const contact = mirror(ball.x - (ball.y - py + 28) * ball.vx / ball.vy);
         if (Math.abs(contact - x) < half() + r) ball.x = contact;
@@ -483,13 +493,18 @@ export function masonry(c: GameCtx) {
     if (key) goto = x + key * 850 * dt;
     // The beam may slide partly off the board, so a ball in the corner can still be sent anywhere.
     goto = clamp(goto, -30, 750);
-    x += clamp(goto - x, -dt * 1700, dt * 1700);
+    const travel = clamp(goto - x, -dt * 1700, dt * 1700);
+    x += travel;
     if (call && wait <= 0 && b.vy > 0) {
       const l = landing();
       const off = l ? (l.x - x) / half() : 2;
       const at = l && Math.abs(off) > neutral && Math.abs(off) < scoringFace ? lockOn(off * reach, l.x, l.time) : -1;
-      if (at !== lined) { lined = at; focus = 0; }
-      focus += dt;
+      // A long frame can cross a second doorway on the way to the
+      // intended shot. Only credit time actually settled on this line.
+      if (at !== lined || Math.abs(travel) > Math.max(8, 220 * dt)) {
+        lined = at;
+        focus = 0;
+      } else focus += dt;
     } else { lined = -1; focus = 0; }
     const dot = trail.length < 12 ? {x:0,y:0} : trail.pop()!;
     dot.x = b.x; dot.y = b.y;
@@ -638,12 +653,16 @@ export function masonry(c: GameCtx) {
       const f = Math.max(0, q.fall - 0.25),
         y = q.y + f * f * 900,
         shakeX = q.fall && q.fall < 0.3 ? Math.sin(t * 80) * 3 : 0;
-      slab(g, q.x - 37 + shakeX, y - 18, 74, 36, "#00000055", 5);
-      if (!stones(g, q.fall ? "brickcrack" : masonry, q.x - 39 + shakeX, y - 20, 78, 40, { rot: q.fall ? f * (q.hue - 1) * 1.4 : 0 })) {
-        slab(g, q.x - 36 + shakeX, y - 18, 72, 33, q.fall && fire > 0 ? "#ff9a4a" : look.brick[q.hue], 5);
-        line(g, q.x - 28 + shakeX, y - 12, q.x + 28 + shakeX, y - 12, "#ffffff55", 3);
-      } else if (q.hue !== 1 && !q.fall) slab(g, q.x - 37, y - 18, 74, 36, q.hue ? "#ffffff1c" : "#3a1e1222", 5);
+      const scale = 1 - f * .96;
+      plinth(g, q.x - 36*scale + shakeX, y - 17*scale, 72*scale, 30*scale, (level + q.hue) % 7, 7, f*7);
+      if (!f && q.hue === 1) {
+        g.save();
+        g.globalAlpha *= .32;
+        stones(g, q.fall ? "brickcrack" : masonry, q.x - 36 + shakeX, y - 17, 72, 30);
+        g.restore();
+      }
     }
+    if(t<ledge && c.cruising)plinth(g,ledgeX-86,692,172,14,3,9);
     if (painted) light(g, zone, 0.18); // wall, keep and giant stand in the same light as the land
     // doors
     const shown = call;
@@ -735,7 +754,7 @@ export function masonry(c: GameCtx) {
     for (const e of extras) if (!art(g, "ironball", e.x, e.y, 27)) oval(g, e.x, e.y, 12, 12, "#bfe9ff");
     if (!free) {
       if (fire > 0) oval(g, b.x, b.y, 26, 26, "#ff7a2a88");
-      if (!art(g, fire > 0 ? "pbfire" : missile, b.x, b.y, fire > 0 ? 58 : r * 2.5)) {
+      if (!token(g,fire>0?39:15,b.x,b.y,fire>0?55:r*2.6,t*3) && !art(g, fire > 0 ? "pbfire" : missile, b.x, b.y, fire > 0 ? 58 : r * 2.5)) {
         oval(g, b.x, b.y + 2, r + 2, r + 2, "#2a1420");
         oval(g, b.x, b.y, r, r, fire > 0 ? "#ffd23c" : "#e9eef6");
         oval(g, b.x - 4, b.y - 5, 5, 5, "#ffffff");

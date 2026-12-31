@@ -46,6 +46,7 @@
    "second-runner"
   ],
   "full": [
+   "boards",
    "worlds-flight",
    "worlds-hold",
    "worlds-views",
@@ -430,11 +431,6 @@
   ]
  },
  "cases": {
-  "worlds": 270,
-  "worlds-views": 270,
-  "worlds-hold": 1,
-  "worlds-people": 8,
-  "worlds-flight": 1,
   "after-the-end": 3,
   "ahead-complete": 41,
   "all-pictures": 3938,
@@ -449,6 +445,7 @@
   "backpack-watch": 10,
   "bank": 5,
   "blanked": 1,
+  "boards": 240,
   "campfire-1": 13,
   "campfire-20": 13,
   "campfire-40": 13,
@@ -851,7 +848,12 @@
   "wild-fingers": 4,
   "wire-retry": 3,
   "word-check": 430,
-  "words": 5000
+  "words": 5000,
+  "worlds": 270,
+  "worlds-flight": 1,
+  "worlds-hold": 1,
+  "worlds-people": 8,
+  "worlds-views": 270
  },
  "seconds": {
   "after-the-end": 2,
@@ -868,6 +870,7 @@
   "backpack-watch": 278,
   "bank": 1,
   "blanked": 264,
+  "boards": 30,
   "campfire-1": 27,
   "campfire-20": 48,
   "campfire-40": 21,

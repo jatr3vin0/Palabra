@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { vista, closeWalker } from "./distance";
 import { across, more, stage } from "../stage";
 import { art, floor } from "./paint";
@@ -67,6 +68,7 @@ export function mine(c: GameCtx, radio = false) {
   const zone = Math.min(9, level - 1);
   const terrain = ["earth","desert","meadow","brick","cave","snow","wood","metal","dungeon","lava"][zone];
   const local = ["digger1","crab","e-beetle","bat","giant1","dragonblue","digger2","giant3","horned1","dragonred"][zone];
+  const oreAt=(n:number)=>(Math.floor(n/(W*3))+zone)%3;
   const shaft = vista(["mine","desert","ruins","site","cave","snow","waterworks","station","castle","volcano"][zone], "lamp", "crystal");
   const ore = ["gemgreen","rock","mushroom","brick","crystal","icerock","ropevine","e-rails","gemblue","redrock"][zone];
   const full = c.lives;
@@ -338,7 +340,9 @@ export function mine(c: GameCtx, radio = false) {
     if (blocked(n)) return;
     prev = pos;
     pos = n;
-    stride = walking = ground[n] ? 0.16 : carrying ? 0.49 : drill > 0 ? 0.115 : 0.245;
+    const ore=oreAt(n);
+    stride = walking = ground[n] ? 0.16 : carrying ? 0.49 : drill > 0 ? 0.115 : [0.2,0.245,0.29][ore];
+    if(!ground[n] && ore===2){c.fx.burst(X(n),Y(n),"#75eeff",9);if(helmet)drill=Math.min(9,drill+.32);}
     if (prev === bridge) {
       ground[prev] = 0;
       bridge = -1;
@@ -677,6 +681,11 @@ export function mine(c: GameCtx, radio = false) {
         line(g, u, v, u - 2, v - 10, "#ffe47d", 4);
       }
     }
+    for(let i=0;i<ground.length;i++)if(!ground[i]){
+      const ore=oreAt(i);
+      plinth(g,X(i)-S*.46,Y(i)-27,S*.92,47,[0,1,4][ore],10);
+      if(ore===2&&(i+zone)%3===0)token(g,46,X(i),Y(i),32,.42);
+    }
     for (const size of [70, 58])
       for (let j = 0; j < ground.length; j++)
         if (ground[j]) {
@@ -722,7 +731,7 @@ export function mine(c: GameCtx, radio = false) {
     for (const a of rocks) {
       const x = X(a.pos) + (a.warn ? Math.sin(time * 39) * 6 : 0),
         y = Y(a.pos) + (a.fall * 61) / S;
-      if (!art(g, "boulder", x, y, 74)) {
+      if (!token(g,39,x,y,75) && !art(g, "boulder", x, y, 74)) {
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");

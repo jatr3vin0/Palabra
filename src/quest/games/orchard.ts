@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 // CONTRACT fixed: [nearO, fastO, hotO] swappable: [orchard pickups]
 import { placed } from "../draw";
 import { vista } from "./distance";
@@ -52,7 +53,7 @@ export function orchard(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const body: number[] = [],
     turns: number[] = [],
-    rocks = new Set<number>();
+    rocks = new Set<number>(), bridges=new Set<number>();
   let zone = 1,
     heading = 3,
     elapsed = 0,
@@ -187,6 +188,11 @@ export function orchard(c: GameCtx, radio = false) {
         c.sfx("warp");
         c.fx.confetti(720);
       }
+      if(body.length>4 || eaten%3===0){
+        const distance=(i:number)=>Math.abs(X(n)-X(i))+Math.abs(Y(n)-Y(i));
+        const nearest=[...rocks].sort((a,b)=>distance(a)-distance(b))[0];
+        if(nearest!==undefined){rocks.delete(nearest);bridges.add(nearest);c.fx.burst(X(nearest),Y(nearest),"#ffe883",14)}
+      }
       if (body.length > 4) body.length = Math.max(4,body.length-4);
       bank = Math.min(3, bank + 2);
       c.fx.burst(X(n), Y(n), "#79fff3", 30);
@@ -259,7 +265,7 @@ export function orchard(c: GameCtx, radio = false) {
     spots = [];
     extra = slow = rest = 0;
     call = undefined;
-    rocks.clear();
+    rocks.clear();bridges.clear();
     egg = chili = -1;
     heat = 0;
     rival.length = 0;
@@ -576,6 +582,8 @@ export function orchard(c: GameCtx, radio = false) {
       g.globalAlpha = painted ? 0.1 : (row(i) + i) % 2 ? 0.85 : 0.61;
       g.fillRect(x - 28, y - 24, 56, 48);
       g.globalAlpha = 1;
+      if(bridges.has(i))plinth(g,x-26,y-16,52,28,3,6);
+      if(rocks.has(i))plinth(g,x-25,y-18,50,36,2,10);
       if (rocks.has(i) && !art(g, obstacle, x, y + 24, 56, { at: 1 })) {
         slab(g, x - 27, y - 26, 54, 54, "#263339", 8);
         slab(g, x - 26, y - 22, 52, 39, "#748384", 8);
@@ -604,7 +612,7 @@ export function orchard(c: GameCtx, radio = false) {
     if (!call && exit < 0) {
       if (eaten >= quota() && c.progress >= threshold()) {
         art(g,"doorgold",x,y,52);
-      } else if (!art(g, "apple", x, y - 2, zone === 2 && fresh > 14 ? 34 : 50)) {
+      } else if (!token(g,16,x,y-2,zone===2&&fresh>14?38:55) && !art(g, "apple", x, y - 2, zone === 2 && fresh > 14 ? 34 : 50)) {
         oval(g, x, y + 4, zone === 2 && fresh > 14 ? 13 : 21, zone === 2 && fresh > 14 ? 13 : 20, "#ff525a");
         oval(g, x - 7, y - 3, 5, 7, "#ffbfa4");
         oval(g, x + 8, y - 18, 11, 5, "#ace66d");
@@ -630,8 +638,11 @@ export function orchard(c: GameCtx, radio = false) {
       const skin = hasArt("snakebody");
       if (b !== undefined && distance(a, b) === 1) line(g, x, y, X(b), Y(b), skin && !dead && (i || (!slow && !extra)) ? "#2f9a3c" : col, skin ? 26 : 32);
       if (skin) {
-        if (i || dead) art(g, "snakebody", x, y, 42 - (i > body.length - 4 ? (4 - body.length + i) * 5 : 0), { alpha: dead ? 0.75 : 1 });
-        if (!i) { if (slow || extra) ring(g, x, y, 28, col); art(g, "snakehead", x, y, 68, { rot: [Math.PI, -Math.PI / 2, Math.PI / 2, 0][heading], flip: false }); if (ride > 0 || bank) ring(g, x, y, 29, "#79fcff"); continue; }
+        if ((i || dead) && !token(g,bridges.has(a)?11:18,x,y,47,0,dead?.7:1)) art(g, "snakebody", x, y, 42 - (i > body.length - 4 ? (4 - body.length + i) * 5 : 0), { alpha: dead ? 0.75 : 1 });
+        if (!i) { if (slow || extra) ring(g, x, y, 28, col); if (token(g, 17, x, y, 63, [-.28, 0, 0, .28][heading])) {
+            const dx = [-1, 0, 0, 1][heading], dy = [0, -1, 1, 0][heading];
+            for (const s of [-1, 1]) line(g, x+dx*32, y+dy*32, x+dx*26+s*dy*7, y+dy*26+s*dx*7, "#fff8a3", 4);
+          } else art(g, "snakehead", x, y, 68, { rot: [Math.PI, -Math.PI / 2, Math.PI / 2, 0][heading], flip: false }); if (ride > 0 || bank) ring(g, x, y, 29, "#79fcff"); continue; }
       } else {
       oval(g, x, y, i ? 20 : 25, i ? 20 : 25, col);
       oval(g, x - 6, y - 8, 9, 5, "#ffffff50");

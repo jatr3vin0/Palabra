@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocket = false, mazeRoute, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false, inspectObjects = false }) {
+async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane = 1, floor, sameSocket = false, mazeRoute, realtime = false, replay = false, fresh = false, lesson = false, captureMiss = false, captureRun = false, inspectObjects = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -77,9 +77,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
   });
   function button(index) {
     pad.buttons[index].pressed = true;
-    engine.pollPad(1 / 60);
+    engine.pollPad(stepSeconds);
     pad.buttons[index].pressed = false;
-    engine.pollPad(1 / 60);
+    engine.pollPad(stepSeconds);
   }
   const dir = (d) => button({ up: 12, down: 13, left: 14, right: 15 }[d]);
   const pool = window.packs?.[pack];
@@ -361,7 +361,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
           c.advanceCorrection(.4);
           return {expected, penalties};
         }
-        c.advanceCorrection(1/60);
+        c.advanceCorrection(stepSeconds);
         continue;
       }
       if (scene.runDraw || scene !== c.scene) throw Error("World swapped during level");
@@ -376,7 +376,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
           interval = c.t;
         }
         if (captureRun && c.t - interval >= 3) { draw(); return {free:c.t - interval}; }
-        if (!realtime) playTime += 1/60;
+        if (!realtime) playTime += stepSeconds;
       } else protectedState = undefined;
       // A separate pointer test takes over at the first announcement.
       if (test === "approach" && rounds > 0) {
@@ -415,7 +415,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         }
         if (controller) {
           pad.buttons[0].pressed = act;
-          engine.pollPad(1 / 60);
+          engine.pollPad(stepSeconds);
         } else if (act) scene.act();
         if (act || ax || ay) actions++;
       }
@@ -628,8 +628,9 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
           const dest = state.boss ? 0 : state.want >= 0 && !blind ? pick() : -1;
           const aim = blind ? state.landing.x : state.steer(dest >= 0 && state.shuttered[dest] ? -1 : dest);
           const off = Math.abs(state.x - aim);
-          // Three quick key steps a frame when far away: about the speed of a thumb.
-          for (let k = off > 60 ? 3 : off > 4 ? 1 : 0; k > 0; k--) input(aim > state.x ? "right" : "left");
+          // Match the same thumb speed at 24 and 60 Hz. Each step is eight units.
+          const steps = Math.min(Math.round(off / 8), Math.round(180 * stepSeconds));
+          for (let k = off > 60 ? steps : off > 4 ? 1 : 0; k > 0; k--) input(aim > state.x ? "right" : "left");
         }
       } else if (id === "buscaminas") {
         if (!state.retry && !state.clear && !state.read) {
@@ -742,7 +743,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
         const ay = Math.abs(v) > 9 ? Math.sign(v) : 0;
         if (controller) {
           pad.axes = [ax, ay];
-          engine.pollPad(1 / 60);
+          engine.pollPad(stepSeconds);
         } else {
           engine.dpadHeld.clear();
           if (ax) engine.dpadHeld.add(ax > 0 ? "right" : "left");
@@ -1154,7 +1155,7 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
             engine.dpadHeld.add(d);
           } else engine.dpadHeld.delete(d);
         }
-        if (controller) engine.pollPad(1 / 60);
+        if (controller) engine.pollPad(stepSeconds);
         actions++;
       } else if (id === "zona") {
         const { plane, dest, signal, relays, drift, guard, scroll, cycle } = state;
@@ -1247,13 +1248,13 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       }
       if (realtime) await new Promise(requestAnimationFrame);
       else {
-        c.tick(1 / 60);
-        scene.update(1 / 60); engine.dpadHeld.seen(); engine.keys.seen();
-        c.fx.update(1 / 60);
-        if (window.family?.step(c)) return { left: true, progress: c.progress, goal: c.goal, seconds: Math.round(frames / 60) };
+        c.tick(stepSeconds);
+        scene.update(stepSeconds); engine.dpadHeld.seen(); engine.keys.seen();
+        c.fx.update(stepSeconds);
+        if (window.family?.step(c)) return { left: true, progress: c.progress, goal: c.goal, seconds: Math.round(frames * stepSeconds) };
       }
     }
-    if (window.family) return { win: c.endWin === true, ended: c.over, progress: c.progress, goal: c.goal, right: c.correct, wrong: c.wrong, rounds, seconds: Math.round(frames / 60), ...(!c.over && { state: JSON.stringify(debug()).slice(0, 900) }) };
+    if (window.family) return { win: c.endWin === true, ended: c.over, progress: c.progress, goal: c.goal, right: c.correct, wrong: c.wrong, rounds, seconds: Math.round(frames * stepSeconds), ...(!c.over && { state: JSON.stringify(debug()).slice(0, 900) }) };
     if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");
@@ -1298,14 +1299,14 @@ async function play({ profile, id, level, test, pack, lane = 1, floor, sameSocke
       longestPlay: +longestPlay.toFixed(2),
       qpm: +(60 * rounds / (c.t)).toFixed(2),
       evidence,
-      seconds: Math.round(realtime ? c.t : frames / 60),
+      seconds: Math.round(realtime ? c.t : frames * stepSeconds),
       ...(!pass && { state: debug() }),
     };
   } finally {
     engine.dpadHeld.clear();
     pad.axes = [0, 0];
     for (const b of pad.buttons) b.pressed = false;
-    engine.pollPad(1 / 60);
+    engine.pollPad(stepSeconds);
     proto.round = round;
   }
 }

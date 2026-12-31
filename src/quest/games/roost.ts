@@ -1,3 +1,4 @@
+import { curb, token } from "./relief";
 import { across, first, stage } from "../stage";
 import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
@@ -153,7 +154,7 @@ export function roost(c: GameCtx, radio = false) {
     hold = 0,
     ready = 0,
     respawn = 0,
-    shield = 1,
+    helper=false,shield = 1,
     won = 0,
     hatched = 0,
     collected = 0,
@@ -236,6 +237,7 @@ export function roost(c: GameCtx, radio = false) {
     const ok = wind.options[i] === wind.target;
     c.answer(ok, nest(i), nestY);
     if (ok) {
+      if(c.combo>=2)helper=true;
       if (c.progress === c.goal) lastDive = .94;
       // A clean crosswind from another thermal can cool a burned nest.
       if (scorched.some(Boolean) && !scorched[i]) breeze = true;
@@ -348,6 +350,7 @@ export function roost(c: GameCtx, radio = false) {
     hero.safe = 1.6;
     hero.vy = -335;
     hero.vx *= -0.5;
+    if(helper){helper=false;hero.safe=2;effect(c,"guard",hero.x,hero.y);c.sfx("power");return;}
     if (shield > 0) {
       shield--;
       effect(c, "guard", hero.x, hero.y);
@@ -724,7 +727,7 @@ export function roost(c: GameCtx, radio = false) {
       if (spring && b.home === 105) art(g, "r-springbox", b.x, b.y - 22, 50);
       if (b.end && b.end - age < 2.3) ring(g, b.x, b.y, 32, "#ff593f", 1 - (b.end - age) / 2.3);
       const X = b.x - b.w / 2;
-      if (fill(g, b.wood && !ice ? "platwood" : stone, X, b.y - 5, b.w, 50)) continue;
+      if (fill(g, b.wood && !ice ? "platwood" : stone, X, b.y - 5, b.w, 50)) {curb(g,X,b.y,b.w,b.wood?0:5);continue;}
       slab(g, X + 12, b.y, b.w - 24, 42, "#302147", 16);
       slab(g, X, b.y, b.w, 24, "#523659", 7);
       slab(g, X, b.y, b.w, 9, b.wood ? "#affeef" : "#fac579", 5);
@@ -750,13 +753,14 @@ export function roost(c: GameCtx, radio = false) {
     for (const e of eggs) {
       if (hunt === e) ring(g, e.x, e.y, 50, "#65fcd5");
       if (e.order) say(g, String(e.order), e.x, e.y - 50, 30);
-      if (!art(g, "eggsteel", e.x, e.y, 66)) {
+      if (!token(g,22,e.x,e.y,73) && !art(g, "eggsteel", e.x, e.y, 66)) {
       oval(g, e.x, e.y, 22, 31, "#fff3c6");
       oval(g, e.x - 5, e.y, 6, 8, "#dda34c");
       }
       ring(g, e.x, e.y, 35, "#ff8e67", 1 - e.age / (8 - level * 0.24));
     }
     if (respawn <= 0) {
+      if(helper)token(g,35,hero.x+57*Math.cos(time*4),hero.y-66+23*Math.sin(time*4),61);
       if (shield || hero.safe > 0) ring(g, hero.x, hero.y - 23, 61, hero.safe > 0 ? "#fffff5" : "#74ffed88");
       if (launch > 0 || swoop > 0 || power > 0) {
         for (let k = 1; k < 8; k++)

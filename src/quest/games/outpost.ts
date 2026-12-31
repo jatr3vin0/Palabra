@@ -1,5 +1,6 @@
+import { plinth, token } from "./relief";
 import { across, more, stage } from "../stage";
-import { art, scene, fill } from "./paint";
+import { art, scene } from "./paint";
 import { padStart } from "./padStart";
 import { threeStations } from "./listening";
 import { onSurge } from "./surge";
@@ -22,7 +23,7 @@ export const invasores: GameDef = {
   make: (c) => padStart(c, "invasores", outpost(c, true)),
 };
 type Drone = { col: number; row: number; shell: boolean };
-type Block = Pt & { live: boolean; id: number };
+type Block = Pt & { armor?:number;live: boolean; id: number };
 function text(g: G, t: string, x: number, y: number, size = 27, col = "#fff9ce") {
   g.fillStyle = col;
   g.font = "900 " + size + "px system-ui";
@@ -190,7 +191,7 @@ export function outpost(c: GameCtx, radio = false) {
       c.fx.burst(depot(place), 790 - row * 66, ok ? "#6cfff1" : "#ff5528", ok ? 23 + c.combo * 2 : 37);
     c.setPrompt({ say: "", sub: ok ? "⚡" : "✕" });
     if (ok) {
-      for (const b of cover) if (b.id === place) b.live = true;
+      for (const b of cover) if (b.id === place) {b.live=true;b.armor=1+(place+level)%2;}
       shield = 4.6;
       score += 300;
 
@@ -315,7 +316,7 @@ export function outpost(c: GameCtx, radio = false) {
   function chip(p: Pt) {
     for (const b of cover)
       if (b.live && Math.abs(b.x - p.x) < 13 && Math.abs(b.y - p.y) < 14) {
-        b.live = false;
+        if(b.armor) b.armor--;else b.live = false;
         chips++;
         cue("brick", b.x, 0.35);
         c.fx.burst(b.x, b.y, "#61e6bf", 4);
@@ -754,7 +755,7 @@ export function outpost(c: GameCtx, radio = false) {
         }
         const wing = raider && (a.row === 2 || (wave === 3 && a.row === 0));
         const skin = wing ? raider : `alien${a.row + 1}${Math.floor(clock * 2 + a.col * 0.5) & 1 ? "a" : "b"}`;
-        if (art(g, skin, u, v, a.row === 2 ? 58 : 66, { rot: wing || drop > 380 ? beat * 0.012 : 0 })) {
+        if ((a.row===2&&token(g,level%2?27:30,u,v,64,beat*.05))||art(g, skin, u, v, a.row === 2 ? 58 : 66, { rot: wing || drop > 380 ? beat * 0.012 : 0 })) {
           if (pauses[a.col]) ring(g, u, v, 38, "#98ffff");
           continue;
         }
@@ -773,8 +774,7 @@ export function outpost(c: GameCtx, radio = false) {
         if (pauses[a.col]) ring(g, u, v, 38, "#98ffff");
       }
     for (const a of cover)
-      if (a.live && !fill(g, "stoneblock", a.x - 11, a.y - 11, 22, 22))
-        slab(g, a.x - 10, a.y - 10, 20, 20, "#67dcb7", 4);
+      if(a.live)plinth(g,a.x-10,a.y-10,20,17,a.armor===2?3:a.armor?5:2,4);
     if (lens >= 0 && charge && !collapse) {
       const b = depot(lens);
       ring(g, b, 755, 42 + impact * 25, light);
@@ -828,7 +828,7 @@ export function outpost(c: GameCtx, radio = false) {
 
     line(g, stage.l + 12, 840, stage.r - 12, 840, "#f5608144", 3);
     if (shield) ring(g, x, 887, 56, "#93fff2");
-    if (!art(g, "shiphero", x, 886, 116)) {
+    if (!token(g,[24,25,26,28,31][(level-1)%5],x,886,118) && !art(g, "shiphero", x, 886, 116)) {
       slab(g, x - 13, 849, 26, 71, "#e9faff", 13);
       oval(g, x, 890, 10, 18, "#4f59bc");
     }

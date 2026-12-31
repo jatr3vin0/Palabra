@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { chosen, navigate } from "./listening";
 import { stage } from "../stage";
 import { art, post, scene } from "./paint";
@@ -50,7 +51,7 @@ export function glide(c: GameCtx, radio = false) {
     ["#0c0b39", "#ad69df", "#502a8c", "#72fcda"],
   ][region];
   let flock = 0,
-    glideGate = -1,
+    wake=-1,glideGate = -1,
     flash = 0,
     trailTime = 0,
     queued = false,
@@ -160,7 +161,7 @@ export function glide(c: GameCtx, radio = false) {
     }
     const lane = y < gate.y - gap / 2 ? 0 : y > gate.y + gap / 2 ? 2 : 1;
     const ok = call.options[lane] === call.target;
-    if (target && ok) glideGate = passed;
+    if (target && ok) {glideGate = passed;wake=passed+3;}
     c.answer(ok, X / axes(c).wide, y);
     recoil = 0.06;
     c.fx.burst(X / axes(c).wide, y, ok ? "#ffd950" : "#ff4814", ok ? 33 + 3 * c.combo : 67);
@@ -337,7 +338,7 @@ export function glide(c: GameCtx, radio = false) {
           c.sfx("wind", { vol: 0.44 });
           gustAt = passed;
         }
-        v += dt * gust(passed) * 155 * c.calm;
+        v += dt * gust(passed) * (passed<wake?78:155) * c.calm;
       }
       if (!call && dx < 260 && warning !== passed) {
         warning = passed;
@@ -447,8 +448,13 @@ export function glide(c: GameCtx, radio = false) {
       const a = gates[i],
         x = X + a.x - z,
         col = (i + 1) % 12 === 0 ? "#ffcf67" : "#7ee0d5";
+      if(i<wake && i+1<total){
+        const next=gates[i+1];
+        for(let k=1;k<8;k++)oval(g,x+(next.x-a.x)*k/8,a.y+(next.y-a.y)*k/8,5,5,"#fff6b3ce");
+      }
       for (const j of [-1, 1]) {
         const v = a.y + j * radius(i);
+        if(j===1 && i%3===0)token(g,48,x,v-48,69,0,.79);
         if (j === 1) {
           if (ringGate(i) && i !== ringed) {
             ring(g, x, a.y, 47 + 4 * Math.sin(now * 6), trim);
@@ -474,6 +480,7 @@ export function glide(c: GameCtx, radio = false) {
 
         }
         if (post(g, region >= 2 ? "column" : "pipeup", x, v, region >= 2 ? 96 : 88, j === 1 ? 1000 - v : v - stage.t + 10, { down: j < 0, cap: region >= 2 ? 0.27 : 0.52 })) {
+          plinth(g,x-49,v-(j===1?0:26),98,20,fire(i)?6:shutter(i)?4:region%2?2:5,6);
           if (fire(i)) art(g, "campfire", x, v + j * 38, 76 + 10 * Math.sin(air * 3 * c.calm + i), { rot: j < 0 ? Math.PI : 0 });
           else if (shutter(i)) art(g, "snowball", x, v + j * 36, 70, { rot: now });
           else if ((i + 1) % 12 === 0) ring(g, x, v + j * 40, 20, col);

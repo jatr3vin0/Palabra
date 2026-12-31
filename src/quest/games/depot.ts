@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { vista } from "./distance";
 import { stage } from "../stage";
 import { placed } from "../draw";
@@ -99,7 +100,7 @@ export function depot(c: GameCtx, radio = false) {
     stuck = false,
     clear = 0,
     off = 0,
-    clock = 0,
+    raised=-1,clock = 0,
     pace = 0,
     last = 0;
   let stood = -1, // the hero: where he stands, which way he went, did he push, when
@@ -288,7 +289,7 @@ export function depot(c: GameCtx, radio = false) {
     loading++;
     if (room === 4 && filled(s.b)) c.sfx("hydraulic", { vol: 0.58 });
     else if (!twin() && !s.open) {
-      s.open = true;
+      s.open = true;raised=c.t;
       c.sfx("flip", { vol: 0.55 });
     } else c.sfx("power", { vol: 0.48 });
     c.setPrompt({ say: "", sub: "▣ + ▣" });
@@ -381,7 +382,7 @@ export function depot(c: GameCtx, radio = false) {
         : room === 4 ? lifts[yard] : levels[4 * yard + room];
     s = { open: !twin() && loading > 0, other: twin() ? partner : undefined, m, b: [a, b], pushes: 0 };
     pads = [f, l];
-    gate = key;
+    gate = key;raised=-1;
     walls.clear();
     for (const i of w) walls.add(i);
     for (let i = 0; i < 49; i++) if (i < 7 || i > 41 || i % 7 === 0 || i % 7 === 6) walls.add(i);
@@ -694,11 +695,14 @@ export function depot(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i);
       if (blocked(i)) {
+        plinth(g,x-45,y-45,90,83,1,10);
         if (!wall(x, y)) {
         slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
         slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
         line(g, x - 34, y - 36, x + 31, y - 36, "#748499", 6);
         }
+        plinth(g,x-44,y+18,88,15,yard%6,10);
+        if (i===gate && call) token(g,7,x,y,88,0,.47);
         if (i === gate && !art(g, "grate", x, y, 88)) for (let dx = -29; dx <= 30; dx += 19) line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
       } else {
         if (painted) { if (i % 2) slab(g, x - 46, y - 46, 92, 92, "#0000001a", 0); }
@@ -706,6 +710,12 @@ export function depot(c: GameCtx, radio = false) {
         slab(g, x - 46, y - 46, 92, 92, "#be9d77", 2);
         slab(g, x - 44, y - 44, 88, 88, surfaces[(yard + room) % 5], 3);
         }
+        if(i===gate){
+          const rise=raised<0?1:Math.min(1,(c.t-raised)*2.8);
+          plinth(g,x-43,y-37+15*(1-rise),86,70,2,3+10*rise);
+          token(g,7,x,y,59,0,.85);
+        }
+        if(pads.includes(i))token(g,7,x,y,s.b.includes(i)?73:92);
         if (pads.includes(i) && !(!call && star(g, x, y))) {
           const starPad = call && pads[0] === i;
           oval(g,x,y,37,34,"#10243eeb");
@@ -740,6 +750,7 @@ export function depot(c: GameCtx, radio = false) {
         if (dest < 0) continue;
         const box = s.m + delta[d];
         line(g, X(box), Y(box), X(dest), Y(dest), "#167f83", 8);
+        token(g,0,X(dest),Y(dest),94,0,.51);
         ring(g, X(dest), Y(dest), 31 + 3 * Math.sin(c.t * 6), "#008f7f");
         msg(g, ["←", "↑", "↓", "→"][d], X(dest), Y(dest), 43, "#09465b");
       }
@@ -754,7 +765,7 @@ export function depot(c: GameCtx, radio = false) {
       g.save();
       g.translate(0, -lift * lift * 106);
       if (lift) art(g, "lift", x, y + 15, 130);
-      if (art(g, twin() && !j ? "r-ironbox" : "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
+      if (token(g,twin()&&!j?1:0,x,y,104) || art(g, twin() && !j ? "r-ironbox" : "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
       else {
       slab(g, x - 43, y - 42, 86, 86, on ? "#156855" : "#875235", 10);
       slab(g, x - 39, y - 39, 78, 74, on ? "#50cc97" : "#ef9548", 8);

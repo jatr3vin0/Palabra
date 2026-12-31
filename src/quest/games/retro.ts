@@ -1,3 +1,4 @@
+import { curb, token } from "./relief";
 import { pace } from "./playHelp";
 import { climbing } from "../hero";
 import { art, caged, fill, floor, scene, who } from "./paint";
@@ -506,6 +507,9 @@ export const barriles: GameDef = mission({
               continue;
             }
             if (!b.scored && P.y < GY[b.L] - 32) {
+              if (streak && b.style===streak%3){
+                points+=300;hammer=Math.max(hammer,2.5);ctx.fx.burst(P.x,P.y-75,"#79f6fc",10);
+              }
               points += 200;
               b.scored = true;
               clock += 1;
@@ -558,6 +562,7 @@ export const barriles: GameDef = mission({
           if (L <= collapsed) return;
           let steel = true;
           for (let x = first(180); x < stage.r + 180 && steel; x += 180) steel = fill(g, beam, x - 181, y - 3, 184, 34);
+          curb(g,stage.l,y,stage.r-stage.l,1+level%5,10);
           if (!steel) {
           g.fillStyle = beams[tierIndex];
           g.fillRect(0, y, 720, 22);
@@ -609,7 +614,7 @@ export const barriles: GameDef = mission({
           g.save();
           g.translate(b.x, y);
           g.rotate(b.ph * b.dir);
-          if (art(g, b.back ? "ironball" : load, 0, 0, 58)) { g.restore(); if (b.style === 2) ring(g, b.x, y, 31, "#ff5a3c"); continue; }
+          if (token(g,b.back?14:[2,0,39][b.style],0,0,65)||art(g, b.back ? "ironball" : load, 0, 0, 58)) { g.restore(); if (b.style === 2) ring(g, b.x, y, 31, "#ff5a3c"); continue; }
           oval(g, 0, 0, 26, 26, "#263957");
           ring(g, 0, 0, 26, b.back ? "#6cffee" : "#ffbc72");
           g.fillStyle = b.back ? "#26b7ba" : b.style === 2 ? "#ed4738" : b.style === 1 ? "#ac8351" : "#b56330";
@@ -636,7 +641,8 @@ export const barriles: GameDef = mission({
           ring(g, hook.x, anchor, 17, "#73ffee");
         }
         runner(g, P.x, P.y, ctx.t, "#ee9748", { at: P.x + P.y, vy: P.vy, face: P.face, pose: P.climbing ? climbing(P.y) : undefined });
-        if (hammer > 0) art(g, "mkhammer", P.x + 35 * P.face, P.y - 86, 78, { flip: P.face < 0 });
+        if(streak)token(g,[2,0,39][streak%3],P.x-43*P.face,P.y-78,39);
+        if (hammer > 0 && !token(g,50,P.x+35*P.face,P.y-86,77)) art(g, "mkhammer", P.x + 35 * P.face, P.y - 86, 78, { flip: P.face < 0 });
         if (strike > 0) {
           const f = 1 - strike / 1.2;
           const x = hitX + (67 - hitX) * f, y = hitY + (285 - hitY) * f - 44 * Math.sin(f * Math.PI);
@@ -887,7 +893,7 @@ export const tuberias: GameDef = mission({
         if (!e.gone) {
           e.delay = 0;
           e.flip = 1;
-          e.stun = 5;
+          e.stun = e.w.id===rd.target.id?6.5:5;
           e.vy = 0;
           e.tier = 1;
         }
@@ -908,7 +914,7 @@ export const tuberias: GameDef = mission({
       for (const e of en)
         if (!e.gone && e.delay <= 0) {
           e.flip = 1;
-          e.stun = 5;
+          e.stun = e.w.id===rd.target.id?6.5:5;
           e.vy = 0;
           e.tier = 1;
         }
@@ -1123,7 +1129,7 @@ export const tuberias: GameDef = mission({
                   cue("block",e.x);
                   continue;
                 }
-                e.stun = 5.2 - rank * 0.4;
+                e.stun = 5.2 - rank * 0.4 + (e.w.id===rd.target.id?1.45:0);
                 e.vy = 0;
                 e.tier = 1;
                 e.flip = 1;
@@ -1211,7 +1217,7 @@ export const tuberias: GameDef = mission({
           if (!pulseOnly && e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
             // stomp: the pilgrim comes down on top
             if (P.vy > 0 && P.y - 62 < e.y - 10) {
-              e.stun = 5.2 - rank * 0.4;
+              e.stun = 5.2 - rank * 0.4 + (e.w.id===rd.target.id?1.45:0);
               e.flip = 1;
               P.vy = -420;
               cue("boing", e.x);
@@ -1334,11 +1340,12 @@ export const tuberias: GameDef = mission({
         ]) {
           const parts = Math.max(1, Math.round((x1 - x0) / 150)), w = (x1 - x0) / parts;
           if (split && y===T1) {
-            for(let i=0;i<3;i++) fill(g,deck,pads[i]-99,pump(i)-2,198,40);
+            for(let i=0;i<3;i++){fill(g,deck,pads[i]-99,pump(i)-2,198,40);curb(g,pads[i]-99,pump(i),198,2);}
             continue;
           }
           let full=true;
           for(let i=0;i<parts;i++) if(!fill(g,deck,x0+i*w-1,y-2,w+2,38)) full=false;
+          curb(g,x0,y,x1-x0,2);
           if(full) continue;
           g.fillStyle = tints[room];
           g.fillRect(x0, y, x1 - x0, 28);
@@ -1355,7 +1362,9 @@ export const tuberias: GameDef = mission({
         g.fillRect(0, GROUND, 720, 8);
         }
         for (const x of [90, 570]) {
-          if (art(g, "pipeup", x < 300 ? 48 : 672, T2 - 98, 104, { rot: x < 300 ? Math.PI / 2 : -Math.PI / 2 })) continue;
+          if (art(g, "pipeup", x < 300 ? 48 : 672, T2 - 98, 104, { rot: x < 300 ? Math.PI / 2 : -Math.PI / 2 })) {
+            token(g,37,x<300?44:676,T2-98,63,ctx.t*.84); continue;
+          }
           g.fillStyle = "#3fa05a";
           g.fillRect(x, T2 - 120, 60, 40);
           g.fillStyle = "#5fd07a";
@@ -1409,7 +1418,7 @@ export const tuberias: GameDef = mission({
           }
           line(g, kick, kickY(), kick, GROUND - 32, "#b8fffa", 6);
           ring(g, kick, kickY(), 34, "#c8ffec");
-          if (!art(g, "shell", kick, kickY(), 60, { rot: ctx.t * 9 })) oval(g, kick, kickY(), 29, 21, "#25df96");
+          if (!token(g,10,kick,kickY(),62,ctx.t*9) && !art(g, "shell", kick, kickY(), 60, { rot: ctx.t * 9 })) oval(g, kick, kickY(), 29, 21, "#25df96");
           if(crown) art(g,sentinel,183+180*(1-jet),318-280*(1-jet),120,{rot:5*(1-jet)});
           if (!catchCoin) {
             ring(g, jetTarget, 440, 39 + 4 * Math.sin(ctx.t * 9), "#ffde57");

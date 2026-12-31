@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 // CONTRACT fixed: [] swappable: [beam lenses]
 import { art, scene } from "./paint";
 import { stage } from "../stage";
@@ -31,7 +32,7 @@ export const rayo: GameDef = {
   make: (c) => guided(c, "rayo", () => siege(c, true)),
 };
 type Foe = Pt & { badge?: number; hp: number; ground: boolean; vx: number; delay: number };
-type Bolt = Pt & { vx: number; vy: number };
+type Bolt = Pt & { vx: number; vy: number; drill?:boolean };
 export function siege(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
@@ -373,7 +374,7 @@ export function siege(c: GameCtx, radio = false) {
       cue(beam ? "zapbig" : "blow", x, 0.31, rank, 290);
       gun = beam ? 0.068 : 0.16;
       const n = beam ? 0 : 2 + rank;
-      for (let j = -n; j <= n; j++) shots.push({ x, y: y - 22, vx: j * 232, vy: -992 });
+      for (let j = -n; j <= n; j++) shots.push({ x, y: y - 22, vx: j * 232, vy: -992,drill:beam&&linked>=2 });
     }
     for (const s of shots) {
       if (crate && s.y <= 567 && s.y > 398 && (Math.abs(s.x-lens(0)) < 85 || Math.abs(s.x-lens(1)) < 85 || Math.abs(s.x-lens(2)) < 85)) {
@@ -392,7 +393,7 @@ export function siege(c: GameCtx, radio = false) {
       s.y += dt * s.vy;
       for (const a of foes)
         if (a.hp > 0 && a.y >= 213 && Math.hypot(s.x - a.x, s.y - a.y) < 38) {
-          s.y = -99;
+          if(s.drill && vulnerable(a)){s.drill=false;s.y=a.y-42;}else s.y=-99;
           if (!vulnerable(a)) { cue("metalsmall", a.x); break; }
           if ((a.hp -= beam && rank ? 2 : 1) <= 0) {
             cue(a.ground ? "pop" : "shatter", a.x);
@@ -484,8 +485,9 @@ export function siege(c: GameCtx, radio = false) {
     g.fillRect(stage.l,stage.t,stage.r-stage.l,stage.b-stage.t);
     for (let i = 0; i < 6; i++) for (let j = -1; j <= 1; j += 2) {
       const h = ((i * 210 + t * 116) % 1260) - 160;
-      for (let u = j < 0 ? 25 : 695; u > stage.l - 75 && u < stage.r + 75; u += j * 230)
-        art(g, rail, u, h, 83, {alpha: 0.68});
+      for (let u = j < 0 ? 25 : 695; u > stage.l - 75 && u < stage.r + 75; u += j * 230){
+        plinth(g,u-32,h-28,64,49,4,11);
+        art(g, rail, u, h, 83, {alpha: 0.68});}
     }
     if (strike >= 0 && capture > 0 && capture < 0.54) {
       const end = nodes[nodes.length-1];
@@ -516,7 +518,7 @@ export function siege(c: GameCtx, radio = false) {
         }
       });
     for (const a of medals) {
-      if (art(g, a.kind === 3 ? "star" : a.kind === 1 ? "bomb" : "gemgreen", a.x, a.y, 44)) continue;
+      if (token(g,a.kind===3?21:a.kind===1?3:40,a.x,a.y,49)||art(g, a.kind === 3 ? "star" : a.kind === 1 ? "bomb" : "gemgreen", a.x, a.y, 44)) continue;
       label(g, a.kind === 3 ? "✧" : a.kind === 1 ? "◎" : "◆", a.x, a.y, 28, "#fff494");
     }
     if (fairy > 0 && !art(g, "star", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 40)) label(g, "✧", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 46, "#fff186");
@@ -529,13 +531,13 @@ export function siege(c: GameCtx, radio = false) {
     for (const a of foes) {
       if (a.ground) {
         const d = Math.atan2(y - a.y, x - a.x);
-        if (!art(g, "cannon", a.x, a.y, 96, { rot: d + Math.PI / 2 })) {
+        if (!token(g,38,a.x,a.y,95,d+Math.PI/2) && !art(g, "cannon", a.x, a.y, 96, { rot: d + Math.PI / 2 })) {
         slab(g, a.x - 38, a.y - 37, 76, 74, "#a86c4b", 13);
         oval(g, a.x, a.y, 26, 26, "#442e47");
         line(g, a.x, a.y, a.x + 55 * Math.cos(d), a.y + 55 * Math.sin(d), "#ffad64", 16);
         }
         label(g, a.badge ? "↑" : "↗", a.x, a.y - 48, 26, vulnerable(a) ? "#afffca" : "#ff9861");
-      } else if (art(g, wing, a.x, a.y, 74, { rot: l < 4 || l === 7 ? Math.PI : 0 })) continue;
+      } else if (token(g,[25,27,30,28][l%4],a.x,a.y,78,Math.PI)||art(g, wing, a.x, a.y, 74, { rot: l < 4 || l === 7 ? Math.PI : 0 })) continue;
       else for (const j of [-1, 1]) line(g, a.x, a.y + 20, a.x + j * 33, a.y - 17, "#fa6988", 17);
       oval(g, a.x, a.y, 10, 10, "#fff3ae");
     }
@@ -566,7 +568,7 @@ export function siege(c: GameCtx, radio = false) {
       oval(g, b.x, b.y, 8, 8, "#ffeb7a");
     }
     for (const j of [-1, 1]) line(g, x + j * 12, y + 27, x + j * 12, y + 57 + 9 * Math.sin(t * 40), "#50f3fe", 9);
-    if (!art(g, "shiphero", x, y, 112)) {
+    if (!token(g,beam?25:24,x,y,123) && !art(g, "shiphero", x, y, 112)) {
     for (const j of [-1, 1]) line(g, x, y - 19, x + j * 51, y + 27, "#deacff", 21);
     oval(g, x, y, 18, 43, "#9953ee");
     oval(g, x, y - 11, 10, 20, "#c0fffa");

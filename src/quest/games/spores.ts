@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 // CONTRACT fixed: [] swappable: [spore pods]
 import { vista } from "./distance";
 import { art, floor } from "./paint";
@@ -391,7 +392,7 @@ export function garden(c: GameCtx, radio = false) {
     y += (ty - y) * r;
     if (chains.length) {
       for (const a of chains) if (a.wind && a.wind>0) a.wind -= dt/c.speed;
-      acc += threat(dt);
+      acc += threat(dt)*(blast>0&&streak>=2?.45:1);
       if (acc > (solo ? 0.186 : 0.252) - wave * 0.008 - l * 0.002) {
         acc = 0;
         step++;
@@ -577,7 +578,8 @@ export function garden(c: GameCtx, radio = false) {
       if (!painted) oval(g, a, b, 2.5, 2.5, "#568481");
       if (exploding[i] > 0) ring(g, a, b, (0.39 - exploding[i]) * 196, spore);
       if (!caps[i] || (call && i>=117)) continue;
-      if (art(g, caps[i]===4 ? "gemblue" : seed, a, b + 24, 30 + caps[i] * 6, { at: 1 })) {
+      if(caps[i]>1)plinth(g,a-22,b+7,44,12,poison.has(i)?6:2,5);
+      if ((caps[i]!==4&&token(g,poison.has(i)?20:19,a,b,35+caps[i]*6))||art(g, caps[i]===4 ? "gemblue" : seed, a, b + 24, 30 + caps[i] * 6, { at: 1 })) {
         if (poison.has(i)) ring(g, a, b, 27, "#ff82f6",4);
         continue;
       }
@@ -599,7 +601,7 @@ export function garden(c: GameCtx, radio = false) {
           u = col(z),
           v = row(z);
         const next = i ? a.body[i - 1] : a.body[1], dx = next == null ? 1 : (col(i ? next : z) - col(i ? z : next)), dy = next == null ? 0 : (row(i ? next : z) - row(i ? z : next));
-        const pic = art(g, i ? "centibody" : "centihead", u, v + 2 * Math.sin(t * 17 + i), i ? 54 : 58, { rot: Math.abs(dx) + Math.abs(dy) > 120 ? 0 : Math.atan2(dy, dx) });
+        const pic = token(g,i?(blue?9:10):34,u,v,i?51:61,i?t:Math.atan2(dy,dx))||art(g, i ? "centibody" : "centihead", u, v + 2 * Math.sin(t * 17 + i), i ? 54 : 58, { rot: Math.abs(dx) + Math.abs(dy) > 120 ? 0 : Math.atan2(dy, dx) });
         if (pic && a.blue) ring(g, u, v, 24, "#5cb4ff");
         if (!pic && i && Math.abs(z - a.body[i - 1]) <= 13)
           line(g, u, v, col(a.body[i - 1]), row(a.body[i - 1]), "#50987b", 21);
@@ -649,7 +651,7 @@ export function garden(c: GameCtx, radio = false) {
       oval(g, a.x + 4, a.y - 4, 7, 7, "#fee086");
     }
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 19, "#82fff4", 7);
-    if (!art(g, "cannon", x, y + 6, 112)) {
+    if (!token(g,38,x,y,105) && !art(g, "cannon", x, y + 6, 112)) {
     for (const j of [-1, 1]) line(g, x, y - 21, x + j * 35, y + 23, "#7bddd4", 14);
     oval(g, x, y, 17, 29, "#fff8bb");
     oval(g, x, y, 10, 14, "#215978");

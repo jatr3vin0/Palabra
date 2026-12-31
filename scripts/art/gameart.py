@@ -21,4 +21,8 @@ for f in sorted(os.listdir(G)):
         body = s if len(marks) == 1 else s[at:marks[i + 1][0] if i + 1 < len(marks) else len(s)]
         if len(marks) > 1: body = s if len(names(s)) <= 30 else s[:marks[0][0]] + body
         out[g] = list(dict.fromkeys(names(body + helpers(body if len(marks) > 1 else s))))
+board_games = re.findall(r'^  ([a-z]+): \[', open(G + 'relief.ts').read(), re.M)
+assert len(board_games) == 24, 'Check the board artwork manifest'
+for game in board_games:
+    if "art/board-cast-v1" not in out[game]: out[game].append("art/board-cast-v1")
 json.dump(out, open(D + "gameart.json", "w"), separators=(",", ":")); print(len(out), "games;", sorted(((len(v), k) for k, v in out.items()), reverse=True)[:8], "without:", [k for k, v in out.items() if not v])

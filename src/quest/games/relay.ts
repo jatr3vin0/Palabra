@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 // CONTRACT fixed: [] swappable: [three shield ports]
 import { art, fill, floor, scene } from "./paint";
 import { extra, stage as glass } from "../stage";
@@ -275,7 +276,7 @@ export function passage(c: GameCtx, radio = false) {
         return;
       }
       unlocked = true;
-      warp = 2.4;
+      warp = c.combo>=2?3.2:2.4;
       c.fx.burst(589, py, rail, 26);
       locks++;
       bits.length < 2 && bits.push(stage);
@@ -391,7 +392,7 @@ export function passage(c: GameCtx, radio = false) {
       }
     }
     if (holding) {
-      charge = Math.min(1, charge + dt);
+      charge = Math.min(1, charge + dt*(warp>0?1.5:1));
       const k = Math.min(3, Math.floor(charge * 3) + 1);
       if (k > lastCount) {
         lastCount = k;
@@ -572,7 +573,7 @@ export function passage(c: GameCtx, radio = false) {
         let wall = true; // a wall of painted blocks, one above the other
         for (let k = 0; k < 10 && wall; k++) { const v = j === -1 ? b - h - 62 * (k + 1) : b + h + 62 * k; if (v > 135 && v < 820) wall = fill(g, `blk${[7, 2, 5, 4, 1][sector]}`, a - 31, v, 62, 63); }
         if (!wall) slab(g, a - 31, j === -1 ? b - h - 620 : b + h, 62, 620, "#365486", 8);
-        slab(g, a - 39, b + j * (h + 13) - 13, 78, 26, small ? "#ffbf56" : "#5afaca", 8);
+        plinth(g,a-39,b+j*(h+13)-13,78,21,small?3:5,6);
       }
 
       if (dropTime > 0 && !core)
@@ -620,12 +621,12 @@ export function passage(c: GameCtx, radio = false) {
       ring(g, px, py, 29, rail);
       line(g, px, py, px - flight * 56, py, rail + "99", 12);
     }
-    if (!art(g, "shieldball", px, py, 54, { rot: t * 4 })) {
+    if (!token(g,33,px,py,72,.25*Math.sin(t*6)) && !art(g, "shieldball", px, py, 54, { rot: t * 4 })) {
     oval(g, px, py, 20, 20, "#4bfbe0");
     oval(g, px, py, 11, 11, "#205089");
     }
     line(g, x - 40, y, x - 66 - 9 * Math.sin(t * 40), y, "#50f3fe", 11);
-    if (!art(g, "shipside", x, y, 118, { wide: true })) {
+    if (!token(g,[24,26,28][l%3],x,y,126,Math.PI/2) && !art(g, "shipside", x, y, 118, { wide: true })) {
     for (const j of [-1, 1]) line(g, x + 12, y, x - 26, y + 31 * j, "#73bde3", 17);
     oval(g, x, y, 45, 19, "#edf5ff");
     oval(g, x + 11, y - 6, 17, 11, "#23476b");

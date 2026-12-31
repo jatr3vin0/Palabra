@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { chosen, navigate } from "./listening";
 import { art, fill, scene } from "./paint";
 import { controls } from "./padStart";
@@ -187,7 +188,11 @@ export function ascent(c: GameCtx, radio = false) {
       repeats = lane === lastLane ? repeats + 1 : 1;
       lastLane = lane;
       earned.add(a.n);
-      glide = 1.8;
+      for (const row of rows.slice(a.n+1,a.n+4)) for(const pad of row) {
+        if(!pad.crack && pad.w<240 && !ledges.has(pad.n))pad.w+=32;
+      }
+      glide = lane===1?2.45:1.8;
+      if(lane!==1 && rows[a.n+1]?.length===1)rows[a.n+1][0].spring=true;
       caught = false;
       ringH = a.h + 224;
       const sign = x < 280 ? 1 : x > 440 ? -1 : (a.n + level) % 2 ? 1 : -1;
@@ -510,7 +515,8 @@ export function ascent(c: GameCtx, radio = false) {
         if (!a.crack && (a.spring || a.n % 15 === 13 || a.n % 15 === 6)) txt(g, "↟", u, y + 10, 28, "#152748");
         if (a.crack && !wood) for (let i = -1; i <= 1; i++) line(g, u + 38 * i, y, u + 38 * i - 10, y + 23, "#743e38", 5);
         if (a.amp) txt(g, "↔", u, y + 20, 25, "#1d4059");
-        if (a.spring && !art(g, "mushroom", u, y + 6, 74, { at: 1 })) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
+        plinth(g,u-a.w/2,y-5,a.w,11,a.crack?6:a.amp?5:2,5);
+        if (a.spring && !token(g,4,u,y-21,61) && !art(g, "mushroom", u, y + 6, 74, { at: 1 })) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
         if (a.n % 15 === 0 && a.n !== summit && !art(g, "banner", u + 224, y + 4, 112, { at: 1 })) txt(g, "⚑", u + 230, y - 27, 52);
         if (a.n % 15 === 10 && a === pair[0] && !sleeping.has(a.n)) {
           const ex = enemy(a.n),

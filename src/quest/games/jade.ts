@@ -1,3 +1,4 @@
+import { plinth, token } from "./relief";
 import { flying } from "../hero";
 import { art, fill, scene } from "./paint";
 import { across, more, stage } from "../stage";
@@ -24,6 +25,7 @@ export const piramide: GameDef = {
   make: (c) => guided(c, "piramide", () => jade(c, true)),
 };
 type Tile = {
+  struck?:number;
   r: number;
   k: number;
   x: number;
@@ -124,7 +126,7 @@ export function jade(c: GameCtx, runes = false) {
     flash = 0.9;
     rays.length = 0;
     const start = tiles[from];
-    start.value = start.layers;
+    start.value = start.layers;start.struck=age;
     for (let side = 0; side < 4; side++) {
       if (!split && side !== 2 && side !== 3) continue;
       let i = start.links[side];
@@ -211,7 +213,7 @@ export function jade(c: GameCtx, runes = false) {
         charges++;
         repair = false;
       }
-      freeze = 2.6 - 0.18 * zone;
+      freeze = 2.6 - 0.18 * zone + (c.combo>=2?.75:0);
       shield = 1;
       c.fx.burst(p.x, p.y, "#baffff", 15);
       if (level >= 2 && power < cells()) {
@@ -412,7 +414,7 @@ export function jade(c: GameCtx, runes = false) {
       charges--;
     } else if (p.value < p.layers) {
       if (++streak % 8 === 0) shield = 1;
-      p.value++;
+      p.value++;p.struck=age;
       c.sfx("pop", { pitch: Math.min(9, streak), vol: 0.45, pan: p.x / 360 - 1 });
       c.fx.burst(p.x, p.y, "#ffe486", 6);
     } else if (p.fragile) {
@@ -674,7 +676,10 @@ export function jade(c: GameCtx, runes = false) {
       b = scale * 0.47,
       h = scale * 0.26;
     const gold = p.value === p.layers;
-    if (!fill(g, gold ? "cubegold" : p.value ? (mine === "cubeteal" ? "cubeviolet" : "cubeteal") : mine, X - b - 1, Y - h - 1, b * 2 + 2, h * 2 + 42)) {
+    const pivot=age-(p.struck??-2);
+    if (pivot>=0 && pivot<.58) {
+      plinth(g,X-b,Y-h,2*b,h*2,gold?3:2,36,Math.sin(pivot*Math.PI/.58)*1.3);
+    } else if (!fill(g, gold ? "cubegold" : p.value ? (mine === "cubeteal" ? "cubeviolet" : "cubeteal") : mine, X - b - 1, Y - h - 1, b * 2 + 2, h * 2 + 42)) {
     for (const sign of [-1, 1]) {
       g.fillStyle = gold ? (sign < 0 ? "#c06524" : "#7e3c2c") : sign < 0 ? "#176582" : "#173854";
       g.beginPath();
@@ -748,7 +753,7 @@ export function jade(c: GameCtx, runes = false) {
       const t = tiles[spark];
       const r = 36 + 5 * Math.sin(age * 6);
       ring(g, t.x, t.y, r, "#fff4a1");
-      art(g, lens, t.x, t.y - 12 + 5 * Math.sin(age * 6), 58);
+      if(!token(g,40+level%7,t.x,t.y-12+5*Math.sin(age*6),63,age))art(g,lens,t.x,t.y-12,58);
     }
     if (flight > 0 && !spell) {
       const t = tiles[source], f = 1 - flight / 0.58;
@@ -779,7 +784,7 @@ export function jade(c: GameCtx, runes = false) {
       const X = a.x + (b.x - a.x) * u,
         Y = a.y + (b.y - a.y) * u - 24 - 43 * Math.sin(u * Math.PI);
       if (e.ball) {
-        const green = e.role && twins.includes(e.role), hue = green ? "green" : e.role === "hatch" ? "violet" : "red", ball = art(g, `ball${hue}`, X, Y, 54, { rot: u * 6 });
+        const green = e.role && twins.includes(e.role), hue = green ? "green" : e.role === "hatch" ? "violet" : "red", ball = token(g,green?10:e.role==="hatch"?12:8,X,Y,56,u*6)||art(g, `ball${hue}`, X, Y, 54, { rot: u * 6 });
         if (!ball) oval(g, X, Y, 24, 24, green ? "#138849" : e.role === "hatch" ? "#9056dd" : "#e34851");
         if (e.role === T.starJade || e.role === twins[chosen]) label(g, "★", X, Y, 29, "#ffff88");
         if (!ball) oval(g, X - 7, Y - 7, 9, 8, "#ffc596");
@@ -802,7 +807,7 @@ export function jade(c: GameCtx, runes = false) {
     // are repaired before the next crystal can be installed.
     for (let i = 0; i < cells(); i++) {
       const x = 477 + (i - (cells() - 1) / 2) * 30;
-      if (i < power) art(g, lens, x, 204, 32);
+      if (i < power && !token(g,40+level%7,x,204,36,age)) art(g, lens, x, 204, 32);
       else if (i < -power) art(g, "r-crack", x, 204, 27);
       else ring(g, x, 204, 10, "#b5c6e0");
     }
