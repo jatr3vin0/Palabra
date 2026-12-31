@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { type Vault, tile } from "./vault";
 import { Game, boxX, boxZ } from "./game";
 import { lesson, locks } from "./lesson";
@@ -12,6 +12,7 @@ import { mixer } from "../sound";
 import { recoverSound } from "./recover";
 import { prompts as P } from "./prompts";
 import { crossing as L } from "../spoken";
+import { fitGame, pointerSpace } from "./viewport";
 import "./Crossing.css";
 
 const icons = {
@@ -270,6 +271,8 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
   );
 }
 export default function Crossing() {
+  const stage = useRef<HTMLElement>(null);
+  useLayoutEffect(() => fitGame(stage.current!), []);
   const canvas = useRef<HTMLCanvasElement>(null),
     stick = useRef<HTMLSpanElement>(null);
   const ref = useRef<Game | null>(null),
@@ -285,6 +288,7 @@ export default function Crossing() {
         x: number;
         y: number;
         kind: string;
+        space: ReturnType<typeof pointerSpace>;
         holding?: boolean;
         turning?: boolean;
       }
@@ -348,17 +352,19 @@ export default function Crossing() {
     void mixer()?.resume();
     const el = e.currentTarget;
     el.setPointerCapture(e.pointerId);
+    const space = pointerSpace(canvas.current!);
     const a = {
-      x: e.clientX,
-      y: e.clientY,
+      space,
+      x: space.x(e.clientX),
+      y: space.y(e.clientY),
       kind,
       holding: false,
     };
     pointers.current.set(e.pointerId, a);
     if (kind === "stick") {
       const b = el.getBoundingClientRect();
-      a.x = b.x + b.width / 2;
-      a.y = b.y + b.height / 2;
+      a.x = space.x(b.x + b.width / 2);
+      a.y = space.y(b.y + b.height / 2);
       drag(e);
     } else if (kind === "guard" || e.button === 2) {
       a.holding = true;
@@ -374,8 +380,10 @@ export default function Crossing() {
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
     if (!a || !g || g.suspended) return;
-    const x = e.clientX - a.x,
-      y = e.clientY - a.y,
+    const px = a.space.x(e.clientX),
+      py = a.space.y(e.clientY);
+    const x = px - a.x,
+      y = py - a.y,
       d = Math.hypot(x, y);
     if (a.kind === "stick") {
       g.dx = x / Math.max(d, 23);
@@ -385,11 +393,11 @@ export default function Crossing() {
       // A finger can start on either action and keep aiming past its edge.
       // Scale by the short edge so a long phone doesn't need extra swipes.
       a.turning = true;
-      const scale = 1 / Math.max(305, Math.min(innerHeight, innerWidth));
+      const scale = 1 / Math.max(305, a.space.short);
       const speed = Math.min(1, d / 18);
       g.lookBy(x * scale * (1.71 + 0.61 * speed), y * scale * 1.32);
-      a.x = e.clientX;
-      a.y = e.clientY;
+      a.x = px;
+      a.y = py;
     }
   }
   function end(e: PointerEvent) {
@@ -446,7 +454,7 @@ export default function Crossing() {
               ? "dodge"
               : "shield";
   return (
-    <main className="sw" data-phase={p} onContextMenu={(e) => e.preventDefault()}>
+    <main ref={stage} className="sw" data-phase={p} onContextMenu={(e) => e.preventDefault()}>
       <canvas className="sw-world" ref={canvas} onPointerDown={(e) => start(e)} {...handlers} />
       <div className="sw-shade" />
       {params.has("fps") && <output id="secret-fps" />}

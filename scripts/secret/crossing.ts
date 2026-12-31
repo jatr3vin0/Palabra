@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { Game, boxZ } from "../../src/quest/secret/game";
 import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
-import { prompts } from "../../src/quest/secret/prompts";
+import { fitGame, pointerSpace } from "../../src/quest/secret/viewport";
+import { narration, prompts, promptUrl } from "../../src/quest/secret/prompts";
 import { chooseScroll, scrolls } from "../../src/quest/secret/scripture";
 import type { Lesson } from "../../src/quest/secret/lesson";
 const page = Object.assign(new EventTarget(), { hidden: false });
@@ -80,6 +81,60 @@ for (const name of ["mateo", "salmo"] as const) {
     "the discovery, last question and restored verse agree for " + name,
   );
 }
+// The layout stays 852 × 345 while a 1.6x browser zoom crops its visible area.
+const visible = Object.assign(new EventTarget(), {
+  width: 532.5,
+  height: 215.625,
+  offsetLeft: 0,
+  offsetTop: 0,
+  scale: 1.6,
+});
+Object.assign(window, { visualViewport: visible });
+const stage = { style: {} } as HTMLElement;
+const detach = fitGame(stage);
+const blockedGesture = (type: string, fingers = 2) =>
+  !page.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { touches: { length: fingers } }));
+check(
+  ["gesturestart", "gesturechange", "gestureend", "dblclick", "touchmove"].every((type) =>
+    blockedGesture(type),
+  ) && !blockedGesture("touchmove", 1),
+  "the game catches browser zoom while keeping single-finger movement",
+);
+check(
+  stage.style.width === "852px" &&
+    stage.style.height === "345px" &&
+    stage.style.transform.endsWith("scale(0.625)"),
+  "a game opened in a zoomed browser fits the visible screen",
+);
+visible.offsetLeft = 104;
+visible.offsetTop = 36;
+visible.dispatchEvent(new Event("scroll"));
+check(stage.style.transform === "translate(104px, 36px) scale(0.625)", "the controls follow a panned viewport");
+const space = pointerSpace({
+  clientWidth: 852,
+  clientHeight: 345,
+  getBoundingClientRect: () => ({ left: 104, top: 36, width: 532.5, height: 215.625 }),
+} as HTMLCanvasElement);
+check(
+  space.x(370.25) === 426 &&
+    space.y(143.8125) === 172.5 &&
+    Math.abs(space.x(142) - space.x(122) - 32) < 1e-8 &&
+    space.short === 345,
+  "aiming, field taps and joystick travel keep their coordinates at zoom",
+);
+Object.assign(visible, { width: 375, height: 548, offsetTop: 0, offsetLeft: 0, scale: 1 });
+visible.dispatchEvent(new Event("resize"));
+check(
+  stage.style.transform === "" && stage.style.width === "375px" && stage.style.height === "548px",
+  "a rotation restores the full unzoomed screen",
+);
+detach();
+visible.width = 800;
+visible.dispatchEvent(new Event("resize"));
+check(
+  !blockedGesture("gesturestart") && !blockedGesture("touchmove") && stage.style.width === "375px",
+  "leaving the adventure releases browser gestures and screen listeners",
+);
 const g = fight();
 const input = setup(
   g,
@@ -229,6 +284,28 @@ for (const level of [1, 2, 3]) {
   );
 }
 
+const gallery = new Vault(2);
+gallery.carrying = true;
+check(gallery.goal === "Lleva la ficha a una lámpara.", "the delivery names a lamp in Mexican Spanish");
+gallery.carrying = false;
+gallery.delivered = true;
+gallery.count = 1;
+const two = gallery.goal;
+gallery.count++;
+check(
+  two === "Prende las otras dos lámparas." && gallery.goal === "Prende la última lámpara.",
+  "the flooded hall says how many lamps still need lighting",
+);
+const lampCues = [prompts.lamp, prompts.twoLamps, prompts.lastLamp].map((t) => narration.get(t));
+const guideHash = createHash("sha256")
+  .update(readFileSync("public" + promptUrl))
+  .digest("hex");
+check(
+  promptUrl === `/secret/prompts-${guideHash.slice(0, 8)}.mp3` &&
+    lampCues.every((cue) => cue && cue[1] > 1) &&
+    new Set(lampCues.map((cue) => cue?.[0])).size === 3,
+  "each lamp instruction has its own recorded cue",
+);
 const thief = fight();
 thief.phase = "vault";
 const locked = (thief.vault = new Vault(1));

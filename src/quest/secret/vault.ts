@@ -116,15 +116,10 @@ export class Vault {
   get goal() {
     if (this.carrying) return this.instruction;
     if (!this.delivered) return this.close?.kind === "U" ? L.treasure : P.chest;
-    return this.unlocked
-      ? L.door
-      : this.level === 1
-        ? this.want === "K"
-          ? L.keyBlue
-          : L.keyRed
-        : this.level === 2
-          ? L.lit
-          : L.order;
+    if (this.unlocked) return L.door;
+    if (this.level === 1) return this.want === "K" ? L.keyBlue : L.keyRed;
+    if (this.level === 2) return this.count === 1 ? P.twoLamps : P.lastLamp;
+    return L.order;
   }
   get close() {
     let nearest: Mark | undefined;

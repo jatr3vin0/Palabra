@@ -160,3 +160,5 @@ B311	secret-cavern	The second hall looked much like the first	H05 H06	Check that
 B312	secret-verse	The scripture question could repeat its title but the child could not hear the found verse again	secret-crossing H02 H06	Open the scroll in the fight and replay the same verse at the last blow
 B313	secret-scripture	The dungeon used the old exam translation for its scroll, reading and final question	secret-crossing H02 H03	Check both passages against the printed Reina-Valera 1960 and listen through the last word after a wrong answer
 B314	secret-scroll	The unopened roll stayed suspended above the verse after pickup	H05	In landscape, check that the rolled model disappears when the parchment opens
+B315	secret-zoom	Browser zoom cropped the movement pad, cue and attack buttons on a landscape phone, blocking the run	secret-crossing H05	Prevent pinch and double tap inside the adventure and fit all controls to the visible screen even if already enlarged
+B316	secret-lamp	The flooded hall used an unfamiliar word for its lamps and gave no count of how many remained	secret-crossing H02 H03	Hear lámpara on delivery, then directions for two remaining lamps and one

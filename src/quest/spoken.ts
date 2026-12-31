@@ -384,7 +384,7 @@ export const SAY_AS_LINES: string[] = [...new Set([
 export const crossing = {
   play:"¡Jugar!", go:"¡Vamos!", listen:"¡Escucha!", break:"Rompe la caja.", run:"¡Corre!",
   block:"Escudo", jump:"¡Salta!", duck:"¡Agáchate!", hit:"¡Ataca!", warning:"¡Cuidado!",
-  keyBlue:"La llave azul",keyRed:"La llave roja", lit:"Enciende el farol.", key:"¡La llave!",
+  keyBlue:"La llave azul",keyRed:"La llave roja", key:"¡La llave!",
   unlock:"La llave abre la puerta.", treasure:"Abre el cofre.", order:"Toca los números en orden",
   dragon:"el dragón", door:"La puerta", victory:"Camino abierto", again:"Otra vez",
   nice:"muy bien", back:"regreso", soon:"pronto", pause:"PAUSA", leave:"Salir",

@@ -28,6 +28,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 ### Secret crossing preview
 
+- H05. With a tile in the flooded hall, turn the phone sideways, keep walking, spread two fingers, tap the sword twice, pan, show the browser bar and rotate back. Check the stick, shield, sword, pause, map and full instruction stay reachable, the tile stays in hand and aim follows the thumb. Repeat inside an in-app browser.
+- H02 and H03. Listen to “Lleva la ficha a una lámpara”, “Prende las otras dos lámparas” and “Prende la última lámpara”. Tap to hear each one again and compare the count with the map.
 - H02 and H05. Listen to the regular picture words, the new Mexican Spanish calls and the lower monster replies. Can each word be understood over a hit or a crackling fire?
 - H02 and H03. Play with `&verse=mateo` and `&verse=salmo`. Compare every word with Mateo 6:11 and Salmo 119:105 in Reina-Valera 1960. Check the edition on the scroll, in the courtyard, at the last blow and on a wrong answer. Listen through “dánoslo hoy” and “a mi camino” at normal pitch.
 - H05. In landscape, check that the rolled scroll disappears as the parchment opens.
