@@ -793,6 +793,10 @@ export class Session implements GameCtx {
       this.pack.outside.push(w?.es ?? "(empty)");
       return;
     }
+    // A backpack presents a first encounter as a stage-one round. Check the
+    // actual word before the pack records this answer, even on a fixed board
+    // where it may differ from the latest target. Exams have their own rules.
+    if (!correct && w && !this.def.exam && this.freeMiss && stageOf(w.id) === 0) soft = true;
     const forced = correct && choices === 1; // the last one left: nothing was recalled
     const cleanReview = !!w && !forced && !!this.pack?.cleanReview(w);
     const practice = !!this.pack && (!w || !this.pack.independent(w) || !!this.pack.sentences.length);

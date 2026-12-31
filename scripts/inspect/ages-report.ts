@@ -68,7 +68,9 @@ function report(path) {
       }
       if (a.road == null && !a.id) continue;
       const road = a.road != null;
-      const key = road ? "Road " + a.road : a.id + " " + a.level;
+      // Earlier traces used the furthest station as the index on replay.
+      // Keep those attempts, but never invent a 41st road.
+      const key = road ? (a.road > 40 ? "Road replay" : "Road " + a.road) : a.id + " " + a.level;
       const item = ((road ? roads : games)[key] ??= {
         won: 0,
         lost: 0,
@@ -146,6 +148,8 @@ function report(path) {
   };
   const gamesPlayed = summary(games),
     roadsPlayed = summary(roads);
+  if (roads["Road replay"]?.won) roadsPlayed.cleared--;
+  if (roads["Road replay"]) roadsPlayed.distinct--;
   retries.sort((a, b) => b.worst - a.worst || b.lost - a.lost);
   return {
     id,

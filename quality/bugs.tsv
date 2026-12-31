@@ -186,3 +186,5 @@ B248	Boards-5	The second maze could trap players returning to the seventh call a
 B249	Calls-1	Games could keep advancing behind a call and leave a player without the word they were hearing	return-to-play	Check all games across two engines during blur, app switching and page restoration, then resume the same turn. Repeat an interrupted correction.
 B250	Calls-2	A road kept running during a phone alert that only took focus	return-roads	Hold the road clock through blur, restore or hiding and let the player continue after rotation.
 B251	Calls-3	The general pause and 3D pause stacked on the same call	worlds-hold worlds-flight	Check one resume per interruption and unchanged question, score and time, with and without a preceding blur.
+B252	Family-teen	A word needing reintroduction used up a shield or life on the first miss in Invasores	first-retry	In three games charge only one of two misses. Distinguish a reminder that has already been shown and ignore a tap during the correction.
+B253	Family-five	The family simulator overlooked the visible exit in the 3D hangar	worlds-people family-year-A	Leave the hangar through Salir at 375 by 548 and reach the station.

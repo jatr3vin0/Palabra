@@ -154,7 +154,8 @@ async function station(browser, url) {
     "Station should not restart the app and ask who is playing again",
   );
   assert.equal(await q.locator('[data-level="12"]').getAttribute("aria-pressed"), "true");
-  await q.tap(".wSkyhead button:last-child");
+  await q.setViewportSize({ width: 375, height: 548 });
+  await q.tap(".w3 [aria-label=Salir]");
   await q.waitForSelector('[data-game="aventura"]');
   await q.close();
   console.log("ok station entry, resume beyond level ten and return");

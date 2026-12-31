@@ -1,4 +1,4 @@
-import { stageOf, rec } from "../store";
+import { rec } from "../store";
 import { stage } from "../stage";
 import { pace, playHelp } from "./playHelp";
 import { gameRadio } from "./radio";
@@ -275,7 +275,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
         protectedFor = 0;
         deferred = "";
       }
-      answer.call(c, ok, x, y, word, w ? stageOf(w.id) === 0 : soft, choices);
+      answer.call(c, ok, x, y, word, soft, choices);
     } finally {
       resolving = false;
     }

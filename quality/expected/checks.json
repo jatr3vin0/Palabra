@@ -46,6 +46,7 @@
    "second-runner"
   ],
   "full": [
+   "first-retry",
    "return-to-play",
    "return-roads",
    "boards",
@@ -468,6 +469,7 @@
   "first-evening-l": 6,
   "first-evening-p": 6,
   "first-minutes": 17,
+  "first-retry": 18,
   "free-miss": 6,
   "full-phone": 20,
   "game-adivina-l": 70,
@@ -893,6 +895,7 @@
   "first-evening-l": 82,
   "first-evening-p": 80,
   "first-minutes": 197,
+  "first-retry": 31,
   "free-miss": 8,
   "full-phone": 79,
   "game-adivina-l": 11,
