@@ -30,6 +30,7 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 - H02 and H05. Listen to the regular scripture and picture words, the new Mexican Spanish calls and the lower monster replies. Can each word be understood over a hit or a crackling fire?
 - H05. In both the in-app browser and Safari, move the browser bar during a fight. Try two thumbs, an incoming call and a screen rotation. The shield should rise on contact. Only an intentional pause should require a tap to resume.
+- H05. With both a staff and sword, watch a slow replay of a block, slash and thrust in landscape. The fingers should wrap the handle with a continuous wrist and sleeve. Check that the unarmed pilgrim carries plain wood through the portal.
 - H06. Can a player find a branch, use the map, open a chest, discover the right key and fight back without help? Time one experienced run through all three halls to the final door.
 
 ## Written down

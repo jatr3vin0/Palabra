@@ -3,29 +3,8 @@ import type { Game } from "./game";
 import type { Art } from "./load";
 import { Batch, pi, tau, clamp, glow } from "./valley";
 
-// A close, separately lit view of the held equipment. The glove is the fitted
-// knight mesh frozen around the grip, so there is no second skeleton to solve.
-function glove(art: Art) {
-  const suit = art.knight?.scene;
-  if (!suit) return;
-  suit.updateMatrixWorld(true);
-  const src = suit.getObjectByName("Glove_R") as T.SkinnedMesh;
-  if (!src?.isSkinnedMesh) return;
-  const g = src.geometry.clone(),
-    pos = g.attributes.position,
-    p = new T.Vector3();
-  const inv = suit.getObjectByName("RightHand")!.matrixWorld.clone().invert();
-  for (let i = 0; i < pos.count; i++) {
-    src.getVertexPosition(i, p).applyMatrix4(src.matrixWorld).applyMatrix4(inv);
-    pos.setXYZ(i, -p.x - 0.04, p.z, p.y + 0.012);
-  }
-  g.computeVertexNormals();
-  g.computeBoundingSphere();
-  const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0x673c27, side: T.DoubleSide, roughness: 0.71 }));
-  m.scale.setScalar(1.42);
-  m.position.y = -0.023;
-  return m;
-}
+import { walkingStick } from "./staff";
+
 function metal(batch: Batch) {
   const m = batch.mesh();
   m.geometry.computeVertexNormals();
@@ -107,18 +86,28 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     [0x59301c, 0xb37032, 0xd69659, 0x94a3ac, 0xbdcad6, 0xe4ecff, 0xf3fcff, 0xffc558, 0xffda70][n];
   const body = new Batch(),
     stud = new Batch();
-  body.post(0, 0, 0, 0.026, 0.027, 0.38, 0x441e13, 10, false);
-  for (let i = -5; i < 6; i++)
-    body.post(0, i * 0.021, 0, 0.028, 0.031, 0.013, i % 2 ? 0x432315 : 0x763521, 10, false);
+  // Pose from the fitted knight's grasp. Keep the hand on the weapon
+  // while the lower arm pivots about the wrist toward the player's elbow.
+  const hand = art.hand.scene.getObjectByName("Fist") as T.Mesh;
+  const sleeve = art.hand.scene.getObjectByName("Sleeve") as T.Mesh;
+  const handScale = 1.72;
+  hand.scale.setScalar(handScale);
+  // The source bracer begins 44 mm from the joint.
+  sleeve.geometry.translate(0, -0.044, 0);
+  grip.add(hand);
+  stage.add(sleeve);
+  const cuff = new T.Vector3(0.1285, -0.0428, -0.0505);
+  const elbow = new T.Vector3(),
+    inverse = new T.Quaternion();
+  const line = new T.Vector3(),
+    upAxis = new T.Vector3(0, 1, 0);
   const sword = blade(gear("sword") < 3 ? alloy(gear("sword")) : steel);
-  const hand = glove(art);
-  if (hand) grip.add(hand);
   if (staff) {
-    body.post(0, 0.33, 0, 0.033, 0.024, 1.04, 0x8a431a, 9, false);
-    for (let i = 0; i < 6; i++)
-      body.post(0, 0.7 + i * 0.032, 0, 0.043 + i * 0.004, 0.044, 0.019, i % 2 ? gold : bronze, 9, false);
-    stud.put(new T.OctahedronGeometry(0.071).scale(1, 1.95, 1), 0, 0.95, 0, 0x71f9ff, 0, 0, 0, false);
+    grip.add(walkingStick());
   } else {
+    body.post(0, 0, 0, 0.026, 0.027, 0.38, 0x441e13, 10, false);
+    for (let i = -5; i < 6; i++)
+      body.post(0, i * 0.021, 0, 0.028, 0.031, 0.013, i % 2 ? 0x432315 : 0x763521, 10, false);
     grip.add(sword);
     for (const u of [-1, 1]) {
       for (let i = 0; i < 6; i++) {
@@ -170,9 +159,9 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     }
     for (let i = 0; i < 3; i++)
       stud.block(0, 0.278 + i * 0.071, 0.02, 0.014, 0.032, 0.005, 0xfff7b9, 0.44, 0, false);
+    body.post(0, -0.145, 0, 0.041, 0.029, 0.027, gold, 10, false);
+    grip.add(metal(body), stud.mesh());
   }
-  body.post(0, -0.145, 0, 0.041, 0.029, 0.027, gold, 10, false);
-  grip.add(metal(body), stud.mesh());
   const blaze = glow(soft, 0xffdc53, 0.46, 1.5);
   blaze.position.set(0, 0.56, -0.032);
   grip.add(blaze);
@@ -272,7 +261,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     const slash = hit ? Math.sin(pi * clamp(g.position / 0.88, 0, 1)) ** 2 : 0;
     const thrust = hit && g.combo % 3 === 0;
     const rising = hit && g.combo % 3 === 2;
-    const right = 0.215 * aspect + 0.038;
+    const right = 0.158 * aspect + 0.024;
     const carry = 0.68 + v * 0.27;
     const t = hit ? g.position : 0;
     const lift = hit ? Math.sin(Math.min(1, t / 0.31) * pi) * 0.089 : 0;
@@ -282,32 +271,45 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     const sweep = rising ? Math.sin(pi * t) * Math.sin(pi * (t - 0.28)) * 0.124 : 0;
     grip.position.set(
       right * (1 - slash * 0.82) + up * 0.07,
-      -0.301 + bob + (rising ? -lift : lift) + slash * 0.102 + sweep - up * 0.088,
+      -0.206 + bob + (rising ? -lift : lift) + slash * 0.102 + sweep - up * 0.088,
       -0.586 - 0.18 * slash,
     );
     grip.rotation.order = "ZXY";
     grip.rotation.x = -0.96 - v * 0.043 + lift * (rising ? -1.6 : 1.62) - (thrust ? 0.54 * slash : 0) + sweep;
     grip.rotation.z =
       0.105 +
-      0.15 * v +
+      0.045 * v +
       0.018 * Math.sin(g.time * 1.7) +
       (thrust ? 0.19 : rising ? 0.91 : 1.37) * slash -
       lift * 4.8;
     grip.rotation.y = -0.3 + slash * 0.62;
     if (staff && up > 0.01) {
-      grip.position.x -= up * (right + 0.043);
-      grip.position.y += up * 0.22;
-      grip.rotation.z += up * 1.07;
-      grip.rotation.x += 0.75 * up;
+      grip.position.x -= up * (right * 0.34 + 0.035);
+      grip.position.y += up * 0.16;
+      grip.rotation.z += up * 1.08;
+      grip.rotation.x += 0.81 * up;
     }
     if (g.phase === "hunt" && !hit) {
       grip.position.x += 0.075;
       // In landscape the third picture used to sit behind the point.
-      grip.position.y -= 0.103 + 0.09 * v;
+      grip.position.y -= 0.194 + 0.09 * v;
       grip.rotation.x -= 0.28 + 0.2 * v;
       grip.rotation.z -= 0.29 * v;
     }
+    // Forearm points to an elbow just outside the bottom of the view.
+    // Roll about the handle, never off it. Anchor the inner edge of the
+    // bracer inside the glove so the arm stays joined even during a thrust.
+    elbow.set(0.24 * aspect + 0.06, -0.535, -0.22);
+    line.subVectors(elbow, grip.position).applyQuaternion(inverse.copy(grip.quaternion).invert());
+    hand.rotation.y = Math.atan2(-line.z, line.x) - 0.375;
     grip.updateMatrixWorld();
+    sleeve.position.copy(cuff).applyMatrix4(hand.matrixWorld);
+    line.subVectors(elbow, sleeve.position);
+    const length = line.length();
+    line.normalize();
+    sleeve.quaternion.setFromUnitVectors(upAxis, line);
+    sleeve.position.addScaledVector(line, -0.049);
+    sleeve.scale.set(handScale * carry, (length + 0.094) / 0.16, handScale * carry);
     if (g.combo !== last || !hit) pos.fill(0);
     pos.copyWithin(6, 0, 54);
     const tip = new T.Vector3(0, 1.03, 0).applyMatrix4(grip.matrixWorld),
@@ -317,7 +319,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     if (last !== g.combo || !hit) for (let i = 6; i < 60; i += 6) pos.copyWithin(i, 0, 6);
     attr.needsUpdate = true;
     last = g.combo;
-    ribbon.visible = hit && t > 0.13 && t < 0.74;
+    ribbon.visible = !staff && hit && t > 0.13 && t < 0.74;
     ribbon.material.opacity = 0.27 * slash;
     shield.visible = !!gear("shield");
     shield.scale.setScalar(0.74 + 0.26 * v);
@@ -329,7 +331,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     shield.rotation.set(-0.46 + 0.35 * up + 0.18 * recoil, 0.76 * (1 - up) + 0.13, 0.23 - up * 0.32);
     flash.visible = recoil > 0;
     flash.material.opacity = recoil;
-    blaze.visible = g.phase === "finish" || g.counter > 0;
+    blaze.visible = !staff && (g.phase === "finish" || g.counter > 0);
     blaze.material.opacity = 0.74 + Math.sin(g.time * 15) * 0.14;
     sword.material.emissive.setHex(blaze.visible ? 0xffb416 : 0x000000);
     renderer.autoClear = false;
@@ -342,6 +344,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     dispose() {
       stage.traverse((o) => {
         if (o instanceof T.Mesh || o instanceof T.Sprite) {
+          if (o.material.map && o.material.map !== soft) o.material.map.dispose();
           o.material.dispose();
           o.geometry.dispose();
         }
