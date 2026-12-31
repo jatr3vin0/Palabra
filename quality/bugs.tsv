@@ -223,3 +223,4 @@ B203	F-78	Loose letters stood as a rude word by chance (the wheels of Adivina at
 B204	F-79	A wrong tile of Deletrea gave itself away: a capital among small letters, or the accented twin of a letter of the word	decent-letters	looking at the 13 games that stay as they are, 31 Dec 2026
 B205	F-80	Slits in the walls beside a road, the grass shone through	speed-seams-p speed-seams-l	looking at the roads in the old iPhone engine, 31 Dec 2026; never went out
 B206	F-81	Something that stands behind a wall came out under it on the side of the player	behind-walls	looking at road 12, 31 Dec 2026
+B285	W-fork	Delayed steering could make the guide alternate between two maze corridors until time ran out	worlds H07	Hold the next reachable tile and follow the guide with delays at 20, 30 and 60 Hz.

@@ -11,6 +11,7 @@ export type Room = {
   key: number;
   exit: number;
   plates?: number[];
+  guideCell?: number;
   coins: { x: number; z: number }[];
   traps: { a: number; b: number; cool: number }[];
 };
@@ -128,14 +129,8 @@ export function buildRoom(s: Run) {
   Object.assign(s.target, center(room, room.plates[0] ?? room.key));
 }
 export function route(s: Run) {
-  const r = s.room!,
-    i = cell(r, s.x, s.z),
-    next = r.way[i],
-    a = center(r, i),
-    b = center(r, next);
-  // Align before turning so a delayed thumb does not wedge in the corner.
-  if ((b.z === a.z && Math.abs(s.z - a.z) > 0.33) || (b.x === a.x && Math.abs(s.x - a.x) > 0.33)) return a;
-  return b;
+  const room = s.room!;
+  return center(room, room.guideCell ?? room.way[cell(room, s.x, s.z)]);
 }
 export function sentry(s: Run, p: Room["traps"][number], i: number) {
   const a = center(s.room!, p.a),
@@ -145,6 +140,7 @@ export function sentry(s: Run, p: Room["traps"][number], i: number) {
 }
 export function explore(s: Run, dt: number, u: Input, tap: boolean) {
   const room = s.room!;
+  const before = cell(room, s.x, s.z);
   if (tap && !s.cool) {
     s.cool = 2;
     s.active = 0.43;
@@ -175,6 +171,16 @@ export function explore(s: Run, dt: number, u: Input, tap: boolean) {
   };
   s.vx = move("x");
   s.vz = move("z");
+  // A delayed player can cross the seam at a fork several times. Keep
+  // pointing at one reachable waypoint until they enter its centre, or
+  // choose another corridor. This only steers the guide, never the player.
+  const here = cell(room, s.x, s.z);
+  const goal = room.guideCell;
+  const a = center(room, here);
+  if (Math.hypot(s.x - a.x, s.z - a.z) < 0.3) room.guideCell = room.way[here];
+  else if (goal === undefined || (here !== goal && !room.links[here].includes(goal))) {
+    room.guideCell = room.links[here].includes(before) ? before : here;
+  }
   for (let j = room.coins.length - 1; j >= 0; j--) {
     const c = room.coins[j];
     if (Math.hypot(s.x - c.x, s.z - c.z) < 0.51) {
@@ -194,6 +200,7 @@ export function explore(s: Run, dt: number, u: Input, tap: boolean) {
     }
   });
   if (Math.hypot(s.target.x - s.x, s.target.z - s.z) < 0.56 && s.score(s.target.x, s.target.z)) {
+    room.guideCell = here;
     if (room.plates?.length) {
       const plate = room.plates.shift()!;
       const dest = room.plates[0] ?? room.key;

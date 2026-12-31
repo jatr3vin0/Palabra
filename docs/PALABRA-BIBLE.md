@@ -5,6 +5,8 @@
 
 ---
 
+**31 Dec 2026, maze guide.** A player following the hand 350 ms late could oscillate at a fork in levels 5, 11 and 15. Guidance now holds a reachable tile through each turn. All 360 maze trials finished at 20, 30 and 60 Hz with response delays from 150 to 500 ms. The prior WebKit run completed 270 missions with automated controls and an accelerated clock. The three six-minute tours ran in real time on desktop WebKit. The new build still needs a physical phone playtest.
+
 **31 Dec 2026, full campaign replay on codex-worlds-3d.** [The 270-mission guide](WORLDS-LEVELS.md) lists wave orders, opening maze rooms, race features and jungle approaches. The other fifteen sports now rotate four tasks each. Some maze rooms require switches before the key from mission 4 onward. The race adds speed strips and loose gravel. The controls run at 30 Hz completed all 270 and saw 327 distinct room layouts with seed 184721. Neither seed produced a neighbouring replay win. Browser controls are automated. The family's earlier phone numbers predate this version. H07 still needs a physical playthrough. The original six-minute test remains available, and [three separate test sets](WORLDS.md) sample all 18 sports. Keep these changes on preview.
 
 **31 Dec 2026, steering follow-up.** On codex-worlds-3d the maze, helicopter, command, meteor and neon controls now have a two-axis thumbstick alongside direct dragging. The maze thumb test presses up, turns and lets go. The small quality runner fixture now copies the macOS process monitor it loads. See B277–B278.

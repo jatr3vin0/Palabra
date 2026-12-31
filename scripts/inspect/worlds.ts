@@ -259,9 +259,11 @@ function test() {
     let min = Infinity,
       max = 0;
     for (let n = 1; n <= 15; n++) {
-      for (const lag of [0, 12]) checkHint(new Run(id, n, true), 30, lag);
-      if (id === "selva" || id === "aventura") {
-        for (const hz of [20, 60]) checkHint(new Run(id, n, true), hz, Math.round(hz * 0.35));
+      // A late turn at a fork used to send the player back and forth.
+      for (const hz of [20, 30, 60]) {
+        const delays = id === "laberinto" ? [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5] : hz === 30 ? [0.4] : [0.35];
+        if (hz === 30) checkHint(new Run(id, n, true), hz, 0);
+        for (const delay of delays) checkHint(new Run(id, n, true), hz, Math.round(hz * delay));
       }
       const s = new Run(id, n),
         none = new Run(id, n),
