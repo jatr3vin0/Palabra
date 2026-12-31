@@ -30,23 +30,25 @@ export function floor(s: Run) {
   const mode =
     s.id === "aventura"
       ? 8
-      : s.id === "laberinto" || s.id === "selva"
-        ? 7
-        : s.id === "tunel"
-          ? 4
-          : s.id === "carrera"
-            ? 2
-            : s.id === "calle"
-              ? 3
-              : s.id === "carriles"
-                ? 6
-                : space
-                  ? 5
-                  : s.map.land === 11 || s.map.land === 5
-                    ? 1
-                    : sea
-                      ? 0
-                      : 7;
+      : s.id === "laberinto"
+        ? 9
+        : s.id === "selva"
+          ? 10
+          : s.id === "tunel"
+            ? 4
+            : s.id === "carrera"
+              ? 2
+              : s.id === "calle"
+                ? 3
+                : s.id === "carriles"
+                  ? 6
+                  : space
+                    ? 5
+                    : s.map.land === 11 || s.map.land === 5
+                      ? 1
+                      : sea
+                        ? 0
+                        : 7;
   let seed = 97;
   const a = new Uint8Array(256 * 256 * 4);
   for (let j = 0; j < a.length; j++) {
@@ -97,7 +99,34 @@ export function floor(s: Run) {
  vec3 col=mix(sky,haze,1.-smoothstep(0.,.36,-v));
  vec2 sun=(p-vec2(.71,.887))*vec2(asp,1.);
  float gl=length(sun);
- #if MODE == 4 || MODE == 5
+ #if MODE == 10
+ vec2 uv=vec2((p.x-.5)*wide,p.y);
+ float x=uv.x+drive*.023;
+ float mist=cloud(vec2(x*.014,p.y*.016));
+ vec3 forest=mix(vec3(.025,.27,.31),vec3(.45,.91,.69),p.y);
+ forest=mix(forest,haze,.08*mist);
+ float ridge=.65+sin(x*6.)*.09+cos(x*32.)*.03+mist*.23;
+ forest+=vec3(.28,.22,.095)*smoothstep(ridge-.14,ridge+.14,p.y);
+ float farTree=abs(fract(x*4.6+.055*sin(uv.y*4.))-.5);
+ forest*=.76+.24*smoothstep(.07,.12,farTree);
+ float fall=fract(x*1.66+.72);
+ float spray=texture2D(noise,vec2(x*.7,p.y*.018+time*.088)).g;
+ forest=mix(forest,vec3(.5,.93,.96)+.14*spray,(1.-smoothstep(.07,.083,abs(fall-.56)))*(.33+spray*.34));
+ forest+=vec3(1.,.93,.57)*pow(max(0.,sin(52.*x+p.y*12.+time*.18)),10.)*.11*p.y;
+ float surface=.198+.013*sin(uv.x*31.+time*2.)+.008*spray;
+ vec3 river=mix(vec3(.015,.135,.255),vec3(.04,.69,.7),smoothstep(.01,.2,p.y));
+ river+=vec3(.21,.47,.4)*smoothstep(.71,.94,texture2D(noise,vec2(uv.x*.048+time*.006,p.y*.62)).g);
+ col=mix(river,forest,smoothstep(surface-.01,surface,p.y));
+ col+=vec3(.36,.64,.43)*(1.-smoothstep(0.,.013,abs(surface-p.y)));
+ #elif MODE == 9
+ vec2 tile=vec2((p.x-.5)*wide*11.,(1.-p.y-bends.z)/bends.w);
+ vec2 grout=abs(fract(tile*vec2(1.4,1.7))-.5);
+ float grain=texture2D(noise,tile*.064).r;
+ col=mix(vec3(.048,.112,.21),vec3(.18,.40,.43),.52+.31*sin(tile.x*.42+tile.y*.3)+.19*grain);
+ col=mix(col,deep,.15);
+ col*=1.-.27*smoothstep(.42,.51,max(grout.x,grout.y));
+ col*=1.-.56*smoothstep(4.76,5.01,max(abs(tile.x),abs(tile.y-6.)*.88));
+ #elif MODE == 4 || MODE == 5
  vec2 u=(p-vec2(.5,.52))*vec2(asp,1.);
  float r=max(.015,length(u));float a=atan(u.y,u.x);
  float w=cloud(u*.023+time*.001);
@@ -179,13 +208,29 @@ export function floor(s: Run) {
  float edge=abs(uv.x);
  #if MODE == 2
  float top=clamp((10.-(1.-p.y-bends.z)/bends.w)*.1,0.,1.);
- edge=abs(uv.x-top*(top*bends.x+4.*(1.-top)*bends.y)/11.);
+ edge=abs(uv.x-top*(top*bends.x+4.*(1.-top)*bends.y)/11.)/(1.-.57*top);
+ float track=(1.-p.y-bends.z)/bends.w-drive*.38;
+ float grass=floor(track*.65);
+ col=mix(vec3(.13,.38,.225),vec3(.37,.64,.235),.32+.26*mod(grass,2.)+.22*n);
+ col=mix(col,deep,.22);
+ float back=.73+.023*sin(uv.x*15.+drive*.004)+.017*cos(uv.x*32.);
+ col=mix(col,mix(deep,vec3(.05,.30,.27),.5),smoothstep(back-.01,back,p.y));
+ col=mix(col,mix(sky,haze,.71),smoothstep(back+.028,back+.043,p.y));
+
  #endif
  vec3 road=vec3(.098,.132,.18)+texture2D(noise,q*.037).rgb*.075;
+ #if MODE == 2
+ float line=(1.-smoothstep(.003,.008,abs(edge-.147)))*step(.45,fract(track*.35));
+ road+=vec3(.55)*line+vec3(.11)*smoothstep(.31,.43,edge);
+ road-=.04*smoothstep(.48,.92,sin(edge*87.));
+ col=mix(road,col,max(smoothstep(.423,.44,edge),smoothstep(.708,.765,p.y)));
+ col+=vec3(.96,.89,.65)*(1.-smoothstep(.002,.01,abs(edge-.403)))*(1.-smoothstep(.62,.7,p.y));
+ #else
  float line=1.-smoothstep(.002,.006,abs(edge-.147));
  float border=1.-smoothstep(.008,.023,abs(edge-.435));
  col=mix(road+.5*line*step(.51,fract(q.y*.12)),col,smoothstep(.439,.463,edge));
  col+=border*mix(lit,vec3(.84),step(.5,fract(q.y*.24)));
+ #endif
  #endif
  #if MODE == 8
  // Worn ochre steps on a narrow shelf with sheer strata at the edge.
@@ -199,7 +244,11 @@ export function floor(s: Run) {
  path+=vec3(.18,.15,.11)*smoothstep(.41,.44,ledge);
  col=mix(path,col,smoothstep(.44,.46,ledge));
  #endif
+ #if MODE == 2
+ col=mix(col,haze,max(h*.33,smoothstep(.714,.804,p.y)));
+ #else
  col=mix(col,haze,h*.85);
+ #endif
  }
  #endif
  gl_FragColor=vec4(col*(1.-.22*dot(p-.5,p-.5)),1.);
@@ -335,8 +384,18 @@ export function landmark(s: Run, index: number, light = false) {
       } else if (k === 2) {
         b.piece(0x50bddf, x, 0.48 * v, z, 1.13, v * 0.59, 1.02);
         b.piece(white, x, v * 0.92, z, 1.04, v * 0.23, 1.03);
-        b.tri(0xb4f6ff, [x - 0.6, v * 0.81, z + 0.43], [x + 0.3, v * 1.46, z], [x + 0.89, v * 0.64, z + 0.31]);
-        b.tri(0x87bfeb, [x + 0.3, v * 1.46, z], [x - 0.6, v * 0.81, z + 0.43], [x - 0.16, v * 0.58, z - 0.99]);
+        b.tri(
+          0xb4f6ff,
+          [x - 0.6, v * 0.81, z + 0.43],
+          [x + 0.3, v * 1.46, z],
+          [x + 0.89, v * 0.64, z + 0.31],
+        );
+        b.tri(
+          0x87bfeb,
+          [x + 0.3, v * 1.46, z],
+          [x - 0.6, v * 0.81, z + 0.43],
+          [x - 0.16, v * 0.58, z - 0.99],
+        );
       } else if (k === 5) {
         b.tube(0x361f2e, x, v * 0.43, z, 1.3, v * 0.92, 0.48);
         b.tube(0xf55714, x, v * 0.89, z, 0.61, 0.24, 1.05);
@@ -369,7 +428,8 @@ export function landmark(s: Run, index: number, light = false) {
         x = dice() * 3 - 1.5,
         z = dice() * 2 - 1;
       b.box(dark, x, v * 0.5, z, 1.46, v, 1.41);
-      for (let f = 1; f < v * 2.7; f++) b.box(f % 5 === 0 ? lit : 0x5744a4, x, f * 0.36, z, 1.48, 0.066, 1.43);
+      for (let f = 1; f < v * 2.7; f++)
+        b.box(f % 5 === 0 ? lit : 0x5744a4, x, f * 0.36, z, 1.48, 0.066, 1.43);
       b.box(lit, x + 0.66, v * 0.5, z + 0.66, 0.082, v, 0.084);
     }
   } else if (k === 14) {

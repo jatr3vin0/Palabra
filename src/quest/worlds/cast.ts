@@ -12,8 +12,8 @@ const { cos, sin, PI } = Math,
   T = PI * 2,
   h = PI / 2;
 export const colors = [
-  0x126feb, 0xe74734, 0x00a8b8, 0xe99414, 0x8853fc, 0xedad10, 0x07c190, 0xd33456, 0x80afff, 0x0273cf, 0x41ac3b,
-  0xff6831, 0xf5ebc4, 0x32c3dc, 0xb057ff,
+  0x126feb, 0xe74734, 0x00a8b8, 0xe99414, 0x8853fc, 0xedad10, 0x07c190, 0xd33456, 0x80afff, 0x0273cf,
+  0x41ac3b, 0xff6831, 0xf5ebc4, 0x32c3dc, 0xb057ff,
 ];
 const signs = [-1, 1];
 function jet(b: B, x: number, y: number, z: number, r: number, c: number) {
@@ -166,7 +166,8 @@ export function player(id: Id, n: number) {
         b.tube(j % 2 ? sun : steel, 0, 0, -0.67 - j * 0.21, 0.53 - 0.095 * j, 0.26, 0.62, -h);
       for (const s of signs) {
         jet(b, 0.39 * s, -0.08, 0.72, 0.236, steel);
-        for (let f = 0; f <= i % 4; f++) b.tube(pale, s * 0.65, 0, 0.41 - f * 0.31, 0.11, 0.64, 0.18, 0, s * 0.66);
+        for (let f = 0; f <= i % 4; f++)
+          b.tube(pale, s * 0.65, 0, 0.41 - f * 0.31, 0.11, 0.64, 0.18, 0, s * 0.66);
       }
       break;
     case "defensor":
@@ -337,7 +338,15 @@ export function guardian(i: number, team: number) {
     }
     if (i === 5)
       for (let j = 0; j <= 8; j++)
-        b.oval(j === 8 ? red : c, 0, 1.14 + sin(j * 0.52 - 1.6), -cos(j * 0.52 - 1.6) - 0.62, 0.32, 0.34, 0.32);
+        b.oval(
+          j === 8 ? red : c,
+          0,
+          1.14 + sin(j * 0.52 - 1.6),
+          -cos(j * 0.52 - 1.6) - 0.62,
+          0.32,
+          0.34,
+          0.32,
+        );
   }
   if (i === 6 || i === 14) {
     shell(0, 0, 0, 1);
@@ -353,7 +362,8 @@ export function guardian(i: number, team: number) {
   if (i === 7) {
     for (let j = 0; j < 6; j++) b.oval(j % 2 ? dark : trim, 0, 0, j * 0.4 - 1.35, 0.61, 0.53, 0.34);
     for (const s of signs) {
-      for (const z of [-0.53, 0.27]) b.oval(cyan, s * 1.19, 0.36, z, 1.25, 0.145, 0.488, 0, -s * 0.42, s * 0.23);
+      for (const z of [-0.53, 0.27])
+        b.oval(cyan, s * 1.19, 0.36, z, 1.25, 0.145, 0.488, 0, -s * 0.42, s * 0.23);
       eye(s * 0.35, 0.31, 0.79, 0.33);
     }
   }
@@ -410,11 +420,17 @@ export function guardian(i: number, team: number) {
 export function prop(k: string, n: number) {
   const b = new B(),
     c = colors[n];
+  if (k.startsWith("rival")) {
+    const i = Number(k.slice(-1));
+    car(b, [0xec2942, 0x6444fa, 0xff9911, 0x2387ff, 0xf2ebeb][i], i);
+    b.box(i === 4 ? dark : pale, 0, 0.19, 0.93, 0.18, 0.12, 0.38);
+    return b.mesh();
+  }
   if (k.startsWith("hazard")) {
     const type = Number(k.slice(6));
     const m = [
-      0xff471c, 0xe32375, 0x9325cf, 0xff6700, 0xff2461, 0xf72745, 0xff8326, 0xe53225, 0xbe2390, 0xc12a48, 0xc03cd1,
-      0xff2900, 0xff5e15, 0xa82543,
+      0xff471c, 0xe32375, 0x9325cf, 0xff6700, 0xff2461, 0xf72745, 0xff8326, 0xe53225, 0xbe2390, 0xc12a48,
+      0xc03cd1, 0xff2900, 0xff5e15, 0xa82543,
     ][type];
     b.piece(m, 0, 0, 0, 0.27, 0.22, 0.26);
     b.piece(0xffec98, 0, 0.15, 0.062, 0.16, 0.15, 0.15);
@@ -483,7 +499,9 @@ export function prop(k: string, n: number) {
     }
     case "sweeper": {
       // Low flying interceptor with a different planform in every theatre.
-      const sweep = [0.08, 0.85, 0.22, -0.42, 0.53, 0.98, 0.43, 0.1, 0.71, -0.32, 0.25, 0.62, 0.95, 0.14, 0.86][n];
+      const sweep = [
+        0.08, 0.85, 0.22, -0.42, 0.53, 0.98, 0.43, 0.1, 0.71, -0.32, 0.25, 0.62, 0.95, 0.14, 0.86,
+      ][n];
       const width = 1.1 + 0.175 * (n % 5),
         tail = n % 3 === 2 ? 0.89 : 0.43;
       b.piece(dark, 0, 0, 0, 0.23, 0.26, 1.26);
@@ -672,7 +690,17 @@ function outfit(b: B, i: number, c: number) {
     case 10: // forest canopy
       for (let j = 0; j < 6; j++) {
         const a = (T * j) / 6;
-        b.oval(j % 2 ? 0x098751 : 0x8ad440, 0.335 * sin(a), 1.079, 0.335 * cos(a), 0.154, 0.081, 0.344, 0.15, a);
+        b.oval(
+          j % 2 ? 0x098751 : 0x8ad440,
+          0.335 * sin(a),
+          1.079,
+          0.335 * cos(a),
+          0.154,
+          0.081,
+          0.344,
+          0.15,
+          a,
+        );
       }
       b.oval(sun, 0, 1.195, 0, 0.224, 0.126, 0.213);
       break;
@@ -826,7 +854,17 @@ function regalia(b: B, team: number, c: number) {
         break;
       case 11: // asteroid shields
         for (const j of [-1, 0, 1])
-          b.tube(steel, s * (1.636 - 0.38 * Math.abs(j)), 0.117, j * 0.653, 0.491, 0.851, 0.59, 0.22, -s * 0.41);
+          b.tube(
+            steel,
+            s * (1.636 - 0.38 * Math.abs(j)),
+            0.117,
+            j * 0.653,
+            0.491,
+            0.851,
+            0.59,
+            0.22,
+            -s * 0.41,
+          );
         break;
       case 12: // neon saw
         for (let j = 0; j < 5; j++) {

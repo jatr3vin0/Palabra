@@ -2,7 +2,15 @@
 
 [All 270 missions, controls, challenges, quotas and attacks in this build](WORLDS-LEVELS.md)
 
+## Three courses to try by hand
+
+* In `?mundos=selva&level=4`, wait for the forward swing and tap when the action turns green. Try jumping early. Watch where the child lands and where the next attempt starts.
+* In `?mundos=carrera&level=7`, hold the accelerator, steer into open space, then follow the green markers. The instruments show place, speed and metres left. Try a bumper hit and a clean pass on the same circuit.
+* In `?mundos=laberinto&level=8`, drag around the walls to the key, then find the gate. Tap to dash past a sentry. Each unlocked room has a new layout.
+
 ## Six-minute phone test
+
+A driving mistake and an early jump are intentional. Look for the speed drop, recovery, fall and return to the last perch. A good frame rate alone says nothing about whether an impact was clear.
 
 Open `?prueba=6` in Safari and tap **Start 6-minute test**. Keep the screen awake. Tapping the timer is safe. The phone steers through a minute each of Flight 1, Pinball 9, Race 7, Jungle 4, Maze 8 and the Flight 12 boss. Send a screenshot of the final report. The route uses the real Run, View, adaptive resolution and Radio with test words and a sample pilot. It does not enter a campaign. The same tab keeps completed rows in session storage. An interrupted page can restart the unfinished minute. A hidden page pauses the clock.
 
@@ -29,13 +37,13 @@ Judge each adjacent pair across the full run of fifteen. The changes have to aff
 | Game | What the hands do | How the world reacts | Why listen |
 |---|---|---|---|
 | Escuadrilla del Pacífico | Bank behind flying robots and roll through a barrage | Wings, weapons, hostile formations and boss anatomy change with the sortie | Pick an airborne supply |
-| La Gran Carrera | Accelerate out of a slipstream and pass on the open side | Curves pull the car wide, overtaking opens a charge lane | Pick a pit crew crate |
+| La Gran Carrera | Accelerate out of a slipstream and pass on the open side | Curves pull the car wide and a collision cuts speed. Finish in the top three | Pick a pit crew crate |
 | Corre por el Carril | Snap between three chutes and vault obstructions | Waterways fork around stone obstacles | Catch a floating marker |
 | Defensor del Valle | Hover for a rescue then ferry the passenger to a pad | The occupied sling changes the destination | Call the next rescue |
 | El Túnel de Palabras | Rotate around a tube and fire down the spoke | A rotary formation approaches in depth | Energize a socket |
 | ¡Cruza la Calle! | Hop one safe row at a time | Crossing vehicles leave shifting windows | Choose the next dock |
 | Aventura del Peregrino | Run, jump and land on tiers | Routes have different height and spacing | Recover the pilgrim's provision |
-| El Laberinto | Navigate actual walls to reach a moving sequence of treasures | Walls channel pursuit and force detours | Open a sealed treasure |
+| El Laberinto | Find the key and unlock the gate | A new maze opens with patrolling sentries | Open a sealed treasure |
 | Las Piedras del Pantano | Aim a leap and commit before the next ripple | Stones change position and safe landing distance | Light a stepping stone |
 | La Honda de David | Pull back, aim through an arc and release | A falling stone must collide with a moving target | Stock the sling |
 | Escuadrón de Palabras | Change wing spacing and catch enemies between escorts | A split volley covers two columns but leaves the middle open | Send a wing order |
@@ -45,7 +53,7 @@ Judge each adjacent pair across the full run of fifteen. The changes have to aff
 | Comando Palabra | Leave cover for a burst and retreat between volleys | Barricades shelter the player | Activate a supply bay |
 | Zona celeste | Line up a ground target ahead and time the bombing run | Ground batteries drift under the aircraft | Set the bombing signal |
 | Mesa de estrellas | Work two independent flippers and anticipate rebounds | Gravity, bumper contacts and drains control the ball | Light a bumper |
-| Vigías de la selva | Swing under a branch and release into the next arc | The rope stores speed and the next anchor sets the rhythm | Claim a canopy pack |
+| Vigías de la selva | Swing, run or bounce and release on green | Clear thorns and hornets or fall into water and retry from the perch | Claim a canopy pack |
 
 ## Cast and controls check
 

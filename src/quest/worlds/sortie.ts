@@ -128,7 +128,8 @@ export class Sortie {
         add("wake", x, z, 1.58, 0.72, true);
         break;
       case 8: // Three marked craters dim before the second jet comes back.
-        for (let j = -1; j <= 1; j++) add("ghost", x + 2.68 * j, z + 1.45 * j * side, 1.01, (1 + j * side) * 0.54);
+        for (let j = -1; j <= 1; j++)
+          add("ghost", x + 2.68 * j, z + 1.45 * j * side, 1.01, (1 + j * side) * 0.54);
         break;
       case 9: // Escort the supply pod, collect it before the pursuer arrives.
         add("escort", x, z, 1.5, 0.42, true);
@@ -238,6 +239,21 @@ export class Sortie {
       this.locks.length = 0;
       return;
     }
+    // These courses use the attack clock for a local event, with its
+    // own physical contact test. No detached bombs over roads or vines.
+    if (s.nativeCourse) {
+      if (t >= this.warning && !this.locks[0].spent) {
+        for (const a of this.locks) a.spent = true;
+        if (s.id === "carrera") {
+          const challenger = s.foes[this.kind % s.foes.length];
+          if (challenger) challenger.vz += 2;
+        } else if (s.id === "laberinto" && s.room) {
+          const trap = s.room.traps[this.kind % s.room.traps.length];
+          trap.cool = Math.max(trap.cool, 1.6);
+        } else if (s.id === "selva") s.boost = Math.max(s.boost, 1.8);
+      }
+      return;
+    }
     this.counter = u.down || s.lastTap > 0 ? 0.68 : max(0, this.counter - dt);
     const moving = hypot(x - this.lastX, z - this.lastZ);
     this.lastX = x;
@@ -278,7 +294,12 @@ export class Sortie {
           if (seq) for (const m of this.locks) if (m.friendly) m.spent = true;
           continue;
         }
-        if ((!seq || a === this.locks[this.order]) && s.inputTime > 0 && left < 1.27 && (this.fixed ? timed : near)) {
+        if (
+          (!seq || a === this.locks[this.order]) &&
+          s.inputTime > 0 &&
+          left < 1.27 &&
+          (this.fixed ? timed : near)
+        ) {
           a.spent = true;
           this.bonus(s, a);
         }
@@ -295,7 +316,8 @@ export class Sortie {
       a.spent = true;
       if (tag === "seeker" || tag === "nova") {
         for (const side of [-1, 1])
-          if (s.danger.length < 25) s.danger.push({ x: a.x, z: a.z, vx: side * 2.5, vz: 0.62, t: 0, kind: 2 });
+          if (s.danger.length < 25)
+            s.danger.push({ x: a.x, z: a.z, vx: side * 2.5, vz: 0.62, t: 0, kind: 2 });
       }
       if (tag === "return" && timed) {
         this.bonus(s, a);
@@ -306,13 +328,18 @@ export class Sortie {
         continue;
       }
       const exposed =
-        tag === "quiet" ? this.fixed || this.moved >= 0.65 : tag === "gate" ? !near : tag === "ripple" || near;
+        tag === "quiet"
+          ? this.fixed || this.moved >= 0.65
+          : tag === "gate"
+            ? !near
+            : tag === "ripple" || near;
       if (tag === "gate" && !exposed && s.inputTime > 0) this.bonus(s, a);
-      if (exposed && (!this.fixed || !timed) && s.y < 0.56 && s.block <= 0 && s.inv <= 0) {
-        this.strikes++;
-        s.strike();
-      }
-      if (tag !== "quiet") s.impact(a.x, a.z, 6);
+      if (exposed && (!this.fixed || !timed) && s.y < 0.56) {
+        if (!s.block) {
+          if (!s.inv) this.strikes++;
+          s.strike();
+        } else s.blast(x, z, "guard");
+      } else if (tag !== "quiet" && tag !== "gate") s.blast(a.x, a.z, "blast");
     }
   }
 }

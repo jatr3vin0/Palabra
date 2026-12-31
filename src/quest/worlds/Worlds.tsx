@@ -1,12 +1,13 @@
 /** @jsxImportSource ~/quest/paint */
 import { loadFlight, saveFlight, position, slot, type Deal } from "./checkpoint";
+import { readout } from "./readout";
 import { directive, opening, powers } from "./guidance";
 import { BY_ID } from "../words";
 import { ChestReveal } from "../EngageUI";
 import { E } from "../engage/state";
 import { openGrantedChest, leaveSession } from "../engage/director";
 import { T, winLine } from "../spoken";
-import { paintHero, warmHero } from "../hero";
+import { paintHero, warmHero, type HeroPose } from "../hero";
 import { SKINS } from "../draw";
 import { beginPractice } from "../store";
 import { preparePics } from "../pictos";
@@ -107,6 +108,8 @@ function coach(sounds: string[]) {
 }
 function reasonFor(s: Run) {
   if (!s.lost) return { line: "♥ 0 · " + T.tapWord, sounds: ["sin", "vida", T.tapWord] };
+  if (s.id === "carrera" && s.place > 3)
+    return { line: s.place + ".º / 6 · Llega entre los tres primeros", sounds: opening.carrera.split(" ") };
   if (!s.hearts) return { line: "✚ 0 · " + T.shieldCh, sounds: [T.shieldCh, T.lose] };
   if (s.duel.active) {
     const clue = directive(s);
@@ -121,7 +124,14 @@ function appearance() {
   const a = S();
   return { who: a.gender ?? "boy", skin: SKINS[a.skin] ?? SKINS[1], stage: a.stage, gear: a.gear ?? {} };
 }
-export function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face = 1, look = appearance()) {
+export function drawPilot(
+  c: HTMLCanvasElement,
+  t: number,
+  moving = false,
+  face = 1,
+  look = appearance(),
+  pose?: HeroPose,
+) {
   const g = c.getContext("2d")!;
   g.clearRect(0, 0, c.width, c.height);
   g.save();
@@ -130,7 +140,7 @@ export function drawPilot(c: HTMLCanvasElement, t: number, moving = false, face 
   g.scale(face * f, f);
   const ok = paintHero(
     g,
-    moving ? { view: "side", f: Math.floor(t * 10) % 8 } : { view: "front", f: 1 },
+    pose ?? (moving ? { view: "side", f: Math.floor(t * 10) % 8 } : { view: "front", f: 1 }),
     look,
     t,
   );
@@ -320,7 +330,26 @@ function Meter({ log }: { log: FlightLog }) {
   );
 }
 const conditions = ["⤒", "≋", "◉", "⇆", "⇄", "⟳", "⌛", "➠", "✹", "⚑", "🛡", "❄", "↑", "①", "♛"];
-const directions = ["↔", "↔", "↔", "✥", "⟳", "✥", "↔", "✥", "☝", "➶", "↔", "✥", "✥", "↕", "✥", "↔", "⇆", "☝"];
+const directions = [
+  "↔",
+  "↔",
+  "↔",
+  "✥",
+  "⟳",
+  "✥",
+  "↔",
+  "✥",
+  "☝",
+  "➶",
+  "↔",
+  "✥",
+  "✥",
+  "↕",
+  "✥",
+  "↔",
+  "⇆",
+  "☝",
+];
 type At = "select" | "intro" | "lesson" | "busy" | "play" | "finish" | "error";
 export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: () => void }) {
   const requested = launch?.id ?? (query.get("mundos") as Id);
@@ -346,6 +375,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const saveNow = useRef<((retry?: boolean) => void) | null>(null);
   const [chests, showChests] = useState(() => E().pendingChests?.length ?? 0);
   const [reviewed, review] = useState(0);
+  const gauge = useRef<HTMLSpanElement>(null);
   const guide = useRef<HTMLSpanElement>(null);
   const plane = useRef<HTMLCanvasElement>(null),
     pad = useRef<HTMLCanvasElement>(null);
@@ -367,7 +397,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
   const reset = () => {
     // A drag can still own the next pointer-up when pause or a reward appears.
     const surface = plane.current;
-    if(contact.current>=0 && surface?.hasPointerCapture(contact.current)) surface.releasePointerCapture(contact.current);
+    if (contact.current >= 0 && surface?.hasPointerCapture(contact.current))
+      surface.releasePointerCapture(contact.current);
     tapPoint.current = null;
     aim.current = idle();
     contact.current = thumb.current = -1;
@@ -405,7 +436,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
     try {
       warmHero(appearance(), ["front", "side"]);
       w = new View(c, new Run(id, n, easy));
-      w.dress = drawPilot;
+      w.dress = (c, t, m, f, p) => drawPilot(c, t, m, f, undefined, p);
       scene.current = w;
       w.showcase(0);
     } catch (err) {
@@ -682,7 +713,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         reset();
         upgrade(true);
       }
-      if (!s.ended && (prev !== s.stage || dueling !== s.duel.active || s.t - savedAt >= 15)) saveNow.current?.();
+      if (!s.ended && (prev !== s.stage || dueling !== s.duel.active || s.t - savedAt >= 15))
+        saveNow.current?.();
     };
     const draw = () => {
       if (hold.current) return;
@@ -691,7 +723,15 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
       if (measure)
         record.record(
           ms,
-          power.current ? "upgrade" : waiting.current ? "supply" : s.boss ? "boss" : s.stage ? "chase" : "sortie",
+          power.current
+            ? "upgrade"
+            : waiting.current
+              ? "supply"
+              : s.boss
+                ? "boss"
+                : s.stage
+                  ? "chase"
+                  : "sortie",
           s.stage,
           w.renderScale,
         );
@@ -701,6 +741,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         (moving || was !== w.w || w.w !== innerWidth || w.h !== innerHeight)
       ) {
         w.render();
+        readout(gauge.current, s);
         was = w.w;
       }
       const duel = s.duel.active ? s.duel : null;
@@ -719,7 +760,8 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         const cue = !!course || ((s.timeSincePoint > 4.5 || (s.map.level === 1 && s.t < 4)) && easy);
         if (cue) {
           const hint = s.hint();
-          const pointAtButton = hint.action && (course || !["carrera", "tunel", "neon", "capsulas"].includes(id));
+          const pointAtButton =
+            hint.action && (course || !["carrera", "tunel", "neon", "capsulas"].includes(id));
           hand.style.left = pointAtButton ? "auto" : w.screenX(hint.x, hint.z) * 100 + "%";
           hand.style.right = pointAtButton ? "6%" : "auto";
           hand.style.top = pointAtButton ? "auto" : (w.near + w.step * hint.z) * 100 + "%";
@@ -1099,7 +1141,12 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
               <button className="wDisc" onClick={() => ease(!easy)} aria-label="Velocidad">
                 {easy ? "🐢" : "⚡"}
               </button>
-              <button id="wStart" data-resume={!!S().flights?.[book]} className="wLaunch" onClick={() => start()}>
+              <button
+                id="wStart"
+                data-resume={!!S().flights?.[book]}
+                className="wLaunch"
+                onClick={() => start()}
+              >
                 {S().flights?.[book] ? "▶ Seguir" : "▶"}
               </button>
               <button className="wDisc" onClick={() => coach(opening[id].split(" "))} aria-label="Escuchar">
@@ -1169,7 +1216,9 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
             </div>
             <div className="wGear">
               {shield ? "🛡" + shield : "✚" + (health ?? 5)}
-              {!shield && !!run?.damage && <progress value={run.resistance - run.damage} max={run.resistance} />}
+              {!shield && !!run?.damage && (
+                <progress value={run.resistance - run.damage} max={run.resistance} />
+              )}
               <small>{heat > 0 ? "🔥" + heat : boost > 0 ? "⚡" + boost : " " + two(n)}</small>
             </div>
           </div>
@@ -1178,21 +1227,24 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           )}
           {!deal && !mistake && !pickPower && !paused && (
             <>
+              <span ref={gauge} className="wReadout" />
               <span ref={guide} hidden className="wGuide" aria-hidden>
                 ☝️
               </span>
-              {(!withYoke || !!waypoint) && <div className={withYoke ? "wGrip wMarker" : "wGrip"}>
-                {waypoint ? (
-                  <div className="wStar">
-                    {run?.duel.active ? techniques[run.duel.style] : "★"}
-                    <br />
-                    {waypoint}/{run?.duel.active ? run.duel.count : run?.routeLength}
-                    <progress value={charge} max={10} />
-                  </div>
-                ) : (
-                  directions[ids.indexOf(id)]
-                )}
-              </div>}
+              {(!withYoke || !!waypoint) && (
+                <div className={withYoke ? "wGrip wMarker" : "wGrip"}>
+                  {waypoint ? (
+                    <div className="wStar">
+                      {run?.duel.active ? techniques[run.duel.style] : "★"}
+                      <br />
+                      {waypoint}/{run?.duel.active ? run.duel.count : run?.routeLength}
+                      <progress value={charge} max={10} />
+                    </div>
+                  ) : (
+                    directions[ids.indexOf(id)]
+                  )}
+                </div>
+              )}
               <button
                 className="wAction"
                 id="wAction"
@@ -1220,7 +1272,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
                   {directive(run).line}
                 </button>
               )}
-              {age < 3 && !waypoint && !run?.duel.active && n !== 1 && (
+              {age < 3 && !run?.nativeCourse && !waypoint && !run?.duel.active && n !== 1 && (
                 <div className="wCue">
                   {stage === 4 ? "♛" : two(stage + 1)}　·　{conditions[rule]}　{tool}
                 </div>

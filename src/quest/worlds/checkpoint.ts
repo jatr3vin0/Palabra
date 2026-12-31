@@ -6,7 +6,14 @@ import { flushEngage } from "../engage/state";
 import type { Session, Round, Prompt } from "../engine";
 import type { Word } from "../words";
 
-export type Deal = { round: Round; p: Prompt | null; when: number; echo: boolean; rig: number; last: boolean };
+export type Deal = {
+  round: Round;
+  p: Prompt | null;
+  when: number;
+  echo: boolean;
+  rig: number;
+  last: boolean;
+};
 type Logbook = {
   pack: Pack;
   session: ReturnType<Session["flightState"]>;
@@ -26,7 +33,7 @@ export const slot = (id: Id, n: number, easy: boolean) => stamp(id, n) + (easy ?
 // Never persist callbacks, GL objects, particles, contacts, or Duel's back reference.
 export function position(s: Run) {
   return JSON.stringify(s, (key, v) =>
-    key === "sparks" ? [] : key === "s" || key === "lastInput" ? undefined : v,
+    key === "impacts" || key === "sparks" ? [] : key === "s" || key === "lastInput" ? undefined : v,
   );
 }
 export function restore(raw: string, id: Id, n: number, easy: boolean) {
@@ -63,6 +70,11 @@ export function restore(raw: string, id: Id, n: number, easy: boolean) {
   copy(s, data);
   copy(s.duel, data.duel);
   copy(s.raid, data.raid);
+  if (s.nativeCourse && !Object.prototype.hasOwnProperty.call(data, "grove")) {
+    s.danger = [];
+    s.foes = [];
+    s.setupCourse();
+  }
   s.lastTap = 0;
   return s;
 }

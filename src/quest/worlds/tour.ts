@@ -40,9 +40,18 @@ export class AutoPilot {
     const s = this.run,
       h = s.hint();
     const u = { aim: true, x: h.x, z: h.z, fire: h.action, down: h.action && !this.last };
-    this.last = h.action;
-    this.action = h.action;
-    this.axis = Math.max(-1, Math.min(1, (h.x - s.x) * 2));
+    // Include a real bumper impact and one mistimed release in the
+    // phone run. Steer and tap only. Never inject damage or move a prop.
+    if (this.index === 2 && s.t > 2.8 && s.t < 6.8 && !s.skid && s.damage === 0) {
+      const ahead = s.foes.filter((b) => b.z < s.z).sort((a, b) => b.z - a.z)[0];
+      if (ahead) u.x = ahead.x;
+    }
+    if (this.index === 3 && s.grove === 2 && !s.falls && s.latched && !s.pan) {
+      u.fire = u.down = Math.sin(s.swing) > -0.24;
+    }
+    this.last = u.fire;
+    this.action = u.fire;
+    this.axis = Math.max(-1, Math.min(1, (u.x - s.x) * 2));
     if (u.down) s.trigger(u.x, u.z);
     s.step(dt, u);
   }

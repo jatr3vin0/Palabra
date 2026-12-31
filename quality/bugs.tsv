@@ -154,6 +154,10 @@ B263	W-habitat	Floating table props and missing ramps, second ball, canopy, clif
 B264	W-rail	Late recall offered no playable steering	worlds-contract worlds-flight	Use the player's steering track as well as direct answer buttons.
 B265	W-drag	A held steering pointer interfered with opening a reward	worlds-flight	Release the drag on the result and open the earned chest by touch across two reloads.
 B266	Q-mac	The macOS runner could leave a detached child holding both pipes open	self-test-runner	Use the real child isolation check with the local Node runner.
+B273	W-contact	Protected hits swallowed all feedback and some aircraft wings passed through projectiles	worlds-tour worlds-views H07	Strike all 18 worlds and test wing contact away from the fuselage.
+B274	W-maze	Four sluices made the explorer retrace the same short strip	worlds-tour worlds H07	Solve connected rooms by reading physical walls and verify every mission.
+B275	W-grid	Traffic vanished on contact without losing speed or a place	worlds-tour worlds H07	Rivals must survive a collision and race to the line.
+B276	W-canopy	The child repeatedly ran in place without traversing the canopy	worlds-tour worlds H07	Check real scrolling, a missed jump, a fall and recovery.
 B272	W-unopened	Hiding a test tab could create a partial backup for a player whose data was never loaded	worlds-phone	The hidden visibility event set familia.best1 before any player opened.
 B271	W-quota	On WebKit an immediate exit among six full profiles could lose the latest answers after a quota error	six-full	Compare every active player's durable answer count with the in-memory count before each close.
 B270	W-history	Hiding a phone test or opening screen overwrote unread activity history with an empty list	worlds-phone	Page hide created an empty log and overwrote a seeded earlier session. Check fresh and returning browsers.

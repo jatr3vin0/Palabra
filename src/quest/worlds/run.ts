@@ -1,3 +1,6 @@
+import { buildRoom, explore, route, type Room } from "./labyrinth";
+import { enter, swing, windowStart, type perch } from "./jungle";
+import { grid, race, passingLane } from "./rally";
 import { Duel } from "./duel";
 import { Sortie } from "./sortie";
 import { chart, type Id } from "./chart";
@@ -7,7 +10,17 @@ const { abs, sin, cos, hypot, PI, atan2 } = Math,
   TAU = 2 * PI;
 export type Input = { x: number; z: number; aim: boolean; fire: boolean; down: boolean };
 export const idle = (): Input => ({ x: 0, z: 0, aim: false, fire: false, down: false });
-type Body = { x: number; z: number; vx: number; vz: number; t: number; kind: number };
+type Impact = { x: number; z: number; t: number; kind: "guard" | "hurt" | "blast" | "chip" | "splash" };
+type Body = {
+  lane?: number;
+  cool?: number;
+  x: number;
+  z: number;
+  vx: number;
+  vz: number;
+  t: number;
+  kind: number;
+};
 export const body = (x: number, z: number, vx = 0, vz = 0, kind = 0): Body => ({ x, z, vx, vz, t: 0, kind });
 export const smooth = (a: number, b: number, d: number) => a + limit(b - a, -d, d);
 export const forward = new Set<Id>(["aviones", "carrera", "carriles", "zona", "aventura", "escuadron"]);
@@ -135,6 +148,37 @@ export class Run {
   danger: Body[] = [];
   sparks: Body[] = [];
   walls: { x: number; z: number; w: number; d: number }[] = [];
+  impacts: Impact[] = [];
+  recoil = 0;
+  bump = 0;
+  mineTimer = [0, 0, 0, 0];
+  hitWave = -1;
+  get nativeCourse() {
+    return this.id === "carrera" || this.id === "laberinto" || this.id === "selva";
+  }
+  room: Room | null = null;
+  floorNo = 0;
+  hasKey = false;
+  grove = 0;
+  scroll = 0;
+  pan = 0;
+  air = 0;
+  fallTime = 0;
+  flightTime = 0;
+  falls = 0;
+  perch!: ReturnType<typeof perch>;
+  speed = 0;
+  distance = 0;
+  place = 6;
+  passes = 0;
+  overtake = 0;
+  split = 0;
+  spin = 0;
+  skid = 0;
+  wallHit = false;
+  get finish() {
+    return this.span * 17.65;
+  }
   ball = body(0, 6);
   bonusBall: Body | null = null;
   get rampHeight() {
@@ -221,17 +265,12 @@ export class Run {
       this.z = 11;
     }
     if (id === "honda") this.z = 10.9;
-    if (id === "selva") {
-      this.x = -3;
-      this.z = 6;
-      this.swing = -0.9;
-    }
-    if (id === "laberinto") this.maze();
     if (id === "tunel") {
       this.angle = PI / 2;
       this.z = 10.5;
     }
     this.next();
+    this.setupCourse();
     this.spawn();
   }
   get boss() {
@@ -368,10 +407,9 @@ export class Run {
   }
   get branch() {
     // The bough changes how far into the swing the next jump works.
-    return [0.12, 0.3, 0.07, 0.25, 0.15, 0.32, 0.09, 0.24, 0.29, 0.11, 0.27, 0.17, 0.3, 0.075, 0.19][this.rule];
-  }
-  get anchor() {
-    return -1 + 0.72 * sin(this.map.land * 1.46 + this.stage + this.hits * 0.76 + 0.42 * this.current);
+    return [0.12, 0.3, 0.07, 0.25, 0.15, 0.32, 0.09, 0.24, 0.29, 0.11, 0.27, 0.17, 0.3, 0.075, 0.19][
+      this.rule
+    ];
   }
   get spokeSpeed() {
     return (
@@ -384,8 +422,8 @@ export class Run {
     return (this.part === 2 ? 3.8 : 3.18) * this.difficulty * (1 + this.current * 0.165);
   }
   get releaseWindow() {
-    const forward = sin(this.swing);
-    return this.latched && forward > this.branch && forward < this.branch + 0.37 && cos(this.swing) > 0;
+    const delta = sin(this.swing) - windowStart(this);
+    return this.latched && !this.pan && delta > 0 && delta < 0.37 && cos(this.swing) > 0;
   }
   get lane() {
     return 3.05 * sin(this.t * 0.82 + this.stage);
@@ -400,7 +438,7 @@ export class Run {
     return (this.t % 4.5) * 3 - 1;
   }
   get weak() {
-    return this.rule !== 2 || this.pulse > 1.17;
+    return this.nativeCourse || this.rule !== 2 || this.pulse > 1.17;
   }
   get gate() {
     return Math.sin(this.t * 1.4) * 2.6;
@@ -514,7 +552,9 @@ export class Run {
         break;
       case 12:
         x = side * 1.74 * sin(clock * 0.87);
-        z = 7.58;
+        // On the squadron dive, return up the opposite side after firing.
+        if (this.id === "escuadron" && i === 1) x = side * 2.72;
+        z = this.id === "escuadron" && i === 1 ? 10.37 : 7.58;
         action = true;
         break;
       case 13:
@@ -588,7 +628,8 @@ export class Run {
   }
   get routeLength() {
     const count = [1, 1, 1, 3, 2, 1, 1, 1, 3, 1, 1, 2, 1, 4, 5][this.map.level - 1];
-    if (this.dogfight) return this.map.level === 6 ? 2 : count;
+    if (this.dogfight)
+      return this.map.level === 6 || (this.id === "escuadron" && this.map.level === 13) ? 2 : count;
     if (this.id === "carrera" || this.id === "carriles") return Math.max(count, 3);
     return Math.max(count, 2);
   }
@@ -602,7 +643,11 @@ export class Run {
     const aligning = !track || !u.aim || abs(this.id === "capsulas" ? u.z - c.z : u.x - c.x) < c.radius;
     // Keep charging when the stick has arrived and is still pointing at the
     // dock. An expired input timer used to pin a moving pickup forever.
-    const near = c.inside && (this.inputTime > 0 || (track && u.aim)) && (!race || u.fire) && aligning;
+    // A collision can deflect a wing onto a beacon. A finger dragging
+    // toward a different altitude must not collect it by accident.
+    const depthOK = !this.dogfight || !u.aim || abs(u.z - c.z) < c.radius + 0.38;
+    const near =
+      depthOK && c.inside && (this.inputTime > 0 || (track && u.aim)) && (!race || u.fire) && aligning;
     // Anchor a moving pickup on arrival so a child can finish charging it.
     if (track && near && this.dock === undefined) this.dock = this.id === "capsulas" ? c.z : c.x;
     this.heldFor = near ? this.heldFor + dt : Math.max(0, this.heldFor - 1.38 * dt);
@@ -618,6 +663,7 @@ export class Run {
   }
   get mastery() {
     return (
+      (this.id !== "carrera" || (this.distance >= this.finish && this.place <= 3)) &&
       (!this.patrol || this.marks >= this.routeLength) &&
       this.points >= this.need &&
       this.seals === 3 &&
@@ -648,7 +694,7 @@ export class Run {
         b = 9.6;
         break;
       case "carrera":
-        a = (this.foes.find((f) => f.z > 5)?.x ?? 0) > 0 ? -3 : 3;
+        a = passingLane(this);
         b = 9;
         action = true;
         break;
@@ -707,17 +753,8 @@ export class Run {
         b = z;
         action = this.releaseWindow;
         break;
-      case "laberinto": {
-        const sign = Math.sign(q.z - z);
-        const wall = this.walls
-          .filter((w) => w.x < 0 && (w.z - z) * sign > -0.66 && (q.z - w.z) * sign > 0.5)
-          .sort((c, d) => sign * (c.z - d.z))[0];
-        if (wall) {
-          a = wall.w - 5 + 1.14;
-          b = abs(a - x) < 0.54 ? wall.z + sign * 0.96 : z;
-        }
-        break;
-      }
+      case "laberinto":
+        return { ...route(this), action: false };
     }
     return { x: a, z: b, action };
   }
@@ -734,7 +771,7 @@ export class Run {
     return 0.15 * (this.rule % 4) * cos(this.travel * 0.103 + this.rule);
   }
   get gateIndex() {
-    return (this.beat % 3) - 1;
+    return ((this.nativeCourse ? Math.floor(this.age / 1.75) : this.beat) % 3) - 1;
   }
   get overheat() {
     return this.dogfight && this.rule === 11 && this.heat > 0.88;
@@ -756,51 +793,17 @@ export class Run {
   get role() {
     return this.boss ? this.map.boss : this.rule;
   }
-  private shiftDoors() {
-    // Sliding sluices. Never close a doorway around a character in transit.
-    for (let j = 0; j < 4; j++) {
-      const a = this.walls[2 * j],
-        b = this.walls[2 * j + 1];
-      if (Math.abs(this.z - a.z) < 1.02) continue;
-      const lane = 2.94 * sin(j * 2.6 + this.map.land * 1.639 + this.stage * 1.27 + this.map.rule * 0.57 * j);
-      const drift = 0.32 * (this.rule % 4) * sin(0.59 * this.age + j * 2.1);
-      const gap = limit(lane + drift, -3.28, 3.28);
-      a.w = gap + 3.86;
-      b.w = 3.86 - gap;
-      a.x = a.w / 2 - 5;
-      b.x = 5 - b.w / 2;
-      // A second route around a freestanding column on the wider banks.
-      if (this.walls[8 + j].d > 0) {
-        b.w = 1.9 - gap;
-        b.x = gap + 1.14 + b.w / 2;
-      }
-    }
-  }
-  maze() {
-    for (let row = 0; row < 4; row++) {
-      const gap = 2.94 * sin(row * 2.6 + this.map.land * 1.639 + this.stage * 1.27 + this.map.rule * 0.57 * row);
-      const z = 2.65 + row * 2.24;
-      this.walls.push(
-        { x: (gap - 1.14 - 5) / 2, z, w: gap - 1.14 + 5, d: 0.52 },
-        { x: (gap + 1.14 + 5) / 2, z, w: 5 - gap - 1.14, d: 0.52 },
-      );
-    }
-    for (let j = 0; j < 4; j++) {
-      const b = this.walls[j * 2 + 1],
-        split = b.w > 4.1;
-      if (split) {
-        b.w -= 1.96;
-        b.x -= 0.98;
-      }
-      this.walls.push({ x: 4.96, z: b.z, w: 0.08, d: split ? 0.54 : 0 });
-    }
+  setupCourse() {
+    if (this.id === "laberinto") buildRoom(this);
+    if (this.id === "selva") enter(this);
+    if (this.id === "carrera") grid(this);
   }
   next() {
     const previousAngle = this.target.vx;
     const k = this.hits + this.stage * 2,
       seed = this.map.rule * 3 + this.map.index * 7 + k * 5 + this.map.land + this.phase * 3;
     this.target = body(((seed % 7) - 3) * 1.15, 2 + (seed % 3));
-    if (this.id === "laberinto") this.target.z = [1.33, 10.6, 3.77, 6.01, 8.25][k % 5];
+
     if (this.id === "defensor") {
       this.target.z = 1.7 + ((seed + 2 * k) % 5);
       this.carrying = false;
@@ -827,10 +830,6 @@ export class Run {
     if (this.id === "meteoros") this.target.z = this.approach > 0 ? 8.5 + (seed % 3) : 1.8 + (seed % 3);
     if (this.id === "zona") this.target.z = 0;
     if (this.id === "aventura") this.target.z = 0.5;
-    if (this.id === "selva") {
-      this.target.x = this.anchor + 2.65 + 0.26 * (seed % 4);
-      this.target.z = 5.08 - 0.86 * this.branch + 0.44 * (seed % 3);
-    }
     this.lock = 0;
   }
   spawn() {
@@ -841,8 +840,7 @@ export class Run {
     if (id === "aviones" || id === "escuadron") {
       const n = this.training ? 2 : [5, 3, 4, 5, 4, 6, 3, 4, 5, 3, 4, 5, 3, 4, 6][m];
       for (let k = 0; k < n; k++) this.foes.push(body(0, -1, k, n, m));
-    } else if (id === "carrera") this.foes.push(body(((p % 3) - 1) * 2.9, -1, 0, 1.4 + (i % 3) * 0.27, p % 3));
-    else if (id === "carriles" || id === "capsulas")
+    } else if (id === "carriles" || id === "capsulas")
       this.foes.push(
         id === "carriles"
           ? body(((p % 3) - 1) * 3, -1, 0, 3.6, i % 2)
@@ -878,16 +876,29 @@ export class Run {
       this.sparks.push(body(x, z, 3 * cos(i * 2.4), 3 * sin(i * 2.4), i % 2));
     }
   }
-  strike() {
-    if (this.inv > 0 || this.ended || this.t < 3) return;
+  blast(x: number, z: number, kind: Impact["kind"]) {
+    if (this.impacts.length >= 6) this.impacts.shift();
+    this.impacts.push({ x, z, t: 0, kind });
+  }
+  strike(x = this.arenaX, z = this.arenaZ) {
+    if (this.ended) return;
+    const grace = this.inv > 0 || this.t < 3;
+    const defended = grace || this.shield > 0;
+    this.blast(x, z, defended ? "guard" : "hurt");
+    this.recoil = defended ? 0.17 : 0.41;
+    if (this.dogfight || this.id === "zona" || this.id === "defensor" || this.id === "comando") {
+      this.vx = limit(this.vx * 0.4 + Math.sign(this.x - x) * 2.2, -6, 6);
+      this.vz = 1.9;
+    }
+    this.event(defended ? "guard" : "ouch");
+    if (grace) return;
     this.inv = this.gentle ? 6 : 5.4;
-    this.impact(this.arenaX, this.arenaZ);
-    this.event("ouch");
     this.chain = 0;
     if (this.shield > 0) {
       this.shield--;
       return;
     }
+    this.boost = 0;
     if (++this.damage >= this.resistance) {
       this.damage = 0;
       this.boost = 0;
@@ -914,8 +925,13 @@ export class Run {
     this.chain++;
     this.reward = 0.52;
     this.timeSincePoint = 0;
-    this.impact(x, z);
-    this.event(this.boss ? "boom" : "pop");
+    if (this.dogfight || ["neon", "zona", "honda", "tunel", "comando"].includes(this.id)) {
+      this.blast(x, z, "blast");
+      this.event("boom");
+    } else {
+      this.impact(x, z);
+      this.event(this.boss ? "boom" : "pop");
+    }
     if (this.chain % 5 === 0) this.boost = Math.max(4, this.boost);
     return true;
   }
@@ -1007,11 +1023,8 @@ export class Run {
           q = this.target;
         switch (this.id) {
           case "aviones":
-            for (const wing of [-1, 1]) shot(x + 1.2 * wing, z, sin(a + wing * 0.39), cos(a + wing * 0.39), 5);
-            break;
-          case "carrera": // cut off the outside passing lane
-            shot(4.1 * side, 0, 0, 1.3, 12);
-            shot(3.4 * side, -0.8, 0, 1.3, 12);
+            for (const wing of [-1, 1])
+              shot(x + 1.2 * wing, z, sin(a + wing * 0.39), cos(a + wing * 0.39), 5);
             break;
           case "carriles": // leave a chute free
             for (const col of [-1, 0, 1]) if (col !== side) shot(col * 3, 0, 0, 1, 6);
@@ -1028,9 +1041,6 @@ export class Run {
           case "aventura": // jump a staggered pair
             shot(q.x, 0, 0, 1.2, 5);
             shot(q.x + side, 0, 0, 1, 5);
-            break;
-          case "laberinto": // sweep through a doorway
-            shot(5.3 * side, side === 1 ? 3 : 8.7, -side, 0, 13);
             break;
           case "piedras":
             shot(q.x, 0, 0, 1.2, 8);
@@ -1061,10 +1071,6 @@ export class Run {
           case "flipper":
             for (const d of [-1, 1]) shot(4.6 * d, 2, -0.61 * d, 1.05, 6);
             break;
-          case "selva":
-            shot(this.anchor, 0, 0, 0.95, 10);
-            shot(this.anchor + 2.7, 0, 0, 1.16, 10);
-            break;
         }
       }
     }
@@ -1076,18 +1082,36 @@ export class Run {
       x = this.arenaX,
       z = this.arenaZ;
     this.block = Math.max(0, this.block - dt);
-    if (this.training) return;
+    if (this.training || this.nativeCourse) return;
     if (this.t > this.waveAt) this.volley();
     if (k === 1) {
       this.vx += sin(this.t * 0.85) * 9 * dt;
       if (abs(x - this.lane) < 1.5) this.boost = Math.max(this.boost, 0.32);
     }
-    if (k === 3 && abs(z - this.waveZ) < 0.28 && abs(x - this.gate) > 1.68 && this.y < 0.6) this.strike();
+    const wave = Math.floor(this.t / 4.5);
+    if (
+      (k === 3 || k === 12) &&
+      this.hitWave !== wave &&
+      abs(z - this.waveZ) < 0.45 &&
+      (k === 12 || abs(x - this.gate) > 1.68) &&
+      this.y < 0.45
+    ) {
+      this.hitWave = wave;
+      this.strike(x, this.waveZ);
+    }
     if (k === 4 && x * this.side > 1) this.boost = Math.max(this.boost, 0.5);
     if (k === 5 || k === 8)
       for (let j = 0; j < 4; j++) {
         const m = this.mine(j);
-        if ((k === 5 || this.pulse > 2.3) && hypot(m.x - x, m.z - z) < 0.78 && this.y < 0.45) this.strike();
+        if (
+          this.mineTimer[j] <= this.t &&
+          (k === 5 || this.pulse > 2.3) &&
+          this.contact(m.x, m.z, 0.41) &&
+          this.y < 0.45
+        ) {
+          this.strike(m.x, m.z);
+          this.mineTimer[j] = this.t + 3.2;
+        }
       }
     if (k === 6) {
       this.charge =
@@ -1107,13 +1131,13 @@ export class Run {
     if (k === 11) {
       const safe = x * this.side > 1.05;
       this.heat = limit(this.heat + dt * (safe ? -1.4 : 0.37), 0, 1);
-      if (this.heat >= 1) {
+      if (this.heat >= 1 && !this.inv) {
         this.strike();
         if (!this.dogfight) this.heat = 0.1;
       }
       if (safe) this.boost = Math.max(this.boost, 0.5);
     }
-    if (k === 12 && abs(z - this.waveZ) < 0.45 && this.y < 0.45) this.strike();
+
     if (k === 13 && abs(x - ((this.beat % 3) - 1) * 3) < 1.2) this.boost = Math.max(this.boost, 0.35);
     for (let j = this.danger.length - 1; j >= 0; j--) {
       const b = this.danger[j];
@@ -1121,14 +1145,24 @@ export class Run {
       b.x += b.vx * dt;
       b.z += b.vz * dt;
       if (b.kind === 10) b.x += dt * 3.3 * cos(3.8 * b.t);
-      if (hypot(b.x - x, b.z - z) < (b.kind === 11 ? 0.69 : 0.51) && this.y < 0.58) {
+      if (this.contact(b.x, b.z, b.kind === 11 ? 0.39 : 0.23) && this.y < 0.58) {
         if (this.block > 0) {
-          this.impact(x, z);
+          this.blast(b.x, b.z, "guard");
+          this.event("guard");
           this.boost = Math.max(2, this.boost);
-        } else this.strike();
+        } else this.strike(b.x, b.z);
         this.danger.splice(j, 1);
       } else if (abs(b.x) > 5.4 || b.z > 13.5 || b.z < -2.5 || b.t > 10) this.danger.splice(j, 1);
     }
+  }
+  contact(x: number, z: number, r: number) {
+    const dx = abs(this.arenaX - x),
+      dz = abs(this.arenaZ - z);
+    if (this.dogfight || this.id === "zona" || this.id === "defensor") {
+      if (this.id === "escuadron" && this.shift && hypot(dx - 1.5, z - this.z - 0.52) < r + 0.36) return true;
+      return (dx < r + 0.82 && dz < r + 0.22) || (dx < r + 0.26 && dz < r + 0.64);
+    }
+    return hypot(dx, dz) < r + 0.37;
   }
   mine(j: number) {
     const a = this.t * 0.86 + (j * PI) / 2;
@@ -1217,7 +1251,8 @@ export class Run {
       x = this.x,
       z = this.z - 0.38,
       dir = this.vx >= 0 ? 1 : -1;
-    const shot = (dx: number, dz: number, vx: number, vz: number) => this.fire(x + dx, z + dz, vx, vz, 20 + k);
+    const shot = (dx: number, dz: number, vx: number, vz: number) =>
+      this.fire(x + dx, z + dz, vx, vz, 20 + k);
     const erase = (radius: number, returnShots = false) => {
       for (let i = this.danger.length - 1; i >= 0; i--) {
         const b = this.danger[i];
@@ -1363,7 +1398,8 @@ export class Run {
           : [0, 1, 3, 0, 2, 4, 3, 1, 2, 0, 4, 5, 1, 3, 5][r];
       const gap = split ? 1.48 : 0.49;
       if (mode === 2 || mode === 1 || (this.upgrade >= 2 && (!split || this.shift))) {
-        for (const s of [-1, 1]) this.fire(this.x + s * gap, this.z - 0.3, s * (mode === 1 ? 2.35 : 0), -11, mode);
+        for (const s of [-1, 1])
+          this.fire(this.x + s * gap, this.z - 0.3, s * (mode === 1 ? 2.35 : 0), -11, mode);
       }
       if (mode !== 2 || (this.boost > 0 && !split))
         this.fire(this.x, this.z - 0.4, 0, mode === 3 ? -20 : -12, mode);
@@ -1381,10 +1417,19 @@ export class Run {
         this.foes.splice(i, 1);
         continue;
       }
-      if (hypot(this.x - b.x, this.z - b.z) < 0.82) this.strike();
-      const j = this.shots.findIndex((a) => b.z > 0 && hypot(a.x - b.x, a.z - b.z) < (a.kind === 5 ? 1.07 : 0.74));
-      if (j >= 0 && this.weak && !this.boss && (!commander || b === commander)) {
-        this.score(b.x, b.z);
+      if (this.contact(b.x, b.z, 0.44)) {
+        this.strike(b.x, b.z);
+        this.foes.splice(i, 1);
+        continue;
+      }
+      const j = this.shots.findIndex(
+        (a) => b.z > 0 && hypot(a.x - b.x, a.z - b.z) < (a.kind === 5 ? 1.07 : 0.74),
+      );
+      if (j >= 0 && (!this.weak || this.boss || (commander && b !== commander))) {
+        this.blast(b.x, b.z, "guard");
+        this.shots.splice(j, 1);
+      } else if (j >= 0) {
+        if (!this.score(b.x, b.z)) this.blast(b.x, b.z, "blast");
         if (this.shots[j].kind !== 3 && this.shots[j].kind !== 26) this.shots.splice(j, 1);
         this.foes.splice(i, 1);
       }
@@ -1392,7 +1437,11 @@ export class Run {
     if (this.boss)
       for (let j = this.shots.length - 1; j >= 0; j--) {
         const b = this.shots[j];
-        if (abs(b.x - this.weakX) < (this.gentle ? 1.16 : 0.94) && abs(b.z - this.bossZ) < 0.75 && this.weak) {
+        if (
+          abs(b.x - this.weakX) < (this.gentle ? 1.16 : 0.94) &&
+          abs(b.z - this.bossZ) < 0.75 &&
+          this.weak
+        ) {
           this.score(b.x, b.z);
           this.shots.splice(j, 1);
         }
@@ -1436,41 +1485,9 @@ export class Run {
       case "escuadron":
         this.squad(dt, u, tap);
         break;
-      case "carrera": {
-        this.vx = limit(
-          this.vx + (dx * 26 - this.vx * 3.5 + 4.7 * this.bend + 2.4 * this.chicane + 4 * this.current) * dt,
-          -8,
-          8,
-        );
-        this.x = limit(this.x + this.vx * dt, -4.14, 4.14);
-        this.angle = -this.vx * 0.08;
-        this.z = smooth(this.z, u.fire ? 8.6 : 10.6, dt * 4);
-        if (this.foes.some((b) => abs(b.x - this.x) < 0.92 && b.z < this.z - 1.1 && b.z > this.z - 4))
-          this.charge = Math.min(2, this.charge + dt);
-        if (tap && this.charge > 0.2) {
-          this.boost = 2 + this.charge * 2;
-          this.charge = 0;
-        }
-        for (const b of this.foes) {
-          b.x +=
-            dt *
-            (this.part === 0
-              ? 0.66 * cos(b.t + this.rule)
-              : this.part === 1
-                ? 1.38 * cos(1.65 * b.t + this.rule)
-                : -b.x * 0.22);
-          b.z += dt * (b.vz * d + (u.fire ? 1.45 : 0) + (this.boost > 0 ? 2 : 0));
-          if (abs(b.z - this.z) < 1.2 && abs(b.x - this.x) < 1.02) {
-            this.strike();
-            b.kind = -1;
-          }
-          if (b.z > this.z + 1.2 && b.kind >= 0) {
-            this.score(b.x, b.z);
-            b.kind = -1;
-          }
-        }
+      case "carrera":
+        race(this, dt, u, tap, dx);
         break;
-      }
       case "carriles":
         this.dest = limit(u.aim ? Math.round(u.x / 3) * 3 : this.dest, -3, 3);
         if (!u.aim && abs(dx) > 0.1 && this.clock <= 0) {
@@ -1485,7 +1502,7 @@ export class Run {
           b.z += dt * b.vz * d * (1 + 0.22 * this.current);
           if (this.part === 1 && b.z > 4.3 && !b.vx) b.vx = b.x > 0 ? -1 : 1;
           if (b.vx && b.z < 6.9) b.x = limit(b.x + dt * 4.15 * b.vx * d, -3, 3);
-          if (b.kind >= 0 && b.z > this.z - 0.4 && abs(b.x - this.x) < 1.3) {
+          if (b.kind >= 0 && abs(b.z - this.z) < 0.58 && abs(b.x - this.x) < 1.3) {
             if (b.kind === 1 || this.y > 0.55) this.score(b.x, b.z);
             else this.strike();
             b.kind = -1;
@@ -1496,7 +1513,11 @@ export class Run {
         this.drive(dt, u, 5.6);
         this.roll = -this.vx * 0.05;
         if (!this.carrying && this.part > 0)
-          q.x = limit(q.x + dt * (1.64 * cos(this.t * 1.35 + this.map.level) + this.current * 1.18), -3.8, 3.8);
+          q.x = limit(
+            q.x + dt * (1.64 * cos(this.t * 1.35 + this.map.level) + this.current * 1.18),
+            -3.8,
+            3.8,
+          );
         if (dist() < 1.3) {
           this.lock += dt * (u.fire ? 2.2 : 1);
           if (this.lock > 0.62) {
@@ -1515,7 +1536,11 @@ export class Run {
         this.angle +=
           dt *
           (u.aim
-            ? limit(atan2(sin(atan2(u.z - 6, u.x) - this.angle), cos(atan2(u.z - 6, u.x) - this.angle)) * 6, -3, 3)
+            ? limit(
+                atan2(sin(atan2(u.z - 6, u.x) - this.angle), cos(atan2(u.z - 6, u.x) - this.angle)) * 6,
+                -3,
+                3,
+              )
             : dx * 2.66);
         const radius = this.rail(this.angle);
         this.x = radius * cos(this.angle);
@@ -1546,7 +1571,13 @@ export class Run {
           this.clock = 0.24;
         }
         this.y = 0.47 * sin((PI * this.clock) / 0.24);
-        if (this.foes.some((b) => abs(b.x - this.x) < 1.1 && abs(b.z - this.z) < 0.45) && this.inv === 0) {
+        const car = this.foes.find((b) => abs(b.x - this.x) < 1.2 && abs(b.z - this.z) < 0.57);
+        if (car && this.inv > 0 && !this.recoil) {
+          this.blast(car.x, car.z, "guard");
+          this.recoil = 0.17;
+          car.x += Math.sign(car.vx) * 1.46;
+        }
+        if (car && this.inv === 0) {
           this.strike();
           // Leave a child a clear attempt after a collision. The central
           // refuge and the exit may be four horizontal steps apart.
@@ -1573,29 +1604,9 @@ export class Run {
           this.strike();
         }
         break;
-      case "laberinto": {
-        this.shiftDoors();
-        const speed = tap || this.active > 0 ? 8 : 5 + 0.95 * this.current;
-        if (tap && this.cool === 0) {
-          this.cool = 2;
-          this.active = 0.46;
-          this.inv = Math.max(this.inv, 0.65);
-        }
-        const oldX = this.x,
-          oldZ = this.z;
-        const blocked = () =>
-          this.walls.some(
-            (w) => w.d > 0 && abs(this.x - w.x) < w.w / 2 + 0.34 && abs(this.z - w.z) < w.d / 2 + 0.34,
-          );
-        this.drive(dt, u, speed);
-        const goalZ = this.z;
-        this.z = oldZ;
-        if (blocked()) this.x = oldX;
-        this.z = goalZ;
-        if (blocked()) this.z = oldZ;
-        if (dist() < 0.83) this.success();
+      case "laberinto":
+        explore(this, dt, u, tap);
         break;
-      }
       case "piedras":
         if (!this.active && this.part)
           q.x = limit(q.x + dt * (0.85 * sin(this.t * 2.7) + this.current * 0.68), -4, 4);
@@ -1689,7 +1700,14 @@ export class Run {
         for (const b of this.foes) {
           b.x = cycle(b.x + (b.vx + this.current * 1.45) * dt + 5, 10) - 5;
           b.z = cycle(b.z + b.vz * dt, 12);
-          if (hypot(b.x - this.x, b.z - this.z) < 0.85) this.strike();
+          if (this.contact(b.x, b.z, 0.55)) {
+            this.strike(b.x, b.z);
+            this.vx *= -0.38;
+            this.vz *= -0.38;
+            b.x = cycle(b.x + 10, 10) - 5;
+            b.vx *= -1;
+            b.vz *= -1;
+          }
         }
         break;
       case "neon":
@@ -1707,7 +1725,10 @@ export class Run {
         this.foes = this.foes.filter((b) => {
           const r = hypot(this.x - b.x, this.z - b.z);
           if (this.active > 0 && r < 3.14 && this.score(b.x, b.z)) return false;
-          if (r < 0.68) this.strike();
+          if (r < 0.72) {
+            this.strike(b.x, b.z);
+            return false;
+          }
           return true;
         });
         break;
@@ -1732,7 +1753,8 @@ export class Run {
         break;
       case "comando":
         this.drive(dt, u, 5.2);
-        if (this.part) q.x = limit(q.x + dt * (this.part * 1.6 * sin(this.t * 1.35) + this.current * 1.21), -4, 4);
+        if (this.part)
+          q.x = limit(q.x + dt * (this.part * 1.6 * sin(this.t * 1.35) + this.current * 1.21), -4, 4);
         this.block = this.z > 8.6 && abs(this.x) > 1.75 ? 0.2 : 0;
         if (!this.block && (u.fire || tap) && this.fireAt <= 0) {
           this.fire(this.x, this.z, 0, -12, 1);
@@ -1748,8 +1770,12 @@ export class Run {
           this.fire(this.x, this.z, 0, -4, 6);
           this.fireAt = 0.73;
         }
-        if (this.shots.some((b) => b.t > 0.55 && b.t < 0.95 && hypot(b.x - q.x, b.z - q.z) < 1.31)) this.success();
-        if (q.z > 11.6) {
+        if (this.shots.some((b) => b.t > 0.55 && b.t < 0.95 && hypot(b.x - q.x, b.z - q.z) < 1.31))
+          this.success();
+        if (this.contact(q.x, q.z, 0.59)) {
+          this.strike(q.x, q.z);
+          q.z = 0;
+        } else if (q.z > 11.6) {
           this.strike();
           q.z = 0;
         }
@@ -1757,58 +1783,9 @@ export class Run {
       case "flipper":
         this.pinball(dt, u, tap);
         break;
-      case "selva": {
-        if (this.latched) {
-          // Stay in the indicated launch arc long enough for a child to
-          // react. The player still chooses the release and has to land.
-          this.swing +=
-            dt *
-            (this.releaseWindow
-              ? this.gentle
-                ? 0.6
-                : 0.74
-              : 1.92 + 0.16 * this.part + 0.38 * this.current + 0.24 * this.approach);
-          this.rope = sin(this.swing) * 1.15;
-          this.x = this.anchor + 3.6 * sin(this.rope);
-          this.z = 1.6 + 4.3 * cos(this.rope);
-          if (tap) {
-            this.latched = false;
-            // A release well outside the lit arc cannot reach the next vine.
-            const gap = sin(this.swing) - this.branch;
-            const reach = gap >= -0.04 && gap <= 0.44 ? 9 : 0.5;
-            this.vx = reach * cos(this.rope) * cos(this.swing);
-            this.vz = reach < 1 ? 4 : -6 * sin(this.rope) * cos(this.swing);
-            this.event("jump");
-          }
-        } else {
-          this.x += dt * this.vx;
-          this.z += dt * this.vz;
-          this.vz += 10 * dt;
-          // With a nearby gem the failed jump used to overlap it before
-          // falling. Require forward launch speed as well as contact.
-          if (this.vx > 0.5 && dist() < 1.42 && this.weak) {
-            // On the caldera the first vine is a springboard. Link two
-            // releases to collect a gem. Falling breaks the sequence.
-            if (this.springboard) {
-              this.relay = true;
-              this.impact(q.x, q.z, 6);
-              this.event("sparkle");
-            } else {
-              if (!this.score(q.x, q.z)) break;
-              this.relay = false;
-            }
-            this.latched = true;
-            this.swing = this.relay ? -0.77 : -1.06 + this.approach * 0.45 + 0.25 * this.current;
-            this.next();
-          } else if (this.z > 11.6 || abs(this.x) > 5) {
-            this.strike();
-            this.latched = true;
-            this.swing = -1.28;
-            this.relay = false;
-          }
-        }
+      case "selva":
+        swing(this, dt, tap);
         break;
-      }
     }
   }
   // Build a controlled two-return rally before the first upgrade. The
@@ -2039,16 +2016,26 @@ export class Run {
     // A held finger keeps steering and firing. Only a fresh action or
     // intentional steering can engage the next wave, even on the easy setting.
     const prev = this.lastInput;
-    if (u.down || (u.fire && !prev.fire) || (u.aim && !prev.aim) || abs(u.x - prev.x) + abs(u.z - prev.z) > 0.32) {
+    if (
+      u.down ||
+      (u.fire && !prev.fire) ||
+      (u.aim && !prev.aim) ||
+      abs(u.x - prev.x) + abs(u.z - prev.z) > 0.32
+    ) {
       this.inputTime = 7;
       prev.x = u.x;
       prev.z = u.z;
     }
     prev.aim = u.aim;
     prev.fire = u.fire;
-    this.travel += dt * (this.id === "carrera" ? (u.fire || this.boost > 0 ? 16 : 9) : 6);
+    if (this.id !== "carrera") this.travel += dt * 6;
+    for (let i = this.impacts.length - 1; i >= 0; i--)
+      if ((this.impacts[i].t += dt) > 0.68) this.impacts.splice(i, 1);
     for (const k of [
+      "recoil",
+      "bump",
       "flash",
+      "overtake",
       "inputTime",
       "cd",
       "cool",
@@ -2080,7 +2067,6 @@ export class Run {
     if (
       (this.id === "aviones" ||
         this.id === "escuadron" ||
-        this.id === "carrera" ||
         this.id === "carriles" ||
         this.id === "capsulas" ||
         this.id === "neon") &&
@@ -2101,10 +2087,17 @@ export class Run {
     this.lastTap = 0;
     for (let i = this.foes.length - 1; i >= 0; i--) {
       const b = this.foes[i];
+      if (this.id === "carrera") continue;
       if (this.id === "capsulas" ? b.x < -6 : b.z > 13.5) this.foes.splice(i, 1);
     }
     if (this.lost) return;
-    if (this.age >= this.span || this.shell) {
+    if (
+      this.id === "carrera" &&
+      this.foes.filter((b) => b.vx >= this.finish).length >= 3 &&
+      this.distance < this.finish
+    )
+      this.lost = true;
+    if (!this.lost && (this.age >= this.span || this.shell)) {
       if (this.mastery) {
         if (this.boss) {
           this.won = true;
@@ -2123,20 +2116,12 @@ export class Run {
         if (!this.boss || !(this.id === "aviones" || this.id === "escuadron")) this.spawn();
         this.shots = [];
         this.waveAt = this.t + 0.82;
-        // The anchor moves between groves. Keep the landing gem in
-        // reach on the new branch, including a jump across the boundary.
-        if (this.id === "selva") {
-          this.latched = true;
-          this.relay = false;
-          this.swing = -1.07 + this.approach * 0.44;
-          this.next();
-        }
-        if (this.id === "laberinto") {
-          this.walls = [];
-          this.maze();
-          this.z = 10.6;
-        }
-      } else if (this.age > this.span + (this.gentle ? 35 : 21)) this.lost = true;
+        this.setupCourse();
+      } else if (
+        (this.id === "carrera" && this.distance >= this.finish) ||
+        this.age > this.span + (this.gentle ? 35 : 21)
+      )
+        this.lost = true;
     }
   }
 }

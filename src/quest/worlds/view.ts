@@ -1,4 +1,7 @@
 import * as T from "three";
+import { sceneryProp } from "./props";
+import { effects, forest, speedway, vault } from "./stages";
+import { POSES, type HeroPose } from "../hero";
 import { fullSharp, sharp } from "../speed";
 import { forward, limit, lateral, Run, cycle } from "./run";
 import { guardian, player, prop } from "./cast";
@@ -44,7 +47,8 @@ export class View {
       powerPreference: "high-performance",
       stencil: false,
     });
-    this.canBatch = this.renderer.capabilities.isWebGL2 || this.renderer.extensions.has("ANGLE_instanced_arrays");
+    this.canBatch =
+      this.renderer.capabilities.isWebGL2 || this.renderer.extensions.has("ANGLE_instanced_arrays");
     this.floor = floor(run);
     this.scene.add(this.floor);
     const [, haze, , , lit] = palette(run);
@@ -70,11 +74,16 @@ export class View {
     this.renderer.setSize(Math.round(w * dpi), Math.round(h * dpi), false);
     const { id, map } = this.run;
     const wide = w / h;
-    this.width = min(1, (forward.has(id) ? 1.51 : id === "tunel" ? 0.66 : lateral.has(id) ? 1.25 : 0.97) / wide);
+    this.width = min(
+      1,
+      (forward.has(id) ? 1.51 : id === "tunel" ? 0.66 : lateral.has(id) ? 1.25 : 0.97) / wide,
+    );
     this.eye.aspect = wide;
     this.tilt = forward.has(id)
       ? 0.323 +
-        [0, 0.055, 0.14, 0.05, 0.18, 0.115, 0.06, 0.078, 0.25, 0.09, 0.072, 0.085, 0.065, 0.15, 0.033][map.land]
+        [0, 0.055, 0.14, 0.05, 0.18, 0.115, 0.06, 0.078, 0.25, 0.09, 0.072, 0.085, 0.065, 0.15, 0.033][
+          map.land
+        ]
       : lateral.has(id)
         ? 1.25
         : id === "defensor"
@@ -82,6 +91,8 @@ export class View {
           : id === "honda"
             ? 0.7
             : 1.18;
+    if (id === "selva") this.tilt = 1.44;
+    if (id === "laberinto") this.tilt = 1.3;
     this.c = cos(this.tilt);
     this.s = sin(this.tilt);
     this.eye.position.set(0, 9, 0);
@@ -96,24 +107,31 @@ export class View {
     this.foot = h < 410 ? 0.86 : 0.835;
     this.step = (this.foot - this.near) / 12;
   }
+  roadScale(z: number) {
+    return this.run.id === "carrera" && !this.run.duel.active ? 1 - 0.57 * limit((10 - z) / 10, 0, 1) : 1;
+  }
   private offset(z: number) {
     if (this.run.id !== "carrera") return 0;
     const a = limit((10 - z) / 10, 0, 1);
     return a * (a * this.run.bend + (1 - a) * 4 * this.run.chicane);
   }
   screenX(x: number, z: number) {
-    return 0.5 + ((x + this.offset(z)) / 11) * this.width;
+    return 0.5 + ((x * this.roadScale(z) + this.offset(z)) / 11) * this.width;
   }
   input(x: number, y: number) {
     const depth = limit((y / this.h - this.near) / this.step, 0, 12);
     return {
-      x: limit(((x / this.w - 0.5) * 11) / this.width - this.offset(depth), -4.65, 4.65),
+      x: limit(
+        (((x / this.w - 0.5) * 11) / this.width - this.offset(depth)) / this.roadScale(depth),
+        -4.65,
+        4.65,
+      ),
       z: depth,
     };
   }
   // Put the same layered, animated pilgrim used on the road at the hero's
   // actual world position. Vehicle sports keep the vehicle and use the pilot HUD.
-  dress?: (c: HTMLCanvasElement, t: number, moving: boolean, face: number) => boolean;
+  dress?: (c: HTMLCanvasElement, t: number, moving: boolean, face: number, pose?: HeroPose) => boolean;
   private portrait?: T.CanvasTexture;
   private frame = -1;
   private face = 1;
@@ -158,7 +176,7 @@ export class View {
       if (k.startsWith("ring") || k.startsWith("glow")) geom.rotateX(-PI / 2);
       return new T.Mesh(geom, mat);
     }
-    return prop(k, n);
+    return sceneryProp(k, n) ?? prop(k, n);
   }
   obj(k: string) {
     let p = this.pool.get(k);
@@ -178,7 +196,7 @@ export class View {
   project(x: number, z: number) {
     const y = (0.5 - (this.near + z * this.step)) * this.f;
     const len = 9 / max(0.07, this.s - y * this.c);
-    this.sx = ((x + this.offset(z)) / 11) * this.width * this.eye.aspect * this.f * len;
+    this.sx = ((x * this.roadScale(z) + this.offset(z)) / 11) * this.width * this.eye.aspect * this.f * len;
     this.sy = -(this.c + y * this.s) * len;
     this.modelScale = (len * this.f * min(this.eye.aspect * this.width, 0.98)) / 11;
   }
@@ -214,15 +232,26 @@ export class View {
       u = this.floor.material.uniforms;
     u.time.value = t;
     u.bends.value.set(s.bend, s.chicane, this.near, this.step);
-    u.drive.value = forward.has(s.id) ? s.travel + 6 * s.duel.elapsed : lateral.has(s.id) ? t * 0.4 : 0;
+    u.drive.value =
+      s.id === "selva"
+        ? s.scroll
+        : forward.has(s.id)
+          ? s.travel + 6 * s.duel.elapsed
+          : lateral.has(s.id)
+            ? t * 0.4
+            : 0;
     u.simple.value = this.quality.tier >= 2 ? 1 : 0;
     const screen = this.eye.aspect;
     if (s.id === "flipper") return; // keep canyon props entirely off the glass
     if (s.id === "selva") {
-      for (let i = 0; i < (this.legacy || this.quality.tier >= 2 ? 5 : 8); i++) {
-        const x = cycle(i * 2.7 - t * 0.43, 17) - 8.5;
-        this.put("canopy", x, 0.12 + 0.25 * sin(i * 2), 0.82 + 0.14 * sin(i), 0.47, i * 0.75);
-      }
+      // The canopy tracks the camera, not elapsed time.
+      forest(this);
+      return;
+    }
+    if (s.id === "laberinto") return;
+    if (s.id === "carrera") {
+      if (!s.duel.active) speedway(this);
+      return;
     }
     if (s.id === "aventura") {
       for (const side of [-1, 1])
@@ -253,7 +282,8 @@ export class View {
     for (let j = 0; j < maxCliffs; j++) {
       for (const sign of [-1, 1]) {
         const m = this.obj(cliff + (j % 3));
-        let z = -cycle(j * 8 + (sign === 1 ? 3.5 : 0) - (forward.has(s.id) ? s.travel % 80 : t * 0.55), 80) - 1;
+        let z =
+          -cycle(j * 8 + (sign === 1 ? 3.5 : 0) - (forward.has(s.id) ? s.travel % 80 : t * 0.55), 80) - 1;
         if (!forward.has(s.id)) z = -j * 4.54 + 4;
         const sz = (0.83 + 0.41 * sin(j * 5 + sign)) * (screen < 0.9 ? 0.82 : 1);
         const d = (this.s * 9 - this.c * z) * this.f * screen * this.width;
@@ -269,26 +299,14 @@ export class View {
         }
       }
     }
-    if (forward.has(s.id))
-      for (let i = 0; i < 7; i++) {
-        const m = this.obj(cliff + (i % 3));
-        m.position.set((i - 3) * screen * 9, -1, -61 + sin(i * 3.55) * 11);
-        m.scale.setScalar(1.26 + 0.85 * cos(i * 1.46));
-        m.rotation.y = i * 5;
-      }
-    if (!s.duel.active && (s.map.land === 11 || s.map.land === 3 || s.map.land === 6)) {
-      for (let i = 0; i < 2; i++) {
-        const z = cycle(t * 2.9 + i * 8, 16) - 3;
-        this.line(-5.3, z, 5.3, z, "313853", 0.5);
-        this.line(-5, z + 0.15, 5, z + 0.15, s.map.land === 11 ? "fa7620" : "56ffef", 0.045);
-      }
-    }
+    // Keep scenery outside the action. A distant centre row used to
+    // project right onto the player's flight path.
     if (s.id === "calle") {
       for (let j = 0; j < 6; j++) this.line(-5, 2.05 + j * 1.6, 5, 2.05 + j * 1.6, "fff6c6", 0.045);
       this.line(-4.8, 1.27, 4.8, 1.27, "33efbe", 0.5);
       this.line(-4.8, s.refuge, 4.8, s.refuge, "e8b548", 0.29);
     }
-    if (s.id === "carrera" || s.id === "carriles") {
+    if (s.id === "carriles") {
       for (const k of [-1, 1])
         for (let j = 0; j < 10; j++) {
           const z = cycle(j * 1.5 + s.travel * 0.38, 15) - 1;
@@ -360,16 +378,36 @@ export class View {
     if (this.portrait && this.dress && o?.visible) {
       const s = this.run,
         t = s.t + s.duel.elapsed;
-      if (Math.abs(s.vx) > 0.1) this.face = Math.sign(s.vx);
+      if (abs(s.vx) > 0.1) this.face = Math.sign(s.vx);
       o.quaternion.copy(this.eye.quaternion);
+      let pose: HeroPose | undefined;
+      const inPlay = !s.duel.active;
+      if (inPlay && s.id === "selva") {
+        if (s.fallTime) {
+          pose = POSES.hurt;
+          o.rotateZ(min(2.36, s.fallTime * 3.15));
+        } else if (s.pan > 0) {
+          pose = s.perch.kind ? POSES.land : POSES.climbA;
+        } else if (!s.latched) pose = s.vz < -1 ? POSES.rise : s.vz > 1 ? POSES.fall : POSES.top;
+        else if (!s.perch.kind) {
+          pose = sin(s.swing) > 0 ? POSES.climbA : POSES.climbB;
+          o.rotateZ(s.rope * 0.67);
+        } else if (s.perch.kind === 2) pose = s.vz > 0 ? POSES.crouch : POSES.rise;
+        if (!s.latched || s.pan || !s.perch.kind) this.face = 1;
+      } else if (inPlay && s.recoil > 0.18) pose = POSES.hurt;
+      else if (inPlay && s.y > 0.02) pose = s.vy > 1 ? POSES.rise : s.vy < -1 ? POSES.fall : POSES.top;
+      else if (inPlay && s.id === "laberinto" && abs(s.vz) > abs(s.vx) + 0.1) {
+        pose = { view: s.vz < 0 ? "rear" : "front", f: Math.floor(t * 10) % 8 };
+      }
       const frame = Math.floor(t * 10);
       if (
         frame !== this.frame &&
         this.dress(
           this.portrait.image,
           t,
-          s.duel.active || Math.abs(s.vx) + Math.abs(s.vz) > 0.1 || s.id === "aventura",
+          s.duel.active || abs(s.vx) + abs(s.vz) > 0.1 || s.id === "aventura",
           this.face,
+          pose,
         )
       ) {
         this.frame = frame;
@@ -396,7 +434,9 @@ export class View {
         .applyMatrix4(this.eye.matrixWorld);
       o.quaternion
         .copy(this.eye.quaternion)
-        .multiply(new T.Quaternion().setFromEuler(new T.Euler(pitch, angle, 0.077 * sin(time * 1.51), "XYZ")));
+        .multiply(
+          new T.Quaternion().setFromEuler(new T.Euler(pitch, angle, 0.077 * sin(time * 1.51), "XYZ")),
+        );
       o.scale.setScalar(size);
       return o;
     };
@@ -409,9 +449,16 @@ export class View {
       -0.5 + 0.32 * sin(time * 0.83),
       0.29,
     );
-    const person = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(
-      s.id,
-    );
+    const person = [
+      "aventura",
+      "laberinto",
+      "calle",
+      "selva",
+      "piedras",
+      "comando",
+      "honda",
+      "carriles",
+    ].includes(s.id);
     const hero = actor(
       "hero",
       wide ? -0.139 : -0.088,
@@ -452,33 +499,22 @@ export class View {
     const t = r.age,
       w = r.warning,
       side = r.side;
-    // The courier crosses the upper field, clear of the pilot and HUD.
-    // Keep one flight path projected even in the lowest detail preset.
-    const path = t / (w * 0.86);
-    if (path < 1) {
-      const x = side * (path * 12 - 6),
-        z = 2.1 + r.sweep * 0.7 + sin(PI * path * 2) * 0.86;
-      const plane = s.dogfight || s.id === "zona" || s.id === "defensor";
-      const road = s.id === "calle" || s.id === "carrera";
-      const key = plane ? "sweeper" : road ? "driver" : s.id === "meteoros" ? "rock" : "carrier";
-      const size = plane ? 0.72 : 0.78;
-      this.put(key, x, z, size, road ? 0.35 : 1.03, (side * PI) / 2, cos(path * PI * 2) * 0.27);
-      if (!road) this.shadow(x, z, size);
-      if (plane) {
-        for (const q of [-1, 1])
-          this.line(x - side * 0.84, z + 0.42 * q, x - side * 1.95, z + 0.42 * q, "abf8ff", 0.082);
-        if (r.kind === 1 || r.kind === 8 || r.kind === 12 || r.kind === 14) {
-          this.put(key, -x, z + 1.68, 0.48, 0.92, (-side * PI) / 2, -cos(path * PI * 2) * 0.39);
-        }
-      }
-    }
+    // A countdown is a warning on the surface. Do not render a solid
+    // aircraft or car crossing the player without a physical contact.
     for (let i = 0; i < r.locks.length; i++) {
       const a = r.locks[i],
         left = a.at - t,
         tag = a.effect;
       const upcoming = (tag === "relay" || tag === "switch") && r.order !== i;
       if (a.spent) {
-        if (left > -0.41 && left <= 0 && !a.friendly && tag !== "quiet" && tag !== "gate" && tag !== "ripple") {
+        if (
+          left > -0.41 &&
+          left <= 0 &&
+          !a.friendly &&
+          tag !== "quiet" &&
+          tag !== "gate" &&
+          tag !== "ripple"
+        ) {
           this.ring(a.x, a.z, a.r * (0.58 - left * 1.82), "ffb63b");
           this.put("glowff2d18", a.x, a.z, a.r * (1 + left * 2), 0.2);
         }
@@ -511,7 +547,7 @@ export class View {
       if (upcoming) continue;
       if (tag === "ripple") {
         this.ring(x, z, max(0.1, rad - 0.25), "fff8ba");
-        if (left > 0.8) this.put("mine", x, z, 0.56, 0.31, t * 3);
+        if (left > 0.8) this.ring(x, z, 0.39, "ff6732");
       } else if (a.friendly) {
         this.put(tag === "ice" ? "gem" : "guard", x, z, 0.68, 0.68 + 0.16 * sin(5 * t), t * 2.3);
         if (tag === "relay" || tag === "switch")
@@ -524,21 +560,9 @@ export class View {
         const f = limit(left / w, 0, 1);
         this.ring(x, z, max(0.13, rad * f), "fff6e1");
         if (tag === "skim") {
-          this.put("sweeper", x - side * f * 5, z, 0.62, 0.66, (side * PI) / 2, 0.24);
           this.line(x - side * 3.7, z, x, z, c, 0.15);
         } else {
-          const ax = x + side * 0.85 * f,
-            az = z - min(3.1, z) * f;
-          this.put(
-            tag === "return" ? "guard" : "shell",
-            ax,
-            az,
-            0.63,
-            0.39 + f * 1.55,
-            side * t * 3,
-            0,
-            0.26 + f * 0.84,
-          );
+          for (const h of [-1, 1]) this.line(x + h * rad * 0.92, z, x + h * rad * 0.52, z, c, 0.094);
           if (tag === "return") this.ring(x, z, rad * 0.64, "42faed");
           if (tag === "seeker" || tag === "nova") this.line(x - 1.68, z, x + 1.68, z, "ff6533", 0.072);
         }
@@ -658,11 +682,11 @@ export class View {
       this.flush();
       return;
     }
-    if (!s.training) {
+    if (!s.training && !s.nativeCourse) {
       if (k === 1 || k === 7 || k === 9) {
         this.line(s.lane, 3, s.lane, 11, "00bca8", 0.19);
         this.ring(s.lane, 8, 1.22, "4effd6");
-        if (k === 9) this.put("driver", s.lane, 7, 0.65);
+        if (k === 9) this.put("guard", s.lane, 7, 0.53);
       }
       if (k === 3) {
         for (const a of [-1, 1]) this.line(a * 5, s.waveZ, s.gate + a * 1.68, s.waveZ, "ff4831", 0.39);
@@ -674,35 +698,38 @@ export class View {
       }
       if (k === 5 || k === 8)
         for (let j = 0; j < 4; j++) {
+          if (s.mineTimer[j] > s.t) continue;
           const m = s.mine(j);
           this.ring(m.x, m.z, 0.83, k === 8 && s.pulse < 2.3 ? "ffc224" : "ff3139");
-          if (k === 5 || s.pulse > 1.35) this.put("mine", m.x, m.z, 0.54, 0.41, t);
+          if (k === 5 || s.pulse > 2.3) this.put("mine", m.x, m.z, 0.54, 0.41, t);
         }
       if (k === 12) this.line(-4.9, s.waveZ, 4.9, s.waveZ, "ff5322", 0.28);
     }
-    if (s.boss && !s.won) {
+    if (s.boss && !s.won && s.dogfight) {
       const bx = s.bossX,
         bz = s.bossZ;
       this.shadow(bx, bz, 1.8);
       this.put("boss", bx, bz, 1.08 + 0.06 * s.phase, 1.1, 0.15 * sin(t), sin(t * 2.4) * 0.135, 0.21);
-      if (s.dogfight) this.ring(s.weakX, bz, 0.7 + 0.11 * sin(t * 5.5), "fff276");
+      this.ring(s.weakX, bz, 0.7 + 0.11 * sin(t * 5.5), "fff276");
       for (let j = s.seals; j < 3; j++) {
         const a = t * 1.22 + j * 2.094;
         this.put("sparkff8d2a", bx + 1.93 * cos(a), bz + 1.46 * sin(a), 0.26, 0.84, t);
       }
       if (s.reward > 0.38) this.ring(bx, bz, 2.2, "fff5bc");
     }
-    if (id === "laberinto")
-      for (const w of s.walls) {
-        if (!w.d) continue;
-        const o = this.put("bar", w.x, w.z, w.w, 0.19);
-        o.scale.y = this.modelScale * 0.72;
-        o.scale.z = this.modelScale * w.d;
-      }
-    const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(
-      id,
-    );
-    if (id === "comando") for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
+    if (id === "laberinto") vault(this);
+    const human = [
+      "aventura",
+      "laberinto",
+      "calle",
+      "selva",
+      "piedras",
+      "comando",
+      "honda",
+      "carriles",
+    ].includes(id);
+    if (id === "comando")
+      for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
     if (id === "calle") {
       const goalZ = s.island ? s.refuge : 1.25;
       this.ring(s.crossing, goalZ, 1.13, s.weak ? "ffcf32" : "f93856");
@@ -711,37 +738,10 @@ export class View {
     }
     if (id === "piedras") {
       this.put("stone", s.active ? s.from : x, s.active ? s.takeoff : z, 1, 0.09);
-      for (const sign of [-1, 1]) this.put("stone", limit(q.x + sign * 3.25, -5.5, 5.5), q.z + 0.5, 0.66, 0.02);
+      for (const sign of [-1, 1])
+        this.put("stone", limit(q.x + sign * 3.25, -5.5, 5.5), q.z + 0.5, 0.66, 0.02);
     }
-    if (id === "selva" && s.latched) {
-      this.line(s.anchor, 1.6, x, z, s.releaseWindow ? "42ffd8" : "ffbd59", 0.12);
-      // The lit part of the arc is also visible with sound off.
-      const theta = s.branch * 1.15,
-        end = theta + 0.37 * 1.15;
-      this.line(
-        s.anchor + 3.6 * sin(theta),
-        1.6 + 4.3 * cos(theta),
-        s.anchor + 3.6 * sin(end),
-        1.6 + 4.3 * cos(end),
-        "42ffd8",
-        0.33,
-      );
-      this.put("guard", s.anchor, 1.6, 0.5, 0.29);
-    }
-    if (
-      [
-        "aventura",
-        "piedras",
-        "zona",
-        "comando",
-        "selva",
-        "tunel",
-        "laberinto",
-        "defensor",
-        "meteoros",
-        "honda",
-      ].includes(id)
-    ) {
+    if (["aventura", "piedras", "zona", "comando", "tunel", "defensor", "meteoros", "honda"].includes(id)) {
       const kind =
         id === "defensor"
           ? s.carrying
@@ -773,29 +773,30 @@ export class View {
       if (id === "zona") this.ring(x, z - 3, 0.82, "ffffff");
     }
     const marked = s.dogfight ? s.pilotTarget : null;
-    for (const b of foes) {
-      if (marked === b) this.ring(b.x, b.z, 1.01 + 0.17 * sin(t * 5));
-      if (b.z < -0.25 || b.kind < 0 || abs(b.x) > 5.8) continue;
-      const car = id === "calle" || id === "carrera",
-        pickup = id === "carriles" || id === "capsulas";
-      this.shadow(b.x, b.z, 0.68);
-      this.put(
-        car ? "driver" : id === "meteoros" ? "rock" : pickup ? (b.kind ? "gem" : "mine") : "foe",
-        b.x,
-        b.z,
-        car ? 0.82 : 0.67,
-        0.58,
-        car
-          ? id === "calle"
-            ? (Math.sign(b.vx) * PI) / 2
-            : 0
-          : pickup || id === "meteoros"
-            ? b.t * 1.69
-            : sin(b.t) * 0.35,
-        0.12 * sin(b.t * 4),
-      );
-      if (pickup && b.kind === 1) this.ring(b.x, b.z, 0.77);
-    }
+    if (id !== "carrera")
+      for (const b of foes) {
+        if (marked === b) this.ring(b.x, b.z, 1.01 + 0.17 * sin(t * 5));
+        if (b.z < -0.25 || b.kind < 0 || abs(b.x) > 5.8) continue;
+        const car = id === "calle",
+          pickup = id === "carriles" || id === "capsulas";
+        this.shadow(b.x, b.z, 0.68);
+        this.put(
+          car ? "driver" : id === "meteoros" ? "rock" : pickup ? (b.kind ? "gem" : "mine") : "foe",
+          b.x,
+          b.z,
+          car ? 0.82 : 0.67,
+          0.58,
+          car
+            ? id === "calle"
+              ? (Math.sign(b.vx) * PI) / 2
+              : 0
+            : pickup || id === "meteoros"
+              ? b.t * 1.69
+              : sin(b.t) * 0.35,
+          car ? 0 : 0.12 * sin(b.t * 4),
+        );
+        if (pickup && b.kind === 1) this.ring(b.x, b.z, 0.77);
+      }
     for (const b of s.shots) {
       if (b.kind >= 20) {
         const k = b.kind - 20;
@@ -871,7 +872,7 @@ export class View {
           0.43,
         );
     }
-    if (!s.training) this.raid();
+    if (!s.training && !s.nativeCourse) this.raid();
     const course = s.course;
     if (course) {
       const { x: tx, z: tz, radius, inside, hold } = course;
@@ -884,14 +885,33 @@ export class View {
     if (id === "flipper" && s.loft > s.dropAfter) this.line(s.ball.x, s.ball.z, s.ball.x, 10, "ffef82", 0.18);
     const px = s.arenaX,
       pz = s.arenaZ;
-    this.shadow(px, pz, 1);
-    if (!s.training && (s.shield || s.inv > 0.5 || s.block > 0)) this.ring(px, pz, 1.14, "26f7fb");
+    if (id !== "selva") this.shadow(px, pz, id === "laberinto" ? 0.46 : 0.92);
+    if (!s.training && (s.shield || s.block > 0 || (s.active && s.dogfight)))
+      this.ring(px, pz, id === "laberinto" ? 0.52 : id === "selva" ? 0.73 : 1.06, "26f7fb");
     if (!s.training && !s.weak) this.ring(px, pz, 1.44, "ff3855");
     if (id === "neon" && s.active > 0) this.ring(x, z, 3.14 - s.active * 3, "54ffec");
     if (s.flash > 0) this.ring(px, pz, 1.35 + (0.6 - s.flash) * 2, "ffe951");
-    const scale = human ? 1.02 : id === "aviones" || id === "escuadron" || id === "zona" ? 0.85 : 0.88;
+    const scale =
+      id === "laberinto"
+        ? 0.72
+        : id === "selva"
+          ? 1.17
+          : human
+            ? 1.02
+            : id === "aviones" || id === "escuadron" || id === "zona"
+              ? 0.85
+              : 0.88;
     const rot = id === "tunel" ? s.angle - PI / 2 : id === "capsulas" ? PI / 2 : s.angle;
-    const o = this.put("hero", px, pz, scale, 0.74 + y, rot, s.roll);
+    const kick = s.recoil * sin(s.recoil * 19);
+    const o = this.put(
+      "hero",
+      px,
+      pz + (id === "laberinto" ? -0.24 : 0) + kick * 0.54,
+      scale,
+      0.74 + y,
+      rot,
+      s.roll + kick,
+    );
     if (id === "flipper") o.rotation.set(-t * 2.5, t * 1.7, px * 0.46);
     if (human && !s.active && id !== "selva" && id !== "honda") {
       const stride = Math.min(1, Math.hypot(s.vx, s.vz) * 0.18 + (id === "aventura" ? 0.8 : 0));
@@ -908,7 +928,7 @@ export class View {
     }
     if (id === "escuadron")
       for (const a of [-1, 1]) this.put("hero", x + a * (s.shift ? 1.5 : 0.52), z + 0.52, 0.37, 0.61);
-    if (id === "aviones" || id === "carrera" || id === "zona") {
+    if (id === "aviones" || id === "zona") {
       for (const a of [-1, 1])
         for (let j = 0; j < 3; j++)
           this.put(
@@ -925,13 +945,17 @@ export class View {
     }
     for (const b of s.sparks)
       this.put(
-        b.kind ? "sparkffefad" : "sparkfb7b14",
+        b.kind ? "sparkfff28a" : "spark6effdb",
         b.x,
         b.z,
-        (0.5 - b.t) * 0.4,
+        (0.51 - b.t) * 0.32,
         0.44 + sin(b.t * 6) * 0.88,
         b.t * 13,
+        0,
+        0,
+        1.93,
       );
+    effects(this);
     this.flush();
   }
   dispose() {

@@ -42,6 +42,7 @@ export const tasks = [
 export function directive(s: Run) {
   const d = s.duel;
   let cue = s.course?.action ? ["Toca en verde", "toca en verde"] : ["Sigue el círculo", "sigue el círculo"];
+  if(s.id==="carrera"&&!d.active)cue=["Mantén el acelerador en verde","toca en verde"];
   if (d.active) {
     const g=d.target;
     cue = tasks[d.mode];

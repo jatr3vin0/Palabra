@@ -58,7 +58,7 @@ Steer behind the robots. Fire is automatic while piloting. Roll through volleys.
 
 ## 02 · [La Gran Carrera](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=carrera&level=1&fps=1)
 
-Draft behind a rival to charge and hold the accelerator to pass cleanly. A collision cancels that pass. Outside lane blockade in the last wave.
+Hold the accelerator and steer around five rivals. Drafting builds charge. Tap to spend it. A bump costs speed and cancels the boost. Take the marked checkpoints and cross each finish in the top three. Racing traffic replaces the generic field attack listed below.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -190,7 +190,7 @@ Line up and jump onto each incoming platform. Staggered pair in the last wave.
 
 ## 08 · [El Laberinto](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=laberinto&level=1&fps=1)
 
-Find the opening in each wall and reach the marked gem. Dash through gaps. Doorway sweep in the last wave.
+Follow passages to the key and then the gate. Dash past the saws and search dead ends for shields. The next room has different junctions. The moving sentries replace the generic field attack listed below.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -410,7 +410,7 @@ Use left and right separately or action for both. Flip as the bat turns green. O
 
 ## 18 · [Vigías de la selva](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=selva&level=1&fps=1)
 
-Release in the green arc on the forward swing. Time the launch to the height of the target. On mission 14 link two releases, first to the stepping stone and then to the gem. Falling breaks the chain. Swing and release lanes in the last wave.
+Tap on green as you move forward on a vine, a log or a spring leaf. Time the leap to catch the next perch. A fall returns you to the last perch. Mission 14 requires two linked landings. Thorns and hornets replace the generic field attack listed below.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|

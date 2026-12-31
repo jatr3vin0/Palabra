@@ -5,6 +5,8 @@
 
 ---
 
+**31 Dec 2026, hands-on 3D review on codex-worlds-3d.** The family's original iPhone 7 run at 375 × 548 recorded 29.7–30 FPS and zero restarts. The photos exposed silent impacts, scenery in traffic, a short maze and a stationary runner. B273–B276 cover the replacement. Race five persistent rivals to a podium, cross a scrolling canopy by vine, log and spring leaf, and unlock connected rooms. Hits, blocks and misses have distinct feedback. The phone test now includes a driving error and a missed jump. See H07 for the physical replay still needed on this build. This is a separate preview.
+
 **31 Dec 2026, six large profiles.** On a quota error for a large entry, try an identical copy of its text before moving it to the asynchronous store. The six-player check compares saved and live answer totals after each turn, including the last answer before a sudden close (B271).
 
 **31 Dec 2026, unopened backups.** Hiding the phone test or the loading screen must not copy partial progress over an existing backup. Wait until a player snapshot has been read before scheduling a background copy (B272).

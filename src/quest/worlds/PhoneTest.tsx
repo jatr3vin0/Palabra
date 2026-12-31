@@ -7,6 +7,7 @@ import { warmSounds } from "../sound";
 import { sfx } from "../engine";
 import { ALL_WORDS } from "../words";
 import { drawPilot, Radio } from "./Worlds";
+import { readout } from "./readout";
 import { Track } from "./Yoke";
 import { View } from "./view";
 import type { Deal } from "./checkpoint";
@@ -50,6 +51,7 @@ function remember(rows: Row[]) {
 function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null),
     timer = useRef<HTMLElement>(null);
+  const gauge = useRef<HTMLSpanElement>(null);
   const pad = useRef<HTMLDivElement>(null),
     action = useRef<HTMLDivElement>(null);
   const [radio, setRadio] = useState<{ view: View; deal: Deal }>();
@@ -153,6 +155,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
           view.render();
           if (age - lastPaint >= 80) {
             lastPaint = age;
+            readout(gauge.current, pilot.run);
             if (pad.current) {
               const x = pilot.axis;
               pad.current.style.setProperty("--travel", (x * 68).toFixed(1) + "%");
@@ -180,7 +183,7 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
       pilot = new AutoPilot(index);
       pilot.run.event = (name) => sfx(name, { vol: 0.35 });
       view = new View(el, pilot.run);
-      view.dress = (c, t, m, f) => drawPilot(c, t, m, f, look);
+      view.dress = (c, t, m, f, p) => drawPilot(c, t, m, f, look, p);
       view.render();
       if (!suspended) frame = requestAnimationFrame(tick);
     } catch (err) {
@@ -215,12 +218,13 @@ function Scene({ index, finish }: { index: number; finish: (r: Row) => void }) {
       </div>
       {!radio && (
         <>
+          <span ref={gauge} className="wReadout" />
           {index === 0 || index === 2 || index === 5 ? (
             <div ref={pad} id="yoke">
               <Track />
             </div>
           ) : (
-            <div className="wGrip">↔︎</div>
+            <div className="wGrip">{index === 4 ? "✥" : index === 3 ? "↝" : "⇆"}</div>
           )}
           <div className="wAction" ref={action}>
             ↑
