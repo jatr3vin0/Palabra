@@ -24,10 +24,12 @@ function calm(): void {
   if (calmed) return; calmed = true; const P = CanvasRenderingContext2D.prototype;
   for (const k of ["shadowColor", "shadowBlur"] as const) { const d = Object.getOwnPropertyDescriptor(P, k); if (d?.set) Object.defineProperty(P, k, { ...d, set(this: CanvasRenderingContext2D, v: never) { if (!tier || !this.canvas.isConnected) d.set!.call(this, v); } }); }
 }
+/** Reference for an independent 3D budget. The shared sharp() cap still applies. */
+export const fullSharp = (): number => Math.min(SHARP[0], (typeof devicePixelRatio === "number" && devicePixelRatio) || 1);
 /** How finely the canvases on the glass are drawn right now. */
 export function sharp(): number {
   if (!asked && typeof window !== "undefined") { asked = true; const w = wish(); if (typeof w === "number") set(w); else { const v = kept(); if (v && v.n > 1) set(v.tier); } }
-  return Math.min(SHARP[tier], (typeof devicePixelRatio === "number" && devicePixelRatio) || 1);
+  return Math.min(SHARP[tier], fullSharp());
 }
 export const isLight = (): boolean => (sharp(), tier > 0);
 const rest = () => { warm = 1200; strikes = 0; list = []; };

@@ -440,7 +440,7 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
           ms,
           power.current ? "upgrade" : waiting.current ? "supply" : s.boss ? "boss" : s.stage ? "chase" : "sortie",
           s.stage,
-          w.quality.scale,
+          w.renderScale,
         );
       if ((!waiting.current && !power.current) || was !== w.w || w.w !== innerWidth || w.h !== innerHeight) {
         w.render();

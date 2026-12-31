@@ -10,6 +10,7 @@ const dir = process.env.SHOTS || "/tmp/world-views";
 const script = buildSync({
   stdin: {
     contents: `
+import {drawAt} from './src/quest/speed'
 import {Run} from './src/quest/worlds/run'
 import {View} from './src/quest/worlds/view'
 import {ids} from './src/quest/worlds/chart'
@@ -19,6 +20,17 @@ document.body.append(canvas);const ctx=sheet.getContext('2d')
 const portrait=[375,647],wide=[667,320]
 const frames=[portrait,wide]
 window.ids=ids
+window.checkResolution=()=>{
+ canvas.style.cssText='width:375px;height:647px'
+ const v=new View(canvas,new Run('aviones',12))
+ try{
+  const widths=[canvas.width]
+  for(const [shared,local] of [[1,0],[2,0],[2,3],[0,3],[0,0]]){
+   drawAt(shared);v.quality.tier=local;v.render();widths.push(canvas.width)
+  }
+  return widths
+ }finally{v.dispose()}
+}
 window.shoot=(id,n)=>{
  const s=new Run(id,n),v=new View(canvas,s)
  let max=0,t=0,count=0,pixels=0
@@ -78,6 +90,13 @@ window.shoot=(id,n)=>{
   fs.mkdirSync(dir, { recursive: true });
   const browser = await (process.env.WK ? webkit : chromium).launch();
   try {
+    // Both controls are ceilings. Applying two multipliers can make the
+    // runway unreadable. A speed change must work without rotating the phone.
+    const retina = await browser.newPage({ deviceScaleFactor: 2 });
+    await retina.setContent("<html><body></body></html>");
+    await retina.addScriptTag({ content: script });
+    assert.deepEqual(await retina.evaluate(() => window.checkResolution()), [750, 525, 375, 375, 413, 750]);
+    await retina.close();
     const p = await browser.newPage({ viewport: { width: 850, height: 710 } });
     const errors = [];
     p.on("pageerror", (e) => errors.push(String(e)));

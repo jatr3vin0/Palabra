@@ -1,4 +1,5 @@
 import * as T from "three";
+import { fullSharp, sharp } from "../speed";
 import { forward, limit, lateral, Run, cycle } from "./run";
 import { guardian, player, prop } from "./cast";
 import { floor, landmark, palette } from "./terrain";
@@ -18,6 +19,7 @@ export class View {
   w = 0;
   h = 0;
   size = 0;
+  renderScale = 1;
   tilt = 0;
   span = 1;
   field = 1;
@@ -57,10 +59,14 @@ export class View {
   layout() {
     const w = this.canvas.clientWidth || innerWidth,
       h = this.canvas.clientHeight || innerHeight;
-    if (w === this.w && h === this.h && this.size === this.quality.scale) return;
+    // Two ceilings, never two successive reductions on a struggling phone.
+    const full = min(fullSharp(), Math.sqrt(2360000 / (w * h)));
+    const dpi = min(sharp(), full * this.quality.scale);
+    this.renderScale = dpi / full;
+    if (w === this.w && h === this.h && this.size === dpi) return;
     this.w = w;
     this.h = h;
-    const dpi = min(2, devicePixelRatio, Math.sqrt(2360000 / (w * h))) * (this.size = this.quality.scale);
+    this.size = dpi;
     this.renderer.setSize(Math.round(w * dpi), Math.round(h * dpi), false);
     const { id, map } = this.run;
     const wide = w / h;
