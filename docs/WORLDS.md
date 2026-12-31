@@ -1,0 +1,60 @@
+# Eighteen 3D campaigns for Palabra
+
+## What must change
+
+In the earlier flight preview, different routes still began with the same flight over water and converged on the same engine and core fight. A win on every route concealed that problem. Start by comparing the first 20 seconds of 01 and 12, then do the same across all fifteen starts and finales. Cover the number and remove the color. A player should still be able to tell where they are, what they control, and which action earns progress. A color swap, speed bump or new name alone fails.
+
+Three approaches considered were extending the original sprite scenes, building a single endless flight with themes, and sharing rendering and learning infrastructure while giving each sport its own physics and goals. Use the third. Retain the original short games, IDs, profiles, lesson packs and scores. Put extended campaigns behind a separate 3D entrance. A young player can first see a demonstration of the action. Give older players precision bonuses and extra routes. No reading prerequisite for moving.
+
+## Each campaign
+
+| Game | What the hands do | How the world reacts | Why listen |
+|---|---|---|---|
+| Escuadrilla del Pacífico | Bank behind flying robots and roll through a barrage | Wings, weapons, hostile formations and boss anatomy change with the sortie | Pick an airborne supply |
+| La Gran Carrera | Accelerate out of a slipstream and pass on the open side | Curves pull the car wide, overtaking opens a charge lane | Pick a pit crew crate |
+| Corre por el Carril | Snap between three chutes and vault obstructions | Waterways fork around stone obstacles | Catch a floating marker |
+| Defensor del Valle | Hover for a rescue then ferry the passenger to a pad | The occupied sling changes the destination | Call the next rescue |
+| El Túnel de Palabras | Rotate around a tube and fire down the spoke | A rotary formation approaches in depth | Energize a socket |
+| ¡Cruza la Calle! | Hop one safe row at a time | Crossing vehicles leave shifting windows | Choose the next dock |
+| Aventura del Peregrino | Run, jump and land on tiers | Routes have different height and spacing | Recover the pilgrim's provision |
+| El Laberinto | Navigate actual walls to reach a moving sequence of treasures | Walls channel pursuit and force detours | Open a sealed treasure |
+| Las Piedras del Pantano | Aim a leap and commit before the next ripple | Stones change position and safe landing distance | Light a stepping stone |
+| La Honda de David | Pull back, aim through an arc and release | A falling stone must collide with a moving target | Stock the sling |
+| Escuadrón de Palabras | Change wing spacing and catch enemies between escorts | A split volley covers two columns but leaves the middle open | Send a wing order |
+| Lluvia de Meteoros | Thrust, coast and brake near drifting rocks | Momentum carries the tug past a pickup | Identify the mineral |
+| Enjambre de Neón | Draw pursuers together and burst at close range | The swarm chases the current position | Charge a pulse |
+| Cápsulas de Poder | Climb and dive through a side view, drill through a blockade | Passage narrows and scrolls from the right | Equip a module |
+| Comando Palabra | Leave cover for a burst and retreat between volleys | Barricades shelter the player | Activate a supply bay |
+| Zona celeste | Line up a ground target ahead and time the bombing run | Ground batteries drift under the aircraft | Set the bombing signal |
+| Mesa de estrellas | Work two independent flippers and anticipate rebounds | Gravity, bumper contacts and drains control the ball | Light a bumper |
+| Vigías de la selva | Swing under a branch and release into the next arc | The rope stores speed and the next anchor sets the rhythm | Claim a canopy pack |
+
+## Campaign score
+
+The numbered encounters below describe Escuadrilla in order. The other campaigns get their own ordering of these spatial rules and opponents. Combine the sport above with the encounter, changing the required movement, the environment and the end fight. Do not let the boss replace the sport. The campaign data is the source of the exact combinations.
+
+| Flight | Place and vehicle | Required play | Finale |
+|---|---|---|---|
+| 01 | Sunlit reef, prop plane | Intercept a V before it crosses the lagoon | Manta sweeps a fan |
+| 02 | The needles, twin boom | Stay ahead of a moving wind lane | Hammerhead divides the field |
+| 03 | Polar shelf, delta | Break a shield on its pulse | Owl drops alternating ice |
+| 04 | Freight terminal, tilt rotor | Weave between staggered mine lines | Crane pinches both edges |
+| 05 | Cloud temples, glider | Alternate flanks of a divided formation | Twin sentinels trade shots |
+| 06 | Basalt caldera, bomber | Approach through rotating gaps | Scorpion curls a spiral |
+| 07 | Glass city, dart | Hold a precise aim to build charge | Satellite fires a lattice |
+| 08 | Canyon bridges, biplane | Chase the wake of a turning pack | Hornet attacks in pairs |
+| 09 | Crystal caverns, flying wing | Read the disappearing warning lights | Orca surfaces in bursts |
+| 10 | Sunken gardens, seaplane | Intercept the leading threat before the convoy | Crab alternates claws |
+| 11 | Giant grove, dragonfly | Time a defensive move against inbound fire | Serpent casts a winding line |
+| 12 | Steel foundry, heavy rocket | Switch cooling lanes while avoiding a furnace front | Dragon breathes streams through the gaps |
+| 13 | High mesa, swept jet | Roll over a sweeping shock front | Falcon dives with a chevron |
+| 14 | Wall citadel, gunship | Take the marked targets in order | Bastion fires rotating batteries |
+| 15 | Eclipse, starfighter | Chain multiple rules with fewer safe gaps | Crown changes attacks through the duel |
+
+## Learning and release tests
+
+Use the normal first meeting, checked pictures, recorded Mexican Spanish, review and correction. Keep decisions safe from collision and hold attacks until the answer is resolved. After three attempts give 18 seconds clear. A correct picture confers a gameplay advantage. A miss returns through Palabra. No physical skill awards vocabulary credit. An unanswered word cannot expire. Carry the same pack through retry.
+
+Aim for about five minutes for a successful ordinary player, longer for the last encounter. Separate play time from initial teaching and time spent thinking. Require actual sport performance and Spanish success. Never win by idling. A late boss cannot hold a child forever.
+
+Check 270 combinations for playable controls, actual hits, failure and a win. Test keyboard, mouse and simultaneous touch. On browser builds check lessons, rotation, interruptions, wrong answers, reload, saved progress and profiles. Compare cold and warm starts. Test iPhone 7 at 30 FPS, modern phones and laptop at 60 where supported. Sample the first 500 ms of questions separately. Adaptive detail may reduce pixels and decoration, never the location of the controls, timing, enemies or score. Physical device measurements and play judgments are separate from simulated results. The final gate is full suite plus visual and real family review. Never merge from this work branch.
