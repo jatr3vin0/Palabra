@@ -162,3 +162,4 @@ B313	secret-scripture	The dungeon used the old exam translation for its scroll, 
 B314	secret-scroll	The unopened roll stayed suspended above the verse after pickup	H05	In landscape, check that the rolled model disappears when the parchment opens
 B315	secret-zoom	Browser zoom cropped the movement pad, cue and attack buttons on a landscape phone, blocking the run	secret-crossing H05	Prevent pinch and double tap inside the adventure and fit all controls to the visible screen even if already enlarged
 B316	secret-lamp	The flooded hall used an unfamiliar word for its lamps and gave no count of how many remained	secret-crossing H02 H03	Hear lámpara on delivery, then directions for two remaining lamps and one
+B317	secret-preview	Reopening the preview could run the installed dragon demo without the three dungeon halls or the zoom fix	update-page H05	Open the online preview against the current site and preserve the regular offline game

@@ -21,6 +21,22 @@ const layout = () => { const b = document.querySelector("#update"), out = [], se
   const pic = b.querySelector(".ear img"); if (!pic.naturalWidth) out.push("the ear has no picture"); { const a = pic.getBoundingClientRect(), e = pic.parentElement.getBoundingClientRect(), off = Math.max(Math.abs(a.left + a.right - e.left - e.right), Math.abs(a.top + a.bottom - e.top - e.bottom)) / 2; if (off > 1.5) out.push("the ear's picture is " + off.toFixed(1) + " px out of the middle"); if (getComputedStyle(pic).objectFit !== "contain" && Math.abs(a.width / a.height - pic.naturalWidth / pic.naturalHeight) > .05) out.push("the ear's picture is squeezed"); } if (!b.querySelector(".pic img").naturalWidth) out.push("no icon"); return out; };
 const SIZES = [[320, 568], [375, 667], [440, 956], [360, 640], [568, 320], [667, 375], [956, 440], [768, 1024]];
 const L = {
+  async dungeon() {
+    // Two versions on one address. The first navigation still uses the
+    // installed worker and the old game is the only complete one on disk.
+    const [s, x] = await installed("dungeon");
+    s.root = NEXT; noWorker(s);
+    const url = s.url + "?secreto=1&level=1&gear=7&hero=boy";
+    const p = await x.newPage();
+    await p.goto(url, { waitUntil: "domcontentloaded" });
+    say(NEW !== OLD && await here(p) === NEW && p.url() === url,
+      "the explicit dungeon preview opens the new game on a returning phone");
+    await p.close();
+    s.offline = true;
+    const q = await open(x);
+    say(await here(q) === OLD, "opening the preview leaves the installed offline game intact");
+    await x.close();
+  },
   async ask() { const [s, x] = await installed("ask"); s.root = NEXT; noWorker(s); const t = Date.now(), p = await open(x), up = await box(p); say(up && Date.now() - t < 9000, "the game is opened and a newer version is there: the page with the button comes", ((Date.now() - t) / 1000).toFixed(1) + " s"); if (!up) return x.close();
     say((await here(p)) === OLD, "until then the game from before is there, nobody waits before a dark screen"); const lines = [];
     for (const st of ["ask", "load", "again"]) { await p.evaluate((st) => { const b = document.querySelector("#update"); b.dataset.update = st; if (st === "load") { b.querySelector(".text").innerHTML = "Descargando el juego nuevo.<small>Downloading the new game.</small>"; b.querySelector(".bar i").style.width = "62%"; b.querySelector(".bar b").textContent = "62 %"; } if (st === "again") { b.querySelector(".text").innerHTML = "Se fue el internet. Inténtalo otra vez.<small>The internet dropped. Try again.</small>"; b.querySelector(".go").innerHTML = "Otra vez<small>Again</small>"; } }, st);

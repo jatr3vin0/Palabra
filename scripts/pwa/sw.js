@@ -167,7 +167,11 @@ async function piece(req, r) {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
   const path = u.origin + u.pathname;
-  if (e.request.mode === "navigate") e.respondWith(page(u.searchParams.has("v")));
+  // An explicit online preview must open its own build on the first visit.
+  // The installed shell can be an earlier demo with entirely different levels.
+  if (e.request.mode === "navigate" && u.pathname === "/" && u.searchParams.get("secreto") === "1")
+    e.respondWith(fetch(e.request, { cache: "no-store" }));
+  else if (e.request.mode === "navigate") e.respondWith(page(u.searchParams.has("v")));
   else if (u.pathname === "/voice-clips/manifest.json") e.respondWith(first(path));
   else if (u.pathname.startsWith("/assets/") && u.searchParams.has("again")) e.respondWith(retryAsset(u, path));
   else if (FILES.includes(u.pathname) || u.pathname.startsWith("/assets/")) e.respondWith(kept(path).then((h) => usable(path, h) ? h : full(path, "default", INTEGRITY[u.pathname])));

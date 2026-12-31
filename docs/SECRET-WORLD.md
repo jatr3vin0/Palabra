@@ -2,6 +2,8 @@
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
+For a phone test, send the specific Cloudflare deployment URL with that query. Each deployment has its own browser storage. A bookmark for the branch may still have a worker installed from the early dragon demo. That worker can serve the old game on the first visit before its replacement activates. The updated worker in `scripts/pwa/sw.js` fetches the online preview directly on `/?secreto=1` and keeps the normal app's existing offline behavior. Opening the preview requires a connection. No saved data is cleared.
+
 ## Inside the portal
 
 The camera takes the pilgrim's point of view so the player can see the sword swing, the shield rise and the enemy react on a small screen. Equipped players carry a sword and shield. A new pilgrim can hit and block with a plain wooden walking staff. The portal and first-person views share its shape and wood grain.
@@ -46,6 +48,8 @@ One adventure, three halls, one wyvern. The live counter after the Cross, persis
 ## Revised Stage 1 checks
 
 In phone-size browsers on a Mac, two accelerated local runs went through all the halls, the verse, the last strike and seven locks without a page error. Chromium used 375 × 594 with an armored boy and WebKit used 667 × 331 with a girl carrying the staff. Six blur events left play live. The portrait run also lost and restored WebGL at the first crate with the word and hearts intact. The test used map taps and the on-screen controls. These runs exercise game logic and layout. They do not measure how long a person needs or how well the game runs on a phone.
+
+The returning-phone regression in `update-page` switches builds while the installed worker still controls the browser. It verifies that the first preview opens the current program and the regular game still launches offline. A separate browser run with the actual early demo and the three-hall game reproduced the stale preview before the change. In landscape Chromium with zoom forced to 2.1× at the final Psalm question, all three picture buttons fit. Touch input selected camino and opened all seven locks at that scale.
 
 In a simulated 852 × 345 landscape browser at 1.6× zoom, the earlier game lost all or part of eight of nine controls and prompts. With the fix, all nine stayed in view in Chromium with browser zoom enabled for the test and WebKit with a simulated visual viewport. The checks included zoom up to 2.35×, rotation, opening the map, a pause and reading the remaining lamp count. Two simulated touches in Chromium moved and turned with the shield raised and swung the sword at normal size and at 1.6× zoom.
 
