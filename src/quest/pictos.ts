@@ -2,6 +2,7 @@
  * ever gets the original sheet. Rebuild with scripts/inspect/road-fingerprints.py. */
 import { layouts } from "./pictureLayouts";
 import checks from "./data/picture-checks.json";
+import manifest from "./data/pic-manifest.json";
 
 type Spec = { hashes: string[]; labels: string[]; grid: string; probes: Record<number, number[]> };
 const specs: Record<string, Spec> = checks;
@@ -131,8 +132,28 @@ async function load(key: string, sheet: Sheet) {
   sheet.loading = undefined;
   notify();
 }
+const specLoading = new Map<string, Promise<void>>();
+function ensureSpec(key: string): Promise<void> | undefined {
+  if (specs[key] || Number(key) < 6000 || typeof fetch === "undefined") return;
+  let p = specLoading.get(key);
+  if (!p) {
+    const hooks = window as unknown as Hooks;
+    const base = hooks.__PICTO_BASE || "/pictos/";
+    p = fetch(`${base}s${key}.check.json`).then(r => r.ok ? r.json() : null).then((s: Spec | null) => {
+      if (s) specs[key] = s;
+    }).catch(() => {}).finally(() => { specLoading.delete(key); });
+    specLoading.set(key, p);
+  }
+  return p;
+}
 function request(key: string, i: number) {
-  if (typeof Image === "undefined" || !specs[key]?.labels?.[i]) return;
+  if (typeof Image === "undefined") return;
+  if (!specs[key]) {
+    const p = ensureSpec(key);
+    if (p) return p.then(() => request(key, i));
+    return;
+  }
+  if (!specs[key]?.labels?.[i]) return;
   let s = sheets.get(key);
   if (!s) {
     s = { cells: new Map(), wanted: new Set(), rejected: new Set(), grid: atob(specs[key].grid), retried: false };
@@ -237,4 +258,24 @@ export function picStyle(e: string, px: number): Record<string, string | number>
   return { width: px, height: px, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center",
     backgroundImage: cellBackground(key, i), backgroundSize: "contain", backgroundRepeat: "no-repeat",
     fontSize: Math.min(px * .32, px * 1.65 / Math.max(1, pictureLabel(e).length)), fontWeight: 900, color: "#241936", textShadow: "0 0 3px white" };
+}
+
+/** All verified picture tokens for a word (variant 0 = canonical clearest picture). */
+const VARIANT_WORDS = (manifest as { words: Record<string, [number, number][]> }).words;
+export function wordPics(wordId: string, fallback = ""): string[] {
+  const cells = VARIANT_WORDS[wordId];
+  if (cells?.length) return cells.map(([s, i]) => `pic:${s}:${i}`);
+  return fallback ? [fallback] : [];
+}
+/**
+ * Shared learning-engine picture picker:
+ * - New words always show variant 0 (their clearest canonical picture).
+ * - Returning words pick any variant except `lastPic`, so the same picture never repeats back-to-back.
+ */
+export function pickWordPic(wordId: string, isNew: boolean, lastPic?: string, fallback = "", rand = Math.random): string {
+  const pics = wordPics(wordId, fallback);
+  if (!pics.length) return fallback;
+  if (isNew || pics.length === 1) return pics[0];
+  const pool = lastPic ? pics.filter((p) => p !== lastPic) : pics;
+  return pool[Math.floor(rand() * pool.length)] ?? pics[0];
 }
