@@ -29,7 +29,23 @@ const full = (id) => { const now = Date.now(), m = {}, w = {}, games = ["conecta
     const w0 = await weigh(); console.log(`      one full player weighs ${(size / 1e6).toFixed(2)} million letters; small store ${(w0.small / 1e6).toFixed(2)}, big store ${(w0.big / 1e6).toFixed(1)} in ${w0.entries} entries; slowest start ${slow} ms`);
     // 24 changes, each with progress; the page dies 0 to 400 ms after the game has saved
     let lost = 0, mixed = 0, save = 0; const away = {}; for (let i = 0; i < 24; i++) { const id = 1 + ((i * 5 + (i >> 3)) % 6); await choose(id); const s = await look(); if (s.coins < coins[id] || s.answers < answers[id]) { lost++; console.log("      lost:", NAMES[id - 1], s.coins, s.answers, "instead of", coins[id], answers[id], away[id] ? "he was let in while his answers lay in the slow store" : ""); } away[id] = !(await p.evaluate((k) => localStorage.getItem(k) !== null, (id === 1 ? "" : `p${id}:`) + MK)); if (s.words < 5000 || s.mine !== String(id)) { mixed++; console.log("      mixed:", NAMES[id - 1], JSON.stringify(s)); }
-      const ms = await p.evaluate((n) => { const t = performance.now(); __quest.save().coins += 7; __quest.learn(n); void __quest.copyNow(); return performance.now() - t; }, i % 15); save = Math.max(save, ms); const now = await look(); coins[id] = now.coins; answers[id] = now.answers; if (now.answers <= s.answers) { bad++; console.log("FAULT the test gave no answer", i % 15); } await wait([0, 5, 40, 160, 400][i % 5]);
+      const { ms, mismatch } = await p.evaluate(({ n, k, ids }) => {
+        const t = performance.now(); __quest.save().coins += 7; __quest.learn(n); void __quest.copyNow();
+        const ms = performance.now() - t;
+        // An old copy can still be present after a failed update. Check the
+        // actual answers in this same task, before an async backup can mask it.
+        const saved = JSON.parse(localStorage.getItem(k) || "{}");
+        // Live stations include replacement word IDs outside vocab5000.
+        // Compare each card on its own key, including both sets of IDs.
+        for (const word of new Set([...ids, ...Object.keys(saved)])) {
+          const expected = __quest.card(word).right;
+          if (saved[word]?.right !== expected) return { ms, mismatch: [word, saved[word]?.right, expected] };
+        }
+        return { ms, mismatch: null };
+      }, { n: i % 15, k: (id === 1 ? "" : `p${id}:`) + MK, ids: WORDS });
+      save = Math.max(save, ms); const now = await look();
+      if (mismatch) { bad++; console.log("FAULT last answers not saved synchronously", engine, id, ...mismatch); }
+      coins[id] = now.coins; answers[id] = now.answers; if (now.answers <= s.answers) { bad++; console.log("FAULT the test gave no answer", i % 15); } await wait([0, 5, 40, 160, 400][i % 5]);
       if (i % 3 === 2) { await p.close(); p = await x.newPage(); listen(p); } }
     say(!lost, `${engine}: 24 changes of player with the page closed at any moment: no answer and no coin lost`, `${lost} times`); say(!mixed, `${engine}: ... and never a word of another player`, `${mixed} times`);
     // a store that takes three seconds: he is let in only when his answers are safe at once (30 Dec 2026: on a very busy computer he was let in after 1.5 seconds, and his last answer was gone)

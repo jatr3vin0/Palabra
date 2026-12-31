@@ -43,6 +43,26 @@ const { webkit } = require("playwright"),
       return kept;
     });
     assert(intact, "Closing an unopened game erased the previous event log");
+    // Visibility and pagehide are separate on iOS. A player present on
+    // the device but never opened here must not get a partial backup.
+    const copied = await p.evaluate(async () => {
+      const key = "palabra.quest.save.v1";
+      const previous = localStorage.getItem(key);
+      const marker = localStorage.getItem("familia.best1");
+      localStorage.setItem(key, JSON.stringify({ v: 1, gender: "girl", coins: 51, route: 4 }));
+      try {
+        Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        return localStorage.getItem("familia.best1") !== marker;
+      } finally {
+        delete document.visibilityState;
+        document.dispatchEvent(new Event("visibilitychange"));
+        if (previous === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, previous);
+      }
+    });
+    assert(!copied, "Created a backup for a player the phone test never opened");
     await shot("start");
     const start = Date.now();
     await p.tap("[data-begin]");

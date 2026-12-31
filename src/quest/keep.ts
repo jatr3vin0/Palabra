@@ -361,7 +361,9 @@ export async function readFile(f: Blob): Promise<{ info: CopyInfo; use: () => Pr
 }
 /** Asks the browser not to clear us when the phone is short of room (says yes or no without asking the player; Firefox would ask, so not there). */
 export function stay(): void { try { if (!/firefox/i.test(navigator.userAgent)) void navigator.storage?.persist?.().catch(() => {}); } catch { /* */ } }
-if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !closed) window.setTimeout(() => void copyNow(), 0); });
+// The test page and a startup still loading other profiles do not have
+// a full snapshot. Backing up just the small store can replace a good copy.
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && seen && !closed) window.setTimeout(() => void copyNow(), 0); });
 // ---- two windows ----------------------------------------------------------------------------------------------
 // The last window that has written to a game owns it. A window looks before EVERY write, so nothing depends on a message arriving in time, nor on where the entry lies (small or big store).
 // A tab may open AFTER the first claim but BEFORE another write by the

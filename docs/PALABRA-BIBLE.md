@@ -5,6 +5,10 @@
 
 ---
 
+**31 Dec 2026, six large profiles.** On a quota error for a large entry, try an identical copy of its text before moving it to the asynchronous store. The six-player check compares saved and live answer totals after each turn, including the last answer before a sudden close (B271).
+
+**31 Dec 2026, unopened backups.** Hiding the phone test or the loading screen must not copy partial progress over an existing backup. Wait until a player snapshot has been read before scheduling a background copy (B272).
+
 **31 Dec 2026, unread history.** Hiding a page before any events are loaded leaves the existing history alone. The phone test checks a previous session and a clean browser before timing six scenes. See B270.
 
 **31 Dec 2026, phone test on codex-worlds-3d.** The wide Escuadrilla slider is back for the six horizontal controls. The other games keep their own gestures. Open `?prueba=6` on the preview and start the [six-minute phone test](WORLDS.md). It runs independently of player selection, words due, scores and rewards. Measure real speed on the device and check the slider with a real thumb separately. No merge.
