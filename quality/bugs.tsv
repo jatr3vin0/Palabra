@@ -158,3 +158,5 @@ B309	secret-fetch	The dungeons could be completed without answering any question
 B310	secret-aim	Holding the attack pad lost the ability to aim and a slow camera drag raised the shield	secret-crossing H05	Move and drag the held sword or shield at the same time
 B311	secret-cavern	The second hall looked much like the first	H05 H06	Check that the flooded bridges and cascades are unmistakable from the entrance
 B312	secret-verse	The scripture question could repeat its title but the child could not hear the found verse again	secret-crossing H02 H06	Open the scroll in the fight and replay the same verse at the last blow
+B313	secret-scripture	The dungeon used the old exam translation for its scroll, reading and final question	secret-crossing H02 H03	Check both passages against the printed Reina-Valera 1960 and listen through the last word after a wrong answer
+B314	secret-scroll	The unopened roll stayed suspended above the verse after pickup	H05	In landscape, check that the rolled model disappears when the parchment opens

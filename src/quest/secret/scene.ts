@@ -381,7 +381,7 @@ export function sceneFor(
     world.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
 
     door(g.unlocked, g.open);
-    scroll.visible = p === "cache" || p === "scroll";
+    scroll.visible = p === "cache";
     if (scroll.visible) {
       scroll.position.set(g.scrollX, 2.03 + 0.14 * Math.sin(t * 3), g.scrollZ);
       scroll.rotation.set(0.16, Math.sin(t * 1.7) * 0.46, 0.35);

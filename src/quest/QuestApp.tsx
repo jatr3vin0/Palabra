@@ -1130,8 +1130,10 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
             <div data-en="always" className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0). Example sentences: many from Tatoeba (tatoeba.org), CC BY 2.0 FR, some changed. Word list: wordfreq by Robyn Speer (CC BY-SA 4.0). Voice made with: F5-Spanish by jpgallegoar (CC BY-NC 4.0)</div>
           ) : null}
           {credits ? (
-            <details className="text-center text-[22px]"><summary>Créditos · 3D</summary>
+            <details className="min-h-0 overflow-y-auto text-center text-[22px]"><summary>Créditos · 3D</summary>
               <p>Medieval Villager, Elf, Wyvern · Grab3D, CC0. Bat · nevinera, CC0. Goblin, Slime, Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
+              <p className="mt-3">Citas bíblicas tomadas de la Reina-Valera 1960. El texto bíblico ha sido tomado de la versión Reina-Valera © 1960 Sociedades Bíblicas en América Latina. © renovado 1988 Sociedades Bíblicas Unidas. Utilizado con permiso.</p>
+              <p className="mt-3">Reina-Valera 1960® es una marca registrada de Sociedades Bíblicas Unidas, y se puede usar solamente bajo licencia.</p>
             </details>
           ) : <>
             <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[86px] items-center justify-center gap-4 text-[34px] leading-tight active:scale-95"><Art n="bookpile" px={70} /><span data-own>Ayuda en inglés<span data-en="always" className="block text-[20px] font-semibold text-sky-100">English help</span></span><Art n="e-sound" px={50} /></button>

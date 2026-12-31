@@ -213,16 +213,16 @@ export class Game {
   }
   cue(s: string, deep = false, next = "") {
     this.text = s;
-    if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse!);
+    if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
-      this.audio.say(s, false, P.remember, this.pack.scripture.verse!);
+      this.audio.say(s, false, P.remember, this.pack.scripture.verse);
     else this.audio.say(s, deep, next);
     this.changed++;
   }
   repeat() {
     if (this.suspended || !this.text) return;
     if (this.phase === "question" || this.phase === "scroll") {
-      this.audio.say(this.pack.scripture.verse!);
+      this.audio.say(this.pack.scripture.verse);
     } else if (this.puzzle && !this.delay) {
       this.audio.say(this.phase === "fetch" ? P.bring : P.quiz, false, this.clue.word.es);
     } else
@@ -552,7 +552,7 @@ export class Game {
         this.dragon = 25;
         const prev = this.pack.pictures;
         this.pack.pictures = [prev[2], prev[0], prev[1]];
-        this.next("retry", this.pack.scripture.verse!);
+        this.next("retry", this.pack.scripture.verse);
       } else {
         this.next("finish", L.hit);
         this.audio.fx("power");

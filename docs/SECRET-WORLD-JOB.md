@@ -32,7 +32,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 - For families: thrilling, even spooky, but no blood, no corpses, no occult signs, no unclothed or sexual figures. Beaten monsters flee, turn to smoke or break into light. God and scripture with respect.
 - No phone emoji, no English words in pictures, no flat pictures standing in for bodies, no bodies built from spheres and boxes in code.
 - Coins, treasures, words and the best level are never lost. Whoever never enters the secret world notices nothing: not slower, not bigger.
-- Scripture word for word from the Reina-Valera 1909 (`github.com/danielmiranda/rv1909hispano`, field `text_original`).
+- Use only Reina-Valera 1960 or Reina-Valera 1995 for scripture. Check each verse word for word, name its edition and use the same reading for the scroll, replays and final question. The owner chose these editions after playing the preview.
 
 ## 3. How to work: three stages, no running in circles
 
@@ -91,32 +91,32 @@ More free sources that were looked at: vinish.dev/free-3d-models (CC BY 4.0, cre
 
 ## 7. Twenty levels: a proposal, yours to improve
 
-The verses are checked letter by letter against the source. Take others from the same source if they fit better; a second and third one for each level is needed anyway.
+These references are ideas for future levels. Verify the chosen text in one of the two editions in section 2 before writing a question or recording it. The first preview uses Mateo 6:11 and Salmo 119:105 from Reina-Valera 1960.
 
 | | Place | Villain and what is new | Scripture |
 |---|---|---|---|
-| 1 | Path in the mist, small bats | **blue wyvern**: claw, tail, spits poison. Learn to strike | Salmo 56:3 "En el día que temo, yo en ti confío." |
-| 2 | Lake of the snakes | **sea serpent**: water jet, dives and comes up elsewhere. Learn to dodge | Proverbios 3:5 "Fíate de Jehová de todo tu corazón" |
-| 3 | Broken bridge | **stone golem** throws rocks. Learn the shield | Josué 1:9 "no temas ni desmayes, porque Jehová tu Dios será contigo" |
-| 4 | Ruined tower at night | **gargoyle**: a statue that wakes up, flies, dives | Romanos 12:21 "No seas vencido de lo malo; mas vence con el bien el mal." |
-| 5 | Valley of Humiliation | **Apollyon, first meeting**: burning darts; he only tests you | Efesios 6:16 "el escudo de la fe, con que podáis apagar todos los dardos de fuego del maligno" |
-| 6 | Hill of Difficulty | **chimera**, three heads: lion bites, goat rams, snake spits; only the head that glows can be hurt | Efesios 6:17 "la espada del Espíritu; que es la palabra de Dios" |
-| 7 | Dark cave | **werewolf**, seen only in the light of the lamps you light | Salmo 119:105 "Lámpara es á mis pies tu palabra, y lumbrera á mi camino." |
-| 8 | Labyrinth | **minotaur**: axe, and a charge you lead into the wall | Efesios 6:11 "Vestíos de toda la armadura de Dios" |
-| 9 | Pass of ice | **ice dragon**: slippery floor, frost, falling icicles | Salmo 18:2 "Jehová, roca mía y castillo mío, y mi libertador" |
-| 10 | Burnt valley | **red dragon**: send his balls of fire back with the shield | Isaías 41:10 "No temas, que yo soy contigo" |
-| 11 | Lava mines | **lava monster**: lava bombs, the floor breaks open | Isaías 43:2 "Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti." |
-| 12 | Doubting Castle | **Giant Despair**, the ogre with the club: the ground shakes; sunlight makes him weak (as in the book) | Salmo 27:1 "Jehová es mi luz y mi salvación: ¿de quién temeré?" (in the source JEHOVÁ) |
-| 13 | Valley of the shadow | **ghost knight**: vanishes, strikes from behind; a duel of shield and answer | Salmo 23:4 "no temeré mal alguno; porque tú estarás conmigo" |
-| 14 | Den of lions | **manticore**: leaps, flies, stings with the tail | Daniel 6:22 "El Dios mío envió su ángel, el cual cerró la boca de los leones" |
-| 15 | Storm over the valley | **Apollyon, second meeting**: strikes the sword out of your hand; reach it again (as in the book) | Miqueas 7:8 "no te huelgues de mí: porque aunque caí, he de levantarme" |
-| 16 | The cliffs | **storm dragon** in the air: lure its lightning onto the iron poles | Salmo 46:1 "Dios es nuestro amparo y fortaleza" (in the source DIOS) |
-| 17 | Enchanted Ground | **great spider**: webs, leaps, sleepy mist; stay awake | 1 Tesalonicenses 5:6 "no durmamos como los demás; antes velemos y seamos sobrios" |
-| 18 | The siege | small ones in waves, then **bone dragon and crystal dragon** together: make them hit each other | Romanos 8:31 "Si Dios por nosotros, ¿quién contra nosotros?" |
-| 19 | Gate of the abyss | **war dragon** in armor, three stages | 1 Juan 4:4 "el que en vosotros está, es mayor que el que está en el mundo" |
-| 20 | The last field | **Apollyon, full strength** | Santiago 4:7 "resistid al diablo, y de vosotros huirá" |
+| 1 | Path in the mist, small bats | **blue wyvern**: claw, tail, spits poison. Learn to strike | Salmo 56:3 |
+| 2 | Lake of the snakes | **sea serpent**: water jet, dives and comes up elsewhere. Learn to dodge | Proverbios 3:5 |
+| 3 | Broken bridge | **stone golem** throws rocks. Learn the shield | Josué 1:9 |
+| 4 | Ruined tower at night | **gargoyle**: a statue that wakes up, flies, dives | Romanos 12:21 |
+| 5 | Valley of Humiliation | **Apollyon, first meeting**: burning darts; he only tests you | Efesios 6:16 |
+| 6 | Hill of Difficulty | **chimera**, three heads: lion bites, goat rams, snake spits; only the head that glows can be hurt | Efesios 6:17 |
+| 7 | Dark cave | **werewolf**, seen only in the light of the lamps you light | Salmo 119:105 |
+| 8 | Labyrinth | **minotaur**: axe, and a charge you lead into the wall | Efesios 6:11 |
+| 9 | Pass of ice | **ice dragon**: slippery floor, frost, falling icicles | Salmo 18:2 |
+| 10 | Burnt valley | **red dragon**: send his balls of fire back with the shield | Isaías 41:10 |
+| 11 | Lava mines | **lava monster**: lava bombs, the floor breaks open | Isaías 43:2 |
+| 12 | Doubting Castle | **Giant Despair**, the ogre with the club: the ground shakes; sunlight makes him weak (as in the book) | Salmo 27:1 |
+| 13 | Valley of the shadow | **ghost knight**: vanishes, strikes from behind; a duel of shield and answer | Salmo 23:4 |
+| 14 | Den of lions | **manticore**: leaps, flies, stings with the tail | Daniel 6:22 |
+| 15 | Storm over the valley | **Apollyon, second meeting**: strikes the sword out of your hand; reach it again (as in the book) | Miqueas 7:8 |
+| 16 | The cliffs | **storm dragon** in the air: lure its lightning onto the iron poles | Salmo 46:1 |
+| 17 | Enchanted Ground | **great spider**: webs, leaps, sleepy mist; stay awake | 1 Tesalonicenses 5:6 |
+| 18 | The siege | small ones in waves, then **bone dragon and crystal dragon** together: make them hit each other | Romanos 8:31 |
+| 19 | Gate of the abyss | **war dragon** in armor, three stages | 1 Juan 4:4 |
+| 20 | The last field | **Apollyon, full strength** | Santiago 4:7 |
 
-Checked and free: Salmo 40:2 "E hízome sacar de un lago de miseria, del lodo cenagoso; y puso mis pies sobre peña, y enderezó mis pasos."; Mateo 7:15 "Y guardaos de los falsos profetas, que vienen á vosotros con vestidos de ovejas, mas de dentro son lobos rapaces."; Juan 8:32 "Y conoceréis la verdad, y la verdad os libertará."; Filipenses 4:13 "Todo lo puedo en Cristo que me fortalece." Small enemies: bat, goblin, skeleton warrior, slime, hellhound, mummy, horned demon (needs a loincloth first). In reserve: swamp hydra, sand worm, kraken, frost troll, bone colossus, forest dragon, three-headed hound.
+Other passages to consider include Salmo 40:2, Mateo 7:15, Juan 8:32 and Filipenses 4:13. Small enemies: bat, goblin, skeleton warrior, slime, hellhound, mummy, horned demon (needs a loincloth first). In reserve: swamp hydra, sand worm, kraken, frost troll, bone colossus, forest dragon, three-headed hound.
 
 **Rewards:** coins only for the first win of each level, about 400 in all (the whole economy pays about 4,300). After levels 5, 10, 15 and 20 one treasure that cannot be bought: Bunyan's scroll, the white stone, the ring, the crown of life. After level 20 the portal keeps coming with mixed bosses and a best time.
 

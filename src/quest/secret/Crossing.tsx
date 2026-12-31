@@ -315,7 +315,7 @@ export default function Crossing() {
           load(outfit, (p) => {
             if (active) report(p * 0.86);
           }),
-          lesson(),
+          lesson(params.get("verse")),
         ]);
         if (!active) return;
         const game = new Game(pack, outfit);
@@ -589,7 +589,7 @@ export default function Crossing() {
                   onClick={() => {
                     cancelTouches();
                     g.pause(true);
-                    g.audio.say(g.pack.scripture.verse!);
+                    g.audio.say(g.pack.scripture.verse);
                     update();
                   }}
                 >
@@ -782,14 +782,10 @@ export default function Crossing() {
                 <>
                   <button className="sw-caption" onClick={() => g.repeat()}>
                     <Icon name="voice" />
-                    {p === "question"
-                      ? P.missing
-                      : p === "scroll"
-                        ? P.found
-                        : g.pack.scripture.reference?.split(" (")[0]}
+                    {p === "question" ? P.missing : p === "scroll" ? P.found : g.pack.scripture.reference}
                   </button>
                   <p>{p === "question" ? g.pack.scripture.missing : g.pack.scripture.verse}</p>
-                  {p === "scroll" && <small>{g.pack.scripture.reference?.split(" (")[0]}</small>}
+                  {p !== "retry" && <small>{g.pack.scripture.reference}</small>}
                 </>
               )}
               {p === "scroll" && (
@@ -836,9 +832,9 @@ export default function Crossing() {
           {(g.paused || p === "win" || p === "lost") && (
             <section className={"sw-result " + (g.paused ? "sw-paused" : "")}>
               {g.paused && g.foundScroll && p === "fight" ? (
-                <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse!)}>
+                <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse)}>
                   <strong>
-                    <Icon name="voice" /> {g.pack.scripture.reference?.split(" (")[0]}
+                    <Icon name="voice" /> {g.pack.scripture.reference}
                   </strong>
                   {g.pack.scripture.verse}
                 </button>

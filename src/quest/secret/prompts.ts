@@ -1,5 +1,5 @@
-// Local performances by the adventure guide. The nouns and Bible readings
-// that follow these prompts are the regular Palabra recordings.
+// Local performances by the adventure guide. Picture words come from Palabra.
+// Each Bible reading is paired with the printed verse in scripture.ts.
 export const promptUrl = "/secret/prompts-e4da069d.mp3";
 export const prompts = {
   chest: "Toca el mapa para ir al cofre.",

@@ -1,6 +1,5 @@
 import { clipAddress, hasClip, primeVoice } from "~/lib/voice";
 import { clash } from "../clash";
-import exams from "../data/exams.json";
 import { isOwn, picHere, preparePics } from "../pictos";
 import { newCard, plan } from "../srs";
 import { crossing as line } from "../spoken";
@@ -11,6 +10,8 @@ import { ALL_WORDS, BY_ID, SPELLED, type Word } from "../words";
 import { guideUrl, takesByText } from "./guide";
 import { camps } from "./path";
 import { narration, promptUrl } from "./prompts";
+import { chooseScroll } from "./scripture";
+
 export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
 export function mix<A>(items: A[]) {
   const a = items.slice();
@@ -77,10 +78,10 @@ export class Speech {
   private clips = new Map<string, AudioBuffer>();
   private playing: AudioBufferSourceNode[] = [];
   private until = 0;
-  async prepare(texts: string[]) {
+  async prepare(texts: string[], scripture: ReturnType<typeof chooseScroll>) {
     const ac = mixer();
     if (!ac) throw Error("audio");
-    const all = Array.from(new Set(texts));
+    const all = Array.from(new Set([...texts, scripture.verse]));
     const tasks = fetch(promptUrl)
       .then((r) => r.arrayBuffer())
       .then((data) => ac.decodeAudioData(data))
@@ -100,7 +101,7 @@ export class Speech {
     const worker = async () => {
       while (all.length) {
         const t = all.pop()!;
-        const path = clipAddress(t);
+        const path = t === scripture.verse ? scripture.recording : clipAddress(t);
         if (!path) throw Error("clip: " + t);
         const buf = await (await fetch(path)).arrayBuffer();
         this.clips.set(t, await ac.decodeAudioData(buf));
@@ -156,7 +157,7 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson() {
+export async function lesson(previewVerse: string | null) {
   primeVoice();
   warmSounds();
   preload(takes);
@@ -202,23 +203,16 @@ export async function lesson() {
   };
   const rounds = targets.map((word) => ({ word, choices: options(word) }));
   const tasks = rounds.splice(locks[0] + camps.length);
-  const verse = exams.A0.items.find((i) => i.reference === "Salmo 119:105 (RV1909)")!;
-  const scripture =
-    Math.random() < 0.68 ? verse : exams.A0.items.find((i) => i.reference === "Mateo 6:11 (RV1909)")!;
+  const scripture = chooseScroll(previewVerse);
   const solution = SPELLED.get(scripture.es)!;
   const pictures = mix([
     solution,
-    ...mix(
-      scripture.options
-        .slice(1)
-        .map((es) => SPELLED.get(es)!)
-        .filter((w) => w && isOwn(w.emoji)),
-    ).slice(0, 2),
+    ...mix(scripture.distractors.map((es) => SPELLED.get(es)!).filter((w) => w && isOwn(w.emoji))).slice(0, 2),
   ]);
   const tiles = [...[...rounds, ...tasks].flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
   await Promise.all([
     preparePics(tiles),
-    audio.prepare([...Object.values(line), ...targets.map((w) => w.es), scripture.verse!, solution.es]),
+    audio.prepare([...Object.values(line), ...targets.map((w) => w.es), solution.es], scripture),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
   return { audio, rounds, tasks, scripture, solution, pictures };

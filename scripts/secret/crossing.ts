@@ -1,7 +1,11 @@
 // The game and its real lifecycle handlers. No WebGL or player save needed.
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { Game, boxZ } from "../../src/quest/secret/game";
 import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
+import { prompts } from "../../src/quest/secret/prompts";
+import { chooseScroll, scrolls } from "../../src/quest/secret/scripture";
 import type { Lesson } from "../../src/quest/secret/lesson";
 const page = Object.assign(new EventTarget(), { hidden: false });
 Object.assign(globalThis, {
@@ -14,7 +18,7 @@ const tasks = Array.from({ length: 6 }, (_, i) => ({ word: pictures[i % 3], choi
 const calls: string[][] = [];
 const pack = {
   tasks,
-  scripture: { verse: "Danos hoy nuestro pan cotidiano." },
+  scripture: scrolls.mateo,
   pictures,
   solution: pictures[1],
   audio: {
@@ -38,6 +42,44 @@ const check = (ok: boolean, name: string) => {
   console.log(ok ? "ok" : "BAD", name);
   if (!ok) process.exitCode = 1;
 };
+check(
+  Object.values(scrolls).every((s) => /\(RVR(1960|1995)\)$/.test(s.reference)),
+  "every scroll identifies an approved Reina-Valera edition",
+);
+check(
+  scrolls.mateo.reference === "Mateo 6:11 (RVR1960)" &&
+    scrolls.mateo.verse === "El pan nuestro de cada día, dánoslo hoy." &&
+    scrolls.mateo.missing === "El ___ nuestro de cada día, dánoslo hoy.",
+  "the Matthew scroll and bread question agree with Reina-Valera 1960",
+);
+check(
+  scrolls.salmo.reference === "Salmo 119:105 (RVR1960)" &&
+    scrolls.salmo.verse === "Lámpara es a mis pies tu palabra, Y lumbrera a mi camino." &&
+    scrolls.salmo.missing === "Lámpara es a mis pies tu palabra, Y lumbrera a mi ___.",
+  "the Psalm scroll and path question agree with Reina-Valera 1960",
+);
+for (const name of ["mateo", "salmo"] as const) {
+  const scripture = chooseScroll(name);
+  const hash = createHash("sha256")
+    .update(readFileSync("public" + scripture.recording))
+    .digest("hex");
+  check(
+    scripture === scrolls[name] && scripture.recording === `/secret/${name}-${hash.slice(0, 8)}.mp3`,
+    "the reviewed recording belongs to the selected scroll " + name,
+  );
+  const player = new Game({ ...pack, scripture }, { hero: "boy", gear: () => 7 });
+  player.phase = "scroll";
+  player.cue(prompts.found);
+  const reading = calls.at(-1)?.at(-1);
+  player.phase = "question";
+  player.cue(prompts.missing);
+  check(
+    reading === scripture.verse &&
+      calls.at(-1)?.at(-1) === reading &&
+      scripture.missing.replace("___", scripture.es) === reading,
+    "the discovery, last question and restored verse agree for " + name,
+  );
+}
 const g = fight();
 const input = setup(
   g,
@@ -200,7 +242,7 @@ scroll.phase = "question";
 scroll.text = "Completa el versículo";
 scroll.repeat();
 check(
-  calls.at(-1)?.includes(pack.scripture.verse!) === true,
+  calls.at(-1)?.includes(pack.scripture.verse) === true,
   "the final question lets a child hear the verse on the found scroll",
 );
 const explorer = fight();
