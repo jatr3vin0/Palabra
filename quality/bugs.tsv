@@ -230,3 +230,4 @@ B288	W-bridge	The dressed pilgrim lost both legs under the planks on Adventure	w
 B289	W-dispose	A final frame could render on a released WebGL context on return to the map	worlds-people	Cancel both animation loops during layout cleanup and check errors past two frames on return.
 B290	W-speed	The phone test read the screen ratio outside the common speed module	speed-belt	Use the raw screen ratio from speed.ts for the report and keep the shared cap on every canvas.
 B291	W-pack	A restored regular flight and its parent could hold different word packs	backpack-guards	Fly the normal route to a win and retry a loss. Check the same restored pack catches every forbidden word.
+B292	W-unlock	Every mission was selectable on a new campaign, by tapping or by URL	worlds-people worlds-contract worlds-flight	Only completed missions before the first gap and the next mission open. A win unlocks the following mission for that child and sport.

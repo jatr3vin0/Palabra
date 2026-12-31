@@ -33,7 +33,12 @@ const base = process.env.QUEST_URL || "http://127.0.0.1:8227/";
       await p.setViewportSize({ width: w, height: h });
       await p.tap('[data-world="aviones"]');
       assert.equal(await p.locator("[data-level]").count(), 15);
-      await p.tap('[data-level="12"]');
+      assert.equal(await p.locator("[data-level]:enabled").count(), 1, "New pilot must start at mission one");
+      const locked = p.locator('[data-level="12"]');
+      assert(await locked.isDisabled());
+      const pos = await locked.boundingBox();
+      await p.touchscreen.tap(pos.x + pos.width / 2, pos.y + pos.height / 2);
+      assert.equal(await p.locator('[data-level="1"]').getAttribute("aria-pressed"), "true");
       await p.waitForTimeout(260);
       const crop = await p.evaluate(() =>
         [...document.querySelectorAll(".w3 button")]
@@ -128,6 +133,7 @@ async function station(browser, url) {
   await enter.tap();
   await q.waitForSelector("#wStart");
   assert.equal(await q.locator('[data-level="1"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await q.locator(".wLevels button:enabled").count(), 1);
   await q.tap(".wSkyhead button:first-child");
   await q.waitForSelector('[data-game="aventura"],[data-world]');
   assert.equal(
@@ -156,6 +162,10 @@ async function station(browser, url) {
     "Station should not restart the app and ask who is playing again",
   );
   assert.equal(await q.locator('[data-level="12"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await q.locator(".wLevels button:enabled").count(), 12);
+  await q.tap('.wLevels [data-level="2"]');
+  assert.equal(await q.locator('.wLevels [data-level="2"]').getAttribute("aria-pressed"), "true");
+  assert(await q.locator('.wLevels [data-level="13"]').isDisabled());
   await q.setViewportSize({ width: 375, height: 548 });
   await q.tap(".w3 [aria-label=Salir]");
   await q.waitForSelector('[data-game="aventura"]');
@@ -180,6 +190,10 @@ async function station(browser, url) {
   await q.waitForSelector("[data-world-round]", { state: "detached" });
   await q.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   assert.deepEqual(errors, [], "No render after the station releases its WebGL context");
+  await q.goto(url + "?mundos=aviones&level=15&inspect=1");
+  await q.waitForSelector("#wStart");
+  assert.equal(await q.locator(".wLevels [aria-pressed=true]").getAttribute("data-level"), "1");
+  assert.equal(await q.locator(".wLevels button:enabled").count(), 1);
   await q.close();
   console.log("ok station entry, resume beyond level ten and return");
 }

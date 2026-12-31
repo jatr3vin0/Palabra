@@ -4,6 +4,8 @@
 
 ## Checking the full campaign
 
+A new player starts each sport at mission 1. Win each mission in order to open the next one. A link below to a locked mission opens the first unfinished mission instead. The browser tests for later missions use a separate test profile with the earlier wins recorded.
+
 The [field guide](WORLDS-LEVELS.md) lists the order of play in every mission. The 15 sports outside Race, Maze and Jungle rotate four tasks each. A task may be a second objective during a wave, such as rescuing a falling pilot during a patrol. A flight guardian takes priority over rescue tasks. The helper text follows the task and the contents of the sling or hold. The shared environment, Spanish lesson, guardian timing and rewards remain.
 
 The controls test completes every mission. It compares maze connections on room entry, checks for actual keys and exits and replays a winning input sequence against both adjacent levels. The result says whether those exact actions transfer. Judge pacing and readability by hand.

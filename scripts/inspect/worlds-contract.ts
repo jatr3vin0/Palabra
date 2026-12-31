@@ -6,12 +6,23 @@ import { drive } from "./worlds-input";
 import { ids } from "../../src/quest/worlds/chart";
 import { readFileSync } from "node:fs";
 const read = (p: string) => readFileSync("src/quest/" + p, "utf8");
-import { journeyWorld } from "../../src/quest/worlds/chart";
+import { journeyWorld, nextMission, stamp } from "../../src/quest/worlds/chart";
 import { boards } from "../../src/quest/games/relief";
 import { stationGames } from "../../src/quest/kits";
 import { STATIONS } from "../../src/quest/stations";
 import { strict as assert } from "node:assert";
 assert.equal(boards.size, 24);
+// Every campaign unlocks independently. Old out-of-order stars cannot bridge a gap.
+for (const id of ids) {
+  const won: Record<string, number> = { [stamp(id, 15)]: 3 };
+  for (let n = 1; n <= 15; n++) {
+    assert.equal(nextMission(id, won), n);
+    won[stamp(id, n)] = 1;
+    assert.equal(nextMission(id, won), Math.min(n + 1, 15));
+    assert.equal(nextMission(ids.find(other => other !== id)!, won), 1);
+    assert.equal(nextMission(id, {}), 1);
+  }
+}
 const moving = new Set(ids);
 for (const game of boards) assert(!moving.has(game as typeof ids[number]));
 for (const game of [...ids, ...boards, ...STATIONS.flatMap(stationGames)])

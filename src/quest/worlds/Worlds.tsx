@@ -365,7 +365,10 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
   const [id, pick] = useState<Id>(initial),
     [n, level] = useState(() => {
       const v = launch?.level ?? Number(query.get("level"));
-      return Number.isInteger(v) && v > 0 && v < 16 ? v : next(initial);
+      // Regular lessons have their own score slots and unlock order.
+      if (regular && launch) return launch.level;
+      const unlocked = next(initial);
+      return Number.isInteger(v) && v > 0 && v <= unlocked ? v : unlocked;
     });
   const [at, set] = useState<At>(ids.includes(requested) ? "intro" : "select");
   const [easy, ease] = useState(true),
@@ -499,6 +502,11 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
   }
   async function start(retry = false) {
     if (chests || busy.current || !scene.current) return;
+    if (!regular && n > next(id)) {
+      level(next(id));
+      home();
+      return;
+    }
     busy.current = true;
     set("busy");
     feedback.current = 0;
@@ -1058,6 +1066,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
     errors,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
+  const unlocked = at === "intro" && !regular ? next(id) : 0;
   const compass = ["laberinto", "comando", "defensor", "meteoros", "neon"].includes(id);
   const withYoke = compass || directions[ids.indexOf(id)] === "↔";
   const run = scene.current?.run;
@@ -1140,20 +1149,32 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
           </div>
           <div className="wHangar">
             <div className="wLevels">
-              {Array.from({ length: 15 }, (_, i) => (
-                <button
-                  key={i}
-                  data-level={i + 1}
-                  aria-pressed={n === i + 1}
-                  onClick={() => {
-                    level(i + 1);
-                    sfx("tap");
-                  }}
-                >
-                  {two(i + 1)}
-                  {stars(id, i + 1) > 0 && <sup>★</sup>}
-                </button>
-              ))}
+              {Array.from({ length: 15 }, (_, i) => {
+                const mission = i + 1;
+                const locked = mission > unlocked;
+                const won = stars(id, mission) > 0;
+                return (
+                  <button
+                    key={mission}
+                    data-level={mission}
+                    disabled={locked}
+                    aria-label={`Misión ${mission}${locked ? ", bloqueada" : won ? ", completada" : ""}`}
+                    aria-pressed={n === mission}
+                    onClick={() => {
+                      level(mission);
+                      sfx("tap");
+                    }}
+                  >
+                    {locked && <svg aria-hidden="true" viewBox="0 0 16 18" width="14" height="16">
+                      <path d="M4 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                      <rect x="1" y="7" width="14" height="10" rx="2.5" fill="currentColor" />
+                      <path d="M8 11v2" stroke="#243750" strokeWidth="2.4" strokeLinecap="round" />
+                    </svg>}
+                    {two(mission)}
+                    {won && <sup>★</sup>}
+                  </button>
+                );
+              })}
             </div>
             <div className="wRow">
               <button className="wDisc" onClick={() => ease(!easy)} aria-label="Velocidad">
@@ -1384,7 +1405,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
               className="wLaunch"
               onClick={() => {
                 if (result.win && n < 15) {
-                  level(launch ? next(id) : n + 1);
+                  level(next(id));
                   home();
                 } else start(!result.win);
               }}

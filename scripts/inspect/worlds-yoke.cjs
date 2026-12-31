@@ -88,7 +88,16 @@ async function check(engine, width, height) {
 async function checkThumb(page) {
   // A compass painted on top of the canvas used to count as a tap on the
   // bottom-left corner of the maze, even on the upper edge of the control.
+  await page.goto(process.env.QUEST_URL);
+  await page.waitForFunction(() => window.__quest);
+  await page.evaluate(async () => {
+    const scores = (__quest.save().cleared ??= {});
+    for (let i = 1; i < 8; i++) scores["worlds|laberinto|" + i] = 2;
+    await __quest.copyNow();
+  });
   await page.goto(process.env.QUEST_URL + "?mundos=laberinto&level=8&inspect=1&fps=1");
+  await page.waitForSelector("#wStart");
+  assert.equal(await page.locator(".wLevels [aria-pressed=true]").getAttribute("data-level"), "8");
   await page.tap("#wStart");
   await page.waitForFunction(
     () => {

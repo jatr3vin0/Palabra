@@ -1,4 +1,4 @@
-// Production browser exercise. No overrides of game time, progress or answers.
+// Production browser exercise. Seed earlier wins only. No overrides of game time, mission progress or answers.
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict");
 const sport = process.env.SPORT || "aviones";
@@ -28,8 +28,21 @@ const wk = !!process.env.WK,
       window.__palDirect = 1;
       delete CanvasRenderingContext2D.prototype.roundRect;
     });
+    if (level > 1) {
+      // An isolated returning player has beaten each preceding mission.
+      await p.goto(base);
+      await p.waitForFunction(() => window.__quest);
+      await p.evaluate(async ({ sport, level }) => {
+        const scores = (__quest.save().cleared ??= {});
+        for (let i = 1; i < level; i++) scores["worlds|" + sport + "|" + i] = 2;
+        await __quest.copyNow();
+      }, { sport, level });
+    }
     await p.goto(base + "?mundos=" + sport + "&level=" + level + "&fps=1&inspect=1");
     const snap = (name) => p.screenshot({ path: where + "world-" + suffix + "-" + name + ".png" });
+    await p.waitForSelector("#wStart");
+    assert.equal(await p.locator(".wLevels [aria-pressed=true]").getAttribute("data-level"), String(level));
+    assert.equal(await p.locator(".wLevels button:enabled").count(), level);
     await p.tap("#wStart", { timeout: 12000 });
     let lessons = 0,
       wrong = false,
@@ -114,6 +127,10 @@ const wk = !!process.env.WK,
           const a = await p.evaluate(() => worldCheck());
           assert(a.t > 35 && a.wrong >= 3 && a.reviews[1] === a.wrong);
           assert(a.echo || !a.options);
+          await p.reload();
+          await p.waitForSelector("#wStart");
+          assert.equal(await p.locator(".wLevels button:enabled").count(), level, "Loss or retry opened a new mission");
+          assert.equal(await p.locator('[data-level="' + level + '"] sup').count(), 0);
           console.log("ok late loss and retry", a.t, a.wrong);
           return;
         }
@@ -143,6 +160,7 @@ const wk = !!process.env.WK,
         await p.waitForSelector("#wStart");
         assert.equal(await p.locator(".wTreasure").count(), 0);
         await p.waitForSelector('[data-level="' + level + '"] sup', { timeout: 9000 });
+        assert.equal(await p.locator(".wLevels button:enabled").count(), Math.min(15, level + 1));
         return;
       }
       if (!state.id) {
