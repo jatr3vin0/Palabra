@@ -225,3 +225,4 @@ B205	F-80	Slits in the walls beside a road, the grass shone through	speed-seams-
 B206	F-81	Something that stands behind a wall came out under it on the side of the player	behind-walls	looking at road 12, 31 Dec 2026
 B285	W-fork	Delayed steering could make the guide alternate between two maze corridors until time ran out	worlds H07	Hold the next reachable tile and follow the guide with delays at 20, 30 and 60 Hz.
 B286	W-join	A normal level could still open an old moving scene beside its 3D campaign	worlds-contract worlds-people	Follow the normal station lesson into the world and keep the original route and score slot.
+B287	W-join-voice	Stopping the 3D engine could silence the reward sentence that just began	worlds-contract worlds-people	Retain the spoken result when the completed round releases its own engine.

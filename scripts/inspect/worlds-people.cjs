@@ -81,7 +81,7 @@ async function station(browser, url) {
   await q.addInitScript(() => {
     window.__palDirect = 1;
   });
-  await q.goto(url);
+  await q.goto(url + "?inspect=1");
   await q.waitForFunction(() => window.__quest);
   await q.evaluate(() => {
     const g = window.__quest;
@@ -163,17 +163,19 @@ async function station(browser, url) {
     const m = document.querySelector("[data-meet]");
     if (m) {
       if (m.dataset.meet === "see") m.querySelector("[data-word]")?.click();
-      if (m.dataset.meet === "find")
-        Array.from(m.querySelectorAll("[data-find]")).find(x => x.dataset.find === m.dataset.now)?.click();
+      if (m.dataset.meet === "find" || m.dataset.meet === "recap")
+        Array.from(m.querySelectorAll("[data-find],[data-match]")).find(
+          x => (x.dataset.find ?? x.dataset.match) === m.dataset.now
+        )?.click();
       if (m.dataset.meet === "how") m.querySelector("[data-skip]")?.click();
     }
-    return document.querySelector('[data-journey="aventura"] #wAction') && __quest.session();
+    return !!document.querySelector('[data-world-round="aventura"] #wAction') && __quest.session()?.def.id === 'aventura' && window.worldCheck?.().t > 0.25;
   }, null, { polling: 150, timeout: 35000 });
   assert.equal(await q.locator("#arcade-controls").count(), 0);
   await q.tap('[aria-label="Pausa"]');
   await q.getByRole("button", { name: "×", exact: true }).tap();
   await q.getByRole("button", { name: "✓", exact: true }).tap();
-  await q.waitForSelector("[data-journey]", { state: "detached" });
+  await q.waitForSelector("[data-world-round]", { state: "detached" });
   await q.close();
   console.log("ok station entry, resume beyond level ten and return");
 }

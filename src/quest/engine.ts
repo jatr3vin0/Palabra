@@ -472,7 +472,7 @@ export class Engine {
     this.raf = requestAnimationFrame(loop);
     this.offs.push(watchSpeed(() => this.setScale(this.scale)));
   }
-  stop(): void {
+  stop(keepVoice = false): void {
     this.dismissReturn();
     this.meter?.hide();
     cancelAnimationFrame(this.raf);
@@ -480,7 +480,7 @@ export class Engine {
     this.offs.forEach((f) => f());
     this.offs = [];
     this.scene?.destroy?.();
-    stopSpeaking();
+    if (!keepVoice) stopSpeaking();
   }
 }
 const KEYDIR: Record<string, Dir> = {

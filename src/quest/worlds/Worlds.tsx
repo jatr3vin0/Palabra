@@ -985,7 +985,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
       reset();
-      e.stop();
+      // The parent has already started speaking the result or the chest cue.
+      e.stop(!!regular && done);
       pilot.current = null;
       flushMastery();
     };
@@ -1059,7 +1060,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
   return (
     <main
       className="w3"
-      data-journey={regular && id}
+      data-world-round={regular && id}
       style={regular ? { zIndex: 1500 } : undefined}
       onKeyDown={(ev) => {
         // Give the focused button its native keyboard click before the

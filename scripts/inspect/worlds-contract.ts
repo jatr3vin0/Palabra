@@ -33,6 +33,8 @@ function check(ok: unknown, name: string) {
 const w = read("worlds/Worlds.tsx"),
   v = read("worlds/view.ts"),
   engine = read("engine.ts");
+assert(w.includes("e.stop(!!regular && done)") && engine.includes("if (!keepVoice) stopSpeaking()"),
+  "A completed journey must not silence the parent result card on engine disposal");
 check(w.includes("reviewAnswer(") && engine.includes("reviewAnswer("), "late answer enters session");
 check(
   w.includes("ChestReveal") && w.includes("worlds|") && w.includes("winLine("),

@@ -879,3 +879,4 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 
 ### 31 Dec 2026 · Joining the worlds (B286)
 The normal lesson now hands its own pack to the 18 moving worlds, including station levels, village practice, missions and the adventure album. The regular result pays once. Campaign stars and saves stay separate. The 24 relief boards use their normal scenes. The remaining 13 games and the 40 light roads keep their own play. The 32 adventure scores use a rotation of the 15 courses. Verify the ordinary station button as well as the campaign selector with worlds-people.
+The ordinary station check also answers returning-word picture matches and requires the world clock to advance. Leaving a finished round keeps the result announcement playing (B287).
