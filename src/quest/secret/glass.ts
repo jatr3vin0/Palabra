@@ -18,7 +18,7 @@ export function windows() {
       index.push(n, n + 1, n + 3, n, n + 3, n + 2);
     },
     mesh() {
-      const pane = painted(512, (c, n) => {
+      const pane = painted(512, (c) => {
         const r = rng(6445);
         const arch = () => {
           c.beginPath();
