@@ -10,8 +10,8 @@ import { arms } from "./arms";
 import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
 
-// A cobalt rim separates the blue scales from the fog and the gate behind the wings.
-function dragonDetail(body: T.Group) {
+// A cobalt rim separates the wings from the gate or the shadows of a vault.
+function wingLight(body: T.Group) {
   body.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
     o.material.fog = false;
@@ -47,7 +47,8 @@ export function sceneFor(
   scene.fog = new T.FogExp2(0x47759e, 0.043);
   const light = new T.HemisphereLight(0xddeaff, 0xafa1cf, 1.81);
   scene.add(light);
-  dragonDetail(art.monster.scene);
+  wingLight(art.monster.scene);
+  wingLight(art.wing.scene);
   const rim = new T.DirectionalLight(0xa7e1ff, 3.55);
   rim.position.set(-4, 8, -7);
   const key = new T.DirectionalLight(0xffd199, 2.06);
@@ -323,6 +324,19 @@ export function sceneFor(
   function visuals(dt: number) {
     const p = g.phase,
       t = g.time;
+    // Driven by simulation time so it freezes with a paused or hidden game.
+    const timer = document.getElementById("sw-timing");
+    if (timer) {
+      const v = g.vault;
+      const remaining = v?.foe
+        ? !v.hit && v.enemyTime >= 1.12
+          ? (2.18 - v.enemyTime) / 1.06
+          : 0
+        : g.attack !== "rest" && g.beat < g.warn
+          ? 1 - g.beat / g.warn
+          : 0;
+      timer.style.transform = "scaleX(" + clamp(remaining, 0, 1) + ")";
+    }
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
     world.sky.visible = !g.vault;

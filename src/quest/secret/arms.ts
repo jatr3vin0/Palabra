@@ -302,8 +302,10 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     }
     if (g.phase === "hunt" && !hit) {
       grip.position.x += 0.075;
-      grip.position.y -= 0.099;
-      grip.rotation.x -= 0.28;
+      // In landscape the third picture used to sit behind the point.
+      grip.position.y -= 0.103 + 0.09 * v;
+      grip.rotation.x -= 0.28 + 0.2 * v;
+      grip.rotation.z -= 0.29 * v;
     }
     grip.updateMatrixWorld();
     if (g.combo !== last || !hit) pos.fill(0);
@@ -320,8 +322,8 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     shield.visible = !!gear("shield");
     shield.scale.setScalar(0.74 + 0.26 * v);
     shield.position.set(
-      (-aspect * 0.33 - 0.055) * (1 - up) + (-0.035 - 0.038 * v) * up,
-      -0.384 + 0.155 * up - bob + 0.039 * recoil,
+      (-aspect * 0.33 - 0.055) * (1 - up) + (-0.045 - 0.138 * v) * up,
+      -0.384 + (0.137 - 0.103 * v) * up - bob + 0.028 * recoil,
       -0.624 + up * 0.067 + recoil * 0.07,
     );
     shield.rotation.set(-0.46 + 0.35 * up + 0.18 * recoil, 0.76 * (1 - up) + 0.13, 0.23 - up * 0.32);

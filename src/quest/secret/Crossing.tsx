@@ -179,6 +179,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
               z = m.z / tile + 0.5,
               k = m.kind;
             if (m.done || "BGMS".includes(k)) return null;
+            if (k === "C" && !v.found.has(m.index)) return null;
             const c =
               k === "R"
                 ? "#ff5649"
@@ -407,9 +408,11 @@ export default function Crossing() {
   const prompt = g?.vault
     ? g.text === L.block
       ? "shield"
-      : g.vault.foe
-        ? "blade"
-        : "play"
+      : g.text === L.jump
+        ? "jump"
+        : g.vault.foe
+          ? "blade"
+          : "play"
     : p === "trail"
       ? g?.obstacle === "jump"
         ? "jump"
@@ -564,9 +567,11 @@ export default function Crossing() {
                   className={
                     "sw-cue " +
                     (p === "fight"
-                      ? "sw-" + g.attack
+                      ? g.counter
+                        ? "sw-rest"
+                        : "sw-" + g.attack
                       : g.vault?.foe
-                        ? prompt === "shield"
+                        ? prompt === "shield" || prompt === "jump"
                           ? "sw-fire"
                           : "sw-rest"
                         : "")
@@ -576,6 +581,7 @@ export default function Crossing() {
                 >
                   {(p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
+                  {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
                   <Icon name="voice" />
                 </button>
               )}
@@ -627,7 +633,7 @@ export default function Crossing() {
                       "sw-round sw-strike " +
                       (p === "finish" ||
                       g.obstacle === "strike" ||
-                      (g.vault && (g.vault.foe || g.vault.close) && prompt !== "shield") ||
+                      (g.vault && (g.vault.foe || g.vault.close) && prompt !== "shield" && prompt !== "jump") ||
                       (p === "fight" && prompt === "blade")
                         ? "sw-hot"
                         : "")
@@ -659,7 +665,9 @@ export default function Crossing() {
                         className={
                           "sw-round sw-skip" + (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
                         }
-                        aria-label={L.run}
+                        aria-label={
+                          p !== "fight" || prompt === "jump" ? L.jump : prompt === "duck" ? L.duck : L.run
+                        }
                         onClick={() =>
                           g.evade(
                             p === "vault" || p === "trail" || prompt === "jump"

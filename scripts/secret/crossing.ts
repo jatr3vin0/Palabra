@@ -76,8 +76,10 @@ function cross(level: number, mirror: boolean, gear: number) {
     if (v.foe) {
       if (!fighting) fights++;
       fighting = true;
-      g.guard = v.enemyTime > 1.17 && !v.hit;
-      if (!g.guard && frame % 8 === 0) g.strike();
+      const warning = v.enemyTime > 1.17 && !v.hit;
+      g.guard = warning && v.foe.kind !== "M";
+      if (warning && !g.guard && g.move !== "jump") g.evade("up");
+      if (!warning && frame % 8 === 0) g.strike();
     } else {
       fighting = false;
       g.guard = false;
@@ -119,3 +121,39 @@ check(
   fighter.guard && fighter.move === "none" && !fighter.queued,
   "raising the shield interrupts a swing immediately",
 );
+
+// Use the same starting position, attack sequence rules and input cadence
+// for a player who ignores the warnings and one who reacts to them.
+function afterScroll(gear: number) {
+  const player = new Game(pack, { hero: "girl", gear: () => gear });
+  player.z = 0.3;
+  player.phase = "scroll";
+  player.start();
+  return player;
+}
+function playDuel(gear: number, listen: boolean) {
+  const player = afterScroll(gear);
+  let handled = false,
+    lastBeat = 0;
+  for (let i = 0; i < 60 * 95 && player.dragon > 0; i++) {
+    if (player.phase === "fight") {
+      if (player.beat < lastBeat) handled = false;
+      lastBeat = player.beat;
+      const respond = listen && player.attack !== "rest" && player.counter <= 0;
+      player.guard = respond && player.attack === "fire" && player.beat > 0.75;
+      if (respond && !handled && player.beat > 0.84) {
+        handled = true;
+        if (player.attack === "tail") player.evade("up");
+        if (player.attack === "bite") player.evade("down");
+        if (player.attack === "bomb") player.evade(player.x > 0 ? "left" : "right");
+      }
+      if (!respond && i % 9 === 0) player.strike();
+    }
+    player.tick(1 / 60);
+  }
+  return player;
+}
+check(playDuel(8, false).dragon === 100, "even the strongest sword cannot mash through the wyvern");
+const steel = playDuel(7, true);
+check(steel.dragon === 0 && steel.cycle >= 2, "the armored hero must answer at least two attack sequences");
+check(playDuel(0, true).dragon === 0, "the unarmored hero can win by responding to each call");

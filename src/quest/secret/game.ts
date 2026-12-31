@@ -79,6 +79,9 @@ export class Game {
   recoil = 0;
   parry = 0;
   counter = 0;
+  private earnedOpening = false;
+  private steered = false;
+  private openingHits = 0;
   private strikeCanHit = false;
   private strikeTarget = false;
   private blockStart = 0;
@@ -267,7 +270,10 @@ export class Game {
     if (this.suspended || !this.moving || (this.move !== "slash" && this.motion > 0.11)) return;
     this.queued = false;
     if (this.phase === "vault") {
-      this.action("jump", 0.82);
+      this.guard = false;
+      const v = this.vault;
+      const leap = v?.foe?.kind === "M" && !v.hit && v.enemyTime >= 1.08;
+      this.action("jump", leap ? 2.56 - v.enemyTime : 0.82);
       this.audio.fx("jump");
       return;
     }
@@ -421,6 +427,12 @@ export class Game {
         if (riposte) this.audio.fx("sparkle");
         this.bz -= 0.13;
         this.changed++;
+        // The wyvern beats its wings and retreats after a three-hit combo.
+        if (!riposte && ++this.openingHits === 3 && this.dragon > 0) {
+          this.beat = this.duration - 0.32;
+          this.bz -= 0.74;
+          this.audio.fx("flap", 0.86, -3);
+        }
         if (this.dragon === 0) {
           this.next("stagger");
           this.audio.fx("gong");
@@ -511,12 +523,15 @@ export class Game {
   }
   private prepare() {
     this.cycle++;
+    this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
     this.pattern = [...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]), "bomb", "rest"];
     this.telegraph();
   }
   private telegraph() {
     this.attack = this.pattern.shift()!;
+    this.steered = false;
+    this.openingHits = 0;
     this.beat = 0;
     this.warn = this.attack === "bomb" ? 1.95 : 1.65;
     this.duration = this.attack === "rest" ? 3.87 : this.warn + 0.88;
@@ -541,8 +556,13 @@ export class Game {
     this.audio.fx(this.attack === "bomb" ? "boombig" : this.attack === "fire" ? "boom" : "swish", 1, -3);
     if (this.attack === "bomb" || this.attack === "fire")
       this.impact(this.aimX, this.aimZ, 0xff641a, false, 0.4);
-    if (safe || avoid) return;
+    if (safe || avoid) {
+      // The sword's automatic lunge is not a deliberately timed dodge.
+      if (avoid || this.steered) this.earnedOpening = true;
+      return;
+    }
     if (this.guard && this.blocks > 0 && this.attack !== "bomb") {
+      this.earnedOpening = true;
       this.blocks--;
       this.parry = 0.28;
       if (this.time - this.blockStart < 1.55) {
@@ -566,6 +586,7 @@ export class Game {
     if (!this.hp) this.next("wake");
   }
   private walkTo(dt: number) {
+    if (this.phase === "fight" && (this.dx || this.dz)) this.steered = true;
     let x = this.dx,
       z = this.dz;
     if (this.motion > 0 && this.move !== "jump") {
@@ -730,6 +751,12 @@ export class Game {
         this.beat += dt;
         if (this.attack !== "rest" && before < this.warn && this.beat >= this.warn) this.damage();
         if (this.beat > this.duration) {
+          // A block, leap, duck or dodge in this sequence exposes the chest.
+          // Ignoring all three calls gives the wyvern the initiative again.
+          if (this.attack === "bomb" && !this.earnedOpening) {
+            this.blocks = this.skills.shield + 1;
+            this.pattern = [];
+          }
           if (this.pattern.length) this.telegraph();
           else this.prepare();
         }

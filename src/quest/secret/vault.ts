@@ -89,6 +89,7 @@ export class Vault {
   victory = 0;
   steer = 0;
   visited = new Set<number>();
+  found = new Set<number>();
   get unlocked() {
     return this.count === this.need;
   }
@@ -109,10 +110,21 @@ export class Vault {
   get doorReady() {
     return this.unlocked && dist(this, this.exit) < 2.95;
   }
+  get defend() {
+    return this.foe?.kind === "M" ? L.jump : L.block;
+  }
+  get armored() {
+    return (
+      this.blocked <= 0 &&
+      (this.foe?.kind === "F" ||
+        (this.foe?.kind === "G" && this.level >= 2 && this.life <= 2) ||
+        (this.foe?.kind === "M" && this.life <= 1))
+    );
+  }
   get request() {
     return this.foe
-      ? this.enemyTime > 1.12 && !this.hit
-        ? L.block
+      ? this.armored || (this.enemyTime > 1.12 && !this.hit)
+        ? this.defend
         : L.hit
       : this.close?.kind === "C"
         ? L.treasure
@@ -200,9 +212,11 @@ export class Vault {
     const foe = this.foe;
     if (foe) {
       if (dist(this, foe) > 3.62 || !this.visible(foe)) return;
-      if (foe.kind === "F" && this.blocked <= 0) {
+      if (this.armored) {
         g.audio.fx("metal", 0.73);
-        g.cue(L.block);
+        g.burst = { x: foe.x, y: 1.15, z: foe.z, color: 0x58daff, wood: false };
+        g.shake = 0.08;
+        if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
       this.life--;
@@ -285,8 +299,9 @@ export class Vault {
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.guard || (g.move === "jump" && m.kind !== "F")) {
+      if (m.kind === "M" ? g.move === "jump" : g.guard || (m.kind === "B" && g.move === "jump")) {
         this.blocked = 2.14;
+        g.burst = { x: m.x, y: 1.42, z: m.z, color: 0x77faff, wood: false };
         g.parry = 0.29;
         g.shake = 0.18;
         g.audio.fx("block", 1);
@@ -311,10 +326,10 @@ export class Vault {
       this.enemyTime = 0;
       this.hit = false;
     }
-    if (this.enemyTime >= 1.12 && !this.hit && g.text !== L.block) {
-      g.cue(L.block);
+    if (this.enemyTime >= 1.12 && !this.hit && g.text !== this.defend) {
+      g.cue(this.defend);
       g.audio.fx(m.kind === "F" ? "fire" : "swoop", 0.74);
-    } else if (this.hit && g.text !== L.hit) g.cue(L.hit);
+    } else if (this.hit && g.text !== this.request) g.cue(this.request);
     else if (this.enemyTime < 1.12 && this.blocked > 0 && g.text !== L.hit) g.cue(L.hit);
   }
   tick(g: Game, dt: number) {
@@ -415,6 +430,11 @@ export class Vault {
     const cell = this.index(this.x, this.z);
     if (!this.visited.has(cell)) {
       this.visited.add(cell);
+      // Optional loot appears on the map only after the player spots its room.
+      for (const item of this.marks) {
+        if (item.kind === "C" && dist(this, item) < tile * 2.6 && this.visible(item))
+          this.found.add(item.index);
+      }
       g.changed++;
     }
     if (this.doorReady && !this.foe) this.leave(g);
