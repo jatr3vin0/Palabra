@@ -37,7 +37,7 @@ const board = "document.querySelector('[data-path] canvas') || document.querySel
     // real timestamp to the game, without making up time or catch-up frames.
     const clock = (o) => {
       window.__palSpeed = "auto";
-      const raf = window.requestAnimationFrame.bind(window), period = 1000 / o.hz;
+      const raf = window.requestAnimationFrame.bind(window), period = 1000 * o.every / 60; // every N nominal 60 Hz frames, independent of the monitor
       let next = -1, list = [], id = 0, start = -1, frames = 0;
       const go = (t) => {
         raf(go);
@@ -59,10 +59,10 @@ const board = "document.querySelector('[data-path] canvas') || document.querySel
     const now = (p) => p.evaluate((c) => { const e = eval(c); return { light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed"), hz: window.__beltHz }; }, board);
     const road = async (p, ms) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(0); __quest.path(0, true); }); await p.waitForFunction(() => window.__path?.run, null, { timeout: 30000 }); await wait(ms); return now(p); };
     const on = (o, act) => phone(clock, o).then(async ({ x, p }) => { const r = await act(p), wrong = p.errs.join(); await x.close(); return { ...r, wrong }; });
-    const [fair, saver] = await Promise.all([on({ hz: 60 }, (p) => road(p, 6000)), on({ hz: 30 }, (p) => road(p, 8000))]); // alone: a crowded computer is itself a slow phone
-    const [slow, hiccup, game] = await Promise.all([on({ hz: 6 }, (p) => road(p, 9000)), on({ hz: 60 }, async (p) => { await road(p, 2500); await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); }); await wait(3500); return now(p); }),
-      on({ hz: 12 }, async (p) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("burbujas"); }); await wait(500); const full = (await now(p)).wide; await wait(9000); const r = await now(p); return { ...r, full }; })]);
-    const [known, once, old] = await Promise.all([on({ hz: 60, kept: 2 }, (p) => road(p, 300)), on({ hz: 60, kept: 1 }, (p) => road(p, 300)), on({ hz: 60, kept: 3, days: 31 }, (p) => road(p, 300))]);
+    const [fair, saver] = await Promise.all([on({ every: 1 }, (p) => road(p, 6000)), on({ every: 2 }, (p) => road(p, 8000))]); // alone: a crowded computer is itself a slow phone
+    const [slow, hiccup, game] = await Promise.all([on({ every: 10 }, (p) => road(p, 9000)), on({ every: 1 }, async (p) => { await road(p, 2500); await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); }); await wait(3500); return now(p); }),
+      on({ every: 5 }, async (p) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("burbujas"); }); await wait(500); const full = (await now(p)).wide; await wait(9000); const r = await now(p); return { ...r, full }; })]);
+    const [known, once, old] = await Promise.all([on({ every: 1, kept: 2 }, (p) => road(p, 300)), on({ every: 1, kept: 1 }, (p) => road(p, 300)), on({ every: 1, kept: 3, days: 31 }, (p) => road(p, 300))]);
     const t = (r) => JSON.stringify(r);
     say(slow.light === 2 && slow.wide < 1.05 && !slow.wrong && JSON.parse(slow.kept)?.tier === 2, "6 pictures a second on a road: after a moment the lightest drawing, and the phone is remembered", t(slow));
     say(fair.light === 0 && fair.wide > 1.95 && !fair.kept, "a phone that keeps up stays at full sharpness", t(fair)); say(saver.light === 0 && saver.wide > 1.95, "an iPhone that saves power (30 pictures a second) stays at full sharpness", t(saver));

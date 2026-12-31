@@ -1,6 +1,6 @@
 import { decent, strays } from "./decent";
-import { plinth, token } from "./relief";
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
+import { plinth, token } from "./relief";
 import { actor } from "./field";
 import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
