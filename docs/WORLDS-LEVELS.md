@@ -388,7 +388,7 @@ Move into position and release the charge ahead of the ground marker. Rear ambus
 
 ## 17 · [Mesa de estrellas](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=flipper&level=1&fps=1)
 
-Use left and right separately or action for both. Flip as the bat turns green. One controlled return lights the bumpers and the second starts scoring. On mission 9 wait for the reef bumpers to surge out before aiming at the gap. Diagonal crossfire in the last wave.
+Use left and right separately or action for both. Flip as the bat turns green. One controlled return lights the bumpers and the second starts scoring. On even tables a magnet catches the ball. Release and tap again when the line turns green to aim at the pulsing bumper. On odd tables wait for the next return. An extra stroke while the ball climbs cuts power to the bumpers. On mission 9 wait for the reef bumpers to surge out before aiming at the gap. Diagonal crossfire in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|

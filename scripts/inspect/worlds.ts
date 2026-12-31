@@ -216,6 +216,32 @@ function test() {
     pin.step(1 / hz, idle());
     assert(pin.right > 0.26 && pin.left === 0, "Fast pinball taps should move only the touched flipper");
   }
+  // Same catch at the two neighbouring tables. One traps the ball
+  // until the player releases and presses again. The other plays on.
+  for (const hz of [20, 30, 60, 120]) {
+    const hit = { ...idle(), fire: true };
+    for (const n of [6, 7]) {
+      const table = new Run("flipper", n, true);
+      Object.assign(table.ball, { x: 1, z: 9.64, vx: 0, vz: 4 });
+      table.trigger(0, 10);
+      table.step(1 / hz, hit);
+      assert.equal(table.returns, 1);
+      if (n === 7) {
+        assert(!table.magnet && table.ball.vz < 0);
+        continue;
+      }
+      assert(table.magnet && !table.flipCue);
+      for (let i = 0; i < hz / 2; i++) table.step(1 / hz, hit);
+      assert(table.flipCue && table.ball.vz === 0 && table.total === 0);
+      table.step(1 / hz, idle());
+      const lit = table.litPin;
+      table.step(1 / hz, hit);
+      // The bank moves during this tick. Verify the same bumper at launch.
+      const p = table.bumper(lit);
+      assert(!table.magnet && table.ball.vz < 0);
+      assert(Math.abs(table.ball.vx * (p.z - table.ball.z) - table.ball.vz * (p.x - table.ball.x)) < 0.001);
+    }
+  }
   // A single early burst cannot buy the remaining section.
   const probe = new Run("aviones", 12, true);
   for (let i = 0; i < 1800; i++) {

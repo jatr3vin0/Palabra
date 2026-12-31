@@ -166,3 +166,4 @@ B228	W-24	A change of branch left an unreachable jungle gem behind	worlds	Comple
 B229	W-25	Even a one-way replay of a neighbour could win on a different street route or at the reef, mesa or caldera	worlds	Reject any winning adjacent replay across 2 seeds, 2 settings, 18 sports and 14 boundaries in both directions.
 B230	W-26	Falling off a vine could award a nearby gem without a forward swing	worlds	Release outside the arc in Selva 1. Contact while falling must score zero. Verify linked swings on the caldera.
 B231	W-27	A stone sailing over a sentry counted as a hit	worlds	Overshoot the near sentry in Honda 2. Score zero unless the stone arrives at the target on its descent.
+B232	W-28	On Linux the same input could win pinball 7 and 6 on gentle	worlds	Verify magnetic catch, hold and aimed second stroke versus immediate rebound at four frame rates and reject every adjacent replay on either seed.

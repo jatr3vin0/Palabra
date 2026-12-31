@@ -161,6 +161,19 @@ export class Run {
   }
   private previousFlip = false;
   private timedBat = false;
+  // Magnetic tables hold a clean catch. Release the control and tap
+  // again to shoot at the highlighted bumper as the bank turns.
+  magnet = 0;
+  get dropAfter() {
+    // The second press needs a little of the airtime in each rally.
+    return this.map.level % 2 ? 5.25 : 4.05;
+  }
+  get flipCue() {
+    return this.magnet > 0 ? this.magnet > 0.38 : this.ball.z > 7.5 && this.ball.vz > 0;
+  }
+  get litPin() {
+    return (this.stage + this.returns + Math.floor(this.magnet / 0.86)) % this.pins;
+  }
   returns = 0;
   rope = 0;
   swing = 0;
@@ -633,7 +646,7 @@ export class Run {
       case "flipper":
         a = this.ball.x < 0 ? -2 : 2;
         b = 10;
-        action = this.ball.z > 7.5 && this.ball.vz > 0;
+        action = this.flipCue;
         break;
       case "selva":
         a = x;
@@ -1688,6 +1701,12 @@ export class Run {
   }
   private pinball(dt: number, u: Input, tap: boolean) {
     const b = this.ball;
+    // Keep tiny platform differences in trig from changing the side
+    // of a bumper after a long series of deflections.
+    b.x = Math.round(b.x * 1e6) / 1e6;
+    b.z = Math.round(b.z * 1e6) / 1e6;
+    b.vx = Math.round(b.vx * 1e6) / 1e6;
+    b.vz = Math.round(b.vz * 1e6) / 1e6;
     // Keep a very short tap long enough to swing, including at 120 Hz.
     if (tap) {
       if (this.tapX <= 0) this.left = 1;
@@ -1696,9 +1715,31 @@ export class Run {
     this.left = smooth(this.left, (u.aim ? u.x < 0 : u.x < 0) || u.fire || (tap && this.tapX < 0) ? 1 : 0, dt * 11);
     this.right = smooth(this.right, (u.aim ? u.x >= 0 : u.x > 0) || u.fire || (tap && this.tapX >= 0) ? 1 : 0, dt * 11);
     this.loft = b.z > 8.85 ? 0 : this.loft + dt;
-    const release = this.loft > 5.25;
+    const release = this.loft > this.dropAfter;
     if (release) b.vz = Math.max(b.vz, 6);
     const paddle = u.fire || (!u.aim && abs(u.x) > 0.2);
+    const press = tap || (paddle && !this.previousFlip);
+    if (this.magnet > 0) {
+      const fire = press && this.flipCue;
+      this.previousFlip = paddle;
+      if (fire) {
+        const pin = this.bumper(this.litPin);
+        const dx = pin.x - b.x,
+          dz = pin.z - b.z;
+        const v = 14 / hypot(dx, dz);
+        b.vx = dx * v;
+        b.vz = dz * v;
+        this.lastFlip = this.returns >= 2 ? 3 : 0;
+        this.magnet = 0;
+        this.event("jump");
+      } else if ((this.magnet += dt) > (this.gentle ? 1.95 : 1.55)) {
+        this.magnet = 0;
+        this.returns = 0;
+        b.vz = -10;
+        b.vx = -b.x * 1.2;
+      }
+      return;
+    }
     this.swingReady =
       (tap && !paddle) || (paddle && !this.previousFlip)
         ? this.gentle
@@ -1707,7 +1748,13 @@ export class Run {
         : Math.max(0, this.swingReady - dt);
     // A timed stroke sends the ball into the bumpers. An early press
     // can still save it, but leaving a bat raised won't farm points.
-    if (tap || (paddle && !this.previousFlip)) this.timedBat = b.vz > 0 && b.z > (this.gentle ? 6.8 : 7.35);
+    if (press) this.timedBat = b.vz > 0 && b.z > (this.gentle ? 6.8 : 7.35);
+    // An extra stroke while the ball is still climbing disarms the
+    // lit bank. Wait for the next green signal before pressing again.
+    if (press && !this.timedBat && this.returns) {
+      this.lastFlip = this.returns = 0;
+      this.impact(b.x, b.z, 4);
+    }
     this.previousFlip = paddle;
     // Moving magnets on the pinball table bend the ball between the
     // bumpers. Gravity and sideways pull follow the mission's field rule.
@@ -1751,6 +1798,12 @@ export class Run {
       this.returns = this.swingReady > 0 && this.timedBat ? this.returns + 1 : 0;
       this.lastFlip = this.returns >= 2 ? 3 : 0;
       this.swingReady = 0;
+      if (this.returns && this.map.level % 2 === 0) {
+        this.magnet = dt;
+        b.vx = b.vz = this.lastFlip = 0;
+        this.impact(b.x, b.z, 5);
+        this.event("sparkle");
+      }
     }
     if (b.z > 12.2) {
       this.strike();
@@ -1767,7 +1820,10 @@ export class Run {
     // The reef bank expands and folds back in the wake.
     const surge = this.rule === 7 ? 0.52 * cos(this.age * 1.45 + i) : 0;
     const r = 2.65 + 0.37 * cos(i * 1.34 + this.map.level) + surge;
-    return { x: r * sin(a), z: 4.85 + r * cos(a) };
+    // Clear the whole return lane. A rebound from the bottom row
+    // used to hit a raised bat before a child could react to green.
+    if (this.map.level % 2) return { x: r * sin(a), z: 4.85 + r * cos(a) };
+    return { x: r * sin(a), z: 3.8 + 0.8 * r * cos(a) };
   }
   step(dt: number, u: Input) {
     if (this.ended) return;

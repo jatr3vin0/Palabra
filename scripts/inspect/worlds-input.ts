@@ -80,7 +80,7 @@ export function drive(s: Run) {
     case "flipper":
       u.aim = false;
       u.x = u.z = 0;
-      u.fire = s.ball.z > 8 && s.ball.vz > 0;
+      u.fire = s.magnet ? s.flipCue : s.ball.z > 8 && s.ball.vz > 0;
       break;
     case "selva":
       fire = s.latched && Math.sin(s.swing) > s.branch + 0.06 && Math.cos(s.swing) > 0;

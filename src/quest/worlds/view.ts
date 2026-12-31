@@ -625,7 +625,12 @@ export class View {
       for (let j = 0; j < s.pins; j++) {
         const p = s.bumper(j);
         this.put("guard", p.x, p.z, 0.82, 0.23);
-        this.ring(p.x, p.z, 1.07, s.returns > 0 ? "ffda38" : "a2aec4");
+        if (s.magnet && s.litPin === j) {
+          const tint = s.flipCue ? "42ffd8" : "ffbc3f";
+          this.line(s.ball.x, s.ball.z, p.x, p.z, tint, 0.12);
+          this.ring(p.x, p.z, 1.28 + 0.14 * sin(t * 10), tint);
+          this.ring(s.ball.x, s.ball.z, 0.82, tint);
+        } else this.ring(p.x, p.z, 1.07, s.returns > 0 ? "ffda38" : "a2aec4");
       }
       for (const a of [-1, 1])
         this.line(
@@ -633,7 +638,7 @@ export class View {
           10.2,
           a * 0.14,
           11.22 - 2.15 * (a < 0 ? s.left : s.right),
-          s.ball.z > 7.5 && s.ball.vz > 0 ? "42ffd8" : "ffe84a",
+          s.flipCue ? "42ffd8" : "ffe84a",
           0.43,
         );
     }
@@ -647,7 +652,7 @@ export class View {
       else this.ring(tx, tz, radius * (1 - min(0.98, s.heldFor / hold)), "ffffff");
       this.put("beacon", tx, tz, 0.62, 0.71 + 0.08 * sin(t * 5), 0.52 * sin(t * 2), 0, -0.66);
     }
-    if (id === "flipper" && s.loft > 5.25) this.line(s.ball.x, s.ball.z, s.ball.x, 10, "ffef82", 0.18);
+    if (id === "flipper" && s.loft > s.dropAfter) this.line(s.ball.x, s.ball.z, s.ball.x, 10, "ffef82", 0.18);
     const px = s.arenaX,
       pz = s.arenaZ;
     this.shadow(px, pz, 1);
