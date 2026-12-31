@@ -8,7 +8,7 @@ Each game visits 15 environments and faces 15 guardian families. They recur acro
 
 ### How the encounters work
 
-When a gold star appears, steer into its ring and keep it there until the meter fills. Use the action control when prompted. Follow the warning before each flyby. The timing, side and trajectory can change on a replay. Red signals danger and turquoise indicates a supply. Fixed-position sports use their action control to respond. Each challenge below gives the usual field rule followed by the extra encounter.
+When a gold star appears, steer into its ring and keep it there until the meter fills. The approach can change each section. Cars also need the accelerator held down while lining up. Use the action control when prompted. Follow the warning before each flyby. The timing, side and trajectory can change on a replay. Red signals danger and turquoise indicates a supply. Fixed-position sports use their action control to respond. Each challenge below gives the usual field rule followed by the extra encounter.
 
 At the same stage, the speed factor increases by 0.028 each mission, from 0.808 to 1.2 at the opening. The turtle uses 72% of that speed. First warnings shorten by 38 milliseconds per mission, from 2.86 to 2.33 seconds with the turtle or 2.25 to 1.72 on fast, plus up to 0.21 seconds of variation. These are tuning settings. How hard a new move feels still needs playtesting.
 
@@ -23,7 +23,7 @@ In both flight games a roll or wing exchange also triggers the aircraft’s own 
 | 3 | Act inside the side beacon | Leave a delayed dart under a shield |
 | 4 | Cross the field and return through three gates | Scissor shot through the gap |
 | 5 | Change flanks and act on the second mark | Rake the formation from the outer wing |
-| 6 | Tail a rotating pickup | Clear nearby shots with a radial burst |
+| 6 | Follow two pickups on opposite sides of an orbit | Clear nearby shots with a radial burst |
 | 7 | Hold center for 1.45 seconds | Charge a lance at rest |
 | 8 | Follow a weaving trail | Release twin seekers |
 | 9 | Trace three corners at different depths | Drop a timed charge behind the tail |
@@ -80,7 +80,7 @@ Draft behind a rival to charge and hold the accelerator to pass cleanly. A colli
 
 ## 03 · [Corre por el Carril](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=carriles&level=1&fps=1)
 
-Slide between chutes for the gold pickups. Vault over mines. Two chutes closed in the last wave.
+Move to the marked bank, switch sides and line up for the final pickup. Vault over mines. Two chutes closed in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -146,7 +146,7 @@ Rotate around the rim. Fire inward through the moving gem. Opposite spokes in th
 
 ## 06 · [¡Cruza la Calle!](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=calle&level=1&fps=1)
 
-Hop across the traffic to the opposite curb. Wait for the correct gap. Counterflow between cars in the last wave.
+Reach the lit refuge in the middle of the street, then change sides to reach the marked exit. Wait for the correct gap. Counterflow between cars in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -212,7 +212,7 @@ Find the opening in each wall and reach the marked gem. Dash through gaps. Doorw
 
 ## 09 · [Las Piedras del Pantano](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=piedras&level=1&fps=1)
 
-Tap a moving landing stone to leap. The destination locks at takeoff. Split landing shots in the last wave.
+Tap the marked stone, accounting for a short hop or a long leap. The destination locks at takeoff. Split landing shots in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ Tap a moving landing stone to leap. The destination locks at takeoff. Split land
 
 ## 10 · [La Honda de David](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=honda&level=1&fps=1)
 
-Tap to launch an arcing stone, leading a moving target. With a keyboard aim with the arrows and release a shot with space. Narrowing fire in the last wave.
+Aim above or below the previous row as the sentry changes height. Tap to lead the moving target. With a keyboard aim with the arrows and release a shot with space. Narrowing fire in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -388,7 +388,7 @@ Move into position and release the charge ahead of the ground marker. Rear ambus
 
 ## 17 · [Mesa de estrellas](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=flipper&level=1&fps=1)
 
-Use left and right separately or action for both. Rebound into bumpers after flipping the ball. Diagonal crossfire in the last wave.
+Use left and right separately or action for both. Flip as the bat turns green. One controlled return lights the bumpers and the second starts scoring. Diagonal crossfire in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|
@@ -410,7 +410,7 @@ Use left and right separately or action for both. Rebound into bumpers after fli
 
 ## 18 · [Vigías de la selva](https://codex-worlds-3d.palabra-f4g.pages.dev/?mundos=selva&level=1&fps=1)
 
-Release the rope while swinging toward the next gem. Time the launch to the height of the target. Swing and release lanes in the last wave.
+Release in the green arc on the forward swing. Time the launch to the height of the target. Swing and release lanes in the last wave.
 
 | Level | World | Challenge | Guardian | Main attack | Quotas |
 |---|---|---|---|---|---|

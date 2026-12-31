@@ -45,6 +45,10 @@ The first geometry audit found just 98 different player meshes and 15 guardian m
 
 The tunnel now switches spokes relative to the moving target after a hit. Replacement rescues cover five depths. Both failed the original spacing check. The station keeps its current player, has a separate landscape button and can resume after mission ten.
 
+## Replaying a neighbour’s moves
+
+Record a complete successful control stream, then replay it unchanged against each adjacent mission on the same clock and random seed. Do this in both directions at both settings. The original 1,008 replays won 246 times at 588a144c3. That exposed interchangeable jumps, returns and approaches even though the mesh and motion checks passed. After changing the approaches, firing depth, crossing refuge, release arcs, timed returns and landing points, eight still succeed in one direction. No pair works both ways at either setting. The eight are street crossing on gentle 7→6, 12→11 and 15→14, pinball on gentle 8→9, and sling and swing 15→14 on both settings. Check these first in H07. A replay is evidence about one control stream, not a verdict on the experience.
+
 ## Campaign score
 
 The numbered encounters below describe Escuadrilla in order. The other campaigns get their own ordering of these spatial rules and opponents. Combine the sport above with the encounter, changing the required movement, the environment and the end fight. Do not let the boss replace the sport. The campaign data is the source of the exact combinations.

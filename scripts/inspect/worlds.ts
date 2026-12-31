@@ -50,7 +50,49 @@ function checkHint(s: Run, hz: number, lag: number) {
   }
   assert(s.won, "Guide missed " + s.id + " " + s.map.level + " at " + hz + " Hz with " + lag + " frames of delay");
 }
+// Replay exactly the stick and action stream that won each mission into
+// both neighbours, on the same clock and seed. Some skill carries over.
+// A pair solved both ways, or one route working throughout a series, calls
+// for a design review. Always print the one-way exceptions for human play.
+function compareNeighbours() {
+  let total = 0;
+  const exceptions: string[] = [];
+  for (const id of ids)
+    for (const gentle of [true, false]) {
+      const wins = new Set<string>();
+      const advance = (game: Run, input: ReturnType<typeof idle>) => {
+        if (game.ended) return;
+        if (input.down) game.trigger(input.x, input.z);
+        game.step(1 / 30, input);
+      };
+      for (let n = 1; n <= 15; n++) {
+        const make = (m: number) => new Run(id, m, gentle, 25493);
+        const original = make(n),
+          others = [n - 1, n + 1].filter((m) => m >= 1 && m <= 15).map(make);
+        for (let j = 0; j < 12300 && !original.ended; j++) {
+          const input = drive(original);
+          advance(original, input);
+          for (const target of others) advance(target, input);
+        }
+        assert(original.won, "Could not record " + id + " " + n);
+        for (const target of others) {
+          total++;
+          // The last input ends with the recorded mission. No help after it.
+          while (!target.ended && target.t < 406) advance(target, idle());
+          if (!target.won) continue;
+          const m = target.map.level;
+          exceptions.push(id + " " + (gentle ? "gentle " : "fast ") + n + "→" + m);
+          assert(!wins.has(m + "-" + n), "Interchangeable play: " + id + " " + n + " and " + m);
+          wins.add(n + "-" + m);
+        }
+      }
+      assert(wins.size < 4, "Repeated route in " + id + ": " + [...wins].join(", "));
+    }
+  assert.equal(total, 1008);
+  console.error("Neighbour replays won", exceptions.length, "of", total, exceptions.join(", "));
+}
 function test() {
+  compareNeighbours();
   checkCast();
   // The original test missed players constantly sweeping and mashing.
   // Use legal stick and action input, never inspect or follow an objective.

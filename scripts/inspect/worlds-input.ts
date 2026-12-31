@@ -31,9 +31,9 @@ export function drive(s: Run) {
       break;
     case "calle": {
       u.aim = false;
-      u.x = 0;
+      u.x = Math.abs(s.crossing - x) > 1 ? Math.sign(s.crossing - x) : 0;
       const blocked = foes.some((b) => Math.abs(b.z - z + 1.6) < 0.6 && Math.abs(b.x + b.vx * 0.16 - x) < 1.43);
-      u.z = blocked ? 0 : -1;
+      u.z = blocked || u.x ? 0 : -1;
       break;
     }
     case "aventura":
@@ -83,7 +83,7 @@ export function drive(s: Run) {
       u.fire = s.ball.z > 8 && s.ball.vz > 0;
       break;
     case "selva":
-      fire = s.latched && Math.sin(s.swing) > 0.26 && Math.cos(s.swing) > 0;
+      fire = s.latched && Math.sin(s.swing) > s.branch + 0.06 && Math.cos(s.swing) > 0;
       break;
   }
   if (fire && s.cool <= 0 && s.fireAt <= 0) u.down = true;

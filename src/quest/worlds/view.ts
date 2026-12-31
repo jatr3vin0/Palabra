@@ -486,12 +486,29 @@ export class View {
       }
     const human = ["aventura", "laberinto", "calle", "selva", "piedras", "comando", "honda", "carriles"].includes(id);
     if (id === "comando") for (const a of [-3.3, 3.3]) this.line(a - 1.49, 8.71, a + 1.49, 8.71, "16d4ca", 0.41);
+    if (id === "calle") {
+      const goalZ = s.island ? 6.05 : 1.25;
+      this.ring(s.crossing, goalZ, 1.13, s.weak ? "ffcf32" : "f93856");
+      this.put("beacon", s.crossing, goalZ, 0.8, 0.58, 0.52 * sin(t * 2), 0, -0.66);
+      this.line(x, z, s.crossing, goalZ, "ffce46", 0.09);
+    }
     if (id === "piedras") {
-      this.put("stone", s.active ? s.from : x, z, 1, 0.09);
+      this.put("stone", s.active ? s.from : x, s.active ? s.takeoff : z, 1, 0.09);
       for (const sign of [-1, 1]) this.put("stone", limit(q.x + sign * 3.25, -5.5, 5.5), q.z + 0.5, 0.66, 0.02);
     }
     if (id === "selva" && s.latched) {
-      this.line(s.anchor, 1.6, x, z, "ffbd59", 0.12);
+      this.line(s.anchor, 1.6, x, z, s.releaseWindow ? "42ffd8" : "ffbd59", 0.12);
+      // The lit part of the arc is also visible with sound off.
+      const theta = s.branch * 1.15,
+        end = theta + 0.37 * 1.15;
+      this.line(
+        s.anchor + 3.6 * sin(theta),
+        1.6 + 4.3 * cos(theta),
+        s.anchor + 3.6 * sin(end),
+        1.6 + 4.3 * cos(end),
+        "42ffd8",
+        0.33,
+      );
       this.put("guard", s.anchor, 1.6, 0.5, 0.29);
     }
     if (
@@ -607,10 +624,17 @@ export class View {
       for (let j = 0; j < s.pins; j++) {
         const p = s.bumper(j);
         this.put("guard", p.x, p.z, 0.82, 0.23);
-        this.ring(p.x, p.z, 1.07);
+        this.ring(p.x, p.z, 1.07, s.returns > 0 ? "ffda38" : "a2aec4");
       }
       for (const a of [-1, 1])
-        this.line(a * 4.25, 10.2, a * 0.14, 11.22 - 2.15 * (a < 0 ? s.left : s.right), "ffe84a", 0.43);
+        this.line(
+          a * 4.25,
+          10.2,
+          a * 0.14,
+          11.22 - 2.15 * (a < 0 ? s.left : s.right),
+          s.ball.z > 7.5 && s.ball.vz > 0 ? "42ffd8" : "ffe84a",
+          0.43,
+        );
     }
     this.raid();
     const course = s.course;

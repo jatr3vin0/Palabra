@@ -161,3 +161,5 @@ B223	W-19	First volley compiled three more shaders during live gameplay	worlds-v
 B224	W-20	Blind oscillation with or without repeated actions completed entire campaigns	worlds	Move continuously with four control strategies on each mission. Compare real attack patterns and movement curves, route through visible beacons, and check leading and delayed controls.
 B225	W-21	Aventura 7 ledge could synchronise with closed shields and block every jump	worlds	Time the moving platform against the actual opening and complete the full stage.
 B226	W-22	Flipper 9 could keep the ball bouncing above the bats for over twenty seconds	worlds	Bound uninterrupted loft between returns on the affected board at three frame rates and require active strokes.
+B227	W-23	Different missions could be completed with the very same controls	worlds	Replay the winning inputs unchanged on both neighbours for every game and speed. Reject interchangeable pairs and report one-way wins.
+B228	W-24	A change of branch left an unreachable jungle gem behind	worlds	Complete all sections at both speeds including gentle Selva 8 at 30 Hz with a secondary seed and delayed guide checks.

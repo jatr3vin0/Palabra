@@ -479,7 +479,11 @@ export default function Worlds({ launch, onBack }: { launch?: Launch; onBack?: (
         s.quota,
         s.overheat ? 1 : 0,
         course ? s.marks + 1 : 0,
-        course?.inside && course.action ? 1 : 0,
+        (course?.inside && course.action) ||
+        (id === "selva" && s.releaseWindow) ||
+        (id === "flipper" && s.ball.z > 7.5 && s.ball.vz > 0)
+          ? 1
+          : 0,
         course ? Math.min(10, Math.floor((10 * s.heldFor) / course.hold)) : 0,
       ].join("/");
       if (label !== last) {
