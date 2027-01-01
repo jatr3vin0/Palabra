@@ -109,6 +109,13 @@ export function sceneFor(
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
   const magic=g.level===5?powers(scene,soft):undefined;
+  const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
+  const gusts=g.level===6?Array.from({length:4},(_,i)=>{
+    const mesh=new T.Mesh(new T.TorusGeometry(1,.026,5,36,pi*1.74),new T.MeshBasicMaterial({
+      color:i%2?0x68faff:0xfff6bc,transparent:true,depthWrite:false
+    }));
+    scene.add(mesh);mesh.visible=false;return mesh;
+  }):[];
   const kit=g.level===5?armLord(art.monster.scene,soft,art.monster.animations):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
@@ -145,7 +152,11 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===5){
+    if(g.level===6){
+      dragon.body.scale.setScalar(chimeraFrame.height/size.y);
+      key.color.setHex(0xffefce);key.intensity=2.43;
+      rim.color.setHex(0x50ebff);rim.intensity=3;light.intensity=1.54;
+    }else if(g.level===5){
       key.color.setHex(0xffe7b9);key.intensity=2.39;rim.color.setHex(0xff7649);rim.intensity=3.21;
       light.intensity=1.46;
     }else if(g.level===4){
@@ -243,6 +254,10 @@ export function sceneFor(
         fov=66+portrait*19+5*wing;
         if(g.phase==="arrive")fov-=3*(1-swoop);
       }
+      if(g.level===6){
+        pitch-=chimeraFrame.lift;
+        fov=72+portrait*14;
+      }
       if (g.phase === "stagger" || g.phase === "finish") fov -= 5;
       if (g.move === "slash") {
         cz -= 0.27 * Math.sin(pi * g.position);
@@ -308,13 +323,17 @@ export function sceneFor(
         yaw = 0;
       }
       const port = g.harbor;
+      if(port?.hill&&!v.foe&&v.close?.kind==="Q"&&!g.aiming&&v.steer<=0){
+        pitch-=.49;
+        fov=85+portrait*7;
+      }
       if(port?.pass&&port.stage===0&&!v.foe)pitch-=.16*clamp((v.z/tile-22.4),0,1);
       if(port?.tower && port.stage===0&&!v.foe) pitch-=.15*clamp((v.z/tile-17.6),0,1);
       if((port?.tower||port?.pass)&&port.talking&&g.phase==="fetch"){
         const person=port.pending!;
         const a=Math.atan2(v.x-person.x,v.z-person.z);
         cx=person.x+Math.sin(a)*2.01;cz=person.z+Math.cos(a)*2.01;
-        cy=1.39;pitch=portrait?.25:.11;
+        cy=port.hill?1.53:1.39;pitch=port.hill?(portrait?.16:.04):portrait?.25:.11;
         yaw=a+(portrait?0:-.47);fov=portrait?62:56;
       }else if(port?.pass&&port.reveal){
         const pivot=v.marks.find(m=>m.kind===(port.stage>=9?"I":port.stage>=6?"Q":"A"))!;
@@ -421,7 +440,35 @@ export function sceneFor(
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
+    for(const [i,r] of gusts.entries()){
+      r.visible=p==="fight"&&g.attack==="gale"&&g.beat<g.warn+.48;
+      if(!r.visible)continue;
+      const back=g.counter>0&&g.beat>g.warn;
+      const u=back?clamp(1-(g.beat-g.warn)*2.8+.046*i,0,1):clamp((g.beat/g.warn-.23-i*.055)/.67,0,1);
+      r.position.set(g.bx+(g.aimX-g.bx)*u,2.25-u*.92,g.bz+1+(g.aimZ-g.bz-1.49)*u);
+      r.rotation.set(.27*Math.sin(t*6+i),.26*Math.cos(t*7+i),t*5+pi*i*.5);
+      r.scale.setScalar(.48+u*1.25+i*.099);
+      r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,.9);
+    }
     if(kit)duel(g,dragon,kit,dt);
+    else if(g.level===6){
+      const entrance=p==="arrive"?clamp(1-g.age/1.36,0,1):0;
+      const attack=p==="fight"&&g.attack!=="rest";
+      const action=g.attack==="tail"?"Tail Swing":g.attack==="bite"?"Bite":"Roar";
+      const clip=p==="flee"?"Run":g.recoil>0||p==="stagger"?"Hit":entrance?"Run":p==="arrive"?"Roar":attack?action:"Idle";
+      const lunge=attack&&action!=="Roar"?Math.sin(pi*clamp((g.beat/g.warn-.6)*1.36,0,1)):0;
+      boss.position.z=Math.min(g.bz-1.56,g.z-chimeraFrame.nearest)+lunge*.68-entrance*8;
+      boss.position.y=-.045;
+      if(p==="flee"){
+        const run=Math.max(0,g.age-.35);
+        boss.rotation.y+=1.91*clamp(g.age/.48,0,1);
+        boss.position.x+=run*7.4;
+        boss.position.z-=run*2.1;
+        boss.position.y+=Math.sin(clamp((run-.29)/1.5,0,1)*pi)*2.3;
+      }
+      boss.rotation.y+=g.attack==="tail"&&attack?lunge*.37:0;
+      dragon.play(clip,clip==="Run"?.57:clip==="Hit"?.54:attack?g.duration:2.22,clip==="Idle"||clip==="Run");
+    }
     else if(g.level===4){
       const cast=p==="fight"&&g.attack!=="rest";
       const dive=cast&&g.attack==="bomb";
@@ -449,7 +496,7 @@ export function sceneFor(
         boss.scale.setScalar(1.27 * clamp((2.6 - g.age) / 1.35, 0, 1));
       } else boss.scale.setScalar(1.27);
       const action = {
-        arrows:"Punch",charge:"Punch", fire: "Throw a Rock",
+        gale:"Punch",arrows:"Punch",charge:"Punch", fire: "Throw a Rock",
         tail: "Stomp",
         bite: "Punch",
         bomb: "Ground Slam",
@@ -519,7 +566,7 @@ export function sceneFor(
       dragon.play("Fly");
     } else if (p === "fight" && g.attack !== "rest") {
       const clip = {
-        arrows:"Bite",charge:"Bite", tail: "Tail Swipe",
+        gale:"Bite",arrows:"Bite",charge:"Bite", tail: "Tail Swipe",
         bite: "Bite",
         fire: "Spit Poison",
         bomb: "Poison From the Air",
@@ -536,18 +583,19 @@ export function sceneFor(
     if (!lake && p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
     if (boss.visible) dragon.step(p === "stagger" ? dt * 0.44 : dt);
     if(kit&&boss.visible)kit.wings(g);
-    beast.position.set(g.bx, 0.025, kit?boss.position.z+.39:g.bz);
+    beast.position.set(g.bx, 0.025, g.level===6?boss.position.z:kit?boss.position.z+.39:g.bz);
+    if(g.level===6){beast.position.x=boss.position.x;beast.scale.set(5.4,4.4,1);beast.material.opacity=.68*clamp(1-boss.position.y*.43,0,1);}
     if(kit){
       beast.scale.set(6.6,4.47,1);
       beast.material.opacity=.97*clamp(1-boss.position.y*.43,0,1);
     }
-    blue.visible = !kit&&p === "fight" && g.attack !== "rest";
+    blue.visible = g.level!==6&&!kit&&p === "fight" && g.attack !== "rest";
     blue.position.set(g.bx, 1.9, g.bz + 0.97);
     blue.material.opacity = 0.32;
     const open = (p === "fight" && (g.attack === "rest" || g.counter > 0)) || p === "finish";
     gold.visible = (open&&!kit) || p === "cache";
     gold.material.opacity = 0.72 + Math.sin(t * 8) * 0.21;
-    gold.position.set(g.bx, 2.1, g.bz + 1.18);
+    gold.position.set(g.bx, 2.1, g.level===6?boss.position.z+1.42:g.bz + 1.18);
     fx.cut.visible = player.visible && g.move === "slash";
     if (fx.cut.visible) {
       const angle = frame.yaw + g.angle + (g.position - 0.43) * 3;
@@ -656,11 +704,11 @@ export function sceneFor(
       fx.beam.material.opacity = g.battle ? 0.27 : 0.38;
     }
     const focus = p === "fight" && g.attack !== "rest" && g.beat <= g.warn;
-    const area = g.attack==="arrows"||g.attack==="charge"||g.attack === "bomb" || g.attack === "fire";
+    const area = g.attack==="gale"||g.attack==="arrows"||g.attack==="charge"||g.attack === "bomb" || g.attack === "fire";
     fx.mark.visible = fx.fill.visible = focus;
     fx.warning.visible = focus;
     if (focus) {
-      const r = area ? (g.attack==="arrows"?1.49:g.attack==="charge"?1.42:g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
+      const r = area ? (g.attack==="gale"?1.62:g.attack==="arrows"?1.49:g.attack==="charge"?1.42:g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
       fx.mark.position.set(area ? g.aimX : g.bx, 0.05, area ? g.aimZ : g.bz);
       fx.mark.scale.setScalar(r);
       fx.fill.position.copy(fx.mark.position);
@@ -670,7 +718,7 @@ export function sceneFor(
       fx.warning.scale.setScalar(r * (1 - g.beat / g.warn));
       fx.warning.material.opacity = 0.75;
     }
-    fx.missile.visible = fx.core.visible = g.level !== 3 && g.level!==5 && focus && area && (!lake || g.attack === "bomb");
+    fx.missile.visible = fx.core.visible = g.level !== 3 && g.level!==5 && focus && area && (!lake || g.attack === "bomb"||g.level===6&&g.attack==="fire");
     if (fx.missile.visible) {
       const a = clamp((g.beat / g.warn - 0.48) / 0.52, 0, 1);
       const bomb = g.attack === "bomb";
@@ -709,7 +757,7 @@ export function sceneFor(
       const supply = v.marks.find(
         (m) =>
           !m.done &&
-          (breakable(m) || ((g.harbor?.tower||g.harbor?.pass) && "JUNLY".includes(m.kind))) &&
+          (breakable(m) || ((g.harbor?.tower||g.harbor?.pass) && "JUNLYKZ".includes(m.kind))) &&
           Math.hypot(v.x - m.x, v.z - m.z) < 12 &&
           ray.ray.distanceToPoint(new T.Vector3(m.x, breakable(m)?.65:1.21, m.z)) < (breakable(m)?.8:1.07) &&
           v.visible(m),

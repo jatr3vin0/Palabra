@@ -1,3 +1,4 @@
+import { hillPlan, ascent, hillFriends, spin, windHint } from "./hill";
 import { chooseHour,clockCalls,deliveryLine,lines } from "./directions";
 import { passPlan, region, friends, sisters, beam, pushCrate, pushHint } from "./pass";
 import { story } from "./stories";
@@ -211,7 +212,7 @@ export class Harbor extends Vault {
   mask=0;
   extra=false;
   stone: number;
-  device: "bells" | "water" | "stone" | "steps" | "clock" | "lights" | "cargo" | "ray" | "visit" | null = null;
+  device: "bells" | "water" | "stone" | "steps" | "clock" | "lights" | "cargo" | "ray" | "wind" | "cloud" | "visit" | null = null;
   sequence = mix([0, 1, 2]);
   notes = 0;
   hinted = -1;
@@ -225,12 +226,14 @@ export class Harbor extends Vault {
     readonly canyon = false,
     readonly tower = false,
     readonly pass=false,
+    readonly hill=false,
   ) {
-    super(1, false, flip, pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan());
+    super(1, false, flip, hill?hillPlan():pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan(),hill?11:10);
     if(pass)this.tour=valleyRoutes[Number(flip)];
     if(tower)this.targetHour=previousHour=chooseHour(previousHour);
     [this.hour,this.quarter]=clockStart(flip,this.targetHour);
     this.mask=flip?7:3;
+    if(hill){this.tour=ascent;this.mask=flip?198:107;}
     this.stone = pass?(flip?24:0): flip ? reflect(0) : 0;
     this.pieces = layouts[+flip].map((m, i) => {
       for (let t = 0; t < 1 + (i % 3); t++) m = turnPipe(m);
@@ -240,15 +243,17 @@ export class Harbor extends Vault {
   get shortcut() {
     return this.canyon && this.marks.some((m) => m.kind === "C" && m.z === 16 * tile && m.done);
   }
+  get feathers(){return this.marks.filter(m=>m.kind==="Z"&&m.done).length;}
   get chimes() {
     return this.marks.filter(m=>m.kind==="J"&&m.done).length;
   }
   opened(row:number){
     return this.marks.some(m=>m.kind==="J" && m.done && (this.pass?region(m.z)===region(row*tile):districtFor(Math.round(m.z/tile))===districtFor(row)));
   }
-  get talking(){return (this.tower||this.pass) && neighbor(this.objective);}
-  get speaker(){return (this.pass?friends:sisters)[Math.floor(this.stage/3)];}
+  get talking(){return this.hill&&this.objective==="K" || (this.tower||this.pass) && neighbor(this.objective);}
+  get speaker(){return (this.hill?hillFriends:this.pass?friends:sisters)[Math.floor(this.stage/3)];}
   get intro(){
+    if(this.hill)return [story.evangelista,story.interprete,story.discrecion,this.extra?story.dear:story.watch][Math.floor(this.stage/3)];
     return (this.pass?[story.fiel,story.interprete,story.watch]:[story.discrecion,story.prudencia,story.caridad])[Math.floor(this.stage/3)];
   }
   get saying(){
@@ -257,6 +262,13 @@ export class Harbor extends Vault {
   }
   private get host(){return region(this.pending?.z??this.z)}
   locationName(k: string) {
+    if(this.hill){
+      if(k==="K")return T.help;
+      if(k==="Z")return T.secret;
+      if(k==="J"||k==="Q")return H.mill;
+      if(k==="A")return T.water;
+      if(k==="I")return S.bridge;
+    }
     if(this.pass){
       if(neighbor(k)||k==="Y")return T.help;
       if(k==="J")return story.wall;
@@ -285,13 +297,13 @@ export class Harbor extends Vault {
     const mark=this.marks.find(m=>m.kind===k)!;
     const passage="AQI".includes(k);
     const icon= k==="O"?"key":k==="D"?"exit":this.talking?"talk":
-      !passage?"chest":this.pass?(k==="A"?"bridge":k==="Q"?"plate":"mirror"):
+      !passage?"chest":this.hill?(k==="A"?"water":k==="Q"?"mill":"bridge"):this.pass?(k==="A"?"bridge":k==="Q"?"plate":"mirror"):
       this.tower?(k==="A"?"water":k==="Q"?"clock":"star"):
       this.canyon?(k==="A"?"mountain":k==="Q"?"diamond":"bridge"):
       k==="A"?"mill":k==="Q"?"bell":"water";
     const prize=k==="O"?"key":k==="D"?"scroll":passage?(this.stage===2?"passage":"puzzle"):
       this.needsCargo?"token":"word";
-    const label=passage ? deliveryLine(this.pass?5:this.tower?4:this.canyon?3:2,k,this.carriedWord)
+    const label=passage ? deliveryLine(this.hill?6:this.pass?5:this.tower?4:this.canyon?3:2,k,this.carriedWord)
       : k==="O"?lines.key:k==="D"?lines.gate:this.locationName(k);
     return {mark,icon,prize,label} as const;
   }
@@ -323,6 +335,11 @@ export class Harbor extends Vault {
         const visitor=this.marks.filter(m=>m.kind==="Y"&&!m.done&&this.reachable(m.index))
           .sort((a,b)=>this.path(a).length-this.path(b).length)[0];
         if(visitor)items.push(visitor);
+        if(this.hill){
+          const plume=this.marks.filter(m=>m.kind==="Z"&&!m.done&&this.bellKnown(m.z/tile)&&this.reachable(m.index))
+            .sort((a,b)=>this.path(a).length-this.path(b).length)[0];
+          if(plume)items.push(plume);
+        }
       }
     }
     return items;
@@ -353,7 +370,7 @@ export class Harbor extends Vault {
     return first ?? goal;
   }
   get hasKey() {
-    return this.stage >= 10;
+    return this.stage >= this.need;
   }
   get doorReady() {
     return this.hasKey && Math.hypot(this.exit.x - this.x, this.exit.z - this.z) < 2.87;
@@ -379,6 +396,7 @@ export class Harbor extends Vault {
   }
   private get requestHere() {
     const k = this.close?.kind;
+    if(this.hill&&(k==="K"||k==="Z"))return this.locationName(k);
     if(this.pass&&k&&(k==="J"||k==="Y"||neighbor(k)))return this.locationName(k);
     if(this.tower&&k==="J")return T.bell;
     if(this.talking && k===this.objective)return k==="U"?T.greet:k==="N"?T.hello:T.night;
@@ -420,17 +438,18 @@ export class Harbor extends Vault {
     const goal = this.marks.find((m) => m.kind === this.objective);
     const reach = this.talking && !this.target.length ? 4.1 : 3.18;
     const selected = this.picked;
-    if(selected && "HVCJY".includes(selected.kind) && !selected.done &&
+    if(selected && "HVCJYZ".includes(selected.kind) && !selected.done &&
        Math.hypot(this.x-selected.x,this.z-selected.z)<3.18 && this.visible(selected))return selected;
     if (goal && !goal.done && Math.hypot(goal.x - this.x, goal.z - this.z) < reach && this.visible(goal))
       return goal;
     const item = super.close;
-    return item && "HVCJY".includes(item.kind) ? item : undefined;
+    return item && "HVCJYZ".includes(item.kind) ? item : undefined;
   }
   get indexInPack() {
     return [0, 4, 5, 1, 6, 7, 2, 8, 9, 3][itinerary.indexOf(this.objective)] ?? 3;
   }
   board(p: Lesson) {
+    if(this.hill&&this.stage===9)return p.tasks[this.extra?7:6];
     if(this.pass&&this.stage===9&&this.extra)return p.tasks[6];
     return this.indexInPack < 4 ? p.rounds[this.indexInPack] : p.tasks[this.indexInPack - 4];
   }
@@ -439,6 +458,13 @@ export class Harbor extends Vault {
   }
   act(g: Game) {
     const m = this.close;
+    if(this.hill&&!this.foe&&m?.kind==="Z"){
+      if(this.cooldown>0||this.reveal)return;
+      m.done=true;this.target=[];this.picked=undefined;this.cooldown=1.12;
+      g.feathers=this.feathers;g.heal();g.cue(story.reinforce);
+      g.burst={x:m.x,y:1.38,z:m.z,color:0xffdf58,wood:false};
+      g.audio.fx("sparkle",1,2*g.feathers);g.changed++;return;
+    }
     if(this.pass&&!this.foe&&m?.kind==="Y"){
       if(this.cooldown>0||this.reveal)return;
       this.pending=m;this.target=[];this.picked=undefined;this.device="visit";this.hinted=-1;
@@ -474,12 +500,12 @@ export class Harbor extends Vault {
     this.target = [];
     this.picked = undefined;
     this.pending = m;
-    g.ask(isChest(m.kind) ? "fetch" : "riddle");
+    g.ask(isChest(m.kind)||m.kind==="K" ? "fetch" : "riddle");
   }
   accept(g: Game) {
     if(this.pass&&this.stage===9&&!this.extra){this.extra=true;g.ask("fetch");return;}
     if (this.stage === 5 || this.stage === 8) {
-      this.device = this.pass?(this.stage===5?"cargo":"ray"):this.tower ? (this.stage===5?"clock":"lights") : this.canyon ? (this.stage === 5 ? "stone" : "steps") : this.stage === 5 ? "bells" : "water";
+      this.device = this.hill?(this.stage===5?"wind":"cloud"):this.pass?(this.stage===5?"cargo":"ray"):this.tower ? (this.stage===5?"clock":"lights") : this.canyon ? (this.stage === 5 ? "stone" : "steps") : this.stage === 5 ? "bells" : "water";
       this.hinted = -1;
       g.beginDevice();
       this.replay(g);
@@ -508,7 +534,7 @@ export class Harbor extends Vault {
       color: 0xffc956,
       wood: isChest(m.kind) && !((this.tower||this.pass) && neighbor(m.kind)),
     };
-    if((this.tower||this.pass) && neighbor(m.kind)){
+    if(this.hill&&m.kind==="K"||(this.tower||this.pass) && neighbor(m.kind)){
       this.cooldown=1.42;
       g.cue(T.thanks);
       g.audio.fx("bell",.7,this.stage);
@@ -527,7 +553,9 @@ export class Harbor extends Vault {
     g.changed++;
   }
   replay(g: Game) {
-    if(this.pass)g.audio.say(this.saying);
+    if(this.device==="wind")g.audio.say(lines.turn);
+    else if(this.device==="cloud")g.audio.say(S.listen,false,this.stepBoard(g).word.es);
+    else if(this.pass)g.audio.say(this.saying);
     else if(this.device==="clock") g.audio.say(this.clockLine);
     else if(this.device==="lights")g.audio.say(S.listen,false,...this.sequence.slice(this.notes).map(i=>lanternWords(g.pack)[i].es));
     else if (this.device === "stone") g.audio.say(S.roll);
@@ -543,6 +571,7 @@ export class Harbor extends Vault {
     return steppingWord(g.pack, this.sequence[this.notes]);
   }
   get advice() {
+    if(this.device==="wind")return windHint(this.mask);
     if(this.device==="visit")return this.host===1?1:0;
     if(this.device==="cargo")return pushHint(this.stone);
     if(this.device==="ray")return beam(this.mask).hint;
@@ -607,6 +636,17 @@ export class Harbor extends Vault {
     const bell = this.device === "bells";
     if (n === "replay") {
       this.replay(g);
+      return;
+    }
+    if(this.device==="cloud")return this.sunMove(g,n);
+    if(this.device==="wind"){
+      if(n==="hint"){this.hinted=this.advice;g.changed++;this.replay(g);return;}
+      if(!Number.isInteger(n)||n<0||n>3)return;
+      this.hinted=-1;g.lock=.21;g.changed++;
+      const before=this.advice;
+      this.mask=spin(this.mask,n);
+      g.audio.fx(before!==this.advice?"bell":"chain",.75,n*2);
+      if(this.advice<0){this.device=null;g.endDevice();this.completeStep(g);}
       return;
     }
     if(this.pass){

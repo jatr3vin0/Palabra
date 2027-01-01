@@ -191,7 +191,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       [
         ...Object.values(line),
         ...(level >= 3 ? Object.values(sunLines) : []),
-        ...(level===5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
+        ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
         ...(level >= 4 ? Object.values(townLines) : []),
         ...(level >= 2
           ? [...Object.values(harborLines), ...boards.flatMap((b) => b.choices.map((w) => w.es))]
@@ -231,7 +231,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    level===6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
@@ -246,7 +246,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const scripture = withBlank(reading, solution);
 
   const deliveries = camps.length - 1;
-  const count = camps.length + deliveries * 2 + Number(level === 5);
+  const count = camps.length + deliveries * 2 + Math.max(0,level-4);
   const goods =
     /^(?:(?:el|la) )?(?:pan|queso|leche|sal|huevo|miel|uva|agua|fruta|plátano|manzana|naranja|limón|tomate|cebolla|zanahoria|pera|pescado|galleta|pastel|taza|botella|corona|olla|cesta|campana|moneda|cinturón|hielo|flor|bota|piedra|libro|plato|cuchara|reloj|sombrero|espada|escudo|casco|zapato|vaso|lápiz|pelota|vela|lámpara|caja|bolsa|anillo|cuerda|cuchillo|tesoro|martillo|panecillo)$/i;
   // Reserve the first crate for the scroll when it needs introducing.
@@ -296,7 +296,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
     throw Error("ambiguous pictures");
   };
   const rounds = [...hunts.map((w) => board(w, false)), ...door.map((w) => board(w, true))];
-  if(level === 5) errands.push(words[count-deliveries-1]);
+  if(level >= 5) errands.push(...words.slice(camps.length+deliveries));
   const tasks = errands.map((w) => board(w, false));
   const pictures = board(solution, true).choices;
   // When neither verse fits this profile, require a separate learned

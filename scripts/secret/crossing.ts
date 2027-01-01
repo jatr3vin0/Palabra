@@ -746,7 +746,7 @@ function playDuel(gear: number, listen: boolean,lesson=pack) {
       if (player.beat < lastBeat) handled = false;
       lastBeat = player.beat;
       const respond = listen && player.attack !== "rest" && player.counter <= 0;
-      player.guard = respond && player.attack === "fire" && player.beat > 0.75;
+      player.guard = respond && (player.attack === "fire" || player.attack === "gale") && player.beat > 0.75;
       if (respond && !handled && player.beat > 0.84) {
         handled = true;
         if (player.attack === "tail") player.evade("up");
@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2300,3 +2300,100 @@ check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane
 }
 check(readFileSync("src/quest/secret/Crossing.css","utf8").includes(".sw-foe-life{top:66vh"),"portrait life meter stays below the enemy's face on compact phones");
 check(portArt.includes("v.talking && v.close === mark"),"the gold route marker clears the pilgrim's head when talking is in reach");
+
+import {hillPlan,windHint,spin} from "../../src/quest/secret/hill";
+const hillPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",6),audio:pack.audio});
+const trails=hillPlan().join("");
+check(trails.replace(/[^MGBX]/g,"").length===18&&trails.replace(/[^HV]/g,"").length>=17,"hill supplies cover eighteen encounters");
+check(Array.from({length:256},(_,i)=>i).every(mask=>{
+ for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
+ return windHint(mask)===-1;
+}),"every setting has a way to carry the wind to the flag");
+check(screen.includes("g.level < 6 &&")&&screen.includes('g.level<6'),"the fifth door offers a tap or Enter to reach the hill");
+for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
+ const detours=dt===1/60;
+ const tag="ascent "+flip+" dt "+dt;
+ const p=hillPack(),g=new Game(p,{hero:"girl",gear:()=>0}),v=new Harbor(flip,false,false,true,true);
+ g.vault=v;g.phase="vault";g.round=1;
+ const got=new Set<string>(),seen=new Set<string>(),fights=new Set<number>();
+ let saved=true,locked=true;
+ for(const [n,k] of [[2,"N"],[5,"L"],[8,"O"]] as const){v.count=n;locked &&= !v.path(v.marks.find(m=>m.kind===k)!).length}
+ v.count=0;
+ check(locked,tag+" no back door around gate words");
+ for(let frame=0;frame<60*650&&g.vault;frame++){
+  if(v.device&&g.lock<=0&&g.age>.32){
+    seen.add(v.device);
+    v.operate(g,"hint");
+    const copy=new Game(p,g.outfit);
+    reopen(bookmark(g),6)?.resume(copy);
+    saved &&= copy.harbor?.device===v.device&&copy.harbor.mask===v.mask&&copy.harbor.stone===v.stone&&copy.harbor.hinted===v.hinted&&copy.feathers===g.feathers;
+    v.operate(g,v.hinted);
+  }else if(g.puzzle){
+    if(g.choosing){got.add(g.clue.word.id);g.choose(g.options.indexOf(g.clue.word));}
+  }else if(v.foe){
+    fights.add(v.foe.index);
+    g.guard=v.enemyTime>1.12&&!v.hit;
+    if(!g.guard&&frame%8===0)g.strike();
+  }else if(!v.device&&!v.reveal&&!v.exitTime){
+    g.guard=false;
+    const target=(detours?v.waypoints.find(m=>"JYZ".includes(m.kind)):undefined)??v.destinations[0];
+    if(v.close===target&&v.cooldown<=0)g.strike();
+    else if(!v.target.length&&v.close!==target&&!v.travel(target))break;
+  }
+  g.tick(dt);
+ }
+ if(g.vault)console.log("stalled",v.x,v.z,v.close?.kind,v.target.length,v.picked?.kind,v.objective,v.foe?.kind);
+ check(saved&&seen.size===(detours?3:2),tag+" both mechanisms and any side stories resume on the exact hint");
+ check(!g.vault&&String(g.phase)==="cache"&&fights.size>=(detours?14:8)&&v.stage===11,tag+" on foot to scroll via "+fights.size+" fights, reached "+v.objective);
+ if(detours)check(g.feathers===3&&g.chimes===3&&g.blessing&&v.marks.filter(m=>m.kind==="Y"&&m.done).length===3,tag+" nine secrets can all be visited");
+ check(got.size===12&&p.rounds.slice(4).every(r=>got.has(r.word.id)),tag+" fresh player practices all twelve before the door");
+}
+
+const summit=playDuel(0,true,hillPack());
+check(summit.dragon===0&&summit.cycle>=2,"the chimera yields to a staff and timely responses without any feather");
+check(playDuel(8,false,hillPack()).dragon===100,"swinging through the wind is not enough");
+for(const n of [0,1,2,3]){
+ const g=afterScroll(0,hillPack());
+ g.feathers=n;for(let i=0;i<180&&g.phase==="arrive";i++)g.tick(1/60);
+ const hp=g.hp;
+ for(let j=0;j<142;j++){g.guard=g.beat>.78;g.tick(1/60)}
+ check(g.attack==="gale"&&g.hp===hp&&g.dragon===96-4*n,"returned wind under a shield with "+n+" feathers costs "+(4+4*n)+" health");
+}
+const gardens=readFileSync("src/quest/secret/hillView.ts","utf8");
+check(!gardens.includes('getObjectByName("Head")?.add(cap)')&&gardens.includes('actor.body.traverse'),"no oversized prop can cover the eyes during conversations");
+check(gardens.includes("planter(edge")&&gardens.includes("planter(b"),"trees have an island under their trunks at the portal and in town");
+check(readFileSync("src/quest/secret/scene.ts","utf8").includes("chimeraFrame")&&
+  [0,1].every(portrait=>{const angle=Math.atan((3.7-1.57)/3.85)-.15;return angle<(69+portrait*14)*Math.PI/360*.7}),
+  "reserve space for the chimera's face underneath the nameplate during a rush");
+const hillLayout=readFileSync("src/quest/secret/Crossing.css","utf8");
+check(hillLayout.includes("var(--chart) * 26 / 21")&&hillLayout.includes("var(--badge-room)"),"the compass clears both a tall district map and its prize strip");
+check(readFileSync("src/quest/secret/scene.ts","utf8").includes("pitch-=chimeraFrame.lift"),"lift the battle view for the lion's raised head under the crown");
+for(const flip of [false,true]){
+ const g=new Game(hillPack(),{hero:"girl",gear:()=>0});
+ const v=new Harbor(flip,false,false,true,true);
+ g.phase="vault";g.vault=v;
+ const w=v.mission.mark;
+ for(let i=0;i<125&&!v.close;i++){
+   if(i%9===0)v.travel(w);
+   g.tick(.061);
+ }
+ check(v.close===w,"repeated compass taps still reach the first coffer in under eight seconds "+flip);
+}
+check(screen.includes("v.width/v.map.length")&&hillLayout.includes("var(--plan-ratio)"),"size opened maps by their real row and column counts in both orientations");
+check(gardens.includes("rotor.rotation.y")&&gardens.includes("rotor.position.z"),"mill blades face the walker from either entrance");
+check(screen.includes("g.actionIcon")&&screen.includes("g.harbor?.hill&&g.harbor.close"),"the cue for an optional mill or feather matches its action button");
+check(readFileSync("src/quest/secret/arms.ts","utf8").includes("g.level>=5&&g.battle"),"later guardians retain the clear resting pose with a staff as well as a sword");
+
+for(const flip of [true,false]){
+  const v=new Harbor(flip,false,false,true,true),g=new Game(hillPack(),{hero:"boy",gear:()=>0});
+  g.vault=v;g.phase="vault";v.count=11;
+  const items=v.marks.filter(m=>"HV".includes(m.kind));
+  check(items.length>=17 && items.every(m=>{
+    const path=v.path(m);if(!path.length)return false;
+    g.hp=1;v.x=m.x;v.z=m.z+1.3;v.yaw=0;v.cooldown=0;v.picked=m;
+    v.act(g);
+    return m.done&&g.hp===2;
+  }),"every vase and crate has a reachable heart on the hill "+flip);
+}
+check(readFileSync("src/quest/QuestApp.tsx","utf8").includes("Chimera"),"the level six model has a settings credit");
+check(!readFileSync("src/quest/secret/scene.ts","utf8").includes('p==="flee"?"Death"'),"the chimera escapes the palace after the last blow");

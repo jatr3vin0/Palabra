@@ -849,3 +849,7 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 - Voices: the 2,067 lines of this batch are recorded, checked and installed (24 Dec); the work is committed and on the private link.
 
 **El Camino, checked at `road-game` `1fff1316`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
+
+### Secret World · local level 6
+
+On codex-secret-world the fifth door now offers La cuesta de la Dificultad. The chimera's wind can be sent back with the shield. Three hidden feathers strengthen that response. See [the level plan and audits](SECRET-WORLD-LEVEL-6.md) and [preview notes](SECRET-WORLD.md). The branch remains local. Live map and download integration and real phone performance are separate checks.

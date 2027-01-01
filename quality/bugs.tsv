@@ -271,3 +271,10 @@ B422	secret-guidance	A nearby chest stole the selected shortcut	secret-crossing 
 B423	secret-preview	Test selectors had no family-mode guard	secret-crossing H05	Only mount costume selectors in the explicit preview
 B424	secret-pickup	A held direction could carry the hero through the scroll during narration	secret-crossing H05	Stop at pickup while the sentence finishes
 B425	secret-faces	Portrait meter or route diamond touched a face or crown	secret-crossing H05	Lower portrait monster health and keep the floor ring at close range
+B426	secret-hill	Breakables blocked the only guided route to a visitor and the palace coffer	secret-crossing H05	Keep supplies in bays and exercise both mirrored routes with and without detours
+B427	secret-gardens	A hat obscured several faces and portal trees lacked ground	secret-crossing H05	Replace the head mesh with a badge and give every tree a planter
+B428	secret-lion	The chimera face was hidden behind its meter and the staff	secret-crossing H05	Bound its approach and lift the camera while keeping the idle weapon aside
+B429	secret-compass	Repeated taps sent the player back to the center of the previous tile	secret-crossing H05	Preserve the current path for repeated taps on its destination
+B430	secret-chart	An expanded tall map cropped its ends and the compact map prize counter covered the compass	secret-crossing H05	Use the actual map proportions and allow room for prizes
+B431	secret-mill	The player could reach a mill from behind without seeing any blades and see the wrong icon	secret-crossing H05	Face the sails toward the approach and share the action icon with the cue
+B432	secret-escape	The chimera fell instead of retreating and its name was missing from credits	secret-crossing H05	Use a running leap and add the model to settings

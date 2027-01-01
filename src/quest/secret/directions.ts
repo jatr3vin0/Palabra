@@ -102,7 +102,8 @@ export function deliveryLine(chapter:number, mark:string, card:string) {
     [lines.drop0,lines.drop1,lines.drop2],
     [lines.drop3,lines.drop4,lines.drop5],
     [lines.drop2,lines.drop6,lines.drop7],
-    [lines.drop5,lines.drop8,lines.drop9]
+    [lines.drop5,lines.drop8,lines.drop9],
+    [lines.drop2,lines.drop0,lines.drop5]
   ];
   return destinations[chapter-2]["AQI".indexOf(mark)];
 }

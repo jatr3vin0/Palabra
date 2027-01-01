@@ -300,7 +300,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
       grip.position.y-=.057*clearCenter;
       grip.rotation.z-=(.34+.10*v)*clearCenter;
     }
-    if(g.level===5&&g.battle){
+    if(g.level>=5&&g.battle){
       const clearFace=(1-slash)*(1-up);
       grip.position.x+=.026*clearFace;
       grip.position.y-=.028*clearFace;

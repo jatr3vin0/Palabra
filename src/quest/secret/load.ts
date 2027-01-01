@@ -9,6 +9,7 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
+import chimera from "../../../src-art/secret/ready/villains/chimera.glb?url";
 import lord from "../../../src-art/secret/ready/villains/dragon.glb?url";
 import gargoyle from "../../../src-art/secret/ready/villains/stone-gargoyle.glb?url";
 import spider from "../../../src-art/secret/ready/villains/giant-spider.glb?url";
@@ -45,14 +46,14 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
+      get(level===6?chimera:level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
       level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
       terrain("/secret/relief-98728ebf.jpg"),
       surface("/secret/rock-ea21137a.jpg"),
       terrain("/secret/earth-2c176cd4.jpg"),
-      terrain("/hero/bg/night.webp"),
+      level===6?surface("/secret/peaks-fc996f8d.jpg"):terrain("/hero/bg/night.webp"),
       get(goblin),
       get(bat),
       get(slime),

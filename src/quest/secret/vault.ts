@@ -210,11 +210,12 @@ export class Vault {
     red = false,
     readonly flip = false,
     layout?: string[],
+    required = 10,
   ) {
     this.level = level;
     if (!layout && (level === 2 || level === 3)) this.seal = new Seal(level === 3, flip, red);
     this.want = red ? "R" : "K";
-    this.need = layout ? 10 : level === 1 ? 1 : 3;
+    this.need = layout ? required : level === 1 ? 1 : 3;
     this.map = (layout ?? plans[level - 1]).map((s) => (flip ? [...s].reverse().join("") : s));
     this.width = this.map[0].length;
     this.cells = this.width * this.map.length;
@@ -300,6 +301,10 @@ export class Vault {
   }
   travel(to: Point) {
     if (this.foe) return false;
+    // Re-planning every time the same pin is tapped sends a walker who is
+    // halfway out of a cell back to its center. A new destination still wins.
+    if(this.target.length && this.picked && !this.picked.done &&
+       this.picked.index===this.index(to.x,to.z))return true;
     const steps = this.path(to);
     if (!steps.length) return false;
     if (steps.length > 1 && (this.asleep > 0 || dist(this, steps[0]) < 0.62)) steps.shift();

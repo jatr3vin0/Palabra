@@ -3,6 +3,7 @@ import { towerView } from "./towerView";
 import type { Art } from "./load";
 import { neighbor } from "./tower";
 import { canyonView } from "./canyonView";
+import {hillView} from "./hillView";
 import * as T from "three";
 import type { Game } from "./game";
 import { Batch, painted, pi, tau, rng, glow, clamp } from "./valley";
@@ -867,10 +868,10 @@ function seascape(scene: T.Scene, g: Game) {
 
 // Shared pickups, heading and navigation marks follow each chapter's actual grid.
 export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
-  const land = g.level===5?passView(scene,soft,g,art):g.level===4?towerView(scene,soft,g,art):g.level === 3 ? canyonView(scene, soft, g, art.rock) : seascape(scene, g);
+  const land = g.level===6?hillView(scene,soft,g,art):g.level===5?passView(scene,soft,g,art):g.level===4?towerView(scene,soft,g,art):g.level === 3 ? canyonView(scene, soft, g, art.rock) : seascape(scene, g);
   const p = new T.Matrix4();
   const group = new T.Group(),
-    model = new Harbor(false, g.level === 3, g.level===4,g.level===5);
+    model = new Harbor(false, g.level === 3, g.level===4,g.level>=5,g.level===6);
   const props = model.marks.map((m) => {
     if(g.level>=4 && neighbor(m.kind))return;
     if (!isChest(m.kind) && !"CFHVD".includes(m.kind)) return;
