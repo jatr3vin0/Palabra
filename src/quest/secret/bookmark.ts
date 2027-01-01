@@ -104,6 +104,7 @@ function snapshot(g: Game) {
       found: [...v.found],
       visited: [...v.visited],
       foe: v.foe && v.marks.indexOf(v.foe),
+      clash: v.foe && { x: v.foe.x, z: v.foe.z, blocked: v.blocked, riposte: v.riposte },
       pending: v.pending && v.marks.indexOf(v.pending),
       seal: v.seal?.state,
       sealHelp: v.seal?.hinted,
@@ -214,7 +215,20 @@ export function reopen(raw: string | null, chapter = 1) {
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
       if (!v.floor(d.x, d.z)) return;
-      if (r.foe !== undefined) v.foe = v.marks[r.foe];
+      if (r.foe !== undefined) {
+        v.foe = v.marks[r.foe];
+        if (!v.foe || !"BGMF".includes(v.foe.kind)) return;
+        // Older bookmarks kept only the enemy index. The new fields are
+        // optional so those runs still load at the original encounter.
+        if (r.clash) {
+          const { x, z, blocked, riposte } = r.clash;
+          if (!v.floor(x, z) || !Number.isFinite(blocked) || typeof riposte !== "boolean") return;
+          v.foe.x = x;
+          v.foe.z = z;
+          v.blocked = Math.min(2.14, Math.max(0, blocked));
+          v.riposte = riposte;
+        }
+      }
       if (r.pending !== undefined) v.pending = v.marks[r.pending];
       if ((s.phase === "device" || s.phase === "fetch" || s.phase === "riddle") && !v.pending) return;
       if (s.phase === "seal" && !v.seal) return;

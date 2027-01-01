@@ -216,3 +216,5 @@ B367	secret-step	Automatic height left three picture buttons empty on the canyon
 B368	secret-span	A lintel obscured the moving bridge and coincident stone faces shimmered	secret-crossing H05	Look from beyond the arch and recess the base of the slab
 B369	secret-correction	Wrong bridge and bell choices repeated sound without teaching the matching picture	secret-crossing	Indicate the picture and count the retry as assisted
 B370	secret-replay	A later stepping stone said something different from the visible replay instruction	secret-crossing	Use the same call for each new step and replay
+B371	secret-guard	Continuing after a shield block moved the enemy back and removed the counter	secret-crossing	Store the active enemy and its remaining opening in all three chapters
+B372	secret-guide	Returning players were told to open an absent chest	secret-crossing	Give map directions until the next chest is within reach

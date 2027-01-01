@@ -1765,3 +1765,23 @@ for (const canyon of [false,true]) {
   v.replay(g);
   check(next===calls.at(-1)?.join("|")&&next===sunLines.listen+"|"+v.stepBoard(g).word.es,"the next stepping word, visible prompt and voice replay use exactly the same call");
 }
+for(const level of [1,2,3]) {
+ const p={...planAdventure(pool(),()=>newCard(),"salmo",level),audio:pack.audio};
+ const g=new Game(p,{hero:"girl",gear:()=>0});
+ const v=level===1?new Vault(1):new Harbor(false,level===3);
+ g.vault=v;g.phase="vault";g.round=1;
+ const m=v.marks.find(m=>m.kind==="G")!;
+ v.x=m.x;v.z=m.z;v.foe=m;v.max=v.life=4;
+ m.x+=.33;v.enemyTime=2.17;g.guard=true;g.tick(.04);g.guard=false;
+ const copy=new Game(p,g.outfit);reopen(bookmark(g),level)?.resume(copy);
+ check(v.blocked>0&&v.riposte&&copy.vault?.riposte===true&&copy.vault.blocked===v.blocked,
+  "keep a successful shield counter after closing chapter "+level);
+ check(copy.vault?.foe?.x===m.x,"an approaching guard resumes at the same spot in chapter "+level);
+}
+for(const canyon of [true,false]) {
+  const v=new Harbor(false,canyon);
+  v.clock=8;v.count=1;
+  check(v.request===prompts.chest && v.goal===prompts.chest,"after a chest or a wake-up, tell how to find the next one, canyon "+canyon);
+  const m=v.destinations[0];v.x=m.x;v.z=m.z;
+  check(v.request===L.treasure,"only call for opening a chest when in reach, canyon "+canyon);
+}

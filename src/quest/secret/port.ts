@@ -274,7 +274,9 @@ export class Harbor extends Vault {
     return itinerary[this.stage] ?? "D";
   }
   get goal() {
-    return this.close ? this.requestHere : this.locationName(this.objective);
+    if (this.close) return this.requestHere;
+    if (isChest(this.objective) && this.objective !== "O") return P.chest;
+    return this.locationName(this.objective);
   }
   private get requestHere() {
     const k = this.close?.kind;
@@ -285,7 +287,7 @@ export class Harbor extends Vault {
     if (this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
     if (this.close) return this.requestHere;
     if (this.target.length) return this.stage === 3 ? H.cross : L.follow;
-    return this.locationName(this.objective);
+    return this.goal;
   }
   highlight(k: string) {
     return k === this.objective;
