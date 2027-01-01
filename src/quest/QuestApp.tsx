@@ -78,6 +78,16 @@ import { PathGame } from "./paths/PathGame";
 import { Waiting } from "./Wait";
 import { trimArt } from "./art";
 
+// Album indices are zero-based. Later stars in an old save never bridge a missing win.
+const adventureCount = WORLDS.length * LEVELS_PER_WORLD;
+function firstOpenAdventure(): number {
+  const won = S().lv;
+  for (let i = 0; i < adventureCount - 1; i++) {
+    if (!((won?.[levelKey(Math.floor(i / LEVELS_PER_WORLD), i % LEVELS_PER_WORLD)] ?? 0) > 0)) return i;
+  }
+  return adventureCount - 1;
+}
+
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village" | "palace";
 /** Several recordings, one after the other. */
@@ -403,6 +413,8 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
   /** A game of a stop, at a level. */
   const playAt = useCallback((i: number, game: string, level: number) => {
     const st = STATIONS[i];
+    if (!st || i > route() || !gameOpen(i, game) || !stationGames(st).includes(game) ||
+        !Number.isInteger(level) || level < 1 || level > nextLevel(i, game)) return;
     stopSpeaking(); setStation(null); setBarrier(null); roadRef.current = null; missionRef.current = null; focusRef.current = null;
     levelRef.current = { station: i, game, level };
     setNoNew(reviewOnly(st));
@@ -449,6 +461,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
   /** THE NEXT THING TO DO, from wherever it is offered. */
   const doNext = useCallback((n: Next) => {
     const h = hub.current;
+    if (n.kind === "road" && (n.k < 0 || n.k >= STATION_COUNT - 1 || n.k > route() || !canTravelOn(n.k))) return;
     const start = () => n.kind === "road" ? startRoad(n.k) : playAt(n.i, n.game, n.level);
     stopSpeaking();
     setStation(null); setBarrier(null);
@@ -663,15 +676,16 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
   };
   const chooseLevel = (wi: number, ni: number) => {
     const play = () => {
+      // The spoken name can delay this callback. Recheck the active save at launch.
+      if (wi * LEVELS_PER_WORLD + ni > firstOpenAdventure()) return;
+      levelRef.current = null;
       sel.world = wi; sel.level = ni; levelPicked.current = true;
       setWorldMap(false); setNoNew(false); stopSpeaking(); startGame("aventura");
     };
     if (naming.current) naming.current.play ??= play;
     else play();
   };
-  const levelCount = WORLDS.length * LEVELS_PER_WORLD;
-  let nextAdventureLevel = 0;
-  while (worldMap && nextAdventureLevel < levelCount - 1 && (S().lv?.[levelKey(Math.floor(nextAdventureLevel / LEVELS_PER_WORLD), nextAdventureLevel % LEVELS_PER_WORLD)] ?? 0) > 0) nextAdventureLevel++;
+  const nextAdventureLevel = worldMap ? firstOpenAdventure() : 0;
   useLayoutEffect(() => {
     if (worldMap) box.current?.querySelector("[data-adventure] .pal-next")?.closest("section")?.scrollIntoView({ block: "center" });
   }, [worldMap, wide, nextAdventureLevel]);
@@ -725,7 +739,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
             <div className="touch-pan-y overflow-y-auto px-3 pb-6">
             <div className="mx-auto grid max-w-[680px] gap-3 landscape:grid-cols-2">
               {WORLDS.map((w, wi) => {
-                const prevDone = (wi === 0) || (S().lv?.[levelKey(wi - 1, LEVELS_PER_WORLD - 1)] ?? 0) > 0;
+                const prevDone = wi * LEVELS_PER_WORLD <= nextAdventureLevel;
                 return (
                   <section key={w.id} className={`relative isolate overflow-hidden rounded-3xl border border-white/25 bg-sky-800 p-3 shadow-lg ${prevDone ? "" : "opacity-75"}`}>
                     <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/${w.id}.webp`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
@@ -733,8 +747,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
                     <div className="grid grid-cols-4 gap-2">
                       {Array.from({ length: LEVELS_PER_WORLD }).map((_, ni) => {
                         const st = S().lv?.[levelKey(wi, ni)] ?? 0;
-                        const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
-                        const index = wi * LEVELS_PER_WORLD + ni, next = index === nextAdventureLevel;
+                        const index = wi * LEVELS_PER_WORLD + ni, next = index === nextAdventureLevel, open = index <= nextAdventureLevel;
                         return (
                           <button key={ni} data-adventure-level={index} disabled={!open} className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl font-black shadow active:scale-95 ${next ? "pal-next bg-emerald-700 text-white ring-4 ring-amber-200" : open ? "bg-white text-indigo-950" : "bg-indigo-950/75 text-sky-100"}`} onClick={() => chooseLevel(wi, ni)}>
                             <span className="text-[20px] leading-tight">{wi + 1}-{ni + 1}</span>
@@ -957,8 +970,18 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
               if (road != null && !result.win && S().camp?.k === road && S().camp!.left > 0) {
                 doors.push({ es: "Desde el principio", art: "e-rewind", go: () => startPath(road,false,undefined,currentPack.current,true) });
               }
-              if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
-              if (adv && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length) doors.push({ es: "Mundo siguiente", e: "🌍", go: () => { sel.world++; sel.level = 0; startGame("aventura"); } });
+              if (adv && result.win) {
+                const ahead = sel.world * LEVELS_PER_WORLD + sel.level + 1;
+                const lr = levelRef.current;
+                // Continue a station within its own ten scores. Only the album can continue past them.
+                const station = lr?.game === "aventura" && lr.level < LEVELS ? lr : null;
+                if (station || ahead <= firstOpenAdventure()) {
+                  const go = () => station ? playAt(station.station, station.game, station.level + 1)
+                    : chooseLevel(Math.floor(ahead / LEVELS_PER_WORLD), ahead % LEVELS_PER_WORLD);
+                  doors.push(ahead % LEVELS_PER_WORLD ? { es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go }
+                    : { es: "Mundo siguiente", e: "🌍", go });
+                }
+              }
               const advance = !next && adv ? doors.shift() : undefined;
               const home = result.win && !onRoad && !next && !advance;
               if (adv) doors.push({ es: "Niveles", e: "🗺️", go: () => { levelPicked.current = false; setWorldMap(true); setResult(null); } });
@@ -984,7 +1007,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3 [[data-wide]_&]:grid-cols-4">
                   {suggestions.map((g) => (
-                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-linear-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); setNoNew(false); startGame(g.id); }}>
+                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-linear-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); levelRef.current = null; levelPicked.current = false; setNoNew(false); startGame(g.id); }}>
                       <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={174} e={g.icon} /></div>
                       <Fit text={g.name.es} max={30} min={20} className="mt-2 w-full font-extrabold leading-tight text-indigo-950" />
                       <Gloss en={g.name.en} />
@@ -1066,7 +1089,7 @@ export function QuestApp({ onChosen, onWorld, returnTo }: { onChosen?: () => voi
                       const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
                       const campaign = !shut && !!onWorld && Object.hasOwnProperty.call(campaigns, gid);
                       const mission = campaign ? nextMission(gid as WorldId, S().cleared) : level;
-                      const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
+                      const replay = Array.from({ length: shut ? 0 : level - 1 }, (_, k) => k + 1);
                       return (
                         <div key={gid} className="relative min-w-0 rounded-3xl bg-indigo-50 p-2">
                           <button data-game={gid} data-level={level} data-shut={shut ? "" : undefined} aria-disabled={shut || undefined} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 [[data-wide]_&]:flex-col ${shut ? "bg-slate-300 text-slate-600 grayscale" : `shadow-md active:scale-95 ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`}`} onClick={() => shut ? say(T.greenFirst) : go(gid, level)}>

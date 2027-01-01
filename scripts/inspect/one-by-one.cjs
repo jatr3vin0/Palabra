@@ -13,6 +13,7 @@ const quiet = () => { HTMLMediaElement.prototype.play = function () { setTimeout
   const card = () => p.evaluate(() => { const c = document.querySelector("[data-station-id]"); return c && { id: c.dataset.stationId, games: [...c.querySelectorAll("[data-game]")].map((e) => ({ id: e.dataset.game, shut: "shut" in e.dataset, green: e.classList.contains("pal-next"), level: +e.dataset.level })), road: [...c.querySelectorAll("button")].find((e) => /Camino/.test(e.textContent))?.classList.contains("pal-next"), told: !!c.querySelector("[data-line^='Gana tres juegos']"), lamps: +(c.querySelector("[data-wins]")?.dataset.wins ?? -1) }; });
   if (KIND === "stops") {
     const stops = await p.evaluate(() => __quest.stations.map((s) => s.id));
+    const covered = new Set();
     for (let i = 0; i < stops.length; i++) {
       const last = i === stops.length - 1, why = []; await p.evaluate((i) => { const q = __quest; q.fresh(0); const s = q.save(); Object.assign(s, { route: i, stage: i > 7 ? 1 : 0, basics: 1, stops: {}, cleared: {} }); q.closeAll(); q.setRoute(i); q.hub(); }, i); await wait(120);
       for (let won = 0; won <= 3; won++) {
@@ -29,7 +30,36 @@ const quiet = () => { HTMLMediaElement.prototype.play = function () { setTimeout
         if (btn && !(free && last) && btn.kind !== (free ? "road" : "game")) why.push(`after ${won} won the big button says ${btn.kind}`); if (!btn) why.push("no big button on the map"); void next;
         if (won < 3) await p.evaluate(([id, g]) => { const s = __quest.save(); s.cleared[`${id}|${g}|1`] ??= 1; s.stops[id] = (s.stops[id] ?? 0) + 1; return Object.keys(s.cleared); }, [stops[i], G[won].id]);
       }
+      // An imported save with level 1 and 8, but no 2, must never offer 9 in Otra vez.
+      await p.evaluate(i => {
+        const q = __quest, s = q.save(), id = q.stations[i].id;
+        for (const key of Object.keys(s.cleared)) if (key.startsWith(id + "|") && key.endsWith("|1")) s.cleared[key.slice(0,-1)+"8"] = 3;
+        q.openStation(i);
+      }, i);
+      await p.waitForSelector(`[data-station-id="${stops[i]}"]`);
+      const menus = await p.evaluate(() => [...document.querySelectorAll("[data-station-id] [data-game]")].map(b => ({
+        game: b.dataset.game, level: b.dataset.level, replay: [...b.parentElement.querySelectorAll("details button")].map(r => r.getAttribute("aria-label")),
+      })));
+      for (const m of menus) {
+        covered.add(m.game);
+        if (m.level !== "2" || m.replay.join() !== "Nivel 1") why.push(m.game + " offered " + m.level + " and " + m.replay.join());
+      }
       const w = errs.splice(0); say(!why.length && !w.length, `stop ${i + 1} ${stops[i]}`, [...why, ...w].slice(0, 4).join(" | "));
+    }
+    say(covered.size === 55, "Replay menu checked for every game", covered.size);
+    for (const gap of [0, 3, 4, 17, 30, 31, 32]) {
+      await p.evaluate(gap => {
+        const q = __quest;
+        q.closeAll(); q.hub();
+        q.save().lv = {};
+        for (let i = 0; i < 32; i++) if (i !== gap) q.save().lv[Math.floor(i/4) + "-" + i%4] = 2;
+        q.launch("aventura");
+      }, gap);
+      await p.waitForSelector("[data-adventure-level]");
+      const levels = await p.evaluate(() => [...document.querySelectorAll("[data-adventure-level]:enabled")].map(b => +b.dataset.adventureLevel));
+      say(levels.length === Math.min(32, gap + 1) && levels.every((n,i) => n === i), "Adventure first gap " + gap, levels.join());
+      await p.evaluate(() => __quest.closeAll());
+      await p.waitForSelector("[data-adventure-level]", {state:"detached"});
     }
   } else {
     await p.locator('.pal-title button:has-text("Soy una niña")').tap(); await p.locator('.pal-title button:has-text("Empezar")').tap();
