@@ -212,7 +212,23 @@ export class Harbor extends Vault {
     const options = this.secrets
       .filter((m) => this.path(m).length)
       .sort((a, b) => this.path(a).length - this.path(b).length);
-    return [...this.destinations, ...options.slice(0, 1)];
+    const nearby = options[0] ?? this.marks
+      .filter(m => "HV".includes(m.kind) && !m.done && this.found.has(m.index) && this.reachable(m.index))
+      .sort((a,b) => this.path(a).length - this.path(b).length)[0];
+    return nearby ? [...this.destinations, nearby] : this.destinations;
+  }
+  private district = -1;
+  private connected = new Set<number>();
+  reachable(index: number) {
+    if (this.district !== this.stage) {
+      this.district = this.stage;
+      const n = this.width;
+      this.connected = new Set([this.start.index]);
+      for (const i of this.connected)
+        for (const j of [i + 1, i - 1, i + n, i - n])
+          if (this.floor((j % n) * tile, Math.floor(j / n) * tile)) this.connected.add(j);
+    }
+    return this.connected.has(index);
   }
   private bend?: { from: number; end: number; point: {x: number; z: number} };
   // Recalculate only on entering a different tile or changing destinations.

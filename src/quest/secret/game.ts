@@ -366,11 +366,20 @@ export class Game {
   get open() {
     return this.phase === "win" ? 1 : this.phase === "opening" ? ease(clamp(this.age / 2.6, 0, 1)) : 0;
   }
+  get delivery() {
+    const v = this.harbor;
+    return v?.carrying && this.phase === "vault" && !v.foe && this.text === v.goal &&
+      "AQI".includes(v.objective) && (!v.close || v.close.kind === v.objective);
+  }
+  private sayDelivery() {
+    this.audio.say("lleva", false, this.task.word.es, this.text.startsWith("la ") ? "a" : "al", this.text);
+  }
   cue(s: string, deep = false, next = "") {
     this.text = s;
     if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
       this.audio.say(s, false, this.level === 2 ? L.listen : P.remember, this.pack.scripture.verse);
+    else if (this.delivery) this.sayDelivery();
     else this.audio.say(s, deep, next);
     if (
       !this.delay &&
@@ -389,7 +398,8 @@ export class Game {
       return;
     }
     if (this.suspended || !this.text || (this.listening && this.audio.busy)) return;
-    if (this.seal && !this.seal.solved) {
+    if (this.delivery) this.sayDelivery();
+    else if (this.seal && !this.seal.solved) {
       this.audio.say(this.text, false, this.task.word.es);
     } else if (this.phase === "question" || this.phase === "scroll") {
       this.audio.say(this.pack.scripture.verse);

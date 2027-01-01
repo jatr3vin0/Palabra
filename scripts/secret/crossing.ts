@@ -1616,3 +1616,29 @@ for (const flip of [true,false]) {
   const point=v.bearing(chest);
   check(!v.visible(chest)&&v.visible(point)&&point.x<v.x,"the walking arrow at the first fork goes around the water to the west chest");
 }
+{
+  const v=new Harbor();
+  const distant = v.marks.find(m=>m.kind==="F")!;
+  check(!v.path(distant).length && screen.includes("if (v.travel(cell)) toggle()") && Boolean(v.travel(v.destinations[0])) && !Boolean(v.travel(distant)),
+    "the map stays open for a disconnected tile, keeping any active walk");
+}
+check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
+  "a carried object is separated from its destination by an arrow only during a delivery");
+{
+  const {g,v}=bellSession();
+  v.device=null;g.phase="vault";v.carrying=true;
+  let spoken=true;
+  for (const i of [2,5,8]) {
+    v.count=i;
+    g.cue(v.goal);
+    g.repeat();
+    spoken &&= calls.slice(-2).every(line=>line.join(" ")===["lleva",g.task.word.es,i===2?"al":"a",v.goal].join(" "));
+  }
+  check(spoken,"both live and replayed instructions name the object and its destination");
+}
+{
+  const v=new Harbor();
+  const jar=v.marks.find(m=>m.kind==="V"&&m.z===17*tile)!;
+  v.found.add(jar.index);
+  check(v.waypoints[1]===jar,"a spotted jar still has a large heart button when no uncovered gold chest remains");
+}

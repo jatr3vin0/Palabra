@@ -293,14 +293,15 @@ export class Vault {
     return steps;
   }
   travel(to: Point) {
-    if (this.foe) return;
+    if (this.foe) return false;
     const steps = this.path(to);
-    if (!steps.length) return;
+    if (!steps.length) return false;
     if (steps.length > 1 && (this.asleep > 0 || dist(this, steps[0]) < 0.62)) steps.shift();
     this.target = steps;
     const m = this.marks.find((item) => !item.done && item.index === this.index(to.x, to.z));
     this.picked = m && !mobile(m) && m.kind !== "S" ? m : undefined;
     this.steer = 0;
+    return true;
   }
   turn(dx: number, dy: number, g: Game) {
     this.target = [];

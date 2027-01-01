@@ -176,3 +176,10 @@ The sea serpent and its animation clips are the project's vinish.dev asset, CC B
 The learning engine supplies ten practice targets and the eight lock test. A short practice profile reviews pictures already practiced in this level. The last blow uses the existing Mateo 6:11 reading in Reina-Valera 1960. The preview's Level 2 save is scoped to its own chapter, browser origin, player, hero, gear and reading. Both touch and keyboard return to Level 1 after a loss. Shared application changes are limited to the settings credit in QuestApp.tsx. The delivery check also verifies the serpent file against its source.
 
 Local evidence includes staff-only completion at 320 by 454 and a 667 by 290 run that always tapped the first answer at the word door and lost. The permanent tests cover both maps, assisted solving, closing on a bridge or during a mechanism, lost tries, the staff duel, and the eight locks. Browser results do not establish speed, audio recovery after a call or memory pressure on an actual iPhone 7. Family play and review of the level's difficulty remain open.
+
+### Five port audits
+1. Played the staff route in a short browser. Spent bell numbers no longer grade the following note.
+2. Rotated at both puzzles, paused and continued. Help now survives closing, including guided credit and both Level 1 seal hints.
+3. Always picking the first door answer lost. Routes tapped while waking now start at the saved landmark.
+4. Tested interrupted sound, offline controls and graphics recovery. Manual guidance uses a walkable turn at a canal.
+5. Two fresh reviewers found the same silent map dismissal. The map now dims inaccessible islands and stays open. A heart shortcut can select a spotted jar after a treasure chest. Carried pictures have a delivery arrow and a two-part spoken destination cue.

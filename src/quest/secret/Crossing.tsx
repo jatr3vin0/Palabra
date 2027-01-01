@@ -40,6 +40,7 @@ const icons = {
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
   heart: "M12 21 3.7 12.4C-1.4 6.7 6 .4 12 6.1 18 .4 25.4 6.7 20.3 12.4Z",
+  deliver: "M2 12H21M14 5l7 7-7 7",
   diamond: "M12 1L22 12 12 23 2 12Z",
   close: "M4 4l16 16M4 20L20 4",
 };
@@ -225,10 +226,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
           const x = ((e.clientX - box.left) * v.width) / box.width,
             z = ((e.clientY - box.top) * v.map.length) / box.height;
           const cell = { x: Math.floor(x) * tile, z: Math.floor(z) * tile };
-          if (v.floor(cell.x, cell.z)) {
-            v.travel(cell);
-            toggle();
-          }
+          if (v.travel(cell)) toggle();
         }}
       >
         <svg
@@ -243,6 +241,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   x={i}
                   y={j}
                   key={i}
+                  opacity={v instanceof Harbor && !v.reachable(i + j * v.width) ? 0.32 : 1}
                   width="1.035"
                   height="1.035"
                   fill={v.visited.has(i + j * v.width) ? "#92805e" : "#3c5061"}
@@ -273,7 +272,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                         ? "#fb6834"
                         : "#ffcf5b";
             return (
-              <g key={m.index} data-mark={k} transform={`translate(${x} ${z})`}>
+              <g key={m.index} opacity={v instanceof Harbor && !v.reachable(m.index) ? 0.32 : 1} data-mark={k} transform={`translate(${x} ${z})`}>
                 {v.highlight(k) &&
                   k !== "T" &&
                   (k === "R" || k === "K" ? (
@@ -347,10 +346,10 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
       {wide && (
         <div className="sw-places">
           {(v instanceof Harbor ? v.waypoints : v.destinations).map((item) => {
-            const k = item.kind;
+            const k = v instanceof Harbor && breakable(item) ? "C" : item.kind;
             const name =
               v instanceof Harbor
-                ? landmark(k)
+                ? breakable(item) ? L.break : landmark(k)
                 : k === "K"
                   ? L.keyBlue
                   : k === "R"
@@ -369,8 +368,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 key={item.index}
                 aria-label={name}
                 onClick={() => {
-                  v.travel(item);
-                  toggle();
+                  if (v.travel(item)) toggle();
                 }}
               >
                 {v instanceof Harbor ? (
@@ -1087,8 +1085,11 @@ export default function Crossing() {
                   {p === "hunt" && g.miss < 0 && !lessonPic && (g.tapPhase || g.text === L.break) && (
                     <Icon name="touch" />
                   )}
-                  {g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
-                    <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
+                  {g.delivery || (!g.harbor && g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close)) ? (
+                    <>
+                      <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
+                      {g.delivery && <Icon name="deliver" />}
+                    </>
                   ) : (
                     (p === "fight" || p === "trail" || p === "vault") && (
                       <Icon
