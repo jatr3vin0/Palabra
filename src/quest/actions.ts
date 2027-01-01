@@ -1,7 +1,7 @@
 import { sharp, watchSpeed } from "./speed";
 import { objectCell } from "./handActions";
 import { drawArt } from "./art";
-import { paintHero, POSES, running, type HeroLook, type HeroPose } from "./hero";
+import { paintActivity, paintHero, POSES, running, type HeroLook, type HeroPose } from "./hero";
 import { actionFor, type Action, type original } from "./actionWords";
 import { paintScene } from "./paintedActions";
 
@@ -21,7 +21,7 @@ type Pose = {
 const S2 = (t: number, len: number) => (t % len) / len,
   idle: Pose = { p: POSES.idle, x: 0, y: 0, face: 1 };
 /** What an order looks like when his own hero does it (seconds → pose; he is 150 units tall). */
-const ACT: Record<(typeof original)[number], (t: number) => Pose> = {
+const ACT: Record<Exclude<(typeof original)[number], "cava">, (t: number) => Pose> = {
   derecha: (t) => {
     const k = S2(t, 1.9);
     return k < 0.82 ? { p: running(t), x: -95 + (k / 0.82) * 190, y: 0, face: 1 } : { ...idle, x: 95 };
@@ -66,7 +66,6 @@ const ACT: Record<(typeof original)[number], (t: number) => Pose> = {
       thing: ["crate", k + 31, 0, 99],
     };
   },
-  cava: (t) => (S2(t, 0.9) < 0.5 ? { ...idle, p: POSES.dig } : { ...idle, p: POSES.lift }),
   lanza: (t) => {
     const k = S2(t, 1.5);
     return k < 0.35
@@ -121,7 +120,8 @@ function render(g: G, word: Action, t: number) {
   g.translate(50, 86);
   const k = 100 / 290;
   g.scale(k, k);
-  if (!(word in ACT)) return paintScene(g, word as Exclude<Action, keyof typeof ACT>, player, t);
+  if (word === "cava") return paintActivity(g, player, "garden", 2 + Number(t % 0.96 > 0.48));
+  if (!(word in ACT)) return paintScene(g, word as Exclude<Action, (typeof original)[number]>, player, t);
   const a = ACT[word as keyof typeof ACT](t);
   if (word === "derecha" || word === "izquierda") {
     const arrow = objectCell("la_flecha");
@@ -132,12 +132,6 @@ function render(g: G, word: Action, t: number) {
     g.rotate(Math.PI / 4);
     g.drawImage(arrow, -44, -44, 88, 88);
     g.restore();
-  }
-  if (word === "cava") {
-    if (!drawArt(g, "r-holeground", 42, -4, 42)) return false;
-    if (!drawArt(g, "dustpile", -39, -12, 30)) return false;
-    const v = S2(t, 0.9);
-    if (!drawArt(g, "rock", 22 - 55 * v, -30 - 30 * Math.sin(v * Math.PI), 21, { alpha: 1 - v })) return false;
   }
   const ready =
     !a.thing ||

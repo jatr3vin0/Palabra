@@ -64,15 +64,23 @@ function keyPaper(d: Uint8ClampedArray, width: number) {
     visit(i + width * 4);
   }
 }
-type SheetView = HeroView | "walk";
+export type ActivitySheet = "express" | "meal" | "wash" | "ride" | "school" | "daily" | "care" | "sport" | "kitchen" | "hobby" | "garden" | "hand";
+type SheetView = HeroView | "walk" | ActivitySheet;
 /** The white robe becomes rags, the skin takes the player's colour. */
 function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
   const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-  if (view === "walk") {
+  if (L.who === "boy" && (view === "meal" || view === "wash")) {
+    // The family's second pair of sheets is chroma keyed. Fade the green
+    // backing once when decoding, including gaps between arms and sleeves.
+    for (let i = 0; i < d.length; i += 4) {
+      const green = d[i+1] - Math.max(d[i], d[i+2]);
+      if (green > 8) d[i+3] = Math.max(0, 255 - (green - 8) * 4);
+    }
+  } else if (!(view in ANCHORS)) {
     for (let row = 0; row < cv.height; row += CH)
       keyPaper(d.subarray((row + TOP) * cv.width * 4, (row + CH) * cv.width * 4), cv.width);
   }
-  const cols = cv.width / C, heads = view === "walk" ? [] : ANCHORS[view].map((A) => A.h);
+  const cols = cv.width / C, heads = view in ANCHORS ? ANCHORS[view as HeroView].map((A) => A.h) : [];
   if (L.stage < 1) for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue;
     const r = d[i], gr = d[i + 1], b = d[i + 2], mx = Math.max(r, gr, b), sat = (mx - Math.min(r, gr, b)) / (mx || 1);
@@ -93,6 +101,19 @@ function sheet(L: HeroLook, view: SheetView, exact = false): HTMLCanvasElement |
   else {
     const same = [...sheets.keys()].filter((k) => k.startsWith(slot + "|")); for (const k of same.slice(0, -1)) sheets.delete(k); // the last two looks stay in memory
     const mine: Sheet = { key, cv: null }, helm = L.gear.helmet ?? 0; // under an open helmet (1-3) the face shows, under a closed one (4-8) nothing of the head does
+    // Four cards may need four different activities. Bound the extra
+    // canvases on older iPhones even when the entire deck is visited.
+    if (!(view in ANCHORS) && view !== "walk") {
+      const activities = [...sheets.keys()].filter(k => {
+        const v = k.split("|")[1];
+        return v !== "walk" && !(v in ANCHORS);
+      });
+      for (const k of activities.slice(0, -7)) {
+        const old = sheets.get(k)?.cv;
+        if (old) for (const [key, value] of shown) if (value === old) shown.delete(key);
+        sheets.delete(k);
+      }
+    }
     sheets.set(id, mine);
     const want = [`pose/${L.who}${helm > 3 ? "c" : helm ? "h" : ""}-${view}.webp`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, f]) => `pose/${f}-${L.gear[g]}-${view}.webp`)];
     void Promise.all(want.map(pic)).then((ims) => {
@@ -182,6 +203,18 @@ function watch(g: CanvasRenderingContext2D, p: HeroPose, girl: boolean): void {
   seen.sum = Math.sign(dx) === Math.sign(seen.sum) || !dx ? seen.sum + dx : dx; if (Math.abs(seen.sum) < 14 || Math.abs(dx) < 0.4) return; // (standing still is no way of running)
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;
 }
+// The eight painted expressions are four pairs. Keep each pair on its
+// own baseline. Sleeping poses lie across the middle of their source cell.
+export function paintActivity(g: CanvasRenderingContext2D, L: HeroLook, view: ActivitySheet, frame: number) {
+  const cv = sheet(L, view, true);
+  if (!cv) return false;
+  const sleep = view === "express" && (frame === 4 || frame === 5);
+  const baseline = sleep ? 250 : 310;
+  g.drawImage(cv, (frame%2)*C, Math.floor(frame/2)*CH+TOP, C, C,
+    -MID*K, -baseline*K, C*K, C*K);
+  return true;
+}
+
 // The painted profile already includes the girl's bun. Match each pose's
 // supporting sole to the same baseline, without the airborne running bounce.
 const walkSoles = { boy: [311, 308, 312, 310, 307, 312], girl: [306, 307, 309, 307, 308, 309] };

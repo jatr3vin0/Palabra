@@ -1,10 +1,13 @@
 import { drawArt } from "./art";
-import { paintHero, paintWalk, POSES as P, running, type HeroLook, type HeroPose } from "./hero";
+import { paintHero, paintActivity, type ActivitySheet, paintWalk, POSES as P, running, type HeroLook, type HeroPose } from "./hero";
 import { ease, handAction, objectCell } from "./handActions";
-import type { Action, original } from "./actionWords";
+import { isVocabularyScene, type Action, type original } from "./actionWords";
 
 type Scene = Exclude<Action, (typeof original)[number]>;
 type ObjectName = Parameters<typeof objectCell>[0];
+const open: HeroPose = { view: "act", f: 4 };
+const arc = (f: number) => Math.sin(Math.PI * f);
+
 const front: HeroPose = { view: "front", f: 1 };
 const back: HeroPose = { view: "rear", f: 8 };
 // The two sheets place the passing feet in different cells.
@@ -67,9 +70,317 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     pilgrim(p, x, y, face, 0, 0.84, true);
   }
   function gather(thing: string, x: number) {
-    const raised = u > 0.58;
-    pilgrim(raised ? P.carry : u > 0.32 ? P.lift : P.dig, x, 0);
-    art(thing, x + 28 * (1 - lift), -22 - 128 * lift, 47);
+    // Change pose and held object together, including the passing pose.
+    const phase = u < 0.24 ? 0 : u < 0.44 ? 1 : u < 0.62 ? 2 : 3;
+    pilgrim([P.dig, P.lift, P.pull, P.carry][phase], x);
+    art(thing, x + [26, 27, 27, 0][phase], [-25, -50, -83, -149][phase], phase === 3 ? 57 : 47);
+  }
+  // The painted hand and prop share the same frame and pivot. Contact
+  // cannot drift with playback rate, direction, scale or screen density.
+  function pose(sheet: ActivitySheet, frame: number, x = 0, y = 0, angle = 0, scale = 1) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(angle);
+    g.scale(scale, scale);
+    if (!paintActivity(g, look, sheet, frame)) ready = false;
+    g.restore();
+  }
+  function stride(x: number, cycles: number) {
+    const cycle = strides[look.who];
+    const frame = cycle[Math.floor((cycles % 1) * cycle.length)];
+    g.save();
+    g.translate(x, 0);
+    if (!paintWalk(g, look, look.who === "boy" && frame === 0 && cycles >= 1 ? 3 : frame, time)) ready = false;
+    g.restore();
+  }
+  if (isVocabularyScene(word)) {
+    // Vocabulary cards use the same stage, player, gestures, props and clock.
+    const t = beat(0.09, 0.86),
+      reach = beat(0.15, 0.44),
+      lift = beat(0.44, 0.74);
+    const bounce = Math.abs(wave),
+      lean = reach - beat(0.66, 0.92);
+    const run = step,
+      greet = { ...P.wave, wave: time };
+    // Swap each pair on contact, then hold the result for recognition.
+    const contact = Number(u > 0.44),
+      twice = Number((u * 2) % 1 > 0.48);
+    function speech(x: number, y: number, symbol: string, f: number) {
+      art("e-bubble", x, y, 82, 0, f);
+      art(symbol, x, y - 3, 40, 0, f);
+    }
+    switch (word) {
+      case "orar":
+        obj("cruz", 69, -118, 86);
+        pilgrim(u < 0.2 ? P.idle : P.kneel, -23, 0, 1, 0.09 * lean);
+        break;
+      case "escribir":
+        pose("daily", 4 + contact);
+        break;
+      case "dibujar":
+        pose("hobby", contact, 0, 0, 0, 1.18);
+        break;
+      case "recortar":
+        pose("hobby", 2 + contact);
+        break;
+      case "limpiar":
+        pose("hobby", 4 + contact, 0, 0, 0, 1.15);
+        break;
+      case "clavar":
+        pose("hobby", 6 + twice);
+        break;
+      case "peinar":
+        pose("care", twice);
+        break;
+      case "oler":
+        pose("care", 2 + contact, 0, 0, 0.03 * lean);
+        break;
+      case "lavarse":
+        pose("care", 4 + twice);
+        break;
+      case "acariciar":
+        pose("care", 6 + twice);
+        break;
+      case "cocinar":
+        pose("kitchen", twice, 0, 0, 0.023 * wave);
+        break;
+      case "freír":
+        pose("kitchen", 2 + Number((u * 2) % 1 > 0.63));
+        break;
+      case "batir":
+        pose("kitchen", 4 + Number((u * 3) % 1 > 0.5), 0, 0, 0.03 * wave);
+        break;
+      case "cortar":
+        pose("kitchen", 6 + contact);
+        break;
+      case "pescar":
+        pose("sport", contact, 0, 0, 0, 1.18);
+        break;
+      case "patear":
+        pose("sport", 2 + contact, -24 + 57 * t, 0, 0, 1.12);
+        break;
+      case "entrenar":
+        pose("sport", 4 + twice);
+        break;
+      case "fotografiar":
+        pose("sport", 6 + contact);
+        shine(2, -121, 0.52);
+        break;
+      case "cosechar":
+        pose("garden", 6 + contact);
+        break;
+      case "bailar": {
+        pose("school", 4 + (Math.floor(u * 8) % 4), 21 * wave, -5 * bounce, 0, 1.06);
+        obj("musica", 89, -154 + 12 * wave, 51, 0.14 * wave);
+        break;
+      }
+      case "celebrar":
+        obj("pastel", 81, -41, 83);
+        companion(P.cheer, 38, -13 * bounce);
+        art("e-sparkles", 36, -171, 81, wave, bounce);
+        pilgrim(bounce < 0.4 ? P.idle : P.cheer, -49, -15 * bounce);
+        break;
+      case "jugar": {
+        const f = (1 - Math.cos(u * Math.PI * 2)) / 2;
+        companion(f > 0.7 ? P.lift : P.push, 85);
+        pilgrim(f < 0.3 ? P.lift : P.push, -85);
+        obj("pelota", -52 + 104 * f, -47 - 79 * arc(f), 38, 5 * f);
+        break;
+      }
+      case "rodar":
+        pilgrim(u < 0.33 ? P.dig : P.lift, -76, 0, 1, 0.13 * lean);
+        obj("pelota", -45 + 141 * beat(0.26, 0.9), -25, 53, 6 * t);
+        break;
+      case "competir":
+      case "terminar":
+      case "parar":
+      case "apurarse": {
+        const stop = word === "parar",
+          fast = word === "apurarse",
+          race = word === "competir";
+        const f = beat(0.02, fast ? 0.61 : stop ? 0.52 : 0.81);
+        if (race) pilgrim(run, -84 + 127 * t, -54, 1, 0, 0.72, true);
+        if (stop) art("r-signalred", 79, -103, 85);
+        else if (fast) obj("el_reloj", 82, -167, 68, 0.15 * wave);
+        else art("e-finish", 65, -87, 172);
+        pilgrim(
+          f < 1 ? run : stop ? P.idle : fast ? P.crouch : P.cheer,
+          -91 + (stop ? 103 : 165) * f,
+          0,
+          1,
+          stop ? -0.14 * arc(lift) : 0,
+          race ? 0.76 : 0.9,
+        );
+        break;
+      }
+
+      case "despedirse":
+        companion(greet, 73);
+        pilgrim(u < 0.36 ? greet : walk, -27 - 71 * beat(0.36, 0.92), 0, u < 0.36 ? 1 : -1);
+        break;
+      case "despacio":
+        obj("caracol", 78, -20, 53);
+        stride(-85 + 94 * u, u);
+        break;
+      case "acelerar":
+        obj("arbol", 100 - 230 * u * u, -90, 153);
+        pose("ride", 0, -65 + 148 * u * u, 0, -0.08 * lean, 1.04);
+        break;
+      case "escalar":
+        art("r-mount", 24, -103, 212);
+        pilgrim(Math.floor(t * 7) % 2 ? P.climbA : P.climbB, -57 + 52 * t, -98 * t, 1, 0.09, 0.78);
+        break;
+      case "tropezar":
+      case "resbalar": {
+        const slip = word === "resbalar";
+        if (slip) obj("hielo", 22, -13, 83);
+        else art("rock", 0, -12, 31);
+        pilgrim(
+          u < 0.4 ? walk : u < 0.68 ? P.hurt : P.sit,
+          -98 + 78 * reach + 68 * lift,
+          -16 * arc(lift),
+          1,
+          (slip ? -0.64 : 0.64) * arc(lift),
+        );
+        break;
+      }
+      case "acampar":
+        art("e-camp", 45, -98, 130);
+        pilgrim(P.sit, -76, 0, 1, 0.05 * wave);
+        art("campfire", 24, -11, 56, 0.09 * wave);
+        break;
+      // Four pairs from the family's expression sheets.
+      case "reír":
+        pose("express", bounce > 0.6 ? 1 : 0, 0, -3 * bounce, 0.03 * wave);
+        break;
+      case "llorar":
+        pose("express", 2 + (lean > 0.5 ? 1 : 0), 0, -1.3 * bounce);
+        break;
+      case "aplaudir":
+        pose("express", Math.sin(u * Math.PI * 10) > 0.25 ? 7 : 6, 0, -2 * bounce);
+        break;
+      case "consolar":
+        companion(lift > 0.1 ? P.push : walk, 103 - 71 * reach);
+        pose("express", lift > 0.65 ? 0 : lean > 0.6 ? 3 : 2, -32);
+        art("pwheart", 12, -170, 54, 0, lift);
+        break;
+      case "acostarse":
+      case "soñar":
+      case "dormir":
+      case "desmayarse": {
+        if (word === "desmayarse") {
+          if (u < 0.58) pilgrim(P.hurt, 25, 0, 1, -1.3 * beat(0.26, 0.62));
+          else pose("express", 4, 0);
+          for (let i = 0; i < 3; i++)
+            art("star", -41 + 38 * Math.sin(9 * u + i * 2), -97 + 9 * Math.cos(9 * u + i * 2), 20, 4 * u, lift);
+          break;
+        }
+        if (word === "acostarse" && u < 0.54) {
+          obj("cama", 57, -67, 142);
+          pilgrim(u < 0.3 ? walk : P.sit, -81 + 74 * reach, 0, 1, -0.57 * lift);
+        } else {
+          obj("almohada", -50, -38, 95);
+          pose("express", u < 0.51 ? 4 : 5, 0, -6, -0.016 * wave);
+          if (word === "soñar") {
+            art("e-think", -9, -149, 124, 0, lean);
+            art("e-rocket", -3, -157 + 7 * wave, 63, 0.1 * wave, lean);
+          } else obj("luna", 76, -158, 64, 0.08 * wave);
+        }
+        break;
+      }
+      case "levantarnos":
+        companion(u < 0.25 ? P.sit : u < 0.55 ? P.crouch : P.idle, 64);
+        pilgrim(u < 0.31 ? P.sit : u < 0.56 ? P.crouch : P.idle, -56);
+        break;
+
+      case "brotar":
+      case "florecer":
+        pilgrim(P.kneel, -63, 0, 1, 0.06 * wave);
+        art("r-holeground", 38, -9, 104, 0, 1, true);
+        obj("semilla", 38, -15, 27, 0, 1 - reach);
+        art("e-herb", 38, -16 - 33 * t, 20 + 75 * t, 0, reach);
+        if (word === "florecer") art("sunflower", 38, -102, 80, 0, lift);
+        break;
+      case "fruto":
+        obj("arbol", 52, -100, 192);
+        pilgrim(P.point, -54, 0, 1, 0.08 * wave);
+        for (let i = 0; i < 3; i++) art("apple", 21 + i * 32, -126 - 21 * (i % 2), 36, 0, beat(0.14 + i * 0.17, 0.47 + i * 0.17));
+        break;
+      case "amanecer":
+      case "anochecer": {
+        const dawn = word === "amanecer",
+          f = dawn ? t : 1 - t;
+        if (f < 1) obj("luna", 82, -183, 57, 0, 1 - f);
+        obj("sol", 26, -67 - 124 * f, 83, 0.22 * t, f);
+        art("r-mount", 25, -69, 155);
+        pilgrim(f < 0.35 ? P.sit : P.point, -72, 0, 1, 0.035 * wave, 0.78);
+        break;
+      }
+      case "llover":
+      case "nevar": {
+        const rain = word === "llover";
+        if (rain) pilgrim(P.crouch, -10, 0, 1, 0.03 * wave);
+        else pose("hand", 5);
+        for (let i = 0; i < 9; i++) {
+          const a = (u * (rain ? 4 : 2) + i * 0.38) % 1;
+          if (rain) obj("gota", -108 + i * 27, -177 + 185 * a, 21, 0, 0.92);
+          else art("snowball", -108 + i * 27 + 6 * wave, -177 + 185 * a, 18, 0, 0.95);
+        }
+        art("cloudy", 0, -198, 155, 0, 1, true);
+        break;
+      }
+      case "frío":
+        pose("hand", 5, 2 * Math.sin(u * 72));
+        obj("nieve", 80, -42, 82);
+        art("snowpine", -84, -70, 146);
+        break;
+      case "sudar":
+        pilgrim(P.idle, 0, 0, 1, 0.024 * wave);
+        drops(21, -128, 44);
+        drops(-20, -123, 35);
+        obj("sol", 89, -174, 78);
+        break;
+      case "asustar":
+        art("e-ghost", 113 - 62 * reach, -92 - 10 * wave, 133, 0, reach);
+        pilgrim(u < 0.34 ? P.idle : P.hurt, -14 - 62 * lift, -27 * arc(lift), 1, -0.2 * arc(lift));
+        break;
+      case "saludar": {
+        // Both hands stay on the same point during the handshake.
+        const x = 30 + 43 * (1 - reach),
+          y = 2 * lift * wave;
+        pilgrim(P.pull, -x, y);
+        pilgrim(P.pull, x, y, -1, 0, 1, true);
+        break;
+      }
+      case "entrevistar":
+        companion(u < 0.48 ? P.idle : P.throw, 72);
+        pose("hand", 0, -56);
+        speech(u < 0.48 ? -42 : 57, -181, u < 0.48 ? "e-question" : "apple", 1);
+        break;
+      case "preguntar":
+      case "responder": {
+        const ask = word === "preguntar";
+        companion(ask || u > 0.48 ? P.idle : P.throw, 73);
+        pilgrim(ask || u > 0.48 ? P.throw : P.idle, -70);
+        if (ask) speech(-42, -182, "e-question", reach);
+        else if (u < 0.48) speech(52, -182, "e-question", 1);
+        else speech(-42, -182, "apple", lift);
+        break;
+      }
+      case "malabares":
+        pilgrim(open);
+        for (let i = 0; i < 3; i++) {
+          const f = (2 * u + i / 3) % 1;
+          art(["ballgreen", "ballblue", "ballred"][i], -49 + 98 * f, -99 + 15 * f - 98 * arc(f), 38);
+        }
+        break;
+      default: {
+        const missing: never = word;
+        return missing;
+      }
+    }
+
+    return ready;
   }
   switch (word) {
     // Going somewhere. Keep a fixed landmark so a change of direction is visible.
@@ -88,13 +399,9 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       art("bridge", 0, -10, 260, 0, 1, true);
       pilgrim(walk, 190 * travel - 95, -48 - 27 * Math.sin(Math.PI * travel), 1, 0, 0.84);
       break;
-    case "camina": {
-      const cycle = strides[look.who];
-      const phase = (u * 2) % 1;
-      g.translate(-88 + 176 * u, 0);
-      const frame = cycle[Math.floor(phase * cycle.length)];
-      return paintWalk(g, look, look.who === "boy" && frame === 0 && u >= 0.5 ? 3 : frame, time);
-    }
+    case "camina":
+      stride(-88 + 176 * u, u * 2);
+      break;
     case "avanza":
     case "ve":
     case "ven": {
@@ -197,11 +504,20 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       g.restore();
       break;
     }
-    case "frena": {
-      const f = 1 - (1 - beat(0.06, 0.5)) ** 2;
-      pilgrim(P.sit, -70 + 111 * f, -30, 1, 0.23 * (beat(0.36, 0.5) - beat(0.55, 0.67)));
-      obj("carro", -70 + 111 * f, -40, 119);
-      art("dustpile", -34, -9, 32, 0, beat(0.39, 0.51) - beat(0.56, 0.8));
+    case "frena":
+    case "maneja": {
+      const stop = word === "frena";
+      // The stop sign stays put. Coasting ends well before the obstacle.
+      const braking = 1 - (1 - Math.min(1, u / 0.54)) ** 2;
+      if (stop) {
+        art("r-signalred", 105, -100, 92);
+        art("r-fence", 110, -29, 58, 0, 1, true);
+        pose("ride", 0, -104 + 90 * braking, 0, 0.048 * Math.sin(Math.PI * beat(0.37, 0.58)), 1.03);
+        art("dustpile", -104, -11, 30, 0, beat(0.23, 0.36) - beat(0.45, 0.59));
+      } else {
+        obj("arbol", 118 - 235 * u, -100, 160);
+        pose("ride", 0, -47 + 94 * u, -2 * Math.abs(wave), 0, 1.19);
+      }
       break;
     }
     // A person and a moving object. Contact happens before any change in velocity.
@@ -364,21 +680,12 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       break;
     }
     case "busca":
-    case "mira":
     case "escucha": {
       if (word === "busca") {
-        const x = 32 * wave;
-        pilgrim(P.lift, x - 57);
-        obj("lupa", x - 5, -37, 71, -1.65);
-        art("key", 68, -16, 37);
-        shine(68, -44, 0.56);
+        pose("hand", 2 + Number(u > 0.54), 0, 0, 0.024 * wave);
       } else if (word === "escucha") {
         art("bell", 81, -111, 71, 0.32 * wave);
         pilgrim({ ...P.wave, listen: reach }, -39, 0, 1, 0.16 * reach);
-      } else {
-        pilgrim(P.idle, -63, 0, 1, 0.12 * reach);
-        art("e-telescope", 3, -90, 87, -0.06 * wave);
-        art("star", 93, -151, 52, 0.23 * wave);
       }
       break;
     }
@@ -387,18 +694,14 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       const two = word === "habla";
       if (two) companion(u > 0.53 ? P.throw : P.idle, 84);
 
-      pilgrim(!two ? P.pull : u < 0.51 ? P.throw : P.idle, -55, 0, 1, 0.03 * wave);
-      if (!two) obj("microfono", -23, -99, 60, -0.52 + 0.06 * wave);
+      if (two) pilgrim(u < 0.51 ? P.throw : P.idle, -55, 0, 1, 0.03 * wave);
+      else pose("hand", 0, -43, 0, 0.035 * wave);
       art("e-bubble", two && u > 0.53 ? 53 : -23, -184, 75, 0.08 * wave);
       art("apple", two && u > 0.53 ? 53 : -23, -184, 40, 0.11 * wave);
       break;
     }
-    case "come":
     case "alimenta": {
-      const feed = word === "alimenta";
-      if (feed) obj("conejo", 63, -48, 104);
-      pilgrim(feed ? P.lift : P.pull, -37, 0, 1, 0.08 * reach);
-      art("apple", -9 + (feed ? 44 : 3) * reach, -82 + (feed ? 24 : -28) * reach, 49 - 33 * lift, -0.32 * reach, 1 - beat(0.7, 0.84));
+      pose("garden", 4 + Number(u > 0.44));
       break;
     }
     case "paga":
@@ -413,8 +716,10 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         share = word === "comparte",
         giveBack = word === "devuelve";
       const pass = giveBack ? beat(0.05, 0.36) - beat(0.52, 0.94) : take ? 1 - travel : travel;
-      companion(pass > 0.6 ? P.pull : P.push, 82);
-      pilgrim(pass < 0.35 ? P.pull : P.push, -80);
+      const receive = pass > 0.79;
+      const send = pass < 0.21;
+      pilgrim(receive ? P.pull : P.push, 78 - 11 * Math.sin(Math.PI * pass), 0, -1, 0, 1, true);
+      pilgrim(send ? P.pull : P.push, -78 + 11 * Math.sin(Math.PI * pass));
       if (word === "dale") obj("regalo", -50 + 98 * pass, -82, 68);
       else
         art(
@@ -423,35 +728,36 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
           -82,
           47,
         );
-      if (swap || word === "paga") art(swap ? "ballred" : "apple", 55 - 102 * lift, -41, 39);
-      if (share) art("apple", -47, -41, 42);
+      if (swap || word === "paga") {
+        art("r-stump", 0, -20, 76);
+        art(swap ? "ballred" : "apple", 24 - 48 * lift, -61, 39);
+      }
+      if (share) art("apple", -65, -22, 42);
       break;
     }
     case "ponte": {
-      pilgrim(lift === 1 ? front : P.carry, 0);
-      obj("sombrero", 0, -195 + 55 * lift, 87, -0.25 + 0.3 * lift);
+      pose("hand", 6 + Number(u > 0.42));
       break;
     }
     case "muestra":
     case "alcanza":
     case "cuelga": {
       if (word === "muestra") {
-        pilgrim(u < 0.35 ? P.lift : P.carry);
-        obj("trofeo", 23 * (1 - reach), -53 - 109 * reach, 64);
+        pilgrim(P.push, -39, 0, 1, -0.17 * reach);
+        obj("trofeo", 31 - 16 * reach, -100 - 9 * reach, 67);
+        shine(47, -142);
       } else if (word === "alcanza") {
         art("apple", 49, -190, 48);
         pilgrim(lift === 1 ? P.point : P.rise, -41 + 40 * reach, -34 * lift);
         shine(71, -174);
       } else {
-        obj("gancho", 49, -158, 91);
-        pilgrim(P.climbA, -64 + 65 * reach);
-        obj("mochila", -31 + 77 * reach, -117 + 42 * lift, 82, 0.09 * wave);
+        obj("gancho", 48, -171, 75);
+        pilgrim(lift === 1 ? P.idle : P.climbA, -64 + 74 * reach - 58 * lift);
+        obj("mochila", -32 + 74 * reach, -113, 76, 0.045 * wave);
       }
       break;
     }
     case "lee":
-    case "corrige":
-    case "pinta":
     case "sella":
     case "envía": {
       if (word === "lee") {
@@ -460,31 +766,22 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       } else if (word === "envía") {
         art("e-mailbox", 78, -68, 135);
         pilgrim(P.push, -87 + 42 * reach);
-        art("letter", -36 + 85 * reach, -94, 41, 0, 1 - lift);
+        art("letter", -25 + 64 * reach, -94, 48, 0, 1 - lift);
       } else if (word === "sella") {
         art("r-stump", 45, -28, 65);
-        art("letter", 47, -72, 41);
-        pilgrim(P.push, -28, 0, 1, -0.32 + 0.36 * (reach - beat(0.52, 0.8)));
-        obj("sello", 5 + 28 * (reach - beat(0.52, 0.8)), -138 + 38 * (reach - beat(0.52, 0.8)), 60);
+        art("letter", 44, -64, 41);
+        const press = reach - beat(0.52, 0.8);
+        pilgrim(P.push, -21, 0, 1, -0.38 + 0.4 * press);
+        obj("sello", -2 + 40 * press, -105 + 23 * press, 51);
         shine(59, -82);
-      } else {
-        const paint = word === "pinta";
-        art("e-scroll", 65, -92, 150);
-        pilgrim(P.push, -63 + 16 * reach, 0, 1, -wave * 0.15);
-        if (paint) {
-          art("sunflower", 62, -94, 78, 0, travel);
-          obj("pincel", 24 - 14 * wave, -92 + 11 * wave, 78, -2.36 - 0.24 * wave);
-          obj("pintura", 31, -15, 48);
-        } else {
-          obj("lapiz", 24, -99 + 12 * wave, 67, -1.85);
-          art("e-check", 66, -96, 58, 0, lift);
-        }
       }
       break;
     }
     // Outdoor scenes. Only use pieces of the existing painted objects.
-    case "planta":
     case "riega":
+      pose("garden", Number(u > 0.48));
+      break;
+    case "planta":
     case "apaga":
     case "llena": {
       if (word === "planta") {
@@ -502,10 +799,10 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       if (fill) {
         obj("vaso", 47, -28, 73);
         obj("gota", 47, -20, 30, 0, lift);
-      } else if (fire) {
+      } else {
         art("dustpile", 53, -19, 49);
         art("campfire", 53, -43, 97, 0, 1 - lift);
-      } else obj("flor", 53, -19 - 20 * lift, 46 + 48 * lift);
+      }
       break;
     }
     case "enciende":
@@ -556,17 +853,18 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       for (let i = 0; i < 3; i++) art("e-screw", 102 - 83 * beat(0.1 + i * 0.12, 0.54 + 0.12 * i), -51 - 37 * i, 36, 3 * travel);
       break;
     }
-    case "activa":
     case "explota": {
-      const boom = word === "explota";
-      pilgrim(u < 0.58 ? P.lift : boom ? P.hurt : P.cheer, -51);
-      art("lever", -11, -41, 77, 0.56 * reach);
-      if (boom) {
-        art("bomb", 73, -57, 66, 0, 1 - beat(0.44, 0.56));
-        art("e-boom", 69, -70, 141, 0, beat(0.47, 0.55) - beat(0.81, 1));
-      } else art("e-bulb", 72, -113, 96, 0, 0.16 + 0.84 * reach);
+      // Only the object appears in either frame of this particular verb.
+      const pop = beat(0.45, 0.53);
+      art("bomb", 0, -89, 154, 0, 1 - pop);
+      art("e-boom", 0, -89, 92 + 110 * pop, 0, pop - beat(0.84, 1));
       break;
     }
+    case "activa":
+      pilgrim(u < 0.58 ? P.lift : P.cheer, -51);
+      art("lever", -11, -41, 77, 0.56 * reach);
+      art("e-bulb", 72, -113, 96, 0, 0.16 + 0.84 * reach);
+      break;
     case "golpea":
     case "rompe":
     case "repara":
@@ -591,7 +889,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     }
     // Other illustrated orders in the spoken instruction dictionary.
     case "inclínate":
-    case "respira":
     case "levántate": {
       if (word === "levántate") pilgrim(u < 0.3 ? P.sit : u < 0.53 ? P.crouch : P.idle);
       else if (word === "inclínate") {
@@ -610,10 +907,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
           pilgrim(P.idle, -20);
           g.restore();
         }
-      } else {
-        const breath = (1 - Math.cos(2 * Math.PI * u)) / 2;
-        pilgrim(P.idle, 0, 0, 1, -0.08 * breath, 0.96 + 0.06 * breath);
-        art("cloudy", 29 + 60 * (1 - breath), -115, 30, 0, 1 - breath);
       }
       break;
     }
@@ -633,34 +926,65 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       break;
     }
     case "abriga": {
-      pilgrim(P.idle, 0, 0, 1, 0.025 * wave);
-      obj("bufanda", 10 - 9 * reach, -63 - 21 * reach, 53, 0.07 * wave, reach);
-      obj("nieve", 89, -107 + 40 * travel, 61);
+      pose("hand", 4 + Number(u > 0.42));
+      obj("nieve", 89, -29, 74);
       break;
     }
+    case "come":
     case "bebe":
+    case "llama":
     case "cenar": {
-      const drink = word === "bebe";
-      pilgrim(drink ? P.pull : P.sit, -34, 0, 1, drink ? -0.08 * reach : 0.04 * wave);
-      if (drink) {
-        const pour = reach - beat(0.69, 0.96);
-        obj("vaso", 1 - 12 * pour, -87 - 21 * pour, 52, -1.05 * pour);
-      } else {
-        obj("la_sopa", 31, -42, 89);
-        obj("cuchara", 7, -54 + 19 * wave, 47, 0.9);
-        obj("luna", 75, -153, 66);
-      }
+      const base = { come: 0, bebe: 2, llama: 4, cenar: 6 }[word];
+      const dinner = word === "cenar",
+        phone = word === "llama";
+      const raised = phone ? u > 0.22 && u < 0.93 : (2 * u) % 1 > 0.39;
+      pose("meal", base + Number(raised), dinner ? -22 : 0, 0, 0.021 * wave, 1.15);
+      if (dinner && look.who === "girl") obj("luna", 80, -160, 61);
       break;
     }
+    case "respira": {
+      const exhale = beat(0.44, 0.91);
+      // Raise the chest on the inhale, keeping the feet planted.
+      const chest = beat(0.04, 0.43) - exhale;
+      g.save();
+      g.scale(1, 1 + 0.038 * chest);
+      pose("wash", u < 0.46 ? 6 : 7, -18, 0, -0.042 * chest, 1.15);
+      g.restore();
+      if (look.who === "girl")
+        art("cloudy", 4 + 89 * exhale, -139 - 12 * exhale, 11 + 26 * exhale, 0, 0.82 * (beat(0.47, 0.56) - beat(0.72, 0.91)));
+      break;
+    }
+    case "lava":
+      pose("wash", Number(look.who === "boy" ? u > 0.61 : (u * 3) % 1 > 0.47), 0, 0, 0.024 * wave, 1.12);
+      break;
+    case "moja":
+      pose("wash", u < 0.34 ? 4 : 5, 0, 0, 0, 1.12);
+      if (u > 0.34 && look.who === "girl") drops(17, -39, 20);
+      break;
+    case "seca":
+      if (look.who === "boy") {
+        pose("wash", 2 + Number(u > 0.5), 0, 0, 0, 1.12);
+        break;
+      }
+      obj("sol", 70, -184, 52, 0.12 * wave);
+      pose("daily", Number(u > 0.5), 0, 0, 0, 1.04);
+      break;
+    case "mira":
+      pose("daily", 2 + Number(u > 0.43), -26);
+      art("star", 95, -151 - 18 * reach, 46, 0.2 * wave);
+      break;
+    case "pinta":
+      pose("daily", 6 + Number(u > 0.49));
+      break;
+    case "corrige":
+    case "completa":
+      pose("school", (word === "corrige" ? 2 : 0) + Number(u > 0.48), 0, 0, 0, 1.32);
+      shine(94, -149, 0.53);
+      break;
     case "canta":
-    case "llama":
     case "repite": {
-      if (word === "llama") {
-        pilgrim(P.pull, -15, 0, 1, 0.08 * wave);
-        obj("telefono", 15 - 24 * reach, -83 - 22 * reach, 32, -0.25);
-      } else if (word === "canta") {
-        pilgrim(P.pull, -33, 0, 1, 0.11 * wave);
-        obj("microfono", -9 + 11 * wave, -99, 58, -0.67);
+      if (word === "canta") {
+        pose("hand", Number((u * 2) % 1 > 0.5), -30, 0, 0.05 * wave);
         obj("musica", 72, -134 - 24 * wave, 82, 0.12 * wave);
       } else {
         companion(u < 0.5 ? P.throw : P.idle, 73);
@@ -674,27 +998,17 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       pilgrim(running(2.4 - u * 2.4), 74 - 148 * travel);
       art("signpost", 96, -63, 94);
       break;
-    case "maneja": {
-      const x = -70 + 140 * travel;
-      pilgrim(P.sit, x, -32 + wave * 3);
-      obj("carro", x, -39 + wave * 3, 125);
-      break;
-    }
     case "rema":
+      pose("ride", wave > 0 ? 1 : 2, -45 + 90 * travel, -24 + 4 * wave, 0.03 * wave, 1.13);
+      break;
     case "hunde": {
-      const row = word === "rema",
-        x = row ? -56 + 103 * travel : -55;
-      pilgrim(row ? P.pull : P.push, x, row ? -29 : 0, 1, 0.13 * wave);
-      if (row) {
-        art("e-canoe", x, -26, 176, 0.03 * wave, 1, true);
-        obj("remo", x + 35, -56, 125, -0.6 + wave * 0.5);
-      } else art("rock", 38, -77 + 110 * travel, 78, 0, 1 - lift);
+      pilgrim(P.push, -55, 0, 1, 0.13 * wave);
+      art("rock", 38, -77 + 110 * travel, 78, 0, 1 - lift);
       for (const i of [-1, 0, 1]) obj("ola", 91 * i, 24 + 6 * wave, 81, 0, 0.79);
       break;
     }
     case "aprende":
-    case "descubre":
-    case "completa": {
+    case "descubre": {
       if (word === "aprende") {
         pilgrim(P.sit, -28, 0, 1, 0.06 * wave);
         obj("libro", 9, -57, 83);
@@ -704,10 +1018,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         art("rock", 61 + 48 * reach, -57, 107, 0, 1 - lift);
         pilgrim(P.lift, -35 + 25 * reach);
         shine(57, -76);
-      } else {
-        pilgrim(P.push, -79 + 54 * reach);
-        art("e-puzzle", 73, -88, 85, 0, 0.3 + 0.7 * reach);
-        art("e-check", 78, -161, 51, 0, lift);
       }
       break;
     }
@@ -739,9 +1049,11 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     case "extrae":
     case "guarda": {
       const f = word === "guarda" ? 1 - travel : travel;
-      pilgrim(f < 0.36 ? P.lift : P.pull, -16 - 52 * f);
+      const hand = 28 - 64 * f;
+      if (f < 0.13) pilgrim(P.lift, hand - 28);
+      else pilgrim(P.push, hand - 55, 0, 1, 0.11 * (1 - f));
       art("chestopen", 47, -53, 109);
-      art("gemblue", 43 - 78 * f, -53 - 66 * Math.sin(Math.PI * f) - 25 * f, 44, 0, ease(f, 0, 0.16));
+      art("gemblue", hand, -54 - 37 * ease(f, 0, 0.22), 41, 0, ease(f, 0, 0.16));
       break;
     }
     case "reúne":
@@ -750,10 +1062,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         companion(walk, 99 - 52 * travel);
         pilgrim(walk, -99 + 52 * travel);
       } else {
-        pilgrim(P.lift, -68 + 50 * travel);
-        for (let i = 0; i < 3; i++)
-          art("apple", -43 + 54 * i + (65 - 54 * i) * beat(0.11 + i * 0.17, 0.41 + i * 0.17), -26 - 8 * i, 41);
-        art("mkbasket", 31, -20, 66);
+        pose("garden", 6 + Number(u > 0.5));
       }
       break;
     }
@@ -764,23 +1073,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       obj(freeze ? "vaso" : "la_sopa", 53, -40, 85);
       obj("hielo", freeze ? 51 : 4 + 56 * reach, freeze ? -47 : -95 + 43 * reach, freeze ? 98 : 60, 0, freeze ? lift : 1 - 0.6 * lift);
       if (freeze) obj("hielo", -7 + reach * 47, -88 + 31 * reach, 52, wave * 0.14, 1 - lift);
-      break;
-    }
-    case "seca":
-    case "moja":
-    case "lava": {
-      const dry = word === "seca",
-        wet = word === "moja";
-      pilgrim(P.lift, -52 + 19 * reach, 0, 1, 0.1 * wave);
-      obj("ropa", 41, -35, 86);
-      if (dry) obj("toalla", 18 + 19 * wave, -57, 66, 0.21 * wave);
-      else if (wet) {
-        obj("jarra", 6, -91, 64, 1.25 * reach);
-        drops(41, -80, 47);
-      } else {
-        obj("jabon", 13 + 17 * wave, -53, 46, -0.21 * wave);
-        for (let j = 0; j < 4; j++) art("e-bubble", 18 + j * 16, -61 - 58 * ((u * 2 + j / 4) % 1), 28);
-      }
       break;
     }
     case "compra":

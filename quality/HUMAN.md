@@ -51,3 +51,4 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | open | H06 a child | Jorge | |
 | open | H05 painted commands | Family | Check four moving answer cards on iPhone 7 and check both painted children with the word covered. |
 | 1 Jan 2027 UTC | H05 camina and corre | Codex, browser frames | Both children cross four phone-sized cards. Compared all walk poses on navy and white. The walking feet stay within one rendered pixel of the baseline and the girl keeps her braid. Physical iPhone and child recognition remain open. |
+| 1 Jan 2027 UTC | H05 action cards | Codex, browser frames | Compared the 14 requested actions on white and navy for both pilgrims, including mouth and ear contact, the car stopping before a barrier, the puzzle and corrected sum. The explosion is alone. Reviewed the new poses without captions. A physical iPhone and child identification are still open. |
