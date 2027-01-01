@@ -176,7 +176,7 @@ export class Ravine extends Vault {
   get power() {
     return powerOf(this.lastWord);
   }
-  get speed() {
+  get speed(): number {
     return this.haste > 0 ? 1.24 : 1;
   }
   invoke(g: Game) {

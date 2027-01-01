@@ -3323,6 +3323,30 @@ for (const flip of [true, false]) {
     "all twelve cache rewards fit beside the giant name",
   );
 }
+{
+  const p = keepPack(),
+    g = new Game(p, { hero: "boy", gear: () => 7 }),
+    v = new Castle(false, p);
+  g.phase = "vault";
+  g.vault = v;
+  g.round = 1;
+  v.z = (v.row(1) - 1.1) * tile;
+  v.travel({ x: v.x, z: (v.row(1) - 4) * tile });
+  let nearest = 100;
+  for (let j = 0; j < 98; j++) {
+    g.tick(0.05);
+    if (v.onWatch) nearest = Math.min(nearest, Math.hypot(v.x - v.hunter.x, v.z - v.hunter.z));
+  }
+  check(nearest >= 4.85, "a guided walker never enters the patrol model, even at full stride");
+  const side = v.start.x;
+  g.tick(0.05);
+  for (const offset of [-1.4, -0.7, 0, 0.9, 1.38]) {
+    v.z = (v.row(1) - 4) * tile;
+    v.x = side + tile * offset;
+    nearest = Math.min(nearest, Math.hypot(v.x - v.hunter.x, v.z - v.hunter.z));
+  }
+  check(nearest >= 4.85, "turning at the T-junction keeps the club and body outside the camera");
+}
 
 // Drive the real monitor with exact frame gaps, including a short cluster
 // of expensive frames during a scene change. No real clocks or GPU needed.

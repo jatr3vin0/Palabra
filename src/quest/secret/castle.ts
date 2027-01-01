@@ -203,15 +203,23 @@ export class Castle extends Ravine {
   get quiet() {
     return this.bell > 0;
   }
+  get speed() {
+    // Let the giant come to the guided walker. A thumb on the stick still
+    // cancels the guide and gives the player full movement immediately.
+    return this.onWatch && this.target.length && !this.picked ? 0.26 : super.speed;
+  }
   get hunter() {
-    // Always enter from the T-junction on the actual floor. Stay on its row
-    // when the player takes either side passage, stopping beyond arm's reach.
     const X = this.start.x,
       Z = (top(this.sector) - 4) * tile;
-    const d = 2.93 + Math.max(0, 1 - this.advance / 0.68) * 10.8;
-    const side = this.x - X;
-    if (Math.abs(side) > 0.94) return { x: X + Math.sign(side) * Math.max(0, Math.abs(side) - d), z: Z };
-    return { x: X, z: Math.max(Z, this.z - d) };
+    const clearance = 5.2;
+    const d = clearance + Math.max(0, 1 - this.advance / 0.68) * 8.5;
+    const side = this.x - X,
+      gap = this.z - Z;
+    if (gap >= d) return { x: X, z: this.z - d };
+    // A player steering through the T can cross its center before the
+    // slam lands. Step back along the opposite branch, never into a wall.
+    const back = Math.sqrt(Math.max(0, clearance ** 2 - gap ** 2));
+    return { x: X - (side < 0 ? -1 : 1) * Math.max(0, back - Math.abs(side)), z: Z };
   }
   get goal(): string {
     return this.listening ? (this.keys ? K.key : K.pocket) : super.goal;
