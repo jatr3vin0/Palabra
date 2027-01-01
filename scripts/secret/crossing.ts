@@ -1609,3 +1609,10 @@ for (const flip of [true,false]) {
   }
   check(kept,"tapping the map while waking follows the route from the working landmark, mirrored "+flip);
 }
+{
+  const v=new Harbor();
+  v.x=10*tile;v.z=16*tile;v.count=1;
+  const chest=v.destinations[0];
+  const point=v.bearing(chest);
+  check(!v.visible(chest)&&v.visible(point)&&point.x<v.x,"the walking arrow at the first fork goes around the water to the west chest");
+}

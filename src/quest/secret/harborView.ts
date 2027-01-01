@@ -933,7 +933,7 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
         if (light.visible) light.position.set(m.x, 1.18 + 0.15 * Math.sin(t * 4), m.z);
       });
       const icon = document.getElementById("sw-compass");
-      if (icon) icon.style.transform = "rotate(" + (v.yaw - heading(v, v.target[0] ?? mark)) + "rad)";
+      if (icon) icon.style.transform = "rotate(" + (v.yaw - heading(v, v.bearing(mark))) + "rad)";
       pointer.visible = ring.visible = !v.foe && !v.reveal && v.exitTime === 0;
       pointer.position.set(mark.x, (mark.kind === "D" ? 3.6 : 2.16) + 0.17 * Math.sin(3 * t), mark.z);
       gem.rotation.y = t * 2;

@@ -214,6 +214,16 @@ export class Harbor extends Vault {
       .sort((a, b) => this.path(a).length - this.path(b).length);
     return [...this.destinations, ...options.slice(0, 1)];
   }
+  private bend?: { from: number; end: number; point: {x: number; z: number} };
+  // Recalculate only on entering a different tile or changing destinations.
+  bearing(goal: {x: number; z: number}) {
+    if (this.target.length) return this.target[0];
+    const from = this.index(this.x, this.z), end = this.index(goal.x, goal.z);
+    if (this.bend?.from !== from || this.bend.end !== end) {
+      this.bend = { from, end, point: this.path(goal)[1] ?? goal };
+    }
+    return this.bend.point;
+  }
   get hasKey() {
     return this.stage >= 10;
   }
