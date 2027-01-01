@@ -6,7 +6,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   try {
     const rows=[];
     for(const [familiar,reduced,painted=false] of [[true,false],[false,false],[true,true],[false,false,true],[false,true,true]]){
-      const p=await b.newPage({viewport:{width:393,height:750},reducedMotion:reduced?"reduce":"no-preference",hasTouch:true,isMobile:true});
+      const p=await b.newPage({viewport:{width:393,height:750},deviceScaleFactor:painted?2:1,reducedMotion:reduced?"reduce":"no-preference",hasTouch:true,isMobile:true});
       await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8218/");
       await p.waitForFunction(()=>window.__quest);
       await p.waitForTimeout(1200);
@@ -29,6 +29,17 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
       if(!reduced){
         assert.deepEqual(moving.slice().sort(),painted?["abre","barrer","sube","toca"]:["corre","derecha","izquierda","salta"]);
         await p.waitForFunction(()=>[...document.querySelectorAll("[data-match] canvas")].every(c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v)));
+      }
+      if(painted&&!reduced){
+        const cards=p.locator("[data-match] canvas");
+        const before=await cards.evaluateAll(cs=>cs.map(c=>c.width));
+        await p.evaluate(()=>__quest.sharpness(2));
+        await p.waitForFunction(widths=>{
+          const cs=[...document.querySelectorAll("[data-match] canvas")];
+          return cs.length===4&&cs.every((c,i)=>c.width<widths[i]&&c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v));
+        },before);
+        await p.evaluate(()=>__quest.sharpness(0));
+        assert.deepEqual(await cards.evaluateAll(cs=>cs.map(c=>c.width)),before);
       }
       rows.push({familiar,reduced,painted,moving});
       await p.close();

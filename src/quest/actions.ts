@@ -1,3 +1,4 @@
+import { sharp, watchSpeed } from "./speed";
 import { objectCell } from "./handActions";
 import { drawArt } from "./art";
 import { paintHero, POSES, running, type HeroLook, type HeroPose } from "./hero";
@@ -189,11 +190,20 @@ export function showingAction(picture: string) {
 type Tile = {
   g: G;
   word: Action;
+  resize: () => void;
   visible: boolean;
   show: (ready: boolean) => void;
   ready: boolean;
 };
 const tiles = new Map<HTMLCanvasElement, Tile>();
+let stopWatching: (() => void) | undefined;
+function resizeAll() {
+  for (const tile of tiles.values()) tile.resize();
+}
+function stopSpeed() {
+  stopWatching?.();
+  stopWatching = undefined;
+}
 let observer: IntersectionObserver | undefined,
   raf = 0,
   last = -1;
@@ -214,14 +224,19 @@ function step(now: number) {
     }
   }
   last = tick;
+  if (active) stopWatching ??= watchSpeed(resizeAll);
+  else stopSpeed();
   raf = active ? requestAnimationFrame(step) : 0;
 }
 export function watchAction(canvas: HTMLCanvasElement, word: Action, px: number, show: (ready: boolean) => void) {
-  const n = Math.max(1, Math.min(px > 140 ? 492 : 192, Math.round(px * (devicePixelRatio || 1))));
-  canvas.width = canvas.height = n;
+  function resize() {
+    const n = Math.max(1, Math.min(px > 140 ? 492 : 192, Math.round(px * sharp())));
+    if (canvas.width !== n || canvas.height !== n) canvas.width = canvas.height = n;
+  }
+  resize();
   const g = canvas.getContext("2d");
   if (!g) return;
-  tiles.set(canvas, { g, word, visible: true, show, ready: false });
+  tiles.set(canvas, { g, word, resize, visible: true, show, ready: false });
   if (typeof IntersectionObserver !== "undefined") {
     observer ??= new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -238,6 +253,7 @@ export function watchAction(canvas: HTMLCanvasElement, word: Action, px: number,
     observer?.unobserve(canvas);
     tiles.delete(canvas);
     if (!tiles.size) {
+      stopSpeed();
       cancelAnimationFrame(raf);
       raf = 0;
     }

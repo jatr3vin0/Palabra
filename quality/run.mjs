@@ -48,7 +48,9 @@ function plan() {
       (tests.size && filesOf(c.cmd).some(f => tests.has(f)));
     list = base.filter(c => c.mode !== "deep" && (edited(c) || (c.mode === "quick"
       ? hit(c) : wide || shared ? hit(c) : c.when.some(a => a !== "engine" && ch.areas.has(a)) && c.limit <= 900)));
-    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, cases: c.cases, atLeast: 28 }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
+    // Invasores and Neón also exercise three floors and three same-socket
+    // cases at each stress level. verifyGame independently checks every key.
+    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, cases: c.cases, atLeast: ["invasores", "neon"].includes(c.game) ? 46 : 28 }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
     else if (gs?.size) list.push(...games([...gs]));
     if (wide || shared || ch.areas.has("roads")) { list.push(...roads(E.roads).filter((c) => RISK.includes(c.road) && (c.road % 2 ? /p$/ : /l$/).test(c.id))); note.push(`roads: ${RISK.length} of ${E.roads}, those that broke most often. Run FULL before joining.`); }
   } else if (cmd === "full") list = all.filter((c) => c.mode !== "deep");
