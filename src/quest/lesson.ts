@@ -102,7 +102,7 @@ export const lineArt=(p:{es:string;emoji?:string},parts:Word[]):string=>p.emoji 
 // choose whole, recorded lines that fit together inside the learning budget.
 // Compile only the static language. Clip availability, history and
 // remaining room always come from this visit and this learner.
-function trainMaterial() {
+export function trainMaterial() {
   const tokens=(line: string)=>line.toLowerCase().replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/);
   // Prefer related recordings when a small bank can cover two whole sentences.
   const overlap=(es:string)=>Math.max(...FIRST.filter(p=>p.es!==es).map(p=>

@@ -1,0 +1,67 @@
+{
+  "cards": [
+    5000,
+    469,
+    "8facd29eda0a39d3d38611db3c809c1607c381d170dc316ca514f3c544346e9b"
+  ],
+  "orders": [
+    272,
+    215,
+    "eab912774f8a3acb51ebdffacc2f1f3bd21b5c330dd5f52d6309d51a4065b3ff"
+  ],
+  "games": [
+    126,
+    126,
+    "c2c74d8a6299d9a7b8fed66bce7a0bb448d87dbf02c86eb6f61b1b04e33fe625"
+  ],
+  "roads": [
+    640,
+    640,
+    "26f2675db44364b6af3afdc0b91d2cdf676075391cfd3cbf922760b5d44accd9"
+  ],
+  "examples": [
+    3009,
+    0,
+    "fc0154ab6566361868a0214892b19fbe3f15354252aea2da949a55daded99a2c"
+  ],
+  "paths": [
+    3099,
+    0,
+    "0a511e387f03c79751bb52c1a4a3626b0fe13e0c4702de720434a93b5bce6e7b"
+  ],
+  "ui": [
+    235,
+    0,
+    "f7fa8dd0a81e5305c88c7b8b0bc397ee85b4ca0b66af8ca32c0c99b128108dd3"
+  ],
+  "app": [
+    95,
+    0,
+    "37220ae672c168fe04f3e2e9cb2c55112e4863f5d2789ae08d42b133c3bb5dbd"
+  ],
+  "phrases": [
+    10,
+    0,
+    "6d94eb921607d3ebc076d7039f2dbd46ee1adbcc989ed003849206f1d14299bb"
+  ],
+  "hand": [
+    82,
+    0,
+    "af1573f81986adfbcbc92a6b35d55dac0ea03b7fae7ec583e633faf0a261a042"
+  ],
+  "pieces": [
+    26423,
+    4425,
+    "8128ba6af215ca4cf0b15379f6332a2da84a2efe283a01f49a6829f86a8655b1"
+  ],
+  "beginner": [
+    2447,
+    2271,
+    "356518f4dc4c11ee908d1bfda3a2034349f9a8498c5553bfb5a9432334ca283d"
+  ],
+  "train": [
+    2065,
+    95,
+    "a7b40b61ed4373c0db58ac33f5bbdadba28f68291b958c6984dcb8994dc59308"
+  ]
+}

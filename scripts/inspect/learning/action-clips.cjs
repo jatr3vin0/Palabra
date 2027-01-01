@@ -1,0 +1,266 @@
+// From the repository root. With no flags this is the learning-scenes check.
+// --out /outside/the/site [--only ayuda] also cuts clean, transparent loops.
+const fs = require("node:fs"),
+  path = require("node:path"),
+  assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const arg = (name) =>
+  process.argv.includes(name)
+    ? process.argv[process.argv.indexOf(name) + 1]
+    : undefined;
+const out = arg("--out"),
+  only = arg("--only");
+const size = out ? 192 : 96;
+const source = `
+import {drawAction,actionPlayer,animated} from "./src/quest/actions";
+import {actionFor,actionNames} from "./src/quest/actionWords";
+import {ALL_WORDS} from "./src/quest/words";
+import {pieces,LEADS} from "./src/quest/gloss";
+import raw from "./src/quest/data/gloss.json";
+import {drawPic,picWanted} from "./src/quest/pictos";
+import {paintObject} from "./src/quest/objects";
+const all = new Map([...actionNames()].sort().map(w=>[w, new Set()]));
+for(const pic of [...ALL_WORDS.map(w=>w.emoji), ...[...Object.keys(raw.w),...LEADS].map(k=>pieces(k)[0]?.pic)]) {
+ const w=actionFor(pic); if(w)all.get(w).add(pic)
+}
+window.cuts=[...all].map(([w,pics])=>[w,[...pics]]);
+Object.assign(window,{drawAction,actionPlayer,animated,drawPic,paintObject,picWanted});
+`;
+
+// The original Meet gestures have their own lengths. Use whole cycles of
+// the digging and turning gestures, and a short running take.
+const duration = {
+  derecha: 1900,
+  izquierda: 1900,
+  salta: 1500,
+  corre: 2400,
+  agáchate: 1600,
+  saluda: 1800,
+  empuja: 2000,
+  jala: 2000,
+  cava: 1920,
+  lanza: 1500,
+  sube: 1800,
+  baja: 1800,
+  gira: 2667,
+};
+
+async function render({ word, pics, who, n, size, save }) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext("2d", { willReadFrequently: true });
+  const wait = () => new Promise((r) => setTimeout(r, 20));
+  window.actionPlayer(() => ({ who, skin: "#ae7842" }));
+  const hashes = [],
+    pngs = [];
+  let clock = 0,
+    expected;
+  Object.defineProperty(performance, "now", {
+    configurable: true,
+    value: () => clock,
+  });
+  const draw = g.drawImage.bind(g);
+  const sources = [];
+  g.drawImage = (img, ...rest) => {
+    sources.push(img);
+    draw(img, ...rest);
+  };
+  for (let i = 0; i < Math.max(72, n); i++) {
+    let attempt = 0;
+    clock = ((i + 0.01) * 1000) / 30;
+    for (;;) {
+      g.clearRect(0, 0, size, size);
+      sources.length = 0;
+      if (window.drawAction(g, word, size / 2, size / 2, size, clock)) break;
+      if (++attempt > 120)
+        throw Error("Missing painting " + word + " " + who + " " + i);
+      await wait();
+      // Invalidate the frame cache, then retry the original timestamp.
+      window.drawAction(g, word, 0, 0, size, clock + 34);
+    }
+    expected = sources[0];
+    const rgba = new Uint32Array(g.getImageData(0, 0, size, size).data.buffer);
+    let count = 0,
+      h = 1;
+    for (let k = 0; k < rgba.length; k++)
+      if (rgba[k] >>> 24 > 48) {
+        count++;
+        h = Math.imul(h ^ rgba[k] ^ k, 16777619);
+      }
+    if (count < size * size * 0.004)
+      throw Error("Blank " + word + " " + who + " " + i);
+    if (word === "responder" && i === 48) {
+      const colors = g.getImageData(0, 0, size / 2, size / 2).data;
+      let green = 0;
+      for (let k = 0; k < colors.length; k += 4) {
+        if (
+          colors[k + 3] > 180 &&
+          colors[k + 1] > colors[k] + 30 &&
+          colors[k + 1] > colors[k + 2] + 30
+        )
+          green++;
+      }
+      if (green < 4) throw Error("Answer check lost for " + who);
+    }
+    hashes.push(h);
+    if (save && i < n) pngs.push(canvas.toDataURL().split(",")[1]);
+  }
+  // At this exact tick the real picture and cargo renderers must copy
+  // the very same backing canvas. A still fallback must not pass.
+  for (const picture of pics) {
+    if (window.animated(picture) !== word) throw Error("Unrouted " + picture);
+    sources.length = 0;
+    window.drawPic(g, picture, 48, 48, 96);
+    if (!sources.includes(expected))
+      throw Error("Still card " + word + " " + picture);
+    for (let i = 0; i < 120 && !window.picWanted(picture); i++) await wait();
+    sources.length = 0;
+    window.paintObject(g, picture, "goods", 48, 48, 96, 0, false);
+    if (!sources.includes(expected))
+      throw Error("Still cargo " + word + " " + picture);
+  }
+  delete performance.now;
+  return { hashes, pngs };
+}
+async function encode(name, pngs, ms) {
+  const sharp = require("sharp"),
+    planes = [];
+  for (const png of pngs)
+    planes.push(
+      await sharp(Buffer.from(png, "base64")).ensureAlpha().raw().toBuffer(),
+    );
+  const n = planes.length,
+    at = (i) => Math.round((i * ms) / n);
+  const data = await sharp(Buffer.concat(planes), {
+    raw: { width: size, height: size * n, pageHeight: size, channels: 4 },
+  })
+    .webp({
+      quality: 88,
+      loop: 0,
+      delay: planes.map((_, i) => at(i + 1) - at(i)),
+    })
+    .toBuffer();
+  const meta = await sharp(data, { animated: true }).metadata();
+  assert(
+    meta.hasAlpha &&
+      meta.width === size &&
+      meta.pageHeight === size &&
+      meta.pages > 1 &&
+      meta.loop === 0,
+    name,
+  );
+  assert.equal(
+    meta.delay.reduce((a, b) => a + b, 0),
+    ms,
+    name,
+  );
+  fs.writeFileSync(path.join(out, name), data);
+  return meta.pages;
+}
+async function main() {
+  const browser = await chromium.launch({
+    executablePath:
+      process.env.CHROME ||
+      (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined),
+    args: ["--disable-gpu"],
+  });
+  try {
+    const p = await browser.newPage({
+      viewport: { width: 375, height: 667 },
+      deviceScaleFactor: 2,
+      hasTouch: true,
+    });
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.route("**/*", (r) => {
+      const file = new URL(r.request().url()).pathname;
+      if (file === "/")
+        return r.fulfill({
+          contentType: "text/html",
+          body: "<!doctype html><body></body>",
+        });
+      const src = path.resolve("public" + file);
+      if (
+        !src.startsWith(path.resolve("public") + path.sep) ||
+        !fs.existsSync(src)
+      ) {
+        errors.push(file);
+        return r.abort();
+      }
+      return r.fulfill({ path: src });
+    });
+    await p.goto("http://film.local/");
+    const code = require("esbuild").buildSync({
+      stdin: { contents: source, resolveDir: process.cwd() },
+      bundle: true,
+      write: false,
+      format: "iife",
+      alias: { "~": path.resolve("src") },
+    }).outputFiles[0].text;
+    await p.addScriptTag({ content: code });
+    const cuts = await p.evaluate(() => window.cuts);
+    assert.equal(cuts.length, 201);
+    if (only)
+      assert(
+        cuts.some(([w]) => w === only),
+        "Unknown scene",
+      );
+    const index = [],
+      seen = new Map();
+    let frames = 0,
+      routes = 0;
+    for (const who of ["boy", "girl"]) {
+      if (out) fs.mkdirSync(path.join(out, who), { recursive: true });
+      for (const [word, pics] of cuts) {
+        if (only && word !== only) continue;
+        assert(pics.length, "Unreachable: " + word);
+        const ms = duration[word] ?? 2400,
+          n = Math.round(ms * 0.03);
+        const { hashes, pngs } = await p.evaluate(render, {
+          word,
+          pics,
+          who,
+          n,
+          size,
+          save: !!out,
+        });
+        assert(new Set(hashes.slice(0, n)).size > 1, "Frozen " + word);
+        const signature = who + hashes.join(",");
+        assert(
+          !seen.has(signature),
+          "Identical loops " + word + " and " + seen.get(signature),
+        );
+        seen.set(signature, word);
+        frames += hashes.length;
+        routes += pics.length;
+        if (out) {
+          const file = who + "/" + word + ".webp";
+          const pages = await encode(file, pngs, ms);
+          index.push({ word, who, file, ms, pages, pics });
+          if (index.length % 20 === 0) console.log(index.length, file);
+        }
+      }
+    }
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    assert(
+      await p.evaluate(() =>
+        window.cuts.every(([, pics]) =>
+          pics.every((pic) => !window.animated(pic)),
+        ),
+      ),
+    );
+    assert.deepEqual(errors, []);
+    if (out)
+      fs.writeFileSync(
+        path.join(out, only ? only + ".json" : "clips.json"),
+        JSON.stringify(index, null, 2) + "\n",
+      );
+    console.log({ frames, routes, loops: seen.size });
+  } finally {
+    await browser.close();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

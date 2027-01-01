@@ -64,17 +64,23 @@ function keyPaper(d: Uint8ClampedArray, width: number) {
     visit(i + width * 4);
   }
 }
-export type ActivitySheet = "express" | "meal" | "wash" | "ride" | "school" | "daily" | "care" | "sport" | "kitchen" | "hobby" | "garden" | "hand";
+export type ActivitySheet = "express" | "meal" | "wash" | "ride" | "school" | "daily" | "care" | "sport" | "kitchen" | "hobby" | "garden" | "hand" | "feel" | "kind" | "work" | "teach";
 type SheetView = HeroView | "walk" | ActivitySheet;
 /** The white robe becomes rags, the skin takes the player's colour. */
 function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
   const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-  if (L.who === "boy" && (view === "meal" || view === "wash")) {
+  if (L.who === "boy" && (view === "meal" || view === "wash" || view === "feel" || view === "kind" || view === "work" || view === "teach")) {
     // The family's second pair of sheets is chroma keyed. Fade the green
     // backing once when decoding, including gaps between arms and sleeves.
     for (let i = 0; i < d.length; i += 4) {
       const green = d[i+1] - Math.max(d[i], d[i+2]);
-      if (green > 8) d[i+3] = Math.max(0, 255 - (green - 8) * 4);
+      if (green <= 8) continue;
+      // The green check inside the answer balloon and the leaves inside
+      // the easel are part of the painting. Preserve those interior areas.
+      const x = (i >> 2) % cv.width, y = Math.floor((i >> 2) / cv.width) - TOP;
+      if (view === "kind" && x >= 415 && x <= 446 && y >= 2*CH + 52 && y <= 2*CH + 80) continue;
+      if (view === "teach" && x%C >= 194 && x%C <= 255 && y >= CH + 129 && y <= CH + 197) continue;
+      d[i+3] = Math.max(0, 255 - (green - 8) * 4);
     }
   } else if (!(view in ANCHORS)) {
     for (let row = 0; row < cv.height; row += CH)

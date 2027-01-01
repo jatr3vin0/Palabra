@@ -55,7 +55,7 @@ async function main() {
   });
   const api = mod.exports,
     names = api.actionNames();
-  assert.equal(names.size, 200);
+  assert.equal(names.size, 201);
   const manifest = {};
   api.actionPlayer(() => ({ who }));
   for (const word of [...names].sort()) {
@@ -72,10 +72,14 @@ async function main() {
     meal: ["come", "bebe", "llama", "cenar"],
     wash: ["lava", "moja", "respira", "seca"],
     ride: ["rema", "maneja", "frena"],
-    garden: ["cava", "riega", "alimenta", "cosechar"],
+    teach: ["preguntar", "explicar"],
+    feel: ["asustar", "acostarse", "desmayarse", "celebrar"],
+    kind: ["consolar", "ayuda", "responder"],
+    work: ["cosechar", "abriga", "cuelga"],
+    garden: ["cava", "riega", "alimenta"],
     kitchen: ["batir", "freír", "cocinar", "cortar"],
     hobby: ["recortar", "limpiar", "clavar", "dibujar"],
-    hand: ["abriga", "ponte", "busca", "canta"],
+    hand: ["ponte", "busca", "canta"],
     sport: ["patear", "entrenar", "pescar", "fotografiar"],
     care: ["acariciar", "oler", "lavarse", "peinar"],
     school: ["corrige", "completa", "bailar"],
@@ -83,6 +87,7 @@ async function main() {
     express: ["dormir", "llorar", "reír", "aplaudir"],
   }))
     for (const name of words) assert(manifest[name]?.includes("me-" + sheet), name);
+  assert.equal(manifest.responder, "me-kind");
   assert.equal(manifest.explota, "art/bomb art/e-boom");
   assert(!manifest.rema.includes("pic:"));
   assert(manifest.frena.includes("r-fence"));

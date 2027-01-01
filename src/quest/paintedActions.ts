@@ -167,7 +167,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         shine(2, -121, 0.52);
         break;
       case "cosechar":
-        pose("garden", 6 + contact);
+        pose("work", 4 + contact, 0, 0, 0, 1.26);
         break;
       case "bailar": {
         pose("school", 4 + (Math.floor(u * 8) % 4), 21 * wave, -5 * bounce, 0, 1.06);
@@ -175,10 +175,9 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         break;
       }
       case "celebrar":
-        obj("pastel", 81, -41, 83);
-        companion(P.cheer, 38, -13 * bounce);
-        art("e-sparkles", 36, -171, 81, wave, bounce);
-        pilgrim(bounce < 0.4 ? P.idle : P.cheer, -49, -15 * bounce);
+        obj("pastel", 86, -41, 82);
+        pose("feel", 6 + contact, -27, -35 * arc(lift));
+        art("e-sparkles", 64, -170, 72, wave, bounce);
         break;
       case "jugar": {
         const f = (1 - Math.cos(u * Math.PI * 2)) / 2;
@@ -260,32 +259,25 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         pose("express", Math.sin(u * Math.PI * 10) > 0.25 ? 7 : 6, 0, -2 * bounce);
         break;
       case "consolar":
-        companion(lift > 0.1 ? P.push : walk, 103 - 71 * reach);
-        pose("express", lift > 0.65 ? 0 : lean > 0.6 ? 3 : 2, -32);
-        art("pwheart", 12, -170, 54, 0, lift);
+        pose("kind", contact, 0, 0, 0, 1.18);
+        art("pwheart", 56, -194, 43, 0, lift);
         break;
       case "acostarse":
+        obj("luna", 73, -178, 58);
+        pose("feel", 4 + contact, 0, -10, 0, 1.42);
+        break;
+      case "desmayarse":
+        if (u < 0.51) pose("feel", 2, 31, 0, -0.86 * beat(0.27, 0.52));
+        else pose("feel", 3, 0, 0, 0, 1.32);
+        break;
       case "soñar":
-      case "dormir":
-      case "desmayarse": {
-        if (word === "desmayarse") {
-          if (u < 0.58) pilgrim(P.hurt, 25, 0, 1, -1.3 * beat(0.26, 0.62));
-          else pose("express", 4, 0);
-          for (let i = 0; i < 3; i++)
-            art("star", -41 + 38 * Math.sin(9 * u + i * 2), -97 + 9 * Math.cos(9 * u + i * 2), 20, 4 * u, lift);
-          break;
-        }
-        if (word === "acostarse" && u < 0.54) {
-          obj("cama", 57, -67, 142);
-          pilgrim(u < 0.3 ? walk : P.sit, -81 + 74 * reach, 0, 1, -0.57 * lift);
-        } else {
-          obj("almohada", -50, -38, 95);
-          pose("express", u < 0.51 ? 4 : 5, 0, -6, -0.016 * wave);
-          if (word === "soñar") {
-            art("e-think", -9, -149, 124, 0, lean);
-            art("e-rocket", -3, -157 + 7 * wave, 63, 0.1 * wave, lean);
-          } else obj("luna", 76, -158, 64, 0.08 * wave);
-        }
+      case "dormir": {
+        obj("almohada", -50, -38, 95);
+        pose("express", u < 0.51 ? 4 : 5, 0, -6, -0.016 * wave);
+        if (word === "soñar") {
+          art("e-think", -9, -149, 124, 0, lean);
+          art("e-rocket", -3, -157 + 7 * wave, 63, 0.1 * wave, lean);
+        } else obj("luna", 76, -158, 64, 0.08 * wave);
         break;
       }
       case "levantarnos":
@@ -341,8 +333,8 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         obj("sol", 89, -174, 78);
         break;
       case "asustar":
-        art("e-ghost", 113 - 62 * reach, -92 - 10 * wave, 133, 0, reach);
-        pilgrim(u < 0.34 ? P.idle : P.hurt, -14 - 62 * lift, -27 * arc(lift), 1, -0.2 * arc(lift));
+        art("e-ghost", 110 - 42 * reach, -102 - 9 * wave, 119, 0, reach);
+        pose("feel", contact, -29 - 28 * lift, -24 * arc(lift));
         break;
       case "saludar": {
         // Both hands stay on the same point during the handshake.
@@ -358,15 +350,15 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         speech(u < 0.48 ? -42 : 57, -181, u < 0.48 ? "e-question" : "apple", 1);
         break;
       case "preguntar":
-      case "responder": {
-        const ask = word === "preguntar";
-        companion(ask || u > 0.48 ? P.idle : P.throw, 73);
-        pilgrim(ask || u > 0.48 ? P.throw : P.idle, -70);
-        if (ask) speech(-42, -182, "e-question", reach);
-        else if (u < 0.48) speech(52, -182, "e-question", 1);
-        else speech(-42, -182, "apple", lift);
+        pose("teach", contact, 0, 0, 0, 1.23);
         break;
-      }
+      case "explicar":
+        pose("teach", 2 + contact, 0, 0, 0, 1.35);
+        break;
+      case "responder":
+        // Offer to answer briefly, then hold the spoken answer and check.
+        pose("kind", 4 + Number(u >= 0.36), 0, 0, 0, 1.27);
+        break;
       case "malabares":
         pilgrim(open);
         for (let i = 0; i < 3; i++) {
@@ -673,9 +665,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         companion(copy(u), -64, 0, 1);
         pilgrim(copy(u - 0.14), 58, 0, -1);
       } else {
-        companion(u < 0.38 ? P.sit : u < 0.62 ? P.lift : P.idle, 46);
-        pilgrim(u < 0.48 ? P.lift : P.pull, -30 - 13 * lift);
-        art("pwheart", 18, -153, 43, 0, lift);
+        pose("kind", 2 + Number(u > 0.44), 0, 0, 0, 1.2);
       }
       break;
     }
@@ -751,9 +741,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         pilgrim(lift === 1 ? P.point : P.rise, -41 + 40 * reach, -34 * lift);
         shine(71, -174);
       } else {
-        obj("gancho", 48, -171, 75);
-        pilgrim(lift === 1 ? P.idle : P.climbA, -64 + 74 * reach - 58 * lift);
-        obj("mochila", -32 + 74 * reach, -113, 76, 0.045 * wave);
+        pose("work", 2 + Number(u > 0.46), 0, 0, 0, 1.2);
       }
       break;
     }
@@ -857,7 +845,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       // Only the object appears in either frame of this particular verb.
       const pop = beat(0.45, 0.53);
       art("bomb", 0, -89, 154, 0, 1 - pop);
-      art("e-boom", 0, -89, 92 + 110 * pop, 0, pop - beat(0.84, 1));
+      art("e-boom", 0, -89, 92 + 110 * pop, 0, pop - 0.4 * beat(0.84, 1));
       break;
     }
     case "activa":
@@ -926,7 +914,7 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       break;
     }
     case "abriga": {
-      pose("hand", 4 + Number(u > 0.42));
+      pose("work", Number(u > 0.42));
       obj("nieve", 89, -29, 74);
       break;
     }

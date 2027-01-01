@@ -6,6 +6,7 @@ type Reading = [pattern: RegExp, gloss: string, picture?: string];
 const uses: Record<string, Reading[]> = {
   // A mine or food cart on the roads is not the red car in the Mexican word bank.
   carro: [[/^(?:sube al carro|salta el carro|llama al carro|repara el carro|activa el carro loco|lanza (?:al carro|las (?:mantas|cobijas) al carro)|carro por la|baja la cuesta en carro|no seas tonto huye del carro|un carro salta|la riqueza viaja en carro|lánzalo al carro|para usar el carro|lleva (?:el plato|la sopa) al carro|maneja el carro sobre los rieles)/,"cart"]],
+  baja: [[/baja el volumen/, "turn down!"]],
   bajo: [[/bajo el tronco/, "under"]],
   cuenta: [[/cuenta hasta/, "count!", "contar"]],
   tira: [[/tira el dado/, "roll!"]],

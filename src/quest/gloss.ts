@@ -101,10 +101,107 @@ export function orderWord(f: string): Word | undefined {
   }
   return pic ? { id: `ord-${f}`, es: f, en: `${g[0]}!`, emoji: pic, cat: "orden" } : w;
 }
+// Sentence-only forms that lack their own picture. Borrow just the image,
+// never a different recording or the dictionary word's learning history.
+// Restrict ambiguous verbs to their reviewed constructions.
+const forms: Record<string, [card: string, gloss: string, where?: RegExp]> = {
+  aceleró: ["acelerar", "accelerated", /conductor/],
+  acabó: ["terminar", "finished", /maratón/],
+  arregla: ["reparar", "fixes", /plomero/],
+  asustó: ["asustar", "scared"],
+  avanzaron: ["avanzar", "advanced"],
+  ayudó: ["ayudar", "helped"],
+  bailaba: ["bailar", "was dancing"],
+  bailaron: ["bailar", "danced"],
+  beben: ["beber", "drink"], bebiendo: ["beber", "drinking"],
+  busco: ["buscar", "I look for"], buscó: ["buscar", "looked for"],
+  caminaba: ["caminar", "was walking"],
+  cantaba: ["cantar", "sang"],
+  celebrando: ["celebrar", "celebrating"],
+  cerró: ["cerrar", "closed", /puerta/],
+  comiendo: ["comer", "eating", /comida|pepino/],
+  compró: ["comprar", "bought"],
+  contesta: ["contestar", "answers", /contesta la pregunta/],
+  corren: ["correr", "run", /corredores/],
+  corta: ["cortar", "cut", /jitomate/], cortó: ["cortar", "cut", /manzana|pavo/],
+  curó: ["curar", "healed", /doctor/],
+  entraron: ["entrar", "went in"],
+  entrevistaron: ["entrevistar", "interviewed"],
+  escribo: ["escribir", "I write"],
+  esperando: ["esperar", "waiting", /chofer|llamada/],
+  esperó: ["esperar", "waited", /dos horas/],
+  florecen: ["florecer", "bloom"],
+  ganaron: ["ganar", "won", /medalla/],
+  guardo: ["guardar", "I put away", /monedas/],
+  guió: ["guiar", "guided", /palacio/],
+  hablan: ["hablar", "speak"], hablando: ["hablar", "talking"], hablo: ["hablar", "I speak"],
+  intercambió: ["cambiar", "traded", /por dos caballos/],
+  lea: ["leer", "read", /etiqueta/],
+  llevo: ["llevar", "I carry", /lonchera|cámara|morral/],
+  llevó: ["llevar", "carried", /manteles/],
+  miro: ["mirar", "I look"],
+  nadó: ["nadar", "swam"],
+  nevó: ["nevar", "it snowed"],
+  oliendo: ["oler", "smelling", /flores/],
+  pagaron: ["pagar", "paid"],
+  pinto: ["pintar", "I paint"],
+  plantó: ["plantar", "planted", /rosas/],
+  prende: ["encender", "light", /vela/],
+  reparó: ["reparar", "repaired"],
+  reposaba: ["reposar", "was resting"],
+  rescataron: ["rescatar", "rescued"],
+  rezó: ["orar", "prayed"],
+  saludó: ["saluda", "greeted"],
+  sembró: ["sembrar", "sowed"],
+  soñó: ["soñar", "dreamed"],
+  sudan: ["sudar", "sweat"],
+  tocó: ["tocar", "touched", /tocó el hombro/],
+  toman: ["beber", "drink", /café/],
+  tomo: ["beber", "I drink", /café|atole/],
+  venden: ["vender", "sell"], vendiendo: ["vender", "selling"],
+};
+
+// A shared picture is only valid for the meaning being taught. Keep
+// the recording and progress key when an illustrated order changes sense.
+function contextualPictures(line: string, parts: Piece[]) {
+  for (const p of parts) {
+    const other =
+      (p.key === "baja" && p.en.endsWith("lower")) ||
+      (p.key === "sube" && /sube el agua|(?:humo|globo) sube/i.test(line)) ||
+      (p.key === "subiendo" && /marea|nivel del mar/i.test(line)) ||
+      (p.key === "cuenta" && /cuenta una historia/i.test(line)) ||
+      (p.key === "llama" && /llama (a la barca|al (animal|barco|carro|pescador|tren))|puerta y llama/i.test(line)) ||
+      (p.key === "llamó" && /campanadas|muchas cosas|los llamó/i.test(line)) ||
+      (p.key === "llamar" && /testigo/i.test(line)) ||
+      (p.key === "llamada" && /de los discípulos/i.test(line));
+    if (!other) {
+      const form = forms[p.key];
+      if (!p.pic && !p.word && Array.isArray(form) && (!form[2] || form[2].test(line.toLowerCase()))) {
+        p.pic = BY_ES.get(form[0])?.emoji ?? "";
+        const phrase = p.es.toLowerCase().replace(/[.!?,¿¡]/g, "");
+        const joined: Record<string,string> = {
+          "le tocó": "touched", "lo esperó": "waited for him", "lo curó": "healed him",
+          "lo rescataron": "they rescued him", "lo compró": "bought it", "me ayudó": "helped me",
+          "me saludó": "greeted me", "me entrevistaron": "they interviewed me",
+          "no acabó": "did not finish", "no miro": "I don't look",
+        };
+        p.en = joined[phrase] ?? form[1];
+      }
+      continue;
+    }
+    if (p.key === "cuenta") p.en = "tells";
+    if (p.key === "sube" && /humo|globo/i.test(line)) p.en = "rises";
+    p.pic = "";
+    if (p.word) p.word = { ...p.word, emoji: "" };
+  }
+  if (cache.size > 400) cache.clear();
+  cache.set(line, parts);
+  return parts;
+}
 const cache = new Map<string, Piece[]>();
 export function pieces(line: string): Piece[] {
   const have = cache.get(line); if (have) return have;
-  if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const [word, pic] = look(w), k = key(es); return { es, en, pic, word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
+  if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const [word, pic] = look(w), k = key(es); return { es, en, pic, word, order: !!G[k]?.[2], key: k }; }); return contextualPictures(line, ps); }
   const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean), mine = aboutOf(line);
   const meant = (k: string, i: number, after: string): Entry | undefined => {
     if (k === "sé" && (key(toks[i-1] ?? "") === "no" || after.startsWith("que "))) return ["I know", ""];
@@ -119,7 +216,8 @@ export function pieces(line: string): Piece[] {
     const form = contextualForm(line,k);
     if (form) {
       const meaning = said === "en carro" && form.en === "cart" ? "by cart" : [...en.slice(0,-1),form.en].join(" ").trim();
-      out.push({ es:es.join(" "), en:meaning, pic:form.emoji, word:form, order:false, key:form.id });
+      const command = order && form.en.endsWith("!");
+      out.push({ es:es.join(" "), en:meaning, pic:form.emoji, word:form, order:command, key:command ? k : form.id });
       es=[]; en=[]; return;
     }
     const idiom = said === "la llama" && /la llama (come|camina|escupe|pasta)/i.test(line) ? "the llama" :
@@ -151,8 +249,7 @@ export function pieces(line: string): Piece[] {
     const h = here[p.es.toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim()]; if (!h) continue;
     if (typeof h === "string") p.en = h; else { p.en = h[0]; p.word = h[1] ? BY_ES.get(h[1]) : undefined; p.pic = p.word?.emoji ?? ""; }
   }
-  if (cache.size > 400) cache.clear();
-  cache.set(line, out); return out;
+  return contextualPictures(line, out);
 }
 
 /** How often a piece has come by: kept with the save, up to 9. */
@@ -179,6 +276,14 @@ export function ladder(line: string, voiced: (t: string) => boolean, whole = fal
   if (whole || fresh <= budget() || ps.length < 2) return { say: line, show: ps, whole: true };
   const at = ps.findIndex((p) => p.order), g = at < 0 ? undefined : G[ps[at].key], say = g?.[3] ?? ps[at]?.key;
   if (!say || !voiced(say)) return { say: line, show: ps, whole: true };
-  const w = BY_ES.get((G[say]?.[1] ?? "").toLowerCase()) ?? ps[at].word, lead: Piece = { es: `¡${say[0].toUpperCase()}${say.slice(1)}!`, en: G[say]?.[0] ?? ps[at].en, pic: w?.emoji ?? "", word: w, order: true, key: say };
+  // Reuse the resolved part, including borrowed paintings, direct cells
+  // and intentional text-only readings. A different recording (e.g.
+  // guárdalas → guarda) needs its own command picture.
+  const source = ps[at], same = say === source.key;
+  const w = same ? source.word : orderWord(say);
+  const lead: Piece = {
+    es: `¡${say[0].toUpperCase()}${say.slice(1)}!`, en: same ? source.en : G[say]?.[0] ?? source.en,
+    pic: same ? source.pic : w?.emoji ?? "", word: w, order: true, key: say,
+  };
   return { say, show: ps.flatMap((p, i): Told["show"] => (i === at ? [lead] : p.pic && p.pic !== lead.pic ? [{ ...p, silent: true }] : [])), whole: false };
 }

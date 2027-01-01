@@ -6,7 +6,7 @@ export TZ=UTC CHECK=1 FULL=1 SEED="${SEED:-941}"
 export LEARNING_OUTPUT="${1:-$(mktemp -d)}/"
 mkdir -p "$LEARNING_OUTPUT"
 D=scripts/inspect/independent-b
-for test in early reveal cues cargo commands render; do
+for test in early reveal cues action-clips cargo commands render; do
   node "scripts/inspect/learning/$test.cjs"
   echo "ok $test"
 done
