@@ -518,6 +518,7 @@ export default function Crossing() {
         x: number;
         y: number;
         kind: string;
+        phase: Game["tapPhase"];
         space: ReturnType<typeof pointerSpace>;
         holding?: boolean;
         turning?: boolean;
@@ -617,6 +618,7 @@ export default function Crossing() {
       x: space.x(e.clientX),
       y: space.y(e.clientY),
       kind,
+      phase: g.tapPhase,
       holding: false,
     };
     pointers.current.set(e.pointerId, a);
@@ -673,7 +675,14 @@ export default function Crossing() {
         if (e.type === "pointerup") g.releaseGuard();
         else g.guard = false;
       }
-      if (a.kind === "field" && !a.turning && !g.suspended && e.type === "pointerup") {
+      if (
+        a.kind === "field" &&
+        a.phase &&
+        a.phase === g.tapPhase &&
+        !a.turning &&
+        !g.suspended &&
+        e.type === "pointerup"
+      ) {
         binding.current?.tap(a.x, a.y);
       }
       update();
@@ -945,17 +954,25 @@ export default function Crossing() {
                   onClick={() => g.repeat()}
                   key={g.text}
                 >
+                  {p === "hunt" && g.miss >= 0 && <Icon name="again" />}
                   {g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
                     <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
                   ) : (
-                    (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
+                    (p === "fight" || p === "trail" || p === "vault") && (
+                      <Icon name={prompt === "shield" && g.text === L.block && g.defending ? "check" : prompt} />
+                    )
                   )}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
                   {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
                   <Icon name="voice" />
                 </button>
               )}
-              {p === "hunt" && lessonPic && <div className="sw-preview">{lessonPic}</div>}
+              {p === "hunt" && lessonPic && (
+                <div className="sw-preview">
+                  {lessonPic}
+                  <Listening />
+                </div>
+              )}
               {p === "hunt" && (
                 <div className="sw-access" role="group" aria-label={L.break}>
                   {g.clue.choices.map((w, i) => (
@@ -1050,7 +1067,7 @@ export default function Crossing() {
                             ? " sw-spent"
                             : g.defending
                               ? " sw-held"
-                              : prompt === "shield" || (prompt === "jump" && g.vault?.foe?.kind === "M")
+                              : prompt === "shield"
                                 ? " sw-expect"
                                 : "")
                         }

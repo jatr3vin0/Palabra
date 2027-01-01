@@ -282,6 +282,11 @@ export class Game {
   get choosing() {
     return !this.listening && !this.presenting && this.lock <= 0 && this.delay <= 0;
   }
+  // A press belongs to the screen where it began. A lesson isn't a choice yet.
+  get tapPhase() {
+    if (this.phase === "hunt" && (!this.choosing || this.text !== this.clue.word.es)) return undefined;
+    return this.phase;
+  }
   presenting = false;
   lock = 0;
   wrong = false;
@@ -488,7 +493,7 @@ export class Game {
     }
   }
   route(target: Target) {
-    if (this.phase === "hunt" && (!this.choosing || this.text !== this.clue.word.es)) return;
+    if (!this.tapPhase) return;
     if (this.moving && !this.suspended && this.move !== "slash") this.go = target;
   }
   advance(lane = 0) {
@@ -512,13 +517,7 @@ export class Game {
   }
   private slashBox = -1;
   strike() {
-    if (
-      !this.moving ||
-      this.suspended ||
-      this.delay > 0 ||
-      (this.phase === "hunt" && (!this.choosing || this.text !== this.clue.word.es))
-    )
-      return;
+    if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
     if (this.vault?.asleep && this.vault.asleep > 0) return;
     if (this.motion > 0) {
       if (this.move === "slash" && (this.battle || this.vault) && this.position > 0.21) this.queued = true;

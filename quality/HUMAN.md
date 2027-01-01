@@ -59,6 +59,9 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H06. Find the way forward without reading. Can a child tell which button follows the road and which jumps?
 - H05. Tap a bonus chest and choose a lamp during the swing. Check the heart, route line and arrival on both bridge layouts.
 - H06. Have a first-time player point to the danger and to a lamp. Does the player see the shield cue before trying to break the fire tower?
+- H05. Hold a finger on the teaching picture. Release it over a crate. Nothing should break until a new tap. Repeat over a correction.
+- H06. Can a new player tell the listening picture from the three choices? Try a wrong crate and look for the retry arrow.
+- H05. At ¡Salta! only jump should light up. Blocking must still work. At Escudo tap the shield once and watch the prompt confirm before the enemy hits.
 - H06. Find the gold, pink and blue lamp buttons on the map by shape as well as color. Try a single shield tap when the button lights. Can the player tell when to swing?
 - H05. Fight the goblin near the last lamp twice, including a defeat. Check both feet on the bridge and that its return path does not cross a railing.
 

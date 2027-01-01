@@ -1116,3 +1116,42 @@ for (const flip of [false, true]) {
     );
   }
 }
+
+{
+  // A finger goes down during a lesson and comes up on a different picture.
+  const g = new Game(sample, { hero: "girl", gear: () => 0 });
+  const press = () => g.tapPhase;
+  const release = (from: ReturnType<typeof press>) => !!from && from === g.tapPhase;
+  g.phase = "hunt";
+  g.text = L.break;
+  const instruction = press();
+  g.text = g.clue.word.es;
+  g.presenting = true;
+  const lesson = press();
+  g.presenting = false;
+  g.listening = true;
+  const audio = press();
+  g.listening = false;
+  g.delay = 0.4;
+  const correction = press();
+  g.delay = 0;
+  const ready = press();
+  check(
+    release(ready) && ![instruction, lesson, audio, correction].some(release),
+    "only a fresh tap after hearing the crate word can choose an answer",
+  );
+  g.phase = "trail";
+  check(
+    !release(ready) && release(press()) && screen.includes("a.phase === g.tapPhase"),
+    "lifting a finger on the next screen does not send it an old field tap",
+  );
+}
+
+{
+  const guard = screen.slice(screen.indexOf("sw-round sw-guard"), screen.indexOf("aria-pressed={g.defending}"));
+  check(
+    guard.includes('prompt === "shield"') && !guard.includes('"jump"') &&
+      screen.includes('["dodge", "jump", "duck"].includes(prompt)'),
+    "the jump instruction lights the jump control alone even when a shield can also stop a splash",
+  );
+}
