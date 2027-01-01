@@ -64,6 +64,7 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H05. At ¡Salta! only jump should light up. Blocking must still work. At Escudo tap the shield once and watch the prompt confirm before the enemy hits.
 - H06. Find the gold, pink and blue lamp buttons on the map by shape as well as color. Try a single shield tap when the button lights. Can the player tell when to swing?
 - H05. Fight the goblin near the last lamp twice, including a defeat. Check both feet on the bridge and that its return path does not cross a railing.
+- H05. Hold the stick forward, then diagonally at each crate row in both orientations. Check all pictures stay readable, then tap one with the other thumb. Include the last row before the scroll.
 
 ## Written down
 

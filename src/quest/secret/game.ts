@@ -8,7 +8,7 @@ import { clamp, pi } from "./valley";
 
 import { directions, sealLines } from "./seal";
 import { Vault, entrances } from "./vault";
-import { camps, startZ, trials, springs, breadth, bridge } from "./path";
+import { at, camps, startZ, trials, springs, breadth, bridge } from "./path";
 
 export type Phase =
   | "portal"
@@ -515,6 +515,14 @@ export class Game {
     this.age = 0;
     this.changed++;
   }
+  get crateYaw() {
+    // Face the row while choosing, then follow the chosen picture through
+    // the swing. Both points use world coordinates, including on a bend.
+    const focus = this.go?.box ?? (this.move === "slash" ? this.slashBox : -1);
+    const eye = at(this.x, this.z + 0.24);
+    const target = at(boxX[focus] ?? 0, boxZ[this.round]);
+    return Math.atan2(eye.x - target.x, eye.z - target.z);
+  }
   private slashBox = -1;
   strike() {
     if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
@@ -819,6 +827,10 @@ export class Game {
       this.z += (boxZ[this.round] + 4.15 - this.z) * k;
       return;
     }
+    const hunt = this.phase === "hunt";
+    // A second thumb may pick a crate while the first still pushes forward.
+    // That deliberate choice is the only time to walk right up to the row.
+    if (hunt && (this.go?.box !== undefined || this.delay > 0)) x = z = 0;
     if (this.motion > 0 && this.move !== "jump" && !(this.battle && this.move === "slash")) {
       x = z = 0;
     } else if (x || z) this.go = undefined;
@@ -855,6 +867,8 @@ export class Game {
     const speed = (this.guard ? 2.35 : this.phase === "trail" ? 4.62 : 4.14) * (2 - this.skills.slow);
     const distance = (dt * speed) / Math.max(1, Math.hypot(x, z));
     this.walk = Math.hypot(x, z) > 0.12;
+    const fromX = this.x;
+    const fromZ = this.z;
     this.x += x * distance;
     this.z += z * distance;
     if (this.move === "roll") this.x += dt * this.roll * 6.9;
@@ -877,8 +891,11 @@ export class Game {
             ? boxZ[this.round - 1] + 1.7
             : 2.8,
     );
-    const limit = this.battle ? 3.6 : breadth(this.z);
+    const reading = hunt && !this.go && this.move !== "slash" && this.delay <= 0;
+    if (reading) this.z = Math.max(this.z, boxZ[this.round] + 4.05);
+    const limit = reading ? boxX[2] : this.battle ? 3.6 : breadth(this.z);
     this.x = clamp(this.x, -limit, limit);
+    if (reading && this.x === fromX && this.z === fromZ) this.walk = false;
     if (this.battle) this.angle = Math.atan2(this.bx - this.x, this.bz - this.z);
     else if (this.walk) this.angle = Math.atan2(x, z);
     if (this.walk && this.stepClock <= 0) {

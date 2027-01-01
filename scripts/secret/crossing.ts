@@ -1,7 +1,7 @@
 // The game and its real lifecycle handlers. No WebGL or player save needed.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { Game, boxZ } from "../../src/quest/secret/game";
+import { Game, boxX, boxZ } from "../../src/quest/secret/game";
 import { directions, sealLines, Seal, trace } from "../../src/quest/secret/seal";
 import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
@@ -1114,6 +1114,36 @@ for (const flip of [false, true]) {
       chest.done && g.hp === hp + 1 && !v.target.length && v.close === lamp,
       "opening the optional chest keeps walking to the chosen lamp " + chest.index + "/" + flip + "/" + to,
     );
+  }
+}
+
+{
+  // Push into the choices by hand, keep the joystick down and tap a
+  // different box. Also exercise the approach from both edges of the path.
+  for (const [round, row] of boxZ.entries()) {
+    const g = new Game({ ...sample, audio: pack.audio }, { hero: "girl", gear: () => 0 });
+    g.phase = "hunt";
+    g.round = round;
+    g.z = row + 4.15;
+    g.text = g.clue.word.es;
+    let framed = true;
+    let centered = true;
+    for (const dx of [0, 1, -1]) {
+      g.dx = dx;
+      g.dz = -1;
+      for (let i = 0; i < 100; i++) g.tick(1 / 60);
+      const eye = at(g.x, g.z + 0.24);
+      const target = at(0, row);
+      const yaw = Math.atan2(eye.x - target.x, eye.z - target.z);
+      framed &&= g.z - row >= 4 && Math.abs(g.x) <= boxX[2] && g.picked === -1 && !g.walk;
+      centered &&= Math.abs(Math.sin(g.crateYaw - yaw)) < 0.09 && Math.cos(g.crateYaw - yaw) > 0;
+    }
+    check(framed, "holding forward or diagonal leaves all choices at reading distance in row " + round);
+    check(centered, "the camera faces the middle picture from both sides in row " + round);
+    const i = g.clue.choices.indexOf(g.clue.word);
+    g.route({ x: boxX[i], z: row + 1.22, box: i });
+    for (let n = 0; n < 160 && g.picked < 0; n++) g.tick(1 / 60);
+    check(g.picked === i && !g.wrong, "a second thumb selects the requested box in row " + round);
   }
 }
 

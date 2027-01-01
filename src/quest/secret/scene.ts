@@ -201,7 +201,7 @@ export function sceneFor(
         ? Math.max(62, Math.min(111, (2 * Math.atan(0.744 / camera.aspect) * 180) / pi))
         : 67 + portrait * 14;
       yaw = hunt
-        ? at(0, boxZ[g.round]).yaw - Math.atan2(g.x, g.z - boxZ[g.round] + 0.56)
+        ? g.crateYaw
         : Math.atan2(cx - aim.x, cz - aim.z) + g.look;
       if (hunt) yaw += g.look;
       pitch += g.tilt;
