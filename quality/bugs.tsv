@@ -167,3 +167,9 @@ B318	secret-block	A slime splash ignored the shield, its final heart resisted th
 B319	secret-review	The dragon and starter preview bypassed the active player's learned vocabulary	secret-crossing H06	Prefer learned verse words, ask a learned picture when none fits and restrict first visits to solved pictures at the final tests
 B320	secret-hearts	The dungeon had no pots or crates a player could break to recover health	secret-crossing H05 H06	Reach a marked supply inside each entrance in both layouts, strike it and recover exactly one missing heart
 B321	secret-gate	The gate message hid the last reflection and the illuminated picture on small screens	H05	Finish with either upper picture and keep the entire light path visible as the gate starts to lift
+B322	secret-speed	The dungeon ignored the shared screen limit and the simulated 12 fps phone ran at 24 on a 120 Hz screen	speed-belt secret-crossing H05	Respect sharpness on resize and reproduce the same low frame rates on faster monitors
+B323	secret-hear	Fast answers could arrive before the word or while its picture was still on screen	secret-crossing H06	Controls wait for the word and picture to finish, including at the key and door
+B324	secret-scroll	Rapid taps skipped the first reading of the scripture	secret-crossing H06	Finish the first reading before the scroll can close
+B325	secret-refresh	A returning player's pending refresher could go straight to a door that the learning engine would not grade	secret-crossing	Only include pending words after an earlier practice in this adventure
+B326	secret-pause	Returning from pause during a windup could cost a heart immediately	secret-crossing H05	Give time to hear the warning again and defend
+B327	secret-route	The supply instruction interrupted the chest directions as the player arrived	secret-crossing H05	Let the first route play before suggesting a supply

@@ -1,4 +1,5 @@
 import * as T from "three";
+import { watchSpeed } from "../speed";
 import { Game, boxX, boxZ } from "./game";
 import { Actor, type Art } from "./load";
 import { crate, effects, gate, vortex } from "./props";
@@ -418,7 +419,7 @@ export function sceneFor(
     boxes.forEach((row, j) =>
       row.forEach(({ b, id }) => {
         const i = g.pack.rounds[j].choices.findIndex((w) => w.id === id);
-        b.visible = p === "hunt" && j === g.round && !(g.round === j && g.picked === i);
+        b.visible = p === "hunt" && !g.presenting && j === g.round && !(g.round === j && g.picked === i);
         if (!b.visible) return;
         putOnRoad(b, boxX[i], boxZ[j]);
         b.scale.setScalar(j === 1 && g.round === 1 ? 0.13 + 0.87 * clamp(g.age * 2.6, 0, 1) : 1);
@@ -574,6 +575,7 @@ export function sceneFor(
   };
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", restored);
+  let stopSpeed: (() => void) | undefined;
   function frame(now: number) {
     id = requestAnimationFrame(frame);
     const ms = last ? now - last : 0;
@@ -581,9 +583,12 @@ export function sceneFor(
     if (ms > 0 && ms < 14) return;
     if (g.suspended || document.hidden) {
       last = 0;
+      stopSpeed?.();
+      stopSpeed = undefined;
       pace.clear();
       return;
     }
+    stopSpeed ??= watchSpeed(resize);
     if (w !== canvas.clientWidth || h !== canvas.clientHeight) {
       pace.clear();
       resize();
@@ -626,6 +631,7 @@ export function sceneFor(
     tap,
     dispose() {
       cancelAnimationFrame(id);
+      stopSpeed?.();
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
       g.audio.stop();

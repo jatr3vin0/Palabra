@@ -47,8 +47,8 @@ const check = (ok: boolean, name: string) => {
   if (!ok) process.exitCode = 1;
 };
 check(
-  Object.values(scrolls).every((s) => /\(RVR(1960|1995)\)$/.test(s.reference)),
-  "every scroll identifies an approved Reina-Valera edition",
+  Object.values(scrolls).every((s) => /\(RVR1960\)$/.test(s.reference)),
+  "every scroll identifies Reina-Valera 1960",
 );
 check(
   scrolls.mateo.reference === "Mateo 6:11 (RVR1960)" &&
@@ -95,6 +95,78 @@ const visible = Object.assign(new EventTarget(), {
 Object.assign(window, { visualViewport: visible });
 const stage = { style: {} } as HTMLElement;
 const detach = fitGame(stage);
+import { Pace } from "../../src/quest/secret/quality";
+import { drawAt } from "../../src/quest/speed";
+import { crossing as L } from "../../src/quest/spoken";
+
+// Render the adventure on a phone that the shared engine already measured.
+const pixels = Object.getOwnPropertyDescriptor(globalThis, "devicePixelRatio");
+Object.defineProperty(globalThis, "devicePixelRatio", { configurable: true, value: 2 });
+const oldDocument = globalThis.document;
+const oldCanvas = globalThis.CanvasRenderingContext2D;
+Object.assign(globalThis, {
+  document: { documentElement: { dataset: {} }, getElementById: () => ({}) },
+  CanvasRenderingContext2D: class {},
+});
+const pace = new Pace();
+const full = pace.scale(375 * 667);
+drawAt(2);
+check(
+  full === 2 && pace.scale(375 * 667) <= 1,
+  "the adventure follows the same sharpness limit as the other games",
+);
+drawAt(0);
+Object.assign(globalThis, { document: oldDocument, CanvasRenderingContext2D: oldCanvas });
+if (pixels) Object.defineProperty(globalThis, "devicePixelRatio", pixels);
+else Reflect.deleteProperty(globalThis, "devicePixelRatio");
+for (let n = 0; n < 200; n++) pace.tick(1000 / 30);
+check(pace.tier === 0, "a steady 30 fps keeps full detail");
+for (let n = 0; n < 90; n++) pace.tick(1000 / 12);
+check(pace.tier >= 3, "a sustained 12 fps lowers detail");
+
+const quiet = { ...pack.audio, busy: true } as Lesson["audio"];
+const sample = {
+  ...pack,
+  rounds: Array.from({ length: 11 }, (_, i) => tasks[i % tasks.length]),
+  audio: quiet,
+};
+const learner = new Game(sample, { hero: "girl", gear: () => 0 });
+learner.phase = "hunt";
+learner.z = boxZ[0] + 1.2;
+learner.text = L.break;
+learner.strike();
+check(learner.move === "none" && !learner.go, "a sword tap cannot answer before the crate word");
+const quickReader = new Game(sample, { hero: "girl", gear: () => 0 });
+quickReader.phase = "scroll";
+quickReader.cue(prompts.found);
+quickReader.start();
+check(quickReader.phase === "scroll", "a fast tap cannot skip the first reading of the scroll");
+const rushed = new Game(sample, { hero: "girl", gear: () => 0 });
+rushed.vault = new Vault(1);
+rushed.ask("riddle");
+rushed.tick(0.6);
+rushed.choose(0);
+check(rushed.picked === -1, "tapping during the key instruction cannot grade a word that has not played");
+const testDoor = new Game(sample, { hero: "boy", gear: () => 8 });
+testDoor.phase = "door";
+testDoor.presenting = true;
+testDoor.choose(testDoor.options.indexOf(testDoor.clue.word));
+check(!testDoor.unlocked, "a visible teaching picture can never be submitted at the word door");
+const cold = fight();
+cold.phase = "vault";
+cold.vault = new Vault(1);
+cold.cue(cold.vault.goal);
+const direction = cold.text;
+cold.tick(0.04);
+check(cold.text === direction, "the entrance supply does not cut off the first spoken route");
+const wake = fight();
+wake.attack = "fire";
+wake.warn = 1.5;
+wake.beat = 1.49;
+wake.pause(true);
+wake.pause(false);
+check(wake.warn - wake.beat >= 0.7, "a manual pause leaves time to hear and react to a pending attack");
+
 const blockedGesture = (type: string, fingers = 2) =>
   !page.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { touches: { length: fingers } }));
 check(
@@ -496,6 +568,16 @@ check(
     new Set(door.map((r) => r.word.id)).size === 7 &&
     door.every((r) => r.choices.every((w) => eligible.has(w.id))),
   "seven distinct door words and pictures use learned cards",
+);
+const returning = planAdventure(
+  pool(),
+  () => ({ ...newCard(), right: 8, box: 4, refresh: "waiting" as const }),
+  null,
+);
+const retaught = new Set([...returning.rounds.slice(0, 4), ...returning.tasks].map((t) => t.word.id));
+check(
+  returning.rounds.slice(4).every((r) => retaught.has(r.word.id)),
+  "words pending a refresher must first be heard in the dungeon before the door",
 );
 const starter = planAdventure(pool(), () => newCard(), null);
 const first = [...starter.rounds.slice(0, boxZ.length), ...starter.tasks];

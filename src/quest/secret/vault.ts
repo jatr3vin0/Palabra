@@ -501,7 +501,9 @@ export class Vault {
         this.awake(g, m);
         break;
       }
-      if (!this.foe && g.text !== this.request) g.cue(this.request);
+      // An entrance heart should never silence the route instruction.
+      if (!this.foe && g.text !== this.request && !(this.clock < 2.6 && breakable(this.close)))
+        g.cue(this.request);
     }
     const focus = this.foe ?? this.picked;
     let f = -g.dz,

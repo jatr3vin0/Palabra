@@ -47,6 +47,9 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H06. Let a child explore both gates without explaining the stops or reflections. Can they figure out where the crate must stop and which picture needs the light? After a detour, can they find the bulb, use just one hint and keep playing on their own?
 - H05. Turn the final mirror with the phone sideways and upright. Check that “Camino abierto” leaves the whole beam and its target visible while the gate lifts.
 
+- H05. Pause just before an attack and return. Check the warning is audible before contact. On the oldest phone check the first chest directions, spinning the camera and frame times after ten minutes.
+- H06. Tap through an entire first reading. Ask a new player to point to the picture after it disappears, explain the scroll in their own words and use it to earn the last strike.
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

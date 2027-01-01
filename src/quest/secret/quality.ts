@@ -1,3 +1,5 @@
+import { sharp } from "../speed";
+
 // Measure visible moving frames, never loading, orientation changes or paused time.
 // As in the flying game, isolated spikes are harmless. Climbing back is deliberately slow.
 export class Pace {
@@ -7,9 +9,9 @@ export class Pace {
   private fast = 0;
   fps = 0;
   p95 = 0;
-  private readonly cap = Math.min(devicePixelRatio, 2);
   scale(area: number) {
-    return Math.min(this.cap, Math.sqrt(2080000 / area)) * [1, 0.81, 0.66, 0.61, 0.56][this.tier];
+    const detail = [1, 0.81, 0.66, 0.61, 0.56][this.tier];
+    return Math.min(sharp(), Math.min(2, Math.sqrt(2080000 / area)) * detail);
   }
   clear() {
     this.elapsed = this.fast = this.samples.length = 0;

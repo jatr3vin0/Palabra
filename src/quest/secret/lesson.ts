@@ -250,7 +250,12 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
 
   // The first ten targets all require a correct answer to proceed. On a
   // short profile those are the only fallback for missing learned cards.
-  const door = draw(learnedWords, locks[0]);
+  // A due refresher has to be presented before record() will count it.
+  // Keep the door a test. Reintroduce those cards on the road or in a hall.
+  const door = draw(
+    learnedWords.filter((w) => !cards(w.id).refresh || practice.includes(w)),
+    locks[0],
+  );
   while (door.length < locks[0]) {
     const more = draw(practice, locks[0] - door.length, door);
     if (!more.length) throw Error("missing review pictures");

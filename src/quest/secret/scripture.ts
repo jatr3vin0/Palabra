@@ -1,7 +1,7 @@
 // Keep the printed verse, its reading and the last-blow question together.
 // Only these word forms have pictures and occur verbatim in each reading.
 type Reading = {
-  reference: `${string} (RVR${1960 | 1995})`;
+  reference: `${string} (RVR1960)`;
   verse: string;
   recording: `/secret/${string}.mp3`;
   es: string;

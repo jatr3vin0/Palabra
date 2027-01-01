@@ -51,6 +51,16 @@ function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   );
 }
+function Listening() {
+  return (
+    <span className="sw-hearing" aria-label={L.listen}>
+      <Icon name="voice" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <i key={i} style={{ animationDelay: i * 0.09 + "s" }} />
+      ))}
+    </span>
+  );
+}
 function urlPick(p: Record<string, string>) {
   const url = new URL(location.href);
   for (const [k, v] of Object.entries(p)) url.searchParams.set(k, v);
@@ -494,16 +504,14 @@ export default function Crossing() {
   }, []);
   const g = ref.current;
   const promptWord =
-    g && (g.puzzle || g.phase === "door" || (g.phase === "hunt" && g.text === g.clue.word.es))
-      ? g.clue.word
-      : undefined;
+    g && (g.puzzle || (g.phase === "hunt" && g.text === g.clue.word.es)) ? g.clue.word : undefined;
   // Present the picture with the audio before a refresher. The normal
   // engine owns the review state, including a retry after a miss.
 
   useLayoutEffect(() => {
     if (!g || !promptWord || g.picked >= 0) return;
     const card = rec(promptWord.id);
-    if (!card.refresh && (card.right || card.wrong || g.phase === "door")) return;
+    if (!card.refresh && (card.right || card.wrong)) return;
     markSeen(promptWord.id, true);
     g.presenting = true;
     g.lock = Math.max(g.lock, 1.05);
@@ -512,8 +520,14 @@ export default function Crossing() {
       g.presenting = false;
     };
   }, [g, promptWord, g?.picked]);
-  const hint =
-    promptWord && g?.presenting ? <span className="sw-carry" style={picStyle(promptWord.emoji, 32)} /> : null;
+  const lessonPic =
+    promptWord && g?.presenting ? (
+      <span
+        aria-hidden="true"
+        className="sw-show"
+        style={{ backgroundImage: picStyle(promptWord.emoji, 128).backgroundImage as string }}
+      />
+    ) : null;
   function start(e: PointerEvent, kind = "field") {
     if (!g || g.suspended || g.puzzle || g.seal) return;
     e.preventDefault();
@@ -624,7 +638,13 @@ export default function Crossing() {
                 ? "dodge"
                 : "shield";
   return (
-    <main ref={stage} className="sw" data-phase={p} onContextMenu={(e) => e.preventDefault()}>
+    <main
+      ref={stage}
+      className="sw"
+      data-phase={p}
+      data-hearing={g?.listening || undefined}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       <canvas className="sw-world" ref={canvas} onPointerDown={(e) => start(e)} {...handlers} />
       <div className="sw-shade" />
       {params.has("fps") && <output id="secret-fps" />}
@@ -822,17 +842,17 @@ export default function Crossing() {
                   onClick={() => g.repeat()}
                   key={g.text}
                 >
-                  {hint ??
-                    (g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
-                      <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
-                    ) : (
-                      (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
-                    ))}
+                  {g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
+                    <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
+                  ) : (
+                    (p === "fight" || p === "trail" || p === "vault") && <Icon name={prompt} />
+                  )}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
                   {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
                   <Icon name="voice" />
                 </button>
               )}
+              {p === "hunt" && lessonPic && <div className="sw-preview">{lessonPic}</div>}
               {p === "hunt" && (
                 <div className="sw-access" role="group" aria-label={L.break}>
                   {g.clue.choices.map((w, i) => (
@@ -982,7 +1002,6 @@ export default function Crossing() {
                   </div>
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
-                    {hint}
                     {g.clue.word.es}
                   </button>
                 </>
@@ -999,7 +1018,6 @@ export default function Crossing() {
                   </div>
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
-                    {hint}
                     {g.clue.word.es}
                   </button>
                 </>
@@ -1014,17 +1032,25 @@ export default function Crossing() {
                 </>
               )}
               {p === "scroll" && (
-                <button className="sw-cta" onClick={play}>
-                  <Icon name="play" />
-                  {L.go}
+                <button className="sw-cta" disabled={g.listening} onClick={play}>
+                  {g.listening ? (
+                    <Listening />
+                  ) : (
+                    <>
+                      <Icon name="play" />
+                      {L.go}
+                    </>
+                  )}
                 </button>
               )}
               {(g.puzzle || p === "question" || p === "door") && (
-                <div className="sw-options">
+                <div className="sw-options" data-wait={(g.picked < 0 && !g.choosing) || undefined}>
+                  {lessonPic || (g.listening && g.picked < 0 && <Listening />)}
                   {g.options.map((w, i) => (
                     <button
                       key={w.id}
                       aria-label={w.es}
+                      disabled={!g.choosing}
                       className={i === g.miss ? "sw-good" : i === g.picked ? "sw-bad" : ""}
                       onClick={() => {
                         g.choose(i);

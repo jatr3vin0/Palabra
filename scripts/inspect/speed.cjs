@@ -34,7 +34,14 @@ const board = "document.querySelector('[data-path] canvas') || document.querySel
   if (KIND === "belt") {
     { const dir = require("path").join(__dirname, "../../src"), own = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(tsx?|mjs)$/.test(f) && !/speed\.ts$/.test(f)).filter((f) => /devicePixelRatio|\.createPattern\(/.test(fs.readFileSync(require("path").join(dir, f), "utf8"))); say(!own.length, "every canvas asks speed.ts how sharp it may be, and no ground is a pattern", own.join(", ")); }
     // the phone's own clock for pictures: it shows only every so-many-th
-    const clock = (o) => { window.__palSpeed = "auto"; const raf = window.requestAnimationFrame.bind(window); let k = 0, list = [], id = 0; const go = (t) => { raf(go); if (++k % o.every) return; const l = list; list = []; for (const f of l) f[1](t); }; raf(go); window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); }; if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 })); };
+    const clock = (o) => { window.__palSpeed = "auto"; const raf = window.requestAnimationFrame.bind(window); let k = 0, list = [], id = 0, next = 0; const go = (t) => { raf(go);
+      // Dividing a 120 Hz display by five tested 24 fps instead of 12.
+      // Only limit the simulated phones. The full-speed case still sees every frame.
+      if (o.every > 1) {
+        if (t < next - 1) return;
+        next = (next && t - next < 16 ? next : t) + 1000/60;
+      }
+      if (++k % o.every) return; const l = list; list = []; for (const f of l) f[1](t); }; raf(go); window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); }; if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 })); };
     const now = (p) => p.evaluate((c) => { const e = eval(c); return { light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed") }; }, board);
     const road = async (p, ms) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(0); __quest.path(0, true); }); await p.waitForFunction(() => window.__path?.run, null, { timeout: 30000 }); await wait(ms); return now(p); };
     const on = (o, act) => phone(clock, o).then(async ({ x, p }) => { const r = await act(p), wrong = p.errs.join(); await x.close(); return { ...r, wrong }; });

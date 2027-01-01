@@ -32,7 +32,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 - For families: thrilling, even spooky, but no blood, no corpses, no occult signs, no unclothed or sexual figures. Beaten monsters flee, turn to smoke or break into light. God and scripture with respect.
 - No phone emoji, no English words in pictures, no flat pictures standing in for bodies, no bodies built from spheres and boxes in code.
 - Coins, treasures, words and the best level are never lost. Whoever never enters the secret world notices nothing: not slower, not bigger.
-- Use only Reina-Valera 1960 or Reina-Valera 1995 for scripture. Check each verse word for word, name its edition and use the same reading for the scroll, replays and final question. The owner chose these editions after playing the preview.
+- Use only Reina-Valera 1960 for scripture. Check each verse word for word, name its edition and use the same reading for the scroll, replays and final question. The owner chose this edition after playing the preview.
 
 ## 3. How to work: three stages, no running in circles
 
@@ -47,7 +47,7 @@ Rules that keep it short:
 - **Three tries for one problem, then the simpler way.** Never a fourth try of the same kind.
 - What works is not built again. Finish one thing before the next.
 - After every step look at a picture and a short film from the real game at phone size, then decide. Tests that are green say nothing about beauty.
-- The big test runs begin in stage 2.
+- The owner requested full testing during Stage 1. Keep this preview separate from the live map.
 
 ## 4. The quality: "as nice as that link, in our own world"
 
@@ -91,7 +91,7 @@ More free sources that were looked at: vinish.dev/free-3d-models (CC BY 4.0, cre
 
 ## 7. Twenty levels: a proposal, yours to improve
 
-These references are ideas for future levels. Verify the chosen text in one of the two editions in section 2 before writing a question or recording it. The first preview uses Mateo 6:11 and Salmo 119:105 from Reina-Valera 1960.
+These references are ideas for future levels. Verify the chosen text in Reina-Valera 1960 before writing a question or recording it. The first preview uses Mateo 6:11 and Salmo 119:105 from Reina-Valera 1960.
 
 | | Place | Villain and what is new | Scripture |
 |---|---|---|---|
