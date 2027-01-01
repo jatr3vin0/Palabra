@@ -67,4 +67,4 @@ Apolión returns with darkened scales, hotter edges, changed head armor and a cl
 
 The landscape browser run on the extended route reached the medal with 25 encounters and 15 locks. The packaging check initially rejected the two creature models and the new sky. They now have the same exact reference and byte checks as earlier assets. The speed harness initially reported a false slowdown in three scenarios. Its active workloads now run separately. Simulated frame limits use elapsed time, so a browser already delivering 30 frames a second is no longer halved again. All original sharpness requirements remain. A separate replay of eight 140 ms frames between two fast stretches reproduced an early stored slowdown. The shared monitor now needs a second slow window to confirm a severe stall. A nine-second simulation at six frames per second still reaches its lightest tier. The dungeon's own faster control of particles and drawing distance is unchanged.
 
-All of this work is local to the preview. Level 10 remains closed.
+All of this work is local to the preview. [Doubting Castle](SECRET-WORLD-LEVEL-10.md) now follows this chapter.

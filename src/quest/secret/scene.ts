@@ -12,6 +12,7 @@ import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
+import {despair} from "./castleView";
 import {ravineView} from "./ravineView";
 import {trialCamera,trialItem} from "./trialView";
 import { Pace } from "./quality";
@@ -100,7 +101,7 @@ export function sceneFor(
   const close = new T.Group();
   scene.add(close);
   const soft = halo(),
-    lake = g.level===9?ravineView(scene,soft,g,art):g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
+    lake = g.level>=9?ravineView(scene,soft,g,art):g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
     world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
     sealGate=new T.Group(),
@@ -154,9 +155,13 @@ export function sceneFor(
     key.position.set(-6, 9, 5);
     key.intensity = 2.23;
     dragon.step(0.1);
+    if(g.level===10)dragon.body.updateMatrixWorld(true);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===9){
+    if(g.level===10){
+      dragon.body.scale.setScalar(4.87/size.y);
+      key.color.setHex(0xffbb88);rim.color.setHex(0x68d5ff);light.intensity=1.14;rim.intensity=4.6;
+    }else if(g.level===9){
       key.color.setHex(0xffc284);rim.color.setHex(0x8eaaff);light.intensity=1.29;rim.intensity=3.84;
     }else if(g.level===8){
       // Animated extents in the prepared file are 6.04 idle and 7.82 roaring.
@@ -268,7 +273,8 @@ export function sceneFor(
         if(g.phase==="arrive")fov-=3*(1-swoop);
       }
       if(g.level>=6&&!kit){
-        if(g.level===8)pitch-=.105;
+        if(g.level===10)pitch-=.067;
+        else if(g.level===8)pitch-=.105;
         else if(g.level===7)pitch-=.074;
         else pitch-=chimeraFrame.lift;
         fov=72+portrait*14;
@@ -491,6 +497,7 @@ export function sceneFor(
       r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,g.level===7?.59:.9);
     }
     if(kit)duel(g,dragon,kit,dt);
+    else if(g.level===10)despair(g,dragon);
     else if(g.level===8){
       const attacking=p==="fight"&&g.attack!=="rest";
       const leap=g.attack==="charge"||g.attack==="bomb";
@@ -704,6 +711,10 @@ export function sceneFor(
     if (g.vault) {
       if(g.ravine){
         const v=g.ravine;
+        if(g.castle?.onWatch){
+          const bar=document.querySelector<HTMLElement>(".sw-hunt i");
+          if(bar)bar.style.transform="scaleX("+Math.max(0,1-g.castle.advance/.76)+")";
+        }
         document.getElementById("night-pin")?.setAttribute("transform","translate("+(v.x/tile)+" "+(v.z/tile)+") rotate("+(-v.yaw*180/pi)+")");
       }
       const loc = document.getElementById("vault-arrow"),
@@ -715,7 +726,11 @@ export function sceneFor(
     }
     country?.(t, pace.tier);
     lake?.step(t, camera, pace.tier, dragon.body);
-    if(g.level===9){
+    if(g.level===10){
+      key.color.setHex(g.castle?.onWatch?0xff5433:g.battle?0xff9b6b:0xffd2af);
+      key.intensity=g.battle?2.64:2.17;
+      rim.color.setHex(g.battle&&g.dragon<=50?0xff4422:0x50bcff);
+    }else if(g.level===9){
       key.color.setHex(g.ravine?0xffc782:g.graceFlash?0x88faff:0xff9653);
       rim.color.setHex(g.ravine?0x8eaaff:0xff5b24);
       key.intensity=g.ravine?2.18:2.68;
@@ -749,7 +764,7 @@ export function sceneFor(
       warp.group.position.set(g.vault.exit.x, 1.65, g.vault.exit.z - 1.43);
       warp.group.scale.setScalar(g.vault.returnPortalScale);
     }
-    sealGate.visible=(!kit&&g.level!==7&&g.level!==8)||!g.battle||p==="flee";
+    sealGate.visible=(!kit&&g.level!==10&&g.level!==7&&g.level!==8)||!g.battle||p==="flee";
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
     if (scroll.visible) {

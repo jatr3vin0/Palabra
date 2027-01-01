@@ -9,8 +9,9 @@ import { course,vane } from "./hill";
 import { sunLines, wall } from "./canyon";
 import { chapterOf, previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
-import {Ravine,visitors,host,danger,startRow,run} from "./ravine";
+import {Ravine,visitors,host,danger,run} from "./ravine";
 import {N} from "./ravineLines";
+import {K,wards} from "./castleLines";
 import {names9} from "./ravine";
 import {Fair,portraits,shops,stops,total,greeting,jobs} from "./fair";
 import {fairLines as F} from "./fairLines";
@@ -117,6 +118,7 @@ export function setup(
     const k = e.code;
     if (k === "Tab") return;
     if(g.ravine&&!g.suspended&&!e.repeat){
+      if(g.castle?.reunion&&["Digit1","Digit2"].includes(k)){g.castle.returnWith(g,k==="Digit1"?"r":"a");return}
       if(k==="KeyV"){g.ravine.invoke(g);return}
       if(k==="KeyH"){g.ravine.guide(g);return}
       if(g.ravine.trade&&(k==="KeyY"||k==="KeyN")){g.ravine.bargain(g,k==="KeyY");return}
@@ -176,7 +178,7 @@ export function setup(
     if (k === "Space" || k === "Enter" || k === "KeyF") {
       if (g.phase === "trail" && g.obstacle === "strike") g.strike();
       else if (g.phase === "trail" && g.obstacle === "jump") g.evade("up");
-      else if(g.phase==="win"&&g.level<9)document.querySelector<HTMLButtonElement>(".sw-advance")?.click();
+      else if(g.phase==="win"&&g.level<10)document.querySelector<HTMLButtonElement>(".sw-advance")?.click();
       else g.start();
     }
     if (k === "ShiftLeft" || k === "ShiftRight" || k === "KeyG") g.guard = true;
@@ -255,10 +257,33 @@ function Lamp({ mark }: { mark: ReturnType<Vault["lampMark"]> }) {
     </g>
   );
 }
+function CastleStory({g}:{g:Game}){
+  const v=g.castle!;
+  if(v.reunion)return <section className="sw-return">
+    <small>II · El regreso</small>
+    <h2>La piedra de advertencia</h2>
+    <p>El gigante tropezó. Cristiano y Esperanza escaparon y marcaron el desvío. Tiempo después, Cristiana y Gran Corazón vuelven por los cautivos.</p>
+    <div>{(["r","a"] as const).map(who=><button key={who} onClick={()=>v.returnWith(g,who)}>
+      <img src={"/hero/cast/"+visitors[who].face+".webp"} alt=""/>
+      <strong>{names9[who]}</strong>
+      <span>{who==="r"?"«Traje pan para el camino.»":"«Yo detendré al gigante.»"}</span>
+      <Icon name={who==="a"?"shield":"heart"}/>
+    </button>)}</div>
+  </section>;
+  if(v.listening)return <button className="sw-promise" onClick={()=>v.remember(g)}>
+    <strong><Icon name="key"/>{v.keys?K.key:"El bolsillo de Cristiano"}</strong>
+    <span>{["Después de orar, recuerdo algo. ¡La llave estaba junto a mi corazón!","Esperanza y yo salimos del calabozo. ¿La misma llave abrirá el patio?","Si el hierro rechina, el gigante despertará."][v.keys]}</span>
+  </button>;
+  if(v.onWatch&&v.advance<.76)return <div className="sw-hunt" data-safe={v.sheltered||undefined}><Icon name="shield"/>{v.sheltered?"A salvo":"Te está buscando"}<i/></div>;
+  if(v.atFire||v.charged||v.close||v.depth>6.6)return null;
+  return <div className="sw-promise sw-chapter">
+    <strong>{wards[v.sector]}</strong><span>{v.story}</span>
+  </div>
+}
 function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>void}){
  const z=Math.round(v.z/tile),x=Math.round(v.x/tile),size=wide?27:13;
  const cells=[];
- const y0=wide?startRow(v.sector)-run-2:z-7;
+ const y0=wide?v.row(v.sector)-run-2:z-7;
  const marks=v.routeMarks[v.sector].filter(m=>!m.done&&!v.hidden(m.x,m.z));
  const pilgrim=marks.find(host);
  const choose=(m:typeof pilgrim)=>{
@@ -294,10 +319,12 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
     </svg>
     <small><Icon name="diamond"/>{v.secrets}/12 <i/>{v.coins}</small>
    </button>
+   {wide&&g.castle&&<p className="sw-note"><strong>{wards[v.sector]}</strong> · {g.castle.story}</p>}
    {wide&&<div className="sw-routes">
      <button className="sw-round" aria-label={L.leave} onClick={toggle}><Icon name="close"/></button>
      {pilgrim&&<button className="sw-round" aria-label={names9[pilgrim.kind]} onClick={()=>choose(pilgrim)}>
        <img src={"/hero/cast/"+visitors[pilgrim.kind].face+".webp"} alt=""/></button>}
+     {g.castle&&marks.some(m=>m.kind==="L")&&<button className="sw-round" aria-label={K.light} onClick={()=>choose(marks.find(m=>m.kind==="L"))}><Icon name="bulb"/></button>}
      {marks.some(m=>m.kind==="W")&&<button className="sw-round" aria-label={story.wall} onClick={()=>choose(marks.find(m=>m.kind==="W"))}><Icon name="blade"/></button>}
      {marks.some(m=>m.kind==="Z")&&<button className="sw-round" aria-label={story.open} onClick={()=>choose(marks.find(m=>m.kind==="Z"))}><Icon name="diamond"/></button>}
    </div>}
@@ -609,7 +636,7 @@ function SunPuzzle({ g, pause }: { g: Game; pause: () => void }) {
 }
 function Guide({g}:{g:Game}){
   const [caption,show]=useState(false);
-  const line=[story.evangelista,story.ayuda,story.esperanza,story.discrecion,story.valley,story.evangelista,story.evangelista,F.welcome,N.guide][g.level-1];
+  const line=[story.evangelista,story.ayuda,story.esperanza,story.discrecion,story.valley,story.evangelista,story.evangelista,F.welcome,N.guide,K.castle][g.level-1];
   return <button className="sw-guide" aria-label={line} onClick={()=>{
     void mixer()?.resume();show(!caption);if(!caption)g.audio.say(line);else g.audio.stop();
   }}>
@@ -1348,19 +1375,26 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
           )}
           {p !== "seal" && p !== "device" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
-              {g.ravine&&!g.ravine.trade&&<>
+              {g.castle&&(!mapOpen||g.castle.reunion)&&!g.castle.foe&&!g.castle.trade&&<CastleStory g={g}/>}
+              {g.castle?.companion&&g.castle.aid&&!mapOpen&&!g.castle.trade&&
+                <button className="sw-round sw-ally" onClick={()=>g.castle?.assist(g)} aria-label={names9[g.castle.companion]}>
+                  <img src={"/hero/cast/"+visitors[g.castle.companion].face+".webp"} alt=""/>
+                  <Icon name={g.castle.companion==="r"?"heart":"shield"}/>
+                </button>}
+              {g.ravine&&!g.ravine.trade&&!g.castle?.reunion&&<>
                 {g.ravine.atFire&&!mapOpen&&(g.ravine.assisted||g.ravine.miss)&&
                  <button className="sw-nighttip" aria-label={g.ravine.goal} onClick={()=>{const v=g.ravine;if(v)v.learn(g,v.pick);update()}}><Icon name="touch"/></button>}
-                {!mapOpen&&!g.ravine.atFire&&g.ravine.charged&&<button className="sw-wordpower" aria-label={g.ravine.lastWord}
+                {!mapOpen&&!g.ravine.atFire&&!(g.castle?.onWatch&&g.castle.advance<.76)&&g.ravine.charged&&<button className="sw-wordpower" aria-label={g.ravine.lastWord}
                   onClick={()=>{g.ravine?.invoke(g);update()}}><Icon name={g.ravine.power}/>{g.ravine.lastWord}</button>}
                 <NightMap g={g} v={g.ravine} wide={mapOpen&&!g.ravine.foe} toggle={()=>setMapOpen(!mapOpen)}/>
-                {!g.ravine.foe&&!mapOpen&&<button className="sw-round sw-nightguide" aria-label={sealLines.hint}
+                {!g.ravine.foe&&!mapOpen&&<button className="sw-round sw-nightguide" aria-label={g.castle?.listening?K.key:sealLines.hint}
                   data-light={g.ravine.atFire||undefined} onClick={()=>{g.ravine?.guide(g);update()}}>
-                  <Icon name={g.ravine.atFire?"bulb":"walk"}/>
+                  <Icon name={g.castle?.listening?"key":g.ravine.atFire?"bulb":"walk"}/>
                 </button>}
               </>}
               {g.ravine?.trade&&<div className="sw-terms">
-                <strong>{names9[g.ravine.trade.kind]}</strong>
+                <strong>{names9[g.ravine.trade.kind]}
+                {g.castle&&<span>{g.castle.offer}</span>}</strong>
                 <button className="sw-round" aria-label="no" onClick={()=>{g.ravine?.bargain(g,false);update()}}><Icon name="close"/></button>
                 <button className="sw-cta" disabled={g.ravine.coins<visitors[g.ravine.trade.kind].cost} aria-label="sí" onClick={()=>{g.ravine?.bargain(g,true);update()}}>
                   <Icon name={visitors[g.ravine.trade.kind].icon}/><span>{visitors[g.ravine.trade.kind].cost}</span><i/><Icon name="check"/>
@@ -1439,7 +1473,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   <i style={{width:100*g.vault.life/g.vault.max+"%"}}/><Icon name="blade"/>
                 </div>}
                 {g.battle && (g.level>=5?<div className="sw-lord" data-rage={g.dragon<=50||undefined}>
-                  <div className="sw-lord-name"><i/>{g.level===8?"Gusano de arena":g.level===7?"Lobo del valle":g.level===6?"Quimera":"Apolión"}{g.level>=6&&g.feathers>0&&<span><Icon name={g.level===9||g.level===8?"diamond":g.level===7?"flame":"plume"}/>{g.feathers}</span>}<i/></div>
+                  <div className="sw-lord-name"><i/>{g.level===10?"Gigante Desesperación":g.level===8?"Gusano de arena":g.level===7?"Lobo del valle":g.level===6?"Quimera":"Apolión"}{g.level>=6&&g.feathers>0&&<span><Icon name={g.level>=8?"diamond":g.level===7?"flame":"plume"}/>{g.feathers}</span>}<i/></div>
                   <div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>
                 </div>:<div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>)}
                 <button
@@ -1817,7 +1851,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
             <section className={"sw-result " + (g.paused ? "sw-paused" : p==="win"?"sw-won":"")}>
               {p==="win"&&<div className="sw-celebration" aria-hidden="true">
                 {Array.from({length:24},(_,i)=><i key={i} style={{left:(i*37%99)+"%",animationDelay:(i%8)*.11+"s"}}/>)}
-                <div className="sw-medal"><Icon name={(["shield","bell","mountain","clock","blade","mill","star","diamond","flame"] as const)[g.level-1]}/><b>{["I","II","III","IV","V","VI","VII","VIII","IX"][g.level-1]}</b></div>
+                <div className="sw-medal"><Icon name={(["shield","bell","mountain","clock","blade","mill","star","diamond","flame","key"] as const)[g.level-1]}/><b>{["I","II","III","IV","V","VI","VII","VIII","IX","X"][g.level-1]}</b></div>
               </div>}
               {g.paused && g.foundScroll && p === "fight" ? (
                 <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse)}>
@@ -1834,7 +1868,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   <Icon name="exit" />
                 </button>
                 <button
-                  className={p==="win"&&g.level<9?"sw-round sw-replay":"sw-cta"}
+                  className={p==="win"&&g.level<10?"sw-round sw-replay":"sw-cta"}
                   aria-label={g.paused?L.go:L.again}
                   disabled={g.lostContext}
                   onClick={() => {
@@ -1845,9 +1879,9 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   }}
                 >
                   <Icon name={g.paused ? "play" : "again"} />
-                  {g.paused ? L.go : p==="win"&&g.level<9 ? null : L.again}
+                  {g.paused ? L.go : p==="win"&&g.level<10 ? null : L.again}
                 </button>
-                {p === "win" && g.level < 9 && (
+                {p === "win" && g.level < 10 && (
                   <button
                     className="sw-cta sw-advance"
                     aria-label={lines.next}

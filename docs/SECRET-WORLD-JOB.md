@@ -40,7 +40,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 
 **Stage 2: levels 1 to 5**, with the first Apollyon; the download gate, the real portal counter, saving, every armor mix, the permanent tests. Link, short report, stop.
 
-**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 9.
+**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 10.
 
 Rules that keep it short:
 - Research once, at most one page of decisions, then build. Something playable on the phone screen is worth more than a report.
@@ -108,6 +108,8 @@ At the far end the road enters the Valley of Humiliation. Apollyon, the scaled d
 **Giant Despair is the main boss.** He captures Christian and Hopeful and locks them in a dungeon without food or water. His beatings and threats wear down their hope. Keep this part of the backstory non-graphic. Build a modeled castle the player can explore from inside, with a dungeon and hallways to escape through.
 
 The turning point is Christian remembering the key called **Promise**. It has been in his pocket all along. Keep the second visit in the story too. Christiana's party returns and tears the castle down.
+
+The [local Level 10 preview and audit notes](SECRET-WORLD-LEVEL-10.md) follow both visits. The next two chapters stay closed.
 
 ### Level 11 · The Enchanted Ground
 

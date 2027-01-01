@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===10 && chapterOf(new URLSearchParams("level=11"))===1 && chapterOf(new URLSearchParams("level=12"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2309,7 +2309,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 9 &&")&&screen.includes('g.level<9'),"doors five through eight offer a tap or Enter to reach the next chapter");
+check(screen.includes("g.level < 10 &&")&&screen.includes('g.level<10'),"doors five through nine offer a tap or Enter to reach the next chapter");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -3060,6 +3060,267 @@ for (const flip of [true, false]) {
       Math.floor(limit) +
       "s before the valley " +
       flip,
+  );
+}
+
+import { Castle } from "../../src/quest/secret/castle";
+import { K } from "../../src/quest/secret/castleLines";
+check(
+  Object.values(K).every(
+    (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+  ),
+  "all castle cues have a whole Mexican take",
+);
+const keepPack = () => ({ ...planAdventure(pool(), () => newCard(), "salmo", 10), audio: pack.audio });
+for (const flip of [false, true]) {
+  const p = keepPack(),
+    g = new Game(p, { hero: "boy", gear: () => 0 }),
+    v = new Castle(flip, p),
+    tag = "Castle " + flip + " ";
+  g.phase = "vault";
+  g.vault = v;
+  g.round = 1;
+  const tags = (k: string) => v.marks.filter((m) => k.includes(m.kind));
+  check(
+    tags("GBX").length >= 30 &&
+      tags("Z").length === 12 &&
+      tags("W").length === 8 &&
+      tags("HVRJL").length >= 65,
+    tag + "population, concealed cells and supplies",
+  );
+  check(
+    v.stages.length === 16 &&
+      new Set(v.stages.map((b) => b.word.es)).size === 16 &&
+      v.stages.every((b) => b.choices.every((w) => powers9.includes(w.es))) &&
+      p.solution.es === "la lámpara",
+    tag + "physical lesson and Psalm",
+  );
+  let saved = true,
+    t = 0,
+    miss = false,
+    locks = 0,
+    trades = 0,
+    doors = 0,
+    revived = 0,
+    points = 0;
+  const mobs = new Set<number>();
+  for (let i = 0; i < 52000 && g.vault; i++) {
+    if (v.reunion) {
+      v.returnWith(g, flip ? "a" : "r");
+      v.assist(g);
+    }
+    if (v.foe) {
+      mobs.add(v.foe.index);
+      g.guard = v.enemyTime > 1.12 && !v.hit;
+      if (!g.guard && i % 7 === 0) g.strike();
+    } else if (v.trade) {
+      const m = v.trade;
+      const pay = v.coins >= host(m)!.cost;
+      v.bargain(g, pay);
+      if (pay) trades++;
+      else m.done = true;
+    } else if (!v.exitTime && !v.target.length && v.cooldown <= 0 && v.asleep <= 0) {
+      g.guard = false;
+      const side = flip ? v.routeMarks[Math.min(15, v.count)] : [];
+      const m =
+        side.find((x) => !x.done && host(x)) ??
+        side.find((x) => !x.done && x.kind === "W") ??
+        side.find((x) => !x.done && x.kind === "Z");
+      if (m) {
+        if (v.close === m) g.strike();
+        else if (!v.travel(m)) break;
+      } else if (v.atFire) {
+        if (v.listening) {
+          v.remember(g);
+          locks++;
+        } else if (!miss) {
+          v.learn(g, (v.pick + 1) % 3);
+          miss = v.miss;
+        } else {
+          v.learn(g, v.pick);
+          doors++;
+        }
+        const copy = new Game(p, g.outfit);
+        reopen(bookmark(g), 10)?.resume(copy);
+        saved &&=
+          !!copy.castle &&
+          JSON.stringify(v.memory()) === JSON.stringify(copy.castle.memory()) &&
+          JSON.stringify(v.snapshot()) === JSON.stringify(copy.castle.snapshot());
+        if (v.charged) {
+          v.invoke(g);
+          points++;
+        }
+      } else if (v.doorReady) g.strike();
+      else v.guide(g);
+    }
+    if (v.onWatch && !v.foe) g.guard = true;
+    g.tick(0.05);
+    t += 0.05;
+    if (v.asleep > 0) revived++;
+  }
+  if (g.vault)
+    console.log(
+      "stuck",
+      v.count,
+      v.x / tile,
+      v.z / tile,
+      v.close?.kind,
+      v.target.length,
+      v.sector,
+      v.atFire,
+      g.hp,
+      v.trade?.kind,
+    );
+  console.log(
+    tag,
+    "stats",
+    Math.floor(t),
+    mobs.size,
+    revived,
+    v.hunts,
+    v.dodges,
+    locks,
+    trades,
+    v.secrets,
+    v.coins,
+    doors,
+    points,
+    v.count,
+    g.phase,
+  );
+  check(
+    saved && miss && locks === 3 && doors > 16 && points === 15,
+    tag + "mistake, powers, lanterns, Promise and restore",
+  );
+  check(
+    v.count === 16 && v.hasKey && !g.vault && mobs.size >= 16 && t > 300 && v.hunts >= 8 && v.dodges >= 6,
+    tag + "guarded staff journey, attacks and escape",
+  );
+  if (flip) check(trades >= 12 && v.secrets === 12 && g.feathers === 3, tag + "trades and all caches");
+}
+
+{
+  const p = keepPack(),
+    g = new Game(p, { hero: "boy", gear: () => 0 }),
+    v = new Castle(false, p);
+  g.phase = "vault";
+  g.vault = v;
+  g.round = 1;
+  v.z = (v.row(1) - 1.1) * tile;
+  g.tick(0.05);
+  check(
+    v.onWatch && v.visible(v.hunter),
+    "the keeper is in the hall in front of the player when the chain sounds",
+  );
+  const copy = new Game(p, g.outfit);
+  reopen(bookmark(g), 10)?.resume(copy);
+  check(
+    !!copy.castle?.onWatch && copy.castle.advance < 0.08,
+    "reopening a hunt gives a fresh warning without erasing the danger",
+  );
+  const hp = g.hp;
+  for (let i = 0; i < 95; i++) g.tick(0.05);
+  check(g.hp === hp - 1, "ignoring a single visible club costs one heart");
+  check(
+    readFileSync("src/quest/secret/ravineView.ts", "utf8").includes("sky.visible = !castle || !v"),
+    "castle halls never show the distant sky at the draw limit",
+  );
+}
+check(
+  readFileSync("src/quest/secret/scene.ts", "utf8").includes(
+    "if(g.level===10)dragon.body.updateMatrixWorld(true)",
+  ),
+  "measure Despair with the animated skeleton in world space before sizing him",
+);
+check(
+  readFileSync("src/quest/QuestApp.tsx", "utf8").includes("Ogre"),
+  "the giant model has a settings credit",
+);
+for (const flip of [true, false]) {
+  const p = keepPack(),
+    g = new Game(p, { hero: "girl", gear: () => 7 }),
+    v = new Castle(flip, p);
+  g.phase = "vault";
+  g.vault = v;
+  g.round = 1;
+  let moved = 0,
+    paid = 0,
+    protectedOnce = false;
+  for (let n = 0; n < v.need; n++) {
+    if (v.reunion) {
+      v.returnWith(g, flip ? "a" : "r");
+      v.assist(g);
+      protectedOnce = !v.aid;
+    }
+    v.z = (v.row(n) - 4) * tile;
+    v.x = v.start.x;
+    v.cooldown = 0;
+    const beam = v.z - tile;
+    if (v.map[v.row(n) - 5][12] === "+" && !v.floor(v.x, beam)) {
+      const l = v.routeMarks[n].find((x) => x.kind === "L")!;
+      v.x = l.x;
+      v.picked = l;
+      v.act(g);
+      v.x = v.start.x;
+      if (v.floor(v.x, beam) && v.quiet) moved++;
+    }
+    if (n === 3) {
+      const m = v.routeMarks[n].find((x) => x.kind === "d")!;
+      v.x = m.x;
+      v.z = m.z;
+      v.cooldown = 0;
+      v.picked = m;
+      v.act(g);
+      const coins = v.coins;
+      v.bargain(g, true);
+      if (m.done && v.coins === coins - 3) paid++;
+    }
+    v.x = v.gate.x;
+    v.z = v.gate.z + 6.5;
+    for (let j = 0; j < 6 && v.count === n; j++) {
+      v.cooldown = 0;
+      v.learn(g, v.pick);
+    }
+  }
+  const b = bookmark(g),
+    copy = new Game(p, g.outfit);
+  reopen(b, 10)?.resume(copy);
+  check(
+    moved === 5 &&
+      paid === 1 &&
+      protectedOnce &&
+      copy.castle?.openPass === v.openPass &&
+      copy.castle?.companion === v.companion &&
+      !copy.castle?.aid,
+    "all five hidden passages, Diffidence's price and a single saved rescue " + flip,
+  );
+  if (!b) throw Error("missing castle save");
+  const bad = JSON.parse(b);
+  bad.castle.keys = 1;
+  check(!reopen(JSON.stringify(bad), 10), "a late save cannot discard a used Promise key " + flip);
+}
+{
+  const p = keepPack(),
+    g = new Game(p, { hero: "girl", gear: () => 0 }),
+    v = new Castle(false, p);
+  g.phase = "vault";
+  g.vault = v;
+  g.round = 1;
+  v.z = (v.row(1) - 1) * tile;
+  g.tick(0.05);
+  const hp = g.hp;
+  g.guard = true;
+  g.releaseGuard();
+  for (let i = 0; i < 95; i++) g.tick(0.05);
+  check(
+    g.hp === hp && v.dodges === 1 && !g.defending,
+    "a tap on the lit shield blocks exactly one hunt, even with the staff",
+  );
+  check(
+    readFileSync("src/quest/secret/Crossing.css", "utf8").includes(
+      '[data-level="10"] .sw-lord-name span svg',
+    ),
+    "all twelve cache rewards fit beside the giant name",
   );
 }
 

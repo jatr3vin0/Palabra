@@ -1,4 +1,5 @@
 import { Vault, tile, heading, type Point, type Mark, breakable } from "./vault";
+import { K } from "./castleLines";
 import { N } from "./ravineLines";
 import { story } from "./stories";
 import { crossing as L } from "../spoken";
@@ -22,6 +23,10 @@ export const visitors: Record<
     icon: "heart" | "shield" | "bridge" | "diamond" | "blade" | "walk";
   }
 > = {
+  d: { face: "mujer", call: K.sell, reply: story.joker, cost: 3, icon: "bridge" },
+  a: { face: "guardia", call: K.rescue, reply: story.reinforce, cost: 2, icon: "shield" },
+  y: { face: "esperanza", call: K.fear, reply: story.open, cost: 1, icon: "walk" },
+  r: { face: "mama", call: K.rescue, reply: story.heart, cost: 1, icon: "heart" },
   m: { face: "mundano", call: N.toll, reply: N.thief, cost: 3, icon: "bridge" },
   p: { face: "pasion", call: N.greed, reply: N.mean, cost: 1, icon: "diamond" },
   h: { face: "hipocresia", call: N.gift, reply: N.lie, cost: 2, icon: "shield" },
@@ -31,6 +36,7 @@ export const visitors: Record<
 };
 export const host = (m?: Mark) => m && visitors[m.kind];
 export const names9: Record<string, string> = {
+  d:"Desconfianza", a:"Gran Corazón", y:"Esperanza", r:"Cristiana",
   m: N.crook,
   h: N.mask,
   n: N.timid,
@@ -234,18 +240,19 @@ export class Ravine extends Vault {
   private readonly walls: Mark[];
   readonly stages: Lesson["rounds"];
   readonly routeMarks: Mark[][];
-  constructor(flip: boolean, lesson: Pick<Lesson, "rounds" | "tasks">) {
-    super(1, false, flip, road, sections);
+  constructor(flip: boolean, lesson: Pick<Lesson, "rounds" | "tasks">, layout=road, areas=sections) {
+    super(1, false, flip, layout, areas);
     this.stages = [...lesson.rounds.slice(0, 4), ...lesson.tasks];
     this.gates = this.marks.filter((m) => m.kind === "A").reverse();
     this.walls = this.marks.filter((m) => m.kind === "W");
-    this.routeMarks = Array.from({ length: sections }, (_, i) =>
+    this.routeMarks = Array.from({ length: areas }, (_, i) =>
       this.marks.filter((m) => this.area(m) === i),
     );
   }
   area(m: Point) {
     return Math.min(sections - 1, Math.max(0, Math.floor((origin + 0.5 - m.z / tile) / run)));
   }
+  row(i:number){return startRow(i)}
   get sector() {
     return this.area(this);
   }
@@ -253,8 +260,9 @@ export class Ravine extends Vault {
     return this.gates[this.count] ?? this.exit;
   }
   get atFire() {
-    return this.count < sections && reach(this, this.gate) < 10.5 && this.visible(this.gate);
+    return this.count < this.need && reach(this, this.gate) < 10.5 && this.visible(this.gate);
   }
+  configuration(n:number){return state(n)}
   get puzzle() {
     return this.atFire && this.scored;
   }
@@ -412,7 +420,7 @@ export class Ravine extends Vault {
       }
       this.lastWord = this.board.word.es;
       this.charged = false;
-      this.lights = state(this.count);
+      this.lights = this.configuration(this.count);
       this.scored = true;
       if (this.lights !== 7) {
         g.audio.fx("bell");
@@ -426,7 +434,7 @@ export class Ravine extends Vault {
     this.count++;
     this.coins++;
     this.scored = this.miss = this.assisted = false;
-    this.delivered = this.earned = this.count === sections;
+    this.delivered = this.earned = this.count === this.need;
     this.cooldown = 1.86;
     this.pulse = 1.6;
     this.steer = 0;
@@ -441,7 +449,7 @@ export class Ravine extends Vault {
     fx(0xffdd78);
     g.audio.fx("gate", 1, -3);
     g.audio.fx("bell", 0.91, 3, 0.32);
-    g.cue(this.hasKey ? story.valley : story.stand);
+    g.cue(this.hasKey && !g.castle ? story.valley : story.stand);
     g.checkpoint?.();
   }
   bargain(g: Game, yes: boolean) {
@@ -551,7 +559,7 @@ export class Ravine extends Vault {
     g.changed++;
   }
 
-  private wound(g: Game) {
+  protected wound(g: Game) {
     this.cooldown = 1.15;
     g.audio.fx("ouch");
     g.shake = 0.2;
@@ -585,11 +593,11 @@ export class Ravine extends Vault {
     if (!this.foe && !this.asleep && !this.exitTime) {
       const i = this.sector,
         z = startRow(i) - this.z / tile;
-      if (this.tone <= 0) {
+      if (!g.castle && this.tone <= 0) {
         this.tone = 7.5;
         g.audio.fx(i === 7 ? "fire" : i % 3 === 1 ? "drip" : "wind", 0.44, -3);
       }
-      if (z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
+      if (!g.castle && z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
         this.spoken = i;
         this.whisper = 8;
         this.frost = i % 3 === 1 ? 4.2 : 1.2;
@@ -642,7 +650,7 @@ export class Ravine extends Vault {
     }
     if (before !== this.sector || near !== this.atFire) g.changed++;
     if (this.asleep > 0 || this.foe || this.exitTime || !moving) return;
-    if (this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
+    if (!g.castle && this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
       // Reeds catch a boot or shale gives way only when pushing off the road.
       const d = g.dx * Math.cos(this.yaw) + g.dz * Math.sin(this.yaw);
       if (Math.abs(d) > 0.57 && !super.floor(this.x + Math.sign(d) * 0.55, this.z)) {
@@ -675,7 +683,7 @@ export class Ravine extends Vault {
       !q ||
       !Number.isInteger(this.count) ||
       this.count < 0 ||
-      this.count > sections ||
+      this.count > this.need ||
       !Number.isInteger(q.coins) ||
       q.coins < 0 ||
       q.coins > 500 ||
@@ -683,8 +691,8 @@ export class Ravine extends Vault {
       q.lights < 0 ||
       q.lights > 7 ||
       this.gates.some((m, i) => m.done !== i < this.count) ||
-      this.hasKey !== (this.count === sections) ||
-      (q.scored && (!switches.includes(this.count) || q.lights === 7)) ||
+      this.hasKey !== (this.count === this.need) ||
+      (q.scored && (this.configuration(this.count)===7 || q.lights === 7)) ||
       (q.trade !== -1 && (!host(this.marks[q.trade]) || this.marks[q.trade].done))
     )
       return false;

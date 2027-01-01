@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {Castle} from "./castle";
 import {Ravine} from "./ravine";
 import {Trial} from "./trial";
 import {Fair,shops,total,moveHint} from "./fair";
@@ -88,7 +89,7 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
-    ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
@@ -155,7 +156,7 @@ const stages =
     " ",
   );
 export function reopen(raw: string | null, chapter = 1) {
-  if (!raw || raw.length > (chapter===9?32000:16000)) return;
+  if (!raw || raw.length > (chapter>=9?32000:16000)) return;
   try {
     const b: ReturnType<typeof snapshot> = JSON.parse(raw),
       s = b.state,
@@ -163,7 +164,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (
       (b.chapter ?? 1) !== chapter ||
       (chapter>=4&&(!Number.isInteger(b.chimes)||b.chimes<0||b.chimes>3)) ||
-      (chapter ===9 && !!r!==!!b.ravine) || (chapter >= 2 && chapter!==9 && !!r !== !!b.port) ||
+      (chapter >=9 && !!r!==!!b.ravine) || (chapter >= 2 && chapter<9 && !!r !== !!b.port) ||
       (s.phase === "device") !== !!b.port?.device ||
       !stages.includes(s.phase) ||
       !player.every((k) => Object.prototype.hasOwnProperty.call(s, k)) ||
@@ -172,7 +173,7 @@ export function reopen(raw: string | null, chapter = 1) {
       s.round >= boxZ.length ||
       s.tries < 0 ||
       b.rounds.length !== boxZ.length + locks[chapter - 1] ||
-      b.tasks.length !== (chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
+      b.tasks.length !== (chapter===10?12:chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
@@ -203,7 +204,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter===10?new Castle(d.flip,lesson):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -294,6 +295,7 @@ export function reopen(raw: string | null, chapter = 1) {
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
+      if(v instanceof Castle&&(!b.castle||!v.recall(b.castle)))return;
       if(v instanceof Ravine&&(!b.ravine||!v.restore(b.ravine)))return;
       if(v instanceof Fair&&(v.doneJobs.some((n,i)=>v.bought("abcd"[i])!==(n===total[i]))||
          v.bought("O")!==v.hasKey||v.pending?.done))return;
@@ -342,7 +344,7 @@ export function reopen(raw: string | null, chapter = 1) {
         g.pattern = b.pattern;
         if (g.phase === "fight" && g.beat < g.warn) g.beat = Math.min(g.beat, 0.1);
         if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.fair?.trial?.cue.line??g.harbor.request;
-        if(g.phase==="flee"&&g.text)g.text=lines.return;
+        if(g.level!==10&&g.phase==="flee"&&g.text)g.text=lines.return;
         if(g.phase==="cache")g.text=lines.read;
         g.changed++;
         // Resolve a committed answer once, without calling record a second time.
@@ -355,7 +357,7 @@ export function reopen(raw: string | null, chapter = 1) {
   }
 }
 export const chapterOf = (params: URLSearchParams) =>
-  params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
+  params.get("level")==="10"?10:params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
   const id = key(

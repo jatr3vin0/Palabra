@@ -8,6 +8,7 @@ import { shade, glow, clamp, pi, tau, rng } from "./valley";
 import { relic, iron, ember, gold, ice, lantern } from "./ravineProps";
 import { middle, startRow, reach, host, danger, type Ravine } from "./ravine";
 import { tile, type Mark } from "./vault";
+import { castleWorld } from "./castleView";
 import { powers9 } from "./ravineLines";
 
 const obsidian = 0x424b65,
@@ -480,7 +481,9 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   const entrance = arch.clone();
   entrance.position.z = 12;
   entrance.scale.setScalar(1.62);
-  arena.add(ground.mesh(art.earth), scarp.mesh(art.rock), portals.mesh(), entrance);
+  if(g.level===10)arena.clear();
+  else arena.add(ground.mesh(art.earth), scarp.mesh(art.rock), portals.mesh(), entrance);
+  const castle=g.level===10?castleWorld(scene,wild,arena,soft,g,art):undefined;
   const pads = Array.from({ length: 3 }, () => glow(soft, ice, 3.3, 3.3, 0.95));
   const hint = glow(soft, hand, 2.22, 2.22, 0.84);
   const beam = new T.Mesh(new T.ConeGeometry(0.204, 0.35, 5), new T.MeshBasicMaterial({ color: 0xffe58b }));
@@ -517,6 +520,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   rift.mouth.add(smokeLight);
   return {
     dispose() {
+      castle?.dispose();
       for (const o of [...staticPools, ...store.values(), bars, guideLights, thorns, stands]) o.dispose();
     },
     step(t: number, c: T.PerspectiveCamera, tier: number) {
@@ -525,8 +529,9 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       lastTime = t;
       wild.visible = !!v;
       arena.visible = !v;
+      sky.visible = !castle || !v;
       sky.position.copy(c.position);
-      const ash = v ? clamp(1 - Math.abs(v.z / tile - startRow(7) + 15) / 16, 0, 1) : 0;
+      const ash = v && !castle ? clamp(1 - Math.abs(v.z / tile - startRow(7) + 15) / 16, 0, 1) : 0;
       const cold = v ? clamp(v.frost, 0, 1) : 0;
       const blessed = !!v && (v.ward || v.hintTime > 0);
       const dawn = v ? Math.max(0, (v.sector - 10) * 0.145) : 1;
@@ -553,17 +558,19 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       sparks.attributes.position.needsUpdate = true;
       sparks.setDrawRange(0, particles);
       flecks.material.color.setHex(ash > 0.2 || !v || v.kindled ? 0xff9c34 : blessed ? 0x36fff2 : 0xc1fbff);
+      castle?.step(t,dt,tier);
       if (!v) return;
       const cell = Math.round(v.z / tile),
         change = v.count + ":" + v.marks.filter((m) => m.done && m.kind === "W").length;
       if (cell !== lastCell || tier !== lastTier || version !== change) {
-        layout(v, tier);
+        if(!castle)layout(v, tier);
         version = change;
         lastTier = tier;
         lastCell = cell;
       }
       roadbed.warmth.value = (blessed ? 1.43 : 0.87) - cold * 0.47 + Math.sin(t * 8) * 0.026;
       roadbed.flame.value = v.kindled ? Math.max(0.63, ash) : ash;
+      marsh.visible=!castle;
       marsh.position.set(bank + 39, -0.53, v.z);
       marsh.material.uniforms.time.value = t;
       marsh.material.uniforms.fire.value = ash;
@@ -596,7 +603,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
               !m.done ||
               (v.pulse > 0 && m === v.routeMarks[v.count - 1]?.find((o) => o.kind === "A"))
             )
-              stamp(bars, m.x, m.done ? -5 * clamp(1 - v.pulse / 1.6, 0, 1) : 0, m.z - 1.93 * tile);
+              stamp(bars, m.x, m.done ? -5 * clamp(1 - v.pulse / 1.6, 0, 1) : 0, m.z - (castle?2:1.93) * tile);
             if (k === "A")
               for (const s of [-1, 1]) {
                 if (ne < embers.length) {
@@ -648,7 +655,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
           }
         }
       for (const [i, p] of visitors.entries()) {
-        const visible = !!npc && i === Number("ec".includes(npc.kind) !== (g.outfit.hero === "girl"));
+        const visible = !!npc && i === Number("ecya".includes(npc.kind) !== (g.outfit.hero === "girl"));
         const a = p.actor;
         a.body.visible = p.shadow.visible = p.sign.visible = visible;
         if (!visible || !npc) continue;
@@ -659,7 +666,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         p.shadow.position.set(npc.x, 0.027, npc.z);
         p.sign.position.set(npc.x, 2.26 + 0.104 * Math.sin(4 * t), npc.z);
       }
-      if (v.count < 15 && reach(v, v.gate) < 31) {
+      if (v.count < v.need && !g.castle?.listening && reach(v, v.gate) < 31) {
         for (let i = 0; i < 3; i++) {
           const p = v.point(i),
             light = pads[i],

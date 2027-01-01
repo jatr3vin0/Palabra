@@ -303,3 +303,9 @@ B454	secret-ravine-length	The straight-line bound at permanent top speed was und
 B455	secret-ravine-assets	The exact adventure inventory missed both new monster files and the new sky	web-address	Check references and bytes for both GLBs and hash and compare the new sky
 B456	secret-phone-clock	Simultaneous loads and frame skipping could halve a host already running at 30 Hz	speed-belt	Isolate active timing cases, cap by measured elapsed time and report actual frame gaps
 B457	phone-scene-change	One slow second on entering a scene could persist a device downgrade	secret-crossing speed-belt	Exercise a brief cluster of 140 ms frames and sustained six fps through the shared monitor
+B458	secret-keep-recording	The key name contained an extra article and missed the complete take	secret-crossing	Check every castle cue against the Mexican manifest and local recording
+B459	secret-keep-hunter	The first patrol started behind a solid wall and a reload could skip it	secret-crossing H05	Check line of sight and replay the warning on resume
+B460	secret-keep-frame	Open sky showed through distant halls and the boss head was clipped	secret-crossing H05	Separate outdoor sky and measure the animated skeleton before scaling
+B461	secret-keep-tap	A quick guard tap failed against the hunt while a held shield worked	secret-crossing H05	Consume one guarded attack and clear the brace
+B462	secret-keep-prizes	The extra shield count beside the giant inherited an oversized icon	secret-crossing H05	Constrain the crest and check a fully explored save in portrait
+B463	secret-keep-cast	The giant needed a model credit in settings	secret-crossing credits web-address	Require the credit and exact asset bytes

@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import {K} from "./castleLines";
 import {N,powers9} from "./ravineLines";
 import {fairLines} from "./fairLines";
 import { townLines } from "./tower";
@@ -220,7 +221,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
-        ...(level===8?Object.values(fairLines):level===9?Object.values(N):[]),
+        ...(level===8?Object.values(fairLines):level===10?[...Object.values(N),...Object.values(K)]:level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
         ...(level >= 4 ? Object.values(townLines) : []),
@@ -266,7 +267,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
-  const solution =
+  const solution = level===10?SPELLED.get("la lámpara")!:
     draw(learnedWords.filter(matches), 1)[0] ??
     draw(familiar.filter(matches), 1)[0] ??
     draw(
@@ -297,8 +298,8 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const sources = familiar.length >= count ? [familiar] : [familiar, bank];
   // Like a road, the ravine can introduce real cards from a later stop.
   // Prefer the pilgrim's own bank. The final door still draws learned cards.
-  const objects=level===9?powers9.map(es=>SPELLED.get(es)!):[];
-  if(level===9){
+  const objects=level>=9?powers9.map(es=>SPELLED.get(es)!):[];
+  if(level>=9){
     const local=objects.filter(w=>bank.includes(w));
     fill(items,deliveries,[local,objects]);
     fill(words,count-deliveries,[local,objects]);
@@ -326,7 +327,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   }
   const board = (word: Word, exam: boolean) => {
     const choices = [word];
-    const sources = exam ? [learnedWords, practice] : level===9?[objects]:[familiar, practice, bank];
+    const sources = exam ? [learnedWords, practice] : level>=9?[objects]:[familiar, practice, bank];
     for (const src of sources) {
       for (const w of mix(src)) {
         if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
@@ -338,7 +339,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const rounds = [...hunts.map((w) => board(w, false)), ...door.map((w) => board(w, true))];
   if(level >= 5) errands.push(...words.slice(camps.length+deliveries));
   const tasks = errands.map((w) => board(w, false));
-  if(level===9) {
+  if(level>=9) {
     // The new road has fifteen active powers. Review these at the door
     // when the player has fewer learned cards than locks.
     for(const b of [...rounds.slice(0,4),...tasks]) if(!powers9.includes(b.word.es))throw Error("missing physical word");
