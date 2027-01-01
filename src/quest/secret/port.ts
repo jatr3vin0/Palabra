@@ -7,6 +7,7 @@ import { clash } from "../clash";
 
 // Map coordinates are shared by walking, the map, art and route finding.
 // A single lake joins the quays. Missing spans become solid in sequence.
+export const turnInstruction = [H.touch, H.to, H.rotate] as const;
 export const itinerary = "UWANRQLPIOD";
 export const spans: Record<string, number> = { "=": 3, "+": 6, "~": 9 };
 export const isChest = (k: string) => "UNLWRPO".includes(k);
@@ -310,7 +311,7 @@ export class Harbor extends Vault {
     if (this.device === "bells") {
       const notes = bellWords(g.pack);
       g.audio.say(L.listen, false, ...this.sequence.slice(this.notes).map((i) => notes[i].es));
-    } else g.audio.say(H.turn, false, H.water);
+    } else g.audio.say(turnInstruction[0], false, turnInstruction[1], turnInstruction[2]);
     g.listening = !!g.audio.busy;
     g.changed++;
   }

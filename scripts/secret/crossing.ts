@@ -1544,3 +1544,16 @@ check(
     "keyboard and touch replay after a failed lake door restart at level one with the same pilgrim");
 }
 check(!/TorusGeometry\(r,[^;]*gold, 0, 0, -pi/.test(portArt),"the quay inlay stays on the near stone bank, clear of the open channel");
+check(
+  screen.includes('name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"}') &&
+    portCSS.includes('[data-goal="C"]'),
+  "the optional heart detour and required diamond have different symbols as well as colors on the expanded map",
+);
+{
+  const g = new Game(portDeck(), { hero:"boy", gear:()=>7 });
+  const v = new Harbor();
+  v.device="water";
+  v.replay(g);
+  check(calls.at(-1)?.join(" ") === "toca para girar" && portUI.includes("turnInstruction"),
+    "the fountain names the tap gesture in the recorded instruction and the replay button");
+}

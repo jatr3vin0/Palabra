@@ -3,7 +3,7 @@ import { breakable, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
 import { previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
-import { Harbor, bellWords, flow, landmark, isChest } from "./port";
+import { Harbor, bellWords, flow, landmark, turnInstruction } from "./port";
 import { lesson } from "./lesson";
 import { load, type Outfit } from "./load";
 import { sceneFor } from "./scene";
@@ -39,6 +39,7 @@ const icons = {
   bulb: "M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 7 0 0114 0c0 5-4 5-4 8ZM12 15V9l-2-2m2 2 2-2",
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
+  heart: "M12 21 3.7 12.4C-1.4 6.7 6 .4 12 6.1 18 .4 25.4 6.7 20.3 12.4Z",
   diamond: "M12 1L22 12 12 23 2 12Z",
   close: "M4 4l16 16M4 20L20 4",
 };
@@ -282,7 +283,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   ))}
                 {v instanceof Harbor && v.highlight(k) && k !== "D" ? (
                   <path d="M0 -.7L.65 0L0 .7L-.65 0Z" fill="#ffe071" stroke="#5e3010" strokeWidth=".13" />
-                ) : breakable(m) ? (
+                ) : breakable(m) || (v instanceof Harbor && k === "C") ? (
                   <path
                     transform="scale(.72)"
                     d="M0 .48C-1 -.12 -.35 -.73 0 -.32C.35 -.73 1 -.12 0 .48Z"
@@ -372,8 +373,8 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   toggle();
                 }}
               >
-                {v instanceof Harbor && k === "C" ? (
-                  <Icon name="chest" />
+                {v instanceof Harbor ? (
+                  <Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
                 ) : k === "T" ? (
                   <svg viewBox="-1 -1 2 2" aria-hidden="true">
                     <Lamp mark={v.lampMark(item)} />
@@ -381,17 +382,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 ) : "123".includes(k) ? (
                   k
                 ) : (
-                  <Icon
-                    name={
-                      k === "U" || (v instanceof Harbor && isChest(k))
-                        ? "chest"
-                        : k === "D"
-                          ? "exit"
-                          : v instanceof Harbor
-                            ? "walk"
-                            : "key"
-                    }
-                  />
+                  <Icon name={k === "U" ? "chest" : k === "D" ? "exit" : "key"} />
                 )}
               </button>
             );
@@ -417,7 +408,7 @@ function Device({ g, pause }: { g: Game; pause: () => void }) {
       <div className="sw-instruction">
         <button className="sw-chime" onClick={() => v.operate(g, "replay")}>
           <Icon name="voice" />
-          {bells ? L.listen : H.turn + " · " + H.water}
+          {bells ? L.listen : turnInstruction.join(" ")}
         </button>
         {bells && (
           <div className="sw-score">
