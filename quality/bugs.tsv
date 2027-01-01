@@ -205,3 +205,4 @@ B356	secret-dock	The old sliding puzzle layout moved the new hint outside the po
 B357	secret-retry	Pressing a key at a lost door restarted the lake instead of level one	secret-crossing	Use the same retry for keys and touch and keep hero and gear
 B358	secret-bank	The gold paving inlay extended across the open water	secret-crossing H05	Draw the semicircle on the stone side of the canal
 B359	secret-cove	The two map destinations showed identical chest icons and the fountain did not tell a child how to interact	secret-crossing H05	Distinguish required diamonds and optional hearts with shape and color and speak the tap gesture
+B360	secret-repeat	A key for a bell already rung graded the next word wrong	secret-crossing	Reject spent bells at the input shared by touch and keyboard

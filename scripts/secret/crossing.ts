@@ -1557,3 +1557,20 @@ check(
   check(calls.at(-1)?.join(" ") === "toca para girar" && portUI.includes("turnInstruction"),
     "the fountain names the tap gesture in the recorded instruction and the replay button");
 }
+
+// A key repeat must honor a disabled bell just like a tap.
+function bellSession() {
+  const g = new Game(portDeck(), {hero:"girl",gear:()=>0});
+  const v = new Harbor();
+  g.phase="device";g.round=1;g.vault=v;g.age=1;
+  v.device="bells";v.count=5;v.pending=v.marks.find(m=>m.kind==="Q");
+  return {g,v};
+}
+{
+  const {g,v}=bellSession();
+  v.operate(g,v.sequence[0]);
+  g.lock=0;
+  const messages=calls.length;
+  v.operate(g,v.sequence[0]);
+  check(g.lock===0 && v.notes===1 && calls.length===messages, "a repeated number on a disabled bell cannot grade the next word as a mistake");
+}

@@ -335,6 +335,7 @@ export class Harbor extends Vault {
       return;
     }
     if (!Number.isInteger(n) || n < 0 || n >= (bell ? 3 : 9) || (bell && g.audio.busy)) return;
+    if (bell && this.sequence.slice(0, this.notes).includes(n)) return;
     const assisted = this.hinted >= 0;
     this.hinted = -1;
     g.changed++;
