@@ -6,6 +6,9 @@
  * Check: scripts/inspect/no-signal.cjs
  */
 import { clipAddress } from "~/lib/voice";
+import { actionFor } from "./actionWords";
+import actionArt from "./data/action-art.json";
+import { heroSource } from "./heroSheets";
 import { artAddress } from "./art";
 import gameArt from "./data/gameart.json";
 import levelArt from "./data/levelart.json";
@@ -19,11 +22,36 @@ import { controls, howWords, longWaiting, mostUrgent, reviewWords, orderWords, r
 import { S } from "./store";
 import { pictureOf, sentenceOf } from "./words";
 
+// An instruction may change props halfway through a loop, or show a second
+// pilgrim. Keep all parts for both the next lesson and its delayed reviews.
+function actionFiles(picture: string): string[] {
+  const word = actionFor(picture);
+  if (!word || typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return [];
+  const me = S().gender || "boy", peer = me === "boy" ? "girl" : "boy";
+  const paths: string[] = [];
+  for (const piece of actionArt[word].split(" ")) {
+    if (piece.startsWith("pic:")) paths.push(...picAddresses(piece));
+    else if (piece.startsWith("me-") || piece.startsWith("peer-")) {
+      const [role, view] = piece.split("-"), who = role === "me" ? me : peer;
+      paths.push(heroSource(`pose/${who}-${view}.webp`));
+      if (who === "girl") paths.push(heroSource("pose/braid.webp"));
+    } else paths.push(artAddress(piece));
+  }
+  return paths;
+}
+
 /** What stop `i` needs, the most important first. */
 export function needs(i: number): string[] {
   if (i < 0 || i >= STATION_COUNT) return [];
   const mine = stationWords(i), out: string[] = [...[0, 1, 2, 3].map((p) => sheetUrl("emo", p)), sheetUrl("signs")];
-  const plan = roadPlan(i), games = stationGames(STATIONS[i]), show = (ws: { es: string; emoji: string }[]) => { for (const w of ws) out.push(...picAddresses(w.emoji || pictureOf(w.es)), clipAddress(w.es)); };
+  const plan = roadPlan(i), games = stationGames(STATIONS[i]), motions = new Set<string>();
+  const show = (ws: { es: string; emoji: string }[]) => {
+    for (const w of ws) {
+      const picture = w.emoji || pictureOf(w.es);
+      out.push(...picAddresses(picture), clipAddress(w.es));
+      if (actionFor(picture)) motions.add(picture);
+    }
+  };
   show([...orderWords(plan.orders.join(", ")), ...mine, ...words(plan.words.join(", ")), ...controls]); // controls: the orders of all games
   // The last stop has no road behind it. (It asked for a 41st one: from stop 40 on nothing was fetched for a day without signal; found by the family year, 28 Dec 2026.)
   if (i < STATION_COUNT - 1) { const road = roadPictures(i); for (const n of [...road.all, ...road.soon]) out.push(artAddress(n)); }
@@ -34,6 +62,8 @@ export function needs(i: number): string[] {
   if (musicOn()) for (const n of [...piecesOf(`road:${i}`), ...piecesOf("map")]) out.push(musicAddress(n));
   if (games.includes("frases")) for (const { line, parts } of trainAhead(nextLevel(i, "frases"))) { out.push(clipAddress(line.es)); show([line, ...parts]); } // the train chooses whole sentences by itself
   for (const w of mine) { const s = sentenceOf(w.id); if (s) out.push(clipAddress(s.es)); }
+  // Give the station's own pictures and audio priority over animation props.
+  for (const picture of motions) out.push(...actionFiles(picture));
   return [...new Set(out.filter(Boolean))];
 }
 /** What he knows and will be asked for next. First the words of this very place, in the form in which he knows them: a road that orders "da", "cierra" or "cae" lets the backpack ask for "dar", "cerrar" and "caer"
@@ -45,7 +75,7 @@ export function old(i: number): string[] {
   const here = new Set([...orderWords(plan.orders.join(", ")), ...words(plan.words.join(", ")), ...controls, ...place].map((w) => w.id)), all = reviewWords();
   const urgent = mostUrgent(all), { overdue, waiting } = longWaiting(urgent);
   const known = [...all.filter((w) => here.has(w.id)), ...urgent.slice(0, 80), ...mostUrgent(all, Date.now() + 15 * 60000).slice(0, 80), ...overdue.slice(0, 40), ...waiting.slice(0, 40)];
-  return [...new Set(known.flatMap((w) => [...picAddresses(w.emoji), clipAddress(w.es)]).filter(Boolean))];
+  return [...new Set(known.flatMap((w) => [...picAddresses(w.emoji), clipAddress(w.es), ...actionFiles(w.emoji)]).filter(Boolean))];
 }
 const have = new Set<string>();
 /** The service worker keeps what is fetched. On the very first visit it takes over a moment after the page has opened. */

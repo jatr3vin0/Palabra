@@ -250,6 +250,7 @@ function register(id: string, word: Action) {
 }
 for (const word of Object.keys(pictures) as Action[]) register(pictures[word], word);
 for (const [id, word] of Object.entries(related)) register(id, word);
+export const actionNames = () => new Set(cells.values());
 export const actionFor = (picture: string) => cells.get(picture);
 const groups: Action[][] = [
   ["agarra", "toma", "recoge", "suelta", "levanta", "extrae", "guarda", "cuelga", "alcanza"],
