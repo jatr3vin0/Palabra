@@ -30,7 +30,7 @@ async function main() {
               "./art":
                 'export function artPic(a){record(a);return {naturalWidth:100,naturalHeight:100}};export const drawArt=(g,n)=>!!artPic("art/"+n)',
               "./hero":
-                'export {running,POSES} from "./hero.ts"; export const paintHero=(g,p,l)=>{record((l.who===actor()?"me":"peer")+"-"+p.view);return true}; export const paintActivity=(g,l,view)=>paintHero(g,{view},l); export const paintWalk=(g,l)=>paintHero(g,{view:"walk"},l)',
+                'export {running,POSES} from "./hero.ts"; export const paintHero=(g,p,l)=>{record((l.who===actor()?"me":"peer")+"-"+p.view);return true}; export const paintActivity=(g,l,view,i)=>{recordPose(view,i);return paintHero(g,{view},l)}; export const paintWalk=(g,l)=>paintHero(g,{view:"walk"},l)',
               "./pictos":
                 'export function checkedCell(a,i){record("pic:"+a+":"+i);return {}};export const picWanted=()=>{}',
             }[path],
@@ -39,6 +39,23 @@ async function main() {
       },
     ],
   });
+  // First appearances in playback order. A reversed pair is a different
+  // story, even if it uses exactly the same art and has the same duration.
+  const stories = {
+    brotar: ["nature", 0, 1, 2, 3], crece: ["nature", 2, 3],
+    florecer: ["nature", 4, 5, 6, 7],
+    crecer: ["change", 0, 1], fuga: ["change", 2, 3],
+    cura: ["change", 4, 5], repara: ["change", 6, 7],
+    esconder: ["pastime", 0, 1], bañar: ["pastime", 2, 3],
+    desayunar: ["pastime", 4, 5], almorzar: ["pastime", 6, 7],
+    coser: ["craft", 0, 1], inflar: ["craft", 2, 3],
+    atar: ["craft", 4, 5], arrastrar: ["craft", 6, 7],
+    rema: ["friends", 0, 1], abrazar: ["friends", 2, 3],
+    besar: ["friends", 4, 5], gritar: ["friends", 6, 7],
+    sonreír: ["voice", 0, 1], estornudar: ["voice", 2, 3],
+    soplar: ["voice", 4, 5], susurrar: ["voice", 6, 7],
+  };
+  const poses = new Set();
   const assets = new Set(),
     mod = { exports: {} };
   const g = new Proxy(
@@ -51,17 +68,25 @@ async function main() {
     module: mod,
     document,
     actor: () => who,
+    recordPose: (sheet, index) => poses.add(sheet + "/" + index),
     record: (a) => assets.add(a),
   });
   const api = mod.exports,
     names = api.actionNames();
-  assert.equal(names.size, 201);
+  assert.equal(names.size, 219);
+  for (const word in stories) assert(names.has(word), word);
   const manifest = {};
   api.actionPlayer(() => ({ who }));
   for (const word of [...names].sort()) {
     assets.clear();
     for (who of ["boy", "girl"]) {
+      poses.clear();
       for (let i = 0; i < 180; i++) assert(api.drawAction(g, word, 0, 0, 192, i * 34), word);
+      if (stories[word]) {
+        const [sheet, ...cells] = stories[word];
+        assert.deepEqual([...poses], cells.map(i => sheet + "/" + i), who + " / " + word);
+        assert.deepEqual([...assets], ["me-" + sheet], word + " must use only its painting");
+      }
     }
     assert(word === "explota" || [...assets].some((a) => a.startsWith("me-")), word);
     manifest[word] = [...assets].sort().join(" ");
@@ -71,7 +96,7 @@ async function main() {
   for (const [sheet, words] of Object.entries({
     meal: ["come", "bebe", "llama", "cenar"],
     wash: ["lava", "moja", "respira", "seca"],
-    ride: ["rema", "maneja", "frena"],
+    ride: ["maneja", "frena"],
     teach: ["preguntar", "explicar"],
     feel: ["asustar", "acostarse", "desmayarse", "celebrar"],
     kind: ["consolar", "ayuda", "responder"],

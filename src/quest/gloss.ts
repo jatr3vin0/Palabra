@@ -84,6 +84,7 @@ const look = (w: string | undefined): [Word | undefined, string] => { if (w?.sta
 const borrowed = new Set(["abriga", "derrota", "enfría", "moja", "retrocede", "levántate", "reúnete", "prepárate", "frena", "enfríala", "levantamos"]);
 function orderPicture(k:string, pic:string) {
   if (pic && borrowed.has(k)) return pic + ":order";
+  if (!pic && k==="arrastra") return BY_ES.get("arrastrar")?.emoji ?? "";
   if (!pic && k==="haz") return BY_ES.get("construir")?.emoji ?? "";
   if (!pic && k==="dobla") return BY_ES.get(k)?.emoji ?? "";
   return pic;
@@ -105,6 +106,14 @@ export function orderWord(f: string): Word | undefined {
 // never a different recording or the dictionary word's learning history.
 // Restrict ambiguous verbs to their reviewed constructions.
 const forms: Record<string, [card: string, gloss: string, where?: RegExp]> = {
+  abrazaste: ["abrazar", "you hugged"],
+  almuerza: ["almorzar", "has lunch"],
+  desayunaremos: ["desayunar", "we will have breakfast"],
+  escondieron: ["esconder", "hid", /se escondieron/],
+  escondernos: ["esconder", "hide", /podemos escondernos/],
+  gritaron: ["gritar", "shouted"],
+  sonrió: ["sonreír", "smiled"],
+  susurró: ["susurrar", "whispered"],
   aceleró: ["acelerar", "accelerated", /conductor/],
   acabó: ["terminar", "finished", /maratón/],
   arregla: ["reparar", "fixes", /plomero/],
@@ -166,6 +175,7 @@ const forms: Record<string, [card: string, gloss: string, where?: RegExp]> = {
 function contextualPictures(line: string, parts: Piece[]) {
   for (const p of parts) {
     const other =
+      (p.key === "arrastra" && /le arrastra el abrigo/i.test(line)) ||
       (p.key === "baja" && p.en.endsWith("lower")) ||
       (p.key === "sube" && /sube el agua|(?:humo|globo) sube/i.test(line)) ||
       (p.key === "subiendo" && /marea|nivel del mar/i.test(line)) ||
@@ -180,6 +190,7 @@ function contextualPictures(line: string, parts: Piece[]) {
         p.pic = BY_ES.get(form[0])?.emoji ?? "";
         const phrase = p.es.toLowerCase().replace(/[.!?,¿¡]/g, "");
         const joined: Record<string,string> = {
+          "me sonrió": "smiled at me", "me lo susurró": "whispered it to me",
           "le tocó": "touched", "lo esperó": "waited for him", "lo curó": "healed him",
           "lo rescataron": "they rescued him", "lo compró": "bought it", "me ayudó": "helped me",
           "me saludó": "greeted me", "me entrevistaron": "they interviewed me",

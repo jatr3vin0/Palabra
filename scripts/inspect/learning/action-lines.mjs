@@ -13,9 +13,42 @@ import ui from "~/quest/data/ui-lines.json";
 import app from "~/quest/data/app-lines.json";
 import { trainMaterial, lineArt } from "~/quest/lesson";
 export function checkLines(bank, commands, games, roads) {
+  // These meanings come from the card glosses, independently of the
+  // renderer. In particular a leaking barrel is never an escape.
+  const card = (es) => ALL_WORDS.find((w) => w.es === es);
+  assert.equal(card("fuga").en, "leak");
+  for (const [es, scene] of Object.entries({
+    fuga: "fuga", huir: "huye", brotar: "brotar", florecer: "florecer",
+    crecer: "crecer", crecimiento: "crecer", crece: "crece",
+    curar: "cura", reparar: "repara", remar: "rema", plantar: "planta",
+    gritar: "gritar", gritó: "gritar", sonreír: "sonreír", beso: "besar",
+    abrazar: "abrazar", susurrar: "susurrar", esconder: "esconder",
+    bañar: "bañar", desayunar: "desayunar", almorzar: "almorzar",
+    coser: "coser", inflar: "inflar", atar: "atar", arrastrar: "arrastrar",
+    soplar: "soplar", estornudar: "estornudar",
+  })) assert.equal(actionFor(card(es).emoji), scene, es);
+  for (const es of ["cura", "planta", "fruto", "baño", "escondite", "amarrar"])
+    assert(!actionFor(card(es).emoji), es + " must keep its own reading");
+  for (const [line, scene] of [
+    ["Haz crecer la planta. Toma agua.", "crece"],
+    ["Riega el brote que crece.", "crece"],
+    ["La planta crece en la tierra.", "crece"],
+    ["La venda cura la herida.", "cura"],
+    ["A veces él también almuerza ahí.", "almorzar"],
+    ["Desayuno chilaquiles con huevo.", "desayunar"],
+    ["Ella me lo susurró al oído.", "susurrar"],
+    ["Ellos gritaron tan fuerte como pudieron.", "gritar"],
+    ["Ellos se escondieron en las sombras.", "esconder"],
+    ["Así es como él me sonrió.", "sonreír"],
+    ["¿Alguna vez abrazaste a un extraño?", "abrazar"],
+  ]) assert(pieces(line).some(p => actionFor(p.pic) === scene), line);
+  for (const [a, b] of [["fruto","toca"], ["planta","cava"], ["desayuno","almorzar"], ["cena","come"], ["almuerzo","desayunar"]]) {
+    assert(clash(card(a), card(b)) && clash(card(b), card(a)), a + " / " + b);
+  }
   // Independent expectations. On the first road, the order alone is spoken.
   for (const [line, cue] of [
     ["Abriga al bebé.", "abriga"],
+    ["Arrastra el saco.", "arrastrar"],
     ["Frena el carro.", "frena"],
     ["Moja la ropa.", "moja"],
     ["Usa tu honda.", "usa"],
@@ -34,6 +67,13 @@ export function checkLines(bank, commands, games, roads) {
   }
   for (const [line, wrong] of [
     ["El cuadro cuenta una historia.", "cuenta"],
+    ["Mi confianza en la próxima generación crece.", "crece"],
+    ["¿Te has dejado crecer barba alguna vez?", "crecer"],
+    ["Busquemos otro sitio donde esconder esto.", "esconder"],
+    ["Cuidado, le arrastra el abrigo.", "arrastrar"],
+    ["El viento sopla en la colina.", "soplar"],
+    ["La fortuna sonríe a los valientes.", "sonreír"],
+    ["Compré una nueva máquina de coser.", "coser"],
     ["El globo sube al cielo.", "sube"],
     ["La marea está subiendo.", "sube"],
     ["La llama come.", "llama"],
@@ -131,6 +171,14 @@ export function checkLines(bank, commands, games, roads) {
     if (scene) pictures.set(scene, pic);
   }
   for (const [left, right] of [
+    ["brotar", "orar"], ["florecer", "orar"], ["aplaudir", "orar"],
+    ["cava", "planta"], ["cava", "busca"], ["parar", "espera"],
+    ["huye", "asustar"], ["jugar", "toma"], ["rodar", "empuja"],
+    ["rodar", "recoge"], ["fruto", "toca"], ["agáchate", "recoge"],
+    ["desayunar", "almorzar"], ["desayunar", "cenar"], ["desayunar", "come"],
+    ["almorzar", "cenar"], ["almorzar", "come"], ["crecer", "brotar"],
+    ["inflar", "soplar"], ["gritar", "susurrar"], ["sonreír", "reír"],
+    ["abrazar", "consolar"], ["bañar", "cura"], ["arrastrar", "jala"],
     ["peinar", "saluda"],
     ["ilumina", "descubre"],
     ["izquierda", "esquiva"],

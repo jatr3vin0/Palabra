@@ -899,3 +899,5 @@ The phone report gets the glass ratio from speed.ts (B290). When resuming, both 
 **1 Jan 2027, recognition review (B308).** Keep the painted speech cues and flower in their original colours when changing skin. Separate look-alikes identified in the first-description review and distinguish a new reply from repetition.
 
 **1 Jan 2027, simulated updates (B309).** Use the exact asset names recorded during the test rename. A generated name may already end in N.js. Rewriting a same-URL bundle can prevent the update test from reaching the damaged file.
+
+**1 Jan 2027, painted stories on codex-actions (B310, B311).** Use the five recognition rules in docs/ACTION-CLIPS.md for each new scene. The family sheets separate sprouting, leaf growth, flowering, growing taller and leaking. A repair has a working cart, first aid has a bandaged paw and a rowing stroke has water. Resolve by card sense and phrase, then exclude confusing answers including nearby still nouns. Check both actors and inspect the result without labels.

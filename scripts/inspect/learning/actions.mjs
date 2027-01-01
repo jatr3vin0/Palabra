@@ -87,7 +87,7 @@ for (const es of [
   if (noun) assert(!actionFor(noun.emoji), es);
 }
 assert(!actionFor(pieces("añade sal").at(-1).pic));
-assert.equal(new Set(motions.values()).size, 142);
+assert.equal(new Set(motions.values()).size, 143);
 const infinitives = ALL_WORDS.filter(
   (w) =>
     w.es !== "al" &&
@@ -113,8 +113,8 @@ const stills = [...bankCards].filter(
   (w) => w.emoji.startsWith("pic:") && !actionFor(w.emoji),
 );
 assert.equal(ALL_WORDS.length, 5000);
-assert.equal(animatedCards.filter((w) => bankCards.has(w)).length, 336);
-assert.equal(animatedCards.filter((w) => !bankCards.has(w)).length, 133);
+assert.equal(animatedCards.filter((w) => bankCards.has(w)).length, 352);
+assert.equal(animatedCards.filter((w) => !bankCards.has(w)).length, 137);
 checkLines(bankCards, commands, games, roads);
 const text =
   [

@@ -188,7 +188,25 @@ const vocabulary = {
   lavarse: ["me_lavo"],
   levantarnos: ["nos_levantamos", "se_levantan"],
   pescar: ["pescar", "pesca", "pescador"],
-  brotar: ["brotar", "crecer", "crece", "crecimiento"],
+  brotar: ["brotar"],
+  crece: ["crece"], // the card shows leaves growing, not a height chart
+  crecer: ["crecer", "crecimiento"],
+  fuga: ["fuga"], // a leak
+  esconder: ["esconder"],
+  bañar: ["banar"],
+  desayunar: ["desayunar"],
+  almorzar: ["almorzar"],
+  coser: ["coser"],
+  inflar: ["inflar"],
+  atar: ["atar"],
+  arrastrar: ["arrastrar"],
+  abrazar: ["abrazar", "abrazo"],
+  besar: ["besar", "beso"],
+  gritar: ["gritar", "grito", "grito_2"],
+  sonreír: ["sonreir", "sonrisa"],
+  estornudar: ["estornudar"],
+  soplar: ["soplar"],
+  susurrar: ["susurrar"],
   florecer: ["florecer"],
   fruto: ["dar_fruto"],
   cosechar: ["cosechar", "recolectar", "cosecha"],
@@ -308,7 +326,6 @@ const shared = {
   vende: ["venta", "vendedor"],
   entrega: ["entrega"],
   toma: ["tomar", "recibir"],
-  huye: ["fuga"],
   golpea: ["golpe"],
   rebota: ["botar"],
   inclínate: ["reverencia"],
@@ -410,7 +427,33 @@ for (const [word, ids] of Object.entries({ ...shared, ...vocabulary })) {
 }
 export const actionNames = () => new Set(cells.values());
 export const actionFor = (picture: string) => cells.get(picture);
+// These nouns retain stills but could also answer a related action cue.
+const stillChoices = new Map<string, Action>();
+for (const [id, scene] of [
+  ["planta", "planta"], ["fruto", "fruto"], ["desayuno", "desayunar"],
+  ["almuerzo", "almorzar"], ["cena", "cenar"], ["escondite", "esconder"],
+] as const) stillChoices.set("pic:" + atlas[id].join(":"), scene);
+
 const groups: Action[][] = [
+  ["brotar", "florecer", "aplaudir", "orar"],
+  ["crecer", "crece", "brotar", "florecer", "planta", "fruto"],
+  ["cava", "planta", "busca"],
+  ["parar", "espera"],
+  ["huye", "asustar", "esconder"],
+  ["jugar", "toma"],
+  ["rodar", "empuja", "recoge"],
+  ["fruto", "toca"],
+  ["agáchate", "recoge"],
+  ["desayunar", "almorzar", "cenar", "come", "bebe", "cocinar"],
+  ["bañar", "cura", "lava", "lavarse", "acariciar", "moja", "alimenta"],
+  ["arrastrar", "jala", "mueve", "repara"],
+  ["coser", "atar", "repara", "cortar", "recortar"],
+  ["abrazar", "besar", "consolar", "ayuda", "saludar", "susurrar"],
+  ["gritar", "susurrar", "habla", "di", "canta", "escucha", "responder"],
+  ["sonreír", "reír", "llorar", "celebrar", "gritar"],
+  ["soplar", "inflar", "respira", "oler", "estornudar"],
+  ["fuga", "moja", "llena", "riega", "rema"],
+  ["esconder", "busca", "descubre"],
   ["dibujar", "pinta", "escribir", "lee", "aprende", "corrige", "completa", "recortar", "sella"],
   ["jugar", "patear", "rodar", "pasa", "lanza", "atrapa", "suelta", "rebota", "malabares", "equilibra"],
   ["acelerar", "maneja", "frena", "parar"],
@@ -488,7 +531,7 @@ const groups: Action[][] = [
   ["pisa", "golpea", "rompe"],
 ];
 export function similarActions(a: string, b: string) {
-  const left = actionFor(a),
-    right = actionFor(b);
+  const left = actionFor(a) ?? stillChoices.get(a),
+    right = actionFor(b) ?? stillChoices.get(b);
   return !!left && !!right && (left === right || groups.some((g) => g.includes(left) && g.includes(right)));
 }

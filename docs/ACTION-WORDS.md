@@ -4,7 +4,7 @@ Generated from the learning engine with `node scripts/inspect/independent-b/run.
 
 ## All 5000 cards
 
-469 cards have motion. The animated cards outside the verb list include directions, related nouns and expressions. Each uses its own picture ID. Other cards retain the original picture or text.
+489 cards have motion. The animated cards outside the verb list include directions, related nouns and expressions. Each uses its own picture ID. Other cards retain the original picture or text.
 
 ### Additional animated cards
 
@@ -45,7 +45,7 @@ Generated from the learning engine with `node scripts/inspect/independent-b/run.
 | ejercicio | exercise | 22 | entrenar |
 | ganador | winner | 22 | gana |
 | comienzo | beginning | 22 | empieza |
-| crecimiento | growth | 22 | brotar |
+| crecimiento | growth | 22 | crecer |
 | diálogo | dialogue | 22 | habla |
 | explicación | explanation | 22 | explicar |
 | futbol | soccer | 23 | patear |
@@ -61,8 +61,12 @@ Generated from the learning engine with `node scripts/inspect/independent-b/run.
 | llegada | arrival | 24 | llega |
 | lector | reader | 24 | lee |
 | dibujo | drawing | 24 | dibujar |
+| beso | kiss | 24 | besar |
+| grito | shout, cry | 24 | gritar |
 | cierre | closing; zipper | 25 | cierra |
+| abrazo | hug | 25 | abrazar |
 | paseo | walk, stroll | 25 | camina |
+| sonrisa | smile | 25 | sonreír |
 | rescate | rescue; ransom | 25 | rescata |
 | apertura | opening | 25 | abre |
 | cantante | singer | 25 | canta |
@@ -87,7 +91,7 @@ Generated from the learning engine with `node scripts/inspect/independent-b/run.
 | danza | dance | 29 | bailar |
 | cruce | crossing | 29 | cruza |
 | rotación | rotation | 29 | gira |
-| fuga | leak | 30 | huye |
+| fuga | leak | 30 | fuga |
 | corredor | runner, corridor | 30 | corre |
 | campamento | camp | 30 | acampar |
 | equilibrio | balance | 30 | equilibra |
@@ -144,11 +148,11 @@ Generated from the learning engine with `node scripts/inspect/independent-b/run.
 | malabarista | juggler | 41 | malabares |
 | barrendero | street sweeper | 41 | barre |
 
-### Verb candidates kept as still pictures · 411
+### Verb candidates kept as still pictures · 395
 
 These cards need a clearer painted gesture or context beyond a silent loop. Text-only entries are excluded here.
 
-abandonar, abonar, abrazar, absorber, aburrir, acercar, acoger, aconsejar, acordarse, acostar, actuar, acusar, adelgazar, adherir, adivinar, admirar, adorar, adornar, advertir, afeitar, afilar, aflojar, agitar, agradecer, agrandar, agrupar, ahogar, ahorrar, aislar, alegrar, alegrarse, almorzar, amar, amarrar, amenazar, apapachar, aparecer, aplastar, apostar, apoyar, apresar, apretar, aproximar, arar, archivar, arder, arrancar, arrastrar, arrepentirse, arrestar, arruinar, asar, asomar, atacar, atajar, atar, atascar, atropellar, aumentar, avergonzar, averiguar, bañar, bautizar, bendecir, besar, borrar, brillar, brindar, burlar, caber, calcular, calentar, callar, calmar, cancelar, cansar, casarse, castigar, cazar, chatear, checar, chiflar, chillar, chocar, cobrar, colar, combinar, comparar, comprender, comunicar, conectar, confesar, confiar, conocer, conquistar, conseguir, contagiar, contaminar, contener, controlar, convertir, cooperar, copiar, coser, costar, crear, creer, creó, criar, cubrir, cuestan, cuidar, cultivar, dar gracias, debatir, decidir, decorar, demoler, derramar, derretir, derribar, derrumbar, desaparecer, desatar, desayunar, desbordar, descargar, descartar, desconectar, desechar, desembarcar, desfilar, desmontar, desordenar, despegar, despejar, destapar, destrozar, destruir, detectar, dictar, disculpe, discutir, diseñar, disfrazar, disfrutar, divertirse, dividir, doblar, doler, domesticar, dudar, duplicar, echar de menos, educar, eliminar, embarcar, emigrar, enamorar, encajar, encantar, encerrar, enchufar, enfermar, enfurecer, engañar, engordar, enojar, enriquecer, enseñar, ensuciar, entender, enterrar, envidiar, envolver, equivocar, equivocarse, esconder, esforzarse, estacionar, estirar, estornudar, estudiar, etiquetar, evacuar, examinar, expirar, explorar, exportar, expulsar, extender, extrañar, fabricar, fallar, fallecer, fijar, filmar, filtrar, firmar, flotar, fluir, frotar, fumar, funcionar, fundir, gozar, grabar, gritar, gritó, gustar, habitar, hace calor, hace sol, hace viento, heredar, herir, hervir, hinchar, identificar, ignorar, ilustrar, imaginar, imprimir, infectar, inflar, informar, insistir, instalar, insultar, intentar, interrumpir, invadir, inventar, investigar, invitar, inyectar, izar, jubilarse, jurar, juzgar, ladrar, le duele, lo siento, luchar, manchar, marcar, marchar, marear, mascar, masticar, matar, me duele, me gusta, me llamo, me visto, mecer, medir, meditar, mentir, modelar, moler, molestar, morir, moverse, mudar, multar, multiplicar, nacer, narrar, navegar, necesitar, negar, numerar, obedece, obedecer, odiar, ofrecer, olvidar, optar, ordenar, organizar, padecer, partir, pelar, pelear, peleó, pensar, perder, perderse, perdonar, pesar, planear, podar, ponchar, posar, predecir, preferir, pregonar, premiar, preocupar, preocuparse, preparar, prescribir, presentar, presionar, prestar, probar, probarse, producir, programar, prohibir, prometer, protestar, proyectar, pulir, pulsar, quedar, quejarse, quemar, querer, quieres, quiero, rascar, rayar, rebajar, rechazar, reciclar, reconciliar, recordar, recorrer, reducir, reemplazar, remover, rendirse, rentar, repartir, reproducir, resaltar, residir, resolver, respaldar, respetar, restar, restaurar, resucitar, revisar, rizar, robar, rogar, sacudir, salpicar, sentar, separar, servir, silenciar, solucionar, sonreír, soplar, soportar, sorprender, sospechar, sostener, subrayar, sufrir, sujetar, sumergir, sustituir, susurrar, tachar, talar, tallar, tapar, tatuar, te duele, tejer, temer, tenemos, tener hambre, tener paciencia, tener sed, teñir, tienen, tirar, trabajar, trabajó, traducir, traer, tragar, traicionar, tranquilizar, transformar, transportar, trazar, tumbar, va, vaciar, vacunar, vallar, vamos, van, vestir, viajar, vibrar, vigilar, visitar, vive, vivir, vivo, voltear, vomitar, voy
+abandonar, abonar, absorber, aburrir, acercar, acoger, aconsejar, acordarse, acostar, actuar, acusar, adelgazar, adherir, adivinar, admirar, adorar, adornar, advertir, afeitar, afilar, aflojar, agitar, agradecer, agrandar, agrupar, ahogar, ahorrar, aislar, alegrar, alegrarse, amar, amarrar, amenazar, apapachar, aparecer, aplastar, apostar, apoyar, apresar, apretar, aproximar, arar, archivar, arder, arrancar, arrepentirse, arrestar, arruinar, asar, asomar, atacar, atajar, atascar, atropellar, aumentar, avergonzar, averiguar, bautizar, bendecir, borrar, brillar, brindar, burlar, caber, calcular, calentar, callar, calmar, cancelar, cansar, casarse, castigar, cazar, chatear, checar, chiflar, chillar, chocar, cobrar, colar, combinar, comparar, comprender, comunicar, conectar, confesar, confiar, conocer, conquistar, conseguir, contagiar, contaminar, contener, controlar, convertir, cooperar, copiar, costar, crear, creer, creó, criar, cubrir, cuestan, cuidar, cultivar, dar gracias, debatir, decidir, decorar, demoler, derramar, derretir, derribar, derrumbar, desaparecer, desatar, desbordar, descargar, descartar, desconectar, desechar, desembarcar, desfilar, desmontar, desordenar, despegar, despejar, destapar, destrozar, destruir, detectar, dictar, disculpe, discutir, diseñar, disfrazar, disfrutar, divertirse, dividir, doblar, doler, domesticar, dudar, duplicar, echar de menos, educar, eliminar, embarcar, emigrar, enamorar, encajar, encantar, encerrar, enchufar, enfermar, enfurecer, engañar, engordar, enojar, enriquecer, enseñar, ensuciar, entender, enterrar, envidiar, envolver, equivocar, equivocarse, esforzarse, estacionar, estirar, estudiar, etiquetar, evacuar, examinar, expirar, explorar, exportar, expulsar, extender, extrañar, fabricar, fallar, fallecer, fijar, filmar, filtrar, firmar, flotar, fluir, frotar, fumar, funcionar, fundir, gozar, grabar, gustar, habitar, hace calor, hace sol, hace viento, heredar, herir, hervir, hinchar, identificar, ignorar, ilustrar, imaginar, imprimir, infectar, informar, insistir, instalar, insultar, intentar, interrumpir, invadir, inventar, investigar, invitar, inyectar, izar, jubilarse, jurar, juzgar, ladrar, le duele, lo siento, luchar, manchar, marcar, marchar, marear, mascar, masticar, matar, me duele, me gusta, me llamo, me visto, mecer, medir, meditar, mentir, modelar, moler, molestar, morir, moverse, mudar, multar, multiplicar, nacer, narrar, navegar, necesitar, negar, numerar, obedece, obedecer, odiar, ofrecer, olvidar, optar, ordenar, organizar, padecer, partir, pelar, pelear, peleó, pensar, perder, perderse, perdonar, pesar, planear, podar, ponchar, posar, predecir, preferir, pregonar, premiar, preocupar, preocuparse, preparar, prescribir, presentar, presionar, prestar, probar, probarse, producir, programar, prohibir, prometer, protestar, proyectar, pulir, pulsar, quedar, quejarse, quemar, querer, quieres, quiero, rascar, rayar, rebajar, rechazar, reciclar, reconciliar, recordar, recorrer, reducir, reemplazar, remover, rendirse, rentar, repartir, reproducir, resaltar, residir, resolver, respaldar, respetar, restar, restaurar, resucitar, revisar, rizar, robar, rogar, sacudir, salpicar, sentar, separar, servir, silenciar, solucionar, soportar, sorprender, sospechar, sostener, subrayar, sufrir, sujetar, sumergir, sustituir, tachar, talar, tallar, tapar, tatuar, te duele, tejer, temer, tenemos, tener hambre, tener paciencia, tener sed, teñir, tienen, tirar, trabajar, trabajó, traducir, traer, tragar, traicionar, tranquilizar, transformar, transportar, trazar, tumbar, va, vaciar, vacunar, vallar, vamos, van, vestir, viajar, vibrar, vigilar, visitar, vive, vivir, vivo, voltear, vomitar, voy
 
 ## Painted commands and directions · 112
 
@@ -267,7 +271,7 @@ abandonar, abonar, abrazar, absorber, aburrir, acercar, acoger, aconsejar, acord
 | devuelve | give back! |
 | habla | speak! |
 
-## Illustrated instructions · 215 forms, 142 scenes
+## Illustrated instructions · 216 forms, 143 scenes
 
 The scene column names the shared motion. A dash in that column means the instruction has no picture. The final tables also show which verb cards reuse these motions.
 
@@ -304,7 +308,7 @@ Includes the 209 leading commands, marked instruction forms including attached p
 | aprende | learn | aprende | – | – |
 | apunta | aim | apunta | piedras, honda, burbujas, zona | – |
 | arranca | pull up | – | – | – |
-| arrastra | drag | – | – | – |
+| arrastra | drag | arrastrar | – | – |
 | arrodíllate | kneel | – | – | – |
 | ataca | attack | – | – | – |
 | aterriza | land | aterriza | – | 4, 15, 16, 22, 31, 32, 37, 40 |
@@ -768,7 +772,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | obtener | to obtain | 22 | – |
 | cobrar | to charge, to collect | 22 | – |
 | cansar | to tire | 22 | – |
-| gritar | to shout | 22 | – |
+| gritar | to shout | 22 | gritar |
 | cargar | to carry, to load | 22 | lleva |
 | cruzar | to cross | 22 | cruza |
 | prohibir | to forbid | 22 | – |
@@ -776,9 +780,9 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | desaparecer | to disappear | 22 | – |
 | extrañar | to miss (someone) | 22 | – |
 | transformar | to transform | 22 | – |
-| esconder | to hide | 22 | – |
+| esconder | to hide | 22 | esconder |
 | devolver | to give back, to return | 22 | devuelve |
-| estornudar | to sneeze | 22 | – |
+| estornudar | to sneeze | 22 | estornudar |
 | marchar | to march, to walk | 23 | – |
 | inventar | to invent | 23 | – |
 | significar | to mean | 23 | – |
@@ -849,7 +853,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | fallar | to fail | 25 | – |
 | juntar | to put together, to gather | 25 | reúne |
 | soler | to usually do | 25 | – |
-| besar | to kiss | 25 | – |
+| besar | to kiss | 25 | besar |
 | amenazar | to threaten | 25 | – |
 | despedir | to say goodbye to; to fire | 25 | despedirse |
 | mentir | to lie, to tell a lie | 25 | – |
@@ -878,7 +882,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | alimentar | to feed | 26 | alimenta |
 | aislar | to isolate | 26 | – |
 | admirar | to admire | 26 | – |
-| sonreír | to smile | 26 | – |
+| sonreír | to smile | 26 | sonreír |
 | borrar | to erase | 26 | – |
 | apagar | to turn off, to put out | 26 | apaga |
 | mandar | to send, to command | 26 | – |
@@ -1013,7 +1017,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | aventar | to throw, to toss | 30 | lanza |
 | arruinar | to ruin | 30 | – |
 | enterrar | to bury | 30 | – |
-| abrazar | to hug | 30 | – |
+| abrazar | to hug | 30 | abrazar |
 | fallecer | to die | 30 | – |
 | desconectar | to disconnect | 30 | – |
 | empujar | to push | 30 | empuja |
@@ -1026,7 +1030,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | adaptar | to adapt | 30 | – |
 | amanecer | to dawn | 30 | amanecer |
 | cultivar | to grow, to cultivate | 30 | – |
-| arrastrar | to drag | 30 | – |
+| arrastrar | to drag | 30 | arrastrar |
 | prender | to turn on; to light | 30 | enciende |
 | chocar | to crash, to collide | 30 | – |
 | acoger | to welcome, to take in | 30 | – |
@@ -1036,7 +1040,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | relajar | to relax | 30 | descansa |
 | cenar | to have dinner | 30 | cenar |
 | meditar | to meditate | 30 | – |
-| atar | to tie | 30 | – |
+| atar | to tie | 30 | atar |
 | apostar | to bet | 30 | – |
 | averiguar | to find out | 30 | – |
 | arar | to plow | 30 | – |
@@ -1048,7 +1052,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | extinguir | to extinguish | 30 | apaga |
 | debatir | to discuss | 30 | – |
 | lograr | to achieve | 31 | – |
-| crecer | to grow | 31 | brotar |
+| crecer | to grow | 31 | crecer |
 | resolver | to solve | 31 | – |
 | soportar | to endure | 31 | – |
 | vencer | to overcome | 31 | derrota |
@@ -1075,7 +1079,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | tragar | to swallow | 31 | – |
 | calentar | to heat | 31 | – |
 | aburrir | to bore | 31 | – |
-| bañar | to bathe | 31 | – |
+| bañar | to bathe | 31 | bañar |
 | esforzarse | to make an effort | 31 | – |
 | secar | to dry | 31 | seca |
 | navegar | to sail, to navigate | 31 | – |
@@ -1125,7 +1129,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | desatar | to untie | 33 | – |
 | almacenar | to store | 33 | guarda |
 | aproximar | to bring closer | 33 | – |
-| inflar | to inflate | 33 | – |
+| inflar | to inflate | 33 | inflar |
 | cuestionar | to question | 33 | – |
 | cometer | to commit | 33 | – |
 | vacunar | to vaccinate | 33 | – |
@@ -1165,13 +1169,13 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | tardar | to take (time), to be late | 34 | – |
 | predecir | to predict | 34 | – |
 | colorear | to color | 34 | pinta |
-| desayunar | to have breakfast | 34 | – |
+| desayunar | to have breakfast | 34 | desayunar |
 | patear | to kick | 34 | patear |
 | intercambiar | to exchange | 34 | cambia |
 | bautizar | to baptize | 34 | – |
 | embarcar | to board | 34 | – |
 | chatear | to chat | 34 | – |
-| soplar | to blow | 34 | – |
+| soplar | to blow | 34 | soplar |
 | acudir | to come, to go to | 34 | – |
 | adornar | to decorate | 34 | – |
 | retroceder | to go back | 34 | retrocede |
@@ -1215,7 +1219,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | desbordar | to overflow | 35 | – |
 | divertirse | to have fun | 35 | – |
 | despegar | to take off | 35 | – |
-| almorzar | to have lunch | 35 | – |
+| almorzar | to have lunch | 35 | almorzar |
 | convencer | to convince | 36 | – |
 | contradecir | to contradict | 36 | – |
 | advertir | to warn | 36 | – |
@@ -1248,7 +1252,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | honrar | to honor | 36 | – |
 | exagerar | to exaggerate | 36 | – |
 | derretir | to melt | 36 | – |
-| coser | to sew | 36 | – |
+| coser | to sew | 36 | coser |
 | abordar | to tackle, to approach | 36 | – |
 | botar | to bounce | 36 | rebota |
 | influir | to influence | 36 | – |
@@ -1364,7 +1368,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | atajar | to save a shot | 40 | – |
 | culminar | to culminate, to finish | 40 | – |
 | frotar | to rub | 40 | – |
-| susurrar | to whisper | 40 | – |
+| susurrar | to whisper | 40 | susurrar |
 | salpicar | to splash | 40 | – |
 | agacharse | to duck down | 40 | agáchate |
 | jubilarse | to retire | 40 | – |
@@ -1487,7 +1491,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | tienen | they have | 14 | – |
 | vivo | I live | 15 | – |
 | señala | point at | 15 | apunta |
-| crece | grows | 15 | brotar |
+| crece | grows | 15 | crece |
 | vive | lives | 15 | – |
 | están | are | 15 | – |
 | duermo | I sleep | 15 | dormir |
@@ -1535,7 +1539,7 @@ This wider candidate list includes states, expressions and abstract verbs. Inclu
 | habló | spoke | 24 | habla |
 | cayó | fell | 24 | cae |
 | vas | you go | 24 | – |
-| gritó | shouted | 24 | – |
+| gritó | shouted | 24 | gritar |
 | respondió | answered | 24 | responder |
 | subió | went up | 24 | sube |
 | da | gives | 38 | entrega |

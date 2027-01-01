@@ -93,6 +93,36 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     if (!paintWalk(g, look, look.who === "boy" && frame === 0 && cycles >= 1 ? 3 : frame, time)) ready = false;
     g.restore();
   }
+  // Each row contains the same painted scene before and after contact.
+  // Keep both frames on a single scale and baseline. Leave time to see
+  // the result. Travel only moves a whole painting, never its tool alone.
+  const after = Number(u >= 0.43);
+  switch (word) {
+    case "brotar":
+    case "florecer": {
+      const index = u < 0.21 ? 0 : u < 0.41 ? 1 : u < 0.62 ? 2 : 3;
+      pose("nature", (word === "brotar" ? 0 : 4) + index, 0, 0, 0, 1.45);
+      return ready;
+    }
+    case "crece":
+      pose("nature", 2 + after, 0, 0, 0, 1.45);
+      return ready;
+    case "crecer":
+      pose("change", after, 0, 0, 0, 1.45);
+      return ready;
+    case "fuga":
+      pose("change", 2 + after, 0, 0, 0, 1.43);
+      return ready;
+    case "cura":
+      pose("change", 4 + after, 0, 0, 0, 1.47);
+      return ready;
+    case "repara":
+      pose("change", 6 + after, 30 * beat(0.43, 0.85) - 15, 0, 0, 1.42);
+      return ready;
+    case "rema":
+      pose("friends", Number((2 * u) % 1 >= 0.44), 42 * travel - 21, -8, 0, 1.39);
+      return ready;
+  }
   if (isVocabularyScene(word)) {
     // Vocabulary cards use the same stage, player, gestures, props and clock.
     const t = beat(0.09, 0.86),
@@ -110,6 +140,29 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       art(symbol, x, y - 3, 40, 0, f);
     }
     switch (word) {
+      case "esconder":
+      case "bañar":
+      case "desayunar":
+      case "almorzar":
+        pose("pastime", { esconder: 0, bañar: 2, desayunar: 4, almorzar: 6 }[word] + after, 0, 0, 0, 1.42);
+        break;
+      case "coser":
+      case "inflar":
+      case "atar":
+      case "arrastrar":
+        pose("craft", { coser: 0, inflar: 2, atar: 4, arrastrar: 6 }[word] + after, 0, 0, 0, 1.44);
+        break;
+      case "abrazar":
+      case "besar":
+      case "gritar":
+        pose("friends", { abrazar: 2, besar: 4, gritar: 6 }[word] + after, 0, 0, 0, 1.44);
+        break;
+      case "sonreír":
+      case "estornudar":
+      case "soplar":
+      case "susurrar":
+        pose("voice", { sonreír: 0, estornudar: 2, soplar: 4, susurrar: 6 }[word] + after, 0, 0, 0, 1.42);
+        break;
       case "orar":
         obj("cruz", 69, -118, 86);
         pilgrim(u < 0.2 ? P.idle : P.kneel, -23, 0, 1, 0.09 * lean);
@@ -285,14 +338,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         pilgrim(u < 0.31 ? P.sit : u < 0.56 ? P.crouch : P.idle, -56);
         break;
 
-      case "brotar":
-      case "florecer":
-        pilgrim(P.kneel, -63, 0, 1, 0.06 * wave);
-        art("r-holeground", 38, -9, 104, 0, 1, true);
-        obj("semilla", 38, -15, 27, 0, 1 - reach);
-        art("e-herb", 38, -16 - 33 * t, 20 + 75 * t, 0, reach);
-        if (word === "florecer") art("sunflower", 38, -102, 80, 0, lift);
-        break;
       case "fruto":
         obj("arbol", 52, -100, 192);
         pilgrim(P.point, -54, 0, 1, 0.08 * wave);
@@ -810,7 +855,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       break;
     }
     case "protege":
-    case "cura":
     case "rescata":
     case "libera": {
       if (word === "protege") {
@@ -819,11 +863,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         obj("el_escudo", 17, -81, 112);
         const x = beat(0.07, 0.49) - beat(0.49, 0.83);
         art("rock", 124 - 68 * x, -86 - 23 * wave, 37, 7 * u);
-      } else if (word === "cura") {
-        obj("perro", 50, -46, 109);
-        pilgrim(P.lift, -35);
-        art("e-plaster", 5 + 42 * reach, -54, 55, 0.32, 1);
-        art("pwheart", 64, -129, 48, 0, lift);
       } else if (word === "rescata") {
         obj("gato", 78 - 82 * lift, -43, 79);
         obj("ola", 74, -7, 110);
@@ -857,10 +896,8 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       break;
     case "golpea":
     case "rompe":
-    case "repara":
     case "usa": {
-      const fix = word === "repara",
-        breakIt = word === "rompe",
+      const breakIt = word === "rompe",
         v = breakIt ? 1 - reach : 1 - Math.abs(wave);
       const x = v < 0.49 ? 0 : 19,
         y = v < 0.49 ? -52 : -102;
@@ -870,11 +907,10 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
         art("r-stump", 44, -23, 53);
         art("e-screw", 54, -82 + 28 * travel, 41, -0.77);
       } else {
-        art("log", 58, -36, 120, 0, fix ? lift : 1 - lift, true);
-        art("logcrack", 58, -36, 120, 0, fix ? 1 - lift : lift, true);
+        art("log", 58, -36, 120, 0, 1 - lift, true);
+        art("logcrack", 58, -36, 120, 0, lift, true);
       }
       art("mkhammer", x, y, 89, 0.84 - 0.88 * v);
-      if (fix) shine(68, -80);
       break;
     }
     // Other illustrated orders in the spoken instruction dictionary.
@@ -987,9 +1023,6 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     case "retrocede":
       pilgrim(running(2.4 - u * 2.4), 74 - 148 * travel);
       art("signpost", 96, -63, 94);
-      break;
-    case "rema":
-      pose("ride", wave > 0 ? 1 : 2, -45 + 90 * travel, -24 + 4 * wave, 0.03 * wave, 1.13);
       break;
     case "hunde": {
       pilgrim(P.push, -55, 0, 1, 0.13 * wave);

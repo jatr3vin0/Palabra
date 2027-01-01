@@ -64,11 +64,29 @@ function keyPaper(d: Uint8ClampedArray, width: number) {
     visit(i + width * 4);
   }
 }
-export type ActivitySheet = "express" | "meal" | "wash" | "ride" | "school" | "daily" | "care" | "sport" | "kitchen" | "hobby" | "garden" | "hand" | "feel" | "kind" | "work" | "teach";
+// These sheets already carry alpha, including holes between props and fingers.
+const cutouts = ["pastime", "craft", "friends", "voice", "nature", "change"] as const;
+export type ActivitySheet = (typeof cutouts)[number] | "express" | "meal" | "wash" | "ride" | "school" | "daily" | "care" | "sport" | "kitchen" | "hobby" | "garden" | "hand" | "feel" | "kind" | "work" | "teach";
 type SheetView = HeroView | "walk" | ActivitySheet;
 /** The white robe becomes rags, the skin takes the player's colour. */
 function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
   const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
+  if (cutouts.some((name) => name === view)) {
+    if (view === "nature") return;
+    if (view === "change") {
+      // Skip the leaking barrel. On the third row the puppy's golden
+      // muzzle meets the girl's cheek. Exclude the fur from the skin patch.
+      const row = CH * cv.width * 4;
+      for (const i of [0, 2, 3]) {
+        const min = i === 2 && L.who === "girl" ? 185 : 165;
+        skinTint(d.subarray(i * row, (i + 1) * row), cv.width, CH, L.skin, { min, core: 2, near: 4 });
+      }
+    } else {
+      skinTint(d, cv.width, cv.height, L.skin, { core: 2, near: 4 });
+    }
+    g.putImageData(im, 0, 0);
+    return;
+  }
   if (L.who === "boy" && (view === "meal" || view === "wash" || view === "feel" || view === "kind" || view === "work" || view === "teach")) {
     // The family's second pair of sheets is chroma keyed. Fade the green
     // backing once when decoding, including gaps between arms and sleeves.

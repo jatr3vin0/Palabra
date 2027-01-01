@@ -57,3 +57,7 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 Use the exported loops at card size with the key hidden. Record the first description before revealing the scene. Count an uncertain answer, a backwards action, or a different meaning as a miss. Recheck both children and the full phrase in context. In particular distinguish asking, explaining and answering, putting on a coat, comforting versus helping up, going to bed versus fainting, and celebration versus a simple jump. Check hand and face contact and the check mark on a real phone. A rendering pass cannot certify recognition.
 
 B308. Check the question mark and green check on both pilgrims. Watch both turns in a conversation. In habla the second child changes the picture. In repite the second child copies it. Check the choice pairs in action-lines.mjs with the words covered.
+
+### Card meanings and contact (B310, B311)
+
+Before revealing labels, record which action is most obvious in each loop. Use the five acceptance rules in docs/ACTION-CLIPS.md. Check the sprout, taller child, expanding leaves, opening flower and leak separately. Watch for a steady ruler, a paw-sized dressing on the correct leg, a missing then rolling wheel, a wet paddle, morning rooster versus overhead sun, a real embrace, and one clear speaker. Check that the same child stays in each frame. Words needing context remain recorded in the inventory. Ask a child for the first description separately from the automated checks.

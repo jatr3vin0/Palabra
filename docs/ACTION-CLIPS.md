@@ -17,3 +17,13 @@ Learning scenes checks small-card visibility, motion, duplicate loops, reduced m
 ## Recognition
 
 Use a shuffled, numbered copy of the clips with the key hidden. Write down what happened before showing the word. Require a correct first description and an unambiguous direction for each child. Mark uncertain or missing answers for review. If a word only makes sense in context, keep the still or text until there is a clear painting. See quality/HUMAN.md.
+
+## Acceptance rules for each new scene
+
+1. Cover the word and mute the audio. Would a four-year-old say exactly this word on the first try? If another action is more obvious, redo the scene. Until it is clear, keep the still and list it for review. Record actual first guesses separately from browser tests.
+2. Show the starting state, the action and the visible result. Keep the important object in view. Give the child enough time to see what changed. A wheel is missing, the pilgrim fits it, then the cart rolls. During rowing the paddle enters water and raises a splash.
+3. Never borrow a pose that teaches a different word. A kneeling pilgrim with hands folded suggests prayer. Show the seed breaking the soil for *brotar*, a child growing taller against a fixed ruler for *crecer*, and a bud opening for *florecer*.
+4. Read the card meaning and the complete phrase before choosing art. One spelling may have several senses. *Fuga* here means a leak. Show the water getting out of the barrel. Reserve running away for *huye*. Growth of a plant, a child and a person's confidence need different decisions.
+5. Use real proportions and contact. Keep the same child, scale, skin tone and supporting foot position from frame to frame unless the movement itself changes them. The bandage wraps the injured paw. Food touches the mouth, the phone touches the ear and the hands hold the tool. Check both players on light and dark backgrounds at the smallest card size.
+
+Keep the transparent sheets on their original cell grid. Preserve the ruler, table and waterline between frames. Key the magenta before packing and check translucent edges. A complete painting needs no added costume or accessories. Let the shared picture renderer load the same asset for lessons, play, roads and review. Register visually confusable actions and relevant stills in actionWords.ts and test them in both answer orders.

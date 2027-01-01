@@ -45,7 +45,7 @@ const duration = {
   gira: 2667,
 };
 
-async function render({ word, pics, who, n, size, save }) {
+async function render({ word, pics, who, n, size, save, cutout }) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const g = canvas.getContext("2d", { willReadFrequently: true });
@@ -89,6 +89,26 @@ async function render({ word, pics, who, n, size, save }) {
       }
     if (count < size * size * 0.004)
       throw Error("Blank " + word + " " + who + " " + i);
+    if (cutout && [4, 20, 36, 52, 68].includes(i)) {
+      let water = 0, paleFace = 0;
+      const pixels = new Uint8ClampedArray(rgba.buffer);
+      for (let k = 0; k < rgba.length; k++) {
+        if (pixels[k * 4 + 3] <= 48) continue;
+        const r = pixels[k * 4], g = pixels[k * 4 + 1], b = pixels[k * 4 + 2];
+        if (Math.min(r, b) > g + 64)
+          throw Error("Magenta backing in " + who + " / " + word);
+        if (k > size * size * 0.6 && b > r + 32 && g > r + 16) water++;
+        // The girl's cheek touches the puppy in the second painting.
+        // Check both poses with a dark skin tone, above the white tunic.
+        const x = (k % size) / size, y = k / (size * size);
+        if (x > 0.28 && x < 0.39 && y > 0.32 && y < 0.42 &&
+            r > 216 && r - g > 35 && g - b > 17) paleFace++;
+      }
+      if (word === "cura" && who === "girl" && paleFace > size * size * 0.002)
+        throw Error("Lost the player's skin tone while bandaging the paw");
+      if (word === "rema" && water < size * size * 0.025)
+        throw Error("Missing water under the boat for " + who);
+    }
     // The skin tint must leave red punctuation in the painted speech cues.
     if ((word === "preguntar" && i === 48) || (word === "responder" && i === 8)) {
       const x = word === "preguntar" ? size / 2 : 0;
@@ -211,7 +231,7 @@ async function main() {
     }).outputFiles[0].text;
     await p.addScriptTag({ content: code });
     const cuts = await p.evaluate(() => window.cuts);
-    assert.equal(cuts.length, 201);
+    assert.equal(cuts.length, 219);
     if (only)
       assert(
         cuts.some(([w]) => w === only),
@@ -235,6 +255,9 @@ async function main() {
           n,
           size,
           save: !!out,
+          cutout: /^me-(nature|change|craft|pastime|friends|voice)$/.test(
+            require(process.cwd() + "/src/quest/data/action-art.json")[word],
+          ),
         });
         assert(new Set(hashes.slice(0, n)).size > 1, "Frozen " + word);
         const signature = who + hashes.join(",");
