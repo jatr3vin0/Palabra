@@ -35,7 +35,7 @@ let first: Promise<At> | null = null;
 const Crossing = lazy(() => import("./secret/Crossing"));
 export function Quest() {
   if (typeof location !== "undefined" && new URLSearchParams(location.search).get("secreto") === "1")
-    return <Safe><Suspense fallback={<Waiting />}><Crossing /></Suspense></Safe>;
+    return <Safe><Suspense fallback={<Waiting />}><Crossing preview /></Suspense></Safe>;
   return <Journey />;
 }
 

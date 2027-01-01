@@ -344,6 +344,7 @@ function blockFace(
   angle: number,
   h: number,
   rand: () => number,
+  clearMarket: boolean,
 ) {
   const s = Math.sin(angle),
     c = Math.cos(angle);
@@ -378,7 +379,7 @@ function blockFace(
   panel(0, 0.14, 4.52, tile, 0.07, 0.5, brass);
   if (h > 5)
     walls.block(x - s * 0.3, 4.45 + (h - 4.45) * 0.5, z - c * 0.3, tile, h - 4.45, 0.55, 0xb196bb, 0, angle);
-  if (rand() < 0.36) {
+  if (rand() < 0.36 && !clearMarket) {
     const col = rand() < 0.5 ? 0xba3853 : 0x158791;
     for (let i = -3; i <= 3; i++) {
       const u = i * 0.525;
@@ -407,6 +408,8 @@ function blockFace(
   }
 }
 function houses(grid: string[], stone: T.Texture, facades: T.Texture, town: T.Group) {
+  const clearMarket=(i:number,j:number)=>grid.some((row,y)=>Math.abs(j-y)<=2 &&
+    [...row].some((cell,x)=>"UNL".includes(cell)&&Math.abs(i-x)<=2));
   const rand = rng(117),
     groups: { x: number; z: number; meshes: T.Mesh[] }[] = [];
   for (let row = 0; row < 21; row += 5)
@@ -430,7 +433,7 @@ function houses(grid: string[], stone: T.Texture, facades: T.Texture, town: T.Gr
             const a = (n * pi) / 2;
             const sx = Math.sin(a),
               sz = Math.cos(a);
-            if (rand() < 0.48) {
+            if (rand() < 0.48 && !clearMarket(i,j)) {
               walls.block(
                 x + sx * 2,
                 h * 0.5,
@@ -473,7 +476,7 @@ function houses(grid: string[], stone: T.Texture, facades: T.Texture, town: T.Gr
               trim.block(x + sx * 2.58, 1.48, z + sz * 2.58, 0.06, 2.67, 0.12, ink, 0, a);
               trim.block(x + sx * 2.52, 2.45, z + sz * 2.52, 1.5, 0.34, 0.08, light, 0, a, false);
               trim.block(x + sx * 2.46, 3.07, z + sz * 2.46, 2.5, 0.19, 0.95, brass, 0, a);
-            } else blockFace(walls, trim, windows, x + (sx * tile) / 2, z + (sz * tile) / 2, a, h, rand);
+            } else blockFace(walls, trim, windows, x + (sx * tile) / 2, z + (sz * tile) / 2, a, h, rand,clearMarket(i,j));
           }
           trim.block(x, h, z, tile + 0.21, 0.18, tile + 0.21, ink);
           trim.post(x, h + 1.14, z, 0.27, 3.48, 2.36, rand() > 0.37 ? 0x295285 : 0x703750, 4);
@@ -747,7 +750,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       const cap = hat.mesh(),
         hatHeight = 0.097;
       cap.position.y = hatHeight;
-      cap.scale.set(0.77, 1, 0.77);
+      cap.scale.set(0.63, .8, 0.63);
       actor.body.getObjectByName("Head")?.add(cap);
     }
     scene.add(actor.body, shadow);
@@ -783,7 +786,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       town.visible = high.dial.visible = !!v;
       // A side-on dial extends past the camera during the gate cutaway.
       clock.dial.visible = !!v && !v.reveal;
-      big.hour.rotation.z = (-pi * 8) / 6;
+      big.hour.rotation.z = (-pi * (v?.targetHour ?? 0)) / 6;
       big.minute.rotation.z = 0;
       sparks.count = [104, 76, 46, 26, 12][tier];
       for (let n = 0; n < sparks.count; n++) {

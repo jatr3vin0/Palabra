@@ -6,7 +6,8 @@ import { kid, key } from "../players";
 import { boxZ, type Game } from "./game";
 import { wall, steppingWord } from "./canyon";
 import {beam,obstructions} from "./pass";
-import { Harbor } from "./port";
+import { clockCalls,lines } from "./directions";
+import { Harbor, itinerary, valleyRoutes } from "./port";
 import { galleryPictures, locks, withBlank, type Lesson } from "./lesson";
 import { scrolls } from "./scripture";
 import { Vault } from "./vault";
@@ -87,7 +88,7 @@ function snapshot(g: Game) {
     chapter: g.level,
     port: g.harbor && {
       extra:g.harbor.extra,mask:g.harbor.mask,
-      hour:g.harbor.hour, quarter:g.harbor.quarter,
+      targetHour:g.harbor.targetHour,tour:g.harbor.tour,hour:g.harbor.hour, quarter:g.harbor.quarter,
       stone: g.harbor.stone,
       device: g.harbor.device,
       pieces: g.harbor.pieces,
@@ -120,8 +121,18 @@ export function bookmark(g: Game) {
   if (g.tries < 0 || ["lost", "win", "portal", "pull"].includes(g.phase)) return null;
   return JSON.stringify(snapshot(g));
 }
-function decode(ids: string[]) {
+function decode(ids: string[], reserves: string[] = []) {
   const [word, ...choices] = ids.map((id) => BY_ID[id]);
+  // A previously valid saved board may pair the two waving illustrations.
+  // Keep the answer and slot order, changing only an ambiguous distractor.
+  if(word && choices.some(w=>w?.es==="hola")){
+    const wave=choices.findIndex(w=>w && ["adiós","hasta luego","hasta mañana","saludo","saludar"].includes(w.es));
+    if(wave>=0){
+      const i=choices[wave]===word ? choices.findIndex(w=>w?.es==="hola") : wave;
+      const candidate=reserves.map(id=>BY_ID[id]).find(c=>c?.emoji&&choices.every((w,j)=>i===j||(w&&!clash(c,w))));
+      if(candidate)choices[i]=candidate;
+    }
+  }
   if (
     ids.length !== 4 ||
     !word?.emoji ||
@@ -163,15 +174,17 @@ export function reopen(raw: string | null, chapter = 1) {
       !!r !== ["vault", "fetch", "riddle", "seal", "device"].includes(s.phase)
     )
       return;
-    const tasks = b.tasks.map(decode),
-      q = decode(b.question);
+    const reserves=[...b.rounds,...b.tasks].flat();
+    const restoreBoard=(ids:string[])=>decode(ids,reserves);
+    const tasks = b.tasks.map(restoreBoard),
+      q = restoreBoard(b.question);
     const reading = Object.values(scrolls).find((v) => v.blanks.includes(q.word.es));
     if (!reading) return;
     const lesson = {
       level: chapter,
       tasks,
-      rounds: b.rounds.map(decode),
-      challenge: b.challenge ? decode(b.challenge) : undefined,
+      rounds: b.rounds.map(restoreBoard),
+      challenge: b.challenge ? restoreBoard(b.challenge) : undefined,
       scripture: withBlank(reading, q.word),
       solution: q.word,
       pictures: q.choices,
@@ -204,7 +217,7 @@ export function reopen(raw: string | null, chapter = 1) {
           (a.device === "stone" && (v.stage !== 5 || a.stone === 12)) ||
           (a.device === "steps" && (v.stage !== 8 || a.notes >= 3)) ||
           (chapter===4 && (!Number.isInteger(a.hour)||a.hour<0||a.hour>11||!Number.isInteger(a.quarter)||a.quarter<0||a.quarter>3)) ||
-          (a.device==="clock"&&(v.stage!==5||(a.hour===8&&a.quarter===0))) ||
+          (a.device==="clock"&&(v.stage!==5||(a.hour===(a.targetHour??8)&&a.quarter===0))) ||
           (a.device==="lights"&&(v.stage!==8||a.notes>=3)) ||
           (chapter===5&&(!Number.isInteger(a.mask)||a.mask<0||a.mask>15||typeof a.extra!=="boolean"||
             !Number.isInteger(a.stone)||a.stone<0||a.stone>24||obstructions.includes(a.stone)||
@@ -214,7 +227,16 @@ export function reopen(raw: string | null, chapter = 1) {
         )
           return;
         if(chapter===5){v.extra=a.extra;v.mask=a.mask;v.stone=a.stone;v.pending=v.marks[r.pending??-1];}
-        if(chapter===4){v.hour=a.hour;v.quarter=a.quarter;}
+        if(chapter===4){
+          v.targetHour=a.targetHour??8;
+          if(!Number.isInteger(v.targetHour)||!clockCalls[v.targetHour])return;
+          v.hour=a.hour;v.quarter=a.quarter;
+        }
+        if(chapter===5){
+          if(![itinerary,...valleyRoutes].includes(a.tour??itinerary))return;
+          v.tour=a.tour??itinerary;
+        }
+        if(v.carrying)v.carriedWord=v.cargo(lesson as Lesson).word.es;
         v.device = a.device;
         v.notes = a.notes;
         v.sequence = a.sequence;
@@ -269,6 +291,9 @@ export function reopen(raw: string | null, chapter = 1) {
         g.order.splice(0, g.order.length, ...b.order);
         g.pattern = b.pattern;
         if (g.phase === "fight" && g.beat < g.warn) g.beat = Math.min(g.beat, 0.1);
+        if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.harbor.request;
+        if(g.phase==="flee"&&g.text)g.text=lines.return;
+        if(g.phase==="cache")g.text=lines.read;
         g.changed++;
         // Resolve a committed answer once, without calling record a second time.
         if (g.delay > 0 && g.wrong) g.audio.say(g.options[g.miss].es);

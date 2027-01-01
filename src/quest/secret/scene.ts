@@ -16,17 +16,37 @@ import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
 
 // A cobalt rim separates the wings from the gate or the shadows of a vault.
-function wingLight(body: T.Group) {
+// Staggered rows follow bind-space skin through the neck and wing motion.
+// Reuse the existing draw, with no texture upload, extra lights or geometry.
+const wyvernScales = `
+  vec2 uvRow = vec2(skinPoint.x*25., skinPoint.y*32. + skinPoint.z*11.);
+  uvRow.x += mod(floor(uvRow.y),2.)*.5;
+  vec2 cell=fract(uvRow)-.5;
+  float ridge = cell.y+.84*cell.x*cell.x;
+  float plate=smoothstep(.21,.45,ridge)*(1.-smoothstep(.46,.51,ridge));
+  float seam=smoothstep(.39,.50,ridge)+1.-smoothstep(-.48,-.31,ridge);
+  float warm = smoothstep(-.018,.065,diffuseColor.r-diffuseColor.b);
+  vec3 lacquer=mix(vec3(.44,.86,1.08),vec3(1.25,.58,.28),warm);
+  outgoingLight *= lacquer*max(.50,1.-.38*seam-.18*cell.y);
+  outgoingLight += (.09+.16*warm)*plate*mix(vec3(.21,.69,.98),vec3(1.,.64,.18),warm);
+`;
+function wingLight(body: T.Group, scales=false) {
   body.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
     o.material.fog = false;
+    if(scales)o.material.customProgramCacheKey=()=>"wyvernScales";
     o.material.onBeforeCompile = (shader: T.WebGLProgramParametersWithUniforms) => {
+      if(scales){
+        shader.vertexShader="varying vec3 skinPoint;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n skinPoint=position;");
+        shader.fragmentShader="varying vec3 skinPoint;\n"+shader.fragmentShader;
+      }
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <opaque_fragment>",
         `
         float edge=pow(1.-max(dot(normal,normalize(vViewPosition)),0.),3.);
         float blue=smoothstep(-.025,.04,diffuseColor.b-diffuseColor.r);
         outgoingLight*=mix(vec3(1.32,1.15,.96),vec3(.39,1.42,3.15),blue);
+        ${scales?wyvernScales:""}
         outgoingLight+=edge*vec3(.035,.22,.51);
         #include <opaque_fragment>
       `,
@@ -34,6 +54,21 @@ function wingLight(body: T.Group) {
     };
   });
 }
+// Eye and point of interest are in the same unmirrored grid as the quay.
+// Keep both above the roof line for the belfry and inside the open canal for the spring.
+export function harborEye(stage:number,flip:boolean,portrait:number,remaining:number){
+  const bell=stage===6, mill=stage===3;
+  const u=clamp(remaining/2.48,0,1);
+  const tx=(mill?15:bell?9:4)*tile,tz=(mill?13:bell?8:5)*tile;
+  const dx=(mill?-5:bell?10:1.12)*(1+portrait*.19);
+  const dz=(mill?11:bell?7:5.2)+1.35*u;
+  const height=(mill?8.1:bell?12.65:4.25)+u*.76;
+  const y=mill?6.1:bell?9.12:1.14;
+  return {x:flip?20*tile-tx-dx:tx+dx,z:tz+dz,y:height,
+    yaw:Math.atan2(dx,dz)*(flip?-1:1),pitch:Math.atan2(height-y,Math.hypot(dx,dz)),
+    fov:(mill||bell?73:62)+portrait*13};
+}
+
 export function sceneFor(
   canvas: HTMLCanvasElement,
   g: Game,
@@ -53,7 +88,7 @@ export function sceneFor(
   scene.fog = new T.FogExp2(0x47759e, 0.043);
   const light = new T.HemisphereLight(0xddeaff, 0xafa1cf, 1.81);
   scene.add(light);
-  if (g.level === 1) wingLight(art.monster.scene);
+  if (g.level === 1) wingLight(art.monster.scene,true);
   wingLight(art.wing.scene);
   const rim = new T.DirectionalLight(0xa7e1ff, 3.55);
   rim.position.set(-4, 8, -7);
@@ -168,6 +203,7 @@ export function sceneFor(
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
+  let lastReveal=false;
   function drawCamera(dt: number) {
     const portal = g.phase === "portal" || g.phase === "pull",
       far = g.phase === "door" || g.phase === "opening" || g.phase === "win";
@@ -306,32 +342,8 @@ export function sceneFor(
         yaw = (east ? (-sign * pi) / 2 : 0) + sign * 0.19 * u;
         fov = 70 + portrait * 12;
       } else if (port?.reveal) {
-        const west = port.stage === 6;
-        const x = port.stage === 3 ? 14 : west ? 10 : 4,
-          z = port.stage === 3 ? 14 : west ? 9 : 5;
-        const sign = port.flip ? -1 : 1;
-        cx = (port.flip ? 20 - x : x) * tile + (west ? 3 : 0) * sign;
-        cz = z * tile + (west ? 0 : 3);
-        cy = 6.6 + port.reveal * 0.64;
-        pitch = 0.56;
-        yaw = west ? (sign * pi) / 2 : 0;
-        if (port.stage === 3) {
-          cx -= sign * 4.1;
-          cz += 2;
-          yaw = -sign * 0.49;
-          pitch = 0.32;
-        }
-        if (west) {
-          cz += 4.64;
-          cx += sign * 1.7;
-          yaw = sign * 0.88;
-          pitch = 0.12;
-        }
-        if (port.stage === 9) {
-          cz += 2.8;
-          pitch = 0.73;
-        }
-        fov = 68 + portrait * 14;
+        const shot=harborEye(port.stage,port.flip,portrait,port.reveal);
+        cx=shot.x;cy=shot.y;cz=shot.z;pitch=shot.pitch;yaw=shot.yaw;fov=shot.fov;
       }
       if (v.asleep > 0) {
         cy = 0.62;
@@ -347,8 +359,9 @@ export function sceneFor(
       cy += 0.028 * Math.sin(g.time * 13);
       pitch += 0.004 * Math.cos(g.time * 6.5);
     }
+    const showing=!!g.harbor?.reveal;
     const snap =
-      previous === "" ||
+      showing!==lastReveal || previous === "" ||
       ["vault", "fetch", "riddle", "seal", "device"].includes(previous) !== !!g.vault ||
       (previous === "pull" && g.phase === "hunt");
     const k = snap ? 1 : 1 - Math.exp(-dt * (g.seal ? 12 : g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
@@ -360,6 +373,7 @@ export function sceneFor(
     camera.rotation.z = g.shake * 0.082 * Math.sin(g.time * 79);
     camera.fov += (fov - camera.fov) * k;
     camera.updateProjectionMatrix();
+    lastReveal=showing;
     previous = g.phase;
   }
   function actors(dt: number) {

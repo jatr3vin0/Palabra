@@ -39,7 +39,7 @@ function adventure() {
       if (!file || !fs.readFileSync(path.join(dir, file)).equals(fs.readFileSync(source))) return name;
     }
   }
-  const media = { jpg: ["earth", "relief", "rock", "stones"], mp3: ["guide", "mateo", "prompts", "salmo", "peregrinos", "efesios"] };
+  const media = { jpg: ["earth", "relief", "rock", "stones"], mp3: ["guide", "mateo", "prompts", "salmo", "peregrinos", "efesios", "rutas"] };
   for (const [ext, names] of Object.entries(media)) {
     for (const name of names) {
       const file = take(name, ext, bundle);

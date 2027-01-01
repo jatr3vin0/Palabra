@@ -292,6 +292,14 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
       grip.position.y -= 0.042 * aside;
       grip.rotation.z -= 0.26 * aside;
     }
+    // Rotate around the wrist only while resting. Preserve the full slash
+    // arc and the positions used to block and choose a picture.
+    if(!staff && g.phase!=="hunt"){
+      const clearCenter=(1-slash)*(1-up)*(g.vault?clamp((aspect-.69)/.46,0,1):1);
+      grip.position.x+=.025*clearCenter;
+      grip.position.y-=.057*clearCenter;
+      grip.rotation.z-=(.34+.10*v)*clearCenter;
+    }
     if(g.level===5&&g.battle){
       const clearFace=(1-slash)*(1-up);
       grip.position.x+=.026*clearFace;

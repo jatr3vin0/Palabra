@@ -1,7 +1,7 @@
+import { chooseHour,clockCalls,deliveryLine,lines } from "./directions";
 import { passPlan, region, friends, sisters, beam, pushCrate, pushHint } from "./pass";
 import { story } from "./stories";
 import { towerPlan, clockHint, clockStart, districtFor, neighbor, lanternWords, townLines as T } from "./tower";
-import { directions } from "./seal";
 import { canyonPlan, reflect, rollStone, steppingWord, stoneHint, sunLines as S } from "./canyon";
 import { Vault, tile, heading, type Point } from "./vault";
 import type { Game } from "./game";
@@ -12,7 +12,9 @@ import { clash } from "../clash";
 
 // Map coordinates are shared by walking, the map, art and route finding.
 // A single lake joins the quays. Missing spans become solid in sequence.
-export const turnInstruction = [H.touch, H.to, H.rotate] as const;
+export const turnInstruction = lines.turn;
+export const valleyRoutes=["UWARNQLPIOD","UWANRQPLIOD"] as const;
+let previousHour=0;
 export const itinerary = "UWANRQLPIOD";
 export const spans: Record<string, number> = { "=": 3, "+": 6, "~": 9 };
 export const isChest = (k: string) => "UNLWRPO".includes(k);
@@ -26,7 +28,7 @@ export const landmark = (k: string) =>
         : k === "D"
           ? L.door
           : k === "O"
-            ? P.seek
+            ? lines.key
             : k === "C"
               ? H.treasure
               : L.treasure;
@@ -192,6 +194,20 @@ export function bellWords(p: Lesson) {
 }
 
 export class Harbor extends Vault {
+  tour:string=itinerary;
+  carriedWord="";
+  targetHour=8;
+  // Only a new game advances the draw. Creating scenery or restoring a
+  // saved clock must not consume the next hour.
+  startClock(){
+    try {
+      const last = Number(sessionStorage.getItem("sw:lastHour"));
+      if(last===this.targetHour)this.targetHour=previousHour=chooseHour(last);
+      [this.hour,this.quarter]=clockStart(this.flip,this.targetHour);
+      sessionStorage.setItem("sw:lastHour",String(this.targetHour));
+    } catch { /* Private browsing can deny session storage. */ }
+  }
+  get clockLine(){return clockCalls[this.targetHour];}
   mask=0;
   extra=false;
   stone: number;
@@ -211,7 +227,9 @@ export class Harbor extends Vault {
     readonly pass=false,
   ) {
     super(1, false, flip, pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan());
-    [this.hour,this.quarter]=clockStart(flip);
+    if(pass)this.tour=valleyRoutes[Number(flip)];
+    if(tower)this.targetHour=previousHour=chooseHour(previousHour);
+    [this.hour,this.quarter]=clockStart(flip,this.targetHour);
     this.mask=flip?7:3;
     this.stone = pass?(flip?24:0): flip ? reflect(0) : 0;
     this.pieces = layouts[+flip].map((m, i) => {
@@ -260,6 +278,24 @@ export class Harbor extends Vault {
     }
     return landmark(k);
   }
+  // One physical destination and one prize, used by the voice, compass,
+  // interaction, map pins and quiz. A puzzle opens before a span can rise.
+  get mission(){
+    const k=this.objective;
+    const mark=this.marks.find(m=>m.kind===k)!;
+    const passage="AQI".includes(k);
+    const icon= k==="O"?"key":k==="D"?"exit":this.talking?"talk":
+      !passage?"chest":this.pass?(k==="A"?"bridge":k==="Q"?"plate":"mirror"):
+      this.tower?(k==="A"?"water":k==="Q"?"clock":"star"):
+      this.canyon?(k==="A"?"mountain":k==="Q"?"diamond":"bridge"):
+      k==="A"?"mill":k==="Q"?"bell":"water";
+    const prize=k==="O"?"key":k==="D"?"scroll":passage?(this.stage===2?"passage":"puzzle"):
+      this.needsCargo?"token":"word";
+    const label=passage ? deliveryLine(this.pass?5:this.tower?4:this.canyon?3:2,k,this.carriedWord)
+      : k==="O"?lines.key:k==="D"?lines.gate:this.locationName(k);
+    return {mark,icon,prize,label} as const;
+  }
+  get needsCargo(){return "WRP".includes(this.objective);}
   get stage() {
     return this.count;
   }
@@ -326,7 +362,7 @@ export class Harbor extends Vault {
     return 0;
   }
   get objective() {
-    return itinerary[this.stage] ?? "D";
+    return this.tour[this.stage] ?? "D";
   }
   isDeliveryChest(k: string) {
     return isChest(k) && k !== "O" && !((this.tower||this.pass) && neighbor(k));
@@ -339,21 +375,21 @@ export class Harbor extends Vault {
       if (this.target.length || (chest && Math.hypot(this.x-chest.x,this.z-chest.z) < 2.5*tile && this.visible(chest,this,true))) return L.follow;
       return P.chest;
     }
-    return this.locationName(this.objective);
+    return this.mission.label;
   }
   private get requestHere() {
     const k = this.close?.kind;
     if(this.pass&&k&&(k==="J"||k==="Y"||neighbor(k)))return this.locationName(k);
     if(this.tower&&k==="J")return T.bell;
     if(this.talking && k===this.objective)return k==="U"?T.greet:k==="N"?T.hello:T.night;
-    return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : this.locationName(this.objective);
+    return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : k==="O"?lines.open:this.mission.label;
   }
   get request() {
     if (this.foe) return super.request;
     if(this.tower && this.clock<2.65 && !this.target.length && !this.close && this.stage===0)return T.greet;
     if (!this.tower && !this.pass && this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
     if (this.close) return this.requestHere;
-    if (this.target.length) return !this.tower && this.stage === 3 ? H.cross : L.follow;
+    if (this.target.length && !this.carrying && this.stage<9) return !this.tower && this.stage === 3 ? H.cross : L.follow;
     return this.goal;
   }
   highlight(k: string) {
@@ -383,13 +419,16 @@ export class Harbor extends Vault {
   get close() {
     const goal = this.marks.find((m) => m.kind === this.objective);
     const reach = this.talking && !this.target.length ? 4.1 : 3.18;
+    const selected = this.picked;
+    if(selected && "HVCJY".includes(selected.kind) && !selected.done &&
+       Math.hypot(this.x-selected.x,this.z-selected.z)<3.18 && this.visible(selected))return selected;
     if (goal && !goal.done && Math.hypot(goal.x - this.x, goal.z - this.z) < reach && this.visible(goal))
       return goal;
     const item = super.close;
     return item && "HVCJY".includes(item.kind) ? item : undefined;
   }
   get indexInPack() {
-    return [0, 4, 5, 1, 6, 7, 2, 8, 9, 3][this.stage] ?? 3;
+    return [0, 4, 5, 1, 6, 7, 2, 8, 9, 3][itinerary.indexOf(this.objective)] ?? 3;
   }
   board(p: Lesson) {
     if(this.pass&&this.stage===9&&this.extra)return p.tasks[6];
@@ -450,6 +489,7 @@ export class Harbor extends Vault {
     const m = this.pending!;
     m.done = true;
     this.pending = undefined;
+    if(this.needsCargo)this.carriedWord=this.cargo(g.pack).word.es;
     this.count++;
     if ([1, 4, 7].includes(this.stage)) {
       const cove = this.marks
@@ -458,7 +498,7 @@ export class Harbor extends Vault {
       if (cove) this.found.add(cove.index);
     }
     this.change = this.clock;
-    this.carrying = [2, 5, 8].includes(this.stage);
+    this.carrying = "AQI".includes(this.objective);
     this.delivered = this.earned = this.hasKey;
     this.cooldown = 0.56;
     g.burst = {
@@ -488,14 +528,14 @@ export class Harbor extends Vault {
   }
   replay(g: Game) {
     if(this.pass)g.audio.say(this.saying);
-    else if(this.device==="clock") g.audio.say(T.time);
+    else if(this.device==="clock") g.audio.say(this.clockLine);
     else if(this.device==="lights")g.audio.say(S.listen,false,...this.sequence.slice(this.notes).map(i=>lanternWords(g.pack)[i].es));
     else if (this.device === "stone") g.audio.say(S.roll);
     else if (this.device === "steps") g.audio.say(S.listen, false, this.stepBoard(g).word.es);
     else if (this.device === "bells") {
       const notes = bellWords(g.pack);
-      g.audio.say(L.listen, false, ...this.sequence.slice(this.notes).map((i) => notes[i].es));
-    } else g.audio.say(turnInstruction[0], false, turnInstruction[1], turnInstruction[2]);
+      g.audio.say(lines.bell, false, ...this.sequence.slice(this.notes).map((i) => notes[i].es));
+    } else g.audio.say(turnInstruction);
     g.listening = !!g.audio.busy;
     g.changed++;
   }
@@ -506,7 +546,7 @@ export class Harbor extends Vault {
     if(this.device==="visit")return this.host===1?1:0;
     if(this.device==="cargo")return pushHint(this.stone);
     if(this.device==="ray")return beam(this.mask).hint;
-    if(this.device==="clock")return clockHint(this.hour,this.quarter);
+    if(this.device==="clock")return clockHint(this.hour,this.quarter,this.targetHour);
     if(this.device==="lights")return this.sequence[this.notes];
     if (this.device === "stone") return stoneHint(this.stone, this.flip);
     if (this.device === "bells") return this.sequence[this.notes];
@@ -517,7 +557,7 @@ export class Harbor extends Vault {
     if (n === "hint") {
       const b = rolling ? null : this.stepBoard(g);
       this.hinted = b ? b.choices.indexOf(b.word) : this.advice;
-      g.audio.say("pista", false, b ? b.word.es : directions[this.hinted]);
+      g.audio.say(b ? b.word.es : [lines.up,lines.right,lines.down,lines.left][this.hinted]);
       g.listening = !!g.audio.busy;
       g.changed++;
       return;
@@ -611,7 +651,7 @@ export class Harbor extends Vault {
       const clock=this.device==="clock";
       if(n==="hint"){
         this.hinted=this.advice;
-        g.audio.say("pista",false,clock?T.time:lanternWords(g.pack)[this.hinted].es);
+        g.audio.say(clock?this.clockLine:lanternWords(g.pack)[this.hinted].es);
         g.listening=!!g.audio.busy;g.changed++;return;
       }
       if(!Number.isInteger(n)||n<0||n>=(clock?2:3)||g.listening)return;
@@ -623,7 +663,10 @@ export class Harbor extends Vault {
         if(n===0)this.hour=(this.hour+1)%12;
         else this.quarter=(this.quarter+1)%4;
         g.audio.fx("creak",.83,n*4);g.lock=.28;
-        if(this.advice!==-1)return;
+        if(this.advice!==-1){
+          if(assisted)this.hinted=this.advice;
+          return;
+        }
       } else {
         const word=lanternWords(g.pack)[this.advice],ok=n===this.advice;
         grade(word,ok,ok&&assisted);
@@ -640,7 +683,7 @@ export class Harbor extends Vault {
     if (this.canyon) return this.sunMove(g, n);
     if (n === "hint") {
       this.hinted = bell ? this.sequence[this.notes] : this.nextTurn;
-      g.audio.say("pista", false, bell ? bellWords(g.pack)[this.hinted].es : H.turn);
+      g.audio.say(bell ? bellWords(g.pack)[this.hinted].es : lines.turn);
       g.listening = !!g.audio.busy;
       g.changed++;
       return;

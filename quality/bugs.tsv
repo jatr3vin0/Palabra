@@ -252,3 +252,22 @@ B403	secret-opening	A sword tap during roll recovery or at the far edge of an op
 B404	secret-cues	Expired defense and armor feedback lingered over new attack calls	secret-crossing H05	End defense cues at impact and clear old feedback before each call
 B405	secret-heart	Gold screen color made losing a heart look like success	secret-crossing H05	Use red edges and an explicit lost heart
 B406	secret-blade	The resting blade could cover Apolión during a dive	secret-crossing H05	Lower the point away from the center while preserving swings
+B407	secret-goals	The last chest promised a scroll and every district promised a key	secret-crossing H05	Trace each stop from map to interaction and the correct reward
+B408	secret-voice	Spliced nouns omitted articles and repeated the scroll call	secret-crossing H05	Play a single recorded instruction and space out praise and alerts
+B409	secret-listen	Bell and bridge labels gave away answers	secret-crossing H05	Reveal the current word only after help or a miss
+B410	secret-hour	The same tower time won every run	secret-crossing H05	Draw from the recorded hours and restore the saved target
+B411	pictures-wave	Two waving pictures could be correct	secret-crossing H05	Exclude conflicting greetings and repair saved choices
+B412	secret-view	A tree or roof hid the fountain or tower	secret-crossing H05	Frame each reveal above the roof line and reserve the sightline
+B413	secret-hud	Map was dim and progress looked like monster health	secret-crossing H05	Bright routes and segmented progress separate from red combat life
+B414	secret-water	Splash particles were cubes	secret-crossing H05	Instance drops and expanding foam
+B415	secret-wyvern	Pale blurred belly on the first dragon	secret-crossing H05	Add local scale detail and stronger contrast
+B416	secret-market	A canopy could look like a pilgrim hat	secret-crossing H05	Keep awnings out of the conversation sightline
+B417	secret-touches	Pause overlapped the scroll and stone arrows stacked sideways	secret-crossing H05	Separate touch targets and use compass positions
+B418	secret-sight	Idle weapon crossed the middle of the view	secret-crossing H05	Keep the tip beside the path while keeping full swings
+B419	secret-win	Replay dominated the next level	secret-crossing H05	Award a medal and emphasize the next stop
+B420	secret-recover	Boss lost no ground when the player lost all hearts	secret-crossing H05	Recover twenty points once on defeat in place
+B421	secret-itinerary	The valley repeated the first three district routes	secret-crossing H05	Vary the route and preserve the signature moves
+B422	secret-guidance	A nearby chest stole the selected shortcut	secret-crossing H05	Finish walking before releasing the chosen marker
+B423	secret-preview	Test selectors had no family-mode guard	secret-crossing H05	Only mount costume selectors in the explicit preview
+B424	secret-pickup	A held direction could carry the hero through the scroll during narration	secret-crossing H05	Stop at pickup while the sentence finishes
+B425	secret-faces	Portrait meter or route diamond touched a face or crown	secret-crossing H05	Lower portrait monster health and keep the floor ring at close range

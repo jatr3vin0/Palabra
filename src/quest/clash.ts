@@ -24,7 +24,7 @@ const COVERS: Record<string, string[]> = {
   duplicar: ["doble","helado"], doble: ["helado"], terrible: ["horrible"],
   gracias: ["muchas gracias"], perdón: ["lo siento", "disculpe", "pedir perdón"], "lo siento": ["disculpe"], adiós: ["hasta luego", "hasta mañana"], "hasta luego": ["hasta mañana"],
   // Silent h and Mexican seseo. A sound-only cue cannot pick between these.
-  hola: ["ola", "buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
+  hola: ["adiós", "hasta luego", "hasta mañana", "saludo", "saludar", "ola", "buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
  
   ganó: ["ganador", "primero", "podio", "victoria", "premio", "campeón"],
   hermano: ["niño", "niños", "amigos", "amigo", "hermana", "hermanos"],

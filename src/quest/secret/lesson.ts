@@ -10,6 +10,7 @@ import { BY_ID, SPELLED, type Word } from "../words";
 import { townLines } from "./tower";
 import { sunLines } from "./canyon";
 import { directions, sealLines } from "./seal";
+import { routeClips,routeUrl } from "./directions";
 import { guideUrl, takesByText } from "./guide";
 
 import { camps } from "./path";
@@ -78,6 +79,7 @@ const takes: SoundName[] = [
   "bell",
 ];
 export class Speech {
+  private routes?: AudioBuffer;
   private cast?: AudioBuffer;
   private guide?: AudioBuffer;
   private instructions?: AudioBuffer;
@@ -114,7 +116,8 @@ export class Speech {
       }
     };
     const cast=fetch(castUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.cast=b;});
-    await Promise.all([cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
+    const routes=fetch(routeUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.routes=b;});
+    await Promise.all([routes,cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
   }
   stop() {
     for (const a of this.playing) a.stop();
@@ -130,10 +133,10 @@ export class Speech {
     gain.gain.value = S().muted ? 0 : 1;
     gain.connect(ac.destination);
     for (const t of [text, ...next]) {
-      const prompt = narration.get(t), cast=castClips.get(t);
+      const route = routeClips.get(t), prompt = narration.get(t), cast=castClips.get(t);
       const cut =
-        cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
-      const b = cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
+        route ?? cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
+      const b = route?this.routes:cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
       if (!b) continue;
       const src = ac.createBufferSource();
       src.buffer = b;
@@ -152,7 +155,7 @@ export class Speech {
         delay.delayTime.value = 0.088;
         src.connect(low).connect(delay).connect(echo).connect(gain);
       }
-      at += length / src.playbackRate.value + 0.08;
+      at += length / src.playbackRate.value + 0.23;
       this.playing.push(src);
     }
     this.until = at;

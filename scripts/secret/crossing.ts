@@ -1,3 +1,6 @@
+import similar from "../../src/quest/data/lookalikes.json";
+import seenPairs from "../../src/quest/data/clash-seen.json";
+import { deliveryLine, lines, routeUrl, routeClips, clockCalls } from "../../src/quest/secret/directions";
 // The game and its real lifecycle handlers. No WebGL or player save needed.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -1554,7 +1557,7 @@ check(
   const v = new Harbor();
   v.device="water";
   v.replay(g);
-  check(calls.at(-1)?.join(" ") === "toca para girar" && portUI.includes("turnInstruction"),
+  check(calls.at(-1)?.length===1 && calls.at(-1)?.[0]===lines.turn && routeClips.has(lines.turn) && portUI.includes("turnInstruction"),
     "the fountain names the tap gesture in the recorded instruction and the replay button");
 }
 
@@ -1630,9 +1633,12 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
   let spoken=true;
   for (const i of [2,5,8]) {
     v.count=i;
+    v.carriedWord=g.task.word.es;
     g.cue(v.goal);
     g.repeat();
-    spoken &&= calls.slice(-2).every(line=>line.join(" ")===["lleva",g.task.word.es,i===2?"al":"a",v.goal].join(" "));
+    const expected=deliveryLine(2,v.objective,g.task.word.es);
+    spoken &&= !!g.delivery && v.mission.label===expected && screen.includes("picStyle(g.task.word.emoji") &&
+      routeClips.has(expected) && calls.slice(-2).every(line=>line.length===1&&line[0]===expected);
   }
   check(spoken,"both live and replayed instructions name the object and its destination");
 }
@@ -1866,7 +1872,7 @@ for(const flip of [true,false]){
     v.operate(g,"hint");
     const copy=new Game(p,g.outfit);
     reopen(bookmark(g),4)?.resume(copy);
-    resumed &&= copy.harbor?.device===v.device&&copy.harbor.hour===v.hour&&copy.harbor.quarter===v.quarter&&copy.harbor.notes===v.notes&&copy.harbor.hinted===v.advice;
+    resumed &&= copy.harbor?.device===v.device&&copy.harbor.targetHour===v.targetHour&&copy.harbor.hour===v.hour&&copy.harbor.quarter===v.quarter&&copy.harbor.notes===v.notes&&copy.harbor.hinted===v.advice;
     if(v.device==="lights"&&!corrected){
       v.operate(g,(v.advice+1)%3);corrected=v.notes===0&&v.hinted===v.advice;
     }else v.operate(g,v.advice);
@@ -1884,7 +1890,7 @@ for(const flip of [true,false]){
   }
   g.tick(1/60);
  }
- check(resumed&&states.size===2&&clockHint(v.hour,v.quarter)===-1,tag+" both mechanisms resume on the exact hint");
+ check(resumed&&states.size===2&&clockHint(v.hour,v.quarter,v.targetHour)===-1,tag+" both mechanisms resume on the exact hint");
  check(corrected&&v.notes===3,tag+" a wrong lantern teaches and the three correct lanterns stay on");
  check(!g.vault&&String(g.phase)==="cache"&&battles.size>8&&v.stage===10,tag+" on foot to the scroll via "+battles.size+" fights, reached "+v.objective);
 }
@@ -1993,7 +1999,7 @@ for (const [canyon,tower] of [[false,false],[true,false],[false,true]]) {
     check(v.request===L.treasure,"call for opening the chest when close "+[canyon,tower,flip]);
   }
 }
-check(screen.includes("v.isDeliveryChest(k)")&&screen.includes('<Icon name="chest"/>'),"the map shows an actual chest on the delivery route button");
+check([1,4,7].every(count=>{const v=new Harbor();v.count=count;return v.isDeliveryChest(v.objective)&&v.mission.icon==="chest"})&&screen.includes('<Icon name={v.mission.icon}/>'),"the map shows an actual chest on the delivery route button");
 
 {
   const model = readFileSync("src/quest/secret/towerView.ts","utf8");
@@ -2094,7 +2100,7 @@ check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane
 {
  const g=new Game(passPack(),{hero:"boy",gear:()=>0});g.vault=new Harbor(false,false,false,true);
  g.phase="vault";g.vault.pending=g.vault.destinations[0];g.ask("fetch");g.tick(.5);
- check(g.text===townLines.request,"a conversation ends with the same explicit spoken selection cue as the label");
+ check(g.text===lines.choose&&g.instruction===lines.choose&&calls.at(-1)?.[0]===lines.choose,"a conversation ends with the same explicit spoken selection cue as the label");
 }
 
 {
@@ -2153,3 +2159,144 @@ check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane
  check(!g.feedback&&g.text===L.hit,"an old block never floats over a fresh attack call");
  check(readFileSync("src/quest/secret/arms.ts","utf8").includes("clearFace"),"the resting blade leaves the dragon's head visible during dives");
 }
+
+// The player must never hear a reward that this stop cannot grant.
+{
+ const source=(file:string)=>readFileSync("src/quest/secret/"+file,"utf8");
+ const play=source("game.ts"),layout=source("Crossing.css");
+ const port=new Harbor(),g=new Game(portDeck(),{hero:"boy",gear:()=>0});g.vault=port;
+ port.count=9;
+ check(/llave.*cofre/i.test(port.goal)&&!port.hasKey,"01 final chest contains the key, before the scroll");
+ port.count=2;g.phase="riddle";
+ check(!g.instruction.includes("llave")&&/paso/.test(g.instruction),"02 district answers open passage, never give the final key");
+ port.device="water";port.replay(g);
+ check(calls.at(-1)?.length===1 && !play.includes('say("lleva"'),"03 no assembly of speech from separate words");
+ check(!play.includes('next("cache", L.scroll)')&&play.includes("praise"),"04 no duplicate scroll announcement and spaced praise");
+ check(screen.includes("v.hinted >= 0 ? b.word.es")&&screen.includes("i === v.notes && v.hinted"),"05 only reveal written answers after help or an error");
+ check(new Set(Array.from({length:12},()=>new Harbor(false,false,true).clockLine)).size>1,"06 the clock has more than one recorded target");
+ check(clash(SPELLED.get("hola")!,SPELLED.get("adiós")!),"07 waving pictures cannot appear together");
+ check(source("scene.ts").includes("harborEye"),"08 every port reveal uses an unobstructed canal sightline");
+ check(layout.includes("--chart")&&!screen.includes('"#3c5061"'),"09 readable routes on both maps");
+ check(portArt.includes("waterDrop")&&portArt.includes("foamRing"),"10 translucent water drops and surface foam");
+ check(source("scene.ts").includes("wyvernScales"),"11 colored relief on the first dragon");
+ check(source("towerView.ts").includes("clearMarket"),"12 clear the roof behind each merchant");
+ check(screen.includes("sw-journey")&&screen.includes("sw-foe-life"),"13 progress stays separate from monster health");
+ check(layout.includes("--pause-bottom"),"14 the scroll has a full gap under pause including the safe area");
+ check(layout.includes('grid-template-areas: ". up ." "left hub right" ". down ."'),"15 directional stone cross");
+ check(source("arms.ts").includes("clearCenter"),"16 resting weapon leaves a clear sightline across levels");
+ check(screen.includes("sw-medal")&&screen.includes("sw-advance"),"17 celebrate and make the next level the primary action");
+ const f=fight();f.hp=1;f.dragon=43;f.attack="fire";f.beat=.99;f.warn=1;f.duration=2;f.z=f.aimZ=-3;f.x=f.aimX=0;
+ f.tick(.03);const regained=f.dragon;
+ for(let i=0;i<160;i++)f.tick(1/60);
+ check(regained===63&&f.dragon===63&&f.hp>0&&f.battle,"18 boss regains twenty once, resume in the same fight");
+ const route=(v:Harbor)=>Array.from(itinerary,(_,i)=>{v.count=i;return v.objective}).join("");
+ check(route(new Harbor(false,false,false,true))!==itinerary&&play.includes('"arrows"'),"19 fifth itinerary and dragon signature differ from previous districts");
+ check(screen.includes('preview &&')&&source("../Start.tsx").includes("<Crossing preview"),"20 only the explicit preview offers costume controls");
+}
+
+// Check actual words sent to audio, landmark, destination, on-map route,
+// interaction and prize against an independent route sheet, on both layouts.
+{
+ const icons=[["mill","bell","water"],["mountain","diamond","bridge"],["water","clock","star"],["bridge","plate","mirror"]];
+ const names=[["al molino","a la campana","a la fuente"],["a la montaña","al cristal","al puente"],["a la fuente","al reloj","a la estrella"],["al puente","al botón","al espejo"]];
+ for(const [j,deck] of [portDeck,canyonPack,towerPack,passPack].entries()){
+   for(const flip of [false,true]){
+     const v=new Harbor(flip,j===1,j===2,j===3);
+     const g=new Game(deck(),{hero:"girl",gear:()=>0});
+     g.vault=v;g.phase="vault";
+     const expected=j<3?"UWANRQLPIOD":flip?"UWANRQPLIOD":"UWARNQLPIOD";
+     let matched=true;
+     for(const [step,k] of Array.from(expected).entries()){
+       v.count=step;
+       const d="AQI".indexOf(k),talk=j>=2&&"UNL".includes(k);
+       const prize=k==="O"?"key":k==="D"?"scroll":d>=0?(d===0?"passage":"puzzle"):"WRP".includes(k)?"token":"word";
+       const icon=d>=0?icons[j][d]:talk?"talk":k==="O"?"key":k==="D"?"exit":"chest";
+       v.carrying=d>=0;
+       if(v.carrying)v.carriedWord=g.task.word.es;
+       const m=v.mission,goal=v.goal;
+       g.cue(goal);g.repeat();
+       matched &&= m.mark.kind===k && m.prize===prize && m.icon===icon && v.waypoints[0]===m.mark &&
+         v.destinations[0]===m.mark && v.highlight(k) && Number.isFinite(v.bearing(m.mark).x) &&
+         calls.slice(-2).every(row=>row.length===1&&row[0]===goal) &&
+         (d<0 || (g.delivery===true&&goal===m.label&&goal.endsWith(names[j][d]+"."))) &&
+         (step!==9||(goal===lines.key&&!v.hasKey)) && (step!==10||(goal===lines.gate&&v.hasKey));
+       v.x=m.mark.x;v.z=m.mark.z;
+       matched &&= v.close===m.mark&&g.actionIcon===icon;
+       if(d>=0){
+         g.phase="riddle";matched &&= g.instruction===(d===0?lines.passage:lines.puzzle);g.phase="vault";
+       }
+       m.mark.done=true;
+     }
+     check(matched,"goal, prize, live and repeated audio, icon, arrow and map, 11 stops level "+(2+j)+" mirror "+flip);
+   }
+ }
+ check(portArt.includes("v.mission.mark")&&portArt.includes("v.bearing(mark)")&&screen.includes("v.travel(v.mission.mark)")&&screen.includes("g.harbor.mission.icon")&&screen.includes("v.mission.prize"),"map and both compass arrows draw and select the tested destination");
+ let end=0;
+ check(createHash("sha256").update(readFileSync("public"+routeUrl)).digest("hex").startsWith("d607017a") &&
+   routeClips.size===Object.keys(lines).length&&Array.from(routeClips.values()).every(([t,d])=>{const valid=t>=end&&d>.6;end=t+d;return valid}) &&
+   Object.values(clockCalls).every(line=>routeClips.has(line)), "the reviewed route audio bank has one distinct clip per sentence and clock target");
+ check(deliveryLine(4,"Q","la olla")==="Lleva la olla al reloj."&&deliveryLine(2,"A","leche")==="Lleva la leche al molino."&&
+   [...Object.values(lines),...Object.values(prompts)].every(s=>!(/\b(?:al|a) el\b/i.test(s))&&(!/^Lleva /.test(s)||/^Lleva (?:la|el) \S+ (?:al |a (?:la|una ))/.test(s))),"no doubled or missing articles in delivery recordings");
+ const pictures=new Map(ALL_WORDS.map(w=>[w.emoji.slice(4),w]));
+ const bare=(s:string)=>s.toLowerCase().replace(/^(el|la|los|las|the|a|an|to) /,"").replace(/\s*\(.*?\)/g,"").trim();
+ const words=new Map(ALL_WORDS.map(w=>[bare(w.es),w]));
+ let count=0;
+ const verify=(map:typeof words,a:string,b:string)=>{
+   const x=map.get(a),y=map.get(b);
+   if(!x||!y)return true; // retired art or a spelling outside this deck
+   count++;return clash(x,y)&&clash(y,x);
+ };
+ check(Object.entries(similar).every(([a,bs])=>bs.every(b=>verify(pictures,a,b)))&&seenPairs.every(([a,b])=>verify(words,bare(a),bare(b)))&&count>100,"both answer orders for "+count+" active recorded look-alikes");
+ const old=new Game(portDeck(),{hero:"girl",gear:()=>0});
+ old.phase="vault";old.round=1;old.vault=new Harbor();old.vault.destinations[0].done=true;old.vault.count=1;
+ const saved=JSON.parse(bookmark(old)!);
+ const hello=SPELLED.get("hola")!,bye=SPELLED.get("adiós")!;
+ saved.tasks[0]=[hello.id,bye.id,hello.id,SPELLED.get("pan")!.id];
+ const resumed=reopen(JSON.stringify(saved),2);
+ check(!!resumed&&resumed.lesson.tasks[0].word===hello&&!resumed.lesson.tasks[0].choices.includes(bye),"repair a saved waving pair without losing the answer or the run");
+}
+{
+ let guided=true;
+ for(const target of Object.keys(clockCalls).map(Number)){
+   const v=new Harbor(false,false,true),g=new Game(towerPack(),{hero:"boy",gear:()=>0});
+   g.phase="device";g.age=1;g.lock=0;g.vault=v;v.device="clock";v.targetHour=target;v.count=5;v.pending=v.destinations[0];
+   v.hour=(target+11)%12;v.quarter=2;
+   v.operate(g,"hint");
+   v.operate(g,0);
+   guided &&= v.hinted===1 && v.advice===1;
+ }
+ check(guided,"one hint keeps guiding both clock hands without repeating the whole instruction after every tap");
+}
+{
+ const audio={...pack.audio,busy:true};
+ const g=new Game({...sample,audio:audio as Lesson["audio"]},{hero:"boy",gear:()=>0});
+ g.phase="cache";g.x=g.scrollX=0;g.z=g.scrollZ=0;g.dz=1;
+ for(let i=0;i<56;i++)g.tick(1/60);
+ audio.busy=false;g.tick(1/60);
+ check(g.foundScroll&&String(g.phase)==="scroll","holding the stick cannot take you past a scroll while its instruction plays");
+}
+{
+ const g=new Game(portDeck(),{hero:"girl",gear:()=>0});
+ g.vault=new Harbor();g.phase="vault";g.vault.foe=g.vault.marks.find(m=>m.kind==="G");
+ const start=calls.length;
+ for(let i=0;i<9;i++){g.cue(L.nice);g.cue(L.warning,true);}
+ const heard=calls.slice(start).map(row=>row[0]);
+ check(heard.filter(x=>x===L.warning).length===3&&heard.length===6&&
+   new Set(heard.filter(x=>x!==L.warning)).size===3,"nine encounters play three varied praise lines and three spoken cautions");
+}
+{
+ const state=new Map<string,string>();
+ Object.assign(globalThis,{sessionStorage:{getItem:(k:string)=>state.get(k),setItem:(k:string,x:string)=>state.set(k,x)}});
+ let previous=0,good=true;
+ for(let i=0;i<40;i++){
+   const v=new Harbor(!!(i%2),false,true);
+   if(previous)v.targetHour=previous; // force a repeated random draw after a reload
+   v.startClock();
+   good &&= v.targetHour!==previous&&v.clockLine===clockCalls[v.targetHour]&&((v.targetHour-v.hour+12)%12)<=4;
+   previous=v.targetHour;
+ }
+ Reflect.deleteProperty(globalThis,"sessionStorage");
+ check(good,"forty new clock games avoid repeats even when a reload draws the last hour");
+}
+check(readFileSync("src/quest/secret/Crossing.css","utf8").includes(".sw-foe-life{top:66vh"),"portrait life meter stays below the enemy's face on compact phones");
+check(portArt.includes("v.talking && v.close === mark"),"the gold route marker clears the pilgrim's head when talking is in reach");

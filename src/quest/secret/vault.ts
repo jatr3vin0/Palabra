@@ -571,7 +571,10 @@ export class Vault {
     if (!this.foe && !opening && this.target.length) {
       const to = this.target[0],
         d = dist(this, to);
-      const arrive = this.picked && this.target.length === 1 && dist(this, this.picked) < 2.92;
+      // Two stops can be just one tile apart. Walk past the midpoint
+      // before releasing a guided target, so the closer item cannot steal it.
+      const arrive = this.picked && this.target.length === 1 && dist(this, this.picked) < 2.92 &&
+        !this.marks.some(m=>!m.done && m!==this.picked && !mobile(m) && dist(this,m)<=dist(this,this.picked!));
       if (arrive && breakable(this.picked)) this.yaw = heading(this, this.picked!);
       if (arrive || d < 0.16) {
         this.target.shift();

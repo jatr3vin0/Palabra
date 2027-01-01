@@ -38,8 +38,9 @@ export function gateEye(pivot: { z: number }, stage: number, remaining: number) 
   const offset = stage === 3 ? 1.56 : stage === 6 ? -0.46 : -1.08;
   return { z: pivot.z + offset - progress * progress * 0.68, y: 2.36 - 0.43 * progress, pitch: 0.1 };
 }
-export const clockHint = (hour: number, quarter: number) => (hour !== 8 ? 0 : quarter !== 0 ? 1 : -1);
-export const clockStart = (flip: boolean) => (flip ? [4, 3] : [5, 2]);
+export const clockHint = (hour: number, quarter: number, target:number) => (hour !== target ? 0 : quarter !== 0 ? 1 : -1);
+// A draw just behind the short hand should not cost eleven taps.
+export const clockStart = (flip: boolean,target:number) => [(target+12-(flip?4:3))%12,flip?3:2];
 
 export function lanternWords(p: Lesson) {
   const words = [p.rounds[0].word];

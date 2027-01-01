@@ -86,3 +86,7 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - At 320 by 454 and 667 by 290, listen to the whole pier instruction and tap both the map and compass. Check that the heart supplies and treasure detour are visible.
 - Ring the picture bells and rotate the water channels with a thumb. Check both hint buttons, replay, pause, device rotation and Seguir after closing on a partial solution.
 - Look for an unobstructed face, a stream from the mouth and a bridge that rises only after the serpent leaves. Check the Mateo 6:11 recording and eight picture locks.
+
+### H05 · Shared Secret World checks, levels 1–5
+
+On a small iPhone in both orientations, compare the voice, token, compass and map at each stop. Only the last chest yields the key. Ask for help at the bells and stepping stones after trying by ear. Play the tower twice, resume a clock mid-turn and find all three hidden bells. Check the reveals, merchant sightlines, drops and dragon scales. Lose the last heart at low boss health. Check the new health, pause, scroll, door loss and the next-level medal. Inspect preview and family controls separately. Physical iPhone validation remains open.

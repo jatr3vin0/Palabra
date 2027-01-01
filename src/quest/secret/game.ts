@@ -1,3 +1,4 @@
+import { lines } from "./directions";
 import { perks } from "../armor";
 import { mixer } from "../sound";
 import { prompts as P } from "./prompts";
@@ -78,8 +79,9 @@ export class Game {
     return locks[this.level - 1];
   }
   get instruction() {
-    if (this.harbor?.talking && this.phase==="fetch")return this.text===T.request?T.request:this.harbor.intro;
-    if (this.harbor && this.phase === "fetch" && ![1, 4, 7].includes(this.harbor.stage)) return L.listen;
+    if (this.harbor?.talking && this.phase==="fetch")return this.text===lines.choose?lines.choose:this.harbor.intro;
+    if (this.harbor && this.phase === "riddle")return this.harbor.mission.prize==="puzzle"?lines.puzzle:lines.passage;
+    if (this.harbor && this.phase === "fetch" && !this.harbor.needsCargo) return lines.watch;
     return this.phase === "challenge" ? L.listen : this.phase === "fetch" ? P.bring : P.quiz;
   }
   get task() {
@@ -132,7 +134,7 @@ export class Game {
     if (move === "hint") {
       s.hinted = s.advice();
       this.audio.fx("bell", 0.68);
-      this.audio.say(sealLines.hint, false, s.kind === "slide" ? directions[s.hinted] : sealLines.glass);
+      this.audio.say(s.kind === "slide" ? directions[s.hinted] : sealLines.glass);
     } else if (move === "reset") {
       s.reset();
       this.audio.fx("creak");
@@ -183,7 +185,7 @@ export class Game {
       this.z = 2.6;
       this.scrollZ = -0.25;
       this.flash = 0.17;
-      this.next("cache", L.scroll);
+      this.next("cache", lines.read);
       return;
     }
     this.vault = undefined;
@@ -402,16 +404,21 @@ export class Game {
       (!v.close || v.close.kind === v.objective)
     );
   }
-  private sayDelivery() {
-    this.audio.say("lleva", false, this.task.word.es, this.text.startsWith("la ") ? "a" : "al", this.text);
-  }
+  private praises=0;
+  private warningCount=0;
+  isPraise(s:string){return s===L.nice||s===lines.good||s===lines.bravo;}
+  private praise(){return [lines.good,lines.bravo,L.nice][Math.floor(this.praises++/3)%3];}
   cue(s: string, deep = false, next = "") {
+    let silent=false;
+    if(s===L.nice){s=this.praise();silent=this.praises%3!==1;}
+    if(s===L.warning && this.vault?.foe){this.warningCount++;if(this.warningCount%3!==1){silent=true;s=lines.danger;}}
     this.text = s;
+    if(silent){this.changed++;return;}
     if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
-      this.audio.say(s, false, this.level >= 2 ? L.listen : P.remember, this.pack.scripture.verse);
-    else if (this.delivery) this.sayDelivery();
-    else this.audio.say(s, deep, next);
+      this.audio.say(this.level >= 2 ? L.listen : P.remember, false, this.pack.scripture.verse);
+    else if(next)this.audio.say(s,deep,next);
+    else this.audio.say(s,deep);
     if (
       !this.delay &&
       (this.phase === "scroll" ||
@@ -429,8 +436,7 @@ export class Game {
       return;
     }
     if (this.suspended || !this.text || (this.listening && this.audio.busy)) return;
-    if (this.delivery) this.sayDelivery();
-    else if (this.seal && !this.seal.solved) {
+    if (this.seal && !this.seal.solved) {
       this.audio.say(this.text, false, this.task.word.es);
     } else if (this.phase === "question" || this.phase === "scroll") {
       this.audio.say(this.pack.scripture.verse);
@@ -440,7 +446,6 @@ export class Game {
       this.audio.say(
         this.text,
         this.phase === "flee" || this.text===story.voice || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
-        this.phase === "flee" ? L.soon : "",
       );
   }
   private next(p: Phase, text = "") {
@@ -603,7 +608,7 @@ export class Game {
       if(this.harbor?.tower && k==="J")return "bell";
       if(this.harbor?.talking&&k===this.harbor.objective)return "talk";
       if (this.harbor && k === this.harbor.objective)
-        return k === "D" ? "key" : "AQI".includes(k) ? "check" : "chest";
+        return this.harbor.mission.icon;
       if (k === "U" || k === "C") return "chest";
       if (k === "D" && v.hasKey) return "key";
       if (k && (v.carrying || v.delivered)) {
@@ -700,7 +705,7 @@ export class Game {
       this.wrong = !ok;
       if (ok) {
         this.audio.fx("sparkle", 0.66);
-        this.cue(this.round < boxZ.length - 1 ? L.nice : L.scroll);
+        if(this.round < boxZ.length-1)this.cue(L.nice);
       } else {
         this.audio.fx("wrong", 0.7);
         this.miss = this.clue.choices.findIndex((w) => w.id === this.clue.word.id);
@@ -831,7 +836,7 @@ export class Game {
         this.angle = pi;
       } else {
         this.scrollX = boxX[i];
-        this.next("cache", L.scroll);
+        this.next("cache", lines.read);
       }
     } else if (this.phase === "question") {
       if (this.wrong) {
@@ -1005,7 +1010,14 @@ export class Game {
     this.audio.fx("ouch");
     this.go = undefined;
     this.action("hit", 0.43);
-    if (!this.hp) this.next("wake",this.level===5?story.stand:L.again);
+    if (!this.hp) {
+      this.dragon=Math.min(100,this.dragon+20);
+      this.next("wake",story.stand);
+      this.checkpoint?.();
+    }
+  }
+  private get atScroll() {
+    return this.phase === "cache" && Math.hypot(this.x - this.scrollX, this.z - this.scrollZ) < 1.24;
   }
   private walkTo(dt: number) {
     if (this.phase === "fight" && (this.dx || this.dz)) this.steered = true;
@@ -1042,6 +1054,9 @@ export class Game {
         x = z = 0;
       }
     }
+    // A held thumb must not carry us through the pickup while the guide
+    // finishes speaking. Both manual movement and tap-to-walk reach here.
+    if (this.atScroll) x = z = 0;
     if (this.battle && this.move === "slash" && this.position < 0.4) {
       const d = Math.hypot(this.bx - this.x, this.bz - this.z);
       // Keep a promised opening reachable after a lateral roll, including
@@ -1127,13 +1142,13 @@ export class Game {
           this.parry = 0.3;
           this.clearTrial();
         }
-      } else if (this.cleared && this.age > 1.35 && this.text === L.nice) this.cue(L.follow);
+      } else if (this.cleared && this.age > 1.35 && this.isPraise(this.text)) this.cue(L.follow);
       if (this.z <= boxZ[this.round] + 4.38) {
         this.angle = pi;
         this.next("hunt", L.break);
       }
     }
-    if (this.phase === "cache" && Math.hypot(this.x - this.scrollX, this.z - this.scrollZ) < 1.24) {
+    if (this.atScroll && !this.audio.busy) {
       this.audio.fx("page");
       this.foundScroll = true;
       this.next("scroll", P.found);
@@ -1171,7 +1186,7 @@ export class Game {
       this.changed++;
     }
     if(this.phase==="fetch"&&this.harbor?.talking&&this.text===this.harbor.intro&&this.choosing&&this.picked<0){
-      this.cue(T.request,false,this.clue.word.es);
+      this.cue(lines.choose,false,this.clue.word.es);
       this.lock=.4;
     }
     this.stepClock -= dt;
@@ -1207,7 +1222,9 @@ export class Game {
         if (this.age > 1.54) {
           if (this.level >= 2) {
             this.round = 1;
-            this.vault = new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level===5);
+            const world = new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level===5);
+            if(world.tower)world.startClock();
+            this.vault = world;
             this.next("vault", this.level===5?T.help:this.level===4?T.greet:P.chest);
             this.audio.fx("bird", 0.8);
             this.audio.fx(this.level >= 3 ? "wind" : "wave", 0.57);
@@ -1290,7 +1307,7 @@ export class Game {
         }
         break;
       case "flee":
-        if (this.age > 0.47 && !this.text) this.cue(L.back, true, L.soon);
+        if (this.age > 0.47 && !this.text) this.cue(lines.return, true);
         if (this.age > 3.13) {
           this.next("gate", L.door);
           this.angle = pi;
@@ -1298,7 +1315,7 @@ export class Game {
         break;
       case "opening":
         if (this.age > 2.7) {
-          this.next("win", L.victory);
+          this.next("win", lines.win);
           this.audio.fx("win");
         }
         break;

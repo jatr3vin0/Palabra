@@ -404,6 +404,15 @@ function boat(b: Day, x: number, z: number, h: number, tint: number) {
   }
 }
 
+// A tapered, shaded drop. Repeated by instancing for the serpent and fountain.
+function waterDrop(radius:number){
+  const shape=new T.LatheGeometry([[0,-1],[.64,-.73],[.81,-.16],[.64,.44],[.25,1.07],[0,1.56]]
+    .map(([x,y])=>new T.Vector2(x*radius,y*radius)),7);
+  return shape;
+}
+function glassWater(){
+  return new T.MeshPhongMaterial({color:0x41d9f7,emissive:0x0a657f,specular:0xf4ffff,shininess:26,transparent:true,opacity:.83,depthWrite:false});
+}
 function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
   const zones = new Map<number, Day>();
   const town = new T.Group(),
@@ -459,6 +468,8 @@ function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
           continue;
         }
         if ((i === 15 && j === 13) || (i === 9 && j === 8)) continue;
+        // Reserve clear space for the fountain dolly, even in the reflected town.
+        if (i===4 && (j===6||j===7)) continue;
         const at = (x: number, y: number) => grid[y]?.[x] && grid[y][x] !== "#";
         if (!at(i, j + 1) && !at(i - 1, j) && !at(i + 1, j) && !at(i, j - 1)) continue;
         if (
@@ -610,20 +621,12 @@ function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
   b.post(fx, 1.61, fz, 0.76, 0.46, 0.22, teal, 14);
   const spray = new Day();
   spray.post(0, 0.645, 0, 1.48, 1.49, 0.04, 0x34cfed, 16);
-  for (let i = 0; i < 8; i++)
-    for (let j = 0; j < 10; j++) {
-      const u = j / 10,
-        a = (i * pi) / 4;
-      spray.put(
-        new T.IcosahedronGeometry(0.094),
-        u * 1.5 * Math.cos(a),
-        1.7 + u * 3.2 - 4.8 * u * u,
-        u * 1.5 * Math.sin(a),
-        j % 2 ? 0xceffff : 0x39eaff,
-      );
-    }
+  const stream=new T.InstancedMesh(waterDrop(.074),glassWater(),64);
+  stream.frustumCulled=false;
+  const arc=new T.Matrix4(),tilt=new T.Matrix4();
   const fountain = spray.mesh();
   fountain.position.set(fx, 0, fz);
+  fountain.add(stream);
   for (const [x, z] of [
     [14, 14],
     [10, 9],
@@ -691,7 +694,7 @@ function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
   town.add(b.mesh(paint), floor, mill, bell, fountain, trim);
   scene.add(town);
   return {
-    shadows,
+    shadows,stream,
     step(v: Harbor | undefined, t: number, tier: number) {
       town.visible = !!v;
       if (!v) return;
@@ -704,7 +707,17 @@ function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
       mill.rotation.z = 0.53 + (v.stage >= 3 ? t * 0.67 : 0);
       bell.rotation.z = v.stage >= 6 ? 0.58 * Math.sin(t * 4) : 0;
       fountain.visible = v.stage >= 9;
-      fountain.scale.y = 1 + 0.055 * Math.sin(t * 8);
+      if(fountain.visible){
+        const rise=clamp((2.48-v.reveal)/1.44,0,1);
+        stream.count=tier>=2?32:64;
+        for(let i=0;i<stream.count;i++){
+          const a=i%8*pi/4,u=(Math.floor(i/8)*8/stream.count+t*1.32+.19*(i%8))%1;
+          const y=1.7+rise*5.8*u*(1-u)-1.05*u*u;
+          arc.makeRotationY(-a).multiply(tilt.makeRotationZ(-Math.atan2(1.36,5.8*rise*(1-2*u)-2.1*u)));
+          stream.setMatrixAt(i,arc.setPosition(1.38*u*Math.cos(a),y,1.38*u*Math.sin(a)));
+        }
+        stream.instanceMatrix.needsUpdate=true;
+      }
       for (const mesh of bridges) {
         const n = mesh.userData.stage;
         mesh.visible = v.stage >= n;
@@ -765,8 +778,7 @@ function seascape(scene: T.Scene, g: Game) {
   const water = sky.water.material.uniforms;
   water.shadeMap.value = port.shadows;
   const jet = new T.InstancedMesh(
-    new T.IcosahedronGeometry(0.15),
-    new T.MeshBasicMaterial({ color: 0x95ffff }),
+    waterDrop(.122),glassWater(),
     32,
   );
   jet.frustumCulled = false;
@@ -774,18 +786,20 @@ function seascape(scene: T.Scene, g: Game) {
   const p = new T.Matrix4(),
     jaw = new T.Vector3();
   const foam = new T.InstancedMesh(
-    new T.IcosahedronGeometry(0.11),
-    new T.MeshBasicMaterial({ color: 0xd3ffff }),
+    waterDrop(.071),glassWater(),
     56,
   );
   foam.frustumCulled = false;
-  scene.add(foam);
+  const foamRing=new T.InstancedMesh(new T.RingGeometry(.83,1,24).rotateX(-pi/2),
+    new T.MeshBasicMaterial({color:0xd5ffff,transparent:true,opacity:.63,depthWrite:false,side:T.DoubleSide}),8);
+  foamRing.frustumCulled=false;
+  scene.add(foam,foamRing);
   let mouth: T.Object3D | undefined;
   return {
     dispose() {
       port.shadows.dispose();
       jet.dispose();
-      foam.dispose();
+      foam.dispose();foamRing.dispose();port.stream.dispose();
     },
     step(t: number, c: T.Camera, tier: number, body: T.Group) {
       const v = g.harbor;
@@ -803,15 +817,24 @@ function seascape(scene: T.Scene, g: Game) {
             ? 0
             : -1.6;
       foam.visible = g.battle && g.phase !== "question";
+      foamRing.visible=foam.visible;
       if (foam.visible) {
-        for (let i = 0; i < 56; i++) {
+        foam.count=tier>=2?24:56;
+        for(let i=0;i<8;i++){
+          const angle=i*2.4+t*.57,d=(t*.86+i*.19)%1;
+          const r=1.05+d*.62;
+          foamRing.setMatrixAt(i,p.makeScale(.17+d*.33,1,.19+d*.21).setPosition(
+            body.position.x+Math.cos(angle)*r,-.36+.04*Math.sin(angle*3),body.position.z+1+Math.sin(angle)*r*.72));
+        }
+        foamRing.instanceMatrix.needsUpdate=true;
+        for (let i = 0; i < foam.count; i++) {
           const a = i * 2.4 + t * 1.2,
             r = 1.1 + 0.66 * Math.sin(1.8 * t + i * 1.53);
           foam.setMatrixAt(
             i,
             p.makeTranslation(
               body.position.x + Math.cos(a) * r,
-              -0.33 + 0.11 * Math.cos(3 * a) + 0.11 * Math.sin(i * t),
+              -.44 + (.25+.44*Math.abs(Math.sin(i*7)))*Math.abs(Math.sin(4*t+i)),
               body.position.z + 1 + r * 0.64 * Math.sin(a),
             ),
           );
@@ -939,7 +962,7 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         obj.position.set(m.x, 0, m.z);
         if (isChest(m.kind) || m.kind === "C") obj.rotation.y = Math.atan2(v.x - m.x, v.z - m.z);
       }
-      const mark = v.marks.find((m) => m.kind === v.objective)!;
+      const mark = v.mission.mark;
       if (v !== lastHarbor || v.stage !== chapterStep) {
         lastHarbor = v;
         chapterStep = v.stage;
@@ -976,7 +999,10 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       });
       const icon = document.getElementById("sw-compass");
       if (icon) icon.style.transform = "rotate(" + (v.yaw - heading(v, v.bearing(mark))) + "rad)";
-      pointer.visible = ring.visible = !v.foe && !v.device && !v.reveal && v.exitTime === 0;
+      ring.visible = !v.foe && !v.device && !v.reveal && v.exitTime === 0;
+      // Leave the floor ring on the speaker, but remove the overhead diamond
+      // once it could touch the crown in the portrait close-up.
+      pointer.visible = ring.visible && !(v.talking && v.close === mark);
       pointer.position.set(mark.x, (mark.kind === "D" ? 3.6 : (v.tower||v.pass)?2.78:2.16) + 0.17 * Math.sin(3 * t), mark.z);
       gem.rotation.y = t * 2;
       ring.position.set(mark.x, 0.052, mark.z);
