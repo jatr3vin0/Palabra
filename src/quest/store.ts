@@ -161,7 +161,8 @@ export function beginPractice(id: string, onRoad: boolean): void {
     for (const id of Object.keys(m)) {
       const c = rec(id);
       // Standalone commands have their own action picture but no album slot.
-      const picture = BY_ID[id]?.emoji || (id.startsWith("ord-") && c.lesson?.includes(id.slice(4)));
+      // A child may have met the illustrated order haz before the text-only infinitive hacer.
+      const picture = BY_ID[id]?.emoji || (id === "hacer" && c.lesson?.includes("haz")) || (id.startsWith("ord-") && c.lesson?.includes(id.slice(4)));
       if (picture && c.right + c.wrong && c.refresh !== "retry" && (c.box < 2 || c.due <= Date.now())) m[id] = { ...c, refresh: "waiting" };
     }
     saveMastery();

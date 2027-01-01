@@ -49,3 +49,4 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | 31 Dec 2026 UTC | H04 Galerías de ámbar | Codex worker, screenshot inspection | Compared both orientations with the prior build. Amber, slate and crystal mark the different dig speeds. The house at the junction matches casa. The character, passages and controls remain clear. Also reviewed the level 10 screens. |
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |
+| open | H05 painted commands | Family | Check four moving answer cards on iPhone 7 and check both painted children with the word covered. |

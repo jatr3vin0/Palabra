@@ -10,7 +10,7 @@ import { skinTint } from "./skin";
 
 export type HeroView = "side" | "act" | "rear" | "front";
 export type HeroLook = { who: "boy" | "girl"; skin: string; stage: number; gear: Record<string, number> };
-export type HeroPose = { view: HeroView; f: number; /** seconds since he raised his hand to greet: the open hand swings */ wave?: number };
+export type HeroPose = { view: HeroView; f: number; /** seconds since he raised his hand to greet: the open hand swings */ wave?: number; listen?:number };
 type Anchor = { h: [number, number]; t: number; n: [number, number]; a: number; H: [number, number][] };
 const ANCHORS = anchorsJson as unknown as Record<HeroView, Anchor[]>;
 const C = 320, MID = 160, FOOT = 311, K = 150 / 290;
@@ -53,7 +53,7 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: HeroView): void {
   skinTint(d, cv.width, cv.height, L.skin);
   g.putImageData(im, 0, 0);
 }
-function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
+function sheet(L: HeroLook, view: HeroView, exact = false): HTMLCanvasElement | null {
   if (typeof document === "undefined") return null;
   const slot = `${L.who}|${view}`, key = `${L.skin}|${L.stage < 1 ? 0 : 1}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`;
   // One sheet per look, not per view: two pictures of him in different clothes on one screen (a story card over the map) used to cancel each other's loading for ever, and he stayed in his old rags.
@@ -88,7 +88,7 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
       for (const w of want) pics.delete(w); // the decoded pictures are big: only the dressed sheet stays in memory
     });
   }
-  return shown.get(slot) ?? null;
+  return exact ? null : shown.get(slot) ?? null;
 }
 // WebKit can keep the canvas object and its dimensions after discarding every
 // pixel. Check only at scene changes. A normal draw never reads pixels back.
@@ -152,15 +152,16 @@ function watch(g: CanvasRenderingContext2D, p: HeroPose, girl: boolean): void {
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;
 }
 /** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
-export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number): boolean {
-  ahead(L);
-  if (steer.rest && p.f < 8 && p.view !== "act") p = { ...p, f: p.view === "front" ? 1 : 8 };
+export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number, demo = false): boolean {
+  if (!demo) ahead(L);
+  if (!demo && steer.rest && p.f < 8 && p.view !== "act") p = { ...p, f: p.view === "front" ? 1 : 8 };
   if (!ANCHORS[p.view][p.f]) { count("nopose"); p = { ...p, f: STAND.find(([v]) => v === p.view)![1] }; }
-  let cv = sheet(L, p.view);
+  let cv = sheet(L, p.view, demo);
+  if (demo && !cv) return false;
   if (!cv) for (const [view, f] of STAND) { const o = shown.get(`${L.who}|${view}`); if (o) { cv = o; p = { view, f }; break; } }
   if (!cv) { count("waiting"); return false; }
   const A = ANCHORS[p.view][p.f];
-  count("hero"); watch(g, p, L.who === "girl");
+  if (!demo) { count("hero"); watch(g, p, L.who === "girl"); }
   const cols = cv.width / C, X = (x: number) => (x - MID) * K, Y = (y: number) => (y - FOOT) * K, sword = L.gear.sword ?? 0, shield = L.gear.shield ?? 0;
   const thing = (name: string, x: number, y: number, size: number, rot: number, py = 0.5) => { const im = item(name); if (!im) return; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(im, -size / 2, -size * py, size, size); g.restore(); };
   const back = p.view === "rear" || p.wave !== undefined || (p.view === "act" && BUSY.has(p.f)) || A.H.length < 2;
@@ -174,7 +175,7 @@ export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook,
   if (!back && sword && !calm) thing(`sword-${sword}`, X(lead[0]), Y(lead[1]), 82, p.view === "front" ? -0.5 : 0.55 + Math.sin(t * 9) * 0.05, 0.84);
   const bun = (L.gear.helmet ? RIM : BUN)[p.view], tie = () => braid(g, X(A.h[0] + bun[0] * Math.cos(A.t) - bun[1] * Math.sin(A.t)), Y(A.h[1] + bun[0] * Math.sin(A.t) + bun[1] * Math.cos(A.t)), t, p.view === "rear" ? 0 : p.view === "front" ? -1.1 : (p.view === "side" ? FLY : FLY_ACT)[p.f] ?? 1.15);
   if (L.who === "girl" && p.view !== "rear") tie();
-  if (p.wave !== undefined) greet(g, cv, p.wave);
+  if (p.wave !== undefined) greet(g, cv, p.wave,p.listen);
   else g.drawImage(cv, (p.f % cols) * C + 1, Math.floor(p.f / cols) * CH + 1, C - 2, CH - 2, (1 - MID) * K, (1 - TOP - FOOT) * K, (C - 2) * K, (CH - 2) * K); // one pixel inside its cell: the soles of the drawing above it are not his
   if (L.gear.helmet === 8 && (p.view === "side" || p.view === "act")) halo(g, X(A.h[0]), Y(A.h[1]), A.t, t);
   if (!back && shield) thing(`shield-${shield}`, X(trail[0]) + (p.view === "front" ? 2 : -1), Y(trail[1]) - 3, 50, p.view === "front" ? 0 : -0.12);
@@ -193,9 +194,9 @@ export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook,
 const FOREARM: [number, number][] = [[199, 78], [211, 55], [250, 55], [250, 104], [224, 116]], ELBOW: [number, number] = [212, 98], WRIST: [number, number] = [231, 57];
 const ARM: [number, number][] = [[199, 78], [211, 55], [211, -9], [280, -9], [280, 104], [224, 116]]; // what is taken off the drawing: forearm and fist
 const PALM: [number, number][] = [[48, 34], [92, 34], [92, 66], [89, 76], [68, 76], [48, 70]], PALM_AT: [number, number] = [78.5, 74];
-function greet(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, age: number): void {
+function greet(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, age: number, listen?:number): void {
   const path = (P: [number, number][]) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
-  const beat = age * 15, up = Math.min(1, age * 7), arm = Math.sin(beat) * 0.17 * up, hand = Math.sin(beat - 0.7) * 0.3 * up;
+  const beat = age * 15, up = Math.min(1, age * 7), arm = listen===undefined ? Math.sin(beat) * 0.17 * up : -.48-.57*listen, hand = listen===undefined ? Math.sin(beat - 0.7) * 0.3 * up : .48;
   g.save(); g.scale(K, K); g.translate(-MID, -FOOT);
   const cell = (f: number) => g.drawImage(cv, (f % (cv.width / C)) * C + 1, Math.floor(f / (cv.width / C)) * CH + 1, C - 2, CH - 2, 1, 1 - TOP, C - 2, CH - 2);
   g.save(); g.beginPath(); g.rect(-20, -20 - TOP, 360, 360 + TOP); ARM.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip("evenodd"); cell(15); g.restore();

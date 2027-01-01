@@ -77,15 +77,27 @@ const english = (t: string): string => t.replace(/\bto to\b/g, "to").replace(/mu
   .replace(/\ba ([aeiou])/g, "an $1").replace(/\ban (uni|use|one)/g, "a $1").trim();
 /** The word a piece stands for and its picture; "pic:…" = only a picture (scripts/pics/orders.txt). */
 const look = (w: string | undefined): [Word | undefined, string] => { if (w?.startsWith("pic:")) return [undefined, w]; const word = w ? BY_ES.get(w.toLowerCase()) : undefined; return [word, word?.emoji ?? ""]; };
+// The order haz keeps the learning record of hacer, even though the
+// general verb has no picture. Borrow the painting of building something.
+// Commands that borrow a noun's painting keep the original static fallback,
+// while the noun (e.g. abrigo) remains a still picture everywhere.
+const borrowed = new Set(["abriga", "derrota", "enfría", "moja", "retrocede", "levántate", "reúnete", "prepárate", "frena", "enfríala", "levantamos"]);
+function orderPicture(k:string, pic:string) {
+  if (pic && borrowed.has(k)) return pic + ":order";
+  if (!pic && k==="haz") return BY_ES.get("construir")?.emoji ?? "";
+  if (!pic && k==="dobla") return BY_ES.get(k)?.emoji ?? "";
+  return pic;
+}
 /** An order as it is spoken: the word of the list when that is what it means ("salta" = jump!), else a word of its own: "lanza" is throw here and never the spear, "come" is eat, not eats. */
 export function orderWord(f: string): Word | undefined {
   const g = G[f], w = BY_ES.get(f); if (!g?.[2] || (w && /!/.test(w.en))) return w;
-  const [action, pic] = look(g[1]);
+  const [action, original] = look(g[1]);
+  const pic = orderPicture(f, original);
   // Reuse the card only when a recorded infinitive really is the same
   // action. A noun that happens to illustrate the instruction is not one.
   if (action && /(?:ar|er|ir)(?:se)?$/.test(action.es) &&
       action.en.split(/[,;]/).some(s => s.trim().replace(/^to /, "") === g[0])) {
-    return { ...action, es: f, en: `${g[0]}!`, cat: "orden" };
+    return { ...action, emoji:pic, es: f, en: `${g[0]}!`, cat: "orden" };
   }
   return pic ? { id: `ord-${f}`, es: f, en: `${g[0]}!`, emoji: pic, cat: "orden" } : w;
 }
@@ -103,6 +115,7 @@ export function pieces(line: string): Piece[] {
   let es: string[] = [], en: string[] = [];
   const close = (k: string, [word, pic]: [Word | undefined, string], order: boolean, next = "") => {
     const said = es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim(); if (SHOWN[said]) [word, pic] = look(SHOWN[said]);
+    if (order) pic = orderPicture(k, pic);
     const form = contextualForm(line,k);
     if (form) {
       const meaning = said === "en carro" && form.en === "cart" ? "by cart" : [...en.slice(0,-1),form.en].join(" ").trim();

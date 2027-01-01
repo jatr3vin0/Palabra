@@ -1,5 +1,7 @@
 /** @jsxImportSource ~/quest/paint */
 /** THE ONE WAY INTO THE GAME (the site's route and the stand-alone page both use it): what is damaged or gone in the saved games comes back first, then (in the browser of a phone) how Palabra comes onto the home screen, then "¿Quién juega?" (or, on a new phone, "¿Cómo te llamas?"), then the game reads his progress. */
+import { actionPlayer } from "./actions";
+import { myLook } from "./Armory";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { rereadEngage } from "./engage/state";
 import { homeFirst, HomeSteps } from "./HomeApp";
@@ -36,6 +38,7 @@ let first: Promise<At> | null = null;
 const Worlds = lazy(() => import("./worlds/Worlds"));
 // The phone test never opens a player, lesson, reward or save.
 const PhoneTest = lazy(() => import("./worlds/PhoneTest"));
+actionPlayer(myLook);
 export function Quest() {
   if (new URLSearchParams(location.search).get("prueba") === "6")
     return <Safe><Suspense fallback={<Waiting />}><PhoneTest /></Suspense></Safe>;

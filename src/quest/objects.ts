@@ -1,3 +1,4 @@
+import { animated, drawAction } from "./actions";
 import { checkedCell, isPic } from "./pictos";
 
 // Where the word lives. Its identity, position, motion, collisions and reward all
@@ -126,7 +127,7 @@ export function paintObject(
   const [, key, index] = token.split(":");
   const tile = checkedCell(key, Number(index));
   if (!tile) return false;
-  const sprite = cutout(tile);
+  const action = animated(token);
   g.save();
   g.translate(x, y);
   // Transfer animations and wagon freight can paint outside drawItem.
@@ -227,7 +228,8 @@ export function paintObject(
   }
   const d =
     kind === "memory" || kind === "socket" || kind === "bubble" ? 108 : 116;
-  g.drawImage(sprite, -d / 2, lift - d / 2, d, d);
+  if (!action || !drawAction(g, action, 0, lift, d * .84))
+    g.drawImage(cutout(tile), -d / 2, lift - d / 2, d, d);
   if (
     kind === "loot" ||
     kind === "cargo" ||
