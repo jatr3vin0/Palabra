@@ -1808,3 +1808,32 @@ for(const canyon of [true,false]) {
     check((point.x-v.x)*(flip?1:-1)>0 && v.visible(point),"the hand compass anticipates the turn at the first chest, "+canyon+" "+flip);
   }
 }
+{
+ const p=canyonPack(),g=new Game(p,{hero:"girl",gear:()=>7});
+ g.phase="door";g.round=3;g.tries=1;
+ g.choose((g.options.indexOf(g.clue.word)+1)%3);
+ const raw=bookmark(g), opening=reopen(raw,3);
+ const back=new Game(opening?{...opening.lesson,audio:p.audio}:p,g.outfit);
+ opening?.resume(back);
+ for(let i=0;i<150;i++)back.tick(.016);
+ check(!!opening && back.tries===0 && back.order.length===9 && back.order.at(-1)===g.order[0]&&!reopen(raw,2),"a forgiven canyon word still needs an answer after closing on the feedback");
+ back.choose((back.options.indexOf(back.clue.word)+1)%3);
+ check(bookmark(back)===null&&back.tries<0,"a final canyon miss cannot be undone by closing during the laugh");
+ const address="https://example.invalid/?level=3&gear=7&hero=girl&verse=salmo";
+ let next=address;const previous=globalThis.location;
+ Object.assign(globalThis,{location:{href:address,replace(url:string){next=url;},reload(){}}});
+ for(let i=0;i<220;i++)back.tick(.016);
+ back.start();Object.assign(globalThis,{location:previous});
+ check(new URL(next).searchParams.get("level")==="1" && next.includes("gear=7") && next.includes("hero=girl"),"retry after losing to the giant door returns the same pilgrim to chapter one");
+}
+for (const flip of [false,true]){
+ const g=new Game(canyonPack(),{hero:"girl",gear:()=>0}),v=new Harbor(flip,true);
+ g.vault=v;g.phase="vault";g.round=1;v.pending=v.destinations[0];v.accept(g);
+ const c=v.waypoints[1];
+ check(c?.kind==="C"&&c.z===16*tile,"the first canyon reward reveals the optional shortcut for "+flip);
+ const m=v.marks.find(m=>m.kind==="W")!;
+ v.x=c.x;v.z=c.z;v.cooldown=0;
+ const long=v.path(m).length;v.act(g);
+ check(v.shortcut && g.bonus===1 && v.path(m).length<long && v.reachable(v.index(5*tile,tile*16)+(flip?10:0)),
+ "open a chest, earn a heart, and actually cross the new cut for "+flip);
+}

@@ -183,3 +183,23 @@ Local evidence includes staff-only completion at 320 by 454 and a 667 by 290 run
 3. Always picking the first door answer lost. Routes tapped while waking now start at the saved landmark.
 4. Tested interrupted sound, offline controls and graphics recovery. Manual guidance uses a walkable turn at a canal.
 5. Two fresh reviewers found the same silent map dismissal. The map now dims inaccessible islands and stays open. A heart shortcut can select a spotted jar after a treasure chest. Carried pictures have a delivery arrow and a two-part spoken destination cue.
+
+## Level 3 · El cañón del sol
+
+The owner opened the next preview and asked for five audits per chapter. Play with `?secreto=1&level=3&gear=7&hero=boy&verse=salmo` or walk through the eight locks in the port. The live map, download gate and Level 4 remain separate work. See [the ten design choices](SECRET-WORLD-LEVEL-3.md).
+
+The cliff trail turns Spanish into a path of light. Each of ten targets lights another part of the gateway. The first treasure creates an optional shorter route. Three crossings rise as the player advances. Pista finds a next move for the sliding boulder from the current position. The listening bridge uses the pictures carried earlier. Errors teach the match and a guided retry keeps its assisted status.
+
+The stone giant starts with a rock the shield can send back. The reflected blow leaves the last point for the player. The stomp, punch and slam need different responses. I chose Salmo 119:105 because the light revealing each step illustrates the verse and the project already has its checked Reina-Valera 1960 reading. Nine locks follow the player's own last strike. The lesson uses engine cards with a practice fallback for the standalone preview. Each chapter keeps a separate bookmark. A door loss returns the pilgrim to Level 1.
+
+The canyon, machinery and puzzles are original. The Stone Golem is the prepared Grab3D model (CC0) with vinish.dev animation (CC BY 4.0). The settings credit in QuestApp.tsx is the sole shared application change. The delivery check covers the chapter's model. The preview requests only its own large boss model.
+
+### Five canyon audits
+
+1. Finished on a short landscape screen with the staff. Fixed blocked routes past supplies in both outdoor chapters, empty picture buttons and an obscured bridge reveal.
+2. Rotated through both puzzles and used help. A missed choice now shows the picture and the next recorded instruction matches its replay.
+3. Lost by guessing, interrupted speech, restored a graphics context and resumed. Kept the active enemy and counterattack opening after a block in all three chapters. Corrected the direction cue after returning.
+4. Missed the bridge and scripture on purpose and recovered on desktop. Moved arches away from the camera path, kept earned slabs raised and led the compass into turns. Added long shadows for depth.
+5. Rechecked the staff route through all nine locks. Covered both mirrored treasure shortcuts and closing on either kind of door miss. Reviewed the final crossing on film.
+
+These are browser tests with automated inputs and independent browser reviews. A real phone call, sustained frame rate and memory on an iPhone 7, and how children and beginners understand the new puzzles still need hands-on testing.
