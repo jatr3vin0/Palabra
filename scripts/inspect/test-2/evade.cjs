@@ -22,7 +22,7 @@ fs.mkdirSync(out,{recursive:true});
     const a=plates[lane];tap=[r.left+r.width*a.x/cv.width,r.top+r.height*a.y/cv.height];
    }
    return {t:+c.t.toFixed(2),tap,x:Math.round(plane.x),y:Math.round(plane.y),dest:Math.round(dest.x),hp:c.lives,
-     guard,sector,scroll:Math.round(scroll),cycle:+cycle.toFixed(2),progress:c.progress,wrong:c.wrong,correcting:c.correcting,over:c.over};
+     guard,sector,scroll:Math.round(scroll),cycle:+cycle.toFixed(2),cruising:c.cruising,progress:c.progress,wrong:c.wrong,correcting:c.correcting,over:c.over};
   });
   const fire=p.locator('#arcade-controls [data-dir=up]');
   // The simulated pilot sometimes loses his hearts before the moment that is measured (slow computer). Such a flight says nothing about the steering: fly again, three times at most.
@@ -34,9 +34,16 @@ fs.mkdirSync(out,{recursive:true});
    const shots=async stage=>p.screenshot({path:out+'/'+i+'-'+stage+'.jpg',quality:90});
    let last,trail=[],moved=false,miss=false;
    const start=Date.now();
-   while(Date.now()-start<132000){
+   // Keep the original wall budget for reaching and measuring the final
+   // relay. Exclude only observed free play, at most seven 16 s windows
+   // at half speed. A stalled flight is still bounded by the outer check.
+   let sampled=start,playing=false,freeMs=0;
+   while(Date.now()-start<132000+Math.min(freeMs,7*32000)){
     await p.waitForTimeout(160);
     const s=await assess();
+    const now=Date.now();
+    if(playing&&s.cruising)freeMs+=now-sampled;
+    sampled=now;playing=s.cruising;
     if(s.over){trail.push(s);break}
     if(s.correcting){if(!miss){await shots('error');miss=true}continue}
     if(s.wrong&&s.progress===7&&!s.guard&&!s.tap&&s.scroll>1930){
