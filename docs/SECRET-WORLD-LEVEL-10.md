@@ -18,7 +18,7 @@ The spoken narrator cues come from the existing Mexican bank. Story captions and
 
 Sixteen sections, including a cell, covered galleries, an open court and the return wing. The floor plan mirrors between runs. Branches rejoin before a lock. There are 13 goblins, 10 bats and 14 spiders. The 22 floor traps announce a jump. Watch for ranged feints, bats that stay out of reach before a block and spiders that waste impatient swings.
 
-The castle has 19 crates, 13 vases, 20 barrels, 15 carts and 16 lanterns. Eight cracked walls lead into side routes. Twelve caches earn up to three counter bonuses. A lantern or a light power can open the straight passage in sections 2, 7, 10, 13 and 16. Prices are displayed in coins through the same trade controls used in the ravine. Esperanza can distract the giant. His offer to open a hidden wall depends on what remains in that room. Desconfianza sells a false shortcut.
+The castle has 19 crates, 13 vases, 23 barrels, 17 carts and 16 lanterns. Eight cracked walls lead into side routes. Twelve caches earn up to three counter bonuses. A lantern or a light power can open the straight passage in sections 2, 7, 10, 13 and 16. Prices are displayed in coins through the same trade controls used in the ravine. Esperanza can distract the giant. His offer to open a hidden wall depends on what remains in that room. Desconfianza sells a false shortcut.
 
 The 16 word targets and review come from the shared planner. The first visit uses the lamp in the Psalm. At a lock, listen and touch the object in the world. A miss records the mistake and the bulb offers help. Four rooms change into connected lamps. A lamp flips its immediate neighbors as well as itself. Using a word again is optional. The final word door has 16 locks.
 
@@ -28,6 +28,29 @@ The 16 word targets and review come from the shared planner. The first visit use
 2. Walked the preview in a 747 × 340 browser through the word door. Corrected sky showing through culled halls, a patrol starting inside the wall and a lost warning on resume. Adjusted lighting and measured the animated giant before scaling him.
 3. Finished with the staff at 375 × 667. Resumed from the scroll at 667 × 375, answered the Scripture and intentionally lost at the door. Checked both companions, five light passages and bad save rejection. Kept Despair's fall separate from the other guardians' exits.
 4. Reproduced a shield tap failing where a hold worked. Added one-use protection. A fresh 667 × 375 run tapped through all ten patrol warnings and won after 22 encounters and 16 door words. Checked the map, gate framing, companion decision and giant again. Browser runs used accelerated frames and a mix of touch, keyboard and button events. Recorded separate normal-speed excerpts.
-5. Normal-speed review exposed a camera passing through the giant at a junction. Guided movement now approaches cautiously. A manual turn displaces the giant onto the opposite branch. The registered crossing suite now contains 742 checks. It includes both layouts and the sub-30 FPS controls. The renderer reduces the local working radius from eight tiles to four, glowing lights from ten to two, and motes from 220 to 21 across the five quality tiers. Physical iPhone 7, audio after a call, native-speaker review of the new text and first-time human play remain on H05.
+5. Normal-speed review exposed a camera passing through the giant at a junction. Guided movement now approaches cautiously. A manual turn displaces the giant onto the opposite branch. That version of the crossing suite had 742 checks. It includes both layouts and the sub-30 FPS controls. The renderer reduces the local working radius from eight tiles to four, glowing lights from ten to two, and motes from 220 to 21 across the five quality tiers. Physical iPhone 7, audio after a call, native-speaker review of the new text and first-time human play remain on H05.
 
-Local development preview only. Levels 11 and 12 stay locked.
+Secret World branch preview only. Levels 11 and 12 stay locked.
+
+## Revision after the first phone playtest
+
+The original guided landscape trace returned to “Busca la luz” 59 times. That counts visible cue transitions. The duration of audible playback was not recorded. Levels 9 and 10 now leave ordinary travel quiet. The light trail remains available on demand. Opening a gate uses a mechanical sound. During exploration the attack command stays visible and can always be replayed, with at least 45 seconds between automatic readings. Shield, jump and word cues remain immediate.
+
+New runs use 16 rows per section instead of 24. The first grille stays shut until the wheel is repaired. The compact layout keeps the 37 enemies, 12 caches, eight breakable walls, five lamp passages and all 16 spoken targets. A pre-revision save keeps its original floor coordinates and indices. New saves preserve each physical item, partial input, spent metal and open bridges. The puzzle placements below are numbered from the first cell.
+
+| Room | Discoveries | What changes |
+| --- | --- | --- |
+| 1 | Vase and crate | Fit both halves of a wheel to lift the cell grille |
+| 4 | Crate and barrel | Move iron weights between pans to restore the chain lift |
+| 7 | Vase, barrel and lantern | Aim three disks in the broken window |
+| 11 | Vase and cart | Answer four bell strikes from inside the prison |
+| 14 | Cracked wall, barrel and crate | Balance a second set of weights at the false door |
+| 16 | Crate, cart and lantern | Answer the longer signal from the tower |
+
+Tap an object in the room or its name to approach. Strike it when close. The map uses gold diamonds for parts. Once a device is restored, its word altar becomes available and the player earns protection and metal. Recovered metal can interrupt a guard or lower one of four bridges in rooms 5, 9, 12 and 15. Each use costs three. Other containers still heal. The hint shows one move from the current position. There are 138 nonterminal and terminal input configurations covered by the mechanism test, including alternative balances and tests starting with a partial echo.
+
+The first bat has five health instead of two. At half strength bats pull away where space allows, spiders prepare a faster sweep and goblins guard. Despair changes tactics twice. The final sequence has two roars that can be reflected. Counters deal more damage than ordinary swings. The castle, its mechanisms and small enemies are gameplay adaptations. The Promise key remains in Christian’s pocket.
+
+### Revision checks
+
+The landscape sword run completed all six mechanisms, took two metal bridges and won 17 encounters before the giant. The portrait staff run spent metal in combat and won 19 encounters. Both cleared 16 word locks. Both returned zero instances of the old light cue. With the same sword gear and viewport, the giant went from 28 to 58 simulated seconds from first attack to stagger. Staff time was 73 seconds. These were accelerated Chromium runs using a mix of touch, clicks and keyboard input. The suite passed all 765 Secret World cases and all 12 selected quality checks including speed-belt. Real family play, perceived difficulty and sustained performance on an iPhone 7 remain unverified.

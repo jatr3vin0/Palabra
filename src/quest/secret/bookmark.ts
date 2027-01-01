@@ -204,7 +204,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===10?new Castle(d.flip,lesson):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;

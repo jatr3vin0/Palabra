@@ -294,7 +294,7 @@ export class Ravine extends Vault {
     return this.hasKey ? "D" : "A";
   }
   get goal(): string {
-    return this.hasKey ? L.door : this.atFire ? (this.puzzle ? N.lamps : this.board.word.es) : N.hint;
+    return this.hasKey ? L.door : this.atFire ? (this.puzzle ? N.lamps : this.board.word.es) : "";
   }
   get request(): string {
     if (this.foe) return this.armored || (this.enemyTime > 1.12 && !this.hit) ? this.defend : L.hit;
@@ -305,7 +305,7 @@ export class Ravine extends Vault {
     const m = this.close;
     if (m && host(m)) return visitors[m.kind].call;
     if (m?.kind === "W") return story.wall;
-    if (m && tools.includes(m.kind)) return m.kind === "L" ? N.lamps : L.break;
+    if (m && tools.includes(m.kind)) return m.kind === "L" ? N.lamps : m.kind === "H" ? L.break : L.hit;
     return this.goal;
   }
   get respawn() {
@@ -370,7 +370,7 @@ export class Ravine extends Vault {
     if (this.travel({ x: p.x, z: p.z + (this.hasKey ? 0 : tile * 1.48) })) {
       if (!this.hasKey && this.target.length) this.target[this.target.length - 1].z = p.z + tile * 1.45;
       this.picked = undefined;
-      g.cue(L.follow);
+      // Footprints carry the route. Reserve the narrator for encounters and words.
       this.cooldown = 1;
       g.changed++;
     }
@@ -431,6 +431,8 @@ export class Ravine extends Vault {
       }
     }
     this.gate.done = true;
+    // The following checkpoint belongs to the next mechanism.
+    if(g.castle)g.castle.code=0;
     this.count++;
     this.coins++;
     this.scored = this.miss = this.assisted = false;
@@ -449,7 +451,7 @@ export class Ravine extends Vault {
     fx(0xffdd78);
     g.audio.fx("gate", 1, -3);
     g.audio.fx("bell", 0.91, 3, 0.32);
-    g.cue(this.hasKey && !g.castle ? story.valley : story.stand);
+    g.cue(this.hasKey ? (g.castle?L.door:story.valley) : "");
     g.checkpoint?.();
   }
   bargain(g: Game, yes: boolean) {
@@ -550,10 +552,10 @@ export class Ravine extends Vault {
     } else if (m.kind === "L") {
       this.hintTime = 16;
       this.frost = 0;
-      g.cue(story.stand);
+      g.cue("");
     } else {
       this.coins += 2;
-      g.heal();
+      if(!g.castle?.isPart(m)) g.heal();
       g.audio.fx("coins");
     }
     g.changed++;

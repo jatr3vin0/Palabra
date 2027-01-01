@@ -647,7 +647,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
             f.material.opacity = m.done ? 1 : 0.42;
             f.material.color.setHex(m.done ? ice : 0xffba46);
           }
-          if ((z || k === "W" || v.hintTime > 0) && ns < lamps.length) {
+          if ((z || k === "W" || v.hintTime > 0 || g.castle?.isPart(m)) && ns < lamps.length) {
             const f = lamps[ns++];
             f.visible = true;
             f.position.set(m.x, z ? 1.25 : 1.77, m.z);
@@ -666,7 +666,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         p.shadow.position.set(npc.x, 0.027, npc.z);
         p.sign.position.set(npc.x, 2.26 + 0.104 * Math.sin(4 * t), npc.z);
       }
-      if (v.count < v.need && !g.castle?.listening && reach(v, v.gate) < 31) {
+      if (v.count < v.need && !g.castle?.sealed && !g.castle?.listening && reach(v, v.gate) < 31) {
         for (let i = 0; i < 3; i++) {
           const p = v.point(i),
             light = pads[i],

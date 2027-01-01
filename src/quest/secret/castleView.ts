@@ -7,6 +7,32 @@ import { Actor, type Art } from "./load";
 import { lantern, relic } from "./ravineProps";
 import type { Game } from "./game";
 
+// Three small batched finds, shared across all rooms. The two broken edges
+// have opposite orientations, so the wheel can be recognized before assembly.
+function treasure() {
+  const wheel = new Night(),
+    weight = new Night(),
+    bell = new Night();
+  wheel.put(new T.TorusGeometry(0.4, 0.065, 6, 20, pi), 0, 0, 0, 0xffca60);
+  for (let i = 0; i <= 8; i++) {
+    const a = (i * pi) / 8;
+    wheel.block(0.48 * Math.cos(a), 0.48 * Math.sin(a), 0, 0.105, 0.12, 0.105, 0xffda79, a);
+    if (i % 2 === 0) wheel.block(0.22 * Math.cos(a), 0.22 * Math.sin(a), 0, 0.4, 0.054, 0.06, 0xffbb52, a);
+  }
+  wheel.put(new T.TorusGeometry(0.092, 0.045, 6, 12), 0, 0, 0, 0xffc960);
+  wheel.put(new T.OctahedronGeometry(0.092), 0, 0, 0.03, 0x60ffff);
+  for (const b of [weight, bell]) {
+    b.put(new T.TorusGeometry(0.106, 0.036, 6, 16), 0, 0.27, 0, 0xffe18b);
+    b.post(0, -0.02, 0, 0.19, 0.32, 0.44, 0xd59142, 10);
+    b.post(0, -0.23, 0, 0.34, 0.36, 0.085, 0xffd475, 12);
+    b.post(0, 0.19, 0, 0.21, 0.22, 0.057, 0xffd475, 12);
+    b.block(0, -0.02, 0.27, 0.152, 0.152, 0.054, 0x91ffff, pi / 4);
+  }
+  bell.post(0, -0.31, 0, 0.08, 0.065, 0.12, 0xffd475, 8);
+  weight.block(0, -0.29, 0, 0.69, 0.11, 0.69, 0x825443);
+  return [wheel.mesh(), weight.mesh(), bell.mesh()];
+}
+
 // Pointed arches and a tracery window, repeated from one small painted pane.
 // Floor and walls share a camera lantern and a pulse of lightning. No shadow maps.
 function tracery() {
@@ -278,6 +304,10 @@ export function castleWorld(
   source.body.scale.setScalar(scale);
   const halo = glow(soft, 0xff4219, 9, 10, 0.82),
     shadow = shade(4.9, 3.81);
+  const prizes = treasure(),
+    prizeLight = glow(soft, 0xffb951, 2.45, 2.45, 0.39),
+    rising = iron.mesh();
+  wild.add(...prizes, prizeLight, rising);
   const emblem = relic("la llave");
   wild.add(source.body, halo, shadow, emblem);
   const sparks = Array.from({ length: 10 }, () => glow(soft, 0xff8f38, 3.5, 4.5, 0.85));
@@ -371,6 +401,28 @@ export function castleWorld(
         }
         return;
       }
+      for (const part of prizes) part.visible = false;
+      if (v.showPart > 0 && v.foundPart >= 0 && v.bench) {
+        const piece = prizes[v.bench.kind === "wheel" ? 0 : v.bench.kind === "scale" ? 1 : 2];
+        const m = v.parts[v.foundPart],
+          u = 1 - v.showPart / 1.35;
+        const turn = Math.atan2(v.x - m.x, v.z - m.z);
+        piece.visible = true;
+        piece.rotation.set(0.13, turn + Math.sin(u * 2 * pi) * 0.59, v.foundPart === 0 ? 0.24 : -0.24);
+        piece.position.set(m.x, 0.71 + 1.18 * Math.sin(u * pi * 0.87), m.z);
+        piece.scale.setScalar(Math.min(1, u * 6, (1 - u) * 6));
+        prizeLight.visible = true;
+        prizeLight.position.copy(piece.position);
+      } else prizeLight.visible = false;
+      // The player sees the bars slide as the mechanism catches.
+      rising.visible = v.span === 16 && v.sector === 0 && (v.sealed || (v.lift > 0 && v.count === 0));
+      if (rising.visible) {
+        rising.position.set(
+          v.start.x,
+          v.sealed ? 0 : 5.6 * (1 - v.lift * v.lift),
+          v.row(0) * tile - 4.55 * tile,
+        );
+      }
       const row = Math.round(v.z / tile),
         col = Math.round(v.x / tile),
         code = [row, col, tier, v.count, v.openPass].join(",");
@@ -400,8 +452,14 @@ export function castleWorld(
             const area = v.area({ x: X, z: Z }),
               depth = v.row(area) - y;
             const court = area >= 5 && area <= 10;
-            if (k === "+" && !v.floor(X, Z)) place(grilles, X, 0, Z + tile * 0.45);
-            if (k === "=" && area % 3 === 2) {
+            if (k === "+" && area !== 0 && !v.floor(X, Z)) place(grilles, X, 0, Z + tile * 0.45);
+            if (k === ":") {
+              if (v.floor(X, Z)) place(bridge, X, 0, Z);
+              else {
+                place(chains, X - tile * 0.45, 0, Z);
+                place(chains, X + tile * 0.45, 0, Z);
+              }
+            } else if (k === "=" && area % 3 === 2) {
               if (v.count > area) place(bridge, X, 0, Z);
             } else place(paving, X, 0, Z);
             if (!court) place(ceiling, X, 5.89, Z);
@@ -417,13 +475,13 @@ export function castleWorld(
               const solid = (y + x + dx + dz + area) % 4;
               place(halls, X + dx * tile * 0.52, 0, Z + dz * tile * 0.52, angle);
               if (court && tier < 3) place(halls, X + dx * tile * 0.52, 5.81, Z + dz * tile * 0.52, angle);
-              if ((depth === 20 && dx) || (depth === 4 && dz === -1 && x === 12)) {
+              if ((depth === v.span - 3 && dx) || (depth === 4 && dz === -1 && x === 12)) {
                 place(chains, X + dx * tile * 0.353, 0, Z + dz * tile * 0.353);
                 lamps.push(new T.Vector3(X + dx * tile * 0.353, 2.89, Z + dz * tile * 0.353));
               }
               if (solid === 2 && depth % 2 === 0 && tier < 4)
                 place(pebbles, X + dx * tile * 0.439, 0, Z + dz * tile * 0.439, angle);
-              if ((area > 3 && solid === 1 && depth !== 4) || (depth === 17 && dx))
+              if ((area > 3 && solid === 1 && depth !== 4) || (depth === v.span - 6 && dx))
                 place(banners, X + dx * tile * 0.45, 0, Z + dz * tile * 0.45, angle);
               if ((solid === 0 && depth !== 4) || (depth === 4 && dz === -1 && x === 12) || k === "A") {
                 place(panes, X + dx * tile * 0.47, 2.66, Z + dz * tile * 0.47, angle);

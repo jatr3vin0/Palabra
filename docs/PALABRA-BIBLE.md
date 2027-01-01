@@ -5,6 +5,10 @@
 
 ---
 
+### Secret World · castle playtest revision
+
+Level 10 on the preview branch now opens with a broken wheel. Six mechanisms, four additional bridges and combat use of salvage replace long empty approaches. The compact map applies to new runs. Older saves retain their floor and item indices. Levels 9 and 10 have quiet traversal and deliberate voice replay. See [the design and audit](SECRET-WORLD-LEVEL-10.md) and H05 for physical phone and family checks. The preview ends at the tenth medal.
+
 ### Secret World · local review of levels 1–5
 
 The preview now shares destination, prize and delivery instructions across the map, arrow and spoken cue. Mexican Spanish instructions use complete recordings in the versioned route bank. The pictured token can represent any engine word. Bells and stepping stones offer a written clue on request or after a miss. The tower draws a recorded hour. Old saves retain their clock and route. Boss defeat restores 20 health to the enemy and keeps the player in the fight. Family controls default to the equipped outfit. The local medal marks completion without changing the coin balance. No release. Physical phone checks remain in H05.

@@ -291,7 +291,7 @@ export function effects(scene: T.Scene, soft: T.Texture) {
       life = 0.74;
       dots.material.color.setHex(color);
       debris.visible = chips;
-      debris.material.color.setHex(pottery ? 0x31d2d3 : 0xb86a39);
+      debris.material.color.setHex(pottery ? (color === 0xd67b50 ? color : 0x31d2d3) : 0xb86a39);
       for (let i = 0; i < points.length; i += 3) {
         points.set([x, y, z], i);
         const a = Math.random() * tau,

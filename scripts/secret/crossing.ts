@@ -3064,9 +3064,10 @@ for (const flip of [true, false]) {
 }
 
 import { Castle } from "../../src/quest/secret/castle";
+import { nextPart, strikes, benchFor, fitsBench, adjust } from "../../src/quest/secret/mechanisms";
 import { K } from "../../src/quest/secret/castleLines";
 check(
-  Object.values(K).every(
+  [...Object.values(K),...strikes].every(
     (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
   ),
   "all castle cues have a whole Mexican take",
@@ -3129,6 +3130,10 @@ for (const flip of [false, true]) {
       if (m) {
         if (v.close === m) g.strike();
         else if (!v.travel(m)) break;
+      } else if (v.workshop) {
+        if(v.echo<0){v.guide(g);v.turnPart(g,v.advice)}
+      } else if(v.missing){
+        if(v.close && v.isPart(v.close))g.strike();else v.guide(g);
       } else if (v.atFire) {
         if (v.listening) {
           v.remember(g);
@@ -3264,6 +3269,13 @@ for (const flip of [true, false]) {
       v.x = v.start.x;
       if (v.floor(v.x, beam) && v.quiet) moved++;
     }
+    if(v.bench){
+      for(const part of v.parts.filter(m=>!m.done)){
+        v.x=part.x;v.z=part.z;v.cooldown=0;v.picked=part;v.act(g);
+      }
+      v.cooldown=0;
+      for(let j=0;j<16 && v.workshop;j++)v.turnPart(g,nextPart(v.bench,v.code));
+    }
     if (n === 3) {
       const m = v.routeMarks[n].find((x) => x.kind === "d")!;
       v.x = m.x;
@@ -3348,6 +3360,139 @@ for (const flip of [true, false]) {
   check(nearest >= 4.85, "turning at the T-junction keeps the club and body outside the camera");
 }
 
+// Player reports from the first castle preview.
+{
+  for (const level of [9,10]) {
+    const p = {...planAdventure(pool(), () => newCard(), "salmo", level),audio:pack.audio};
+    const g = new Game(p, {hero:"boy",gear:()=>7});
+    const v = level===10 ? new Castle(false,p) : new Ravine(false,p);
+    g.phase="vault";g.vault=v;v.clock=10;
+    const start=calls.length;
+    for(let i=0;i<8;i++){
+      g.text=L.jump;
+      g.tick(.05);
+    }
+    check(calls.slice(start).every(([line])=>line && line!==nightLines.hint) && !g.text,"quiet after an interruption in chapter "+level);
+  }
+  const p=keepPack(),g=new Game(p,{hero:"boy",gear:()=>7}),v=new Castle(false,p);
+  g.vault=v;g.phase="vault";
+  check(v.row(0)-v.row(v.need)<=16*16,"castle corridors cut by at least a third");
+  v.guide(g);
+  check(v.picked?.kind==="V","the first discovery is a pot that hides part of a mechanism");
+  const bat=v.marks.find(m=>m.kind==="B")!;
+  v.target=[];v.picked=undefined;v.x=bat.x;v.z=bat.z+2;
+  g.tick(.05);
+  check(v.foe===bat&&v.life>=5,"a sentry survives one counter even in the first halls");
+  g.vault=undefined;g.phase="fight";g.attack="rest";g.duration=3;g.z=-3.8;g.bz=-8;
+  const before=g.dragon;
+  g.strike();
+  for(let i=0;i<9;i++)g.tick(.05);
+  check(g.dragon<before&&before-g.dragon<6,"Despair resists an ordinary sword hit even at full gear");
+}
+
+for(const flip of [true,false]){
+  const p=keepPack(),gear={hero:"boy" as const,gear:()=>7};
+  const make=()=>{const g=new Game(p,gear);g.phase="vault";g.round=1;g.vault=new Castle(flip,p);return g};
+  let robust=true, order=true, safe=true;
+  for(const n of [0,3,6,10,13,15]){
+    const g=make(),v=g.castle!;
+    v.count=n;v.lastWord=v.stages[n-1]?.word.es??"";
+    for(let k=0;k<n;k++)v.routeMarks[k].find(m=>m.kind==="A")!.done=true;
+    v.keys=n===0?0:n<=5?1:n<=9?2:3;
+    if(n>=10)v.companion="a";
+    const b=benchFor(n)!;
+    v.x=v.gate.x;v.z=v.gate.z+6.7;
+    v.learn(g,v.pick);
+    safe&&=v.sealed&&v.count===n&&!v.atFire&&!v.scored;
+    const parts=v.parts.slice();if(flip)parts.reverse();
+    for(const m of parts){
+      v.x=m.x;v.z=m.z;v.picked=m;v.cooldown=0;
+      order&&=m.kind==="H"||v.request!==L.break;
+      v.act(g);
+      const c=make();
+      reopen(bookmark(g),10)?.resume(c);
+      robust&&=m.done&&!!c.castle&&c.castle.parts.filter(t=>t.done).length===v.parts.filter(t=>t.done).length;
+    }
+    v.cooldown=0;
+    if(b.kind==="echo"){v.turnPart(g,(b.values[0]+1)%3);safe&&=v.echo===0&&!v.code;for(let t=0;t<125;t++)g.tick(.05)}
+    for(let j=0;j<24&&v.workshop;j++){
+      v.guide(g);v.turnPart(g,v.advice);
+      const c=make();
+      reopen(bookmark(g),10)?.resume(c);
+      robust&&=!!c.castle&&c.castle.code===v.code&&c.castle.sealed===v.sealed;
+    }
+    safe&&=!v.sealed;
+  }
+  check(order,"part cues never call a vase or cart a box "+flip);
+  check(robust,"six mechanisms preserve each fragment and partial solution "+flip);
+  check(safe,"no seal bypass, safe retries, optional help to the last piece "+flip);
+  const old=make();old.vault=new Castle(flip,p,true);
+  const disk=JSON.parse(bookmark(old)!);delete disk.castle.layout;delete disk.castle.mechanism;delete disk.castle.salvage;
+  const loaded=make();reopen(JSON.stringify(disk),10)?.resume(loaded);
+  check(loaded.castle?.span===24&&!loaded.castle.sealed,"old floor and progress retained "+flip);
+  let arrived=true;
+  for(const frame of [1/60,.033,.05,.06,.065]){
+    const g=make(),v=g.castle!;
+    v.x=v.start.x;v.z=(v.row(0)-6)*tile;v.yaw=0;
+    v.travel({x:v.x,z:v.gate.z+1.45*tile});
+    for(let i=0;i<1200&&v.target.length;i++)g.tick(frame);
+    arrived&&=!v.target.length;
+  }
+  check(arrived,"full gear guided sprint stops on each waypoint at 15 to 60 fps "+flip);
+}
+{
+  let solved=0;
+  for(let n=0;n<16;n++){
+    const b=benchFor(n);
+    if(!b)continue;
+    const size=b.kind==="echo"?b.values.length:1<<(b.values.length*(b.kind==="wheel"?2:1));
+    for(let start=0;start<size;start++){
+      let code=start;
+      for(let j=0;j<12&&!fitsBench(b,code);j++)code=adjust(b,code,nextPart(b,code));
+      if(fitsBench(b,code))solved++;
+    }
+  }
+  check(solved===138,"a helpful move exists from every reachable mechanism state");
+}
+{
+ const p=keepPack(), g=new Game(p,{hero:"girl",gear:()=>7}), v=new Castle(false,p);
+ g.vault=v;g.phase="vault";g.round=1;
+ const start=calls.length;
+ g.cue(L.hit);g.cue(L.block);g.cue(L.hit);
+ const repeats=()=>calls.slice(start).filter(([s])=>s===L.hit).length;
+ check(repeats()===1 && g.text===L.hit,"the next opening stays visible without a second shouted attack");
+ g.repeat();
+ check(repeats()===2,"an explicit replay still speaks the attack");
+ v.foe=v.marks.find(m=>m.kind==="X")!;v.life=v.max=v.endurance(v.foe);
+ v.salvage=3;v.enemyTime=2;
+ v.snare(g);v.snare(g);
+ const copy=new Game(p,g.outfit);
+ reopen(bookmark(g),10)?.resume(copy);
+ check(!v.salvage&&!v.armored&&v.riposte&&v.enemyTime===0&&!!copy.castle?.riposte&&!copy.castle.salvage,"one chain interrupts the wind-up and survives closing during a counter");
+ const markup=readFileSync("src/quest/secret/Workshop.tsx","utf8");
+ check(markup.includes('viewBox="0 0 260 108"'),"the lower pan and double digit label fit at maximum tilt");
+}
+
+for(const flip of [true,false]){
+ const p=keepPack(),g=new Game(p,{hero:"boy",gear:()=>7}),v=new Castle(flip,p);
+ g.vault=v;g.phase="vault";g.round=1;
+ let spans=0;
+ for(const n of [4,8,11,14]){
+    v.count=n;v.keys=n<5?1:n<9?2:3;
+    if(n>=10)v.companion="r";
+    v.lastWord=v.stages[n-1].word.es;
+    for(let i=0;i<n;i++)v.routeMarks[i].find(m=>m.kind==="A")!.done=true;
+    v.z=(v.row(n)-4)*tile;v.salvage=2;
+    const end={x:v.x,z:(v.row(n)-8)*tile},before=v.path(end).length;
+    v.bridge(g);
+    if(v.salvage!==2||v.floor(v.x,v.z-tile))continue;
+    v.salvage=4;v.bridge(g);v.bridge(g);
+    const copy=new Game(p,g.outfit);
+    reopen(bookmark(g),10)?.resume(copy);
+    if(v.salvage===1 && before>5 && v.path(end).length===5 && copy.castle?.path(end).length===5 && copy.castle.salvage===1)spans++;
+ }
+ check(spans===4,"four two-tile bridges trade a single chain for a saved shortcut "+flip);
+}
 // Drive the real monitor with exact frame gaps, including a short cluster
 // of expensive frames during a scene change. No real clocks or GPU needed.
 import { watchSpeed as monitorDisplay } from "../../src/quest/speed";

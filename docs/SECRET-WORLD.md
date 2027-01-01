@@ -277,3 +277,5 @@ Listen at an arch and touch the actual object. The bulb offers a hint. Try the w
 ## Level 10 · El Castillo de la Duda
 
 After the ninth medal, enter Doubting Castle. Direct local preview `?secreto=1&level=10&verse=salmo&gear=7&hero=boy`. Switch to `gear=0&hero=girl` for the staff. Each pilot has a separate bookmark. H guides, 1–3 touch an object, V uses a word, G guards, and Y or N accepts or declines a trade. On the return, 1 chooses Cristiana and 2 chooses Gran Corazón. Tap the companion portrait to call in help. On the large map, the bulb leads to a lantern. Eight walls and five shortcuts reward exploring away from the guide. See [the castle plan, adaptation and audits](SECRET-WORLD-LEVEL-10.md). The tenth medal ends this preview.
+
+For a fresh castle run, check the vase and crate in the first cell. Look for gold diamonds on the map. Tap Pista for one step of the current mechanism. Three pieces of scrap can drop a bridge or interrupt an enemy. A saved run from the first preview retains the original hall layout. The valley and castle now keep routine walking quiet.

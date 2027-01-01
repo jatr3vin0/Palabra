@@ -428,10 +428,17 @@ export class Game {
   }
   private praises=0;
   private warningCount=0;
+  private nextSpokenAttack=0;
   isPraise(s:string){return s===L.nice||s===lines.good||s===lines.bravo;}
   private praise(){return [lines.good,lines.bravo,L.nice][Math.floor(this.praises++/3)%3];}
   cue(s: string, deep = false, next = "") {
-    let silent=false;
+    let silent=!s;
+    // A shield, jump or dodge can be urgent. Attack windows already have
+    // light, motion and an on-screen cue. Replay remains unconditional.
+    if(this.ravine && s===L.hit){
+      silent=this.time<this.nextSpokenAttack;
+      if(!silent)this.nextSpokenAttack=this.time+45;
+    }
     if(s===L.nice){s=this.praise();silent=this.praises%3!==1;}
     if(s===L.warning && this.vault?.foe){this.warningCount++;if(this.warningCount%3!==1){silent=true;s=lines.danger;}}
     this.text = s;
@@ -760,7 +767,7 @@ export class Game {
         const damage = Math.min(
           this.dragon,
           ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
-            (this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
+            (this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal("hit", Math.ceil(damage));
@@ -905,10 +912,11 @@ export class Game {
     this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
     if(this.level===10){
-      // The club strikes twice after half health. A reflected roar breaks his guard.
+      // He shifts from pursuit to close swings, then tries to pin you with two roars.
       const [high,low]=mix<Attack>(["bite","tail"]);
-      this.pattern=this.dragon>50?[high,"charge",low,"howl","rest"]:
-        ["charge",high,low,"howl",this.cycle%2?"tail":"bite","rest"];
+      this.pattern=this.dragon>66?[high,"charge",low,"howl","rest"]:
+        this.dragon>33?["charge",high,"howl",low,high,"rest"]:
+        ["howl",low,"charge",high,"howl","rest"];
       this.telegraph();return;
     }
     if(this.level===9){
@@ -1307,7 +1315,7 @@ export class Game {
             const world = this.level===10?new Castle(Math.random()<.5,this.pack):this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
             if(world instanceof Harbor && world.tower)world.startClock();
             this.vault = world;
-            this.next("vault", this.level===10?K.silence:this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
+            this.next("vault", this.level===10?K.lost:this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
             this.audio.fx(this.level>=9?"thunder":"bird", 0.8);
             this.audio.fx(this.level >= 3 ? "wind" : "wave", 0.57);
             this.flash = 0.2;
@@ -1351,7 +1359,7 @@ export class Game {
           this.impact(this.bx, this.bz, 0xffdc65, false, 1.96);
           this.recoil = 0.27;
           if (this.dragon > 1) {
-            const chips = Math.min(this.dragon - 1, this.attack==="sand"?4+4*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===9?4+this.feathers*2:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
+            const chips = Math.min(this.dragon - 1, this.attack==="sand"?4+4*this.feathers:this.attack==="howl"&&this.level===10?3+2*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===9?4+this.feathers*2:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
             this.dragon -= chips;
             this.signal("hit", Math.ceil(chips));
           }

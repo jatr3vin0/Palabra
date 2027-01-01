@@ -339,6 +339,7 @@ export class Vault {
       const damage = Math.min(this.life, g.ravine?.kindled?3:this.blocked > 0 && this.riposte ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
       this.riposte = false;
       this.life -= damage;
+      g.castle?.afterBlow(g, damage);
       g.signal("hit", damage);
       this.foeHit = 0.24;
       g.burst = { x: foe.x, y: 1, z: foe.z, color: 0xffcc55, wood: false };
@@ -372,15 +373,17 @@ export class Vault {
         x: item.x,
         y: 0.73,
         z: item.z,
-        color: k === "H" ? 0xffbe51 : 0x73edff,
+        color: k === "H" ? 0xffbe51 : g.castle ? 0xd67b50 : 0x73edff,
         wood: true,
         pottery: k === "V",
       };
       g.audio.fx(k === "H" ? "woodbig" : "shatter", 0.96, k === "H" ? -2 : 3);
       g.freeze = 0.062;
       g.shake = 0.15;
-      g.heal();
-      g.cue(L.nice);
+      if (!g.castle?.isPart(item)) {
+        g.heal();
+        g.cue(L.nice);
+      }
       this.cooldown = 0.67;
       return;
     }
@@ -463,7 +466,7 @@ export class Vault {
   }
   private awake(g: Game, m: Mark) {
     this.foe = m;
-    this.life = this.max = m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
+    this.life = this.max = g.castle ? g.castle.endurance(m) : m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
     g.tilt = 0;
@@ -482,7 +485,7 @@ export class Vault {
     }
     if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
     if (d > 3.69 && m.kind !== "F" && !ranged) return;
-    const speed=g.ravine?(m.kind==="X"?.85:m.kind==="B"?1.03:g.ravine.feint?.9:1.17):g.fair?(m.kind==="B"?1.18:m.kind==="X"?(this.life<3?1.15:.84):m.kind==="M"?.89:1.03):g.hollow?(m.kind==="B"?1.17:m.kind==="X"?.86:m.kind==="M"?.94:1.06):1;
+    const speed=g.castle?g.castle.tempo:g.ravine?(m.kind==="X"?.85:m.kind==="B"?1.03:g.ravine.feint?.9:1.17):g.fair?(m.kind==="B"?1.18:m.kind==="X"?(this.life<3?1.15:.84):m.kind==="M"?.89:1.03):g.hollow?(m.kind==="B"?1.17:m.kind==="X"?.86:m.kind==="M"?.94:1.06):1;
     dt*=speed;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
@@ -569,6 +572,7 @@ export class Vault {
         g.cue(this.request);
     }
     const focus = this.foe ?? this.picked;
+    let remaining=Infinity;
     let f = -g.dz,
       r = g.dx;
     if (f || r) {
@@ -592,6 +596,7 @@ export class Vault {
           g.changed++;
         }
       } else {
+        remaining=d;
         const yaw = heading(this, to);
         this.yaw += wrap(yaw - this.yaw) * (1 - Math.exp(-dt * 9));
         const a = wrap(yaw - this.yaw);
@@ -615,7 +620,7 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    const d = (dt * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
+    const d = Math.min(remaining, (dt * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a
