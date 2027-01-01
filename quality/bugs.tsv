@@ -247,3 +247,4 @@ B305	W-spacing	Serpiente could erase a queued turn at a wall when a question arr
 B306	W-check	Clave de colores cut izquierda after five dials	whole-words game-adivina-p game-adivina-l	One word stays on a single row at all ten levels. Only spaces can start a new row.
 B307	W-check	Players missed the next action among the game, lamps and gate on the map	whole-words	One visible Jugar button opens the next activity. The stop keeps its lamps.
 B308	W-check	Narrow help and lesson labels could break a word anywhere	whole-words	Fit complete words, wrap phrases at spaces, and check the help labels on the same four screens.
+B309	W-spacing	The race check timed out at 430 pixels while waiting for fuel after a long stretch of play	w2-race	Count only observed driving toward the 16 s allowance. Require at least 15 s, preserve the 30 s response budget, both real taps and both visible lines at all six sizes.
