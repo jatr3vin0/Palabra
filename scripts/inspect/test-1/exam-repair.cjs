@@ -64,4 +64,4 @@ async function run(b){
  await p.close()
  }
 }
-;(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{await run(b)}finally{await b.close()}})()
+;(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME || undefined,args:['--no-sandbox']});try{await run(b)}finally{await b.close()}})()

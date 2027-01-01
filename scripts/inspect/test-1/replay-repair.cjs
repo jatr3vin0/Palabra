@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
 const {narrator}=require('../../../public/voice-clips/manifest.json').clips
 const questions=require('../../../src/quest/data/exams.json')
 ;(async()=>{
- const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ const b=await chromium.launch({executablePath:process.env.CHROME || undefined,args:['--no-sandbox']})
  try{for (const [width,height] of [[393,750],[741,323],[360,640]]){
    const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
    await p.addInitScript(()=>{window.__palabraQA=true;Math.random=()=>.999999})

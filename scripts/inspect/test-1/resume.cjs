@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs'),X=require('../../../src/
 const L=__dirname+'/local/repaired/',runs=[]
 ;fs.mkdirSync(L,{recursive:true})
 ;(async()=>{
- const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ const b=await chromium.launch({executablePath:process.env.CHROME || undefined,args:['--no-sandbox']})
  try{for(const [width,height] of [[393,750],[741,323],[360,640]]){
  const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true})
  await p.addInitScript(()=>Math.random=()=>.999999)

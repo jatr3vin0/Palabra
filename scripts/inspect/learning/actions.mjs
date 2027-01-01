@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { strict as assert } from "node:assert";
 import fs from "node:fs";
 import { aliases, original, actionFor } from "~/quest/actionWords";
@@ -6,6 +7,10 @@ import raw from "~/quest/data/gloss.json";
 import { ALL_WORDS } from "~/quest/words";
 import { BASICS, HOW, roadPlan } from "~/quest/lesson";
 import { clash } from "~/quest/clash";
+
+// Keep the offline scene inventory part of the actions worker. The quality
+// runner also replays this worker list against a minimal fixture.
+execFileSync(process.execPath, ["scripts/inspect/learning/action-art.cjs"], { stdio: "inherit" });
 
 const scheduled = new Set([
   ...BASICS,
