@@ -84,6 +84,7 @@ function snapshot(g: Game) {
     port: g.harbor && {
       device: g.harbor.device,
       pieces: g.harbor.pieces,
+      hinted: g.harbor.hinted,
       notes: g.harbor.notes,
       sequence: g.harbor.sequence,
     },
@@ -103,6 +104,7 @@ function snapshot(g: Game) {
       foe: v.foe && v.marks.indexOf(v.foe),
       pending: v.pending && v.marks.indexOf(v.pending),
       seal: v.seal?.state,
+      sealHelp: v.seal?.hinted,
     },
   };
 }
@@ -195,6 +197,8 @@ export function reopen(raw: string | null, chapter = 1) {
         v.notes = a.notes;
         v.sequence = a.sequence;
         v.pieces = a.pieces;
+        if (v.device && a.hinted === (v.device === "bells" ? v.sequence[v.notes] : v.nextTurn))
+          v.hinted = a.hinted;
       }
       if (v.marks.length !== r.done.length || !v.floor(d.x, d.z)) return;
       v.found = new Set(r.found);
@@ -207,6 +211,8 @@ export function reopen(raw: string | null, chapter = 1) {
       if (v.seal && r.seal !== undefined) {
         v.seal.from = v.seal.state = r.seal;
         if (v.seal.matches(r.seal)) v.seal.opening = 0.01;
+        else if (r.sealHelp !== undefined && r.sealHelp >= 0 && r.sealHelp === v.seal.advice())
+          v.seal.hinted = r.sealHelp;
       }
       if (v.foe && !v.hit) v.enemyTime = Math.min(v.enemyTime, 0.6);
       vault = v;

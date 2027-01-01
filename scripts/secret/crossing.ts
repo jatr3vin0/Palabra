@@ -1574,3 +1574,26 @@ function bellSession() {
   v.operate(g,v.sequence[0]);
   check(g.lock===0 && v.notes===1 && calls.length===messages, "a repeated number on a disabled bell cannot grade the next word as a mistake");
 }
+{
+  const {g,v}=bellSession();
+  v.operate(g,"hint");
+  const copy=new Game(g.pack,g.outfit);
+  reopen(bookmark(g),2)?.resume(copy);
+  check(copy.harbor?.hinted===v.sequence[0],"closing on a bell hint preserves the help and the assisted grade");
+  const old=JSON.parse(bookmark(g)!);
+  delete old.port.hinted;
+  check(!!reopen(JSON.stringify(old),2),"pre-hint port saves can still continue");
+  v.operate(g,v.sequence[0]);
+  check(v.hinted===-1,"a used hint cannot mark the next bell as assisted");
+}
+for(const level of [2,3]){
+  const {g}=bellSession();
+  g.vault=new Vault(level);g.round=level;g.phase="seal";
+  g.operate("hint");
+  // Stage-one seals belong to the seven-lock lesson.
+  const lesson={...planAdventure(pool(),()=>newCard(),"salmo",1),audio:pack.audio};
+  const a=new Game(lesson,g.outfit), b=new Game(lesson,g.outfit);
+  a.vault=g.vault;a.round=level;a.phase="seal";
+  reopen(bookmark(a),1)?.resume(b);
+  check(g.seal!.hinted>=0 && b.seal?.hinted===g.seal?.hinted,"active hint survives closing on seal "+level);
+}

@@ -206,3 +206,4 @@ B357	secret-retry	Pressing a key at a lost door restarted the lake instead of le
 B358	secret-bank	The gold paving inlay extended across the open water	secret-crossing H05	Draw the semicircle on the stone side of the canal
 B359	secret-cove	The two map destinations showed identical chest icons and the fountain did not tell a child how to interact	secret-crossing H05	Distinguish required diamonds and optional hearts with shape and color and speak the tap gesture
 B360	secret-repeat	A key for a bell already rung graded the next word wrong	secret-crossing	Reject spent bells at the input shared by touch and keyboard
+B361	secret-help	Closing after a hint removed help and let a guided note count as unaided	secret-crossing	Restore only the current valid hint in both chapters
