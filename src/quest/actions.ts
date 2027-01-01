@@ -152,25 +152,22 @@ function render(g: G, word: Action, t: number) {
 // Bound both the raster area and the number of cached frames. Repeated
 // copies of a cue in the same game reuse one drawing per 30 Hz tick.
 type Frame = { ctx: G; at: number; ready: boolean };
-const frames = new Map<Action, Frame>();
-export function drawAction(g: G, word: Action, x: number, y: number, size: number, now = performance.now()) {
+const frames = new Map<string, Frame>();
+export function drawAction(g: G, word: Action, x: number, y: number, size: number, now = performance.now(), large = false) {
   const tick = Math.floor(now * 0.03);
-  let f = frames.get(word);
+  // A large lesson must never replace a road tile. Road and game picture
+  // cells stay at 192px and keep their identity throughout an animated loop.
+  const key = large ? word + ":large" : word;
+  let f = frames.get(key);
   if (!f) {
     if (frames.size >= 10) frames.delete(frames.keys().next().value!);
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 192;
+    canvas.width = canvas.height = large ? 492 : 192;
     const ctx = canvas.getContext("2d");
     if (!ctx) return false;
-    ctx.scale(1.92, 1.92);
+    ctx.scale(canvas.width / 100, canvas.height / 100);
     f = { ctx, at: -1, ready: false };
-    frames.set(word, f);
-  }
-  // Promote a thumbnail only if this word also appears on a large lesson card.
-  if (size > 192 && f.ctx.canvas.width === 192) {
-    f.ctx.canvas.width = f.ctx.canvas.height = 492;
-    f.ctx.scale(4.92, 4.92);
-    f.at = -1;
+    frames.set(key, f);
   }
   if (f.at !== tick) {
     f.at = tick;
@@ -185,7 +182,7 @@ export function drawAction(g: G, word: Action, x: number, y: number, size: numbe
 
 export function showingAction(picture: string) {
   const word = animated(picture);
-  return word && frames.get(word)?.ready;
+  return word && (frames.get(word)?.ready || frames.get(word + ":large")?.ready);
 }
 type Tile = {
   g: G;
@@ -217,7 +214,7 @@ function step(now: number) {
     if (tick === last) continue;
     const n = g.canvas.width;
     g.clearRect(0, 0, n, n);
-    const ready = drawAction(g, word, n / 2, n / 2, n, now);
+    const ready = drawAction(g, word, n / 2, n / 2, n, now, n > 192);
     if (ready !== tile.ready) {
       tile.ready = ready;
       tile.show(ready);
