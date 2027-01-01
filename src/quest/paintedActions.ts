@@ -141,10 +141,14 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
     }
     switch (word) {
       case "esconder":
+        // One registered background. Hold the peek for the last 1.5 seconds.
+        if (look.who === "girl") pose("pastime", Number(u >= 0.375), 0, 29, 0, 1.74);
+        else pose("pastime", after, 0, 0, 0, 1.42);
+        break;
       case "bañar":
       case "desayunar":
       case "almorzar":
-        pose("pastime", { esconder: 0, bañar: 2, desayunar: 4, almorzar: 6 }[word] + after, 0, 0, 0, 1.42);
+        pose("pastime", { bañar: 2, desayunar: 4, almorzar: 6 }[word] + after, 0, 0, 0, 1.42);
         break;
       case "coser":
       case "inflar":

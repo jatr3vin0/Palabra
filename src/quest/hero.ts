@@ -74,12 +74,24 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
   if (cutouts.some((name) => name === view)) {
     if (view === "nature") return;
     if (view === "change") {
-      // Skip the leaking barrel. On the third row the puppy's golden
-      // muzzle meets the girl's cheek. Exclude the fur from the skin patch.
+      // Keep the barrel and puppy in their painted colours. The fur
+      // touches the cheek in the second pose and can fool skin detection.
       const row = CH * cv.width * 4;
-      for (const i of [0, 2, 3]) {
-        const min = i === 2 && L.who === "girl" ? 185 : 165;
-        skinTint(d.subarray(i * row, (i + 1) * row), cv.width, CH, L.skin, { min, core: 2, near: 4 });
+      skinTint(d.subarray(0, row), cv.width, CH, L.skin, { core: 2, near: 4 });
+      const feet = TOP + 240, hands = TOP + 203;
+      skinTint(d.subarray(3 * row, 3 * row + hands * cv.width * 4), cv.width, hands, L.skin, { core: 3 });
+      skinTint(d.subarray(3 * row + feet * cv.width * 4), cv.width, CH - feet, L.skin, { min: 142, core: 2 });
+      for (const frame of [0, 1]) {
+        const x = frame * C, y = 2 * CH + TOP;
+        const width = frame ? 165 : 178;
+        const child = g.getImageData(x, y, width, C);
+        skinTint(child.data, width, C, L.skin, { core: 2, near: 4 });
+        for (let line = 0; line < C; line++) {
+          // Below the hands the puppy's raised paw extends towards the child.
+          const start = line * width * 4;
+          const end = start + (line < 217 ? width : line < 229 ? 145 : 65) * 4;
+          d.set(child.data.subarray(start, end), ((y + line) * cv.width + x) * 4);
+        }
       }
     } else {
       skinTint(d, cv.width, cv.height, L.skin, { core: 2, near: 4 });

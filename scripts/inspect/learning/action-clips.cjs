@@ -137,6 +137,10 @@ async function render({ word, pics, who, n, size, save, cutout }) {
     hashes.push(h);
     if (save && i < n) pngs.push(canvas.toDataURL().split(",")[1]);
   }
+  if (word === "esconder" && who === "girl") {
+    if (hashes[0] === hashes[27] || !hashes.slice(27).every(h => h === hashes[27]))
+      throw Error("The peek must hold for 1.5 seconds");
+  }
   // At this exact tick the real picture and cargo renderers must copy
   // the very same backing canvas. A still fallback must not pass.
   for (const picture of pics) {
@@ -230,6 +234,69 @@ async function main() {
       alias: { "~": path.resolve("src") },
     }).outputFiles[0].text;
     await p.addScriptTag({ content: code });
+    // Check the encoded source, even the tiny holes that would disappear
+    // at phone size. Sample the stationary scene separately from the actor.
+    await p.evaluate(async () => {
+      const faults = [];
+      for (const child of ["boy", "girl"]) {
+        for (const sheet of ["change", "pastime", "friends", "craft", "nature", "voice"]) {
+          const image = new Image();
+          image.src = "/hero/pose/" + child + "-" + sheet + ".webp";
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 640;
+          canvas.height = 1280;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(image, 0, 0);
+          const rgba = ctx.getImageData(0, 0, 640, 1280).data;
+          for (let k = 0; k < rgba.length; k += 4) {
+            const r = rgba[k], g = rgba[k+1], b = rgba[k+2], a = rgba[k+3];
+            if (a >= 40 && Math.min(r, b) > g + 22) {
+              faults.push([child, sheet, "pink edge", (k / 4) % 640, Math.floor(k / 2560)]);
+              break;
+            }
+          }
+          if (sheet === "pastime" && child === "girl") {
+            const pixels = new Uint32Array(rgba.buffer);
+            let moved = 0, eyes = 0;
+            for (let y = 0; y < 320; y++) for (let x = 0; x < 320; x++) {
+              const k = y * 640 + x;
+              if ((x >= 185 || y < 130 || (x < 90 && y > 190)) &&
+                  pixels[k] !== pixels[k + 320]) moved++;
+              if (y > 155 && y < 178 && x > 34 && x < 60 &&
+                  (pixels[k + 320] >>> 24) > 220 && !(pixels[k] >>> 24)) eyes++;
+            }
+            if (moved || eyes < 240) faults.push([child, "peek", moved, eyes]);
+          }
+          if (sheet !== "change") continue;
+          // The puppy's shoulder should keep its chestnut colour. Both
+          // samples are clear of the white bib, bandage and dark outlines.
+          const shoulder = (x, y) => {
+            const totals = [0, 0, 0];
+            for (let j = y; j < y + 10; j++) for (let i = x; i < x + 10; i++) {
+              const k = ((640 + j) * 640 + i) * 4;
+              for (let c = 0; c < 3; c++) totals[c] += rgba[k+c] / 100;
+            }
+            return totals;
+          };
+          const top = child === "girl" ? 0 : -15;
+          const before = shoulder(227, 216 + top), after = shoulder(537, 204 + top);
+          if (before.some((v,i) => Math.abs(v - after[i]) > 20))
+            faults.push([child, "coat", before, after]);
+          let drops = 0, wheel = 0, wrap = 0;
+          for (let y = 0; y < 320; y++) for (let x = 0; x < 320; x++) {
+            const p = ((640 + y) * 640 + x) * 4;
+            if (x > 155 && y > 235 && rgba[p+3] > 50 && rgba[p] > rgba[p+1] + 92) drops++;
+            const q = p + 320 * 4;
+            if (y > 245 && x >= 180 && x <= 202 && rgba[q+3] > 160 && rgba[q+2] > 175) wrap++;
+            const w = p + 320 * 640 * 4;
+            if (x > 166 && x < 190 && y > 164 && y < 191 && rgba[w+3] < 24) wheel++;
+          }
+          if (drops || wrap > 12 || wheel < 55) faults.push([child, "paw and wheel", drops, wrap, wheel]);
+        }
+      }
+      if (faults.length) throw Error(JSON.stringify(faults));
+    });
     const cuts = await p.evaluate(() => window.cuts);
     assert.equal(cuts.length, 219);
     if (only)

@@ -61,3 +61,7 @@ B308. Check the question mark and green check on both pilgrims. Watch both turns
 ### Card meanings and contact (B310, B311)
 
 Before revealing labels, record which action is most obvious in each loop. Use the five acceptance rules in docs/ACTION-CLIPS.md. Check the sprout, taller child, expanding leaves, opening flower and leak separately. Watch for a steady ruler, a paw-sized dressing on the correct leg, a missing then rolling wheel, a wet paddle, morning rooster versus overhead sun, a real embrace, and one clear speaker. Check that the same child stays in each frame. Words needing context remain recorded in the inventory. Ask a child for the first description separately from the automated checks.
+
+### Painted continuity · B312
+
+Play both children at phone card size and check the actors, animals and props through each change of pose. The same girl runs left and peeks above the barrel for 1.5 seconds. Check that the tree and the seeker stay still and that both eyes read clearly. Look through the wheel on light and dark backgrounds. Only the raised front paw gets gauze. Check the fur with both light and dark player skin tones. Browser emulation cannot establish physical iPhone 7 legibility.
