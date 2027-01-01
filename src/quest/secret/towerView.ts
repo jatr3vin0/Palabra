@@ -313,8 +313,8 @@ function festival(b: Night, x: number, z: number, r: number, h: number) {
 
 // Lamp pools and the shadows beside walls are vertex colors. The phone
 // samples one texture per surface, irrespective of the number of windows.
-function street(b: Night, x: number, z: number, grid: string[], lamps: [number, number][]) {
-  const plane = new T.PlaneGeometry(tile + 0.006, tile + 0.006, 4, 4);
+function street(b: Night, x: number, z: number, grid: string[], lamps: [number, number][], divisions=4) {
+  const plane = new T.PlaneGeometry(tile + 0.006, tile + 0.006, divisions, divisions);
   const begin = b.p.length;
   b.put(plane, x, 0, z, 0x96bdff, 0, 0, -pi / 2, false);
   for (let j = begin; j < b.p.length; j += 3) {
@@ -538,7 +538,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
     stone = masonry(),
     faces = facade();
   const blocks = houses(grid, stone, faces, town);
-  const ground = new Night(),
+  const plain=new Night(), ground = new Night(),
     fest = new Night(),
     base = new Night();
   const pools: [number, number][] = [];
@@ -569,6 +569,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         z = j * tile;
       if (k === "#") continue;
       street(ground, x, z, grid, pools);
+      street(plain,x,z,grid,pools,2);
       if (k === ":" || k in spans) {
         const secret = k === ":",
           side = secret && j !== 16,
@@ -664,7 +665,8 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   beacon.position.set(16 * tile, 1.72, 5 * tile);
   town.add(beacon);
   fest.post(16 * tile, 0.46, 5 * tile, 0.36, 0.78, 0.92, brass);
-  const groundMesh = ground.mesh(stone);
+  const groundMesh = ground.mesh(stone),leanPaving=plain.mesh(stone);
+  town.add(leanPaving);
   town.add(fest.mesh(), base.mesh(stone), groundMesh);
   scene.add(clock.dial, high.dial);
   const arenaStone = new Night(),
@@ -799,10 +801,13 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         town.position.x = v.flip ? 20 * tile : 0;
         const x = v.flip ? 20 * tile - v.x : v.x,
           z = v.z;
+        const compactTown=tier>=3;
+        leanPaving.visible=compactTown;
+        groundMesh.visible=!compactTown;
         for (const b of blocks) {
           const dist = Math.hypot(x - b.x, z - b.z);
           b.meshes.forEach(
-            (o, i) => (o.visible = dist < (i === 1 ? [43, 36, 28, 23, 21] : [64, 56, 44, 38, 31])[tier]),
+            (o, i) => (o.visible = dist < (i === 1 ? [43, 36, 28, 22, 19] : [64, 56, 44, 33, 27])[tier]),
           );
         }
         clock.dial.position.x = (v.flip ? 17 : 3) * tile;

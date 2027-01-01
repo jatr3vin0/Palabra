@@ -1908,3 +1908,31 @@ check(playDuel(8,false,towerPack()).dragon===100,"missed calls give no free hits
  const clockModel=readFileSync("src/quest/secret/towerView.ts","utf8");
  check(portArt.includes("!v.device && !v.reveal")&&clockModel.includes("clockPlinth"),"no route marker or post hides the hands at twelve and six");
 }
+import {districtFor} from "../../src/quest/secret/tower";
+for(const flip of [false,true]){
+ const p=towerPack(),g=new Game(p,{hero:"girl",gear:()=>7}),v=new Harbor(flip,false,true);
+ g.vault=v;g.phase="vault";g.round=1;
+ for(let i=0;i<3;i++){
+   v.count=i*3+1;
+   const bell=v.marks.find(m=>m.kind==="J"&&districtFor(Math.round(m.z/tile))===i)!;
+   const origin=v.marks.find(m=>m.kind==="UNL"[i])!;
+   v.x=origin.x;v.z=origin.z;
+   const dest=v.destinations[0],d=v.path(dest).length;
+   const near=v.waypoints.includes(bell);
+   v.x=bell.x;v.z=bell.z;v.cooldown=0;v.act(g);
+   v.x=origin.x;v.z=origin.z;
+   check(near && g.chimes===i+1 && v.path(dest).length<d && v.path(dest).length>0,"bell "+(i+1)+" opens a real shortcut from the speaker to the delivery on "+flip);
+   const restored=new Game(p,g.outfit);
+   reopen(bookmark(g),4)?.resume(restored);
+   check(restored.chimes===i+1&&restored.harbor?.opened(bell.z/tile),"bell and companion survive closing in district "+(i+1)+" "+flip);
+ }
+ v.count=3;v.x=v.start.x;v.z=v.start.z;v.travel(v.destinations[0]);
+ check(v.request!==harborLines.cross,"the fountain opens a gate, no call to cross water in town "+flip);
+}
+
+{
+ const townArt=readFileSync("src/quest/secret/towerView.ts","utf8");
+ check(townArt.includes("leanPaving")&&townArt.includes("compactTown"),"reduce paving triangles and the number of distant buildings at the two slowest tiers");
+ const v=new Harbor(false,false,true);
+ check(!v.waypoints.some(m=>m.kind==="J")&&v.marks.filter(m=>m.kind==="J").length===3,"side quests are discovered instead of giving every bell away on arrival");
+}

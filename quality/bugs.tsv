@@ -223,3 +223,6 @@ B374	secret-turn	The compass pointed straight at an edge just before the first t
 B375	secret-pace	A stable 28 fps stayed at full detail	secret-crossing	Reduce detail for sustained rates below 30
 B376	secret-clock	The south wall, pointer and post obscured the tower dial	secret-crossing H05	Aim along the open street and clear both hands
 B377	secret-neighbor	The cap hid the first neighbors eyes	secret-crossing H05	Lift and fit the hat on the head bone
+B378	secret-chimes	Bell gates opened without shortening the path, and the map spoiled all three	secret-crossing	Reveal one street per neighbor and test lengths on both maps
+B379	secret-gate	The new fountain sent players to a bridge that only exists at the port	secret-crossing	Follow the street in town
+B380	secret-detail	Paving and far buildings used too many triangles in the lowest detail tier	secret-crossing H05	Switch to lean paving and shorten far draw distance

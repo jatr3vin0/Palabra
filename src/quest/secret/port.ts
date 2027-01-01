@@ -245,6 +245,9 @@ export class Harbor extends Vault {
   get secrets() {
     return this.marks.filter((m) => m.kind === "C" && !m.done && this.found.has(m.index));
   }
+  bellKnown(row:number){
+    return this.stage>districtFor(row)*3;
+  }
   get waypoints() {
     const options = this.secrets
       .filter((m) => this.path(m).length)
@@ -256,7 +259,7 @@ export class Harbor extends Vault {
         .sort((a, b) => this.path(a).length - this.path(b).length)[0];
     const items=nearby ? [...this.destinations, nearby] : this.destinations;
     if(this.tower){
-      const bell=this.marks.filter(m=>m.kind==="J"&&!m.done&&this.reachable(m.index)).sort((a,b)=>this.path(a).length-this.path(b).length)[0];
+      const bell=this.marks.filter(m=>m.kind==="J"&&!m.done&&this.bellKnown(Math.round(m.z/tile))&&this.reachable(m.index)).sort((a,b)=>this.path(a).length-this.path(b).length)[0];
       if(bell)items.push(bell);
     }
     return items;
@@ -315,7 +318,7 @@ export class Harbor extends Vault {
     if(this.tower && this.clock<2.65 && !this.target.length && !this.close && this.stage===0)return T.greet;
     if (!this.tower && this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
     if (this.close) return this.requestHere;
-    if (this.target.length) return this.stage === 3 ? H.cross : L.follow;
+    if (this.target.length) return !this.tower && this.stage === 3 ? H.cross : L.follow;
     return this.goal;
   }
   highlight(k: string) {

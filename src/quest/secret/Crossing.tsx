@@ -263,6 +263,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
               z = m.z / tile + 0.5,
               k = m.kind;
             if (v instanceof Harbor && !v.highlight(k) && !"HVCFJ".includes(k)) return null;
+            if(k==="J" && v instanceof Harbor && !v.bellKnown(Math.round(m.z/tile)))return null;
             if (m.done || "BGMS".includes(k)) return null;
             if ((k === "C" || breakable(m)) && !v.found.has(m.index)) return null;
             const c =
@@ -356,6 +357,9 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
           />
         </svg>
       </button>
+      {!wide && v instanceof Harbor && v.tower && (v.chimes>0 || v.stage>0) && (
+        <div className="sw-chimes" aria-hidden="true">{[1,2,3].map(n=><i key={n} data-lit={n<=v.chimes||undefined}><Icon name="bell"/></i>)}</div>
+      )}
       {wide && (
         <div className="sw-places">
           {(v instanceof Harbor ? v.waypoints : v.destinations).map((item) => {
