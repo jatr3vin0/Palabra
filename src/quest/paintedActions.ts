@@ -1,5 +1,5 @@
 import { drawArt } from "./art";
-import { paintHero, POSES as P, running, type HeroLook, type HeroPose } from "./hero";
+import { paintHero, paintWalk, POSES as P, running, type HeroLook, type HeroPose } from "./hero";
 import { ease, handAction, objectCell } from "./handActions";
 import type { Action, original } from "./actionWords";
 
@@ -7,6 +7,9 @@ type Scene = Exclude<Action, (typeof original)[number]>;
 type ObjectName = Parameters<typeof objectCell>[0];
 const front: HeroPose = { view: "front", f: 1 };
 const back: HeroPose = { view: "rear", f: 8 };
+// The two sheets place the passing feet in different cells.
+// Two strides per crossing, with opposite arms leading on the return step.
+const strides = { boy: [0, 0, 2, 2, 2, 4, 1, 1, 4, 5, 5, 5], girl: [0, 1, 2, 4, 3, 4, 5, 1] };
 
 // Coordinates are relative to the pilgrim's feet, with 150 units from sole to crown.
 // Both the game art and the vocabulary objects are original painted images.
@@ -85,9 +88,13 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       art("bridge", 0, -10, 260, 0, 1, true);
       pilgrim(walk, 190 * travel - 95, -48 - 27 * Math.sin(Math.PI * travel), 1, 0, 0.84);
       break;
-    case "camina":
-      pilgrim(walk, -79 + 158 * travel, Math.abs(wave) * 3);
-      break;
+    case "camina": {
+      const cycle = strides[look.who];
+      const phase = (u * 2) % 1;
+      g.translate(-88 + 176 * u, 0);
+      const frame = cycle[Math.floor(phase * cycle.length)];
+      return paintWalk(g, look, look.who === "boy" && frame === 0 && u >= 0.5 ? 3 : frame, time);
+    }
     case "avanza":
     case "ve":
     case "ven": {

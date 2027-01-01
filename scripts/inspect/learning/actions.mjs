@@ -27,6 +27,7 @@ for (const name of scheduled) {
 }
 for (const [a, b] of [
   ["empuja", "jala"],
+  ["camina", "corre"],
   ["abre", "cierra"],
   ["atrapa", "suelta"],
   ["apunta", "dispara"],

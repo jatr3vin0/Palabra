@@ -23,7 +23,7 @@ def stamp(path, size):
 for path in sorted((hero / "pose").glob("*-*.webp")):
     image = Image.open(path)
     view = path.stem.split("-")[-1]
-    count = {"side": 16, "act": 16, "front": 8, "rear": 16}[view]
+    count = {"side": 16, "act": 16, "front": 8, "rear": 16, "walk": 6}[view]
     height = 384 if path.name.startswith("helmet-") and view in ("side", "act") else 320
     shape = (640, count // 2 * height)
     if image.width == 1280:

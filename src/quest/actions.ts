@@ -228,7 +228,12 @@ function step(now: number) {
 export function watchAction(canvas: HTMLCanvasElement, word: Action, px: number, show: (ready: boolean) => void) {
   function resize() {
     const n = Math.max(1, Math.min(px > 140 ? 492 : 192, Math.round(px * sharp())));
-    if (canvas.width !== n || canvas.height !== n) canvas.width = canvas.height = n;
+    if (canvas.width === n && canvas.height === n) return;
+    canvas.width = canvas.height = n;
+    // A resolution change clears the backing store even between two ticks.
+    // Keep the current pose visible until the animator paints its next one.
+    const tile = tiles.get(canvas);
+    if (tile?.visible && tile.ready) drawAction(tile.g, word, n / 2, n / 2, n, performance.now(), n > 192);
   }
   resize();
   const g = canvas.getContext("2d");

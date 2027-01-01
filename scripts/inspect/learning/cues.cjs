@@ -38,7 +38,11 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
           const cs=[...document.querySelectorAll("[data-match] canvas")];
           return cs.length===4&&cs.every((c,i)=>c.width<widths[i]&&c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v));
         },before);
-        await p.evaluate(()=>__quest.sharpness(0));
+        const restored=await p.evaluate(()=>{
+          __quest.sharpness(0);
+          return [...document.querySelectorAll("[data-match] canvas")].filter(c=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(v=>v)).length;
+        });
+        assert.equal(restored,4,"Visible actions must stay painted during a resolution change");
         assert.deepEqual(await cards.evaluateAll(cs=>cs.map(c=>c.width)),before);
       }
       rows.push({familiar,reduced,painted,moving});

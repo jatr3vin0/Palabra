@@ -50,3 +50,4 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |
 | open | H05 painted commands | Family | Check four moving answer cards on iPhone 7 and check both painted children with the word covered. |
+| 1 Jan 2027 UTC | H05 camina and corre | Codex, browser frames | Both children cross four phone-sized cards. Compared all walk poses on navy and white. The walking feet stay within one rendered pixel of the baseline and the girl keeps her braid. Physical iPhone and child recognition remain open. |

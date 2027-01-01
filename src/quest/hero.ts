@@ -38,10 +38,41 @@ const sheets = new Map<string, Sheet>();   // slot (who + view) → the newest o
 const shown = new Map<string, HTMLCanvasElement>();
 const LAYERS = [["shoes", "boots"], ["breastplate", "chest"], ["belt", "belt"], ["helmet", "helmet"]] as const;
 
+// The family's walk sheets came on white paper. Key only the connected
+// background once on decode, preserving the cream robe and the eyes.
+function keyPaper(d: Uint8ClampedArray, width: number) {
+  const stack = new Int32Array(d.length / 4);
+  let n = 0;
+  function visit(i: number) {
+    if (d[i + 3] !== 255) return;
+    const light = Math.min(d[i], d[i + 1], d[i + 2]);
+    if (light < 210 || Math.max(d[i], d[i + 1], d[i + 2]) - light > 22) {
+      // Fade the paper's antialiased edge on dark boards.
+      if (light > 85) d[i + 3] = Math.max(0, (210 - light) * 2);
+      return;
+    }
+    d[i + 3] = 0;
+    stack[n++] = i;
+  }
+  // Each cell is separated from the next by white margins.
+  visit(0);
+  while (n) {
+    const i = stack[--n];
+    visit(i - 4);
+    visit(i + 4);
+    visit(i - width * 4);
+    visit(i + width * 4);
+  }
+}
+type SheetView = HeroView | "walk";
 /** The white robe becomes rags, the skin takes the player's colour. */
-function repaint(cv: HTMLCanvasElement, L: HeroLook, view: HeroView): void {
+function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
   const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-  const cols = cv.width / C, heads = ANCHORS[view].map((A) => A.h);
+  if (view === "walk") {
+    for (let row = 0; row < cv.height; row += CH)
+      keyPaper(d.subarray((row + TOP) * cv.width * 4, (row + CH) * cv.width * 4), cv.width);
+  }
+  const cols = cv.width / C, heads = view === "walk" ? [] : ANCHORS[view].map((A) => A.h);
   if (L.stage < 1) for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue;
     const r = d[i], gr = d[i + 1], b = d[i + 2], mx = Math.max(r, gr, b), sat = (mx - Math.min(r, gr, b)) / (mx || 1);
@@ -53,7 +84,7 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: HeroView): void {
   skinTint(d, cv.width, cv.height, L.skin);
   g.putImageData(im, 0, 0);
 }
-function sheet(L: HeroLook, view: HeroView, exact = false): HTMLCanvasElement | null {
+function sheet(L: HeroLook, view: SheetView, exact = false): HTMLCanvasElement | null {
   if (typeof document === "undefined") return null;
   const slot = `${L.who}|${view}`, key = `${L.skin}|${L.stage < 1 ? 0 : 1}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`;
   // One sheet per look, not per view: two pictures of him in different clothes on one screen (a story card over the map) used to cancel each other's loading for ever, and he stayed in his old rags.
@@ -151,6 +182,19 @@ function watch(g: CanvasRenderingContext2D, p: HeroPose, girl: boolean): void {
   seen.sum = Math.sign(dx) === Math.sign(seen.sum) || !dx ? seen.sum + dx : dx; if (Math.abs(seen.sum) < 14 || Math.abs(dx) < 0.4) return; // (standing still is no way of running)
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;
 }
+// The painted profile already includes the girl's bun. Match each pose's
+// supporting sole to the same baseline, without the airborne running bounce.
+const walkSoles = { boy: [311, 308, 312, 310, 307, 312], girl: [306, 307, 309, 307, 308, 309] };
+export function paintWalk(g: CanvasRenderingContext2D, L: HeroLook, frame: number, t: number) {
+  const cv = sheet(L, "walk", true);
+  if (!cv) return false;
+  const k = 150 / (L.who === "girl" ? 282 : 289);
+  if (L.who === "girl") braid(g, -31 * k, (92 - walkSoles.girl[frame]) * k, t * 0.58, 0.45);
+  g.drawImage(cv, (frame % 2) * C, Math.floor(frame / 2) * CH + TOP, C, C,
+    -MID * k, -walkSoles[L.who][frame] * k, C * k, C * k);
+  return true;
+}
+
 /** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
 export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number, demo = false): boolean {
   if (!demo) ahead(L);

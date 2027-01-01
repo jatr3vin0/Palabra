@@ -1,7 +1,7 @@
 # PALABRA — THE BIBLE (single source of truth)
 
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
-> Last updated: 2026-12-31. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
+> Last updated: 2027-01-01. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
 
 ---
 
@@ -887,3 +887,5 @@ The phone report gets the glass ratio from speed.ts (B290). When resuming, both 
 **31 Dec 2026, level order across all games (B293).** In each child's 55 games at 41 stops, the 32-level Adventure album and the 18 independent 3D campaigns, the first unfinished level is the last one available. Completed levels before it can be replayed. Keep later stars from older saves without letting them open shortcuts. Station progress stays local to that stop. The 40 roads still follow the journey in order. The one-by-one checks cover the replay menus and Adventure boundaries. The after-the-end check tests every missing station level.
 
 **31 Dec 2026, painted actions (codex-actions, B294).** The approved toca, abre and barre film sets the style alongside sube. Use the player's painted pilgrim in the plain robe with free hands. Pic, drawPic and paintObject share the renderer and fall back to the original painting during loading or with reduced motion. Keep similar actions apart with clash. See docs/ACTION-WORDS.md for the complete inventory. The preview covers 112 scheduled command and direction forms and the other illustrated instructions. No extra gallery or art pack. For offline lessons and reviews run `node scripts/inspect/learning/action-art.cjs --write` after changing a scene to update the list of existing paintings it uses (B295). Large lesson frames have their own cache entry. Game and road tiles keep the 192 pixel size needed for checkpoint replays (B298). Visible cards follow the shared speed setting. The slow tier is checked with four cards (B296). Phone performance and unlabeled recognition by a child need human review.
+
+**1 Jan 2027, camina on codex-actions (B299).** The family supplied two right-facing walking sheets. Camina and caminar share a four-step crossing in the plain robe, with the player's skin tone and the girl's existing braid. Each 640 × 960 sheet packs the first three cells from each supplied row. The last column repeated the contact poses. The renderer keys the white paper once when preparing a look. The walk uses the same versioned offline loader as the other poses. Corre and the equipped game runner keep their original stride.

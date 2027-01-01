@@ -30,7 +30,7 @@ async function main() {
               "./art":
                 'export function artPic(a){record(a);return {naturalWidth:100,naturalHeight:100}};export const drawArt=(g,n)=>!!artPic("art/"+n)',
               "./hero":
-                'export {running,POSES} from "./hero.ts"; export const paintHero=(g,p,l)=>{record((l.who==="girl"?"me":"peer")+"-"+p.view);return true}',
+                'export {running,POSES} from "./hero.ts"; export const paintHero=(g,p,l)=>{record((l.who==="girl"?"me":"peer")+"-"+p.view);return true}; export const paintWalk=(g,l)=>paintHero(g,{view:"walk"},l)',
               "./pictos":
                 'export function checkedCell(a,i){record("pic:"+a+":"+i);return {}};export const picWanted=()=>{}',
             }[path],
@@ -62,6 +62,8 @@ async function main() {
       assert(api.drawAction(g, word, 0, 0, 192, i * 34), word);
     manifest[word] = [...assets].sort().join(" ");
   }
+  assert.equal(manifest.camina, "me-walk", "camina must use the painted walking sheet");
+  assert.equal(manifest.corre, "me-side", "keep the original running sheet");
   assert(manifest.toca.includes("art/ballred"));
   if (process.argv.includes("--write"))
     fs.writeFileSync(output, JSON.stringify(manifest, null, 2) + "\n");

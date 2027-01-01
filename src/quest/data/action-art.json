@@ -24,7 +24,7 @@
   "busca": "art/e-sparkles art/key me-act pic:4809:1",
   "cae": "art/platwood me-act me-side",
   "cambia": "art/ballblue art/ballred me-act peer-act",
-  "camina": "me-side",
+  "camina": "me-walk",
   "canta": "me-act pic:1602:2 pic:3902:4",
   "cava": "art/dustpile art/r-holeground art/rock me-act",
   "cenar": "me-act pic:1402:1 pic:2002:7 pic:3700:8",
