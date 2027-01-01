@@ -61,7 +61,7 @@ export function sceneFor(
   const close = new T.Group();
   scene.add(close);
   const soft = halo(),
-    lake = g.level === 2 ? harborView(scene, soft, g) : undefined,
+    lake = g.level >= 2 ? harborView(scene, soft, g, art.rock) : undefined,
     world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
     door = gate(close, soft, g.lockCount),
@@ -104,11 +104,21 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    fx.missile.material.color.setHex(0x32eaff);
+    if (g.level === 3) {
+      dragon.body.scale.setScalar(1.27);
+      key.color.setHex(0xffcd96);
+      rim.color.setHex(0x98aaff);
+      rim.intensity = 2.7;
+    } else fx.missile.material.color.setHex(0x32eaff);
   } else dragon.body.scale.setScalar(1.36);
   const gem = new T.Mesh(
     new T.OctahedronGeometry(0.31),
-    new T.MeshStandardMaterial({ color: 0x60faff, roughness: 0.12, metalness: 0.5, emissive: 0x049dad }),
+    new T.MeshStandardMaterial({
+      color: 0x60faff,
+      roughness: 0.12,
+      metalness: 0.5,
+      emissive: 0x049dad,
+    }),
   );
   const loops = new T.Group();
   for (const tilt of [-0.84, 0.84]) {
@@ -240,7 +250,20 @@ export function sceneFor(
         yaw = 0;
       }
       const port = g.harbor;
-      if (port?.reveal) {
+      if (port?.canyon && (port.reveal || port.device === "steps")) {
+        const east = port.stage === 6,
+          last = port.stage >= 8;
+        const sign = port.flip ? -1 : 1;
+        const pivot = port.marks.find((m) => m.kind === (last ? "I" : east ? "Q" : "A"))!;
+        const u = port.reveal / 2.48;
+        cx = pivot.x + (east ? -sign * 3 : sign * 2.1 * u);
+        const beyondArch = -1.15;
+        cz = pivot.z + (east ? 2.1 * u : beyondArch);
+        cy = port.device ? 4.1 : 4.7 + u * 1.8;
+        pitch = port.device ? 0.46 : 0.59;
+        yaw = (east ? (-sign * pi) / 2 : 0) + sign * 0.19 * u;
+        fov = 70 + portrait * 12;
+      } else if (port?.reveal) {
         const west = port.stage === 6;
         const x = port.stage === 3 ? 14 : west ? 10 : 4,
           z = port.stage === 3 ? 14 : west ? 9 : 5;
@@ -342,7 +365,40 @@ export function sceneFor(
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
-    if (lake) {
+    if (g.level === 3) {
+      const fighting = p === "fight",
+        cast = fighting && g.attack !== "rest";
+      const rising = clamp(1 - g.age / 1.56, 0, 1);
+      boss.position.z -= 0.46;
+      boss.position.y = p === "arrive" ? -3.7 * rising * rising : 0;
+      if (p === "flee") {
+        boss.rotation.y += pi * clamp(g.age * 2, 0, 1);
+        boss.position.z -= g.age * 3;
+        boss.scale.setScalar(1.27 * clamp((2.6 - g.age) / 1.35, 0, 1));
+      } else boss.scale.setScalar(1.27);
+      const action = {
+        fire: "Throw a Rock",
+        tail: "Stomp",
+        bite: "Punch",
+        bomb: "Ground Slam",
+        rest: "Idle",
+      };
+      const clip =
+        p === "arrive"
+          ? "Roar"
+          : p === "flee"
+            ? "Walk"
+            : g.recoil > 0 || p === "stagger"
+              ? "Hit"
+              : cast
+                ? action[g.attack]
+                : "Idle";
+      dragon.play(
+        clip,
+        clip === "Hit" ? 0.62 : clip === "Walk" ? 0.68 : cast ? g.warn * 1.65 : 2.3,
+        clip === "Idle" || clip === "Walk",
+      );
+    } else if (lake) {
       boss.position.z -= serpentFraming.setback;
       boss.position.z = Math.min(-7.84, boss.position.z);
       const strike = p === "fight" && g.attack !== "rest",
@@ -390,9 +446,12 @@ export function sceneFor(
       boss.position.z -= g.age * 4;
       dragon.play("Fly");
     } else if (p === "fight" && g.attack !== "rest") {
-      const clip = { tail: "Tail Swipe", bite: "Bite", fire: "Spit Poison", bomb: "Poison From the Air" }[
-        g.attack
-      ];
+      const clip = {
+        tail: "Tail Swipe",
+        bite: "Bite",
+        fire: "Spit Poison",
+        bomb: "Poison From the Air",
+      }[g.attack];
       dragon.play(clip, g.duration, false);
       if (g.attack === "bomb") boss.position.y = 0.75 * Math.sin((pi * g.beat) / g.duration);
     } else if (p === "stagger" || p === "finish" || p === "challenge" || p === "question" || p === "retry") {
@@ -532,7 +591,7 @@ export function sceneFor(
       fx.warning.scale.setScalar(r * (1 - g.beat / g.warn));
       fx.warning.material.opacity = 0.75;
     }
-    fx.missile.visible = fx.core.visible = focus && area && (!lake || g.attack === "bomb");
+    fx.missile.visible = fx.core.visible = g.level !== 3 && focus && area && (!lake || g.attack === "bomb");
     if (fx.missile.visible) {
       const a = clamp((g.beat / g.warn - 0.48) / 0.52, 0, 1);
       const bomb = g.attack === "bomb";

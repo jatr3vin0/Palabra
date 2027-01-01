@@ -4,6 +4,7 @@ import { BY_ID } from "../words";
 import { clash } from "../clash";
 import { kid, key } from "../players";
 import { boxZ, type Game } from "./game";
+import { wall, steppingWord } from "./canyon";
 import { Harbor } from "./port";
 import { galleryPictures, locks, withBlank, type Lesson } from "./lesson";
 import { scrolls } from "./scripture";
@@ -82,6 +83,7 @@ function snapshot(g: Game) {
   return {
     chapter: g.level,
     port: g.harbor && {
+      stone: g.harbor.stone,
       device: g.harbor.device,
       pieces: g.harbor.pieces,
       hinted: g.harbor.hinted,
@@ -135,7 +137,7 @@ export function reopen(raw: string | null, chapter = 1) {
       r = b.room;
     if (
       (b.chapter ?? 1) !== chapter ||
-      (chapter === 2 && !!r !== !!b.port) ||
+      (chapter >= 2 && !!r !== !!b.port) ||
       (s.phase === "device") !== !!b.port?.device ||
       !stages.includes(s.phase) ||
       !player.every((k) => Object.prototype.hasOwnProperty.call(s, k)) ||
@@ -172,7 +174,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter === 2 ? new Harbor(d.flip) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter >= 2 ? new Harbor(d.flip, chapter === 3) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -190,20 +192,28 @@ export function reopen(raw: string | null, chapter = 1) {
           !a.pieces.every((i) => [3, 5, 6, 9, 10, 12].includes(i)) ||
           (a.device === "bells" && (v.stage !== 5 || a.notes >= 3)) ||
           (a.device === "water" && v.stage !== 8) ||
-          (a.device && a.device !== "bells" && a.device !== "water")
+          (chapter === 3 &&
+            (!Number.isInteger(a.stone) || a.stone < 0 || a.stone > 24 || wall(a.stone, v.flip))) ||
+          (a.device === "stone" && (v.stage !== 5 || a.stone === 12)) ||
+          (a.device === "steps" && (v.stage !== 8 || a.notes >= 3)) ||
+          (a.device && !(chapter === 3 ? ["stone", "steps"] : ["bells", "water"]).includes(a.device))
         )
           return;
         v.device = a.device;
         v.notes = a.notes;
         v.sequence = a.sequence;
         v.pieces = a.pieces;
-        if (v.device && a.hinted === (v.device === "bells" ? v.sequence[v.notes] : v.nextTurn))
-          v.hinted = a.hinted;
+        if (chapter === 3) v.stone = a.stone;
+        if (v.device) {
+          const b = v.device === "steps" ? steppingWord(lesson, v.sequence[v.notes]) : undefined;
+          if (a.hinted === (b ? b.choices.indexOf(b.word) : v.advice)) v.hinted = a.hinted;
+        }
       }
-      if (v.marks.length !== r.done.length || !v.floor(d.x, d.z)) return;
+      if (v.marks.length !== r.done.length) return;
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
+      if (!v.floor(d.x, d.z)) return;
       if (r.foe !== undefined) v.foe = v.marks[r.foe];
       if (r.pending !== undefined) v.pending = v.marks[r.pending];
       if ((s.phase === "device" || s.phase === "fetch" || s.phase === "riddle") && !v.pending) return;
@@ -237,16 +247,12 @@ export function reopen(raw: string | null, chapter = 1) {
     return;
   }
 }
+export const chapterOf = (params: URLSearchParams) =>
+  params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
-  const chapter = params.get("level") === "2" ? 2 : 1;
+  const chapter = chapterOf(params);
   const id = key(
-    [
-      chapter === 2 ? "secret-v2" : "secret-v1",
-      kid() ?? "",
-      hero,
-      params.get("gear"),
-      params.get("verse"),
-    ].join(":"),
+    ["secret-v" + chapter, kid() ?? "", hero, params.get("gear"), params.get("verse")].join(":"),
   );
   let saved;
   try {

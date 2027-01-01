@@ -9,6 +9,7 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
+import giant from "../../../src-art/secret/ready/villains/stone-golem.glb?url";
 import serpent from "../../../src-art/secret/ready/villains/sea-serpent.glb?url";
 import wyvern from "../../../src-art/secret/ready/villains/wyvern.glb?url";
 import scroll from "../../../src-art/secret/ready/places/rolled-scroll.glb?url";
@@ -33,7 +34,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
     return ready(t);
   };
   // The port has its own sky, plaster and paving. Keep the shared portal rock.
-  const terrain = (url: string) => (level === 2 ? ready(new T.Texture()) : surface(url));
+  const terrain = (url: string) => (level >= 2 ? ready(new T.Texture()) : surface(url));
   const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand] =
     await Promise.all([
       get(outfit.hero === "boy" ? boy : girl),
@@ -41,9 +42,9 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level === 2 ? serpent : wyvern),
+      get(level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
-      level === 2 ? ready({ scene: new T.Group() }) : get(oak),
+      level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
       terrain("/secret/relief-98728ebf.jpg"),
       surface("/secret/rock-ea21137a.jpg"),

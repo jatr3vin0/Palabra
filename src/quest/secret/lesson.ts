@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import { sunLines } from "./canyon";
 import { directions, sealLines } from "./seal";
 import { guideUrl, takesByText } from "./guide";
 
@@ -182,7 +183,8 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
-        ...(level === 2
+        ...(level === 3 ? Object.values(sunLines) : []),
+        ...(level >= 2
           ? [...Object.values(harborLines), ...boards.flatMap((b) => b.choices.map((w) => w.es))]
           : []),
         ...Object.values(sealLines),

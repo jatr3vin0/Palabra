@@ -211,3 +211,6 @@ B362	secret-route	A map tap while waking was routed from the pier then erased at
 B363	secret-compass	On foot the arrow pointed directly across a canal at a fork	secret-crossing	Show the next navigable tile on manual walks too
 B364	secret-island	The map closed on disconnected tiles and lost the large heart route for nearby supplies	secret-crossing	Dim disconnected tiles and dismiss only after a valid route, keep discovered supplies selectable
 B365	secret-cargo	A carried picture beside a landmark label appeared to teach the wrong noun	secret-crossing H05	Show a direction arrow and speak both the delivery item and its destination
+B366	secret-route	Autowalk could push forever against the final jar or a port treasure supply	secret-crossing	Route around intact supplies and move blockers into alcoves
+B367	secret-step	Automatic height left three picture buttons empty on the canyon span	secret-crossing H05	Give each illustration an explicit square and inspect all choices
+B368	secret-span	A lintel obscured the moving bridge and coincident stone faces shimmered	secret-crossing H05	Look from beyond the arch and recess the base of the slab

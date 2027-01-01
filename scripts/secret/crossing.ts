@@ -1642,3 +1642,104 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
   v.found.add(jar.index);
   check(v.waypoints[1]===jar,"a spotted jar still has a large heart button when no uncovered gold chest remains");
 }
+
+import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
+import { chapterOf } from "../../src/quest/secret/bookmark";
+const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=4"))===1,"only the first three previews are open");
+check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
+check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
+for (const flip of [true,false]) {
+  const tag=flip?"east canyon":"west canyon";
+  const p=canyonPack(),g=new Game(p,{hero:"boy",gear:()=>0});
+  check(g.order.length===9 && p.rounds.slice(4).every(x=>[...p.tasks,...p.rounds.slice(0,4)].some(w=>x.word===w.word)),tag+" tests nine practiced words for a beginner");
+  let valid=true;
+  for(let i=0;i<25;i++){
+    if(wall(i,flip))continue;
+    let pos=i;
+    for(let j=0;j<8&&pos!==12;j++){
+      const dir=stoneHint(pos,flip);
+      if(dir<0){valid=false;break}
+      pos=rollStone(pos,dir,flip);
+    }
+    valid &&= pos===12;
+  }
+  check(valid,tag+" every possible stopping place can reach the sun plate");
+  const v=new Harbor(flip,true);
+  g.vault=v;g.phase="vault";g.round=1;
+  const c=v.marks.find(m=>m.kind==="C"&&m.z===16*tile)!;
+  const start=v.destinations[0];
+  v.x=start.x;v.z=start.z;v.count=1;
+  const direct=v.path(v.destinations[0]).length;
+  c.done=true;
+  const short=v.path(v.destinations[0]).length;
+  check(short>0&&short<direct&&v.shortcut,tag+" bonus opens a shorter path");
+  v.x=5*tile;v.z=16*tile;
+  if(flip)v.x=20*tile-v.x;
+  check(!!reopen(bookmark(g),3)&&!reopen(bookmark(g),2),tag+" a bookmark on the shortcut keeps the path underfoot");
+  c.done=false;v.x=v.start.x;v.z=v.start.z;v.count=0;
+  const seen=new Set<string>(),guards=new Set<number>();
+  let resumed=true,steps=0,wrong=false;
+  for(let frame=0;frame<60*320 && g.vault;frame++){
+    if(v.device && g.lock<=0){
+      const raw=bookmark(g),copy=new Game(p,g.outfit);
+      reopen(raw,3)?.resume(copy);
+      resumed &&= !!copy.harbor && copy.harbor.device===v.device && copy.harbor.notes===v.notes && copy.harbor.stone===v.stone;
+      seen.add(v.device);
+      if(v.device==="steps"&&!wrong) {
+        v.operate(g,(v.stepBoard(g).choices.indexOf(v.stepBoard(g).word)+1)%3);
+        wrong=v.notes===0&&v.stage===8;
+      } else {
+        if(v.device==="stone")steps++;
+        v.operate(g,"hint");v.operate(g,v.hinted);
+      }
+    }else if(g.puzzle){
+      if(g.choosing)g.choose(g.options.indexOf(g.clue.word));
+    }else if(v.foe){
+      guards.add(v.foe.index);
+      g.guard=v.enemyTime>1.12&&!v.hit;
+      if(!g.guard && frame%8===0)g.strike();
+    }else if(!v.device&&!v.reveal&&!v.exitTime){
+      g.guard=false;
+      const target=v.destinations[0];
+      if(v.close===target&&v.cooldown<=0)g.strike();
+      else if(!v.target.length && v.close!==target)v.travel(target);
+    }
+    g.tick(1/60);
+  }
+  check(resumed&&seen.size===2&&steps===5,tag+" solve the boulder in five moves and restore both mechanisms");
+  check(wrong&&v.notes===3,tag+" three different deliveries make footholds and a wrong answer does not");
+  check(!g.vault&&String(g.phase)==="cache"&&guards.size>=8&&v.stage===10,tag+" walk the rim through eight or more guards and reach the scroll");
+}
+const giant=playDuel(0,true,canyonPack());
+check(giant.dragon===0&&giant.cycle>=2,"listen and defeat the golem with a staff");
+check(playDuel(8,false,canyonPack()).dragon===100,"ignoring all four giant calls never earns a hit");
+{
+  const g=afterScroll(0,canyonPack());
+  g.phase="fight";g.attack="fire";g.warn=1.65;g.duration=2.53;g.beat=1.55;
+  g.x=g.aimX=0;g.z=g.aimZ=-3;g.bz=-8;g.blocks=1;
+  const before=g.hp;
+  g.guard=true;g.releaseGuard();
+  for(let i=0;i<40;i++)g.tick(1/60);
+  check(g.hp===before && g.dragon===94 && g.counter>0,"one shield tap returns the rock and leaves time for a strike");
+}
+
+const sunStyle=readFileSync("src/quest/secret/Crossing.css","utf8");
+check(/\.sw-steps button i\s*\{[^}]*aspect-ratio:\s*1/.test(sunStyle)&&/\.sw-steps button\s*\{[^}]*position:\s*relative/.test(sunStyle),"the bridge pictures have a square of their own inside each answer, even when its height is auto");
+check(theater.includes("beyondArch")&&theater.includes("port.device"),"the reveal and listening view look from beyond the high arch, clear of its lintel");
+for(const canyon of [true,false]) {
+  let accessible=true;
+  for(const flip of [true,false]) {
+    const v = new Harbor(flip,canyon);v.count=10;
+    for(const m of v.marks.filter(m=>"CUNWALQPIORD".includes(m.kind))) {
+      const path=v.path(m);
+      const blocked=path.some(pt=>v.marks.some(q=>"HV".includes(q.kind)&&q.x===pt.x&&q.z===pt.z));
+      if(blocked) console.log("blocked route",m.kind,m.x/tile,m.z/tile);
+      accessible&&= !!path.length&&!blocked;
+    }
+  }
+  check(accessible,"no automatic route to treasure or an objective drives through an unbroken vase or crate in "+(canyon?"the canyon":"the port"));
+}
+const ravineArt=readFileSync("src/quest/secret/canyonView.ts","utf8");
+check(!/b\.block\(0, -0\.43, 0, tile - 0\.045, 0\.86/.test(ravineArt),
+ "the bridge base stops under its cap so no faces shimmer during the reveal");

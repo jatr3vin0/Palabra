@@ -220,7 +220,7 @@ export class Vault {
     this.cells = this.width * this.map.length;
     this.map.forEach((row, j) =>
       [...row].forEach((kind, i) => {
-        if (!"#.=+~".includes(kind))
+        if (!"#.=+~:".includes(kind))
           this.marks.push({ kind, x: i * tile, z: j * tile, done: false, index: j * this.width + i });
       }),
     );
@@ -279,7 +279,13 @@ export class Vault {
     for (let i = 0; i < queue.length && !prev.has(end); i++) {
       const a = queue[i];
       for (const k of [a - this.width, a + 1, a - 1, a + this.width]) {
-        if (!prev.has(k) && this.floor((k % this.width) * tile, Math.floor(k / this.width) * tile)) {
+        if (prev.has(k)) continue;
+        // Fixed supplies in outdoor chapters can sit in the middle of a tile.
+        // Approach one when selected, but never steer through it on the way elsewhere.
+        const row = Math.floor(k / this.width), col = k % this.width;
+        if (k !== end && (this.map[row]?.[col] === "V" || this.map[row]?.[col] === "H") &&
+            this.marks.some(m => m.index === k && !m.done && breakable(m))) continue;
+        if (this.floor(col * tile, row * tile)) {
           queue.push(k);
           prev.set(k, a);
         }

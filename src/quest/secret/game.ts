@@ -40,7 +40,13 @@ export type Phase =
 type Attack = "fire" | "tail" | "bomb" | "bite" | "rest";
 type Motion = "jump" | "roll" | "duck" | "slash" | "hit" | "none";
 type Target = { x: number; z: number; box?: number };
-const commands = { fire: L.block, tail: L.jump, bomb: L.run, bite: L.duck, rest: L.hit };
+const commands = {
+  fire: L.block,
+  tail: L.jump,
+  bomb: L.run,
+  bite: L.duck,
+  rest: L.hit,
+};
 export const boxZ = camps,
   boxX = [-1.69, 0, 1.69];
 const ease = (x: number) => x * x * (3 - 2 * x);
@@ -195,7 +201,12 @@ export class Game {
   private openingHits = 0;
   private strikeCanHit = false;
   private strikeTarget = false;
-  feedback?: { kind: "block" | "hit" | "armor" | "heart"; amount: number; at: number; id: number };
+  feedback?: {
+    kind: "block" | "hit" | "armor" | "heart";
+    amount: number;
+    at: number;
+    id: number;
+  };
   signal(kind: NonNullable<Game["feedback"]>["kind"], amount = 0) {
     this.feedback = { kind, amount, at: this.time, id: ++this.changed };
   }
@@ -323,7 +334,14 @@ export class Game {
   presenting = false;
   lock = 0;
   wrong = false;
-  burst?: { x: number; y: number; z: number; color: number; wood: boolean; pottery?: boolean };
+  burst?: {
+    x: number;
+    y: number;
+    z: number;
+    color: number;
+    wood: boolean;
+    pottery?: boolean;
+  };
   changed = 0;
   checkpoint?: () => void;
   readonly skills;
@@ -368,8 +386,14 @@ export class Game {
   }
   get delivery() {
     const v = this.harbor;
-    return v?.carrying && this.phase === "vault" && !v.foe && this.text === v.goal &&
-      "AQI".includes(v.objective) && (!v.close || v.close.kind === v.objective);
+    return (
+      v?.carrying &&
+      this.phase === "vault" &&
+      !v.foe &&
+      this.text === v.goal &&
+      "AQI".includes(v.objective) &&
+      (!v.close || v.close.kind === v.objective)
+    );
   }
   private sayDelivery() {
     this.audio.say("lleva", false, this.task.word.es, this.text.startsWith("la ") ? "a" : "al", this.text);
@@ -378,7 +402,7 @@ export class Game {
     this.text = s;
     if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
-      this.audio.say(s, false, this.level === 2 ? L.listen : P.remember, this.pack.scripture.verse);
+      this.audio.say(s, false, this.level >= 2 ? L.listen : P.remember, this.pack.scripture.verse);
     else if (this.delivery) this.sayDelivery();
     else this.audio.say(s, deep, next);
     if (
@@ -481,10 +505,10 @@ export class Game {
     } else if (this.phase === "scroll") {
       if (this.listening) return;
       this.next("arrive", L.warning);
-      this.audio.fx(this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
+      this.audio.fx(this.level === 3 ? "anvil" : this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
       this.bx = 0;
       this.bz = -8;
-    } else if (this.phase === "lost" && this.level === 2) {
+    } else if (this.phase === "lost" && this.level >= 2) {
       const url = new URL(location.href);
       url.searchParams.set("level", "1");
       url.searchParams.set("verse", "salmo");
@@ -599,7 +623,10 @@ export class Game {
     this.strikeTarget = false;
     if (this.phase === "hunt") {
       const close = boxX
-        .map((x, i) => ({ i, d: Math.hypot(x - this.x, this.z - boxZ[this.round]) }))
+        .map((x, i) => ({
+          i,
+          d: Math.hypot(x - this.x, this.z - boxZ[this.round]),
+        }))
         .sort((a, b) => a.d - b.d)[0];
       // Only a picture tap or a number key can select a distant crate.
       // Space and held attacks must never turn into an answer by proximity.
@@ -684,7 +711,8 @@ export class Game {
         this.counter = 0;
         const damage = Math.min(
           this.dragon,
-          ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) * (this.level === 2 ? 0.86 : 1),
+          ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
+            (this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal("hit", Math.ceil(damage));
@@ -825,14 +853,16 @@ export class Game {
     this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
     this.pattern =
-      this.level === 2
-        ? [
-            ...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]),
-            ...(this.cycle > 1 ? [this.cycle % 2 ? ("bite" as const) : ("tail" as const)] : []),
-            "bomb",
-            "rest",
-          ]
-        : [...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]), "bomb", "rest"];
+      this.level === 3
+        ? [...mix<Attack>(["fire", "bite", "tail"]), "bomb", "rest"]
+        : this.level === 2
+          ? [
+              ...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]),
+              ...(this.cycle > 1 ? [this.cycle % 2 ? ("bite" as const) : ("tail" as const)] : []),
+              "bomb",
+              "rest",
+            ]
+          : [...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]), "bomb", "rest"];
     this.telegraph();
   }
   private telegraph() {
@@ -841,8 +871,21 @@ export class Game {
     this.openingHits = 0;
     this.beat = 0;
     this.warn =
-      this.level === 2 ? (this.attack === "bomb" ? 1.83 : 1.48) : this.attack === "bomb" ? 1.95 : 1.65;
-    this.duration = this.attack === "rest" ? 3.87 : this.warn + 0.88;
+      this.level === 3
+        ? this.attack === "bomb"
+          ? 1.79
+          : this.attack === "fire"
+            ? 1.65
+            : 1.41
+        : this.level === 2
+          ? this.attack === "bomb"
+            ? 1.83
+            : 1.48
+          : this.attack === "bomb"
+            ? 1.95
+            : 1.65;
+    this.duration =
+      this.attack === "rest" ? (this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
     this.aimX = this.x;
     this.aimZ = this.z;
     if (this.attack === "rest") {
@@ -852,13 +895,17 @@ export class Game {
     this.counter = 0;
     this.cue(commands[this.attack]);
     this.audio.fx(
-      this.level === 2 && this.attack === "fire"
-        ? "wave"
-        : this.attack === "fire"
-          ? "fire"
-          : this.attack === "bomb"
-            ? "thunder"
-            : "swoop",
+      this.level === 3
+        ? this.attack === "fire"
+          ? "creak"
+          : "thud"
+        : this.level === 2 && this.attack === "fire"
+          ? "wave"
+          : this.attack === "fire"
+            ? "fire"
+            : this.attack === "bomb"
+              ? "thunder"
+              : "swoop",
       0.53,
       -3,
     );
@@ -872,13 +919,17 @@ export class Game {
       (this.move === "duck" && this.attack === "bite");
     const safe = this.attack === "bomb" ? d > 1.58 : this.attack === "fire" ? d > 1.18 : near > 4.74;
     this.audio.fx(
-      this.level === 2 && (this.attack === "bomb" || this.attack === "fire")
-        ? "wave"
-        : this.attack === "bomb"
+      this.level === 3
+        ? this.attack === "bomb"
           ? "boombig"
-          : this.attack === "fire"
-            ? "boom"
-            : "swish",
+          : "punch"
+        : this.level === 2 && (this.attack === "bomb" || this.attack === "fire")
+          ? "wave"
+          : this.attack === "bomb"
+            ? "boombig"
+            : this.attack === "fire"
+              ? "boom"
+              : "swish",
       1,
       -3,
     );
@@ -895,7 +946,12 @@ export class Game {
       this.blocks--;
       this.parry = 0.28;
       this.signal("block");
-      this.counter = 1.22;
+      const reflect = this.level === 3 && this.attack === "fire";
+      this.counter = reflect ? 1.6 : 1.22;
+      if (reflect) {
+        this.audio.fx("anvil", 0.85, -3);
+        this.audio.fx("thud", 1, -5, 0.36);
+      }
       this.duration = Math.max(this.duration, this.beat + this.counter);
       this.cue(L.hit);
       if (this.time - this.blockStart < 1.55) this.audio.fx("metal", 0.69, 4);
@@ -1103,12 +1159,12 @@ export class Game {
       case "pull":
         this.z = 17 - 4.52 * this.portal ** 1.6;
         if (this.age > 1.54) {
-          if (this.level === 2) {
+          if (this.level >= 2) {
             this.round = 1;
-            this.vault = new Harbor(Math.random() < 0.5);
+            this.vault = new Harbor(Math.random() < 0.5, this.level === 3);
             this.next("vault", P.chest);
             this.audio.fx("bird", 0.8);
-            this.audio.fx("wave", 0.57);
+            this.audio.fx(this.level === 3 ? "wind" : "wave", 0.57);
             this.flash = 0.2;
             break;
           }
@@ -1135,6 +1191,24 @@ export class Game {
         this.bz += clamp(targetZ - this.bz, -dt * 2, dt * 2);
         const before = this.beat;
         this.beat += dt;
+        // A returned stone can crack the shell. The sword or staff must
+        // still stun the guardian before the scripture can finish the fight.
+        if (
+          this.level === 3 &&
+          this.attack === "fire" &&
+          this.duration > this.warn + 1.4 &&
+          before < this.warn + 0.36 &&
+          this.beat >= this.warn + 0.36
+        ) {
+          this.impact(this.bx, this.bz, 0xffdc65, false, 1.96);
+          this.recoil = 0.27;
+          if (this.dragon > 1) {
+            const chips = Math.min(this.dragon - 1, 6);
+            this.dragon -= chips;
+            this.signal("hit", Math.ceil(chips));
+          }
+          this.changed++;
+        }
         if (this.attack !== "rest" && before < this.warn && this.beat >= this.warn) this.damage();
         if (this.beat > this.duration) {
           // A block, leap, duck or dodge in this sequence exposes the chest.

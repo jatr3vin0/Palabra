@@ -1,3 +1,5 @@
+import { directions } from "./seal";
+import { canyonPlan, reflect, rollStone, steppingWord, stoneHint, sunLines as S } from "./canyon";
 import { Vault, tile } from "./vault";
 import type { Game } from "./game";
 import { crossing as L } from "../spoken";
@@ -187,19 +189,35 @@ export function bellWords(p: Lesson) {
 }
 
 export class Harbor extends Vault {
-  device: "bells" | "water" | null = null;
+  stone: number;
+  device: "bells" | "water" | "stone" | "steps" | null = null;
   sequence = mix([0, 1, 2]);
   notes = 0;
   hinted = -1;
   pieces: number[];
   reveal = 0;
   change = 0;
-  constructor(flip = false) {
-    super(1, false, flip, portPlan());
+  constructor(
+    flip = false,
+    readonly canyon = false,
+  ) {
+    super(1, false, flip, canyon ? canyonPlan() : portPlan());
+    this.stone = flip ? reflect(0) : 0;
     this.pieces = layouts[+flip].map((m, i) => {
       for (let t = 0; t < 1 + (i % 3); t++) m = turnPipe(m);
       return m;
     });
+  }
+  get shortcut() {
+    return this.canyon && this.marks.some((m) => m.kind === "C" && m.z === 16 * tile && m.done);
+  }
+  locationName(k: string) {
+    if (this.canyon) {
+      if (k === "A") return S.tower;
+      if (k === "Q") return S.crystal;
+      if (k === "I") return S.bridge;
+    }
+    return landmark(k);
   }
   get stage() {
     return this.count;
@@ -212,9 +230,11 @@ export class Harbor extends Vault {
     const options = this.secrets
       .filter((m) => this.path(m).length)
       .sort((a, b) => this.path(a).length - this.path(b).length);
-    const nearby = options[0] ?? this.marks
-      .filter(m => "HV".includes(m.kind) && !m.done && this.found.has(m.index) && this.reachable(m.index))
-      .sort((a,b) => this.path(a).length - this.path(b).length)[0];
+    const nearby =
+      options[0] ??
+      this.marks
+        .filter((m) => "HV".includes(m.kind) && !m.done && this.found.has(m.index) && this.reachable(m.index))
+        .sort((a, b) => this.path(a).length - this.path(b).length)[0];
     return nearby ? [...this.destinations, nearby] : this.destinations;
   }
   private district = -1;
@@ -230,11 +250,12 @@ export class Harbor extends Vault {
     }
     return this.connected.has(index);
   }
-  private bend?: { from: number; end: number; point: {x: number; z: number} };
+  private bend?: { from: number; end: number; point: { x: number; z: number } };
   // Recalculate only on entering a different tile or changing destinations.
-  bearing(goal: {x: number; z: number}) {
+  bearing(goal: { x: number; z: number }) {
     if (this.target.length) return this.target[0];
-    const from = this.index(this.x, this.z), end = this.index(goal.x, goal.z);
+    const from = this.index(this.x, this.z),
+      end = this.index(goal.x, goal.z);
     if (this.bend?.from !== from || this.bend.end !== end) {
       this.bend = { from, end, point: this.path(goal)[1] ?? goal };
     }
@@ -253,18 +274,18 @@ export class Harbor extends Vault {
     return itinerary[this.stage] ?? "D";
   }
   get goal() {
-    return this.close ? this.requestHere : landmark(this.objective);
+    return this.close ? this.requestHere : this.locationName(this.objective);
   }
   private get requestHere() {
     const k = this.close?.kind;
-    return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : landmark(this.objective);
+    return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : this.locationName(this.objective);
   }
   get request() {
     if (this.foe) return super.request;
     if (this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
     if (this.close) return this.requestHere;
     if (this.target.length) return this.stage === 3 ? H.cross : L.follow;
-    return landmark(this.objective);
+    return this.locationName(this.objective);
   }
   highlight(k: string) {
     return k === this.objective;
@@ -272,6 +293,7 @@ export class Harbor extends Vault {
   floor(x: number, z: number) {
     if (!super.floor(x, z)) return false;
     const k = this.map[Math.round(z / tile)][Math.round(x / tile)];
+    if (k === ":") return this.shortcut;
     return this.stage >= (spans[k] ?? 0);
   }
   get close() {
@@ -292,7 +314,18 @@ export class Harbor extends Vault {
   }
   act(g: Game) {
     const m = this.close;
-    if (this.foe || !m || m.kind !== this.objective || m.kind === "D") return super.act(g);
+    if (this.foe || !m || m.kind !== this.objective || m.kind === "D") {
+      const closed = this.canyon && m?.kind === "C" && !this.shortcut;
+      super.act(g);
+      if (closed && this.shortcut) {
+        this.bend = undefined;
+        this.district = -1;
+        this.cooldown = 2.2;
+        g.cue(S.pass);
+        g.audio.fx("gate");
+      }
+      return;
+    }
     if (this.cooldown > 0 || this.reveal) return;
     this.target = [];
     this.picked = undefined;
@@ -301,7 +334,7 @@ export class Harbor extends Vault {
   }
   accept(g: Game) {
     if (this.stage === 5 || this.stage === 8) {
-      this.device = this.stage === 5 ? "bells" : "water";
+      this.device = this.canyon ? (this.stage === 5 ? "stone" : "steps") : this.stage === 5 ? "bells" : "water";
       this.hinted = -1;
       g.beginDevice();
       this.replay(g);
@@ -322,24 +355,87 @@ export class Harbor extends Vault {
     this.carrying = [2, 5, 8].includes(this.stage);
     this.delivered = this.earned = this.hasKey;
     this.cooldown = 0.56;
-    g.burst = { x: m.x, y: 1.4, z: m.z, color: 0xffc956, wood: isChest(m.kind) };
+    g.burst = {
+      x: m.x,
+      y: 1.4,
+      z: m.z,
+      color: 0xffc956,
+      wood: isChest(m.kind),
+    };
     const reveal = [3, 6, 9].includes(this.stage);
     if (reveal) {
       this.reveal = 2.48;
       this.cooldown = this.reveal;
       g.audio.fx("gate", 0.78, -3);
-      g.audio.fx(this.stage === 9 ? "wave" : "bell", 0.72, 2, 0.48);
+      g.audio.fx(this.canyon ? "anvil" : this.stage === 9 ? "wave" : "bell", 0.72, 2, 0.48);
     } else g.audio.fx("sparkle");
-    g.cue(reveal ? (this.stage === 9 ? H.rise : L.victory) : this.hasKey ? P.earned : L.nice);
+    g.cue(
+      reveal ? (this.canyon ? S.open : this.stage === 9 ? H.rise : L.victory) : this.hasKey ? P.earned : L.nice,
+    );
     g.changed++;
   }
   replay(g: Game) {
-    if (this.device === "bells") {
+    if (this.device === "stone") g.audio.say(S.roll);
+    else if (this.device === "steps") g.audio.say(S.listen, false, this.stepBoard(g).word.es);
+    else if (this.device === "bells") {
       const notes = bellWords(g.pack);
       g.audio.say(L.listen, false, ...this.sequence.slice(this.notes).map((i) => notes[i].es));
     } else g.audio.say(turnInstruction[0], false, turnInstruction[1], turnInstruction[2]);
     g.listening = !!g.audio.busy;
     g.changed++;
+  }
+  stepBoard(g: Game) {
+    return steppingWord(g.pack, this.sequence[this.notes]);
+  }
+  get advice() {
+    if (this.device === "stone") return stoneHint(this.stone, this.flip);
+    if (this.device === "bells") return this.sequence[this.notes];
+    return this.nextTurn;
+  }
+  private sunMove(g: Game, n: number | "hint") {
+    const rolling = this.device === "stone";
+    if (n === "hint") {
+      const b = rolling ? null : this.stepBoard(g);
+      this.hinted = b ? b.choices.indexOf(b.word) : this.advice;
+      g.audio.say("pista", false, b ? b.word.es : directions[this.hinted]);
+      g.listening = !!g.audio.busy;
+      g.changed++;
+      return;
+    }
+    if (!Number.isInteger(n) || n < 0 || n >= (rolling ? 4 : 3) || (!rolling && g.listening)) return;
+    g.changed++;
+    if (rolling) {
+      const next = rollStone(this.stone, n, this.flip);
+      if (next === this.stone) {
+        g.audio.fx("lock");
+        return;
+      }
+      this.stone = next;
+      this.hinted = -1;
+      g.audio.fx("thud", 0.86, -6);
+      g.lock = 0.34;
+      if (next !== 12) return;
+    } else {
+      const b = this.stepBoard(g),
+        ok = b.choices[n] === b.word;
+      grade(b.word, ok, ok && this.hinted >= 0);
+      this.hinted = -1;
+      g.audio.fx(ok ? "sparkle" : "wrong");
+      g.lock = ok ? 0.56 : 1.1;
+      if (!ok) {
+        g.audio.say(b.word.es);
+        g.listening = !!g.audio.busy;
+        return;
+      }
+      if (++this.notes < 3) {
+        g.audio.say(S.stone, false, this.stepBoard(g).word.es);
+        g.listening = !!g.audio.busy;
+        return;
+      }
+    }
+    this.device = null;
+    g.endDevice();
+    this.completeStep(g);
   }
   get nextTurn() {
     const goal = layouts[+this.flip];
@@ -353,6 +449,7 @@ export class Harbor extends Vault {
       this.replay(g);
       return;
     }
+    if (this.canyon) return this.sunMove(g, n);
     if (n === "hint") {
       this.hinted = bell ? this.sequence[this.notes] : this.nextTurn;
       g.audio.say("pista", false, bell ? bellWords(g.pack)[this.hinted].es : H.turn);
@@ -400,8 +497,9 @@ export class Harbor extends Vault {
   }
   get respawn() {
     if (this.stage < 3) return super.respawn;
-    const landing = this.marks.find(m => m.kind === (this.stage >= 9 ? "I" : this.stage >= 6 ? "Q" : "A"))!;
-    const west = landing.kind === "Q", sign = this.flip ? -1 : 1;
+    const landing = this.marks.find((m) => m.kind === (this.stage >= 9 ? "I" : this.stage >= 6 ? "Q" : "A"))!;
+    const west = landing.kind === "Q",
+      sign = (this.flip ? -1 : 1) * (this.canyon ? -1 : 1);
     return {
       x: landing.x - (west ? sign * 1.84 : 0),
       z: landing.z - (west ? 0 : 1.84),

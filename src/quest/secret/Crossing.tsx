@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { breakable, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
-import { previewBookmark } from "./bookmark";
+import { sunLines, wall } from "./canyon";
+import { chapterOf, previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
-import { Harbor, bellWords, flow, landmark, turnInstruction } from "./port";
+import { Harbor, bellWords, flow, turnInstruction } from "./port";
 import { lesson } from "./lesson";
 import { load, type Outfit } from "./load";
 import { sceneFor } from "./scene";
@@ -95,6 +96,10 @@ export function setup(
     if (k === "Space" || k.startsWith("Arrow")) e.preventDefault();
     if (e.repeat) return;
     if (g.harbor?.device && k !== "Escape" && k !== "KeyP") {
+      if (g.harbor.device === "stone") {
+        const d = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].indexOf(k);
+        if (d >= 0) g.harbor.operate(g, d);
+      }
       if (k === "KeyH") g.harbor.operate(g, "hint");
       if (k === "KeyR") g.harbor.operate(g, "replay");
       if (/^Digit[1-9]$/.test(k)) g.harbor.operate(g, Number(k[5]) - 1);
@@ -272,7 +277,12 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                         ? "#fb6834"
                         : "#ffcf5b";
             return (
-              <g key={m.index} opacity={v instanceof Harbor && !v.reachable(m.index) ? 0.32 : 1} data-mark={k} transform={`translate(${x} ${z})`}>
+              <g
+                key={m.index}
+                opacity={v instanceof Harbor && !v.reachable(m.index) ? 0.32 : 1}
+                data-mark={k}
+                transform={`translate(${x} ${z})`}
+              >
                 {v.highlight(k) &&
                   k !== "T" &&
                   (k === "R" || k === "K" ? (
@@ -349,7 +359,9 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             const k = v instanceof Harbor && breakable(item) ? "C" : item.kind;
             const name =
               v instanceof Harbor
-                ? breakable(item) ? L.break : landmark(k)
+                ? breakable(item)
+                  ? L.break
+                  : v.locationName(k)
                 : k === "K"
                   ? L.keyBlue
                   : k === "R"
@@ -393,7 +405,90 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
     </div>
   );
 }
+function SunPuzzle({ g, pause }: { g: Game; pause: () => void }) {
+  const v = g.harbor!,
+    rolling = v.device === "stone";
+  const b = rolling ? null : v.stepBoard(g);
+  return (
+    <section className="sw-device sw-sun" data-device={v.device}>
+      <button className="sw-round sw-pause" aria-label={L.pause} onClick={pause}>
+        <Icon name="pause" />
+      </button>
+      <div className="sw-instruction">
+        <button className="sw-chime" onClick={() => v.operate(g, "replay")}>
+          <Icon name="voice" />
+          {rolling ? sunLines.roll : sunLines.listen}
+        </button>
+        {b && (
+          <>
+            <strong className="sw-sun-word">{b.word.es}</strong>
+            <div className="sw-sun-trail">
+              {v.sequence.map((n, i) => (
+                <i key={n} data-active={i < v.notes || undefined}>
+                  <Icon name={i < v.notes ? "check" : "diamond"} />
+                </i>
+              ))}
+            </div>
+          </>
+        )}
+        <button className="sw-chime sw-lake-help" onClick={() => v.operate(g, "hint")}>
+          <Icon name="bulb" />
+          {sealLines.hint}
+        </button>
+      </div>
+      {b ? (
+        <div className="sw-steps">
+          {b.choices.map((w, i) => (
+            <button
+              key={w.id}
+              aria-label={w.es}
+              data-hint={v.hinted === i || undefined}
+              disabled={g.listening || g.lock > 0}
+              onClick={() => v.operate(g, i)}
+            >
+              <i
+                style={{
+                  backgroundImage: String(picStyle(w.emoji, 96).backgroundImage),
+                }}
+              />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="sw-rock-case">
+          <div className="sw-rock-grid">
+            {Array.from({ length: 25 }, (_, i) => (
+              <i key={i} data-wall={wall(i, v.flip) || undefined} data-sun={i === 12 || undefined} />
+            ))}
+            <div
+              className="sw-rolling"
+              style={{
+                transform: "translate(" + 100 * (v.stone % 5) + "%," + 100 * Math.floor(v.stone / 5) + "%)",
+              }}
+            />
+          </div>
+          <div className="sw-rock-controls">
+            {directions.map((dir, i) => (
+              <button
+                className="sw-round"
+                key={dir}
+                aria-label={dir}
+                data-hint={v.hinted === i || undefined}
+                onClick={() => v.operate(g, i)}
+              >
+                <span style={{ transform: "rotate(" + 90 * i + "deg)" }}>
+                  <Icon name="jump" />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 function Device({ g, pause }: { g: Game; pause: () => void }) {
+  if (g.harbor?.canyon) return <SunPuzzle g={g} pause={pause} />;
   const v = g.harbor!,
     bells = v.device === "bells",
     words = bellWords(g.pack),
@@ -462,7 +557,11 @@ function Device({ g, pause }: { g: Game; pause: () => void }) {
                   <circle cx="50" cy="62" r="34" fill="#fff4c9" strokeWidth="4" />
                 </g>
               </svg>
-              <i style={{ backgroundImage: String(picStyle(w.emoji, 96).backgroundImage) }} />
+              <i
+                style={{
+                  backgroundImage: String(picStyle(w.emoji, 96).backgroundImage),
+                }}
+              />
             </button>
           ))}
         </div>
@@ -534,7 +633,11 @@ function SealPanel({ g, pause }: { g: Game; pause: () => void }) {
                 className="sw-push"
                 onPointerDown={(e) => {
                   if (g.suspended || touch.current) return;
-                  touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+                  touch.current = {
+                    id: e.pointerId,
+                    x: e.clientX,
+                    y: e.clientY,
+                  };
                   e.currentTarget.setPointerCapture(e.pointerId);
                 }}
                 onLostPointerCapture={() => {
@@ -651,7 +754,7 @@ export default function Crossing() {
     void Promise.resolve()
       .then(async () => {
         if (!active) return;
-        const level = params.get("level") === "2" ? 2 : 1;
+        const level = chapterOf(params);
         const boy = params.get("hero"),
           tier = params.get("gear");
         const outfit: Outfit = {
@@ -667,7 +770,11 @@ export default function Crossing() {
             },
             level,
           ),
-          lesson(params.get("verse") ?? (level === 2 ? "mateo" : null), session.saved?.lesson, level),
+          lesson(
+            params.get("verse") ?? (level === 2 ? "mateo" : level === 3 ? "salmo" : null),
+            session.saved?.lesson,
+            level,
+          ),
         ]);
         if (!active) return;
         const game = new Game(pack, outfit);
@@ -719,7 +826,9 @@ export default function Crossing() {
       <span
         aria-hidden="true"
         className="sw-show"
-        style={{ backgroundImage: picStyle(promptWord.emoji, 128).backgroundImage as string }}
+        style={{
+          backgroundImage: picStyle(promptWord.emoji, 128).backgroundImage as string,
+        }}
       />
     ) : null;
   function start(e: PointerEvent, kind = "field") {
@@ -804,7 +913,12 @@ export default function Crossing() {
       update();
     }
   }
-  const handlers = { onPointerMove: drag, onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end };
+  const handlers = {
+    onPointerMove: drag,
+    onPointerUp: end,
+    onPointerCancel: end,
+    onLostPointerCapture: end,
+  };
   const play = () => {
     if (g?.phase === "portal") resume.current = undefined;
     g?.start();
@@ -1085,7 +1199,8 @@ export default function Crossing() {
                   {p === "hunt" && g.miss < 0 && !lessonPic && (g.tapPhase || g.text === L.break) && (
                     <Icon name="touch" />
                   )}
-                  {g.delivery || (!g.harbor && g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close)) ? (
+                  {g.delivery ||
+                  (!g.harbor && g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close)) ? (
                     <>
                       <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
                       {g.delivery && <Icon name="deliver" />}
@@ -1114,7 +1229,13 @@ export default function Crossing() {
                     <button
                       key={w.id}
                       aria-label={w.es}
-                      onClick={() => g.route({ x: boxX[i], z: boxZ[g.round] + 1.24, box: i })}
+                      onClick={() =>
+                        g.route({
+                          x: boxX[i],
+                          z: boxZ[g.round] + 1.24,
+                          box: i,
+                        })
+                      }
                     >
                       {i + 1}
                     </button>
@@ -1315,7 +1436,11 @@ export default function Crossing() {
                         update();
                       }}
                     >
-                      <span style={{ backgroundImage: picStyle(w.emoji, 128).backgroundImage as string }} />
+                      <span
+                        style={{
+                          backgroundImage: picStyle(w.emoji, 128).backgroundImage as string,
+                        }}
+                      />
                       {g.picked >= 0 && (i === g.miss || i === g.picked) && (
                         <Icon name={i === g.miss ? "check" : "close"} />
                       )}
@@ -1367,13 +1492,18 @@ export default function Crossing() {
                   <Icon name={g.paused ? "play" : "again"} />
                   {g.paused ? L.go : L.again}
                 </button>
-                {p === "win" && g.level === 1 && (
+                {p === "win" && g.level < 3 && (
                   <button
                     className="sw-round"
-                    aria-label={L.go + " 2"}
-                    onClick={() => urlPick({ level: "2", verse: "mateo" })}
+                    aria-label={L.go + " " + (g.level + 1)}
+                    onClick={() =>
+                      urlPick({
+                        level: String(g.level + 1),
+                        verse: g.level === 1 ? "mateo" : "salmo",
+                      })
+                    }
                   >
-                    II
+                    {g.level === 1 ? "II" : "III"}
                     <Icon name="play" />
                   </button>
                 )}

@@ -1,3 +1,4 @@
+import { canyonView } from "./canyonView";
 import * as T from "three";
 import type { Game } from "./game";
 import { Batch, painted, pi, tau, rng, glow, clamp } from "./valley";
@@ -248,7 +249,12 @@ function weather(scene: T.Scene) {
   });
   const sky = new T.Mesh(
     new T.SphereGeometry(120, 48, 24),
-    new T.MeshBasicMaterial({ map: skyMap, side: T.BackSide, fog: false, depthWrite: false }),
+    new T.MeshBasicMaterial({
+      map: skyMap,
+      side: T.BackSide,
+      fog: false,
+      depthWrite: false,
+    }),
   );
   sky.renderOrder = -5;
   scene.add(sky);
@@ -672,7 +678,11 @@ function quay(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
     .map(([key, v]) => {
       const mesh = v.mesh(paint);
       town.add(mesh);
-      return { x: ((key % 6) * 4 + 1.5) * tile, z: (Math.floor(key / 6) * 4 + 1.5) * tile, mesh };
+      return {
+        x: ((key % 6) * 4 + 1.5) * tile,
+        z: (Math.floor(key / 6) * 4 + 1.5) * tile,
+        mesh,
+      };
     });
   town.add(b.mesh(paint), floor, mill, bell, fountain, trim);
   scene.add(town);
@@ -742,7 +752,7 @@ function terrace(scene: T.Scene, stone: T.Texture, paint: T.Texture) {
   scene.add(group);
   return { group, drawbridge };
 }
-export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
+function seascape(scene: T.Scene, g: Game) {
   const stone = limestone(),
     paint = villagePaint(),
     sky = weather(scene),
@@ -750,52 +760,13 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
     arena = terrace(scene, stone, paint);
   const water = sky.water.material.uniforms;
   water.shadeMap.value = port.shadows;
-  const group = new T.Group(),
-    model = new Harbor(false);
-  const props = model.marks.map((m) => {
-    if (!isChest(m.kind) && !"CFHVD".includes(m.kind)) return;
-    const obj = token({ ...m, kind: isChest(m.kind) ? "U" : m.kind }, soft);
-    group.add(obj);
-    if (isChest(m.kind) || "HVC".includes(m.kind)) {
-      const dark = new T.Mesh(
-        new T.PlaneGeometry(2.7, 2.12),
-        new T.MeshBasicMaterial({ color: 0x261121, map: soft, transparent: true, depthWrite: false }),
-      );
-      dark.rotation.x = -pi / 2;
-      dark.position.y = 0.018;
-      obj.add(dark);
-    }
-    return obj;
-  });
-  // Compass diamond, gold rim and route studs live in the world.
-  const pointer = new T.Group(),
-    flare = glow(soft, 0xffba31, 2.4);
-  const gem = new T.Mesh(
-    new T.OctahedronGeometry(0.34),
-    new T.MeshStandardMaterial({ color: 0xffac27, emissive: 0xbd5302, metalness: 0.33, roughness: 0.28 }),
-  );
-  gem.scale.y = 1.37;
-  pointer.add(gem, flare);
-  const ring = new T.Mesh(
-    new T.RingGeometry(1.12, 1.24, 40),
-    new T.MeshBasicMaterial({ color: 0xffdb55, side: T.DoubleSide }),
-  );
-  ring.rotation.x = -pi / 2;
-  group.add(pointer, ring);
-  const dots = new T.InstancedMesh(
-    new T.OctahedronGeometry(0.116),
-    new T.MeshBasicMaterial({ color: 0xffdb55 }),
-    30,
-  );
-  dots.frustumCulled = false;
-  group.add(dots);
   const jet = new T.InstancedMesh(
     new T.IcosahedronGeometry(0.15),
     new T.MeshBasicMaterial({ color: 0x95ffff }),
     32,
   );
   jet.frustumCulled = false;
-  scene.add(group, jet);
+  scene.add(jet);
   const p = new T.Matrix4(),
     jaw = new T.Vector3();
   const foam = new T.InstancedMesh(
@@ -806,28 +777,9 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
   foam.frustumCulled = false;
   scene.add(foam);
   let mouth: T.Object3D | undefined;
-  // A thread of gold travels out of a solved chest, turns the corner and
-  // shows the first stretch of the new route without moving the player.
-  let lastHarbor: Harbor | undefined,
-    chapterStep = -1,
-    hintPath: { x: number; z: number }[] = [];
-  const current = new T.InstancedMesh(
-    new T.OctahedronGeometry(0.14),
-    new T.MeshBasicMaterial({ color: 0xffd35b }),
-    28,
-  );
-  current.frustumCulled = false;
-  group.add(current);
-  const lights = Array.from({ length: 5 }, () => {
-    const light = glow(soft, 0xffc748, 1.7, 3.3);
-    group.add(light);
-    return light;
-  });
   return {
     dispose() {
       port.shadows.dispose();
-      current.dispose();
-      dots.dispose();
       jet.dispose();
       foam.dispose();
     },
@@ -836,7 +788,7 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
       scene.fog!.color.setHex(0xc6e0e8);
       (scene.fog as T.FogExp2).density = tier > 2 ? 0.019 : 0.015;
       arena.group.visible = !v;
-      group.visible = !!v;
+
       sky.step(t, c);
       port.step(v, t, tier);
       if (!v) sky.water.position.y = -0.39;
@@ -882,6 +834,91 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game) {
         }
         jet.instanceMatrix.needsUpdate = true;
       }
+    },
+  };
+}
+
+// Shared pickups, heading and navigation marks follow each chapter's actual grid.
+export function harborView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Texture) {
+  const land = g.level === 3 ? canyonView(scene, soft, g, rock) : seascape(scene, g);
+  const p = new T.Matrix4();
+  const group = new T.Group(),
+    model = new Harbor(false, g.level === 3);
+  const props = model.marks.map((m) => {
+    if (!isChest(m.kind) && !"CFHVD".includes(m.kind)) return;
+    const obj = token({ ...m, kind: isChest(m.kind) ? "U" : m.kind }, soft);
+    group.add(obj);
+    if (isChest(m.kind) || "HVC".includes(m.kind)) {
+      const dark = new T.Mesh(
+        new T.PlaneGeometry(2.7, 2.12),
+        new T.MeshBasicMaterial({
+          color: 0x261121,
+          map: soft,
+          transparent: true,
+          depthWrite: false,
+        }),
+      );
+      dark.rotation.x = -pi / 2;
+      dark.position.y = 0.018;
+      obj.add(dark);
+    }
+    return obj;
+  });
+  // Compass diamond, gold rim and route studs live in the world.
+  const pointer = new T.Group(),
+    flare = glow(soft, 0xffba31, 2.4);
+  const gem = new T.Mesh(
+    new T.OctahedronGeometry(0.34),
+    new T.MeshStandardMaterial({
+      color: 0xffac27,
+      emissive: 0xbd5302,
+      metalness: 0.33,
+      roughness: 0.28,
+    }),
+  );
+  gem.scale.y = 1.37;
+  pointer.add(gem, flare);
+  const ring = new T.Mesh(
+    new T.RingGeometry(1.12, 1.24, 40),
+    new T.MeshBasicMaterial({ color: 0xffdb55, side: T.DoubleSide }),
+  );
+  ring.rotation.x = -pi / 2;
+  group.add(pointer, ring);
+  const dots = new T.InstancedMesh(
+    new T.OctahedronGeometry(0.116),
+    new T.MeshBasicMaterial({ color: 0xffdb55 }),
+    30,
+  );
+  dots.frustumCulled = false;
+  group.add(dots);
+  scene.add(group);
+  // A thread of gold travels out of a solved chest, turns the corner and
+  // shows the first stretch of the new route without moving the player.
+  let lastHarbor: Harbor | undefined,
+    chapterStep = -1,
+    hintPath: { x: number; z: number }[] = [];
+  const current = new T.InstancedMesh(
+    new T.OctahedronGeometry(0.14),
+    new T.MeshBasicMaterial({ color: 0xffd35b }),
+    28,
+  );
+  current.frustumCulled = false;
+  group.add(current);
+  const lights = Array.from({ length: 5 }, () => {
+    const light = glow(soft, 0xffc748, 1.7, 3.3);
+    group.add(light);
+    return light;
+  });
+  return {
+    dispose() {
+      current.dispose();
+      dots.dispose();
+      land.dispose();
+    },
+    step(t: number, c: T.Camera, tier: number, body: T.Group) {
+      const v = g.harbor;
+      group.visible = !!v;
+      land.step(t, c, tier, body);
       if (!v) return;
       for (let i = 0; i < props.length; i++) {
         const obj = props[i];
