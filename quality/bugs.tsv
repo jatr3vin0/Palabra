@@ -317,3 +317,9 @@ B468	secret-keep-stride	A long frame at full speed could overshoot a waypoint an
 B469	secret-keep-object	A pot or cart used the same box instruction as a crate	secret-crossing H05	Compare the spoken request with every component source in both orders
 B470	secret-keep-pan	The low pan and its number were cut off on a fully tilted scale	secret-crossing H05	Check the weighing window and inspect both extreme tilts on a phone
 B471	secret-keep-clamor	Rapid counterattacks could shout the same attack prompt on consecutive openings	secret-crossing H05	Check the visible cue, spaced narration and deliberate replay separately
+B472	secret-road-space	Long return walks had no new action or useful piece	secret-crossing H05	Measure both guided layouts and require a pickup and separate use in each hall
+B473	secret-road-tile	A piece fell inside a wall or an occupied stall	secret-crossing H05	Check each cell and reach each stand in both directions
+B474	secret-road-stone	A sliding stone could get stuck after a wrong move	secret-crossing H05	Exhaust each board and solve again from every reachable position
+B475	secret-road-speech	Unloaded lines were silent and walking prompts played repeatedly	secret-crossing H05	Check local takes, automatic call counts and manual replay
+B476	secret-road-action	The guide worked but the normal weapon button disappeared at the vase	secret-crossing H05	Require both action icons and use ordinary touch controls
+B477	secret-road-view	Mirrors shrank to dots and pottery could hide the item	secret-crossing H05	Check chip size beside the camera and inspect the board in both orientations

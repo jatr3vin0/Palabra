@@ -18,7 +18,9 @@ import { Fair } from "./fair";
 import { fairLines } from "./fairLines";
 import { Hollow } from "./hollow";
 import { Harbor } from "./port";
-import { Vault, entrances } from "./vault";
+import {fieldLines} from "./fieldPuzzles";
+import {FieldRoute} from "./field";
+import { Vault, entrances,breakable } from "./vault";
 import { at, camps, startZ, trials, springs, breadth, bridge } from "./path";
 
 export type Phase =
@@ -78,6 +80,14 @@ export class Game {
   reviewed = false;
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
+  }
+  startRoute(){
+    const v=this.vault;
+    if(v&&this.level<10)v.route=new FieldRoute(this.level,v);
+  }
+  get field(){
+    const r=this.vault?.route;
+    return this.phase==="vault" && r?.active && !this.harbor?.device && !this.harbor?.reveal && !this.fair?.trial && !this.fair?.flight && !this.ravine?.trade?r:undefined;
   }
   get castle(){return this.vault instanceof Castle?this.vault:undefined}
   get ravine(){return this.vault instanceof Ravine?this.vault:undefined}
@@ -389,7 +399,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.fair?.trial||this.ravine?.trade)return false;
+    if(this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -429,10 +439,17 @@ export class Game {
   private praises=0;
   private warningCount=0;
   private nextSpokenAttack=0;
+  private readonly travelCalls=new Set<string>();
   isPraise(s:string){return s===L.nice||s===lines.good||s===lines.bravo;}
   private praise(){return [lines.good,lines.bravo,L.nice][Math.floor(this.praises++/3)%3];}
   cue(s: string, deep = false, next = "") {
     let silent=!s;
+    // Footprints and the carried piece stay visible after a fight. Avoid
+    // narrating every return to the same guidance. Repeat is always manual.
+    if(this.phase==="vault"&&!next&&(s===L.follow||s===fieldLines.jar||s===fieldLines.box)){
+      silent=this.travelCalls.has(s);
+      this.travelCalls.add(s);
+    }
     // A shield, jump or dodge can be urgent. Attack windows already have
     // light, motion and an on-screen cue. Replay remains unconditional.
     if(this.ravine && s===L.hit){
@@ -632,6 +649,7 @@ export class Game {
     if (this.phase === "gate") return "play";
     const v = this.vault;
     if (v && !v.foe) {
+      if(this.field)return this.field.packed&&this.field.near?"deliver":"blade";
       const k = v.close?.kind;
       if(this.ravine&&!v.foe&&k&&"mpechnwdayr".includes(k))return "talk";
       if(k&&this.fair)return this.fair.icon(k);
@@ -662,6 +680,7 @@ export class Game {
   }
   private slashBox = -1;
   strike() {
+    if(this.field?.open)return;
     if(this.fair?.trial){this.fair.trial.flee(this);return}
     if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
     if (this.vault?.asleep && this.vault.asleep > 0) return;
@@ -725,7 +744,15 @@ export class Game {
   }
   private connect() {
     if (this.vault) {
-      this.vault.act(this);
+      const r=this.field;
+      if(!r||this.vault.foe)this.vault.act(this);
+      else if(r.near)r.use(this);
+      else {
+        // A swing in empty space never walks for you. Side loot remains
+        // available while carrying a piece, even beside another objective.
+        const m=this.vault.close;
+        if(breakable(m)||m?.kind==="C"||m?.kind==="Z"||m?.kind==="J")this.vault.act(this);
+      }
       return;
     }
     if (this.phase === "hunt") {
@@ -1204,6 +1231,7 @@ export class Game {
     if (this.phase === "trail") {
       if (this.visited < this.round && this.z <= entrances[this.round - 1] + 0.12) {
         this.vault = new Vault(this.round, Math.random() < 0.5, Math.random() < 0.5);
+        this.startRoute();
         this.tilt = this.look = 0;
         this.dx = this.dz = 0;
         this.next("vault", this.vault.goal);
@@ -1244,7 +1272,10 @@ export class Game {
     if (this.phase === "gate" && this.z < -10.52 && Math.abs(this.x) < 2.6) this.enterDoor();
   }
   tick(dt: number) {
-    if (this.suspended) return;
+    if (this.suspended||this.field?.open) return;
+    const route=this.vault?.route;
+    if(route?.pickup)route.pickup=Math.max(0,route.pickup-dt);
+    if(route?.reveal)route.reveal=Math.max(0,route.reveal-dt);
     if (this.freeze > 0) {
       this.freeze -= dt;
       return;
@@ -1315,6 +1346,7 @@ export class Game {
             const world = this.level===10?new Castle(Math.random()<.5,this.pack):this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
             if(world instanceof Harbor && world.tower)world.startClock();
             this.vault = world;
+            this.startRoute();
             this.next("vault", this.level===10?K.lost:this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
             this.audio.fx(this.level>=9?"thunder":"bird", 0.8);
             this.audio.fx(this.level >= 3 ? "wind" : "wave", 0.57);

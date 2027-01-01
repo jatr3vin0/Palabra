@@ -389,23 +389,7 @@ export function valley(scene: T.Group, art: Art, soft: T.Texture) {
     }
   }
   const fire: T.Sprite[] = [];
-  const flame = painted(96, (c, n) => {
-    const g = c.createLinearGradient(0, 0, 0, n);
-    g.addColorStop(0, "#ff410055");
-    g.addColorStop(0.45, "#ff8200");
-    g.addColorStop(0.86, "#fff5a2");
-    g.addColorStop(1, "#ffffca");
-    c.fillStyle = g;
-    c.beginPath();
-    c.moveTo(47, 95);
-    c.bezierCurveTo(3, 95, 24, 46, 11, 35);
-    c.lineTo(34, 54);
-    c.bezierCurveTo(19, 29, 62, 21, 49, 0);
-    c.bezierCurveTo(84, 16, 46, 44, 68, 53);
-    c.lineTo(83, 34);
-    c.bezierCurveTo(78, 57, 108, 87, 47, 95);
-    c.fill();
-  });
+  const flame = flameTexture();
   for (const [x, z] of lamps) {
     stone.post(x, 0.45, z, 0.26, 0.47, 0.89, 0xc8bda1, 8);
     trim.post(x, 1.03, z, 0.117, 0.16, 0.62, 0x744735);
@@ -479,4 +463,24 @@ export function valley(scene: T.Group, art: Art, soft: T.Texture) {
 }
 export function width(z: number) {
   return 4.9 - 1.56 * Math.exp(-((z - 3.4) ** 2) / 4) - 2.95 * Math.exp(-((z - 13.5) ** 2) / 6);
+}
+
+export function flameTexture() {
+  return painted(96, (c, n) => {
+    const g = c.createLinearGradient(0, 0, 0, n);
+    g.addColorStop(0, "#ff410055");
+    g.addColorStop(0.45, "#ff8200");
+    g.addColorStop(0.86, "#fff5a2");
+    g.addColorStop(1, "#ffffca");
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(47, 95);
+    c.bezierCurveTo(3, 95, 24, 46, 11, 35);
+    c.lineTo(34, 54);
+    c.bezierCurveTo(19, 29, 62, 21, 49, 0);
+    c.bezierCurveTo(84, 16, 46, 44, 68, 53);
+    c.lineTo(83, 34);
+    c.bezierCurveTo(78, 57, 108, 87, 47, 95);
+    c.fill();
+  });
 }

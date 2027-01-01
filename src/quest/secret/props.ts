@@ -299,7 +299,7 @@ export function effects(scene: T.Scene, soft: T.Texture) {
         vel.set([Math.sin(a) * r, Math.random() * 5 + 1, Math.cos(a) * r], i);
       }
     },
-    step(dt: number) {
+    step(dt: number, eye: T.Vector3) {
       life -= dt;
       dots.visible = life > 0;
       if (life <= 0) {
@@ -313,7 +313,10 @@ export function effects(scene: T.Scene, soft: T.Texture) {
         if (i < 36 && debris.visible) {
           dummy.position.fromArray(points, i);
           dummy.rotation.set(life * 11 + i, i * 5, life * 9);
-          dummy.scale.setScalar(Math.min(1, life * 3));
+          // Limit each chip's apparent size even when it flies straight
+          // back at the player. Keep the prize visible through the spray.
+          const distance = dummy.position.distanceTo(eye);
+          dummy.scale.setScalar(Math.max(0, Math.min(.63, (distance - .44) * .32, life * 2)));
           dummy.updateMatrix();
           debris.setMatrixAt(i / 3, dummy.matrix);
         }

@@ -279,3 +279,28 @@ Listen at an arch and touch the actual object. The bulb offers a hint. Try the w
 After the ninth medal, enter Doubting Castle. Direct local preview `?secreto=1&level=10&verse=salmo&gear=7&hero=boy`. Switch to `gear=0&hero=girl` for the staff. Each pilot has a separate bookmark. H guides, 1–3 touch an object, V uses a word, G guards, and Y or N accepts or declines a trade. On the return, 1 chooses Cristiana and 2 chooses Gran Corazón. Tap the companion portrait to call in help. On the large map, the bulb leads to a lantern. Eight walls and five shortcuts reward exploring away from the guide. See [the castle plan, adaptation and audits](SECRET-WORLD-LEVEL-10.md). The tenth medal ends this preview.
 
 For a fresh castle run, check the vase and crate in the first cell. Look for gold diamonds on the map. Tap Pista for one step of the current mechanism. Three pieces of scrap can drop a bridge or interrupt an enemy. A saved run from the first preview retains the original hall layout. The valley and castle now keep routine walking quiet.
+
+## Pieces carried between rooms · levels 1–9
+
+On a fresh run, look for the gold diamond over a blue vase or a reinforced crate. Break it with the weapon. The icon turns turquoise and the diamond moves to the place that needs that piece. You can walk there, touch the object in the scene or use the icon next to the map. At close range, tap the glowing action button. H guides on a keyboard. Inside a mechanism H asks for a hint and the number keys turn the pieces.
+
+| Chapter | Uses along the main route |
+| --- | --- |
+| 1 | Melt ice in the keep. Repair linked valves and put out a fire on the way back through the flooded hall. Aim a beam in the gallery. |
+| 2 | Melt ice, repair the valves |
+| 3 | Douse the brazier, redirect light |
+| 4 | Redirect light, slide the stone |
+| 5 | Slide the stone, melt ice, repair the valves |
+| 6 | Repair the valves, douse the brazier, slide the stone |
+| 7 | Light the lamp with a prism, melt ice |
+| 8 | Douse the brazier, light the lamp |
+| 9 | Ten crossings using all five tools along the original fifteen stretches |
+| 10 | Keeps the castle’s six salvage puzzles and shortcuts |
+
+A mirror turns the ray through a right angle. Each valve moves its neighbor in the other direction. The stone slides until it hits a post, the edge or the star. Pista marks one move from the current position. The flame and water work directly in the scene. Clearing a site gives one automatic block. A shield in the progress bar means it is ready. Taking another piece cannot stack extra blocks. Puzzle hints never award vocabulary credit.
+
+An in-progress bookmark from before this change keeps its existing dungeon. A new dungeon uses the updated route. The piece, board position and block are saved on each change. Previously saved word progress is independent.
+
+### Keeping the route busy
+
+Use `scripts/secret/fieldTest.ts` through `secret-crossing`. It follows the main objective with the staff on both layouts. It counts time moving between interactions, excluding fights, traps and boards. This measures pacing on a guided route. Detours are unlimited. The test checks all three halls of chapter one independently. It rejects a stretch reaching 12 seconds, an inaccessible or occupied site, a missing action, an unsolvable board, lost progress or a shortened ninth road. The phone check in H05 covers manual movement and how clearly the pieces read.

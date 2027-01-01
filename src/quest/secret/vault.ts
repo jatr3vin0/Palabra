@@ -84,6 +84,9 @@ const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 export const heading = (a: Point, b: Point) => Math.atan2(a.x - b.x, a.z - b.z);
 const wrap = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
 export class Vault {
+  route?:import("./field").FieldRoute;
+  private stride=0;
+  private nearPiece=false;
   readonly marks: Mark[] = [];
   readonly map: string[];
   readonly width: number;
@@ -490,7 +493,7 @@ export class Vault {
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.consumeGuard() || g.ravine?.absorb() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump")) {
+      if (g.consumeGuard() || g.ravine?.absorb() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump") || this.route?.absorb()) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");
@@ -547,7 +550,7 @@ export class Vault {
         this.yaw = at.yaw;
         g.hp = g.skills.lives + g.bonus;
         g.flash = 0.22;
-        g.cue(this.goal);
+        g.cue(g.field?.cue??this.goal);
         g.changed++;
       }
       return;
@@ -568,8 +571,13 @@ export class Vault {
         break;
       }
       // An entrance heart should never silence the route instruction.
-      if (!this.foe && g.text !== this.request && !(this.clock < 2.6 && breakable(this.close)))
-        g.cue(this.request);
+      const field=g.field&&!g.ravine?.ambush?g.field:undefined;
+      const cue=field?.cue??this.request;
+      const intro=field&&this.clock<2.4&&!field.packed&&g.text&&g.audio.busy;
+      if (!this.foe && !intro && g.text !== cue && (field||!(this.clock < 2.6 && breakable(this.close)))){
+        if(field&&field.announced===cue){g.text=cue;g.changed++}
+        else {if(field)field.announced=cue;g.cue(cue)}
+      }
     }
     const focus = this.foe ?? this.picked;
     let remaining=Infinity;
@@ -620,7 +628,9 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    const d = Math.min(remaining, (dt * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
+    this.stride=this.route&&!this.foe&&!g.guard&&!g.ravine?.ambush&&(f||r||this.target.length)?this.stride+dt:0;
+    const pace=1+Math.min(1,Math.max(0,this.stride-1.1))*(this.target.length?.61:.4);
+    const d = Math.min(remaining, (dt * pace * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a
@@ -630,6 +640,14 @@ export class Vault {
       for (const m of this.marks) {
         if (m.done || !breakable(m) || Math.abs(m.x - x) > 1 || Math.abs(m.z - z) > 1) continue;
         if (Math.hypot(m.x - x, m.z - z) < (m.kind === "H" ? 0.86 : 0.72)) return false;
+      }
+      // A player walking by hand should be able to sidestep a puzzle,
+      // without passing through the centre of its vase or pedestal.
+      const piece=g.field;
+      if(piece&&!this.foe&&!this.target.length){
+        const at=piece.target;
+        const distance=Math.hypot(at.x-x,at.z-z);
+        if(distance<1.15&&distance<dist(at,this))return false;
       }
       if (!focus) return true;
       const position = { x, z },
@@ -641,6 +659,8 @@ export class Vault {
     };
     if (can(this.x + dx, this.z)) this.x += dx;
     if (can(this.x, this.z + dz)) this.z += dz;
+    const near=!!g.field?.near;
+    if(this.nearPiece!==near){this.nearPiece=near;g.changed++}
     g.walk = !!(f || r);
     if (g.walk && g.stepClock <= 0) {
       g.stepClock = 0.34;

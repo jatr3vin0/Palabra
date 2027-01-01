@@ -871,3 +871,7 @@ Fiel's fourth freight delivery now brings the guards to the fair. The choice bet
 ### Secret World · final four chapters
 
 The owner set the campaign at **12 levels**. The [plan for levels 9–12](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) takes a more serious tone for ages 12–18 and adults. The dark road leads to a rematch with Apollyon, followed by Doubting Castle, the Enchanted Ground and the final confrontation at the River of Death before the Celestial City. The local preview now ends at [Doubting Castle](SECRET-WORLD-LEVEL-10.md). Five minutes before the valley is the owner's minimum for a skilled player. Keep the full road and allow unlimited exploration. The [ninth chapter](SECRET-WORLD-LEVEL-9.md) leads to the castle. Wait for instructions before level 11.
+
+### Secret World · bringing pieces between areas
+
+The owner wants an object found in one place to do something useful somewhere else, with little empty walking. [The first nine chapters](SECRET-WORLD.md#pieces-carried-between-rooms--levels-19) now have 30 such crossings. Level 10 keeps its six castle mechanisms. Keep the main path busy in future chapters, preserve free exploration and check the return journey as well as the way in. Keep spoken directions short and let the player replay them. A puzzle hint never gives credit for a Spanish word. The next two chapters are still on hold.

@@ -260,7 +260,7 @@ export class Ravine extends Vault {
     return this.gates[this.count] ?? this.exit;
   }
   get atFire() {
-    return this.count < this.need && reach(this, this.gate) < 10.5 && this.visible(this.gate);
+    return !this.route?.active && this.count < this.need && reach(this, this.gate) < 10.5 && this.visible(this.gate);
   }
   configuration(n:number){return state(n)}
   get puzzle() {

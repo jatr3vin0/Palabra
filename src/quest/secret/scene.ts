@@ -1,4 +1,5 @@
 import * as T from "three";
+import {fieldView} from "./fieldView";
 import { watchSpeed } from "../speed";
 import { Game, boxX, boxZ } from "./game";
 import { Actor, type Art } from "./load";
@@ -109,6 +110,7 @@ export function sceneFor(
     fx = effects(scene, soft);
   close.add(sealGate);
   const chambers = crypt(scene, art, soft, g);
+  const props=fieldView(scene,soft);
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
   const magic=g.level===5||g.level===9?powers(scene,soft):undefined;
@@ -338,6 +340,7 @@ export function sceneFor(
         yaw+=.86*look;cy+=2.17*look;pitch+=.25*look;fov+=9*look
       }
       if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
+      if(g.field?.near&&!v.foe&&!g.aiming&&v.steer<=0)pitch+=g.field.packed&&g.field.kind==="stone"?.29:.105;
       if (v.foe?.kind === "F") pitch -= 0.081;
       if (g.seal) {
         const lock = focusSeal(g.seal.kind === "glass", v.exit.x, h, sealPixels, g.seal.opening);
@@ -704,6 +707,7 @@ export function sceneFor(
     }
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
+    props(g);
     if (world) world.sky.visible = !g.vault;
     scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
@@ -833,7 +837,7 @@ export function sceneFor(
       fx.blast(v.x, v.y, v.z, b.color, b.wood, b.pottery);
       g.burst = undefined;
     }
-    fx.step(dt);
+    fx.step(dt,camera.position);
     canvas.style.filter =
       g.flash > 0 ? "brightness(" + (1 + g.flash * 6) + ")" : g.hurt > 0 && !g.battle ? "sepia(.84) saturate(3)" : "";
   }
@@ -852,6 +856,15 @@ export function sceneFor(
     if (g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      const r=g.field;
+      if(r&&!v.foe){
+        if(r.open)return;
+        const q=r.target;
+        if(ray.ray.distanceToPoint(new T.Vector3(q.x,1,q.z))<1.25&&v.visible(q)){
+          r.guide(g);
+          return;
+        }
+      }
       const gorge=g.ravine;
       if(gorge&&!v.foe){
         if(gorge.trade)return;
@@ -1002,7 +1015,7 @@ export function sceneFor(
       }
     }
     if (!g.ravine?.atFire && !g.ravine?.trade && !g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
-      weapon.draw(view, w / h, dt);
+      if(!g.field?.open)weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {
       const info = view.info.render;

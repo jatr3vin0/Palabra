@@ -3493,6 +3493,8 @@ for(const flip of [true,false]){
  }
  check(spans===4,"four two-tile bridges trade a single chain for a saved shortcut "+flip);
 }
+import {exerciseRoutes} from "./fieldTest";
+exerciseRoutes(pack,check);
 // Drive the real monitor with exact frame gaps, including a short cluster
 // of expensive frames during a scene change. No real clocks or GPU needed.
 import { watchSpeed as monitorDisplay } from "../../src/quest/speed";

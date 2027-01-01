@@ -31,6 +31,7 @@ import { prompts as P, harborLines as H } from "./prompts";
 import { crossing as L } from "../spoken";
 import { fitGame, pointerSpace } from "./viewport";
 import "./Crossing.css";
+import { FieldBoard, Part, Pin } from "./FieldBoard";
 
 const icons = {
   balloon:"M9 18C8 14 4 13 4 8a8 7 0 0 1 16 0c0 5-4 6-5 10ZM12 1Q6 7 12 18Q18 7 12 1M10 21h4",
@@ -118,6 +119,14 @@ export function setup(
     if (e.metaKey || e.altKey || e.ctrlKey) return;
     const k = e.code;
     if (k === "Tab") return;
+    if(g.field&&!g.suspended&&!g.vault?.foe&&k!=="Escape"&&k!=="KeyP"){
+      const r=g.field;
+      if(k==="KeyH"){if(!e.repeat)r.open?r.help(g):r.guide(g);return}
+      if(r.open){
+        if(!e.repeat&&/^Digit[1-6]$/.test(k))r.turn(g,Number(k[5])-1);
+        return;
+      }
+    }
     if(g.ravine&&!g.suspended&&!e.repeat){
       if(g.castle?.reunion&&["Digit1","Digit2"].includes(k)){g.castle.returnWith(g,k==="Digit1"?"r":"a");return}
       if(g.castle?.workshop&&k!=="Escape"&&k!=="KeyP"){
@@ -317,6 +326,7 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
      const box=e.currentTarget.querySelector("svg")!.getBoundingClientRect(),
        px=x0-.5+size*(e.clientX-box.left)/box.width,py=y0-.5+size*(e.clientY-box.top)/box.height;
      const distance=(m:{x:number;z:number})=>Math.hypot(m.x/tile-px,m.z/tile-py);
+     if(g.field&&distance(g.field.target)<1.5){toggle();g.field.guide(g);return}
      const near=marks.filter(m=>!"SGBXT".includes(m.kind)&&distance(m)<1.66).sort((a,b)=>distance(a)-distance(b))[0];
      if(near&&near!==v.gate)choose(near);
      else{toggle();if(near)v.guide(g)}
@@ -327,6 +337,7 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
        (!danger.includes(m.kind)||v.hintTime>0)&&
        g.castle?.isPart(m)?<path key={m.index} transform={"translate("+m.x/tile+" "+m.z/tile+")"} d="M0 -.77L.67 0L0 .77L-.67 0Z" fill="#ffca53" stroke="#71301d" strokeWidth=".12"/>:
        <circle key={m.index} cx={m.x/tile} cy={m.z/tile} r={m===v.gate?.61:.38} fill={host(m)?"#ffbf77":m.kind==="A"||m.kind==="D"?"#fff5ae":danger.includes(m.kind)?"#ff613b":"#67ecbb"}/>)}
+      <Pin r={g.field} night/>
       <path id="night-pin" d="M0 -1.04L.66 .66 0 .35 -.66 .66Z" fill="#fff" stroke="#075879" strokeWidth=".15"/>
     </svg>
     <small><Icon name="diamond"/>{v.secrets}/12 <i/>{v.coins}</small>
@@ -334,6 +345,7 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
    {wide&&g.castle&&<p className="sw-note"><strong>{wards[v.sector]}</strong> · {g.castle.story}</p>}
    {wide&&<div className="sw-routes">
      <button className="sw-round" aria-label={L.leave} onClick={toggle}><Icon name="close"/></button>
+     {g.field&&<button className="sw-round" aria-label={g.field.cue} onClick={()=>{toggle();g.field?.guide(g)}}><Part r={g.field}/></button>}
      {pilgrim&&<button className="sw-round" aria-label={names9[pilgrim.kind]} onClick={()=>choose(pilgrim)}>
        <img src={"/hero/cast/"+visitors[pilgrim.kind].face+".webp"} alt=""/></button>}
      {g.castle&&marks.some(m=>m.kind==="L")&&<button className="sw-round" aria-label={K.light} onClick={()=>choose(marks.find(m=>m.kind==="L"))}><Icon name="bulb"/></button>}
@@ -362,6 +374,7 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
           const x = ((e.clientX - box.left) * v.width) / box.width,
             z = ((e.clientY - box.top) * v.map.length) / box.height;
           const cell = { x: Math.floor(x) * tile, z: Math.floor(z) * tile };
+          if(g.field&&Math.hypot(cell.x-g.field.target.x,cell.z-g.field.target.z)<tile*1.1){toggle();g.field.guide(g);return}
           if (v.travel(cell)) toggle();
         }}
       >
@@ -390,6 +403,7 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
             const x = m.x / tile + 0.5,
               z = m.z / tile + 0.5,
               k = m.kind;
+            if(g.field&&v.highlight(k))return null;
             if(v instanceof Fair && stops.includes(k)&&!v.isTool(k))return null;
             if (!(v instanceof Fair&&(shops.includes(k)||v.isTool(k))) && v instanceof Harbor && !v.highlight(k) && !"HVCFJY".includes(k) && k!=="Z" && !(v instanceof Hollow&&"ef".includes(k))) return null;
             if(k==="Y"&&v instanceof Harbor&&!v.reachable(m.index))return null;
@@ -485,6 +499,7 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
               </g>
             );
           })}
+          <Pin r={g.field}/>
           <path
             id="vault-arrow"
             d="M0 -.65 L.45 .42 L0 .24 L-.45 .42 Z"
@@ -499,7 +514,7 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
       )}
       {wide && (
         <div className="sw-places">
-          {(flying ? v.marks.filter(m=>jobs.includes(m.kind)&&!m.done&&m.kind!==v.region) : v instanceof Harbor ? v.waypoints : v.destinations).map((item) => {
+          {g.field?<button className="sw-round" aria-label={g.field.cue} onClick={()=>{toggle();g.field?.guide(g)}}><Part r={g.field}/></button>:(flying ? v.marks.filter(m=>jobs.includes(m.kind)&&!m.done&&m.kind!==v.region) : v instanceof Harbor ? v.waypoints : v.destinations).map((item) => {
             const k = v instanceof Harbor && breakable(item) ? "C" : item.kind;
             const name =
               v instanceof Harbor
@@ -1298,6 +1313,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       data-level={g?.level} data-night={g?.ravine?.sector} data-wards={g?.ravine?.count}
       data-voices={g?.ravine?.atFire||undefined} data-torches={g?.ravine?.puzzle?g.ravine.lights:undefined} data-journey={g?.ravine?.target.length?true:undefined}
       data-pact={g?.ravine?.trade?.kind} data-cold={g?.ravine&&g.ravine.frost>0||undefined} data-trial={g?.fair?.trial?.step} data-pendant={g?.pendant||undefined} data-job={g?.fair?.active} data-sales={g?.fair?.count} data-aloft={g?.fair?.flight?true:undefined} data-stall={g?.fair?.working||undefined} data-gearbox={g?.fair?.mechanism||undefined}
+      data-fieldboard={g?.field?.open||undefined}
       data-phase={p}
       data-hearing={g?.listening || undefined}
       onContextMenu={(e) => e.preventDefault()}
@@ -1375,6 +1391,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               }}
             />
           )}
+          {g.field?.open&&!g.suspended&&<FieldBoard g={g} r={g.field}/>}
           {g.seal && (
             <SealPanel
               g={g}
@@ -1387,6 +1404,10 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
           )}
           {p !== "seal" && p !== "device" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
+              {g.field&&!g.vault?.foe&&!mapOpen&&!g.field.open&&
+                <button className={"sw-round sw-field "+(g.ravine?"sw-nightguide":"sw-compass")} aria-label={g.field.cue}
+                  data-piece={g.field.kind} data-near={g.field.near||undefined} data-packed={g.field.packed||undefined}
+                  onClick={()=>{g.field?.guide(g);update()}}><Part r={g.field}/></button>}
               {g.castle?.foe&&g.castle.salvage>=3&&<button className="sw-snare" disabled={g.castle.blocked>0} onClick={()=>g.castle?.snare(g)}>⛓ Aturdir ×{Math.floor(g.castle.salvage/3)}</button>}
               {g.castle&&(!mapOpen||g.castle.reunion||g.castle.workshop)&&!g.castle.foe&&!g.castle.trade&&<CastleStory g={g}/>}
               {g.castle?.companion&&g.castle.aid&&!mapOpen&&!g.castle.trade&&
@@ -1397,10 +1418,10 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               {g.ravine&&!g.ravine.trade&&!g.castle?.workshop&&!g.castle?.reunion&&<>
                 {g.ravine.atFire&&!mapOpen&&(g.ravine.assisted||g.ravine.miss)&&
                  <button className="sw-nighttip" aria-label={g.ravine.goal} onClick={()=>{const v=g.ravine;if(v)v.learn(g,v.pick);update()}}><Icon name="touch"/></button>}
-                {!mapOpen&&!g.ravine.atFire&&!(g.castle?.onWatch&&g.castle.advance<.76)&&g.ravine.charged&&<button className="sw-wordpower" aria-label={g.ravine.lastWord}
+                {!g.field&&!mapOpen&&!g.ravine.atFire&&!(g.castle?.onWatch&&g.castle.advance<.76)&&g.ravine.charged&&<button className="sw-wordpower" aria-label={g.ravine.lastWord}
                   onClick={()=>{g.ravine?.invoke(g);update()}}><Icon name={g.ravine.power}/>{g.ravine.lastWord}</button>}
                 <NightMap g={g} v={g.ravine} wide={mapOpen&&!g.ravine.foe} toggle={()=>setMapOpen(!mapOpen)}/>
-                {!g.ravine.foe&&!mapOpen&&<button className="sw-round sw-nightguide" aria-label={g.castle?.listening?K.key:sealLines.hint}
+                {!g.field&&!g.ravine.foe&&!mapOpen&&<button className="sw-round sw-nightguide" aria-label={g.castle?.listening?K.key:sealLines.hint}
                   data-light={g.ravine.atFire||undefined} onClick={()=>{g.ravine?.guide(g);update()}}>
                   <Icon name={g.castle?.listening?"key":g.ravine.atFire?"bulb":"walk"}/>
                 </button>}
@@ -1477,7 +1498,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                 )}
                 {g.vault && (
                   <div className="sw-journey" aria-label={g.vault.count+"/"+g.vault.need}>
-                    <Icon name="walk" />
+                    {g.vault.route?.ward?<span className="sw-pendant" aria-label="Protección"><Icon name="shield"/></span>:<Icon name="walk" />}
                     {Array.from({length:g.vault.need},(_,i)=><b key={i} data-done={i<g.vault!.count||undefined}/>)}
                   </div>
                 )}
@@ -1573,10 +1594,10 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   {p === "hunt" && g.miss < 0 && !lessonPic && (g.tapPhase || g.text === L.break) && (
                     <Icon name="touch" />
                   )}
-                  {g.ravine&&!g.ravine.foe&&host(g.ravine.close)&&<img className="sw-byline" src={"/hero/cast/"+visitors[g.ravine.close!.kind].face+".webp"} alt=""/>}
-                  {g.fair?.speaking&&<img className="sw-byline" src={"/hero/cast/"+g.fair.speaking+".webp"} alt=""/>}
-                  {g.hollow?.speaker&&!g.hollow.foe&&<img className="sw-byline" src={"/hero/cast/"+g.hollow.speaker+".webp"} alt=""/>}
-                  {g.delivery ||
+                  {!g.field&&g.ravine&&!g.ravine.foe&&host(g.ravine.close)&&<img className="sw-byline" src={"/hero/cast/"+visitors[g.ravine.close!.kind].face+".webp"} alt=""/>}
+                  {!g.field&&g.fair?.speaking&&<img className="sw-byline" src={"/hero/cast/"+g.fair.speaking+".webp"} alt=""/>}
+                  {!g.field&&g.hollow?.speaker&&!g.hollow.foe&&<img className="sw-byline" src={"/hero/cast/"+g.hollow.speaker+".webp"} alt=""/>}
+                  {g.field&&!g.vault?.foe&&g.text===g.field.cue?<Part r={g.field}/>:g.delivery ||
                   (!g.harbor && g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close)) ? (
                     <>
                       <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
@@ -1647,7 +1668,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                       ))}
                     </div>
                   )}
-                  {g.fair?.mechanism&&!g.fair.flight&&!g.fair.foe&&!mapOpen&&(
+                  {!g.field&&g.fair?.mechanism&&!g.fair.flight&&!g.fair.foe&&!mapOpen&&(
                     <div className="sw-gears">
                       {(g.fair.active===1?g.fair.rails:g.fair.wind).map((n,i)=>{
                         const v=g.fair!,rail=v.active===1;
@@ -1658,7 +1679,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                       })}
                     </div>
                   )}
-                  {g.harbor && !g.fair?.flight && !g.harbor.foe && (g.fair?g.fair.compass:!g.harbor.close) && !mapOpen && (
+                  {!g.field && g.harbor && !g.fair?.flight && !g.harbor.foe && (g.fair?g.fair.compass:!g.harbor.close) && !mapOpen && (
                     <button
                       className="sw-round sw-compass"
                       data-beacon={(g.harbor.tower||g.harbor.pass) && !g.harbor.stage && !g.harbor.target.length || undefined}
@@ -1691,6 +1712,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                         "sw-round sw-strike " +
                         (p === "finish" ||
                         g.obstacle === "strike" ||
+                        (g.field?.near&&!g.vault?.foe) ||
                         (g.vault &&
                           (g.vault.foe ||
                             (g.vault.close && (!breakable(g.vault.close) || prompt === "blade"))) &&
@@ -1700,7 +1722,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                           ? "sw-hot"
                           : "")
                       }
-                      aria-label={actionIcon === "blade" ? L.hit : g.text}
+                      aria-label={actionIcon === "blade" ? L.hit : actionIcon==="deliver"&&g.field?g.field.cue:g.text}
                       onPointerDown={(e) => start(e, "attack")}
                       {...handlers}
                       onClick={(e) => {

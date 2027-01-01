@@ -13,6 +13,7 @@ import {fairLines} from "./fairLines";
 import { townLines } from "./tower";
 import { sunLines } from "./canyon";
 import { directions, sealLines } from "./seal";
+import {fieldLines} from "./fieldPuzzles";
 import { routeClips,routeUrl } from "./directions";
 import { guideUrl, takesByText } from "./guide";
 
@@ -221,6 +222,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
+        ...(level<=9?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
         ...(level===8?Object.values(fairLines):level===10?[...Object.values(N),...Object.values(K)]:level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),

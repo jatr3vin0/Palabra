@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {FieldRoute} from "./field";
 import {Castle} from "./castle";
 import {Ravine} from "./ravine";
 import {Trial} from "./trial";
@@ -89,7 +90,7 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
-    castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    route:v?.route?.save(),castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
@@ -326,6 +327,11 @@ export function reopen(raw: string | null, chapter = 1) {
           v.seal.hinted = r.sealHelp;
       }
       if (v.foe && !v.hit) v.enemyTime = Math.min(v.enemyTime, 0.6);
+      if(b.route){
+        if(chapter>=10)return;
+        v.route=new FieldRoute(chapter,v);
+        if(!v.route.restore(b.route))return;
+      }
       vault = v;
     }
     return {
@@ -344,6 +350,7 @@ export function reopen(raw: string | null, chapter = 1) {
         g.pattern = b.pattern;
         if (g.phase === "fight" && g.beat < g.warn) g.beat = Math.min(g.beat, 0.1);
         if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.fair?.trial?.cue.line??g.harbor.request;
+        if(g.field&&!vault?.foe)g.text=g.field.cue;
         if(g.level!==10&&g.phase==="flee"&&g.text)g.text=lines.return;
         if(g.phase==="cache")g.text=lines.read;
         g.changed++;
