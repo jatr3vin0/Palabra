@@ -1,3 +1,4 @@
+import { Trial } from "./trial";
 import { Harbor } from "./port";
 import {
   Vault,
@@ -277,6 +278,7 @@ export class Fair extends Harbor {
   wind: number[];
   rush = 0;
   lastStop = "";
+  trial?: Trial;
   flight?: { mark: Mark; age: number; duration: number; direction: number };
   get canFly() {
     return (
@@ -285,7 +287,7 @@ export class Fair extends Harbor {
       !this.device &&
       !this.asleep &&
       !this.exitTime &&
-      !this.flight &&
+      !this.flight && !this.trial &&
       this.doneJobs.some((n, i) => n < total[i])
     );
   }
@@ -639,7 +641,7 @@ export class Fair extends Harbor {
     return true;
   }
   travel(to: Point) {
-    if (this.flight) return false;
+    if (this.flight || this.trial) return false;
     const ok = super.travel(to);
     if (ok) {
       this.auto = "";
@@ -653,6 +655,7 @@ export class Fair extends Harbor {
     return ok;
   }
   guide(g: Game) {
+    if(this.trial)return;
     if (
       this.flight ||
       this.foe ||
@@ -689,6 +692,18 @@ export class Fair extends Harbor {
     }
   }
   tick(g: Game, dt: number) {
+    if(this.trial){
+      if(this.trial.tick(g,dt)){
+        // The bridge belongs to Fiel and is open even if he was our first stop.
+        this.trial=undefined;
+        this.x=(this.flip?7:13)*tile;
+        this.z=18*tile;
+        this.yaw=this.flip?-Math.PI/2:Math.PI/2;
+        this.cooldown=.65;this.steer=0;this.talkingTo="";
+        g.tilt=0;g.dx=g.dz=0;g.flash=.16;g.audio.fx("bell");g.cue(this.goal);
+      }
+      return;
+    }
     // The floor position is committed only at landing. A closed tab returns
     // to the last safe ground with every purchase and word intact.
     if (this.flight) {
@@ -746,6 +761,7 @@ export class Fair extends Harbor {
     this.picked = undefined;
   }
   act(g: Game) {
+    if(this.trial){this.trial.flee(g);return}
     if (this.flight) return;
     if (this.foe) {
       const f = this.foe;
@@ -849,6 +865,14 @@ export class Fair extends Harbor {
       this.active = -1;
       this.talkingTo = owner.kind;
       this.cooldown = 1.6;
+      if(i===1){
+        g.walk=g.guard=g.attacking=g.aiming=g.queued=false;
+        g.dx=g.dz=g.tilt=g.motion=0;g.move="none";g.burst=undefined;
+        g.pendant=true;
+        this.trial=new Trial();
+        this.trial.show(g);
+        return;
+      }
       if (i === 3) g.heal();
       g.audio.fx("power");
       g.cue(i === 3 ? F.share : i === 0 ? F.fly : F.thanks);

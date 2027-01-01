@@ -44,7 +44,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
   const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand,web,guest] =
     await Promise.all([
       get(outfit.hero === "boy" ? boy : girl),
-      outfit.gear("sword") ||
+      level===8 || outfit.gear("sword") ||
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
@@ -64,7 +64,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       level>=4 ? get(outfit.hero==="boy"?girl:boy):null,
     ]);
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;
-  if (knight) {
+  if (knight && (outfit.gear("sword") || Object.keys(PART).some(p=>outfit.gear(p==="plate"?"breastplate":p as Gear)))) {
     const suit: Record<string, string> = {};
     for (const key of Object.keys(PART)) {
       const tier = outfit.gear(key === "plate" ? "breastplate" : (key as Gear));

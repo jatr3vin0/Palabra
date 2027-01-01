@@ -288,3 +288,8 @@ B439	secret-lake-distance	The garden disappeared at the lowest detail setting	se
 B440	secret-fair-bridge	The center span was closed but its neighbors led to the exit	secret-crossing H05	Seal the whole approach until all fourteen words are delivered
 B441	secret-fair-camera	A merchant and large foreground signs hid the goods	secret-crossing H05	Frame the signs by distance and clear the counter during work
 B442	secret-fair-hud	Flight kept movement buttons and the portrait hint covered a stall	secret-crossing H05	Stow walking buttons and separate the hint and levers at the smallest size
+B443	secret-fair-costume	Fiel's cap floated and the prize blocked his face	secret-crossing H05	Leave Fiel bareheaded and keep the two pedestals to either side
+B444	secret-fair-skin	Guard armor batching silently failed on packed normals and facial animation	secret-crossing H05	Test the real armor and preserve the original skin and facial tracks within eight draws
+B445	secret-fair-replay	Enter on a focused speaker chose the book	secret-crossing H05	Leave button activation to the focused control
+B446	secret-fair-portrait	Book and crown clipped on tall phones	secret-crossing H05	Frame and ray-test the two prizes against portrait and landscape cameras
+B447	secret-fair-bind	The guard's armor distorted after merging meshes with different local scales	secret-crossing H05	Compare animated bounds with the original equipped model and inspect the arrest on a phone

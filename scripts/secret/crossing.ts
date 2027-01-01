@@ -2529,6 +2529,8 @@ for(const flip of [true,false])for(const order of ["abcd","bcda","cdab","dabc","
     fights.add(v.foe.index);
     g.guard=v.enemyTime>1.12&&!v.hit;
     if(!g.guard&&frame%7===0)g.strike();
+  }else if(v.trial){
+    if(v.trial.ready||v.trial.step==="choice")g.strike();
   }else if(!v.device&&!v.exitTime&&!v.target.length&&v.cooldown<=0){
     g.guard=false;
     const target=v.active>=0?v.mission.mark:Array.from(queue,k=>v.marks.find(m=>!m.done&&m.kind===k)).find(Boolean)!;
@@ -2622,3 +2624,109 @@ for(const flip of [false,true]){
 }
 
 check(screen.includes("{g.moving && !g.fair?.flight && (")&&hillLayout.includes(".sw[data-stall][data-gearbox] .sw-turn")&&hillLayout.includes('.sw[data-stall][data-level="8"] .sw-compass'),"flight stows the walking controls, portrait steering clears the gears and the left stall is tappable");
+
+check(!standsSource.includes("hat.visible = j >= 0;")&&!readFileSync("src/quest/secret/trialView.ts","utf8").includes("faithful.hat.visible=true"),"no disconnected cap above Fiel in either appearance");
+for (const flip of [false,true]) {
+ const lesson=fairPack(),g=new Game(lesson,{hero:flip?"boy":"girl",gear:()=>0}),v=new Fair(flip,lesson);
+ g.vault=v;g.round=1;g.phase="vault";v.active=v.pin=1;v.count=v.doneJobs[1]=3;v.rails=[0,1,2];
+ const final=v.mission.mark;
+ v.x=final.x;v.z=final.z+1.72;v.act(g);
+ check(g.pendant&&v.trial?.step==="gift"&&v.bought("b")&&!v.canFly,"Faithful stays to help after the fourth delivery "+flip);
+ if(!v.trial)continue;
+ const seen=new Set<string>();
+ const hp=g.hp;
+ let recovered=true;
+ for(let i=0;i<500&&v.trial;i++){
+   const t=v.trial;
+   if(!seen.has(t.step)){
+     seen.add(t.step);
+     const copy=new Game(lesson,g.outfit);
+     reopen(bookmark(g),8)?.resume(copy);
+     recovered &&= copy.fair?.trial?.step===t.step&&copy.text===g.text&&copy.pendant===true&&copy.fair?.count===4;
+     g.pause(true);const was=t.age;g.tick(.5);g.strike();recovered &&= t.age===was;
+     g.pause(false);
+   }
+   if(t.step==="choice"&&t.age>=1.4)t.choose(g,flip?"book":"crown");
+   if(t.ready)g.strike();
+   g.tick(.05);
+ }
+ check([...seen].join(" ")===(flip?"gift offer choice truth arrest warning run":"gift offer choice trap truth arrest warning run"),"Fair rejects truth before Hope leads the escape "+flip);
+ check(g.hp===hp+Number(flip),"the book adds a heart, the crown never costs one "+flip);
+ check(recovered,"pause and reload on each line preserve the speaker and gift "+flip);
+ check(!v.trial&&v.floor(v.x,v.z)&&v.count===4&&!v.hasKey&&v.purse===3&&v.path(v.mission.mark).length>0,"safe landing keeps the route and cannot duplicate rewards "+flip);
+}
+{
+ const g=afterScroll(0,fairPack());g.pendant=true;
+ for(let n=0;n<200&&g.phase==="arrive";n++)g.tick(.02);
+ const hp=g.hp;
+ for(let n=0;n<135;n++)g.tick(.02);
+ check(!g.pendant&&g.hp===hp&&!g.earnedOpening&&g.dragon===100,"Fiel can absorb one missed blast without winning a counter or a lock");
+ const copy=new Game(g.pack,g.outfit);reopen(bookmark(g),8)?.resume(copy);
+ check(copy.phase==="fight"&&!copy.pendant,"reloading after the save cannot renew Fiel's gift");
+}
+
+import { trialCamera,trialItem,uniforms } from "../../src/quest/secret/trialView";
+import { GLTFLoader as FairLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder as fairDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+{
+  // Keep the original vertex layout, skin and morphs. The soldiers replace
+  // the textures, so this check doesn't need a browser image decoder.
+  const bytes = readFileSync("src-art/secret/ready/heroes/armor.glb");
+  const armor = await new FairLoader().setMeshoptDecoder(fairDecoder)
+    .register(() => ({name:"unpainted",loadMaterial:async () => new Three.MeshStandardMaterial()}))
+    .parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), "");
+  const parts = (body: Three.Group) => {
+    const result: Three.SkinnedMesh[] = [];
+    body.traverse(part => { if(part instanceof Three.SkinnedMesh)result.push(part); });
+    return result;
+  };
+  const guard = uniforms(armor);
+  const original = parts(armor.scene), joined = parts(guard.scene);
+  const count = (list: Three.SkinnedMesh[]) => list.reduce((sum,p) => sum + p.geometry.attributes.position.count, 0);
+  check(joined.length<=8 && !joined.some(p=>p.name==="Sword") &&
+    count(joined)===count(original.filter(p=>p.name!=="Sword")) && original.length===30,
+    "the fair guard keeps every unarmed vertex in at most eight skinned draws without changing the player");
+  const pose = (model: typeof armor) => {
+    const mixer=new Three.AnimationMixer(model.scene);
+    mixer.clipAction(model.animations.find(a=>a.name==="Walk")!).play();
+    mixer.update(.32);
+    model.scene.updateMatrixWorld(true);
+    const box=new Three.Box3();
+    for(const piece of parts(model.scene)){
+      if(piece.name==="Sword")continue;
+      piece.computeBoundingBox();
+      box.union(piece.boundingBox!.clone().applyMatrix4(piece.matrixWorld));
+    }
+    return box;
+  };
+  const expected=pose(armor), actual=pose(guard);
+  check(expected.min.distanceTo(actual.min)<.002 && expected.max.distanceTo(actual.max)<.002,
+    "the walking guard retains the fitted armor silhouette to within two millimeters");
+}
+
+import { Trial as FairTrial } from "../../src/quest/secret/trial";
+{
+  const lesson=fairPack(), g=new Game(lesson,{hero:"boy",gear:()=>0}),v=new Fair(false,lesson);
+  const t=new FairTrial();
+  g.vault=v; g.phase="vault"; v.trial=t; t.step="choice"; t.age=4;
+  const binding=setup(g,()=>{},()=>{});
+  const replay=Object.assign(new Event("keydown",{cancelable:true}),{code:"Enter"});
+  Object.defineProperty(replay,"target",{value:{tagName:"BUTTON"}});
+  window.dispatchEvent(replay);
+  check(!replay.defaultPrevented && t.step==="choice","keyboard replay cannot spend the fair choice");
+  binding.close();
+  t.step="choice"; t.age=4;
+  for (const aspect of [375/812,320/454,667/331,740/304]){
+    const view=trialCamera(t,aspect), lens=new Three.PerspectiveCamera(view.fov,aspect,.1,100);
+    lens.position.set(view.x,view.y,view.z);
+    lens.rotation.set(-view.pitch,view.yaw,0,"YXZ");
+    lens.updateMatrixWorld();
+    const ray=new Three.Raycaster();
+    check([-1,1].every(side=>{
+      const rim=new Three.Vector3(side*1.14,.93,-244+1.02).project(lens);
+      const center=new Three.Vector3(side*.62,.94,-244+.65).project(lens);
+      ray.setFromCamera(new Three.Vector2(center.x,center.y),lens);
+      return Math.abs(rim.x)<.97 && trialItem(ray.ray)===(side>0?"book":"crown");
+    }),"the full crown and open book fit with separate touch targets at aspect "+aspect.toFixed(2));
+  }
+}

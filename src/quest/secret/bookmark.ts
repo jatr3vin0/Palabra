@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {Trial} from "./trial";
 import {Fair,shops,total,moveHint} from "./fair";
 import { Hollow } from "./hollow";
 import { Harbor, itinerary, valleyRoutes } from "./port";
@@ -86,11 +87,11 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
-    blessing:g.blessing,feathers:g.feathers,
+    pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
-      fair:g.fair&&{jobs:g.fair.doneJobs,active:g.fair.active,pin:g.fair.pin,assisted:g.fair.assisted,miss:g.fair.miss,
+      fair:g.fair&&{trial:g.fair.trial?.snapshot(),jobs:g.fair.doneJobs,active:g.fair.active,pin:g.fair.pin,assisted:g.fair.assisted,miss:g.fair.miss,
         purse:g.fair.purse,deposit:g.fair.deposit,rush:g.fair.rush,wind:g.fair.wind,rails:g.fair.rails},
       hollow:g.hollow&&{lights:g.hollow.lights,companion:g.hollow.companion,pin:g.hollow.pin,guided:g.hollow.guided,wrong:g.hollow.wrongNote},
       extra:g.harbor.extra,mask:g.harbor.mask,
@@ -263,6 +264,10 @@ export function reopen(raw: string | null, chapter = 1) {
             [q.wind,q.rails].some(a=>a.length!==3||a.some(i=>!whole(i,0,2)))||
             moveHint(q.wind,true)===-2||moveHint(q.rails,false)===-2||
             v.device&&(!v.pending||!shops.includes(v.pending.kind)))return;
+          if(q.trial){
+            if(s.phase!=="vault"||r.foe!==undefined||q.active!==-1||q.jobs[1]!==4||!b.pendant)return;
+            v.trial=Trial.restore(q.trial);if(!v.trial)return;
+          }
           v.doneJobs=q.jobs;v.active=q.active;v.pin=q.pin;v.assisted=q.assisted;v.miss=q.miss;
           v.purse=q.purse;v.deposit=q.deposit;v.rush=q.rush;v.wind=q.wind;v.rails=q.rails;
         }
@@ -323,6 +328,7 @@ export function reopen(raw: string | null, chapter = 1) {
       lesson,
       state: s,
       resume(g: Game) {
+        g.pendant=chapter===8&&b.pendant===true;
         g.feathers=chapter>=6?b.feathers:0;
         g.blessing=chapter>=5&&b.blessing===true;
         g.chimes = b.chimes??0;
@@ -332,7 +338,7 @@ export function reopen(raw: string | null, chapter = 1) {
         g.order.splice(0, g.order.length, ...b.order);
         g.pattern = b.pattern;
         if (g.phase === "fight" && g.beat < g.warn) g.beat = Math.min(g.beat, 0.1);
-        if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.harbor.request;
+        if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.fair?.trial?.cue.line??g.harbor.request;
         if(g.phase==="flee"&&g.text)g.text=lines.return;
         if(g.phase==="cache")g.text=lines.read;
         g.changed++;

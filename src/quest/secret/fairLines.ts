@@ -20,4 +20,11 @@ export const fairLines = {
   green: "¡Ahora!",
   welcome: "El mercado del pueblo",
   fly: "¡Vuela!",
+  gift: "Te daré este colgante.",
+  offer: "Toma nuestro premio.",
+  book: "Busca la verdad en el libro.",
+  trap: "Te quiere traicionar. Huye del guardia.",
+  truth: "Siempre digo la verdad.",
+  halt: "¡Alto!",
+  flee: "¡Corre!",
 } as const;

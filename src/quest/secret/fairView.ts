@@ -1,4 +1,5 @@
 import * as T from "three";
+import {court} from "./trialView";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { Actor, type Art } from "./load";
 import { Night } from "./towerView";
@@ -680,6 +681,7 @@ export function fairView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
     scene.add(actor.body, shadow, insignia, hat);
     return { actor, shadow, insignia, hat };
   });
+  const playTrial=court(scene,art,soft,sand,people,g.outfit.hero==="girl");
   const stands = [0, 1, 2].map((slot) => {
     const float = balloon(paints[slot]);
     float.scale.setScalar(0.36);
@@ -806,7 +808,7 @@ export function fairView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       const v = g.fair,
         dt = clamp(t - last, 0, 0.07);
       last = t;
-      town.visible = !!v;
+      town.visible = !!v&&!v.trial;
       arena.visible = !v;
       gondola.visible = !!v?.flight;
       if (gondola.visible) {
@@ -836,6 +838,12 @@ export function fairView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
           p.hat.visible =
             false;
       for (const s of stands) s.root.visible = false;
+      playTrial(v?.trial,dt);
+      if(v?.trial){
+        const step=v.trial.step;
+        if(step==="arrest"||step==="warning")sky.material.color.setHex(0xff9076);
+        return;
+      }
       if (!v) return;
       const local = v.flip ? 20 * tile - c.position.x : c.position.x;
       town.scale.x = v.flip ? -1 : 1;
@@ -905,10 +913,11 @@ export function fairView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         insignia.material.color.setHex(j < 0 ? brass : paints[j]);
         insignia.position.set(m.x, 2.66 + 0.12 * Math.sin(t * 3), m.z);
         insignia.rotation.y = t * 2;
-        hat.visible = j >= 0;
+        hat.visible = j >= 0 && j !== 1;
         hat.children.forEach((o, h) => (o.visible = h === j));
         hat.rotation.y = body.rotation.y;
-        hat.position.set(m.x, 1.968, m.z);
+        hat.scale.setScalar(.82);
+        hat.position.set(m.x, 1.825, m.z);
       }
       if (v.flight || v.active < 0) return;
       const mode = v.mechanism,

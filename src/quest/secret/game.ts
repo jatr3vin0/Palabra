@@ -174,6 +174,8 @@ export class Game {
   chimes = 0;
   feathers=0;
   blessing=false;
+  pendant=false;
+  pendantFlash=0;
   visited = 0;
   cleared = false;
   beginDevice() {
@@ -377,6 +379,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
+    if(this.fair?.trial)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -454,7 +457,7 @@ export class Game {
     } else
       this.audio.say(
         this.text,
-        this.phase === "flee" || this.text===story.roar || this.text===story.voice || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
+        !!this.fair?.trial?.deep || this.phase === "flee" || this.text===story.roar || this.text===story.voice || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
       );
   }
   private next(p: Phase, text = "") {
@@ -641,6 +644,7 @@ export class Game {
   }
   private slashBox = -1;
   strike() {
+    if(this.fair?.trial){this.fair.trial.flee(this);return}
     if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
     if (this.vault?.asleep && this.vault.asleep > 0) return;
     if(this.phase==="vault" && this.harbor && !this.harbor.foe && this.actionIcon==="talk"){
@@ -1031,6 +1035,17 @@ export class Game {
       this.changed++;
       return;
     }
+    // Fiel saves the first otherwise damaging blow, never a successful
+    // dodge or block. This grants no counter, experience or answer credit.
+    if(this.level===8 && this.pendant){
+      this.pendant=false;
+      this.pendantFlash=1.6;
+      this.parry=.32;
+      this.audio.fx("sparkle",1,3);
+      this.impact(this.x,this.z-.7,0x70fff9);
+      this.signal("block");
+      return;
+    }
     if(this.attack==="gale")this.z=Math.min(this.z+1.7,1.8);
     this.hurt = 0.48;
     this.shake = 0.3;
@@ -1220,6 +1235,7 @@ export class Game {
       this.cue(lines.choose,false,this.clue.word.es);
       this.lock=.4;
     }
+    if(this.pendantFlash>0){this.pendantFlash=Math.max(0,this.pendantFlash-dt);if(!this.pendantFlash)this.changed++;}
     this.stepClock -= dt;
     this.shake = Math.max(0, this.shake - dt);
     this.flash = Math.max(0, this.flash - dt);

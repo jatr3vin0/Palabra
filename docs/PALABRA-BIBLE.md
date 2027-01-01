@@ -861,3 +861,5 @@ The sixth medal now opens [El valle de las sombras](SECRET-WORLD-LEVEL-7.md) on 
 ### Secret World · local level 8
 
 The seventh medal now opens [La Feria de la Vanidad](SECRET-WORLD-LEVEL-8.md) in the separate preview. Four districts accept engine words on physical stalls. Completing the balloon yard allows optional flights from the map. Market tokens belong only to this trip. The final question uses the recorded Mateo 6:11 in Reina-Valera 1960. Keep the device and new-player checks open in H05. Local only.
+
+Fiel's fourth freight delivery now brings the guards to the fair. The choice between a book and a crown, the arrest and the escape with Esperanza are playable in the local level 8 preview. Fiel's pendant protects the player from one missed hit against the worm. See [the story and controls](SECRET-WORLD-LEVEL-8.md#what-the-fair-cannot-sell).

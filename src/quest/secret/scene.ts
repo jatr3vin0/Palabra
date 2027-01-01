@@ -12,6 +12,7 @@ import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
+import {trialCamera,trialItem} from "./trialView";
 import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
 
@@ -378,6 +379,10 @@ export function sceneFor(
         const shot=harborEye(port.stage,port.flip,portrait,port.reveal);
         cx=shot.x;cy=shot.y;cz=shot.z;pitch=shot.pitch;yaw=shot.yaw;fov=shot.fov;
       }
+      if(g.fair?.trial){
+        const view=trialCamera(g.fair.trial,w/h);
+        cx=view.x;cy=view.y;cz=view.z;yaw=view.yaw;pitch=view.pitch;fov=view.fov;
+      }
       if(g.fair?.flight){
         const f=g.fair.flight,t=clamp(f.age/f.duration,0,1),u=clamp((t-.16)/.68,0,1);
         const ease=u*u*(3-2*u),arc=Math.sin(pi*t);
@@ -399,7 +404,7 @@ export function sceneFor(
       cy += 0.028 * Math.sin(g.time * 13);
       pitch += 0.004 * Math.cos(g.time * 6.5);
     }
-    const showing=!!g.harbor?.reveal;
+    const showing=!!g.harbor?.reveal||!!g.fair?.trial;
     const snap =
       showing!==lastReveal || previous === "" ||
       ["vault", "fetch", "riddle", "seal", "device"].includes(previous) !== !!g.vault ||
@@ -806,7 +811,12 @@ export function sceneFor(
       g.start();
       return;
     }
-    if (g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (g.fair?.trial?.step==="choice"){
+      const item=trialItem(ray.ray);
+      if(item)g.fair.trial.choose(g,item);
+      return;
+    }
+    if (g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
       if(g.fair&&!v.foe){

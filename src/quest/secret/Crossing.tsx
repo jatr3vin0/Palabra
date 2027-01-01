@@ -113,6 +113,16 @@ export function setup(
     if (e.metaKey || e.altKey || e.ctrlKey) return;
     const k = e.code;
     if (k === "Tab") return;
+    if(g.fair?.trial&&!g.suspended&&k!=="Escape"&&k!=="KeyP"){
+      if((k==="Enter"||k==="Space")&&(e.target as HTMLElement)?.tagName==="BUTTON")return;
+      if(e.repeat)return;
+      if(k==="ArrowLeft"||k==="ArrowRight"){
+        e.preventDefault();g.fair.trial.choose(g,k==="ArrowLeft"?"crown":"book");
+      }else if(["Space","KeyW","ArrowUp","Enter","KeyF"].includes(k)){
+        e.preventDefault();g.strike();
+      }else if(k==="KeyR")g.repeat();
+      return;
+    }
     if (k === "Enter" && document.activeElement instanceof HTMLButtonElement) return;
     if (k === "Space" || k.startsWith("Arrow")) e.preventDefault();
     if (e.repeat) return;
@@ -1043,7 +1053,14 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       />
     ) : null;
   function start(e: PointerEvent, kind = "field") {
-    if (!g || g.suspended || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (kind==="field" && g?.fair?.trial?.step==="choice" && !g.suspended) {
+      e.preventDefault();
+      void mixer()?.resume();
+      const space=pointerSpace(canvas.current!);
+      binding.current?.tap(space.x(e.clientX),space.y(e.clientY));
+      return;
+    }
+    if (!g || g.suspended || g.fair?.trial || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -1179,7 +1196,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       data-duel={g&&g.level>=5&&g.battle||undefined}
       ref={stage}
       className="sw"
-      data-level={g?.level} data-job={g?.fair?.active} data-sales={g?.fair?.count} data-aloft={g?.fair?.flight?true:undefined} data-stall={g?.fair?.working||undefined} data-gearbox={g?.fair?.mechanism||undefined}
+      data-level={g?.level} data-trial={g?.fair?.trial?.step} data-pendant={g?.pendant||undefined} data-job={g?.fair?.active} data-sales={g?.fair?.count} data-aloft={g?.fair?.flight?true:undefined} data-stall={g?.fair?.working||undefined} data-gearbox={g?.fair?.mechanism||undefined}
       data-phase={p}
       data-hearing={g?.listening || undefined}
       onContextMenu={(e) => e.preventDefault()}
@@ -1269,7 +1286,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
           )}
           {p !== "seal" && p !== "device" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
-              {g.vault && !modal && !g.fair?.flight && (
+              {g.vault && !modal && !g.fair?.trial && !g.fair?.flight && (
                 <DungeonMap g={g} v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />
               )}
               {g.onRoad && (
@@ -1321,6 +1338,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               <div className="sw-top">
                 {p !== "door" && (
                   <div className="sw-health" aria-label={String(g.hp)}>
+                    {g.pendant&&!g.fair?.trial&&<i className="sw-pendant"><Icon name="diamond"/></i>}
                     {Array.from({ length: g.skills.lives + Number(g.bonus) }, (_, i) => (
                       <img key={i} className={i < g.hp ? "" : "sw-empty"} src="/hero/art/e-heart.webp" />
                     ))}
@@ -1392,7 +1410,18 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   )}
                 </div>
               )}
-              {!modal && g.text && (!warningEnded||g.isPraise(g.text)) && (
+              {g.fair?.trial&&(
+                <div className="sw-tale">
+                  <button className="sw-speech" aria-label={g.fair.trial.cue.line} onClick={()=>g.repeat()} key={g.fair.trial.step}>
+                    <img src={"/hero/cast/"+g.fair.trial.cue.speaker+".webp"} alt=""/>
+                    {!g.fair.trial.ready&&<strong>{g.fair.trial.cue.line}</strong>}
+                    <Icon name="voice"/>
+                  </button>
+                  {g.fair.trial.ready&&<button className="sw-cta sw-run" aria-label={F.flee} onClick={()=>g.strike()}><Icon name="walk"/>{F.flee}</button>}
+                </div>
+              )}
+              {g.pendantFlash>0&&g.phase==="fight"&&<div className="sw-saved"><img alt="" src="/hero/cast/fiel.webp"/><Icon name="shield"/></div>}
+              {!g.fair?.trial&&!modal && g.text && (!warningEnded||g.isPraise(g.text)) && (
                 <button
                   className={
                     "sw-cue " +
