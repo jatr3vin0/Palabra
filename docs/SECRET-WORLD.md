@@ -257,3 +257,9 @@ The Chimera uses the prepared Grab3D model (CC0) and adapted vinish.dev animatio
 Use the sixth medal or open the local preview with `?secreto=1&level=7&verse=salmo&gear=0&hero=girl`. [Design and audit](SECRET-WORLD-LEVEL-7.md) covers the three independent islands, their rewards and the wolf. Twelve words materialize paths and a thirteenth opens the key chest. The scroll and the last blow share the recorded Psalm 119:105 (RVR1960). Play with the lightbulb or pick an island directly. Reopen the map after recruiting Evangelista and Fiel to change companions.
 
 The wolf uses the existing adapted vinish.dev model, credited in settings. The lake painting was generated for this chapter. The architecture, mechanisms, water and light effects are local geometry and shaders. The recording set is unchanged. No purchase, external service at play time or release is required.
+
+## Level 8 · La Feria de la Vanidad
+
+Start at `?secreto=1&level=8&verse=mateo&gear=7&hero=boy`, or win level seven. The new [design and audit](SECRET-WORLD-LEVEL-8.md) explains the choice of trades, routes and rewards. Tap the map for portraits. Listen and tap a physical stall, walk to it or use the bulb. Each district adds a bridge. After Pasión, tap the balloon on the map and choose a portrait to fly. On foot, look for breakable walls and three crystals that amplify the shield's counter to the sand blast.
+
+The canyon panorama was generated for this level. Scenery, stalls, mechanisms and effects are original runtime geometry. The adapted Sand Worm comes from the existing vinish.dev collection under CC BY 4.0, credited in settings. Voices and Mateo 6:11 (RVR1960) use the existing recordings. The character names come from Bunyan. The worm and railway are inventions for Palabra. Preview only.

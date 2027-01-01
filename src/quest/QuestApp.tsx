@@ -1131,7 +1131,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
           ) : null}
           {credits ? (
             <details className="min-h-0 overflow-y-auto text-center text-[22px]"><summary>Créditos · 3D</summary>
-              <p>Medieval Villager, Elf, Wyvern, Dragon, Chimera, Stone Golem, Stone Gargoyle · Grab3D, CC0. Bat · nevinera, CC0. Goblin, Slime, Sea Serpent, Giant Spider, Werewolf, Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
+              <p>Medieval Villager, Elf, Wyvern, Dragon, Chimera, Stone Golem, Stone Gargoyle · Grab3D, CC0. Bat · nevinera, CC0. Goblin, Slime, Sea Serpent, Giant Spider, Werewolf, Sand Worm, Castle Knight, Rolled Scroll, Twisted Dead Oak, esqueletos y animaciones · <a href="https://vinish.dev/free-3d-models/">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptados. Texturas · Poly Haven, CC0.</p>
               <p className="mt-3">Citas bíblicas tomadas de la Reina-Valera 1960. El texto bíblico ha sido tomado de la versión Reina-Valera © 1960 Sociedades Bíblicas en América Latina. © renovado 1988 Sociedades Bíblicas Unidas. Utilizado con permiso.</p>
               <p className="mt-3">Reina-Valera 1960® es una marca registrada de Sociedades Bíblicas Unidas, y se puede usar solamente bajo licencia.</p>
             </details>

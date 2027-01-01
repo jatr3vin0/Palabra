@@ -114,7 +114,7 @@ export function sceneFor(
   const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
   const gusts=g.level>=6?Array.from({length:4},(_,i)=>{
     const mesh=new T.Mesh(new T.TorusGeometry(1,.026,5,36,pi*1.74),new T.MeshBasicMaterial({
-      color:i%2?0x68faff:0xfff6bc,transparent:true,depthWrite:false
+      color:g.level===8?(i%2?0xffa335:0xffed77):i%2?0x68faff:0xfff6bc,transparent:true,depthWrite:false
     }));
     scene.add(mesh);mesh.visible=false;return mesh;
   }):[];
@@ -154,7 +154,11 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===7){
+    if(g.level===8){
+      // Animated extents in the prepared file are 6.04 idle and 7.82 roaring.
+      dragon.body.scale.setScalar(.69);
+      key.color.setHex(0xffe3b3);key.intensity=2.55;rim.color.setHex(0xffb057);rim.intensity=2.72;light.intensity=1.45;
+    }else if(g.level===7){
       dragon.body.scale.setScalar(wolfFrame.scale);
       key.color.setHex(0xffe2bc);rim.color.setHex(0x8ebaff);rim.intensity=4;light.intensity=1.68;
     }else if(g.level===6){
@@ -260,7 +264,8 @@ export function sceneFor(
         if(g.phase==="arrive")fov-=3*(1-swoop);
       }
       if(g.level>=6){
-        if(g.level===7)pitch-=.074;
+        if(g.level===8)pitch-=.105;
+        else if(g.level===7)pitch-=.074;
         else pitch-=chimeraFrame.lift;
         fov=72+portrait*14;
       }
@@ -316,7 +321,7 @@ export function sceneFor(
       cy = 1.53 + (g.move === "jump" ? 0.61 * Math.sin(g.position * pi) : 0);
       pitch = 0.054 + g.tilt;
       yaw = v.yaw;
-      fov = 69 + portrait * 16;
+      fov = 69 + portrait * (g.fair?.working?26:16);
       if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
       if (v.foe?.kind === "F") pitch -= 0.081;
       if (g.seal) {
@@ -372,6 +377,13 @@ export function sceneFor(
       } else if (port?.reveal) {
         const shot=harborEye(port.stage,port.flip,portrait,port.reveal);
         cx=shot.x;cy=shot.y;cz=shot.z;pitch=shot.pitch;yaw=shot.yaw;fov=shot.fov;
+      }
+      if(g.fair?.flight){
+        const f=g.fair.flight,t=clamp(f.age/f.duration,0,1),u=clamp((t-.16)/.68,0,1);
+        const ease=u*u*(3-2*u),arc=Math.sin(pi*t);
+        cx=v.x+(f.mark.x-v.x)*ease;cz=v.z+(f.mark.z+2.77-v.z)*ease;
+        cy=1.53+arc*18;pitch=.08+.61*arc;fov=77+portrait*13;
+        yaw=f.direction*clamp((1-t)/.24,0,1);
       }
       if (v.asleep > 0) {
         cy = 0.62;
@@ -450,17 +462,36 @@ export function sceneFor(
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
     for(const [i,r] of gusts.entries()){
-      r.visible=p==="fight"&&(g.attack==="gale"||g.attack==="howl")&&g.beat<g.warn+.48;
+      r.visible=p==="fight"&&(g.attack==="gale"||g.attack==="howl"||g.attack==="sand")&&g.beat<g.warn+.48;
       if(!r.visible)continue;
       const back=g.counter>0&&g.beat>g.warn;
       const u=back?clamp(1-(g.beat-g.warn)*2.8+.046*i,0,1):clamp((g.beat/g.warn-.23-i*.055)/.67,0,1);
       r.position.set(g.bx+(g.aimX-g.bx)*u,2.25-u*.92,g.bz+1+(g.aimZ-g.bz-1.49)*u);
+      if(g.level===8){
+        r.position.y+=.68*(1-u);
+        r.position.z= g.z-7.74+u*7.1;
+        r.position.x=g.x+(g.aimX-g.x)*u;
+      }
       r.rotation.set(.27*Math.sin(t*6+i),.26*Math.cos(t*7+i),t*5+pi*i*.5);
       if(g.level===7)r.position.y-=.49;
       r.scale.setScalar((g.level===7?1.13:.48)+u*1.25+i*.099);
       r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,g.level===7?.59:.9);
     }
     if(kit)duel(g,dragon,kit,dt);
+    else if(g.level===8){
+      const attacking=p==="fight"&&g.attack!=="rest";
+      const leap=g.attack==="charge"||g.attack==="bomb";
+      const u=attacking?clamp(g.beat/g.warn,0,1.52):0;
+      const dive=leap&&attacking&&u<.45;
+      const strike=leap?"Burst Out":g.attack==="tail"?"Sweep Aside":g.attack==="bite"?"Bite Strike":"Spit Sand";
+      const clip=p==="flee"||dive?"Dive Down":p==="arrive"?(g.age<1.32?"Burst Out":"Roar"):g.recoil>0||p==="stagger"?"Hit":attacking?strike:"Idle";
+      const side=leap&&attacking?(g.cycle%2===0?1:-1)*Math.sin(pi*clamp((u-.41)/.94,0,1)):0;
+      boss.position.x=g.bx+side*2.18;
+      boss.position.z=g.z-8.03+(attacking&&g.attack!=="sand"?Math.sin(pi*clamp((u-.55)/.88,0,1))*.84:0);
+      boss.position.y=-.18;
+      boss.rotation.y=Math.atan2(g.x-boss.position.x,g.z-boss.position.z);
+      dragon.play(clip,p==="flee"?1.28:dive?g.warn*.45:p==="arrive"?1.31:clip==="Hit"?.62:leap&&attacking?g.duration-g.warn*.45:attacking?g.duration:2.22,clip==="Idle");
+    }
     else if(g.level===7){
       const entering=p==="arrive"?clamp(1-g.age/1.35,0,1):0;
       const active=p==="fight"&&g.attack!=="rest";
@@ -524,7 +555,7 @@ export function sceneFor(
         boss.scale.setScalar(1.27 * clamp((2.6 - g.age) / 1.35, 0, 1));
       } else boss.scale.setScalar(1.27);
       const action = {
-        howl:"Punch",gale:"Punch",arrows:"Punch",charge:"Punch", fire: "Throw a Rock",
+        sand:"Punch",howl:"Punch",gale:"Punch",arrows:"Punch",charge:"Punch", fire: "Throw a Rock",
         tail: "Stomp",
         bite: "Punch",
         bomb: "Ground Slam",
@@ -594,7 +625,7 @@ export function sceneFor(
       dragon.play("Fly");
     } else if (p === "fight" && g.attack !== "rest") {
       const clip = {
-        howl:"Bite",gale:"Bite",arrows:"Bite",charge:"Bite", tail: "Tail Swipe",
+        sand:"Bite",howl:"Bite",gale:"Bite",arrows:"Bite",charge:"Bite", tail: "Tail Swipe",
         bite: "Bite",
         fire: "Spit Poison",
         bomb: "Poison From the Air",
@@ -695,7 +726,7 @@ export function sceneFor(
       warp.group.position.set(g.vault.exit.x, 1.65, g.vault.exit.z - 1.43);
       warp.group.scale.setScalar(g.vault.returnPortalScale);
     }
-    sealGate.visible=(!kit&&g.level!==7)||!g.battle||p==="flee";
+    sealGate.visible=(!kit&&g.level!==7&&g.level!==8)||!g.battle||p==="flee";
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
     if (scroll.visible) {
@@ -775,9 +806,14 @@ export function sceneFor(
       g.start();
       return;
     }
-    if (g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      if(g.fair&&!v.foe){
+        const tool=g.fair.tools.sort((a,b)=>Math.hypot(a.x-v.x,a.z-v.z)-Math.hypot(b.x-v.x,b.z-v.z)).find(m=>Math.hypot(m.x-v.x,m.z-v.z)<17&&
+          ray.ray.distanceToPoint(new T.Vector3(m.x,1.3,m.z))<1.07&&v.visible(m));
+        if(tool){g.fair.select(g,tool);return;}
+      }
       if (v.foe || v.close) {
         g.strike();
         return;
@@ -785,7 +821,7 @@ export function sceneFor(
       const supply = v.marks.find(
         (m) =>
           !m.done &&
-          (breakable(m) || ((g.harbor?.tower||g.harbor?.pass) && "JUNLYKZ".includes(m.kind))) &&
+          (breakable(m) || (g.fair&&"abcdefhmnp".includes(m.kind)) || ((g.harbor?.tower||g.harbor?.pass) && "JUNLYKZ".includes(m.kind))) &&
           Math.hypot(v.x - m.x, v.z - m.z) < 12 &&
           ray.ray.distanceToPoint(new T.Vector3(m.x, breakable(m)?.65:1.21, m.z)) < (breakable(m)?.8:1.07) &&
           v.visible(m),
@@ -899,7 +935,7 @@ export function sceneFor(
     view.info.autoReset = false;
     view.info.reset();
     view.render(scene, camera);
-    if (!g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
+    if (!g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
       weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {

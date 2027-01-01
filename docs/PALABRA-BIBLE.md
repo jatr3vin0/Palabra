@@ -857,3 +857,7 @@ On codex-secret-world the fifth door now offers La cuesta de la Dificultad. The 
 ### Secret World · local level 7
 
 The sixth medal now opens [El valle de las sombras](SECRET-WORLD-LEVEL-7.md) on codex-secret-world. Three independently playable islands and twelve rising tiles replace the single chain of stops. Pilgrim companions, heart supplies, cracks and embers are optional. The shield can return the wolf's howl. The scroll uses the existing Psalm 119:105 recording in Reina-Valera 1960. Keep the older phone and family play checks in H05 open. Local preview only.
+
+### Secret World · local level 8
+
+The seventh medal now opens [La Feria de la Vanidad](SECRET-WORLD-LEVEL-8.md) in the separate preview. Four districts accept engine words on physical stalls. Completing the balloon yard allows optional flights from the map. Market tokens belong only to this trip. The final question uses the recorded Mateo 6:11 in Reina-Valera 1960. Keep the device and new-player checks open in H05. Local only.

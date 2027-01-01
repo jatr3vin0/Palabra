@@ -746,7 +746,7 @@ function playDuel(gear: number, listen: boolean,lesson=pack) {
       if (player.beat < lastBeat) handled = false;
       lastBeat = player.beat;
       const respond = listen && player.attack !== "rest" && player.counter <= 0;
-      player.guard = respond && (player.attack === "fire" || player.attack === "gale" || player.attack==="howl") && player.beat > 0.75;
+      player.guard = respond && (player.attack === "fire" || player.attack === "gale" || player.attack==="howl" || player.attack==="sand") && player.beat > 0.75;
       if (respond && !handled && player.beat > 0.84) {
         handled = true;
         if (player.attack === "tail") player.evade("up");
@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2309,7 +2309,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 7 &&")&&screen.includes('g.level<7'),"doors five and six offer a tap or Enter to reach the hill and the lake");
+check(screen.includes("g.level < 8 &&")&&screen.includes('g.level<8'),"doors five through seven offer a tap or Enter to reach the next chapter");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -2491,3 +2491,134 @@ for(const flip of [false,true]){
  const was=v.companion;v.switchPartner(g);
  check(escorts.length===2&&v.companion!==was&&v.found.size>=30,"both allies stay available after changing the active partner "+flip);
 }
+
+import {Fair,twist,moveHint,fairPlan,greeting,bridges} from "../../src/quest/secret/fair";
+import {fairLines} from "../../src/quest/secret/fairLines";
+const fairPack=()=>({...planAdventure(pool(),()=>newCard(),"mateo",8),audio:pack.audio});
+const market=fairPlan().join("");
+check(market.replace(/[^BMGX]/g,"").length===28&&market.replace(/[^HV]/g,"").length===28&&market.split("C").length===8,"market has 28 creatures, 28 breakables and seven heart chests");
+const missingCuts=[...Object.values(fairLines),...Object.values(greeting)].filter(t=>!castClips.has(t)&&(!recordings[t]||!readFileSync("public/voice-clips/"+recordings[t]).length));
+check(!missingCuts.length,"all market voices exist "+missingCuts.join(","));
+for(const wind of [false,true]){
+ let states=0;
+ check(Array.from({length:27},(_,i)=>{
+ let t=[i%3,Math.floor(i/3)%3,Math.floor(i/9)];
+ if(wind?(t[0]+t[1]+t[2])%3!==0:new Set(t).size!==3)return true;
+ states++;
+ for(let n=0;n<6;n++){
+ const hint=moveHint(t,wind);
+ if(hint<0)return hint===-1&&t.join("")===(wind?"000":"012");
+ t=twist(t,hint,wind);
+ }
+ return false;
+ }).every(Boolean)&&states===(wind?9:6),"one press at a time from every possible "+(wind?"wind":"rail")+" setting");
+}
+for(const flip of [true,false])for(const order of ["abcd","bcda","cdab","dabc","bdac"]){
+ const p=fairPack(),g=new Game(p,{hero:"girl",gear:()=>0}),v=new Fair(flip,p);
+ g.vault=v;g.phase="vault";g.round=1;
+ const tag="fair "+order+" "+flip,detour=order==="bdac";
+ const queue=(detour?"eZJZhZpfmnJJ":"")+order+"OD";
+ const got=new Set<string>(),fights=new Set<number>();
+ let saved=true,misses=0,invoked=0;
+ const lost=v.marks.filter(m=>!(m.z<5*tile&&Math.abs(m.x-10*tile)<2*tile)&&!v.path(m).length);
+ check(!lost.length&&!v.path(v.exit).length,tag+" visit every optional stop before the key "+lost.map(m=>m.kind+m.index));
+ for(let frame=0;frame<38000&&g.vault;frame++){
+  if(v.device&&g.lock<=0&&g.age>.32){
+    v.operate(g,0);
+  }else if(v.foe){
+    fights.add(v.foe.index);
+    g.guard=v.enemyTime>1.12&&!v.hit;
+    if(!g.guard&&frame%7===0)g.strike();
+  }else if(!v.device&&!v.exitTime&&!v.target.length&&v.cooldown<=0){
+    g.guard=false;
+    const target=v.active>=0?v.mission.mark:Array.from(queue,k=>v.marks.find(m=>!m.done&&m.kind===k)).find(Boolean)!;
+    if(v.active>=0){
+      if(!v.mechanism){
+        got.add(v.order.word.id);
+        if(!misses){const wrong=v.tools.find(m=>m!==target)!;v.select(g,wrong);misses++;continue}
+      }
+      const copy=new Game(p,g.outfit);reopen(bookmark(g),8)?.resume(copy);
+      saved &&= !!copy.fair&&copy.fair.active===v.active&&String(copy.fair.rails)===String(v.rails)&&String(copy.fair.wind)===String(v.wind)&&String(copy.fair.doneJobs)===String(v.doneJobs)&&copy.fair.purse===v.purse&&copy.fair.miss===v.miss;
+      invoked++;
+      v.guide(g);
+    }else if(v.close===target)g.strike();
+    else if(!v.travel(target))break;
+  }
+  g.tick(flip?.05:1/60);
+ }
+ if(g.vault)console.log("stuck",tag,v.x,v.z,v.close?.kind,v.target.length,v.picked?.kind,v.objective,v.foe?.kind,v.device,v.count,v.purse);
+ check(saved&&invoked>=18,tag+" saves every mechanism, price and job");
+ check(!g.vault&&String(g.phase)==="cache"&&v.count===14&&got.size===14&&p.rounds.slice(4).every(b=>got.has(b.word.id)),tag+" all door words practiced before scroll, "+fights.size+" encounters");
+ if(detour)check(g.chimes===3&&g.feathers===3&&v.strong&&v.bought("m")&&v.bought("f")&&v.deposit<0,tag+" optional shops and all secret sites");
+}
+check(playDuel(0,true,fairPack()).dragon===0,"staff defeats the worm");
+check(playDuel(8,false,fairPack()).dragon===100,"mashing fails against the worm");
+
+import {pads as fairPads,squares as fairSquares} from "../../src/quest/secret/fair";
+const standsSource=readFileSync("src/quest/secret/fairView.ts","utf8");
+check(standsSource.includes("signRadius")&&standsSource.includes("framing")&&standsSource.includes("m.kind !== v.region"),"a working vendor yields the view and every sign stays within its viewing cone");
+check(fairSquares.every(([x,z])=>fairPads.every(([a,b])=>b<0&&"rstuvwxyz123".includes(fairPlan()[z+b][x+a]))),"all three stands are ahead of each counter");
+for(const flip of [true,false]){
+ const p=fairPack(),v=new Fair(flip,p);
+ check(bridges.every((row,i)=>row.every(([a,b])=>{
+ const x=(flip?20-a:a)*tile;v.doneJobs[i]=0;
+ if(v.floor(x,b*tile))return false;
+ v.doneJobs[i]=i<2?4:3;
+ return v.floor(x,b*tile);
+ })),"each merchant finishes a different bridge "+flip);
+}
+
+
+for(const k of "mfnphe"){
+ const p=fairPack(),v=new Fair(false,p),g=new Game(p,{hero:"boy",gear:()=>0});
+ g.vault=v;g.phase="vault";g.round=1;
+ const m=v.marks.find(m=>m.kind===k)!;
+ v.x=m.x;v.z=m.z+1.8;
+ v.act(g);g.age=1;g.lock=0;
+ const price=v.price;
+ if(v.bargaining){
+   v.haggle(g,(v.bid+1)%3);
+   check(v.notes===0&&v.purse===2,k+" missed discount is free");
+   let recover=true;
+   for(let n=0;n<3;n++){
+    g.lock=0;v.haggle(g,v.bid);
+    const back=new Game(p,g.outfit);
+    reopen(bookmark(g),8)?.resume(back);
+    recover &&= back.fair?.visitor===k&&back.fair?.price===v.price&&back.fair?.notes===n+1;
+   }
+   check(recover&&price===v.price+2,k+" all three bids and the new price survive reopening");
+ }
+ g.lock=0;
+ const fee=v.price;
+ v.operate(g,1);
+ check(!m.done&&v.purse===2&&!v.device,k+" can leave and return without charge");
+ v.cooldown=0;v.act(g);g.age=1;g.lock=0;
+ v.purse=0;
+ if(price>0){
+ v.operate(g,0);
+ check(!m.done&&v.purse===0&&v.device==="trade",k+" prevents overdraft");
+ }
+ v.purse=12;v.operate(g,0);v.operate(g,0);
+ check(m.done&&v.purse===12-price&&fee<=price&&(!v.device),k+" double tap buys only once");
+}
+
+
+for(const flip of [false,true]){
+ const p=fairPack(),v=new Fair(flip,p),g=new Game(p,{hero:"boy",gear:()=>0});
+ g.vault=v;g.phase="vault";g.round=1;
+ const at=(k:string)=>v.marks.find(m=>m.kind===k)!;
+ check(!v.launch(g,at("b")),"finish a balloon before a flight "+flip);
+ v.count=v.doneJobs[0]=4;at("a").done=true;
+ check(!v.launch(g,at("D"))&&!v.launch(g,at("O")),"flight cannot skip the key or use an arbitrary landing spot "+flip);
+ for(const k of "bcd"){
+   const before=[v.x,v.z,v.purse];
+   check(v.launch(g,at(k))&&!v.launch(g,at(k))&&!v.travel(at("p")),"one ride at a time to "+k+" "+flip);
+   for(let i=0;i<31;i++)g.tick(.05);
+   const restore=new Game(p,g.outfit);reopen(bookmark(g),8)?.resume(restore);
+   check(!!restore.fair&&restore.fair.count===4&&restore.fair.canFly&&String(before)===String([restore.fair.x,restore.fair.z,restore.fair.purse]),"reopening in flight keeps the last safe floor "+k+" "+flip);
+   for(let i=0;i<66;i++)g.tick(.05);
+   check(!v.flight&&v.close===at(k)&&v.floor(v.x,v.z)&&v.purse===before[2],"safe arrival and no unearned tokens "+k+" "+flip);
+ }
+}
+
+check(screen.includes("{g.moving && !g.fair?.flight && (")&&hillLayout.includes(".sw[data-stall][data-gearbox] .sw-turn")&&hillLayout.includes('.sw[data-stall][data-level="8"] .sw-compass'),"flight stows the walking controls, portrait steering clears the gears and the left stall is tappable");

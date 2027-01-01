@@ -285,3 +285,6 @@ B436	secret-wolf-frame	The first unposed mesh measurement cropped the wolf above
 B437	secret-lake-hint	Returning to an instrument forgot the selected picture hint	secret-crossing H05	Validate the hint against the active board and recover each stop on both maps
 B438	secret-lake-sight	Side portraits lost their eyes and gold markers disappeared on the light map	secret-crossing H05	Anchor portraits at the top and give the instrument a dark medallion
 B439	secret-lake-distance	The garden disappeared at the lowest detail setting	secret-crossing H05	Keep all three landmarks visible from the entrance
+B440	secret-fair-bridge	The center span was closed but its neighbors led to the exit	secret-crossing H05	Seal the whole approach until all fourteen words are delivered
+B441	secret-fair-camera	A merchant and large foreground signs hid the goods	secret-crossing H05	Frame the signs by distance and clear the counter during work
+B442	secret-fair-hud	Flight kept movement buttons and the portrait hint covered a stall	secret-crossing H05	Stow walking buttons and separate the hint and levers at the smallest size

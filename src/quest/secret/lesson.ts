@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import {fairLines} from "./fairLines";
 import { townLines } from "./tower";
 import { sunLines } from "./canyon";
 import { directions, sealLines } from "./seal";
@@ -190,6 +191,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
+        ...(level===8?Object.values(fairLines):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
         ...(level >= 4 ? Object.values(townLines) : []),
@@ -231,7 +233,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
@@ -265,7 +267,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const portable = (w: Word) => goods.test(w.es);
   const sources = familiar.length >= count ? [familiar] : [familiar, bank];
   fill(items, deliveries, [...sources.map((ws) => ws.filter(portable)), ...sources]);
-  fill(words, count - deliveries, sources);
+  fill(words, count - deliveries, level===8?[...sources.map(ws=>ws.filter(portable)),...sources]:sources);
   const practice = [...words, ...items];
   if (practice.length < count || items.length < deliveries) throw Error("missing practice pictures");
   const hunts = words.slice(0, camps.length);

@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {Fair,shops,total,moveHint} from "./fair";
 import { Hollow } from "./hollow";
 import { Harbor, itinerary, valleyRoutes } from "./port";
 import { galleryPictures, locks, withBlank, type Lesson } from "./lesson";
@@ -89,6 +90,8 @@ function snapshot(g: Game) {
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
+      fair:g.fair&&{jobs:g.fair.doneJobs,active:g.fair.active,pin:g.fair.pin,assisted:g.fair.assisted,miss:g.fair.miss,
+        purse:g.fair.purse,deposit:g.fair.deposit,rush:g.fair.rush,wind:g.fair.wind,rails:g.fair.rails},
       hollow:g.hollow&&{lights:g.hollow.lights,companion:g.hollow.companion,pin:g.hollow.pin,guided:g.hollow.guided,wrong:g.hollow.wrongNote},
       extra:g.harbor.extra,mask:g.harbor.mask,
       targetHour:g.harbor.targetHour,tour:g.harbor.tour,hour:g.harbor.hour, quarter:g.harbor.quarter,
@@ -167,7 +170,7 @@ export function reopen(raw: string | null, chapter = 1) {
       s.round >= boxZ.length ||
       s.tries < 0 ||
       b.rounds.length !== boxZ.length + locks[chapter - 1] ||
-      b.tasks.length !== (chapter===7?9:chapter===6?8:chapter===5?7:6) ||
+      b.tasks.length !== (chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
@@ -198,7 +201,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -231,7 +234,7 @@ export function reopen(raw: string | null, chapter = 1) {
             !Number.isInteger(a.stone)||a.stone<0||a.stone>24||obstructions.includes(a.stone)||
             (a.device==="cargo"&&(v.stage!==5||a.stone===12))||(a.device==="ray"&&(v.stage!==8||beam(a.mask).solved))||
             (a.device==="visit"&&v.marks[r.pending??-1]?.kind!=="Y")))||
-          (a.device && !(chapter===7?["echo","wheel","garden","coffer","visit"]:chapter===6?["wind","cloud","visit"]:chapter===5?["cargo","ray","visit"]:chapter===4?["clock","lights"]:chapter === 3 ? ["stone", "steps"] : ["bells", "water"]).includes(a.device))
+          (a.device && !(chapter===8?["trade"]:chapter===7?["echo","wheel","garden","coffer","visit"]:chapter===6?["wind","cloud","visit"]:chapter===5?["cargo","ray","visit"]:chapter===4?["clock","lights"]:chapter === 3 ? ["stone", "steps"] : ["bells", "water"]).includes(a.device))
         )
           return;
         if(chapter>=5){v.extra=a.extra;v.mask=a.mask;v.stone=a.stone;v.pending=v.marks[r.pending??-1];}
@@ -250,6 +253,19 @@ export function reopen(raw: string | null, chapter = 1) {
         v.sequence = a.sequence;
         v.pieces = a.pieces;
         if (chapter === 3) v.stone = a.stone;
+        if(v instanceof Fair){
+          const q=a.fair;
+          const whole=(n:number,low:number,high:number)=>Number.isInteger(n)&&n>=low&&n<=high;
+          if(!q||q.jobs.length!==4||q.jobs.some((n,i)=>!whole(n,0,total[i]))||
+            q.jobs.reduce((x,y)=>x+y,0)!==v.count||!whole(q.pin,0,3)||!whole(q.active,-1,3)||
+            (q.active>=0&&q.jobs[q.active]>=total[q.active])||!whole(q.purse,0,300)||!whole(q.deposit,-1,14)||
+            !Number.isFinite(q.rush)||q.rush<0||q.rush>14||
+            [q.wind,q.rails].some(a=>a.length!==3||a.some(i=>!whole(i,0,2)))||
+            moveHint(q.wind,true)===-2||moveHint(q.rails,false)===-2||
+            v.device&&(!v.pending||!shops.includes(v.pending.kind)))return;
+          v.doneJobs=q.jobs;v.active=q.active;v.pin=q.pin;v.assisted=q.assisted;v.miss=q.miss;
+          v.purse=q.purse;v.deposit=q.deposit;v.rush=q.rush;v.wind=q.wind;v.rails=q.rails;
+        }
         if(v instanceof Hollow){
           const h=a.hollow;
           if(!h||!Array.isArray(h.lights)||h.lights.length!==3||
@@ -272,6 +288,8 @@ export function reopen(raw: string | null, chapter = 1) {
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
+      if(v instanceof Fair&&(v.doneJobs.some((n,i)=>v.bought("abcd"[i])!==(n===total[i]))||
+         v.bought("O")!==v.hasKey||v.pending?.done))return;
       if(chapter>=6 && v instanceof Harbor && b.feathers!==v.feathers)return;
       if(chapter>=4 && v instanceof Harbor && b.chimes!==v.chimes)return;
       if (!v.floor(d.x, d.z)) return;
@@ -328,7 +346,7 @@ export function reopen(raw: string | null, chapter = 1) {
   }
 }
 export const chapterOf = (params: URLSearchParams) =>
-  params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
+  params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
   const id = key(

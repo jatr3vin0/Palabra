@@ -96,3 +96,7 @@ For level 6, follow the arrow with a staff and also try every side path. On a sm
 ### H05 · Level 7, El valle de las sombras
 
 On a real older phone, try portrait and landscape, Low Power Mode and a call during the three bells. Look for the tower, wheel and flower from the fork. Follow a side path without the lightbulb. Check each face, the crack and the map symbols. Try pointing to a different island after one word. Leave with one star lit, close the game, then continue. Listen to the target without the written hint. Check the pipe exit, three distinct pitches, partner swap, raised guard, wolf's head during the pounce, and the staff counter. Compare an unassisted run with the three embers. Record any heat, stalls, drift or lost speech. Ask a new player which island they chose first and why.
+
+### H05 · Level 8, La Feria de la Vanidad
+
+Open on a physical iPhone 7 and Android. Rotate at an active stall and during a bid. Check that the left item stays tappable. Try a spoken order without the bulb, then deliberately miss one. Check that a nonreader can find the rail switches, fly from the map and see what changed after a delivery. Close midflight, resume and confirm the exact token balance. Take a call and listen again. Check the recorded Mexican Spanish, the worm's signals under load and the fourteen-lock door after ten minutes of play. Ask a new player which detour felt worth taking.

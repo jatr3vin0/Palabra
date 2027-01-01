@@ -406,7 +406,7 @@ export function duel(
   b.scale.set(2.61, 2.05, 2.02);
   const moves = {
     fire: "Breathe Fire",
-    howl: "Spread Wings", gale: "Spread Wings", arrows: "Spread Wings",
+    sand: "Spread Wings", howl: "Spread Wings", gale: "Spread Wings", arrows: "Spread Wings",
     tail: "Tail Swipe",
     bite: "Claw Swipe",
     bomb: "Fire From the Air",
