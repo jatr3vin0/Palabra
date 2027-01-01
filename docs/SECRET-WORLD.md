@@ -1,5 +1,7 @@
 # El Mundo Secreto · The moonlit crossing
 
+**Campaign status.** Levels 1–8 are in the local preview. The owner’s [plan for levels 9–12](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Work on those chapters is on hold pending the next instructions.
+
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
 For a phone test, send the specific Cloudflare deployment URL with that query. Each deployment has its own browser storage. A bookmark for the branch may still have a worker installed from the early dragon demo. That worker can serve the old game on the first visit before its replacement activates. The updated worker in `scripts/pwa/sw.js` fetches the online preview directly on `/?secreto=1` and keeps the normal app's existing offline behavior. Opening the preview requires a connection. No saved data is cleared.
