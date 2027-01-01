@@ -195,3 +195,4 @@ B346	secret-choice	The separate attack button could choose the middle crate befo
 B347	secret-switch	Lamp and number controls changed from a check mark to a sword after the first item	secret-crossing H05 H06	Use a flame for each lamp and a check for each numbered switch unless a foe is present
 B348	secret-lamps	The additive blue light disappeared against the waterfall after activating a lamp	secret-crossing H05 H06	Keep a solid warm flame seated in the bowl and separate from the fire tower
 B349	secret-grip	The resting weapon overlapped the heart and obscured small foes on narrow phones	secret-crossing H05	Project both resting weapon tips in three phone shapes and check the full swing and block
+B350	secret-build	The delivery check rejected the complete adventure yet accepted a build that omitted it entirely	web-address	Require both adventure bundles and every referenced model, recording and texture and reject extra files
