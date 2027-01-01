@@ -34,7 +34,7 @@ export const tasks = [
   ["Sigue y carga", "sigue el círculo carga"],
   ["Toca en verde", "toca en verde"],
   ["Mantén el escudo", "mantener escudo"],
-  ["Bloquea en verde", "escudo en verde"],
+  ["Toca el círculo", "toca el círculo"],
   ["Cambia de lado", "cambia de lado"],
   ["Sube o baja y dispara", "sube baja dispara"],
   ["Carga los dos lados", "carga cambia de lado"],
@@ -46,10 +46,11 @@ export function directive(s: Run) {
   if (d.active) {
     const g=d.target;
     cue = tasks[d.mode];
+    if (d.blocking && d.armed) cue = ["¡Escudo listo!", "escudo"];
     if (d.mode === 0 && d.part) cue = ["Llévalo al barco", "lleva al barco"];
     if (d.mode === 7 && g?.action) cue = ["¡Toca ahora!", "toca ahora"];
     if ((d.mode === 13 || d.mode === 4) && d.part === 2) cue = ["Dispara en el centro", "centro dispara"];
-    if (g?.action && g.open && g.inside && d.mode !== 9) cue = ["¡Toca ahora!", "toca ahora"];
+    if (g?.action && g.open && g.inside && d.mode !== 9 && !d.blocking) cue = ["¡Toca ahora!", "toca ahora"];
   }
   return { line: "◎ · " + cue[0], sounds: cue[1].split(" ") };
 }

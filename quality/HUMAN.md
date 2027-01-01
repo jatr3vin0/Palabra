@@ -49,3 +49,5 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | 31 Dec 2026 UTC | H04 Galerías de ámbar | Codex worker, screenshot inspection | Compared both orientations with the prior build. Amber, slate and crystal mark the different dig speeds. The house at the junction matches casa. The character, passages and controls remain clear. Also reviewed the level 10 screens. |
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |
+
+**B294 · 1 Jan 2027 · Codex** — Inspected the Flight 1 checkpoint in Chromium at 375 × 548. The hand points inside the gold ring. The shield counter starts at 0/3 alongside the timer. The green confirmation shows 3/3 before the next question. Physical iPhone testing remains open.

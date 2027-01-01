@@ -265,7 +265,11 @@ const wk = !!process.env.WK,
         await p.tap(".wCurtain .wLaunch");
         paused = true;
         if (process.env.HOLD) {
+          // The steering pointer may still be down when a call arrives.
+          await p.mouse.move(180, 380);
+          await p.mouse.down();
           await returnFromCall(true);
+          await p.mouse.up();
           await returnFromCall(false);
         }
         if (process.env.SMOKE) {

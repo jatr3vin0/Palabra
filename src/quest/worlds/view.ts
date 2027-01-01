@@ -594,7 +594,7 @@ export class View {
       mint = "42ffd8",
       red = "ff3139",
       white = "fff8ba";
-    const tint = !g.open ? red : g.inside ? mint : gold;
+    const tint = d.blocking ? (d.armed ? mint : gold) : !g.open ? red : g.inside ? mint : gold;
     const shipX = 2.4 * sin(t * 0.78);
     this.shadow(shipX, 1.24, 1.6);
     this.put("boss", shipX, 1.24, 0.93, 0.95, 0.32 * sin(t), 0.1 * sin(t * 3), 0.12);
@@ -679,7 +679,8 @@ export class View {
     if (d.protectedFor && i) this.line(x, z, shipX, 1.24, mint, d.protectedFor * 0.48);
     this.shadow(x, z, 0.95);
     this.put("hero", x, z, 0.82, 0.78 + 0.07 * sin(t * 5), 0, 0.13 * sin(t * 3));
-    if (d.recoil) this.ring(x, z, 1.8 - d.recoil * 2, red);
+    // One tappable circle. A second red ring on the player looked like another target.
+    if (d.recoil && !d.blocking) this.ring(x, z, 1.8 - d.recoil * 2, red);
     this.line(-3.2 + 6.4 * (1 - d.t / d.limit), 11.6, 3.2, 11.6, "081133", 0.16);
     this.line(-3.2, 11.6, -3.2 + 6.4 * (1 - d.t / d.limit), 11.6, d.limit - d.t < 5 ? red : mint, 0.16);
   }

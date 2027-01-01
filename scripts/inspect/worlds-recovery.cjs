@@ -63,6 +63,43 @@ const { chromium } = require("playwright"),
     console.log("ok same mission on graphics recovery");
     assert(Math.min(...dims) >= 44);
     console.log("ok landscape touch size");
+    // Reopen a saved Flight 1 immediately before the three shield blocks.
+    // A radio call is due during the first volley. It must wait for the third.
+    await p.goto(process.env.QUEST_URL);
+    await p.waitForFunction(() => window.__quest);
+    await p.evaluate(async () => {
+      const saves = __quest.save().flights;
+      const key = Object.keys(saves).find(k => k.includes("aviones"));
+      const log = JSON.parse(saves[key]);
+      const run = JSON.parse(log.position);
+      run.stage = 4;
+      run.age = 14;
+      log.position = JSON.stringify(run);
+      log.deal = null;
+      log.delay = 0.5;
+      saves[key] = JSON.stringify(log);
+      await __quest.copyNow();
+    });
+    await p.setViewportSize({ width: 375, height: 548 });
+    await p.goto(process.env.QUEST_URL + "?mundos=aviones&level=1&inspect=1");
+    await p.tap("#wStart[data-resume=true]");
+    for (let j = 0; j < 3; j++) {
+      await p.waitForSelector('[data-block="' + j + '"]', { timeout: 9000 });
+      await p.waitForTimeout(j ? 550 : 1400);
+      const hint = await p.evaluate(() => {
+        const el = document.querySelector(".wGuide");
+        if (worldCheck().target || !el || el.hidden) return;
+        return [innerWidth * parseFloat(el.style.left) / 100, innerHeight * parseFloat(el.style.top) / 100];
+      });
+      assert(hint, "ring hidden by a question");
+      if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + "/shield-" + j + ".png" });
+      await p.touchscreen.tap(...hint);
+    }
+    await p.waitForFunction(() => window.worldCheck?.().duel === null, null, { timeout: 6000 });
+    assert.match(await p.locator(".wReadout").textContent(), /3\/3/);
+    if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + "/shield-done.png" });
+    await p.waitForFunction(() => window.worldCheck?.().target, null, { timeout: 7000 });
+    console.log("ok three direct blocks, then the deferred question");
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
