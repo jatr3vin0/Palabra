@@ -158,18 +158,20 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson(previewVerse: string | null) {
+export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure>) {
   primeVoice();
   warmSounds();
   preload(takes);
   const audio = new Speech();
   for (let i = 0; i < 150 && !hasClip(line.play); i++) await new Promise((r) => setTimeout(r, 100));
   beginPractice("secreto", false);
-  const { rounds, tasks, scripture, solution, pictures, challenge, glass } = planAdventure(
-    pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
-    rec,
-    previewVerse,
-  );
+  const { rounds, tasks, scripture, solution, pictures, challenge, glass } =
+    saved ??
+    planAdventure(
+      pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
+      rec,
+      previewVerse,
+    );
   const boards = challenge ? [...rounds, ...tasks, challenge] : [...rounds, ...tasks];
   const targets = boards.map((r) => r.word.es);
   const tiles = [...boards.flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
@@ -219,8 +221,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
       1,
     )[0];
   const reading = verses.find((v) => v.blanks.includes(solution.es))!;
-  const blank = solution.es === "la lámpara" ? "Lámpara" : solution.es;
-  const scripture = { ...reading, es: blank, missing: reading.verse.replace(blank, "___") };
+  const scripture = withBlank(reading, solution);
 
   const deliveries = camps.length - 1;
   const count = camps.length + deliveries * 2;
@@ -297,4 +298,9 @@ export function galleryPictures(tasks: { word: Word; choices: Word[] }[]) {
     if (pictures.length === 3) return pictures;
   }
   return [target.word, ...target.choices.filter((w) => w !== target.word)];
+}
+
+export function withBlank(reading: ReturnType<typeof chooseScroll>, solution: Word) {
+  const blank = solution.es === "la lámpara" ? "Lámpara" : solution.es;
+  return { ...reading, es: blank, missing: reading.verse.replace(blank, "___") };
 }

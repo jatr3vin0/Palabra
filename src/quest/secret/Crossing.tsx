@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { breakable, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
+import { previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
 import { lesson, locks } from "./lesson";
 import { load, type Outfit } from "./load";
@@ -30,6 +31,7 @@ const icons = {
   key: "M8 14a6 6 0 1 1 3 2L5 22H2v-4l5-5M15 7h.01",
   scroll:
     "M6 3h13a2 2 0 0 1 2 2v2h-4M6 3a2 2 0 0 0-2 2v12h11v2a2 2 0 0 0 4 0V5M4 17a2 2 0 0 0 0 4h13M8 8h7M8 12h5",
+  flame: "M12 2c4 4 8 10 8 14a8 7 0 1 1-16 0c0-4 2-6 4-8l2 4q3-6 2-10z",
   bulb: "M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 7 0 0114 0c0 5-4 5-4 8ZM12 15V9l-2-2m2 2 2-2",
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
@@ -246,6 +248,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 {v.highlight(k) && <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />}
                 {breakable(m) ? (
                   <path
+                    transform="scale(.72)"
                     d="M0 .48C-1 -.12 -.35 -.73 0 -.32C.35 -.73 1 -.12 0 .48Z"
                     fill="#ff314f"
                     stroke="#ffebbb"
@@ -305,9 +308,44 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
         </svg>
       </button>
       {wide && (
-        <button className="sw-round" aria-label={L.leave} onClick={toggle}>
-          <Icon name="close" />
-        </button>
+        <div className="sw-places">
+          {v.destinations.map((item, i) => {
+            const k = item.kind;
+            const name =
+              k === "K"
+                ? L.keyBlue
+                : k === "R"
+                  ? L.keyRed
+                  : k === "U"
+                    ? L.treasure
+                    : k === "D"
+                      ? L.door
+                      : k === "T"
+                        ? "Lámpara " + (i + 1)
+                        : k;
+            return (
+              <button
+                className="sw-round"
+                data-goal={k}
+                key={item.index}
+                aria-label={name}
+                onClick={() => {
+                  v.travel(item);
+                  toggle();
+                }}
+              >
+                {"123".includes(k) ? (
+                  k
+                ) : (
+                  <Icon name={k === "U" ? "chest" : k === "D" ? "exit" : k === "T" ? "flame" : "key"} />
+                )}
+              </button>
+            );
+          })}
+          <button className="sw-round" aria-label={L.leave} onClick={toggle}>
+            <Icon name="close" />
+          </button>
+        </div>
       )}
     </div>
   );
@@ -434,6 +472,7 @@ export default function Crossing() {
     stick = useRef<HTMLSpanElement>(null);
   const ref = useRef<Game | null>(null),
     binding = useRef<ReturnType<typeof setup> | null>(null);
+  const resume = useRef<ReturnType<typeof previewBookmark>["saved"]>(undefined);
   const [mapOpen, setMapOpen] = useState(false);
   const [progress, report] = useState(0),
     [, invalidate] = useState(0);
@@ -472,18 +511,22 @@ export default function Crossing() {
           hero: boy === "girl" || boy === "boy" ? boy : (S().gender ?? "boy"),
           gear: tier !== null && /^[0-8]$/.test(tier) ? () => Number(tier) : tierOf,
         };
+        const session = previewBookmark(params, outfit.hero);
         const [art, pack] = await Promise.all([
           load(outfit, (p) => {
             if (active) report(p * 0.86);
           }),
-          lesson(params.get("verse")),
+          lesson(params.get("verse"), session.saved?.lesson),
         ]);
         if (!active) return;
         const game = new Game(pack, outfit);
         const scene = sceneFor(canvas.current!, game, art, update, cancelTouches);
+        resume.current = session.saved;
+        const detach = session.attach(game);
         ref.current = game;
         binding.current = setup(game, scene.tap, update, cancelTouches);
         release = () => {
+          detach();
           binding.current?.close();
           scene.dispose();
         };
@@ -601,6 +644,7 @@ export default function Crossing() {
   }
   const handlers = { onPointerMove: drag, onPointerUp: end, onPointerCancel: end, onLostPointerCapture: end };
   const play = () => {
+    if (g?.phase === "portal") resume.current = undefined;
     g?.start();
     update();
   };
@@ -611,7 +655,7 @@ export default function Crossing() {
       ? "shield"
       : g.text === L.jump
         ? "jump"
-        : g.vault.foe || breakable(g.vault.close)
+        : g.vault.foe || (breakable(g.vault.close) && (g.text === L.break || g.text === L.hit))
           ? "blade"
           : g.vault.close?.kind === "U" || g.text === P.chest
             ? "chest"
@@ -666,6 +710,26 @@ export default function Crossing() {
         <>
           {p === "portal" && (
             <div className="sw-intro">
+              {resume.current && (
+                <button
+                  className="sw-cta sw-continue"
+                  onClick={() => {
+                    void mixer()?.resume();
+                    resume.current?.resume(g);
+                    resume.current = undefined;
+                    update();
+                  }}
+                >
+                  <Icon name="play" />
+                  {L.resume}
+                  {resume.current.state.unlocked > 0 && (
+                    <>
+                      <Icon name="key" />
+                      {resume.current.state.unlocked}/{locks[0]}
+                    </>
+                  )}
+                </button>
+              )}
               <div className="sw-select">
                 <button
                   className="sw-round"
@@ -675,8 +739,8 @@ export default function Crossing() {
                   <Icon name="again" />
                 </button>
                 <button className="sw-cta" onClick={play}>
-                  <Icon name="play" />
-                  {L.play}
+                  <Icon name={resume.current ? "again" : "play"} />
+                  {resume.current ? L.again : L.play}
                 </button>
                 <button
                   className="sw-round"
@@ -902,7 +966,8 @@ export default function Crossing() {
                       (p === "finish" ||
                       g.obstacle === "strike" ||
                       (g.vault &&
-                        (g.vault.foe || g.vault.close) &&
+                        (g.vault.foe ||
+                          (g.vault.close && (!breakable(g.vault.close) || prompt === "blade"))) &&
                         prompt !== "shield" &&
                         prompt !== "jump") ||
                       (p === "fight" && prompt === "blade")

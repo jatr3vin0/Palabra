@@ -597,6 +597,7 @@ export function sceneFor(
     g.tick(dt);
     if (revision !== g.changed) {
       revision = g.changed;
+      g.checkpoint?.();
       refresh();
     }
     if (g.freeze <= 0 || g.burst) {

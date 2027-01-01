@@ -50,6 +50,9 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H05. Pause just before an attack and return. Check the warning is audible before contact. On the oldest phone check the first chest directions, spinning the camera and frame times after ten minutes.
 - H06. Tap through an entire first reading. Ask a new player to point to the picture after it disappears, explain the scroll in their own words and use it to earn the last strike.
 
+- H05. Close on a chime and on a final miss, return with the same player and compare the locks, tries and spoken correction. Check that Otra vez cannot bring back a lost run. Repeat while a mirror is turning.
+- H06. Miss an outside crate on purpose. Can a new player find the other choices and the barricade, open the map and choose a key by listening to the color?
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

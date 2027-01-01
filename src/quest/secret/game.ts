@@ -52,7 +52,7 @@ export class Game {
   aiming = false;
   aimHold = 0;
   foundScroll = false;
-  private reviewed = false;
+  reviewed = false;
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
   }
@@ -149,7 +149,7 @@ export class Game {
   }
   bonus = 0;
   gems = new Set<number>();
-  readonly side = Math.random() < 0.5 ? 1 : -1;
+  side = Math.random() < 0.5 ? 1 : -1;
   get findX() {
     return this.side * (this.round % 2 ? 1 : -1) * 3.42;
   }
@@ -157,7 +157,7 @@ export class Game {
   recoil = 0;
   parry = 0;
   counter = 0;
-  private earnedOpening = false;
+  earnedOpening = false;
   private steered = false;
   private openingHits = 0;
   private strikeCanHit = false;
@@ -261,6 +261,7 @@ export class Game {
   wrong = false;
   burst?: { x: number; y: number; z: number; color: number; wood: boolean; pottery?: boolean };
   changed = 0;
+  checkpoint?: () => void;
   readonly skills;
   readonly order = Array.from({ length: locks[0] }, (_, i) => i);
   readonly audio;
@@ -638,19 +639,19 @@ export class Game {
     // Record even the answers that the helmet forgives, before any feedback.
     grade(word, !this.wrong);
     if (this.wrong) {
+      if (door) this.tries--;
+      this.checkpoint?.();
       this.audio.fx("wrong", 0.8);
       this.cue(word.es);
-      if (door) {
-        if (this.tries === 0) {
-          this.tries = -1;
-          this.audio.fx("giantlaugh", 0.94, -4, 1.05);
-          this.delay = 2.71;
-        } else this.tries--;
+      if (door && this.tries < 0) {
+        this.audio.fx("giantlaugh", 0.94, -4, 1.05);
+        this.delay = 2.71;
       }
     } else {
+      if (door) this.unlocked++;
+      this.checkpoint?.();
       this.audio.fx("key", 0.93, this.unlocked);
       this.audio.fx("bell", 0.4, this.unlocked);
-      if (door) this.unlocked++;
     }
   }
   private resolve() {
@@ -672,6 +673,10 @@ export class Game {
       }
     } else if (this.phase === "hunt") {
       if (this.wrong) {
+        this.go = undefined;
+        this.look = this.tilt = 0;
+        this.x = 0;
+        this.z = boxZ[this.round] + 4.15;
         this.cue(this.clue.word.es);
       } else if (this.round < boxZ.length - 1) {
         this.round++;
@@ -780,12 +785,26 @@ export class Game {
     if (this.phase === "fight" && (this.dx || this.dz)) this.steered = true;
     let x = this.dx,
       z = this.dz;
+    if (this.phase === "hunt" && this.wrong && this.delay > 0) {
+      // Retreat while the correction is spoken. Don't leave the player
+      // pressed up against the broken box with the other choices offscreen.
+      const k = 1 - Math.exp(-dt * 4);
+      this.x *= 1 - k;
+      this.z += (boxZ[this.round] + 4.15 - this.z) * k;
+      return;
+    }
     if (this.motion > 0 && this.move !== "jump" && !(this.battle && this.move === "slash")) {
       x = z = 0;
     } else if (x || z) this.go = undefined;
     else if (this.go) {
       x = this.go.x - this.x;
       z = this.go.z - this.z;
+      // Correct the lane before the bend, not gradually over the whole road.
+      if (this.phase === "trail") {
+        const lane = this.obstacle ? 0 : this.go.x;
+        x = clamp((lane - this.x) * 3, -1, 1);
+        z = clamp(z, -1, 1);
+      }
       if (Math.hypot(x, z) < 0.25) {
         const act = this.go.box !== undefined || this.battle;
         if (act) this.strike();
@@ -822,7 +841,7 @@ export class Game {
           : this.phase === "cache"
             ? -1.85
             : this.phase === "trail" && !this.cleared
-              ? this.trial.z + 1.46
+              ? this.trial.z + (this.obstacle === "strike" ? 2.65 : 1.46)
               : boxZ[this.round] + 1.05,
       this.battle
         ? -0.94
@@ -916,7 +935,7 @@ export class Game {
     this.flash = Math.max(0, this.flash - dt);
     this.hurt = Math.max(0, this.hurt - dt);
     if (this.delay > 0) {
-      this.delay -= dt;
+      this.delay = Math.max(0, this.delay - dt);
       if (this.delay <= 0) this.resolve();
     }
     if (this.motion > 0) {

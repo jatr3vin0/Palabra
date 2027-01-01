@@ -83,3 +83,25 @@ export function breadth(s: number) {
     0.86 * Math.max(smooth((s - 64) / 4) * smooth((96 - s) / 4), smooth((s - 15) / 4) * smooth((38 - s) / 4))
   );
 }
+
+// A mountain far from its own stretch can poke through the next hairpin.
+// Check world coordinates across the entire road, at build time for this scene.
+export function outsideRoad(lane: number, s: number, radius: number) {
+  const direction = Math.sign(lane);
+  for (let step = 0; step < 25; step++) {
+    const p = at(lane, s);
+    let clear = true;
+    for (let i = 0; i < road.length; i += steps) {
+      const q = road[i];
+      const d2 = (p.x - q.x) ** 2 + (p.z - q.z) ** 2;
+      if (d2 > (radius + 5) ** 2) continue;
+      if (d2 < (breadth(i / steps) + radius + 0.55) ** 2) {
+        clear = false;
+        break;
+      }
+    }
+    if (clear) return lane;
+    lane += direction * 1.5;
+  }
+  return lane;
+}

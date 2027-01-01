@@ -382,6 +382,7 @@ export const SAY_AS_LINES: string[] = [...new Set([
 
 // These lines have original recordings, including fallbacks for the adventure calls.
 export const crossing = {
+  resume: "Seguir",
   play:"¡Jugar!", go:"¡Vamos!", listen:"¡Escucha!", break:"Rompe la caja.", run:"¡Corre!",
   block:"Escudo", jump:"¡Salta!", duck:"¡Agáchate!", hit:"¡Ataca!", warning:"¡Cuidado!",
   keyBlue:"La llave azul",keyRed:"La llave roja", key:"¡La llave!",

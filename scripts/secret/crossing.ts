@@ -760,3 +760,180 @@ check(playDuel(8, false).dragon === 100, "even the strongest sword cannot mash t
 const steel = playDuel(7, true);
 check(steel.dragon === 0 && steel.cycle >= 2, "the armored hero must answer at least two attack sequences");
 check(playDuel(0, true).dragon === 0, "the unarmored hero can win by responding to each call");
+
+// Simulate closing the page rather than a temporary loss of focus.
+import { bookmark, reopen } from "../../src/quest/secret/bookmark";
+{
+  const recover = (g: Game, raw = bookmark(g)) => {
+    const saved = reopen(raw);
+    if (!saved) return;
+    const fresh = new Game({ ...saved.lesson, audio: g.audio }, g.outfit);
+    saved.resume(fresh);
+    return fresh;
+  };
+  const trip = new Game({ ...pack, ...starter }, { hero: "girl", gear: () => 7 });
+  trip.phase = "vault";
+  trip.round = 2;
+  trip.hp = 2;
+  const room = (trip.vault = new Vault(2, true, true));
+  room.carrying = true;
+  room.marks.find((m) => m.kind === "U")!.done = true;
+  room.found.add(3);
+  const back = recover(trip);
+  check(
+    back?.vault?.carrying === true &&
+      back.hp === 2 &&
+      back.vault.found.has(3) &&
+      back.vault.map.join() === room.map.join() &&
+      back.vault.marks.find((m) => m.kind === "U")!.done === true,
+    "reopen the same reflected hall with tile, health and discoveries",
+  );
+  trip.phase = "seal";
+  room.earned = room.delivered = true;
+  room.count = 3;
+  room.carrying = false;
+  room.seal!.move(room.seal!.advice());
+  check(recover(trip)?.seal?.state === room.seal!.state, "close during a slide and keep the push");
+  trip.vault = undefined;
+  trip.phase = "door";
+  trip.foundScroll = true;
+  trip.tries = 1;
+  const exact = trip.options.indexOf(trip.clue.word);
+  trip.choose(exact);
+  const lock = recover(trip);
+  lock?.tick(1);
+  check(
+    lock?.unlocked === 1 &&
+      lock.order.length === 6 &&
+      lock.clue.word.id === trip.pack.rounds[boxZ.length + 1].word.id,
+    "a correct answer survives closing during the chime, with the same next lock",
+  );
+  trip.tick(1);
+  trip.tick(1);
+  const retryId = trip.clue.word.id;
+  trip.choose((trip.options.indexOf(trip.clue.word) + 1) % 3);
+  const missed = recover(trip);
+  missed?.tick(2);
+  check(
+    missed?.tries === 0 &&
+      missed.unlocked === 1 &&
+      missed.order.at(-1) === 1 &&
+      missed.pack.rounds[boxZ.length + 1].word.id === retryId,
+    "closing on a forgiven miss consumes the try and still asks that word again",
+  );
+  trip.tick(2);
+  trip.tick(1);
+  let finalSave: string | null = "stale";
+  trip.checkpoint = () => {
+    finalSave = bookmark(trip);
+  };
+  trip.choose((trip.options.indexOf(trip.clue.word) + 1) % 3);
+  check(
+    finalSave === null && !recover(trip),
+    "the last miss clears the bookmark synchronously before the laugh",
+  );
+  check(!reopen('{"state":{}}') && !reopen("["), "broken bookmarks are discarded safely");
+}
+
+const mapped = (v: Vault) =>
+  v.destinations
+    ?.map((m) => m.kind)
+    .sort()
+    .join("");
+const map1 = new Vault(1, true);
+check(mapped(map1) === "U", "a large map target leads to the chest before delivery");
+map1.carrying = true;
+check(mapped(map1) === "KR", "map offers both keys without giving away the requested color");
+const map2 = new Vault(2);
+map2.carrying = true;
+check(mapped(map2) === "TTT", "a separate tappable lamp for each branch");
+const map3 = new Vault(3);
+map3.carrying = true;
+check(mapped(map3) === "123", "all numbered targets remain choices on the gallery map");
+
+{
+  const a = new Game({ ...pack, ...starter }, { hero: "boy", gear: () => 7 });
+  a.phase = "hunt";
+  a.cue(a.clue.word.es);
+  const bad = a.clue.choices[0] === a.clue.word ? 2 : 0;
+  a.x = bad === 0 ? -1.69 : 1.69;
+  a.z = boxZ[0] + 1.22;
+  a.strike();
+  for (let i = 0; i < 155; i++) a.tick(1 / 60);
+  check(
+    a.wrong && Math.abs(a.x) < 0.12 && a.z > boxZ[0] + 3.92,
+    "a wrong crate backs out to show all three choices without steering",
+  );
+  a.phase = "trail";
+  a.round = 1;
+  a.x = -1.68;
+  a.z = 171;
+  a.advance();
+  for (let i = 0; i < 375; i++) a.tick(1 / 60);
+  check(
+    a.obstacle === "strike" && Math.abs(a.x) < 0.1 && a.z >= a.trial.z + 2.4,
+    "auto-walk centers the barricade with room to see the full swing",
+  );
+  const room = new Vault(1);
+  a.phase = "vault";
+  a.vault = room;
+  a.cue(room.goal);
+  for (let i = 0; i < 240; i++) a.tick(1 / 60);
+  check(
+    a.text === prompts.chest,
+    "the optional heart cannot take over the map directions while a child thinks",
+  );
+  room.travel(room.marks.find((m) => m.kind === "U")!);
+  a.tick(0.05);
+  check(a.text !== prompts.chest && a.text !== L.break, "stop asking for a tap after accepting a route");
+}
+
+{
+  const second = new Game(sample, { hero: "girl", gear: () => 0 });
+  second.phase = "door";
+  second.choose(second.options.indexOf(second.clue.word));
+  second.tick(0.71);
+  second.tick(0.35);
+  second.choose(second.options.indexOf(second.clue.word));
+  check(
+    second.unlocked === 1 && second.listening,
+    "all seven locks wait for the voice even when a frame runs past the chime",
+  );
+}
+
+// A bend can put a distant cliff inside an earlier stretch of road.
+import * as Three from "three";
+import { trail } from "../../src/quest/secret/trail";
+import { at } from "../../src/quest/secret/path";
+{
+  const road = new Three.Scene();
+  const g = new Game({ ...pack, ...starter }, { hero: "boy", gear: () => 7 });
+  g.phase = "trail";
+  g.round = 1;
+  g.z = 148.55;
+  const draw = trail(road, {} as Parameters<typeof trail>[1], new Three.Texture(), g);
+  draw(0, 1);
+  road.updateMatrixWorld();
+  const walls: Three.Mesh[] = [];
+  road.traverseVisible((obj) => {
+    if (obj instanceof Three.Mesh && obj.geometry.attributes.position.count > 2000) walls.push(obj);
+  });
+  const see = [-1.6, 0, 1.6].every((x) => {
+    const start = at(x, g.z, 1.62),
+      end = at(0, g.trial.z, 1.1);
+    const v = new Three.Vector3(end.x - start.x, end.y - start.y, end.z - start.z);
+    return !new Three.Raycaster(
+      new Three.Vector3(start.x, start.y, start.z),
+      v.clone().normalize(),
+      0,
+      v.length() - 0.15,
+    ).intersectObjects(walls, false).length;
+  });
+  check(walls.length > 0 && see, "no scenery between the approach lanes and the first barrier");
+}
+const screen = readFileSync("src/quest/secret/Crossing.tsx", "utf8");
+check(
+  screen.split('className="sw-cta sw-continue"').length === 2 &&
+    !screen.slice(screen.indexOf('className={"sw-result')).includes("sw-continue"),
+  "an abandoned bookmark cannot be restored from the pause or loss panel after a restart",
+);

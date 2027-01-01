@@ -119,7 +119,7 @@ export class Vault {
   carrying = false;
   delivered = false;
   earned = false;
-  private pending?: Mark;
+  pending?: Mark;
   readonly seal?: Seal;
   get unlocked() {
     return this.hasKey && (!this.seal || this.seal.solved);
@@ -132,6 +132,10 @@ export class Vault {
   }
   get objective() {
     return this.hasKey ? "D" : this.delivered || this.carrying ? this.destination : "U";
+  }
+  // The large buttons and the rings on the map always mean the same thing.
+  get destinations() {
+    return this.marks.filter((m) => !m.done && this.highlight(m.kind)).sort((a, b) => a.x - b.x);
   }
   highlight(k: string) {
     if (this.objective === "U" || this.hasKey) return k === this.objective;
@@ -183,12 +187,18 @@ export class Vault {
   }
   get request() {
     if (this.foe) return this.armored || (this.enemyTime > 1.12 && !this.hit) ? this.defend : L.hit;
+    if (this.target.length && this.picked?.kind === "U") return L.follow;
+    if (!this.delivered && !this.carrying) return this.goal;
     const kind = this.close?.kind;
     if (kind === "H") return L.break;
     if (kind === "V") return L.hit;
     return kind === "C" ? L.treasure : this.goal;
   }
-  constructor(level: number, red = false, flip = false) {
+  constructor(
+    level: number,
+    red = false,
+    readonly flip = false,
+  ) {
     this.level = level;
     if (level === 2 || level === 3) this.seal = new Seal(level === 3, flip, red);
     this.want = red ? "R" : "K";

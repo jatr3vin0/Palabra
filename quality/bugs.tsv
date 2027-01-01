@@ -173,3 +173,10 @@ B324	secret-scroll	Rapid taps skipped the first reading of the scripture	secret-
 B325	secret-refresh	A returning player's pending refresher could go straight to a door that the learning engine would not grade	secret-crossing	Only include pending words after an earlier practice in this adventure
 B326	secret-pause	Returning from pause during a windup could cost a heart immediately	secret-crossing H05	Give time to hear the warning again and defend
 B327	secret-route	The supply instruction interrupted the chest directions as the player arrived	secret-crossing H05	Let the first route play before suggesting a supply
+B328	secret-resume	A closed preview forgot the hall, puzzle, door order and spent tries	secret-crossing H05	A separate Continue restores the local player without skipping a hall by default or undoing a miss
+B329	secret-map	Small chest and key symbols competed with the hearts on a short screen	secret-crossing H05 H06	Keep the whole map and offer separate large buttons, including both key colors
+B330	secret-retry	An incorrect side crate left the other choices outside the portrait view	secret-crossing H05	Step back during the correction and show all three pictures again
+B331	secret-road	A cliff from another bend cut across the barricade and forward travel favored the edge	secret-crossing H05	Keep scenic rocks off the whole road and check the actual approach with three rays
+B332	secret-route	The optional heart replaced the map directions and the guide asked for a tap after setting out	secret-crossing H06	One clear destination cue at the entrance, then walking feedback
+B333	secret-hear	A negative delay left subsequent door words open while the narrator was speaking	secret-crossing	Simulate an overlong frame after a chime and press the next answer immediately
+B334	secret-restart	A restart could expose an abandoned bookmark in the results overlay	secret-crossing H05	Only the portal may offer the local bookmark

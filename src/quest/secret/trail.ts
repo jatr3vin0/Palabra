@@ -3,7 +3,7 @@ import type { Game } from "./game";
 import type { Art } from "./load";
 import { Batch, glow, pi, rng } from "./valley";
 import { entrances } from "./vault";
-import { at, breadth, bridge, trials } from "./path";
+import { at, breadth, bridge, trials, outsideRoad } from "./path";
 
 export function putOnRoad(item: T.Object3D, x: number, z: number, y = 0) {
   const p = at(x, z, y);
@@ -163,6 +163,7 @@ export function trail(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       wild = new RoadBatch(),
       paint = new RoadBatch();
     const pine = (x: number, s: number, h: number) => {
+      x = outsideRoad(x, s, h * 0.235);
       wood.post(x, h * 0.27, s, 0.093, 0.21, h * 0.68, 0x664435, 6);
       for (let i = 0; i < 4; i++) {
         const r = h * (0.235 - 0.035 * i);
@@ -225,7 +226,16 @@ export function trail(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       }
       for (let i = 0; i < 11; i++) {
         const z = s + (i - 5) * 0.32;
-        paint.block(front - side * 0.57, 2.37, z, 1.22, 0.11, 0.325, i % 2 ? 0xd63938 : 0xffcf8d, 0.32 * side);
+        paint.block(
+          front - side * 0.57,
+          2.37,
+          z,
+          1.22,
+          0.11,
+          0.325,
+          i % 2 ? 0xd63938 : 0xffcf8d,
+          0.32 * side,
+        );
         paint.block(front - side * 1.14, 2.08, z, 0.085, 0.27, 0.325, i % 2 ? 0xd63938 : 0xffcf8d);
       }
     };
@@ -334,7 +344,7 @@ export function trail(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         }
         if (s % 6 === 1) {
           const h = 5 + rand() * 13,
-            x = u * (11 + rand() * 6);
+            x = outsideRoad(u * (11 + rand() * 6), s, 5);
           stone.put(
             new T.DodecahedronGeometry(1).scale(3 + rand() * 2, h, 4),
             x,
