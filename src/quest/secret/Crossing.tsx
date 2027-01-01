@@ -294,7 +294,9 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   ) : (
                     <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />
                   ))}
-                {k==="J"? <path d="M-.37 0 Q-.34 -.74 0 -.68Q.34 -.74 .37 0L.62 .39H-.62ZM-.12 .54H.12" fill="#6fffee" stroke="#032837" strokeWidth=".08"/> : v instanceof Harbor && v.highlight(k) && k !== "D" ? (
+                {k==="J"? <path d="M-.37 0 Q-.34 -.74 0 -.68Q.34 -.74 .37 0L.62 .39H-.62ZM-.12 .54H.12" fill="#6fffee" stroke="#032837" strokeWidth=".08"/> : v instanceof Harbor && v.highlight(k) && v.isDeliveryChest(k) ? (
+                  <path d="M-.62 .46V-.24Q-.62 -.55 -.34 -.55H.34Q.62 -.55 .62 -.24V.46ZM-.62 -.06H.62M0 -.06V.24" fill="#703115" stroke="#ffde78" strokeWidth=".16" />
+                ) : v instanceof Harbor && v.highlight(k) && k !== "D" ? (
                   <path d="M0 -.7L.65 0L0 .7L-.65 0Z" fill="#ffe071" stroke="#5e3010" strokeWidth=".13" />
                 ) : breakable(m) || (v instanceof Harbor && k === "C") ? (
                   <path
@@ -391,7 +393,10 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 }}
               >
                 {v instanceof Harbor ? (
-                  k==="J"?<Icon name="bell"/>:v.talking&&k===v.objective?<Icon name="talk"/>:<Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
+                  k === "J" ? <Icon name="bell"/> :
+                  v.talking && k === v.objective ? <Icon name="talk"/> :
+                  v.isDeliveryChest(k) ? <Icon name="chest"/> :
+                  <Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
                 ) : k === "T" ? (
                   <svg viewBox="-1 -1 2 2" aria-hidden="true">
                     <Lamp mark={v.lampMark(item)} />
@@ -968,7 +973,9 @@ export default function Crossing() {
         ? "jump"
         : g.vault.foe || (breakable(g.vault.close) && (g.text === L.break || g.text === L.hit))
           ? "blade"
-          : g.vault.close?.kind === "U" || g.text === P.chest
+          : g.harbor?.talking && g.harbor.close?.kind === g.harbor.objective
+            ? "talk"
+          : g.vault.close?.kind === "U" || g.text === P.chest || g.text === L.treasure
             ? "chest"
             : g.vault.hasKey || g.vault.carrying
               ? "key"

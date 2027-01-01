@@ -231,3 +231,5 @@ B382	secret-bell	The front support of a bell hides it when approached from an al
 B383	secret-clock	The arena minute hand ignored the hour the player set	secret-crossing	Keep both hands on eight on arrival at the tower
 B384	secret-camera	The clock appeared edge on and an awning blocked the view as gates opened	secret-crossing H05	Slide the camera along the clear stretch north of the fixtures
 B385	secret-lantern	Lanterns appeared unconnected in the middle of the street	secret-crossing H05	Hang all three from a cord with individual loops
+B386	secret-chest	A player in sight of a chest still heard the map instruction and had to guess which icon to tap	secret-crossing	Use matching chest symbols and the follow cue until the chest is in reach
+B387	secret-dial	A rotated clock still clipped a corner of the gate view on the other approach	secret-crossing H05	Hide the street dial during the gate cutaway

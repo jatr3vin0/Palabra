@@ -203,3 +203,23 @@ The canyon, machinery and puzzles are original. The Stone Golem is the prepared 
 5. Rechecked the staff route through all nine locks. Covered both mirrored treasure shortcuts and closing on either kind of door miss. Reviewed the final crossing on film.
 
 These are browser tests with automated inputs and independent browser reviews. A real phone call, sustained frame rate and memory on an iPhone 7, and how children and beginners understand the new puzzles still need hands-on testing.
+
+## Level 4 · La torre de las luciérnagas
+
+The owner opened Level 4 and set a five-audit limit. Open `?secreto=1&level=4&gear=7&hero=boy&verse=salmo` or complete the canyon and choose IV. The separate preview stops here. [Fifteen changes](SECRET-WORLD-LEVEL-4.md) describe the design.
+
+A town gives spoken requests a face. Help three neighbors, search the side streets for a bell in each district and follow the blue companion. Each bell opens a shorter route. All three double the damage of reflected fire from six to twelve points. Even a perfect block leaves the last point for the player. Break a pot or crate or find a heart chest along the way.
+
+One clock has two controls. Set the hands to the time you hear. The other puzzle asks for the sequence of picture lanterns in Spanish. Pista helps with the next move. Words come from the lesson, including practice cards for a preview with little history. The first single picture teaches before the recall question. Each correct delivery alters the town. Salmo 119:105 fits the trail of lights and already has a verified Reina-Valera 1960 reading. Answer from the scroll and strike the gargoyle yourself. Ten locks follow.
+
+The rotating guardian, spider and neighbors use the existing licensed models and animation library. The Stone Gargoyle is from Grab3D (CC0), with animations from vinish.dev (CC BY 4.0). The Giant Spider is from vinish.dev (CC BY 4.0). The town, puzzle mechanisms, textures and lighting are original. The settings credit in QuestApp.tsx is the only shared application edit. Selective asset loading keeps the spider and gargoyle in this chapter. The delivery check includes both models.
+
+### Five tower audits
+
+1. Followed the staff route in short landscape. Corrected a hat over the eyes and the obstructed dial. Fixed the detail controller so sustained 28 fps lowers quality even when individual frames stay below 36 ms.
+2. Rotated both puzzles and used help. Reduced distant detail and paving on slower settings. Confirmed each bell removes actual walking distance on both street layouts and fixed the fountain's misleading bridge prompt.
+3. Took the bell detours and lost at the word door by guessing. Tested audio suspension and offline answers in WebKit and Chromium, plus graphics recovery in Chromium. An independent player found a guide hidden by the sword. The compass now walks directly to a nearby speaker with a clear path. Moved the bell mounts out of the sightline.
+4. Completed the desktop route through all ten locks. The moving camera now clears the dial and awning when gates open. Hung the word lanterns from a cord and kept the chosen hour in the final arena.
+5. A second independent player found that the chest was a diamond on the map and the map prompt repeated in sight of the chest. Matched the icon and corrected the approach cue across all three outdoor levels. Added coverage of the approaches on both layouts.
+
+These are automated browser runs and independent browser reviews. Test on real family phones for sustained performance, calls, sound and thumb comfort. Neither simulated frames nor button tests establish what a young child understands. The map counter, offline installer and Level 5 are outside this preview.

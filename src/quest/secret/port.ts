@@ -301,10 +301,17 @@ export class Harbor extends Vault {
   get objective() {
     return itinerary[this.stage] ?? "D";
   }
+  isDeliveryChest(k: string) {
+    return isChest(k) && k !== "O" && !(this.tower && neighbor(k));
+  }
   get goal() {
     if (this.close) return this.requestHere;
     if (this.talking) return T.help;
-    if (isChest(this.objective) && this.objective !== "O") return P.chest;
+    if (this.isDeliveryChest(this.objective)) {
+      const chest = this.destinations[0];
+      if (this.target.length || (chest && Math.hypot(this.x-chest.x,this.z-chest.z) < 2.5*tile && this.visible(chest,this,true))) return L.follow;
+      return P.chest;
+    }
     return this.locationName(this.objective);
   }
   private get requestHere() {

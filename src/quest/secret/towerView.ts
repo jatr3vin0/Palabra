@@ -778,7 +778,9 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       scene.fog!.color.setHex(0x495b99);
       (scene.fog as T.FogExp2).density = tier >= 3 ? 0.032 : 0.021;
       arena.visible = !v;
-      town.visible = clock.dial.visible = high.dial.visible = !!v;
+      town.visible = high.dial.visible = !!v;
+      // A side-on dial extends past the camera during the gate cutaway.
+      clock.dial.visible = !!v && !v.reveal;
       big.hour.rotation.z = (-pi * 8) / 6;
       big.minute.rotation.z = 0;
       sparks.count = [104, 76, 46, 26, 12][tier];

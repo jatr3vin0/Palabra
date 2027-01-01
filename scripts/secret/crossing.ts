@@ -1980,3 +1980,22 @@ for(const flip of [false,true]){
     check(clear,"clear view of gate "+kind+" on the moving camera path "+flip);
   }
 }
+
+for (const [canyon,tower] of [[false,false],[true,false],[false,true]]) {
+  for (const flip of [true,false]) {
+    const v=new Harbor(flip,canyon,tower);
+    v.clock=10;v.count=1;
+    const m=v.destinations[0];
+    const last=v.path(m).at(-2)!;
+    v.x=last.x;v.z=last.z;
+    check(v.request===L.follow && v.travel(m) && v.request===L.follow,"no more map prompts with a visible chest one step ahead "+[canyon,tower,flip]);
+    v.target=[];v.x=m.x;v.z=m.z;
+    check(v.request===L.treasure,"call for opening the chest when close "+[canyon,tower,flip]);
+  }
+}
+check(screen.includes("v.isDeliveryChest(k)")&&screen.includes('<Icon name="chest"/>'),"the map shows an actual chest on the delivery route button");
+
+{
+  const model = readFileSync("src/quest/secret/towerView.ts","utf8");
+  check(model.includes("clock.dial.visible = !!v && !v.reveal"),"a turned dial cannot clip the gate camera even when its center is behind the lens");
+}
