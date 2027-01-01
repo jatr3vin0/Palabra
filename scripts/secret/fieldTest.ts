@@ -22,8 +22,190 @@ import { planAdventure, type Lesson } from "../../src/quest/secret/lesson";
 import { Harbor } from "../../src/quest/secret/port";
 import { Hollow } from "../../src/quest/secret/hollow";
 import { Fair } from "../../src/quest/secret/fair";
+import { Dream } from "../../src/quest/secret/dream";
 import { Ravine } from "../../src/quest/secret/ravine";
+import { patron } from "../../src/quest/secret/pass";
+import { voices11 as V } from "../../src/quest/secret/gardenPlan";
+
+function tryGarden(pack: Lesson, check: (v: boolean, name: string) => void) {
+  const ui = readFileSync("src/quest/secret/Crossing.tsx", "utf8");
+  const recordings = JSON.parse(readFileSync("public/voice-clips/manifest.json", "utf8")).clips.narrator;
+  check(
+    patron[10] === "esperanza" &&
+      readFileSync("public/hero/cast/" + patron[10] + ".webp").length > 0 &&
+      ui.includes("K.castle,story.esperanza") &&
+      ui.includes('"X","XI"'),
+    "11 Hopeful at the portal, spoken introduction and XI medal",
+  );
+  check(
+    Object.values(V).every(
+      (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+    ),
+    "11 local recordings for every new utterance",
+  );
+  const css = readFileSync("src/quest/secret/garden.css", "utf8").replace(/\s/g, "");
+  check(
+    /\.sw-vision>div\{[^}]*display:flex/.test(css) && css.includes("justify-content:center"),
+    "11 knight sigils share a row even with global flex buttons in landscape",
+  );
+  const lesson = { ...planAdventure(pool(), () => newCard(), "salmo", 11), audio: pack.audio };
+  const fresh = () => new Game(lesson, { hero: "girl", gear: () => 0 });
+  const g = fresh(),
+    v = new Dream(false, lesson);
+  g.vault = v;
+  g.round = 1;
+  g.phase = "vault";
+  g.startRoute();
+  const advance = (n: number) => {
+    for (let i = 0; i < n * 50; i++) g.tick(0.02);
+  };
+  const hp = g.hp;
+  advance(2);
+  g.hidden = true;
+  advance(40);
+  g.hidden = false;
+  g.paused = true;
+  advance(32);
+  g.paused = false;
+  check(v.seconds === 26 && hp === g.hp, "11 pause and phone interruptions never cost time");
+  v.readingMap = true;
+  advance(12);
+  v.readingMap = false;
+  check(v.seconds === 26 && hp === g.hp, "11 studying the wide map is safe");
+  v.wake(g);
+  const start = g.hp;
+  advance(25);
+  check(v.night > 0.85 && start === g.hp, "11 dark before the first heart");
+  advance(1.5);
+  check(g.hp === start - 1, "11 at 26s exactly one heart is at stake");
+  advance(5);
+  check(g.hp === start - 2, "11 five more seconds cost another");
+  const restored = fresh();
+  reopen(bookmark(g), 11)?.resume(restored);
+  check(restored.dream?.seconds === v.seconds, "11 the timer survives continuing");
+  const coin = v.routeMarks[3].find((m) => m.kind === "d")!;
+  v.trade = coin;
+  v.coins = 0;
+  v.bargain(g, true);
+  check(
+    coin.done && v.coins === 7 && v.seconds <= 6,
+    "11 Bubble gives seven coins in exchange for wakefulness even to a penniless pilgrim",
+  );
+  v.trade = v.routeMarks[7].find((m) => m.kind === "d");
+  v.bargain(g, false);
+  check(v.ward && v.seconds === 26, "11 resisting a second bower gives a ward and clears sleep");
+  for (const flip of [false, true]) {
+    const w = new Dream(flip, lesson);
+    check(
+      w.marks.filter((m) => m.kind === "Z").length === 12 &&
+        w.marks.filter((m) => "GBXM".includes(m.kind)).length >= 38,
+      "11 twelve hidden stars, thirty-eight or more creatures, mirrored " + flip,
+    );
+    check(
+      w.marks.filter((m) => m.kind === "L").length === 5 && w.map.join("").split(":").length === 11,
+      "11 five lamp shortcuts, mirrored " + flip,
+    );
+  }
+  const prayer = fresh(),
+    road = new Dream(true, lesson);
+  prayer.phase = "vault";
+  prayer.round = 1;
+  prayer.vault = road;
+  prayer.startRoute();
+  road.remaining = 7;
+  road.answer(prayer);
+  check(
+    road.remaining === 26 && road.calls === 0 && road.ward && road.hintTime > 0,
+    "11 talking to Hopeful pushes back the mist, protects you and uncovers the cove",
+  );
+  road.clock = 9;
+  prayer.tick(0.025);
+  check(prayer.text === V.light, "11 Hopeful can finish speaking while a piece is active");
+  road.remaining = 7;
+  road.answer(prayer);
+  check(road.remaining === 7 && road.calls === 0, "11 one voice cannot be spammed");
+  const reload = fresh();
+  reopen(bookmark(prayer), 11)?.resume(reload);
+  check(reload.dream?.calls === 0, "11 continuing never generates extra rescues");
+  check(
+    ui.includes("marks.filter(m=>") && ui.includes("map(m=>g.castle?.isPart(m)?"),
+    "9–11 map omits unexposed secrets and used supplies before choosing a shape",
+  );
+  for (const flip of [false, true]) {
+    const side = fresh(),
+      isles = new Dream(flip, lesson);
+    side.phase = "vault";
+    side.round = 1;
+    side.vault = isles;
+    side.startRoute();
+    let coves = 0,
+      doors = 0;
+    for (const group of isles.routeMarks) {
+      const lamp = group.find((m) => m.kind === "L");
+      if (lamp) {
+        const row = isles.row(isles.area(lamp)) - 5;
+        const wasClosed = !isles.floor(isles.start.x, row * tile);
+        isles.x = lamp.x;
+        isles.z = lamp.z;
+        isles.cooldown = 0;
+        isles.act(side);
+        if (wasClosed && lamp.done && isles.floor(isles.start.x, row * tile)) doors++;
+      }
+      const wall = group.find((m) => m.kind === "W");
+      const item = group.find((m) => m.kind === "Z");
+      if (!wall || !item) continue;
+      isles.x = wall.x;
+      isles.z = wall.z;
+      isles.cooldown = 0;
+      isles.hintTime = 0;
+      const sealed =
+        isles.hidden(item.x, item.z) && !isles.floor(wall.x + Math.sign(item.x - wall.x) * tile, wall.z);
+      isles.act(side);
+      const open = wall.done && isles.travel(item);
+      isles.target = [];
+      isles.cooldown = 0;
+      isles.x = item.x;
+      isles.z = item.z;
+      isles.act(side);
+      if (sealed && open && item.done) coves++;
+    }
+    check(
+      coves === 12 && isles.secrets === 12 && side.feathers === 3,
+      "11 both sides of every secret wall " + flip + " " + coves,
+    );
+    check(doors === 5, "11 all five lanterns physically raise their sunken causeways " + flip);
+  }
+  const duel = fresh();
+  duel.phase = "fight";
+  duel.dragon = 65;
+  duel.tick(0.02);
+  check(
+    duel.vision && duel.veils === 1 && duel.dragon === 67 && duel.text === V.crown,
+    "11 first dream interrupts combat at two thirds",
+  );
+  const wrong = duel.mirrors.indexOf(2);
+  const blocks = duel.blocks;
+  duel.dispel(wrong);
+  duel.dispel(wrong);
+  check(
+    duel.vision && duel.mirrors[wrong] === -1 && duel.blocks === blocks - 1,
+    "11 a shattered decoy cannot charge twice",
+  );
+  const saved = fresh();
+  reopen(bookmark(duel), 11)?.resume(saved);
+  check(
+    saved.vision && saved.text === V.crown && saved.mirrors.join() === duel.mirrors.join(),
+    "11 restore the illusion without reshuffling",
+  );
+  duel.dispel(duel.mirrors.indexOf(0));
+  duel.dragon = 32;
+  for (let frame = 0; frame < 10; frame++) duel.tick(0.02);
+  check(duel.vision && duel.text === V.bell, "11 next dream calls for the bell");
+  duel.dispel(duel.mirrors.indexOf(1));
+  check(!duel.vision && duel.attack === "rest" && duel.counter > 1, "11 both visions grant a real opening");
+}
 export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) => void) {
+  tryGarden(pack, check);
   {
     const scene = new Scene(),
       fx = effects(scene, new Texture()),
@@ -101,7 +283,7 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
     }
   }
   for (const flip of [false, true])
-    for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9])
+    for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11])
       for (let hall = 1; hall <= (level === 1 ? 3 : 1); hall++) {
         const lesson = {
           ...planAdventure(pool(), () => newCard(), [5, 9].includes(level) ? "efesios" : "salmo", level),
@@ -111,13 +293,15 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
         const v =
           level === 1
             ? new Vault(hall, flip, flip)
-            : level === 9
-              ? new Ravine(flip, lesson)
-              : level === 8
-                ? new Fair(flip, lesson)
-                : level === 7
-                  ? new Hollow(flip)
-                  : new Harbor(flip, level === 3, level === 4, level >= 5, level === 6);
+            : level === 11
+              ? new Dream(flip, lesson)
+              : level === 9
+                ? new Ravine(flip, lesson)
+                : level === 8
+                  ? new Fair(flip, lesson)
+                  : level === 7
+                    ? new Hollow(flip)
+                    : new Harbor(flip, level === 3, level === 4, level >= 5, level === 6);
         g.vault = v;
         g.round = hall;
         g.phase = "vault";
@@ -129,6 +313,7 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
           route.sites.every(([, , a, b, c, d]) => clear(a, b) && clear(c, d)),
           tag + " stands clear of walls, enemies and stalls",
         );
+        const echoes: number[] = [];
         let actionable = true;
         let saved = true,
           handled = 0,
@@ -172,7 +357,13 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
             }
           } else if (g.fair?.trial) {
             if (g.fair?.trial.ready || g.fair?.trial.step === "choice") g.strike();
-          } else if (!v.exitTime && !g.harbor?.reveal && !v.target.length && v.cooldown <= 0 && v.asleep <= 0) {
+          } else if (
+            !v.exitTime &&
+            !g.harbor?.reveal &&
+            !v.target.length &&
+            v.cooldown <= 0 &&
+            v.asleep <= 0
+          ) {
             g.guard = false;
             if (g.field) {
               const r = g.field;
@@ -195,9 +386,11 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
               else if (!v.travel(target)) break;
             }
           }
+          const hearing = v instanceof Dream && v.listening ? v.rings : -1;
           const x = v.x,
             z = v.z;
           g.tick(dt);
+          if (v instanceof Dream && hearing >= 0 && v.rings > hearing) echoes.push(v.cueBell);
           time += dt;
           if (v.foe && prior !== "battle") fights++;
           const state = g.field?.open
@@ -228,13 +421,37 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
           Math.round(longest * 10) / 10,
         );
         check(
-          route.done === (level === 1 ? [1, 2, 1][hall - 1] : [0, 0, 2, 2, 2, 3, 3, 2, 2, 10][level]) &&
+          route.done === (level === 1 ? [1, 2, 1][hall - 1] : [0, 0, 2, 2, 2, 3, 3, 2, 2, 10, 0, 6][level]) &&
             !g.vault &&
             separated &&
             saved &&
             handled === route.sites.filter(([, k]) => options(k, 0) > 0).length,
           tag + " carry between areas, reopen and finish",
         );
+        if (v instanceof Dream) {
+          check(
+            echoes.join() ===
+              [
+                [0, 2, 1],
+                [1, 0, 2, 0],
+                [2, 0, 1, 2],
+                [0, 2, 2, 1, 0],
+                [1, 2, 0, 1, 0],
+              ]
+                .flat()
+                .map((i) => (flip ? 2 - i : i))
+                .join(),
+            tag + " every flashed bell matches the required note, including repeats",
+          );
+          check(
+            fights >= 20 &&
+              time > 300 &&
+              v.count === 17 &&
+              lesson.scripture.reference.endsWith("(RVR1960)") &&
+              lesson.rounds.length === 21,
+            tag + " long route, encounters, real scripture and seventeen locks",
+          );
+        }
         if (level === 9) check(moved >= 300 && fights >= 20, tag + " keeps the long road and its ambushes");
         check(actionable, tag + " always offers an attack or delivery control at each piece");
         check(longest > 0 && longest < 12, tag + " no 12s empty stretches on the main route");

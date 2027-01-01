@@ -40,7 +40,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 
 **Stage 2: levels 1 to 5**, with the first Apollyon; the download gate, the real portal counter, saving, every armor mix, the permanent tests. Link, short report, stop.
 
-**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 10.
+**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 11.
 
 Rules that keep it short:
 - Research once, at most one page of decisions, then build. Something playable on the phone screen is worth more than a report.
@@ -91,7 +91,7 @@ More free sources that were looked at: vinish.dev/free-3d-models (CC BY 4.0, cre
 
 ## 7. The twelve-level campaign
 
-**Owner's plan.** The local preview ends at [Level 9, La garganta de las sombras](SECRET-WORLD-LEVEL-9.md). Keep [Levels 1–9](SECRET-WORLD.md) playable. Levels 10–12 remain planned. Wait for the owner's instructions before starting Doubting Castle.
+**Owner's plan.** The branch preview ends at [Level 11, El Terreno Encantado](SECRET-WORLD-LEVEL-11.md). Keep [Levels 1–10](SECRET-WORLD.md) playable. Wait for the owner's instructions before starting the river.
 
 The last four levels are for ages 12–18 and adults. Give the story a more serious tone. Let isolation, captivity, exhaustion and fear of the crossing shape what the player does. Keep the family content limits, Mexican Spanish, Reina-Valera 1960, learning rules and phone support in section 2. This is the order for Palabra's adaptation of both parts of *The Pilgrim's Progress*.
 
@@ -109,13 +109,15 @@ At the far end the road enters the Valley of Humiliation. Apollyon, the scaled d
 
 The turning point is Christian remembering the key called **Promise**. It has been in his pocket all along. Keep the second visit in the story too. Christiana's party returns and tears the castle down.
 
-The [local Level 10 preview and audit notes](SECRET-WORLD-LEVEL-10.md) follow both visits. The next two chapters stay closed.
+The [local Level 10 preview and audit notes](SECRET-WORLD-LEVEL-10.md) follow both visits. The tenth medal leads to the Enchanted Ground.
 
 ### Level 11 · The Enchanted Ground
 
 The air makes pilgrims drowsy. In the story, anyone who falls asleep here never wakes. Christian and Hopeful keep each other awake by talking. Christiana's party nearly gives in to the inviting arbors built for travelers to rest.
 
 Give the player **20–30 seconds** to reach the next step. The screen gradually darkens as sleep approaches. At zero, lose one heart. Lose another every few seconds while sleep continues. Staying on the path, completing the next activity or defeating a monster resets the timer and clears the darkness.
+
+See [the garden and audit notes](SECRET-WORLD-LEVEL-11.md) for the 26-second watch, conversation, bell patterns and the knight.
 
 ### Level 12 · The River of Death and the Celestial City
 

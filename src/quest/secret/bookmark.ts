@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {Dream} from "./dream";
 import {FieldRoute} from "./field";
 import {Castle} from "./castle";
 import {Ravine} from "./ravine";
@@ -90,7 +91,7 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
-    route:v?.route?.save(),castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    veil:g.level===11?{n:g.veils,mirrors:g.mirrors}:undefined,dream:g.dream?.memory(),route:v?.route?.save(),castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
@@ -174,7 +175,7 @@ export function reopen(raw: string | null, chapter = 1) {
       s.round >= boxZ.length ||
       s.tries < 0 ||
       b.rounds.length !== boxZ.length + locks[chapter - 1] ||
-      b.tasks.length !== (chapter===10?12:chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
+      b.tasks.length !== (chapter===11?13:chapter===10?12:chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
@@ -205,7 +206,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter===11?new Dream(d.flip,lesson):chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -328,10 +329,11 @@ export function reopen(raw: string | null, chapter = 1) {
       }
       if (v.foe && !v.hit) v.enemyTime = Math.min(v.enemyTime, 0.6);
       if(b.route){
-        if(chapter>=10)return;
+        if(chapter===10)return;
         v.route=new FieldRoute(chapter,v);
         if(!v.route.restore(b.route))return;
       }
+      if(v instanceof Dream&&(!b.route||!b.dream||!v.recall(b.dream)))return;
       vault = v;
     }
     return {
@@ -344,6 +346,12 @@ export function reopen(raw: string | null, chapter = 1) {
         g.blessing=chapter>=5&&b.blessing===true;
         g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
+        if(chapter===11&&b.veil){
+          const {n,mirrors}=b.veil;
+          if([1,2].includes(n))g.veils=n;
+          if(g.phase==="fight"&&g.veils&&Array.isArray(mirrors)&&mirrors.length===3&&mirrors.includes(g.sigil)
+            &&mirrors.every(i=>[-1,0,1,2].includes(i)))g.mirrors=mirrors.slice();
+        }
         g.vault = vault;
         g.gems = new Set(b.gems);
         g.order.splice(0, g.order.length, ...b.order);
@@ -351,7 +359,7 @@ export function reopen(raw: string | null, chapter = 1) {
         if (g.phase === "fight" && g.beat < g.warn) g.beat = Math.min(g.beat, 0.1);
         if(g.harbor && g.phase==="vault"&&!g.harbor.foe)g.text=g.fair?.trial?.cue.line??g.harbor.request;
         if(g.field&&!vault?.foe)g.text=g.field.cue;
-        if(g.level!==10&&g.phase==="flee"&&g.text)g.text=lines.return;
+        if(g.level<10&&g.phase==="flee"&&g.text)g.text=lines.return;
         if(g.phase==="cache")g.text=lines.read;
         g.changed++;
         // Resolve a committed answer once, without calling record a second time.
@@ -364,7 +372,7 @@ export function reopen(raw: string | null, chapter = 1) {
   }
 }
 export const chapterOf = (params: URLSearchParams) =>
-  params.get("level")==="10"?10:params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
+  params.get("level")==="11"?11:params.get("level")==="10"?10:params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
   const id = key(

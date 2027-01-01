@@ -1,6 +1,6 @@
 # El Mundo Secreto · The moonlit crossing
 
-**Campaign status.** Levels 1–9 are in the local preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Wait before starting level 10.
+**Campaign status.** Levels 1–11 are in the branch preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Wait before starting level 12.
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
@@ -276,7 +276,7 @@ Listen at an arch and touch the actual object. The bulb offers a hint. Try the w
 
 ## Level 10 · El Castillo de la Duda
 
-After the ninth medal, enter Doubting Castle. Direct local preview `?secreto=1&level=10&verse=salmo&gear=7&hero=boy`. Switch to `gear=0&hero=girl` for the staff. Each pilot has a separate bookmark. H guides, 1–3 touch an object, V uses a word, G guards, and Y or N accepts or declines a trade. On the return, 1 chooses Cristiana and 2 chooses Gran Corazón. Tap the companion portrait to call in help. On the large map, the bulb leads to a lantern. Eight walls and five shortcuts reward exploring away from the guide. See [the castle plan, adaptation and audits](SECRET-WORLD-LEVEL-10.md). The tenth medal ends this preview.
+After the ninth medal, enter Doubting Castle. Direct local preview `?secreto=1&level=10&verse=salmo&gear=7&hero=boy`. Switch to `gear=0&hero=girl` for the staff. Each pilot has a separate bookmark. H guides, 1–3 touch an object, V uses a word, G guards, and Y or N accepts or declines a trade. On the return, 1 chooses Cristiana and 2 chooses Gran Corazón. Tap the companion portrait to call in help. On the large map, the bulb leads to a lantern. Eight walls and five shortcuts reward exploring away from the guide. See [the castle plan, adaptation and audits](SECRET-WORLD-LEVEL-10.md). The tenth medal leads to the Enchanted Ground.
 
 For a fresh castle run, check the vase and crate in the first cell. Look for gold diamonds on the map. Tap Pista for one step of the current mechanism. Three pieces of scrap can drop a bridge or interrupt an enemy. A saved run from the first preview retains the original hall layout. The valley and castle now keep routine walking quiet.
 
@@ -296,6 +296,7 @@ On a fresh run, look for the gold diamond over a blue vase or a reinforced crate
 | 8 | Douse the brazier, light the lamp |
 | 9 | Ten crossings using all five tools along the original fifteen stretches |
 | 10 | Keeps the castle’s six salvage puzzles and shortcuts |
+| 11 | Six carries and five bell patterns between the shores |
 
 A mirror turns the ray through a right angle. Each valve moves its neighbor in the other direction. The stone slides until it hits a post, the edge or the star. Pista marks one move from the current position. The flame and water work directly in the scene. Clearing a site gives one automatic block. A shield in the progress bar means it is ready. Taking another piece cannot stack extra blocks. Puzzle hints never award vocabulary credit.
 
@@ -304,3 +305,7 @@ An in-progress bookmark from before this change keeps its existing dungeon. A ne
 ### Keeping the route busy
 
 Use `scripts/secret/fieldTest.ts` through `secret-crossing`. It follows the main objective with the staff on both layouts. It counts time moving between interactions, excluding fights, traps and boards. This measures pacing on a guided route. Detours are unlimited. The test checks all three halls of chapter one independently. It rejects a stretch reaching 12 seconds, an inaccessible or occupied site, a missing action, an unsolvable board, lost progress or a shortened ninth road. The phone check in H05 covers manual movement and how clearly the pieces read.
+
+## Level 11 · El Terreno Encantado
+
+Enter through medal X or use `?secreto=1&level=11&verse=salmo&gear=7&hero=boy` on the branch preview. A new eye next to the hearts shows how long you can stay awake. Talk to Esperanza by tapping the portrait under the guide. The number shows calls left. Find a hidden star or answer the bells to regain a call. Click a lit landmark on the expanded map to investigate. H gives a hint, V uses the last power, 1–3 ring a bell or break an illusion. Keep the river closed. [Chapter design and checks](SECRET-WORLD-LEVEL-11.md).

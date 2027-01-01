@@ -469,7 +469,7 @@ export class Vault {
   }
   private awake(g: Game, m: Mark) {
     this.foe = m;
-    this.life = this.max = g.castle ? g.castle.endurance(m) : m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
+    this.life = this.max = g.dream ? (m.kind==="B"?3:m.kind==="X"?5:m.kind==="M"?4:g.dream.count>=8?6:4) : g.castle ? g.castle.endurance(m) : m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
     g.tilt = 0;
@@ -571,9 +571,9 @@ export class Vault {
         break;
       }
       // An entrance heart should never silence the route instruction.
-      const field=g.field&&!g.ravine?.ambush?g.field:undefined;
+      const field=g.field&&!g.ravine?.ambush&&!(g.dream&&this.clock<2.7&&!this.target.length&&!g.field?.packed)?g.field:undefined;
       const cue=field?.cue??this.request;
-      const intro=field&&this.clock<2.4&&!field.packed&&g.text&&g.audio.busy;
+      const intro=(field&&this.clock<2.4&&!field.packed&&g.text&&g.audio.busy)||g.dream?.speaking;
       if (!this.foe && !intro && g.text !== cue && (field||!(this.clock < 2.6 && breakable(this.close)))){
         if(field&&field.announced===cue){g.text=cue;g.changed++}
         else {if(field)field.announced=cue;g.cue(cue)}

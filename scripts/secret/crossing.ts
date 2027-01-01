@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===10 && chapterOf(new URLSearchParams("level=11"))===1 && chapterOf(new URLSearchParams("level=12"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===10 && chapterOf(new URLSearchParams("level=11"))===11 && chapterOf(new URLSearchParams("level=11x"))===1 && chapterOf(new URLSearchParams("level=12"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2309,7 +2309,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 10 &&")&&screen.includes('g.level<10'),"doors five through nine offer a tap or Enter to reach the next chapter");
+check(screen.includes("g.level < 11 &&")&&screen.includes('g.level<11'),"doors five through ten offer a tap or Enter to reach the next chapter");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -3227,13 +3227,13 @@ for (const flip of [false, true]) {
   for (let i = 0; i < 95; i++) g.tick(0.05);
   check(g.hp === hp - 1, "ignoring a single visible club costs one heart");
   check(
-    readFileSync("src/quest/secret/ravineView.ts", "utf8").includes("sky.visible = !castle || !v"),
+    readFileSync("src/quest/secret/ravineView.ts", "utf8").includes("sky.visible = !garden&&(!castle || !v)"),
     "castle halls never show the distant sky at the draw limit",
   );
 }
 check(
   readFileSync("src/quest/secret/scene.ts", "utf8").includes(
-    "if(g.level===10)dragon.body.updateMatrixWorld(true)",
+    "if(g.level>=10)dragon.body.updateMatrixWorld(true)",
   ),
   "measure Despair with the animated skeleton in world space before sizing him",
 );

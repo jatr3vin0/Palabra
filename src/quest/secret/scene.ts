@@ -157,10 +157,13 @@ export function sceneFor(
     key.position.set(-6, 9, 5);
     key.intensity = 2.23;
     dragon.step(0.1);
-    if(g.level===10)dragon.body.updateMatrixWorld(true);
+    if(g.level>=10)dragon.body.updateMatrixWorld(true);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===10){
+    if(g.level===11){
+      dragon.body.scale.setScalar(3.89/size.y);
+      light.intensity=1.65;rim.intensity=4.12;
+    }else if(g.level===10){
       dragon.body.scale.setScalar(4.87/size.y);
       key.color.setHex(0xffbb88);rim.color.setHex(0x68d5ff);light.intensity=1.14;rim.intensity=4.6;
     }else if(g.level===9){
@@ -500,6 +503,20 @@ export function sceneFor(
       r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,g.level===7?.59:.9);
     }
     if(kit)duel(g,dragon,kit,dt);
+    else if(g.level===11){
+      const attacking=p==="fight"&&g.attack!=="rest",a=g.attack;
+      const strike=attacking&&a!=="howl",u=strike?clamp(g.beat/g.warn,0,1.5):0;
+      const rush=Math.sin(pi*clamp((u-.62)/.78,0,1));
+      const side=(g.cycle%2?1:-1)*Math.sin(pi*clamp(u/.98,0,1));
+      const enter=p==="arrive"?clamp(1-g.age/2.38,0,1):0;
+      boss.position.set(g.x+side*(a==="charge"?1.96:1.1),.02+Math.sin(t*2)*.08,
+        g.z-5.6-enter*8+rush*(a==="charge"?2.14:1.51)-g.recoil*2);
+      boss.rotation.y=Math.atan2(g.x-boss.position.x,g.z-boss.position.z);
+      const clip=p==="flee"?"Fade Away":p==="arrive"?"Rise Again":g.vision?"Vanish and Return":
+        g.recoil>0?"Hit":!attacking?"Hover":a==="howl"?"Ghostly Howl":
+        a==="charge"?"Rush":a==="tail"?"Wide Sword Swing":"Sword Chop";
+      dragon.play(clip,clip==="Hit"?.41:p==="flee"?1.37:p==="arrive"?2.3:attacking?g.duration:2.5,clip==="Hover"||g.vision);
+    }
     else if(g.level===10)despair(g,dragon);
     else if(g.level===8){
       const attacking=p==="fight"&&g.attack!=="rest";
@@ -730,7 +747,10 @@ export function sceneFor(
     }
     country?.(t, pace.tier);
     lake?.step(t, camera, pace.tier, dragon.body);
-    if(g.level===10){
+    if(g.level===11){
+      key.color.setHex(g.vision?0x9afffc:0xffe5ce);key.intensity=g.battle?2.75:2.15;
+      rim.color.setHex(g.veils===2?0xff7799:0x70f6ff);
+    }else if(g.level===10){
       key.color.setHex(g.castle?.onWatch?0xff5433:g.battle?0xff9b6b:0xffd2af);
       key.intensity=g.battle?2.64:2.17;
       rim.color.setHex(g.battle&&g.dragon<=50?0xff4422:0x50bcff);
@@ -768,7 +788,7 @@ export function sceneFor(
       warp.group.position.set(g.vault.exit.x, 1.65, g.vault.exit.z - 1.43);
       warp.group.scale.setScalar(g.vault.returnPortalScale);
     }
-    sealGate.visible=(!kit&&g.level!==10&&g.level!==7&&g.level!==8)||!g.battle||p==="flee";
+    sealGate.visible=(!kit&&g.level<10&&g.level!==7&&g.level!==8)||!g.battle||p==="flee";
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
     if (scroll.visible) {

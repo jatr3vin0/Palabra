@@ -31,7 +31,7 @@ function adventure() {
   const script = take("Crossing", "js", app);
   if (!script || !take("Crossing", "css", app)) return "missing or unreferenced adventure code or styles";
   const bundle = text("secret/" + script);
-  const models = { heroes: ["boy", "girl", "armor", "grip"], villains: ["goblin", "bat", "slime", "wyvern", "sea-serpent", "stone-golem", "stone-gargoyle", "giant-spider", "dragon", "chimera", "werewolf", "sand-worm", "fire-dragon", "minotaur", "ogre"], places: ["rolled-scroll", "twisted-dead-oak"] };
+  const models = { heroes: ["boy", "girl", "armor", "grip"], villains: ["goblin", "bat", "slime", "wyvern", "sea-serpent", "stone-golem", "stone-gargoyle", "giant-spider", "dragon", "chimera", "werewolf", "sand-worm", "fire-dragon", "minotaur", "ogre", "ghost-knight"], places: ["rolled-scroll", "twisted-dead-oak"] };
   for (const [group, names] of Object.entries(models)) {
     for (const name of names) {
       const file = take(name, "glb", bundle);

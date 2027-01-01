@@ -13,6 +13,7 @@ import {fairLines} from "./fairLines";
 import { townLines } from "./tower";
 import { sunLines } from "./canyon";
 import { directions, sealLines } from "./seal";
+import {voices11} from "./gardenPlan";
 import {fieldLines} from "./fieldPuzzles";
 import { routeClips,routeUrl } from "./directions";
 import { guideUrl, takesByText } from "./guide";
@@ -222,7 +223,8 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
-        ...(level<=9?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
+        ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
+        ...(level<=9||level===11?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
         ...(level===8?Object.values(fairLines):level===10?[...Object.values(N),...Object.values(K)]:level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
@@ -269,7 +271,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
-  const solution = level===10?SPELLED.get("la lámpara")!:
+  const solution = level===11||level===10?SPELLED.get("la lámpara")!:
     draw(learnedWords.filter(matches), 1)[0] ??
     draw(familiar.filter(matches), 1)[0] ??
     draw(

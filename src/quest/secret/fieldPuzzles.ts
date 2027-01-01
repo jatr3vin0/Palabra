@@ -1,3 +1,4 @@
+import {offerings} from "./gardenPlan";
 import { lines } from "./directions";
 export type Tool = "glass" | "ice" | "stone" | "water" | "wheel";
 export type Site = readonly [
@@ -60,6 +61,7 @@ const plans: Record<number, readonly Site[]> = {
   ],
 };
 export function routePlan(level: number, hall: number, row: (i: number) => number) {
+  if(level===11)return offerings;
   if (level !== 9) return plans[level === 1 ? 10 + hall : level] ?? [];
   const tools: Tool[] = ["ice", "glass", "water", "stone", "wheel", "ice", "glass", "stone"];
   const sites = tools.map((tool, i): Site => {

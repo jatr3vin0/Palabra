@@ -323,3 +323,11 @@ B474	secret-road-stone	A sliding stone could get stuck after a wrong move	secret
 B475	secret-road-speech	Unloaded lines were silent and walking prompts played repeatedly	secret-crossing H05	Check local takes, automatic call counts and manual replay
 B476	secret-road-action	The guide worked but the normal weapon button disappeared at the vase	secret-crossing H05	Require both action icons and use ordinary touch controls
 B477	secret-road-view	Mirrors shrank to dots and pottery could hide the item	secret-crossing H05	Check chip size beside the camera and inspect the board in both orientations
+B478	secret-garden-portal	The eleventh guide portrait was missing and the XI medal had no entry	secret-crossing H05	Require the cast image, introduction, real chapter link and medal for each new destination
+B479	secret-garden-bells	The lights played slot numbers instead of the sequence the player needed	secret-crossing H05	Compare every flash with each mirrored score, including repeated tones
+B480	secret-garden-veil	The third dream symbol fell below the phone screen	secret-crossing H05	Lay out one row, test failed guesses, checkpoint both transitions and tap every slot in landscape
+B481	secret-garden-sleep	The sleep clock kept running while the player read the map	secret-crossing H05	Freeze reading and interruptions, reopen in danger and verify the two heart deadlines
+B482	secret-garden-bargain	Bubble charged the price of a bridge to hand over a gift	secret-crossing H05	A penniless pilgrim must be able to accept the seven coins or refuse them for protection
+B483	secret-garden-map	Hidden treasure and used objects appeared as ordinary map dots	secret-crossing H05	Filter marks before choosing their shape, test both sides of all twelve coves
+B484	secret-garden-voice	A carried item cut off the response from Esperanza	secret-crossing H05	Let the response finish and save spent calls
+B485	secret-garden-pack	The exact browser package list omitted the new knight	web-address	Require the reference and compare every shipped byte to the source model

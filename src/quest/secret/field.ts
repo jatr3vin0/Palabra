@@ -94,6 +94,7 @@ export class FieldRoute {
     g.dx = g.dz = g.tilt = 0;
     if (!this.packed) {
       this.packed = true;
+      g.dream?.wake(g);
       g.shake = 0.1;
       const { x, z } = this.source;
       g.burst = { x, z, y: 0.76, color: 0xffd570, wood: true, pottery: !this.box };
@@ -141,6 +142,7 @@ export class FieldRoute {
     this.code = 0;
     this.reveal = 1.18;
     this.ward = true;
+    g.dream?.wake(g);
     this.v.cooldown = 1.18;
     g.signal("block");
     if (this.done === 1) g.cue(lines.ready);

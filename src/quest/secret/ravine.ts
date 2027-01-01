@@ -59,7 +59,7 @@ export const powerOf = (w: string) =>
           : /llave|moneda|caja/.test(w)
             ? ("key" as const)
             : ("bulb" as const);
-export const danger = "GBX";
+export const danger = "GBXM";
 const tools = "RJKHLVW";
 export const switches = [3, 6, 10, 13];
 // Every row is a real stretch of road. A ledge on the far side of the
@@ -403,8 +403,8 @@ export class Ravine extends Vault {
     this.cooldown = 0.42;
     this.hintTime = 0;
     if (this.scored) {
-      this.lights = toggle(this.lights, i);
-      g.audio.fx("chain");
+      if(g.dream)g.dream.turnLamp(g,i);else this.lights = toggle(this.lights, i);
+      if(!g.dream)g.audio.fx("chain");
       fx(0xffc35a);
       if (this.lights !== 7) return;
     } else {
@@ -424,7 +424,7 @@ export class Ravine extends Vault {
       this.scored = true;
       if (this.lights !== 7) {
         g.audio.fx("bell");
-        g.cue(N.lamps);
+        g.cue(g.dream?.cue??N.lamps);
         this.cooldown = 0.8;
         fx(0xffeb98);
         return;
@@ -451,7 +451,7 @@ export class Ravine extends Vault {
     fx(0xffdd78);
     g.audio.fx("gate", 1, -3);
     g.audio.fx("bell", 0.91, 3, 0.32);
-    g.cue(this.hasKey ? (g.castle?L.door:story.valley) : "");
+    g.cue(this.hasKey ? (g.castle||g.dream?L.door:story.valley) : "");
     g.checkpoint?.();
   }
   bargain(g: Game, yes: boolean) {
@@ -595,11 +595,11 @@ export class Ravine extends Vault {
     if (!this.foe && !this.asleep && !this.exitTime) {
       const i = this.sector,
         z = startRow(i) - this.z / tile;
-      if (!g.castle && this.tone <= 0) {
+      if (!g.castle && !g.dream && this.tone <= 0) {
         this.tone = 7.5;
         g.audio.fx(i === 7 ? "fire" : i % 3 === 1 ? "drip" : "wind", 0.44, -3);
       }
-      if (!g.castle && z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
+      if (!g.castle && !g.dream && z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
         this.spoken = i;
         this.whisper = 8;
         this.frost = i % 3 === 1 ? 4.2 : 1.2;
@@ -652,7 +652,7 @@ export class Ravine extends Vault {
     }
     if (before !== this.sector || near !== this.atFire) g.changed++;
     if (this.asleep > 0 || this.foe || this.exitTime || !moving) return;
-    if (!g.castle && this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
+    if (!g.castle && !g.dream && this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
       // Reeds catch a boot or shale gives way only when pushing off the road.
       const d = g.dx * Math.cos(this.yaw) + g.dz * Math.sin(this.yaw);
       if (Math.abs(d) > 0.57 && !super.floor(this.x + Math.sign(d) * 0.55, this.z)) {
