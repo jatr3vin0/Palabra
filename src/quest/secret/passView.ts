@@ -133,7 +133,9 @@ function arch(b: Night, x: number, z: number, w: number, h: number) {
 function guests(art: Art, g: Game, scene: T.Scene) {
   return [0, 1, 2, 3, 4, 5].map((i) => {
     const src =
-      (i === 3 || i === 5) === (g.outfit.hero === "girl") ? art.player : art.guest!;
+      (i === 3 || i === 5) === (g.outfit.hero === "girl")
+        ? art.player
+        : art.guest!;
     const actor = new Actor({ ...src, scene: clone(src.scene) as T.Group });
     const ink = [0x44d2bc, 0xffb148, 0x66a1ff, 0x7fc44e, 0xd84926, 0xf2799e][i];
     actor.body.traverse((o) => {
@@ -496,7 +498,20 @@ export function passView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       (n * pi) / 8 + pi / 4,
       false,
     );
-  arena.add(stage.mesh(floor), palace.mesh(floor), trim.mesh());
+  // A different silhouette for the final approach. Pennants hang from
+  // pairs of gilded arches across the volcanic moat.
+  for (const d of [-1, 1])
+    for (const z of [-13, -6, 1]) {
+      trim.block(8.33 * d, 4.32, z, 3.6, 0.11, 0.13, gold);
+      trim.block(8.47 * d, 2.67, z, 1.53, 3.31, 0.05, 0x901c38);
+      trim.block(8.47 * d, 1.57, z, 1.08, 1.08, 0.06, 0x901c38, pi / 4);
+      trim.block(8.47 * d, 3.21, z, 1.07, 1.07, 0.099, gold, pi / 4);
+      trim.block(8.47 * d, 3.21, z, 0.85, 0.85, 0.13, black, pi / 4);
+      trim.post(9.84 * d, 2.15, z, 0.19, 0.32, 4.4, black);
+    }
+  const pavement = stage.mesh(floor),
+    fortress = palace.mesh(floor);
+  arena.add(pavement, fortress, trim.mesh());
   const folk = guests(art, g, scene);
   const sparks = new T.InstancedMesh(
     new T.OctahedronGeometry(0.038),
@@ -505,27 +520,29 @@ export function passView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   );
   sparks.frustumCulled = false;
   const mat = new T.Matrix4();
-  const dart = new T.Group(),
-    shaft = new Night();
-  shaft.post(0, 0, 0, 0.05, 0.105, 1.27, fire, 6, false);
-  shaft.post(0, -0.61, 0, 0.14, 0.005, 0.36, 0xff6b0b, 6, false);
-  const arrow = shaft.mesh();
-  arrow.rotation.x = pi / 2;
-  dart.add(arrow, glow(soft, 0xff7b16, 1.83));
-  scene.add(sparks, dart);
+  scene.add(sparks);
   let last = 0;
   return {
     dispose() {
       sparks.dispose();
     },
-    step(t: number, c: T.Camera, tier: number, body: T.Group) {
+    step(t: number, c: T.Camera, tier: number, _body: T.Group) {
       const v = g.harbor,
         dt = clamp(t - last, 0, 0.07);
       last = t;
       sky.position.copy(c.position);
       lava.material.map!.offset.set(t * 0.021, t * 0.016);
       lava.position.set(38, -1.28, v ? 52 : 0);
-      scene.fog!.color.setHex(0xd4674b);
+      const fight = g.battle,
+        fury = fight && g.dragon <= 50;
+      sky.material.color.setHex(fury ? 0xca6463 : fight ? 0x705da9 : 0xffffff);
+      const dusk = fight ? 0xff924f : 0xfff4c3;
+      (
+        sky.children[0] as T.Mesh<T.CircleGeometry, T.MeshBasicMaterial>
+      ).material.color.setHex(dusk);
+      fortress.material.color.setHex(fight ? 0x745679 : 0xffdaad);
+      pavement.material.color.setHex(fight ? 0xb88f9e : 0xffe3cd);
+      scene.fog!.color.setHex(fury ? 0x792838 : fight ? 0x4b324c : 0xd4674b);
       (scene.fog as T.FogExp2).density = tier >= 3 ? 0.037 : 0.022;
       arena.visible = !v;
       town.visible = !!v;
@@ -543,19 +560,6 @@ export function passView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         );
       }
       sparks.instanceMatrix.needsUpdate = true;
-      dart.visible =
-        g.phase === "fight" &&
-        g.attack === "fire" &&
-        (g.beat <= g.warn || (g.counter > 0 && g.beat < g.warn + 0.36));
-      if (dart.visible) {
-        const u =
-          g.beat > g.warn
-            ? 1 - (g.beat - g.warn) / 0.36
-            : clamp((g.beat / g.warn - 0.38) / 0.62, 0, 1);
-        dart.position.set(body.position.x, 2.51, body.position.z + 1.02);
-        dart.lookAt(g.aimX, 0.9, g.aimZ);
-        dart.position.lerp(new T.Vector3(g.aimX, 0.9, g.aimZ), u);
-      }
       for (const f of folk) f.shadow.visible = f.actor.body.visible = false;
       if (!v) return;
       town.scale.x = v.flip ? -1 : 1;

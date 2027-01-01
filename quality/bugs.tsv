@@ -245,3 +245,6 @@ B396	secret-preview	The middle choice replaced a teaching picture under a novice
 B397	secret-pilgrims	Esperanza appeared as a different traveler on the bridge	secret-crossing H05	Match the character rig to the story portrait
 B398	secret-mirror	Mirror vanes collapsed to the width of an empty grid cell	secret-crossing H05	Span the inside of each disk
 B399	secret-shield	Two adjacent dodge cues looked like one and the last fire could exhaust the staff shield	secret-crossing	Separate the attacks and restore one block for the second volley
+B400	secret-dragon	The fireball became a solid disc as it shrank	secret-crossing H05	Normalize the transformed surface normal before lighting
+B401	secret-dragon	Attacks folded the wings flat against the lock artwork	secret-crossing H05	Blend wing motion separately and reveal the word door on retreat
+B402	secret-volley	A close arrow could cross the camera during a duck	secret-crossing H05	Stop the salvo at the shield line

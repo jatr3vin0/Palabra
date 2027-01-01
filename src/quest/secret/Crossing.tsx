@@ -1050,13 +1050,14 @@ export default function Crossing() {
           ? "blade"
           : g?.attack === "tail"
             ? "jump"
-            : g?.attack === "bite"
+            : g?.attack === "bite" || g?.attack==="arrows"
               ? "duck"
               : g?.attack === "bomb"||g?.attack==="charge"
                 ? "dodge"
                 : "shield";
   return (
     <main
+      data-duel={g?.level===5&&g.battle||undefined}
       ref={stage}
       className="sw"
       data-level={g?.level}
@@ -1217,11 +1218,10 @@ export default function Crossing() {
                     />
                   </div>
                 )}
-                {g.battle && (
-                  <div className="sw-life">
-                    <i style={{ width: g.dragon + "%" }} />
-                  </div>
-                )}
+                {g.battle && (g.level===5?<div className="sw-lord" data-rage={g.dragon<=50||undefined}>
+                  <div className="sw-lord-name"><i/>Apolión<i/></div>
+                  <div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>
+                </div>:<div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>)}
                 <button
                   className="sw-round sw-pause"
                   aria-label={L.pause}

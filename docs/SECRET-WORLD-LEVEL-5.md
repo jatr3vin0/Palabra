@@ -4,10 +4,10 @@ The tower still let the compass do much of the work. A turn in the valley should
 
 ## Five choices from the action reference
 
-1. Frame a ruined fortress through split basalt, with glowing lava, a distant mountain, layered smoke and a low sun.
+1. Frame a ruined fortress through split basalt, with glowing lava, a distant mountain, drifting embers and a low sun.
 2. Put a moving pilgrim at the start of each district. Give them a role in the task, their own colors and a story portrait during conversation.
-3. Build Apolión around the game's original illustration. Fit dark armor, gold edging and a spear to an animated winged skeleton. Show him before the showdown.
-4. Give the duel an entrance, five spoken attacks including an aerial spear charge, burning darts that a shield can send back, and a desperate second half.
+3. Build Apolión around the game's original illustration. Sculpt a dark crown, bright eyes, gilt collar and breastplate around an animated dragon rig. Show him before the showdown.
+4. Give the duel an entrance, six attacks with spoken counters including an aerial dive, a seven-arrow fan and fireballs that a shield can send back, and a desperate second half.
 5. Keep combat readable under load. Reduce distant geometry and airborne embers alongside the resolution controller below 30 fps. Preserve danger cues and the controls.
 
 ## Ten choices from the exploration list

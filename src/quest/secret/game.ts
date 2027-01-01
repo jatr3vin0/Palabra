@@ -39,7 +39,7 @@ export type Phase =
   | "win"
   | "lost"
   | "wake";
-type Attack = "charge" | "fire" | "tail" | "bomb" | "bite" | "rest";
+type Attack = "arrows" | "charge" | "fire" | "tail" | "bomb" | "bite" | "rest";
 type Motion = "jump" | "roll" | "duck" | "slash" | "hit" | "none";
 type Target = { x: number; z: number; box?: number };
 const commands = {
@@ -47,6 +47,7 @@ const commands = {
   tail: L.jump,
   bomb: L.run,
   charge:L.run,
+  arrows:L.duck,
   bite: L.duck,
   rest: L.hit,
 };
@@ -550,7 +551,7 @@ export class Game {
       this.phase === "fight" &&
       this.beat < this.warn &&
       this.beat > 0.12 &&
-      ((dir === "up" && this.attack === "tail") || (dir === "down" && this.attack === "bite"))
+      ((dir === "up" && this.attack === "tail") || (dir === "down" && (this.attack === "bite"||this.attack==="arrows")))
     ) {
       this.action(dir === "up" ? "jump" : "duck", this.warn - this.beat + 0.49);
       this.audio.fx("jump", 0.52, -3);
@@ -873,6 +874,10 @@ export class Game {
         const swap=wave.findIndex(k=>k==="tail"||k==="bite");
         [wave[3],wave[swap]]=[wave[swap],wave[3]];
       }
+      // Split the volley from the other duck cue. A wing always
+      // rises before the close swipe or the incoming broadside.
+      const gaps=[0,1,2,3].filter(i=>wave[i]!=="bite"&&wave[i-1]!=="bite");
+      wave.splice(mix(gaps)[0],0,"arrows");
       if(this.dragon<=50)wave.push("fire");
       this.pattern=[...wave,"bomb","rest"];
       this.telegraph();return;
@@ -899,7 +904,7 @@ export class Game {
     this.openingHits = 0;
     this.beat = 0;
     this.warn =
-      this.level===5?(this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
+      this.level===5?(this.attack==="arrows"?1.61:this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
         ? this.attack === "bomb"
           ? 1.79
           : this.attack === "fire"
@@ -944,8 +949,8 @@ export class Game {
     const avoid =
       this.move === "roll" ||
       (this.move === "jump" && this.attack === "tail") ||
-      (this.move === "duck" && this.attack === "bite");
-    const safe = this.attack==="charge"?d>1.42:this.attack === "bomb" ? d > 1.58 : this.attack === "fire" ? d > 1.18 : near > 4.74;
+      (this.move === "duck" && (this.attack === "bite"||this.attack==="arrows"));
+    const safe = this.attack==="arrows"?d>1.49:this.attack==="charge"?d>1.42:this.attack === "bomb" ? d > 1.58 : this.attack === "fire" ? d > 1.18 : near > 4.74;
     this.audio.fx(
       this.level === 3
         ? this.attack === "bomb"

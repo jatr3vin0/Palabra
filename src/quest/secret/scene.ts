@@ -7,7 +7,7 @@ import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { focusSeal } from "./relief";
 import { clockEye, gateEye } from "./tower";
-import {armLord,duel} from "./apolion";
+import {armLord,duel,powers} from "./apolion";
 import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
@@ -66,12 +66,15 @@ export function sceneFor(
     lake = g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
     world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
-    door = gate(close, soft, g.lockCount),
+    sealGate=new T.Group(),
+    door = gate(sealGate, soft, g.lockCount),
     fx = effects(scene, soft);
+  close.add(sealGate);
   const chambers = crypt(scene, art, soft, g);
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
-  const kit=g.level===5?armLord(art.monster.scene,soft):undefined;
+  const magic=g.level===5?powers(scene,soft):undefined;
+  const kit=g.level===5?armLord(art.monster.scene,soft,art.monster.animations):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -108,7 +111,8 @@ export function sceneFor(
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
     if(g.level===5){
-      key.color.setHex(0xffddaf);key.intensity=2.72;rim.color.setHex(0xff975e);rim.intensity=3;
+      key.color.setHex(0xffe7b9);key.intensity=2.39;rim.color.setHex(0xff7649);rim.intensity=3.21;
+      light.intensity=1.46;
     }else if(g.level===4){
       dragon.body.scale.setScalar(2);
       rim.color.setHex(0xa6baff);rim.intensity=2.8;
@@ -194,6 +198,15 @@ export function sceneFor(
       fov = 69 + portrait * 14;
       if (!lake && g.phase === "arrive") pitch -= 0.46 * (1 - clamp(g.age / 1.75, 0, 1));
       if (!lake && g.phase === "flee") pitch -= 0.9 * clamp(g.age * 0.6, 0, 1);
+      if(g.level===5){
+        const swoop=g.phase==="arrive"?clamp(1-g.age/2.16,0,1):0;
+        const wing=g.phase==="fight"&&(g.attack==="bomb"||g.attack==="charge")?
+          Math.sin(pi*clamp(g.beat/g.warn,0,1)):0;
+        pitch-=.092+.26*swoop+.185*wing;
+        if(g.phase==="flee")pitch-=clamp(g.age*.38,0,.81);
+        fov=66+portrait*19+5*wing;
+        if(g.phase==="arrive")fov-=3*(1-swoop);
+      }
       if (g.phase === "stagger" || g.phase === "finish") fov -= 5;
       if (g.move === "slash") {
         cz -= 0.27 * Math.sin(pi * g.position);
@@ -422,7 +435,7 @@ export function sceneFor(
         boss.scale.setScalar(1.27 * clamp((2.6 - g.age) / 1.35, 0, 1));
       } else boss.scale.setScalar(1.27);
       const action = {
-        charge:"Punch", fire: "Throw a Rock",
+        arrows:"Punch",charge:"Punch", fire: "Throw a Rock",
         tail: "Stomp",
         bite: "Punch",
         bomb: "Ground Slam",
@@ -492,7 +505,7 @@ export function sceneFor(
       dragon.play("Fly");
     } else if (p === "fight" && g.attack !== "rest") {
       const clip = {
-        charge:"Bite", tail: "Tail Swipe",
+        arrows:"Bite",charge:"Bite", tail: "Tail Swipe",
         bite: "Bite",
         fire: "Spit Poison",
         bomb: "Poison From the Air",
@@ -508,12 +521,17 @@ export function sceneFor(
     }
     if (!lake && p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
     if (boss.visible) dragon.step(p === "stagger" ? dt * 0.44 : dt);
-    beast.position.set(g.bx, 0.025, g.bz);
-    blue.visible = p === "fight" && g.attack !== "rest";
+    if(kit&&boss.visible)kit.wings(g);
+    beast.position.set(g.bx, 0.025, kit?boss.position.z+.39:g.bz);
+    if(kit){
+      beast.scale.set(6.6,4.47,1);
+      beast.material.opacity=.97*clamp(1-boss.position.y*.43,0,1);
+    }
+    blue.visible = !kit&&p === "fight" && g.attack !== "rest";
     blue.position.set(g.bx, 1.9, g.bz + 0.97);
     blue.material.opacity = 0.32;
     const open = (p === "fight" && (g.attack === "rest" || g.counter > 0)) || p === "finish";
-    gold.visible = open || p === "cache";
+    gold.visible = (open&&!kit) || p === "cache";
     gold.material.opacity = 0.72 + Math.sin(t * 8) * 0.21;
     gold.position.set(g.bx, 2.1, g.bz + 1.18);
     fx.cut.visible = player.visible && g.move === "slash";
@@ -559,6 +577,7 @@ export function sceneFor(
     }
     country?.(t, pace.tier);
     lake?.step(t, camera, pace.tier, dragon.body);
+    if(kit)magic?.step(g,kit.mouth,pace.tier);
     world?.step(t, camera, pace.tier, g.onRoad ? g.z : 0);
     if (g.onRoad) {
       const way = document.getElementById("sw-way") as SVGPathElement | null,
@@ -586,6 +605,7 @@ export function sceneFor(
       warp.group.position.set(g.vault.exit.x, 1.65, g.vault.exit.z - 1.43);
       warp.group.scale.setScalar(g.vault.returnPortalScale);
     }
+    sealGate.visible=!kit||!g.battle||p==="flee";
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
     if (scroll.visible) {
@@ -622,11 +642,11 @@ export function sceneFor(
       fx.beam.material.opacity = g.battle ? 0.27 : 0.38;
     }
     const focus = p === "fight" && g.attack !== "rest" && g.beat <= g.warn;
-    const area = g.attack==="charge"||g.attack === "bomb" || g.attack === "fire";
+    const area = g.attack==="arrows"||g.attack==="charge"||g.attack === "bomb" || g.attack === "fire";
     fx.mark.visible = fx.fill.visible = focus;
     fx.warning.visible = focus;
     if (focus) {
-      const r = area ? (g.attack==="charge"?1.42:g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
+      const r = area ? (g.attack==="arrows"?1.49:g.attack==="charge"?1.42:g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
       fx.mark.position.set(area ? g.aimX : g.bx, 0.05, area ? g.aimZ : g.bz);
       fx.mark.scale.setScalar(r);
       fx.fill.position.copy(fx.mark.position);
@@ -636,7 +656,7 @@ export function sceneFor(
       fx.warning.scale.setScalar(r * (1 - g.beat / g.warn));
       fx.warning.material.opacity = 0.75;
     }
-    fx.missile.visible = fx.core.visible = g.level !== 3 && focus && area && (!lake || g.attack === "bomb");
+    fx.missile.visible = fx.core.visible = g.level !== 3 && g.level!==5 && focus && area && (!lake || g.attack === "bomb");
     if (fx.missile.visible) {
       const a = clamp((g.beat / g.warn - 0.48) / 0.52, 0, 1);
       const bomb = g.attack === "bomb";
@@ -830,7 +850,7 @@ export function sceneFor(
       });
       for (const a of Object.values(art)) if (a instanceof T.Texture) resources.add(a);
       for (const r of resources) r.dispose();
-      lake?.dispose();
+      magic?.dispose();lake?.dispose();
       chambers.dispose();
       weapon.dispose();
       view.dispose();

@@ -747,7 +747,7 @@ function playDuel(gear: number, listen: boolean,lesson=pack) {
       if (respond && !handled && player.beat > 0.84) {
         handled = true;
         if (player.attack === "tail") player.evade("up");
-        if (player.attack === "bite") player.evade("down");
+        if (player.attack === "bite" || player.attack==="arrows") player.evade("down");
         if (player.attack === "bomb" || player.attack==="charge") player.evade(player.x > 0 ? "left" : "right");
       }
       if (!respond && i % 9 === 0) player.strike();
@@ -2111,4 +2111,22 @@ check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane
  g.phase="fight";g.dragon=34;g.attack="bite";g.warn=1.5;g.duration=2.5;g.beat=2.49;
  g.pattern=["fire","bomb","rest"];g.blocks=0;g.tick(.05);
  check(g.blocks===1,"the second fire cue gives even a staff player one fresh block");
+}
+{
+ const model=readFileSync("src/quest/secret/apolion.ts","utf8");
+ check(model.includes("RightWingUpper")&&model.includes("Tail Swipe")&&model.includes("Breathe Fire")&&!model.includes("Hand_R"),"Apolión uses a dragon body, opening wings, jaws and a sweeping tail");
+ const g=new Game(passPack(),{hero:"boy",gear:()=>0});g.phase="arrive";g.age=5;g.tick(.05);
+ check(new Set([g.attack,...g.pattern]).size===7&&[g.attack,...g.pattern].some(k=>String(k)==="arrows"),"a volley of arrows has a separate call from fireballs and dives");
+}
+{
+ const art=readFileSync("src/quest/secret/apolion.ts","utf8");
+ check(/normalize\(normalMatrix\s*\*\s*normal\)/.test(art),"the molten fireball keeps a lit rim at every radius");
+ check(art.includes("slerp")&&art.includes("Finger"),"independent wing animation while the dragon attacks on foot");
+ const view=readFileSync("src/quest/secret/scene.ts","utf8");
+ check(view.includes("sealGate.visible"),"unlit word door waits behind the boss until he leaves");
+}
+
+{
+ const spells=readFileSync("src/quest/secret/apolion.ts","utf8");
+ check(spells.includes("g.aimZ - 1.1") && !spells.includes('k === "arrows" && u < 1.16'),"the arrowheads disappear at the player instead of crossing the lens during a duck");
 }

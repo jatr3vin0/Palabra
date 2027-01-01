@@ -9,7 +9,7 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
-import lord from "../../../src-art/secret/ready/villains/gargoyle.glb?url";
+import lord from "../../../src-art/secret/ready/villains/dragon.glb?url";
 import gargoyle from "../../../src-art/secret/ready/villains/stone-gargoyle.glb?url";
 import spider from "../../../src-art/secret/ready/villains/giant-spider.glb?url";
 import giant from "../../../src-art/secret/ready/villains/stone-golem.glb?url";
