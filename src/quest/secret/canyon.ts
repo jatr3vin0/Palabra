@@ -6,7 +6,6 @@ export const sunLines = {
   bridge: "puente",
   roll: "Lleva la piedra al centro.",
   listen: "Escucha para encontrar el camino.",
-  stone: "Pisa la piedra.",
   pass: "Toma el atajo o el camino largo.",
   open: "¡Lo lograste! Sigue el camino.",
 } as const;

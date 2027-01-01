@@ -423,13 +423,13 @@ export class Harbor extends Vault {
       g.audio.fx(ok ? "sparkle" : "wrong");
       g.lock = ok ? 0.56 : 1.1;
       if (!ok) {
+        this.hinted = b.choices.indexOf(b.word);
         g.audio.say(b.word.es);
         g.listening = !!g.audio.busy;
         return;
       }
       if (++this.notes < 3) {
-        g.audio.say(S.stone, false, this.stepBoard(g).word.es);
-        g.listening = !!g.audio.busy;
+        this.replay(g);
         return;
       }
     }
@@ -470,6 +470,7 @@ export class Harbor extends Vault {
       g.lock = ok ? 0.4 : 1.2;
       g.audio.fx(ok ? "bell" : "wrong", 0.9, n * 3 - 2);
       if (!ok) {
+        this.hinted = this.sequence[this.notes];
         g.audio.say(word.es);
         g.listening = !!g.audio.busy;
       }

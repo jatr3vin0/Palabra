@@ -1743,3 +1743,25 @@ for(const canyon of [true,false]) {
 const ravineArt=readFileSync("src/quest/secret/canyonView.ts","utf8");
 check(!/b\.block\(0, -0\.43, 0, tile - 0\.045, 0\.86/.test(ravineArt),
  "the bridge base stops under its cap so no faces shimmer during the reveal");
+for (const canyon of [false,true]) {
+  const v=new Harbor(false,canyon),g=new Game(canyon?canyonPack():portDeck(),{hero:"girl",gear:()=>0});
+  g.phase="device";g.vault=v;g.round=1;g.age=1;
+  v.device=canyon?"steps":"bells";v.count=canyon?8:5;
+  v.pending=v.destinations[0];
+  const right=canyon?v.stepBoard(g).choices.indexOf(v.stepBoard(g).word):v.sequence[0];
+  const wrong=(right+1)%3;
+  v.operate(g,wrong);
+  check(v.hinted===right && v.notes===0 && g.lock>0 && g.audio===pack.audio,
+   "teach the correct picture after a miss instead of repeating just sound on "+v.device);
+  v.operate(g,right);
+  check(v.notes===0,"rushing past a correction never awards a move on "+v.device);
+}
+{
+  const g=new Game(canyonPack(),{hero:"girl",gear:()=>0}),v=new Harbor(false,true);
+  g.vault=v;g.phase="device";g.age=1;v.count=8;v.device="steps";
+  const b=v.stepBoard(g);
+  v.operate(g,b.choices.indexOf(b.word));
+  const next=calls.at(-1)?.join("|");
+  v.replay(g);
+  check(next===calls.at(-1)?.join("|")&&next===sunLines.listen+"|"+v.stepBoard(g).word.es,"the next stepping word, visible prompt and voice replay use exactly the same call");
+}
