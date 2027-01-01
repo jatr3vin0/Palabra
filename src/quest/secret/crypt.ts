@@ -77,7 +77,33 @@ function supply(root: T.Group, trim: Batch, pot: boolean) {
   }
   trim.put(new T.SphereGeometry(0.042, 7, 5), -0.112, 0.764, z + 0.095, 0xffeee1, 0, 0, 0, false);
 }
-function token(m: Mark, soft: T.Texture) {
+// Light alone washes out over falling water. The lamp has a curved,
+// opaque amber flame in the bowl, with a pale center and a warm halo.
+function lampFire() {
+  const body = new Batch();
+  for (const [size, z, tint, lean] of [
+    [1, 0, 0xed5214, 1],
+    [0.76, 0.095, 0xffb51c, -1],
+    [0.49, 0.168, 0xfff7a2, 1],
+  ]) {
+    const profile = [[0.10, 0], [0.245, 0.10], [0.278, 0.23], [0.22, 0.36],
+      [0.14, 0.47], [0.088, 0.58], [0.038, 0.68], [0, 0.76]];
+    const shape = new T.LatheGeometry(profile.map(([r, y]) => new T.Vector2(r, y)), 10);
+    const vertices = shape.attributes.position;
+    for (let i = 0; i < vertices.count; i++) {
+      const y = vertices.getY(i);
+      const bend = lean * y * Math.sin(y * 9) * 0.17;
+      vertices.setX(i, vertices.getX(i) + bend);
+    }
+    shape.scale(size, size, size * 0.78);
+    body.put(shape, 0, 0, z, tint, 0, 0, 0, false);
+  }
+  const fire = body.mesh();
+  fire.position.y = 1.73;
+  return fire;
+}
+
+export function token(m: Mark, soft: T.Texture) {
   const root = new T.Group(),
     wood = new Batch(),
     metal = new Batch();
@@ -182,12 +208,12 @@ function token(m: Mark, soft: T.Texture) {
         );
       }
     }
-    const flame = glow(soft, tint, 1.94, 3.35);
+    const flame = trap ? glow(soft, tint, 1.94, 3.35) : glow(soft, 0xff9a2a, 2.1, 2.25, 0.68);
     flame.position.y = 2;
     flame.name = "flame";
     root.add(flame);
-    const core = glow(soft, 0xfff4ab, 0.82, 1.72);
-    core.position.y = 1.92;
+    const core = trap ? glow(soft, 0xfff4ab, 0.82, 1.72) : lampFire();
+    if (trap) core.position.y = 1.92;
     core.name = "flameCore";
     root.add(core);
   } else if (k === "D") {
@@ -551,7 +577,9 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
             for (const id of ["flame", "flameCore"]) {
               const flame = b.getObjectByName(id)!;
               flame.visible = m.done || m.kind === "F";
-              flame.position.y = 2.06 + 0.08 * Math.sin(t * 11);
+              const pulse = Math.sin(t * 11 + m.index);
+              if (flame instanceof T.Mesh) flame.scale.y = 1 + 0.08 * pulse;
+              else flame.position.y = 2.06 + 0.08 * pulse;
             }
           }
         }

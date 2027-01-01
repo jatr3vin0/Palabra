@@ -931,6 +931,56 @@ import { at } from "../../src/quest/secret/path";
   });
   check(walls.length > 0 && see, "no scenery between the approach lanes and the first barrier");
 }
+import { arms } from "../../src/quest/secret/arms";
+import { token } from "../../src/quest/secret/crypt";
+{
+  const soft = new Three.Texture();
+  const post = (kind: string) => token({ kind, done: true, x: 0, z: 0, index: 0 }, soft);
+  const lamp = post("T").getObjectByName("flameCore")!;
+  const hazard = post("F").getObjectByName("flameCore");
+  // A cyan additive sprite over the white of a waterfall has no contrast.
+  check(
+    lamp instanceof Three.Mesh && !lamp.material.transparent && lamp.material.depthWrite &&
+      lamp.material.blending !== Three.AdditiveBlending,
+    "a lit lamp has a solid silhouette even on the brightest waterfall",
+  );
+  const box = new Three.Box3().setFromObject(lamp);
+  check(box.min.y >= 1.69 && box.min.y <= 1.75 && box.max.y > 2.35 && box.max.x - box.min.x > 0.42,
+    "the visible flame rises from the bowl and stays large enough on a phone");
+  check(hazard instanceof Three.Sprite, "the fire tower keeps its own warning effect");
+
+  for (const gear of [0, 7]) {
+    const g = new Game(sample, { hero: "girl", gear: () => gear });
+    g.phase = "vault";
+    g.vault = new Vault(1);
+    const fist = new Three.Mesh(), sleeve = new Three.Mesh(), scene = new Three.Group();
+    fist.name = "Fist";
+    sleeve.name = "Sleeve";
+    scene.add(fist, sleeve);
+    // Only the grasp and projected tip are measured. The staff paints
+    // its wood texture on a canvas on the phone.
+    const ink = { fillRect() {}, beginPath() {}, moveTo() {}, quadraticCurveTo() {}, stroke() {}, ellipse() {} };
+    Object.assign(page, { createElement: () => ({ getContext: () => ink }) });
+    const rig = arms({ hand: { scene } } as unknown as Parameters<typeof arms>[0], g, soft);
+    Reflect.deleteProperty(page, "createElement");
+    let clear = true;
+    const renderer = {
+      clearDepth() {},
+      render(_s: Three.Scene, c: Three.PerspectiveCamera) {
+        const point = new Three.Vector3(0, gear ? 1.09 : 0.83, 0).applyMatrix4(fist.parent!.matrixWorld).project(c);
+        clear &&= point.x > 0.4 && point.x < 0.94 && Math.abs(point.y) < 0.62;
+      },
+    };
+    for (const ratio of [375 / 667, 390 / 844, 375 / 548]) {
+      for (const t of [0, 1, 2, 3]) {
+        g.time = t;
+        rig.draw(renderer as unknown as Three.WebGLRenderer, ratio, 1 / 60);
+      }
+    }
+    check(clear, "portrait idle weapon clears the center of the heart crate, gear " + gear);
+    rig.dispose();
+  }
+}
 const screen = readFileSync("src/quest/secret/Crossing.tsx", "utf8");
 const walkIcon = screen.slice(screen.indexOf("sw-round sw-next")).match(/<Icon name="(\w+)"/)?.[1];
 check(

@@ -284,6 +284,14 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
       (thrust ? 0.19 : rising ? 0.91 : 1.37) * slash -
       lift * 4.8;
     grip.rotation.y = -0.3 + slash * 0.62;
+    // Keep the resting point beside the heart and the approaching foe.
+    // The full swing, staff block and wide layouts use their original poses.
+    if (g.vault) {
+      const aside = clamp((1 - aspect) / 0.36, 0, 1) * (1 - slash) * (1 - up);
+      grip.position.x += 0.04 * aside;
+      grip.position.y -= 0.042 * aside;
+      grip.rotation.z -= 0.26 * aside;
+    }
     if (staff && up > 0.01) {
       grip.position.x -= up * (right * 0.34 + 0.035);
       grip.position.y += up * 0.16;

@@ -193,3 +193,5 @@ B344	secret-approach	A held joystick hid the crate pictures and could cancel a s
 B345	secret-camera	The camera turned toward the cliffs instead of the labels from the sides of the road	secret-crossing H05	Face the middle picture from each lane and follow the selected crate on a swing
 B346	secret-choice	The separate attack button could choose the middle crate before a player had selected a picture	secret-crossing H06	No attack shortcut on the picture row and no auto answer from Space or Enter
 B347	secret-switch	Lamp and number controls changed from a check mark to a sword after the first item	secret-crossing H05 H06	Use a flame for each lamp and a check for each numbered switch unless a foe is present
+B348	secret-lamps	The additive blue light disappeared against the waterfall after activating a lamp	secret-crossing H05 H06	Keep a solid warm flame seated in the bowl and separate from the fire tower
+B349	secret-grip	The resting weapon overlapped the heart and obscured small foes on narrow phones	secret-crossing H05	Project both resting weapon tips in three phone shapes and check the full swing and block
