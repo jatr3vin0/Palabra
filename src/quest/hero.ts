@@ -104,7 +104,6 @@ export function checkHeroSheets(): void {
   }
 }
 /** Is he still being dressed? (No picture of him in this view on the phone yet.) */
-export const hasHeroPose = (L: HeroLook, view: HeroView) => shown.has(L.who+"|"+view);
 export const heroComing = (): boolean => [...sheets].some(([id, s]) => !s.cv && !shown.has(id.split("|").slice(0, 2).join("|")));
 /** Dress the hero before he is needed. */
 /** The files of a look are fetched as soon as he is first seen in it, all four views: when a game turns him round, the drawing is already on the phone. */
@@ -153,9 +152,9 @@ function watch(g: CanvasRenderingContext2D, p: HeroPose, girl: boolean): void {
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;
 }
 /** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
-export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number, demo = false): boolean {
-  if (!demo) ahead(L);
-  if (!demo && steer.rest && p.f < 8 && p.view !== "act") p = { ...p, f: p.view === "front" ? 1 : 8 };
+export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number): boolean {
+  ahead(L);
+  if (steer.rest && p.f < 8 && p.view !== "act") p = { ...p, f: p.view === "front" ? 1 : 8 };
   if (!ANCHORS[p.view][p.f]) { count("nopose"); p = { ...p, f: STAND.find(([v]) => v === p.view)![1] }; }
   let cv = sheet(L, p.view);
   if (!cv) for (const [view, f] of STAND) { const o = shown.get(`${L.who}|${view}`); if (o) { cv = o; p = { view, f }; break; } }

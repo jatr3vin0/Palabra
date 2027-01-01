@@ -1,6 +1,5 @@
 /** All sprite sheets stop here. Neither a CSS background nor a game canvas
  * ever gets the original sheet. Rebuild with scripts/inspect/road-fingerprints.py. */
-import { animated, drawAction } from "./actions";
 import { layouts } from "./pictureLayouts";
 import checks from "./data/picture-checks.json";
 
@@ -219,8 +218,6 @@ export function releasePictures() {
   notify();
 }
 export function drawPic(g: CanvasRenderingContext2D, e: string, x: number, y: number, size: number): void {
-  const action = animated(e);
-  if (action && drawAction(g, action, x, y, size)) return;
   const { key, i } = locate(e), tile = checkedCell(key, i);
   if (!tile && !picReady(e)) return;
   g.save();

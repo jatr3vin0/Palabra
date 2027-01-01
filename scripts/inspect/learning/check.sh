@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 export TZ=UTC CHECK=1
-for test in actions deck evidence scheduling all forms exams challenge return probes inference; do
+for test in deck evidence scheduling all forms exams challenge return probes inference; do
   node scripts/inspect/independent-b/run.cjs "../learning/$test"
   echo "ok $test"
 done

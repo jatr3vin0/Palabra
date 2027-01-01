@@ -6,13 +6,12 @@ import { BackpackDeck } from "./backpack";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hasClip, lineHeard, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artPic, drawArt, drawBg, drawGround } from "./art";
-import { animated } from "./actions";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
 import { meaning, shuffle, sided } from "./draw";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
-import { paintHero, POSES, running, warmHero } from "./hero";
+import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
 import type { Pack } from "./pack";
 import { picFailed, picReady, warmPics } from "./pictos";
 import { distinct, learnedPictures, type Lesson } from "./lesson";
@@ -27,6 +26,24 @@ import { rec, route, S, practiceChoice, introduced } from "./store";
  * picture (an order is acted out by his own hero), spoken, its English small below; a touch moves it onto the shelf; (3) one quick round of "which one is it?"; (4) how this game is
  * played, in pictures. Nobody has to read; ⏭ is always there for whoever knows it already.
  */
+type Pose = { p: HeroPose; x: number; y: number; face: number; /** a thing beside him */ thing?: [name: string, x: number, y: number, size: number] };
+const S2 = (t: number, len: number) => (t % len) / len, idle: Pose = { p: POSES.idle, x: 0, y: 0, face: 1 };
+/** What an order looks like when his own hero does it (seconds → pose; he is 150 units tall). */
+const ACT: Record<string, (t: number) => Pose> = {
+  derecha: (t) => { const k = S2(t, 1.9); return k < 0.82 ? { p: running(t), x: -95 + (k / 0.82) * 190, y: 0, face: 1 } : { ...idle, x: 95 }; },
+  izquierda: (t) => { const k = S2(t, 1.9); return k < 0.82 ? { p: running(t), x: 95 - (k / 0.82) * 190, y: 0, face: -1 } : { ...idle, x: -95, face: -1 }; },
+  salta: (t) => { const k = S2(t, 1.5); if (k < 0.2) return idle; if (k < 0.3) return { ...idle, p: POSES.crouch }; if (k > 0.86) return { ...idle, p: POSES.land }; const j = (k - 0.3) / 0.56; return { p: j < 0.38 ? POSES.rise : j < 0.6 ? POSES.top : POSES.fall, x: 0, y: -4 * 92 * j * (1 - j), face: 1 }; },
+  corre: (t) => ({ p: running(t), x: Math.sin(t * 1.2) * 14, y: 0, face: 1 }),
+  agáchate: (t) => (S2(t, 1.6) < 0.35 ? idle : { ...idle, p: POSES.crouch }),
+  saluda: (t) => ({ ...idle, p: { ...POSES.wave, wave: S2(t, 1.8) * 1.8 } }),
+  empuja: (t) => { const k = S2(t, 2) * 90 - 60; return { p: POSES.push, x: k - 40, y: 0, face: 1, thing: ["crate", k + 42, 0, 84] }; },
+  jala: (t) => { const k = 40 - S2(t, 2) * 90; return { p: POSES.pull, x: k - 40, y: 0, face: 1, thing: ["crate", k + 44, 0, 84] }; },
+  cava: (t) => (S2(t, 0.9) < 0.5 ? { ...idle, p: POSES.dig } : { ...idle, p: POSES.lift }),
+  lanza: (t) => { const k = S2(t, 1.5); return k < 0.35 ? { ...idle, p: POSES.lift } : { ...idle, p: POSES.throw, thing: ["rock", 30 + (k - 0.35) * 260, -70 - 4 * 60 * (k - 0.35) * (1 - k), 34] }; },
+  sube: (t) => { const k = S2(t, 1.8); return { p: Math.floor(t * 5) % 2 ? POSES.climbA : POSES.climbB, x: 0, y: -k * 84, face: 1, thing: ["ladder", 6, 14, 250] }; },
+  baja: (t) => { const k = 1 - S2(t, 1.8); return { p: Math.floor(t * 5) % 2 ? POSES.climbA : POSES.climbB, x: 0, y: -k * 84, face: 1, thing: ["ladder", 6, 14, 250] }; },
+  gira: (t) => ({ ...idle, p: [POSES.idle, { view: "front", f: 1 } as HeroPose, POSES.idle, { view: "rear", f: 8 } as HeroPose][Math.floor(t * 9) % 4], face: Math.floor(t * 9) % 4 === 2 ? -1 : 1 }),
+};
 // Leave the selected card visible for one beat before showing and saying the answer.
 const MISS_MS = 520;
 function signalMiss() {
@@ -68,6 +85,27 @@ function speak(t: string, then?: () => void): () => void {
 const DUMB = 3200, THINK = 6000;
 const Written = ({ es, wide, px = wide ? 118 : 190 }: { es: string; wide: boolean; px?: number }) => <span data-written={es} className="block font-black leading-none text-white" style={{ width: px }}><Fit own text={es} max={wide ? 30 : 40} min={17} className="text-center font-black" /></span>;
 const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.cat === "context" ? w.emoji : w.emoji || pictureOf(w.es);
+
+/** These need room beside or above him; in the others he stands large. */
+const WIDE = new Set(["derecha", "izquierda", "salta", "lanza", "empuja", "jala", "sube", "baja"]);
+/** The hero acts an order out. */
+function Demo({ es, px }: { es: string; px: number }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const L = myLook(), t0 = performance.now(); let raf = 0; warmHero(L);
+    const draw = () => {
+      raf = requestAnimationFrame(draw); const c = cv.current; if (!c) return;
+      const d = sharp(), n = Math.round(px * d); if (c.width !== n) c.width = c.height = n;
+      const g = c.getContext("2d")!, k = n / (WIDE.has(es) ? 290 : 214), t = (performance.now() - t0) / 1000, a = ACT[es](t);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, n, n); g.setTransform(k, 0, 0, k, n / 2, n * 0.86);
+      g.fillStyle = "rgba(40,60,120,.14)"; g.beginPath(); g.ellipse(a.x, 3, 46, 9, 0, 0, 7); g.fill();
+      if (a.thing) drawArt(g, a.thing[0], a.thing[1], a.thing[2], a.thing[3], { at: a.thing[0] === "rock" ? 0.5 : 1 });
+      g.save(); g.translate(a.x, a.y); if (a.face < 0) g.scale(-1, 1); paintHero(g, a.p, L, t); g.restore();
+    };
+    draw(); return () => cancelAnimationFrame(raf);
+  }, [es, px]);
+  return <canvas ref={cv} style={{ width: px, height: px }} />;
+}
 
 /** Yo tengo. Move a neutral prop to the speaker. Neither possible
  * cargo is shown until the child has chosen it on the train. */
@@ -412,7 +450,8 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       {phase === "see" && item && (
         <button key={item.id} data-word={item.es} data-peek-only className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[68px]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={(e) => { notifyUserGesture(); if (!peeked(e)) take(); }}>
           <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
-            {face(item, big)}
+            {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
+            {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
           <span data-peek style={{visibility:returning && !spoken && pictured(item) ? "hidden" : undefined}} className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
@@ -513,7 +552,17 @@ export function SentenceCard({ line }: { line: string }) {
 // Keep the other five cards spatially stable while the caught one flies away.
 function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:number;finish:()=>void}) {
   const [deck]=useState(()=>new BackpackDeck(pack, width>height?3:2));
-  // Animated pictures use the same cue at study and at recall.
+  // A pair of actions on an already familiar board. Decide once per
+  // pack, independently of the target, so motion never points it out.
+  const [acting]=useState(()=>{
+    // The hero runs to show left or right. When running is itself
+    // a possible choice, keep the arrows, even across refills.
+    const running = pack.words.some(w => w.es === "corre");
+    const familiar = deck.seats.filter(w => ACT[w.es] && rec(w.id).cue && !rec(w.id).refresh
+      && !(running && goal(w.es)));
+    return new Set(familiar.length >= 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? familiar.slice(0,2) : []);
+  });
   const [step,advance]=useState(0), [picked,setPicked]=useState<Word>();
   const [correcting,setCorrecting]=useState(false), [visual,setVisual]=useState(false), [late,setLate]=useState(false);
   const guided=useRef(false), called=useRef(false);
@@ -558,7 +607,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
     const hit=w===word;
     if(guided.current||written.current) pack.help(word);
     // A completed card stays visible as a distractor but can be ruled out.
-    else pack.practice(word,hit,deck.choices,animated(word.emoji)?"action":undefined);
+    else pack.practice(word,hit,deck.choices,acting.has(word)?"action":undefined);
     if(!hit&&!written.current&&pack.retryMiss(word,"recap")) line.push(word);
     setPicked(w);
     const next=()=>{
@@ -583,7 +632,7 @@ function Backpack({pack,width,height,finish}:{pack:Pack;width:number;height:numb
       },MISS_MS);
     }
   }
-  const card=(w:Word,n:number)=>
+  const card=(w:Word,n:number)=>acting.has(w)?<Demo es={w.es} px={n}/>:
     w.es==="tengo"?<Possession px={n}/>:w.emoji&&!picFailed(w.emoji)?<Pic e={w.emoji} px={n}/>:
     <span className="flex items-center justify-center text-center font-black text-indigo-900" style={{width:n,height:n,fontSize:Math.min(36,n*1.65/Math.max(4,...meaning(w.en).split(" ").map(x=>x.length)))}}>{meaning(w.en)}</span>;
   return <div data-meet="recap" data-now={word.es} data-step={step}

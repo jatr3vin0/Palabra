@@ -1,7 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
-import { animated, watchAction } from "./actions";
-import type { Action } from "./actionWords";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { artSrc, hasArt } from "./art";
 import { PIECE_BY_ID } from "./armor";
 import { castSrc, inCast } from "./cast";
@@ -25,15 +23,8 @@ function CheckedPic({ e, px, quiet }: { e: string; px: number; quiet?: boolean }
 /** `quiet`: its word stands beside it already, so a painting that can not be loaded leaves nothing behind (before, a tiny word nobody could read). */
 export function Pic({ e, px, quiet }: { e: string; px: number; quiet?: boolean }) {
   if (!e) return null;
-  const action = animated(e);
-  if (action) return <Motion action={action} px={px} />;
   if (isPic(e)) return <CheckedPic e={e} px={px} quiet={quiet} />;
   return <span role="img" className="inline-block shrink-0 whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
-}
-function Motion({ action, px }: { action: Action; px: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => watchAction(ref.current!, action, px), [action, px]);
-  return <canvas role="img" ref={ref} data-action={action} style={{ display:"inline-block", flexShrink:0, width:px, height:px }} />;
 }
 /** One of our own paintings (art.ts) in a page; while it is missing, the old sign `e`. `px` = size of its square. */
 export function Art({ n, px, e = "", cast = false, flat = false }: { n: string; px: number | string; e?: string; cast?: boolean; /** without its soft shadow: where MANY pictures stand together (the big map) */ flat?: boolean }) {
