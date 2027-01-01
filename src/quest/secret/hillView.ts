@@ -20,7 +20,7 @@ const sides = [-1, 1];
 
 // A single panoramic painting travels with the camera. Distant layers never
 // consume extra draw calls, even from the highest arches.
-function dawn(sky: T.Texture) {
+export function dawn(sky: T.Texture) {
   sky.wrapS = T.MirroredRepeatWrapping;
   sky.wrapT = T.ClampToEdgeWrapping;
   sky.repeat.set(2, 2.02);

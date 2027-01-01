@@ -1,3 +1,5 @@
+import { Hollow } from "./hollow";
+import { hollowView } from "./hollowView";
 import {passView} from "./passView";
 import { towerView } from "./towerView";
 import type { Art } from "./load";
@@ -868,10 +870,10 @@ function seascape(scene: T.Scene, g: Game) {
 
 // Shared pickups, heading and navigation marks follow each chapter's actual grid.
 export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
-  const land = g.level===6?hillView(scene,soft,g,art):g.level===5?passView(scene,soft,g,art):g.level===4?towerView(scene,soft,g,art):g.level === 3 ? canyonView(scene, soft, g, art.rock) : seascape(scene, g);
+  const land = g.level===7?hollowView(scene,soft,g,art):g.level===6?hillView(scene,soft,g,art):g.level===5?passView(scene,soft,g,art):g.level===4?towerView(scene,soft,g,art):g.level === 3 ? canyonView(scene, soft, g, art.rock) : seascape(scene, g);
   const p = new T.Matrix4();
   const group = new T.Group(),
-    model = new Harbor(false, g.level === 3, g.level===4,g.level>=5,g.level===6);
+    model = g.level===7?new Hollow(false):new Harbor(false, g.level === 3, g.level===4,g.level>=5,g.level===6);
   const props = model.marks.map((m) => {
     if(g.level>=4 && neighbor(m.kind))return;
     if (!isChest(m.kind) && !"CFHVD".includes(m.kind)) return;
@@ -971,7 +973,7 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       }
       const elapsed = v.clock - v.change;
       current.visible =
-        !!v.stage && !v.foe && !v.reveal && !v.target.length && elapsed < 3.6 && hintPath.length > 1;
+        !g.hollow && !!v.stage && !v.foe && !v.reveal && !v.target.length && elapsed < 3.6 && hintPath.length > 1;
       if (current.visible) {
         for (let i = 0; i < 28; i++) {
           const s = clamp(elapsed * 2.1 - i * 0.058, 0, hintPath.length - 1.001);
@@ -1000,7 +1002,7 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       });
       const icon = document.getElementById("sw-compass");
       if (icon) icon.style.transform = "rotate(" + (v.yaw - heading(v, v.bearing(mark))) + "rad)";
-      ring.visible = !v.foe && !v.device && !v.reveal && v.exitTime === 0;
+      ring.visible = (!g.hollow||g.hollow.guided) && !v.foe && !v.device && !v.reveal && v.exitTime === 0;
       // Leave the floor ring on the speaker, but remove the overhead diamond
       // once it could touch the crown in the portrait close-up.
       pointer.visible = ring.visible && !(v.talking && v.close === mark);

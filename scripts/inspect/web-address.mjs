@@ -31,7 +31,7 @@ function adventure() {
   const script = take("Crossing", "js", app);
   if (!script || !take("Crossing", "css", app)) return "missing or unreferenced adventure code or styles";
   const bundle = text("secret/" + script);
-  const models = { heroes: ["boy", "girl", "armor", "grip"], villains: ["goblin", "bat", "slime", "wyvern", "sea-serpent", "stone-golem", "stone-gargoyle", "giant-spider", "dragon", "chimera"], places: ["rolled-scroll", "twisted-dead-oak"] };
+  const models = { heroes: ["boy", "girl", "armor", "grip"], villains: ["goblin", "bat", "slime", "wyvern", "sea-serpent", "stone-golem", "stone-gargoyle", "giant-spider", "dragon", "chimera", "werewolf"], places: ["rolled-scroll", "twisted-dead-oak"] };
   for (const [group, names] of Object.entries(models)) {
     for (const name of names) {
       const file = take(name, "glb", bundle);
@@ -39,7 +39,7 @@ function adventure() {
       if (!file || !fs.readFileSync(path.join(dir, file)).equals(fs.readFileSync(source))) return name;
     }
   }
-  const media = { jpg: ["earth", "relief", "rock", "stones", "peaks"], mp3: ["guide", "mateo", "prompts", "salmo", "peregrinos", "efesios", "rutas"] };
+  const media = { jpg: ["earth", "relief", "rock", "stones", "peaks", "hollow"], mp3: ["guide", "mateo", "prompts", "salmo", "peregrinos", "efesios", "rutas"] };
   for (const [ext, names] of Object.entries(media)) {
     for (const name of names) {
       const file = take(name, ext, bundle);

@@ -12,6 +12,7 @@ export const patron = [
   "discrecion",
   "fiel",
   "evangelista",
+  "evangelista",
 ];
 export const side = "JY";
 export function passPlan() {

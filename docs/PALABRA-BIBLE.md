@@ -853,3 +853,7 @@ Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in 
 ### Secret World · local level 6
 
 On codex-secret-world the fifth door now offers La cuesta de la Dificultad. The chimera's wind can be sent back with the shield. Three hidden feathers strengthen that response. See [the level plan and audits](SECRET-WORLD-LEVEL-6.md) and [preview notes](SECRET-WORLD.md). The branch remains local. Live map and download integration and real phone performance are separate checks.
+
+### Secret World · local level 7
+
+The sixth medal now opens [El valle de las sombras](SECRET-WORLD-LEVEL-7.md) on codex-secret-world. Three independently playable islands and twelve rising tiles replace the single chain of stops. Pilgrim companions, heart supplies, cracks and embers are optional. The shield can return the wolf's howl. The scroll uses the existing Psalm 119:105 recording in Reina-Valera 1960. Keep the older phone and family play checks in H05 open. Local preview only.

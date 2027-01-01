@@ -746,7 +746,7 @@ function playDuel(gear: number, listen: boolean,lesson=pack) {
       if (player.beat < lastBeat) handled = false;
       lastBeat = player.beat;
       const respond = listen && player.attack !== "rest" && player.counter <= 0;
-      player.guard = respond && (player.attack === "fire" || player.attack === "gale") && player.beat > 0.75;
+      player.guard = respond && (player.attack === "fire" || player.attack === "gale" || player.attack==="howl") && player.beat > 0.75;
       if (respond && !handled && player.beat > 0.84) {
         handled = true;
         if (player.attack === "tail") player.evade("up");
@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2309,7 +2309,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 6 &&")&&screen.includes('g.level<6'),"the fifth door offers a tap or Enter to reach the hill");
+check(screen.includes("g.level < 7 &&")&&screen.includes('g.level<7'),"doors five and six offer a tap or Enter to reach the hill and the lake");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -2397,3 +2397,97 @@ for(const flip of [true,false]){
 }
 check(readFileSync("src/quest/QuestApp.tsx","utf8").includes("Chimera"),"the level six model has a settings credit");
 check(!readFileSync("src/quest/secret/scene.ts","utf8").includes('p==="flee"?"Death"'),"the chimera escapes the palace after the last blow");
+
+import {Hollow,bloom,blossomHint,hollowPlan} from "../../src/quest/secret/hollow";
+const valleyPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",7),audio:pack.audio});
+const coast=hollowPlan().join("");
+check(coast.replace(/[^BMGX]/g,"").length===24&&coast.replace(/[^HV]/g,"").length===24,"the lake balances 24 encounters with 24 breakables");
+check(Array.from({length:32},(_,mask)=>{
+ for(let i=0;i<5&&mask!==31;i++)mask=bloom(mask,blossomHint(mask));
+ return mask===31;
+}).every(Boolean),"all five lights can be lit from every arrangement");
+for(const order of ["abc","acb","bac","bca","cab","cba"])for(const flip of [true,false]){
+ const p=valleyPack(),g=new Game(p,{hero:"girl",gear:()=>0}),v=new Hollow(flip);
+ g.vault=v;g.phase="vault";g.round=1;
+ const tag="moon lake "+order+" "+flip;
+ const detour=order==="bca", queue=(detour?"eYYYJJJZZZf":"")+order+"OD";
+ const got=new Set<string>(),fights=new Set<number>();
+ let saved=true,misses=0,invoked=0;
+ check(v.destinations.length===3&&v.destinations.every(m=>v.path(m).length)&&!v.path(v.exit).length,tag+" all islands accessible, exit sealed");
+ for(let frame=0;frame<32000&&g.vault;frame++){
+  if(v.device&&g.lock<=0&&g.age>.32){
+    if(!v.blossom&&!v.circuit&&v.device!=="visit"){
+      const b=v.board(p);got.add(b.word.id);
+      if(misses===0){v.operate(g,(b.choices.indexOf(b.word)+1)%3);misses++;continue}
+    }
+    v.operate(g,"hint");
+    const copy=new Game(p,g.outfit);
+    reopen(bookmark(g),7)?.resume(copy);
+    saved &&= copy.hollow?.device===v.device&&copy.hollow.hinted===v.hinted&&copy.hollow.mask===v.mask&&String(copy.hollow.lights)===String(v.lights)&&copy.hollow.companion===v.companion&&copy.feathers===g.feathers;
+    invoked++;
+    v.operate(g,v.hinted);
+  }else if(v.foe){
+    fights.add(v.foe.index);
+    g.guard=v.enemyTime>1.12&&!v.hit;
+    if(!g.guard&&frame%7===0)g.strike();
+  }else if(!v.device&&!v.exitTime){
+    g.guard=false;
+    const target=Array.from(queue,k=>v.marks.find(m=>!m.done&&m.kind===k)).find(Boolean)!;
+    if(v.close===target&&v.cooldown<=0)g.strike();
+    else if(!v.target.length&&v.close!==target&&!v.travel(target))break;
+  }
+  g.tick(flip?.05:1/60);
+ }
+ if(g.vault)console.log("stuck",tag,v.x,v.z,v.close?.kind,v.target.length,v.picked?.kind,v.objective,v.foe?.kind,v.device,v.count);
+ check(saved&&invoked>16,tag+" resume inside every mechanism");
+ check(!g.vault&&String(g.phase)==="cache"&&v.count===13&&got.size===13&&p.rounds.slice(4).every(b=>got.has(b.word.id)),tag+" all door words practiced before scroll, "+fights.size+" encounters");
+ if(detour)check(g.chimes===3&&g.feathers===3&&v.companion==="f"&&g.blessing,tag+" recruit both friends and raid all secret sites");
+}
+check(playDuel(0,true,valleyPack()).dragon===0,"shield and staff can defeat the wolf");
+check(playDuel(8,false,valleyPack()).dragon===100,"sword mashing cannot defeat the wolf");
+for(const n of [0,1,2,3]){
+ const g=afterScroll(0,valleyPack());
+ g.feathers=n;for(let i=0;i<180&&g.phase==="arrive";i++)g.tick(1/60);
+ const hp=g.hp;
+ for(let j=0;j<142;j++){g.guard=g.beat>.78;g.tick(1/60)}
+ check(g.attack==="howl"&&g.hp===hp&&g.dragon===95-5*n,"return the howl with "+n+" embers");
+}
+
+for(const flip of [false,true]){
+ const v=new Hollow(flip);
+ const unreachable=v.marks.filter(m=>!"OD".includes(m.kind)&&m.z>=7*tile&&!v.path(m).length || m.z<7*tile&&Math.abs(m.x/tile-10)>3&&!v.path(m).length);
+ check(!unreachable.length,"no supply cuts off a pilgrim, encounter or secret "+unreachable.map(m=>m.kind+m.index));
+}
+check(readFileSync("src/quest/secret/hollowView.ts","utf8").includes("stone.wrapS = stone.wrapT = T.RepeatWrapping"),"lake paving repeats outside the texture origin");
+
+// The prepared wolf measures 1.95 standing and 2.25 at the top of a pounce.
+// Its deformed bounds before the first skeleton update are not a scale reference.
+check(readFileSync("src/quest/secret/scene.ts","utf8").includes("dragon.body.scale.setScalar(wolfFrame.scale)")&&
+ [0,1].every(portrait=>Math.atan((2.25*2.16-1.57)/(7.08+.84-.64-1.11*2.16))<.227+(72+portrait*14)*Math.PI/360*.68),"every wolf attack fits under the health ribbon");
+
+
+import {waterways} from "../../src/quest/secret/hollow";
+check(hillLayout.includes(".sw-valley .sw-faces,.sw .sw-byline")&&hillLayout.includes("object-position:50% 0"),"keep a tall pilgrim's eyes inside a circular portrait");
+check(screen.includes("v instanceof Hollow&&v.highlight(k)?")&&screen.includes('fill="#13223e"'),"give each bright lake instrument a dark map backing");
+check(readFileSync("src/quest/secret/hollowView.ts","utf8").includes("landmarkReach")&&
+ [3,17].every(x=>Math.hypot(x-10,17-20)*tile<52)&&11*tile<52,"all landmarks remain visible from the arrival deck in light mode");
+for(const flip of [false,true]){
+ const v=new Hollow(flip),g=new Game(valleyPack(),{hero:"girl",gear:()=>0});
+ g.vault=v;g.phase="vault";g.round=1;
+ check(waterways.every((row,i)=>row.every(([x,z],j)=>{
+   v.lights[i]=j;
+   const px=(flip?20-x:x)*tile;
+   if(v.floor(px,z*tile))return false;
+   v.lights[i]++;return v.floor(px,z*tile);
+ })), "each of twelve words adds an actual walking surface "+flip);
+ v.count=12;
+ check(v.marks.filter(m=>"HV".includes(m.kind)).every(m=>{
+   g.hp=1;v.x=m.x;v.z=m.z+1.3;v.yaw=0;v.cooldown=0;v.picked=m;
+   v.act(g);
+   return g.hp===2&&m.done;
+ }),"all 24 lake supplies heal under a wooden staff "+flip);
+ const escorts=v.marks.filter(m=>"ef".includes(m.kind));
+ for(const m of escorts){v.x=m.x;v.z=m.z+1.2;v.cooldown=0;v.act(g)}
+ const was=v.companion;v.switchPartner(g);
+ check(escorts.length===2&&v.companion!==was&&v.found.size>=30,"both allies stay available after changing the active partner "+flip);
+}

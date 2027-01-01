@@ -212,7 +212,7 @@ export class Harbor extends Vault {
   mask=0;
   extra=false;
   stone: number;
-  device: "bells" | "water" | "stone" | "steps" | "clock" | "lights" | "cargo" | "ray" | "wind" | "cloud" | "visit" | null = null;
+  device: "bells" | "water" | "stone" | "steps" | "clock" | "lights" | "cargo" | "ray" | "wind" | "cloud" | "visit" | "echo" | "wheel" | "garden" | "coffer" | null = null;
   sequence = mix([0, 1, 2]);
   notes = 0;
   hinted = -1;
@@ -227,8 +227,9 @@ export class Harbor extends Vault {
     readonly tower = false,
     readonly pass=false,
     readonly hill=false,
+    lake?:string[],
   ) {
-    super(1, false, flip, hill?hillPlan():pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan(),hill?11:10);
+    super(1, false, flip, lake??(hill?hillPlan():pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan()),lake?13:hill?11:10);
     if(pass)this.tour=valleyRoutes[Number(flip)];
     if(tower)this.targetHour=previousHour=chooseHour(previousHour);
     [this.hour,this.quarter]=clockStart(flip,this.targetHour);
@@ -261,7 +262,7 @@ export class Harbor extends Vault {
     return this.device==="cargo"?story.push:story.light;
   }
   private get host(){return region(this.pending?.z??this.z)}
-  locationName(k: string) {
+  locationName(k: string):string {
     if(this.hill){
       if(k==="K")return T.help;
       if(k==="Z")return T.secret;
@@ -384,7 +385,7 @@ export class Harbor extends Vault {
   isDeliveryChest(k: string) {
     return isChest(k) && k !== "O" && !((this.tower||this.pass) && neighbor(k));
   }
-  get goal() {
+  get goal():string {
     if (this.close) return this.requestHere;
     if (this.talking) return T.help;
     if (this.isDeliveryChest(this.objective)) {
@@ -458,7 +459,7 @@ export class Harbor extends Vault {
   }
   act(g: Game) {
     const m = this.close;
-    if(this.hill&&!this.foe&&m?.kind==="Z"){
+    if((this.hill||g.level===7)&&!this.foe&&m?.kind==="Z"){
       if(this.cooldown>0||this.reveal)return;
       m.done=true;this.target=[];this.picked=undefined;this.cooldown=1.12;
       g.feathers=this.feathers;g.heal();g.cue(story.reinforce);

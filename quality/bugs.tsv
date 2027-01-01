@@ -278,3 +278,10 @@ B429	secret-compass	Repeated taps sent the player back to the center of the prev
 B430	secret-chart	An expanded tall map cropped its ends and the compact map prize counter covered the compass	secret-crossing H05	Use the actual map proportions and allow room for prizes
 B431	secret-mill	The player could reach a mill from behind without seeing any blades and see the wrong icon	secret-crossing H05	Face the sails toward the approach and share the action icon with the cue
 B432	secret-escape	The chimera fell instead of retreating and its name was missing from credits	secret-crossing H05	Use a running leap and add the model to settings
+B433	secret-lake-routes	Two supply tiles cut the guide off from both northern coves	secret-crossing H05	Check every optional destination before any box has been broken
+B434	secret-wolf	An uninterrupted series of sword taps earned attacks after a charge	secret-crossing H05	Require a successful response before every resting opening
+B435	secret-lake-stone	World coordinates clamped paving to a single pixel	secret-crossing H05	Repeat the tile texture in both directions
+B436	secret-wolf-frame	The first unposed mesh measurement cropped the wolf above the waist	secret-crossing H05	Size from the animated model and check the pounce against the HUD
+B437	secret-lake-hint	Returning to an instrument forgot the selected picture hint	secret-crossing H05	Validate the hint against the active board and recover each stop on both maps
+B438	secret-lake-sight	Side portraits lost their eyes and gold markers disappeared on the light map	secret-crossing H05	Anchor portraits at the top and give the instrument a dark medallion
+B439	secret-lake-distance	The garden disappeared at the lowest detail setting	secret-crossing H05	Keep all three landmarks visible from the entrance

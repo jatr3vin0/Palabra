@@ -231,7 +231,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    level===6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
