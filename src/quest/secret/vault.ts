@@ -135,7 +135,13 @@ export class Vault {
   }
   // The large buttons and the rings on the map always mean the same thing.
   get destinations() {
-    return this.marks.filter((m) => !m.done && this.highlight(m.kind)).sort((a, b) => a.x - b.x);
+    return this.marks
+      .filter((m) => !m.done && this.highlight(m.kind))
+      .sort((a, b) => (this.level === 2 ? a.z - b.z : a.x - b.x));
+  }
+  lampMark(item: Mark) {
+    // Use the original plan order, even on the reflected board or after lighting a lamp.
+    return (["sun", "ice", "rose"] as const)[this.marks.filter((m) => m.kind === "T").indexOf(item)];
   }
   highlight(k: string) {
     if (this.objective === "U" || this.hasKey) return k === this.objective;
@@ -239,15 +245,22 @@ export class Vault {
       for (const b of [-margin, margin]) if (!this.floor(x + a, z + b)) return false;
     return true;
   }
-  visible(m: Point, from: Point = this) {
+  visible(m: Point, from: Point = this, walking = false) {
+    // Seeing a point on the other side of a bend is not enough room for
+    // a creature to cross the same line, especially above the water.
     const n = Math.ceil(dist(m, from) * 3);
-    for (let i = 1; i < n; i++)
-      if (!this.floor(from.x + ((m.x - from.x) * i) / n, from.z + ((m.z - from.z) * i) / n)) return false;
+    for (let i = 1; i < n; i++) {
+      const x = from.x + ((m.x - from.x) * i) / n,
+        z = from.z + ((m.z - from.z) * i) / n;
+      if (walking ? !this.fits(x, z) : !this.floor(x, z)) return false;
+    }
     return true;
   }
   path(to: Point) {
     if (!this.floor(to.x, to.z)) return [];
-    const from = this.index(this.x, this.z),
+    // Map, ground and destination taps are live while the pilgrim wakes.
+    // Build their path from the lamp where walking will actually begin.
+    const from = this.asleep > 0 ? this.start.index : this.index(this.x, this.z),
       end = this.index(to.x, to.z);
     const queue = [from],
       prev = new Map([[from, -1]]);
@@ -271,7 +284,7 @@ export class Vault {
     if (this.foe) return;
     const steps = this.path(to);
     if (!steps.length) return;
-    if (steps.length > 1 && dist(this, steps[0]) < 0.62) steps.shift();
+    if (steps.length > 1 && (this.asleep > 0 || dist(this, steps[0]) < 0.62)) steps.shift();
     this.target = steps;
     const m = this.marks.find((item) => !item.done && item.index === this.index(to.x, to.z));
     this.picked = m && !mobile(m) && m.kind !== "S" ? m : undefined;
@@ -309,6 +322,7 @@ export class Vault {
       g.shake = 0.16;
       g.audio.fx(foe.kind === "M" ? "squish" : "thud", 0.91, -1);
       if (this.life <= 0) {
+        g.consumeGuard();
         foe.done = true;
         this.foe = undefined;
         this.cooldown = 0.74;
@@ -392,6 +406,7 @@ export class Vault {
     } else {
       this.count++;
       this.earned = true;
+      if (this.level === 1) for (const m of this.marks) if (m.kind === "K" || m.kind === "R") m.done = true;
       this.cooldown = 1.94;
       g.cue(P.earned);
       g.audio.fx("gate", 0.81, 0, 0.38);
@@ -441,7 +456,7 @@ export class Vault {
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.guard || ((m.kind === "M" || m.kind === "B") && g.move === "jump")) {
+      if (g.consumeGuard() || ((m.kind === "M" || m.kind === "B") && g.move === "jump")) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");
@@ -506,7 +521,12 @@ export class Vault {
       if (this.asleep > 0) return;
     } else if (this.cooldown <= 0) {
       for (const m of this.marks) {
-        if (m.done || !mobile(m) || dist(this, m) > (m.kind === "F" ? 3.43 : 6.65) || !this.visible(m))
+        if (
+          m.done ||
+          !mobile(m) ||
+          dist(this, m) > (m.kind === "F" ? 3.43 : 6.65) ||
+          !this.visible(m, this, m.kind !== "F")
+        )
           continue;
         this.awake(g, m);
         break;
@@ -573,7 +593,7 @@ export class Vault {
         before = dist(focus, this);
       if (next < (this.foe ? 1.86 : 1.24) && next <= before) return false;
       if (!this.foe) return true;
-      return next <= Math.max(before, 3.48) && this.visible(focus, position);
+      return next <= Math.max(before, 3.48) && this.visible(focus, position, focus.kind !== "F");
     };
     if (can(this.x + dx, this.z)) this.x += dx;
     if (can(this.x, this.z + dz)) this.z += dz;

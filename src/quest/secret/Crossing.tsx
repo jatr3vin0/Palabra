@@ -31,7 +31,6 @@ const icons = {
   key: "M8 14a6 6 0 1 1 3 2L5 22H2v-4l5-5M15 7h.01",
   scroll:
     "M6 3h13a2 2 0 0 1 2 2v2h-4M6 3a2 2 0 0 0-2 2v12h11v2a2 2 0 0 0 4 0V5M4 17a2 2 0 0 0 0 4h13M8 8h7M8 12h5",
-  flame: "M12 2c4 4 8 10 8 14a8 7 0 1 1-16 0c0-4 2-6 4-8l2 4q3-6 2-10z",
   bulb: "M9 18h6m-5 3h4M9 15c0-3-4-3-4-8a7 7 0 0114 0c0 5-4 5-4 8ZM12 15V9l-2-2m2 2 2-2",
   again: "M5 7a9 9 0 1 1-1.8 9M5 2v6h6",
   check: "M3 13l6 6L21 5",
@@ -136,7 +135,7 @@ export function setup(
   const up = (e: KeyboardEvent) => {
     down.delete(e.code);
     updateAxes();
-    if (e.code.startsWith("Shift") || e.code === "KeyG") g.guard = false;
+    if (e.code.startsWith("Shift") || e.code === "KeyG") g.releaseGuard();
   };
   const blur = () => {
     const keyGuard = down.has("ShiftLeft") || down.has("ShiftRight") || down.has("KeyG");
@@ -180,6 +179,25 @@ export function setup(
   };
 }
 
+function Lamp({ mark }: { mark: ReturnType<Vault["lampMark"]> }) {
+  const color = { sun: "#ffcf59", ice: "#6bf6ff", rose: "#ff9fdf" }[mark];
+  return (
+    <g fill="#081933" stroke={color} strokeWidth=".102" strokeLinejoin="round" data-lamp={mark}>
+      {mark === "sun" ? (
+        <circle r=".77" />
+      ) : mark === "ice" ? (
+        <path d="M0 -.91 .91 0 0 .91 -.91 0Z" />
+      ) : (
+        <rect x="-.68" y="-.68" width="1.36" height="1.36" rx=".14" />
+      )}
+      <path
+        stroke="none"
+        fill={color}
+        d="M0 -.52C.14 -.32 .42 -.15 .39 .17 A.39 .36 0 0 1 -.39 .14 Q-.35 -.1 -.24 -.19 L-.13 -.02 Q.02 -.2 0 -.52Z"
+      />
+    </g>
+  );
+}
 function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () => void }) {
   const route = v.target.map((p) => p.x / tile + 0.5 + "," + (p.z / tile + 0.5)).join(" ");
   const plan = v.map;
@@ -245,7 +263,13 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                         : "#ffcf5b";
             return (
               <g key={m.index} data-mark={k} transform={`translate(${x} ${z})`}>
-                {v.highlight(k) && <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />}
+                {v.highlight(k) &&
+                  k !== "T" &&
+                  (k === "R" || k === "K" ? (
+                    <circle r=".76" fill="#071b34" stroke={c} strokeWidth=".075" />
+                  ) : (
+                    <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />
+                  ))}
                 {breakable(m) ? (
                   <path
                     transform="scale(.72)"
@@ -285,7 +309,9 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                     stroke={c}
                     strokeWidth=".12"
                   />
-                ) : k === "T" || k === "F" ? (
+                ) : k === "T" ? (
+                  <Lamp mark={v.lampMark(m)} />
+                ) : k === "F" ? (
                   <path d="M0 -.54Q.88 .38 0 .49Q-.77 .47 0 -.54Z" fill={c} />
                 ) : (
                   <>
@@ -309,7 +335,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
       </button>
       {wide && (
         <div className="sw-places">
-          {v.destinations.map((item, i) => {
+          {v.destinations.map((item) => {
             const k = item.kind;
             const name =
               k === "K"
@@ -321,7 +347,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                     : k === "D"
                       ? L.door
                       : k === "T"
-                        ? "Lámpara " + (i + 1)
+                        ? "Lámpara " + (v.marks.filter((m) => m.kind === "T").indexOf(item) + 1)
                         : k;
             return (
               <button
@@ -334,10 +360,14 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   toggle();
                 }}
               >
-                {"123".includes(k) ? (
+                {k === "T" ? (
+                  <svg viewBox="-1 -1 2 2" aria-hidden="true">
+                    <Lamp mark={v.lampMark(item)} />
+                  </svg>
+                ) : "123".includes(k) ? (
                   k
                 ) : (
-                  <Icon name={k === "U" ? "chest" : k === "D" ? "exit" : k === "T" ? "flame" : "key"} />
+                  <Icon name={k === "U" ? "chest" : k === "D" ? "exit" : "key"} />
                 )}
               </button>
             );
@@ -635,7 +665,10 @@ export default function Crossing() {
       g.dx = g.dz = 0;
       if (stick.current) stick.current.style.transform = "";
     } else {
-      if (a.holding && ![...pointers.current.values()].some((point) => point.holding)) g.guard = false;
+      if (a.holding && ![...pointers.current.values()].some((point) => point.holding)) {
+        if (e.type === "pointerup") g.releaseGuard();
+        else g.guard = false;
+      }
       if (a.kind === "field" && !a.turning && !g.suspended && e.type === "pointerup") {
         binding.current?.tap(a.x, a.y);
       }

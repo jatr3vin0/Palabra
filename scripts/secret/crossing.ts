@@ -937,3 +937,127 @@ check(
     !screen.slice(screen.indexOf('className={"sw-result')).includes("sw-continue"),
   "an abandoned bookmark cannot be restored from the pause or loss panel after a restart",
 );
+
+// A child can pick the next destination during the wake animation. The old
+// route may begin in an entirely different branch on the other side of a wall.
+{
+  let runs = 0,
+    cleared = 0;
+  for (const level of [1, 2, 3])
+    for (const flip of [false, true]) {
+      const v = new Vault(level, false, flip);
+      const g = new Game({ ...pack, ...starter }, { hero: "girl", gear: () => 0 });
+      g.phase = "vault";
+      g.vault = v;
+      g.round = level;
+      for (const m of v.marks) if ("GBMF".includes(m.kind)) m.done = true;
+      for (const goal of v.marks.filter((m) => "UKRT123D".includes(m.kind))) {
+        v.x = v.exit.x;
+        v.z = v.exit.z;
+        v.asleep = 0.3;
+        g.hp = 0;
+        v.travel(goal);
+        for (let i = 0; i < 1500 && (v.asleep > 0 || v.target.length); i++) g.tick(0.05);
+        runs++;
+        if (!v.target.length && Math.hypot(v.x - goal.x, v.z - goal.z) < 3.18 && g.hp === g.skills.lives)
+          cleared++;
+      }
+    }
+  console.log("wake results", cleared, runs);
+  check(
+    cleared === runs && runs === 28,
+    "directions picked while waking start from the lamp in all six plans",
+  );
+}
+
+{
+  const v = new Vault(2, true, true);
+  v.carrying = true;
+  const lamps = v.destinations;
+  const labels = lamps.map((m) => v.lampMark?.(m));
+  check(
+    labels.length === 3 && new Set(labels).size === 3 && labels.every(Boolean),
+    "each lamp has its own symbol for the map and the thumb button",
+  );
+  lamps[0].done = true;
+  check(
+    labels[1] !== undefined && v.lampMark?.(lamps[1]) === labels[1],
+    "lighting one lamp cannot change the identity of the other shortcuts",
+  );
+  const keys = new Vault(1, false);
+  keys.delivered = true;
+  keys.pending = keys.marks.find((m) => m.kind === keys.want);
+  keys.accept(new Game({ ...pack, ...starter }, { hero: "girl", gear: () => 0 }));
+  check(
+    keys.hasKey && keys.marks.filter((m) => m.kind === "K" || m.kind === "R").every((m) => m.done),
+    "once the right key is earned the other pedestal is no longer a target",
+  );
+}
+
+{
+  const bridge = new Vault(2);
+  const goblin = bridge.marks.find((m) => m.kind === "G" && m.z > 5 * tile)!;
+  const g = new Game({ ...pack, ...starter }, { hero: "boy", gear: () => 0 });
+  g.phase = "vault";
+  g.round = 2;
+  g.vault = bridge;
+  // The previous encounter brought the goblin partway down a plank.
+  // The new approach is from the other side of the turn.
+  goblin.z = tile * 8.15;
+  for (const other of bridge.marks) if (other !== goblin) other.done = true;
+  bridge.x = goblin.x - 4.6;
+  bridge.z = goblin.z + 4.2;
+  for (let i = 0; i < 55; i++) g.tick(1 / 30);
+  check(!bridge.foe && g.hp === 3, "a goblin cannot walk diagonally through a bridge railing to attack");
+  bridge.x = 9 * tile;
+  bridge.z = 9 * tile;
+  for (let i = 0; i < 10; i++) g.tick(1 / 30);
+  check(bridge.foe === goblin, "the same goblin can still engage on the clear side of the bend");
+}
+{
+  const tap = (g: Game) => {
+    g.guard = true;
+    g.releaseGuard();
+  };
+  for (const kind of ["G", "M", "F", "B"]) {
+    const { g, v } = ambush(kind);
+    v.life = 2;
+    v.enemyTime = 1.2;
+    g.cue(v.defend);
+    const hp = g.hp;
+    tap(g);
+    for (let i = 0; i < 64; i++) g.tick(1 / 60);
+    check(
+      g.hp === hp && v.blocked > 0 && !g.defending && g.text === L.hit,
+      "tapping a shield covers one announced hit and opens a counter against " + kind,
+    );
+    g.strike();
+    for (let i = 0; i < 20; i++) g.tick(1 / 60);
+    check(!v.foe, "a child can tap block then tap strike against " + kind);
+  }
+  const g = fight();
+  g.attack = "fire";
+  g.warn = 1.65;
+  g.beat = 0.5;
+  g.aimZ = g.z;
+  g.cue(L.block);
+  const hp = g.hp;
+  tap(g);
+  for (let i = 0; i < 78; i++) g.tick(1 / 60);
+  check(
+    g.hp === hp && g.counter > 0 && !g.defending,
+    "one tap can answer the dragon's shield call without carrying into the next attack",
+  );
+}
+{
+  const g = fight();
+  g.phase = "trail";
+  g.round = 3;
+  g.visited = 2;
+  g.z = g.trial.z + 3;
+  g.cue(L.block);
+  g.guard = true;
+  g.releaseGuard();
+  g.tick(0.02);
+  check(g.cleared, "a quick shield tap between two frames can clear the fire crossing");
+}

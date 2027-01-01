@@ -53,6 +53,11 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H05. Close on a chime and on a final miss, return with the same player and compare the locks, tries and spoken correction. Check that Otra vez cannot bring back a lost run. Repeat while a mirror is turning.
 - H06. Miss an outside crate on purpose. Can a new player find the other choices and the barricade, open the map and choose a key by listening to the color?
 
+- H05. Spend the last heart in a distant branch, then tap a map destination immediately during Otra vez. The walk should follow the bends from the lamp and keep the collected tile.
+
+- H06. Find the gold, pink and blue lamp buttons on the map by shape as well as color. Try a single shield tap when the button lights. Can the player tell when to swing?
+- H05. Fight the goblin near the last lamp twice, including a defeat. Check both feet on the bridge and that its return path does not cross a railing.
+
 ## Written down
 
 | Day | What | Who | What was seen or heard |

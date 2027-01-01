@@ -183,13 +183,39 @@ export class Game {
   }
   private blockStart = 0;
   private guarding = false;
+  private braced = false;
+  // A child who taps the lit shield gets one block. A held finger still
+  // protects until released. Cancelled gestures never arm a future strike.
+  releaseGuard() {
+    if (!this.guard) return;
+    this.guard = false;
+    if (this.suspended) return;
+    if (this.obstacle === "guard") {
+      this.parry = 0.3;
+      this.clearTrial();
+      return;
+    }
+    this.braced =
+      !!(this.vault?.foe && (this.text === this.vault.defend || this.vault.armored)) ||
+      (this.phase === "fight" && this.attack === "fire" && this.beat < this.warn && this.blocks > 0);
+    if (this.braced && this.feedback?.kind === "armor") this.feedback = undefined;
+  }
+  consumeGuard() {
+    const up = this.defending;
+    this.braced = false;
+    return up;
+  }
   get guard() {
     return this.guarding;
   }
   get defending() {
-    return this.guard && (this.phase !== "fight" || this.blocks > 0);
+    return (this.guard || this.braced) && (this.phase !== "fight" || this.blocks > 0);
   }
   set guard(value: boolean) {
+    if (!value && this.braced) {
+      this.braced = false;
+      this.changed++;
+    }
     if (value === this.guarding) return;
     if (value) {
       if (this.suspended || !this.moving) return;
@@ -752,12 +778,13 @@ export class Game {
     this.audio.fx(this.attack === "bomb" ? "boombig" : this.attack === "fire" ? "boom" : "swish", 1, -3);
     if (this.attack === "bomb" || this.attack === "fire")
       this.impact(this.aimX, this.aimZ, 0xff641a, false, 0.4);
+    const protectedNow = this.consumeGuard();
     if (safe || avoid) {
       // The sword's automatic lunge is not a deliberately timed dodge.
       if (avoid || this.steered) this.earnedOpening = true;
       return;
     }
-    if (this.defending) {
+    if (protectedNow) {
       this.earnedOpening = true;
       this.blocks--;
       this.parry = 0.28;
@@ -911,7 +938,7 @@ export class Game {
     this.parry = Math.max(0, this.parry - dt);
     this.counter = Math.max(0, this.counter - dt);
     this.aimHold -= dt;
-    if (this.attacking && !this.guard && !this.motion && (this.vault?.foe || this.phase === "fight"))
+    if (this.attacking && !this.defending && !this.motion && (this.vault?.foe || this.phase === "fight"))
       this.strike();
     if (this.feedback && this.time - this.feedback.at > 1.26) {
       this.feedback = undefined;
