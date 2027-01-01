@@ -1785,3 +1785,26 @@ for(const canyon of [true,false]) {
   const m=v.destinations[0];v.x=m.x;v.z=m.z;
   check(v.request===L.treasure,"only call for opening a chest when in reach, canyon "+canyon);
 }
+{
+  const line=ravineArt.matchAll(/gate\(details, (\d+) \* tile, ([\d.]+) \* tile, ([\d.]+)\);/g);
+  let gates=0,clear=true;
+  const grid=canyonPlan();
+  for (const [,x,z,r] of line) {
+    gates++;
+    for (const d of [-1,1]) {
+      const px=+x*tile+d*Number(r);
+      const i=Math.round(px/tile),j=Math.round(+z);
+      if(grid[j][i]!=="#" && (grid[j][i-d]!=="#" || grid[j][i+d]!=="#"))clear=false;
+    }
+  }
+  check(gates>=4&&clear,"side entries to the landmarks never route the camera through an arch column");
+}
+check(ravineArt.includes("earnedSlab"),"the last reveal keeps the first two earned stones above the canyon");
+for(const canyon of [true,false]) {
+  for(const flip of [true,false]){
+    const v=new Harbor(flip,canyon);
+    v.count=1;v.x=10*tile;v.z=16*tile+2.82;
+    const point=v.bearing(v.destinations[0]);
+    check((point.x-v.x)*(flip?1:-1)>0 && v.visible(point),"the hand compass anticipates the turn at the first chest, "+canyon+" "+flip);
+  }
+}

@@ -250,16 +250,17 @@ export class Harbor extends Vault {
     }
     return this.connected.has(index);
   }
-  private bend?: { from: number; end: number; point: { x: number; z: number } };
-  // Recalculate only on entering a different tile or changing destinations.
+  private bend?: { from: number; end: number; path: { x: number; z: number }[] };
+  // Look one turn ahead when it is safe to walk the diagonal. Otherwise
+  // a chest stop just before a T can look like an instruction to walk off it.
   bearing(goal: { x: number; z: number }) {
-    if (this.target.length) return this.target[0];
     const from = this.index(this.x, this.z),
       end = this.index(goal.x, goal.z);
-    if (this.bend?.from !== from || this.bend.end !== end) {
-      this.bend = { from, end, point: this.path(goal)[1] ?? goal };
-    }
-    return this.bend.point;
+    if (this.bend?.from !== from || this.bend.end !== end)
+      this.bend = { from, end, path: this.path(goal).slice(1, 3) };
+    const [first, next] = this.target.length ? this.target : this.bend.path;
+    if (next && this.visible(next, this, true)) return next;
+    return first ?? goal;
   }
   get hasKey() {
     return this.stage >= 10;

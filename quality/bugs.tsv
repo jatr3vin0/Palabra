@@ -218,3 +218,5 @@ B369	secret-correction	Wrong bridge and bell choices repeated sound without teac
 B370	secret-replay	A later stepping stone said something different from the visible replay instruction	secret-crossing	Use the same call for each new step and replay
 B371	secret-guard	Continuing after a shield block moved the enemy back and removed the counter	secret-crossing	Store the active enemy and its remaining opening in all three chapters
 B372	secret-guide	Returning players were told to open an absent chest	secret-crossing	Give map directions until the next chest is within reach
+B373	secret-piers	The walk passed through pillars and the bridge dropped earned slabs	secret-crossing H05	Place arches along clear sections of trail and raise only unfinished slabs
+B374	secret-turn	The compass pointed straight at an edge just before the first turn	secret-crossing	Point to the upcoming turn if the diagonal is walkable on both maps

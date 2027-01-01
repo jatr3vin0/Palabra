@@ -148,6 +148,69 @@ function paving() {
   stone.anisotropy = 4;
   return stone;
 }
+// Occlusion and the long shadows of the rim are painted on the walkable
+// faces only. The baked map needs neither a second pass nor a shadow camera.
+function sunsetFloor(b: Mesa, stone: T.Texture, grid: string[]) {
+  const mesh = b.mesh(stone);
+  const uv = [];
+  for (let i = 0; i < b.p.length; i += 3)
+    uv.push((b.p[i] / tile + 0.5) / 21, 1 - (b.p[i + 2] / tile + 0.5) / 21);
+  mesh.geometry.setAttribute("uv1", new T.Float32BufferAttribute(uv, 2));
+  const shadows = painted(1024, (c, n) => {
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, n, n);
+    const s = n / 21;
+    c.scale(s, s);
+    const cast = (x: number, y: number, w: number, len: number, dark: number) => {
+      c.save();
+      c.translate(x + 0.5, y + 0.5);
+      c.transform(1, 0, 0.53, 1, 0, 0);
+      const g = c.createLinearGradient(0, 0, 0, len);
+      g.addColorStop(0, "rgba(0,0,0," + dark + ")");
+      g.addColorStop(0.82, "rgba(0,0,0," + dark * 0.73 + ")");
+      g.addColorStop(1, "#0000");
+      c.fillStyle = g;
+      c.fillRect(-w / 2, 0, w, len);
+      c.restore();
+    };
+    grid.forEach((row, j) =>
+      [...row].forEach((k, i) => {
+        if (k === "#") return;
+        if ("AQI".includes(k)) cast(i, j, 0.41, 0.72, 0.67);
+        for (const [a, b] of [
+          [0, -1],
+          [-1, 0],
+          [1, 0],
+          [0, 1],
+        ]) {
+          if (grid[j + b]?.[i + a] === "#") cast(i + 0.466 * a, j + 0.466 * b, 0.095, 0.46, 0.49);
+        }
+      }),
+    );
+    for (const [i, j] of [
+      [7, 15],
+      [13, 14],
+      [2, 11],
+      [10, 9],
+      [17, 8],
+      [13, 5],
+      [6, 3],
+      [11, 1],
+    ])
+      cast(i, j, 0.78, 3.35, 0.57);
+    for (const dir of [1, -1]) {
+      cast(10 + dir * 1.19, 15, 0.82, 2.9, 0.64);
+      cast(5 + dir * 0.58, 10, 0.45, 1.85, 0.57);
+      cast(15 + dir * 0.65, 4, 0.45, 1.85, 0.57);
+    }
+    cast(10, 17.22, 2.88, 0.42, 0.48);
+    cast(5.55, 11.23, 1.35, 0.24, 0.45);
+  });
+  shadows.colorSpace = T.NoColorSpace;
+  shadows.channel = 1;
+  mesh.material.aoMap = shadows;
+  return mesh;
+}
 function cliff(b: Mesa, x: number, z: number, y: number, r: number, rand: () => number) {
   let height = y;
   for (let i = 0; i < 6; i++) {
@@ -271,7 +334,7 @@ export function canyonView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Tex
       if ("=+~:".includes(k)) {
         const b = new Mesa(),
           horizontal = k === "+" || k === ":";
-        b.block(0, -0.60, 0, tile - 0.045, 0.52, tile - 0.045, 0x996456);
+        b.block(0, -0.6, 0, tile - 0.045, 0.52, tile - 0.045, 0x996456);
         b.block(0, -0.175, 0, tile - 0.08, 0.35, tile - 0.08, 0xf9b262);
         for (const sign of [-1, 1]) {
           b.block(
@@ -335,13 +398,13 @@ export function canyonView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Tex
     [17, 8, 14],
     [13, 5, 17],
     [6, 3, 16],
-    [10, 1, 12],
+    [11, 1, 12],
   ])
     tower(details, i * tile, j * tile, h);
   gate(details, 10 * tile, 15 * tile, 5.4);
-  gate(details, 5 * tile, 13 * tile, 2.64);
-  gate(details, 15 * tile, 6 * tile, 2.39);
-  gate(details, 8 * tile, 1 * tile, 2.5);
+  gate(details, 5 * tile, 10 * tile, 2.64);
+  gate(details, 15 * tile, 4 * tile, 2.94);
+  gate(details, 8 * tile, 0 * tile, 3.05);
   const { wheel, gems } = solarWheel();
   wheel.position.set(10 * tile, 5.34, 15 * tile + 1.46);
   const landmarkLights = [] as T.Sprite[];
@@ -361,7 +424,7 @@ export function canyonView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Tex
     town.add(fire);
     landmarkLights.push(fire);
   }
-  town.add(wheel, cliffs.mesh(rock), floor.mesh(stone), details.mesh(), distant.mesh(rock));
+  town.add(wheel, cliffs.mesh(rock), sunsetFloor(floor, stone, grid), details.mesh(), distant.mesh(rock));
   const ring = new Mesa(),
     rim = new Mesa(),
     walls = new Mesa();
@@ -434,8 +497,11 @@ export function canyonView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Tex
           const part = k === "~" && v.device === "steps" && n < v.notes;
           obj.visible = ready || part;
           if (!obj.visible) continue;
+          const earnedSlab = k === "~" && n < 2;
           const u =
-            ready && v.stage === target && v.reveal ? clamp((2.48 - v.reveal - n * 0.46) / 0.8, 0, 1) : 1;
+            !earnedSlab && ready && v.stage === target && v.reveal
+              ? clamp((2.48 - v.reveal - (k === "~" ? 0 : n * 0.46)) / 0.8, 0, 1)
+              : 1;
           obj.position.y = -8 * (1 - u) ** 3 + 0.26 * Math.sin(pi * u);
           obj.rotation.x = (1 - u) * 0.58;
         }
