@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2309,7 +2309,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 8 &&")&&screen.includes('g.level<8'),"doors five through seven offer a tap or Enter to reach the next chapter");
+check(screen.includes("g.level < 9 &&")&&screen.includes('g.level<9'),"doors five through eight offer a tap or Enter to reach the next chapter");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -2729,4 +2729,336 @@ import { Trial as FairTrial } from "../../src/quest/secret/trial";
       return Math.abs(rim.x)<.97 && trialItem(ray.ray)===(side>0?"book":"crown");
     }),"the full crown and open book fit with separate touch targets at aspect "+aspect.toFixed(2));
   }
+}
+
+import { Ravine, sections, helpLamp, toggle, danger, host } from "../../src/quest/secret/ravine";
+import { powers9 } from "../../src/quest/secret/ravineLines";
+const gorgePack = () => ({ ...planAdventure(pool(), () => newCard(), "efesios", 9), audio: pack.audio });
+for (const flip of [false, true]) {
+  const p = gorgePack(),
+    v = new Ravine(flip, p),
+    g = new Game(p, { hero: flip ? "girl" : "boy", gear: () => (flip ? 0 : 7) });
+  g.vault = v;
+  g.phase = "vault";
+  g.round = 1;
+  const tags = (k: string) => v.marks.filter((m) => k.includes(m.kind)),
+    tag = "shadow " + flip + " ";
+  check(
+    v.stages.length === 15 &&
+      new Set(v.stages.map((s) => s.word.es)).size === 15 &&
+      v.stages.every((s) => s.choices.every((w) => powers9.includes(w.es))),
+    tag + "fifteen physical powers",
+  );
+  check(
+    tags(danger).length >= 24 &&
+      tags("W").length === 6 &&
+      tags("Z").length === 12 &&
+      v.marks.filter((m) => host(m)).length === 15,
+    tag + "enemies, hidden roads, caches and pilgrims",
+  );
+  const fights = new Set<number>();
+  let saved = true,
+    t = 0,
+    rest = 0;
+  for (let i = 0; i < 46000 && g.vault; i++) {
+    if (v.foe) {
+      fights.add(v.foe.index);
+      g.guard = v.enemyTime > 1.12 && !v.hit;
+      if (!g.guard && i % 7 === 0) g.strike();
+    } else if (!v.exitTime && !v.target.length && v.cooldown <= 0) {
+      g.guard = false;
+      if (v.atFire) {
+        if (!v.count && !v.miss) v.learn(g, (v.pick + 1) % 3);
+        else v.learn(g, v.pick);
+        const copy = new Game(p, g.outfit);
+        reopen(bookmark(g), 9)?.resume(copy);
+        if (!copy.ravine || JSON.stringify(v.snapshot()) !== JSON.stringify(copy.ravine.snapshot()))
+          saved = false;
+      } else if (v.doorReady) g.strike();
+      else v.guide(g);
+    }
+    const dt = flip ? 0.05 : 1 / 60;
+    g.tick(dt);
+    t += dt;
+    if (v.asleep > 0) rest += dt;
+  }
+  if (g.vault)
+    console.log(
+      "stuck",
+      tag,
+      v.x,
+      v.z,
+      v.close?.kind,
+      v.target.length,
+      v.picked?.kind,
+      v.objective,
+      v.foe?.kind,
+      v.count,
+      v.coins,
+      v.atFire,
+      v.sector,
+      g.hp,
+      v.cooldown,
+      v.gate.z,
+    );
+  check(saved, tag + "all gates and half-lit braziers survive closure");
+  check(
+    !g.vault && String(g.phase) === "cache" && v.count === sections && t - rest >= 300,
+    tag +
+      "road to scroll " +
+      Math.round(t) +
+      "s, " +
+      fights.size +
+      " encounters, " +
+      rest.toFixed(1) +
+      "s recovering",
+  );
+}
+for (let n = 0; n < 7; n++) {
+  let state = n;
+  for (let j = 0; j < 3 && state !== 7; j++) state = toggle(state, helpLamp(state));
+  check(state === 7, "linked fires can always recover from " + n);
+}
+
+import { patron as guides9 } from "../../src/quest/secret/pass";
+import { N as nightLines } from "../../src/quest/secret/ravineLines";
+const nightHUD = readFileSync("src/quest/secret/Crossing.tsx", "utf8");
+check(
+  !!guides9[8] &&
+    readFileSync("public/hero/cast/" + guides9[8] + ".webp").length > 0 &&
+    nightHUD.includes("F.welcome,N.guide") &&
+    nightHUD.includes('"VIII","IX"'),
+  "the ninth portal has a real guide, introduction and victory medal",
+);
+check(
+  readFileSync("src/quest/secret/Crossing.css", "utf8").includes(".sw .sw-nightmap small svg{width:1em"),
+  "night map loot icon wins specificity over drawing sizes",
+);
+check(
+  /\?\s*"la lámpara"\s*:\s*"unlit"/.test(readFileSync("src/quest/secret/ravineView.ts", "utf8")),
+  "an extinguished lamp must use a visibly dark model",
+);
+check(
+  Object.values(nightLines).every(
+    (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+  ),
+  "all ravine phrases exist",
+);
+for (const flip of [true, false]) {
+  const p = gorgePack(),
+    v = new Ravine(flip, p),
+    g = new Game(p, { hero: "boy", gear: () => 0 });
+  g.vault = v;
+  g.phase = "vault";
+  g.round = 1;
+  const exposed = new Set<number>();
+  let traps = 0,
+    shops = 0,
+    offers = true;
+  for (let i = 0; i < 37500 && g.vault; i++) {
+    if (v.foe) {
+      g.guard = v.enemyTime > 1.12 && !v.hit;
+      if (!g.guard && i % 7 === 0) g.strike();
+    } else if (v.trade) {
+      const m = v.trade,
+        price = host(m)!.cost,
+        copy = new Game(p, g.outfit);
+      reopen(bookmark(g), 9)?.resume(copy);
+      offers &&= copy.ravine?.trade?.kind === m.kind;
+      if (v.coins < price) {
+        v.bargain(g, true);
+        offers &&= !!v.trade;
+        v.bargain(g, false);
+        m.done = true;
+      } else {
+        const before = v.coins;
+        v.bargain(g, true);
+        offers &&= v.coins === before - price;
+        if ("mhpn".includes(m.kind)) traps++;
+        else shops++;
+      }
+    } else if (!v.target.length && !v.exitTime && v.cooldown <= 0) {
+      g.guard = false;
+      const nearby = v.routeMarks[Math.min(14, v.count)];
+      const m =
+        nearby.find((x) => !x.done && !!host(x)) ??
+        nearby.find((x) => !x.done && x.kind === "W") ??
+        nearby.find((x) => !x.done && x.kind === "Z");
+      if (m) {
+        if (v.close === m) {
+          if (m.kind === "W") {
+            const hidden = nearby.find((o) => o.kind === "Z")!;
+            if (!v.path(hidden).length && v.hidden(hidden.x, hidden.z)) exposed.add(m.index);
+          }
+          g.strike();
+        } else if (!v.travel(m)) break;
+      } else if (v.atFire) v.learn(g, v.pick);
+      else if (v.doorReady) g.strike();
+      else v.guide(g);
+    }
+    g.tick(0.05);
+  }
+  if (g.vault)
+    console.log(
+      "stuck",
+      v.count,
+      v.sector,
+      v.close?.kind,
+      v.target.length,
+      v.x,
+      v.z,
+      v.trade?.kind,
+      v.foe?.kind,
+      g.hp,
+      v.secrets,
+      exposed.size,
+    );
+  check(
+    v.secrets === 12 && exposed.size === 6 && g.feathers === 3 && !g.vault,
+    "walk all six concealed paths, both optional areas and all twelve caches " + flip,
+  );
+  check(
+    offers && shops >= 5 && traps >= 7,
+    "prices, closed deals, refusals and honest help " +
+      flip +
+      " accepted " +
+      traps +
+      " lies, " +
+      shops +
+      " friends",
+  );
+}
+for (const gear of [0, 7]) {
+  const p = gorgePack(),
+    g = new Game(p, { hero: "girl", gear: () => gear });
+  g.z = 0.3;
+  g.phase = "scroll";
+  g.start();
+  let miss = false,
+    restored = false,
+    turned = false,
+    handled = false,
+    lastBeat = 0;
+  const moves = new Set<string>();
+  for (let i = 0; i < 16800 && String(g.phase) !== "win"; i++) {
+    const phase = String(g.phase);
+    if (phase === "fight") {
+      if (g.beat < lastBeat) handled = false;
+      lastBeat = g.beat;
+      const respond = g.attack !== "rest" && g.counter <= 0;
+      moves.add(g.attack);
+      g.guard = respond && g.attack === "fire" && g.beat > 0.65;
+      if (respond && !handled && g.beat > 0.84) {
+        handled = true;
+        if (g.attack === "tail") g.evade("up");
+        if (g.attack === "bite" || g.attack === "arrows") g.evade("down");
+        if (g.attack === "bomb" || g.attack === "charge") g.evade(g.x > 0 ? "left" : "right");
+      }
+      if (!respond && i % 9 === 0) g.strike();
+      if (g.promise && !turned) {
+        turned = g.wounds === 0;
+        const back = new Game(p, g.outfit);
+        reopen(bookmark(g), 9)?.resume(back);
+        restored = back.promise && back.dragon === g.dragon;
+      }
+    } else if (phase === "question" && g.choosing) {
+      const k = g.pack.pictures.indexOf(g.pack.solution);
+      if (!miss) {
+        g.choose((k + 1) % 3);
+        miss = true;
+      } else {
+        g.wounds = 7;
+        g.choose(k);
+      }
+    } else if ((phase === "challenge" || phase === "door") && g.choosing)
+      g.choose(g.options.indexOf(g.clue.word));
+    else if (phase === "finish" || phase === "gate") g.strike();
+    g.tick(1 / 60);
+  }
+  if (String(g.phase) !== "win")
+    console.log(
+      "stuck dragon",
+      gear,
+      g.phase,
+      g.dragon,
+      g.hp,
+      g.cycle,
+      g.attack,
+      g.order.length,
+      g.z,
+      g.promise,
+    );
+  check(
+    miss && turned && restored && moves.size >= 7,
+    "a missed promise, six attacks, healing and resuming the second half " + gear,
+  );
+  check(String(g.phase) === "win", "from the Ephesians scroll to the fifteenth lock " + gear);
+}
+for (const leap of [true, false]) {
+  const p = gorgePack(),
+    v = new Ravine(false, p),
+    g = new Game(p, { hero: "boy", gear: () => 7 });
+  g.vault = v;
+  g.phase = "vault";
+  g.round = 1;
+  const spike = v.marks.find((m) => m.kind === "T")!;
+  v.x = spike.x;
+  v.z = spike.z + 2;
+  const hp = g.hp;
+  g.tick(0.05);
+  check(v.ambush && g.text === "¡Salta!", "the warning comes before the spike " + leap);
+  if (leap) g.evade("up");
+  for (let j = 0; j < 30; j++) g.tick(0.05);
+  check(
+    g.hp === hp - Number(!leap),
+    "a single jump as soon as the trap calls protects, standing still costs a heart " + leap,
+  );
+}
+const nightArt = readFileSync("src/quest/secret/ravineView.ts", "utf8");
+check(
+  nightArt.includes("uv.setY") && nightArt.includes("sky.geometry"),
+  "the tall sky never stretches the top row into curtains above the dragon",
+);
+for (const flip of [true, false]) {
+  const p = gorgePack(),
+    v = new Ravine(flip, p),
+    g = new Game(p, { hero: "boy", gear: () => 7 });
+  g.vault = v;
+  g.phase = "vault";
+  const words = new Set<string>();
+  let activations = 0;
+  for (const w of powers9) {
+    v.lastWord = w;
+    v.charged = true;
+    words.add(v.power);
+    g.hp = 1;
+    v.haste = v.hintTime = 0;
+    v.ward = v.kindled = false;
+    const before = v.coins,
+      stored = v.marks.filter((m) => m.kind === "W" && m.done).length;
+    v.invoke(g);
+    if (
+      !v.charged &&
+      (v.ward ||
+        v.kindled ||
+        v.haste ||
+        v.hintTime ||
+        g.hp !== 1 ||
+        v.coins > before ||
+        stored < v.marks.filter((m) => m.kind === "W" && m.done).length)
+    )
+      activations++;
+  }
+  check(
+    activations === powers9.length && words.size === 6,
+    "every possible card has a usable second effect " + flip,
+  );
+  const limit = (v.start.z - v.exit.z) / (3.58 * 1.24 * (1 + 0.42 * 0.3));
+  check(
+    limit > 300 && v.speed <= 1.24,
+    "even straight ahead at constant maximum haste takes at least " +
+      Math.floor(limit) +
+      "s before the valley " +
+      flip,
+  );
 }

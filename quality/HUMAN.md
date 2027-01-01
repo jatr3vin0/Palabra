@@ -28,6 +28,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 ### Secret crossing preview
 
+- H05. Open the ninth chapter with the staff in portrait. Check the guide, tiny gem and full map. Refuse the toll and tap the rock marker. Break it, collect two caches and rotate. Close with a half-lit puzzle and resume. Check dark glass, a single early jump, the unblocked chasm and the top of the dragon's sky. Recall the promise, finish and look for IX. Check speech after a phone call and movement on an iPhone 7 in Low Power Mode. Time a skilled run to the scroll separately from the duel.
+
 - H05. After playing an earlier preview, use the new deployment link on the same iPhone. Check the portal opens, the keep, flooded hall and gallery come before the dragon and all three answers fit on the final scroll. Tap the answer with the phone sideways in the in-app browser.
 - H05. With a tile in the flooded hall, turn the phone sideways, keep walking, spread two fingers, tap the sword twice, pan, show the browser bar and rotate back. Check the stick, shield, sword, pause, map and full instruction stay reachable, the tile stays in hand and aim follows the thumb. Repeat inside an in-app browser.
 - H02 and H03. Listen to “Lleva la ficha a una lámpara”, “Prende las otras dos lámparas” and “Prende la última lámpara”. Tap to hear each one again and compare the count with the map.

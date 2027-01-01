@@ -1,6 +1,6 @@
 # El Mundo Secreto · The moonlit crossing
 
-**Campaign status.** Levels 1–8 are in the local preview. The owner’s [plan for levels 9–12](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Work on those chapters is on hold pending the next instructions.
+**Campaign status.** Levels 1–9 are in the local preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Wait before starting level 10.
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
@@ -267,3 +267,9 @@ Start at `?secreto=1&level=8&verse=mateo&gear=7&hero=boy`, or win level seven. T
 The canyon panorama was generated for this level. Scenery, stalls, mechanisms and effects are original runtime geometry. The adapted Sand Worm comes from the existing vinish.dev collection under CC BY 4.0, credited in settings. Voices and Mateo 6:11 (RVR1960) use the existing recordings. The character names come from Bunyan. The worm and railway are inventions for Palabra. Preview only.
 
 Fiel's fourth delivery now triggers the fair's betrayal. Try the book and crown on separate visits. The guard's offer turns into an arrest, and Esperanza leads the escape. Fiel's pendant absorbs a missed hit against the worm. The [story notes](SECRET-WORLD-LEVEL-8.md#what-the-fair-cannot-sell) distinguish Bunyan's account from the game.
+
+## Level 9 · La garganta de las sombras
+
+Enter from the fair or use `?secreto=1&level=9&verse=efesios&gear=7&hero=boy`. Use `gear=0&hero=girl` for the staff. Follow the blue lights with the double arrow, or walk and look around freely. The large map can lead you to people and breakable stones. Tap the person or the action button once you are close. A crossed circle refuses an offer. A face on the map does not guarantee an honest guide.
+
+Listen at an arch and touch the actual object. The bulb offers a hint. Try the word again on the glowing button that appears after the gate opens. On a keyboard, H guides, 1–3 touch the three objects and V uses the stored word. Y accepts an offer and N declines. Raise the shield for flying embers. A single jump on the warning clears the spikes. [The chapter notes](SECRET-WORLD-LEVEL-9.md) cover powers, the two refuges and the rematch.

@@ -8,6 +8,7 @@ import { wall, steppingWord } from "./canyon";
 import {windHint} from "./hill";
 import {beam,obstructions} from "./pass";
 import { clockCalls,lines } from "./directions";
+import {Ravine} from "./ravine";
 import {Trial} from "./trial";
 import {Fair,shops,total,moveHint} from "./fair";
 import { Hollow } from "./hollow";
@@ -87,7 +88,7 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
-    pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
@@ -154,7 +155,7 @@ const stages =
     " ",
   );
 export function reopen(raw: string | null, chapter = 1) {
-  if (!raw || raw.length > 16000) return;
+  if (!raw || raw.length > (chapter===9?32000:16000)) return;
   try {
     const b: ReturnType<typeof snapshot> = JSON.parse(raw),
       s = b.state,
@@ -162,7 +163,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (
       (b.chapter ?? 1) !== chapter ||
       (chapter>=4&&(!Number.isInteger(b.chimes)||b.chimes<0||b.chimes>3)) ||
-      (chapter >= 2 && !!r !== !!b.port) ||
+      (chapter ===9 && !!r!==!!b.ravine) || (chapter >= 2 && chapter!==9 && !!r !== !!b.port) ||
       (s.phase === "device") !== !!b.port?.device ||
       !stages.includes(s.phase) ||
       !player.every((k) => Object.prototype.hasOwnProperty.call(s, k)) ||
@@ -171,7 +172,7 @@ export function reopen(raw: string | null, chapter = 1) {
       s.round >= boxZ.length ||
       s.tries < 0 ||
       b.rounds.length !== boxZ.length + locks[chapter - 1] ||
-      b.tasks.length !== (chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
+      b.tasks.length !== (chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
@@ -202,7 +203,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -293,6 +294,7 @@ export function reopen(raw: string | null, chapter = 1) {
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
+      if(v instanceof Ravine&&(!b.ravine||!v.restore(b.ravine)))return;
       if(v instanceof Fair&&(v.doneJobs.some((n,i)=>v.bought("abcd"[i])!==(n===total[i]))||
          v.bought("O")!==v.hasKey||v.pending?.done))return;
       if(chapter>=6 && v instanceof Harbor && b.feathers!==v.feathers)return;
@@ -328,6 +330,7 @@ export function reopen(raw: string | null, chapter = 1) {
       lesson,
       state: s,
       resume(g: Game) {
+        g.wounds=chapter===9?b.wounds&7:0;g.promise=chapter===9&&b.promise===true;
         g.pendant=chapter===8&&b.pendant===true;
         g.feathers=chapter>=6?b.feathers:0;
         g.blessing=chapter>=5&&b.blessing===true;
@@ -352,7 +355,7 @@ export function reopen(raw: string | null, chapter = 1) {
   }
 }
 export const chapterOf = (params: URLSearchParams) =>
-  params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
+  params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
   const id = key(

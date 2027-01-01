@@ -12,6 +12,7 @@ import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
+import {ravineView} from "./ravineView";
 import {trialCamera,trialItem} from "./trialView";
 import { Pace } from "./quality";
 import { glow, halo, pi, shade, clamp, valley } from "./valley";
@@ -99,7 +100,7 @@ export function sceneFor(
   const close = new T.Group();
   scene.add(close);
   const soft = halo(),
-    lake = g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
+    lake = g.level===9?ravineView(scene,soft,g,art):g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
     world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
     sealGate=new T.Group(),
@@ -109,7 +110,7 @@ export function sceneFor(
   const chambers = crypt(scene, art, soft, g);
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
-  const magic=g.level===5?powers(scene,soft):undefined;
+  const magic=g.level===5||g.level===9?powers(scene,soft):undefined;
   // Calibrated against the animated GLB (1.95 m idle, 2.25 m pounce).
   const wolfFrame={scale:2.16,nearest:7.08};
   const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
@@ -119,7 +120,7 @@ export function sceneFor(
     }));
     scene.add(mesh);mesh.visible=false;return mesh;
   }):[];
-  const kit=g.level===5?armLord(art.monster.scene,soft,art.monster.animations):undefined;
+  const kit=g.level===5||g.level===9?armLord(art.monster.scene,soft,art.monster.animations,g.level===9):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -155,7 +156,9 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===8){
+    if(g.level===9){
+      key.color.setHex(0xffc284);rim.color.setHex(0x8eaaff);light.intensity=1.29;rim.intensity=3.84;
+    }else if(g.level===8){
       // Animated extents in the prepared file are 6.04 idle and 7.82 roaring.
       dragon.body.scale.setScalar(.69);
       key.color.setHex(0xffe3b3);key.intensity=2.55;rim.color.setHex(0xffb057);rim.intensity=2.72;light.intensity=1.45;
@@ -255,7 +258,7 @@ export function sceneFor(
       fov = 69 + portrait * 14;
       if (!lake && g.phase === "arrive") pitch -= 0.46 * (1 - clamp(g.age / 1.75, 0, 1));
       if (!lake && g.phase === "flee") pitch -= 0.9 * clamp(g.age * 0.6, 0, 1);
-      if(g.level===5){
+      if(kit){
         const swoop=g.phase==="arrive"?clamp(1-g.age/2.16,0,1):0;
         const wing=g.phase==="fight"&&(g.attack==="bomb"||g.attack==="charge")?
           Math.sin(pi*clamp(g.beat/g.warn,0,1)):0;
@@ -264,7 +267,7 @@ export function sceneFor(
         fov=66+portrait*19+5*wing;
         if(g.phase==="arrive")fov-=3*(1-swoop);
       }
-      if(g.level>=6){
+      if(g.level>=6&&!kit){
         if(g.level===8)pitch-=.105;
         else if(g.level===7)pitch-=.074;
         else pitch-=chimeraFrame.lift;
@@ -323,6 +326,11 @@ export function sceneFor(
       pitch = 0.054 + g.tilt;
       yaw = v.yaw;
       fov = 69 + portrait * (g.fair?.working?26:16);
+      if(g.ravine?.atFire&&!v.foe){fov=66+portrait*26}
+      if(g.ravine?.overlook&&!g.aiming){
+        const look=g.ravine.overlook;
+        yaw+=.86*look;cy+=2.17*look;pitch+=.25*look;fov+=9*look
+      }
       if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
       if (v.foe?.kind === "F") pitch -= 0.081;
       if (g.seal) {
@@ -694,6 +702,10 @@ export function sceneFor(
     scene.background = g.vault ? scene.fog!.color : null;
     (scene.fog as T.FogExp2).density = g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
     if (g.vault) {
+      if(g.ravine){
+        const v=g.ravine;
+        document.getElementById("night-pin")?.setAttribute("transform","translate("+(v.x/tile)+" "+(v.z/tile)+") rotate("+(-v.yaw*180/pi)+")");
+      }
       const loc = document.getElementById("vault-arrow"),
         v = g.vault;
       loc?.setAttribute(
@@ -703,6 +715,12 @@ export function sceneFor(
     }
     country?.(t, pace.tier);
     lake?.step(t, camera, pace.tier, dragon.body);
+    if(g.level===9){
+      key.color.setHex(g.ravine?0xffc782:g.graceFlash?0x88faff:0xff9653);
+      rim.color.setHex(g.ravine?0x8eaaff:0xff5b24);
+      key.intensity=g.ravine?2.18:2.68;
+      light.intensity=g.ravine?1.19:1.56;
+    }
     if(kit)magic?.step(g,kit.mouth,pace.tier);
     world?.step(t, camera, pace.tier, g.onRoad ? g.z : 0);
     if (g.onRoad) {
@@ -782,7 +800,7 @@ export function sceneFor(
       fx.warning.scale.setScalar(r * (1 - g.beat / g.warn));
       fx.warning.material.opacity = 0.75;
     }
-    fx.missile.visible = fx.core.visible = g.level !== 3 && g.level!==5 && focus && area && (!lake || g.attack === "bomb"||g.level===6&&g.attack==="fire");
+    fx.missile.visible = fx.core.visible = g.level !== 3 && !kit && focus && area && (!lake || g.attack === "bomb"||g.level===6&&g.attack==="fire");
     if (fx.missile.visible) {
       const a = clamp((g.beat / g.warn - 0.48) / 0.52, 0, 1);
       const bomb = g.attack === "bomb";
@@ -819,6 +837,21 @@ export function sceneFor(
     if (g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      const gorge=g.ravine;
+      if(gorge&&!v.foe){
+        if(gorge.trade)return;
+        const d=(m:{x:number,z:number},y=1.3)=>ray.ray.distanceToPoint(new T.Vector3(m.x,y,m.z));
+        if(gorge.atFire){
+          const i=[0,1,2].sort((a,b)=>d(gorge.point(a))-d(gorge.point(b)))[0];
+          if(d(gorge.point(i))<1.24){gorge.learn(g,i);return}
+        }
+        const m=gorge.routeMarks[gorge.sector].filter(m=>!m.done&&!"SGXBTAD".includes(m.kind)&&Math.hypot(m.x-v.x,m.z-v.z)<15&&v.visible(m)&&d(m,m.kind==="L"?1.68:1)<1.33).sort((a,b)=>d(a)-d(b))[0];
+        if(m){
+          if(m===v.close)g.strike();
+          else v.travel(m);
+          return
+        }
+      }
       if(g.fair&&!v.foe){
         const tool=g.fair.tools.sort((a,b)=>Math.hypot(a.x-v.x,a.z-v.z)-Math.hypot(b.x-v.x,b.z-v.z)).find(m=>Math.hypot(m.x-v.x,m.z-v.z)<17&&
           ray.ray.distanceToPoint(new T.Vector3(m.x,1.3,m.z))<1.07&&v.visible(m));
@@ -945,7 +978,15 @@ export function sceneFor(
     view.info.autoReset = false;
     view.info.reset();
     view.render(scene, camera);
-    if (!g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
+    if(g.ravine?.atFire){
+      const tip=document.querySelector<HTMLElement>(".sw-nighttip");
+      if(tip){
+        const pt=g.ravine.point(g.ravine.pick),pos=new T.Vector3(pt.x,1.42,pt.z).project(camera);
+        tip.style.left=(50+pos.x*50)+"%";tip.style.top=(50-pos.y*50)+"%";
+        tip.style.visibility=pos.z<1&&Math.abs(pos.x)<.98&&Math.abs(pos.y)<.98?"visible":"hidden";
+      }
+    }
+    if (!g.ravine?.atFire && !g.ravine?.trade && !g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
       weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {

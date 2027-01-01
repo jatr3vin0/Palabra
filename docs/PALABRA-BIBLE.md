@@ -866,4 +866,4 @@ Fiel's fourth freight delivery now brings the guards to the fair. The choice bet
 
 ### Secret World · final four chapters
 
-The owner set the campaign at **12 levels**. The [plan for levels 9–12](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) takes a more serious tone for ages 12–18 and adults. The dark road leads to a rematch with Apollyon, followed by Doubting Castle, the Enchanted Ground and the final confrontation at the River of Death before the Celestial City. The local preview ends at level 8. Wait for the owner's next instructions before building level 9.
+The owner set the campaign at **12 levels**. The [plan for levels 9–12](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) takes a more serious tone for ages 12–18 and adults. The dark road leads to a rematch with Apollyon, followed by Doubting Castle, the Enchanted Ground and the final confrontation at the River of Death before the Celestial City. The local preview now ends at [level 9](SECRET-WORLD-LEVEL-9.md). Five minutes before the valley is the owner's minimum for a skilled player. Keep the full road and allow unlimited exploration. Wait for instructions before level 10.

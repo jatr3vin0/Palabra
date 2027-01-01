@@ -336,7 +336,7 @@ export class Vault {
         if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
-      const damage = Math.min(this.life, this.blocked > 0 && this.riposte ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
+      const damage = Math.min(this.life, g.ravine?.kindled?3:this.blocked > 0 && this.riposte ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
       this.riposte = false;
       this.life -= damage;
       g.signal("hit", damage);
@@ -474,19 +474,20 @@ export class Vault {
   private combat(g: Game, m: Mark, dt: number) {
     const d = dist(this, m);
     this.foeHit = Math.max(0, this.foeHit - dt);
-    if (m.kind !== "F" && d > 2.36) {
+    const ranged=g.ravine?.disguised && !this.hit && this.blocked<=0;
+    if (m.kind !== "F" && d > 2.36 && !ranged) {
       const step = Math.min((d - 2.36) / d, (dt * (m.kind === "B" ? 4.1 : 3.19)) / d);
       m.x += (this.x - m.x) * step;
       m.z += (this.z - m.z) * step;
     }
     if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
-    if (d > 3.69 && m.kind !== "F") return;
-    const speed=g.fair?(m.kind==="B"?1.18:m.kind==="X"?(this.life<3?1.15:.84):m.kind==="M"?.89:1.03):g.hollow?(m.kind==="B"?1.17:m.kind==="X"?.86:m.kind==="M"?.94:1.06):1;
+    if (d > 3.69 && m.kind !== "F" && !ranged) return;
+    const speed=g.ravine?(m.kind==="X"?.85:m.kind==="B"?1.03:g.ravine.feint?.9:1.17):g.fair?(m.kind==="B"?1.18:m.kind==="X"?(this.life<3?1.15:.84):m.kind==="M"?.89:1.03):g.hollow?(m.kind==="B"?1.17:m.kind==="X"?.86:m.kind==="M"?.94:1.06):1;
     dt*=speed;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.consumeGuard() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump")) {
+      if (g.consumeGuard() || g.ravine?.absorb() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump")) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");
@@ -602,6 +603,7 @@ export class Vault {
       !g.aiming &&
       this.steer <= 0 &&
       !g.fair?.looking &&
+      !g.ravine &&
       this.close &&
       !this.target.length &&
       !f &&
@@ -613,7 +615,7 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    const d = (dt * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
+    const d = (dt * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a

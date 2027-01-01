@@ -45,17 +45,15 @@ function relief(rows: Row[], tint: number, depth: number) {
   geom.computeVertexNormals();
   return geom;
 }
-const brass = 0xf59d2c,
-  gold = 0xffda84,
-  night = 0x172641,
-  scale = 0x485570;
 export function armLord(
   model: T.Group,
   soft: T.Texture,
   clips: T.AnimationClip[],
+  wrath=false,
 ) {
   // A folded idle reads as a small lizard in portrait. Blend the flying
   // rig's articulated span over ground attacks, leaving the legs free.
+  const brass=wrath?0x9b3524:0xf59d2c,gold=wrath?0xff6928:0xffda84,night=wrath?0x2c1323:0x172641,scale=wrath?0x511e31:0x485570;
   const fly = clips.find((c) => c.name === "Fly")!;
   const target = fly.tracks
     .filter((track) => /(Wing|Finger).*quaternion/.test(track.name))
@@ -90,7 +88,7 @@ export function armLord(
     const t = 0.48 + 0.42 * Math.sin(2.97 * g.time);
     for (const q of target)
       q.bone.quaternion.slerp(q.pose.copy(q.low).slerp(q.high, t), strength);
-    head.scale.setScalar(1.24);
+    head.scale.setScalar(wrath?1.34:1.24);
   };
   const heat = { value: 0 };
   model.traverse((o) => {
@@ -112,6 +110,17 @@ export function armLord(
       outgoingLight=outgoingLight*vec3(.94,.69,.63)+coal*(1.-feather)*.38;
       outgoingLight+=rim*mix(vec3(.027,.06,.145),vec3(1.,.22,.022),feather);
       outgoingLight+=heat*(rim+.13)*vec3(.45,.066,.005);
+      ${wrath?`
+        #ifdef USE_MAP
+        vec2 row=vMapUv*vec2(175.,154.);
+        row.x+=.5*mod(floor(row.y),2.);
+        vec2 scales=fract(row)-.5;
+        float arc=length(vec2(scales.x,scales.y+.28));
+        float edge=1.-smoothstep(.018,.092,abs(arc-.56));
+        outgoingLight=outgoingLight*vec3(.92,.47,.52)*(.83+.21*scales.y)+rim*vec3(.24,.033,.006);
+        outgoingLight+=edge*(.28+.7*heat)*vec3(.39,.065,.009);
+        #endif
+      `:""}
       #include <opaque_fragment>
     `,
         );
@@ -151,6 +160,13 @@ export function armLord(
         color,
         depth,
       );
+    }
+    if(wrath){
+      for(let j=0;j<3;j++){
+        const y=.026-j*.07;
+        crest.push(sweep([[.105,y,.145,.018],[.209,y+.017,.102,.048],[.32,y+.08,-.04,.025],[.422,y+.118,-.185,.001]],j===0?gold:night));
+      }
+      eyes.push(sweep([[.055,-.052,.305,.006],[.127,.009,.255,.023],[.216,.065,.211,.001]],0xff2d08));
     }
     crest.push(
       sweep(horn, night, 0.97),
@@ -403,7 +419,13 @@ export function duel(
     dragon.play("Spread Wings", 4.4);
     return;
   }
-  b.scale.set(2.61, 2.05, 2.02);
+  if(g.level===9){
+    b.scale.set(2.86,2.26,2.17);
+    b.position.z-=.49;
+    if(cast&&(g.attack==="bite"||g.attack==="tail"))b.position.z+=Math.sin(pi*clamp(u-.44,0,1))*.84;
+    if(g.dragon<=50)kit.heat.value+=.54;
+    b.rotation.z+=.072*Math.sin(g.time*2.5)
+  }else b.scale.set(2.61, 2.05, 2.02);
   const moves = {
     fire: "Breathe Fire",
     sand: "Spread Wings", howl: "Spread Wings", gale: "Spread Wings", arrows: "Spread Wings",

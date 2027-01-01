@@ -40,7 +40,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 
 **Stage 2: levels 1 to 5**, with the first Apollyon; the download gate, the real portal counter, saving, every armor mix, the permanent tests. Link, short report, stop.
 
-**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 8.
+**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 9.
 
 Rules that keep it short:
 - Research once, at most one page of decisions, then build. Something playable on the phone screen is worth more than a report.
@@ -91,11 +91,13 @@ More free sources that were looked at: vinish.dev/free-3d-models (CC BY 4.0, cre
 
 ## 7. The twelve-level campaign
 
-**Owner's plan.** The local preview ends at [Level 8, La Feria de la Vanidad](SECRET-WORLD-LEVEL-8.md). Keep [Levels 1–8](SECRET-WORLD.md) as built. Levels 9–12 are planned only. Wait for the owner's next instructions before starting Level 9.
+**Owner's plan.** The local preview ends at [Level 9, La garganta de las sombras](SECRET-WORLD-LEVEL-9.md). Keep [Levels 1–9](SECRET-WORLD.md) playable. Levels 10–12 remain planned. Wait for the owner's instructions before starting Doubting Castle.
 
 The last four levels are for ages 12–18 and adults. Give the story a more serious tone. Let isolation, captivity, exhaustion and fear of the crossing shape what the player does. Keep the family content limits, Mexican Spanish, Reina-Valera 1960, learning rules and phone support in section 2. This is the order for Palabra's adaptation of both parts of *The Pilgrim's Progress*.
 
 ### Level 9 · The Valley of the Shadow of Death and the Valley of Humiliation
+
+Five minutes is a minimum for a skilled player on the first stretch, before Apollyon. Keep the full route even when it runs longer. Exploration has no deadline.
 
 A narrow road runs between a deep ditch and a bog. The pilgrim hears voices in the darkness. Traps, dead ends and puzzles complicate the route. Hobgoblins, satyrs and dragons haunt the road. The mouth of hell opens right beside it. Christian walked this stretch alone. Even with Great-heart to guide them, Christiana's party trembled.
 

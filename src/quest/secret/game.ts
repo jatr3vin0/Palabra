@@ -10,6 +10,8 @@ import { clamp, pi } from "./valley";
 import { directions, sealLines } from "./seal";
 import { story } from "./stories";
 import { townLines as T } from "./tower";
+import { Ravine } from "./ravine";
+import { N } from "./ravineLines";
 import { Fair } from "./fair";
 import { fairLines } from "./fairLines";
 import { Hollow } from "./hollow";
@@ -75,6 +77,10 @@ export class Game {
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
   }
+  get ravine(){return this.vault instanceof Ravine?this.vault:undefined}
+  wounds=0;
+  promise=false;
+  graceFlash=0;
   get fair(){return this.vault instanceof Fair?this.vault:undefined}
   get hollow(){return this.vault instanceof Hollow?this.vault:undefined}
   get harbor() {
@@ -189,7 +195,7 @@ export class Game {
     this.next("vault");
   }
   leaveVault() {
-    if (this.harbor) {
+    if (this.harbor||this.ravine) {
       this.vault = undefined;
       this.round = 3;
       this.x = this.tilt = this.look = this.scrollX = 0;
@@ -379,7 +385,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.fair?.trial)return false;
+    if(this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -528,7 +534,7 @@ export class Game {
       this.next("pull", L.go);
     } else if (this.phase === "scroll") {
       if (this.listening) return;
-      this.next("arrive", this.level>=6?story.roar:this.level===5?story.voice:L.warning);
+      this.next("arrive", this.level===9?story.voice:this.level>=6?story.roar:this.level===5?story.voice:L.warning);
       this.audio.fx(this.level === 3 ? "anvil" : this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
       this.bx = 0;
       this.bz = -8;
@@ -550,8 +556,8 @@ export class Game {
     this.queued = false;
     if (this.phase === "vault") {
       const v = this.vault;
-      const leap = v?.foe?.kind === "M" && !v.hit && v.enemyTime >= 1.08;
-      this.action("jump", leap ? 2.56 - v.enemyTime : 0.82);
+      const leap = v && (v.foe?.kind === "M"||v?.foe?.kind==="X"||this.ravine?.ambush) && !v.hit && v.enemyTime >= 1.08;
+      this.action("jump", this.ravine?.ambush?this.ravine.jumpWindow:leap ? 2.56 - v.enemyTime : 0.82);
       this.audio.fx("jump");
       return;
     }
@@ -616,6 +622,7 @@ export class Game {
     const v = this.vault;
     if (v && !v.foe) {
       const k = v.close?.kind;
+      if(this.ravine&&!v.foe&&k&&"mpechnw".includes(k))return "talk";
       if(k&&this.fair)return this.fair.icon(k);
       if(k&&this.hollow)return this.hollow.icon(k);
       if(this.harbor?.hill&&k==="Z")return "plume";
@@ -647,8 +654,8 @@ export class Game {
     if(this.fair?.trial){this.fair.trial.flee(this);return}
     if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
     if (this.vault?.asleep && this.vault.asleep > 0) return;
-    if(this.phase==="vault" && this.harbor && !this.harbor.foe && this.actionIcon==="talk"){
-      this.harbor.act(this);
+    if(this.phase==="vault" && (this.harbor||this.ravine) && !this.vault!.foe && this.actionIcon==="talk"){
+      this.vault!.act(this);
       return;
     }
     if (this.motion > 0) {
@@ -749,7 +756,7 @@ export class Game {
         const damage = Math.min(
           this.dragon,
           ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
-            (this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
+            (this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal("hit", Math.ceil(damage));
@@ -857,10 +864,14 @@ export class Game {
       }
     } else if (this.phase === "question") {
       if (this.wrong) {
-        this.dragon = 25;
+        this.dragon = this.level===9?Math.min(100,this.dragon+25):25;
         const prev = this.pack.pictures;
         this.pack.pictures = [prev[2], prev[0], prev[1]];
         this.next("retry", this.pack.scripture.verse);
+      } else if(this.level===9&&!this.promise){
+        this.promise=true;this.wounds=0;this.graceFlash=2.2;this.hp=Math.min(this.hp+2,this.skills.lives+this.bonus);
+        this.blocks=this.skills.shield+1+Number(this.blessing);
+        this.next("fight");this.prepare();this.audio.fx("power");
       } else {
         this.next("finish", L.hit);
         this.audio.fx("power");
@@ -889,6 +900,13 @@ export class Game {
     this.cycle++;
     this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
+    if(this.level===9){
+      const pair=mix<Attack>(["tail","bite"]);
+      this.pattern=this.dragon>55?[pair[0],"charge","fire",pair[1],"rest"]:
+         ["fire",pair[0],"bomb","arrows",pair[1],"fire","rest"];
+      if(this.cycle%2===0)this.pattern.splice(this.dragon>55?3:1,0,"charge");
+      this.telegraph();return;
+    }
     if(this.level===8){
       const wave=mix<Attack>(["charge","bite","tail"]);
       this.pattern=this.dragon>50?["sand",...wave,"rest"]:[wave[0],"sand",wave[1],"bomb",wave[2],"sand","rest"];
@@ -938,14 +956,14 @@ export class Game {
   private telegraph() {
     this.feedback=undefined;
     this.attack = this.pattern.shift()!;
-    if(this.attack==="sand"||this.attack==="howl"||this.attack==="gale"||this.level===6&&this.attack==="fire"||this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
+    if(this.attack==="sand"||this.attack==="howl"||this.attack==="gale"||this.level===9&&this.attack==="fire"||this.level===6&&this.attack==="fire"||this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
       this.blocks=Math.max(this.blocks,1);
     }
     this.steered = false;
     this.openingHits = 0;
     this.beat = 0;
     this.warn =
-      this.level===8?(this.attack==="sand"?1.92:this.attack==="charge"||this.attack==="bomb"?1.74:1.48):this.level===7?(this.attack==="howl"?1.85:this.attack==="charge"?1.68:1.5):this.level===6?(this.attack==="gale"?1.82:this.attack==="bomb"?1.75:1.5):this.level===5?(this.attack==="arrows"?1.61:this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
+      this.level===9?(this.attack==="fire"?1.8:this.attack==="charge"||this.attack==="bomb"?1.68:1.47):this.level===8?(this.attack==="sand"?1.92:this.attack==="charge"||this.attack==="bomb"?1.74:1.48):this.level===7?(this.attack==="howl"?1.85:this.attack==="charge"?1.68:1.5):this.level===6?(this.attack==="gale"?1.82:this.attack==="bomb"?1.75:1.5):this.level===5?(this.attack==="arrows"?1.61:this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
         ? this.attack === "bomb"
           ? 1.79
           : this.attack === "fire"
@@ -958,8 +976,9 @@ export class Game {
           : this.attack === "bomb"
             ? 1.95
             : 1.65;
+    if(this.level===9&&(this.wounds&1))this.warn=Math.max(1.25,this.warn-.15);
     this.duration =
-      this.attack === "rest" ? (this.level===8?2.7:this.level===7?2.78:this.level===6?2.85:this.level===5?2.72:this.level===4 ? (this.cycle===1?3.27:2.82) : this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
+      this.attack === "rest" ? (this.level===9?2.54:this.level===8?2.7:this.level===7?2.78:this.level===6?2.85:this.level===5?2.72:this.level===4 ? (this.cycle===1?3.27:2.82) : this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
     this.aimX = this.x;
     this.aimZ = this.z;
     if (this.attack === "rest") {
@@ -1046,6 +1065,10 @@ export class Game {
       this.signal("block");
       return;
     }
+    if(this.level===9){
+      this.wounds|=this.attack==="tail"||this.attack==="bomb"?4:this.attack==="arrows"||this.attack==="bite"?1:2;
+      this.cue(this.wounds&4&&(this.attack==="tail"||this.attack==="bomb")?N.foot:this.attack==="arrows"||this.attack==="bite"?N.head:N.hand);
+    }
     if(this.attack==="gale")this.z=Math.min(this.z+1.7,1.8);
     this.hurt = 0.48;
     this.shake = 0.3;
@@ -1121,7 +1144,7 @@ export class Game {
       this.look *= Math.exp(-dt * 3.9);
       this.tilt *= Math.exp(-dt * 3.9);
     }
-    const speed = (this.guard ? 2.35 : this.phase === "trail" ? 4.62 : 4.14) * (2 - this.skills.slow);
+    const speed = (this.level===9 && (this.wounds&4)?.78:1)*(this.guard ? 2.35 : this.phase === "trail" ? 4.62 : 4.14) * (2 - this.skills.slow);
     const distance = (dt * speed) / Math.max(1, Math.hypot(x, z));
     this.walk = Math.hypot(x, z) > 0.12;
     const fromX = this.x;
@@ -1235,6 +1258,7 @@ export class Game {
       this.cue(lines.choose,false,this.clue.word.es);
       this.lock=.4;
     }
+    if(this.graceFlash>0){this.graceFlash=Math.max(0,this.graceFlash-dt);if(!this.graceFlash)this.changed++;}
     if(this.pendantFlash>0){this.pendantFlash=Math.max(0,this.pendantFlash-dt);if(!this.pendantFlash)this.changed++;}
     this.stepClock -= dt;
     this.shake = Math.max(0, this.shake - dt);
@@ -1269,11 +1293,11 @@ export class Game {
         if (this.age > 1.54) {
           if (this.level >= 2) {
             this.round = 1;
-            const world = this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
-            if(world.tower)world.startClock();
+            const world = this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
+            if(world instanceof Harbor && world.tower)world.startClock();
             this.vault = world;
-            this.next("vault", this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
-            this.audio.fx("bird", 0.8);
+            this.next("vault", this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
+            this.audio.fx(this.level===9?"thunder":"bird", 0.8);
             this.audio.fx(this.level >= 3 ? "wind" : "wave", 0.57);
             this.flash = 0.2;
             break;
@@ -1290,12 +1314,15 @@ export class Game {
         this.z -= Math.min(dt * 2.21, Math.max(0, this.z + 3.82));
         this.x *= Math.exp(-dt * 1.4);
         this.angle = pi;
-        if (this.age > (this.level===5?4.54:2.65)) {
+        if (this.age > (this.level===9?4.93:this.level===5?4.54:2.65)) {
           this.next("fight");
           this.prepare();
         }
         break;
       case "fight": {
+        if(this.level===9&&!this.promise&&this.dragon<=50){
+          this.dragon=50;this.next("stagger");this.audio.fx("gong");break;
+        }
         this.bx += clamp(this.x - this.bx, -dt * 1.88, dt * 1.88);
         const targetZ = this.attack === "tail" || this.attack === "bite" ? Math.min(-5.21, this.z - 3.34) : -8;
         this.bz += clamp(targetZ - this.bz, -dt * 2, dt * 2);
@@ -1313,7 +1340,7 @@ export class Game {
           this.impact(this.bx, this.bz, 0xffdc65, false, 1.96);
           this.recoil = 0.27;
           if (this.dragon > 1) {
-            const chips = Math.min(this.dragon - 1, this.attack==="sand"?4+4*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
+            const chips = Math.min(this.dragon - 1, this.attack==="sand"?4+4*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===9?4+this.feathers*2:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
             this.dragon -= chips;
             this.signal("hit", Math.ceil(chips));
           }
@@ -1345,7 +1372,10 @@ export class Game {
         }
         break;
       case "stagger":
-        if (this.age > 1.2) this.lastTest();
+        if (this.age > 1.2){
+          if(this.level===9&&this.promise)this.next("finish", L.hit);
+          else this.lastTest();
+        }
         break;
       case "retry":
         if (this.age > 2 && !this.audio.busy) {

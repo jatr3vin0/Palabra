@@ -614,7 +614,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
     const box = bounds.setFromObject(actor.body, true);
     const height = box.max.y - box.min.y,
       width = box.max.x - box.min.x;
-    scales[k] = k==="X"?2.56/width:k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
+    scales[k] = g.level===9&&k==="X"?2.36/height:g.level===9&&k==="B"?1.52/height:k==="X"?2.56/width:k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
     actor.body.visible = false;
     scene.add(actor.body);
   }
@@ -629,7 +629,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         room?.release();
         room = undefined;
         current = v;
-        if (v && !g.harbor) {
+        if (v && !g.harbor && !g.ravine) {
           room = hall(v, art, soft, g);
           scene.add(room.group);
         }
@@ -642,7 +642,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       // Show a real idle patrol ahead of its aggro radius. It uses the
       // same actor that fights, so no duplicate armature or pop at contact.
       if(!f){
-        if((g.harbor?.tower||g.harbor?.pass)&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle){
+        if(g.ravine||((g.harbor?.tower||g.harbor?.pass)&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle)){
           let nearest=tier>=2?12:18;
           for(const m of v.marks){
             if(m.done||!"XBMG".includes(m.kind))continue;
@@ -656,7 +656,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
             const dx=Math.sin(g.time*1.4+m.index)*.78;
             actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
             actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
-            actor.play(k==="B"?"Fly_Loop":k==="G"?"Walk":k==="X"?"Scuttle":"Hop",1.5);
+            actor.play(g.ravine?(k==="B"?"Hover":"Walk"):k==="B"?"Fly_Loop":k==="G"?"Walk":k==="X"?"Scuttle":"Hop",1.5);
             actor.step(dt);shadow.position.set(m.x+dx,.038,m.z);
           }
         }
@@ -686,6 +686,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       body.rotation.y = Math.atan2(v.x - f.x, v.z - f.z);
       const run = closeness > 2.62;
       if (v.foeHit > 0) actor.play("Hit", 0.37, false);
+      else if (g.ravine) actor.play(k==="X"?(attack?"Stomp":run?"Charge":"Block"):k==="B"?(attack?"Breathe Fire":"Hover"):attack?(g.ravine.feint?"Throw a Stone":"Stab"):run?"Run":"Tease",attack?1.45:1.22);
       else if (attack) actor.play(k==="X"?"Leap":k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
       else
         actor.play(

@@ -6,6 +6,8 @@ import fist from "../../../src-art/secret/ready/heroes/grip.glb?url";
 import boy from "../../../src-art/secret/ready/heroes/boy.glb?url";
 import girl from "../../../src-art/secret/ready/heroes/girl.glb?url";
 import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
+import satyr from "../../../src-art/secret/ready/villains/minotaur.glb?url";
+import drake from "../../../src-art/secret/ready/villains/fire-dragon.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
@@ -40,7 +42,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
     return ready(t);
   };
   // The port has its own sky, plaster and paving. Keep the shared portal rock.
-  const terrain = (url: string) => (level >= 2 ? ready(new T.Texture()) : surface(url));
+  const terrain = (url: string) => (level >= 2 && level!==9 ? ready(new T.Texture()) : surface(url));
   const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand,web,guest] =
     await Promise.all([
       get(outfit.hero === "boy" ? boy : girl),
@@ -48,21 +50,22 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level===8?worm:level===7?wolf:level===6?chimera:level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
+      get(level===9?lord:level===8?worm:level===7?wolf:level===6?chimera:level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
       level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
       terrain("/secret/relief-98728ebf.jpg"),
       surface("/secret/rock-ea21137a.jpg"),
       terrain("/secret/earth-2c176cd4.jpg"),
-      level===8?surface("/secret/fair-10e4b2b1.jpg"):level===7?surface("/secret/hollow-00cb53ce.jpg"):level===6?surface("/secret/peaks-fc996f8d.jpg"):terrain("/hero/bg/night.webp"),
+      level===9?surface("/secret/gorge-4452c2fe.jpg"):level===8?surface("/secret/fair-10e4b2b1.jpg"):level===7?surface("/secret/hollow-00cb53ce.jpg"):level===6?surface("/secret/peaks-fc996f8d.jpg"):terrain("/hero/bg/night.webp"),
       get(goblin),
-      get(bat),
+      get(level===9?drake:bat),
       get(slime),
       get(fist),
-      level>=4 ? get(spider):null,
+      level>=4 ? get(level===9?satyr:spider):null,
       level>=4 ? get(outfit.hero==="boy"?girl:boy):null,
     ]);
+  if(level===9)stones.colorSpace=earth.colorSpace=T.SRGBColorSpace;
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;
   if (knight && (outfit.gear("sword") || Object.keys(PART).some(p=>outfit.gear(p==="plate"?"breastplate":p as Gear)))) {
     const suit: Record<string, string> = {};

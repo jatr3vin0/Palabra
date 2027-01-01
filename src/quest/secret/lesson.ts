@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import {N,powers9} from "./ravineLines";
 import {fairLines} from "./fairLines";
 import { townLines } from "./tower";
 import { sunLines } from "./canyon";
@@ -84,6 +85,7 @@ export class Speech {
   private cast?: AudioBuffer;
   private guide?: AudioBuffer;
   private instructions?: AudioBuffer;
+  private shriek?:AudioBuffer;
   private clips = new Map<string, AudioBuffer>();
   private playing: AudioBufferSourceNode[] = [];
   private until = 0;
@@ -124,6 +126,33 @@ export class Speech {
     for (const a of this.playing) a.stop();
     this.playing = [];
     this.until = 0;
+  }
+  // A filtered side voice is deliberately quieter than any genuine order.
+  // Stop both the cry and the murmur when an instruction, pause or call arrives.
+  murmur(text:string,side:number){
+    const ac=mixer(), clip=this.clips.get(text);
+    if(!ac||!clip||this.busy||S().muted)return;
+    const s=ac.createBufferSource(),air=ac.createBiquadFilter(),pan=ac.createStereoPanner(),vol=ac.createGain();
+    s.buffer=clip;s.playbackRate.value=.84;air.type="highpass";air.frequency.value=610;
+    pan.pan.value=side*.71;vol.gain.value=.28;
+    s.connect(air).connect(pan).connect(vol).connect(ac.destination);
+    this.playing.push(s);s.start();
+  }
+  cry(){
+    const ac=mixer();if(!ac||S().muted)return;
+    // A distant, breathy falling shriek with a second echo across the ditch.
+    if(!this.shriek||this.shriek.sampleRate!==ac.sampleRate){
+    const b=ac.createBuffer(1,Math.floor(ac.sampleRate*2.3),ac.sampleRate),d=b.getChannelData(0);
+    let a=0;
+    for(let i=0;i<d.length;i++){
+      const t=i/ac.sampleRate;
+      a+=6.283185*(336+358*Math.sin(1.66*t+.53)+15*Math.sin(39*t)+Math.random()*21)/ac.sampleRate;
+      const env=Math.min(1,t*3)*Math.exp(-t*1.8)*Math.max(0,1-t*.61);
+      d[i]=(.67*Math.sin(a)+.29*Math.sin(2*a+.3)+.15*Math.random())*env*.15+(i>ac.sampleRate*.39?d[i-Math.floor(ac.sampleRate*.39)]*.43:0);
+    }
+    this.shriek=b;
+    }
+    const s=ac.createBufferSource();s.buffer=this.shriek;s.connect(ac.destination);this.playing.push(s);s.start()
   }
   say(text: string, deep = false, ...next: string[]) {
     const ac = mixer();
@@ -191,7 +220,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
-        ...(level===8?Object.values(fairLines):[]),
+        ...(level===8?Object.values(fairLines):level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
         ...(level >= 4 ? Object.values(townLines) : []),
@@ -233,7 +262,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    level===9?[scrolls.efesios]:level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
@@ -266,8 +295,17 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   }
   const portable = (w: Word) => goods.test(w.es);
   const sources = familiar.length >= count ? [familiar] : [familiar, bank];
+  // Like a road, the ravine can introduce real cards from a later stop.
+  // Prefer the pilgrim's own bank. The final door still draws learned cards.
+  const objects=level===9?powers9.map(es=>SPELLED.get(es)!):[];
+  if(level===9){
+    const local=objects.filter(w=>bank.includes(w));
+    fill(items,deliveries,[local,objects]);
+    fill(words,count-deliveries,[local,objects]);
+  } else {
   fill(items, deliveries, [...sources.map((ws) => ws.filter(portable)), ...sources]);
   fill(words, count - deliveries, level===8?[...sources.map(ws=>ws.filter(portable)),...sources]:sources);
+  }
   const practice = [...words, ...items];
   if (practice.length < count || items.length < deliveries) throw Error("missing practice pictures");
   const hunts = words.slice(0, camps.length);
@@ -288,7 +326,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   }
   const board = (word: Word, exam: boolean) => {
     const choices = [word];
-    const sources = exam ? [learnedWords, practice] : [familiar, practice, bank];
+    const sources = exam ? [learnedWords, practice] : level===9?[objects]:[familiar, practice, bank];
     for (const src of sources) {
       for (const w of mix(src)) {
         if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
@@ -300,6 +338,11 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const rounds = [...hunts.map((w) => board(w, false)), ...door.map((w) => board(w, true))];
   if(level >= 5) errands.push(...words.slice(camps.length+deliveries));
   const tasks = errands.map((w) => board(w, false));
+  if(level===9) {
+    // The new road has fifteen active powers. Review these at the door
+    // when the player has fewer learned cards than locks.
+    for(const b of [...rounds.slice(0,4),...tasks]) if(!powers9.includes(b.word.es))throw Error("missing physical word");
+  }
   const pictures = board(solution, true).choices;
   // When neither verse fits this profile, require a separate learned
   // word before the scripture. A first visit reviews a solved puzzle.
