@@ -628,7 +628,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         room?.release();
         room = undefined;
         current = v;
-        if (v) {
+        if (v && !g.harbor) {
           room = hall(v, art, soft, g);
           scene.add(room.group);
         }

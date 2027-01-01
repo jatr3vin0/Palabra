@@ -6,7 +6,7 @@ import { directions, sealLines, Seal, trace } from "../../src/quest/secret/seal"
 import { Vault, tile } from "../../src/quest/secret/vault";
 import { setup } from "../../src/quest/secret/Crossing";
 import { fitGame, pointerSpace } from "../../src/quest/secret/viewport";
-import { narration, prompts, promptUrl } from "../../src/quest/secret/prompts";
+import { narration, prompts,harborLines, promptUrl } from "../../src/quest/secret/prompts";
 import { chooseScroll, scrolls } from "../../src/quest/secret/scripture";
 import { pool, clash } from "../../src/quest/store";
 import { newCard } from "../../src/quest/srs";
@@ -727,15 +727,15 @@ check(
 
 // Use the same starting position, attack sequence rules and input cadence
 // for a player who ignores the warnings and one who reacts to them.
-function afterScroll(gear: number) {
-  const player = new Game(pack, { hero: "girl", gear: () => gear });
+function afterScroll(gear: number,lesson=pack) {
+  const player = new Game(lesson, { hero: "girl", gear: () => gear });
   player.z = 0.3;
   player.phase = "scroll";
   player.start();
   return player;
 }
-function playDuel(gear: number, listen: boolean) {
-  const player = afterScroll(gear);
+function playDuel(gear: number, listen: boolean,lesson=pack) {
+  const player = afterScroll(gear,lesson);
   let handled = false,
     lastBeat = 0;
   for (let i = 0; i < 60 * 95 && player.dragon > 0; i++) {
@@ -1298,3 +1298,249 @@ for (const flip of [false, true]) {
     "the jump instruction lights the jump control alone even when a shield can also stop a splash",
   );
 }
+
+import { Harbor, bellWords, flow, itinerary, layouts, spans, turnPipe } from "../../src/quest/secret/port";
+const portDeck = () => ({ ...planAdventure(pool(), () => newCard(), "mateo", 2), audio: pack.audio });
+check(
+  Object.values(harborLines).every(
+    (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+  ),
+  "every lake instruction has recorded narration",
+);
+check(
+  !screen.match(/<i style=\{picStyle\(w.emoji,\s*96\)/) && screen.includes("sw-bells"),
+  "the bell illustration scales with the medallion instead of overrunning it at 320px",
+);
+for (const flip of [false, true]) {
+  const v = new Harbor(flip),
+    p = portDeck();
+  const g = new Game(p, { hero: flip ? "girl" : "boy", gear: () => (flip ? 0 : 7) });
+  g.phase = "vault";
+  g.round = 1;
+  g.vault = v;
+  const tag = flip ? "west" : "east";
+  check(
+    g.level === 2 &&
+      g.order.length === 8 &&
+      p.rounds.slice(4).every((b) => [...p.rounds.slice(0, 4), ...p.tasks].some((x) => x.word === b.word)),
+    tag + " lake door draws eight practiced words for a beginner",
+  );
+  check(
+    bellWords(p).length === 3 && new Set(bellWords(p).map((w) => w.emoji)).size === 3,
+    tag + " bells use three distinguishable pictures",
+  );
+  check(
+    !flow(v.pieces).full &&
+      flow(layouts[+flip]).full &&
+      layouts[+flip].every((x) => turnPipe(turnPipe(turnPipe(turnPipe(x)))) === x),
+    tag + " each aqueduct starts dry and has a working solution",
+  );
+  check(
+    !v.path(v.exit).length && v.path(v.destinations[0]).length > 0,
+    tag + " submerged spans prevent a shortcut from pier to exit",
+  );
+  g.cue(prompts.chest);
+  g.tick(0.05);
+  check(
+    g.text === prompts.chest,
+    tag + " the first route instruction is not cut off on the first walking frame",
+  );
+  const stages = new Set<number>(),
+    wrong = new Set<number>(),
+    devices = new Set<string>(),
+    fights = new Set<number>(),
+    saved = new Set<string>();
+  let valid = true,
+    shut = true,
+    route = true;
+  for (let frame = 0; frame < 60 * 245 && g.vault; frame++) {
+    if (!v.floor(v.x, v.z)) {
+      route = false;
+      break;
+    }
+    const key = g.phase + "-" + v.stage + "-" + v.notes + "-" + v.pieces.join() + "-" + (v.foe?.index ?? "");
+    if (!saved.has(key) && !g.delay) {
+      const raw = bookmark(g),
+        opened = reopen(raw, 2);
+      const copy = new Game(p, g.outfit);
+      opened?.resume(copy);
+      valid &&=
+        !!opened &&
+        !reopen(raw, 1) &&
+        copy.harbor?.stage === v.stage &&
+        copy.harbor.notes === v.notes &&
+        copy.harbor.device === v.device &&
+        String(copy.harbor.pieces) === String(v.pieces) &&
+        String(copy.harbor.sequence) === String(v.sequence);
+      saved.add(key);
+    }
+    if (v.device) {
+      devices.add(v.device);
+      if (v.device === "bells" && v.notes === 0 && !wrong.has(12) && g.lock <= 0) {
+        v.operate(g, (v.sequence[0] + 1) % 3);
+        wrong.add(12);
+        shut &&= v.notes === 0 && v.stage === 5;
+      } else if (g.lock <= 0) {
+        v.operate(g, "hint");
+        v.operate(g, v.hinted);
+      }
+    } else if (g.puzzle) {
+      if (g.choosing) {
+        const idx = g.options.findIndex((w) => w === g.clue.word);
+        stages.add(v.indexInPack);
+        if (!wrong.has(v.stage)) {
+          const n = v.stage;
+          g.choose((idx + 1) % 3);
+          wrong.add(n);
+          shut &&= g.wrong && v.stage === n && !v.hasKey;
+        } else g.choose(idx);
+      }
+    } else if (v.foe) {
+      fights.add(v.foe.index);
+      const defend = v.enemyTime > 1.15 && !v.hit;
+      g.guard = defend;
+      if (!defend && frame % 8 === 0) g.strike();
+    } else if (!v.reveal && !v.exitTime) {
+      g.guard = false;
+      const target = v.destinations[0];
+      if (!target || target.kind !== itinerary[v.stage]) {
+        route = false;
+        break;
+      }
+      if (v.close === target && v.cooldown <= 0) g.strike();
+      else if (!v.target.length && v.close !== target) v.travel(target);
+    }
+    g.tick(1 / 60);
+  }
+  check(
+    valid && saved.size > 26,
+    tag + " chapter saves keep the route, notes and channel orientations separate from the first world",
+  );
+  check(
+    shut && wrong.size === 11 && stages.size === 10,
+    tag + " no wrong word or incorrect bell earns a crossing",
+  );
+  check(
+    devices.size === 2 && flow(v.pieces).full && v.notes === 3,
+    tag + " both mechanisms solve using one requested hint at a time",
+  );
+  check(
+    route && fights.size >= 5 && v.hasKey && !g.vault && String(g.phase) === "cache",
+    tag + " a player crosses all three spans, battles the guards and reaches the scripture",
+  );
+  for (const [kind, limit] of Object.entries(spans)) {
+    const row = v.map.findIndex((s) => s.includes(kind)),
+      col = v.map[row].indexOf(kind);
+    v.count = limit - 1;
+    const closed = !v.floor(col * tile, row * tile);
+    v.count++;
+    v.x = col * tile;
+    v.z = row * tile;
+    g.phase = "vault";
+    g.round = 1;
+    g.vault = v;
+    check(
+      closed && v.floor(v.x, v.z) && !!reopen(bookmark(g), 2),
+      tag + " crossing " + kind + " becomes solid at step " + limit + " and stays open on reload",
+    );
+  }
+}
+const theater = readFileSync("src/quest/secret/scene.ts", "utf8");
+check(
+  theater.includes("serpentFraming") && theater.includes("boss.position.z -= serpentFraming"),
+  "a long neck gets room behind the combat point on short screens",
+);
+const portUI = screen.slice(screen.indexOf("function Device("), screen.indexOf("function SealPanel("));
+const portCSS = readFileSync("src/quest/secret/Crossing.css", "utf8");
+check(
+  !portUI.includes("sw-clue") && portUI.includes("sealLines.hint"),
+  "portrait hint is independent of the old sliding tile dock which moves controls outside the panel",
+);
+check(
+  /\[data-level="2"\][^\{]*\.sw-cue\s*\{[^}]*max-width/.test(portCSS),
+  "portrait directions reserve room for both the map and compass",
+);
+{
+  const p = portDeck();
+  const listener = playDuel(0, true, p),
+    mashing = playDuel(8, false, p);
+  check(
+    listener.level === 2 && listener.dragon === 0 && listener.cycle >= 2,
+    "a staff and the spoken commands can defeat the sea serpent",
+  );
+  check(mashing.dragon === 100, "even the strongest sword cannot ignore the water attacks");
+  const g = new Game(p, { hero: "girl", gear: () => 0 });
+  g.start();
+  for (let frame = 0; frame < 126; frame++) g.tick(1 / 60);
+  const v = g.harbor!;
+  check(
+    v.stage === 0 && inPort(g) && v.foe === undefined,
+    "the level two portal drops the player at the pier before any fight",
+  );
+  function inPort(g: Game) {
+    return g.phase === "vault" && !!g.harbor;
+  }
+  v.pending = v.destinations[0];
+  v.accept(g);
+  const c = v.waypoints[1];
+  check(c?.kind === "C" && v.path(c).length > 0, "the first learned word reveals a reachable treasure detour");
+  v.x = c.x;
+  v.z = c.z;
+  v.cooldown = 0;
+  const before = g.hp;
+  v.act(g);
+  v.act(g);
+  check(
+    c.done && g.hp === before + 1 && g.bonus === 1,
+    "optional treasure increases the heart limit once even under double taps",
+  );
+  v.count = 6;
+  v.asleep = 0.01;
+  g.tick(0.03);
+  check(
+    Math.hypot(v.x - v.start.x, v.z - v.start.z) > tile * 4 && v.floor(v.x, v.z) && v.stage === 6,
+    "wake up beside the working bell tower instead of walking back across two bridges",
+  );
+  g.vault = undefined;
+  g.phase = "door";
+  g.round = 3;
+  g.tries = 1;
+  g.delay = g.lock = 0;
+  const id = g.order[0];
+  g.choose((g.options.indexOf(g.clue.word) + 1) % 3);
+  const raw = bookmark(g),
+    saved = reopen(raw, 2);
+  const back = new Game(p, g.outfit);
+  saved?.resume(back);
+  for (let f = 0; f < 150; f++) back.tick(1 / 60);
+  check(
+    !!saved && !reopen(raw, 1) && back.tries === 0 && back.order.length === 8 && back.order[7] === id,
+    "closing on a forgiven eighth-lock error spends the try and retains the same eight cards",
+  );
+  back.choose((back.options.indexOf(back.clue.word) + 1) % 3);
+  check(
+    back.tries < 0 && bookmark(back) === null,
+    "the lake door cannot undo a final miss by quitting during the laugh",
+  );
+}
+const portArt = readFileSync("src/quest/secret/harborView.ts", "utf8");
+check(
+  portArt.includes('getObjectByName("Jaw_End")') &&
+    portArt.includes("drawbridge") &&
+    theater.includes("waterline"),
+  "the serpent emerges from the lake with a jaw-anchored jet and leaves a bridge to the door",
+);
+{
+  const address = "https://example.invalid/?secreto=1&level=2&verse=mateo&gear=3&hero=girl";
+  let next = address;
+  const previous = globalThis.location;
+  Object.assign(globalThis, { location: { href: address, reload() {}, replace(url: string) { next=url } } });
+  const g = new Game(portDeck(), { hero:"girl", gear:()=>3 });
+  g.phase="lost";
+  g.start();
+  Object.assign(globalThis,{ location: previous });
+  const params = new URL(next).searchParams;
+  check(params.get("level")==="1" && params.get("gear")==="3" && params.get("hero")==="girl",
+    "keyboard and touch replay after a failed lake door restart at level one with the same pilgrim");
+}
+check(!/TorusGeometry\(r,[^;]*gold, 0, 0, -pi/.test(portArt),"the quay inlay stays on the near stone bank, clear of the open channel");

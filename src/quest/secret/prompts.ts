@@ -35,3 +35,9 @@ const timing = {
 } as const;
 export const narration = new Map<string, readonly [number, number]>();
 for (const key of Object.keys(timing) as (keyof typeof timing)[]) narration.set(prompts[key], timing[key]);
+
+export const harborLines = {
+  mill:"molino", bells:"la campana", water:"agua", fountain:"la fuente",
+  turn:"gira", cross:"¡Cruza el puente!", rise:"¡Sube el agua!", snake:"Serpiente",
+  touch:"toca", listen:"¡Escucha!", lake:"lago", treasure:"El cofre de oro",
+} as const;

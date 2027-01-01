@@ -152,7 +152,7 @@ export class Vault {
   get instruction() {
     return this.level === 1 ? (this.want === "K" ? P.blue : P.red) : this.level === 2 ? P.lamp : P.one;
   }
-  get goal() {
+  get goal(): string {
     if (this.carrying) return this.instruction;
     if (!this.delivered) return this.close?.kind === "U" ? L.treasure : P.chest;
     if (this.hasKey) return L.door;
@@ -196,7 +196,7 @@ export class Vault {
       (this.foe?.kind === "F" || (this.foe?.kind === "G" && this.level >= 2 && this.life <= 2))
     );
   }
-  get request() {
+  get request(): string {
     if (this.foe) return this.armored || (this.enemyTime > 1.12 && !this.hit) ? this.defend : L.hit;
     if (this.target.length && this.picked?.kind === "U") return L.follow;
     if (!this.delivered && !this.carrying) return this.goal;
@@ -209,21 +209,22 @@ export class Vault {
     level: number,
     red = false,
     readonly flip = false,
+    layout?: string[],
   ) {
     this.level = level;
-    if (level === 2 || level === 3) this.seal = new Seal(level === 3, flip, red);
+    if (!layout && (level === 2 || level === 3)) this.seal = new Seal(level === 3, flip, red);
     this.want = red ? "R" : "K";
-    this.need = level === 1 ? 1 : 3;
-    this.map = plans[level - 1].map((s) => (flip ? [...s].reverse().join("") : s));
+    this.need = layout ? 10 : level === 1 ? 1 : 3;
+    this.map = (layout ?? plans[level - 1]).map((s) => (flip ? [...s].reverse().join("") : s));
     this.width = this.map[0].length;
     this.cells = this.width * this.map.length;
     this.map.forEach((row, j) =>
       [...row].forEach((kind, i) => {
-        if (kind !== "#" && kind !== ".")
+        if (!"#.=+~".includes(kind))
           this.marks.push({ kind, x: i * tile, z: j * tile, done: false, index: j * this.width + i });
       }),
     );
-    for (const [col, row, dx, dz, kind] of supplies[level - 1]) {
+    for (const [col, row, dx, dz, kind] of layout ? [] : supplies[level - 1]) {
       const x = (flip ? this.width - 1 - col : col) * tile + (flip ? -dx : dx);
       const z = row * tile + dz;
       this.marks.push({ x, z, kind, index: this.index(x, z), done: false });
@@ -461,8 +462,7 @@ export class Vault {
       m.x += (this.x - m.x) * step;
       m.z += (this.z - m.z) * step;
     }
-    if (!g.aiming && this.steer <= 0)
-      this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
+    if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
     if (d > 3.69 && m.kind !== "F") return;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
@@ -589,8 +589,7 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    const d =
-      (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
+    const d = (dt * (g.guard ? 1.92 : 3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a

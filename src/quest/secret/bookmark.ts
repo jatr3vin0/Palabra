@@ -4,6 +4,7 @@ import { BY_ID } from "../words";
 import { clash } from "../clash";
 import { kid, key } from "../players";
 import { boxZ, type Game } from "./game";
+import { Harbor } from "./port";
 import { galleryPictures, locks, withBlank, type Lesson } from "./lesson";
 import { scrolls } from "./scripture";
 import { Vault } from "./vault";
@@ -79,6 +80,13 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
+    chapter: g.level,
+    port: g.harbor && {
+      device: g.harbor.device,
+      pieces: g.harbor.pieces,
+      notes: g.harbor.notes,
+      sequence: g.harbor.sequence,
+    },
     state: fields(g, player),
     gems: [...g.gems],
     pattern: g.pattern,
@@ -114,31 +122,34 @@ function decode(ids: string[]) {
   return { word, choices };
 }
 const stages =
-  "hunt trail vault seal fetch riddle cache scroll arrive fight wake stagger challenge question retry finish flee gate door opening".split(
+  "hunt trail vault seal device fetch riddle cache scroll arrive fight wake stagger challenge question retry finish flee gate door opening".split(
     " ",
   );
-export function reopen(raw: string | null) {
+export function reopen(raw: string | null, chapter = 1) {
   if (!raw || raw.length > 16000) return;
   try {
     const b: ReturnType<typeof snapshot> = JSON.parse(raw),
       s = b.state,
       r = b.room;
     if (
+      (b.chapter ?? 1) !== chapter ||
+      (chapter === 2 && !!r !== !!b.port) ||
+      (s.phase === "device") !== !!b.port?.device ||
       !stages.includes(s.phase) ||
       !player.every((k) => Object.prototype.hasOwnProperty.call(s, k)) ||
       !Number.isInteger(s.round) ||
       s.round < 0 ||
       s.round >= boxZ.length ||
       s.tries < 0 ||
-      b.rounds.length !== boxZ.length + locks[0] ||
+      b.rounds.length !== boxZ.length + locks[chapter - 1] ||
       b.tasks.length !== 6 ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
-      b.order.some((i) => !Number.isInteger(i) || i < 0 || i >= locks[0]) ||
+      b.order.some((i) => !Number.isInteger(i) || i < 0 || i >= locks[chapter - 1]) ||
       (s.phase === "door" && !b.order.length) ||
       (s.phase === "challenge" && !b.challenge) ||
-      !!r !== ["vault", "fetch", "riddle", "seal"].includes(s.phase)
+      !!r !== ["vault", "fetch", "riddle", "seal", "device"].includes(s.phase)
     )
       return;
     const tasks = b.tasks.map(decode),
@@ -146,6 +157,7 @@ export function reopen(raw: string | null) {
     const reading = Object.values(scrolls).find((v) => v.blanks.includes(q.word.es));
     if (!reading) return;
     const lesson = {
+      level: chapter,
       tasks,
       rounds: b.rounds.map(decode),
       challenge: b.challenge ? decode(b.challenge) : undefined,
@@ -158,15 +170,39 @@ export function reopen(raw: string | null) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = new Vault(d.level, d.want === "R", d.flip);
-      if (v.marks.length !== r.done.length || !v.floor(d.x, d.z)) return;
+      const v = chapter === 2 ? new Harbor(d.flip) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
+      if (v instanceof Harbor) {
+        const a = b.port;
+        if (
+          !a ||
+          !Number.isInteger(v.count) ||
+          v.count < 0 ||
+          v.count > 10 ||
+          !Number.isInteger(a.notes) ||
+          a.notes < 0 ||
+          a.notes > 3 ||
+          a.sequence.length !== 3 ||
+          [0, 1, 2].some((i) => !a.sequence.includes(i)) ||
+          a.pieces.length !== 9 ||
+          !a.pieces.every((i) => [3, 5, 6, 9, 10, 12].includes(i)) ||
+          (a.device === "bells" && (v.stage !== 5 || a.notes >= 3)) ||
+          (a.device === "water" && v.stage !== 8) ||
+          (a.device && a.device !== "bells" && a.device !== "water")
+        )
+          return;
+        v.device = a.device;
+        v.notes = a.notes;
+        v.sequence = a.sequence;
+        v.pieces = a.pieces;
+      }
+      if (v.marks.length !== r.done.length || !v.floor(d.x, d.z)) return;
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
       if (r.foe !== undefined) v.foe = v.marks[r.foe];
       if (r.pending !== undefined) v.pending = v.marks[r.pending];
-      if ((s.phase === "fetch" || s.phase === "riddle") && !v.pending) return;
+      if ((s.phase === "device" || s.phase === "fetch" || s.phase === "riddle") && !v.pending) return;
       if (s.phase === "seal" && !v.seal) return;
       if (v.seal && r.seal !== undefined) {
         v.seal.from = v.seal.state = r.seal;
@@ -196,10 +232,19 @@ export function reopen(raw: string | null) {
   }
 }
 export function previewBookmark(params: URLSearchParams, hero: string) {
-  const id = key(["secret-v1", kid() ?? "", hero, params.get("gear"), params.get("verse")].join(":"));
+  const chapter = params.get("level") === "2" ? 2 : 1;
+  const id = key(
+    [
+      chapter === 2 ? "secret-v2" : "secret-v1",
+      kid() ?? "",
+      hero,
+      params.get("gear"),
+      params.get("verse"),
+    ].join(":"),
+  );
   let saved;
   try {
-    saved = reopen(localStorage.getItem(id));
+    saved = reopen(localStorage.getItem(id), chapter);
   } catch {
     /* storage disabled */
   }

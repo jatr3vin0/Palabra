@@ -7,6 +7,7 @@ import type { Outfit } from "./load";
 import { clamp, pi } from "./valley";
 
 import { directions, sealLines } from "./seal";
+import { Harbor } from "./port";
 import { Vault, entrances } from "./vault";
 import { at, camps, startZ, trials, springs, breadth, bridge } from "./path";
 
@@ -14,6 +15,7 @@ export type Phase =
   | "portal"
   | "pull"
   | "vault"
+  | "device"
   | "seal"
   | "fetch"
   | "riddle"
@@ -56,10 +58,21 @@ export class Game {
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
   }
+  get harbor() {
+    return this.vault instanceof Harbor ? this.vault : undefined;
+  }
+  get level() {
+    return this.pack.level ?? 1;
+  }
+  get lockCount() {
+    return locks[this.level - 1];
+  }
   get instruction() {
+    if (this.harbor && this.phase === "fetch" && ![1, 4, 7].includes(this.harbor.stage)) return L.listen;
     return this.phase === "challenge" ? L.listen : this.phase === "fetch" ? P.bring : P.quiz;
   }
   get task() {
+    if (this.harbor) return this.harbor.cargo(this.pack);
     return this.pack.tasks[2 * ((this.vault?.level ?? 1) - 1)];
   }
   lookBy(x: number, y: number) {
@@ -139,7 +152,27 @@ export class Game {
   }
   visited = 0;
   cleared = false;
+  beginDevice() {
+    this.next("device");
+    this.dx = this.dz = 0;
+    this.walk = false;
+    this.guard = false;
+    this.lock = 0.38;
+  }
+  endDevice() {
+    this.next("vault");
+  }
   leaveVault() {
+    if (this.harbor) {
+      this.vault = undefined;
+      this.round = 3;
+      this.x = this.tilt = this.look = this.scrollX = 0;
+      this.z = 2.6;
+      this.scrollZ = -0.25;
+      this.flash = 0.17;
+      this.next("cache", L.scroll);
+      return;
+    }
     this.vault = undefined;
     this.visited = this.round;
     this.x = this.look = this.tilt = 0;
@@ -294,12 +327,13 @@ export class Game {
   changed = 0;
   checkpoint?: () => void;
   readonly skills;
-  readonly order = Array.from({ length: locks[0] }, (_, i) => i);
+  readonly order: number[];
   readonly audio;
   constructor(
     readonly pack: Lesson,
     readonly outfit: Outfit,
   ) {
+    this.order = Array.from({ length: this.lockCount }, (_, i) => i);
     this.skills = perks(undefined, outfit.gear);
     this.audio = pack.audio;
     this.hp = this.skills.lives;
@@ -310,20 +344,13 @@ export class Game {
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
-    return [
-      "arrive",
-      "fight",
-      "stagger",
-      "challenge",
-      "question",
-      "retry",
-      "finish",
-      "flee",
-      "wake",
-    ].includes(this.phase);
+    return ["arrive", "fight", "stagger", "challenge", "question", "retry", "finish", "flee", "wake"].includes(
+      this.phase,
+    );
   }
   get clue() {
     if (this.phase === "challenge") return this.pack.challenge!;
+    if (this.puzzle && this.harbor) return this.harbor.board(this.pack);
     if (this.puzzle) return this.pack.tasks[2 * (this.vault!.level - 1) + Number(this.phase === "riddle")];
     return this.pack.rounds[this.phase === "door" ? this.order[0] + boxZ.length : this.round];
   }
@@ -343,7 +370,7 @@ export class Game {
     this.text = s;
     if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
-      this.audio.say(s, false, P.remember, this.pack.scripture.verse);
+      this.audio.say(s, false, this.level === 2 ? L.listen : P.remember, this.pack.scripture.verse);
     else this.audio.say(s, deep, next);
     if (
       !this.delay &&
@@ -357,6 +384,10 @@ export class Game {
     this.changed++;
   }
   repeat() {
+    if (!this.suspended && this.harbor?.device) {
+      this.harbor.replay(this);
+      return;
+    }
     if (this.suspended || !this.text || (this.listening && this.audio.busy)) return;
     if (this.seal && !this.seal.solved) {
       this.audio.say(this.text, false, this.task.word.es);
@@ -440,9 +471,14 @@ export class Game {
     } else if (this.phase === "scroll") {
       if (this.listening) return;
       this.next("arrive", L.warning);
-      this.audio.fx("flap", 1, -4, 0.32);
+      this.audio.fx(this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
       this.bx = 0;
       this.bz = -8;
+    } else if (this.phase === "lost" && this.level === 2) {
+      const url = new URL(location.href);
+      url.searchParams.set("level", "1");
+      url.searchParams.set("verse", "salmo");
+      location.replace(url.href);
     } else if (this.phase === "win" || this.phase === "lost") location.reload();
     else if (this.phase === "trail") this.advance();
     else this.strike();
@@ -522,6 +558,8 @@ export class Game {
     const v = this.vault;
     if (v && !v.foe) {
       const k = v.close?.kind;
+      if (this.harbor && k === this.harbor.objective)
+        return k === "D" ? "key" : "AQI".includes(k) ? "check" : "chest";
       if (k === "U" || k === "C") return "chest";
       if (k === "D" && v.hasKey) return "key";
       if (k && (v.carrying || v.delivered)) {
@@ -634,7 +672,10 @@ export class Game {
         this.recoil = 0.31;
         const riposte = this.counter > 0;
         this.counter = 0;
-        const damage = Math.min(this.dragon, (riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46);
+        const damage = Math.min(
+          this.dragon,
+          ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) * (this.level === 2 ? 0.86 : 1),
+        );
         this.dragon -= damage;
         this.signal("hit", Math.ceil(damage));
         this.audio.fx("punch", 0.96, -4);
@@ -773,7 +814,15 @@ export class Game {
     this.cycle++;
     this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
-    this.pattern = [...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]), "bomb", "rest"];
+    this.pattern =
+      this.level === 2
+        ? [
+            ...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]),
+            ...(this.cycle > 1 ? [this.cycle % 2 ? ("bite" as const) : ("tail" as const)] : []),
+            "bomb",
+            "rest",
+          ]
+        : [...mix<Attack>(["fire", this.cycle % 2 ? "tail" : "bite"]), "bomb", "rest"];
     this.telegraph();
   }
   private telegraph() {
@@ -781,7 +830,8 @@ export class Game {
     this.steered = false;
     this.openingHits = 0;
     this.beat = 0;
-    this.warn = this.attack === "bomb" ? 1.95 : 1.65;
+    this.warn =
+      this.level === 2 ? (this.attack === "bomb" ? 1.83 : 1.48) : this.attack === "bomb" ? 1.95 : 1.65;
     this.duration = this.attack === "rest" ? 3.87 : this.warn + 0.88;
     this.aimX = this.x;
     this.aimZ = this.z;
@@ -791,7 +841,17 @@ export class Game {
     }
     this.counter = 0;
     this.cue(commands[this.attack]);
-    this.audio.fx(this.attack === "fire" ? "fire" : this.attack === "bomb" ? "thunder" : "swoop", 0.53, -3);
+    this.audio.fx(
+      this.level === 2 && this.attack === "fire"
+        ? "wave"
+        : this.attack === "fire"
+          ? "fire"
+          : this.attack === "bomb"
+            ? "thunder"
+            : "swoop",
+      0.53,
+      -3,
+    );
   }
   private damage() {
     const d = Math.hypot(this.x - this.aimX, this.z - this.aimZ);
@@ -801,9 +861,19 @@ export class Game {
       (this.move === "jump" && this.attack === "tail") ||
       (this.move === "duck" && this.attack === "bite");
     const safe = this.attack === "bomb" ? d > 1.58 : this.attack === "fire" ? d > 1.18 : near > 4.74;
-    this.audio.fx(this.attack === "bomb" ? "boombig" : this.attack === "fire" ? "boom" : "swish", 1, -3);
+    this.audio.fx(
+      this.level === 2 && (this.attack === "bomb" || this.attack === "fire")
+        ? "wave"
+        : this.attack === "bomb"
+          ? "boombig"
+          : this.attack === "fire"
+            ? "boom"
+            : "swish",
+      1,
+      -3,
+    );
     if (this.attack === "bomb" || this.attack === "fire")
-      this.impact(this.aimX, this.aimZ, 0xff641a, false, 0.4);
+      this.impact(this.aimX, this.aimZ, this.level === 2 ? 0x63ffff : 0xff641a, false, 0.4);
     const protectedNow = this.consumeGuard();
     if (safe || avoid) {
       // The sword's automatic lunge is not a deliberately timed dodge.
@@ -1013,6 +1083,7 @@ export class Game {
       }
     }
     if (this.vault) {
+      if (this.phase === "device") return;
       if (this.seal) this.advanceSeal(dt);
       else if (!this.puzzle) this.vault.tick(this, dt);
       return;
@@ -1022,14 +1093,22 @@ export class Game {
       case "pull":
         this.z = 17 - 4.52 * this.portal ** 1.6;
         if (this.age > 1.54) {
+          if (this.level === 2) {
+            this.round = 1;
+            this.vault = new Harbor(Math.random() < 0.5);
+            this.next("vault", P.chest);
+            this.audio.fx("bird", 0.8);
+            this.audio.fx("wave", 0.57);
+            this.flash = 0.2;
+            break;
+          }
           this.z = startZ;
           this.flash = 0.38;
           this.next("hunt", L.break);
         }
         break;
       case "hunt":
-        if (this.delay <= 0 && this.age > 1.52 && this.text !== this.clue.word.es)
-          this.cue(this.clue.word.es);
+        if (this.delay <= 0 && this.age > 1.52 && this.text !== this.clue.word.es) this.cue(this.clue.word.es);
         break;
       case "arrive":
         this.z -= Math.min(dt * 2.21, Math.max(0, this.z + 3.82));
@@ -1042,8 +1121,7 @@ export class Game {
         break;
       case "fight": {
         this.bx += clamp(this.x - this.bx, -dt * 1.88, dt * 1.88);
-        const targetZ =
-          this.attack === "tail" || this.attack === "bite" ? Math.min(-5.21, this.z - 3.34) : -8;
+        const targetZ = this.attack === "tail" || this.attack === "bite" ? Math.min(-5.21, this.z - 3.34) : -8;
         this.bz += clamp(targetZ - this.bz, -dt * 2, dt * 2);
         const before = this.beat;
         this.beat += dt;

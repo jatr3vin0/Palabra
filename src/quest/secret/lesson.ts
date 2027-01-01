@@ -9,8 +9,9 @@ import { BY_ID, SPELLED, type Word } from "../words";
 
 import { directions, sealLines } from "./seal";
 import { guideUrl, takesByText } from "./guide";
+
 import { camps } from "./path";
-import { narration, promptUrl } from "./prompts";
+import { narration, harborLines, promptUrl } from "./prompts";
 import { chooseScroll, scrolls } from "./scripture";
 
 export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
@@ -22,8 +23,8 @@ export function mix<A>(items: A[]) {
   }
   return a;
 }
-export function grade(word: Word, hit: boolean) {
-  record(word.id, hit, false, 3, false, false, "picture");
+export function grade(word: Word, hit: boolean, assisted = false) {
+  record(word.id, hit, assisted, 3, false, false, "picture");
   flushMastery();
 }
 const takes: SoundName[] = [
@@ -158,7 +159,7 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure>) {
+export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure>, level = 1) {
   primeVoice();
   warmSounds();
   preload(takes);
@@ -171,6 +172,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
       rec,
       previewVerse,
+      level,
     );
   const boards = challenge ? [...rounds, ...tasks, challenge] : [...rounds, ...tasks];
   const targets = boards.map((r) => r.word.es);
@@ -178,18 +180,27 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
   await Promise.all([
     preparePics(tiles),
     audio.prepare(
-      [...Object.values(line), ...Object.values(sealLines), ...directions, ...targets, solution.es],
+      [
+        ...Object.values(line),
+        ...(level === 2
+          ? [...Object.values(harborLines), ...boards.flatMap((b) => b.choices.map((w) => w.es))]
+          : []),
+        ...Object.values(sealLines),
+        ...directions,
+        ...targets,
+        solution.es,
+      ],
       scripture,
     ),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
-  return { audio, rounds, tasks, scripture, solution, pictures, challenge, glass };
+  return { level, audio, rounds, tasks, scripture, solution, pictures, challenge, glass };
 }
 export type Lesson = Awaited<ReturnType<typeof lesson>>;
 
 // Draw once. Only real cards go into the engine. The live profile supplies
 // the active station and any words met earlier on other roads.
-export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null) {
+export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null, level = 1) {
   const bank = [...new Map(available.map((w) => [w.id, w])).values()];
   const known = (w: Word) => learned(cards(w.id));
   const passed = (w: Word) => cards(w.id).right > 0;
@@ -255,10 +266,10 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the door a test. Reintroduce those cards on the road or in a hall.
   const door = draw(
     learnedWords.filter((w) => !cards(w.id).refresh || practice.includes(w)),
-    locks[0],
+    locks[level - 1],
   );
-  while (door.length < locks[0]) {
-    const more = draw(practice, locks[0] - door.length, door);
+  while (door.length < locks[level - 1]) {
+    const more = draw(practice, locks[level - 1] - door.length, door);
     if (!more.length) throw Error("missing review pictures");
     door.push(...more);
   }
@@ -280,11 +291,9 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // word before the scripture. A first visit reviews a solved puzzle.
   const review = known(solution)
     ? undefined
-    : (draw(learnedWords, 1, door)[0] ??
-      draw(learnedWords, 1)[0] ??
-      draw(practice, 1, [solution, ...door])[0]);
+    : (draw(learnedWords, 1, door)[0] ?? draw(learnedWords, 1)[0] ?? draw(practice, 1, [solution, ...door])[0]);
   const challenge = review ? board(review, true) : undefined;
-  return { rounds, tasks, scripture, solution, pictures, challenge, glass: galleryPictures(tasks) };
+  return { level, rounds, tasks, scripture, solution, pictures, challenge, glass: galleryPictures(tasks) };
 }
 
 // The ray should recall the three delivered objects. A pair like fruta

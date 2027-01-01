@@ -3,7 +3,8 @@ import { breakable, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
 import { previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
-import { lesson, locks } from "./lesson";
+import { Harbor, bellWords, flow, landmark, isChest } from "./port";
+import { lesson } from "./lesson";
 import { load, type Outfit } from "./load";
 import { sceneFor } from "./scene";
 import { S, markSeen, rec } from "../store";
@@ -12,7 +13,7 @@ import { tierOf } from "../armor";
 import { picStyle } from "../pictos";
 import { mixer } from "../sound";
 import { recoverSound } from "./recover";
-import { prompts as P } from "./prompts";
+import { prompts as P, harborLines as H } from "./prompts";
 import { crossing as L } from "../spoken";
 import { fitGame, pointerSpace } from "./viewport";
 import "./Crossing.css";
@@ -23,7 +24,8 @@ const icons = {
   voice: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16",
   shield: "M12 2L3 6q0 12 9 16 9-4 9-16zM12 3v18M4 9h16",
   touch: "M5 10a6 6 0 1 1 11-1M9 15V7a1.6 1.6 0 0 1 3.2 0v5l1-1 6 2q2 1 1 4l-2 5H9l-5-6q-1-2 1-3l4 2",
-  flame: "M13 2c1 6-5 6-3 11-3-1-3-4-3-5C0 16 7 22 12 22s10-4 7-11c0 2-1 3-2 3 2-5-1-9-4-12ZM12 15q-5 6 0 7 5-1 0-7Z",
+  flame:
+    "M13 2c1 6-5 6-3 11-3-1-3-4-3-5C0 16 7 22 12 22s10-4 7-11c0 2-1 3-2 3 2-5-1-9-4-12ZM12 15q-5 6 0 7 5-1 0-7Z",
   blade: "M4 20l6-6M6 10l8 8M8 12L16 4l6-2-2 6-8 8M5 22l-3-3",
   walk: "M4 10l8-6 8 6v3l-8-5-8 5zm0 8 8-6 8 6v3l-8-5-8 5z",
   jump: "M4 12l8-8 8 8M12 4v16",
@@ -90,6 +92,12 @@ export function setup(
     if (k === "Enter" && document.activeElement instanceof HTMLButtonElement) return;
     if (k === "Space" || k.startsWith("Arrow")) e.preventDefault();
     if (e.repeat) return;
+    if (g.harbor?.device && k !== "Escape" && k !== "KeyP") {
+      if (k === "KeyH") g.harbor.operate(g, "hint");
+      if (k === "KeyR") g.harbor.operate(g, "replay");
+      if (/^Digit[1-9]$/.test(k)) g.harbor.operate(g, Number(k[5]) - 1);
+      return;
+    }
     if (g.seal && k !== "Escape" && k !== "KeyP") {
       if (e.target instanceof HTMLButtonElement && (k === "Space" || k === "Enter")) {
         if (k === "Space") e.target.click();
@@ -101,9 +109,7 @@ export function setup(
         e.preventDefault();
         g.operate("reset");
       }
-      const d = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft", "KeyW", "KeyD", "KeyS", "KeyA"].indexOf(
-        k,
-      );
+      const d = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft", "KeyW", "KeyD", "KeyS", "KeyA"].indexOf(k);
       if (d >= 0 && g.seal.kind === "slide") g.operate(d % 4);
       if (g.seal.kind === "glass" && /^Digit[1-5]$/.test(k)) g.operate(Number(k.slice(-1)) - 1);
       return;
@@ -231,7 +237,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
         >
           {plan.map((row, j) =>
             [...row].map((k, i) =>
-              k === "#" ? null : (
+              k === "#" || (v instanceof Harbor && !v.floor(i * tile, j * tile)) ? null : (
                 <rect
                   x={i}
                   y={j}
@@ -248,6 +254,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             const x = m.x / tile + 0.5,
               z = m.z / tile + 0.5,
               k = m.kind;
+            if (v instanceof Harbor && !v.highlight(k) && !"HVCF".includes(k)) return null;
             if (m.done || "BGMS".includes(k)) return null;
             if ((k === "C" || breakable(m)) && !v.found.has(m.index)) return null;
             const c =
@@ -273,7 +280,9 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   ) : (
                     <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />
                   ))}
-                {breakable(m) ? (
+                {v instanceof Harbor && v.highlight(k) && k !== "D" ? (
+                  <path d="M0 -.7L.65 0L0 .7L-.65 0Z" fill="#ffe071" stroke="#5e3010" strokeWidth=".13" />
+                ) : breakable(m) ? (
                   <path
                     transform="scale(.72)"
                     d="M0 .48C-1 -.12 -.35 -.73 0 -.32C.35 -.73 1 -.12 0 .48Z"
@@ -289,12 +298,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                     strokeWidth=".17"
                   />
                 ) : k === "R" || k === "K" ? (
-                  <path
-                    d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28"
-                    stroke={c}
-                    fill="#111d33"
-                    strokeWidth=".165"
-                  />
+                  <path d="M0 .02a.28 .28 0 1 0 -.01 0V.55h.28" stroke={c} fill="#111d33" strokeWidth=".165" />
                 ) : k === "U" ? (
                   <path
                     d="M-.48 .39V-.17Q-.48 -.43 -.23 -.43H.23Q.48 -.43 .48 -.17V.39ZM-.48 0H.48M0 -.12V.22"
@@ -341,20 +345,22 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
       </button>
       {wide && (
         <div className="sw-places">
-          {v.destinations.map((item) => {
+          {(v instanceof Harbor ? v.waypoints : v.destinations).map((item) => {
             const k = item.kind;
             const name =
-              k === "K"
-                ? L.keyBlue
-                : k === "R"
-                  ? L.keyRed
-                  : k === "U"
-                    ? L.treasure
-                    : k === "D"
-                      ? L.door
-                      : k === "T"
-                        ? "Lámpara " + (v.marks.filter((m) => m.kind === "T").indexOf(item) + 1)
-                        : k;
+              v instanceof Harbor
+                ? landmark(k)
+                : k === "K"
+                  ? L.keyBlue
+                  : k === "R"
+                    ? L.keyRed
+                    : k === "U"
+                      ? L.treasure
+                      : k === "D"
+                        ? L.door
+                        : k === "T"
+                          ? "Lámpara " + (v.marks.filter((m) => m.kind === "T").indexOf(item) + 1)
+                          : k;
             return (
               <button
                 className="sw-round"
@@ -366,14 +372,26 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   toggle();
                 }}
               >
-                {k === "T" ? (
+                {v instanceof Harbor && k === "C" ? (
+                  <Icon name="chest" />
+                ) : k === "T" ? (
                   <svg viewBox="-1 -1 2 2" aria-hidden="true">
                     <Lamp mark={v.lampMark(item)} />
                   </svg>
                 ) : "123".includes(k) ? (
                   k
                 ) : (
-                  <Icon name={k === "U" ? "chest" : k === "D" ? "exit" : "key"} />
+                  <Icon
+                    name={
+                      k === "U" || (v instanceof Harbor && isChest(k))
+                        ? "chest"
+                        : k === "D"
+                          ? "exit"
+                          : v instanceof Harbor
+                            ? "walk"
+                            : "key"
+                    }
+                  />
                 )}
               </button>
             );
@@ -386,6 +404,108 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
     </div>
   );
 }
+function Device({ g, pause }: { g: Game; pause: () => void }) {
+  const v = g.harbor!,
+    bells = v.device === "bells",
+    words = bellWords(g.pack),
+    streams = flow(v.pieces);
+  return (
+    <section className="sw-device" data-device={v.device}>
+      <button className="sw-round sw-pause" aria-label={L.pause} onClick={pause}>
+        <Icon name="pause" />
+      </button>
+      <div className="sw-instruction">
+        <button className="sw-chime" onClick={() => v.operate(g, "replay")}>
+          <Icon name="voice" />
+          {bells ? L.listen : H.turn + " · " + H.water}
+        </button>
+        {bells && (
+          <div className="sw-score">
+            {v.sequence.map((n, i) => (
+              <span key={i} data-state={i < v.notes ? "yes" : i === v.notes ? "now" : "later"}>
+                {i < v.notes && <Icon name="check" />}
+                {words[n].es}
+              </span>
+            ))}
+          </div>
+        )}
+        {!bells && (
+          <svg viewBox="0 0 108 32" className="sw-spring" fill="none" stroke="#59faff" strokeWidth="3">
+            <path d="M15 2Q-3 27 15 29Q33 27 15 2ZM34 17h32l-7-7m7 7-7 7M76 17q10 23 28 0Zm14-3Q80-3 76 9m14 5q10-17 14-5M90 3v11" />
+          </svg>
+        )}
+        <button
+          className="sw-chime sw-lake-help"
+          data-hint={v.hinted >= 0 || undefined}
+          onClick={() => v.operate(g, "hint")}
+        >
+          <Icon name="bulb" />
+          {sealLines.hint}
+        </button>
+      </div>
+      {bells ? (
+        <div className="sw-bells">
+          {words.map((w, i) => (
+            <button
+              key={w.id}
+              data-hint={v.hinted === i || undefined}
+              data-rung={v.sequence.slice(0, v.notes).includes(i) || undefined}
+              aria-label={w.es}
+              disabled={g.listening || v.sequence.slice(0, v.notes).includes(i)}
+              onClick={() => v.operate(g, i)}
+            >
+              <svg viewBox="0 0 100 136">
+                <defs>
+                  <linearGradient id={"bronze" + i}>
+                    <stop stopColor="#713914" />
+                    <stop offset=".25" stopColor="#ffcb60" />
+                    <stop offset=".4" stopColor="#fff4bd" />
+                    <stop offset=".65" stopColor="#e19a30" />
+                    <stop offset=".84" stopColor="#99410c" />
+                    <stop offset="1" stopColor="#ffcf74" />
+                  </linearGradient>
+                </defs>
+                <g fill={"url(#bronze" + i + ")"} stroke="#652f15" strokeWidth="2">
+                  <circle cx="50" cy="116" r="13" />
+                  <circle cx="50" cy="15" r="10" fill="none" stroke="#ffce68" strokeWidth="6" />
+                  <path d="M5 106 Q14 98 15 80L17 50 A33 33 0 0 1 83 50L85 80Q86 98 95 106Z" />
+                  <rect x="3" y="104" width="94" height="11" rx="4" />
+                  <circle cx="50" cy="62" r="34" fill="#fff4c9" strokeWidth="4" />
+                </g>
+              </svg>
+              <i style={{ backgroundImage: String(picStyle(w.emoji, 96).backgroundImage) }} />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="sw-channels">
+          {v.pieces.map((bits, i) => {
+            const d = ["M30 30V-1", "M30 30H61", "M30 30V61", "M30 30H-1"]
+              .filter((_, j) => bits & (1 << j))
+              .join("");
+            return (
+              <button
+                aria-label={H.turn + " " + (i + 1)}
+                data-wet={streams.wet.has(i) || undefined}
+                key={i}
+                data-hint={v.hinted === i || undefined}
+                onClick={() => v.operate(g, i)}
+              >
+                <svg viewBox="0 0 60 60" strokeLinecap="round">
+                  <path d={d} stroke="#cc8e41" strokeWidth="23" />
+                  <path d={d} stroke="#091428" strokeWidth="18" />
+                  <path d={d} stroke="currentColor" strokeWidth="13" />
+                  <circle cx="30" cy="30" r="3" fill="#fff" opacity=".42" />
+                </svg>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function SealPanel({ g, pause }: { g: Game; pause: () => void }) {
   const seal = g.seal!;
   const touch = useRef<{ id: number; x: number; y: number } | undefined>(undefined);
@@ -542,6 +662,7 @@ export default function Crossing() {
     void Promise.resolve()
       .then(async () => {
         if (!active) return;
+        const level = params.get("level") === "2" ? 2 : 1;
         const boy = params.get("hero"),
           tier = params.get("gear");
         const outfit: Outfit = {
@@ -550,10 +671,14 @@ export default function Crossing() {
         };
         const session = previewBookmark(params, outfit.hero);
         const [art, pack] = await Promise.all([
-          load(outfit, (p) => {
-            if (active) report(p * 0.86);
-          }),
-          lesson(params.get("verse"), session.saved?.lesson),
+          load(
+            outfit,
+            (p) => {
+              if (active) report(p * 0.86);
+            },
+            level,
+          ),
+          lesson(params.get("verse") ?? (level === 2 ? "mateo" : null), session.saved?.lesson, level),
         ]);
         if (!active) return;
         const game = new Game(pack, outfit);
@@ -609,7 +734,7 @@ export default function Crossing() {
       />
     ) : null;
   function start(e: PointerEvent, kind = "field") {
-    if (!g || g.suspended || g.puzzle || g.seal) return;
+    if (!g || g.suspended || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -642,7 +767,7 @@ export default function Crossing() {
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || g.suspended || g.seal) return;
+    if (!a || !g || g.suspended || g.seal || g.harbor?.device) return;
     const px = a.space.x(e.clientX),
       py = a.space.y(e.clientY);
     const x = px - a.x,
@@ -736,6 +861,7 @@ export default function Crossing() {
     <main
       ref={stage}
       className="sw"
+      data-level={g?.level}
       data-phase={p}
       data-hearing={g?.listening || undefined}
       onContextMenu={(e) => e.preventDefault()}
@@ -776,7 +902,7 @@ export default function Crossing() {
                   {resume.current.state.unlocked > 0 && (
                     <>
                       <Icon name="key" />
-                      {resume.current.state.unlocked}/{locks[0]}
+                      {resume.current.state.unlocked}/{g.lockCount}
                     </>
                   )}
                 </button>
@@ -803,6 +929,16 @@ export default function Crossing() {
               </div>
             </div>
           )}
+          {g.harbor?.device && (
+            <Device
+              g={g}
+              pause={() => {
+                cancelTouches();
+                g.pause(true);
+                update();
+              }}
+            />
+          )}
           {g.seal && (
             <SealPanel
               g={g}
@@ -813,7 +949,7 @@ export default function Crossing() {
               }}
             />
           )}
-          {p !== "seal" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
+          {p !== "seal" && p !== "device" && p !== "portal" && p !== "win" && p !== "lost" && p !== "pull" && (
             <>
               {g.vault && !modal && (
                 <DungeonMap v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />
@@ -877,8 +1013,7 @@ export default function Crossing() {
                     <i
                       style={{
                         width:
-                          (g.vault.foe ? g.vault.life / g.vault.max : g.vault.count / g.vault.need) * 100 +
-                          "%",
+                          (g.vault.foe ? g.vault.life / g.vault.max : g.vault.count / g.vault.need) * 100 + "%",
                         background: g.vault.foe ? undefined : "#4ee7ee",
                       }}
                     />
@@ -965,7 +1100,9 @@ export default function Crossing() {
                     <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
                   ) : (
                     (p === "fight" || p === "trail" || p === "vault") && (
-                      <Icon name={prompt === "shield" && g.text === L.block && g.defending ? "check" : prompt} />
+                      <Icon
+                        name={prompt === "shield" && g.text === L.block && g.defending ? "check" : prompt}
+                      />
                     )
                   )}
                   {p === "flee" ? L.back + "… " + L.soon : g.text}
@@ -1016,6 +1153,20 @@ export default function Crossing() {
                         </button>
                       ))}
                     </div>
+                  )}
+                  {g.harbor && !g.harbor.foe && !g.harbor.close && !mapOpen && (
+                    <button
+                      className="sw-round sw-compass"
+                      aria-label={L.follow}
+                      onClick={() => {
+                        const v = g.harbor;
+                        if (v?.destinations.length && !v.reveal) v.travel(v.destinations[0]);
+                      }}
+                    >
+                      <span id="sw-compass">
+                        <Icon name="jump" />
+                      </span>
+                    </button>
                   )}
                   {p === "trail" && (
                     <button
@@ -1074,8 +1225,7 @@ export default function Crossing() {
                       </button>
                       <button
                         className={
-                          "sw-round sw-skip" +
-                          (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
+                          "sw-round sw-skip" + (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
                         }
                         aria-label={
                           p !== "fight" || prompt === "jump" ? L.jump : prompt === "duck" ? L.duck : L.run
@@ -1109,9 +1259,7 @@ export default function Crossing() {
             </>
           )}
           {modal && (
-            <section
-              className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}
-            >
+            <section className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}>
               {g.puzzle ? (
                 <>
                   <div className="sw-task-title">
@@ -1126,7 +1274,7 @@ export default function Crossing() {
               ) : p === "door" ? (
                 <>
                   <div className="sw-count">
-                    {Array.from({ length: locks[0] }, (_, i) => (
+                    {Array.from({ length: g.lockCount }, (_, i) => (
                       <i key={i} className={i < g.unlocked ? "lit" : ""} />
                     ))}
                     <span>
@@ -1227,6 +1375,16 @@ export default function Crossing() {
                   <Icon name={g.paused ? "play" : "again"} />
                   {g.paused ? L.go : L.again}
                 </button>
+                {p === "win" && g.level === 1 && (
+                  <button
+                    className="sw-round"
+                    aria-label={L.go + " 2"}
+                    onClick={() => urlPick({ level: "2", verse: "mateo" })}
+                  >
+                    II
+                    <Icon name="play" />
+                  </button>
+                )}
               </div>
             </section>
           )}

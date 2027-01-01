@@ -198,3 +198,9 @@ B349	secret-grip	The resting weapon overlapped the heart and obscured small foes
 B350	secret-build	The delivery check rejected the complete adventure yet accepted a build that omitted it entirely	web-address	Require both adventure bundles and every referenced model, recording and texture and reject extra files
 B351	secret-arches	A stone pillar hid part of the goblin or the bat when the player approached around a corner	secret-crossing H05	Give the body and wings room behind the arch on both layouts of the stone halls
 B352	secret-return	The first gate lifted to reveal a solid wall while the guide announced an open road	secret-crossing H05 H06	Show the return portal behind all three gates only after the key and any seal
+B353	secret-bell	The fixed picture size spilled over a bell on small screens	secret-crossing H05	Scale the picture to the bell face and inspect all three bells at 320px
+B354	secret-directions	The first walk frame replaced the port introduction and the compass covered part of the prompt	secret-crossing H05	Keep the spoken introduction intact and reserve room next to the map
+B355	secret-lake	The long serpent reached beyond the top of the screen and appeared to hover over dry ground	secret-crossing H05	Separate the water channel from the bridge, place the body in water and attach the stream to its jaw
+B356	secret-dock	The old sliding puzzle layout moved the new hint outside the portrait screen	secret-crossing H05	Keep the port controls separate from the sliding seal and play both puzzles upright
+B357	secret-retry	Pressing a key at a lost door restarted the lake instead of level one	secret-crossing	Use the same retry for keys and touch and keep hero and gear
+B358	secret-bank	The gold paving inlay extended across the open water	secret-crossing H05	Draw the semicircle on the stone side of the canal

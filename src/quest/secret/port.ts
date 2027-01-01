@@ -1,0 +1,385 @@
+import { Vault, tile } from "./vault";
+import type { Game } from "./game";
+import { crossing as L } from "../spoken";
+import { prompts as P, harborLines as H } from "./prompts";
+import { grade, mix, type Lesson } from "./lesson";
+import { clash } from "../clash";
+
+// Map coordinates are shared by walking, the map, art and route finding.
+// A single lake joins the quays. Missing spans become solid in sequence.
+export const itinerary = "UWANRQLPIOD";
+export const spans: Record<string, number> = { "=": 3, "+": 6, "~": 9 };
+export const isChest = (k: string) => "UNLWRPO".includes(k);
+export const landmark = (k: string) =>
+  k === "A"
+    ? H.mill
+    : k === "Q"
+      ? H.bells
+      : k === "I"
+        ? H.fountain
+        : k === "D"
+          ? L.door
+          : k === "O"
+            ? P.seek
+            : k === "C"
+              ? H.treasure
+              : L.treasure;
+export function portPlan() {
+  const grid = Array.from({ length: 21 }, () => Array<string>(21).fill("#"));
+  const line = (a: number, b: number, c: number, d: number) => {
+    const n = Math.max(Math.abs(a - c), Math.abs(b - d));
+    for (let i = 0; i <= n; i++) grid[b + Math.sign(d - b) * i][a + Math.sign(c - a) * i] = ".";
+  };
+  const box = (a: number, b: number, c: number, d: number) => {
+    for (let y = b; y <= d; y++) line(a, y, c, y);
+  };
+  // A projecting pier, the market loop and a quiet cove off the bakery.
+  line(10, 19, 10, 17);
+  box(9, 16, 11, 17);
+  line(10, 16, 5, 16);
+  line(5, 16, 5, 14);
+  line(5, 14, 14, 14);
+  line(7, 16, 7, 14);
+  line(5, 15, 2, 15);
+  line(2, 15, 2, 17);
+  line(11, 16, 15, 16);
+  line(13, 16, 13, 14);
+  box(14, 14, 15, 16);
+  line(15, 15, 18, 15);
+  line(18, 15, 18, 17);
+  // A canal and a loop around the bell tower.
+  line(14, 13, 14, 10);
+  box(13, 9, 15, 10);
+  line(14, 9, 14, 7);
+  line(14, 7, 10, 7);
+  line(10, 7, 10, 10);
+  line(10, 10, 13, 10);
+  line(12, 7, 12, 5);
+  line(12, 5, 15, 5);
+  line(15, 5, 15, 7);
+  line(15, 9, 18, 9);
+  line(18, 9, 18, 6);
+  line(18, 6, 17, 6);
+  // Aqueduct, fountain garden, stair to the lake.
+  line(9, 9, 6, 9);
+  box(3, 8, 6, 10);
+  line(4, 10, 4, 12);
+  line(4, 12, 1, 12);
+  line(3, 8, 3, 5);
+  line(3, 5, 7, 5);
+  line(7, 5, 7, 7);
+  line(7, 7, 5, 7);
+  line(5, 7, 5, 8);
+  line(3, 6, 1, 6);
+  line(1, 6, 1, 4);
+  line(4, 4, 4, 2);
+  line(4, 2, 10, 2);
+  box(9, 1, 11, 2);
+  const marks: Record<string, number[][]> = {
+    S: [[10, 19]],
+    U: [[10, 16]],
+    W: [[5, 14]],
+    A: [[14, 14]],
+    N: [[14, 9]],
+    R: [[12, 5]],
+    Q: [[10, 9]],
+    L: [[4, 9]],
+    P: [[7, 5]],
+    I: [[4, 5]],
+    O: [[6, 2]],
+    D: [[10, 1]],
+    "=": [
+      [14, 13],
+      [14, 12],
+      [14, 11],
+    ],
+    "+": [
+      [7, 9],
+      [8, 9],
+      [9, 9],
+    ],
+    "~": [
+      [4, 4],
+      [4, 3],
+    ],
+    G: [
+      [7, 16],
+      [12, 14],
+      [15, 6],
+      [3, 7],
+      [9, 2],
+    ],
+    B: [
+      [5, 15],
+      [11, 7],
+      [18, 8],
+      [2, 12],
+      [5, 6],
+    ],
+    M: [
+      [14, 10],
+      [3, 10],
+      [14, 7],
+      [7, 6],
+    ],
+    F: [
+      [10, 14],
+      [10, 8],
+      [3, 5],
+    ],
+    C: [
+      [2, 17],
+      [18, 17],
+      [17, 6],
+      [1, 12],
+      [1, 4],
+    ],
+    H: [
+      [11, 17],
+      [15, 10],
+      [15, 5],
+      [6, 10],
+    ],
+    V: [
+      [9, 17],
+      [15, 16],
+      [13, 9],
+      [3, 8],
+      [11, 2],
+    ],
+  };
+  for (const [k, coords] of Object.entries(marks)) for (const [x, z] of coords) grid[z][x] = k;
+  return grid.map((row) => row.join(""));
+}
+
+// Ports are N E S W bits. Follow only pieces connected at BOTH ends.
+const bits = [1, 2, 4, 8],
+  dx = [0, 1, 0, -1],
+  dy = [-1, 0, 1, 0];
+export const turnPipe = (p: number) => ((p << 1) & 15) | (p >> 3);
+// The inlet is on the left of the first piece. The outlet drains out of
+// the last piece on the right. Decorative dead ends need no adjustment.
+export const layouts = [
+  [10, 12, 6, 6, 9, 5, 3, 10, 10],
+  [12, 6, 12, 3, 9, 5, 6, 12, 3],
+];
+export function flow(tiles: number[]) {
+  const wet = new Set<number>();
+  if (tiles[0] & 8) wet.add(0);
+  for (const i of wet)
+    for (let d = 0; d < 4; d++) {
+      const x = (i % 3) + dx[d],
+        y = Math.floor(i / 3) + dy[d],
+        j = x + 3 * y;
+      if (x >= 0 && x < 3 && y >= 0 && y < 3 && tiles[i] & bits[d] && tiles[j] & bits[(d + 2) % 4]) wet.add(j);
+    }
+  return { wet, full: wet.has(8) && !!(tiles[8] & 2) };
+}
+export function bellWords(p: Lesson) {
+  const first = p.rounds[0];
+  const picks = [first.word];
+  for (const w of [p.tasks[0].word, p.rounds[1].word, p.tasks[1].word, p.tasks[2].word, p.tasks[3].word]) {
+    if (picks.every((a) => a.id !== w.id && !clash(a, w))) picks.push(w);
+    if (picks.length === 3) return picks;
+  }
+  return first.choices;
+}
+
+export class Harbor extends Vault {
+  device: "bells" | "water" | null = null;
+  sequence = mix([0, 1, 2]);
+  notes = 0;
+  hinted = -1;
+  pieces: number[];
+  reveal = 0;
+  change = 0;
+  constructor(flip = false) {
+    super(1, false, flip, portPlan());
+    this.pieces = layouts[+flip].map((m, i) => {
+      for (let t = 0; t < 1 + (i % 3); t++) m = turnPipe(m);
+      return m;
+    });
+  }
+  get stage() {
+    return this.count;
+  }
+  // A correct word at a district entrance reveals the nearest hidden cove.
+  get secrets() {
+    return this.marks.filter((m) => m.kind === "C" && !m.done && this.found.has(m.index));
+  }
+  get waypoints() {
+    const options = this.secrets
+      .filter((m) => this.path(m).length)
+      .sort((a, b) => this.path(a).length - this.path(b).length);
+    return [...this.destinations, ...options.slice(0, 1)];
+  }
+  get hasKey() {
+    return this.stage >= 10;
+  }
+  get doorReady() {
+    return this.hasKey && Math.hypot(this.exit.x - this.x, this.exit.z - this.z) < 2.87;
+  }
+  get returnPortalScale() {
+    return 0;
+  }
+  get objective() {
+    return itinerary[this.stage] ?? "D";
+  }
+  get goal() {
+    return this.close ? this.requestHere : landmark(this.objective);
+  }
+  private get requestHere() {
+    const k = this.close?.kind;
+    return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : landmark(this.objective);
+  }
+  get request() {
+    if (this.foe) return super.request;
+    if (this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
+    if (this.close) return this.requestHere;
+    if (this.target.length) return this.stage === 3 ? H.cross : L.follow;
+    return landmark(this.objective);
+  }
+  highlight(k: string) {
+    return k === this.objective;
+  }
+  floor(x: number, z: number) {
+    if (!super.floor(x, z)) return false;
+    const k = this.map[Math.round(z / tile)][Math.round(x / tile)];
+    return this.stage >= (spans[k] ?? 0);
+  }
+  get close() {
+    const goal = this.marks.find((m) => m.kind === this.objective);
+    if (goal && !goal.done && Math.hypot(goal.x - this.x, goal.z - this.z) < 3.18 && this.visible(goal))
+      return goal;
+    const item = super.close;
+    return item && "HVC".includes(item.kind) ? item : undefined;
+  }
+  get indexInPack() {
+    return [0, 4, 5, 1, 6, 7, 2, 8, 9, 3][this.stage] ?? 3;
+  }
+  board(p: Lesson) {
+    return this.indexInPack < 4 ? p.rounds[this.indexInPack] : p.tasks[this.indexInPack - 4];
+  }
+  cargo(p: Lesson) {
+    return p.tasks[Math.min(2, Math.floor(this.stage / 3)) * 2];
+  }
+  act(g: Game) {
+    const m = this.close;
+    if (this.foe || !m || m.kind !== this.objective || m.kind === "D") return super.act(g);
+    if (this.cooldown > 0 || this.reveal) return;
+    this.target = [];
+    this.picked = undefined;
+    this.pending = m;
+    g.ask(isChest(m.kind) ? "fetch" : "riddle");
+  }
+  accept(g: Game) {
+    if (this.stage === 5 || this.stage === 8) {
+      this.device = this.stage === 5 ? "bells" : "water";
+      this.hinted = -1;
+      g.beginDevice();
+      this.replay(g);
+    } else this.completeStep(g);
+  }
+  private completeStep(g: Game) {
+    const m = this.pending!;
+    m.done = true;
+    this.pending = undefined;
+    this.count++;
+    if ([1, 4, 7].includes(this.stage)) {
+      const cove = this.marks
+        .filter((m) => m.kind === "C" && !m.done && !this.found.has(m.index) && this.path(m).length)
+        .sort((a, b) => this.path(a).length - this.path(b).length)[0];
+      if (cove) this.found.add(cove.index);
+    }
+    this.change = this.clock;
+    this.carrying = [2, 5, 8].includes(this.stage);
+    this.delivered = this.earned = this.hasKey;
+    this.cooldown = 0.56;
+    g.burst = { x: m.x, y: 1.4, z: m.z, color: 0xffc956, wood: isChest(m.kind) };
+    const reveal = [3, 6, 9].includes(this.stage);
+    if (reveal) {
+      this.reveal = 2.48;
+      this.cooldown = this.reveal;
+      g.audio.fx("gate", 0.78, -3);
+      g.audio.fx(this.stage === 9 ? "wave" : "bell", 0.72, 2, 0.48);
+    } else g.audio.fx("sparkle");
+    g.cue(reveal ? (this.stage === 9 ? H.rise : L.victory) : this.hasKey ? P.earned : L.nice);
+    g.changed++;
+  }
+  replay(g: Game) {
+    if (this.device === "bells") {
+      const notes = bellWords(g.pack);
+      g.audio.say(L.listen, false, ...this.sequence.slice(this.notes).map((i) => notes[i].es));
+    } else g.audio.say(H.turn, false, H.water);
+    g.listening = !!g.audio.busy;
+    g.changed++;
+  }
+  get nextTurn() {
+    const goal = layouts[+this.flip];
+    const path = this.flip ? [0, 3, 4, 1, 2, 5, 8] : [0, 1, 4, 3, 6, 7, 8];
+    return path.find((i) => this.pieces[i] !== goal[i]) ?? -1;
+  }
+  operate(g: Game, n: number | "hint" | "replay") {
+    if (!this.device || g.suspended || g.age < 0.3 || g.lock > 0) return;
+    const bell = this.device === "bells";
+    if (n === "replay") {
+      this.replay(g);
+      return;
+    }
+    if (n === "hint") {
+      this.hinted = bell ? this.sequence[this.notes] : this.nextTurn;
+      g.audio.say("pista", false, bell ? bellWords(g.pack)[this.hinted].es : H.turn);
+      g.listening = !!g.audio.busy;
+      g.changed++;
+      return;
+    }
+    if (!Number.isInteger(n) || n < 0 || n >= (bell ? 3 : 9) || (bell && g.audio.busy)) return;
+    const assisted = this.hinted >= 0;
+    this.hinted = -1;
+    g.changed++;
+    if (bell) {
+      const word = bellWords(g.pack)[this.sequence[this.notes]],
+        ok = n === this.sequence[this.notes];
+      grade(word, ok, ok && assisted);
+      if (ok) this.notes++;
+      g.lock = ok ? 0.4 : 1.2;
+      g.audio.fx(ok ? "bell" : "wrong", 0.9, n * 3 - 2);
+      if (!ok) {
+        g.audio.say(word.es);
+        g.listening = !!g.audio.busy;
+      }
+      if (this.notes < 3) return;
+    } else {
+      this.pieces[n] = turnPipe(this.pieces[n]);
+      g.audio.fx("creak", 0.68, 3);
+      if (!flow(this.pieces).full) return;
+    }
+    this.device = null;
+    g.endDevice();
+    this.completeStep(g);
+  }
+  tick(g: Game, dt: number) {
+    if (this.reveal > 0) {
+      this.reveal = Math.max(0, this.reveal - dt);
+      if (!this.reveal) {
+        this.cooldown = 0;
+        g.cue(this.goal);
+        g.changed++;
+      }
+      return;
+    }
+    const waking = this.asleep > 0;
+    super.tick(g, dt);
+    // Restart beside the last working landmark, with the same solved switches.
+    if (waking && this.asleep <= 0 && this.stage >= 3) {
+      const landing = this.marks.find((m) => m.kind === (this.stage >= 9 ? "I" : this.stage >= 6 ? "Q" : "A"))!;
+      const west = landing.kind === "Q",
+        sign = this.flip ? -1 : 1;
+      this.x = landing.x - (west ? sign * 1.84 : 0);
+      this.z = landing.z - (west ? 0 : 1.84);
+      this.yaw = west ? (sign * Math.PI) / 2 : 0;
+      this.target = [];
+      this.picked = undefined;
+    }
+  }
+}

@@ -9,6 +9,7 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
+import serpent from "../../../src-art/secret/ready/villains/sea-serpent.glb?url";
 import wyvern from "../../../src-art/secret/ready/villains/wyvern.glb?url";
 import scroll from "../../../src-art/secret/ready/places/rolled-scroll.glb?url";
 import oak from "../../../src-art/secret/ready/places/twisted-dead-oak.glb?url";
@@ -16,7 +17,7 @@ import { type Gear } from "../store";
 import { wear, METAL, PART } from "../../../scripts/secret/wear.js";
 
 export type Outfit = { hero: "boy" | "girl"; gear: (piece: Gear) => number };
-export async function load(outfit: Outfit, report: (p: number) => void) {
+export async function load(outfit: Outfit, report: (p: number) => void, level = 1) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),
     tex = new T.TextureLoader();
   let count = 0;
@@ -31,6 +32,8 @@ export async function load(outfit: Outfit, report: (p: number) => void) {
     t.anisotropy = 2;
     return ready(t);
   };
+  // The port has its own sky, plaster and paving. Keep the shared portal rock.
+  const terrain = (url: string) => (level === 2 ? ready(new T.Texture()) : surface(url));
   const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand] =
     await Promise.all([
       get(outfit.hero === "boy" ? boy : girl),
@@ -38,14 +41,14 @@ export async function load(outfit: Outfit, report: (p: number) => void) {
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(wyvern),
+      get(level === 2 ? serpent : wyvern),
       get(scroll),
-      get(oak),
-      surface("/secret/stones-7c6e0650.jpg"),
-      surface("/secret/relief-98728ebf.jpg"),
+      level === 2 ? ready({ scene: new T.Group() }) : get(oak),
+      terrain("/secret/stones-7c6e0650.jpg"),
+      terrain("/secret/relief-98728ebf.jpg"),
       surface("/secret/rock-ea21137a.jpg"),
-      surface("/secret/earth-2c176cd4.jpg"),
-      surface("/hero/bg/night.webp"),
+      terrain("/secret/earth-2c176cd4.jpg"),
+      terrain("/hero/bg/night.webp"),
       get(goblin),
       get(bat),
       get(slime),

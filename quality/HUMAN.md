@@ -81,3 +81,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 | 29 Dec 2026 | H02 all 5,010 words | worker 5, worker 1, final review the changed ones | quality/approved/words.tsv |
 | open | H05 a real iPhone | Jorge | |
 | open | H06 a child | Jorge | |
+
+### H05 · Level 2, Puerto de las Campanas
+- At 320 by 454 and 667 by 290, listen to the whole pier instruction and tap both the map and compass. Check that the heart supplies and treasure detour are visible.
+- Ring the picture bells and rotate the water channels with a thumb. Check both hint buttons, replay, pause, device rotation and Seguir after closing on a partial solution.
+- Look for an unobstructed face, a stream from the mouth and a bridge that rises only after the serpent leaves. Check the Mateo 6:11 recording and eight picture locks.

@@ -6,6 +6,7 @@ import { crate, effects, gate, vortex } from "./props";
 import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { focusSeal } from "./relief";
+import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
@@ -44,12 +45,13 @@ export function sceneFor(
     antialias: true,
     powerPreference: "high-performance",
   });
+  const serpentFraming = { height: 3.12, setback: 1.42, waterline: -1.09 };
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(61, 1, 0.08, 82);
   scene.fog = new T.FogExp2(0x47759e, 0.043);
   const light = new T.HemisphereLight(0xddeaff, 0xafa1cf, 1.81);
   scene.add(light);
-  wingLight(art.monster.scene);
+  if (g.level === 1) wingLight(art.monster.scene);
   wingLight(art.wing.scene);
   const rim = new T.DirectionalLight(0xa7e1ff, 3.55);
   rim.position.set(-4, 8, -7);
@@ -59,13 +61,14 @@ export function sceneFor(
   const close = new T.Group();
   scene.add(close);
   const soft = halo(),
-    world = valley(close, art, soft),
+    lake = g.level === 2 ? harborView(scene, soft, g) : undefined,
+    world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
-    door = gate(close, soft),
+    door = gate(close, soft, g.lockCount),
     fx = effects(scene, soft);
   const chambers = crypt(scene, art, soft, g);
   const weapon = arms(art, g, soft);
-  const country = trail(scene, art, soft, g);
+  const country = lake ? undefined : trail(scene, art, soft, g);
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -76,20 +79,33 @@ export function sceneFor(
   const hilt = glow(soft, 0xffdf43, 2);
   hero.body.getObjectByName("RightHand")!.add(hilt);
   hilt.position.y = 0.06;
-  const boxes = g.pack.rounds.slice(0, boxZ.length).map((r, j) =>
-    r.choices.map((w, i) => {
-      const b = crate(w.emoji);
-      putOnRoad(b, boxX[i], boxZ[j]);
-      const sh = shade(2.21, 1.89);
-      sh.position.y = 0.023;
-      b.add(sh);
-      scene.add(b);
-      return { b, id: w.id };
-    }),
-  );
+  const boxes = lake
+    ? []
+    : g.pack.rounds.slice(0, boxZ.length).map((r, j) =>
+        r.choices.map((w, i) => {
+          const b = crate(w.emoji);
+          putOnRoad(b, boxX[i], boxZ[j]);
+          const sh = shade(2.21, 1.89);
+          sh.position.y = 0.023;
+          b.add(sh);
+          scene.add(b);
+          return { b, id: w.id };
+        }),
+      );
   scene.add(hero.body, dragon.body, foot, beast, scroll, warp.group, gold, blue);
   scroll.scale.setScalar(1.63 / new T.Box3().setFromObject(scroll).getSize(new T.Vector3()).length());
-  dragon.body.scale.setScalar(1.36);
+  if (lake) {
+    camera.far = 148;
+    rim.color.setHex(0xb4dfff);
+    rim.intensity = 1.52;
+    key.color.setHex(0xffefcc);
+    key.position.set(-6, 9, 5);
+    key.intensity = 2.23;
+    dragon.step(0.1);
+    const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
+    dragon.body.scale.setScalar(serpentFraming.height / size.y);
+    fx.missile.material.color.setHex(0x32eaff);
+  } else dragon.body.scale.setScalar(1.36);
   const gem = new T.Mesh(
     new T.OctahedronGeometry(0.31),
     new T.MeshStandardMaterial({ color: 0x60faff, roughness: 0.12, metalness: 0.5, emissive: 0x049dad }),
@@ -155,10 +171,10 @@ export function sceneFor(
       cy = 1.57;
       cz = g.z + 0.84;
       tx = cx;
-      pitch = -0.154;
+      pitch = lake ? -0.153 : -0.154;
       fov = 69 + portrait * 14;
-      if (g.phase === "arrive") pitch -= 0.46 * (1 - clamp(g.age / 1.75, 0, 1));
-      if (g.phase === "flee") pitch -= 0.9 * clamp(g.age * 0.6, 0, 1);
+      if (!lake && g.phase === "arrive") pitch -= 0.46 * (1 - clamp(g.age / 1.75, 0, 1));
+      if (!lake && g.phase === "flee") pitch -= 0.9 * clamp(g.age * 0.6, 0, 1);
       if (g.phase === "stagger" || g.phase === "finish") fov -= 5;
       if (g.move === "slash") {
         cz -= 0.27 * Math.sin(pi * g.position);
@@ -200,9 +216,7 @@ export function sceneFor(
       fov = hunt
         ? Math.max(62, Math.min(111, (2 * Math.atan(0.744 / camera.aspect) * 180) / pi))
         : 67 + portrait * 14;
-      yaw = hunt
-        ? g.crateYaw
-        : Math.atan2(cx - aim.x, cz - aim.z) + g.look;
+      yaw = hunt ? g.crateYaw : Math.atan2(cx - aim.x, cz - aim.z) + g.look;
       if (hunt) yaw += g.look;
       pitch += g.tilt;
     }
@@ -225,6 +239,35 @@ export function sceneFor(
         fov = lock.fov;
         yaw = 0;
       }
+      const port = g.harbor;
+      if (port?.reveal) {
+        const west = port.stage === 6;
+        const x = port.stage === 3 ? 14 : west ? 10 : 4,
+          z = port.stage === 3 ? 14 : west ? 9 : 5;
+        const sign = port.flip ? -1 : 1;
+        cx = (port.flip ? 20 - x : x) * tile + (west ? 3 : 0) * sign;
+        cz = z * tile + (west ? 0 : 3);
+        cy = 6.6 + port.reveal * 0.64;
+        pitch = 0.56;
+        yaw = west ? (sign * pi) / 2 : 0;
+        if (port.stage === 3) {
+          cx -= sign * 4.1;
+          cz += 2;
+          yaw = -sign * 0.49;
+          pitch = 0.32;
+        }
+        if (west) {
+          cz += 4.64;
+          cx += sign * 1.7;
+          yaw = sign * 0.88;
+          pitch = 0.12;
+        }
+        if (port.stage === 9) {
+          cz += 2.8;
+          pitch = 0.73;
+        }
+        fov = 68 + portrait * 14;
+      }
       if (v.asleep > 0) {
         cy = 0.62;
         pitch = 0.41;
@@ -241,7 +284,7 @@ export function sceneFor(
     }
     const snap =
       previous === "" ||
-      ["vault", "fetch", "riddle", "seal"].includes(previous) !== !!g.vault ||
+      ["vault", "fetch", "riddle", "seal", "device"].includes(previous) !== !!g.vault ||
       (previous === "pull" && g.phase === "hunt");
     const k = snap ? 1 : 1 - Math.exp(-dt * (g.seal ? 12 : g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
     camera.position.lerp(new T.Vector3(cx, cy, cz), k);
@@ -299,7 +342,43 @@ export function sceneFor(
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
-    if (p === "arrive") {
+    if (lake) {
+      boss.position.z -= serpentFraming.setback;
+      boss.position.z = Math.min(-7.84, boss.position.z);
+      const strike = p === "fight" && g.attack !== "rest",
+        dive = strike && g.attack === "bomb";
+      const clip =
+        p === "arrive"
+          ? "Roar"
+          : p === "flee"
+            ? "Dive"
+            : p === "stagger"
+              ? "Hit"
+              : p === "finish"
+                ? "Coil Up"
+                : strike
+                  ? dive
+                    ? "Leap"
+                    : g.attack === "fire"
+                      ? "Water Jet"
+                      : g.attack === "bite"
+                        ? "Bite"
+                        : "Tail Swipe"
+                  : "Idle";
+      dragon.play(clip, strike ? g.duration : p === "arrive" ? 2.12 : 2.68, clip === "Idle");
+      const depth =
+        p === "arrive"
+          ? clamp(1 - g.age / 0.92, 0, 1)
+          : p === "flee"
+            ? clamp(g.age * 0.62, 0, 1)
+            : dive
+              ? Math.sin(pi * clamp(g.beat / g.warn, 0, 1))
+              : 0;
+      boss.position.y = serpentFraming.waterline - 4.72 * depth + 0.07 * Math.sin(t * 4);
+      if (dive) boss.position.x += 1.52 * depth * (g.cycle % 2 ? -1 : 1);
+      if (p === "flee") boss.position.z -= g.age * 3;
+      beast.visible = false;
+    } else if (p === "arrive") {
       const flight = clamp(1 - g.age / 1.52, 0, 1);
       boss.position.y = flight * flight * 7;
       boss.position.z -= 6 * flight;
@@ -323,7 +402,7 @@ export function sceneFor(
       dragon.play("Idle", 3.33);
       boss.scale.y = 1.36;
     }
-    if (p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
+    if (!lake && p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
     if (boss.visible) dragon.step(p === "stagger" ? dt * 0.44 : dt);
     beast.position.set(g.bx, 0.025, g.bz);
     blue.visible = p === "fight" && g.attack !== "rest";
@@ -362,7 +441,7 @@ export function sceneFor(
     }
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
-    world.sky.visible = !g.vault;
+    if (world) world.sky.visible = !g.vault;
     scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
     (scene.fog as T.FogExp2).density = g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
@@ -371,17 +450,12 @@ export function sceneFor(
         v = g.vault;
       loc?.setAttribute(
         "transform",
-        "translate(" +
-          (v.x / tile + 0.5) +
-          " " +
-          (v.z / tile + 0.5) +
-          ") rotate(" +
-          (-v.yaw * 180) / pi +
-          ")",
+        "translate(" + (v.x / tile + 0.5) + " " + (v.z / tile + 0.5) + ") rotate(" + (-v.yaw * 180) / pi + ")",
       );
     }
-    country(t, pace.tier);
-    world.step(t, camera, pace.tier, g.onRoad ? g.z : 0);
+    country?.(t, pace.tier);
+    lake?.step(t, camera, pace.tier, dragon.body);
+    world?.step(t, camera, pace.tier, g.onRoad ? g.z : 0);
     if (g.onRoad) {
       const way = document.getElementById("sw-way") as SVGPathElement | null,
         dot = document.getElementById("sw-location");
@@ -400,7 +474,7 @@ export function sceneFor(
     warp.group.visible = p === "portal" || p === "pull" || opening || p === "lost";
     warp.group.position.set(0, 1.94, opening ? -14.1 : p === "lost" ? camera.position.z - 3.5 : 13.4);
     warp.step(t, p === "pull" ? g.portal : p === "lost" ? Math.min(g.age * 0.5, 1) : 0);
-    world.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
+    world?.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
 
     // The same ring that pulled us in reopens a way back to the path.
     if (g.vault && g.vault.returnPortalScale > 0) {
@@ -458,7 +532,7 @@ export function sceneFor(
       fx.warning.scale.setScalar(r * (1 - g.beat / g.warn));
       fx.warning.material.opacity = 0.75;
     }
-    fx.missile.visible = fx.core.visible = focus && area;
+    fx.missile.visible = fx.core.visible = focus && area && (!lake || g.attack === "bomb");
     if (fx.missile.visible) {
       const a = clamp((g.beat / g.warn - 0.48) / 0.52, 0, 1);
       const bomb = g.attack === "bomb";
@@ -487,7 +561,7 @@ export function sceneFor(
       g.start();
       return;
     }
-    if (g.seal) return;
+    if (g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
       if (v.foe || v.close) {
@@ -515,10 +589,13 @@ export function sceneFor(
         v.travel(pt);
       else {
         const dest = v.marks
-          .filter((m) => !m.done && "DRKCT123U".includes(m.kind) && Math.hypot(v.x - m.x, v.z - m.z) < 12)
-          .sort(
-            (a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)),
+          .filter(
+            (m) =>
+              !m.done &&
+              (g.harbor ? v.highlight(m.kind) || m.kind === "C" : "DRKCT123U".includes(m.kind)) &&
+              Math.hypot(v.x - m.x, v.z - m.z) < 12,
           )
+          .sort((a, b) => Math.abs(Math.sin(heading(v, a) - v.yaw)) - Math.abs(Math.sin(heading(v, b) - v.yaw)))
           .find((m) => Math.cos(heading(v, m) - v.yaw) > 0.86);
         if (dest) v.travel(dest);
         else g.strike();
@@ -608,7 +685,7 @@ export function sceneFor(
     view.info.autoReset = false;
     view.info.reset();
     view.render(scene, camera);
-    if (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger")
+    if (!g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
       weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {
@@ -649,6 +726,7 @@ export function sceneFor(
       });
       for (const a of Object.values(art)) if (a instanceof T.Texture) resources.add(a);
       for (const r of resources) r.dispose();
+      lake?.dispose();
       chambers.dispose();
       weapon.dispose();
       view.dispose();
