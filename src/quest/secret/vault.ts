@@ -329,15 +329,18 @@ export class Vault {
         this.victory = 0.52;
         g.audio.fx("shatter", 0.63);
         g.cue(L.nice);
-      }
+      } else if (this.armored && g.text !== this.defend) g.cue(this.defend);
       g.changed++;
       return;
     }
     const item = this.close;
     if (!item || this.cooldown > 0 || !this.visible(item)) return;
-    this.target = [];
-    this.picked = undefined;
     const k = item.kind;
+    // A heart picked up on a bend is a detour, not the end of a guided walk.
+    if (item === this.picked || (k !== "C" && !breakable(item))) {
+      this.target = [];
+      this.picked = undefined;
+    }
     if (breakable(item)) {
       item.done = true;
       g.burst = {
@@ -439,7 +442,8 @@ export class Vault {
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
     g.tilt = 0;
-    g.cue(L.warning, true);
+    if (this.armored) g.cue(this.defend);
+    else g.cue(L.warning, true);
     g.audio.fx(m.kind === "B" ? "flap" : "growl", 0.61, 4);
   }
   private combat(g: Game, m: Mark, dt: number) {
@@ -486,9 +490,10 @@ export class Vault {
       this.enemyTime = 0;
       this.hit = false;
     }
-    if (this.enemyTime >= 1.12 && !this.hit && g.text !== this.defend) {
-      g.cue(this.defend);
+    if (this.enemyTime >= 1.12 && this.enemyTime - dt < 1.12)
       g.audio.fx(m.kind === "F" ? "fire" : "swoop", 0.74);
+    if (this.armored || (this.enemyTime >= 1.12 && !this.hit)) {
+      if (g.text !== this.defend) g.cue(this.defend);
     } else if (this.hit && g.text !== this.request) g.cue(this.request);
     else if (this.enemyTime < 1.12 && this.blocked > 0 && g.text !== L.hit) g.cue(L.hit);
   }
@@ -542,7 +547,9 @@ export class Vault {
       this.target = [];
       this.picked = undefined;
     }
-    if (!this.foe && this.target.length) {
+    // Finish opening a bonus chest before the new route takes us out of reach.
+    const opening = g.move === "slash" && this.close?.kind === "C";
+    if (!this.foe && !opening && this.target.length) {
       const to = this.target[0],
         d = dist(this, to);
       const arrive = this.picked && this.target.length === 1 && dist(this, this.picked) < 2.92;

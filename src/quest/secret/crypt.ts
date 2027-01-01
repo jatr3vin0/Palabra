@@ -145,26 +145,42 @@ function token(m: Mark, soft: T.Texture) {
     root.add(flare);
   } else if (k === "T" || k === "F") {
     const trap = k === "F";
-    for (let i = 0; i < 7; i++)
-      wood.post(0, 0.11 + i * 0.207, 0, 0.5 - i * 0.045, 0.54 - i * 0.045, 0.213, 0x9a785e, 8);
-    for (const y of [0.25, 0.9, 1.39])
-      metal.post(0, y, 0, 0.49 - y * 0.142, 0.53 - y * 0.142, 0.09, brass, 8, false);
-    metal.post(0, 1.57, 0, 0.5, 0.26, 0.26, brass, 8, false);
-    metal.post(0, 1.71, 0, 0.54, 0.51, 0.075, gold, 8, false);
-    const tint = trap ? 0xff5719 : 0x41f4ff;
-    for (let i = 0; i < 6; i++) {
-      const a = (tau * i) / 6;
-      metal.put(
-        new T.OctahedronGeometry(0.093),
-        0.33 * Math.sin(a),
-        1.36,
-        0.33 * Math.cos(a),
-        tint,
-        0,
-        0,
-        0,
-        false,
-      );
+    const tint = trap ? 0xff3817 : 0x41f4ff;
+    if (trap) {
+      // A black iron grate and a jagged rim separate the hazard from the brass lamps.
+      metal.post(0, 0.18, 0, 0.57, 0.7, 0.36, 0x302636, 8);
+      metal.post(0, 0.93, 0, 0.44, 0.44, 1.16, 0xff4b12, 8, false);
+      for (const y of [0.39, 1.36, 1.57]) {
+        metal.post(0, y, 0, 0.62, 0.6, 0.17, 0x352635, 8);
+        metal.post(0, y, 0, 0.63, 0.63, 0.042, tint, 8, false);
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = (tau * i) / 8;
+        const x = Math.sin(a), z = Math.cos(a);
+        metal.post(0.47 * x, 0.86, 0.47 * z, 0.145, 0.15, 0.94, 0x452c35, 5);
+        metal.post(0.52 * x, 1.88, 0.52 * z, 0, 0.16, 0.6, 0x2f2031, 5);
+      }
+    } else {
+      for (let i = 0; i < 7; i++)
+        wood.post(0, 0.11 + i * 0.207, 0, 0.5 - i * 0.045, 0.54 - i * 0.045, 0.213, 0x9a785e, 8);
+      for (const y of [0.25, 0.9, 1.39])
+        metal.post(0, y, 0, 0.49 - y * 0.142, 0.53 - y * 0.142, 0.09, brass, 8, false);
+      metal.post(0, 1.57, 0, 0.5, 0.26, 0.26, brass, 8, false);
+      metal.post(0, 1.71, 0, 0.54, 0.51, 0.075, gold, 8, false);
+      for (let i = 0; i < 6; i++) {
+        const a = (tau * i) / 6;
+        metal.put(
+          new T.OctahedronGeometry(0.093),
+          0.33 * Math.sin(a),
+          1.36,
+          0.33 * Math.cos(a),
+          tint,
+          0,
+          0,
+          0,
+          false,
+        );
+      }
     }
     const flame = glow(soft, tint, 1.94, 3.35);
     flame.position.y = 2;

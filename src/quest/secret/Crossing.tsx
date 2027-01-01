@@ -23,6 +23,7 @@ const icons = {
   voice: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16",
   shield: "M12 2L3 6q0 12 9 16 9-4 9-16zM12 3v18M4 9h16",
   blade: "M4 20l6-6M6 10l8 8M8 12L16 4l6-2-2 6-8 8M5 22l-3-3",
+  walk: "M4 10l8-6 8 6v3l-8-5-8 5zm0 8 8-6 8 6v3l-8-5-8 5z",
   jump: "M4 12l8-8 8 8M12 4v16",
   duck: "M4 12l8 8 8-8M12 4v16",
   dodge: "M7 6l-6 6 6 6M1 12h22M17 6l6 6-6 6",
@@ -41,7 +42,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill={["play", "pause", "diamond"].includes(name) ? "currentColor" : "none"}
+      fill={["play", "pause", "diamond", "walk"].includes(name) ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
@@ -312,7 +313,10 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 ) : k === "T" ? (
                   <Lamp mark={v.lampMark(m)} />
                 ) : k === "F" ? (
-                  <path d="M0 -.54Q.88 .38 0 .49Q-.77 .47 0 -.54Z" fill={c} />
+                  <g strokeLinejoin="round" strokeLinecap="round">
+                    <path d="M0 -.57L.62 .47H-.62Z" stroke="#ffb24b" strokeWidth=".09" fill="#ad1911" />
+                    <path d="M0 -.21V.08M0 .3v.005" stroke="#fff6db" strokeWidth=".15" />
+                  </g>
                 ) : (
                   <>
                     <circle r=".49" fill="#10192e" />
@@ -702,7 +706,9 @@ export default function Crossing() {
           ? "shield"
           : g?.obstacle === "strike"
             ? "blade"
-            : "play"
+            : g?.text === L.nice
+              ? "check"
+              : "walk"
       : p === "fight" && g?.text === L.nice
         ? "check"
         : g?.counter || g?.attack === "rest"
@@ -989,8 +995,12 @@ export default function Crossing() {
                     </div>
                   )}
                   {p === "trail" && (
-                    <button className="sw-round sw-next" aria-label={L.follow} onClick={() => g.advance()}>
-                      <Icon name="jump" />
+                    <button
+                      className={"sw-round sw-next" + (prompt === "walk" ? " sw-expect" : "")}
+                      aria-label={L.follow}
+                      onClick={() => g.advance()}
+                    >
+                      <Icon name="walk" />
                     </button>
                   )}
                   <button

@@ -932,6 +932,12 @@ import { at } from "../../src/quest/secret/path";
   check(walls.length > 0 && see, "no scenery between the approach lanes and the first barrier");
 }
 const screen = readFileSync("src/quest/secret/Crossing.tsx", "utf8");
+const walkIcon = screen.slice(screen.indexOf("sw-round sw-next")).match(/<Icon name="(\w+)"/)?.[1];
+check(
+  !!walkIcon && walkIcon !== "jump" &&
+    screen.slice(screen.indexOf("const prompt = g?.vault"), screen.indexOf("<main")).includes(`"${walkIcon}"`),
+  "the road instruction shows the walk button symbol and jumping has a different one",
+);
 check(
   screen.split('className="sw-cta sw-continue"').length === 2 &&
     !screen.slice(screen.indexOf('className={"sw-result')).includes("sw-continue"),
@@ -1060,4 +1066,53 @@ check(
   g.releaseGuard();
   g.tick(0.02);
   check(g.cleared, "a quick shield tap between two frames can clear the fire crossing");
+}
+
+{
+  const { g, v } = ambush("F");
+  v.foe = undefined;
+  v.enemyTime = 0;
+  g.tick(1 / 30);
+  check(v.armored && g.text === L.block, "the fire tower asks for the shield from first contact");
+  const { g: knight, v: guard } = ambush("G");
+  guard.enemyTime = 0;
+  guard.life = 3;
+  knight.cue(L.hit);
+  guard.act(knight);
+  knight.tick(1 / 30);
+  check(
+    guard.life === 2 && guard.armored && knight.text === L.block,
+    "an armored goblin never keeps asking for an ineffective strike",
+  );
+  const late = ambush("F");
+  late.v.blocked = 0.02;
+  late.v.enemyTime = 0.9;
+  late.g.cue(L.hit);
+  late.g.tick(1 / 30);
+  check(late.v.armored && late.g.text === L.block, "the counter cue ends as soon as armor returns");
+}
+for (const flip of [false, true]) {
+  for (const [row, to, fps] of [[11, 9, 60], [5, 1, 60], [11, 5, 30]]) {
+    const g = fight();
+    const v = (g.vault = new Vault(2, false, flip));
+    g.phase = "vault";
+    g.round = 2;
+    v.delivered = true;
+    v.count = 1;
+    const chest = v.marks.find((m) => m.kind === "C" && m.z === row * tile)!;
+    const lamp = v.marks.find((m) => m.kind === "T" && m.z === to * tile)!;
+    for (const m of v.marks) if ("BGFMU".includes(m.kind)) m.done = true;
+    // Walk to the treasure on a real bridge. Start the next route as the player swings.
+    v.travel(chest);
+    for (let i = 0; i < 2300 && v.target.length; i++) g.tick(1 / 60);
+    const hp = g.hp;
+    g.strike();
+    v.travel(lamp);
+    // The far lamp takes twelve cells, the two nearby ones take five.
+    for (let i = 0; i < 610; i++) g.tick(1 / fps);
+    check(
+      chest.done && g.hp === hp + 1 && !v.target.length && v.close === lamp,
+      "opening the optional chest keeps walking to the chosen lamp " + chest.index + "/" + flip + "/" + to,
+    );
+  }
 }

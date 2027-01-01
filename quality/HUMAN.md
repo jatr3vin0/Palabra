@@ -55,6 +55,10 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 - H05. Spend the last heart in a distant branch, then tap a map destination immediately during Otra vez. The walk should follow the bends from the lamp and keep the collected tile.
 
+- H05. Rotate while following the road. The matching chevrons should give way to the attack, guard or jump cue at the obstacle.
+- H06. Find the way forward without reading. Can a child tell which button follows the road and which jumps?
+- H05. Tap a bonus chest and choose a lamp during the swing. Check the heart, route line and arrival on both bridge layouts.
+- H06. Have a first-time player point to the danger and to a lamp. Does the player see the shield cue before trying to break the fire tower?
 - H06. Find the gold, pink and blue lamp buttons on the map by shape as well as color. Try a single shield tap when the button lights. Can the player tell when to swing?
 - H05. Fight the goblin near the last lamp twice, including a defeat. Check both feet on the bridge and that its return path does not cross a railing.
 
