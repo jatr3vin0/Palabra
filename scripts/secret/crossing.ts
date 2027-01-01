@@ -1646,7 +1646,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=4"))===1,"only the first three previews are open");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=5"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after adding the tower");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -1836,4 +1836,75 @@ for (const flip of [false,true]){
  const long=v.path(m).length;v.act(g);
  check(v.shortcut && g.bonus===1 && v.path(m).length<long && v.reachable(v.index(5*tile,tile*16)+(flip?10:0)),
  "open a chest, earn a heart, and actually cross the new cut for "+flip);
+}
+{
+ const slowPhone=new Pace();
+ for(let i=0;i<125;i++)slowPhone.tick(1000/28);
+ check(slowPhone.tier>=2,"a sustained 28 fps also sheds detail before input lags");
+ check(chapterOf(new URLSearchParams("level=4"))===4,"the fourth portal opens the tower");
+}
+import { clockEye,towerPlan, clockHint, townLines, lanternWords } from "../../src/quest/secret/tower";
+const towerPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",4),audio:pack.audio});
+check(Object.values(townLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"the town uses recorded Mexican vocabulary and instructions");
+check(towerPlan().every(row=>row.length===21)&&towerPlan().length===21,"a 21 by 21 town");
+for(const flip of [true,false]){
+ const tag=flip?"tower east":"tower west";
+ const p=towerPack(),g=new Game(p,{hero:"boy",gear:()=>0}),v=new Harbor(flip,false,true);
+ g.vault=v;g.phase="vault";g.round=1;
+ check(g.order.length===10 && new Set(p.rounds.slice(4).map(r=>r.word.id)).size===10 && p.rounds.slice(4).every(x=>[...p.tasks,...p.rounds.slice(0,4)].some(w=>x.word===w.word)),tag+" door asks ten already practiced words");
+ const people=lanternWords(p);
+ check(people.length===3&&people.every((w,i)=>people.every((a,j)=>i===j||(!clash(w,a)&&w!==a))),tag+" no ambiguous lanterns");
+ let gated=true;
+ for(const [n,kind] of [[2,"N"],[5,"L"],[8,"O"]] as const){v.count=n;gated &&= !v.path(v.marks.find(m=>m.kind===kind)!).length;}
+ check(gated,tag+" no path around any lock");
+ v.count=0;
+ const states=new Set<string>(),battles=new Set<number>();
+ let resumed=true,corrected=false;
+ for(let frame=0;frame<60*480&&g.vault;frame++){
+  if(v.device&&g.lock<=0){
+    states.add(v.device);
+    v.operate(g,"hint");
+    const copy=new Game(p,g.outfit);
+    reopen(bookmark(g),4)?.resume(copy);
+    resumed &&= copy.harbor?.device===v.device&&copy.harbor.hour===v.hour&&copy.harbor.quarter===v.quarter&&copy.harbor.notes===v.notes&&copy.harbor.hinted===v.advice;
+    if(v.device==="lights"&&!corrected){
+      v.operate(g,(v.advice+1)%3);corrected=v.notes===0&&v.hinted===v.advice;
+    }else v.operate(g,v.advice);
+  }else if(g.puzzle){
+    if(g.choosing)g.choose(g.options.indexOf(g.clue.word));
+  }else if(v.foe){
+    battles.add(v.foe.index);
+    g.guard=v.enemyTime>1.12&&!v.hit;
+    if(!g.guard&&frame%8===0)g.strike();
+  }else if(!v.device&&!v.reveal&&!v.exitTime){
+    g.guard=false;
+    const target=v.destinations[0];
+    if(v.close===target&&v.cooldown<=0)g.strike();
+    else if(!v.target.length&&v.close!==target&&!v.travel(target))break;
+  }
+  g.tick(1/60);
+ }
+ check(resumed&&states.size===2&&clockHint(v.hour,v.quarter)===-1,tag+" both mechanisms resume on the exact hint");
+ check(corrected&&v.notes===3,tag+" a wrong lantern teaches and the three correct lanterns stay on");
+ check(!g.vault&&String(g.phase)==="cache"&&battles.size>8&&v.stage===10,tag+" on foot to the scroll via "+battles.size+" fights, reached "+v.objective);
+}
+const guardian=playDuel(0,true,towerPack());
+check(guardian.dragon===0&&guardian.cycle>=2,"a staff can defeat the stone guardian");
+check(playDuel(8,false,towerPack()).dragon===100,"missed calls give no free hits on the stone guardian");
+
+{
+ const model=readFileSync("src/quest/secret/towerView.ts","utf8");
+ check(!model.includes('getObjectByName("Head")?.add(hat.mesh())')&&model.includes("hatHeight"),"accessories sit above the eyes on both rigged neighbors");
+ check(model.includes("frontPlaza")&&model.includes("entryArch"),"the clock and arch occupy the opening sightline before the first row of houses");
+}
+{
+ for(const flip of [true,false]){
+  const v=new Harbor(flip,false,true), q=v.marks.find(m=>m.kind==="Q")!;
+  const eye=clockEye(q,flip,0);
+  check(v.floor(eye.x,eye.z)&&v.visible(q,eye),"clock camera and dial face the same open street "+flip);
+ }
+}
+{
+ const clockModel=readFileSync("src/quest/secret/towerView.ts","utf8");
+ check(portArt.includes("!v.device && !v.reveal")&&clockModel.includes("clockPlinth"),"no route marker or post hides the hands at twelve and six");
 }

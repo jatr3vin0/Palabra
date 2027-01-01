@@ -1,3 +1,6 @@
+import { towerView } from "./towerView";
+import type { Art } from "./load";
+import { neighbor } from "./tower";
 import { canyonView } from "./canyonView";
 import * as T from "three";
 import type { Game } from "./game";
@@ -839,12 +842,13 @@ function seascape(scene: T.Scene, g: Game) {
 }
 
 // Shared pickups, heading and navigation marks follow each chapter's actual grid.
-export function harborView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Texture) {
-  const land = g.level === 3 ? canyonView(scene, soft, g, rock) : seascape(scene, g);
+export function harborView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
+  const land = g.level===4?towerView(scene,soft,g,art):g.level === 3 ? canyonView(scene, soft, g, art.rock) : seascape(scene, g);
   const p = new T.Matrix4();
   const group = new T.Group(),
-    model = new Harbor(false, g.level === 3);
+    model = new Harbor(false, g.level === 3, g.level===4);
   const props = model.marks.map((m) => {
+    if(g.level===4 && neighbor(m.kind))return;
     if (!isChest(m.kind) && !"CFHVD".includes(m.kind)) return;
     const obj = token({ ...m, kind: isChest(m.kind) ? "U" : m.kind }, soft);
     group.add(obj);
@@ -971,8 +975,8 @@ export function harborView(scene: T.Scene, soft: T.Texture, g: Game, rock: T.Tex
       });
       const icon = document.getElementById("sw-compass");
       if (icon) icon.style.transform = "rotate(" + (v.yaw - heading(v, v.bearing(mark))) + "rad)";
-      pointer.visible = ring.visible = !v.foe && !v.reveal && v.exitTime === 0;
-      pointer.position.set(mark.x, (mark.kind === "D" ? 3.6 : 2.16) + 0.17 * Math.sin(3 * t), mark.z);
+      pointer.visible = ring.visible = !v.foe && !v.device && !v.reveal && v.exitTime === 0;
+      pointer.position.set(mark.x, (mark.kind === "D" ? 3.6 : v.tower?2.78:2.16) + 0.17 * Math.sin(3 * t), mark.z);
       gem.rotation.y = t * 2;
       ring.position.set(mark.x, 0.052, mark.z);
       let n = 0,

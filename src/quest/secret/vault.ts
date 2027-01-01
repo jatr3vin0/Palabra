@@ -79,7 +79,7 @@ const supplies: [number, number, number, number, string][][] = [
     [2, 8, 0, 1.1, "V"],
   ],
 ];
-const mobile = (m: Mark) => "BGMF".includes(m.kind);
+const mobile = (m: Mark) => "BGMFX".includes(m.kind);
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 export const heading = (a: Point, b: Point) => Math.atan2(a.x - b.x, a.z - b.z);
 const wrap = (n: number) => Math.atan2(Math.sin(n), Math.cos(n));
@@ -188,7 +188,7 @@ export class Vault {
     return this.seal ? 0.705 * clamp((this.seal.opening - 0.86) * 1.64, 0, 1) : 0.705;
   }
   get defend() {
-    return this.foe?.kind === "M" ? L.jump : L.block;
+    return this.foe?.kind === "M" || this.foe?.kind==="X" ? L.jump : L.block;
   }
   get armored() {
     return (
@@ -457,7 +457,7 @@ export class Vault {
   }
   private awake(g: Game, m: Mark) {
     this.foe = m;
-    this.life = this.max = m.kind === "B" ? 2 : m.kind === "G" ? 4 : 3;
+    this.life = this.max = m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
     g.tilt = 0;
@@ -478,7 +478,7 @@ export class Vault {
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.consumeGuard() || ((m.kind === "M" || m.kind === "B") && g.move === "jump")) {
+      if (g.consumeGuard() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump")) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");

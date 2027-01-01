@@ -220,3 +220,6 @@ B371	secret-guard	Continuing after a shield block moved the enemy back and remov
 B372	secret-guide	Returning players were told to open an absent chest	secret-crossing	Give map directions until the next chest is within reach
 B373	secret-piers	The walk passed through pillars and the bridge dropped earned slabs	secret-crossing H05	Place arches along clear sections of trail and raise only unfinished slabs
 B374	secret-turn	The compass pointed straight at an edge just before the first turn	secret-crossing	Point to the upcoming turn if the diagonal is walkable on both maps
+B375	secret-pace	A stable 28 fps stayed at full detail	secret-crossing	Reduce detail for sustained rates below 30
+B376	secret-clock	The south wall, pointer and post obscured the tower dial	secret-crossing H05	Aim along the open street and clear both hands
+B377	secret-neighbor	The cap hid the first neighbors eyes	secret-crossing H05	Lift and fit the hat on the head bone

@@ -9,6 +9,8 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
+import gargoyle from "../../../src-art/secret/ready/villains/stone-gargoyle.glb?url";
+import spider from "../../../src-art/secret/ready/villains/giant-spider.glb?url";
 import giant from "../../../src-art/secret/ready/villains/stone-golem.glb?url";
 import serpent from "../../../src-art/secret/ready/villains/sea-serpent.glb?url";
 import wyvern from "../../../src-art/secret/ready/villains/wyvern.glb?url";
@@ -23,7 +25,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
     tex = new T.TextureLoader();
   let count = 0;
   const ready = <A>(thing: A) => {
-    report(++count / 14);
+    report(++count / (level===4?16:14));
     return thing;
   };
   const get = (url: string) => loader.loadAsync(url).then(ready);
@@ -35,14 +37,14 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
   };
   // The port has its own sky, plaster and paving. Keep the shared portal rock.
   const terrain = (url: string) => (level >= 2 ? ready(new T.Texture()) : surface(url));
-  const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand] =
+  const [player, knight, monster, paper, tree, stones, normal, rock, earth, night, scout, wing, blob, hand,web,guest] =
     await Promise.all([
       get(outfit.hero === "boy" ? boy : girl),
       outfit.gear("sword") ||
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level === 3 ? giant : level === 2 ? serpent : wyvern),
+      get(level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
       level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
@@ -54,6 +56,8 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       get(bat),
       get(slime),
       get(fist),
+      level===4 ? get(spider):null,
+      level===4 ? get(outfit.hero==="boy"?girl:boy):null,
     ]);
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;
   if (knight) {
@@ -94,7 +98,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
     else staff.position.set(-0.081, -0.013, 0.004);
     player.scene.getObjectByName("RightHand")!.add(staff);
   }
-  return { player, knight, hand, scout, wing, blob, monster, paper, tree, stones, normal, rock, earth, night };
+  return { web,guest, player, knight, hand, scout, wing, blob, monster, paper, tree, stones, normal, rock, earth, night };
 }
 export type Art = Awaited<ReturnType<typeof load>>;
 export class Actor {

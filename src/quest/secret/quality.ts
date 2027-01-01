@@ -26,7 +26,7 @@ export class Pace {
     this.p95 = Math.round(this.samples[Math.ceil(0.95 * this.samples.length) - 1]);
     const late = this.samples.filter((t) => t > 36).length;
     const old = this.tier;
-    if (late >= 4 && (this.fps < 29 || late > this.samples.length / 4)) {
+    if (this.fps < 30 || (late >= 4 && late > this.samples.length / 4)) {
       this.tier = Math.min(4, old + 1);
       this.fast = 0;
     } else if (this.fps > 53 && late < 2) {

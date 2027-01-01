@@ -6,6 +6,7 @@ import { crate, effects, gate, vortex } from "./props";
 import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { focusSeal } from "./relief";
+import { clockEye } from "./tower";
 import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
@@ -61,7 +62,7 @@ export function sceneFor(
   const close = new T.Group();
   scene.add(close);
   const soft = halo(),
-    lake = g.level >= 2 ? harborView(scene, soft, g, art.rock) : undefined,
+    lake = g.level >= 2 ? harborView(scene, soft, g, art) : undefined,
     world = lake ? undefined : valley(close, art, soft),
     warp = vortex(soft, art.rock),
     door = gate(close, soft, g.lockCount),
@@ -104,7 +105,11 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if (g.level === 3) {
+    if(g.level===4){
+      dragon.body.scale.setScalar(2);
+      rim.color.setHex(0xa6baff);rim.intensity=2.8;
+      key.color.setHex(0xffe6ce);key.intensity=2.7;
+    }else if (g.level === 3) {
       dragon.body.scale.setScalar(1.27);
       key.color.setHex(0xffcd96);
       rim.color.setHex(0x98aaff);
@@ -250,7 +255,24 @@ export function sceneFor(
         yaw = 0;
       }
       const port = g.harbor;
-      if (port?.canyon && (port.reveal || port.device === "steps")) {
+      if(port?.tower && port.stage===0&&!v.foe) pitch-=.15*clamp((v.z/tile-17.6),0,1);
+      if(port?.tower&&port.talking&&g.phase==="fetch"){
+        const person=port.pending!;
+        const a=Math.atan2(v.x-person.x,v.z-person.z);
+        cx=person.x+Math.sin(a)*2.01;cz=person.z+Math.cos(a)*2.01;
+        cy=1.39;pitch=portrait?.25:.11;
+        yaw=a+(portrait?0:-.47);fov=portrait?62:56;
+      }else if(port?.tower && (port.reveal||port.device)){
+        const pivot=v.marks.find(m=>m.kind===(port.stage>=8?"I":port.stage>=5?"Q":"A"))!;
+        cx=pivot.x;cz=pivot.z+(port.device==="clock"?3.87:2.02);
+        cy=port.device==="clock"?1.84:2.8+port.reveal*.3;
+        pitch=port.device==="clock"?0:.24;
+        yaw=0;fov=port.device==="clock"?64+portrait*23:74+portrait*15;
+        if(port.device==="clock"){
+          const eye=clockEye(pivot,port.flip,portrait);
+          cx=eye.x;cy=eye.y;cz=eye.z;yaw=eye.yaw;
+        }else if(port.stage===6)cz=pivot.z+1.62;
+      }else if (port?.canyon && (port.reveal || port.device === "steps")) {
         const east = port.stage === 6,
           last = port.stage >= 8;
         const sign = port.flip ? -1 : 1;
@@ -365,7 +387,22 @@ export function sceneFor(
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
-    if (g.level === 3) {
+    if(g.level===4){
+      const cast=p==="fight"&&g.attack!=="rest";
+      const dive=cast&&g.attack==="bomb";
+      const flying=dive ? clamp(g.beat/.5,0,1)*clamp((g.warn-g.beat)/.43,0,1):0;
+      const entrance=p==="arrive"?clamp(1-g.age/1.75,0,1):0;
+      boss.position.z-=.68+entrance*6;
+      boss.position.y=.19+entrance*3.25+flying*2.15;
+      const escape=p==="flee"?g.age:0;
+      boss.position.y+=escape*2;
+      boss.position.z-=escape*3.6;
+      boss.rotation.y+=pi*clamp(escape*2,0,1);
+      boss.scale.setScalar(2*clamp((2.65-escape)/1.12,.01,1));
+      const clip=p==="arrive"?"Land":escape?"Fly":p==="stagger"||g.recoil>0?"Hit":!cast?"Idle":
+        dive?"Take Off":g.attack==="fire"?"Breathe Fire":g.attack==="tail"?"Claw Swipe":"Bite";
+      dragon.play(clip,clip==="Hit"?.57:escape?.86:cast?g.warn*1.55:2.12,clip==="Idle"||clip==="Fly");
+    }else if (g.level === 3) {
       const fighting = p === "fight",
         cast = fighting && g.attack !== "rest";
       const rising = clamp(1 - g.age / 1.56, 0, 1);
@@ -630,9 +667,9 @@ export function sceneFor(
       const supply = v.marks.find(
         (m) =>
           !m.done &&
-          breakable(m) &&
+          (breakable(m) || (g.harbor?.tower && "JUNL".includes(m.kind))) &&
           Math.hypot(v.x - m.x, v.z - m.z) < 12 &&
-          ray.ray.distanceToPoint(new T.Vector3(m.x, 0.65, m.z)) < 0.8 &&
+          ray.ray.distanceToPoint(new T.Vector3(m.x, breakable(m)?.65:1.21, m.z)) < (breakable(m)?.8:1.07) &&
           v.visible(m),
       );
       if (supply) {

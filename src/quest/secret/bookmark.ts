@@ -81,8 +81,10 @@ function snapshot(g: Game) {
   const v = g.vault,
     p = g.pack;
   return {
+    chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
+      hour:g.harbor.hour, quarter:g.harbor.quarter,
       stone: g.harbor.stone,
       device: g.harbor.device,
       pieces: g.harbor.pieces,
@@ -138,6 +140,7 @@ export function reopen(raw: string | null, chapter = 1) {
       r = b.room;
     if (
       (b.chapter ?? 1) !== chapter ||
+      (chapter===4&&(!Number.isInteger(b.chimes)||b.chimes<0||b.chimes>3)) ||
       (chapter >= 2 && !!r !== !!b.port) ||
       (s.phase === "device") !== !!b.port?.device ||
       !stages.includes(s.phase) ||
@@ -175,7 +178,7 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter >= 2 ? new Harbor(d.flip, chapter === 3) : new Vault(d.level, d.want === "R", d.flip);
+      const v = chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if (v instanceof Harbor) {
         const a = b.port;
@@ -197,9 +200,13 @@ export function reopen(raw: string | null, chapter = 1) {
             (!Number.isInteger(a.stone) || a.stone < 0 || a.stone > 24 || wall(a.stone, v.flip))) ||
           (a.device === "stone" && (v.stage !== 5 || a.stone === 12)) ||
           (a.device === "steps" && (v.stage !== 8 || a.notes >= 3)) ||
-          (a.device && !(chapter === 3 ? ["stone", "steps"] : ["bells", "water"]).includes(a.device))
+          (chapter===4 && (!Number.isInteger(a.hour)||a.hour<0||a.hour>11||!Number.isInteger(a.quarter)||a.quarter<0||a.quarter>3)) ||
+          (a.device==="clock"&&(v.stage!==5||(a.hour===8&&a.quarter===0))) ||
+          (a.device==="lights"&&(v.stage!==8||a.notes>=3)) ||
+          (a.device && !(chapter===4?["clock","lights"]:chapter === 3 ? ["stone", "steps"] : ["bells", "water"]).includes(a.device))
         )
           return;
+        if(chapter===4){v.hour=a.hour;v.quarter=a.quarter;}
         v.device = a.device;
         v.notes = a.notes;
         v.sequence = a.sequence;
@@ -214,10 +221,11 @@ export function reopen(raw: string | null, chapter = 1) {
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
+      if(chapter===4 && v instanceof Harbor && b.chimes!==v.chimes)return;
       if (!v.floor(d.x, d.z)) return;
       if (r.foe !== undefined) {
         v.foe = v.marks[r.foe];
-        if (!v.foe || !"BGMF".includes(v.foe.kind)) return;
+        if (!v.foe || !"BGMFX".includes(v.foe.kind)) return;
         // Older bookmarks kept only the enemy index. The new fields are
         // optional so those runs still load at the original encounter.
         if (r.clash) {
@@ -245,6 +253,7 @@ export function reopen(raw: string | null, chapter = 1) {
       lesson,
       state: s,
       resume(g: Game) {
+        g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
         g.vault = vault;
         g.gems = new Set(b.gems);
@@ -262,7 +271,7 @@ export function reopen(raw: string | null, chapter = 1) {
   }
 }
 export const chapterOf = (params: URLSearchParams) =>
-  params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
+  params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
   const id = key(

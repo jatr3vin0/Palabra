@@ -599,21 +599,22 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
   };
 }
 export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
-  const enemies = { G: new Actor(art.scout), B: new Actor(art.wing), M: new Actor(art.blob) };
+  const enemies = { X:art.web?new Actor(art.web):null, G: new Actor(art.scout), B: new Actor(art.wing), M: new Actor(art.blob) };
   const shadow = shade(1.93, 1.2),
     fire = glow(soft, 0xff4a0c, 1.91),
     hot = glow(soft, 0xffe887, 0.94);
   scene.add(shadow, fire, hot);
   const bounds = new T.Box3(),
-    scales = { G: 1, B: 1, M: 1 };
-  for (const k of ["G", "B", "M"] as const) {
+    scales = { X:1,G: 1, B: 1, M: 1 };
+  for (const k of ["X","G", "B", "M"] as const) {
     const actor = enemies[k];
+    if(!actor)continue;
     actor.step(0.15);
     actor.body.updateMatrixWorld(true);
     const box = bounds.setFromObject(actor.body, true);
     const height = box.max.y - box.min.y,
       width = box.max.x - box.min.x;
-    scales[k] = k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
+    scales[k] = k==="X"?2.56/width:k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
     actor.body.visible = false;
     scene.add(actor.body);
   }
@@ -634,11 +635,33 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         }
       }
       shadow.visible = fire.visible = hot.visible = false;
-      for (const actor of Object.values(enemies)) actor.body.visible = false;
+      for (const actor of Object.values(enemies)) if(actor)actor.body.visible = false;
       if (!v) return;
       room?.step(g.time, tier);
       const f = v.foe;
-      if (!f) return;
+      // Show a real idle patrol ahead of its aggro radius. It uses the
+      // same actor that fights, so no duplicate armature or pop at contact.
+      if(!f){
+        if(g.harbor?.tower&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle){
+          let nearest=tier>=2?12:18;
+          for(const m of v.marks){
+            if(m.done||!"XBMG".includes(m.kind))continue;
+            const d=Math.hypot(m.x-v.x,m.z-v.z);
+            if(d>=nearest||!v.visible(m))continue;
+            nearest=d;
+            for(const actor of Object.values(enemies))if(actor)actor.body.visible=false;
+            const k=m.kind as keyof typeof enemies,actor=enemies[k]!;
+            actor.body.visible=shadow.visible=true;
+            actor.body.scale.setScalar(scales[k]);
+            const dx=Math.sin(g.time*1.4+m.index)*.78;
+            actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
+            actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
+            actor.play(k==="B"?"Fly_Loop":k==="G"?"Walk":k==="X"?"Scuttle":"Hop",1.5);
+            actor.step(dt);shadow.position.set(m.x+dx,.038,m.z);
+          }
+        }
+        return;
+      }
       const attack = v.enemyTime > 1.12 && v.enemyTime < 2.63;
       if (f.kind === "F") {
         const progress = Math.min(1, (v.enemyTime - 1.12) / 1.12);
@@ -648,7 +671,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         return;
       }
       const k = f.kind as keyof typeof enemies,
-        actor = enemies[k],
+        actor = enemies[k]!,
         body = actor.body;
       body.visible = shadow.visible = true;
       body.scale.setScalar(scales[k]);
@@ -663,10 +686,10 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       body.rotation.y = Math.atan2(v.x - f.x, v.z - f.z);
       const run = closeness > 2.62;
       if (v.foeHit > 0) actor.play("Hit", 0.37, false);
-      else if (attack) actor.play(k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
+      else if (attack) actor.play(k==="X"?"Leap":k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
       else
         actor.play(
-          k === "B" ? "Fly_Loop" : k === "G" ? (run ? "Run" : "Tease") : run ? "Hop" : "Wobble",
+          k==="X"?(run?"Scuttle":"Rear Up"):k === "B" ? "Fly_Loop" : k === "G" ? (run ? "Run" : "Tease") : run ? "Hop" : "Wobble",
           run ? 0.69 : 1.36,
         );
       actor.step(dt);

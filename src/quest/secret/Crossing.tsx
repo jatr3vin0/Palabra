@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { breakable, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
+import { lanternWords, townLines as T } from "./tower";
 import { sunLines, wall } from "./canyon";
 import { chapterOf, previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
@@ -20,6 +21,8 @@ import { fitGame, pointerSpace } from "./viewport";
 import "./Crossing.css";
 
 const icons = {
+  talk:"M3 5Q3 3 6 3H18Q21 3 21 6V14Q21 17 18 17H11L6 21V17Q3 17 3 14ZM7 10h.1M12 10h.1M17 10h.1",
+  bell:"M5 12c0-10 14-10 14 0l2 5H3ZM10 20q2 3 4 0M12 2v2",
   play: "M8 4L21 12 8 20Z",
   pause: "M7 5h3v14H7zM14 5h3v14h-3z",
   voice: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16",
@@ -259,7 +262,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             const x = m.x / tile + 0.5,
               z = m.z / tile + 0.5,
               k = m.kind;
-            if (v instanceof Harbor && !v.highlight(k) && !"HVCF".includes(k)) return null;
+            if (v instanceof Harbor && !v.highlight(k) && !"HVCFJ".includes(k)) return null;
             if (m.done || "BGMS".includes(k)) return null;
             if ((k === "C" || breakable(m)) && !v.found.has(m.index)) return null;
             const c =
@@ -290,7 +293,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   ) : (
                     <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />
                   ))}
-                {v instanceof Harbor && v.highlight(k) && k !== "D" ? (
+                {k==="J"? <path d="M-.37 0 Q-.34 -.74 0 -.68Q.34 -.74 .37 0L.62 .39H-.62ZM-.12 .54H.12" fill="#6fffee" stroke="#032837" strokeWidth=".08"/> : v instanceof Harbor && v.highlight(k) && k !== "D" ? (
                   <path d="M0 -.7L.65 0L0 .7L-.65 0Z" fill="#ffe071" stroke="#5e3010" strokeWidth=".13" />
                 ) : breakable(m) || (v instanceof Harbor && k === "C") ? (
                   <path
@@ -384,7 +387,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 }}
               >
                 {v instanceof Harbor ? (
-                  <Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
+                  k==="J"?<Icon name="bell"/>:v.talking&&k===v.objective?<Icon name="talk"/>:<Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
                 ) : k === "T" ? (
                   <svg viewBox="-1 -1 2 2" aria-hidden="true">
                     <Lamp mark={v.lampMark(item)} />
@@ -488,6 +491,32 @@ function SunPuzzle({ g, pause }: { g: Game; pause: () => void }) {
   );
 }
 function Device({ g, pause }: { g: Game; pause: () => void }) {
+  if(g.harbor?.tower){
+    const town=g.harbor,clock=town.device==="clock";
+    const lit=town.sequence.slice(0,town.notes);
+    return <section className="sw-device sw-night" data-device={town.device}>
+      <button className="sw-round sw-pause" aria-label={L.pause} onClick={pause}><Icon name="pause"/></button>
+      <div className="sw-instruction">
+        <button className="sw-chime" onClick={()=>town.operate(g,"replay")}><Icon name="voice"/>{clock?T.time:sunLines.listen}</button>
+        {clock&&<div className="sw-clock">
+          {[T.clock,H.turn].map((label,i)=><button key={label} className="sw-round" disabled={g.listening} data-hint={town.hinted===i||undefined} onClick={()=>town.operate(g,i)} aria-label={label}>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#ffe995"/>
+          <path d={i===0?"M24 24 L15 24":"M24 24L24 7"} stroke={i===0?"#182641":"#be332e"} strokeWidth="5" strokeLinecap="round"/>
+          <path d="M37 20A13 13 0 0 1 19 36 M28 32 L18 36 L21 44" fill="none" stroke="#664416" strokeWidth="2.8"/></svg>
+          </button>)}
+        </div>}
+        <button className="sw-chime sw-lake-help" onClick={()=>town.operate(g,"hint")}><Icon name="bulb"/>pista</button>
+      </div>
+      {!clock&&<div className="sw-lanterns">
+        {lanternWords(g.pack).map((w,i)=><button className="sw-lantern" data-hint={town.hinted===i||undefined}
+           key={w.id} aria-label={w.es} disabled={g.listening||lit.includes(i)} data-lit={lit.includes(i)||undefined}
+           onClick={()=>town.operate(g,i)}>
+          <span style={{backgroundImage:picStyle(w.emoji,128).backgroundImage as string}}/>
+          {lit.includes(i)&&<Icon name="check"/>}
+        </button>)}
+      </div>}
+    </section>
+  }
   if (g.harbor?.canyon) return <SunPuzzle g={g} pause={pause} />;
   const v = g.harbor!,
     bells = v.device === "bells",
@@ -771,7 +800,7 @@ export default function Crossing() {
             level,
           ),
           lesson(
-            params.get("verse") ?? (level === 2 ? "mateo" : level === 3 ? "salmo" : null),
+            params.get("verse") ?? (level === 2 ? "mateo" : level >= 3 ? "salmo" : null),
             session.saved?.lesson,
             level,
           ),
@@ -1372,11 +1401,11 @@ export default function Crossing() {
             </>
           )}
           {modal && (
-            <section className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}>
+            <section data-talk={g.harbor?.talking||undefined} className={"sw-panel " + (g.puzzle ? "sw-task" : p === "door" ? "sw-locks" : "sw-paper")}>
               {g.puzzle ? (
                 <>
                   <div className="sw-task-title">
-                    <Icon name={p === "challenge" ? "blade" : p === "fetch" ? "chest" : "key"} />
+                    <Icon name={g.harbor?.talking?"talk":p === "challenge" ? "blade" : p === "fetch" ? "chest" : "key"} />
                     {g.instruction}
                   </div>
                   <button className="sw-word" onClick={() => g.repeat()}>
@@ -1492,7 +1521,7 @@ export default function Crossing() {
                   <Icon name={g.paused ? "play" : "again"} />
                   {g.paused ? L.go : L.again}
                 </button>
-                {p === "win" && g.level < 3 && (
+                {p === "win" && g.level < 4 && (
                   <button
                     className="sw-round"
                     aria-label={L.go + " " + (g.level + 1)}
@@ -1503,7 +1532,7 @@ export default function Crossing() {
                       })
                     }
                   >
-                    {g.level === 1 ? "II" : "III"}
+                    {g.level === 1 ? "II" : g.level===2?"III":"IV"}
                     <Icon name="play" />
                   </button>
                 )}
