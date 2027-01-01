@@ -3062,3 +3062,26 @@ for (const flip of [true, false]) {
       flip,
   );
 }
+
+// Drive the real monitor with exact frame gaps, including a short cluster
+// of expensive frames during a scene change. No real clocks or GPU needed.
+import { watchSpeed as monitorDisplay } from "../../src/quest/speed";
+{
+  let frame: FrameRequestCallback, tierChanges=0, remembered="";
+  Object.assign(window, { __palSpeed: "auto" });
+  Object.assign(document, { documentElement: {dataset:{}}, getElementById:()=>({}) });
+  Object.assign(globalThis, {
+    localStorage: {getItem:()=>remembered||null, setItem:(_k:string,v:string)=>{remembered=v}},
+    requestAnimationFrame:(cb:FrameRequestCallback)=>{frame=cb;return 1},
+    cancelAnimationFrame:()=>{},
+    CanvasRenderingContext2D:class {},
+  });
+  const stop=monitorDisplay(()=>tierChanges++);
+  let ms=performance.now();
+  const show=(n:number,gap:number)=>{for(let i=0;i<n;i++)frame(ms+=gap)};
+  show(76,1000/60);show(8,140);show(140,1000/60);
+  check(tierChanges===0&&!remembered,"one bad second during a scene change never marks a fast phone as slow");
+  show(54,1000/6);
+  check(tierChanges===2&&JSON.parse(remembered||"{}").tier===2,"sustained six fps still reaches and records the lightest tier in nine seconds");
+  stop();
+}

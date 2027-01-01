@@ -38,7 +38,10 @@ function look(t: number): void {
   list.push(d); let sum = 0; for (const v of list) sum += v;
   if (sum < 1000 || list.length < 4) return;
   const mid = list.sort((a, b) => a - b)[list.length >> 1]; list = [];
-  strikes = mid > STUCK ? strikes + 3 : mid > SLOW ? strikes + 1 : 0; // (saving power, an iPhone shows 30 pictures a second, one every 33 ms: that is not slow)
+  // A single expensive second on entering a scene must not persist a device
+  // downgrade. Confirm severe stalls in a second window and milder ones
+  // in three. A normal 30 fps window (33 ms) clears either suspicion.
+  strikes = mid > STUCK ? strikes + 2 : mid > SLOW ? strikes + 1 : 0;
   if (strikes < 3 || tier === SHARP.length - 1) return;
   set(mid > 2 * STUCK ? SHARP.length - 1 : tier + 1); rest();
   try { localStorage.setItem(KEY, JSON.stringify({ tier, n: (kept()?.n ?? 0) + (mid > 2 * STUCK ? 2 : 1), at: Date.now() })); } catch { /* a full phone still runs */ }

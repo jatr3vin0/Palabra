@@ -302,3 +302,4 @@ B453	secret-ravine-sky	At tall angles the top of the sky stretched in streaks ab
 B454	secret-ravine-length	The straight-line bound at permanent top speed was under five minutes	secret-crossing H05	Keep the full approaches, exposed bridges and minimum travel time
 B455	secret-ravine-assets	The exact adventure inventory missed both new monster files and the new sky	web-address	Check references and bytes for both GLBs and hash and compare the new sky
 B456	secret-phone-clock	Simultaneous loads and frame skipping could halve a host already running at 30 Hz	speed-belt	Isolate active timing cases, cap by measured elapsed time and report actual frame gaps
+B457	phone-scene-change	One slow second on entering a scene could persist a device downgrade	secret-crossing speed-belt	Exercise a brief cluster of 140 ms frames and sustained six fps through the shared monitor
