@@ -1597,3 +1597,15 @@ for(const level of [2,3]){
   reopen(bookmark(a),1)?.resume(b);
   check(g.seal!.hinted>=0 && b.seal?.hinted===g.seal?.hinted,"active hint survives closing on seal "+level);
 }
+for (const flip of [true,false]) {
+  let kept=true;
+  for(const step of [3,6,9]){
+    const v=new Harbor(flip),g=new Game(portDeck(),{hero:"girl",gear:()=>0});
+    g.vault=v;g.phase="vault";g.round=1;v.count=step;v.asleep=0.01;
+    const dest=v.destinations[0];
+    v.travel(dest);
+    g.tick(.03);
+    kept &&= v.picked===dest && v.target.length>0 && Math.hypot(v.x-v.target[0].x,v.z-v.target[0].z)<tile*1.6;
+  }
+  check(kept,"tapping the map while waking follows the route from the working landmark, mirrored "+flip);
+}

@@ -264,11 +264,15 @@ export class Vault {
     }
     return true;
   }
+  get respawn() {
+    return { x: this.start.x, z: this.start.z, yaw: this.initialYaw };
+  }
   path(to: Point) {
     if (!this.floor(to.x, to.z)) return [];
     // Map, ground and destination taps are live while the pilgrim wakes.
     // Build their path from the lamp where walking will actually begin.
-    const from = this.asleep > 0 ? this.start.index : this.index(this.x, this.z),
+    const origin = this.asleep > 0 ? this.respawn : this,
+      from = this.index(origin.x, origin.z),
       end = this.index(to.x, to.z);
     const queue = [from],
       prev = new Map([[from, -1]]);
@@ -518,9 +522,10 @@ export class Vault {
     if (this.asleep > 0) {
       this.asleep -= dt;
       if (this.asleep <= 0) {
-        this.x = this.start.x;
-        this.z = this.start.z;
-        this.yaw = this.initialYaw;
+        const at = this.respawn;
+        this.x = at.x;
+        this.z = at.z;
+        this.yaw = at.yaw;
         g.hp = g.skills.lives + g.bonus;
         g.flash = 0.22;
         g.cue(this.goal);

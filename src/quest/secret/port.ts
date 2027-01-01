@@ -370,18 +370,16 @@ export class Harbor extends Vault {
       }
       return;
     }
-    const waking = this.asleep > 0;
     super.tick(g, dt);
-    // Restart beside the last working landmark, with the same solved switches.
-    if (waking && this.asleep <= 0 && this.stage >= 3) {
-      const landing = this.marks.find((m) => m.kind === (this.stage >= 9 ? "I" : this.stage >= 6 ? "Q" : "A"))!;
-      const west = landing.kind === "Q",
-        sign = this.flip ? -1 : 1;
-      this.x = landing.x - (west ? sign * 1.84 : 0);
-      this.z = landing.z - (west ? 0 : 1.84);
-      this.yaw = west ? (sign * Math.PI) / 2 : 0;
-      this.target = [];
-      this.picked = undefined;
-    }
+  }
+  get respawn() {
+    if (this.stage < 3) return super.respawn;
+    const landing = this.marks.find(m => m.kind === (this.stage >= 9 ? "I" : this.stage >= 6 ? "Q" : "A"))!;
+    const west = landing.kind === "Q", sign = this.flip ? -1 : 1;
+    return {
+      x: landing.x - (west ? sign * 1.84 : 0),
+      z: landing.z - (west ? 0 : 1.84),
+      yaw: west ? (sign * Math.PI) / 2 : 0,
+    };
   }
 }
