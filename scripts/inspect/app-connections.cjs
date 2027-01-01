@@ -11,7 +11,8 @@ async function check(browser,o){
    await p.locator('.pal-next[data-next='+kind+']').waitFor()
    assert.equal(await next.count(),1)
    assert.equal(await wins(),n)
-   if(kind==='game'||kind==='light'||kind==='retry')assert.equal(await next.locator('[data-wins]').getAttribute('data-wins'),String(n))
+   if(kind==='game')assert.ok((await next.getAttribute('aria-label')).includes('Jugar · ') && (await next.getAttribute('aria-label')).endsWith(n+' de 3 lámparas'))
+   if(kind==='light'||kind==='retry')assert.equal(await next.locator('[data-wins]').getAttribute('data-wins'),String(n))
    assert.ok(await next.evaluate(e=>{
      const r=e.getBoundingClientRect()
      return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))

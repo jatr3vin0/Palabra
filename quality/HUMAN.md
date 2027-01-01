@@ -51,3 +51,5 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | open | H06 a child | Jorge | |
 
 **B294 · 1 Jan 2027 · Codex** — Inspected the Flight 1 checkpoint in Chromium at 375 × 548. The hand points inside the gold ring. The shield counter starts at 0/3 alongside the timer. The green confirmation shows 3/3 before the next question. Physical iPhone testing remains open.
+
+**B306–B308 · 1 Jan 2027 · Codex** — Compared WebKit captures of the swamp and the castle at phone and tablet sizes. The map keeps the lamps by the stop and shows a separate play triangle and Jugar. IZQUIERDA reads left to right. The 16 letters of electrodoméstico fit together on the short landscape screen. The game accepted each solution. Open for family testing on a physical device — can a child choose the next activity unaided and turn the narrowest wheels?

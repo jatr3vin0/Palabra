@@ -539,8 +539,8 @@ export function SentenceCard({ line }: { line: string }) {
             {part.es==="tengo" ? <Possession px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))}/> : pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
           </div>
           <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
-            <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
-            {wordEn() && <div data-en className="break-words text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100">{part.en}</div>}
+            <Fit own text={part.es} min={16} className="text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200" />
+            {wordEn() && <Fit en text={part.en} min={14} className="text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100" />}
           </div>
         </div>;
       })}

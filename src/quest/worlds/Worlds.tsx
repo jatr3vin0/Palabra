@@ -2,6 +2,7 @@
 import { loadFlight, saveFlight, position, slot, type Deal } from "./checkpoint";
 import { readout } from "./readout";
 import { directive, opening, powers } from "./guidance";
+import { Fit } from "../Fit";
 import { BY_ID } from "../words";
 import { ChestReveal } from "../EngageUI";
 import { E } from "../engage/state";
@@ -236,7 +237,8 @@ export function Radio({
           if (r.mode !== "e2w") speakSpanish(r.target.es);
         }}
       >
-        {p?.emoji ? <Pic e={p.emoji} px={42} /> : r.mode === "e2w" ? "◆" : "🔊"} {p?.sub || p?.es || p?.en}
+        {p?.emoji ? <Pic e={p.emoji} px={42} /> : r.mode === "e2w" ? "◆" : "🔊"}
+        <Fit own text={p?.sub || p?.es || p?.en || ""} min={16} />
       </button>
       <div ref={zone} className={"wChoices " + (pix ? "" : "wText")} data-echo={deal.echo}>
         {order.map(({ word: w, i }, pos) => (
@@ -260,7 +262,7 @@ export function Radio({
             {pix && w.emoji && !picFailed(w.emoji) ? (
               <Pic e={w.emoji} px={px} />
             ) : (
-              <span>{r.mode === "w2p" || r.mode === "w2e" ? w.en : w.es}</span>
+              <Fit own text={r.mode === "w2p" || r.mode === "w2e" ? w.en : w.es} min={14} className="w-full" />
             )}
             {!r.options.some(isNumber) && <small>{pos + 1}</small>}
           </button>

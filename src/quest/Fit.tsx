@@ -3,14 +3,32 @@
 import { observeSize } from "./observeSize";
 import { useLayoutEffect, useRef } from "react";
 /** `own`: a word of the lessons, its English (if any) stands beside it already: the app must not add another one */
-export function Fit({ text, max, min = 24, className = "", own }: { text: string; max: number; min?: number; className?: string; own?: boolean }) {
+export function Fit({ text, max, min = 24, className = "", own, en }: { text: string; max?: number; min?: number; className?: string; own?: boolean; en?: boolean }) {
   const r = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = r.current; if (!el) return; let w = -1;
-    const fit = () => { if (el.clientWidth === w) return; w = el.clientWidth; const s = el.style; s.whiteSpace = "nowrap"; s.lineHeight = ""; s.fontSize = `${max}px`; if (el.scrollWidth <= w) return; s.fontSize = `${Math.max(min, Math.floor(max * w / el.scrollWidth))}px`; if (el.scrollWidth <= w) return; s.whiteSpace = "normal"; s.lineHeight = "1.02"; };
+    const fit = () => {
+      if (!el.clientWidth || el.clientWidth === w) return;
+      w = el.clientWidth;
+      const s = el.style;
+      s.whiteSpace = "nowrap";
+      s.lineHeight = "";
+      s.fontSize = max == null ? "" : `${max}px`;
+      if (el.scrollWidth <= w) return;
+      const start = max ?? parseFloat(getComputedStyle(el).fontSize);
+      s.fontSize = `${Math.min(start, Math.max(min, Math.floor(start * w / el.scrollWidth)))}px`;
+      if (el.scrollWidth <= w) return;
+      // Let phrases wrap at spaces before reducing an oversized single word.
+      s.whiteSpace = "normal";
+      s.lineHeight = "1.02";
+      if (el.scrollWidth > w) {
+        const size = parseFloat(s.fontSize);
+        s.fontSize = `${size * (w - 1) / el.scrollWidth}px`;
+      }
+    };
     fit(); return observeSize(el, fit);
   }, [text, max, min]);
-  return <div ref={r} data-fit data-own={own || undefined} className={`overflow-hidden ${className}`} style={{ fontSize: max, paddingBottom: ".16em", marginBottom: "-.16em" /* the tails of g, j, p, q, y stay whole */ }}>{text}</div>;
+  return <div ref={r} data-fit data-en={en || undefined} data-own={own || undefined} className={`min-w-0 overflow-hidden ${className}`} style={{ fontSize: max, paddingBottom: ".16em", marginBottom: "-.16em" /* the tails of g, j, p, q, y stay whole */ }}>{text}</div>;
 }
 /**
  * THE WORD BAR of all 55 games: the Spanish on top and biggest, its English small under it, never a cut word, never higher than its place

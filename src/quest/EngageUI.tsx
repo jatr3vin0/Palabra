@@ -100,7 +100,7 @@ function ToastCard({ t }: { t: Toast }) {
     <div className={`flex h-full w-full items-center gap-1 rounded-xl px-1 shadow-lg ${card ? RAR[t.rarity ?? "common"] + " ring-2 ring-white" : "bg-emerald-100 text-emerald-900"}`}>
       {card ? <Pic e={w.emoji} px={30} /> : <span className="text-[22px]">{STATE_ICON[t.to ?? 3]}</span>}
       <div className="min-w-0 flex-1 text-center font-extrabold leading-none">
-        <Fit text={w.es} own max={20} min={10} className="[overflow-wrap:anywhere]" />
+        <Fit text={w.es} own max={20} min={10} />
         <div className="text-[14px]">{card ? t.dup ? "🪶 +1" : <CardBack px={16} /> : STATE_ES[t.to ?? 3]}</div>
       </div>
     </div>

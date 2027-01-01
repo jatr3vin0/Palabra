@@ -14,7 +14,7 @@ import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView, GLASS_ROOM } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
-import { countWin, gameOpen, lamps as lampsLeft, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
+import { countWin, gameOpen, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
@@ -1239,7 +1239,7 @@ function SettingsPanel({ wide, refresh, onParents, onPeople, onClose }: { wide: 
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
 /** What the card of a stop says when it opens: its name, and as long as the road is closed what the three games are for. */
 const cardOf = (i: number): string[] => i === route() && i < STATION_COUNT - 1 && !canTravelOn(i) ? [STATIONS[i].es, T.threeGames] : [STATIONS[i].es];
-/** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
+/** The one big button that always knows what comes next: a game of this stop or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
   const n = nextStep();
   return <JourneyButton kind={n.kind} i={n.kind === "game" ? n.i : n.k} game={n.kind === "game" ? n.game : undefined} go={() => go(n)} />;
@@ -1248,20 +1248,22 @@ function NextButton({ go }: { go: (n: Next) => void }) {
 function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival" | "light" | "retry"; i: number; game?: string; go: () => void }) {
   const g = game && GAME_BY_ID[game];
   const label = kind === "retry" ? "Otra vez" : kind === "arrival" ? "¡Seguir el camino!" : kind === "light" ? "Al camino" : g ? g.name.es : "¡Correr!";
-  const lamps = kind === "game" && lampsLeft() || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
+  const lamps = kind === "light" || (kind === "retry" && game && !canTravelOn(i));
   const last = useRef(-9e3), once = () => { const n = performance.now(); if (n - last.current < 700) return; last.current = n; go(); }; // a child taps twice: one start is enough
   const fire = !game && kind !== "arrival" && kind !== "light" && S().camp?.k === i && S().camp!.left > 0; // he goes on from his campfire: with the hearts of a new road
   const hand = fire || kind === "arrival" || kind === "light" ? 0 : helping(game ?? pathId(i)); // the extra hearts he gets after a loss (bag.ts), shown as hearts on the button
-  const gate = i >= STATION_COUNT - 1 ? `st${STATION_COUNT}` : !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
+  // The current stop already paints its lamps. Keep that progress audible
+  // without putting the game, lamps and gate back inside the touch target.
+  const play = kind === "game" || kind === "road";
+  const action = fire ? "Continuar" : play ? "Jugar" : kind === "arrival" ? "Seguir" : label;
+  const description = kind === "game" ? `${label} · ${winsAt(i)} de 3 lámparas` : fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label;
   return (
-    <button aria-label={fire ? `Desde la fogata · ${S().camp!.left} · máximo dos estrellas` : label} data-next={kind} className={`${btn} pal-next relative flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-linear-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={once}>
+    <button aria-label={action === description ? action : `${action} · ${description}`} data-next={kind} className={`${btn} pal-next relative flex !min-h-[108px] items-center justify-center gap-5 whitespace-nowrap !rounded-full border-4 border-amber-100 bg-linear-to-b from-emerald-600 to-teal-900 !px-10 !py-3 !text-[42px] leading-tight text-white`} onClick={once}>
       {hand > 0 && <span data-hand={hand} className="pointer-events-none absolute -top-3 left-6 flex rounded-full border-2 border-rose-600 bg-white px-1.5">{Array.from({ length: hand }, (_, x) => <Art key={x} n="pwheart" px={30} />)}</span>}
-      <Art n={fire ? "campfire" : kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
+      <span aria-hidden="true" className="text-[46px] leading-none">▶</span>
+      <span>{action}</span>
       {fire && <span data-fire-left={S().camp!.left} className="text-[25px] leading-tight">×{S().camp!.left}<br/>≤ ⭐⭐</span>}
-      {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
-        : kind === "game" ? <Art n={`st${i + 1}`} px={98} />
-        : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${Math.min(STATION_COUNT, i + (kind === "arrival" ? 1 : 2))}`} px={98} /></>}
-      <span className="mr-2 text-[44px]">▶</span>
+      {lamps && <Wins n={winsAt(i)} size={42} />}
     </button>
   );
 }
