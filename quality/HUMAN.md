@@ -65,6 +65,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H06. Find the gold, pink and blue lamp buttons on the map by shape as well as color. Try a single shield tap when the button lights. Can the player tell when to swing?
 - H05. Fight the goblin near the last lamp twice, including a defeat. Check both feet on the bridge and that its return path does not cross a railing.
 - H05. Hold the stick forward, then diagonally at each crate row in both orientations. Check all pictures stay readable, then tap one with the other thumb. Include the last row before the scroll.
+- H06. Ask a newcomer to choose a picture on the crates without coaching. Look for an intentional tap, followed by a real swing. Try the number keys on a computer.
+- H05. Check all three lamps for the flame and all three number pedestals for the check. A monster nearby needs the combat controls.
 
 ## Written down
 

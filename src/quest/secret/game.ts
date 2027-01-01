@@ -515,6 +515,22 @@ export class Game {
     this.age = 0;
     this.changed++;
   }
+  get actionIcon() {
+    if (this.phase === "hunt") return null;
+    if (this.phase === "cache") return "scroll";
+    if (this.phase === "gate") return "play";
+    const v = this.vault;
+    if (v && !v.foe) {
+      const k = v.close?.kind;
+      if (k === "U" || k === "C") return "chest";
+      if (k === "D" && v.hasKey) return "key";
+      if (k && (v.carrying || v.delivered)) {
+        if (k === "T") return "flame";
+        if ("KR123".includes(k)) return "check";
+      }
+    }
+    return "blade";
+  }
   get crateYaw() {
     // Face the row while choosing, then follow the chosen picture through
     // the swing. Both points use world coordinates, including on a bend.
@@ -537,6 +553,9 @@ export class Game {
       const close = boxX
         .map((x, i) => ({ i, d: Math.hypot(x - this.x, this.z - boxZ[this.round]) }))
         .sort((a, b) => a.d - b.d)[0];
+      // Only a picture tap or a number key can select a distant crate.
+      // Space and held attacks must never turn into an answer by proximity.
+      if (this.go?.box === undefined && close.d > 1.94) return;
       const i = this.go?.box ?? close.i;
       if (Math.hypot(boxX[i] - this.x, boxZ[this.round] - this.z) > 1.94) {
         this.route({ x: boxX[i], z: boxZ[this.round] + 1.24, box: i });

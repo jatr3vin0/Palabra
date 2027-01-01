@@ -191,3 +191,5 @@ B342	secret-press	A press held from the teaching picture until the crates appear
 B343	secret-jump	A single jump warning illuminated both jump and shield as required actions	secret-crossing H05 H06	Only light the action named by the guide and confirm an accepted guard while it covers the hit
 B344	secret-approach	A held joystick hid the crate pictures and could cancel a second thumb's choice	secret-crossing H05	Walk forward and diagonally at every row then select a crate without letting go
 B345	secret-camera	The camera turned toward the cliffs instead of the labels from the sides of the road	secret-crossing H05	Face the middle picture from each lane and follow the selected crate on a swing
+B346	secret-choice	The separate attack button could choose the middle crate before a player had selected a picture	secret-crossing H06	No attack shortcut on the picture row and no auto answer from Space or Enter
+B347	secret-switch	Lamp and number controls changed from a check mark to a sword after the first item	secret-crossing H05 H06	Use a flame for each lamp and a check for each numbered switch unless a foe is present

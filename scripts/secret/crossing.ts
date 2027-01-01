@@ -1148,6 +1148,35 @@ for (const flip of [false, true]) {
 }
 
 {
+  const g = new Game({ ...sample, audio: pack.audio }, { hero: "boy", gear: () => 7 });
+  g.phase = "hunt";
+  g.text = g.clue.word.es;
+  g.z = boxZ[0] + 4.15;
+  g.start();
+  for (let i = 0; i < 70; i++) g.tick(1 / 60);
+  check(!g.go && g.picked < 0 && g.z >= boxZ[0] + 4, "a generic attack cannot pick the middle answer");
+  check(
+    g.actionIcon === null && screen.includes('name="touch"') && screen.includes("{actionIcon &&"),
+    "the player taps a labeled crate instead of a separate attack button",
+  );
+  for (const level of [2, 3]) {
+    g.phase = "vault";
+    const v = g.vault = new Vault(level);
+    const steps = v.marks.filter(m => level === 2 ? m.kind === "T" : "123".includes(m.kind));
+    check(steps.length === 3 && steps.every((m, n) => {
+      v.x = m.x;
+      v.z = m.z;
+      v.carrying = n === 0;
+      v.delivered = n !== 0;
+      v.count = n;
+      return v.close === m && g.actionIcon === (level === 2 ? "flame" : "check");
+    }), "the same control works at all three stops in hall " + level);
+    v.foe = v.marks.find(m => m.kind === "G");
+    check(!!v.foe && g.actionIcon === "blade", "an enemy always takes priority over a switch in hall " + level);
+  }
+}
+
+{
   // A finger goes down during a lesson and comes up on a different picture.
   const g = new Game(sample, { hero: "girl", gear: () => 0 });
   const press = () => g.tapPhase;

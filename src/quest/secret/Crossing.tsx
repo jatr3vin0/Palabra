@@ -22,6 +22,8 @@ const icons = {
   pause: "M7 5h3v14H7zM14 5h3v14h-3z",
   voice: "M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16",
   shield: "M12 2L3 6q0 12 9 16 9-4 9-16zM12 3v18M4 9h16",
+  touch: "M5 10a6 6 0 1 1 11-1M9 15V7a1.6 1.6 0 0 1 3.2 0v5l1-1 6 2q2 1 1 4l-2 5H9l-5-6q-1-2 1-3l4 2",
+  flame: "M13 2c1 6-5 6-3 11-3-1-3-4-3-5C0 16 7 22 12 22s10-4 7-11c0 2-1 3-2 3 2-5-1-9-4-12ZM12 15q-5 6 0 7 5-1 0-7Z",
   blade: "M4 20l6-6M6 10l8 8M8 12L16 4l6-2-2 6-8 8M5 22l-3-3",
   walk: "M4 10l8-6 8 6v3l-8-5-8 5zm0 8 8-6 8 6v3l-8-5-8 5z",
   jump: "M4 12l8-8 8 8M12 4v16",
@@ -696,6 +698,7 @@ export default function Crossing() {
   };
   const p = g?.phase,
     modal = g?.puzzle || p === "door" || p === "question" || p === "scroll" || p === "retry";
+  const actionIcon = g?.actionIcon;
   const prompt = g?.vault
     ? g.text === L.block
       ? "shield"
@@ -955,6 +958,9 @@ export default function Crossing() {
                   key={g.text}
                 >
                   {p === "hunt" && g.miss >= 0 && <Icon name="again" />}
+                  {p === "hunt" && g.miss < 0 && !lessonPic && (g.tapPhase || g.text === L.break) && (
+                    <Icon name="touch" />
+                  )}
                   {g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close) ? (
                     <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
                   ) : (
@@ -1020,44 +1026,31 @@ export default function Crossing() {
                       <Icon name="walk" />
                     </button>
                   )}
-                  <button
-                    className={
-                      "sw-round sw-strike " +
-                      (p === "finish" ||
-                      g.obstacle === "strike" ||
-                      (g.vault &&
-                        (g.vault.foe ||
-                          (g.vault.close && (!breakable(g.vault.close) || prompt === "blade"))) &&
-                        prompt !== "shield" &&
-                        prompt !== "jump") ||
-                      (p === "fight" && prompt === "blade")
-                        ? "sw-hot"
-                        : "")
-                    }
-                    aria-label={L.hit}
-                    onPointerDown={(e) => start(e, "attack")}
-                    {...handlers}
-                    onClick={(e) => {
-                      if (e.detail === 0) g.strike();
-                    }}
-                  >
-                    <Icon
-                      name={
-                        p === "cache"
-                          ? "scroll"
-                          : p === "gate"
-                            ? "play"
-                            : g.vault && !g.vault.foe && g.vault.close?.kind === "U"
-                              ? "chest"
-                              : g.vault?.carrying &&
-                                  g.vault.close &&
-                                  !g.vault.foe &&
-                                  !breakable(g.vault.close)
-                                ? "check"
-                                : "blade"
+                  {actionIcon && (
+                    <button
+                      className={
+                        "sw-round sw-strike " +
+                        (p === "finish" ||
+                        g.obstacle === "strike" ||
+                        (g.vault &&
+                          (g.vault.foe ||
+                            (g.vault.close && (!breakable(g.vault.close) || prompt === "blade"))) &&
+                          prompt !== "shield" &&
+                          prompt !== "jump") ||
+                        (p === "fight" && prompt === "blade")
+                          ? "sw-hot"
+                          : "")
                       }
-                    />
-                  </button>
+                      aria-label={actionIcon === "blade" ? L.hit : g.text}
+                      onPointerDown={(e) => start(e, "attack")}
+                      {...handlers}
+                      onClick={(e) => {
+                        if (e.detail === 0) g.strike();
+                      }}
+                    >
+                      <Icon name={actionIcon} />
+                    </button>
+                  )}
                   {(p === "fight" || p === "trail" || p === "vault") && (
                     <>
                       <button
