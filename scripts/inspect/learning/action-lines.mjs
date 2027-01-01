@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 import { ladder, pieces } from "~/quest/gloss";
-import { actionFor } from "~/quest/actionWords";
+import { actionFor, similarActions } from "~/quest/actionWords";
 
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { questLines } from "~/quest/corpus";
 import { ALL_WORDS, PHRASES, allSentences } from "~/quest/words";
 import { clash } from "~/quest/clash";
-import { similarActions } from "~/quest/actionWords";
 import raw from "~/quest/data/gloss.json";
 import paths from "~/quest/data/path-lines.json";
 import ui from "~/quest/data/ui-lines.json";
@@ -121,6 +120,31 @@ export function checkLines(bank, commands, games, roads) {
       ),
     ),
   );
+  // First descriptions of unlabeled clips. Check the actual picture keys
+  // used by cards and by spoken orders, including order-only scenes.
+  const pictures = new Map();
+  for (const pic of [
+    ...ALL_WORDS.map((w) => w.emoji),
+    ...[...commands].map((name) => pieces(name)[0].pic),
+  ]) {
+    const scene = actionFor(pic);
+    if (scene) pictures.set(scene, pic);
+  }
+  for (const [left, right] of [
+    ["peinar", "saluda"],
+    ["ilumina", "descubre"],
+    ["izquierda", "esquiva"],
+    ["derecha", "esquiva"],
+    ["cenar", "dormir"],
+    ["jugar", "devuelve"],
+    ["habla", "repite"],
+    ["responder", "preguntar"],
+    ["responder", "explicar"],
+    ["explicar", "preguntar"],
+  ]) {
+    const a = pictures.get(left), b = pictures.get(right);
+    assert(a && b && similarActions(a, b) && similarActions(b, a), left + " / " + right);
+  }
   const motionCards = ALL_WORDS.filter((w) => actionFor(w.emoji));
   for (const [i, a] of motionCards.entries())
     for (const b of motionCards.slice(i + 1)) {

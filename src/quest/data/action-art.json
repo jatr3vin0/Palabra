@@ -107,7 +107,7 @@
   "golpea": "art/bell art/mkhammer me-act",
   "guarda": "art/chestopen art/gemblue me-act",
   "guía": "art/lamp me-act me-side peer-side",
-  "habla": "art/apple art/e-bubble me-act me-side peer-act peer-side",
+  "habla": "art/apple art/ballblue art/e-bubble me-act me-side peer-act peer-side",
   "haz": "art/cubeblue art/cubered art/cubeteal art/e-sparkles me-act",
   "hunde": "art/rock me-act pic:3608:6",
   "huye": "art/wasp1 me-side",

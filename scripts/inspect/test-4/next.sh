@@ -9,9 +9,12 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1])
 names=p/'.names'
-for f in [*p.glob('assets/*N.js'),p/'index.html']:
+# An unchanged bundle can already end in N.js. Only rewrite files we renamed.
+renamed=names.read_text().splitlines()
+for f in [*(p/'assets'/(b+'N.js') for b in renamed),p/'index.html']:
     data=f.read_bytes()
-    for b in names.read_bytes().splitlines():
+    for name in renamed:
+        b=name.encode()
         data=data.replace(b+b'.js',b+b'N.js')
     f.unlink()
     f.write_bytes(data)

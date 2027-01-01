@@ -86,6 +86,23 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
     for (let row = 0; row < cv.height; row += CH)
       keyPaper(d.subarray((row + TOP) * cv.width * 4, (row + CH) * cv.width * 4), cv.width);
   }
+  // The question marks, flower and answer balloons share skin hues.
+  // Save their keyed pixels once per sheet, before tinting skin and robes.
+  const props: [number, Uint8ClampedArray][] = [];
+  function preserve(row: number, x: number, y: number, w: number, h: number) {
+    for (let line = 0; line < h; line++) {
+      const start = ((row * CH + TOP + y + line) * cv.width + x) * 4;
+      props.push([start, d.slice(start, start + w * 4)]);
+    }
+  }
+  for (const left of [0, C]) {
+    if (view === "teach") {
+      preserve(0, left + 196, 7, 86, 89);
+      preserve(1, left + 184, 103, 78, 93);
+    } else if (view === "kind") {
+      preserve(2, left + 40, 8, 102, 89);
+    }
+  }
   const cols = cv.width / C, heads = view in ANCHORS ? ANCHORS[view as HeroView].map((A) => A.h) : [];
   if (L.stage < 1) for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue;
@@ -96,6 +113,7 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook, view: SheetView): void {
       const n = Math.sin(u * 0.19 + Math.sin(v * 0.11) * 2) * Math.sin(v * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; }
   }
   skinTint(d, cv.width, cv.height, L.skin);
+  for (const [start, pixels] of props) d.set(pixels, start);
   g.putImageData(im, 0, 0);
 }
 function sheet(L: HeroLook, view: SheetView, exact = false): HTMLCanvasElement | null {

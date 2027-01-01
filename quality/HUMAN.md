@@ -55,3 +55,5 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 
 ### Painted action recognition (B306, B307)
 Use the exported loops at card size with the key hidden. Record the first description before revealing the scene. Count an uncertain answer, a backwards action, or a different meaning as a miss. Recheck both children and the full phrase in context. In particular distinguish asking, explaining and answering, putting on a coat, comforting versus helping up, going to bed versus fainting, and celebration versus a simple jump. Check hand and face contact and the check mark on a real phone. A rendering pass cannot certify recognition.
+
+B308. Check the question mark and green check on both pilgrims. Watch both turns in a conversation. In habla the second child changes the picture. In repite the second child copies it. Check the choice pairs in action-lines.mjs with the words covered.

@@ -687,7 +687,9 @@ export function paintScene(g: CanvasRenderingContext2D, word: Scene, look: HeroL
       if (two) pilgrim(u < 0.51 ? P.throw : P.idle, -55, 0, 1, 0.03 * wave);
       else pose("hand", 0, -43, 0, 0.035 * wave);
       art("e-bubble", two && u > 0.53 ? 53 : -23, -184, 75, 0.08 * wave);
-      art("apple", two && u > 0.53 ? 53 : -23, -184, 40, 0.11 * wave);
+      // In a conversation the reply changes. In repite the same star returns.
+      const reply = two && u > 0.53;
+      art(reply ? "ballblue" : "apple", reply ? 53 : -23, -184, 40, 0.11 * wave);
       break;
     }
     case "alimenta": {

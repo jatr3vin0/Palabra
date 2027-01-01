@@ -89,6 +89,18 @@ async function render({ word, pics, who, n, size, save }) {
       }
     if (count < size * size * 0.004)
       throw Error("Blank " + word + " " + who + " " + i);
+    // The skin tint must leave red punctuation in the painted speech cues.
+    if ((word === "preguntar" && i === 48) || (word === "responder" && i === 8)) {
+      const x = word === "preguntar" ? size / 2 : 0;
+      const colors = g.getImageData(x, 0, size / 2, size / 2).data;
+      let red = 0;
+      for (let k = 0; k < colors.length; k += 4) {
+        if (colors[k + 3] > 180 && colors[k] > 190 &&
+            colors[k] - colors[k + 1] > 75 && colors[k] - colors[k + 2] > 75)
+          red++;
+      }
+      if (red < 4) throw Error("Question mark lost for " + who + " / " + word);
+    }
     if (word === "responder" && i === 48) {
       const colors = g.getImageData(0, 0, size / 2, size / 2).data;
       let green = 0;
