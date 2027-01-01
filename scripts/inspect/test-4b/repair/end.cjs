@@ -12,7 +12,12 @@ async function play(r){
  r.start=await state(p);r.touch=[]
  try{
  for(let i=0;i<12;i++){
+ // Compare like with like. The independent dictionary contains the still
+ // paintings. Restore the moving cards before tapping the matched position.
+ await p.emulateMedia({reducedMotion:'reduce'})
  const [,loss,x,y]=await read(p)
+ await p.emulateMedia({reducedMotion:'no-preference'})
+ await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok()))))
  await p.touchscreen.tap(x,y);r.touch.push([x,y,loss])
  if(i<11){
   await p.waitForFunction(n=>new RegExp('(^|\\D)'+n+'\\s*/\\s*12').test(document.body.innerText),i+1)
