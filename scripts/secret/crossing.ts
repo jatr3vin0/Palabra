@@ -1999,3 +1999,4 @@ check(screen.includes("v.isDeliveryChest(k)")&&screen.includes('<Icon name="ches
   const model = readFileSync("src/quest/secret/towerView.ts","utf8");
   check(model.includes("clock.dial.visible = !!v && !v.reveal"),"a turned dial cannot clip the gate camera even when its center is behind the lens");
 }
+check(!sunStyle.includes('[data-goal]:not([data-goal="D"]) svg path') && sunStyle.includes('[data-goal="C"] svg path'),"a map reward may be solid but never flood-fill a chest, bell or speech bubble");
