@@ -2130,3 +2130,26 @@ check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane
  const spells=readFileSync("src/quest/secret/apolion.ts","utf8");
  check(spells.includes("g.aimZ - 1.1") && !spells.includes('k === "arrows" && u < 1.16'),"the arrowheads disappear at the player instead of crossing the lens during a duck");
 }
+
+{
+ for(const dodge of [false,true]){
+   const g=new Game(passPack(),{hero:"girl",gear:()=>1});
+   g.phase="fight";g.x=dodge?0:3;g.z=dodge?-4:-1;g.bx=0;g.bz=-8;g.attack="rest";g.beat=.18;g.duration=2.72;
+   if(dodge)g.evade("right");
+   g.strike();
+   for(let n=0;n<54;n++)g.tick(1/60);
+   check(g.dragon<100,"one tap on the lit sword must land even "+(dodge?"during recovery from a dodge":"after a sidestep to the edge"));
+ }
+ check(screen.includes("warningEnded"),"a spent attack call cannot leave the dodge or shield glowing");
+}
+
+{
+ const g=new Game(passPack(),{hero:"boy",gear:()=>0});
+ g.phase="fight";g.attack="fire";g.beat=.99;g.warn=1;g.duration=2;
+ g.x=g.aimX=0;g.z=g.aimZ=-3;g.bz=-8;
+ g.signal("armor");g.tick(.03);
+ check(String(g.feedback?.kind)==="loss"&&g.hp===2,"lost hearts show a red loss instead of sparks for a successful action");
+ g.beat=1.99;g.pattern=["rest"];g.signal("armor");g.tick(.1);g.tick(.04);
+ check(!g.feedback&&g.text===L.hit,"an old block never floats over a fresh attack call");
+ check(readFileSync("src/quest/secret/arms.ts","utf8").includes("clearFace"),"the resting blade leaves the dragon's head visible during dives");
+}

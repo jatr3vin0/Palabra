@@ -248,3 +248,7 @@ B399	secret-shield	Two adjacent dodge cues looked like one and the last fire cou
 B400	secret-dragon	The fireball became a solid disc as it shrank	secret-crossing H05	Normalize the transformed surface normal before lighting
 B401	secret-dragon	Attacks folded the wings flat against the lock artwork	secret-crossing H05	Blend wing motion separately and reveal the word door on retreat
 B402	secret-volley	A close arrow could cross the camera during a duck	secret-crossing H05	Stop the salvo at the shield line
+B403	secret-opening	A sword tap during roll recovery or at the far edge of an opening could miss	secret-crossing H05	Buffer the slash and close the gap during a valid opening
+B404	secret-cues	Expired defense and armor feedback lingered over new attack calls	secret-crossing H05	End defense cues at impact and clear old feedback before each call
+B405	secret-heart	Gold screen color made losing a heart look like success	secret-crossing H05	Use red edges and an explicit lost heart
+B406	secret-blade	The resting blade could cover Apolión during a dive	secret-crossing H05	Lower the point away from the center while preserving swings

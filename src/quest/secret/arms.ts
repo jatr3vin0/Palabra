@@ -292,6 +292,12 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
       grip.position.y -= 0.042 * aside;
       grip.rotation.z -= 0.26 * aside;
     }
+    if(g.level===5&&g.battle){
+      const clearFace=(1-slash)*(1-up);
+      grip.position.x+=.026*clearFace;
+      grip.position.y-=.028*clearFace;
+      grip.rotation.z-=(.14+.12*(1-v))*clearFace;
+    }
     if (staff && up > 0.01) {
       grip.position.x -= up * (right * 0.34 + 0.035);
       grip.position.y += up * 0.16;

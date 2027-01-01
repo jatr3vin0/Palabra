@@ -1020,6 +1020,7 @@ export default function Crossing() {
   const p = g?.phase,
     modal = g?.puzzle || p === "door" || p === "question" || p === "scroll" || p === "retry";
   const actionIcon = g?.actionIcon;
+  const warningEnded=g?.phase==="fight"&&g.attack!=="rest"&&g.beat>=g.warn&&g.counter<=0;
   const prompt = g?.vault
     ? g.text === L.block
       ? "shield"
@@ -1256,9 +1257,10 @@ export default function Crossing() {
               {g.moving && !modal && !mapOpen && (g.vault || p === "fight") && (
                 <i className="sw-aim" aria-hidden="true" />
               )}
+              {g.feedback?.kind==="loss"&&!modal && <div aria-hidden="true" className="sw-hurt" />}
               {g.feedback && !modal && (
                 <div aria-hidden="true" key={g.feedback.id} className={"sw-pop sw-pop-" + g.feedback.kind}>
-                  {g.feedback.kind === "heart" ? (
+                  {g.feedback.kind==="loss"?<><img src="/hero/art/e-heart.webp" alt=""/>−1</>:g.feedback.kind === "heart" ? (
                     <>
                       <img src="/hero/art/e-heart.webp" alt="" />
                       {g.feedback.amount ? "+1" : <Icon name="check" />}
@@ -1273,7 +1275,7 @@ export default function Crossing() {
                   )}
                 </div>
               )}
-              {!modal && g.text && (
+              {!modal && g.text && (!warningEnded||g.text===L.nice) && (
                 <button
                   className={
                     "sw-cue " +
@@ -1421,7 +1423,7 @@ export default function Crossing() {
                             ? " sw-spent"
                             : g.defending
                               ? " sw-held"
-                              : prompt === "shield"
+                              : !warningEnded && prompt === "shield"
                                 ? " sw-expect"
                                 : "")
                         }
@@ -1435,7 +1437,7 @@ export default function Crossing() {
                       </button>
                       <button
                         className={
-                          "sw-round sw-skip" + (["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
+                          "sw-round sw-skip" + (!warningEnded&&["dodge", "jump", "duck"].includes(prompt) ? " sw-expect" : "")
                         }
                         aria-label={
                           p !== "fight" || prompt === "jump" ? L.jump : prompt === "duck" ? L.duck : L.run

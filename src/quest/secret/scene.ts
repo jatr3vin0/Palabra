@@ -676,7 +676,7 @@ export function sceneFor(
     }
     fx.step(dt);
     canvas.style.filter =
-      g.flash > 0 ? "brightness(" + (1 + g.flash * 6) + ")" : g.hurt > 0 ? "sepia(.84) saturate(3)" : "";
+      g.flash > 0 ? "brightness(" + (1 + g.flash * 6) + ")" : g.hurt > 0 && !g.battle ? "sepia(.84) saturate(3)" : "";
   }
   const ray = new T.Raycaster();
   function tap(x: number, y: number) {

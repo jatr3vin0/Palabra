@@ -209,7 +209,7 @@ export class Game {
   private strikeCanHit = false;
   private strikeTarget = false;
   feedback?: {
-    kind: "block" | "hit" | "armor" | "heart";
+    kind: "block" | "hit" | "armor" | "heart" | "loss";
     amount: number;
     at: number;
     id: number;
@@ -631,6 +631,7 @@ export class Game {
     }
     if (this.motion > 0) {
       if (this.move === "slash" && (this.battle || this.vault) && this.position > 0.21) this.queued = true;
+      if(this.phase==="fight"&&(this.counter>0||this.attack==="rest")&&["duck","roll","jump"].includes(this.move))this.queued=true;
       return;
     }
     this.strikeCanHit = false;
@@ -896,6 +897,7 @@ export class Game {
     this.telegraph();
   }
   private telegraph() {
+    this.feedback=undefined;
     this.attack = this.pattern.shift()!;
     if(this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
       this.blocks=Math.max(this.blocks,1);
@@ -970,6 +972,7 @@ export class Game {
       this.impact(this.aimX, this.aimZ, this.level === 2 ? 0x63ffff : 0xff641a, false, 0.4);
     const protectedNow = this.consumeGuard();
     if (safe || avoid) {
+      this.changed++;
       // The sword's automatic lunge is not a deliberately timed dodge.
       if (avoid || this.steered) this.earnedOpening = true;
       return;
@@ -996,12 +999,13 @@ export class Game {
     this.hurt = 0.48;
     this.shake = 0.3;
     this.hp--;
+    this.signal("loss",1);
     this.changed++;
     this.z = Math.min(this.z + 0.7, -0.96);
     this.audio.fx("ouch");
     this.go = undefined;
     this.action("hit", 0.43);
-    if (!this.hp) this.next("wake");
+    if (!this.hp) this.next("wake",this.level===5?story.stand:L.again);
   }
   private walkTo(dt: number) {
     if (this.phase === "fight" && (this.dx || this.dz)) this.steered = true;
@@ -1040,7 +1044,11 @@ export class Game {
     }
     if (this.battle && this.move === "slash" && this.position < 0.4) {
       const d = Math.hypot(this.bx - this.x, this.bz - this.z);
-      const step = Math.min(dt * 10, Math.max(0, d - 3.55)) / Math.max(1, d);
+      // Keep a promised opening reachable after a lateral roll, including
+      // at 16 fps. Move only during windup and never assist a blind swing.
+      const speed = this.strikeCanHit && (this.counter>0||this.attack==="rest") ?
+        Math.max(10,(d-3.6)/Math.max(.025,this.motion-this.span*.61)):10;
+      const step = Math.min(dt * speed, Math.max(0, d - 3.55)) / Math.max(1, d);
       this.x += (this.bx - this.x) * step;
       this.z += (this.bz - this.z) * step;
     }
@@ -1140,6 +1148,7 @@ export class Game {
     }
     this.recoil = Math.max(0, this.recoil - dt);
     this.parry = Math.max(0, this.parry - dt);
+    if(this.counter>0&&this.counter<=dt)this.changed++;
     this.counter = Math.max(0, this.counter - dt);
     this.aimHold -= dt;
     if (this.attacking && !this.defending && !this.motion && (this.vault?.foe || this.phase === "fight"))
