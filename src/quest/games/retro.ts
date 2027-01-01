@@ -137,6 +137,8 @@ export const barriles: GameDef = mission({
       if (ctx.progress >= ctx.goal) return;
       rd = ctx.round(level === 1 ? 3 : 4);
       jumpBuffer = liftBuffer = 0;
+      // A ladder can fill with barrels during free play. Allow time to step off.
+      P.inv = Math.max(P.inv, 2.6);
       read = 4;
       const words = rd.options.map((w: Word) => w.es), target = rd.options.indexOf(rd.target), sides = words.map((es) => isSide(es));
       // Where on its floor a word may stand: never where he stands now, and nothing further to the right than "derecha", nothing further to the left than "izquierda".

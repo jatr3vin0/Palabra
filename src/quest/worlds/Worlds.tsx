@@ -14,6 +14,7 @@ import { preparePics } from "../pictos";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { maps, ids, stamp, nextMission, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
+import { RadioClock } from "./radio";
 import { techniques } from "./duel";
 import { View } from "./view";
 import { Yoke } from "./Yoke";
@@ -615,7 +616,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
     e.setScale(0.08);
     const record = (log.current = new FlightLog());
     let prompt: Prompt | null = null,
-      delay = 7,
       attempts = 0,
       echo = 0,
       done = false,
@@ -629,6 +629,9 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       savedAt = 0,
       anchorTime = s.t;
     const resumed = restored.current?.log;
+    // Keep the remaining active interval on reload. A retry, an open
+    // question or an old batch save gets a fresh interval.
+    const radio = new RadioClock(s, resumed?.spaced && !resumed.retry && !resumed.deal ? resumed.delay : undefined);
     restored.current = undefined;
     if (regular) regular.engine.current = e;
     else beginGame(id, false);
@@ -640,14 +643,13 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         if (!feedback.current) correct(null);
         return;
       }
-      // An early guardian defeat must not cut an open recall pair in half.
-      if (s.ended && !(s.won && attempts === 1 && session.progress >= session.goal)) {
+      if (s.ended) {
         session.finish(s.won && session.progress >= session.goal);
         return;
       }
       // Count shield play toward the radio interval. Only a call that
       // actually comes due during a block waits until the sequence ends.
-      if ((delay -= dt) <= 0 && !s.duel.blocking && !session.cruising) {
+      if (!session.cruising && radio.ready(s)) {
         const recap = session.progress >= session.goal;
         if (!recap || known.length) {
           // After the graded pack, recall only material actually dealt.
@@ -675,7 +677,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
           recent.push(r.target.id);
           if (recent.length > Math.min(2, known.length - 1)) recent.shift();
           if (++attempts >= (recap ? 2 : 3)) attempts = 0;
-          delay = attempts ? 1.3 : 18;
+          // Attempts still determine power rewards, never how soon we interrupt.
           const d = {
             round: delivery(r, recap),
             when: performance.now(),
@@ -695,7 +697,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
           ask(d);
           return;
         }
-        delay = 1;
       }
       const u = aim.current;
       const kx = Number(e.held("right")) - Number(e.held("left")),
@@ -712,9 +713,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       }
       const prev = s.stage;
       const dueling = s.duel.active;
-      const blocking = s.duel.blocking;
       s.step(dt, input);
-      if (blocking && !s.duel.blocking) delay = Math.max(2, delay);
       if (dueling && !s.duel.active) {
         // Keep the steering pointer captured on the way back. Its next
         // movement must work without making the player lift their thumb.
@@ -896,7 +895,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       repeat.current = resumed.repeat;
       echo = resumed.echo;
       attempts = resumed.attempts;
-      delay = resumed.retry ? 1.4 : resumed.delay;
       if (resumed.retry) {
         s.hearts = 5;
         s.damage = 0;
@@ -925,7 +923,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         repeat: repeat.current,
         echo,
         attempts,
-        delay,
+        delay: radio.remaining(s),
+        spaced: true,
         deal: retry ? null : waiting.current,
         power: !retry && power.current,
         retry,

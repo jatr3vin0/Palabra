@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { RadioClock } from "../../src/quest/worlds/radio";
 import { Run, idle } from "../../src/quest/worlds/run";
 import { ids, maps } from "../../src/quest/worlds/chart";
 import { checkRepairs } from "./worlds-repairs";
@@ -92,6 +93,27 @@ function compareNeighbours(seed: number) {
   assert.equal(total, 1008);
   console.error("Neighbour replays won", exceptions.length, "of", total, "seed", seed, exceptions.join(", "));
   assert.deepEqual(exceptions, [], "A whole recorded win worked on another mission");
+}
+// Check every interruption against the physical simulation clock, from
+// first launch through late recalls, at each tested refresh rate.
+function monitor(s: Run, hz: number) {
+  const clock = new RadioClock(s);
+  let previous = 0, blocked = false, count = 0;
+  return {
+    frame() {
+      const now = s.t + s.duel.elapsed;
+      if (s.duel.blocking && now - previous >= 14) blocked = true;
+      if (!clock.ready(s)) return;
+      assert(!s.duel.blocking && now - previous >= 15.99, s.id + " early radio " + (now - previous));
+      assert(blocked || now - previous <= 16.001 + 1/hz, s.id + " late radio " + (now - previous));
+      previous = now;
+      blocked = false;
+      count++;
+    },
+    finish() {
+      assert(count >= 12, s.id + " too few calls " + count);
+    },
+  };
 }
 function test() {
   // A swing released too late still overlapped a gem on the next frame.
@@ -278,21 +300,27 @@ function test() {
         for (let j = 0; j < 12000 && !held.ended; j++) held.step(dt, parked);
         if (held.won) failures.push("Stationary win " + id + " " + n);
       }
+      const radio = monitor(s, 30);
       for (let i = 0; i < 12000 && !s.ended; i++) {
+        radio.frame();
         const u = drive(s);
         if (u.down) s.trigger(u.x, u.z);
         s.step(dt, u);
         if (!none.ended) none.step(dt, idle());
         assert(Number.isFinite(s.x + s.z + s.y + s.vz + s.vx) && s.shots.length <= 20 && s.danger.length <= 25);
       }
+      radio.finish();
       // Older phone in low power mode and a 60 Hz player on the easier setting.
       for (const hz of [20, 60]) {
         const easy = new Run(id, n, true);
+        const gentleRadio = monitor(easy, hz);
         for (let i = 0; i < hz * 400 && !easy.ended; i++) {
+          gentleRadio.frame();
           const u = drive(easy);
           if (u.down) easy.trigger(u.x, u.z);
           easy.step(1 / hz, u);
         }
+        gentleRadio.finish();
         if (!easy.won) failures.push([id, n, hz, easy.t, easy.stage, easy.points, easy.seals].join(" "));
       }
       min = Math.min(min, s.total);

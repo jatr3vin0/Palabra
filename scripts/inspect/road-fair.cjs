@@ -89,7 +89,8 @@ const lesson=new Map((window.__quest?.words||[]).map(w=>[w.es,w.en.toLowerCase()
 window.knowsSign=(word,key)=>key.startsWith('word/')&&(lesson.has(word)?lesson.get(word).includes(key.slice(5).toLowerCase()):key.slice(5)===word)
  if(policy==='walk')window.visibleInk=()=>({sig,signs:twoSigns(),sprites:sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)})
  window.readGlass=(picking,portal)=>{
-  const state=run.state(),mode=picking||portal?'word':state.busy||state.waiting?'transition':'play'
+  const state=run.state(),phase=portal&&run.debug().portal().s.phase
+  const mode=phase==='coins'?'play':phase==='enter'&&!run.debug().portal().s.calls?'transition':picking||portal?'word':state.busy||state.waiting?'transition':'play'
   if(window.beats.at(-1)?.[1]!==mode)window.beats.push([F,mode])
   if(!picking){age=0;chosen=false;window.steered=false}
   const word=window.heard_?.findLast(e=>e[1]==='word')?.[2]

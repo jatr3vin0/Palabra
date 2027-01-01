@@ -355,6 +355,13 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
     for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * (window.family ? 480 : 300)); frames++) { // (a player who errs a lot, in full armor, is still playing after five minutes and not stuck)
+      if (window.family?.voiceFrame) {
+        if (window.loadingDuration) {
+          await window.loadingDuration;
+          window.loadingDuration = null;
+        }
+        window.family.voiceFrame(stepSeconds);
+      }
       if (!realtime && c.correcting) {
         if (captureMiss) {
           draw();
@@ -1256,6 +1263,12 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
         if (window.family?.step(c)) return { left: true, progress: c.progress, goal: c.goal, seconds: Math.round(frames * stepSeconds) };
       }
     }
+    if (c.def.action && (!window.family || window.family.voiceFrame)) {
+      for (let i=1; i<schedule.length; i++) {
+        const gap = schedule[i]-hitTimes[i-1];
+        if (!(gap >= 14.99)) throw Error("Interrupted play "+id+" "+level+" after answer "+i+" at "+gap+"s");
+      }
+    }
     if (window.family) return { win: c.endWin === true, ended: c.over, progress: c.progress, goal: c.goal, right: c.correct, wrong: c.wrong, rounds, seconds: Math.round(frames * stepSeconds), ...(!c.over && { state: JSON.stringify(debug()).slice(0, 900) }) };
     if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
@@ -1272,8 +1285,6 @@ async function play({ stepSeconds = 1/60, profile, id, level, test, pack, lane =
     if (c.def.action && c.endWin) {
       if (rounds !== c.correct+c.wrong || c.correct !== c.goal)
         throw Error("Extra or missing question "+JSON.stringify([id,level,rounds,c.correct,c.wrong,c.goal]));
-      for (let i=3; i<schedule.length; i+=3)
-        if (schedule[i]-hitTimes[i-1] < 10) throw Error("Interrupted play "+id+" "+level+" "+i);
       if (id === "aviones" && (c.goal !== 8 || calls.length !== rounds))
         throw Error("Pacific call count "+JSON.stringify([rounds,calls]));
     }

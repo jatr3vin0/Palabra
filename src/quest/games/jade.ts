@@ -181,6 +181,8 @@ export function jade(c: GameCtx, runes = false) {
         r = tiles[at].r < rows - 1 ? tiles[at].r + 1 : 2;
       marks = spell.options.map((_, i) => index(r, Math.round(i * r / Math.max(1, count - 1))));
     }
+    // A hunter may be one jump away when the reading pause ends.
+    grace = Math.max(grace, 2.8);
     read = 3.2;
     selected = -1;
     route = -1;
@@ -539,7 +541,7 @@ export function jade(c: GameCtx, runes = false) {
     }
     // Resolve pending words on the landing, before a held direction
     // can launch another jump and starve the next announcement.
-    if (!c.cruising && runes && !spell && c.progress < quota() && (delay -= dt) <= 0 && !jump && !fall) {
+    if (runes && !spell && c.progress < quota() && (delay -= dt) <= 0 && !c.cruising && !jump && !fall) {
       queued = -1;
       reveal();
       return;

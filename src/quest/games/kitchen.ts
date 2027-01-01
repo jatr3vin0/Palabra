@@ -147,6 +147,7 @@ export function kitchen(c: GameCtx, radio = false) {
     pending = false;
     sweep = destination = -1;
     read = 3.2;
+    shield = Math.max(shield, 2.6);
     call = c.round(3);
     const index = call.options.indexOf(call.target);
     // Move the entire ticket, including its hit area, after two pulls on one chute.
@@ -421,8 +422,8 @@ export function kitchen(c: GameCtx, radio = false) {
       player.riding = undefined;
       press();
     }
-    if (!c.cruising && radio && !call && wait >= 0) {
-      wait -= dt;
+    if (radio && !call && wait >= 0) {
+      wait = c.cruising ? Math.max(0, wait - dt) : wait - dt;
       if (wait < 0) {
         if (finishOrder() && layers.some(l => l.row < base)) wait = 0;
         else ticket();

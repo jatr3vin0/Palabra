@@ -9,7 +9,6 @@ import { gameRoom, type Pack } from "./pack";
  *            Perks only change play (lives/hints/speed) — recording a word is
  *            always the truth, and an assisted (hinted) answer is not scored.
  */
-import { pace } from "./games/playHelp";
 import { emoReady } from "./emo";
 import { artComing, artPic, warmArt } from "./art";
 import { heroComing, steer } from "./hero";
@@ -857,12 +856,14 @@ export class Session implements GameCtx {
         if (w.emoji) warmPics([w.emoji]);
       }
     }
-    if (this.def.action && !this.over && this.progress < this.goal && (this.correct + this.wrong) % 3 === 0) {
+    if (this.def.action && !this.over && this.progress < this.goal) {
       this.displayed = "";
       this.hooks.prompt(null);
       // Delay the next deal, never the level. There is no hidden question,
       // second world, clock rewind or input handoff when the break ends.
-      this.nextCall = this.t + (mounting(this.def.id) ? boardBreak(this.def.id) : 8.1 / pace());
+      // Long rounds with repeated corrections still get the full 15s minimum.
+      const gap = mounting(this.def.id) ? boardBreak(this.def.id) : this.wrong >= 3 ? 15 : 16;
+      this.nextCall = this.t + gap;
     }
     this.pushHud();
   }
