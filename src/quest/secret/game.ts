@@ -77,7 +77,7 @@ export class Game {
     return locks[this.level - 1];
   }
   get instruction() {
-    if (this.harbor?.talking && this.phase==="fetch")return this.harbor.intro;
+    if (this.harbor?.talking && this.phase==="fetch")return this.text===T.request?T.request:this.harbor.intro;
     if (this.harbor && this.phase === "fetch" && ![1, 4, 7].includes(this.harbor.stage)) return L.listen;
     return this.phase === "challenge" ? L.listen : this.phase === "fetch" ? P.bring : P.quiz;
   }
@@ -865,8 +865,19 @@ export class Game {
     this.cycle++;
     this.earnedOpening = false;
     // Always finish a phrase with marked falling fire, then a vulnerable breath.
-    this.pattern = this.level===5 ?
-      [...mix<Attack>(["fire","bite","tail","charge"]),...(this.dragon<=50?["fire" as const]:[]),"bomb","rest"]:
+    if(this.level===5){
+      // Do not call Corre twice in a row. The second dart gets its own
+      // windup and a block even without armor or Caridad’s blessing.
+      const wave=mix<Attack>(["fire","bite","tail","charge"]);
+      if(wave[3]==="charge"||wave[3]==="fire"){
+        const swap=wave.findIndex(k=>k==="tail"||k==="bite");
+        [wave[3],wave[swap]]=[wave[swap],wave[3]];
+      }
+      if(this.dragon<=50)wave.push("fire");
+      this.pattern=[...wave,"bomb","rest"];
+      this.telegraph();return;
+    }
+    this.pattern =
       this.level >= 3
         ? [...mix<Attack>(["fire", "bite", "tail"]), "bomb", "rest"]
         : this.level === 2
@@ -881,6 +892,9 @@ export class Game {
   }
   private telegraph() {
     this.attack = this.pattern.shift()!;
+    if(this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
+      this.blocks=Math.max(this.blocks,1);
+    }
     this.steered = false;
     this.openingHits = 0;
     this.beat = 0;
@@ -1141,6 +1155,10 @@ export class Game {
     if (this.presenting && !this.listening && this.lock <= 0) {
       this.presenting = false;
       this.changed++;
+    }
+    if(this.phase==="fetch"&&this.harbor?.talking&&this.text===this.harbor.intro&&this.choosing&&this.picked<0){
+      this.cue(T.request,false,this.clue.word.es);
+      this.lock=.4;
     }
     this.stepClock -= dt;
     this.shake = Math.max(0, this.shake - dt);

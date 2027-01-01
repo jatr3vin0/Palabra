@@ -2064,3 +2064,51 @@ check(playDuel(8,false,passPack()).dragon===100,"gear and mashing cannot defeat 
  check(/tier\s*>=\s*3/.test(place)&&place.includes("sparks.count")&&place.includes("s.trim.visible"),"the valley can drop distant masonry and embers while keeping its road");
 }
 check(!screen.includes('<div className="sw-push">')&&sunStyle.includes(".sw-crate-arrows"),"crate arrows must not inherit the full-screen lever hit area");
+
+check(!sunStyle.includes(".sw-valley .sw-pause{top:auto"),"opening a side conversation never moves pause under the thumb that pressed talk");
+{
+ const g=new Game(passPack(),{hero:"boy",gear:()=>0}),v=new Harbor(false,false,false,true);
+ g.phase="device";g.vault=v;v.device="cargo";v.count=5;g.age=.53;
+ v.operate(g,"hint");g.listening=true;
+ const dest=pushCrate(v.stone,v.advice);
+ v.operate(g,v.advice);
+ check(v.stone===dest,"a child can follow the highlighted arrow immediately while the hint is spoken");
+}
+
+check(screen.includes("sw-study")&&!screen.includes("{lessonPic || (g.listening"),"a teaching picture is never the button that becomes the middle answer");
+check(readFileSync("src/quest/secret/passView.ts","utf8").includes("i === 3 || i === 5"),"Esperanza and Caridad match their portraits for both heroes");
+check(sunStyle.includes(".sw-places [data-primary]"),"the map distinguishes the next required task from a detour");
+for(const flip of [false,true]){
+ const v=new Harbor(flip,false,false,true);
+ for(let i=0;i<3;i++){
+   const source=v.marks.find(m=>m.kind==="UNL"[i])!;
+   v.x=source.x;v.z=source.z;v.count=3*i+1;
+   const before=v.path(v.marks.find(m=>m.kind==="WQI"[i])!).length;
+   const secret=v.waypoints.find(m=>m.kind==="J")!;
+   secret.done=true;
+   const after=v.path(v.marks.find(m=>m.kind==="WQI"[i])!).length;
+   check(before-after>=4&&after>0,"opening the crack shortens district "+i+" by at least four cells "+flip);
+ }
+}
+check(sunStyle.includes(".sw-glass button i{position:absolute"),"the mirror vane crosses the disk and cannot collapse to the width of an empty label");
+{
+ const g=new Game(passPack(),{hero:"boy",gear:()=>0});g.vault=new Harbor(false,false,false,true);
+ g.phase="vault";g.vault.pending=g.vault.destinations[0];g.ask("fetch");g.tick(.5);
+ check(g.text===townLines.request,"a conversation ends with the same explicit spoken selection cue as the label");
+}
+
+{
+ let safe=true;
+ for(let i=0;i<48;i++){
+   const g=new Game(passPack(),{hero:"girl",gear:()=>0});
+   g.phase="arrive";g.age=5;g.dragon=i%2?25:100;g.tick(.05);
+   const attacks=[g.attack,...g.pattern];
+   safe &&= attacks.includes("charge")&&attacks.filter(k=>k==="fire").length===(i%2?2:1)&&
+     attacks.every((k,j)=>!(k==="charge"&&attacks[j+1]==="bomb"||k==="fire"&&attacks[j+1]==="fire"));
+ }
+ check(safe,"even in the second phase Apolión never chains two identical dodge or block calls");
+ const g=new Game(passPack(),{hero:"girl",gear:()=>0});
+ g.phase="fight";g.dragon=34;g.attack="bite";g.warn=1.5;g.duration=2.5;g.beat=2.49;
+ g.pattern=["fire","bomb","rest"];g.blocks=0;g.tick(.05);
+ check(g.blocks===1,"the second fire cue gives even a staff player one fresh block");
+}

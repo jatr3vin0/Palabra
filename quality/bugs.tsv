@@ -239,3 +239,9 @@ B390	secret-cargo	A missed turn could strand a supply crate away from the button
 B391	secret-valley	The novice guide wore his hat over his eyes and guards appeared without a patrol	secret-crossing H05	Raise the hat and let visible enemies patrol before a clash
 B392	secret-valley	The valley map still showed tower bells and hid side companions	secret-crossing H05	Draw gold fractures and separate speech markers
 B393	secret-cargo	The crate controls covered the hint with a full screen lever hit area	secret-crossing H05	Keep direction buttons in their own flex row
+B394	secret-visit	A talk tap landed on the new pause button in portrait	secret-crossing H05	Keep pause away from the action thumb
+B395	secret-pista	The glowing hint could not be used while the explanation was playing	secret-crossing	Allow the highlighted puzzle move immediately
+B396	secret-preview	The middle choice replaced a teaching picture under a novice finger	secret-crossing H05	Keep the example beside its spoken word and request the choice
+B397	secret-pilgrims	Esperanza appeared as a different traveler on the bridge	secret-crossing H05	Match the character rig to the story portrait
+B398	secret-mirror	Mirror vanes collapsed to the width of an empty grid cell	secret-crossing H05	Span the inside of each disk
+B399	secret-shield	Two adjacent dodge cues looked like one and the last fire could exhaust the staff shield	secret-crossing	Separate the attacks and restore one block for the second volley

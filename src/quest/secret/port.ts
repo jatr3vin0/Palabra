@@ -570,12 +570,12 @@ export class Harbor extends Vault {
       return;
     }
     if(this.pass){
-      if(g.listening)return;
+      if(g.listening&&this.hinted<0)return;
       const contact=this.device==="visit", box=this.device==="cargo";
       if(n==="hint"){
         this.hinted=this.advice;
         g.audio.say(contact?(this.advice?"no":"sí"):box?story.pushHint:story.sunHint);
-        g.listening=!!g.audio.busy;g.changed++;return;
+        g.listening=false;g.changed++;return;
       }
       if(!Number.isInteger(n)||n<0||n>=(contact?2:4))return;
       this.hinted=-1; g.changed++;g.lock=.32;

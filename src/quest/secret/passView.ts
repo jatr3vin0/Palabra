@@ -133,7 +133,7 @@ function arch(b: Night, x: number, z: number, w: number, h: number) {
 function guests(art: Art, g: Game, scene: T.Scene) {
   return [0, 1, 2, 3, 4, 5].map((i) => {
     const src =
-      (i === 5) === (g.outfit.hero === "girl") ? art.player : art.guest!;
+      (i === 3 || i === 5) === (g.outfit.hero === "girl") ? art.player : art.guest!;
     const actor = new Actor({ ...src, scene: clone(src.scene) as T.Group });
     const ink = [0x44d2bc, 0xffb148, 0x66a1ff, 0x7fc44e, 0xd84926, 0xf2799e][i];
     actor.body.traverse((o) => {

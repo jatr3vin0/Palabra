@@ -23,6 +23,9 @@ import { fitGame, pointerSpace } from "./viewport";
 import "./Crossing.css";
 
 const icons = {
+  bridge:"M2 7v14M22 7v14M2 13Q12 8 22 13M2 8Q12 3 22 8M7 7v4m5-5v4m5-3v4M3 20q9-13 18 0",
+  mirror:"M5 10a7 8 0 1 0 14 0 7 8 0 1 0-14 0M12 18v4m-3 0h6M8 11l5-5m-2 7 5-5",
+  plate:"M3 16h18v4H3zM6 16v-5h12v5M12 2v6m-3-3 3 3 3-3",
   talk:"M3 5Q3 3 6 3H18Q21 3 21 6V14Q21 17 18 17H11L6 21V17Q3 17 3 14ZM7 10h.1M12 10h.1M17 10h.1",
   bell:"M5 12c0-10 14-10 14 0l2 5H3ZM10 20q2 3 4 0M12 2v2",
   play: "M8 4L21 12 8 20Z",
@@ -50,6 +53,7 @@ const icons = {
   diamond: "M12 1L22 12 12 23 2 12Z",
   close: "M4 4l16 16M4 20L20 4",
 };
+const landmarkIcon=(k:string)=>k==="A"?"bridge":k==="Q"?"plate":k==="I"?"mirror":undefined;
 function Icon({ name }: { name: keyof typeof icons }) {
   return (
     <svg
@@ -297,7 +301,8 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                   ) : (
                     <circle r=".79" fill="#ffd26842" stroke="#fff4ac" strokeWidth=".104" />
                   ))}
-                {k==="Y"?<path d="M-.58 -.48H.58V.29H0L-.39 .61V.29H-.58Z" fill="#ff9abe" stroke="#300f19" strokeWidth=".085"/>:
+                {v instanceof Harbor&&v.pass&&landmarkIcon(k)?<path transform="translate(-.74 -.74) scale(.062)" d={icons[landmarkIcon(k)!]} stroke="#ffeb97" strokeWidth="3" fill="none"/>:
+                k==="Y"?<path d="M-.58 -.48H.58V.29H0L-.39 .61V.29H-.58Z" fill="#ff9abe" stroke="#300f19" strokeWidth=".085"/>:
                 k==="J"&&v instanceof Harbor&&v.pass?<path d="M.06 -.71L-.54 .06H-.03L-.42 .74L.63 -.14H.18L.45 -.71Z" fill="#ffb745" stroke="#52311f" strokeWidth=".07"/>:
                 k==="J"? <path d="M-.37 0 Q-.34 -.74 0 -.68Q.34 -.74 .37 0L.62 .39H-.62ZM-.12 .54H.12" fill="#6fffee" stroke="#032837" strokeWidth=".08"/> : v instanceof Harbor && v.highlight(k) && v.isDeliveryChest(k) ? (
                   <path d="M-.62 .46V-.24Q-.62 -.55 -.34 -.55H.34Q.62 -.55 .62 -.24V.46ZM-.62 -.06H.62M0 -.06V.24" fill="#703115" stroke="#ffde78" strokeWidth=".16" />
@@ -390,6 +395,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
             return (
               <button
                 className="sw-round"
+                data-primary={v instanceof Harbor&&k===v.objective||undefined}
                 data-goal={k}
                 data-secret={k==="Y"||undefined}
                 key={item.index}
@@ -401,7 +407,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 {v instanceof Harbor ? (
                   k === "J" ? <Icon name={v.pass?"blade":"bell"}/> : k==="Y"?<Icon name="talk"/>:
                   v.talking && k === v.objective ? <Icon name="talk"/> :
-                  v.isDeliveryChest(k) ? <Icon name="chest"/> :
+                  v.isDeliveryChest(k) ? <Icon name="chest"/> : v.pass&&landmarkIcon(k)?<Icon name={landmarkIcon(k)!}/> :
                   <Icon name={k === "C" ? "heart" : k === "D" ? "exit" : "diamond"} />
                 ) : k === "T" ? (
                   <svg viewBox="-1 -1 2 2" aria-hidden="true">
@@ -517,7 +523,7 @@ function Guide({g}:{g:Game}){
 }
 function ValleyDevice({g,pause}:{g:Game;pause:()=>void}){
   const v=g.harbor!, box=v.device==="cargo", meet=v.device==="visit";
-  const action=(i:number)=>({"data-action":i,"data-hint":v.hinted===i||undefined,disabled:g.listening,onClick:()=>v.operate(g,i)});
+  const action=(i:number)=>({"data-action":i,"data-hint":v.hinted===i||undefined,disabled:g.listening&&v.hinted<0,onClick:()=>v.operate(g,i)});
   const move=(n:number)=>({left:(n%5)*20+"%",top:Math.floor(n/5)*20+"%"});
   return <section className="sw-device sw-valley" data-device={v.device}>
     <button className="sw-round sw-pause" aria-label={L.pause} onClick={pause}><Icon name="pause"/></button>
@@ -525,7 +531,7 @@ function ValleyDevice({g,pause}:{g:Game;pause:()=>void}){
       <button className="sw-chime" onClick={()=>v.operate(g,"replay")}><Icon name="voice"/>{v.saying}</button>
       {box&&<div className="sw-crate-arrows">{directions.map((dir,i)=><button key={i} className="sw-round" {...action(i)} aria-label={dir}>{["↑","→","↓","←"][i]}</button>)}</div>}
       {meet&&<div className="sw-reply">{["Sí","No"].map((w,i)=><button className="sw-chime" key={w} {...action(i)}>{w}</button>)}</div>}
-      <button className="sw-chime sw-lake-help" disabled={g.listening} onClick={()=>v.operate(g,"hint")}><Icon name="bulb"/>pista</button>
+      <button className="sw-chime sw-lake-help" disabled={g.listening&&v.hinted<0} onClick={()=>v.operate(g,"hint")}><Icon name="bulb"/>pista</button>
     </div>
     {meet?<img className="sw-faces" alt="" src={"/hero/cast/"+helper(v.pending!)+".webp"}/>:box?
     <div className="sw-crate-path">
@@ -1293,6 +1299,7 @@ export default function Crossing() {
                     <>
                       <span className="sw-carry" style={picStyle(g.task.word.emoji, 32)} />
                       {g.delivery && <Icon name="deliver" />}
+                      {g.delivery && g.harbor?.pass && landmarkIcon(g.harbor.objective) && <Icon name={landmarkIcon(g.harbor.objective)!}/>}
                     </>
                   ) : (
                     (p === "fight" || p === "trail" || p === "vault") && (
@@ -1472,6 +1479,7 @@ export default function Crossing() {
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
                     {g.clue.word.es}
+                    {lessonPic&&<span className="sw-study">{lessonPic}</span>}
                   </button>
                 </>
               ) : p === "door" ? (
@@ -1488,6 +1496,7 @@ export default function Crossing() {
                   <button className="sw-word" onClick={() => g.repeat()}>
                     <Icon name="voice" />
                     {g.clue.word.es}
+                    {lessonPic&&<span className="sw-study">{lessonPic}</span>}
                   </button>
                 </>
               ) : (
@@ -1514,7 +1523,7 @@ export default function Crossing() {
               )}
               {(g.puzzle || p === "question" || p === "door") && (
                 <div className="sw-options" data-wait={(g.picked < 0 && !g.choosing) || undefined}>
-                  {lessonPic || (g.listening && g.picked < 0 && <Listening />)}
+                  {(lessonPic||g.listening) && g.picked < 0 && <Listening />}
                   {g.options.map((w, i) => (
                     <button
                       key={w.id}
