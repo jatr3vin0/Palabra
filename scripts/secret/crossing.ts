@@ -748,7 +748,7 @@ function playDuel(gear: number, listen: boolean,lesson=pack) {
         handled = true;
         if (player.attack === "tail") player.evade("up");
         if (player.attack === "bite") player.evade("down");
-        if (player.attack === "bomb") player.evade(player.x > 0 ? "left" : "right");
+        if (player.attack === "bomb" || player.attack==="charge") player.evade(player.x > 0 ? "left" : "right");
       }
       if (!respond && i % 9 === 0) player.strike();
     }
@@ -1646,7 +1646,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=5"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after adding the tower");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2000,3 +2000,67 @@ check(screen.includes("v.isDeliveryChest(k)")&&screen.includes('<Icon name="ches
   check(model.includes("clock.dial.visible = !!v && !v.reveal"),"a turned dial cannot clip the gate camera even when its center is behind the lens");
 }
 check(!sunStyle.includes('[data-goal]:not([data-goal="D"]) svg path') && sunStyle.includes('[data-goal="C"] svg path'),"a map reward may be solid but never flood-fill a chest, bell or speech bubble");
+
+check(chapterOf(new URLSearchParams("level=5"))===5,"owner opens the valley and the first Apolión duel");
+try {
+ const valley=planAdventure(pool(),()=>newCard(),"efesios",5);
+ check(valley.tasks.length===7&&valley.rounds.length===15,"a new profile has a way to learn all eleven words");
+} catch {check(false,"a fresh profile cannot draw an eleventh word from only ten tasks");}
+check(!screen.includes('g.level < 4 &&'),"the fourth door leads into the Valley of Humiliation");
+import {pushHint,pushCrate,obstructions,passPlan,beam} from "../../src/quest/secret/pass";
+check(Array.from({length:25},(_,i)=>i).every(i=>obstructions.includes(i)||i===12||(pushHint(i)>=0&&pushCrate(i,pushHint(i))!==i)),"a missed crate move can never leave it stuck on an edge");
+check(beam(8).solved&&Array.from({length:16},(_,i)=>i).every(mask=>{for(let i=0;i<4&&!beam(mask).solved;i++)mask^=1<<beam(mask).hint;return beam(mask).solved}),"a beam can reach the shield again from any mirror setting");
+check(passPlan()[22].slice(2,8)==="W...:J","a wall behind the brittle rock must lead through to the western chest");
+
+import {story,castClips} from "../../src/quest/secret/stories";
+const passPack=()=>({...planAdventure(pool(),()=>newCard(),"efesios",5),audio:pack.audio});
+check(["sí","no","caja","botón","espejo","puente","escudo"].every(t=>recordings[t])&&Object.values(story).every(t=>castClips.has(t)),"all valley instructions have recorded lines");
+for(const flip of [true,false]){
+ const tag="valley "+flip;
+ const p=passPack(),g=new Game(p,{hero:"girl",gear:()=>0}),v=new Harbor(flip,false,false,true);
+ g.vault=v;g.phase="vault";g.round=1;
+ const got=new Set<string>(),seen=new Set<string>(),fights=new Set<number>();
+ let saved=true,locked=true;
+ for(const [n,k] of [[2,"N"],[5,"L"],[8,"O"]] as const){v.count=n;locked &&= !v.path(v.marks.find(m=>m.kind===k)!).length}
+ v.count=0;
+ check(locked,tag+" no back door around gate words");
+ for(let frame=0;frame<60*650&&g.vault;frame++){
+  if(v.device&&g.lock<=0&&g.age>.32){
+    seen.add(v.device);
+    v.operate(g,"hint");
+    const copy=new Game(p,g.outfit);
+    reopen(bookmark(g),5)?.resume(copy);
+    saved &&= copy.harbor?.device===v.device&&copy.harbor.mask===v.mask&&copy.harbor.stone===v.stone&&copy.harbor.hinted===v.advice;
+    v.operate(g,v.advice);
+  }else if(g.puzzle){
+    if(g.choosing){got.add(g.clue.word.id);g.choose(g.options.indexOf(g.clue.word));}
+  }else if(v.foe){
+    fights.add(v.foe.index);
+    g.guard=v.enemyTime>1.12&&!v.hit;
+    if(!g.guard&&frame%8===0)g.strike();
+  }else if(!v.device&&!v.reveal&&!v.exitTime){
+    g.guard=false;
+    const target=v.waypoints.find(m=>"JY".includes(m.kind))??v.destinations[0];
+    if(v.close===target&&v.cooldown<=0)g.strike();
+    else if(!v.target.length&&v.close!==target&&!v.travel(target))break;
+  }
+  g.tick(1/60);
+ }
+ check(saved&&seen.size===3,tag+" both mechanisms and the side stories resume on the exact hint");
+ check(!g.vault&&String(g.phase)==="cache"&&fights.size>=14&&v.stage===10,tag+" on foot to scroll via "+fights.size+" fights, reached "+v.objective);
+ check(g.chimes===3&&g.blessing&&v.marks.filter(m=>m.kind==="Y"&&m.done).length===3,tag+" six secrets can all be visited");
+ check(got.size===11&&p.rounds.slice(4).every(r=>got.has(r.word.id)),tag+" fresh player practices all eleven before the door");
+}
+const lord=playDuel(0,true,passPack());
+check(lord.dragon===0&&lord.cycle>=2,"a listener with only a staff can defeat Apolión");
+check(playDuel(8,false,passPack()).dragon===100,"gear and mashing cannot defeat Apolión");
+
+{
+ const place=readFileSync("src/quest/secret/passView.ts","utf8");
+ check(place.includes("hoodMesh.position.y") && place.includes("hoodMesh.scale"),"a pilgrim's cap sits above the eyes in the conversation close-up");
+ check(screen.includes('k==="Y"')&&screen.includes("HVCFJY")&&screen.includes('data-secret'),"companions and cracks are distinct on the big map");
+ const walk=readFileSync("src/quest/secret/crypt.ts","utf8");
+ check(walk.includes("g.harbor?.pass"),"a monster on an open lava bridge can be seen before it strikes");
+ check(/tier\s*>=\s*3/.test(place)&&place.includes("sparks.count")&&place.includes("s.trim.visible"),"the valley can drop distant masonry and embers while keeping its road");
+}
+check(!screen.includes('<div className="sw-push">')&&sunStyle.includes(".sw-crate-arrows"),"crate arrows must not inherit the full-screen lever hit area");

@@ -642,7 +642,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       // Show a real idle patrol ahead of its aggro radius. It uses the
       // same actor that fights, so no duplicate armature or pop at contact.
       if(!f){
-        if(g.harbor?.tower&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle){
+        if((g.harbor?.tower||g.harbor?.pass)&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle){
           let nearest=tier>=2?12:18;
           for(const m of v.marks){
             if(m.done||!"XBMG".includes(m.kind))continue;

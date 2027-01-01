@@ -13,6 +13,13 @@ function scroll(reading: Reading) {
 }
 
 export const scrolls = {
+  efesios: scroll({
+    reference: "Efesios 6:16 (RVR1960)",
+    verse: "Sobre todo, tomad el escudo de la fe, con que podáis apagar todos los dardos de fuego del maligno.",
+    recording: "/secret/efesios-f743cf84.mp3",
+    es: "escudo",
+    blanks: ["escudo", "fuego"],
+  }),
   mateo: scroll({
     reference: "Mateo 6:11 (RVR1960)",
     verse: "El pan nuestro de cada día, dánoslo hoy.",
@@ -30,6 +37,6 @@ export const scrolls = {
 };
 
 export function chooseScroll(preview: string | null) {
-  if (preview === "mateo" || preview === "salmo") return scrolls[preview];
+  if (preview === "efesios" || preview === "mateo" || preview === "salmo") return scrolls[preview];
   return Math.random() < 0.68 ? scrolls.salmo : scrolls.mateo;
 }

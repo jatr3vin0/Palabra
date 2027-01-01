@@ -13,6 +13,7 @@ import { directions, sealLines } from "./seal";
 import { guideUrl, takesByText } from "./guide";
 
 import { camps } from "./path";
+import { castUrl,castClips } from "./stories";
 import { narration, harborLines, promptUrl } from "./prompts";
 import { chooseScroll, scrolls } from "./scripture";
 
@@ -77,6 +78,7 @@ const takes: SoundName[] = [
   "bell",
 ];
 export class Speech {
+  private cast?: AudioBuffer;
   private guide?: AudioBuffer;
   private instructions?: AudioBuffer;
   private clips = new Map<string, AudioBuffer>();
@@ -111,7 +113,8 @@ export class Speech {
         this.clips.set(t, await ac.decodeAudioData(buf));
       }
     };
-    await Promise.all([tasks, dub, ...Array.from({ length: 5 }, worker)]);
+    const cast=fetch(castUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.cast=b;});
+    await Promise.all([cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
   }
   stop() {
     for (const a of this.playing) a.stop();
@@ -127,10 +130,10 @@ export class Speech {
     gain.gain.value = S().muted ? 0 : 1;
     gain.connect(ac.destination);
     for (const t of [text, ...next]) {
-      const prompt = narration.get(t);
+      const prompt = narration.get(t), cast=castClips.get(t);
       const cut =
-        prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
-      const b = prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
+        cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
+      const b = cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
       if (!b) continue;
       const src = ac.createBufferSource();
       src.buffer = b;
@@ -185,7 +188,8 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       [
         ...Object.values(line),
         ...(level >= 3 ? Object.values(sunLines) : []),
-        ...(level === 4 ? Object.values(townLines) : []),
+        ...(level===5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
+        ...(level >= 4 ? Object.values(townLines) : []),
         ...(level >= 2
           ? [...Object.values(harborLines), ...boards.flatMap((b) => b.choices.map((w) => w.es))]
           : []),
@@ -224,9 +228,9 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    previewVerse === "mateo" || previewVerse === "salmo"
+    level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
-      : Object.values(scrolls);
+      : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
   const solution =
     draw(learnedWords.filter(matches), 1)[0] ??
@@ -239,7 +243,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const scripture = withBlank(reading, solution);
 
   const deliveries = camps.length - 1;
-  const count = camps.length + deliveries * 2;
+  const count = camps.length + deliveries * 2 + Number(level === 5);
   const goods =
     /^(?:(?:el|la) )?(?:pan|queso|leche|sal|huevo|miel|uva|agua|fruta|plátano|manzana|naranja|limón|tomate|cebolla|zanahoria|pera|pescado|galleta|pastel|taza|botella|corona|olla|cesta|campana|moneda|cinturón|hielo|flor|bota|piedra|libro|plato|cuchara|reloj|sombrero|espada|escudo|casco|zapato|vaso|lápiz|pelota|vela|lámpara|caja|bolsa|anillo|cuerda|cuchillo|tesoro|martillo|panecillo)$/i;
   // Reserve the first crate for the scroll when it needs introducing.
@@ -264,7 +268,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   const hunts = words.slice(0, camps.length);
   const errands = items.flatMap((word, i) => [word, words[camps.length + i]]);
 
-  // The first ten targets all require a correct answer to proceed. On a
+  // All chapter targets all require a correct answer to proceed. On a
   // short profile those are the only fallback for missing learned cards.
   // A due refresher has to be presented before record() will count it.
   // Keep the door a test. Reintroduce those cards on the road or in a hall.
@@ -289,6 +293,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
     throw Error("ambiguous pictures");
   };
   const rounds = [...hunts.map((w) => board(w, false)), ...door.map((w) => board(w, true))];
+  if(level === 5) errands.push(words[count-deliveries-1]);
   const tasks = errands.map((w) => board(w, false));
   const pictures = board(solution, true).choices;
   // When neither verse fits this profile, require a separate learned

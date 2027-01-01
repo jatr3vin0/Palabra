@@ -7,6 +7,7 @@ import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { focusSeal } from "./relief";
 import { clockEye, gateEye } from "./tower";
+import {armLord,duel} from "./apolion";
 import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
@@ -70,6 +71,7 @@ export function sceneFor(
   const chambers = crypt(scene, art, soft, g);
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
+  const kit=g.level===5?armLord(art.monster.scene,soft):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -105,7 +107,9 @@ export function sceneFor(
     dragon.step(0.1);
     const size = new T.Box3().setFromObject(dragon.body, true).getSize(new T.Vector3());
     dragon.body.scale.setScalar(serpentFraming.height / size.y);
-    if(g.level===4){
+    if(g.level===5){
+      key.color.setHex(0xffddaf);key.intensity=2.72;rim.color.setHex(0xff975e);rim.intensity=3;
+    }else if(g.level===4){
       dragon.body.scale.setScalar(2);
       rim.color.setHex(0xa6baff);rim.intensity=2.8;
       key.color.setHex(0xffe6ce);key.intensity=2.7;
@@ -255,13 +259,17 @@ export function sceneFor(
         yaw = 0;
       }
       const port = g.harbor;
+      if(port?.pass&&port.stage===0&&!v.foe)pitch-=.16*clamp((v.z/tile-22.4),0,1);
       if(port?.tower && port.stage===0&&!v.foe) pitch-=.15*clamp((v.z/tile-17.6),0,1);
-      if(port?.tower&&port.talking&&g.phase==="fetch"){
+      if((port?.tower||port?.pass)&&port.talking&&g.phase==="fetch"){
         const person=port.pending!;
         const a=Math.atan2(v.x-person.x,v.z-person.z);
         cx=person.x+Math.sin(a)*2.01;cz=person.z+Math.cos(a)*2.01;
         cy=1.39;pitch=portrait?.25:.11;
         yaw=a+(portrait?0:-.47);fov=portrait?62:56;
+      }else if(port?.pass&&port.reveal){
+        const pivot=v.marks.find(m=>m.kind===(port.stage>=9?"I":port.stage>=6?"Q":"A"))!;
+        cx=pivot.x;cz=pivot.z-1.22;cy=2.14;pitch=.13;yaw=0;fov=76+portrait*15;
       }else if(port?.tower && (port.reveal||port.device)){
         const pivot=v.marks.find(m=>m.kind===(port.stage>=8?"I":port.stage>=5?"Q":"A"))!;
         const gate=gateEye(pivot,port.stage,port.device ? 2.48 : port.reveal);
@@ -386,7 +394,8 @@ export function sceneFor(
     boss.rotation.y = Math.atan2(g.x - g.bx, g.z - g.bz);
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
-    if(g.level===4){
+    if(kit)duel(g,dragon,kit,dt);
+    else if(g.level===4){
       const cast=p==="fight"&&g.attack!=="rest";
       const dive=cast&&g.attack==="bomb";
       const flying=dive ? clamp(g.beat/.5,0,1)*clamp((g.warn-g.beat)/.43,0,1):0;
@@ -413,7 +422,7 @@ export function sceneFor(
         boss.scale.setScalar(1.27 * clamp((2.6 - g.age) / 1.35, 0, 1));
       } else boss.scale.setScalar(1.27);
       const action = {
-        fire: "Throw a Rock",
+        charge:"Punch", fire: "Throw a Rock",
         tail: "Stomp",
         bite: "Punch",
         bomb: "Ground Slam",
@@ -483,7 +492,7 @@ export function sceneFor(
       dragon.play("Fly");
     } else if (p === "fight" && g.attack !== "rest") {
       const clip = {
-        tail: "Tail Swipe",
+        charge:"Bite", tail: "Tail Swipe",
         bite: "Bite",
         fire: "Spit Poison",
         bomb: "Poison From the Air",
@@ -613,11 +622,11 @@ export function sceneFor(
       fx.beam.material.opacity = g.battle ? 0.27 : 0.38;
     }
     const focus = p === "fight" && g.attack !== "rest" && g.beat <= g.warn;
-    const area = g.attack === "bomb" || g.attack === "fire";
+    const area = g.attack==="charge"||g.attack === "bomb" || g.attack === "fire";
     fx.mark.visible = fx.fill.visible = focus;
     fx.warning.visible = focus;
     if (focus) {
-      const r = area ? (g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
+      const r = area ? (g.attack==="charge"?1.42:g.attack === "bomb" ? 1.58 : 1.18) : 4.74;
       fx.mark.position.set(area ? g.aimX : g.bx, 0.05, area ? g.aimZ : g.bz);
       fx.mark.scale.setScalar(r);
       fx.fill.position.copy(fx.mark.position);
@@ -666,7 +675,7 @@ export function sceneFor(
       const supply = v.marks.find(
         (m) =>
           !m.done &&
-          (breakable(m) || (g.harbor?.tower && "JUNL".includes(m.kind))) &&
+          (breakable(m) || ((g.harbor?.tower||g.harbor?.pass) && "JUNLY".includes(m.kind))) &&
           Math.hypot(v.x - m.x, v.z - m.z) < 12 &&
           ray.ray.distanceToPoint(new T.Vector3(m.x, breakable(m)?.65:1.21, m.z)) < (breakable(m)?.8:1.07) &&
           v.visible(m),

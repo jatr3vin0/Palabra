@@ -234,3 +234,8 @@ B385	secret-lantern	Lanterns appeared unconnected in the middle of the street	se
 B386	secret-chest	A player in sight of a chest still heard the map instruction and had to guess which icon to tap	secret-crossing	Use matching chest symbols and the follow cue until the chest is in reach
 B387	secret-dial	A rotated clock still clipped a corner of the gate view on the other approach	secret-crossing H05	Hide the street dial during the gate cutaway
 B388	secret-map	The map painted the chest and speech outlines solid on the preview	secret-crossing H05	Apply the reward fill only to the heart
+B389	secret-words	Only ten practice words existed for eleven locks on a new profile	secret-crossing	Teach the eleventh word at the scroll
+B390	secret-cargo	A missed turn could strand a supply crate away from the button	secret-crossing	Keep a path to the plate from every square
+B391	secret-valley	The novice guide wore his hat over his eyes and guards appeared without a patrol	secret-crossing H05	Raise the hat and let visible enemies patrol before a clash
+B392	secret-valley	The valley map still showed tower bells and hid side companions	secret-crossing H05	Draw gold fractures and separate speech markers
+B393	secret-cargo	The crate controls covered the hint with a full screen lever hit area	secret-crossing H05	Keep direction buttons in their own flex row

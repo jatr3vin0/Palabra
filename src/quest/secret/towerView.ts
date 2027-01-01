@@ -14,7 +14,7 @@ const ink = 0x152440,
   light = 0xffea99,
   aqua = 0x60ffe9;
 const randTile = rng(831);
-class Night extends Batch {
+export class Night extends Batch {
   put(
     geo: T.BufferGeometry,
     x: number,
@@ -42,7 +42,7 @@ class Night extends Batch {
   }
 }
 // Relief and glow are painted into the window and stone surfaces once at load.
-function masonry() {
+export function masonry() {
   const tex = painted(512, (c, n) => {
     c.fillStyle = "#1c2439";
     c.fillRect(0, 0, n, n);
@@ -714,9 +714,11 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   sparks.frustumCulled = false;
   scene.add(sparks);
   const mat = new T.Matrix4();
-  const folk = [art.guest!, art.player, art.guest!].map((src, i) => {
+  const sister=g.outfit.hero==="boy"?art.guest!:art.player;
+  const folk = [sister,sister,sister].map((src, i) => {
     const actor = new Actor({ ...src, scene: clone(src.scene) as T.Group });
     actor.body.traverse((o) => {
+      if(o.userData.piece)o.visible=false;
       if (o instanceof T.Mesh && i !== 1) {
         o.material = o.material.clone();
         o.material.color.multiply(new T.Color(i === 0 ? 0xffca97 : 0xfff4ef));

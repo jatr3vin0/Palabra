@@ -9,6 +9,7 @@ import armor from "../../../src-art/secret/ready/heroes/armor.glb?url";
 import goblin from "../../../src-art/secret/ready/villains/goblin.glb?url";
 import bat from "../../../src-art/secret/ready/villains/bat.glb?url";
 import slime from "../../../src-art/secret/ready/villains/slime.glb?url";
+import lord from "../../../src-art/secret/ready/villains/gargoyle.glb?url";
 import gargoyle from "../../../src-art/secret/ready/villains/stone-gargoyle.glb?url";
 import spider from "../../../src-art/secret/ready/villains/giant-spider.glb?url";
 import giant from "../../../src-art/secret/ready/villains/stone-golem.glb?url";
@@ -25,7 +26,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
     tex = new T.TextureLoader();
   let count = 0;
   const ready = <A>(thing: A) => {
-    report(++count / (level===4?16:14));
+    report(++count / (level>=4?16:14));
     return thing;
   };
   const get = (url: string) => loader.loadAsync(url).then(ready);
@@ -44,7 +45,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
+      get(level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
       level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
@@ -56,8 +57,8 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       get(bat),
       get(slime),
       get(fist),
-      level===4 ? get(spider):null,
-      level===4 ? get(outfit.hero==="boy"?girl:boy):null,
+      level>=4 ? get(spider):null,
+      level>=4 ? get(outfit.hero==="boy"?girl:boy):null,
     ]);
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;
   if (knight) {
@@ -93,6 +94,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
   }
   if (!outfit.gear("sword")) {
     const staff = walkingStick();
+    staff.userData.piece="staff";
     staff.rotation.x = Math.PI / 2;
     if (outfit.hero === "boy") staff.position.set(-0.136, -0.047, 0.04);
     else staff.position.set(-0.081, -0.013, 0.004);
