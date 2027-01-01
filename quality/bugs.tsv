@@ -300,3 +300,5 @@ B451	secret-ravine-save	The last power could survive into a new linked puzzle an
 B452	secret-ravine-spikes	A jump as soon as the cue played ended before the spikes rose	secret-crossing H05	Test a single early jump against standing still
 B453	secret-ravine-sky	At tall angles the top of the sky stretched in streaks above Apolión	secret-crossing H05	Cap the texture coordinates and inspect the portrait skyline
 B454	secret-ravine-length	The straight-line bound at permanent top speed was under five minutes	secret-crossing H05	Keep the full approaches, exposed bridges and minimum travel time
+B455	secret-ravine-assets	The exact adventure inventory missed both new monster files and the new sky	web-address	Check references and bytes for both GLBs and hash and compare the new sky
+B456	secret-phone-clock	Simultaneous loads and frame skipping could halve a host already running at 30 Hz	speed-belt	Isolate active timing cases, cap by measured elapsed time and report actual frame gaps

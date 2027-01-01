@@ -34,20 +34,42 @@ const board = "document.querySelector('[data-path] canvas') || document.querySel
   if (KIND === "belt") {
     { const dir = require("path").join(__dirname, "../../src"), own = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(tsx?|mjs)$/.test(f) && !/speed\.ts$/.test(f)).filter((f) => /devicePixelRatio|\.createPattern\(/.test(fs.readFileSync(require("path").join(dir, f), "utf8"))); say(!own.length, "every canvas asks speed.ts how sharp it may be, and no ground is a pattern", own.join(", ")); }
     // the phone's own clock for pictures: it shows only every so-many-th
-    const clock = (o) => { window.__palSpeed = "auto"; const raf = window.requestAnimationFrame.bind(window); let k = 0, list = [], id = 0, next = 0; const go = (t) => { raf(go);
-      // Dividing a 120 Hz display by five tested 24 fps instead of 12.
-      // Only limit the simulated phones. The full-speed case still sees every frame.
+    const clock = (o) => { window.__palSpeed = "auto"; const raf = window.requestAnimationFrame.bind(window); let list = [], id = 0, next = 0, last = 0;
+      window.__frameGaps = [];
+      const go = (t) => { raf(go);
+      // A 30 Hz host already supplies a frame every 33 ms. Skipping every
+      // second callback there would simulate 15 Hz. Use real elapsed time
+      // for the cap and still deliver the browser's original timestamp.
       if (o.every > 1) {
         if (t < next - 1) return;
-        next = (next && t - next < 16 ? next : t) + 1000/60;
+        const budget = 1000 * o.every / 60;
+        next = (next && t - next < budget * .5 ? next : t) + budget;
       }
-      if (++k % o.every) return; const l = list; list = []; for (const f of l) f[1](t); }; raf(go); window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); }; if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 })); };
-    const now = (p) => p.evaluate((c) => { const e = eval(c); return { light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed") }; }, board);
+      if (last) window.__frameGaps.push(t-last);
+      last=t;
+      const l = list; list = []; for (const f of l) f[1](t); }; raf(go); window.requestAnimationFrame = (f) => { list.push([++id, f]); return id; }; window.cancelAnimationFrame = (i) => { list = list.filter((f) => f[0] !== i); }; if (o.kept) localStorage.setItem("pal-speed", JSON.stringify({ tier: 2, n: o.kept, at: Date.now() - (o.days ?? 0) * 864e5 })); };
+    const now = (p) => p.evaluate((c) => { const e = eval(c), gaps=window.__frameGaps.slice().sort((a,b)=>a-b); return { medianMs: Math.round(gaps[gaps.length>>1]), frames:gaps.length, light: __quest.sharpness(), wide: e.width / e.clientWidth, kept: localStorage.getItem("pal-speed") }; }, board);
     const road = async (p, ms) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(0); __quest.path(0, true); }); await p.waitForFunction(() => window.__path?.run, null, { timeout: 30000 }); await wait(ms); return now(p); };
     const on = (o, act) => phone(clock, o).then(async ({ x, p }) => { const r = await act(p), wrong = p.errs.join(); await x.close(); return { ...r, wrong }; });
-    const [fair, saver] = await Promise.all([on({ every: 1 }, (p) => road(p, 6000)), on({ every: 2 }, (p) => road(p, 8000))]); // alone: a crowded computer is itself a slow phone
-    const [slow, hiccup, game] = await Promise.all([on({ every: 10 }, (p) => road(p, 9000)), on({ every: 1 }, async (p) => { await road(p, 2500); await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); }); await wait(3500); return now(p); }),
-      on({ every: 5 }, async (p) => { await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("burbujas"); }); await wait(500); const full = (await now(p)).wide; await wait(9000); const r = await now(p); return { ...r, full }; })]);
+    // Each active workload must get the host to itself. In particular the
+    // deliberate 900 ms stall cannot share a machine with another timed case.
+    const fair = await on({ every: 1 }, (p) => road(p, 6000));
+    const saver = await on({ every: 2 }, (p) => road(p, 8000));
+    const slow = await on({ every: 10 }, (p) => road(p, 9000));
+    const hiccup = await on({ every: 1 }, async (p) => {
+      await road(p, 2500);
+      await p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 900); });
+      await wait(3500);
+      return now(p);
+    });
+    const game = await on({ every: 5 }, async (p) => {
+      await p.evaluate(() => { __quest.closeAll(); __quest.learn(1); __quest.play("burbujas"); });
+      await wait(500);
+      const full = (await now(p)).wide;
+      await wait(9000);
+      const r = await now(p);
+      return { ...r, full };
+    });
     const [known, once, old] = await Promise.all([on({ every: 1, kept: 2 }, (p) => road(p, 300)), on({ every: 1, kept: 1 }, (p) => road(p, 300)), on({ every: 1, kept: 3, days: 31 }, (p) => road(p, 300))]);
     const t = (r) => JSON.stringify(r);
     say(slow.light === 2 && slow.wide < 1.05 && !slow.wrong && JSON.parse(slow.kept)?.tier === 2, "6 pictures a second on a road: after a moment the lightest drawing, and the phone is remembered", t(slow));
