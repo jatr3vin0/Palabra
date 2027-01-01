@@ -1,3 +1,4 @@
+import { similarActions } from "./actionWords";
 /**
  * Two words that must never be answers to the same question: whoever knows the right one must never have to guess.
  * One place for the 55 games and the 40 roads (`pickWords` in store.ts, the portals). Checked by scripts/inspect/pictures.ts.
@@ -65,6 +66,7 @@ export function clash(a: Word, b: Word): boolean {
   return v;
 }
 function test(a: Word, b: Word): boolean {
+  if (similarActions(a.emoji, b.emoji)) return true;
   const x = bare(a.es), y = bare(b.es);
   if (x === y || COV.has(x + "|" + y) || SAME.has(a.emoji.slice(4) + "|" + b.emoji.slice(4))) return true;
   const sa = senses(a); if (senses(b).some((s) => sa.includes(s))) return true;
