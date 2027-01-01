@@ -6,7 +6,7 @@ import { crate, effects, gate, vortex } from "./props";
 import { at, startZ } from "./path";
 import { putOnRoad, trail } from "./trail";
 import { focusSeal } from "./relief";
-import { clockEye } from "./tower";
+import { clockEye, gateEye } from "./tower";
 import { harborView } from "./harborView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
@@ -264,14 +264,13 @@ export function sceneFor(
         yaw=a+(portrait?0:-.47);fov=portrait?62:56;
       }else if(port?.tower && (port.reveal||port.device)){
         const pivot=v.marks.find(m=>m.kind===(port.stage>=8?"I":port.stage>=5?"Q":"A"))!;
-        cx=pivot.x;cz=pivot.z+(port.device==="clock"?3.87:2.02);
-        cy=port.device==="clock"?1.84:2.8+port.reveal*.3;
-        pitch=port.device==="clock"?0:.24;
+        const gate=gateEye(pivot,port.stage,port.device ? 2.48 : port.reveal);
+        cx=pivot.x;cz=gate.z;cy=gate.y;pitch=gate.pitch;
         yaw=0;fov=port.device==="clock"?64+portrait*23:74+portrait*15;
         if(port.device==="clock"){
           const eye=clockEye(pivot,port.flip,portrait);
-          cx=eye.x;cy=eye.y;cz=eye.z;yaw=eye.yaw;
-        }else if(port.stage===6)cz=pivot.z+1.62;
+          cx=eye.x;cy=eye.y;cz=eye.z;yaw=eye.yaw;pitch=0;
+        }
       }else if (port?.canyon && (port.reveal || port.device === "steps")) {
         const east = port.stage === 6,
           last = port.stage >= 8;

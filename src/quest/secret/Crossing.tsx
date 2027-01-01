@@ -515,6 +515,7 @@ function Device({ g, pause }: { g: Game; pause: () => void }) {
         {lanternWords(g.pack).map((w,i)=><button className="sw-lantern" data-hint={town.hinted===i||undefined}
            key={w.id} aria-label={w.es} disabled={g.listening||lit.includes(i)} data-lit={lit.includes(i)||undefined}
            onClick={()=>town.operate(g,i)}>
+          <i aria-hidden="true" />
           <span style={{backgroundImage:picStyle(w.emoji,128).backgroundImage as string}}/>
           {lit.includes(i)&&<Icon name="check"/>}
         </button>)}

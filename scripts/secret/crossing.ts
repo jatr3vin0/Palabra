@@ -1924,7 +1924,7 @@ for(const flip of [false,true]){
    check(near && g.chimes===i+1 && v.path(dest).length<d && v.path(dest).length>0,"bell "+(i+1)+" opens a real shortcut from the speaker to the delivery on "+flip);
    const restored=new Game(p,g.outfit);
    reopen(bookmark(g),4)?.resume(restored);
-   check(restored.chimes===i+1&&restored.harbor?.opened(bell.z/tile),"bell and companion survive closing in district "+(i+1)+" "+flip);
+   check(restored.chimes===i+1&&restored.harbor?.opened(bell.z/tile) === true,"bell and companion survive closing in district "+(i+1)+" "+flip);
  }
  v.count=3;v.x=v.start.x;v.z=v.start.z;v.travel(v.destinations[0]);
  check(v.request!==harborLines.cross,"the fountain opens a gate, no call to cross water in town "+flip);
@@ -1956,4 +1956,27 @@ for (const [chimes,hp,left] of [[2,100,94],[3,100,88],[3,8,1]]) {
   g.guard=true;g.releaseGuard();
   for(let i=0;i<40;i++)g.tick(1/60);
   check(g.dragon===left,"only three bells double reflected fire and the scripture still decides the last hit at "+hp+" / "+chimes);
+}
+
+{
+  const model=readFileSync("src/quest/secret/towerView.ts","utf8");
+  check(!model.includes("big.minute.rotation.z = t")&&model.includes("big.minute.rotation.z = 0"), "the tower still shows the time the player set after leaving the street");
+  check(theater.includes("gateEye(")&& !theater.includes("port.stage===6)cz=pivot.z+1.62"),"gate reveal is north of the edge-on dial and the wall behind the star");
+  check(sunStyle.includes(".sw-lanterns::before")&&sunStyle.includes(".sw-lantern i"),"each word lantern hangs from a visible cord under the canopy");
+}
+
+import { gateEye } from "../../src/quest/secret/tower";
+for(const flip of [false,true]){
+  const town = new Harbor(flip,false,true);
+  for(const [n,kind] of ["A","Q","I"].entries()){
+    town.count=3*(n+1);
+    const pivot=town.marks.find(m=>m.kind===kind)!;
+    const gate={x:pivot.x,z:pivot.z-tile};
+    const clear=[2.48,1.8,1.2,.6,0].every(remaining=>{
+      const eye={x:pivot.x,...gateEye(pivot,town.stage,remaining)};
+      return town.floor(eye.x,eye.z) && town.visible(gate,eye) &&
+        (kind==="A"?eye.y>1.2:eye.z<pivot.z-.4) && eye.z>gate.z+2;
+    });
+    check(clear,"clear view of gate "+kind+" on the moving camera path "+flip);
+  }
 }

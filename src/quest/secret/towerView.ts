@@ -780,7 +780,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       arena.visible = !v;
       town.visible = clock.dial.visible = high.dial.visible = !!v;
       big.hour.rotation.z = (-pi * 8) / 6;
-      big.minute.rotation.z = t * 0.16;
+      big.minute.rotation.z = 0;
       sparks.count = [104, 76, 46, 26, 12][tier];
       for (let n = 0; n < sparks.count; n++) {
         const a = n * 28.85,

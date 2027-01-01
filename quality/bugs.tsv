@@ -228,3 +228,6 @@ B379	secret-gate	The new fountain sent players to a bridge that only exists at t
 B380	secret-detail	Paving and far buildings used too many triangles in the lowest detail tier	secret-crossing H05	Switch to lean paving and shorten far draw distance
 B381	secret-guide	Compass turns toward a closed door and the sword hides a nearby speaker after a detour	secret-crossing	Walk directly to visible neighbors and allow conversation from one extra step away
 B382	secret-bell	The front support of a bell hides it when approached from an alley	secret-crossing	Use a single rear corner support clear of both approaches
+B383	secret-clock	The arena minute hand ignored the hour the player set	secret-crossing	Keep both hands on eight on arrival at the tower
+B384	secret-camera	The clock appeared edge on and an awning blocked the view as gates opened	secret-crossing H05	Slide the camera along the clear stretch north of the fixtures
+B385	secret-lantern	Lanterns appeared unconnected in the middle of the street	secret-crossing H05	Hang all three from a cord with individual loops

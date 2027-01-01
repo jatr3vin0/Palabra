@@ -32,6 +32,12 @@ export function clockEye(q: { x: number; z: number }, flip: boolean, portrait: n
     y: 1.84 - portrait * 1.13,
   };
 }
+// Look through the open gate instead of through the dial or the awning.
+export function gateEye(pivot: { z: number }, stage: number, remaining: number) {
+  const progress = 1 - Math.max(0, Math.min(1, remaining / 2.48));
+  const offset = stage === 3 ? 1.56 : stage === 6 ? -0.46 : -1.08;
+  return { z: pivot.z + offset - progress * progress * 0.68, y: 2.36 - 0.43 * progress, pitch: 0.1 };
+}
 export const clockHint = (hour: number, quarter: number) => (hour !== 8 ? 0 : quarter !== 0 ? 1 : -1);
 export const clockStart = (flip: boolean) => (flip ? [4, 3] : [5, 2]);
 
