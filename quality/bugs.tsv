@@ -196,3 +196,5 @@ B347	secret-switch	Lamp and number controls changed from a check mark to a sword
 B348	secret-lamps	The additive blue light disappeared against the waterfall after activating a lamp	secret-crossing H05 H06	Keep a solid warm flame seated in the bowl and separate from the fire tower
 B349	secret-grip	The resting weapon overlapped the heart and obscured small foes on narrow phones	secret-crossing H05	Project both resting weapon tips in three phone shapes and check the full swing and block
 B350	secret-build	The delivery check rejected the complete adventure yet accepted a build that omitted it entirely	web-address	Require both adventure bundles and every referenced model, recording and texture and reject extra files
+B351	secret-arches	A stone pillar hid part of the goblin or the bat when the player approached around a corner	secret-crossing H05	Give the body and wings room behind the arch on both layouts of the stone halls
+B352	secret-return	The first gate lifted to reveal a solid wall while the guide announced an open road	secret-crossing H05 H06	Show the return portal behind all three gates only after the key and any seal

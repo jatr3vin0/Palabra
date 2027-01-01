@@ -1051,6 +1051,40 @@ check(
 }
 
 {
+  // A clear center line can still hide half the enemy behind an arch.
+  for (const [level, col, row, from] of [[1, 6, 7, 5], [1, 4, 5, 5], [3, 2, 2, 1]]) {
+    for (const flip of [false, true]) {
+      const hall = new Vault(level, false, flip);
+      const x = (i: number) => (flip ? hall.width - 1 - i : i) * tile;
+      const foe = hall.marks.find(m => m.x === x(col) && m.z === row * tile)!;
+      const hero = new Game(pack, { hero: "girl", gear: () => 0 });
+      hero.phase = "vault";
+      hero.round = level;
+      hero.vault = hall;
+      for (const mark of hall.marks) if (mark !== foe) mark.done = true;
+      hall.x = x(from);
+      hall.z = (row + 0.6) * tile;
+      hero.tick(1 / 60);
+      const waited = !hall.foe && hall.visible(foe);
+      hall.z = row * tile;
+      hero.tick(1 / 60);
+      check(waited && hall.foe === foe, "a clear view before combat around the arch " + [level, foe.kind, flip]);
+    }
+  }
+  for (const level of [1, 2, 3]) {
+    const hall = new Vault(level);
+    hall.x = hall.exit.x;
+    hall.z = tile;
+    const locked = hall.returnPortalScale === 0;
+    hall.earned = hall.delivered = true;
+    hall.count = hall.need;
+    const keyAlone = hall.returnPortalScale > 0;
+    if (hall.seal) hall.seal.opening = 1.7;
+    check(locked && keyAlone === (level === 1) && hall.returnPortalScale > 0.65,
+      "the route back is visible behind the raised door and waits for its lock in hall " + level);
+  }
+}
+{
   const bridge = new Vault(2);
   const goblin = bridge.marks.find((m) => m.kind === "G" && m.z > 5 * tile)!;
   const g = new Game({ ...pack, ...starter }, { hero: "boy", gear: () => 0 });

@@ -182,6 +182,11 @@ export class Vault {
   get doorReady() {
     return this.hasKey && dist(this, this.exit) < 2.95;
   }
+  // A key immediately lifts the first gate. Later gates lift during the seal animation.
+  get returnPortalScale() {
+    if (!this.unlocked || dist(this, this.exit) > 12) return 0;
+    return this.seal ? 0.705 * clamp((this.seal.opening - 0.86) * 1.64, 0, 1) : 0.705;
+  }
   get defend() {
     return this.foe?.kind === "M" ? L.jump : L.block;
   }
@@ -239,8 +244,10 @@ export class Vault {
       j = Math.round(z / tile);
     return i >= 0 && i < this.width && j >= 0 && j < this.map.length && this.map[j][i] !== "#";
   }
-  private fits(x: number, z: number) {
-    const margin = this.level === 2 ? 1.04 : 0.41;
+  private fits(x: number, z: number, creature = false) {
+    // Arches project into the stone corridors. Allow room for a wing and
+    // the pillar before an ambush, without narrowing the player's walk.
+    const margin = this.level === 2 ? 1.04 : creature ? 1.25 : 0.41;
     for (const a of [-margin, margin])
       for (const b of [-margin, margin]) if (!this.floor(x + a, z + b)) return false;
     return true;
@@ -252,7 +259,7 @@ export class Vault {
     for (let i = 1; i < n; i++) {
       const x = from.x + ((m.x - from.x) * i) / n,
         z = from.z + ((m.z - from.z) * i) / n;
-      if (walking ? !this.fits(x, z) : !this.floor(x, z)) return false;
+      if (walking ? !this.fits(x, z, true) : !this.floor(x, z)) return false;
     }
     return true;
   }

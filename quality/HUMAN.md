@@ -69,6 +69,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 - H05. Check all three lamps for the flame and all three number pedestals for the check. A monster nearby needs the combat controls.
 - H05. In portrait, approach a heart with the staff and the sword, then raise the guard and swing. Look for a clear heart and an unbroken grip.
 - H06. Light a lamp against the waterfall, then ask the player which lamp has already been lit without looking at the map.
+- H05. Follow the first key route from each side. Check that the goblin and bat come into view clear of the arch, including the blade and wings.
+- H06. Ask where to go after the first key. Check that the player sees the blue portal and recognizes the way out before the return to the road.
 
 ## Written down
 

@@ -403,10 +403,10 @@ export function sceneFor(
     world.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
 
     // The same ring that pulled us in reopens a way back to the path.
-    if (g.seal && g.seal.opening > 0.86) {
+    if (g.vault && g.vault.returnPortalScale > 0) {
       warp.group.visible = true;
-      warp.group.position.set(g.vault!.exit.x, 1.65, -1.43);
-      warp.group.scale.setScalar(0.705 * clamp((g.seal.opening - 0.86) * 1.64, 0, 1));
+      warp.group.position.set(g.vault.exit.x, 1.65, g.vault.exit.z - 1.43);
+      warp.group.scale.setScalar(g.vault.returnPortalScale);
     }
     door(g.unlocked, g.open);
     scroll.visible = p === "cache";
