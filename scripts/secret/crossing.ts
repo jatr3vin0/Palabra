@@ -1936,3 +1936,24 @@ for(const flip of [false,true]){
  const v=new Harbor(false,false,true);
  check(!v.waypoints.some(m=>m.kind==="J")&&v.marks.filter(m=>m.kind==="J").length===3,"side quests are discovered instead of giving every bell away on arrival");
 }
+
+for (const flip of [true,false]) {
+  const v=new Harbor(flip,false,true);
+  for (const stage of [0,3,6]) {
+    v.count=stage;
+    const person=v.destinations[0], dir=(flip?-1:1)*(stage===3?-1:1);
+    v.x=person.x+dir*3.98;v.z=person.z;v.target=[];
+    check(v.close===person,"talk before the weapon occludes the neighbor "+stage+" "+flip);
+    v.x=person.x+dir*5.6;
+    check(v.travel(person)&&v.target.length===1&&Math.sin(v.yaw)*dir>0.99,"do not turn back to the tile center on approach "+stage+" "+flip);
+  }
+}
+check(readFileSync("src/quest/secret/towerView.ts","utf8").includes("bellBracket"),"keep the opening of the bell visible from cross streets");
+for (const [chimes,hp,left] of [[2,100,94],[3,100,88],[3,8,1]]) {
+  const g=afterScroll(0,towerPack());
+  g.phase="fight";g.attack="fire";g.warn=1.65;g.duration=2.53;g.beat=1.55;
+  g.x=g.aimX=0;g.z=g.aimZ=-3;g.bz=-8;g.blocks=1;g.chimes=chimes;g.dragon=hp;
+  g.guard=true;g.releaseGuard();
+  for(let i=0;i<40;i++)g.tick(1/60);
+  check(g.dragon===left,"only three bells double reflected fire and the scripture still decides the last hit at "+hp+" / "+chimes);
+}

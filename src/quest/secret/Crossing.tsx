@@ -257,7 +257,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
               ),
             ),
           )}
-          <polyline points={route} fill="none" stroke="#82edff" strokeWidth=".12" />
+          <polyline points={route} fill="none" stroke="#82edff" strokeWidth={wide ? ".12" : ".32"} />
           {v.marks.map((m) => {
             const x = m.x / tile + 0.5,
               z = m.z / tile + 0.5,
@@ -285,7 +285,7 @@ function DungeonMap({ v, wide, toggle }: { v: Vault; wide: boolean; toggle: () =
                 key={m.index}
                 opacity={v instanceof Harbor && !v.reachable(m.index) ? 0.32 : 1}
                 data-mark={k}
-                transform={`translate(${x} ${z})`}
+                transform={`translate(${x} ${z}) scale(${!wide && v instanceof Harbor && (v.highlight(k) || k==="J") ? 1.36 : 1})`}
               >
                 {v.highlight(k) &&
                   k !== "T" &&
@@ -1303,6 +1303,7 @@ export default function Crossing() {
                   {g.harbor && !g.harbor.foe && !g.harbor.close && !mapOpen && (
                     <button
                       className="sw-round sw-compass"
+                      data-beacon={g.harbor.tower && !g.harbor.stage && !g.harbor.target.length || undefined}
                       aria-label={L.follow}
                       onClick={() => {
                         const v = g.harbor;

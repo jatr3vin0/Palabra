@@ -226,3 +226,5 @@ B377	secret-neighbor	The cap hid the first neighbors eyes	secret-crossing H05	Li
 B378	secret-chimes	Bell gates opened without shortening the path, and the map spoiled all three	secret-crossing	Reveal one street per neighbor and test lengths on both maps
 B379	secret-gate	The new fountain sent players to a bridge that only exists at the port	secret-crossing	Follow the street in town
 B380	secret-detail	Paving and far buildings used too many triangles in the lowest detail tier	secret-crossing H05	Switch to lean paving and shorten far draw distance
+B381	secret-guide	Compass turns toward a closed door and the sword hides a nearby speaker after a detour	secret-crossing	Walk directly to visible neighbors and allow conversation from one extra step away
+B382	secret-bell	The front support of a bell hides it when approached from an alley	secret-crossing	Use a single rear corner support clear of both approaches

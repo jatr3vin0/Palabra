@@ -287,11 +287,13 @@ function tower(b: Night, wall: Night, x: number, z: number, base: number) {
   b.post(x, base + 2.7, z, 0.15, 4.66, 5.5, 0x19538b, 8);
   b.post(x, base + 5.7, z, 0.04, 0.28, 1.7, gold, 6);
 }
-function bell(b: Night, x: number, z: number, s = 1) {
+function bell(b: Night, x: number, z: number, bellBracket: number, s = 1) {
   b.post(x, 0.39 * s, z, 0.44 * s, 0.72 * s, 0.78 * s, ink, 8);
   b.post(x, 0.76 * s, z, 0.57 * s, 0.58 * s, 0.1 * s, gold, 12);
-  for (const i of [-1, 1]) b.block(x + i * 0.61 * s, 1.47 * s, z, 0.15 * s, 1.69 * s, 0.16 * s, brass);
-  b.block(x, 2.35 * s, z, 1.76 * s, 0.18 * s, 0.28 * s, brass);
+  // A single bracket tucked into the back corner is clear of both approaches.
+  const dx = 0.55 * s * bellBracket, dz = -0.55 * s;
+  b.post(x + dx, 1.2 * s, z + dz, 0.1 * s, 0.16 * s, 2.4 * s, brass, 8);
+  b.block(x + dx / 2, 2.35 * s, z + dz / 2, 1.2 * s, 0.18 * s, 0.25 * s, brass, 0, bellBracket * pi / 4);
   b.post(x, 2.11 * s, z, 0.085 * s, 0.12 * s, 0.37 * s, light, 8);
   b.post(x, 1.71 * s, z, 0.23 * s, 0.39 * s, 0.58 * s, gold, 12);
   b.post(x, 1.37 * s, z, 0.36 * s, 0.51 * s, 0.16 * s, light, 12);
@@ -589,7 +591,7 @@ export function towerView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         town.add(obj);
       }
       if (k === "J") {
-        bell(fest, x, z);
+        bell(fest, x, z, i > 10 ? 1 : -1);
         const spark = glow(soft, aqua, 2.5);
         spark.position.set(x, 1.65, z);
         town.add(spark);

@@ -1,7 +1,7 @@
 import { towerPlan, clockHint, clockStart, districtFor, neighbor, lanternWords, townLines as T } from "./tower";
 import { directions } from "./seal";
 import { canyonPlan, reflect, rollStone, steppingWord, stoneHint, sunLines as S } from "./canyon";
-import { Vault, tile } from "./vault";
+import { Vault, tile, heading, type Point } from "./vault";
 import type { Game } from "./game";
 import { crossing as L } from "../spoken";
 import { prompts as P, harborLines as H } from "./prompts";
@@ -330,9 +330,25 @@ export class Harbor extends Vault {
     if (k === ":") return this.tower ? this.opened(Math.round(z/tile)) : this.shortcut;
     return this.stage >= (spans[k] ?? 0);
   }
+  travel(to: Point) {
+    // Returning from a side street, walk the last few steps directly. A trip
+    // back to the tile center can point the player straight at a wall.
+    if (this.talking && !this.foe && !this.asleep && Math.hypot(to.x - this.x, to.z - this.z) < 6) {
+      const person = this.marks.find(m => m.kind === this.objective && !m.done && m.x === to.x && m.z === to.z);
+      if (person && this.visible(person, this, true)) {
+        this.target = [person];
+        this.picked = person;
+        this.steer = 0;
+        this.yaw = heading(this, person);
+        return true;
+      }
+    }
+    return super.travel(to);
+  }
   get close() {
     const goal = this.marks.find((m) => m.kind === this.objective);
-    if (goal && !goal.done && Math.hypot(goal.x - this.x, goal.z - this.z) < 3.18 && this.visible(goal))
+    const reach = this.talking && !this.target.length ? 4.1 : 3.18;
+    if (goal && !goal.done && Math.hypot(goal.x - this.x, goal.z - this.z) < reach && this.visible(goal))
       return goal;
     const item = super.close;
     return item && "HVCJ".includes(item.kind) ? item : undefined;
