@@ -196,6 +196,28 @@ add("w2-staged-tap", "games", "Eight games won with real touches only", `node ${
 // ---- all 55 games, all 40 roads ---------------------------------------------------------------------------------------------------
 // A win in a different exercise, a replay or a summary line cannot stand
 // in for the normal level. C (blind) and D (wrong) are negative controls.
+// The quick minimum comes from the same independent list that checks each
+// reported case, never from the output or the game driver.
+function* gameCases(game, quick) {
+  for (let level = 1; level <= 10; level++) {
+    // Independent inventory of the special cases in game-contract.cjs.
+    // The same total can otherwise conceal a missing floor, lane or maze.
+    const need = [["A","normal"]];
+    if (game === "comecocos" && level === 9) need.push(["A","normal",null,null,null,"1222"]);
+    if (!quick || [1,5,10].includes(level)) {
+      need.push(["B","long"],["B","short"],["B","text"],["C","normal"],["D","normal"],["E","normal"]);
+      if (["justa","invasores","neon","campanas","escuadron"].includes(game))
+        for (const f of [0,1,2]) need.push(["C","normal",f]);
+      if (["neon","invasores"].includes(game))
+        for (const f of [0,1,2]) need.push(["C","normal",f,null,true]);
+      if (["laberinto","selva","barriles"].includes(game))
+        for (const f of game === "barriles" ? [1,2,3,4] : [1,2]) need.push(["C","normal",f]);
+      if (["zona","carrera","escalada","bloques","columnas","pildoras","gemas","conecta"].includes(game))
+        for (const lane of game === "conecta" ? [2] : [0,2]) need.push(["C","normal",null,lane]);
+    }
+    for (const entry of need) yield [level, ...entry];
+  }
+}
 function verifyGame(text, game, quick) {
   const seen = new Set();
   for (const line of text.split("\n")) {
@@ -215,30 +237,14 @@ function verifyGame(text, game, quick) {
       if (r.win !== false || !r.ended || !(r.penalties > 0) || r.progress !== 0) return "wrong play did not lose " + key;
     } else if (!(r.rounds > 0) || (r.win !== false && !(r.luckyWin === true && Number.isInteger(r.winsIn40More) && r.winsIn40More >= 0 && r.winsIn40More < 2))) return "unplayed or winning blind case " + key;
   }
-  for (let level = 1; level <= 10; level++) {
-    // Independent inventory of the special cases in game-contract.cjs.
-    // The same total can otherwise conceal a missing floor, lane or maze.
-    const need = [["A","normal"]];
-    if (game === "comecocos" && level === 9) need.push(["A","normal",null,null,null,"1222"]);
-    if (!quick || [1,5,10].includes(level)) {
-      need.push(["B","long"],["B","short"],["B","text"],["C","normal"],["D","normal"],["E","normal"]);
-      if (["justa","invasores","neon","campanas","escuadron"].includes(game))
-        for (const f of [0,1,2]) need.push(["C","normal",f]);
-      if (["neon","invasores"].includes(game))
-        for (const f of [0,1,2]) need.push(["C","normal",f,null,true]);
-      if (["laberinto","selva","barriles"].includes(game))
-        for (const f of game === "barriles" ? [1,2,3,4] : [1,2]) need.push(["C","normal",f]);
-      if (["zona","carrera","escalada","bloques","columnas","pildoras","gemas","conecta"].includes(game))
-        for (const lane of game === "conecta" ? [2] : [0,2]) need.push(["C","normal",null,lane]);
-    }
-    for (const [test, pack, floor, lane, socket, route] of need) {
-      const key = JSON.stringify([level,test,pack,floor,lane,socket,route]);
-      if (!seen.has(key)) return "missing " + game + " case " + key;
-    }
+  for (const [level, test, pack, floor, lane, socket, route] of gameCases(game, quick)) {
+    const key = JSON.stringify([level,test,pack,floor,lane,socket,route]);
+    if (!seen.has(key)) return "missing " + game + " case " + key;
   }
   return "";
 }
 export const games = (ids, quick = false) => ids.flatMap((g) => ["p", "l"].map((v) => ({ id: `game-${g}-${v}`, game: g, area: "games", proves: `${g}, ${v === "p" ? "upright" : "sideways"}: each of the ten levels can be won by answering rightly and only so; misses cost, nothing gets stuck`, cmd: `node scripts/qa/game-contract.cjs ${g}`, env: { VIEW: v, LEVELS: "1-10" }, mode: "full", uses: ["program"], limit: 900, when: ["games", "engine"], cases: /"pass":true/g, levels: 10, pool: "game",
+  ...(quick ? { atLeast: [...gameCases(g, true)].length } : {}),
   verify: t => verifyGame(t, g, quick) })));
 export const roads = (n) => [...Array(n)].flatMap((_, i) => ["393x750", "741x323"].map((z) => ({ id: `road-${i + 1}-${z === "393x750" ? "p" : "l"}`, road: i + 1, area: "roads", proves: `Road ${i + 1}, ${z === "393x750" ? "upright" : "sideways"}: a child that follows the voice comes from the start to the end`, cmd: `node scripts/final/road.cjs ${i + 1} ${z} 0.15 1`, mode: "full", uses: ["program", "pictures"], limit: 400, when: ["roads", "engine"], cases: / WON /g, end: / WON /, pool: "road" })));
 

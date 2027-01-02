@@ -84,7 +84,13 @@ async function runner() {
   expect(["leftover"]); { const t = Date.now(), r = go("leftover"), left = spawnSync("bash", ["-c", "pgrep -f '^sleep 333$' | wc -l"], { encoding: "utf8" }).stdout.trim(); is("a test that leaves a program running does not stand still (second-restore, 30 Dec 2026)", r, 0, /GREEN/); say(Date.now() - t < 25000 && left === "0", "and what it left running is ended", `${left} left after ${Math.round((Date.now() - t) / 1000)} s`); }
   expect(["crash"]); { go("crash", "", "w2"); is("a red result is never taken over", go("crash", "", "w2"), 1, /1 broken/); }
   expect(["good", "gone"]); is("a test that has vanished is missed", go("good"), 2, /MISSING from the list of checks: gone/); expect(["good"]); is("a test in the list twice", go("good,good"), 1, /twice in the plan/); is("a test nobody expects", go("good,half", "own registry"), 1, /in no expected list: half/);
-  { const r = spawnSync("node", ["quality/run.mjs", "quick", "--plan", "--since", "0".repeat(40)], { cwd: ROOT, encoding: "utf8" }); is("a new line of work, nothing to compare with: everything of QUICK, not nothing", { code: /game-calle-[pl]-quick/.test(r.stdout) && /road-1-p/.test(r.stdout) && r.status === 0 ? 0 : 1, text: r.stdout }, 0, /everything of QUICK runs/); }
+  { const r = spawnSync("node", ["quality/run.mjs", "quick", "--plan", "--since", "0".repeat(40)], { cwd: ROOT, encoding: "utf8" }); is("a new line of work, nothing to compare with: everything of QUICK, not nothing", { code: /game-calle-[pl]-quick/.test(r.stdout) && /road-1-p/.test(r.stdout) && r.status === 0 ? 0 : 1, text: r.stdout }, 0, /everything of QUICK runs/);
+    // Catch stale overrides in the actual plan as well as in the inventory.
+    // Six extra blind variants at each of three levels add 18 to the usual 28.
+    const counts = new Map([...r.stdout.matchAll(/^game-([\w-]+)-[pl]-quick .*\[(\d+) cases\]$/gm)].map(m => [m[1], Number(m[2])]));
+    say(counts.get("calle") === 28 && counts.get("neon") === 46 && counts.get("invasores") === 46,
+      "quick games include the extra floors and repeated sockets", ["calle","neon","invasores"].map(g => g + "=" + counts.get(g)).join(", "));
+  }
   is("the program changed while it was tested", go("meddles", "full --only meddles"), 2, /NOT COMPLETE/);
   { const w = path.join(d, "site"); fs.mkdirSync(w, { recursive: true }); fs.writeFileSync(path.join(w, "index.html"), "<p>"); expect(["site", "ownsite"]); is("a test writes into its own copy of the program", go("ownsite,site", `full --only ownsite --site ${w}`), 0, /GREEN/); is("a test writes into the program the others are testing (pwa.cjs, 29 Dec 2026)", go("ownsite,site", `full --only site --site ${w}`), 2, /NOT COMPLETE/); }
   for (const f of ["words.txt"]) fs.copyFileSync(at("quality/expected", f), path.join(E, f));

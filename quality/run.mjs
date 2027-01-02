@@ -48,7 +48,7 @@ function plan() {
       (tests.size && filesOf(c.cmd).some(f => tests.has(f)));
     list = base.filter(c => c.mode !== "deep" && (edited(c) || (c.mode === "quick"
       ? hit(c) : wide || shared ? hit(c) : c.when.some(a => a !== "engine" && ch.areas.has(a)) && c.limit <= 900)));
-    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" }, cases: c.cases, atLeast: 28 }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
+    if (wide || shared || (ch.areas.has("games") && gs === null)) { list.push(...games(E.games, true).filter((c) => (E.games.indexOf(c.game) % 2 ? /l$/ : /p$/).test(c.id)).map((c) => ({ ...c, id: c.id + "-quick", env: { ...c.env, LEVELS: "1,10" } }))); note.push("a shared part was changed: all 55 games at all 10 levels, stress cases at 1, 5 and 10, one upright, the next sideways. Run FULL before joining."); }
     else if (gs?.size) list.push(...games([...gs]));
     if (wide || shared || ch.areas.has("roads")) { list.push(...roads(E.roads).filter((c) => RISK.includes(c.road) && (c.road % 2 ? /p$/ : /l$/).test(c.id))); note.push(`roads: ${RISK.length} of ${E.roads}, those that broke most often. Run FULL before joining.`); }
   } else if (cmd === "full") list = all.filter((c) => c.mode !== "deep");
@@ -159,7 +159,7 @@ const again = (c, r) => `${Object.entries(c.env ?? {}).map(([k, v]) => `${k}='${
 
 async function test() {
   const t0 = Date.now(), { list, note, planned } = plan(), commit = git("rev-parse", "HEAD"), dirty = git("status", "--porcelain", "-uno").split("\n").filter((l) => l && !/ docs\//.test(l)).length;
-  note.forEach((n) => console.log("· " + n)); if (has("plan")) { list.forEach((c) => console.log(`${c.id.padEnd(26)} ${c.area.padEnd(9)} ${c.proves}`)); console.log(list.length, "checks"); return 0; }
+  note.forEach((n) => console.log("· " + n)); if (has("plan")) { list.forEach((c) => console.log(`${c.id.padEnd(26)} ${c.area.padEnd(9)} ${c.proves}${c.atLeast ? ` [${c.atLeast} cases]` : ""}`)); console.log(list.length, "checks"); return 0; }
   const { no, env } = tools(list); if (no.length) { console.log("NOT CHECKED. This computer still needs:\n  " + no.join("\n  ")); return 2; }
   const inputs = inputsOf(list), before = printOf(inputs);
   const pages = list.some((c) => c.uses.includes("program")); let site = "", server; const pending = [], results = new Map(), stamp = new Date().toISOString().replace(/[:T]/g, "-") + "-" + process.pid, runDir = path.join(WORK, "runs", `${stamp}-${cmd}${opt("shard") ? "-" + opt("shard").replace("/", "of") : ""}`), save = path.join(WORK, "evidence"); fs.mkdirSync(runDir, { recursive: true }); fs.mkdirSync(save, { recursive: true });
