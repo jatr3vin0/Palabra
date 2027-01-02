@@ -1,5 +1,7 @@
 # PALABRA — THE BIBLE (single source of truth)
 
+**Immersive campaign, 2 Jan 2027 · local codex-secret-world.** See [eight new areas](IMMERSIVE-REBUILD.md). Chapters 5, 6, 7, 9, 13, 15, 17 and 18 now cross a separate area between the village games and scroll on the first trip. Keep the original town and district saves separate. Cleared visits allow another look or a boss rematch. The travel panel lists visited chapters directly. A departure uses road n and a visit uses 20 + destination. The classic route remains separate. Large WebKit saves retry an identical string at quota before falling back to asynchronous storage. See six-full for the shared-phone regression. Thirteen approaches warn of danger and seven offer aid. The eight areas add different consequences for optional discoveries in combat. The encounter text is written dialogue with the existing adaptive word recordings. Sight now reveals active dangers and aid on the street map. The first station uses a touchable navigation link. Coverage lives in secret-crossing, city-phone and both one-by-one station tests. Real phone performance, audio, pacing and older saves remain human checks in H06. No release or merge.
+
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
 > Last updated: 2027-01-02. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
 

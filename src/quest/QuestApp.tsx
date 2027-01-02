@@ -1020,7 +1020,7 @@ export function QuestApp({excursion}:{excursion?:Ticket}={}): ReactNode {
                   <div className="flex shrink-0 items-center gap-3">
                     <Art n={`st${i + 1}`} px={92} e={st.icon} />
                     <div className="min-w-0 flex-1">
-                      {i===0?<button className="rounded-xl bg-teal-800 px-4 py-2 text-[20px] font-bold text-white" onClick={()=>{flushMastery();commit();location.assign("?inmersivo=1")}}>Camino inmersivo →</button>:<div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT}</div>}
+                      {i===0?<a href="?inmersivo=1" className="pointer-events-auto inline-flex min-h-[56px] items-center rounded-xl bg-teal-800 px-4 py-2 text-[20px] font-bold text-white" onClick={()=>{flushMastery();commit()}}>Camino inmersivo →</a>:<div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT}</div>}
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
                       <Gloss en={st.en} />
                     </div>

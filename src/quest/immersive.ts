@@ -47,6 +47,11 @@ function localState(chapter: number) {
     town: "",
     summit: "",
     warning: "",
+    chamber: "",
+    room: {} as Record<string, number>,
+    supplies: undefined as
+      | ReturnType<import("./secret/company").Company["save"]>
+      | undefined,
     basin: undefined as import("./secret/slough").Basin | undefined,
   };
 }
@@ -80,7 +85,7 @@ function arrive(t: Trip, n: number) {
     Object.assign(t, localState(n), previous);
   }
   if (t.cleared) {
-    t.flags.inner = 0;
+    t.flags.inner = t.flags.district = 0;
     t.flags.promenade = 0;
     t.snapshot = t.town;
   }

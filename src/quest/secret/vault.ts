@@ -681,7 +681,7 @@ export class Vault {
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
     this.stride=(this.route||g.trip)&&!this.foe&&!g.guard&&!g.ravine?.ambush&&(f||r||this.target.length)?this.stride+dt:0;
     const pace=1+Math.min(1,Math.max(0,this.stride-1.1))*(this.target.length?.61:.4);
-    const d = Math.min(remaining, (dt * pace * (g.ravine?.speed??(g.company.haste>0?1.24:1)) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
+    const d = Math.min(remaining, (dt * pace * (g.city?.paceFactor??1) * (g.ravine?.speed??(g.company.haste>0?1.24:1)) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a

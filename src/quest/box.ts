@@ -19,10 +19,25 @@ export function look(k: string): string | null { try { return over.get(k) ?? sma
 /** All names there are. */
 export const names = (): string[] => { const l = small(), out = new Set(over.keys()); if (l) for (let i = 0; i < l.length; i++) out.add(l.key(i)!); return [...out]; };
 export function drop(k: string): void { try { small()?.removeItem(k); } catch { /* */ } if (over.delete(k)) move(k); }
+// WebKit can retain two bytes per character for Latin-1 text read from
+// IndexedDB. At quota, rebuilding the identical string can let the active
+// player's answers fit synchronously before the page closes. Never alter the
+// serialized value or its fingerprint. Other cases keep the overflow path.
+function writeSmall(l: Storage, k: string, value: string): void {
+  try { l.setItem(k, value); }
+  catch (error) {
+    if (value.length < 400000 || (error as Error)?.name !== "QuotaExceededError" ||
+        typeof TextEncoder === "undefined" || typeof TextDecoder === "undefined" ||
+        /[^\x00-\xff]/.test(value)) throw error;
+    const compact = new TextDecoder().decode(new TextEncoder().encode(value));
+    if (compact !== value) throw error;
+    l.setItem(k, compact);
+  }
+}
 /** False only for the diary, which may be lost, or where there is no browser at all. */
 export function lay(k: string, raw: string): boolean {
   if (typeof window === "undefined") return false;
-  const l = small(), go = (): boolean => { try { l!.setItem(k, raw); return true; } catch { return false; } };
+  const l = small(), go = (): boolean => { try { writeSmall(l!, k, raw); return true; } catch { return false; } };
   let ok = !!l && go();
   if (!ok && k.endsWith(EVENTS)) return false;
   if (!ok && l) {
@@ -213,7 +228,7 @@ export function bundle(entries: Map<string, string | null>, restore?: {
     // local keys. Move back only after the replacement transaction commits.
     if (restore && l) for (const [k,v] of entries) if (v !== null && may(k)) {
       try {
-        if (l.getItem(k) === null) { l.setItem(k,v); over.delete(k); move(k); }
+        if (l.getItem(k) === null) { writeSmall(l, k, v); over.delete(k); move(k); }
       } catch { /* durable in overflow */ }
     }
     return true;
@@ -227,7 +242,7 @@ export const away = (mine: (k: string) => boolean): boolean => [...over.keys()].
 export async function closer(mine: (k: string) => boolean, others: (k: string) => boolean): Promise<void> {
   const l = small(); if (!l) return;
   const home = (): boolean => {
-    for (const k of [...over.keys()].filter((n) => mine(n) && may(n))) { try { l.setItem(k, over.get(k)!); } catch { continue; } over.delete(k); move(k); }
+    for (const k of [...over.keys()].filter((n) => mine(n) && may(n))) { try { writeSmall(l, k, over.get(k)!); } catch { continue; } over.delete(k); move(k); }
     return ![...over.keys()].some(mine);
   };
   if (home()) return;

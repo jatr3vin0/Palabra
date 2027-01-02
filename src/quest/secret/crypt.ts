@@ -1,3 +1,4 @@
+import {trailView} from "./landmarks"
 import {Frontier} from "./front"
 import {culvert} from "./culvert"
 import {frontierView} from "./frontView"
@@ -519,6 +520,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
   const sconces: T.Sprite[] = [],
     steps: T.Sprite[] = [];
   let canal: ReturnType<typeof culvert> | undefined
+  const trail=g.city?trailView(g.city,group,soft):undefined;
   const surroundings = v instanceof Frontier?frontierView(v,art,soft,group):g.city?cityView(g.city,art,soft,group):(v.level === 2 ? grotto : stoneHall)(v, art, soft, group, sconces);
   const lock = v.seal
     ? relief(
@@ -563,7 +565,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
     step(t: number, tier: number) {
       if(g.city?.below && !canal)canal=culvert(g.city,g,soft,group)
       canal?.(t,tier)
-      surroundings(t, tier);
+      surroundings(t, tier);trail?.(t,tier)
       specks.visible = tier < 3;
       if(g.city)mist.setDrawRange(0,tier>=2?350:2400)
       specks.position.y = 0.31 * Math.cos(t);

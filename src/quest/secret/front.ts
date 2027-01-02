@@ -1,3 +1,5 @@
+import { districtMap, places } from "./places";
+import { direction, station } from "./encounters";
 import type { Game } from "./game";
 import { City, sites } from "./city";
 import { tile, breakable } from "./vault";
@@ -120,6 +122,54 @@ function plan(t: Trip) {
     s: [mirror(16), 6],
     r: [mirror(9), 3],
   };
+  // Older towns retain their saved grid and mark indices. New game sites
+  // face different streets even before the deeper area opens.
+  if (!t.town && !t.snapshot) t.flags.revision = 2;
+  if (t.flags.revision === 2 && places[n]) {
+    const approaches: Record<number, Point[]> = {
+      5: [
+        [6, 6],
+        [18, 14],
+        [11, 10],
+      ],
+      6: [
+        [18, 18],
+        [4, 8],
+        [12, 11],
+      ],
+      7: [
+        [7, 12],
+        [17, 17],
+        [14, 7],
+      ],
+      9: [
+        [4, 16],
+        [20, 16],
+        [12, 6],
+      ],
+      13: [
+        [7, 18],
+        [20, 13],
+        [6, 5],
+      ],
+      15: [
+        [4, 10],
+        [19, 17],
+        [13, 6],
+      ],
+      17: [
+        [4, 6],
+        [13, 15],
+        [20, 10],
+      ],
+      18: [
+        [7, 7],
+        [17, 7],
+        [12, 17],
+      ],
+    };
+    [cfg.a, cfg.b, cfg.c] = approaches[n];
+  }
   if (n === 19) {
     delete cfg.b;
     delete cfg.c;
@@ -264,8 +314,27 @@ export class Frontier extends City {
   get n() {
     return this.trip.chapter;
   }
+  get place() {
+    return this.flags.district ? places[this.n] : undefined;
+  }
+  get memory() {
+    return (this.trip.room ??= {});
+  }
+  override get paceFactor() {
+    if (!this.place) return 1;
+    const s = this.memory;
+    return this.n === 7
+      ? s.free
+        ? 1.24
+        : 0.77
+      : s.net
+        ? 0.65
+        : s.greed && !s.done
+          ? 0.8
+          : 1;
+  }
   get region() {
-    return regions[this.n];
+    return this.place ? { ...regions[this.n], ...this.place } : regions[this.n];
   }
   get marsh() {
     return this.n === 2;
@@ -286,6 +355,10 @@ export class Frontier extends City {
     return this.elect < 0 && !this.trip.replay;
   }
   override get hasKey() {
+    if (this.place)
+      return (
+        !!this.memory.done && this.gamesPlayed && this.done && !this.remaining
+      );
     return this.quiet
       ? !!this.flags.gift
       : this.done && this.gamesPlayed && this.remaining === 0;
@@ -297,7 +370,7 @@ export class Frontier extends City {
     return this.panel ? "abc".indexOf(this.panel) : -1;
   }
   override get gate() {
-    return this.trip.assigned[this.idx];
+    return this.place ? "" : this.trip.assigned[this.idx];
   }
   override get boardEnabled() {
     return false;
@@ -323,6 +396,24 @@ export class Frontier extends City {
     }
   }
   override solid(x: number, z: number) {
+    if (this.place) {
+      const s = this.memory,
+        blockAt =
+          this.n === 5 && !s.damp
+            ? 12
+            : this.n === 9 && !s.signal
+              ? 9
+              : this.n === 18 && !s.sign
+                ? 6
+                : 0;
+      if (
+        blockAt &&
+        Math.abs(x - 12 * tile) < 2.23 &&
+        Math.abs(z - blockAt * tile) < 0.48 &&
+        Math.abs(z - blockAt * tile) < Math.abs(this.z - blockAt * tile)
+      )
+        return true;
+    }
     return this.marks.some(
       (m) =>
         !!sites[m.kind] &&
@@ -334,7 +425,8 @@ export class Frontier extends City {
   constructor(t: Trip) {
     if (t.flags.wall === undefined)
       t.flags.wall = Math.floor(Math.random() * 3);
-    const data = plan(t);
+    const data =
+      t.flags.district && places[t.chapter] ? districtMap(t.chapter) : plan(t);
     super(t, data.map);
     this.cuts = data.doors;
     const faces = [
@@ -362,6 +454,13 @@ export class Frontier extends City {
   }
   label(k: string) {
     if (!k) return "";
+    if (this.place) return k === "D" ? "La salida" : this.place.labels[k] || "";
+    if (k === "H" || k === "V")
+      return k === this.hintSite && this.nextCache?.index === this.close?.index
+        ? k === "H"
+          ? "Romper la caja"
+          : "Romper la vasija"
+        : "";
     if (this.quiet)
       return (
         {
@@ -394,7 +493,18 @@ export class Frontier extends City {
       ""
     );
   }
+  get nextCache() {
+    if (!this.remaining) return;
+    return this.marks
+      .filter((m) => !m.done && breakable(m))
+      .sort(
+        (a, b) =>
+          Math.hypot(a.x - this.x, a.z - this.z) -
+          Math.hypot(b.x - this.x, b.z - this.z),
+      )[0];
+  }
   override get hintSite() {
+    if (this.place) return direction(this.n, this.memory)[0];
     if (this.quiet) return this.flags.gift ? "D" : this.flags.torch ? "f" : "g";
     if (this.trip.replay) return "a";
     if (this.marsh) {
@@ -416,9 +526,14 @@ export class Frontier extends City {
       if (!this.flags.e) return "e";
       if (!this.done) return "f";
     }
-    return this.elect >= 0 ? "abc"[this.elect] : this.remaining ? "g" : "D";
+    return this.elect >= 0
+      ? "abc"[this.elect]
+      : this.remaining
+        ? (this.nextCache?.kind ?? "g")
+        : "D";
   }
   override get clue() {
+    if (this.place) return direction(this.n, this.memory)[1];
     const k = this.hintSite;
     if (this.quiet)
       return k === "g"
@@ -444,14 +559,19 @@ export class Frontier extends City {
         return "En el muelle, recupera el barril. Amárralo, llénalo y suéltalo sobre la placa.";
       return "Levanta el puente con la manija.";
     }
+    if (["C", "V", "H"].includes(k))
+      return (
+        "Rompe la caja o la vasija marcada en el mapa. Quedan " +
+        this.remaining +
+        " palabras."
+      );
     if ("def".includes(k))
       return (
         (k === "f"
           ? "Junta las dos piezas y prueba el mecanismo. "
           : "Recoge la pieza marcada en el mapa. ") + this.label(k)
       );
-    if (k === "g")
-      return "Enciende los fuegos que faltan aquí o busca más cajas y jarrones.";
+    if (k === "g") return "Busca más cajas y vasijas para encender las luces.";
     if (k === "D") return "Ya se abrió el paso. Cruza la puerta.";
     return this.trip.discovered.includes(this.trip.assigned["abc".indexOf(k)])
       ? "Entra y completa la partida."
@@ -514,7 +634,7 @@ export class Frontier extends City {
     this.panel = k;
     this.note = "";
     this.hint = false;
-    if (k === "h" && !this.quiet && !this.flags.met) {
+    if (!this.place && k === "h" && !this.quiet && !this.flags.met) {
       this.flags.met = 1;
       this.empower(g);
     }
@@ -588,10 +708,58 @@ export class Frontier extends City {
     this.pulse(g, false);
     g.audio.fx("wave", 0.45);
   }
+  get canLight() {
+    return (
+      !this.quiet && this.remaining > 0 && !this.flags["lamp" + this.panel]
+    );
+  }
+  lightOnce(g: Game) {
+    if (!this.canLight || !["g", "D"].includes(this.panel)) return;
+    this.flags["lamp" + this.panel] = 1;
+    this.note = "Hay más palabras en las cajas y las vasijas.";
+    this.pulse(g);
+  }
   override use(g: Game, i: number) {
     if (!this.panel || g.suspended) return;
     const f = this.flags,
       k = this.panel;
+    if (this.place) {
+      const s = this.memory;
+      const action = station(this.n, k, s).choices[i];
+      if (
+        !action ||
+        action.disabled ||
+        !Object.keys(action.changes).some((x) => s[x] !== action.changes[x])
+      )
+        return;
+      Object.assign(s, action.changes);
+      this.note = action.result;
+      if (action.gift === 1) {
+        if (!g.heal()) g.company.coins += 2;
+      }
+      if (action.gift === 2) g.company.coins += 4;
+      if (action.gift === 3) {
+        g.company.ward = true;
+        g.company.edge += 3;
+      }
+      if (!s["heard" + k]) {
+        s["heard" + k] = 1;
+        const word =
+          BY_ID[this.trip.deck[(s.words || 0) % this.trip.deck.length]?.[0]];
+        if (word) {
+          s.words = (s.words || 0) + 1;
+          g.company.charge(g, word.es);
+          g.audio.say(word.es);
+          this.foundTool = word.es;
+          this.glint = 3.7;
+        }
+      }
+      g.audio.fx(action.changes.done ? "warp" : "bell");
+      g.flash = 0.13;
+      g.changed++;
+      g.checkpoint?.();
+      return;
+    }
     if (this.quiet) {
       if (k === "g") f.torch = 1;
       if (k === "f" && f.torch) f.gift = 1;
@@ -606,7 +774,7 @@ export class Frontier extends City {
       return;
     }
     if (k === "g" || k === "D") {
-      this.pulse(g, !!this.remaining);
+      this.lightOnce(g);
       return;
     }
     if (k === "d" || k === "e") {
@@ -668,7 +836,39 @@ export class Frontier extends City {
       }
     }
   }
-  cross() {
+  get canExploreAgain() {
+    return (
+      !!places[this.n] &&
+      !this.place &&
+      this.hasKey &&
+      !!(this.trip.cleared || this.memory.done)
+    );
+  }
+  enterDistrict(g: Game) {
+    const t = this.trip,
+      previous = t.snapshot;
+    t.supplies = { ...g.company.save(), spent: 0, cleared: 0 };
+    t.flags.district = 1;
+    t.snapshot = t.chamber || "";
+    if (saveTrip(t)) location.reload();
+    else {
+      t.snapshot = previous;
+      t.flags.district = 0;
+      t.warning = "No hay espacio para guardar.";
+      this.exitTime = 0;
+      g.changed++;
+    }
+  }
+  cross(g: Game) {
+    if (
+      places[this.n] &&
+      !this.place &&
+      !this.trip.cleared &&
+      !this.memory.done
+    ) {
+      this.enterDistrict(g);
+      return true;
+    }
     if (this.quiet) {
       this.flags.promenade = 0;
       this.flags.gift = 1;

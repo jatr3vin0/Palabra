@@ -1,3 +1,4 @@
+import { districtView } from "./landmarks";
 import * as T from "three";
 import type { Frontier } from "./front";
 import type { Art } from "./load";
@@ -70,7 +71,9 @@ export function frontierView(
   const cfg = v.region,
     { land, stone, light } = cfg,
     r = rng(700 + v.n),
-    waterway = land === "marsh" || land === "garden" || land === "cave";
+    waterway = v.place
+      ? v.n === 15
+      : land === "marsh" || land === "garden" || land === "cave";
   const sea = water(cfg.lake, light),
     sky = horizon(cfg.sky, light, art.night);
   group.add(sea, sky);
@@ -132,7 +135,8 @@ export function frontierView(
             v.cuts.some((c) => c.x === x && c.z === z);
           if (shortcut(x, y)) continue;
           if (v.map[y][x] !== "#") {
-            const deck = waterway || land === "mine";
+            const deck =
+              waterway || land === "mine" || (!!v.place && v.n === 13);
             if (deck) {
               boards.block(
                 X,
@@ -154,7 +158,13 @@ export function frontierView(
                 tile - 0.018,
                 0.44,
                 tile - 0.018,
-                v.quiet ? 0xffecae : 0xc5bac0,
+                v.place && v.n === 17
+                  ? 0xe1faff
+                  : v.place && v.n === 6
+                    ? 0xfff0c9
+                    : v.quiet
+                      ? 0xffecae
+                      : 0xc5bac0,
                 0,
                 0,
                 false,
@@ -214,6 +224,58 @@ export function frontierView(
                   flare(ex, 2.8, ez, 2.5);
                 }
               }
+            continue;
+          }
+          if (v.place && [6, 7, 15, 17].includes(v.n)) {
+            if (
+              ![
+                v.floor(X + tile, Z),
+                v.floor(X - tile, Z),
+                v.floor(X, Z + tile),
+                v.floor(X, Z - tile),
+              ].some(Boolean)
+            )
+              continue;
+            if (
+              v.n === 17 ||
+              (v.n === 15 && x > 6 && x < 18 && y > 7 && y < 17)
+            ) {
+              if (v.n === 17 && r() < 0.22)
+                b.put(
+                  new T.ConeGeometry(2.18, 6 + r() * 9, 6),
+                  X,
+                  -1,
+                  Z,
+                  0x94b1c8,
+                );
+              continue;
+            }
+            if (v.n === 6) {
+              if (r() < 0.63) foliage(b, X, Z, 3 + r() * 3);
+              continue;
+            }
+            if (v.n === 7 && x > 8 && x < 16 && y < 21) continue;
+          }
+          if (v.place && v.n === 15) {
+            if (r() < 0.41)
+              b.put(
+                new T.OctahedronGeometry(0.88).scale(1, 4, 1),
+                X,
+                0.99,
+                Z,
+                0x478ddd,
+                r() - 0.5,
+                0,
+                0,
+                false,
+              );
+            rock.put(
+              new T.DodecahedronGeometry(2.55).scale(1, 1.85, 1),
+              X,
+              1.75,
+              Z,
+              stone,
+            );
             continue;
           }
           const h = 2 + r() * 5;
@@ -440,13 +502,19 @@ export function frontierView(
     borders.block(end.x, 7.65, end.z, 0.42, 5, 1, wood);
     borders.block(end.x, 8.7, end.z, 3.14, 0.44, 1, wood);
   } else borders.put(ring(1.14, 0.13), end.x, 6.6, end.z, brass);
-  if (land === "hall" || land === "cave" || land === "mine") {
+  if (
+    (land === "hall" && !(v.place && v.n === 9)) ||
+    land === "cave" ||
+    land === "mine" ||
+    (v.place && v.n === 13)
+  ) {
     borders.block(55, 10, 55, 134, 0.34, 134, stone);
     for (let i = 0; i < 12; i++)
       borders.block(i * 10, 8.6, 55, 0.39, 0.5, 115, wood);
   }
   group.add(borders.mesh());
-  const devices = v.marks
+  const district = v.place ? districtView(v, group, soft) : undefined;
+  const devices = (district ? [] : v.marks)
     .filter((m) => sites[m.kind] && m.kind !== "D")
     .map((m) => {
       const b = new Batch(),
@@ -564,9 +632,17 @@ export function frontierView(
   });
   return (t: number, tier: number) => {
     const dist = tier >= 3 ? 17 : tier > 0 ? 29 : 42;
+    district?.(t, tier);
     sky.position.set(v.x, 0, v.z);
     sea.material.uniforms.time.value = t;
-    sea.position.y = v.marsh && v.water.causeway ? -0.85 : -0.34;
+    sea.position.y =
+      v.place && v.n === 17
+        ? -11
+        : v.place && v.n === 15
+          ? -7
+          : v.marsh && v.water.causeway
+            ? -0.85
+            : -0.34;
     for (const { x, z, path, block } of cuts) {
       const open = v.map[z][x] !== "#",
         near = Math.hypot(v.x - x * tile, v.z - z * tile) < dist;

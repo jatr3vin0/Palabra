@@ -1,3 +1,4 @@
+import { features,walk,retired } from "./trailEvents"
 import { story } from "./stories";
 import type { Game } from "./game";
 import { Vault, tile, breakable } from "./vault";
@@ -140,6 +141,10 @@ export class City extends Vault {
   get flags() {
     return this.trip.flags;
   }
+  private pathEvents?: ReturnType<typeof features>
+  get trail(){return this.pathEvents??=features(this)}
+  get warningTrap(){return this.trail.some(p=>p.time>0&&!retired(this,p))}
+  get paceFactor(){return 1}
   solid(x: number, z: number) {
     for (const m of this.marks) {
       if (
@@ -398,8 +403,11 @@ export class City extends Vault {
       g.checkpoint?.();
       return;
     }
-    if (this.cooldown > 0 || this.panel) return;
+    // A visible station accepts the first deliberate tap after a resume.
+    // Combat, drops, the knock-out and automatic triggers retain their timers.
+    if (this.panel || this.exitTime || this.asleep>0 || g.suspended || g.company.open || g.errands.open) return;
     if (m.kind === "D" && this.hasKey) {
+      this.cooldown=0;
       this.trip.flags.atGate = 1;
       g.checkpoint?.();
       super.act(g);
@@ -844,6 +852,7 @@ export class City extends Vault {
       return;
     }
     super.tick(g, dt);
+    if(g.city===this)walk(this,g,dt);
     const k = this.close?.kind || "";
     if (this.focus !== k) {
       this.focus = k;

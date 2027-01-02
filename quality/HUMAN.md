@@ -140,3 +140,7 @@ Start with the staff at 375 × 548 and a sword at 667 × 335. Look for the city 
 ### H05 · Mi viaje across all twelve chapters
 
 Try 320 × 454, 375 × 548 and 667 × 335, then rotate with the book open. Read a long chapter name and all three words after a door loss. Listen to the first word, interrupt it and close the book. It must stay quiet when play resumes. Compare two players. Collect the third star while healthy, then lose the last heart twice in the arena. Check one rescue, one wake and no free answers. Block and strike late while the turquoise rim is still visible. At the river, check Esperanza's whole offer, accept and decline a trade, use a word to reach a pearl and continue from inside the reeds. Check on a warm iPhone 7.
+
+### H06 · The eight new pilgrim areas and chapter travel
+
+On a warm older phone, rotate in the lion pass, by the cisterns and with the destination list open. Cross between the lions, change the water twice, free the prisoner and try taking the silver instead of balancing the cage. Ask whether the change in each boss fight is perceptible. Listen to the existing deck words, check the new written dialogue with a Mexican Spanish speaker and check that the shield warning leaves enough time. Reopen an old town save. Return through Camino 25 after a rematch, including one attempt with the network off and a downloaded chapter pack.

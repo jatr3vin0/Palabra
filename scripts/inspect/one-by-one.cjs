@@ -31,6 +31,13 @@ const quiet = () => { HTMLMediaElement.prototype.play = function () { setTimeout
       }
       const w = errs.splice(0); say(!why.length && !w.length, `stop ${i + 1} ${stops[i]}`, [...why, ...w].slice(0, 4).join(" | "));
     }
+    // Check the separate adventure link with a normal touch. The station
+    // overlay passes touches through by default, even when the link is visible.
+    await p.evaluate(() => { __quest.closeAll(); __quest.openStation(0); });
+    await p.getByText("Camino inmersivo", {exact:false}).first().tap();
+    await p.waitForURL("**/?inmersivo=1");
+    await p.waitForSelector(".sw-intro .sw-cta");
+    say(!errs.length, "a real tap from the first stop opens the immersive chapter", errs.join(" | "));
   } else {
     await p.locator('.pal-title button:has-text("Soy una niña")').tap(); await p.locator('.pal-title button:has-text("Empezar")').tap();
     const order = [], words = []; let now = null, at = Date.now(), road = false, seen = "";

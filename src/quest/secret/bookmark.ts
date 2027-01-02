@@ -463,8 +463,8 @@ export function previewBookmark(params: URLSearchParams, hero: string) {
 }
 
 export function cityBookmark(trip:Trip) {
-  const inner=!!trip.flags.inner
-  const saved=reopen(trip.snapshot||(inner?trip.summit:trip.flags.promenade?"":trip.town),sceneLevel(trip),trip)
+  const inner=!!trip.flags.inner, district=!!trip.flags.district
+  const saved=reopen(trip.snapshot||(inner?trip.summit:trip.flags.promenade||district?"":trip.town),sceneLevel(trip),trip)
   if(saved&&(trip.replay||trip.flags.redraw)){
     // Only a real loss redraws the order. Persist this draw before leaving for the replay.
     const cards=saved.lesson.rounds.splice(boxZ.length)
@@ -473,14 +473,14 @@ export function cityBookmark(trip:Trip) {
   }
   return {saved,attach(g:Game){
     const write=()=>{
-      if(trip.pending||inner!==!!trip.flags.inner||g.phase==="portal"||g.phase==="pull"||trip.flags.promenade&&trip.departure)return
+      if(trip.pending||district!==!!trip.flags.district||inner!==!!trip.flags.inner||g.phase==="portal"||g.phase==="pull"||trip.flags.promenade&&trip.departure)return
       const snap=bookmark(g)
       if(g.tries<0||g.phase==="lost"){
         trip.replay=!!trip.assigned.length
         trip.flags.redraw=1
         // The river has no game to replay. Stay at the recovered scroll.
         const rematch=trip.chapter===20&&!!trip.summit
-        trip.flags.inner=rematch?1:0
+        trip.flags.district=0;trip.flags.inner=rematch?1:0
         trip.snapshot=rematch?trip.summit:trip.town
       }else if(g.phase==="opening"||g.phase==="win"){
         if(!trip.cleared){trip.rewards+=trip.chapter*2;trip.cleared=true}
@@ -489,7 +489,8 @@ export function cityBookmark(trip:Trip) {
         trip.snapshot=""
       }else if(snap){
         trip.snapshot=snap
-        if(g.city&&!g.city.foe&&!g.city.exitTime&&!trip.flags.promenade)trip.town=snap
+        if(district&&g.city&&!g.city.foe&&!g.city.exitTime)trip.chamber=snap
+        if(!district&&g.city&&!g.city.foe&&!g.city.exitTime&&!trip.flags.promenade)trip.town=snap
         if(inner&&g.phase==="cache")trip.summit=snap
         if(g.phase==="fight")trip.flags.redraw=0
       }

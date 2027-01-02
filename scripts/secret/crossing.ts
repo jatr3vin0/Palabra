@@ -26,7 +26,9 @@ Object.assign(globalThis, {
 import { ALL_WORDS, SPELLED } from "../../src/quest/words";
 cityChecks();
 sloughChecks();
+import {expeditionChecks} from "./expeditionTest";
 roadTripChecks();
+expeditionChecks();
 frontChecks();
 duelChecks();
 const pictures = ALL_WORDS.filter((w) => w.emoji).slice(0, 3);

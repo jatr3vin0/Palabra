@@ -1,3 +1,5 @@
+import { places } from "./places";
+import { benefit, station } from "./encounters";
 import { gameNames, interior } from "./chapters";
 import { type Game } from "./game";
 import { Frontier, mechanisms } from "./front";
@@ -46,6 +48,14 @@ function available(
   if (k === "f") return s.causeway ? {} : { open: "Levantar el puente" };
   return {};
 }
+const powers = {
+  heart: "Vida y escudo",
+  shield: "Escudo",
+  flame: "Tres golpes fuertes",
+  walk: "Correr",
+  key: "Mapa y dos monedas",
+  bulb: "Mapa y escudo",
+};
 const secondary: Record<string, string[]> = {
   p: ["Tomar pan"],
   q: ["Comer", "Compartir"],
@@ -96,6 +106,17 @@ export function PortalPanel({
         >
           ?
         </button>
+        {near === "D" && v.canExploreAgain && (
+          <button
+            className="ci-return-place"
+            onClick={() => {
+              clear();
+              v.enterDistrict(g);
+            }}
+          >
+            Explorar · {places[v.n].name}
+          </button>
+        )}
         {v.label(near) && (
           <button
             className="ci-interact"
@@ -105,7 +126,14 @@ export function PortalPanel({
               update();
             }}
           >
-            {v.label(near)} ›
+            {near === "D" &&
+            !v.place &&
+            places[v.n] &&
+            !t.cleared &&
+            !v.memory.done
+              ? places[v.n].name
+              : v.label(near)}{" "}
+            ›
           </button>
         )}
         {image}
@@ -116,11 +144,13 @@ export function PortalPanel({
     );
   const water = v.marsh && "abcdefgh".includes(k),
     moves = water ? available(v, k) : {};
-  const machine = !v.marsh && v.machine && !v.already && !v.quiet;
+  const stop = v.place ? station(v.n, k, v.memory) : undefined;
+  const machine = !stop && !v.marsh && v.machine && !v.already && !v.quiet;
   const hint = k === "?" || k === "D";
   const status = hint
     ? v.clue
     : v.note ||
+      stop?.line ||
       (v.quiet
         ? v.clue
         : k === "h"
@@ -146,31 +176,33 @@ export function PortalPanel({
                       : "");
   const buttons = hint
     ? []
-    : v.quiet
-      ? k === "g" && !f.torch
-        ? ["Tomar la luz"]
-        : k === "f" && !f.gift
-          ? ["Compartir la luz"]
-          : []
-      : water
-        ? []
-        : machine
-          ? mechanisms[v.machine]
-          : v.already
-            ? []
-            : k === "h"
-              ? f.spoken
-                ? []
-                : ["Preguntar", "Pedir protección"]
-              : k === "g"
-                ? v.remaining
-                  ? ["Encender"]
-                  : []
-                : f[k]
+    : stop
+      ? stop.choices.map((c) => c.text)
+      : v.quiet
+        ? k === "g" && !f.torch
+          ? ["Tomar la luz"]
+          : k === "f" && !f.gift
+            ? ["Compartir la luz"]
+            : []
+        : water
+          ? []
+          : machine
+            ? mechanisms[v.machine]
+            : v.already
+              ? []
+              : k === "h"
+                ? f.spoken
                   ? []
-                  : k === "d" || k === "e"
-                    ? ["Recoger"]
-                    : secondary[k] || [];
+                  : ["Preguntar", "Pedir protección"]
+                : k === "g"
+                  ? v.canLight
+                    ? ["Encender"]
+                    : []
+                  : f[k]
+                    ? []
+                    : k === "d" || k === "e"
+                      ? ["Recoger"]
+                      : secondary[k] || [];
   const use = (i: number) => {
     v.use(g, i);
     update();
@@ -187,8 +219,18 @@ export function PortalPanel({
             ×
           </button>
         </div>
-        {v.hint && <StreetMap v={v} />}
+        {v.hint && <StreetMap v={v} sight={g.company.sight} />}
+        {v.place && <div className="front-small">{v.place.name}</div>}
+        {v.hint && g.company.sight > 0 && (
+          <div className="front-small">▲ Peligro　✚ Ayuda</div>
+        )}
         {status && <p>{status}</p>}
+        {v.place && v.note && stop?.choices.length && k !== "?" ? (
+          <div className="front-small">{stop.line}</div>
+        ) : null}
+        {v.place && benefit(v.n, v.memory) && !v.hint && (
+          <div className="front-small">✦ {benefit(v.n, v.memory)}</div>
+        )}
         {water && (
           <div className="front-small">
             {v.water.full ? "Barril lleno" : "Barril vacío"} ·{" "}
@@ -205,7 +247,37 @@ export function PortalPanel({
             {v.diagram}
           </div>
         )}
-        {image && !v.hint && <div className="front-offer">{image}</div>}
+        {image && !v.hint && (
+          <div className="front-offer">
+            {image}
+            {word && g.company.word === word.es && (
+              <button
+                className="front-invoke"
+                data-power={g.company.power}
+                onClick={() => {
+                  const power = g.company.power;
+                  clear();
+                  v.closePanel(g);
+                  g.company.invoke(g);
+                  if (!g.company.word) {
+                    v.glint = 0;
+                    if (
+                      g.company.sight > 0 &&
+                      (power === "key" || power === "bulb")
+                    ) {
+                      v.panel = "?";
+                      v.hint = true;
+                    }
+                    g.checkpoint?.();
+                  }
+                  update();
+                }}
+              >
+                Usar · {powers[g.company.power]}
+              </button>
+            )}
+          </div>
+        )}
         <div className="ci-options">
           {hint && !v.hint && (
             <button
@@ -233,7 +305,12 @@ export function PortalPanel({
             </button>
           ))}
           {buttons.map((txt, i) => (
-            <button className="ci-op" key={k + i} onClick={() => use(i)}>
+            <button
+              className="ci-op"
+              disabled={stop?.choices[i]?.disabled}
+              key={k + i}
+              onClick={() => use(i)}
+            >
               {txt}
             </button>
           ))}
@@ -243,11 +320,11 @@ export function PortalPanel({
               {gameNames[v.gate]}
             </button>
           )}
-          {!v.quiet && !!v.remaining && (k === "D" || (water && k === "g")) && (
+          {!v.place && v.canLight && (k === "D" || (water && k === "g")) && (
             <button
               className="ci-op"
               onClick={() => {
-                v.pulse(g);
+                v.lightOnce(g);
                 update();
               }}
             >

@@ -1,5 +1,6 @@
 import { story } from "./stories";
 import { tile } from "./vault";
+import { retired } from "./trailEvents";
 import { sites, type City } from "./city";
 import { Frontier } from "./front";
 import { PortalPanel } from "./PortalPanel";
@@ -12,7 +13,7 @@ import {
   type Trip,
 } from "../immersive";
 import type { Game } from "./game";
-import { picStyle } from "../pictos";
+import { cssUrl, picStyle } from "../pictos";
 import { S } from "../store";
 import { SPELLED } from "../words";
 import "./city.css";
@@ -23,19 +24,36 @@ export function Travel({ trip }: { trip: Trip }) {
   const visits = titles
     .map((title, i) => ({ title, i }))
     .filter(({ i }) => canVisit(trip, i));
+  const go = (event: React.MouseEvent<HTMLButtonElement>, id?: string) => {
+    if (trip.pending) return;
+    const message = event.currentTarget
+      .closest(".ci-landing")
+      ?.querySelector("[role=status]");
+    if (id) beginRound(trip, id);
+    else {
+      const next = JSON.parse(JSON.stringify(trip)) as Trip;
+      if (enterNext(next) && saveTrip(next)) {
+        location.reload();
+        return;
+      }
+      trip.warning = "No hay espacio para guardar.";
+    }
+    if (message && trip.warning) message.textContent = trip.warning;
+  };
   return (
     <div
       className="ci-landing"
       style={{
         backgroundImage:
-          "linear-gradient(180deg,#0715313d,#070f25e8),url(/hero/bg/r" +
-          String(n).padStart(2, "0") +
-          ".webp)",
+          "linear-gradient(180deg,#0715313d,#070f25e8)," +
+          (typeof window === "undefined"
+            ? "none"
+            : cssUrl("/hero/bg/r" + String(n).padStart(2, "0") + ".webp")),
       }}
     >
       <small>CAMINO INMERSIVO · {n}/20</small>
       <h1>{titles[n]}</h1>
-      <p>
+      <p role="status">
         {trip.warning ||
           (trip.travelled
             ? n === 20
@@ -45,34 +63,39 @@ export function Travel({ trip }: { trip: Trip }) {
         · ✦ {trip.rewards}
       </p>
       {arriving ? (
-        <button
-          onClick={() => {
-            if (enterNext(trip) && saveTrip(trip)) location.reload();
-          }}
-        >
-          Continuar · {titles[n + 1]} →
-        </button>
+        <button onClick={(e) => go(e)}>Continuar · {titles[n + 1]} →</button>
       ) : (
         !trip.travelled && (
-          <button onClick={() => beginRound(trip, "camino-" + n)}>
-            Salir · Camino {n} →
+          <button className="ci-out" onClick={(e) => go(e, "camino-" + n)}>
+            Salir · Camino {n} →{" "}
+            <span>{n === 20 ? "Fin del viaje" : titles[n + 1]}</span>
           </button>
         )
       )}
       {visits.length > 0 && (
-        <details>
-          <summary>Volver a un lugar conocido</summary>
-          {visits.map(({ title, i }) => (
-            <button
-              key={i}
-              onClick={() => beginRound(trip, "camino-" + (20 + i))}
-            >
-              {title} · Camino {20 + i}
-            </button>
-          ))}
-        </details>
+        <nav className="ci-roads" aria-label="Capítulos visitados">
+          <h2>Volver a un lugar conocido</h2>
+          <div>
+            {visits.map(({ title, i }) => (
+              <button
+                key={i}
+                data-destination={i}
+                onClick={(e) => go(e, "camino-" + (20 + i))}
+              >
+                <b>{i}</b>
+                <span>
+                  {title}
+                  <small>Camino {20 + i}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </nav>
       )}
-      <button onClick={() => location.assign(location.pathname)}>
+      <button
+        className="ci-classic"
+        onClick={() => location.assign(location.pathname)}
+      >
         Camino clásico
       </button>
     </div>
@@ -107,15 +130,26 @@ const actions: Record<string, string[]> = {
   h: ["Aceptar la ayuda"],
 };
 // Fold out a local map only on a second request. Use the same grid as collision.
-export function StreetMap({ v }: { v: City }) {
+export function StreetMap({ v, sight = 0 }: { v: City; sight?: number }) {
   const k = v.hintSite;
-  const pin = v.marks.find((m) => m.kind === k);
+  const pin =
+    v instanceof Frontier && ["C", "V", "H"].includes(k)
+      ? v.nextCache
+      : v.marks.find((m) => m.kind === k);
   return (
     <svg
       className="ci-streets"
       viewBox={"0 0 " + v.width * 10 + " " + v.map.length * 10}
       role="img"
-      aria-label={v instanceof Frontier ? v.label(k) : sites[k][0]}
+      aria-label={
+        k === "H"
+          ? "La caja"
+          : k === "V"
+            ? "La vasija"
+            : v instanceof Frontier
+              ? v.label(k)
+              : sites[k][0]
+      }
     >
       <rect
         width={v.width * 10}
@@ -136,6 +170,41 @@ export function StreetMap({ v }: { v: City }) {
           )
           .join("")}
       />
+      {sight > 0 &&
+        v.trail
+          .filter((p) => !retired(v, p))
+          .map((p) => {
+            const aid = ["heart", "purse", "ward"].includes(p.kind);
+            const x = (p.x / tile) * 10 + 5,
+              z = (p.z / tile) * 10 + 5;
+            return (
+              <g
+                key={p.id}
+                transform={`translate(${x} ${z})`}
+                data-trail={p.id}
+              >
+                <title>{aid ? "Ayuda" : "Peligro"}</title>
+                {aid ? (
+                  <path
+                    d="M-2 -6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z"
+                    stroke="#07343d"
+                    strokeWidth="1.5"
+                    fill="#62ffe3"
+                  />
+                ) : (
+                  <>
+                    <path
+                      d="M0 -7L7 5H-7Z"
+                      fill="#b42620"
+                      stroke="#440e17"
+                      strokeWidth="1.5"
+                    />
+                    <path d="M0 -3V1M0 2V4" stroke="white" strokeWidth="1.7" />
+                  </>
+                )}
+              </g>
+            );
+          })}
       {pin && (
         <circle
           cx={(pin.x / tile) * 10 + 5}
@@ -186,7 +255,12 @@ export function CityHud({
   };
   if (v instanceof Frontier)
     return (
-      <PortalPanel g={g} v={v} close={close} clear={clear} update={update} />
+      <>
+        {v.warningTrap && !k && (
+          <span className="ci-danger">¡Salta o cúbrete!</span>
+        )}
+        <PortalPanel g={g} v={v} close={close} clear={clear} update={update} />
+      </>
     );
   const near = v.close?.kind || "";
   const tool = SPELLED.get(v.foundTool);
@@ -322,6 +396,7 @@ export function CityHud({
         >
           ?
         </button>
+        {v.warningTrap && <span className="ci-danger">¡Salta o cúbrete!</span>}
         {sites[near] && (
           <button
             className="ci-interact"
@@ -444,7 +519,9 @@ export function CityHud({
           </>
         ) : (
           <>
-            {k === "?" && v.hint ? <StreetMap v={v} /> : null}
+            {k === "?" && v.hint ? (
+              <StreetMap v={v} sight={g.company.sight} />
+            ) : null}
             {k === "h" && (
               <img
                 className="ci-portrait"

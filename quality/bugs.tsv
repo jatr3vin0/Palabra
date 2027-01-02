@@ -367,3 +367,17 @@ B530	immersive-city	The peaceful walk looked for a vanished secret passage and f
 B531	immersive-cellar	The flour crate opened its game but had no underground escape route	secret-crossing H05	Check both sluice choices, the crossed ropes, save while afloat, rescue and preserved boss requirements
 B532	immersive-bell	The repaired city alarm was guarded by a later-chapter condition and did not warn of the dive	secret-crossing	Assert the extra 650 ms of reaction time in both staff routes
 B533	immersive-destination	The button after Road 1 said Entrar a El Pantano	secret-crossing	Render every departure and arrival, reject a el and al el, verify return numbers
+B534	immersive-lamp	Farming the same lamp or door could empty the whole vocabulary deck	secret-crossing	Repeat the interaction in all 19 frontier chapters and preserve words for exploration
+B535	immersive-giant	Distracción required a bomb even though the giant has no bomb attack	secret-crossing	Validate a reachable counter in all three health ranges
+B536	immersive-menu	Visited places were hidden in collapsed details on the departure screen	secret-crossing	Expose destinations and check 380 ordered origin and destination pairs including quits and retries
+B537	immersive-weight	Add silver changed to remove silver in the same position at the limit	secret-crossing	Keep both controls in fixed positions and recover from an overloaded lift
+B538	immersive-first-tap	The active interaction label on a saved object or gate ignored the first tap after opening a save	secret-crossing	Check every new station and exit during the resume cooldown
+B539	immersive-backdrop	The travel menu used a direct background URL that bypassed the phone pack resolver	css-pictures	Resolve the chapter backdrop through cssUrl for downloaded and online play
+B540	immersive-spare-ward	Finding a second shield while protected spent the pickup for nothing	secret-crossing	Test every trail feature once and again with a spare shield paying three coins
+B541	mac-test-helper	An unreferenced helper kept a completed test open on macOS	self-test-runner	Track child handles of the test in direct.cjs and release them at exit
+B542	mac-chromium	Legacy checks launched a Linux-only binary even after the runner found Chromium on the Mac	w1-resume w1-exam-repair	Pass through the runner's Chromium path on macOS without changing test coverage
+B543	immersive-sight	The map did not reveal anything after invoking a word that granted sight	secret-crossing	Check every city and district map before sight, during sight and after collection
+B544	immersive-word-use	The word beside a puzzle result offered no explanation of its power	secret-crossing	Name the active power on the word offer and check that the charge survives a reload
+B545	speed-mutation	The slowdown self-test no longer removed the severe-frame response after the threshold changed	self-test-pages speed-belt	Inject the same missing safeguard into the current expression and rerun the real belt test
+B546	immersive-entry	The first station showed Camino inmersivo but ignored taps through a passive overlay and obscured which button was the classic road	one-by-one-l one-by-one-p	Use a touchable link for the new journey and require an unforced tap all the way to its intro at both orientations
+B547	webkit-quick-store	Large active word histories could remain in asynchronous storage on WebKit and lose recent answers when a player closed the page	six-full	Retry identical Latin-1 text on quota failure for direct writes and returning profiles without changing fingerprints

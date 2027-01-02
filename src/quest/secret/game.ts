@@ -258,7 +258,7 @@ export class Game {
     this.next("vault");
   }
   leaveVault() {
-    if(this.city instanceof Frontier&&this.city.cross())return;
+    if(this.city instanceof Frontier&&this.city.cross(this))return;
     if (this.harbor||this.ravine||this.city) {
       this.vault = undefined;
       this.round = 3;
@@ -1163,7 +1163,12 @@ export class Game {
     if(this.trip&&this.level===1&&this.trip.chapter>1){
       if(this.trip.chapter===2&&this.trip.flags.fireg&&this.attack==="bomb"){this.warn+=.53;this.duration+=.53;this.audio.fx("bell")}
       if(this.attack==="rest")this.duration=Math.max(2.61,3.62-.061*this.trip.chapter)
+      const n=this.trip.chapter,s=this.trip.room;
       if(this.attack==="fire")this.blocks=Math.max(this.blocks,1)
+      if(n===13&&s?.ally&&this.attack==="rest")this.duration+=1.1
+      if(n===7&&s?.rescue&&this.attack==="charge"||n===17&&s?.garden&&this.attack==="gale"){
+        this.warn+=.68;this.duration+=.68;this.audio.fx("bell")
+      }
     }
     this.aimX = this.x;
     this.aimZ = this.z;
@@ -1194,7 +1199,7 @@ export class Game {
   risingAir=false;
   get weakness(){
     const n=this.trip?.chapter||0
-    return n===5?"sand":n===7||n===11||n===13||n===15?"charge":n===6||n===9?"tail":n===8||n===17?"gale":n===10||n===18?"arrows":n===12?"howl":n===14?"sand":"bomb"
+    return n===16?"howl":n===5?"sand":n===7||n===11||n===13||n===15?"charge":n===6||n===9?"tail":n===8||n===17?"gale":n===10||n===18?"arrows":n===12?"howl":n===14?"sand":"bomb"
   }
   get canVent(){
     return !!this.trip?.flags.vent && this.trip.chapter<19 && this.phase==="fight" && this.attack===this.weakness &&
@@ -1211,11 +1216,13 @@ export class Game {
   private damage() {
     if(this.trip && this.risingAir && this.attack===this.weakness){
       const f=this.trip.flags;
-      const force=(this.trip.chapter===1?6:!f.countered?9:4)+2*(Number(!!f.fireg)+Number(!!f.fired)+Number(!!f.firee));
+      const n=this.trip.chapter,s=this.trip.room;
+      if(n===6&&s?.garden&&!s.bloomUsed){s.bloomUsed=1;this.heal()}
+      const force=(n===15&&s?.cart?5:0)+(s?.done?2:0)+(this.trip.chapter===1?6:!f.countered?9:4)+2*(Number(!!f.fireg)+Number(!!f.fired)+Number(!!f.firee));
       const damage=Math.min(force,Math.max(0,this.dragon-1));
       this.dragon-=damage;
       f.countered=1
-      this.earnedOpening=true;this.recoil=.7;this.counter=1.55;
+      this.earnedOpening=true;this.recoil=.7;this.counter=1.55+(n===9?.55*((s?.a||0)+(s?.b||0)):0);
       this.signal("hit",damage);this.shake=.15;
       this.audio.fx("boom");this.impact(this.bx,this.bz,0xffac39,false,1.8);
       this.changed++;return;
@@ -1274,6 +1281,15 @@ export class Game {
       this.impact(this.x, this.z - 0.7, 0x87ffff);
       this.changed++;
       return;
+    }
+    const aid=this.trip?.room
+    if(aid&&!aid.saveUsed&&(this.trip?.chapter===5&&aid.patient&&this.attack==="sand"||
+      this.trip?.chapter===18&&aid.rescue&&this.attack==="arrows")){
+      aid.saveUsed=1
+      if(this.attack==="arrows")this.dragon=Math.max(1,this.dragon-7)
+      this.audio.fx("sparkle");this.signal("block");this.parry=.32
+      this.impact(this.x,this.z-.7,0x70fff9)
+      return
     }
     // Fiel saves the first otherwise damaging blow, never a successful
     // dodge or block. This grants no counter, experience or answer credit.
@@ -1537,6 +1553,7 @@ export class Game {
           if(this.trip&&!this.trip.flags.inner){
             this.round=1
             this.vault=this.trip.chapter===1?new City(this.trip):new Frontier(this.trip)
+            if(this.trip.flags.district)this.company.restore(this,this.trip.supplies)
             this.next("vault")
             this.audio.fx("bell",.65)
             this.checkpoint?.()
