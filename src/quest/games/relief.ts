@@ -29,24 +29,13 @@ const sockets: Record<string, Mount> = {
   misiles: [1, 8],
   bombas: [0, 8],
 };
-// Short counters and taps can turn over sooner than climbs and long banks.
-const intervals: Record<string, number> = {
-  bandejas: 10,
-  campanas: 10,
-  invasores: 12,
-  rayo: 12,
-  modulo: 12,
-  tuberias: 12,
-  ciempies: 12,
-  burbujas: 12,
-  misiles: 12,
-  ladrillos: 15,
-  pompas: 15,
-  justa: 15,
-  bombas: 15,
-  vuelo: 15,
-};
-export const boardBreak = (id: string) => intervals[id] ?? 18;
+// Short boards get fifteen seconds after each answer. Longer climbs and
+// banks keep their full eighteen seconds of uninterrupted movement.
+const shortBoards = new Set([
+  "campanas", "invasores", "rayo", "modulo", "tuberias", "ciempies",
+  "misiles", "ladrillos", "pompas", "justa", "bombas", "vuelo",
+]);
+export const boardBreak = (id: string) => shortBoards.has(id) ? 15 : 18;
 export const boards = new Set(Object.keys(sockets));
 export const mounting = (id: string) => (boards.has(id) ? sockets[id] : undefined);
 export const loadCast = () => artPic("art/board-cast-v1");

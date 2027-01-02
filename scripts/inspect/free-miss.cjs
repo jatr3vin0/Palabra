@@ -5,8 +5,19 @@ const { chromium } = require("playwright"), { play } = require("../qa/game-contr
 const games = process.argv.length > 2 ? process.argv.slice(2) : ["pompas", "calle", "burbujas", "serpiente", "flipper", "misiles"];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
+  // Keep the random run. Also reproduce the top-edge handoff after the
+  // first free miss, when a queued turn used to disappear on move 64.
+  let edge = games.includes("serpiente");
+  if (edge) games.push("serpiente");
   await Promise.all([0, 1].map(async (lane) => { for (const id of games.filter((_, i) => i % 2 === lane)) {
     const p = await b.newPage({ viewport: { width: 393, height: 750 }, hasTouch: true, isMobile: true, serviceWorkers: "block" }), errors = []; p.on("pageerror", (e) => errors.push(e.message.slice(0, 140)));
+    if (edge && id === "serpiente") {
+      edge = false;
+      await p.addInitScript(() => {
+        let seed = 1;
+        Math.random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+      });
+    }
     await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8160/"); await p.waitForFunction(() => window.__quest);
     const isNew = await p.evaluate(async (id) => { const q = __quest; q.fresh(3); q.save().muted = true;
       const words = q.words.filter((w) => { const c = q.card(w.id); return w.emoji && !c.s && c.right + c.wrong === 0; }).slice(0, 6), old = q.session();

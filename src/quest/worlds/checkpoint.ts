@@ -23,6 +23,7 @@ type Logbook = {
   echo: number;
   attempts: number;
   delay: number;
+  spaced?: boolean; // Older checkpoints saved the short delay within a batch.
   deal: Deal | null;
   power: boolean;
   retry: boolean;

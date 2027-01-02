@@ -49,6 +49,10 @@ export function readout(el: HTMLElement | null, s: Run) {
             : "−1   ♥";
     }
   }
+  if (!s.duel.active && s.t - s.duel.blockedAt < 1.6) {
+    label = "¡Bloqueado!    " + s.duel.part + "/" + s.duel.count;
+    mode = "power";
+  }
   if (el.textContent !== label) el.textContent = label;
   if (el.dataset.tone !== mode) el.dataset.tone = mode;
 }

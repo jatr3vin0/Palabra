@@ -148,7 +148,7 @@ export function chase(c: GameCtx, radio = false) {
     read = 3.2;
     // Reading holds both clocks. Allow a turn before a hunter that was
     // already next to the player can move on the first unfrozen frame.
-    grace = Math.max(grace, 5 * rate);
+    grace = Math.max(grace, 8 * rate);
     want = -1;
     elapsed = 0;
     from = a;

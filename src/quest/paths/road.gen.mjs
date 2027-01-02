@@ -279,8 +279,8 @@ const portalAt=(x       ,y       ,z       )                =>[portalWidth/2+x*po
 const portalEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 function portal(main    ,gates             ,setup            ,finish         ){
- let gate=gates[0],turn=0,chain=0
- const two=()=>gate.options.length===2
+ let gate=gates[0]??{options:[]},turn=0,chain=0
+ const two=()=>s.phase!=='coins'&&gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
  const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16,lions=setup.swift&&setup.id===17,palace=setup.swift&&setup.id===18,valley=setup.swift&&setup.id===19,mist=setup.swift&&setup.id===20
@@ -307,7 +307,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  ][setup.id-21]
  const rooftops         =[]
  let earned=0,heading=1
- const steps=Math.min(5,gates.length)
+ const steps=Math.max(1,Math.min(5,gates.length))
  const earnedSteps=(n       )=>Math.round(5*Math.min(n,steps)/steps)
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
  let learn=0,flight=1
@@ -330,12 +330,26 @@ function portal(main    ,gates             ,setup            ,finish         ){
  // across the flight. Their pattern is independent of the answers.
  const bonus                          =[]
  /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
- function onward(){setup.arrange?.(turn+1);gate=gates[++turn];if(escape)s.touched=false;if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
+ function onward(){setup.arrange?.(turn+1);gate=gates[++turn];if(escape)s.touched=false;if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);if(setup.spaced)cruise(16);else{go('learn');call()}}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards                                                                            =[]
  const go=(phase               )=>{s.phase=phase;s.at=s.t}
  let spokenAt=Infinity,reading=0,delayed=false
+ // A separate phase keeps replay, resume and steering from revealing
+ // the next answer early. This clock only ticks when the player can steer.
+ let until=0,caught=0,totalCoins=0
+ function cruise(seconds){
+  go('coins');s.speed=1;s.touched=false;until=s.t+seconds;caught=0
+  bonus.length=0
+  let lane=zig
+  for(let at=1.5;at<seconds-.3;at+=.8+rnd()*.45){
+   bonus.push({lane,at:s.t+at})
+   lane=lane===0?(rnd()<.5?-1:1):0
+  }
+  totalCoins=bonus.length
+ }
  const call=()=>{
+  if(s.phase==='coins'||setup.free||s.phase==='enter'&&setup.lead>0)return
   const gap=!s.calls&&setup.wait?setup.wait(gate.es):0
   if(gap>0){
    if(!delayed)for(let i=0;1+i*.85<gap-.15;i++)bonus.push({lane:[zig,0,-zig,0][i%4],at:s.t+1+i*.85})
@@ -435,6 +449,25 @@ function portal(main    ,gates             ,setup            ,finish         ){
   s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
   for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
   for(const p of shards){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=900*dt;p.a+=p.r*dt}
+  if(s.phase==='coins'){
+   if(bonus.length&&s.t>=bonus[0].at){
+    const coin=bonus.shift()
+    if(Math.abs(s.x-coin.lane)<.55){
+     if(++caught%4===0)main.coins++
+     setup.sfx('tick')
+    }
+   }
+   if(s.t>=until){
+    if(setup.free){go('over');finish();return}
+    s.lane=0;s.touched=false;axisBefore=0
+    go('learn');call()
+   }
+   return
+  }
+  if(s.phase==='enter'&&setup.lead>0){
+   if(age>=.8)cruise(setup.lead)
+   return
+  }
   if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls&&!s.told){if(setup.intro){s.told=true;setup.say(setup.intro)}else call()};if(age>=.8)go('learn')}
   else if(s.phase==='learn'){
    // The atlas retries slow downloads. If one actually fails, pass this
@@ -1753,7 +1786,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#ffe27a');g.addColorStop(1,'#ffb03000');c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)
   }
   if(!escape&&s.phase==='fly')for(const o of orbs)if(!o.got&&!o.missed)orb(o.lane,o.p*flight-s.f)
-  if(delayed)for(const o of bonus)orb(o.lane,o.at-s.t)
+  if(delayed||s.phase==='coins')for(const o of bonus)orb(o.lane,o.at-s.t)
   // In the escape the actual landing replaces the arch. A tap or a
   // slide commits the move. The pilot can still correct the aim in flight.
   const [pad,move,force]=finishPads[setup.id]||finishPads[0]
@@ -2016,7 +2049,12 @@ function portal(main    ,gates             ,setup            ,finish         ){
     else if(s.prize!=='shield'){const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
     c.restore()
    }
-  }else{
+  }else if(s.phase==='coins'){
+   const y=width>height?299:258
+   c.save();c.textAlign='center';c.font='900 46px system-ui'
+   c.fillStyle='#070a2ccc';round(W/2-124,y-46,248,92,46);c.fill()
+   c.fillStyle=warm;c.fillText('✦ '+caught+' / '+totalCoins,W/2,y+16);c.restore()
+  }else if(!setup.free&&!(s.phase==='enter'&&setup.lead>0)){
    // what to listen for: tap to hear it again
    const y=width>height?299:258,talk=s.t%4.4<1.1,show=gate.written,label=show?gate.es:'',size=show?Math.min(46,760/label.length):0
    c.font='900 '+(size||10)+'px system-ui';const text=show?c.measureText(label).width:0,w=Math.max(236,text+170)
@@ -20671,7 +20709,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const runCount=turns.length
  const lessonIds=host.nextWords(tasks.length)
  if(rhythm)for(const w of lessonIds)ids.set(w.es,w.id)
- let playTime=0,turnWords         =[],flown=false
+ let followRoad=false,playTime=0,turnWords         =[],flown=false
  // Aim at the safe landings beside the long climbs, ferry and jump
  // sequences. Never open a pair while the child is still airborne.
  const landings                        ={
@@ -20691,7 +20729,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // The second half of a road is a little longer than the first (measured on all 40): 1.13.
  const spare=()=>turns.length>1&&deck.length>=5?Math.min(4-added,Math.floor((22-planned)/2)-added):0
  const spread=()=>Math.min(70,1.13*ahead()/Math.max(1,turns.length+Math.max(0,spare())))
- const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return far>22?far:base}
+ const interval=()=>{const base=landings[course.id]?.[runCount-turns.length]??18,far=spread();return Math.max(16.5,Math.min(base,18,far/2))}
  // A slow walker gets old words again in between (at most 24 questions on a road, the extra landings at the exit included). Each extra pair
  // must be old, spaced and already tried. The last group stays for the exit.
  function lateReview(){
@@ -20825,6 +20863,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const wallTime=()=>performance.now()/1000
  function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(identity(es))??-99)-wallTime()):0}
  function recallFlight(){
+  if(rhythm&&turns.length>1){
+   enterFlight(host.recall (turns.shift(),false),false)
+   return
+  }
   finalFlight=true
   if(rhythm){
    const group=turns.shift()
@@ -20866,12 +20908,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }
   return enterFlight(gates,false)
  }
- function enterFlight(gates             ,finale        ){
-  if(!gates.length)return false
+ function enterFlight(gates             ,finale        ,free=false){
+  if(!gates.length&&!free)return false
   clear();study.hide();acc=0
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
-  const first=!!host.firstGate?.()
+  const first=!free&&!!host.firstGate?.()
   function watch(g           ){
    const reply=g.answer
    g.answer=right=>{
@@ -20921,11 +20963,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(best>at)gates.splice(at,0,...gates.splice(best,1))
   }
   arrange(0)
-  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,reserve:light?reserve:undefined,intro:!rhythm&&first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
+  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,free,spaced:rhythm,lead:rhythm&&playTime<16?16-playTime:0,wait:cooldown,arrange,reserve:light?reserve:undefined,intro:!rhythm&&first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    if(rhythm){
-    playTime=0
+    playTime=free?16:0
     if(finale&&!s.lives){endAttempt();return}
    }
    arriving=!rhythm&&!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
@@ -21102,7 +21144,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
   if(rhythm){
-   if(!turnWords.length)playTime=0
+   playTime=0
+   followRoad=ahead()>18*(turns.length+1)
    return
   }
   const runLesson=starter&&course.id===0&&s.n===1
@@ -21766,8 +21809,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // question holds the physics clock. Never cover the first jump.
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
-  if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
-  const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval()
+  if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done){
+   if(playTime<16&&(!followRoad||s.awarded===tasks.length))enterFlight([],false,true)
+   else if(playTime>=16&&(s.awarded===tasks.length||!s.delay&&(side?landed():!s.y||playTime>=19.15)))ask(turnWords.shift())
+  }
+  const ready=rhythm&&!turnWords.length&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval()
     &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
   if(camps.size&&!extra&&!gateway&&!fork&&!s.done&&camps.has(s.n)){camps.delete(s.n);const fire=fires.find(f=>f.n===s.n) ;if(host.camp (s.n,played)){fire.lit=true;host.sfx('good')}}
   if(ready&&spare()>0&&ahead()/turns.length>24)lateReview()
@@ -21782,8 +21828,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    }
   }
   // The last flight belongs to the end of the road, within its last steps.
-  if(ready&&!fork&&!gateway&&turns.length===1&&playTime>=19.25&&ahead()<14)recallFlight()
-  if(light&&!finalFlight&&!extra&&!gateway&&s.awarded===tasks.length&&!s.done)recallFlight()
+  if(ready&&!fork&&!gateway&&turns.length===1&&playTime>=16.5&&ahead()<14)recallFlight()
+  if(light&&!finalFlight&&!extra&&!gateway&&!fork&&!turnWords.length&&s.awarded===tasks.length&&!s.done)recallFlight()
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
    const dt=clamp((ms-previous)/1000,0,.05),turn=touch.direction(ms,view?.w??720,false)||Number(right)-Number(left);previous=ms
@@ -21804,7 +21850,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
   if(light&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
-  if(rhythm&&!extra&&flash>=.6){const dt=clamp((ms-previous)/1000,0,.05);playTime+=dt;played+=dt;if(s.awarded!==seen){seen=s.awarded;stamp=played}}
+  if(rhythm&&!extra&&!hold&&!arriving&&flash>=.6){const dt=clamp((ms-previous)/1000,0,.05);playTime+=dt;played+=dt;if(s.awarded!==seen){seen=s.awarded;stamp=played}}
   // Slow the last double jump and lift on the peak so the final
   // flight doesn't arrive on the heels of the last pair.
   const pace=course.id===14&&turns.length===1?actionRate*.84:actionRate

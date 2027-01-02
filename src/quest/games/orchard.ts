@@ -165,6 +165,10 @@ export function orchard(c: GameCtx, radio = false) {
     drift = false;
     turns.length = 0;
     lastPlan = -1;
+    // A word may arrive between steps, even one frame before a wall.
+    // Discard steering aimed at the old fruit and wait for a new direction.
+    ready = true;
+    elapsed = 0;
     call = c.round(3);
     spots = placed(spots, X, Y, call.options.map(w => w.es));
     read = 3.2;

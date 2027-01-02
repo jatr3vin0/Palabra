@@ -107,18 +107,12 @@ async function check() {
           assert(r.pass && r.win, "win " + JSON.stringify(r).slice(0, 205));
           assert(count > 0, "no visible models");
           if (!["empuja", "bandejas", "burbujas"].includes(id)) {
-            // Both complete windows, checked independently of the implementation.
-            const seconds =
-              id === "campanas"
-                ? 10
-                : ["invasores", "rayo", "modulo", "tuberias", "ciempies", "misiles"].includes(id)
-                  ? 12
-                  : ["ladrillos", "pompas", "justa", "bombas", "vuelo"].includes(id)
-                    ? 15
-                    : 18;
-            assert.equal(r.windows.length, 2, id + " missing play windows");
+            // Check every answer against the independent board schedule.
+            const seconds = ["campanas", "invasores", "rayo", "modulo", "tuberias", "ciempies", "misiles",
+              "ladrillos", "pompas", "justa", "bombas", "vuelo"].includes(id) ? 15 : 18;
+            assert.equal(r.windows.length, r.goal - 1, id + " missing play windows");
             for (const time of r.windows) assert(Math.abs(time - seconds) < 0.12, id + " wrong interval " + time);
-            assert(Math.abs(r.bonus - 2 * seconds) < 0.21, "wrong play duration " + r.bonus);
+            assert(Math.abs(r.bonus - (r.goal - 1) * seconds) < r.windows.length / 24 + 0.01, "wrong play duration " + r.bonus);
           }
           console.log("ok", id, level, count);
         } catch (e) {

@@ -466,6 +466,10 @@ export function garden(c: GameCtx, radio = false) {
   function plan(goal?: number) {
     if (flight || wait || read > 0 || cool || c.over) return;
     const target = goal ?? destination();
+    // A locked exit bounces the player back. Never route a tapped chest
+    // through it, or walk into it repeatedly while waiting for a deal.
+    const locked = keys < 2 || floor === 3;
+    if (locked && target === exit) return;
     let layer = [{ a: me, first: -1 }];
     const period = (Math.ceil(0.205 / ((8 * c.speed) / 60)) * 8 * c.speed) / 60;
     for (let i = 0; i < 55; i++) {
@@ -474,7 +478,7 @@ export function garden(c: GameCtx, radio = false) {
       for (const p of layer)
         for (const d of [1, 0, 3, 2, 4]) {
           const n = neighbor(p.a, d);
-          if (n < 0 || marked.has(n) || (chests.includes(n) && n !== target)) continue;
+          if (n < 0 || (locked && n === exit) || marked.has(n) || (chests.includes(n) && n !== target)) continue;
           const now = t + i * period * (alarm > 0 ? 1.4 : 1);
           if (
             shield < (i + 1) * period &&

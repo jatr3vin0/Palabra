@@ -53,15 +53,19 @@ Dress the girl and boy differently on one device. Check their portraits and movi
 | 1 Jan 2027 UTC | H05 camina and corre | Codex, browser frames | Both children cross four phone-sized cards. Compared all walk poses on navy and white. The walking feet stay within one rendered pixel of the baseline and the girl keeps her braid. Physical iPhone and child recognition remain open. |
 | 1 Jan 2027 UTC | H05 action cards | Codex, browser frames | Compared the 14 requested actions on white and navy for both pilgrims, including mouth and ear contact, the car stopping before a barrier, the puzzle and corrected sum. The explosion is alone. Reviewed the new poses without captions. A physical iPhone and child identification are still open. |
 
-### Painted action recognition (B306, B307)
+### Painted action recognition (B322, B323)
 Use the exported loops at card size with the key hidden. Record the first description before revealing the scene. Count an uncertain answer, a backwards action, or a different meaning as a miss. Recheck both children and the full phrase in context. In particular distinguish asking, explaining and answering, putting on a coat, comforting versus helping up, going to bed versus fainting, and celebration versus a simple jump. Check hand and face contact and the check mark on a real phone. A rendering pass cannot certify recognition.
 
-B308. Check the question mark and green check on both pilgrims. Watch both turns in a conversation. In habla the second child changes the picture. In repite the second child copies it. Check the choice pairs in action-lines.mjs with the words covered.
+B324. Check the question mark and green check on both pilgrims. Watch both turns in a conversation. In habla the second child changes the picture. In repite the second child copies it. Check the choice pairs in action-lines.mjs with the words covered.
 
-### Card meanings and contact (B310, B311)
+### Card meanings and contact (B326, B327)
 
 Before revealing labels, record which action is most obvious in each loop. Use the five acceptance rules in docs/ACTION-CLIPS.md. Check the sprout, taller child, expanding leaves, opening flower and leak separately. Watch for a steady ruler, a paw-sized dressing on the correct leg, a missing then rolling wheel, a wet paddle, morning rooster versus overhead sun, a real embrace, and one clear speaker. Check that the same child stays in each frame. Words needing context remain recorded in the inventory. Ask a child for the first description separately from the automated checks.
 
-### Painted continuity · B312
+### Painted continuity · B328
 
 Play both children at phone card size and check the actors, animals and props through each change of pose. The same girl runs left and peeks above the barrel for 1.5 seconds. Check that the tree and the seeker stay still and that both eyes read clearly. Look through the wheel on light and dark backgrounds. Only the raised front paw gets gauze. Check the fur with both light and dark player skin tones. Browser emulation cannot establish physical iPhone 7 legibility.
+
+**B294 · 1 Jan 2027 · Codex** — Inspected the Flight 1 checkpoint in Chromium at 375 × 548. The hand points inside the gold ring. The shield counter starts at 0/3 alongside the timer. The green confirmation shows 3/3 before the next question. Physical iPhone testing remains open.
+
+**B306–B308 · 1 Jan 2027 · Codex** — Compared WebKit captures of the swamp and the castle at phone and tablet sizes. The map keeps the lamps by the stop and shows a separate play triangle and Jugar. IZQUIERDA reads left to right. The 16 letters of electrodoméstico fit together on the short landscape screen. The game accepted each solution. Open for family testing on a physical device — can a child choose the next activity unaided and turn the narrowest wheels?

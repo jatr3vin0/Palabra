@@ -120,7 +120,7 @@ exports.inspect=async(p,k,errs,end)=>{
    const [f,mode]=data.beats[i],to=data.beats[i+1]?.[0]??duration/33
    if(mode==='play'){play+=to-f;at+=to-f}
    if(mode==='word'){
-    if(at>10||!periods.length){periods.push([+(at*.033).toFixed(2),0]);start=f;at=0}
+    periods.push([+(at*.033).toFixed(2),0]);start=f;at=0
     periods.at(-1)[1]+=actual.filter(([t])=>t>=f&&t<to).length
     // The interval counter stops when signs are requested. A missing
     // sheet can still leave a silent freeze before the voice starts.
@@ -129,7 +129,7 @@ exports.inspect=async(p,k,errs,end)=>{
     longest=Math.max(longest,(to-start)*.033)
    }
   }
-  for(const [seconds,n] of periods)if(n<2||n>3||seconds<15||seconds>20)issues.push(['rhythm',seconds,n])
+  for(const [seconds,n] of periods)if(n!==1||seconds<15||seconds>20)issues.push(['rhythm',seconds,n])
   console.log('RHYTHM',k+1,actual.length,(play*.033).toFixed(2),longest.toFixed(2),JSON.stringify(periods))
  }else for(const word of words)if((count.get(word)||0)<3)issues.push(['under 3',word,count.get(word)||0])
  for(const [f,es,ok] of gates)if(!ok)issues.push(['missed gate',f,es])

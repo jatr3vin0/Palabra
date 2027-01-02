@@ -258,11 +258,15 @@ export function patrol(c: GameCtx, radio = false) {
       effect(c, "guard", 360, y);
       return;
     }
-    if (dispatch) c.setPrompt({ say: "" });
-    dispatch = undefined;
+    // Keep a current passenger and their word together across a hit.
+    // A collision costs a heart, never a fresh question on pickup.
+    if (dispatch) {
+      steering = false;
+      landing = 4;
+    }
     routeIndex = -1;
     escort = 0;
-    for (const p of people) if (p.status === "aboard") {
+    if (!dispatch) for (const p of people) if (p.status === "aboard") {
       p.x = x;
       p.y = y;
       fall(p);
@@ -583,7 +587,7 @@ export function patrol(c: GameCtx, radio = false) {
       // A flight plan can pass a different port before reaching its destination.
       const port = routeIndex >= 0 ? dispatch?.options[routeIndex] : chosen(c);
       if (
-        (!radio || dispatch) &&
+        respawn <= 0 && (!radio || dispatch) &&
         (!port || dispatch?.options[i] === port) &&
         jump <= 0 &&
         (routeIndex >= 0 || (steering && landing <= 0)) &&

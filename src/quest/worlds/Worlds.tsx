@@ -2,6 +2,7 @@
 import { loadFlight, saveFlight, position, slot, type Deal } from "./checkpoint";
 import { readout } from "./readout";
 import { directive, opening, powers } from "./guidance";
+import { Fit } from "../Fit";
 import { BY_ID } from "../words";
 import { ChestReveal } from "../EngageUI";
 import { E } from "../engage/state";
@@ -14,6 +15,7 @@ import { preparePics } from "../pictos";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { maps, ids, stamp, nextMission, type Launch, type Id } from "./chart";
 import { Run, idle, type Input } from "./run";
+import { RadioClock } from "./radio";
 import { techniques } from "./duel";
 import { View } from "./view";
 import { Yoke } from "./Yoke";
@@ -235,7 +237,8 @@ export function Radio({
           if (r.mode !== "e2w") speakSpanish(r.target.es);
         }}
       >
-        {p?.emoji ? <Pic e={p.emoji} px={42} /> : r.mode === "e2w" ? "◆" : "🔊"} {p?.sub || p?.es || p?.en}
+        {p?.emoji ? <Pic e={p.emoji} px={42} /> : r.mode === "e2w" ? "◆" : "🔊"}
+        <Fit own text={p?.sub || p?.es || p?.en || ""} min={16} />
       </button>
       <div ref={zone} className={"wChoices " + (pix ? "" : "wText")} data-echo={deal.echo}>
         {order.map(({ word: w, i }, pos) => (
@@ -259,7 +262,7 @@ export function Radio({
             {pix && w.emoji && !picFailed(w.emoji) ? (
               <Pic e={w.emoji} px={px} />
             ) : (
-              <span>{r.mode === "w2p" || r.mode === "w2e" ? w.en : w.es}</span>
+              <Fit own text={r.mode === "w2p" || r.mode === "w2e" ? w.en : w.es} min={14} className="w-full" />
             )}
             {!r.options.some(isNumber) && <small>{pos + 1}</small>}
           </button>
@@ -615,7 +618,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
     e.setScale(0.08);
     const record = (log.current = new FlightLog());
     let prompt: Prompt | null = null,
-      delay = 7,
       attempts = 0,
       echo = 0,
       done = false,
@@ -629,6 +631,9 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       savedAt = 0,
       anchorTime = s.t;
     const resumed = restored.current?.log;
+    // Keep the remaining active interval on reload. A retry, an open
+    // question or an old batch save gets a fresh interval.
+    const radio = new RadioClock(s, resumed?.spaced && !resumed.retry && !resumed.deal ? resumed.delay : undefined);
     restored.current = undefined;
     if (regular) regular.engine.current = e;
     else beginGame(id, false);
@@ -640,12 +645,13 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         if (!feedback.current) correct(null);
         return;
       }
-      // An early guardian defeat must not cut an open recall pair in half.
-      if (s.ended && !(s.won && attempts === 1 && session.progress >= session.goal)) {
+      if (s.ended) {
         session.finish(s.won && session.progress >= session.goal);
         return;
       }
-      if ((delay -= dt) <= 0 && !session.cruising) {
+      // Count shield play toward the radio interval. Only a call that
+      // actually comes due during a block waits until the sequence ends.
+      if (!session.cruising && radio.ready(s)) {
         const recap = session.progress >= session.goal;
         if (!recap || known.length) {
           // After the graded pack, recall only material actually dealt.
@@ -673,7 +679,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
           recent.push(r.target.id);
           if (recent.length > Math.min(2, known.length - 1)) recent.shift();
           if (++attempts >= (recap ? 2 : 3)) attempts = 0;
-          delay = attempts ? 1.3 : 18;
+          // Attempts still determine power rewards, never how soon we interrupt.
           const d = {
             round: delivery(r, recap),
             when: performance.now(),
@@ -693,7 +699,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
           ask(d);
           return;
         }
-        delay = 1;
       }
       const u = aim.current;
       const kx = Number(e.held("right")) - Number(e.held("left")),
@@ -780,13 +785,14 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         if (cue) {
           const hint = s.hint();
           const pointAtButton =
-            hint.action && (course || !["carrera", "tunel", "neon", "capsulas"].includes(id));
-          hand.style.left = pointAtButton ? "auto" : w.screenX(hint.x, hint.z) * 100 + "%";
+            !duel?.blocking && hint.action && (course || !["carrera", "tunel", "neon", "capsulas"].includes(id));
+          const row = duel?.blocking ? duel.z : hint.z;
+          hand.style.left = pointAtButton ? "auto" : w.screenX(hint.x, row) * 100 + "%";
           hand.style.right = pointAtButton ? "6%" : "auto";
-          hand.style.top = pointAtButton ? "auto" : (w.near + w.step * hint.z) * 100 + "%";
+          hand.style.top = pointAtButton ? "auto" : (w.near + w.step * row) * 100 + "%";
           hand.style.bottom = pointAtButton ? "5%" : "auto";
         }
-        hand.hidden = !cue;
+        hand.hidden = !cue || !!duel?.armed;
       }
       const label = [
         s.stage,
@@ -823,6 +829,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         duel?.target.open ? 1 : 0,
         session.reviewHits,
         session.wrong,
+        duel?.armed ? 1 : 0,
+        duel?.blocking ? Math.ceil(duel.limit - duel.t) : 0,
       ].join("/");
       if (label !== last) {
         last = label;
@@ -889,7 +897,6 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
       repeat.current = resumed.repeat;
       echo = resumed.echo;
       attempts = resumed.attempts;
-      delay = resumed.retry ? 1.4 : resumed.delay;
       if (resumed.retry) {
         s.hearts = 5;
         s.damage = 0;
@@ -918,7 +925,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
         repeat: repeat.current,
         echo,
         attempts,
-        delay,
+        delay: radio.remaining(s),
+        spaced: true,
         deal: retry ? null : waiting.current,
         power: !retry && power.current,
         retry,
@@ -1017,7 +1025,14 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
     Object.assign(aim.current, p, { aim: true });
   };
   const grip = (ev: React.PointerEvent) => {
-    if (at !== "play" || paused || deal || mistake || power.current || contact.current !== -1) return;
+    if (at !== "play" || paused || deal || mistake || power.current) return;
+    const w = scene.current;
+    if (w?.run.duel.blocking) {
+      const p = w.input(ev.clientX, ev.clientY);
+      // A second finger can select the ring while the first holds the yoke.
+      if (w.run.duel.tapRing(p.x, p.z)) return;
+    }
+    if (contact.current !== -1) return;
     ev.currentTarget.setPointerCapture(ev.pointerId);
     contact.current = ev.pointerId;
     move(ev);
@@ -1064,12 +1079,15 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
     ,
     recalls,
     errors,
+    armed,
+    seconds,
   ] = hud.split("/").map(Number);
   const [, , , tool] = maps[id];
   const unlocked = at === "intro" && !regular ? next(id) : 0;
   const compass = ["laberinto", "comando", "defensor", "meteoros", "neon"].includes(id);
   const withYoke = compass || directions[ids.indexOf(id)] === "↔";
   const run = scene.current?.run;
+  const block = run?.duel.blocking ? run.duel : null;
   return (
     <main
       className="w3"
@@ -1234,24 +1252,36 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
             </button>
             <Pilot />
             <div className="wMission">
-              <div>
-                <span>
-                  {stage === 4 ? "♛" : conditions[rule]}{" "}
-                  {[0, 1, 2].map((j) => (
-                    <b key={j} className={j < seals ? "filled" : j === wave ? "lit" : ""}>
-                      {j < seals ? "◆" : "◇"}
-                    </b>
-                  ))}{" "}
-                  {seals <= wave ? (part || 0) + "/" + (quota || 1) : stage === 4 && seals === 3 ? "◎" : "✓"}
-                </span>
-                <span>
-                  ♥ {lives || 0}　◆{" "}
-                  {progress >= goal && goal
-                    ? progress + (recalls || 0) + "/" + (progress + (recalls || 0) + (errors || 0))
-                    : (progress || 0) + "/" + (goal || 8)}
-                </span>
-              </div>
-              <progress max={5} value={(stage || 0) + Math.min(1, (age || 0) / (run?.span || 49))} />
+              {block ? (
+                <>
+                  <div data-block={block.part}>
+                    <span>🛡 {block.part}/{block.count}</span>
+                    <span>{seconds} s</span>
+                  </div>
+                  <progress value={block.part} max={block.count} />
+                </>
+              ) : (
+                <>
+                  <div>
+                    <span>
+                      {stage === 4 ? "♛" : conditions[rule]}{" "}
+                      {[0, 1, 2].map((j) => (
+                        <b key={j} className={j < seals ? "filled" : j === wave ? "lit" : ""}>
+                          {j < seals ? "◆" : "◇"}
+                        </b>
+                      ))}{" "}
+                      {seals <= wave ? (part || 0) + "/" + (quota || 1) : stage === 4 && seals === 3 ? "◎" : "✓"}
+                    </span>
+                    <span>
+                      ♥ {lives || 0}　◆{" "}
+                      {progress >= goal && goal
+                        ? progress + (recalls || 0) + "/" + (progress + (recalls || 0) + (errors || 0))
+                        : (progress || 0) + "/" + (goal || 8)}
+                    </span>
+                  </div>
+                  <progress max={5} value={(stage || 0) + Math.min(1, (age || 0) / (run?.span || 49))} />
+                </>
+              )}
             </div>
             <div className="wGear">
               {shield ? "🛡" + shield : "✚" + (health ?? 5)}
@@ -1270,7 +1300,7 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
               <span ref={guide} hidden className="wGuide" aria-hidden>
                 ☝️
               </span>
-              {((!withYoke && id !== "selva") || !!waypoint) && (
+              {!block && ((!withYoke && id !== "selva") || !!waypoint) && (
                 <div className={withYoke ? "wGrip wMarker" : "wGrip"}>
                   {waypoint ? (
                     <div className="wStar">
@@ -1287,8 +1317,8 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
               <button
                 className="wAction"
                 id="wAction"
-                data-ready={actionHint === 1 || actionReady === 1}
-                aria-label="Acción"
+                data-ready={!!armed || actionHint === 1 || actionReady === 1}
+                aria-label={block ? "Escudo" : "Acción"}
                 onPointerDown={(ev) => {
                   if (thumb.current !== -1) return;
                   ev.currentTarget.setPointerCapture(ev.pointerId);
@@ -1362,7 +1392,16 @@ export default function Worlds({ launch, onBack, regular }: { launch?: Launch; o
                 <button
                   className="wLaunch"
                   aria-label="Seguir"
+                  onPointerUp={(ev) => {
+                    // WebKit can send the synthetic click back to a held
+                    // steering surface. Use the touch that actually ended here.
+                    if (ev.pointerType !== "touch") return;
+                    const b = ev.currentTarget.getBoundingClientRect();
+                    if (ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom)
+                      ev.currentTarget.click();
+                  }}
                   onClick={() => {
+                    if (!hold.current) return;
                     leave(false);
                     freeze(false);
                   }}

@@ -100,7 +100,7 @@ function ToastCard({ t }: { t: Toast }) {
     <div className={`flex h-full w-full items-center gap-1 rounded-xl px-1 shadow-lg ${card ? RAR[t.rarity ?? "common"] + " ring-2 ring-white" : "bg-emerald-100 text-emerald-900"}`}>
       {card ? <Pic e={w.emoji} px={30} /> : <span className="text-[22px]">{STATE_ICON[t.to ?? 3]}</span>}
       <div className="min-w-0 flex-1 text-center font-extrabold leading-none">
-        <Fit text={w.es} own max={20} min={10} className="[overflow-wrap:anywhere]" />
+        <Fit text={w.es} own max={20} min={10} />
         <div className="text-[14px]">{card ? t.dup ? "🪶 +1" : <CardBack px={16} /> : STATE_ES[t.to ?? 3]}</div>
       </div>
     </div>
@@ -138,12 +138,11 @@ export function GoldenRibbon({ road = false }: { road?: boolean }) {
 export function ChestReveal({ grant, revealed, onOpen, onClose }: { revealed?: Grant[]; grant: Extract<Grant, { type: "chest" }>; onOpen: () => Grant[]; onClose: (contents: Grant[]) => void }) {
   const [contents, setContents] = useState<Grant[] | null>(revealed ?? null);
   const opened = useRef(!!revealed), closed = useRef(false);
-  const [shake, setShake] = useState(true);
-  useEffect(() => { const h = window.setTimeout(() => setShake(false), 5000); return () => window.clearTimeout(h); }, []);
+  // Keep the transparent hit area on the painted chest and clear of the home bar.
   const open = () => { if (!opened.current) { opened.current = true; setContents(onOpen()); } };
   const act = useMemo(() => withAct({ art: contents ? "chestopen" : "chest" }, contents ? undefined : POSES.point), [contents]);
   return (
-    <StagePage name="chest" roomy bg={landOf(Math.min(39, route()))} rays party={!!contents} act={act} over={!contents && <button aria-label="Abrir" className={`absolute bottom-0 left-1/2 h-[62%] w-[46%] ${shake ? "pal-rattle" : ""}`} onClick={open} />}>
+    <StagePage name="chest" roomy bg={landOf(Math.min(39, route()))} rays party={!!contents} act={act} over={!contents && <button aria-label="Abrir" className="absolute bottom-0 left-1/2 h-[62%] w-[46%]" onClick={open} />}>
       {!contents ? (
         <><div className="text-center text-[38px] font-extrabold leading-tight">{grant.kind === "camp" ? "¡Cofre del campamento!" : <Line t={T.chestFound} wide={innerWidth > innerHeight} />}</div><Row><Go amber es="Abrir" art="key" e="🗝️" go={open} /></Row></>
       ) : (

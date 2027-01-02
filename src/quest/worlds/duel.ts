@@ -39,6 +39,25 @@ export class Duel {
   stage = -1;
   active = false;
   private pressed = false;
+  blockedAt = -10;
+  private ringSelected = false;
+  private shieldQueued = false;
+  get blocking() {
+    return this.active && this.mode === 10;
+  }
+  get armed() {
+    return this.blocking && (this.ringSelected || this.shieldQueued);
+  }
+  // The hand points at the ring on the player's row. Capture even a tap
+  // shorter than a frame, and commit it to this volley alone.
+  tapRing(x: number, z: number) {
+    if (!this.blocking) return false;
+    const g = this.target;
+    if (hypot(x - g.x, z - this.z) > g.radius + 0.42) return false;
+    this.ringSelected = true;
+    this.recoil = 0;
+    return true;
+  }
   private arm = 0;
   private freeze = 0;
   private coverX = 0;
@@ -178,6 +197,7 @@ export class Duel {
       this.stage = s.stage;
       this.t = this.charge = this.part = this.freeze = this.recoil = this.protectedFor = this.x = 0;
       this.z = 9;
+      this.ringSelected = this.shieldQueued = false;
       this.arm = 0.42;
       s.event("gong");
     }
@@ -189,8 +209,12 @@ export class Duel {
     this.protectedFor = max(0, this.protectedFor - dt);
     const before = this.cycle < dt * this.speed;
     const move = (v: number, d: number) => (u.aim ? clamp(d - v, -dt * 8, dt * 8) : d * dt * 6);
-    this.x = clamp(this.x + move(this.x, u.x), -4.2, 4.2);
-    this.z = clamp(this.z + move(this.z, u.z), 2, 10);
+    if (this.ringSelected) {
+      this.x += clamp(this.target.x - this.x, -dt * 8, dt * 8);
+    } else {
+      this.x = clamp(this.x + move(this.x, u.x), -4.2, 4.2);
+      this.z = clamp(this.z + move(this.z, u.z), 2, 10);
+    }
     // A small finger wobble is fine. Walking out of cover loses the charge.
     if (hypot(this.x - this.coverX, this.z - this.coverZ) > 1.02) {
       this.coverX = this.x;
@@ -207,13 +231,17 @@ export class Duel {
       this.charge = 0;
       s.event("ouch");
     }
+    // Unlike a projectile, a shield can be raised before the incoming hit.
+    if (this.blocking) this.shieldQueued = g.inside && (edge || u.fire || this.shieldQueued);
     const strike = this.mode !== 9 && g.action;
     if (g.inside && g.open) {
       if (this.mode === 9 && edge) this.protectedFor = 1.35;
       if (this.mode !== 9 || u.fire || this.protectedFor > 0) this.charge = min(g.hold, this.charge + dt);
     } else this.charge = this.mode === 6 ? 0 : max(0, this.charge - dt * 0.55);
-    if (!g.inside || !g.open || (strike ? !edge : this.charge < g.hold) || (this.mode === 7 && !g.action))
+    if (!g.inside || !g.open || (strike ? !edge && !this.armed : this.charge < g.hold) || (this.mode === 7 && !g.action))
       return true;
+    if (this.blocking) this.blockedAt = s.t;
+    this.ringSelected = this.shieldQueued = false;
     this.part++;
     this.arm = this.t + 0.42;
     this.charge = 0;

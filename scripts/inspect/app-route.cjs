@@ -28,8 +28,10 @@ async function run(){
      check(document.querySelectorAll('[data-road]').length===40,'roads')
      check(document.querySelectorAll('[data-road=done]').length===k,'progress')
      check(+$('[data-progress]').dataset.progress===k,'count')
-     const expected=k===40?undefined:!k||done?'road':'game'
+     // Three wins also gate the first road. After the final stop, play continues in games.
+     const expected=k<40&&done?'road':'game'
      check($('[data-map-next]')?.dataset.mapNext===expected,'next')
+     check($('[data-map-next]').innerText.includes('Jugar'),'Jugar')
      const roads=[...document.querySelectorAll('[data-road]')]
      check(roads.every((el,i)=>el.dataset.road===(i<k?'done':i===k&&expected==='road'?'next':'shut')),'order')
      $('[data-place="40"]').click();await paint()

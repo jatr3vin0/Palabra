@@ -137,26 +137,29 @@ export function codes(c: GameCtx) {
     // lock cannot open it by repeatedly pulling the lever alone.
     if (slot && dials[cursor]) dials[cursor].spin = false;
     // Keep these widths until the next vault, so locking one wheel never shifts another.
-    split = n > 8 ? Math.ceil(n / 2) : 0;
-    if (split) {
-      let distance = Infinity;
-      for (const part of w.es.matchAll(/\s+/g)) {
-        const cut = plain(w.es.slice(0, part.index)).length;
-        const delta = Math.abs(cut - n / 2);
-        if (cut >= 3 && n - cut >= 3 && Math.max(cut,n-cut) <= 11 && delta < distance) {
-          distance = delta;
-          split = cut;
-        }
-      }
+    // A second line is only legal BETWEEN words. The dial indices omit spaces.
+    const spaces = new Set<number>();
+    split = 0;
+    for (const part of w.es.matchAll(/\s+/g)) {
+      const cut = plain(w.es.slice(0, part.index)).length;
+      if (!cut || cut === n) continue;
+      spaces.add(cut);
+      if (n > 8 && Math.abs(cut - n / 2) < Math.abs(split - n / 2)) split = cut;
     }
     function place(start: number, end: number, y: number) {
       let moving = 0;
       for (let i = start; i < end; i++) if (!dials[i].fixed) moving++;
-      const count = end - start;
-      const wheel = Math.max(96, Math.min(116, 676 / count));
-      const fixed = Math.min(116, (676 - wheel * moving) / Math.max(1, count - moving));
-      let edge = 360 - (wheel * moving + fixed * (count - moving)) / 2;
+      const count = end - start, locked = count - moving;
+      const gap = 15;
+      const spacing = gap * [...spaces].filter(k => k > start && k < end).length;
+      const room = 676 - spacing;
+      // Reserve legible letters first, then give the movable wheels the extra
+      // room. Even the 16-letter electrodoméstico fits with four active wheels.
+      const wheel = Math.min(116, Math.max(96, room / count), (room - locked * Math.min(35, room / count)) / Math.max(1, moving));
+      const fixed = Math.min(116, (room - wheel * moving) / Math.max(1, locked));
+      let edge = 360 - (wheel * moving + fixed * locked + spacing) / 2;
       for (let i = start; i < end; i++) {
+        if (i > start && spaces.has(i)) edge += gap;
         rows[i] = y;
         widths[i] = dials[i].fixed ? fixed : wheel;
         centers[i] = edge + widths[i] / 2;
@@ -381,14 +384,18 @@ export function codes(c: GameCtx) {
     g.clip();
     const base = d.fixed ? "#2fae7c" : d.mark === 1 ? "#e8b32a" : on ? look.dial : "#adb8d2";
     slab(g, x - w / 2, dy - half, w, 2 * half, base, 12);
-    if (d.fixed) text(g, secret[i], x, dy + 3, Math.min(split ? 54 : 70, w * 0.85), "#ffffff", "#0f5a40");
+    // drawingSurface keeps glyphs square even on a very wide board.
+    // Use the extra horizontal room on a sideways phone for larger letters.
+    const m = g.getTransform();
+    const letterSize = Math.min(split ? 54 : 70, w * 0.87 * Math.max(1, Math.abs(m.a / m.d) / 1.25));
+    if (d.fixed) text(g, secret[i], x, dy + 3, letterSize, "#ffffff", "#0f5a40");
     else
       for (let k = -2; k <= 2; k++) {
         const j = Math.round(d.view) + k,
           off = (j - d.view) * h;
         if (Math.abs(off) > half + 24) continue;
-        g.globalAlpha = 1 - Math.min(0.76, Math.abs(off) / (split ? 84 : 144));
-        text(g, d.opts[((j % n) + n) % n], x, dy + off + 3, Math.min(split ? 54 : 70, w * 0.85) * (1 - Math.abs(off) / 420), "#4a2f5a", "#ffffff");
+        g.globalAlpha = 1 - Math.min(0.88, Math.abs(off) / (split ? 84 : 112));
+        text(g, d.opts[((j % n) + n) % n], x, dy + off + 3, letterSize * (1 - Math.abs(off) / 420), "#4a2f5a", "#ffffff");
         g.globalAlpha = 1;
       }
     const s = g.createLinearGradient(0, dy - half, 0, dy + half);
@@ -403,7 +410,7 @@ export function codes(c: GameCtx) {
       const edge = jam ? "#80dbff" : look.trim;
       for (const side of [-1, 1]) {
         const a = x + side * (w / 2 + 3);
-        poly(g, edge, a, dy - 12, a - side * 11, dy, a, dy + 12);
+        poly(g, edge, a, dy - 12, a - side * Math.min(11, w * 0.1), dy, a, dy + 12);
       }
       if (jam) ring(g, x, dy, w * 0.5 + jam * 18, "#80dbff");
       if (glow && charged === i) ring(g, x, dy - half + 12, 14 + 18 * glow, "#fff4a0");

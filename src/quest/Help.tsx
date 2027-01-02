@@ -1,4 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
+import { Fit } from "./Fit";
 import { wordEn } from "./english";
 import { observeSize } from "./observeSize";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -45,8 +46,8 @@ export function Help({ id, onDone }: { id: string; onDone: () => void }) {
           <span className="grid min-w-0 max-w-full gap-2" style={{ gridTemplateColumns: `repeat(${two ? 2 : how.length},minmax(0,1fr))` }}>
             {how.map((w, k) => (
               <button key={w.id} data-how={w.es} className={`flex min-w-0 flex-col items-center rounded-[22px] px-1 pb-1 pt-2 transition-all duration-200 active:scale-95 ${lit === k ? "scale-105 bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { notifyUserGesture(); tell(k, true); }}>
-                <Pic e={face(w)} px={px} /><span data-own className="max-w-full break-words font-black leading-tight text-slate-900" style={{ fontSize: Math.min(22, (px * 1.9) / Math.max(4, w.es.length)) }}>{w.es}</span>
-                {en && <span data-en className="max-w-full break-words font-bold leading-tight text-slate-700" style={{ fontSize: Math.min(14, Math.max(10.5, (px * 1.9) / Math.max(6, w.en.length))) }}>{w.en}</span>}
+                <Pic e={face(w)} px={px} /><Fit own text={w.es} min={14} max={Math.min(22, (px * 1.9) / Math.max(4, w.es.length))} className="w-full font-black leading-tight text-slate-900" />
+                {en && <Fit en text={w.en} min={10.5} max={Math.min(14, Math.max(10.5, (px * 1.9) / Math.max(6, w.en.length)))} className="w-full font-bold leading-tight text-slate-700" />}
               </button>))}
           </span>
         </div>

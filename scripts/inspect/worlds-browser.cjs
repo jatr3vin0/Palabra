@@ -55,9 +55,7 @@ const wk = !!process.env.WK,
     const start = Date.now();
     let sideways = false,
       recalled = false,
-      lastCall = -1,
-      group = 0,
-      groups = 0;
+      lastCall = 0;
     const returnFromCall = async (blur) => {
       const before = await p.evaluate((first) => {
         const snapshot = worldCheck();
@@ -144,7 +142,7 @@ const wk = !!process.env.WK,
         );
         assert.equal(state.end, "win");
         assert(answers >= 8);
-        assert(recalled && groups >= 10 && group >= 2, "Need repeated pairs through the boss");
+        assert(recalled && answers >= 11, "Need spaced recalls through the boss");
         assert(await p.locator(".wPraise").textContent());
         const chest = p.locator(".wTreasure .pal-next").filter({hasText:"Abrir"});
         await chest.first().tap({ timeout: 9000 });
@@ -198,15 +196,10 @@ const wk = !!process.env.WK,
         assert(boxes.every(Boolean), "Unreachable picture");
         console.log("radio", Math.round(state.t), state.progress, state.mode, state.options.length);
         assert.deepEqual(state.outside, []);
-        if (lastCall >= 0 && state.t - lastCall > 6) {
-          assert(group >= 2 && group <= 3, "One call or too many in a group");
-          assert(state.t - lastCall >= 15 && state.t - lastCall <= 20.2, "Play window out of range");
-          groups++;
-          group = 0;
-        }
-        group++;
+        const gap = state.t - lastCall;
+        assert(gap >= 15 && gap <= 20.2, "Play window out of range at " + state.t + " after " + gap + "s");
         lastCall = state.t;
-        if (answers >= 3 * (1 + Math.floor(state.t / 15))) throw Error("Too many deals for elapsed play");
+        if (answers + 1 > Math.floor(state.t / 15)) throw Error("Too many deals for elapsed play");
         if (!process.env.HOLD) {
           await p.mouse.up();
           held = false;
@@ -254,7 +247,7 @@ const wk = !!process.env.WK,
         await p.waitForTimeout(250);
         continue;
       }
-      if (!paused && state.t > 15) {
+      if (!paused && answers >= 3 && state.t > 15) {
         await p.mouse.up();
         held = false;
         await p.tap(".wStatus button");
@@ -265,7 +258,11 @@ const wk = !!process.env.WK,
         await p.tap(".wCurtain .wLaunch");
         paused = true;
         if (process.env.HOLD) {
+          // The steering pointer may still be down when a call arrives.
+          await p.mouse.move(180, 380);
+          await p.mouse.down();
           await returnFromCall(true);
+          await p.mouse.up();
           await returnFromCall(false);
         }
         if (process.env.SMOKE) {

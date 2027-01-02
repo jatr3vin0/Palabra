@@ -1,7 +1,7 @@
 import { position, restore } from "../../src/quest/worlds/checkpoint";
 import { deepStrictEqual } from "node:assert";
 import { opening, powers, tasks } from "../../src/quest/worlds/guidance";
-import { Run } from "../../src/quest/worlds/run";
+import { Run, idle } from "../../src/quest/worlds/run";
 import { drive } from "./worlds-input";
 import { ids } from "../../src/quest/worlds/chart";
 import { readFileSync } from "node:fs";
@@ -109,6 +109,41 @@ for (const id of ids)
     deepStrictEqual(JSON.parse(position(b)), JSON.parse(position(a)), id + " diverged at " + level);
     check(true, "restore " + id + " " + level);
   }
+// Flight 1, last interception. The player can hold the shield before green
+// while steering, or tap each marked circle and lift immediately.
+for (const hz of [20, 30, 60]) for (const gentle of [true, false]) {
+  const start = () => {
+    const r = new Run("aviones", 1, gentle);
+    r.stage = 4;
+    r.age = 14;
+    r.step(1 / hz, idle());
+    assert.equal(r.duel.mode, 10);
+    return r;
+  };
+  const held = start();
+  for (let j = 0; j < hz * 12 && held.duel.active; j++) {
+    const g = held.duel.target;
+    held.step(1 / hz, { ...idle(), aim: true, x: g.x, z: g.z, fire: true });
+  }
+  assert.equal(held.duel.part, 3, "holding the shield through green must work");
+  const tap = start();
+  assert.equal(tap.duel.tapRing(3, 9), false);
+  assert.equal(tap.duel.tapRing(-2.8, 2), false);
+  for (let j = 0; j < hz * 4; j++) tap.step(1 / hz, idle());
+  assert.equal(tap.duel.part, 0);
+  for (let step = 0; step < 3; step++) {
+    const d = tap.duel;
+    assert.equal(d.tapRing(d.target.x + 0.3, d.z + 0.4), true);
+    assert.equal(d.part, step);
+    for (let j = 0; j < hz * 4 && d.active; j++) tap.step(1 / hz, idle());
+    assert.equal(d.part, step + 1, "one tap blocks exactly once");
+  }
+  assert(!tap.lost && !tap.duel.active);
+  const away = start();
+  for (let j = 0; j < hz * 26 && !away.lost; j++) away.step(1 / hz, { ...idle(), fire: true });
+  assert(away.lost && !away.duel.part, "the shield alone cannot play for you");
+}
+check(true, "phone shield timing and one ring per block");
 const clips = JSON.parse(readFileSync("public/voice-clips/manifest.json", "utf8")).clips.narrator;
 const script = [
   ...Object.values(opening),

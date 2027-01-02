@@ -296,7 +296,6 @@
   border-radius: 28px;
   font-size: clamp(18px, 3vmin, 30px);
   max-width: 90vw;
-  overflow-wrap: anywhere;
 }
 .wChoices {
   display: flex;
@@ -352,7 +351,6 @@
   width: min(42vw, 230px);
   min-height: 64px;
   padding: 9px 6px;
-  overflow-wrap: anywhere;
   font-size: clamp(14px, 2.1vmin, 21px);
 }
 .wText button:before {

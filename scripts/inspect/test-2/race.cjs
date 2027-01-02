@@ -41,7 +41,25 @@ fs.mkdirSync(out, {recursive:true});
       await page.touchscreen.tap(x,y);
       // The Spanish prompt holds the race until a new lane has been
       // chosen. The rival advances again only after leaving this preview.
-      await page.waitForFunction(()=>W.ans.length===1 && __quest.session().scene.dbg().split===6 && W.pos[W.t]);
+      // Keep the 30 s response deadline. Credit only time actually played
+      // between the fuel answers (at most 16 game seconds). A stalled clock
+      // earns no credit, and dealing the next picture early must fail too.
+      const start = await page.evaluate(() => performance.now());
+      await page.waitForFunction(start => {
+        const s = __quest.session(), lap = s.scene.dbg();
+        if (W.ans.length && (W.ans.length !== 1 || !W.ans[0])) throw Error("Wrong fuel answer");
+        if (W.ans.length && s.cruising) {
+          window.drive ??= { start: s.t };
+          window.drive.seconds = Math.min(16, s.t - window.drive.start);
+          if (lap.split === 6) throw Error("Next fuel question interrupted driving");
+        }
+        const driven = window.drive?.seconds ?? 0;
+        if (performance.now() - start - driven * 1000 > 30000)
+          throw Error(JSON.stringify({answers: W.ans, driven, left: s.playLeft, split: lap.split}));
+        if (!W.ans.length || lap.split !== 6 || !W.pos[W.t]) return false;
+        if (driven < 15) throw Error("Only " + driven + " seconds between fuel questions");
+        return true;
+      }, start, { timeout: 46000 });
       const next=await page.evaluate(()=>W.pos[W.t]);
       await page.touchscreen.tap(next.x,next.y);
       await page.waitForFunction(()=>lines[930].right-lines[930].left>innerWidth*.1,null,{timeout:35000}).catch(async e=>{
@@ -61,7 +79,7 @@ fs.mkdirSync(out, {recursive:true});
               blocked.push(y+' behind '+(el.dataset.dir||el.id));
           }
         }
-        return {answers:W.ans,lines,blocked};
+        return {answers:W.ans,lines,blocked,driven:window.drive.seconds};
       });
       console.log(JSON.stringify({width,height,...result}));
       if(result.blocked.length || result.answers.length!==1 || !result.answers[0]) process.exitCode=1;
