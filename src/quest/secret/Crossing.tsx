@@ -15,6 +15,7 @@ import {gardenNames,voices11} from "./gardenPlan";
 import {Watch,Mirrors,GardenGuide} from "./GardenHud";
 import {Workshop,Finds} from "./Workshop";
 import {K,wards} from "./castleLines";
+import { dialoguePortrait } from "./peregrinas";
 import {names9} from "./ravine";
 import {Fair,portraits,shops,stops,total,greeting,jobs} from "./fair";
 import {fairLines as F} from "./fairLines";
@@ -1275,6 +1276,10 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
     g?.start();
     update();
   };
+  const face = g?.phase === "vault" && !g.vault?.foe
+    ? dialoguePortrait(g.text, g.speaker, g.field ? "" :
+        host(g.ravine?.close)?.face || g.fair?.speaking || g.hollow?.speaker || "")
+    : "";
   const p = g?.phase,
     modal = g?.puzzle || p === "door" || p === "question" || p === "scroll" || p === "retry";
   const actionIcon = g?.actionIcon;
@@ -1610,9 +1615,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   {p === "hunt" && g.miss < 0 && !lessonPic && (g.tapPhase || g.text === L.break) && (
                     <Icon name="touch" />
                   )}
-                  {!g.field&&g.ravine&&!g.ravine.foe&&host(g.ravine.close)&&<img className="sw-byline" src={"/hero/cast/"+visitors[g.ravine.close!.kind].face+".webp"} alt=""/>}
-                  {!g.field&&g.fair?.speaking&&<img className="sw-byline" src={"/hero/cast/"+g.fair.speaking+".webp"} alt=""/>}
-                  {!g.field&&g.hollow?.speaker&&!g.hollow.foe&&<img className="sw-byline" src={"/hero/cast/"+g.hollow.speaker+".webp"} alt=""/>}
+                  {face&&<img className="sw-byline" src={"/hero/cast/"+face+".webp"} alt=""/>}
                   {g.field&&!g.vault?.foe&&g.text===g.field.cue?<Part r={g.field}/>:g.delivery ||
                   (!g.harbor && g.vault?.carrying && !g.vault.foe && !breakable(g.vault.close)) ? (
                     <>
@@ -1631,7 +1634,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   )}
                   {g.ravine?.atFire&&!g.ravine.foe&&g.text===g.ravine.board?.word.es&&!g.ravine.assisted&&!g.ravine.miss?<Listening/>:g.fair?.currentWord&&g.text===g.fair.currentWord&&!g.fair.foe&&!g.fair.miss&&!g.fair.assisted?<Listening/>:g.text}
                   {(p === "fight" || g.vault?.foe) && <span id="sw-timing" aria-hidden="true" />}
-                  <Icon name="voice" />
+                  <Icon name={g.speaker==="burbuja"||g.text===voices11.rest?"bell":"voice"} />
                 </button>
               )}
               {p === "hunt" && lessonPic && (

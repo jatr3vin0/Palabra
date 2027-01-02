@@ -1,4 +1,5 @@
 import { Vault, tile, heading, type Point, type Mark, breakable } from "./vault";
+import { visitorVoice } from "./peregrinas";
 import { K } from "./castleLines";
 import { N } from "./ravineLines";
 import { story } from "./stories";
@@ -23,10 +24,10 @@ export const visitors: Record<
     icon: "heart" | "shield" | "bridge" | "diamond" | "blade" | "walk";
   }
 > = {
-  d: { face: "mujer", call: K.sell, reply: story.joker, cost: 3, icon: "bridge" },
+  d: { face: "mujer", call: "Mi esposo duerme. Por tres monedas te muestro un atajo.", reply: "¡Ja, ja! Ahora sí te va a encontrar.", cost: 3, icon: "bridge" },
   a: { face: "guardia", call: K.rescue, reply: story.reinforce, cost: 2, icon: "shield" },
-  y: { face: "esperanza", call: K.fear, reply: story.open, cost: 1, icon: "walk" },
-  r: { face: "mama", call: K.rescue, reply: story.heart, cost: 1, icon: "heart" },
+  y: { face: "esperanza", call: "Dame una moneda y lo distraigo.", reply: story.stand, cost: 1, icon: "walk" },
+  r: { face: "mama", call: "Tengo pan. ¿Me das una moneda para los cautivos?", reply: story.heart, cost: 1, icon: "heart" },
   m: { face: "mundano", call: N.toll, reply: N.thief, cost: 3, icon: "bridge" },
   p: { face: "pasion", call: N.greed, reply: N.mean, cost: 1, icon: "diamond" },
   h: { face: "hipocresia", call: N.gift, reply: N.lie, cost: 2, icon: "shield" },
@@ -467,7 +468,7 @@ export class Ravine extends Vault {
     if (yes) {
       m.done = true;
       this.coins -= v.cost;
-      g.cue(v.reply, v.cost > 0);
+      g.cue(v.reply, v.cost > 0, "", visitorVoice(v.face));
       if (m.kind === "e" || m.kind === "w") {
         g.heal();
         this.ward = true;
@@ -526,7 +527,7 @@ export class Ravine extends Vault {
       g.tilt = 0;
       g.dx = g.dz = 0;
       g.walk = false;
-      g.cue(visitors[m.kind].call);
+      g.cue(visitors[m.kind].call, false, "", visitorVoice(visitors[m.kind].face));
       g.changed++;
       return;
     }

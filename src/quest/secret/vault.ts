@@ -573,9 +573,9 @@ export class Vault {
       // An entrance heart should never silence the route instruction.
       const field=g.field&&!g.ravine?.ambush&&!(g.dream&&this.clock<2.7&&!this.target.length&&!g.field?.packed)?g.field:undefined;
       const cue=field?.cue??this.request;
-      const intro=(field&&this.clock<2.4&&!field.packed&&g.text&&g.audio.busy)||g.dream?.speaking;
+      const intro=g.audio.dialogueBusy||(field&&this.clock<2.4&&!field.packed&&g.text&&g.audio.busy)||g.dream?.speaking;
       if (!this.foe && !intro && g.text !== cue && (field||!(this.clock < 2.6 && breakable(this.close)))){
-        if(field&&field.announced===cue){g.text=cue;g.changed++}
+        if(field&&field.announced===cue){g.text=cue;g.speaker="";g.changed++}
         else {if(field)field.announced=cue;g.cue(cue)}
       }
     }

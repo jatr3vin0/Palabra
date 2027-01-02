@@ -2019,8 +2019,63 @@ check(beam(8).solved&&Array.from({length:16},(_,i)=>i).every(mask=>{for(let i=0;
 check(passPlan()[22].slice(2,8)==="W...:J","a wall behind the brittle rock must lead through to the western chest");
 
 import {story,castClips} from "../../src/quest/secret/stories";
+import { performances, womenUrl, womanCut, visitorVoice, dialoguePortrait } from "../../src/quest/secret/peregrinas";
+{
+  const v = new Harbor(false,false,true);
+  check(!!womanCut(v.request,"discrecion"),"tower welcome uses the same cast as the guide");
+  for(const [i,actor] of ["discrecion","prudencia","caridad"].entries()){
+    v.count = i*3;
+    const m = v.mission.mark;
+    v.x=m.x;v.z=m.z;
+    check(v.speaker===actor && !!womanCut(v.request, actor), actor+" greets the player before opening her request");
+  }
+}
+import { visitors as pilgrims } from "../../src/quest/secret/ravine";
+{
+  check(!dialoguePortrait("la casa","","esperanza") &&
+    dialoguePortrait(story.heart,"cristiana","esperanza")==="mama" &&
+    dialoguePortrait(story.friend,"","")==="esperanza",
+    "a nearby portrait never claims a narrator word or another woman's response");
+  const mp3 = readFileSync("public"+womenUrl);
+  const digest = createHash("sha256").update(mp3).digest("hex").slice(0,8);
+  check(womenUrl === "/secret/peregrinas-"+digest+".mp3" && mp3.length < 900000, "women's recordings are local, versioned and under 900 KB");
+  check(new Set(performances.map(p=>p[0])).size===8 && performances.length===25 &&
+    performances.every(([who,t,start,len], i) => {
+      const cut=womanCut(t,who), prev=performances[i-1];
+      return cut?.[0]===start && cut[1]===len && len>1 && start+len<=80.13 &&
+        (!prev || prev[2]+prev[3]+.09<start);
+    }), "all 25 whole cast takes have distinct, separated playback windows inside the reviewed track");
+  check([story.esperanza,story.caridad,story.prudencia,story.discrecion,story.friend,story.gift].every(t=>
+    womanCut(t) && !castClips.has(t)), "no old narrator cuts under new female dialogue");
+  for(const actor of ["discrecion","prudencia","caridad"]){
+    check(!!womanCut(lines.choose,actor) && !!womanCut("¡Gracias!",actor) && !!womanCut(story[actor as "discrecion"|"prudencia"|"caridad"],actor),
+      actor+" speaks introduction, drawing prompt and response");
+  }
+  for(const k of "decyr") {
+    const {face,call,reply}=pilgrims[k],who=visitorVoice(face);
+    check(!!womanCut(call,who) && !!womanCut(reply,who), who+" has an offer and an answer in her voice bank");
+  }
+  check([lines.choose,"¡Gracias!",story.heart,story.stand,story.reinforce].every(t =>
+    !womanCut(t) && !womanCut(t,"fiel") && !!womanCut(t,"caridad")),
+    "shared phrases keep narrator and male performances outside female dialogue");
+  check(Object.values(scrolls).every(s=>!womanCut(s.verse)) && !womanCut(story.voice) && !womanCut(story.roar),
+    "scripture and enemy cues are independent of the new cast");
+}
+{
+  const roles: string[] = [];
+  const player = new Game({ ...pack, audio: { ...pack.audio, sayAs(who: string, words: string) {
+    roles.push(who + "/" + words);
+  }} as Lesson["audio"] }, {hero:"girl",gear:()=>0});
+  player.phase = "vault";
+  player.cue(story.heart, false, "", "cristiana");
+  player.repeat();
+  player.cue(story.heart, false, "", "esperanza");
+  player.repeat();
+  check(roles.join("|") === ["cristiana", "cristiana", "esperanza", "esperanza"].map(name => name + "/" + story.heart).join("|"),
+    "same heart line uses the speaking pilgrim on first play and replay");
+}
 const passPack=()=>({...planAdventure(pool(),()=>newCard(),"efesios",5),audio:pack.audio});
-check(["sí","no","caja","botón","espejo","puente","escudo"].every(t=>recordings[t])&&Object.values(story).every(t=>castClips.has(t)),"all valley instructions have recorded lines");
+check(["sí","no","caja","botón","espejo","puente","escudo"].every(t=>recordings[t])&&Object.values(story).every(t=>castClips.has(t)||!!womanCut(t)),"all valley instructions have recorded lines");
 for(const flip of [true,false]){
  const tag="valley "+flip;
  const p=passPack(),g=new Game(p,{hero:"girl",gear:()=>0}),v=new Harbor(flip,false,false,true);
@@ -2497,7 +2552,7 @@ import {fairLines} from "../../src/quest/secret/fairLines";
 const fairPack=()=>({...planAdventure(pool(),()=>newCard(),"mateo",8),audio:pack.audio});
 const market=fairPlan().join("");
 check(market.replace(/[^BMGX]/g,"").length===28&&market.replace(/[^HV]/g,"").length===28&&market.split("C").length===8,"market has 28 creatures, 28 breakables and seven heart chests");
-const missingCuts=[...Object.values(fairLines),...Object.values(greeting)].filter(t=>!castClips.has(t)&&(!recordings[t]||!readFileSync("public/voice-clips/"+recordings[t]).length));
+const missingCuts=[...Object.values(fairLines),...Object.values(greeting)].filter(t=>!castClips.has(t)&&!womanCut(t)&&(!recordings[t]||!readFileSync("public/voice-clips/"+recordings[t]).length));
 check(!missingCuts.length,"all market voices exist "+missingCuts.join(","));
 for(const wind of [false,true]){
  let states=0;

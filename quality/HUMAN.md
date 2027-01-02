@@ -21,6 +21,8 @@ When: `screens` says REVIEW: a page, a game or a road looks different from its a
 Then: `node quality/screens.cjs accept <names> --by <who> --saw "<what is new>"`
 
 ### H05 A real iPhone
+In the Secret World listen to the tower sisters, the fair and the castle with each hero. At the first shelter in 11 call Esperanza, play her offer twice and accept. Listen through the heart response including with a puzzle in progress. Check Mexican pronunciation, young female voices and unchanged narrator on the next vocabulary word and scripture. Burbuja has a bell and written offers pending her own recording.
+
 Before every release, ten minutes, on a real iPhone, upright and sideways, with sound: open the address in Safari and do what the page "Pon Palabra en tu pantalla de inicio" says (does every step look like the phone? Apple moves these buttons: `HomeApp.tsx`), open from the home screen, open the big map and leave it open for one minute, open the missions and leave them open for one minute (both once took up to 14 GB of memory in the iPhone engine of the test computer, F-42; nobody has measured a real iPhone: the game must not close or start again by itself), first lesson, first road, one game with buttons, one with dragging, a phone call in the middle, sound switch off and on, flight mode, close and open again. No computer has the real Safari, the notch, two thumbs at once or a call.
 
 ### H06 Is it fun?

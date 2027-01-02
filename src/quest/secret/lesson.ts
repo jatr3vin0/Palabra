@@ -19,6 +19,7 @@ import { routeClips,routeUrl } from "./directions";
 import { guideUrl, takesByText } from "./guide";
 
 import { camps } from "./path";
+import { isWoman, womanCut, womenUrl } from "./peregrinas";
 import { castUrl,castClips } from "./stories";
 import { narration, harborLines, promptUrl } from "./prompts";
 import { chooseScroll, scrolls } from "./scripture";
@@ -85,6 +86,7 @@ const takes: SoundName[] = [
 ];
 export class Speech {
   private routes?: AudioBuffer;
+  private women?: AudioBuffer;
   private cast?: AudioBuffer;
   private guide?: AudioBuffer;
   private instructions?: AudioBuffer;
@@ -92,10 +94,19 @@ export class Speech {
   private clips = new Map<string, AudioBuffer>();
   private playing: AudioBufferSourceNode[] = [];
   private until = 0;
-  async prepare(texts: string[], scripture: ReturnType<typeof chooseScroll>) {
+  private dialogue = false;
+  get dialogueBusy() {
+    return this.dialogue && this.busy;
+  }
+  async prepare(texts: string[], scripture: ReturnType<typeof chooseScroll>, level: number) {
     const ac = mixer();
     if (!ac) throw Error("audio");
-    const all = Array.from(new Set([...texts, scripture.verse]));
+    const all = Array.from(new Set([...texts, scripture.verse]))
+      .filter(t => level < 3 || (!womanCut(t) && t !== voices11.rest));
+    const women = level >= 3 ? fetch(womenUrl)
+      .then(r => r.arrayBuffer())
+      .then(buf => ac.decodeAudioData(buf))
+      .then(b => { this.women = b; }) : undefined;
     const tasks = fetch(promptUrl)
       .then((r) => r.arrayBuffer())
       .then((data) => ac.decodeAudioData(data))
@@ -123,12 +134,13 @@ export class Speech {
     };
     const cast=fetch(castUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.cast=b;});
     const routes=fetch(routeUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.routes=b;});
-    await Promise.all([routes,cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
+    await Promise.all([women,routes,cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
   }
   stop() {
     for (const a of this.playing) a.stop();
     this.playing = [];
     this.until = 0;
+    this.dialogue = false;
   }
   // A filtered side voice is deliberately quieter than any genuine order.
   // Stop both the cry and the murmur when an instruction, pause or call arrives.
@@ -158,27 +170,42 @@ export class Speech {
     const s=ac.createBufferSource();s.buffer=this.shriek;s.connect(ac.destination);this.playing.push(s);s.start()
   }
   say(text: string, deep = false, ...next: string[]) {
+    this.sayAs("", text, deep, ...next);
+  }
+  sayAs(actor: string, text: string, deep = false, ...next: string[]) {
     const ac = mixer();
     if (!ac) return;
     this.stop();
+    // Burbuja has written offers and a bell. The knight also says her
+    // last line, so a lookup by the words alone would play his voice.
+    if (actor === "burbuja" || text === voices11.rest) {
+      this.fx("bell", .5, -3);
+      return;
+    }
     let at = ac.currentTime;
     const gain = ac.createGain();
     gain.gain.value = S().muted ? 0 : 1;
     gain.connect(ac.destination);
-    for (const t of [text, ...next]) {
+    for (const [i,t] of [text, ...next].entries()) {
+      // Only the first line is dialogue. Lesson words and scripture keep their own recordings.
+      const speaker = i === 0 ? actor : "";
+      const woman = this.women && i === 0 ? womanCut(t, speaker) : undefined;
+      if (!woman && isWoman(speaker)) continue;
+      if (woman) this.dialogue = true;
+      const monster = deep && !woman && !isWoman(actor);
       const route = routeClips.get(t), prompt = narration.get(t), cast=castClips.get(t);
       const cut =
-        route ?? cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
-      const b = route?this.routes:cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
+        woman ?? route ?? cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
+      const b = woman ? this.women : route?this.routes:cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
       if (!b) continue;
       const src = ac.createBufferSource();
       src.buffer = b;
-      src.playbackRate.value = deep ? (cut ? 0.86 : 0.74) : 1;
+      src.playbackRate.value = monster ? (cut ? 0.86 : 0.74) : 1;
       src.connect(gain);
       const start = cut?.[0] ?? 0,
         length = cut?.[1] ?? b.duration;
       src.start(at, start, length);
-      if (deep) {
+      if (monster) {
         const echo = ac.createGain();
         echo.gain.value = 0.18;
         const low = ac.createBiquadFilter();
@@ -238,6 +265,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
         solution.es,
       ],
       scripture,
+      level,
     ),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");

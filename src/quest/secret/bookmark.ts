@@ -92,6 +92,7 @@ function snapshot(g: Game) {
     p = g.pack;
   return {
     veil:g.level===11?{n:g.veils,mirrors:g.mirrors}:undefined,dream:g.dream?.memory(),route:v?.route?.save(),castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    speaker: g.speaker,
     chimes: g.chimes,
     chapter: g.level,
     port: g.harbor && {
@@ -361,6 +362,7 @@ export function reopen(raw: string | null, chapter = 1) {
         if(g.field&&!vault?.foe)g.text=g.field.cue;
         if(g.level<10&&g.phase==="flee"&&g.text)g.text=lines.return;
         if(g.phase==="cache")g.text=lines.read;
+        if(g.text === s.text && typeof b.speaker === "string")g.speaker = b.speaker;
         g.changed++;
         // Resolve a committed answer once, without calling record a second time.
         if (g.delay > 0 && g.wrong) g.audio.say(g.options[g.miss].es);

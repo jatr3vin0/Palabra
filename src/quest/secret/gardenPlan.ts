@@ -12,7 +12,7 @@ export const voices11 = {
   crown: "Toma la corona.",
   bell: "Toca la campana.",
   shield: "Toma el escudo.",
-  light: "Toma la luz de la esperanza.",
+  light: "Toma la luz.",
   bells: "Toca las campanas. Abre la puerta.",
   run: "No pares. Llega antes que la sombra.",
   bridge: "Cruza el puente.",

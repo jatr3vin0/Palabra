@@ -5,6 +5,10 @@
 
 ---
 
+### Secret World · character voices
+
+The owner chose young Mexican Spanish voices for women and girls in the adventure. Levels 3–11 load the local [character recordings](SECRET-WORLD.md#character-voices). Keep the established narrator on word cards and scripture. When adding dialogue, test both the approach and replay with the correct portrait. Señora Burbuja still needs a spoken performance.
+
 ### Secret World · castle playtest revision
 
 Level 10 on the preview branch now opens with a broken wheel. Six mechanisms, four additional bridges and combat use of salvage replace long empty approaches. The compact map applies to new runs. Older saves retain their floor and item indices. Levels 9 and 10 have quiet traversal and deliberate voice replay. See [the design and audit](SECRET-WORLD-LEVEL-10.md) and H05 for physical phone and family checks. The preview ends at the tenth medal.
@@ -62,7 +66,7 @@ Core promises, in the owner's words:
 - Phone preview = private artifact (see §10). They play-test there.
 
 **Code rules** (also in `CLAUDE.md` / `AGENTS.md`)
-- Voice standard: every spoken line must be an F5-verified clip; after changing ANY spoken text run `bun run voice`, then `bun run voice:check` must pass (`docs/VOICE.md`).
+- Voice standard: every narrator line must be an F5-verified clip; after changing ANY spoken text run `bun run voice`, then `bun run voice:check` must pass (`docs/VOICE.md`).
 - Spoken text lives only in `src/quest/spoken.ts` / `corpus.ts` / word + dialogue data — never inline in components.
 - Games never pick words themselves: they ask `plan()` (`src/quest/srs.ts`) via the store and report with `review()`. Re-run `bun scripts/sim-srs.ts` after changing the engine.
 - Pictures: `src/quest/data/pics.txt` (+ `pics2.txt`) → `python3 scripts/build-pics.py`. Emoji ≤ Unicode 13.

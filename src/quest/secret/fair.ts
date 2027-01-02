@@ -875,7 +875,7 @@ export class Fair extends Harbor {
       }
       if (i === 3) g.heal();
       g.audio.fx("power");
-      g.cue(i === 3 ? F.share : i === 0 ? F.fly : F.thanks);
+      g.cue(i === 3 ? F.share : i === 0 ? F.fly : F.thanks, false, "", portraits[owner.kind]);
     } else this.speakOrder(g);
   }
   replay(g: Game) {
@@ -928,6 +928,7 @@ export class Fair extends Harbor {
             : k === "e"
               ? story.heart
               : F.thanks,
+      false, "", portraits[k],
     );
   }
 }

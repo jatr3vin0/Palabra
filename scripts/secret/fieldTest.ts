@@ -25,6 +25,7 @@ import { Fair } from "../../src/quest/secret/fair";
 import { Dream } from "../../src/quest/secret/dream";
 import { Ravine } from "../../src/quest/secret/ravine";
 import { patron } from "../../src/quest/secret/pass";
+import { womanCut } from "../../src/quest/secret/peregrinas";
 import { voices11 as V } from "../../src/quest/secret/gardenPlan";
 
 function tryGarden(pack: Lesson, check: (v: boolean, name: string) => void) {
@@ -39,7 +40,9 @@ function tryGarden(pack: Lesson, check: (v: boolean, name: string) => void) {
   );
   check(
     Object.values(V).every(
-      (t) => recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
+      (t) => t === V.light || t === V.wake
+        ? !!womanCut(t, "esperanza")
+        : recordings[t] && readFileSync("public/voice-clips/" + recordings[t]).length > 0,
     ),
     "11 local recordings for every new utterance",
   );
@@ -83,6 +86,18 @@ function tryGarden(pack: Lesson, check: (v: boolean, name: string) => void) {
   const restored = fresh();
   reopen(bookmark(g), 11)?.resume(restored);
   check(restored.dream?.seconds === v.seconds, "11 the timer survives continuing");
+  {
+    const busy = { ...pack.audio, busy: true, dialogueBusy: true };
+    const run = new Game({ ...lesson, audio: busy as Lesson["audio"] }, {hero:"boy",gear:()=>0});
+    const lane = new Dream(false,lesson);
+    run.vault=lane; run.phase="vault"; run.startRoute();
+    lane.clock=10;
+    lane.trade=lane.routeMarks[0].find(m=>m.kind==="e");
+    lane.bargain(run,true);
+    for(let i=0;i<81;i++)run.tick(.02);
+    check(run.speaker==="esperanza" && run.text==="¡Un corazón para ti!",
+      "11 help with the next puzzle waits for the heart response to finish");
+  }
   const coin = v.routeMarks[3].find((m) => m.kind === "d")!;
   v.trade = coin;
   v.coins = 0;

@@ -331,3 +331,6 @@ B482	secret-garden-bargain	Bubble charged the price of a bridge to hand over a g
 B483	secret-garden-map	Hidden treasure and used objects appeared as ordinary map dots	secret-crossing H05	Filter marks before choosing their shape, test both sides of all twelve coves
 B484	secret-garden-voice	A carried item cut off the response from Esperanza	secret-crossing H05	Let the response finish and save spent calls
 B485	secret-garden-pack	The exact browser package list omitted the new knight	web-address	Require the reference and compare every shipped byte to the source model
+B486	secret-cast	Women used male recordings on approach, on shared lines and on replay	secret-crossing web-address H05	Check character cuts and speaker identity before fallback to narration
+B487	secret-speech	An automatic route reminder interrupted the heart response	secret-crossing H05	Let dialogue finish before a navigation reminder
+B488	secret-portrait	Nearby characters appeared to speak narrator words and some wore the wrong model	secret-crossing H05	Match the portrait to the active line and the body to the pilgrim

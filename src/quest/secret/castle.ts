@@ -1,3 +1,4 @@
+import { visitorVoice } from "./peregrinas";
 import { Ravine, run, middle, visitors } from "./ravine";
 import { tile, heading, type Mark, type Point } from "./vault";
 import { K, wards } from "./castleLines";
@@ -373,7 +374,7 @@ export class Castle extends Ravine {
     this.cooldown = 2.8;
     this.target = [];
     this.picked = undefined;
-    g.cue(K.rescue);
+    g.cue(who === "r" ? "¡Vamos a liberar a los prisioneros!" : K.rescue, false, "", visitorVoice(visitors[who].face));
     g.audio.fx("bird", 0.83);
     g.changed++;
     g.checkpoint?.();
@@ -398,7 +399,7 @@ export class Castle extends Ravine {
       g.heal();
       g.heal();
       this.bell = 30;
-      g.cue(K.prayer);
+      g.cue(story.heart, false, "", "cristiana");
     }
     if (this.onWatch) g.consumeGuard();
     this.timer = 0;
@@ -515,11 +516,11 @@ export class Castle extends Ravine {
   get offer() {
     switch (this.trade?.kind) {
       case "d":
-        return "Mi esposo duerme. Por tres monedas te muestro un atajo. Acércate…";
+        return visitors.d.call;
       case "a":
         return "Voy contigo. Con dos monedas reforzamos tu escudo y tu arma.";
       case "r":
-        return "Tengo pan. Una moneda para los cautivos y lo compartimos.";
+        return visitors.r.call;
       case "y":
         if (!this.sector) return "Estamos a oscuras. Si encuentro una moneda, puedo distraerlo.";
         return this.routeMarks[this.sector].some((w) => w.kind === "W" && !w.done)
@@ -619,14 +620,14 @@ export class Castle extends Ravine {
     this.coins -= v.cost;
     this.trade = undefined;
     this.cooldown = 2.7;
-    g.cue(v.reply);
+    g.cue(v.reply, false, "", visitorVoice(v.face));
     if (m.kind === "d") {
       this.noise = 1;
       this.bell = 0;
       this.lastStep = -1;
       if (this.onWatch) g.consumeGuard();
       this.timer = 0;
-      g.audio.fx("giantlaugh", 0.62, -3);
+      g.audio.fx("lock", 0.62, -3);
       g.shake = 0.14;
     } else if (m.kind === "y") {
       this.bell = 30;

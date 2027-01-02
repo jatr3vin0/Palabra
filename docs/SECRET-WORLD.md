@@ -6,6 +6,21 @@ Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interr
 
 For a phone test, send the specific Cloudflare deployment URL with that query. Each deployment has its own browser storage. A bookmark for the branch may still have a worker installed from the early dragon demo. That worker can serve the old game on the first visit before its replacement activates. The updated worker in `scripts/pwa/sw.js` fetches the online preview directly on `/?secreto=1` and keeps the normal app's existing offline behavior. Opening the preview requires a connection. No saved data is cleared.
 
+## Character voices
+
+Eight women have 25 recorded lines in the owner-approved Mexican Spanish cast. We used original fictional performances and kept the finished clips in a single 802,125-byte MP3. The extra audio loads with the adventure from level 3 onward. Levels 1 and 2 have no speaking women. The family map does not fetch this file.
+
+| Character | Where to listen |
+| --- | --- |
+| Esperanza | Portal in 3, 10 and 11, the valley, the fair, trades and calls for help |
+| Discreción, Prudencia and Caridad | The three tower meetings in 4. Discreción also greets travelers in the later villages. Caridad offers a shield. |
+| Piedad and Paciencia | Work and trades at the fair in 8 |
+| Cristiana and Desconfianza | The castle rescue, bread and false shortcut in 10. Cristiana also offers water in 11. |
+
+The timings in `peregrinas.ts` identify complete lines. Short common cues like thanks and the heart reward share female takes. For a shared phrase pass the speaker to `Game.cue` and test it against the male and narrator versions. The lesson word that follows is a separate recording. The ordinary narrator and scripture recordings are unchanged. No pitch shift is applied to these women. The game saves who was speaking alongside the checkpoint and lets the voice finish before automatic route reminders.
+
+Still missing is Señora Burbuja’s take. Her offers appear in writing with a bell. The knight keeps his own line even where both characters say the same thing. Check the balance, regional pronunciation and interruptions on a physical phone before family release.
+
 ## Inside the portal
 
 The camera takes the pilgrim's point of view so the player can see the sword swing, the shield rise and the enemy react on a small screen. Equipped players carry a sword and shield. A new pilgrim can hit and block with a plain wooden walking staff. The portal and first-person views share its shape and wood grain.

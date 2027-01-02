@@ -1,3 +1,4 @@
+import { visitorVoice } from "./peregrinas";
 import { Ravine, reach, host, visitors } from "./ravine";
 import { tile, type Point, type Mark, heading } from "./vault";
 import { gardenPlan, shore, span, gardens, tolls, voices11 as V } from "./gardenPlan";
@@ -113,7 +114,7 @@ export class Dream extends Ravine {
   }
   get request() {
     if (this.foe || this.ambush) return super.request;
-    if (this.trade) return this.call(this.trade);
+    if (this.trade) return this.dialogue(this.trade);
     if (this.clock < 3.35 && !this.target.length && !this.count && !this.route?.packed)
       return story.esperanza;
     if (this.atFire) return this.goal;
@@ -163,13 +164,18 @@ export class Dream extends Ravine {
             : "Ya casi amanece. No te vayas sin mí.";
     }
   }
+  dialogue(m: Mark) {
+    if (m.kind === "d" || m.kind === "y" || (m.kind === "e" && !this.sector) ||
+        (m.kind === "r" && this.sector < 9)) return this.offer;
+    return this.call(m);
+  }
   call(m: Mark) {
     return m.kind === "d"
       ? V.rest
       : m.kind === "a"
         ? V.follow
         : m.kind === "r"
-          ? V.run
+          ? "Mis hijos casi se duermen. Toma un poco de agua."
           : m.kind === "y"
             ? V.light
             : visitors[m.kind].call;
@@ -187,8 +193,7 @@ export class Dream extends Ravine {
         this.remaining = Math.min(this.remaining, 6);
         this.frost = 5;
         this.coins += 7;
-        g.audio.fx("giantlaugh", 0.54, -5);
-        g.cue(V.sleep, true);
+        g.cue(V.sleep, false, "", "burbuja");
       } else {
         this.wake(g);
         if (m.kind === "y" || m.kind === "e") this.recharge();
@@ -198,10 +203,10 @@ export class Dream extends Ravine {
           g.cue(story.open);
         } else if (m.kind === "c") {
           this.ward = true;
-          g.cue(story.reinforce);
+          g.cue(story.reinforce, false, "", "caridad");
         } else {
           g.heal();
-          g.cue(story.heart);
+          g.cue(story.heart, false, "", visitorVoice(visitors[m.kind].face, true));
         }
         g.audio.fx("power");
       }
@@ -313,7 +318,7 @@ export class Dream extends Ravine {
       this.yaw = heading(this, m);
       g.dx = g.dz = g.tilt = 0;
       g.walk = false;
-      g.cue(this.call(m));
+      g.cue(this.dialogue(m), false, "", visitorVoice(visitors[m.kind].face, true));
       g.changed++;
       return;
     }
@@ -384,7 +389,7 @@ export class Dream extends Ravine {
     this.inMist = mist;
     if (this.inMist && this.announced !== here && !this.foe && !g.audio.busy) {
       this.announced = here;
-      g.audio.murmur?.(V.rest, Math.sign(arbor!.x - this.x));
+      g.audio.fx("bell", .38, -3);
     }
     // New stretches count once. Rocking the joystick in one spot cannot
     // buy more time. Talking or solving an echo is safe at any reading speed.

@@ -6,7 +6,8 @@ import type { Game } from "./game";
 import { Night } from "./towerView";
 import { shade, glow, clamp, pi, tau, rng } from "./valley";
 import { relic, iron, ember, gold, ice, lantern } from "./ravineProps";
-import { middle, startRow, reach, host, danger, type Ravine } from "./ravine";
+import { isWoman, visitorVoice } from "./peregrinas";
+import { visitors as cast, middle, startRow, reach, host, danger, type Ravine } from "./ravine";
 import { tile, type Mark } from "./vault";
 import { gardenView } from "./gardenView";
 import { castleWorld } from "./castleView";
@@ -661,7 +662,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
           }
         }
       for (const [i, p] of visitors.entries()) {
-        const visible = !!npc && i === Number("ecya".includes(npc.kind) !== (g.outfit.hero === "girl"));
+        const visible = !!npc && i === Number(isWoman(visitorVoice(cast[npc.kind].face)) !== (g.outfit.hero === "girl"));
         const a = p.actor;
         a.body.visible = p.shadow.visible = p.sign.visible = visible;
         if (!visible || !npc) continue;

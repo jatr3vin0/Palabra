@@ -669,7 +669,7 @@ export function hillView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
             ? 4 + (m.z / tile > 18 ? 0 : m.z / tile > 11 ? 1 : 2)
             : "UNLK".indexOf(m.kind);
         const index = Number(
-          (id === 2 || id === 6) === (g.outfit.hero === "boy"),
+          (id === 2 || id === 4 || id === 6) === (g.outfit.hero === "boy"),
         );
         if (seen[index]) continue;
         seen[index] = true;

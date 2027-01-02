@@ -1,6 +1,6 @@
 import { hillPlan, ascent, hillFriends, spin, windHint } from "./hill";
 import { chooseHour,clockCalls,deliveryLine,lines } from "./directions";
-import { passPlan, region, friends, sisters, beam, pushCrate, pushHint } from "./pass";
+import { passPlan, helper, region, friends, sisters, beam, pushCrate, pushHint } from "./pass";
 import { story } from "./stories";
 import { towerPlan, clockHint, clockStart, districtFor, neighbor, lanternWords, townLines as T } from "./tower";
 import { canyonPlan, reflect, rollStone, steppingWord, stoneHint, sunLines as S } from "./canyon";
@@ -401,12 +401,12 @@ export class Harbor extends Vault {
     if(this.hill&&(k==="K"||k==="Z"))return this.locationName(k);
     if(this.pass&&k&&(k==="J"||k==="Y"||neighbor(k)))return this.locationName(k);
     if(this.tower&&k==="J")return T.bell;
-    if(this.talking && k===this.objective)return k==="U"?T.greet:k==="N"?T.hello:T.night;
+    if(this.tower && this.talking && k===this.objective)return this.intro;
     return k === "V" ? L.hit : k === "H" ? L.break : k === "C" ? H.treasure : k==="O"?lines.open:this.mission.label;
   }
   get request() {
     if (this.foe) return super.request;
-    if(this.tower && this.clock<2.65 && !this.target.length && !this.close && this.stage===0)return T.greet;
+    if(this.tower && this.clock<2.65 && !this.target.length && !this.close && this.stage===0)return this.intro;
     if (!this.tower && !this.pass && this.stage === 0 && this.clock < 2.64 && !this.target.length && !this.close) return P.chest;
     if (this.close) return this.requestHere;
     if (this.target.length && !this.carrying && this.stage<9) return !this.tower && this.stage === 3 ? H.cross : L.follow;
@@ -515,6 +515,7 @@ export class Harbor extends Vault {
   }
   private completeStep(g: Game) {
     const m = this.pending!;
+    const speaker = this.speaker;
     m.done = true;
     this.pending = undefined;
     if(this.needsCargo)this.carriedWord=this.cargo(g.pack).word.es;
@@ -538,7 +539,7 @@ export class Harbor extends Vault {
     };
     if(this.hill&&m.kind==="K"||(this.tower||this.pass) && neighbor(m.kind)){
       this.cooldown=1.42;
-      g.cue(T.thanks);
+      g.cue(T.thanks, false, "", speaker);
       g.audio.fx("bell",.7,this.stage);
       return;
     }
@@ -663,6 +664,7 @@ export class Harbor extends Vault {
       this.hinted=-1; g.changed++;g.lock=.32;
       if(contact){
         const m=this.pending!,host=this.host,yes=n===0;
+        const reply = (line: string) => g.cue(line, false, "", helper(m));
         this.pending=undefined;this.device=null;g.endDevice();
         this.cooldown=1.9;
         if(host===1&&yes){
@@ -672,10 +674,10 @@ export class Harbor extends Vault {
         }else if(host===1||yes){
           m.done=true;
           g.burst={x:m.x,y:1.65,z:m.z,color:0xffc956,wood:false};
-          if(host===2){g.blessing=true;g.blocks++;g.audio.fx("anvil");g.cue(story.reinforce);}
-          else if(host===0&&g.heal())g.cue(story.heart);
-          else {g.audio.fx("bell");g.cue(story.stand);}
-        }else g.cue(story.stand);
+          if(host===2){g.blessing=true;g.blocks++;g.audio.fx("anvil");reply(story.reinforce);}
+          else if(host===0&&g.heal())reply(story.heart);
+          else {g.audio.fx("bell");reply(story.stand);}
+        }else reply(story.stand);
         return;
       }
       if(box){

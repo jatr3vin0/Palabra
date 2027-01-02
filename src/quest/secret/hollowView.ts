@@ -743,18 +743,21 @@ export function hollowView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
           (a, b) =>
             Math.hypot(a.x - v.x, a.z - v.z) - Math.hypot(b.x - v.x, b.z - v.z),
         );
+      const woman = (m: (typeof actors)[number]) => m.kind === "a" ||
+        (m.kind === "Y" && (m.z / tile >= 19 || m.z / tile < 12));
       for (let i = 0; i < folk.length; i++) {
         const { actor, shadow, badge } = folk[i],
           body = actor.body;
-        const m = actors[i],
-          walk = i === 1 && v.companion && tier < 3;
+        const female = (g.outfit.hero === "girl") === (i === 0);
+        const m = actors.find(m => woman(m) === female),
+          walk = !m && !female && v.companion && tier < 3;
         if (!walk && !m) continue;
         const u = walk
           ? v.x + Math.cos(v.yaw) * 1.62 + Math.sin(v.yaw) * 1.54
-          : m.x;
+          : m!.x;
         const w = walk
           ? v.z - Math.sin(v.yaw) * 1.62 + Math.cos(v.yaw) * 1.54
-          : m.z;
+          : m!.z;
         if (!v.floor(u, w) || Math.hypot(u - v.x, w - v.z) < 0.84) continue;
         body.visible = shadow.visible = badge.visible = true;
         body.position.set(u, 0, w);

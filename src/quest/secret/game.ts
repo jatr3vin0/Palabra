@@ -346,6 +346,7 @@ export class Game {
   time = 0;
   age = 0;
   text: string = L.play;
+  speaker = "";
   x = 0;
   z = 17;
   angle = pi;
@@ -471,7 +472,11 @@ export class Game {
   private readonly travelCalls=new Set<string>();
   isPraise(s:string){return s===L.nice||s===lines.good||s===lines.bravo;}
   private praise(){return [lines.good,lines.bravo,L.nice][Math.floor(this.praises++/3)%3];}
-  cue(s: string, deep = false, next = "") {
+  private speak(s: string, deep = false, ...next: string[]) {
+    if (this.speaker && this.audio.sayAs) this.audio.sayAs(this.speaker, s, deep, ...next);
+    else this.audio.say(s, deep, ...next);
+  }
+  cue(s: string, deep = false, next = "", speaker = "") {
     let silent=!s;
     // Footprints and the carried piece stay visible after a fight. Avoid
     // narrating every return to the same guidance. Repeat is always manual.
@@ -487,14 +492,16 @@ export class Game {
     }
     if(s===L.nice){s=this.praise();silent=this.praises%3!==1;}
     if(s===L.warning && this.vault?.foe){this.warningCount++;if(this.warningCount%3!==1){silent=true;s=lines.danger;}}
-    if(this.level===11&&s===V.sleep)deep=true;
+    if(this.level===11&&s===V.sleep&&!speaker)deep=true;
+    this.speaker = speaker || (this.phase === "fetch" && this.harbor?.talking &&
+      (s === lines.choose || s === this.harbor.intro) ? this.harbor.speaker : "");
     this.text = s;
     if(silent){this.changed++;return;}
     if (this.phase === "question" && s === P.missing) this.audio.say(s, false, this.pack.scripture.verse);
     else if (this.phase === "scroll" && s === P.found)
       this.audio.say(this.level >= 2 ? L.listen : P.remember, false, this.pack.scripture.verse);
-    else if(next)this.audio.say(s,deep,next);
-    else this.audio.say(s,deep);
+    else if(next)this.speak(s,deep,next);
+    else this.speak(s,deep);
     if (
       !this.delay &&
       (this.phase === "scroll" ||
@@ -507,7 +514,7 @@ export class Game {
     this.changed++;
   }
   repeat() {
-    if(this.dream?.scored&&!this.vault?.foe){this.dream.playAgain(this);return}
+    if(this.dream?.scored&&!this.dream.trade&&!this.vault?.foe){this.dream.playAgain(this);return}
     if (!this.suspended && this.harbor?.device) {
       this.harbor.replay(this);
       return;
@@ -518,11 +525,11 @@ export class Game {
     } else if (this.phase === "question" || this.phase === "scroll") {
       this.audio.say(this.pack.scripture.verse);
     } else if (this.puzzle && !this.delay) {
-      this.audio.say(this.instruction, false, this.clue.word.es);
+      this.speak(this.instruction, false, this.clue.word.es);
     } else
-      this.audio.say(
+      this.speak(
         this.text,
-        !!this.fair?.trial?.deep || (this.phase === "flee" && this.level<10)||this.text===V.sleep || this.text===story.roar || this.text===story.voice || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
+        !!this.fair?.trial?.deep || (this.phase === "flee" && this.level<10)||(this.text===V.sleep&&!this.speaker) || this.text===story.roar || this.text===story.voice || (this.text === L.warning && !!(this.vault?.foe || this.battle)),
       );
   }
   private next(p: Phase, text = "") {
@@ -534,6 +541,7 @@ export class Game {
     this.queued = false;
     this.age = 0;
     this.text = text;
+    this.speaker = "";
     this.go = undefined;
     this.walk = false;
     this.changed++;
@@ -864,8 +872,10 @@ export class Game {
   }
   ask(phase: "fetch" | "riddle" | "challenge") {
     this.dx = this.dz = 0;
+    const greeted = phase === "fetch" && this.harbor?.tower && this.harbor.talking &&
+      this.text === this.harbor.intro;
     this.next(phase);
-    this.cue(this.instruction, false, this.clue.word.es);
+    this.cue(greeted ? lines.choose : this.instruction, false, this.clue.word.es);
     this.audio.fx(this.harbor?.talking?"bell":phase === "fetch" ? "creak" : phase === "challenge" ? "gong" : "lock");
     this.lock = 0.38;
   }
