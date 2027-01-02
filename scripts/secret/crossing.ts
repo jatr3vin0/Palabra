@@ -1652,7 +1652,7 @@ check(screen.includes('name="deliver"') && screen.includes("g.delivery"),
 import { canyonPlan, rollStone, stoneHint, sunLines, wall } from "../../src/quest/secret/canyon";
 import { chapterOf } from "../../src/quest/secret/bookmark";
 const canyonPack=()=>({...planAdventure(pool(),()=>newCard(),"salmo",3),audio:pack.audio});
-check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===10 && chapterOf(new URLSearchParams("level=11"))===11 && chapterOf(new URLSearchParams("level=11x"))===1 && chapterOf(new URLSearchParams("level=12"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
+check(chapterOf(new URLSearchParams("level=3"))===3 && chapterOf(new URLSearchParams("level=6"))===6 && chapterOf(new URLSearchParams("level=7"))===7 && chapterOf(new URLSearchParams("level=8"))===8 && chapterOf(new URLSearchParams("level=9"))===9 && chapterOf(new URLSearchParams("level=10"))===10 && chapterOf(new URLSearchParams("level=11"))===11 && chapterOf(new URLSearchParams("level=11x"))===1 && chapterOf(new URLSearchParams("level=12"))===12 && chapterOf(new URLSearchParams("level=13"))===1 && chapterOf(new URLSearchParams("level=20"))===1,"the canyon remains playable and unpublished chapters stay closed after opening the valley");
 check(Object.values(sunLines).every(t=>recordings[t]&&readFileSync("public/voice-clips/"+recordings[t]).length>0),"all canyon instructions have a recording");
 check(canyonPlan().every(row=>row.length===21)&&new Set(canyonPlan()).size>=18,"a connected high trail has its own 21-column map");
 for (const flip of [true,false]) {
@@ -2364,7 +2364,7 @@ check(Array.from({length:256},(_,i)=>i).every(mask=>{
  for(let i=0;i<12&&windHint(mask)>=0;i++)mask=spin(mask,windHint(mask));
  return windHint(mask)===-1;
 }),"every setting has a way to carry the wind to the flag");
-check(screen.includes("g.level < 11 &&")&&screen.includes('g.level<11'),"doors five through ten offer a tap or Enter to reach the next chapter");
+check(screen.includes("g.level < 12 &&")&&screen.includes('g.level<12'),"doors five through eleven offer a tap or Enter to reach the next chapter");
 for(const dt of [.061,.05,1/60])for(const flip of [true,false]){
  const detours=dt===1/60;
  const tag="ascent "+flip+" dt "+dt;
@@ -2678,7 +2678,7 @@ for(const flip of [false,true]){
  }
 }
 
-check(screen.includes("{g.moving && !g.fair?.flight && (")&&hillLayout.includes(".sw[data-stall][data-gearbox] .sw-turn")&&hillLayout.includes('.sw[data-stall][data-level="8"] .sw-compass'),"flight stows the walking controls, portrait steering clears the gears and the left stall is tappable");
+check(screen.includes("{g.moving && !g.river?.rescue && !g.fair?.flight && (")&&hillLayout.includes(".sw[data-stall][data-gearbox] .sw-turn")&&hillLayout.includes('.sw[data-stall][data-level="8"] .sw-compass'),"flight stows the walking controls, portrait steering clears the gears and the left stall is tappable");
 
 check(!standsSource.includes("hat.visible = j >= 0;")&&!readFileSync("src/quest/secret/trialView.ts","utf8").includes("faithful.hat.visible=true"),"no disconnected cap above Fiel in either appearance");
 for (const flip of [false,true]) {
@@ -3282,7 +3282,7 @@ for (const flip of [false, true]) {
   for (let i = 0; i < 95; i++) g.tick(0.05);
   check(g.hp === hp - 1, "ignoring a single visible club costs one heart");
   check(
-    readFileSync("src/quest/secret/ravineView.ts", "utf8").includes("sky.visible = !garden&&(!castle || !v)"),
+    readFileSync("src/quest/secret/ravineView.ts", "utf8").includes("sky.visible = !river&&!garden&&(!castle || !v)"),
     "castle halls never show the distant sky at the draw limit",
   );
 }
@@ -3571,4 +3571,128 @@ import { watchSpeed as monitorDisplay } from "../../src/quest/speed";
   show(54,1000/6);
   check(tierChanges===2&&JSON.parse(remembered||"{}").tier===2,"sustained six fps still reaches and records the lightest tier in nine seconds");
   stop();
+}
+
+// Every actual patrol and fight animation must be present on that chapter's model.
+{
+ const {enemyMotion, riverBeasts}=await import("../../src/quest/secret/beasts");
+ for(const chapter of [9,10,11,12]){
+   for(const kind of ["G","M","X","B"] as const){
+    const name=kind==="G"?"goblin":kind==="M"?"slime":kind==="B"?(riverBeasts(chapter)?"fire-dragon":"bat"):(riverBeasts(chapter)?"minotaur":"giant-spider");
+    const binary=readFileSync("src-art/secret/ready/villains/"+name+".glb");
+    const names=new Set(JSON.parse(binary.subarray(20,20+binary.readUInt32LE(12)).toString()).animations.map((a:{name:string})=>a.name));
+    check(["patrol","run","idle","strike","throw"].every(state=>names.has(enemyMotion(chapter,kind,state))),chapter+" has every patrol and attack clip for "+name);
+   }
+ }
+}
+
+// One listener, same input cadence and no side rewards. Count successful
+// weapon contacts separately from reflected damage or shots fired.
+function measureLast(chapter:number,gear:number,listen=true){
+ const lesson={...planAdventure(pool(),()=>newCard(),null,chapter),audio:pack.audio};
+ const g=afterScroll(gear,lesson);
+ let strikes=0,elapsed=0,once=false,last=0,shortest=20,warn=20,surges=0, deaths=0;
+ const seen=new Set<string>();
+ for(let frame=0;frame<60*250&&g.phase!=="finish";frame++){
+    if(g.phase==="fight"){
+       if(g.vision)g.dispel(g.mirrors.indexOf(g.sigil));
+       if(g.beat<last){once=false;if(g.surge)surges++}
+       last=g.beat;
+       seen.add(g.attack);
+       if(g.attack==="rest")shortest=Math.min(shortest,g.duration);
+       else warn=Math.min(warn,g.warn);
+       const respond=listen&&g.attack!=="rest"&&g.counter<=0;
+       g.guard=respond&&["fire","gale","howl","sand"].includes(g.attack)&&g.beat>.75;
+       if(respond&&!once&&g.beat>.84){
+          once=true;
+          if(g.attack==="tail")g.evade("up");
+          if(g.attack==="bite"||g.attack==="arrows")g.evade("down");
+          if(g.attack==="bomb"||g.attack==="charge")g.evade(g.x>0?"left":"right");
+       }
+       if(!respond&&frame%9===0)g.strike();
+    }
+    if(g.choosing&&(g.phase==="question"||g.phase==="challenge")){
+       if(!listen)break;
+       const goal=g.phase==="question"?lesson.solution:g.clue.word;
+       g.choose(g.options.findIndex(w=>w.id===goal.id));
+    }
+    const hp=g.dragon, recoil=g.recoil, phase=g.phase;
+    g.tick(1/60);
+    if(g.dragon<hp&&g.recoil>recoil&&g.recoil>.28)strikes++;
+    if(g.phase==="wake"&&phase!=="wake")deaths++;
+    elapsed+=1/60;
+ }
+ const result={chapter,gear,elapsed:Math.round(elapsed),strikes,shortest,warn:warn.toFixed(2),deaths,surges,moves:seen.size,phase:g.phase,hp:Math.round(g.dragon)};
+ console.log("Duel",JSON.stringify(result));
+ return result;
+}
+for(const gear of [0,8]){
+ const trial=Array.from({length:12},(_,i)=>measureLast(i+1,gear)),end=trial.pop()!;
+ check([end,...trial].every(d=>d.phase==="finish"&&+d.warn>=.7),gear+" listener gets the final strike in all twelve duels");
+ check(trial.every(d=>end.elapsed>d.elapsed*1.15&&end.strikes>d.strikes*1.15&&end.shortest<d.shortest),gear+" final boss lasts longer, needs more weapon hits and recovers faster than everyone");
+ check(end.moves>=9&&end.surges>0&&end.deaths===0,gear+" river assault, flight and all three phases can be answered without dying");
+}
+check(measureLast(12,8,false).hp===100,"12 ignoring every warning cannot mash past the dragon");
+
+{
+ const {River}=await import("../../src/quest/secret/river");
+ const {riverLines:R,bank}=await import("../../src/quest/secret/riverPlan");
+ check(Object.values(R).every(line=>recordings[line]&&readFileSync("public/voice-clips/"+recordings[line]).length>0),"12 every new line has a complete Mexican Spanish recording");
+ const p={...planAdventure(pool(),()=>newCard(),"salmo",12),audio:pack.audio};
+ const learned=new Set([...p.rounds.slice(0,4),...p.tasks].map(r=>r.word.id));
+ check(learned.size===18&&p.rounds.slice(4).every(r=>learned.has(r.word.id))&&p.scripture.verse===scrolls.efesios.verse,"12 fresh door uses only its eighteen practiced powers and Ephesians 6:16");
+ const fresh=()=>new Game(p,{hero:"girl",gear:()=>0});
+ for(const flip of [false,true]){
+   const g=fresh(),v=new River(flip,p);g.phase="vault";g.round=1;g.vault=v;g.startRoute();
+   const stage=(n:number)=>{
+     v.count=n;v.x=v.start.x;v.z=(bank(n)-1)*tile;v.cooldown=0;
+     for(const m of v.marks)if(m.kind==="A")m.done=v.area(m)<n;
+     v.lastWord=v.stages[n-1].word.es;
+     v.route!.done=v.route!.sites.filter(([stage])=>stage<n).length;
+     g.tick(.05);
+   };
+   stage(2);
+   const before=g.hp;
+   g.guard=true;g.releaseGuard();
+   for(let i=0;i<48;i++)g.tick(.05);
+   check(g.hp===before&&v.ward&&v.past===3&&v.surge===0,"12 shield tap saves against the flood "+flip);
+   v.ward=false;
+   stage(6);
+   const rescue=fresh();
+   reopen(bookmark(g),12)?.resume(rescue);
+   check(rescue.river?.rescue===1&&rescue.river.faith===0&&rescue.text===R.hand,"12 reopen underwater with the right invitation "+flip);
+   g.paused=true;
+   for(let i=0;i<50;i++)g.tick(.04);
+   check(v.elapsed===0&&g.hp===before,"12 interruption cannot drown a pilgrim "+flip);
+   g.paused=false;
+   for(let i=0;i<32;i++)g.tick(.05);
+   g.strike();
+   check(v.rescued===1&&v.faith===4&&v.ward&&g.speaker==="esperanza","12 Hopeful pulls you out and answers in her voice "+flip);
+   const healed=g.hp;v.ward=false;stage(7);
+   for(let i=0;i<48;i++)g.tick(.05);
+   check(g.hp===healed-1&&v.faith===2,"12 unguarded surge costs one heart and makes the water deeper "+flip);
+   stage(13);
+   const back=fresh();
+   reopen(bookmark(g),12)?.resume(back);
+   for(let i=0;i<26;i++)back.tick(.05);
+   const turned=back.river?.yaw===Math.PI;
+   back.strike();
+   check(turned&&back.river?.rescued===2&&back.speaker==="cristiana","12 turn back and take Christiana's hand after continuing "+flip);
+   const side=fresh(),c=new River(flip,p);side.phase="vault";side.round=1;side.vault=c;side.startRoute();
+   let opened=0;
+   for(const room of c.routeMarks){
+     const wall=room.find(m=>m.kind==="W"),star=room.find(m=>m.kind==="Z");
+     if(!wall||!star)continue;
+     c.x=wall.x;c.z=wall.z;c.cooldown=0;c.hintTime=0;
+     const closed=c.hidden(star.x,star.z)&&!c.travel(star);
+     c.act(side);
+     const through=wall.done&&c.travel(star);
+     c.x=star.x;c.z=star.z;c.cooldown=0;c.target=[];
+     c.act(side);
+     if(closed&&through&&star.done)opened++;
+   }
+   check(opened===12&&c.secrets===12&&side.feathers===3,"12 earn all three reflections in sealed coves "+flip);
+ }
+ const art=readFileSync("src/quest/secret/ravineView.ts","utf8");
+ check(art.includes("reachHand(")&&art.includes('npc.index===-1'),"12 rescue pose extends a real hand only during the crossing");
 }

@@ -18,6 +18,8 @@ import { Fair } from "./fair";
 import { fairLines } from "./fairLines";
 import { Hollow } from "./hollow";
 import { Harbor } from "./port";
+import {riverLines as R} from "./riverPlan";
+import {River} from "./river";
 import {Dream} from "./dream";
 import {voices11 as V} from "./gardenPlan";
 import {fieldLines} from "./fieldPuzzles";
@@ -83,10 +85,17 @@ export class Game {
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
   }
+  get river(){return this.vault instanceof River?this.vault:undefined}
+  finalState(){return {hits:this.openingHits,earned:this.earnedOpening}}
+  resumeFinal(s:ReturnType<Game["finalState"]>){
+    this.openingHits=[0,1,2].includes(s.hits)?s.hits:0;this.earnedOpening=s.earned===true;
+  }
+  get tide(){return this.dragon>68?1:this.dragon>34?2:3}
+  get surge(){return this.level===12&&this.phase==="fight"&&this.attack==="howl"}
   get dream(){return this.vault instanceof Dream?this.vault:undefined}
   startRoute(){
     const v=this.vault;
-    if(v&&(this.level<10||this.level===11))v.route=new FieldRoute(this.level,v);
+    if(v&&this.level!==10)v.route=new FieldRoute(this.level,v);
   }
   get field(){
     const r=this.vault?.route;
@@ -308,6 +317,7 @@ export class Game {
       return;
     }
     this.braced =
+      !!this.river?.surge ||
       !!(this.castle?.onWatch&&this.castle.advance<.76) ||
       !!(this.vault?.foe && (this.text === this.vault.defend || this.vault.armored)) ||
       (this.phase === "fight" && (this.attack === "fire"||this.attack==="gale"||this.attack==="howl"||this.attack==="sand") && this.beat < this.warn && this.blocks > 0);
@@ -601,7 +611,7 @@ export class Game {
       this.next("pull", L.go);
     } else if (this.phase === "scroll") {
       if (this.listening) return;
-      this.next("arrive", this.level===11?V.sleep:this.level===9?story.voice:this.level>=6?story.roar:this.level===5?story.voice:L.warning);
+      this.next("arrive", this.level===12?story.voice:this.level===11?V.sleep:this.level===9?story.voice:this.level>=6?story.roar:this.level===5?story.voice:L.warning);
       this.audio.fx(this.level===10?"boombig":this.level === 3 ? "anvil" : this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
       this.bx = 0;
       this.bz = -8;
@@ -719,6 +729,7 @@ export class Game {
   }
   private slashBox = -1;
   strike() {
+    if(this.river?.rescue){this.river.reachOut(this);return}
     if(this.field?.open)return;
     if(this.fair?.trial){this.fair.trial.flee(this);return}
     if (!this.moving || this.suspended || this.delay > 0 || !this.tapPhase) return;
@@ -790,7 +801,7 @@ export class Game {
         // A swing in empty space never walks for you. Side loot remains
         // available while carrying a piece, even beside another objective.
         const m=this.vault.close;
-        if(this.dream&&m||breakable(m)||m?.kind==="C"||m?.kind==="Z"||m?.kind==="J")this.vault.act(this);
+        if((this.dream||this.river)&&m||breakable(m)||m?.kind==="C"||m?.kind==="Z"||m?.kind==="J")this.vault.act(this);
       }
       return;
     }
@@ -822,6 +833,12 @@ export class Game {
       this.next("flee");
     } else if (this.phase === "fight") {
       if (Math.hypot(this.x - this.bx, this.z - this.bz) > 4.54) return;
+      // Two clean swings are safe. A third against crossed wings starts a
+      // fully telegraphed counter instead of taking an unannounced heart.
+      if(this.level===12 && this.attack==="rest" && this.openingHits>=2){
+        this.signal("armor");this.audio.fx("block");
+        this.prepare(true);return;
+      }
       const open = this.counter > 0 || (this.strikeCanHit && this.attack === "rest");
       this.impact(this.bx, this.bz + 1.22, open ? 0xffc557 : 0x6cdfff, false, 1.69);
       this.audio.fx(open ? "thud" : "block", 1, -3);
@@ -833,7 +850,7 @@ export class Game {
         const damage = Math.min(
           this.dragon,
           ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
-            (this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
+            (this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal("hit", Math.ceil(damage));
@@ -966,7 +983,7 @@ export class Game {
       const id = this.order.shift()!;
       if (this.wrong) this.order.push(id);
       if (!this.order.length) {
-        this.next("opening", L.victory);
+        this.next("opening", this.level===12?R.crown:L.victory);
         this.audio.fx("gate");
         this.audio.fx("magic", 1, 2, 0.7);
       } else {
@@ -975,9 +992,17 @@ export class Game {
       }
     }
   }
-  private prepare() {
+  private prepare(counter=false) {
     this.cycle++;
     this.earnedOpening = false;
+    if(this.level===12){
+      const [a,b]=mix<Attack>(["bite","tail"]);
+      this.pattern=this.tide===1?[a,"charge",b,"fire","rest"]:this.tide===2?
+        ["arrows","gale",a,"bomb",b,"rest"]:
+        ["howl",a,"arrows","fire",b,"charge","howl","rest"];
+      if(counter)this.pattern.unshift("charge");
+      this.telegraph();return;
+    }
     if(this.level===11){
       const [cut,sweep]=mix<Attack>(["tail","bite"]);
       this.pattern=!this.veils?[cut,sweep,"charge","rest"]:this.veils===1?
@@ -1049,14 +1074,14 @@ export class Game {
   private telegraph() {
     this.feedback=undefined;
     this.attack = this.pattern.shift()!;
-    if(this.attack==="sand"||this.attack==="howl"||this.attack==="gale"||this.level===9&&this.attack==="fire"||this.level===6&&this.attack==="fire"||this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
+    if(this.attack==="sand"||this.attack==="howl"||this.attack==="gale"||(this.level===12||this.level===9)&&this.attack==="fire"||this.level===6&&this.attack==="fire"||this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
       this.blocks=Math.max(this.blocks,1);
     }
     this.steered = false;
     this.openingHits = 0;
     this.beat = 0;
     this.warn =
-      this.level===11?(this.attack==="howl"?1.95:this.attack==="charge"?1.72:1.62-this.veils*.07):this.level===10?(this.attack==="howl"?1.92:this.attack==="charge"?1.76:1.51):this.level===9?(this.attack==="fire"?1.8:this.attack==="charge"||this.attack==="bomb"?1.68:1.47):this.level===8?(this.attack==="sand"?1.92:this.attack==="charge"||this.attack==="bomb"?1.74:1.48):this.level===7?(this.attack==="howl"?1.85:this.attack==="charge"?1.68:1.5):this.level===6?(this.attack==="gale"?1.82:this.attack==="bomb"?1.75:1.5):this.level===5?(this.attack==="arrows"?1.61:this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
+      this.level===12?(this.surge?1.96:this.attack==="charge"||this.attack==="bomb"?1.63:1.57-.055*this.tide):this.level===11?(this.attack==="howl"?1.95:this.attack==="charge"?1.72:1.62-this.veils*.07):this.level===10?(this.attack==="howl"?1.92:this.attack==="charge"?1.76:1.51):this.level===9?(this.attack==="fire"?1.8:this.attack==="charge"||this.attack==="bomb"?1.68:1.47):this.level===8?(this.attack==="sand"?1.92:this.attack==="charge"||this.attack==="bomb"?1.74:1.48):this.level===7?(this.attack==="howl"?1.85:this.attack==="charge"?1.68:1.5):this.level===6?(this.attack==="gale"?1.82:this.attack==="bomb"?1.75:1.5):this.level===5?(this.attack==="arrows"?1.61:this.attack==="charge"?1.58:this.attack==="bomb"?1.64:this.attack==="fire"?1.5:1.36):this.level===4 ? (this.attack==="bomb"?1.64:this.attack==="fire"?1.53:1.34) : this.level === 3
         ? this.attack === "bomb"
           ? 1.79
           : this.attack === "fire"
@@ -1071,7 +1096,7 @@ export class Game {
             : 1.65;
     if(this.level===9&&(this.wounds&1))this.warn=Math.max(1.25,this.warn-.15);
     this.duration =
-      this.attack === "rest" ? (this.level===11?2.57:this.level===10?2.64:this.level===9?2.54:this.level===8?2.7:this.level===7?2.78:this.level===6?2.85:this.level===5?2.72:this.level===4 ? (this.cycle===1?3.27:2.82) : this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
+      this.attack === "rest" ? (this.level===12?2.28:this.level===11?2.57:this.level===10?2.64:this.level===9?2.54:this.level===8?2.7:this.level===7?2.78:this.level===6?2.85:this.level===5?2.72:this.level===4 ? (this.cycle===1?3.27:2.82) : this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
     this.aimX = this.x;
     this.aimZ = this.z;
     if (this.attack === "rest") {
@@ -1080,6 +1105,7 @@ export class Game {
     }
     this.counter = 0;
     this.cue(commands[this.attack]);
+    if(this.surge)this.audio.fx("wave",.86,-6);
     this.audio.fx(
       this.level === 3
         ? this.attack === "fire"
@@ -1390,11 +1416,11 @@ export class Game {
         if (this.age > 1.54) {
           if (this.level >= 2) {
             this.round = 1;
-            const world = this.level===11?new Dream(Math.random()<.5,this.pack):this.level===10?new Castle(Math.random()<.5,this.pack):this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
+            const world = this.level===12?new River(Math.random()<.5,this.pack):this.level===11?new Dream(Math.random()<.5,this.pack):this.level===10?new Castle(Math.random()<.5,this.pack):this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);
             if(world instanceof Harbor && world.tower)world.startClock();
             this.vault = world;
             this.startRoute();
-            this.next("vault", this.level===11?story.esperanza:this.level===10?K.lost:this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
+            this.next("vault", this.level===12?R.title:this.level===11?story.esperanza:this.level===10?K.lost:this.level===9?N.guide:this.level===8?fairLines.start:this.level===7?story.evangelista:this.level===5?T.help:this.level===4?T.greet:P.chest);
             this.audio.fx(this.level>=9?"thunder":"bird", 0.8);
             this.audio.fx(this.level >= 3 ? "wind" : "wave", 0.57);
             this.flash = 0.2;
@@ -1445,7 +1471,7 @@ export class Game {
           this.impact(this.bx, this.bz, 0xffdc65, false, 1.96);
           this.recoil = 0.27;
           if (this.dragon > 1) {
-            const chips = Math.min(this.dragon - 1, this.attack==="sand"?4+4*this.feathers:this.attack==="howl"&&this.level>=10?3+2*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===9?4+this.feathers*2:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
+            const chips = Math.min(this.dragon - 1, this.level===12?(this.surge?3:1)+this.feathers:this.attack==="sand"?4+4*this.feathers:this.attack==="howl"&&this.level>=10?3+2*this.feathers:this.attack==="howl"?5+5*this.feathers:this.attack==="gale"?4+4*this.feathers:this.level===9?4+this.feathers*2:this.level===5?6+this.chimes*2:this.level===4&&this.chimes===3 ? 12 : 6);
             this.dragon -= chips;
             this.signal("hit", Math.ceil(chips));
           }
@@ -1489,15 +1515,15 @@ export class Game {
         }
         break;
       case "flee":
-        if (this.age > 0.47 && !this.text) {if(this.level===11){this.cue(V.wake);this.audio.fx("bell");this.flash=.3}else if(this.level===10){this.cue(K.prisoners);this.audio.fx("boombig",1,-5);this.shake=.29}else this.cue(lines.return, true);}
+        if (this.age > 0.47 && !this.text) {if(this.level===12){this.cue(R.enter);this.audio.fx("wave");this.flash=.52}else if(this.level===11){this.cue(V.wake);this.audio.fx("bell");this.flash=.3}else if(this.level===10){this.cue(K.prisoners);this.audio.fx("boombig",1,-5);this.shake=.29}else this.cue(lines.return, true);}
         if (this.age > 3.13) {
           this.next("gate", L.door);
           this.angle = pi;
         }
         break;
       case "opening":
-        if (this.age > 2.7) {
-          this.next("win", lines.win);
+        if (this.age > (this.level===12?5.2:2.7)) {
+          this.next("win", this.level===12?R.city:lines.win);
           this.audio.fx("win");
         }
         break;

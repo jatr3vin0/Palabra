@@ -5,9 +5,13 @@
 
 ---
 
+### Secret World · campaign finale
+
+The preview now runs through [the River of Death](SECRET-WORLD-LEVEL-12.md), including the two rescues, the final battle with Apollyon and the City. Enter via the eleventh medal or use `?secreto=1&level=12&verse=efesios&gear=7&hero=boy`. This preview uses 18 final words, the next step in the existing table. The family map, production integration and physical iPhone verification are separate.
+
 ### Secret World · character voices
 
-The owner chose young Mexican Spanish voices for women and girls in the adventure. Levels 3–11 load the local [character recordings](SECRET-WORLD.md#character-voices). Keep the established narrator on word cards and scripture. When adding dialogue, test both the approach and replay with the correct portrait. Señora Burbuja still needs a spoken performance.
+The owner chose young Mexican Spanish voices for women and girls in the adventure. Levels 3–12 load the local [character recordings](SECRET-WORLD.md#character-voices). Keep the established narrator on word cards and scripture. When adding dialogue, test both the approach and replay with the correct portrait. Señora Burbuja still needs a spoken performance.
 
 ### Secret World · castle playtest revision
 

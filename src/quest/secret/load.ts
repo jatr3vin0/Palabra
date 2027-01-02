@@ -1,3 +1,4 @@
+import {riverBeasts} from "./beasts";
 import * as T from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -52,7 +53,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       Object.keys(PART).some((p) => outfit.gear(p === "plate" ? "breastplate" : (p as Gear)))
         ? get(armor)
         : ready(null),
-      get(level===11?dreamKnight:level===10?ogre:level===9?lord:level===8?worm:level===7?wolf:level===6?chimera:level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
+      get(level===12?lord:level===11?dreamKnight:level===10?ogre:level===9?lord:level===8?worm:level===7?wolf:level===6?chimera:level===5?lord:level===4?gargoyle:level === 3 ? giant : level === 2 ? serpent : wyvern),
       get(scroll),
       level >= 2 ? ready({ scene: new T.Group() }) : get(oak),
       terrain("/secret/stones-7c6e0650.jpg"),
@@ -61,10 +62,10 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       terrain("/secret/earth-2c176cd4.jpg"),
       level===9?surface("/secret/gorge-4452c2fe.jpg"):level===8?surface("/secret/fair-10e4b2b1.jpg"):level===7?surface("/secret/hollow-00cb53ce.jpg"):level===6?surface("/secret/peaks-fc996f8d.jpg"):terrain("/hero/bg/night.webp"),
       get(goblin),
-      get(level===9?drake:bat),
+      get(riverBeasts(level)?drake:bat),
       get(slime),
       get(fist),
-      level>=4 ? get(level===9?satyr:spider):null,
+      level>=4 ? get(riverBeasts(level)?satyr:spider):null,
       level>=4 ? get(outfit.hero==="boy"?girl:boy):null,
     ]);
   if(level>=9)stones.colorSpace=earth.colorSpace=T.SRGBColorSpace;

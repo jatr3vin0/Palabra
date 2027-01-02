@@ -40,7 +40,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 
 **Stage 2: levels 1 to 5**, with the first Apollyon; the download gate, the real portal counter, saving, every armor mix, the permanent tests. Link, short report, stop.
 
-**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The current stopping point is level 11.
+**Stage 3 covers levels 6 to 12.** The owner has set the final four chapters in section 7. The branch preview now includes level 12. Keep it separate from the family map.
 
 Rules that keep it short:
 - Research once, at most one page of decisions, then build. Something playable on the phone screen is worth more than a report.
@@ -91,7 +91,7 @@ More free sources that were looked at: vinish.dev/free-3d-models (CC BY 4.0, cre
 
 ## 7. The twelve-level campaign
 
-**Owner's plan.** The branch preview ends at [Level 11, El Terreno Encantado](SECRET-WORLD-LEVEL-11.md). Keep [Levels 1–10](SECRET-WORLD.md) playable. Wait for the owner's instructions before starting the river.
+**Owner's plan.** The branch preview ends at [Level 12, El Río de la Muerte](SECRET-WORLD-LEVEL-12.md). Keep [Levels 1–11](SECRET-WORLD.md) playable.
 
 The last four levels are for ages 12–18 and adults. Give the story a more serious tone. Let isolation, captivity, exhaustion and fear of the crossing shape what the player does. Keep the family content limits, Mexican Spanish, Reina-Valera 1960, learning rules and phone support in section 2. This is the order for Palabra's adaptation of both parts of *The Pilgrim's Progress*.
 
@@ -127,7 +127,7 @@ Here Apollyon fights at full strength. This is the last and most memorable battl
 
 ### Decisions still open
 
-Keep the existing door progression and portal eligibility separate. The old plan gave the last door a special count of 27 words. The owner has not set that count for the new finale. The exact Scripture passages, treasure milestones and tuning for the four chapters are also open.
+Keep the existing door progression and portal eligibility separate. The old plan gave the last door a special count of 27 words. The owner has not set that count for the new finale. The preview follows the one-per-level rule, reaching 18 at the river. The exact Scripture passages, treasure milestones and tuning for the four chapters are also open.
 
 The earlier reward ideas remain available. Award coins only on a first win, with about 400 across the adventure. Possible unique treasures include Bunyan's scroll, the white stone, the ring and the crown of life. Mixed bosses and best times are ideas for replay after the finale.
 
@@ -146,7 +146,7 @@ The earlier reward ideas remain available. Award coins only on a first win, with
 - Cloudflare builds a preview of a branch by itself, probably `https://codex-secret-world.palabra-f4g.pages.dev`. Open it yourself before you give it to the owner. A preview has its own save.
 - Code in `src/quest/secret/`, loaded only when needed; finished files in `public/secret/`; sources in `src-art/secret/`, no file over 10 MB. Shared files get only the few lines that hook it in: `QuestApp.tsx` (`settle` is where every game ends, the map is the screen "hub"), `Start.tsx`, `store.ts`, `heal.ts` (every new saved field needs its rule there; up to six players on one phone). Another worker changes the same files on `codex-worlds-3d`: keep your lines few and together, list them in your report, number bugs from B300 on.
 - While it runs, `document.body.dataset.screen` must be `"play"`, or the update page may jump in.
-- Use `?secreto=1&level=1..11&gear=0..8&hero=boy|girl&fps=1` for the current preview. The planned range ends at 12. The surprise must not appear in the other automatic tests.
+- Use `?secreto=1&level=1..12&gear=0..8&hero=boy|girl&fps=1` for the current preview. The surprise must not appear in the other automatic tests.
 - On the owner's Mac you may use his Blender in the background (normally `/Applications/Blender.app/Contents/MacOS/Blender --background --python <script>`). Do not change his settings or files.
 - New spoken lines: few and short, text into `src/quest/spoken.ts`, recorded for free on GitHub (`docs/VOICE.md`, "Recording without a special computer"); `python3 scripts/voice-check.py --strict` must pass. Sounds: `src/quest/sound.ts` (evil laughs `ogrelaugh`, `giantlaugh`), music `music.ts`.
 - `CLAUDE.md` and `docs/PALABRA-BIBLE.md` hold the rules of the whole project. No names of AI models, no personal data, no private links in the repository.

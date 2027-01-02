@@ -1,3 +1,4 @@
+import {drift} from "./riverPlan";
 import {offerings} from "./gardenPlan";
 import { lines } from "./directions";
 export type Tool = "glass" | "ice" | "stone" | "water" | "wheel";
@@ -61,6 +62,7 @@ const plans: Record<number, readonly Site[]> = {
   ],
 };
 export function routePlan(level: number, hall: number, row: (i: number) => number) {
+  if(level===12)return drift;
   if(level===11)return offerings;
   if (level !== 9) return plans[level === 1 ? 10 + hall : level] ?? [];
   const tools: Tool[] = ["ice", "glass", "water", "stone", "wheel", "ice", "glass", "stone"];

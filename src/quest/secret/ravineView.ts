@@ -9,10 +9,24 @@ import { relic, iron, ember, gold, ice, lantern } from "./ravineProps";
 import { isWoman, visitorVoice } from "./peregrinas";
 import { visitors as cast, middle, startRow, reach, host, danger, type Ravine } from "./ravine";
 import { tile, type Mark } from "./vault";
+import { riverView } from "./riverView";
 import { gardenView } from "./gardenView";
 import { castleWorld } from "./castleView";
 import { powers9 } from "./ravineLines";
 
+// Aim each joint in the coordinate space of its animated parent.
+// The clip supplies the shoulder and wrist rotation for both rigs.
+function reachHand(body:T.Group,up:boolean){
+  const target=new T.Vector3(),aim=new T.Vector3(),q=new T.Quaternion();
+  for(const [name,child,y] of [["RightArm","RightForeArm",up?.32:-.54],["RightForeArm","RightHand",up?.77:-.14]] as const){
+    const joint=body.getObjectByName(name),end=body.getObjectByName(child);
+    if(!joint?.parent||!end)return;
+    joint.parent.getWorldQuaternion(q);
+    aim.set(.24,y,up?-1:1).normalize().applyQuaternion(q.invert());
+    target.copy(end.position).normalize().applyQuaternion(joint.quaternion);
+    joint.quaternion.premultiply(q.setFromUnitVectors(target,aim));
+  }
+}
 const obsidian = 0x424b65,
   moon = 0x8e97a9,
   jet = 0x172238;
@@ -486,7 +500,8 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   if(g.level>=10)arena.clear();
   else arena.add(ground.mesh(art.earth), scarp.mesh(art.rock), portals.mesh(), entrance);
   const garden=g.level===11?gardenView(scene,wild,arena,soft,g):undefined;
-  if(garden)for(const p of staticPools)p.count=0;
+  const river=g.level===12?riverView(scene,wild,arena,soft,g):undefined;
+  if(river||garden)for(const p of staticPools)p.count=0;
   const castle=g.level===10?castleWorld(scene,wild,arena,soft,g,art):undefined;
   const pads = Array.from({ length: 3 }, () => glow(soft, ice, 3.3, 3.3, 0.95));
   const hint = glow(soft, hand, 2.22, 2.22, 0.84);
@@ -524,7 +539,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   rift.mouth.add(smokeLight);
   return {
     dispose() {
-      garden?.dispose();
+      river?.dispose();garden?.dispose();
       castle?.dispose();
       for (const o of [...staticPools, ...store.values(), bars, guideLights, thorns, stands]) o.dispose();
     },
@@ -534,9 +549,9 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       lastTime = t;
       wild.visible = !!v;
       arena.visible = !v;
-      sky.visible = !garden&&(!castle || !v);
+      sky.visible = !river&&!garden&&(!castle || !v);
       sky.position.copy(c.position);
-      const ash = v && !castle && !garden ? clamp(1 - Math.abs(v.z / tile - startRow(7) + 15) / 16, 0, 1) : 0;
+      const ash = v && !river && !castle && !garden ? clamp(1 - Math.abs(v.z / tile - startRow(7) + 15) / 16, 0, 1) : 0;
       const cold = v ? clamp(v.frost, 0, 1) : 0;
       const blessed = !!v && (v.ward || v.hintTime > 0);
       const dawn = v ? Math.max(0, (v.sector - 10) * 0.145) : 1;
@@ -564,19 +579,19 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
       sparks.setDrawRange(0, particles);
       flecks.material.color.setHex(ash > 0.2 || !v || v.kindled ? 0xff9c34 : blessed ? 0x36fff2 : 0xc1fbff);
       castle?.step(t,dt,tier);
-      garden?.step(t,c,tier);
+      garden?.step(t,c,tier);river?.step(t,c,tier);
       if (!v) return;
       const cell = Math.round(v.z / tile),
         change = v.count + ":" + v.marks.filter((m) => m.done && m.kind === "W").length;
       if (cell !== lastCell || tier !== lastTier || version !== change) {
-        if(!castle&&!garden)layout(v, tier);
+        if(!river&&!castle&&!garden)layout(v, tier);
         version = change;
         lastTier = tier;
         lastCell = cell;
       }
       roadbed.warmth.value = (blessed ? 1.43 : 0.87) - cold * 0.47 + Math.sin(t * 8) * 0.026;
       roadbed.flame.value = v.kindled ? Math.max(0.63, ash) : ash;
-      marsh.visible=!castle&&!garden;
+      marsh.visible=!river&&!castle&&!garden;
       marsh.position.set(bank + 39, -0.53, v.z);
       marsh.material.uniforms.time.value = t;
       marsh.material.uniforms.fire.value = ash;
@@ -604,7 +619,7 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
             d = reach(v, m);
           if (d > 42 - tier * 4 || k === "S" || danger.includes(k)) continue;
           if (k === "A" || k === "D") {
-            if(garden)continue;
+            if(garden||river)continue;
             if (
               k === "D" ||
               !m.done ||
@@ -661,19 +676,28 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
             f.material.opacity = 0.69 + 0.2 * Math.sin(4 * t);
           }
         }
+      const crossing=g.river;
+      if(crossing?.rescue||crossing?.rescued&&crossing.grace>0&&crossing.cooldown>0&&crossing.sector===(crossing.rescued===1?6:13)){
+        const back=crossing.rescue===2;
+        npc={kind:(crossing.rescue||crossing.rescued)===2?"r":"e",index:-1,done:false,
+          x:v.x+(crossing.rescue?0:crossing.rescued===2?-1.5*Math.sin(pi*crossing.grace/2.4):1.56*(2.4-crossing.grace)),
+          z:v.z+(back?2.5:crossing.rescued===2?crossing.grace*2.1-2.54:-2.54)};
+        nearest=2.55;
+      }
       for (const [i, p] of visitors.entries()) {
         const visible = !!npc && i === Number(isWoman(visitorVoice(cast[npc.kind].face)) !== (g.outfit.hero === "girl"));
         const a = p.actor;
         a.body.visible = p.shadow.visible = p.sign.visible = visible;
         if (!visible || !npc) continue;
-        a.body.position.set(npc.x, 0, npc.z);
-        a.body.rotation.y = Math.atan2(v.x - npc.x, v.z - npc.z);
-        a.play(nearest < 5 ? "Look Around" : "Idle", 2.37);
+        a.body.position.set(npc.x, npc.index===-1&&crossing?.rescue===2?-.33+Math.sin(t*5)*.07:0, npc.z);
+        a.body.rotation.y = npc.index===-1&&!crossing?.rescue?pi:Math.atan2(v.x - npc.x, v.z - npc.z);
+        a.play(npc.index===-1&&!crossing?.rescue?"Walk":nearest < 5 ? "Look Around" : "Idle", 2.37);
         a.step(dt);
+        if(npc.index===-1&&crossing?.rescue)reachHand(a.body,crossing.rescue===2);
         p.shadow.position.set(npc.x, 0.027, npc.z);
         p.sign.position.set(npc.x, 2.26 + 0.104 * Math.sin(4 * t), npc.z);
       }
-      if (v.count < v.need && !(garden&&g.field) && !g.castle?.sealed && !g.castle?.listening && reach(v, v.gate) < 31) {
+      if (v.count < v.need && !((river||garden)&&g.field) && !g.castle?.sealed && !g.castle?.listening && reach(v, v.gate) < 31) {
         for (let i = 0; i < 3; i++) {
           const p = v.point(i),
             light = pads[i],

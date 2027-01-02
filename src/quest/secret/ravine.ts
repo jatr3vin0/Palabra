@@ -404,8 +404,8 @@ export class Ravine extends Vault {
     this.cooldown = 0.42;
     this.hintTime = 0;
     if (this.scored) {
-      if(g.dream)g.dream.turnLamp(g,i);else this.lights = toggle(this.lights, i);
-      if(!g.dream)g.audio.fx("chain");
+      if(g.river)g.river.turnLamp(g,i);else if(g.dream)g.dream.turnLamp(g,i);else this.lights = toggle(this.lights, i);
+      if(g.level!==11&&g.level!==12)g.audio.fx("chain");
       fx(0xffc35a);
       if (this.lights !== 7) return;
     } else {
@@ -425,7 +425,7 @@ export class Ravine extends Vault {
       this.scored = true;
       if (this.lights !== 7) {
         g.audio.fx("bell");
-        g.cue(g.dream?.cue??N.lamps);
+        g.cue(g.river?.goal??g.dream?.cue??N.lamps);
         this.cooldown = 0.8;
         fx(0xffeb98);
         return;
@@ -452,7 +452,7 @@ export class Ravine extends Vault {
     fx(0xffdd78);
     g.audio.fx("gate", 1, -3);
     g.audio.fx("bell", 0.91, 3, 0.32);
-    g.cue(this.hasKey ? (g.castle||g.dream?L.door:story.valley) : "");
+    g.cue(this.hasKey ? (g.level>=10?L.door:story.valley) : "");
     g.checkpoint?.();
   }
   bargain(g: Game, yes: boolean) {
@@ -596,11 +596,11 @@ export class Ravine extends Vault {
     if (!this.foe && !this.asleep && !this.exitTime) {
       const i = this.sector,
         z = startRow(i) - this.z / tile;
-      if (!g.castle && !g.dream && this.tone <= 0) {
+      if (g.level===9 && this.tone <= 0) {
         this.tone = 7.5;
         g.audio.fx(i === 7 ? "fire" : i % 3 === 1 ? "drip" : "wind", 0.44, -3);
       }
-      if (!g.castle && !g.dream && z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
+      if (g.level===9 && z > 2.3 && z < 10 && this.whisper < 0 && this.spoken !== i && !this.ambush && !g.audio.busy) {
         this.spoken = i;
         this.whisper = 8;
         this.frost = i % 3 === 1 ? 4.2 : 1.2;
@@ -653,7 +653,7 @@ export class Ravine extends Vault {
     }
     if (before !== this.sector || near !== this.atFire) g.changed++;
     if (this.asleep > 0 || this.foe || this.exitTime || !moving) return;
-    if (!g.castle && !g.dream && this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
+    if (g.level===9 && this.rim <= 0 && this.cooldown <= 0 && !this.atFire) {
       // Reeds catch a boot or shale gives way only when pushing off the road.
       const d = g.dx * Math.cos(this.yaw) + g.dz * Math.sin(this.yaw);
       if (Math.abs(d) > 0.57 && !super.floor(this.x + Math.sign(d) * 0.55, this.z)) {

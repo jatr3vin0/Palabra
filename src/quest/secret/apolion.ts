@@ -419,7 +419,20 @@ export function duel(
     dragon.play("Spread Wings", 4.4);
     return;
   }
-  if(g.level===9){
+  if(g.level===12){
+    b.scale.set(3.14,2.46,2.36);
+    b.position.z-=.77;
+    const flying=cast&&(g.attack==="arrows"||g.surge||g.attack==="gale");
+    if(flying){
+      b.position.y+=1.36*bank;
+      b.position.x+=1.24*bank*(g.cycle%2?1:-1);
+      b.rotation.z+=.24*bank*(g.cycle%2?1:-1);
+      b.position.z-=bank*1.48;
+    }
+    if(cast&&(g.attack==="bite"||g.attack==="tail"))b.position.z+=Math.sin(pi*clamp(u-.41,0,1))*1.15;
+    kit.heat.value+=.32*g.tide;
+    if(p==="flee"){b.position.y-=retreat*4.8;b.scale.multiplyScalar(1-retreat)}
+  }else if(g.level===9){
     b.scale.set(2.86,2.26,2.17);
     b.position.z-=.49;
     if(cast&&(g.attack==="bite"||g.attack==="tail"))b.position.z+=Math.sin(pi*clamp(u-.44,0,1))*.84;

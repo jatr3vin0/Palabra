@@ -1,6 +1,7 @@
 import { relief } from "./relief";
 import { windows } from "./glass";
 import { grotto } from "./grotto";
+import {enemyMotion,riverBeasts} from "./beasts";
 import * as T from "three";
 import { type Art, Actor } from "./load";
 import type { Game } from "./game";
@@ -614,7 +615,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
     const box = bounds.setFromObject(actor.body, true);
     const height = box.max.y - box.min.y,
       width = box.max.x - box.min.x;
-    scales[k] = g.level===9&&k==="X"?2.36/height:g.level===9&&k==="B"?1.52/height:k==="X"?2.56/width:k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
+    scales[k] = riverBeasts(g.level)&&k==="X"?2.36/height:riverBeasts(g.level)&&k==="B"?1.52/height:k==="X"?2.56/width:k === "B" ? 1.78 / width : (k === "G" ? 1.92 : 1.37) / height;
     actor.body.visible = false;
     scene.add(actor.body);
   }
@@ -656,7 +657,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
             const dx=Math.sin(g.time*1.4+m.index)*.78;
             actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
             actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
-            actor.play(g.level===9?(k==="B"?"Hover":"Walk"):k==="B"?"Fly_Loop":k==="G"?"Walk":k==="X"?"Scuttle":"Hop",1.5);
+            actor.play(enemyMotion(g.level,k,"patrol"),1.5);
             actor.step(dt);shadow.position.set(m.x+dx,.038,m.z);
           }
         }
@@ -686,7 +687,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       body.rotation.y = Math.atan2(v.x - f.x, v.z - f.z);
       const run = closeness > 2.62;
       if (v.foeHit > 0) actor.play("Hit", 0.37, false);
-      else if (g.ravine&&(g.level===9||k==="G")) actor.play(k==="X"?(attack?"Stomp":run?"Charge":"Block"):k==="B"?(attack?"Breathe Fire":"Hover"):attack?(g.ravine.feint?"Throw a Stone":"Stab"):run?"Run":"Tease",attack?1.45:1.22);
+      else if (g.ravine) actor.play(enemyMotion(g.level,k,attack?g.ravine.feint?"throw":"strike":run?"run":"idle"),attack?1.45:1.22);
       else if (attack) actor.play(k==="X"?"Leap":k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
       else
         actor.play(

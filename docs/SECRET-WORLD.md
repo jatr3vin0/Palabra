@@ -1,6 +1,6 @@
 # El Mundo Secreto · The moonlit crossing
 
-**Campaign status.** Levels 1–11 are in the branch preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. Wait before starting level 12.
+**Campaign status.** Levels 1–12 are in the branch preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. [Level 12 and audit notes](SECRET-WORLD-LEVEL-12.md) cover the crossing, the duel and the ending.
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.
 
@@ -12,7 +12,7 @@ Eight women have 25 recorded lines in the owner-approved Mexican Spanish cast. W
 
 | Character | Where to listen |
 | --- | --- |
-| Esperanza | Portal in 3, 10 and 11, the valley, the fair, trades and calls for help |
+| Esperanza | Portal in 3, 10, 11 and 12, the valley, the fair, trades and calls for help |
 | Discreción, Prudencia and Caridad | The three tower meetings in 4. Discreción also greets travelers in the later villages. Caridad offers a shield. |
 | Piedad and Paciencia | Work and trades at the fair in 8 |
 | Cristiana and Desconfianza | The castle rescue, bread and false shortcut in 10. Cristiana also offers water in 11. |
@@ -324,3 +324,7 @@ Use `scripts/secret/fieldTest.ts` through `secret-crossing`. It follows the main
 ## Level 11 · El Terreno Encantado
 
 Enter through medal X or use `?secreto=1&level=11&verse=salmo&gear=7&hero=boy` on the branch preview. A new eye next to the hearts shows how long you can stay awake. Talk to Esperanza by tapping the portrait under the guide. The number shows calls left. Find a hidden star or answer the bells to regain a call. Click a lit landmark on the expanded map to investigate. H gives a hint, V uses the last power, 1–3 ring a bell or break an illusion. Keep the river closed. [Chapter design and checks](SECRET-WORLD-LEVEL-11.md).
+
+## Level 12 · El Río de la Muerte
+
+Medal XI or `?secreto=1&level=12&verse=efesios&gear=7&hero=boy` leads to the [river](SECRET-WORLD-LEVEL-12.md). Wading changes with faith. Practice defending against four currents before the final duel. The game uses the existing Ephesians recording and applies the ordinary one-word increase to reach 18 locks. The crown closes the preview. There is no thirteenth chapter.

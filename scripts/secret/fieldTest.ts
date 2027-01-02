@@ -22,6 +22,7 @@ import { planAdventure, type Lesson } from "../../src/quest/secret/lesson";
 import { Harbor } from "../../src/quest/secret/port";
 import { Hollow } from "../../src/quest/secret/hollow";
 import { Fair } from "../../src/quest/secret/fair";
+import { River } from "../../src/quest/secret/river";
 import { Dream } from "../../src/quest/secret/dream";
 import { Ravine } from "../../src/quest/secret/ravine";
 import { patron } from "../../src/quest/secret/pass";
@@ -298,7 +299,7 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
     }
   }
   for (const flip of [false, true])
-    for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11])
+    for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12])
       for (let hall = 1; hall <= (level === 1 ? 3 : 1); hall++) {
         const lesson = {
           ...planAdventure(pool(), () => newCard(), [5, 9].includes(level) ? "efesios" : "salmo", level),
@@ -308,7 +309,7 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
         const v =
           level === 1
             ? new Vault(hall, flip, flip)
-            : level === 11
+            : level === 12 ? new River(flip,lesson) : level === 11
               ? new Dream(flip, lesson)
               : level === 9
                 ? new Ravine(flip, lesson)
@@ -436,7 +437,7 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
           Math.round(longest * 10) / 10,
         );
         check(
-          route.done === (level === 1 ? [1, 2, 1][hall - 1] : [0, 0, 2, 2, 2, 3, 3, 2, 2, 10, 0, 6][level]) &&
+          route.done === (level === 1 ? [1, 2, 1][hall - 1] : [0, 0, 2, 2, 2, 3, 3, 2, 2, 10, 0, 6, 8][level]) &&
             !g.vault &&
             separated &&
             saved &&
@@ -466,6 +467,10 @@ export function exerciseRoutes(pack: Lesson, check: (v: boolean, name: string) =
               lesson.rounds.length === 21,
             tag + " long route, encounters, real scripture and seventeen locks",
           );
+        }
+        if (v instanceof River) {
+          check(v.count===18 && v.rescued===2 && fights>=20 && lesson.rounds.length===22 && lesson.solution.es==="escudo",tag+" both rescues, eighteen locks and shield of faith");
+          check(v.marks.filter(m=>m.kind==="Z").length===12,tag+" twelve coves");
         }
         if (level === 9) check(moved >= 300 && fights >= 20, tag + " keeps the long road and its ambushes");
         check(actionable, tag + " always offers an attack or delivery control at each piece");

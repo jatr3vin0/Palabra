@@ -113,7 +113,7 @@ export function sceneFor(
   const props=fieldView(scene,soft);
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
-  const magic=g.level===5||g.level===9?powers(scene,soft):undefined;
+  const magic=g.level===5||g.level===9||g.level===12?powers(scene,soft):undefined;
   // Calibrated against the animated GLB (1.95 m idle, 2.25 m pounce).
   const wolfFrame={scale:2.16,nearest:7.08};
   const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
@@ -123,7 +123,7 @@ export function sceneFor(
     }));
     scene.add(mesh);mesh.visible=false;return mesh;
   }):[];
-  const kit=g.level===5||g.level===9?armLord(art.monster.scene,soft,art.monster.animations,g.level===9):undefined;
+  const kit=g.level===5||g.level===9||g.level===12?armLord(art.monster.scene,soft,art.monster.animations,g.level===9||g.level===12):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -166,7 +166,7 @@ export function sceneFor(
     }else if(g.level===10){
       dragon.body.scale.setScalar(4.87/size.y);
       key.color.setHex(0xffbb88);rim.color.setHex(0x68d5ff);light.intensity=1.14;rim.intensity=4.6;
-    }else if(g.level===9){
+    }else if(g.level===9||g.level===12){
       key.color.setHex(0xffc284);rim.color.setHex(0x8eaaff);light.intensity=1.29;rim.intensity=3.84;
     }else if(g.level===8){
       // Animated extents in the prepared file are 6.04 idle and 7.82 roaring.
@@ -337,6 +337,10 @@ export function sceneFor(
       pitch = 0.054 + g.tilt;
       yaw = v.yaw;
       fov = 69 + portrait * (g.fair?.working?26:16);
+      if(g.river){
+        cy-=g.river.depth;
+        if(!v.foe&&!g.field?.near&&!g.river.atFire)pitch-=.082;
+      }
       if(g.ravine?.atFire&&!v.foe){fov=66+portrait*26}
       if(g.ravine?.overlook&&!g.aiming){
         const look=g.ravine.overlook;
@@ -430,6 +434,13 @@ export function sceneFor(
       ["vault", "fetch", "riddle", "seal", "device"].includes(previous) !== !!g.vault ||
       (previous === "pull" && g.phase === "hunt");
     const k = snap ? 1 : 1 - Math.exp(-dt * (g.seal ? 12 : g.aiming ? 44 : portal || g.vault ? 25 : 9.5));
+    if(g.level===12&&far){
+      const progress=g.phase==="door"?g.unlocked/g.lockCount:1;
+      const entering=g.phase==="opening"?clamp((g.age-1.1)/4,0,1):g.phase==="win"?1:0;
+      cz-=progress*2+entering*8;
+      cy+=entering*1.65;
+      pitch-=.12*progress+entering*.16;
+    }
     camera.position.lerp(new T.Vector3(cx, cy, cz), k);
     camera.rotation.order = "YXZ";
     camera.rotation.x += (-pitch - camera.rotation.x) * k;
@@ -754,7 +765,7 @@ export function sceneFor(
       key.color.setHex(g.castle?.onWatch?0xff5433:g.battle?0xff9b6b:0xffd2af);
       key.intensity=g.battle?2.64:2.17;
       rim.color.setHex(g.battle&&g.dragon<=50?0xff4422:0x50bcff);
-    }else if(g.level===9){
+    }else if(g.level===9||g.level===12){
       key.color.setHex(g.ravine?0xffc782:g.graceFlash?0x88faff:0xff9653);
       rim.color.setHex(g.ravine?0x8eaaff:0xff5b24);
       key.intensity=g.ravine?2.18:2.68;
@@ -777,7 +788,7 @@ export function sceneFor(
     loops.rotation.y = t * 1.7;
 
     const opening = p === "opening" || p === "win";
-    warp.group.visible = p === "portal" || p === "pull" || opening || p === "lost";
+    warp.group.visible = p === "portal" || p === "pull" || (opening&&g.level!==12) || p === "lost";
     warp.group.position.set(0, 1.94, opening ? -14.1 : p === "lost" ? camera.position.z - 3.5 : 13.4);
     warp.step(t, p === "pull" ? g.portal : p === "lost" ? Math.min(g.age * 0.5, 1) : 0);
     world?.ground.material.uniforms.magic.value.set(0, opening ? -13 : 13, warp.group.visible ? 1.2 : 0);
@@ -1035,7 +1046,7 @@ export function sceneFor(
       }
     }
     if (!g.ravine?.atFire && !g.ravine?.trade && !g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
-      if(!g.field?.open)weapon.draw(view, w / h, dt);
+      if(!g.field?.open&&!g.river?.rescue)weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {
       const info = view.info.render;

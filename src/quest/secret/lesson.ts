@@ -7,6 +7,7 @@ import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
+import {riverLines} from "./riverPlan";
 import {K} from "./castleLines";
 import {N,powers9} from "./ravineLines";
 import {fairLines} from "./fairLines";
@@ -251,7 +252,8 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       [
         ...Object.values(line),
         ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
-        ...(level<=9||level===11?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
+        ...(level===12?[...Object.values(riverLines),...Object.values(N)]:[]),
+        ...(level!==10?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
         ...(level===8?Object.values(fairLines):level===10?[...Object.values(N),...Object.values(K)]:level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
@@ -295,11 +297,11 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
   const verses =
-    level===9?[scrolls.efesios]:level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    level===12||level===9?[scrolls.efesios]:level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));
-  const solution = level===11||level===10?SPELLED.get("la lámpara")!:
+  const solution = level===12?SPELLED.get("escudo")!:level===11||level===10?SPELLED.get("la lámpara")!:
     draw(learnedWords.filter(matches), 1)[0] ??
     draw(familiar.filter(matches), 1)[0] ??
     draw(
