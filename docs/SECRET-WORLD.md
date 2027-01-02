@@ -6,6 +6,16 @@ Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interr
 
 For a phone test, send the specific Cloudflare deployment URL with that query. Each deployment has its own browser storage. A bookmark for the branch may still have a worker installed from the early dragon demo. That worker can serve the old game on the first visit before its replacement activates. The updated worker in `scripts/pwa/sw.js` fetches the online preview directly on `/?secreto=1` and keeps the normal app's existing offline behavior. Opening the preview requires a connection. No saved data is cleared.
 
+## Mi viaje
+
+Open the book at a portal, on pause or after a result. Each chapter has a clue, a medal for opening the door and a crown for doing so without a mistake. Best discoveries survive a replay. After a door win or loss, its last three missed words appear first, with other words from that door filling empty places. Tap the pictures to hear Mexican Spanish. These are practice recordings with no grades. A chapter tile opens a page only. The preview stores the journal on the same browser origin, per player. An older win without a saved record cannot be reconstructed.
+
+Look for gold stars above boxes and jars. They show on the map when the supply is known. Collect any three during the chapter to save the last heart once in the boss fight, even if the staff is your only weapon. A block, dodge or Fiel’s pendant goes first. Stars never grant an answer or replace a required part. The gold star at the hearts goes away when spent. The turquoise ring on the strike button runs down with the actual opening. A counter started while the ring is lit can land after it goes out, if the enemy is still within reach. Apolión closes his wings after two unguarded blows in the finale. A third swing provokes a charge.
+
+At the river, Esperanza restores faith, Caridad protects against a current and Vigilante reveals danger for 45 seconds. In the third, eighth and fifteenth stretches, use the last word again to part the reeds. A white dot on the map leads to a pearl, three coins, renewed faith, protection and faster movement. Each inlet reconnects before the word gate. These optional paths add exploration without changing the positions of old save markers.
+
+The chapter link and save now use the same reading as the lesson. The old Psalm link from XI still finds XII with Ephesians 6:16. Old save aliases retire on the first successful checkpoint so they cannot restore a lost attempt. Use the same player, hero, armor and preview address to continue.
+
 ## Character voices
 
 Eight women have 25 recorded lines in the owner-approved Mexican Spanish cast. We used original fictional performances and kept the finished clips in a single 802,125-byte MP3. The extra audio loads with the adventure from level 3 onward. Levels 1 and 2 have no speaking women. The family map does not fetch this file.

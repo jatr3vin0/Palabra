@@ -337,3 +337,8 @@ B488	secret-portrait	Nearby characters appeared to speak narrator words and some
 B501	secret-river-cast	Crashing patrols when a dragon or minotaur requested a bat or spider animation	secret-crossing H05	Check the actual patrol and attack clips on each creature model including the slime
 B502	secret-river-counter	Repeated swings trapped the dragon in its first counter pattern	secret-crossing H05	Count attacks, waves, hits and duration across all twelve fights with a staff and maximum gear
 B503	secret-river-hand	The rescue control hid the pilgrim and the water showed only boots	secret-crossing H05	Test the rescue pose, restore both hands and inspect the phone in both orientations
+B504	secret-river-continue	Continuing from XI and a direct XII link used different saves for the same reading	secret-crossing H05	Check both URLs and migrate old slots without resurrecting a lost door
+B505	secret-trade-width	Long offers from river pilgrims were clipped on a narrow phone	secret-crossing H05	Wrap all trader replies and check accept and decline at 320 pixels
+B506	secret-ward	A leap consumed a ward, Caridad offered protection without granting it and a wave rearmed spent protection	secret-crossing H05	Keep the shield beside faith in both orientations, keep protection on a dodge and spend it once on a missed defense
+B507	secret-last-counter	The opening expired between a valid tap and contact with the enemy	secret-crossing H05	Test late counters and rests against armor and bosses at fast and slow frames
+B508	secret-review-contrast	Door recap labels inherited the glass puzzle color on parchment	secret-crossing H05	Keep the door replay and puzzle controls separate and read the words on a small phone

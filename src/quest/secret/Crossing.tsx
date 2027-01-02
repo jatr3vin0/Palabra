@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type CSSProperties } from "react";
-import { breakable, type Vault, tile } from "./vault";
+import { breakable, lights, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
 import { helper,patron,beam,vanes,obstructions } from "./pass";
 import { lines } from "./directions";
@@ -7,6 +7,8 @@ import { story } from "./stories";
 import { lanternWords, townLines as T } from "./tower";
 import { course,vane } from "./hill";
 import { sunLines, wall } from "./canyon";
+import { TravelBook, emblems } from "./TravelBook";
+import { chapterVerse } from "./scripture";
 import { chapterOf, previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
 import {Ravine,visitors,host,danger,run} from "./ravine";
@@ -38,6 +40,7 @@ import "./Crossing.css";
 import { FieldBoard, Part, Pin } from "./FieldBoard";
 
 const icons = {
+  book:"M12 6Q8 2 2 4v15q6-2 10 2 4-4 10-2V4Q16 2 12 6v15M5 8l4 1M5 12l4 1M15 9l4-1M15 13l4-1",
   balloon:"M9 18C8 14 4 13 4 8a8 7 0 0 1 16 0c0 5-4 6-5 10ZM12 1Q6 7 12 18Q18 7 12 1M10 21h4",
   bridge:"M2 7v14M22 7v14M2 13Q12 8 22 13M2 8Q12 3 22 8M7 7v4m5-5v4m5-3v4M3 20q9-13 18 0",
   crown:"M2 5l5 5 5-7 5 7 5-5-3 13H5ZM6 21h12M12 11v3",
@@ -77,7 +80,7 @@ const icons = {
   close: "M4 4l16 16M4 20L20 4",
 };
 
-function Icon({ name }: { name: keyof typeof icons }) {
+export function Icon({ name }: { name: keyof typeof icons }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -121,7 +124,7 @@ export function setup(
     g.dz = held("ArrowDown", "KeyS") - held("ArrowUp", "KeyW");
   };
   const press = (e: KeyboardEvent) => {
-    if (e.metaKey || e.altKey || e.ctrlKey) return;
+    if (g.journalOpen || e.metaKey || e.altKey || e.ctrlKey) return;
     const k = e.code;
     if (k === "Tab") return;
     if(g.field&&!g.suspended&&!g.vault?.foe&&k!=="Escape"&&k!=="KeyP"){
@@ -306,6 +309,9 @@ function CastleStory({g}:{g:Game}){
     <strong>{wards[v.sector]}</strong><span>{v.story}</span>
   </div>
 }
+function StarPin({x=0,z=0}:{x?:number,z?:number}){
+ return <path transform={"translate("+x+" "+z+")"} d="M0 -.75L.2 -.25 .72 -.2 .34 .14 .45 .67 0 .4 -.45 .67 -.34 .14 -.72 -.2 -.2 -.25Z" fill="#ffdb51" stroke="#642e0d" strokeWidth=".1"/>;
+}
 function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>void}){
  const z=Math.round(v.z/tile),x=Math.round(v.x/tile),size=wide?27:13;
  const cells=[];
@@ -332,6 +338,10 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
      const box=e.currentTarget.querySelector("svg")!.getBoundingClientRect(),
        px=x0-.5+size*(e.clientX-box.left)/box.width,py=y0-.5+size*(e.clientY-box.top)/box.height;
      const distance=(m:{x:number;z:number})=>Math.hypot(m.x/tile-px,m.z/tile-py);
+     const spring=g.river?.spring;
+     if(spring&&Math.hypot(px-spring.x,py-spring.z)<1.6){
+       toggle();v.travel({x:spring.x*tile,z:spring.z*tile});g.changed++;return
+     }
      if(g.field&&distance(g.field.target)<1.5){toggle();g.field.guide(g);return}
      const near=marks.filter(m=>!"SGBXMT".includes(m.kind)&&distance(m)<1.66).sort((a,b)=>distance(a)-distance(b))[0];
      if(near&&near!==v.gate)choose(near);
@@ -341,7 +351,9 @@ function NightMap({g,v,wide,toggle}:{g:Game;v:Ravine;wide:boolean;toggle:()=>voi
       {cells}
       {marks.filter(m=>m.kind!=="S"&&m.kind!=="T"&&(!danger.includes(m.kind)||v.hintTime>0))
        .map(m=>g.castle?.isPart(m)?<path key={m.index} transform={"translate("+m.x/tile+" "+m.z/tile+")"} d="M0 -.77L.67 0L0 .77L-.67 0Z" fill="#ffca53" stroke="#71301d" strokeWidth=".12"/>:
+       g.stars<3&&lights(g,v).includes(m)?<StarPin key={m.index} x={m.x/tile} z={m.z/tile}/>:
        <circle key={m.index} cx={m.x/tile} cy={m.z/tile} r={m===v.gate?.61:.38} fill={host(m)?"#ffbf77":m.kind==="A"||m.kind==="D"?"#fff5ae":danger.includes(m.kind)?"#ff613b":"#67ecbb"}/>)}
+      {g.river?.spring&&<circle cx={g.river.spring.x} cy={g.river.spring.z} r=".78" fill="#fff" stroke="#08baff" strokeWidth=".24"/>}
       <Pin r={g.field} night/>
       <path id="night-pin" d="M0 -1.04L.66 .66 0 .35 -.66 .66Z" fill="#fff" stroke="#075879" strokeWidth=".15"/>
     </svg>
@@ -454,7 +466,7 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
                   <path d="M-.62 .46V-.24Q-.62 -.55 -.34 -.55H.34Q.62 -.55 .62 -.24V.46ZM-.62 -.06H.62M0 -.06V.24" fill="#703115" stroke="#ffde78" strokeWidth=".16" />
                 ) : v instanceof Harbor && v.highlight(k) && k !== "D" ? (
                   <path d="M0 -.7L.65 0L0 .7L-.65 0Z" fill="#ffe071" stroke="#5e3010" strokeWidth=".13" />
-                ) : breakable(m) || (v instanceof Harbor && k === "C") ? (
+                ) : g.stars<3 && lights(g,v).includes(m) ? <StarPin/> : breakable(m) || (v instanceof Harbor && k === "C") ? (
                   <path
                     transform="scale(.72)"
                     d="M0 .48C-1 -.12 -.35 -.73 0 -.32C.35 -.73 1 -.12 0 .48Z"
@@ -1119,7 +1131,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
             level,
           ),
           lesson(
-            level===12||level===9?"efesios":level===8?"mateo":level>=6 ? "salmo" : level===5 ? "efesios" : params.get("verse") ?? (level === 2 ? "mateo" : level >= 3 ? "salmo" : null),
+            chapterVerse(level, params.get("verse")),
             session.saved?.lesson,
             level,
           ),
@@ -1358,6 +1370,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
         </div>
       ) : (
         <>
+          {(p==="portal"||g.paused||p==="win"||p==="lost")&&<TravelBook g={g} Mark={Icon}/>}
           {p === "portal" && (
             <><Guide g={g}/><div className="sw-intro">
               {resume.current && (
@@ -1461,7 +1474,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                 {g.river&&<span>{g.river.offer}</span>}{g.castle&&<span>{g.castle.offer}</span>}</strong>
                 <button className="sw-round" aria-label="no" onClick={()=>{g.ravine?.bargain(g,false);update()}}><Icon name="close"/></button>
                 <button className="sw-cta" disabled={g.ravine.coins<(g.dream?.price??visitors[g.ravine.trade.kind].cost)} aria-label="sí" onClick={()=>{g.ravine?.bargain(g,true);update()}}>
-                  <Icon name={g.dream?.gift??visitors[g.ravine.trade.kind].icon}/><span>{g.dream?.trade?.kind==="d"?"+7":g.dream?.price??visitors[g.ravine.trade.kind].cost}</span><i/><Icon name="check"/>
+                  <Icon name={g.dream?.gift??visitors[g.ravine.trade.kind].icon}/>{g.dream?.trade?.kind==="d"?<><span>+7</span><i/></>:(g.dream?.price??visitors[g.ravine.trade.kind].cost)===0?<span>Gratis</span>:<><span>{g.dream?.price??visitors[g.ravine.trade.kind].cost}</span><i/></>}<Icon name="check"/>
                 </button>
               </div>}
               {g.level===9&&g.battle&&<div className="sw-wounds">
@@ -1520,6 +1533,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               <div className="sw-top">
                 {p !== "door" && (
                   <div className="sw-health" aria-label={String(g.hp)}>
+                    {g.battle&&g.stars===3&&!g.spentLight&&<span className="sw-safestar" aria-label="Último corazón protegido"><Icon name="star"/></span>}
                     {g.pendant&&!g.fair?.trial&&<i className="sw-pendant"><Icon name="diamond"/></i>}
                     {Array.from({ length: g.skills.lives + Number(g.bonus) }, (_, i) => (
                       <img key={i} className={i < g.hp ? "" : "sw-empty"} src="/hero/art/e-heart.webp" />
@@ -1528,7 +1542,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                 )}
                 {g.dream?<Watch v={g.dream}/>:g.vault && (
                   <div className="sw-journey" aria-label={g.vault.count+"/"+g.vault.need}>
-                    {g.river?<span className="sw-faith">Fe {g.river.faith}/4</span>:g.vault.route?.ward?<span className="sw-pendant" aria-label="Protección"><Icon name="shield"/></span>:<Icon name="walk" />}
+                    {g.river?<span className="sw-faith">Fe {g.river.faith}/4{g.river.ward&&<Icon name="shield"/>}</span>:g.vault.route?.ward||g.ravine?.ward?<span className="sw-pendant" aria-label="Protección"><Icon name="shield"/></span>:<Icon name="walk" />}
                     {Array.from({length:g.vault.need},(_,i)=><b key={i} data-done={i<g.vault!.count||undefined}/>)}
                   </div>
                 )}
@@ -1577,7 +1591,9 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               {g.feedback?.kind==="loss"&&!modal && <div aria-hidden="true" className="sw-hurt" />}
               {g.feedback && !modal && (
                 <div aria-hidden="true" key={g.feedback.id} className={"sw-pop sw-pop-" + g.feedback.kind}>
-                  {g.level===6&&g.feedback.kind==="heart"&&g.text===story.reinforce?<><Icon name="plume"/> + <Icon name="shield"/></>:g.feedback.kind==="loss"?<><img src="/hero/art/e-heart.webp" alt=""/>−1</>:g.feedback.kind === "heart" ? (
+                  {g.feedback.kind==="pearl"?<><Icon name="diamond"/>+3<Icon name="shield"/></>:g.feedback.kind==="rescue"?<><Icon name="star"/><Icon name="shield"/><Icon name="heart"/></>:
+                   g.feedback.kind==="star"?<>{!!g.feedback.amount&&<img src="/hero/art/e-heart.webp" alt=""/>}<Icon name="star"/>{g.stars}/3{g.stars===3&&<Icon name="shield"/>}</>:
+                   g.level===6&&g.feedback.kind==="heart"&&g.text===story.reinforce?<><Icon name="plume"/> + <Icon name="shield"/></>:g.feedback.kind==="loss"?<><img src="/hero/art/e-heart.webp" alt=""/>−1</>:g.feedback.kind === "heart" ? (
                     <>
                       <img src="/hero/art/e-heart.webp" alt="" />
                       {g.feedback.amount ? "+1" : <Icon name="check" />}
@@ -1746,7 +1762,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                             (g.vault.close && (!breakable(g.vault.close) || prompt === "blade"))) &&
                           prompt !== "shield" &&
                           prompt !== "jump") ||
-                        (p === "fight" && prompt === "blade")
+                        (p === "fight" && prompt === "blade" && !g.crossedWings)
                           ? "sw-hot"
                           : "")
                       }
@@ -1758,6 +1774,10 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                       }}
                     >
                       <Icon name={actionIcon} />
+                      {(g.vault?.foe||p==="fight")&&<svg className="sw-window" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle id="sw-opening" cx="50" cy="50" r="46" pathLength="100" strokeDasharray="100" strokeDashoffset="100"/>
+                      </svg>}
+                      {g.crossedWings&&<span className="sw-crossed"><Icon name="close"/></span>}
                     </button>
                   )}
                   {(p === "fight" || p === "trail" || p === "vault") && (
@@ -1914,7 +1934,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
             <section className={"sw-result " + (g.paused ? "sw-paused" : p==="win"?"sw-won":"")}>
               {p==="win"&&<div className="sw-celebration" aria-hidden="true">
                 {Array.from({length:24},(_,i)=><i key={i} style={{left:(i*37%99)+"%",animationDelay:(i%8)*.11+"s"}}/>)}
-                <div className="sw-medal"><Icon name={(["shield","bell","mountain","clock","blade","mill","star","diamond","flame","key","bell","crown"] as const)[g.level-1]}/><b>{["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][g.level-1]}</b></div>
+                <div className="sw-medal"><Icon name={emblems[g.level-1]}/><b>{["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][g.level-1]}</b></div>
               </div>}
               {g.paused && g.foundScroll && p === "fight" ? (
                 <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse)}>
@@ -1951,7 +1971,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                     onClick={() =>
                       urlPick({
                         level: String(g.level + 1),
-                        verse: g.level===8?"efesios":g.level===7?"mateo":g.level === 4 ? "efesios" : g.level === 1 ? "mateo" : "salmo",
+                        verse: chapterVerse(g.level + 1, null)!,
                       })
                     }
                   >

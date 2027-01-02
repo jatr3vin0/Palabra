@@ -319,6 +319,11 @@ export function riverView(
   }
   const glint = glow(soft, 0xffab42, 2.6, 1.25, 0.95);
   wild.add(glint);
+  const pearlLight=glow(soft,0xffd483,3.2,2.4,.94);
+  const waterPearl=new T.Mesh(new T.OctahedronGeometry(.44,1), new T.MeshStandardMaterial({
+    color:0xfff4dc,emissive:0x67bef0,roughness:.22,metalness:.25
+  }));
+  wild.add(pearlLight,waterPearl);
   const crest = new T.Mesh(
     new T.PlaneGeometry(15, 2, 30, 1),
     new T.MeshBasicMaterial({
@@ -418,9 +423,16 @@ export function riverView(
         glint.position.set(p.x, 0.22, p.z + 1.12);
         glint.visible = true;
       }
+      const spring=v.spring;
+      pearlLight.visible=waterPearl.visible=!!spring;
+      if(spring){
+        waterPearl.position.set(spring.x*tile,.79+.12*Math.sin(3*t),spring.z*tile);
+        waterPearl.rotation.y=t;
+        pearlLight.position.copy(waterPearl.position);
+      }
       const row = Math.round(v.z / tile),
         col = Math.round(v.x / tile),
-        cache = [tier, row, col, v.count].join("/");
+        cache = [tier, row, col, v.count, v.channels].join("/");
       if (cache === old) return;
       old = cache;
       beds.count = pylons.count = 0;

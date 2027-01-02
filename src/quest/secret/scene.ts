@@ -1,4 +1,5 @@
 import * as T from "three";
+import {lightTrail} from "./lightTrail";
 import {fieldView} from "./fieldView";
 import { watchSpeed } from "../speed";
 import { Game, boxX, boxZ } from "./game";
@@ -129,6 +130,7 @@ export function sceneFor(
     scroll = art.paper.scene;
   const gold = glow(soft, 0xffdc44, 2.8),
     blue = glow(soft, 0x278eff, 4);
+  const trailLights = lightTrail(scene);
   const foot = shade(1.68, 0.98),
     beast = shade(5, 3.44);
   const hilt = glow(soft, 0xffdf43, 2);
@@ -721,6 +723,8 @@ export function sceneFor(
     const p = g.phase,
       t = g.time;
     // Driven by simulation time so it freezes with a paused or hidden game.
+    const strikeRing = document.getElementById("sw-opening");
+    if (strikeRing) strikeRing.style.strokeDashoffset = String(100 - 100 * clamp(g.strikeWindow,0,1));
     const timer = document.getElementById("sw-timing");
     if (timer) {
       const v = g.vault;
@@ -735,6 +739,7 @@ export function sceneFor(
     }
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
+    trailLights(g, camera, pace.tier);
     props(g);
     if (world) world.sky.visible = !g.vault;
     scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
@@ -1075,6 +1080,7 @@ export function sceneFor(
       g.audio.stop();
       const resources = new Set<{ dispose: () => void }>();
       scene.traverse((o) => {
+        if (o instanceof T.InstancedMesh) resources.add(o);
         if (o instanceof T.SkinnedMesh) resources.add(o.skeleton);
         if (o instanceof T.Mesh || o instanceof T.Points || o instanceof T.Sprite) {
           resources.add(o.geometry);

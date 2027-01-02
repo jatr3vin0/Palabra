@@ -57,6 +57,26 @@ export const plans = [
 export type Point = { x: number; z: number };
 export type Mark = Point & { kind: string; done: boolean; index: number };
 export const breakable = (m?: Mark) => m?.kind === "H" || m?.kind === "V";
+// Extra discoveries never replace a heart or part of a mechanism. Use the
+// original positions, including broken jars, to keep the same trail on resume.
+const glints = new WeakMap<Vault, Mark[]>();
+export function lights(g: Game, room: Vault) {
+  const old = glints.get(room);
+  if (old) return old;
+  const supplies = room.marks.filter(m => breakable(m) && !g.castle?.isPart(m));
+  const distance = (m: Mark) => Math.hypot(m.x - room.start.x, m.z - room.start.z);
+  supplies.sort((a,b) => distance(a)-distance(b));
+  const n = Math.min(supplies.length, g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
+  const selected: Mark[] = [];
+  for (let i = 0; i < n; i++) {
+    // Start within sight, then reward going out of the way on both layouts.
+    const offset = i && room.flip ? .45 : 0;
+    selected.push(supplies[Math.floor((i+offset)*supplies.length/n)]);
+  }
+  glints.set(room, selected);
+  return selected;
+}
+
 // Cell, offset inside the cell, and shape. Keep the middle of each path
 // free. One is within sword reach at each entrance, others reward exploring.
 const supplies: [number, number, number, number, string][][] = [
@@ -331,7 +351,8 @@ export class Vault {
       // A broad melee arc leaves room for a thumb to drift. Turning away
       // deliberately should never hit an enemy behind the pilgrim.
       if (Math.abs(wrap(heading(this, foe) - this.yaw)) > 1.2) return;
-      if (this.armored) {
+      const answered = this.riposte && (this.blocked > 0 || (g.move === "slash" && g.returningTo === foe));
+      if (this.armored && !answered) {
         g.signal("armor");
         g.audio.fx("metal", 0.73);
         g.burst = { x: foe.x, y: 1.15, z: foe.z, color: 0x58daff, wood: false };
@@ -339,7 +360,7 @@ export class Vault {
         if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
-      const damage = Math.min(this.life, g.ravine?.kindled?3:this.blocked > 0 && this.riposte ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
+      const damage = Math.min(this.life, g.ravine?.kindled?3:answered ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
       this.riposte = false;
       this.life -= damage;
       g.castle?.afterBlow(g, damage);
@@ -384,8 +405,13 @@ export class Vault {
       g.freeze = 0.062;
       g.shake = 0.15;
       if (!g.castle?.isPart(item)) {
-        g.heal();
-        g.cue(L.nice);
+        const healed = g.heal();
+        if (g.stars < 3 && lights(g,this).includes(item)) {
+          g.stars++;
+          g.burst.color = 0xffd452;
+          g.signal("star", Number(healed));
+          g.audio.fx("sparkle", .84, g.stars * 2);
+        } else if (healed) g.cue(L.nice);
       }
       this.cooldown = 0.67;
       return;
@@ -493,7 +519,8 @@ export class Vault {
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
-      if (g.consumeGuard() || g.ravine?.absorb() || ((m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump") || this.route?.absorb()) {
+      const leapt = (m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump";
+      if (g.consumeGuard() || leapt || g.ravine?.absorb() || this.route?.absorb()) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");

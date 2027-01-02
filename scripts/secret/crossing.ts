@@ -3696,3 +3696,171 @@ check(measureLast(12,8,false).hp===100,"12 ignoring every warning cannot mash pa
  const art=readFileSync("src/quest/secret/ravineView.ts","utf8");
  check(art.includes("reachHand(")&&art.includes('npc.index===-1'),"12 rescue pose extends a real hand only during the crossing");
 }
+
+import { previewBookmark } from "../../src/quest/secret/bookmark";
+{
+ const store=new Map<string,string>();
+ Object.assign(globalThis,{localStorage:{getItem:(k:string)=>store.get(k)??null,setItem:(k:string,x:string)=>store.set(k,x),removeItem:(k:string)=>store.delete(k)}});
+ const chapter=(verse:string,hero="girl",gear=3)=>previewBookmark(new URLSearchParams("level=12&gear="+gear+verse),hero);
+ const p={...planAdventure(pool(),()=>newCard(),"salmo",12),audio:pack.audio};
+ const g=new Game(p,{hero:"girl",gear:()=>3});
+ g.phase="door";g.tries=0;
+ const end=chapter("&verse=salmo").attach(g);
+ g.checkpoint!();
+ check(!!chapter("&verse=efesios").saved&&!!chapter("").saved,"the twelfth door reached from XI is still there through both direct links");
+ check(!chapter("","boy").saved&&!chapter("", "girl",0).saved,"campaign saves never leak across hero or equipment");
+ end();
+}
+
+{
+ const css=readFileSync("src/quest/secret/Crossing.css","utf8");
+ check(/\.sw \.sw-terms strong span\s*\{[^}]*white-space:\s*normal/.test(css),"all long trader replies wrap on a narrow phone, including the river");
+ for(const level of [9,10,11,12]){
+   const p={...planAdventure(pool(),()=>newCard(),null,level),audio:pack.audio};
+   const g=new Game(p,{hero:"girl",gear:()=>0});
+   g.phase="pull";g.age=1.55;g.tick(.04);
+   const v=g.ravine!,foe=v.marks.find(m=>"XMB".includes(m.kind))!;
+   v.foe=foe;foe.x=v.x;foe.z=v.z-1.9;v.max=v.life=4;v.enemyTime=2.16;v.ward=true;
+   const hp=g.hp;g.evade("up");
+   for(let n=0;n<4;n++)g.tick(.04);
+   check(v.hit&&g.hp===hp&&v.ward&&v.riposte,"a clean leap earns the counter without spending protection "+level);
+ }
+}
+
+{
+ const {River}=await import("../../src/quest/secret/river");
+ const p={...planAdventure(pool(),()=>newCard(),null,12),audio:pack.audio};
+ const g=new Game(p,{hero:"boy",gear:()=>7});
+ const v=new River(false,p);
+ g.phase="vault";g.vault=v;g.round=1;g.startRoute();
+ v.trade=v.marks.find(m=>m.kind==="c");
+ v.bargain(g,true);
+ check(v.ward&&g.blessing,"Caridad's shield protects against the current she mentions and the later boss");
+ v.ward=true;v.surge=.02;
+ g.tick(.04);
+ check(!v.ward&&g.feedback?.kind==="block","a wave actually spends an automatic river shield");
+ const journal=readFileSync("src/quest/secret/TravelBook.css","utf8");
+ check(!journal.includes(".sw-recall ") && !journal.includes(".sw-recall{"),"journal words stay dark on parchment and never inherit the turquoise glass puzzle caption");
+}
+
+for (const dt of [1/60,.064]){
+ const a=fight();
+ a.attack="fire";a.beat=2;a.warn=1.5;a.counter=.08;
+ const hp=a.dragon;
+ a.strike();for(let t=0;t<.32;t+=dt)a.tick(dt);
+ check(a.dragon<hp&&a.counter===0,"an on-time counter lands despite the swing animation at "+dt);
+ const {g,v}=ambush("G");
+ v.blocked=.08;v.hit=v.riposte=true;v.life=2;
+ g.strike();for(let t=0;t<.32;t+=dt)g.tick(dt);
+ check(v.life===0,"counter started while the enemy is open still beats its armor at "+dt);
+}
+
+import { lights as trailLights } from "../../src/quest/secret/vault";
+import { remember, readJournal, recordJourney } from "../../src/quest/secret/journey";
+import { chapterVerse } from "../../src/quest/secret/scripture";
+for (let level=1;level<=12;level++){
+  const p={...planAdventure(pool(),()=>newCard(),chapterVerse(level,null),level),audio:pack.audio};
+  const fresh=()=>new Game(p,{hero:"girl",gear:()=>0});
+  const g=fresh();
+  g.phase="pull";g.age=1.55;g.tick(.03);
+  const rooms=level===1?[1,2,3].map(n=>new Vault(n)): [g.vault!];
+  const sources=rooms.flatMap(v=>trailLights(g,v));
+  check(sources.length>=3&&sources.every(m=>"HV".includes(m.kind)&&!g.castle?.isPart(m)),
+    level+" optional lights never cost a puzzle part");
+  g.vault=undefined;g.phase="fight";g.z=-3.8;g.bz=-8;g.hp=1;g.stars=3;g.attack="fire";g.beat=1.49;g.warn=1.5;g.duration=3;g.aimX=g.x;g.aimZ=g.z;
+  g.tick(.03);
+  const copy=fresh();reopen(bookmark(g),level)?.resume(copy);
+  const spent=g.spentLight&&g.hp===1&&copy.spentLight&&copy.stars===3;
+  copy.beat=1.49;copy.tick(.03);
+  check(spent&&copy.hp===0&&copy.phase==="wake",level+" three lights protect the last heart just once, including after a reload");
+  const old=JSON.parse(bookmark(g)!);
+  delete old.stars;delete old.spentLight;delete old.review;
+  check(!!reopen(JSON.stringify(old),level),level+" original chapter saves still load without journal fields");
+  const door=fresh();door.phase="door";
+  const target=door.clue.word.id;
+  door.choose(door.options.findIndex(w=>w.id!==target));
+  const review=remember(door,readJournal("empty")[0]);
+  check(door.tries===-1&&bookmark(door)===null&&!review.clean&&!review.won&&review.words[0]===target,level+" a wrong answer without a helmet starts review, never awards a medal or restores a try");
+}
+{
+  const p={...planAdventure(pool(),()=>newCard(),null,1),audio:pack.audio};
+  const g=new Game(p,{hero:"boy",gear:()=>7});
+  g.phase="vault";g.round=1;
+  for (let i=1;i<=2;i++){
+    const v=new Vault(i);g.vault=v;
+    for (const m of trailLights(g,v)) {
+      v.cooldown=0;v.picked=m;v.x=m.x;v.z=m.z;
+      v.act(g);
+    }
+  }
+  check(g.stars===3&&g.bonus===2,"a full heart bar still lets the explorer gather lights, capped at three");
+  g.vault=undefined;g.phase="win";
+  recordJourney(g,"album-a");
+  g.phase="lost";g.tries=-1;g.stars=0;recordJourney(g,"album-a");
+  const a=readJournal("album-a")[0];
+  check(a.stars===3&&a.won&&a.clean&&!readJournal("album-b")[0].won,"the best chapter stays earned after a loss and is separate for each player");
+}
+{
+ const {River}=await import("../../src/quest/secret/river");
+ const {bank,inlets}=await import("../../src/quest/secret/riverPlan");
+ const p={...planAdventure(pool(),()=>newCard(),"efesios",12),audio:pack.audio};
+ for (const flip of [false,true]) for (const n of inlets) {
+   const g=new Game(p,{hero:"girl",gear:()=>7});
+   const v=new River(flip,p);
+   g.vault=v;g.phase="vault";g.round=1;g.startRoute();
+   v.count=n;v.z=(bank(n)-1)*tile;v.lastWord=v.stages[n-1].word.es;
+   v.rescued=n>13?2:n>6?1:0;
+   v.route!.done=v.route!.sites.filter(([stage])=>stage<n).length;
+   for(const m of v.marks)if(m.kind==="A")m.done=v.area(m)<n;
+   const closed=!v.spring;
+   v.charged=true;v.invoke(g);
+   const spring=v.spring!;
+   const x=spring.x*tile,z=spring.z*tile;
+   const route=v.travel({x,z});
+   v.x=x;v.z=z;v.target=[];
+   const copy=new Game(p,g.outfit);
+   reopen(bookmark(g),12)?.resume(copy);
+   const restored=copy.river;
+   const here=restored?.spring;
+   const coins=restored?.coins??0;
+   copy.tick(.04);copy.tick(.04);
+   check(closed&&route&&!!here&&!!restored&&!restored.spring&&restored.coins===coins+3&&restored.ward&&restored.faith===4&&restored.count===n,
+      "a learned word opens one real channel, resume inside, one pearl, no lock bypass "+n+"/"+flip);
+ }
+}
+
+{
+ const p={...planAdventure(pool(),()=>newCard(),"efesios",12),audio:pack.audio};
+ const fresh=()=>new Game(p,{hero:"boy",gear:()=>3});
+ const old=fresh();old.phase="door";old.tries=1;
+ const params=new URLSearchParams("level=12&gear=3");
+ const legacy="secret-v12::boy:3:salmo";
+ localStorage.setItem(legacy,bookmark(old)!);
+ const canonical=previewBookmark(params,"boy"), restored=fresh();
+ canonical.saved?.resume(restored);
+ const detach=canonical.attach(restored);
+ restored.checkpoint!();
+ check(restored.phase==="door"&&restored.tries===1&&!localStorage.getItem(legacy)&&!!previewBookmark(params,"boy").saved,
+   "legacy XI to XII save is read, migrated and retired only on successful checkpoint");
+ restored.tries=0;
+ restored.choose(restored.options.findIndex(w=>w.id!==restored.clue.word.id));
+ check(restored.tries<0&&!previewBookmark(params,"boy").saved&&!previewBookmark(new URLSearchParams("level=12&gear=3&verse=salmo"),"boy").saved,
+   "neither river URL can resurrect a loss during feedback");
+ detach();
+}
+
+{
+  const css=readFileSync("src/quest/secret/Crossing.css","utf8");
+  check(/\.sw \.sw-faith\{[^}]*display:inline-flex/.test(css)&&
+    /\.sw\[data-phase=vault\] \.sw-journey \.sw-faith svg\{[^}]*display:block/.test(css),
+    "the river shield stays visible and beside faith in both phone orientations");
+}
+
+for (const dt of [1/60,.064]) {
+  const g=fight(),hp=g.dragon;
+  g.duration=.08;g.pattern=["fire","rest"];
+  const lit=g.strikeWindow>0;
+  g.strike();
+  for(let t=0;t<.32;t+=dt)g.tick(dt);
+  check(lit&&g.dragon<hp&&g.attack==="fire","the lit last instant of a rest accepts the actual button press at "+dt);
+}

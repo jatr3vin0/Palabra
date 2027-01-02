@@ -131,3 +131,7 @@ At an echo, watch the lights with sound muted, then listen with sound on. Check 
 ### H05 · Level 12, El Río de la Muerte
 
 Start with the staff at 375 × 548 and a sword at 667 × 335. Look for the city touching the far shore, moving reflections on the water and an unobstructed face and outstretched hand at each rescue. Tap the shield on the blue crest. Ignore the next wave and check the water rises. Look for the gold reflection under the unlit lamp. Walk into a cove, break its wall and bring back the light. Pause, rotate, close and resume with a puzzle piece, during the rescue and on a door error. Check Ephesians 6:16 in RVR1960, voice and print. Wait for Apollyon's third phase, turn back a wave, give the final blow and see the city through the opened gate. Check the crown and replay button on the smallest screen. Repeat on an actual warm iPhone 7 with the FPS switch on.
+
+### H05 · Mi viaje across all twelve chapters
+
+Try 320 × 454, 375 × 548 and 667 × 335, then rotate with the book open. Read a long chapter name and all three words after a door loss. Listen to the first word, interrupt it and close the book. It must stay quiet when play resumes. Compare two players. Collect the third star while healthy, then lose the last heart twice in the arena. Check one rescue, one wake and no free answers. Block and strike late while the turquoise rim is still visible. At the river, check Esperanza's whole offer, accept and decline a trade, use a word to reach a pearl and continue from inside the reeds. Check on a warm iPhone 7.

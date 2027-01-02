@@ -72,6 +72,10 @@ export const boxZ = camps,
   boxX = [-1.69, 0, 1.69];
 const ease = (x: number) => x * x * (3 - 2 * x);
 export class Game {
+  journalOpen = false;
+  reviewWords: string[] = [];
+  stars = 0;
+  spentLight = false;
   phase: Phase = "portal";
   paused = false;
   lostContext = false;
@@ -276,10 +280,24 @@ export class Game {
   earnedOpening = false;
   private steered = false;
   private openingHits = 0;
+  // Latch a counter at the start of this swing. Collision, range and aim
+  // are still checked at contact. A later swing cannot inherit the window.
+  private counterSwing = false;
+  returningTo?: Vault["foe"];
+  get crossedWings() {
+    return this.level === 12 && this.phase === "fight" && this.attack === "rest" && this.openingHits >= 2;
+  }
+  get strikeWindow() {
+    const v = this.vault;
+    if (v?.foe && v.blocked > 0 && v.riposte) return v.blocked/2.14;
+    if (this.phase !== "fight" || this.vision || this.crossedWings) return 0;
+    if (this.counter > 0) return this.counter / 1.6;
+    return this.attack === "rest" && this.duration ? Math.max(0,1 - this.beat / this.duration) : 0;
+  }
   private strikeCanHit = false;
   private strikeTarget = false;
   feedback?: {
-    kind: "block" | "hit" | "armor" | "heart" | "loss";
+    kind: "block" | "hit" | "armor" | "heart" | "loss" | "star" | "pearl" | "rescue";
     amount: number;
     at: number;
     id: number;
@@ -744,6 +762,9 @@ export class Game {
       return;
     }
     this.strikeCanHit = false;
+    this.counterSwing = this.phase === "fight" && this.counter > 0;
+    const v=this.vault;
+    this.returningTo = v && v.blocked>0 && v.riposte ? v.foe : undefined;
     this.strikeTarget = false;
     if (this.phase === "hunt") {
       const close = boxX
@@ -775,7 +796,7 @@ export class Game {
       const d = Math.hypot(this.x - this.bx, this.z - this.bz);
       // Input moves the blade now. A short step closes the last gap during
       // the wind-up. A distant strike still swings but cannot hit through air.
-      this.strikeCanHit = this.attack === "rest" || this.counter > 0 || this.phase === "finish";
+      this.strikeCanHit = (this.attack === "rest" && !this.crossedWings) || this.counterSwing || this.phase === "finish";
       if (this.phase === "finish" && d > 4.6) {
         this.x = this.bx;
         this.z = this.bz + 4.4;
@@ -835,17 +856,17 @@ export class Game {
       if (Math.hypot(this.x - this.bx, this.z - this.bz) > 4.54) return;
       // Two clean swings are safe. A third against crossed wings starts a
       // fully telegraphed counter instead of taking an unannounced heart.
-      if(this.level===12 && this.attack==="rest" && this.openingHits>=2){
+      if(this.crossedWings){
         this.signal("armor");this.audio.fx("block");
         this.prepare(true);return;
       }
-      const open = this.counter > 0 || (this.strikeCanHit && this.attack === "rest");
+      const open = this.strikeCanHit || this.counter > 0;
       this.impact(this.bx, this.bz + 1.22, open ? 0xffc557 : 0x6cdfff, false, 1.69);
       this.audio.fx(open ? "thud" : "block", 1, -3);
       if (!open) this.signal("armor");
       if (open) {
         this.recoil = 0.31;
-        const riposte = this.counter > 0;
+        const riposte = this.counterSwing || this.counter > 0;
         this.counter = 0;
         const damage = Math.min(
           this.dragon,
@@ -862,10 +883,14 @@ export class Game {
         this.bz -= 0.13;
         this.changed++;
         // The wyvern beats its wings and retreats after a three-hit combo.
-        if (!riposte && ++this.openingHits === 3 && this.dragon > 0) {
+        if (!riposte && this.attack === "rest" && ++this.openingHits === 3 && this.dragon > 0) {
           this.beat = this.duration - 0.32;
           this.bz -= 0.74;
           this.audio.fx("flap", 0.86, -3);
+        }
+        if (this.crossedWings && this.dragon > 0) {
+          this.audio.fx("metal",.55,-2);
+          this.cue("");
         }
         if (this.dragon === 0) {
           this.next("stagger");
@@ -910,7 +935,10 @@ export class Game {
     // Record even the answers that the helmet forgives, before any feedback.
     grade(word, !this.wrong);
     if (this.wrong) {
-      if (door) this.tries--;
+      if (door) {
+        this.tries--;
+        this.reviewWords = [word.id, ...this.reviewWords.filter(id => id !== word.id)].slice(0,3);
+      }
       this.checkpoint?.();
       this.audio.fx("wrong", 0.8);
       this.cue(word.es);
@@ -1184,6 +1212,17 @@ export class Game {
       this.signal("block");
       return;
     }
+    // The three lights protect only the last heart. This is neither a
+    // parry nor an attack opportunity. Fiel, dodges and blocks go first.
+    if (this.hp === 1 && this.stars === 3 && !this.spentLight) {
+      this.spentLight = true;
+      this.parry = .35;
+      this.audio.fx("sparkle",1,4);
+      this.impact(this.x, this.z-.7, 0xffdb66);
+      this.signal("rescue");
+      this.checkpoint?.();
+      return;
+    }
     if(this.level===9){
       this.wounds|=this.attack==="tail"||this.attack==="bomb"?4:this.attack==="arrows"||this.attack==="bite"?1:2;
       this.cue(this.wounds&4&&(this.attack==="tail"||this.attack==="bomb")?N.foot:this.attack==="arrows"||this.attack==="bite"?N.head:N.hand);
@@ -1249,7 +1288,7 @@ export class Game {
       const d = Math.hypot(this.bx - this.x, this.bz - this.z);
       // Keep a promised opening reachable after a lateral roll, including
       // at 16 fps. Move only during windup and never assist a blind swing.
-      const speed = this.strikeCanHit && (this.counter>0||this.attack==="rest") ?
+      const speed = this.strikeCanHit ?
         Math.max(10,(d-3.6)/Math.max(.025,this.motion-this.span*.61)):10;
       const step = Math.min(dt * speed, Math.max(0, d - 3.55)) / Math.max(1, d);
       this.x += (this.bx - this.x) * step;

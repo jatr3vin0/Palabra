@@ -18,7 +18,8 @@ import {Fair,shops,total,moveHint} from "./fair";
 import { Hollow } from "./hollow";
 import { Harbor, itinerary, valleyRoutes } from "./port";
 import { galleryPictures, locks, withBlank, type Lesson } from "./lesson";
-import { scrolls } from "./scripture";
+import { chapterVerse, scrolls } from "./scripture";
+import { journalKey, recordJourney, starCount, validWords } from "./journey";
 import { Vault } from "./vault";
 
 const player = [
@@ -110,6 +111,7 @@ function snapshot(g: Game) {
       notes: g.harbor.notes,
       sequence: g.harbor.sequence,
     },
+    stars:g.stars,spentLight:g.spentLight,review:g.reviewWords,
     state: fields(g, player),
     gems: [...g.gems],
     pattern: g.pattern,
@@ -306,6 +308,8 @@ export function reopen(raw: string | null, chapter = 1) {
          v.bought("O")!==v.hasKey||v.pending?.done))return;
       if(chapter>=6 && v instanceof Harbor && b.feathers!==v.feathers)return;
       if(chapter>=4 && v instanceof Harbor && b.chimes!==v.chimes)return;
+      // The player may have closed the app inside a channel they opened.
+      if(v instanceof River&&(!b.route||!b.river||!v.recall(b.river)))return;
       if (!v.floor(d.x, d.z)) return;
       if (r.foe !== undefined) {
         v.foe = v.marks[r.foe];
@@ -336,7 +340,6 @@ export function reopen(raw: string | null, chapter = 1) {
         v.route=new FieldRoute(chapter,v);
         if(!v.route.restore(b.route))return;
       }
-      if(v instanceof River&&(!b.route||!b.river||!v.recall(b.river)))return;
       if(v instanceof Dream&&(!b.route||!b.dream||!v.recall(b.dream)))return;
       vault = v;
     }
@@ -344,6 +347,9 @@ export function reopen(raw: string | null, chapter = 1) {
       lesson,
       state: s,
       resume(g: Game) {
+        g.stars = starCount(b.stars);
+        g.spentLight = g.stars === 3 && b.spentLight === true;
+        g.reviewWords = validWords(b.review);
         g.wounds=chapter===9?b.wounds&7:0;g.promise=chapter===9&&b.promise===true;
         g.pendant=chapter===8&&b.pendant===true;
         g.feathers=chapter>=6?b.feathers:0;
@@ -381,24 +387,43 @@ export const chapterOf = (params: URLSearchParams) =>
   params.get("level")==="12"?12:params.get("level")==="11"?11:params.get("level")==="10"?10:params.get("level")==="9"?9:params.get("level")==="8"?8:params.get("level")==="7"?7:params.get("level")==="6"?6:params.get("level")==="5"?5:params.get("level")==="4"?4:params.get("level") === "3" ? 3 : params.get("level") === "2" ? 2 : 1;
 export function previewBookmark(params: URLSearchParams, hero: string) {
   const chapter = chapterOf(params);
-  const id = key(
-    ["secret-v" + chapter, kid() ?? "", hero, params.get("gear"), params.get("verse")].join(":"),
-  );
+  const prefix = key(["secret-v" + chapter, kid() ?? "", hero, params.get("gear"), ""].join(":"));
+  const verse = chapterVerse(chapter, params.get("verse"));
+  const id = prefix + (verse ?? "");
+  // Before the chapter links were unified, XI advanced to XII with "salmo"
+  // and links without a verse used a separate slot. Retire aliases only
+  // after a successful write so a full store cannot destroy a bookmark.
+  const aliases = ["", "salmo", "mateo", "efesios"]
+    .filter(v => chapterVerse(chapter, v || null) === verse && prefix + v !== id)
+    .map(v => prefix + v);
   let saved;
   try {
-    saved = reopen(localStorage.getItem(id), chapter);
+    for (const slot of [id, ...aliases]) {
+      saved = reopen(localStorage.getItem(slot), chapter);
+      if (saved) break;
+    }
   } catch {
     /* storage disabled */
   }
   return {
     saved,
     attach(g: Game) {
+      const journal = journalKey();
+      let recorded = false;
       const write = () => {
         if (g.phase === "portal") return;
         try {
           const raw = bookmark(g);
           if (raw) localStorage.setItem(id, raw);
           else localStorage.removeItem(id);
+          for (const alias of aliases) localStorage.removeItem(alias);
+          aliases.length = 0;
+          // Save the review even if the app closes during the last wrong
+          // answer or during the gate animation. Never re-open a lost door.
+          if (!recorded && (g.phase === "opening" || g.phase === "win" || g.tries < 0)) {
+            recordJourney(g,journal);
+            recorded = true;
+          }
         } catch {
           /* A full or private store must never freeze play. */
         }

@@ -23,7 +23,7 @@ import { camps } from "./path";
 import { isWoman, womanCut, womenUrl } from "./peregrinas";
 import { castUrl,castClips } from "./stories";
 import { narration, harborLines, promptUrl } from "./prompts";
-import { chooseScroll, scrolls } from "./scripture";
+import { chooseScroll, fixedVerse, scrolls } from "./scripture";
 
 export const locks = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27];
 export function mix<A>(items: A[]) {
@@ -137,7 +137,36 @@ export class Speech {
     const routes=fetch(routeUrl).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(b=>{this.routes=b;});
     await Promise.all([women,routes,cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
   }
+  private speechId = 0;
+  // Old door words are fetched only when tapped. A late clip must never
+  // speak over the next word, a resumed fight or a phone interruption.
+  async review(text: string) {
+    this.stop();
+    const request = this.speechId;
+    const ac = mixer();
+    if (!ac) return false;
+    try {
+      await ac.resume();
+      let buffer = this.clips.get(text);
+      if (!buffer) {
+        const path = clipAddress(text);
+        if (!path) return false;
+        const response = await fetch(path);
+        if (!response.ok) return false;
+        buffer = await ac.decodeAudioData(await response.arrayBuffer());
+      }
+      if (request !== this.speechId) return true;
+      if (S().muted) return false;
+      const source = ac.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ac.destination);
+      this.playing.push(source);
+      source.start();
+      return true;
+    } catch { return false; }
+  }
   stop() {
+    this.speechId++;
     for (const a of this.playing) a.stop();
     this.playing = [];
     this.until = 0;
@@ -296,8 +325,9 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   };
   // Keep the exact verse and recording. The planner chooses a word that
   // actually occurs in it. A new player's first crate teaches the answer.
+  const fixed = fixedVerse(level);
   const verses =
-    level===12||level===9?[scrolls.efesios]:level===8?[scrolls.mateo]:level>=6 ? [scrolls.salmo] : level===5 ? [scrolls.efesios] : previewVerse === "mateo" || previewVerse === "salmo"
+    fixed ? [scrolls[fixed]] : previewVerse === "mateo" || previewVerse === "salmo"
       ? [chooseScroll(previewVerse)]
       : [scrolls.mateo,scrolls.salmo];
   const matches = (w: Word) => verses.some((v) => v.blanks.includes(w.es));

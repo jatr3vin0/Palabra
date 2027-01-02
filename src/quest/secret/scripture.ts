@@ -40,3 +40,15 @@ export function chooseScroll(preview: string | null) {
   if (preview === "efesios" || preview === "mateo" || preview === "salmo") return scrolls[preview];
   return Math.random() < 0.68 ? scrolls.salmo : scrolls.mateo;
 }
+
+// Chapter links, lesson planning and resume must agree on the reading.
+// The first four chapters still allow the preview's choice of reading.
+export function fixedVerse(level: number): keyof typeof scrolls | null {
+  if (level < 5) return null;
+  if (level === 5 || level === 9 || level === 12) return "efesios";
+  return level === 8 ? "mateo" : "salmo";
+}
+
+export function chapterVerse(level: number, requested: string | null) {
+  return fixedVerse(level) ?? requested ?? (level === 2 ? "mateo" : level >= 3 ? "salmo" : null);
+}

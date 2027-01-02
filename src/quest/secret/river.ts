@@ -1,7 +1,7 @@
 import { Ravine, host, visitors } from "./ravine";
 import { tile, type Point } from "./vault";
 import {
-  bank,
+  bank, inletPlan, inlets,
   riverPlan,
   reaches,
   stride,
@@ -14,6 +14,21 @@ import type { Game } from "./game";
 import type { Lesson } from "./lesson";
 
 export class River extends Ravine {
+  channels = 0;
+  pearls = 0;
+  private readonly springs = inlets.map(n => inletPlan(n, this.flip));
+  private openChannel(i:number) {
+    for(const [x,z] of this.springs[i].cells){
+      const row=this.map[z];
+      if(row[x]==="#") this.map[z]=row.slice(0,x)+"."+row.slice(x+1);
+    }
+    this.channels |= 1 << i;
+  }
+  get spring() {
+    const i=inlets.indexOf(this.sector);
+    if (i<0 || !(this.channels & (1<<i)) || this.pearls & (1<<i)) return;
+    return this.springs[i];
+  }
   faith = 3;
   rescued = 0;
   rescue = 0;
@@ -80,6 +95,8 @@ export class River extends Ravine {
         : "Cristiana necesita tu mano.";
     if (this.scored)
       return "La luz dorada en el agua señala la lámpara que falta.";
+    if (this.spring) return "Se abrieron los juncos. Hay una perla entre las dos corrientes.";
+    if (this.charged && inlets.includes(this.count)) return "Tu palabra puede abrir un paso entre los juncos.";
     if (!this.sector)
       return "No hay puente. La fe hace que el río sea menos profundo.";
     if (this.sector === 7)
@@ -99,9 +116,11 @@ export class River extends Ravine {
           ? "Yo también tengo miedo. Si te hundes, dame la mano."
           : "Ya siento el fondo. Aquí puedes descansar.";
       case "c":
-        return "Guarda este escudo para cuando venga la corriente.";
+        return this.sector < 12
+          ? "Este escudo te protege de la corriente. También te servirá contra Apolión."
+          : "Ya casi llegas. Guarda un bloqueo más para Apolión.";
       default:
-        return "Tres monedas por agua y protección para el camino.";
+        return "Por tres monedas te cuido y marco los peligros y las caletas en tu mapa.";
     }
   }
   get goal() {
@@ -168,12 +187,24 @@ export class River extends Ravine {
     if (this.rescue) return;
     const filled = this.charged;
     super.invoke(g);
-    if (filled && !this.charged) this.restoreFaith(g);
+    if (filled && !this.charged) {
+      const i=inlets.indexOf(this.count);
+      if(i>=0) {
+        this.openChannel(i);
+        g.audio.fx("wave",.65,2);
+        g.audio.fx("bell",.67,3,.32);
+      }
+      this.restoreFaith(g);
+    }
   }
   bargain(g: Game, yes: boolean) {
     const m = this.trade;
     super.bargain(g, yes);
-    if (m?.done) this.restoreFaith(g);
+    if (!m?.done) return;
+    if (m.kind === "c") this.ward = true;
+    if (m.kind === "w") this.hintTime = 45;
+    if (m.kind === "e") this.faith = 4;
+    this.restoreFaith(g);
   }
   act(g: Game) {
     if (this.rescue) {
@@ -228,11 +259,12 @@ export class River extends Ravine {
       g.walk = false;
       if (!this.surge) {
         this.past = this.sector + 1;
-        if (g.consumeGuard() || this.absorb()) {
+        const defended = g.consumeGuard();
+        if (defended || this.absorb()) {
           g.audio.fx("block");
           g.signal("block");
           g.parry = 0.32;
-          this.ward = true;
+          this.ward = defended;
           g.cue(R.shield);
           this.cooldown = 1.78;
           this.restoreFaith(g);
@@ -282,6 +314,19 @@ export class River extends Ravine {
       this.ambush
     )
       return;
+    const spring=this.spring;
+    if(spring && Math.hypot(spring.x*tile-this.x,spring.z*tile-this.z)<2.8){
+      this.pearls|=1<<inlets.indexOf(this.sector);
+      this.coins+=3;
+      this.ward=true;
+      this.faith=4;
+      this.haste=18;
+      g.signal("pearl");
+      g.burst={x:this.x,y:.65,z:this.z,color:0x98ffff,wood:false};
+      g.audio.fx("coin");
+      g.audio.fx("sparkle",.85,4);
+      this.restoreFaith(g);
+    }
     const step = bank(this.sector) - this.z / tile;
     if (this.highWater && step > 0.35 && this.sector === this.count) {
       this.surge = 2.2;
@@ -317,6 +362,7 @@ export class River extends Ravine {
   }
   memory() {
     return {
+      channels:this.channels, pearls:this.pearls,
       faith: this.faith,
       rescued: this.rescued,
       rescue: this.rescue,
@@ -337,6 +383,14 @@ export class River extends Ravine {
       (this.count > 13 && a.rescued !== 2)
     )
       return false;
+    const channels = a.channels ?? 0, pearls=a.pearls ?? 0;
+    if (![channels,pearls].every(mask=>Number.isInteger(mask)&&mask>=0&&mask<=7) || (pearls & ~channels)) return false;
+    for(const [i,n] of inlets.entries()){
+      if(!(channels & (1<<i)))continue;
+      if(n>this.count)return false;
+      this.openChannel(i);
+    }
+    this.pearls=pearls;
     this.past = a.past;
     this.surge = a.surge ? 2.2 : 0;
     this.faith = a.faith;

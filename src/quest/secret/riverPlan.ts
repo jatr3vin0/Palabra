@@ -108,3 +108,19 @@ export function riverPlan() {
   rows[bank(reaches) + 1][12] = "D";
   return rows.map((r) => r.join(""));
 }
+
+// Optional side waters are cut into unused reeds. No gate, carried object,
+// enemy or old save index moves. The third inlet winds around a central islet.
+export const inlets = [2, 7, 14];
+export function inletPlan(n:number, flip:boolean) {
+  const side = (flip ? 1 : -1) * lean(n);
+  const width = n===2 ? 5 : n===7 ? 8 : 7;
+  const row=bank(n);
+  const cells:[number,number][]=[];
+  for(let d=2;d<=7;d++){
+    const reach = n===14 && (d===4 || d===5) ? width+2 : width;
+    const inner = d===2 || d===7 ? 3 : n===14 ? width : width-1;
+    for(let x=inner;x<=reach;x++)cells.push([12+side*x,row-d]);
+  }
+  return {cells,x:12+side*(width+(n===14?2:0)),z:row-4};
+}

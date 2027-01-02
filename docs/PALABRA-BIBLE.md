@@ -5,6 +5,10 @@
 
 ---
 
+### Secret World · campaign polish
+
+The [twelve-chapter preview](SECRET-WORLD.md#mi-viaje) has a player journal, door word replay, hidden stars, a one-use last-heart rescue and visible counter timing. Keep the journal on the current player and preview origin. A medal can never select a chapter or bypass the door. The last crossing has three word-powered side channels. The family map and production release are separate.
+
 ### Secret World · campaign finale
 
 The preview now runs through [the River of Death](SECRET-WORLD-LEVEL-12.md), including the two rescues, the final battle with Apollyon and the City. Enter via the eleventh medal or use `?secreto=1&level=12&verse=efesios&gear=7&hero=boy`. This preview uses 18 final words, the next step in the existing table. The family map, production integration and physical iPhone verification are separate.
