@@ -63,16 +63,14 @@ const board = new Set(
     " ",
   ),
 );
-const live = new Set(
-  "neon escuadron meteoros capsulas campanas modulo ciempies aviones rayo tunel defensor carrera carriles calle ladrillos vuelo escalada aventura".split(
-    " ",
-  ),
-);
+// These three games handle their own listening controls. Every new
+// registered game gets the shared controls automatically.
+const customListening = new Set(["simon", "invasores", "zona"]);
 // These wait for the first touch of a run only. Freezing again at every word would stop a moving target mid-swing.
 const flowing = new Set(["honda", "ladrillos", "flipper", "ahorcado", "adivina", "crucigrama", "frases"]);
 
 export function withListening(game: GameDef): GameDef {
-  if (!countdown.has(game.id) && !live.has(game.id) && !board.has(game.id)) return game;
+  if (customListening.has(game.id)) return game;
   return {
     ...game,
     make(c) {

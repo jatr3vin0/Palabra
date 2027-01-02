@@ -1,3 +1,4 @@
+import { Errands } from "./errands";
 import { Company } from "./company";
 import { lines } from "./directions";
 import { perks } from "../armor";
@@ -73,6 +74,7 @@ export const boxZ = camps,
   boxX = [-1.69, 0, 1.69];
 const ease = (x: number) => x * x * (3 - 2 * x);
 export class Game {
+  readonly errands: Errands;
   readonly company=new Company();
   journalOpen = false;
   reviewWords: string[] = [];
@@ -452,6 +454,7 @@ export class Game {
     readonly outfit: Outfit,
   ) {
     this.order = Array.from({ length: this.lockCount }, (_, i) => i);
+    this.errands = new Errands(pack.requests ?? []);
     this.skills = perks(undefined, outfit.gear);
     this.audio = pack.audio;
     this.hp = this.skills.lives;
@@ -459,7 +462,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
+    if(this.errands.open||this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -544,6 +547,7 @@ export class Game {
     this.changed++;
   }
   repeat() {
+    if(this.errands.open){this.errands.repeat(this);return}
     if(this.company.open){this.company.speak(this);return}
     if(this.dream?.scored&&!this.dream.trade&&!this.vault?.foe){this.dream.playAgain(this);return}
     if (!this.suspended && this.harbor?.device) {
@@ -1395,6 +1399,10 @@ export class Game {
     if (this.phase === "gate" && this.z < -10.52 && Math.abs(this.x) < 2.6) this.enterDoor();
   }
   tick(dt: number) {
+    if (this.errands.open) {
+      if(this.errands.listening&&!this.audio.busy){this.errands.listening=false;this.changed++}
+      return;
+    }
     if (this.company.open||this.vision||this.suspended||this.field?.open) return;
     const route=this.vault?.route;
     if(route?.pickup)route.pickup=Math.max(0,route.pickup-dt);

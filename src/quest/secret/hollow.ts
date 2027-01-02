@@ -434,7 +434,7 @@ export class Hollow extends Harbor {
         .sort((a, b) => distance(this, a) - distance(this, b))[0] ?? this.start;
     return { x: m.x, z: m.z, yaw: 0 };
   }
-  board(p: Lesson) {
+  board(p: Pick<Lesson,"tasks"|"rounds">) {
     const i = this.wing * 4 + (this.lights[this.wing] ?? 0);
     return i < 4 ? p.rounds[i] : p.tasks[i - 4];
   }

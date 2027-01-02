@@ -5,6 +5,10 @@
 
 ---
 
+### Shared vocabulary in every new game
+
+Keep the same player's review schedule across games, roads and the [twelve-chapter adventure](SECRET-WORLD.md#adaptive-vocabulary). Register new games through the shared game list and grading path. New chapters inherit courier jobs and route reviews from the shared planner. Only use a pictured word with its own verified recording. Confirm the registration, two-player isolation and a game miss returning in the adventure in the secret-crossing checks. This work lives on the preview branch.
+
 ### Secret World · shared adventure standard
 
 Use the [campaign checklist](SECRET-WORLD-STANDARD.md) for all twelve chapters. Keep the twenty moving creatures, optional visitors with trades, reusable word powers, carried puzzles, star sites and once-only ally counter. The preview includes new early patrols and travelers, plus the saved companion across each chapter. Check old marker indices before changing any map. The family release and real phone checks remain separate.

@@ -1,5 +1,6 @@
 // A bookmark for this one preview, separate from rewards and the live map.
 // Save word IDs, not definitions, URLs, audio buffers, input or render objects.
+import { restoreRequests } from "./errands";
 import { BY_ID } from "../words";
 import { clash } from "../clash";
 import { kid, key } from "../players";
@@ -111,6 +112,7 @@ function snapshot(g: Game) {
       notes: g.harbor.notes,
       sequence: g.harbor.sequence,
     },
+    requests:g.errands.deck.map(encode), errands:g.errands.save(),
     company:g.company.save(),
     stars:g.stars,spentLight:g.spentLight,review:g.reviewWords,
     state: fields(g, player),
@@ -202,6 +204,8 @@ export function reopen(raw: string | null, chapter = 1) {
       level: chapter,
       tasks,
       rounds: b.rounds.map(restoreBoard),
+      requests: restoreRequests(b.requests),
+      legacyRequests: b.requests===undefined,
       challenge: b.challenge ? restoreBoard(b.challenge) : undefined,
       scripture: withBlank(reading, q.word),
       solution: q.word,
@@ -258,7 +262,7 @@ export function reopen(raw: string | null, chapter = 1) {
           if(![itinerary,...valleyRoutes].includes(a.tour??itinerary))return;
           v.tour=a.tour??itinerary;
         }
-        if(v.carrying)v.carriedWord=v.cargo(lesson as Lesson).word.es;
+        if(v.carrying)v.carriedWord=v.cargo(lesson).word.es;
         v.device = a.device;
         v.notes = a.notes;
         v.sequence = a.sequence;
@@ -294,7 +298,7 @@ export function reopen(raw: string | null, chapter = 1) {
         if (v.device) {
           const b = v.device === "steps" || v.device==="cloud" ? steppingWord(lesson, v.sequence[v.notes]) : undefined;
           if(v instanceof Hollow&&v.device!=="visit"&&!v.circuit&&!v.blossom&&!v.echo){
-            const board=v.board(lesson as Lesson);
+            const board=v.board(lesson);
             if(a.hinted===board.choices.indexOf(board.word))v.hinted=a.hinted;
           }else if (a.hinted === (b ? b.choices.indexOf(b.word) : v.advice)) v.hinted = a.hinted;
         }
@@ -362,6 +366,7 @@ export function reopen(raw: string | null, chapter = 1) {
         g.feathers=chapter>=6?b.feathers:0;
         g.blessing=b.blessing===true;
         g.company.restore(g,b.company);
+        g.errands.restore(b.errands);
         g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
         if(chapter===12&&b.final)g.resumeFinal(b.final);

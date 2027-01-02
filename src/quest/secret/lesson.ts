@@ -1,9 +1,10 @@
 import { clipAddress, hasClip, primeVoice } from "~/lib/voice";
 import { clash } from "../clash";
-import { isOwn, picHere, preparePics } from "../pictos";
+import { picHere, preparePics } from "../pictos";
+import { pictured, pictureRequests, validRequest } from "../pictureRequests";
 import { learned, plan } from "../srs";
 import { crossing as line } from "../spoken";
-import { beginPractice, flushMastery, pool, rec, record, S } from "../store";
+import { beginPractice, flushMastery, lessonRoom, pool, rec, record, S } from "../store";
 import { mixer, preload, sound, warmSounds, type SoundName } from "../sound";
 import { BY_ID, SPELLED, type Word } from "../words";
 
@@ -85,6 +86,12 @@ const takes: SoundName[] = [
   "gong",
   "bell",
 ];
+// Some guide cues ("pergamino", "muy bien") have exactly the same
+// spelling as a lesson. Use the complete vocabulary recording when loaded.
+export function guideTake(text:string, hasWord:boolean, deep:boolean) {
+  if(!deep && hasWord && SPELLED.has(text))return;
+  return takesByText.get(deep && text===line.warning ? "!"+text : text);
+}
 export class Speech {
   private routes?: AudioBuffer;
   private women?: AudioBuffer;
@@ -138,6 +145,19 @@ export class Speech {
     await Promise.all([women,routes,cast,tasks, dub, ...Array.from({ length: 5 }, worker)]);
   }
   private speechId = 0;
+  async prepareRequest(text: string) {
+    if (this.clips.has(text)) return true;
+    const ac = mixer(), path = clipAddress(text);
+    if (!ac || !path) return false;
+    try {
+      const response = await fetch(path);
+      if (!response.ok) return false;
+      this.clips.set(text, await ac.decodeAudioData(await response.arrayBuffer()));
+      return true;
+    } catch {
+      return false;
+    }
+  }
   // Old door words are fetched only when tapped. A late clip must never
   // speak over the next word, a resumed fight or a phone interruption.
   async review(text: string) {
@@ -225,7 +245,7 @@ export class Speech {
       const monster = deep && !woman && !isWoman(actor);
       const route = routeClips.get(t), prompt = narration.get(t), cast=castClips.get(t);
       const cut =
-        woman ?? route ?? cast ?? prompt ?? (this.guide ? takesByText.get((deep && t === line.warning ? "!" : "") + t) : undefined);
+        woman ?? route ?? cast ?? prompt ?? (this.guide ? guideTake(t,this.clips.has(t),deep) : undefined);
       const b = woman ? this.women : route?this.routes:cast?this.cast:prompt ? this.instructions : cut ? this.guide : this.clips.get(t);
       if (!b) continue;
       const src = ac.createBufferSource();
@@ -257,17 +277,17 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure>, level = 1) {
+export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure> & {legacyRequests?: boolean}, level = 1) {
   primeVoice();
   warmSounds();
   preload(takes);
   const audio = new Speech();
   for (let i = 0; i < 150 && !hasClip(line.play); i++) await new Promise((r) => setTimeout(r, 100));
   beginPractice("secreto", false);
-  const { rounds, tasks, scripture, solution, pictures, challenge, glass } =
+  const { rounds, tasks, scripture, solution, pictures, challenge, glass, requests: planned } =
     saved ??
     planAdventure(
-      pool().filter((w) => isOwn(w.emoji) && hasClip(w.es) && w.es.length <= 21),
+      pool().filter((w) => pictured(w) && w.es.length <= 21),
       rec,
       previewVerse,
       level,
@@ -283,7 +303,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
         ...(level<8?[N.toll,N.thief,N.greed,N.mean]:[]),
         ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
         ...(level===12?[...Object.values(riverLines),...Object.values(N)]:[]),
-        ...(level!==10?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
+        ...(level!==10?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[fieldLines.box]),
         ...(level===8?Object.values(fairLines):level===10?[...Object.values(N),...Object.values(K)]:level===9?Object.values(N):[]),
         ...(level >= 3 ? Object.values(sunLines) : []),
         ...(level>=5?["sí","no","caja","botón","espejo","escudo","puente"]:[]),
@@ -300,13 +320,22 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     ),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");
-  return { level, audio, rounds, tasks, scripture, solution, pictures, challenge, glass };
+  // Optional cargo cannot strand the player if its sheet or audio is unavailable.
+  // Stage only this chapter's small draw, never the whole picture collection.
+  const requests = saved?.legacyRequests
+    ? pictureRequests({fits:w=>w!==solution && !targets.includes(w.es)}) : planned;
+  const extras = requests.flatMap(b => b.choices.map(w => w.emoji));
+  const ready = requests.every(b=>validRequest(b)) && (await Promise.all([
+    preparePics(extras).then(()=>extras.every(picHere)).catch(()=>false),
+    ...requests.map(b=>audio.prepareRequest(b.word.es)),
+  ])).every(Boolean);
+  return { level, audio, rounds, tasks, scripture, solution, pictures, challenge, glass, requests: ready ? requests : [] };
 }
 export type Lesson = Awaited<ReturnType<typeof lesson>>;
 
 // Draw once. Only real cards go into the engine. The live profile supplies
 // the active station and any words met earlier on other roads.
-export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null, level = 1) {
+export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null, level = 1, voiced = hasClip) {
   const bank = [...new Map(available.map((w) => [w.id, w])).values()];
   const known = (w: Word) => learned(cards(w.id));
   const passed = (w: Word) => cards(w.id).right > 0;
@@ -348,11 +377,21 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // Reserve the first crate for the scroll when it needs introducing.
   // Ask for portable things at the chests before drawing general vocabulary.
   const words: Word[] = known(solution) && !cards(solution.id).refresh ? [] : [solution];
-  const items: Word[] = [];
+  const requests = pictureRequests({ words:bank, cards, voiced, room:lessonRoom(), fits:w=>w!==solution });
+  const reserved = requests.map(b=>b.word);
+  // Three actual delivery / gate slots can carry due vocabulary from any
+  // game. Keep first meetings and refreshers at the modeled encounters.
+  const now = Date.now();
+  const reviews = bank.filter(w=>{
+    const c=cards(w.id);
+    return (c.right||c.wrong) && c.due<=now && !c.refresh && pictured(w,voiced);
+  });
+  const items = draw(reviews,deliveries,[...reserved,solution]);
   function fill(group: Word[], n: number, sources: Word[][]) {
     for (const source of sources) {
       while (group.length < n) {
-        const more = draw(source, n - group.length, [...words, ...items]);
+        let more = draw(source, n - group.length, [...words, ...items, ...reserved]);
+        if (!more.length) more = draw(source, n - group.length, [...words,...items]);
         if (!more.length) break;
         group.push(...more);
       }
@@ -391,9 +430,11 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   }
   const board = (word: Word, exam: boolean) => {
     const choices = [word];
-    const sources = exam ? [learnedWords, practice] : level>=9?[objects]:[familiar, practice, bank];
+    const painted = level>=9 && !exam && !objects.includes(word);
+    const sources = exam ? [learnedWords, practice] : painted ? [reviews,familiar,bank] : level>=9?[objects]:[familiar, practice, bank];
     for (const src of sources) {
       for (const w of mix(src)) {
+        if (painted && !pictured(w,voiced)) continue;
         if (choices.every((a) => a.id !== w.id && !clash(a, w))) choices.push(w);
         if (choices.length === 3) return { word, choices: mix(choices) };
       }
@@ -404,9 +445,12 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   if(level >= 5) errands.push(...words.slice(camps.length+deliveries));
   const tasks = errands.map((w) => board(w, false));
   if(level>=9) {
-    // The new road has fifteen active powers. Review these at the door
-    // when the player has fewer learned cards than locks.
-    for(const b of [...rounds.slice(0,4),...tasks]) if(!powers9.includes(b.word.es))throw Error("missing physical word");
+    // A whole gate uses figures or a matching set of painted medallions.
+    // Never give away the target with one odd-looking option.
+    for(const b of [...rounds.slice(0,4),...tasks]){
+      const physical = b.choices.every(w=>objects.includes(w));
+      if(!physical && !b.choices.every(w=>pictured(w,voiced)))throw Error("missing gate art");
+    }
   }
   const pictures = board(solution, true).choices;
   // When neither verse fits this profile, require a separate learned
@@ -415,7 +459,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
     ? undefined
     : (draw(learnedWords, 1, door)[0] ?? draw(learnedWords, 1)[0] ?? draw(practice, 1, [solution, ...door])[0]);
   const challenge = review ? board(review, true) : undefined;
-  return { level, rounds, tasks, scripture, solution, pictures, challenge, glass: galleryPictures(tasks) };
+  return { level, rounds, tasks, scripture, solution, pictures, challenge, requests, glass: galleryPictures(tasks) };
 }
 
 // The ray should recall the three delivered objects. A pair like fruta

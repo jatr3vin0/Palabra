@@ -12,6 +12,7 @@ import { tile, type Mark } from "./vault";
 import { riverView } from "./riverView";
 import { gardenView } from "./gardenView";
 import { castleWorld } from "./castleView";
+import { drawPic, picHere } from "../pictos";
 import { powers9 } from "./ravineLines";
 
 // Aim each joint in the coordinate space of its animated parent.
@@ -293,6 +294,32 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
   const roadbed = road(art),
     models = new Map<string, T.Mesh>();
   for (const k of new Set([...powers9, "unlit", ..."RJKHLVWZ"])) models.set(k, relic(k));
+  // Three reusable discs regardless of how many words are in the bank.
+  // All three change together, and only once per new gate.
+  function medallion(){
+    const image=document.createElement("canvas");
+    image.width=image.height=256;
+    const map=new T.CanvasTexture(image);
+    map.colorSpace=T.SRGBColorSpace;
+    const mesh=new T.Mesh(new T.CircleGeometry(.81,36),new T.MeshBasicMaterial({map,toneMapped:false}));
+    mesh.visible=false;
+    wild.add(mesh);
+    let last="";
+    return {mesh, show(key:string,x:number,y:number,z:number,c:T.PerspectiveCamera){
+      if(!picHere(key))return;
+      if(last!==key){
+        const ctx=image.getContext("2d")!;
+        ctx.fillStyle="#693d23"; ctx.fillRect(0,0,256,256);
+        for(const [r,fill] of [[125,"#ffdf86"],[118,"#af6325"],[114,"#fff4cc"]] as const){
+          ctx.fillStyle=fill;ctx.beginPath();ctx.arc(128,128,r,0,tau);ctx.fill();
+        }
+        drawPic(ctx,key,128,128,172);
+        map.needsUpdate=true;last=key;
+      }
+      mesh.position.set(x,y,z);mesh.quaternion.copy(c.quaternion);mesh.visible=true;
+    }};
+  }
+  const discs:ReturnType<typeof medallion>[]=[];
   const forest = tree(),
     keep = tower(),
     arch = body(),
@@ -697,7 +724,9 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
         p.shadow.position.set(npc.x, 0.027, npc.z);
         p.sign.position.set(npc.x, 2.26 + 0.104 * Math.sin(4 * t), npc.z);
       }
+      for (const d of discs) d.mesh.visible=false;
       if (v.count < v.need && !((river||garden)&&g.field) && !g.castle?.sealed && !g.castle?.listening && reach(v, v.gate) < 31) {
+        const painted=!v.puzzle && v.board.choices.some(w=>!powers9.includes(w.es));
         for (let i = 0; i < 3; i++) {
           const p = v.point(i),
             light = pads[i],
@@ -709,7 +738,8 @@ export function ravineView(scene: T.Scene, soft: T.Texture, g: Game, art: Art) {
             (v.pulse > 0 && i === v.lastTap && v.pulse < 0.55 ? v.pulse * 0.72 : 0);
           stamp(stands, p.x, 0, p.z);
           const scale = word === "la lámpara" || v.puzzle ? 1.34 : 0.94;
-          stamp(
+          if(painted) (discs[i]??=medallion()).show(v.board.choices[i].emoji,p.x,y,p.z,c);
+          else stamp(
             mesh,
             p.x,
             y,

@@ -387,6 +387,7 @@ export class Vault {
         g.consumeGuard();
         foe.done = true;
         g.company.defeat(g);
+        g.errands.find(g);
         if(g.hollow?.orchard&&this.marks.filter(m=>m.done&&mobile(m)).length%2===0)g.heal();
         this.foe = undefined;
         this.cooldown = 0.74;
@@ -407,6 +408,7 @@ export class Vault {
     }
     if (breakable(item)) {
       item.done = true;
+      g.errands.find(g);
       g.burst = {
         x: item.x,
         y: 0.73,

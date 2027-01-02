@@ -28,6 +28,7 @@ A 12-year-old and an adult should crave to play it, **on the phone they already 
 **Laws of Palabra:**
 
 - The learning engine chooses the words (`src/quest/store.ts`, `srs.ts`); every answer goes back with `record()`. Ignoring the Spanish never wins, nor does mashing buttons.
+- All future games and chapters share one learning history per player. Use the [adaptive vocabulary rule](SECRET-WORLD.md#adaptive-vocabulary) for rotating encounters. The verified narration and illustration must belong to the same word. A Spanish action must change something in play.
 - Use recorded Mexican Spanish. Keep the regular narrator for lessons and scripture. The owner wants young female voices for the women and girls. Bind the recording to the speaker, including replay. Keep speech above effects. Every instruction must be audible.
 - For families: thrilling, even spooky, but no blood, no corpses, no occult signs, no unclothed or sexual figures. Beaten monsters flee, turn to smoke or break into light. God and scripture with respect.
 - No phone emoji, no English words in pictures, no flat pictures standing in for bodies, no bodies built from spheres and boxes in code.

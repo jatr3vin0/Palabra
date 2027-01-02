@@ -348,3 +348,8 @@ B511	secret-visitor-clip	The fair styled the new visitor text as a square button
 B512	secret-castle-star	The active workshop changed optional stars on resume and let them share a required ingredient	secret-crossing H05	Compare every one of the sixteen room starts on both layouts
 B513	secret-rail-word	Using a word could hide the controls for the rail and wind puzzles	secret-crossing H05	Store the power until the controls clear
 B514	secret-early-patrol	The first three chapters hid approaching creatures until combat began	secret-crossing H05	Check the same patrol before contact and after victory
+B515	secret-word-slots	A missed game word could never be requested by a courier or appear on an unmodeled gate	secret-crossing H05	Try the same player's due word and a different profile in each chapter
+B516	listening-registration	A newly registered game skipped the shared listening controls	secret-crossing	An unknown future game saves a real miss and gets the same listening controls
+B517	secret-word-audio	A guide cue could replace a narrator word and a female courier could speak with the male guide's voice	secret-crossing H05	Check pergamino and muy bien after the courier speaks
+B518	secret-word-reserved	The oldest miss could occupy another job even after its ID had been reserved	secret-crossing	Reserve one target and check that only the other jobs can claim it
+B519	secret-correction	The drawing revealed after a miss carried a red cross beside the right answer	secret-crossing H05	Look for the hint lamp on the correction and a check only after delivery

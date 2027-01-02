@@ -7,6 +7,7 @@ import { story } from "./stories";
 import { lanternWords, townLines as T } from "./tower";
 import { course,vane } from "./hill";
 import { sunLines, wall } from "./canyon";
+import { ErrandButton, ErrandPanel } from "./ErrandPanel";
 import { CompanyHud } from "./CompanyHud";
 import { TravelBook, emblems } from "./TravelBook";
 import { chapterVerse } from "./scripture";
@@ -128,6 +129,15 @@ export function setup(
     if (g.journalOpen || e.metaKey || e.altKey || e.ctrlKey) return;
     const k = e.code;
     if (k === "Tab") return;
+    if(g.errands.open){
+      if(!e.repeat){
+        if(k==="Escape")g.errands.close(g);
+        if(k==="KeyH")g.errands.hint(g);
+        if(k==="KeyR")g.errands.repeat(g);
+        if(/^Digit[1-4]$/.test(k))g.errands.pick(g,Number(k.slice(-1))-1);
+      }
+      return;
+    }
     if(g.company.open&&!g.suspended){
       if(!e.repeat){
         if(k==="KeyY")g.company.deal(g);
@@ -1219,7 +1229,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       binding.current?.tap(space.x(e.clientX),space.y(e.clientY));
       return;
     }
-    if (!g || g.suspended || g.company.open || g.fair?.trial || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (!g || g.suspended || g.errands.open || g.company.open || g.fair?.trial || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -1252,7 +1262,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || g.suspended || g.company.open || g.seal || g.harbor?.device) return;
+    if (!a || !g || g.suspended || g.errands.open || g.company.open || g.seal || g.harbor?.device) return;
     const px = a.space.x(e.clientX),
       py = a.space.y(e.clientY);
     const x = px - a.x,
@@ -1362,6 +1372,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       data-rescue={g?.river?.rescue||undefined} data-surge={g?.surge||g?.river?.surge?true:undefined} data-level={g?.level} data-night={g?.ravine?.sector} data-wards={g?.ravine?.count}
       data-voices={g?.ravine?.atFire||undefined} data-torches={g?.ravine?.puzzle?g.ravine.lights:undefined} data-journey={g?.ravine?.target.length?true:undefined}
       data-pact={g?.ravine?.trade?.kind} data-cold={g?.ravine&&g.ravine.frost>0||undefined} data-trial={g?.fair?.trial?.step} data-pendant={g?.pendant||undefined} data-job={g?.fair?.active} data-sales={g?.fair?.count} data-aloft={g?.fair?.flight?true:undefined} data-stall={g?.fair?.working||undefined} data-gearbox={g?.fair?.mechanism||undefined}
+      data-errands={g?.errands.available(g)&&!mapOpen||undefined}
       data-fieldboard={g?.field?.open||undefined}
       data-phase={p}
       data-hearing={g?.listening || undefined}
@@ -1446,6 +1457,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
             />
           )}
           {p==="vault"&&g.level<=8&&!mapOpen&&<CompanyHud g={g} Mark={Icon} clear={cancelTouches}/>}
+          {g.errands.open&&!g.suspended&&<ErrandPanel g={g} Mark={Icon}/>}
           {g.field?.open&&!g.suspended&&<FieldBoard g={g} r={g.field}/>}
           {g.seal && (
             <SealPanel
@@ -1575,6 +1587,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                   <div className="sw-lord-name"><i/>{g.level===12?"Apolión · "+["","I","II","III"][g.tide]:g.level===11?"Caballero del Sueño":g.level===10?"Gigante Desesperación":g.level===8?"Gusano de arena":g.level===7?"Lobo del valle":g.level===6?"Quimera":"Apolión"}{g.level>=6&&g.feathers>0&&<span><Icon name={g.level>=8?"diamond":g.level===7?"flame":"plume"}/>{g.feathers}</span>}<i/></div>
                   <div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>
                 </div>:<div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>)}
+                {!mapOpen&&<ErrandButton g={g} Mark={Icon} clear={cancelTouches}/>}
                 <button
                   className="sw-round sw-pause"
                   aria-label={L.pause}

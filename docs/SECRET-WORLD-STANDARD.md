@@ -14,6 +14,7 @@ The Fair taught us that the price and the choice matter. The ravine gave a spoke
 10. Keep the scroll and final blow, the engine words, the increasing door, the loss rule and the stronger final Apolión. Use the Mexican Spanish recordings and the Reina-Valera 1960 readings.
 11. Protect saved progress across interruption and rotation, including the cost or result of a deal, a charged word, active fight and used help. Keep money local to the adventure.
 12. Check phone controls both ways. Reduce effects and distance under 30 FPS. Only the nearest extra traveler renders on the early roads. Hide that actor in combat and limit the distance to eight meters on slower tiers. Test on physical hardware before making a speed claim.
+13. Connect every route to the [shared player vocabulary](SECRET-WORLD.md#adaptive-vocabulary). Reserve distinct targets for courier jobs and main-path reviews. A picture must belong to the same entry as the full narrator recording. Give a correct action an effect in the world. Keep the job, choice order, result and unspent reward on resume. A hint or correction can earn a reward without earning mastery.
 
 ## What is on each road
 

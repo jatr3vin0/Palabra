@@ -892,7 +892,7 @@ export function sceneFor(
       if(item)g.fair.trial.choose(g,item);
       return;
     }
-    if (g.company.open || g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (g.errands.open || g.company.open || g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
       const traveler=g.level<8&&g.company.nearest(g,v,pace.tier>=2?8:14);

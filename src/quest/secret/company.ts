@@ -310,13 +310,13 @@ export class Company {
     this.ally = friends.includes(q.ally) ? q.ally : "";
     this.victories = safe(q.victories, 100);
     this.joined = q.joined === true;
+    this.ward = q.ward === true;
+    this.edge = safe(q.edge, 200);
     if (g.level >= 9) return;
     this.coins = safe(q.coins, 200);
     this.spent = safe(q.spent, 63);
     this.cleared = safe(q.cleared, 63) & this.spent;
-    this.ward = q.ward === true;
     this.trap = q.trap === true;
-    this.edge = safe(q.edge, 200);
     this.sight = q.sight >= 0 && q.sight <= 90 ? Number(q.sight) : 0;
     this.haste = q.haste >= 0 && q.haste <= 900 ? Number(q.haste) : 0;
     const cards = [...g.pack.tasks, ...g.pack.rounds.slice(0, 4)];

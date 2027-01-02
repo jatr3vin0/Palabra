@@ -465,7 +465,7 @@ export class Harbor extends Vault {
     if(this.pass&&this.stage===9&&this.extra)return p.tasks[6];
     return this.indexInPack < 4 ? p.rounds[this.indexInPack] : p.tasks[this.indexInPack - 4];
   }
-  cargo(p: Lesson) {
+  cargo(p: Pick<Lesson,"tasks">) {
     return p.tasks[Math.min(2, Math.floor(this.stage / 3)) * 2];
   }
   act(g: Game) {

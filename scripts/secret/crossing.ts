@@ -3554,6 +3554,8 @@ import {auditCampaign,testCampLayout,testCompany} from "./campaignTest";
 auditCampaign(pack.audio,check);
 testCampLayout(check);
 testCompany(pack.audio,check);
+import {auditRequests} from "./requestTest";
+auditRequests(pack.audio,check);
 // Drive the real monitor with exact frame gaps, including a short cluster
 // of expensive frames during a scene change. No real clocks or GPU needed.
 import { watchSpeed as monitorDisplay } from "../../src/quest/speed";
@@ -3868,3 +3870,7 @@ for (const dt of [1/60,.064]) {
   for(let t=0;t<.32;t+=dt)g.tick(dt);
   check(lit&&g.dragon<hp&&g.attack==="fire","the lit last instant of a rest accepts the actual button press at "+dt);
 }
+// A new app session needs its own storage and window-ownership markers.
+// This process has already replaced storage twice to simulate interruptions.
+import { execFileSync } from "node:child_process";
+execFileSync(process.execPath,["scripts/secret/requestRegistry.ts"],{stdio:"inherit"});
