@@ -452,7 +452,7 @@ export class Ravine extends Vault {
     fx(0xffdd78);
     g.audio.fx("gate", 1, -3);
     g.audio.fx("bell", 0.91, 3, 0.32);
-    g.cue(this.hasKey ? (g.level>=10?L.door:story.valley) : "");
+    g.cue(this.hasKey ? (g.level>=10||g.trip?L.door:story.valley) : "");
     g.checkpoint?.();
   }
   bargain(g: Game, yes: boolean) {

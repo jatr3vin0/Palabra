@@ -22,10 +22,10 @@ The market in Chapter 1 has a fixed street grid, a permanent roof walk, seven re
 
 ## Status
 
-The first work is the mechanical model for water, the barrel and the rope. It is separate from the playable city until there is a complete, reachable 3D route. The Chapter 1 delivery remains available independently.
+The first work is the mechanical model for water, the barrel and the rope. This section records the earlier isolated model. The marsh now opens at the end of Road 1. The Chapter 1 delivery remains available independently.
 
 ### First model check
 
 The registered `sloughTest.ts` checks the eleven actions against the shared vocabulary, pictures and narrator files. It verifies all six discovery orders and traverses all 2,720 distinct reachable puzzle states. From each one a player can still reach all three openings, rescue a traveler and open the causeway. The test repeats each transition after serializing its state. This is a model check. The renderer, player save integration, NPCs, sound, fights, roads and two play audits are still pending.
 
-The focused run with this model passed registry, types, 1,529 adventure checks and three city browser checks. Keep Road 1 at the landing until there is a real Chapter 2 to enter.
+The focused run with this model passed registry, types, 1,529 adventure checks and three city browser checks. The later [route build](IMMERSIVE-AUDIT.md) connects the walkable marsh to Road 1 and includes a return via Road 22.

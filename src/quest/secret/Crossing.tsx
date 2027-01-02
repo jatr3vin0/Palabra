@@ -11,8 +11,9 @@ import { ErrandButton, ErrandPanel } from "./ErrandPanel";
 import { CompanyHud } from "./CompanyHud";
 import { TravelBook, emblems } from "./TravelBook";
 import { chapterVerse } from "./scripture";
+import {counters,titles,sceneLevel,foes} from "./chapters";
 import {CityHud,Travel} from "./CityHud";
-import {beginRound, type Trip} from "../immersive";
+import {type Trip} from "../immersive";
 import { chapterOf, cityBookmark, previewBookmark } from "./bookmark";
 import { Game, boxX, boxZ } from "./game";
 import {Ravine,visitors,host,danger,run} from "./ravine";
@@ -1162,7 +1163,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
     void Promise.resolve()
       .then(async () => {
         if (!active) return;
-        const level = trip?1:chapterOf(params);
+        const level = trip?sceneLevel(trip):chapterOf(params);
         const boy = preview ? params.get("hero") : null,
           tier = preview ? params.get("gear") : null;
         const outfit: Outfit = {
@@ -1176,12 +1177,12 @@ function CrossingWorld({preview=false,trip}:Mode) {
             (p) => {
               if (active) report(p * 0.86);
             },
-            level,
+            level,trip?.chapter,
           ),
           lesson(
             chapterVerse(level, params.get("verse")),
             session.saved?.lesson,
-            level,!!trip,
+            level,!!trip&&!trip.flags.inner,trip,
           ),
         ]);
         if (!active) return;
@@ -1419,11 +1420,12 @@ function CrossingWorld({preview=false,trip}:Mode) {
         </div>
       ) : (
         <>
-          {g.canVent&&<button className="ci-interact" onClick={()=>{cancelTouches();g.vent();update()}}>↑ El viento</button>}
+          {g.canVent&&<button className="ci-interact" onClick={()=>{cancelTouches();g.vent();update()}}>↑ {trip?counters[trip.chapter]:"El viento"}</button>}
+          {trip&&p==="arrive"&&<div className="ci-title"><small>{titles[trip.chapter]}</small>{foes[trip.chapter]}</div>}
           {g.city&&<CityHud g={g} update={update} clear={cancelTouches}/>}
           {!trip&&(p==="portal"||g.paused||p==="win"||p==="lost")&&<TravelBook g={g} Mark={Icon}/>}
           {p === "portal" && (
-            <>{trip?<div className="ci-title"><small>CAMINO INMERSIVO · I</small>La Ciudad de la Destrucción</div>:<Guide g={g}/>}<div className="sw-intro">
+            <>{trip?<div className="ci-title"><small>CAMINO INMERSIVO · {trip.chapter}/20</small>{titles[trip.chapter]}</div>:<Guide g={g}/>}<div className="sw-intro">
               {resume.current && (
                 <button
                   className="sw-cta sw-continue"
@@ -1476,7 +1478,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
               }}
             />
           )}
-          {p==="vault"&&!g.city?.above&&!g.city?.panel&&g.level<=8&&!mapOpen&&<CompanyHud g={g} Mark={Icon} clear={cancelTouches}/>}
+          {p==="vault"&&!g.city?.above&&!g.city?.below&&!g.city?.panel&&g.level<=8&&!mapOpen&&<CompanyHud g={g} Mark={Icon} clear={cancelTouches}/>}
           {g.errands.open&&!g.suspended&&<ErrandPanel g={g} Mark={Icon}/>}
           {g.field?.open&&!g.suspended&&<FieldBoard g={g} r={g.field}/>}
           {g.seal && (
@@ -1534,7 +1536,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
               {([N.head,N.hand,N.foot] as const).map((word,i)=>g.wounds&(1<<i)?<button key={word} onClick={()=>g.audio.say(word)}>{word}</button>:null)}
               {g.promise&&<Icon name="shield"/>}
               </div>}
-              {g.vault && !trip && !g.ravine && !modal && !g.fair?.trial && !g.fair?.flight && (
+              {g.vault && !g.city && !g.ravine && !modal && !g.fair?.trial && !g.fair?.flight && (
                 <DungeonMap g={g} v={g.vault} wide={mapOpen && !g.vault.foe} toggle={() => setMapOpen(!mapOpen)} />
               )}
               {g.onRoad && (
@@ -1603,8 +1605,8 @@ function CrossingWorld({preview=false,trip}:Mode) {
                   aria-valuemin={0} aria-valuemax={g.vault.max} aria-valuenow={g.vault.life}>
                   <i style={{width:100*g.vault.life/g.vault.max+"%"}}/><Icon name="blade"/>
                 </div>}
-                {g.battle && (g.level>=5?<div className="sw-lord" data-rage={g.dragon<=50||undefined}>
-                  <div className="sw-lord-name"><i/>{g.level===12?"Apolión · "+["","I","II","III"][g.tide]:g.level===11?"Caballero del Sueño":g.level===10?"Gigante Desesperación":g.level===8?"Gusano de arena":g.level===7?"Lobo del valle":g.level===6?"Quimera":"Apolión"}{g.level>=6&&g.feathers>0&&<span><Icon name={g.level>=8?"diamond":g.level===7?"flame":"plume"}/>{g.feathers}</span>}<i/></div>
+                {g.battle && (g.level>=5||trip&&trip.chapter>1?<div className="sw-lord" data-rage={g.dragon<=50||undefined}>
+                  <div className="sw-lord-name"><i/>{trip&&g.level!==12?foes[trip.chapter]:g.level===12?"Apolión · "+["","I","II","III"][g.tide]:g.level===11?"Caballero del Sueño":g.level===10?"Gigante Desesperación":g.level===8?"Gusano de arena":g.level===7?"Lobo del valle":g.level===6?"Quimera":"Apolión"}{g.level>=6&&g.feathers>0&&<span><Icon name={g.level>=8?"diamond":g.level===7?"flame":"plume"}/>{g.feathers}</span>}<i/></div>
                   <div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>
                 </div>:<div className="sw-life"><i style={{width:g.dragon+"%"}}/></div>)}
                 {!mapOpen&&<ErrandButton g={g} Mark={Icon} clear={cancelTouches}/>}
@@ -1990,7 +1992,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
             <section className={"sw-result " + (g.paused ? "sw-paused" : p==="win"?"sw-won":"")}>
               {p==="win"&&<div className="sw-celebration" aria-hidden="true">
                 {Array.from({length:24},(_,i)=><i key={i} style={{left:(i*37%99)+"%",animationDelay:(i%8)*.11+"s"}}/>)}
-                <div className="sw-medal"><Icon name={emblems[g.level-1]}/><b>{["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][g.level-1]}</b></div>
+                <div className="sw-medal"><Icon name={emblems[g.level-1]}/><b>{trip?.chapter??["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][g.level-1]}</b></div>
               </div>}
               {g.paused && g.foundScroll && p === "fight" ? (
                 <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse)}>
@@ -2000,7 +2002,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
                   {g.pack.scripture.verse}
                 </button>
               ) : (
-                <h1>{g.paused ? L.pause : trip&&p==="lost"?"Vuelve a jugar una partida":g.text}{!g.paused&&p==="win"&&g.level===12&&<small>{R.crown} · 12/12</small>}</h1>
+                <h1>{g.paused ? L.pause : trip&&p==="lost"?(trip.chapter===20?"Vuelve al río":"Vuelve a jugar una partida"):g.text}{!g.paused&&p==="win"&&g.level===12&&<small>{R.crown} · {trip?"20/20":"12/12"}</small>}</h1>
               )}
               <div className="sw-select">
                 <button className="sw-round" aria-label={L.leave} onClick={() => location.assign("/")}>
@@ -2020,9 +2022,9 @@ function CrossingWorld({preview=false,trip}:Mode) {
                   }}
                 >
                   <Icon name={g.paused ? "play" : "again"} />
-                  {g.paused ? L.go : trip&&p==="lost"?"Volver a la ciudad":p==="win"&&g.level<12 ? null : L.again}
+                  {g.paused ? L.go : trip&&p==="lost"?"Regresar":p==="win"&&g.level<12 ? null : L.again}
                 </button>
-                {trip&&p==="win"&&<button className="sw-cta sw-advance" onClick={()=>{g.checkpoint?.();beginRound(trip,"camino-1")}}>Camino 1 →</button>}
+                {trip&&p==="win"&&<button className="sw-cta sw-advance" onClick={()=>{g.checkpoint?.();location.reload()}}>{trip.flags.promenade?"Entrar a la ciudad":"Viajar"} →</button>}
                 {!trip&&p === "win" && g.level < 12 && (
                   <button
                     className="sw-cta sw-advance"

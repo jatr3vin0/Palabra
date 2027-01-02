@@ -1,4 +1,6 @@
 import {cityChecks} from "./cityTest";
+import {roadTripChecks} from "./roadTripTest";
+import {frontChecks,duelChecks} from "./frontierTest";
 import {sloughChecks} from "./sloughTest";
 import similar from "../../src/quest/data/lookalikes.json";
 import seenPairs from "../../src/quest/data/clash-seen.json";
@@ -24,6 +26,9 @@ Object.assign(globalThis, {
 import { ALL_WORDS, SPELLED } from "../../src/quest/words";
 cityChecks();
 sloughChecks();
+roadTripChecks();
+frontChecks();
+duelChecks();
 const pictures = ALL_WORDS.filter((w) => w.emoji).slice(0, 3);
 const tasks = Array.from({ length: 6 }, (_, i) => ({ word: pictures[i % 3], choices: pictures.slice() }));
 const calls: string[][] = [];

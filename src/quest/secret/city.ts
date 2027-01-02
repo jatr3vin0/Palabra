@@ -12,6 +12,8 @@ export const cityCamps = [
   [2, 8, "interprete"],
   [18, 7, "vigilante"],
   [9, 2, "esperanza"],
+  [5, 21, "mundano"],
+  [17, 21, "pasion"],
 ] as const;
 // One collision grid for streets, the cross town alleys and the walled orchards.
 const rows = Array.from(
@@ -36,6 +38,11 @@ function court(x: number, z: number, w: number, h: number) {
   for (let j = z; j < z + h; j++)
     for (let i = x; i < x + w; i++) rows[j][i] = ".";
 }
+// Two back streets behind the bakery and a pair of walled gardens.
+court(3, 20, 3, 2);
+court(17, 20, 3, 2);
+court(3, 2, 2, 2);
+court(18, 2, 2, 2);
 court(9, 17, 5, 5);
 court(1, 13, 4, 5);
 court(17, 14, 5, 5);
@@ -120,6 +127,11 @@ export const sites: Record<string, [string, string]> = {
   D: ["La salida", "la puerta"],
 };
 export class City extends Vault {
+  campSites?: readonly (readonly [
+    number,
+    number,
+    keyof typeof import("./company").travelers,
+  ])[];
   panel = "";
   note = "";
   hint = false;
@@ -173,10 +185,19 @@ export class City extends Vault {
       (this.foe?.kind === "G" && this.life <= 2 && this.blocked <= 0)
     );
   }
-  constructor(readonly trip: Trip) {
-    super(1, false, false, cityPlan, 3);
+  extraSites = 0;
+  readonly bronze = [3 + 21 * 23, 19 + 21 * 23, 3 + 3 * 23, 19 + 3 * 23];
+  get shards() {
+    return this.bronze.filter((index) => this.flags["bell" + index]).length;
+  }
+  constructor(
+    readonly trip: Trip,
+    layout?: string[],
+  ) {
+    super(1, false, false, layout ?? cityPlan, trip.assigned.length);
+    if (layout) return;
     const caches = [
-      ...cityCamps.map(([x, z]) => [x, z]),
+      ...cityCamps.slice(0, 6).map(([x, z]) => [x, z]),
       [12, 20],
       [8, 15],
       [4, 17],
@@ -214,6 +235,48 @@ export class City extends Vault {
         done: false,
       });
     }
+    // Preserve every original mark index, including an interrupted fight.
+    const old = this.marks.length;
+    this.patrol([
+      [4, 20, "X"],
+      [1, 15, "M"],
+      [3, 16, "B"],
+      [6, 20, "G"],
+      [18, 20, "G"],
+      [21, 18, "M"],
+      [21, 14, "B"],
+      [16, 20, "X"],
+      [4, 2, "X"],
+      [1, 7, "G"],
+      [4, 8, "B"],
+      [18, 2, "M"],
+      [21, 8, "X"],
+      [18, 6, "G"],
+      [19, 10, "B"],
+      [7, 6, "X"],
+    ]);
+    const newSupplies = [
+      [5, 21],
+      [17, 21],
+      [3, 21],
+      [19, 21],
+      [3, 3],
+      [19, 3],
+      [1, 13],
+      [21, 15],
+      [4, 6],
+      [18, 8],
+    ];
+    for (const [i, [x, z]] of newSupplies.entries()) {
+      this.marks.push({
+        kind: i % 2 ? "H" : "V",
+        index: x + z * this.width,
+        x: x * tile + (i % 2 ? 1 : -1) * 1.18,
+        z: z * tile + 0.76,
+        done: false,
+      });
+    }
+    this.extraSites = this.marks.length - old;
     if (trip.flags.wall === undefined)
       trip.flags.wall = Math.floor(Math.random() * 3);
     this.sync();
@@ -274,7 +337,7 @@ export class City extends Vault {
       } as Record<string, string>
     )[this.hintSite];
   }
-  get clue() {
+  get clue(): string {
     if (this.trip.replay)
       return "Vuelve a jugar en cualquiera de los tres portales.";
     if (!this.flags.g) return "La vela está en la plaza de entrada.";
@@ -304,11 +367,23 @@ export class City extends Vault {
       if (!was && m?.done && breakable(m)) {
         // Keys are hidden in real containers. Preserve their normal heart and treasure drops.
         const id = m.index;
-        const tool = [8 + 15 * 23, 2 + 12 * 23].includes(id)
-          ? "cuerda"
-          : [16 + 19 * 23, 20 + 13 * 23].includes(id)
-            ? "martillo"
-            : "";
+        const tool =
+          this.trip.chapter !== 1
+            ? ""
+            : [8 + 15 * 23, 2 + 12 * 23].includes(id)
+              ? "cuerda"
+              : [16 + 19 * 23, 20 + 13 * 23].includes(id)
+                ? "martillo"
+                : "";
+        if (this.trip.chapter === 1 && this.bronze.includes(id)) {
+          this.flags["bell" + id] = 1;
+          this.foundTool = "la campana";
+          this.glint = 4;
+          g.audio.say("la campana");
+          g.audio.fx("bell", 0.9, this.shards * 2);
+          g.company.charge(g, this.foundTool);
+          g.changed++;
+        }
         if (tool && !this.flags[tool]) {
           this.flags[tool] = 1;
           g.company.charge(g, tool);
@@ -482,6 +557,13 @@ export class City extends Vault {
         this.note = "Piedad te dejó comida en el campo.";
       } else this.note = "Piedad te guardó pan para cuando lo necesites.";
     }
+    if (k === "r" && this.trip.chapter === 1 && this.shards === 4 && !f.alarm) {
+      f.alarm = 1;
+      for (const m of this.marks) if (m.kind === "F") m.done = true;
+      g.audio.fx("bell");
+      g.company.edge += 6;
+      this.note = "¡Sonó la campana! Se apagaron las torres de fuego.";
+    }
     if ("rsuvwh".includes(k) && !f[k]) {
       f[k] = 1;
       if (k === "r") {
@@ -511,6 +593,137 @@ export class City extends Vault {
     g.audio.fx(opened ? "key" : "gate", 0.58);
     g.changed++;
     g.checkpoint?.();
+  }
+  // Leave the pilgrim's street position intact while riding underneath.
+  // The only moving save data is the selected sluice and its travel time.
+  get hatch() {
+    return (
+      this.trip.chapter === 1 &&
+      ((this.panel === "b" && this.trip.discovered.includes("empuja")) ||
+        (this.panel === "w" && !!this.flags.w) ||
+        (this.panel === "a" && this.trip.discovered.includes("parejas")))
+    );
+  }
+  get below() {
+    return this.trip.chapter === 1 && !!this.flags.canal;
+  }
+  get sailing() {
+    return this.below && this.flags.sail > 0;
+  }
+  get callSide() {
+    return (
+      (this.weak + this.flags.canal + (this.flags.canal === 3 ? 1 : 0)) % 2
+    );
+  }
+  callWord(g: Game) {
+    return g.pack.tasks[Math.min(2, Math.max(0, this.flags.canal - 1))].word;
+  }
+  get crossed() {
+    return this.flags.canal === 2;
+  }
+  get drift() {
+    return this.sailing ? 1 - this.flags.sail / 3.2 : 0;
+  }
+  get boatZ() {
+    return 74 - 17 * (this.flags.canal - 1 + this.drift);
+  }
+  get boatX() {
+    const u = this.drift;
+    return (
+      50 +
+      (u < 0.28
+        ? Math.sin(((u / 0.28) * Math.PI) / 2)
+        : u < 0.55
+          ? 1
+          : Math.cos((((u - 0.55) / 0.45) * Math.PI) / 2)) *
+        1.77 *
+        (this.callSide ? 1 : -1)
+    );
+  }
+  embark(g: Game) {
+    if (!this.hatch || this.below || this.foe || g.suspended) return;
+    this.flags.canal = this.flags.ferried ? 4 : 1;
+    this.flags.sail = this.flags.misdirect = 0;
+    this.target = [];
+    g.walk = g.guard = g.aiming = false;
+    g.tilt = 0;
+    this.closePanel(g);
+    g.audio.fx("wave");
+    this.listen(g);
+  }
+  listen(g: Game) {
+    if (this.below && !this.sailing && !g.suspended)
+      g.audio.say(
+        this.flags.canal === 4
+          ? this.flags.neighbor
+            ? "la puerta"
+            : "ayuda"
+          : this.callWord(g).es,
+      );
+  }
+  steerBoat(g: Game, lever: number) {
+    if (
+      !this.below ||
+      this.sailing ||
+      this.flags.canal === 4 ||
+      g.suspended ||
+      ![0, 1].includes(lever)
+    )
+      return;
+    const side = this.crossed ? 1 - lever : lever;
+    if (side !== this.callSide) {
+      this.flags.misdirect = 1;
+      g.audio.fx("metal");
+      g.shake = 0.06;
+      this.listen(g);
+    } else {
+      this.flags.misdirect = 0;
+      this.flags.sail = 3.2;
+      g.audio.fx("gate");
+      g.audio.fx("wave", 0.61);
+      // The controls can be tried freely. No SRS credit for pulling levers.
+      g.company.charge(g, this.callWord(g).es);
+    }
+    g.changed++;
+    g.checkpoint?.();
+  }
+  saveNeighbor(g: Game) {
+    const f = this.flags;
+    if (
+      !this.below ||
+      f.canal !== 4 ||
+      f.neighbor ||
+      g.suspended ||
+      (!f.cuerda && !f.martillo)
+    )
+      return false;
+    f.neighbor = 1;
+    g.audio.say(f.cuerda ? "cuerda" : "martillo");
+    g.company.coins += 4;
+    g.company.ward = true;
+    g.heal();
+    g.audio.fx("bell");
+    g.changed++;
+    g.checkpoint?.();
+    return true;
+  }
+  land(g: Game, shortcut: boolean) {
+    if (
+      !this.below ||
+      g.suspended ||
+      (shortcut && (!this.flags.neighbor || this.flags.canal !== 4))
+    )
+      return;
+    if (shortcut) {
+      this.x = 10 * tile;
+      this.z = 2.75 * tile;
+      this.yaw = 0;
+    }
+    this.flags.sail = this.flags.canal = 0;
+    g.tilt = 0;
+    g.flash = 0.17;
+    this.closePanel(g);
+    g.audio.fx("creak");
   }
   // The city wall has its own movement plane directly above the market.
   // The ground coordinate remains valid for restoring a suspended walk.
@@ -586,7 +799,7 @@ export class City extends Vault {
     g.checkpoint?.();
   }
   override get close() {
-    return this.above ? undefined : super.close;
+    return this.above || this.below ? undefined : super.close;
   }
   foundTool = "";
   glint = 0;
@@ -595,6 +808,19 @@ export class City extends Vault {
   }
   override tick(g: Game, dt: number) {
     if (this.panel) return;
+    if (this.below) {
+      if (this.sailing) {
+        this.flags.sail = Math.max(0, this.flags.sail - dt);
+        if (!this.sailing) {
+          if (++this.flags.canal === 4) this.flags.ferried = 1;
+          g.audio.fx("bell", 0.7);
+          this.listen(g);
+          g.changed++;
+          g.checkpoint?.();
+        }
+      }
+      return;
+    }
     if (this.glint > 0) {
       this.glint -= dt;
       if (this.glint <= 0) {
@@ -627,6 +853,7 @@ export class City extends Vault {
       !this.foe &&
       this.cooldown <= 0 &&
       this.flags.g &&
+      this.trip.chapter === 1 &&
       k === "c" &&
       !this.flags.tapped
     ) {

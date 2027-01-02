@@ -1,7 +1,16 @@
 import { story } from "./stories";
 import { tile } from "./vault";
 import { sites, type City } from "./city";
-import { beginRound, type Trip } from "../immersive";
+import { Frontier } from "./front";
+import { PortalPanel } from "./PortalPanel";
+import { titles } from "./chapters";
+import {
+  beginRound,
+  enterNext,
+  saveTrip,
+  canVisit,
+  type Trip,
+} from "../immersive";
 import type { Game } from "./game";
 import { picStyle } from "../pictos";
 import { S } from "../store";
@@ -9,20 +18,60 @@ import { SPELLED } from "../words";
 import "./city.css";
 
 export function Travel({ trip }: { trip: Trip }) {
+  const n = trip.chapter,
+    arriving = trip.travelled && n < 20;
+  const visits = titles
+    .map((title, i) => ({ title, i }))
+    .filter(({ i }) => canVisit(trip, i));
   return (
-    <div className="ci-landing">
-      <small>CAMINO INMERSIVO · I</small>
-      <h1>
-        {trip.travelled
-          ? "El Campo del Evangelista"
-          : "La Ciudad de la Destrucción"}
-      </h1>
-      <p>{trip.travelled ? "La ciudad quedó atrás." : "Se abrió el camino."}</p>
-      <button
-        onClick={() => beginRound(trip, "camino-" + (trip.travelled ? 21 : 1))}
-      >
-        {trip.travelled ? "Volver · Camino 21" : "Salir · Camino 1"}
-      </button>
+    <div
+      className="ci-landing"
+      style={{
+        backgroundImage:
+          "linear-gradient(180deg,#0715313d,#070f25e8),url(/hero/bg/r" +
+          String(n).padStart(2, "0") +
+          ".webp)",
+      }}
+    >
+      <small>CAMINO INMERSIVO · {n}/20</small>
+      <h1>{titles[n]}</h1>
+      <p>
+        {trip.warning ||
+          (trip.travelled
+            ? n === 20
+              ? "¡Llegaste a la Ciudad Celestial!"
+              : "Terminaste el camino."
+            : "Se abrió el camino.")}{" "}
+        · ✦ {trip.rewards}
+      </p>
+      {arriving ? (
+        <button
+          onClick={() => {
+            if (enterNext(trip) && saveTrip(trip)) location.reload();
+          }}
+        >
+          Continuar · {titles[n + 1]} →
+        </button>
+      ) : (
+        !trip.travelled && (
+          <button onClick={() => beginRound(trip, "camino-" + n)}>
+            Salir · Camino {n} →
+          </button>
+        )
+      )}
+      {visits.length > 0 && (
+        <details>
+          <summary>Volver a un lugar conocido</summary>
+          {visits.map(({ title, i }) => (
+            <button
+              key={i}
+              onClick={() => beginRound(trip, "camino-" + (20 + i))}
+            >
+              {title} · Camino {20 + i}
+            </button>
+          ))}
+        </details>
+      )}
       <button onClick={() => location.assign(location.pathname)}>
         Camino clásico
       </button>
@@ -58,17 +107,22 @@ const actions: Record<string, string[]> = {
   h: ["Aceptar la ayuda"],
 };
 // Fold out a local map only on a second request. Use the same grid as collision.
-function StreetMap({ v }: { v: City }) {
+export function StreetMap({ v }: { v: City }) {
   const k = v.hintSite;
   const pin = v.marks.find((m) => m.kind === k);
   return (
     <svg
       className="ci-streets"
-      viewBox="0 0 230 230"
+      viewBox={"0 0 " + v.width * 10 + " " + v.map.length * 10}
       role="img"
-      aria-label={sites[k][0]}
+      aria-label={v instanceof Frontier ? v.label(k) : sites[k][0]}
     >
-      <rect width="230" height="230" fill="#193749" rx="12" />
+      <rect
+        width={v.width * 10}
+        height={v.map.length * 10}
+        fill="#193749"
+        rx="12"
+      />
       <path
         fill="#ebcc8c"
         d={v.map
@@ -130,8 +184,94 @@ export function CityHud({
     clear();
     update();
   };
+  if (v instanceof Frontier)
+    return (
+      <PortalPanel g={g} v={v} close={close} clear={clear} update={update} />
+    );
   const near = v.close?.kind || "";
   const tool = SPELLED.get(v.foundTool);
+  if (v.below) {
+    const dock = f.canal === 4;
+    const lever = (i: number) => (
+      <button
+        className="ci-listen"
+        onClick={() => {
+          v.steerBoat(g, i);
+          update();
+        }}
+      >
+        {i ? "Derecha →" : "← Izquierda"}
+      </button>
+    );
+    return (
+      <div className="ci-canal" onPointerDown={(e) => e.stopPropagation()}>
+        <button
+          className="ci-listen"
+          onClick={() => {
+            clear();
+            v.land(g, false);
+            update();
+          }}
+        >
+          ↶ Regresar
+        </button>
+        {!dock && !v.sailing && (
+          <div className="ci-cords">
+            <span>
+              {f.misdirect
+                ? v.crossed
+                  ? "Las cuerdas se cruzan. Prueba del otro lado."
+                  : "La luz señala la compuerta."
+                : v.crossed
+                  ? "Sigue las cuerdas."
+                  : "Jala una cuerda."}
+            </span>
+            <div>
+              {lever(0)}
+              <button className="ci-listen" onClick={() => v.listen(g)}>
+                Oír · {f.canal}/3
+              </button>
+              {lever(1)}
+            </div>
+          </div>
+        )}
+        {dock && (
+          <div className="ci-cords">
+            <img src="/hero/cast/abuela.webp" alt="Una vecina" />
+            <span>
+              {f.neighbor
+                ? "¡Gracias! Conozco un atajo al campo."
+                : f.cuerda || f.martillo
+                  ? "¡Aquí! Se atoró la reja."
+                  : "Trae una cuerda o un martillo. Rompe las cajas de la ciudad."}
+            </span>
+            {f.neighbor ? (
+              <button
+                className="ci-listen"
+                onClick={() => {
+                  clear();
+                  v.land(g, true);
+                  update();
+                }}
+              >
+                Salir al campo ↑
+              </button>
+            ) : f.cuerda || f.martillo ? (
+              <button
+                className="ci-listen"
+                onClick={() => {
+                  v.saveNeighbor(g);
+                  update();
+                }}
+              >
+                {f.cuerda ? "Jalar con la cuerda" : "Golpear con el martillo"}
+              </button>
+            ) : null}
+          </div>
+        )}
+      </div>
+    );
+  }
   if (v.above) {
     const lamp = v.beacon;
     return (
@@ -197,6 +337,7 @@ export function CityHud({
         {tool && (
           <div className="ci-found">
             <i style={picStyle(tool.emoji, 52)} /> + {tool.es}
+            {tool.es === "la campana" ? " · " + v.shards + "/4" : ""}
           </div>
         )}
         {(t.warning || t.replay) && (
@@ -241,17 +382,19 @@ export function CityHud({
                         : "");
   const buttons = found
     ? ["Entrar"]
-    : k === "h" && f.q === 2 && !f.meal
-      ? ["Comer pan"]
-      : f[k] || (f.vent && k === "f")
-        ? []
-        : k === "a"
-          ? [0, 1].map((i) => (f.shutters & (1 << i) ? "☀" : "▥"))
-          : k === "c"
-            ? ["▰", "▰", "▰"]
-            : k === "f"
-              ? ["↶", "↷"]
-              : actions[k] || [];
+    : k === "r" && v.shards === 4 && !f.alarm
+      ? ["Reparar la campana"]
+      : k === "h" && f.q === 2 && !f.meal
+        ? ["Comer pan"]
+        : f[k] || (f.vent && k === "f")
+          ? []
+          : k === "a"
+            ? [0, 1].map((i) => (f.shutters & (1 << i) ? "☀" : "▥"))
+            : k === "c"
+              ? ["▰", "▰", "▰"]
+              : k === "f"
+                ? ["↶", "↷"]
+                : actions[k] || [];
   return (
     <div className="ci-shade" onPointerDown={(e) => e.stopPropagation()}>
       <div
@@ -317,6 +460,12 @@ export function CityHud({
               />
             )}
             {status && <p>{status}</p>}
+            {k === "r" && !f.alarm && (
+              <p>
+                Bronce · {v.shards}/4. Hay una pieza escondida en cada esquina
+                de la ciudad.
+              </p>
+            )}
             {k === "h" && f.q === 2 && !f.meal && !v.note ? (
               <p>Piedad te guardó pan.</p>
             ) : null}
@@ -366,6 +515,18 @@ export function CityHud({
                 </button>
               ))}
             </div>
+            {v.hatch && (
+              <button
+                className="ci-roof"
+                onClick={() => {
+                  clear();
+                  v.embark(g);
+                  update();
+                }}
+              >
+                ↓ {f.ferried ? "Volver al muelle" : "Bajar al canal"}
+              </button>
+            )}
             {v.stair ? (
               <button
                 className="ci-roof"
@@ -383,6 +544,7 @@ export function CityHud({
                 {" "}
                 {t.done.length}/3 · {f.d ? "✓" : "○"} Manivela ·{" "}
                 {f.e ? "✓" : "○"} Fuelles · {f.g ? "✓" : "○"} Vela
+                {v.shards > 0 ? " · Campana " + v.shards + "/4" : ""}
                 {f.cuerda ? " · Cuerda" : ""}
                 {f.martillo ? " · Martillo" : ""}
               </div>

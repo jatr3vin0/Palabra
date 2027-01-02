@@ -1,6 +1,6 @@
 # Camino inmersivo · instructions for the twenty-chapter journey
 
-**Campaign rules.** Read this with the [chapter designs and game assignments](SECRET-WORLD-ROADMAP.md), [campaign standard](SECRET-WORLD-STANDARD.md) and [shared vocabulary rules](SECRET-WORLD.md#adaptive-vocabulary). The twelve-dungeon preview remains playable as before. [Chapter 1](IMMERSIVE-01.md) is playable locally. Chapter 2 begins with the [marsh design](IMMERSIVE-02.md). Later chapters here are targets.
+**Campaign rules.** Read this with the [chapter designs and game assignments](SECRET-WORLD-ROADMAP.md), [campaign standard](SECRET-WORLD-STANDARD.md) and [shared vocabulary rules](SECRET-WORLD.md#adaptive-vocabulary). The twelve-dungeon preview remains playable as before. The [city](IMMERSIVE-01.md), [marsh](IMMERSIVE-02.md) and [later chapters](IMMERSIVE-STEPS.md) have local implementations. See the [audit and gaps](IMMERSIVE-AUDIT.md) before treating a design entry as delivered.
 
 ## Continuous improvement
 
@@ -85,4 +85,4 @@ These are instructions for the build. They do not certify a playable implementat
 - Try all six discovery orders for each three-game chapter. Finish one game twice, quit another, lose a complete round, then win. Confirm the boss waits for the missing portal, local task and scroll. Confirm every required site remains reachable after the environment changes.
 - Fail the door, close during feedback, reopen, replay any one game including a loss, beat the boss and take a fresh test. Repeat with an old result callback, a second miss, a helmet and no helmet. Exercise Chapters 19 and 20 independently.
 - Test a cleared visit with no round replays and no new door test. From 14 revisit 5 on Road 25, return to 14 on 34 and then advance on 14. Finish the river, walk through the city, depart on 20 and return on 40.
-- Verify all three Apolión fights with staff and sword. Try each mandatory clue muted and with reduced effects. Check all game, test and path transitions for duplicate learning records, missing rewards, leaked timers and swapped player progress.
+- Verify the champion, Maul and the final Apolión fight with staff and sword. Try each mandatory clue muted and with reduced effects. Check all game, test and path transitions for duplicate learning records, missing rewards, leaked timers and swapped player progress.

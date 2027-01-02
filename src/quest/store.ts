@@ -436,10 +436,18 @@ export function route(): number {
 }
 /** Words unlocked = everything up to the furthest station reached, plus every word already met on a road (a road may teach a word of a later stop). */
 let metKey = "", metAhead: Word[] = [];
+// The immersive app and its launched rounds have a separate route, but the same
+// review cards. Never copy the immersive stop into the classic save.
+let immersiveStop:number|undefined;
+export function studyChapter(chapter?:number) {
+  const stations=[2,3,5,6,10,12,15,17,20,21,22,23,24,27,29,32,35,36,38,41]
+  immersiveStop=chapter&&stations[chapter-1]?stations[chapter-1]-1:undefined
+}
 export function pool(): Word[] {
-  const base = unlockedWords(route()), key = `${route()}|${Object.keys(M()).length}`;
+  const stop=immersiveStop??route();
+  const base = unlockedWords(stop), key = `${stop}|${Object.keys(M()).length}`;
   if (key !== metKey) { metKey = key; metAhead = ALL_WORDS.slice(base.length).filter((w) => M()[w.id]); }
-  if (route() > PICTURES_ONLY) return metAhead.length ? [...base, ...metAhead] : base;
+  if (stop > PICTURES_ONLY) return metAhead.length ? [...base, ...metAhead] : base;
   if (early.key !== key) early = { key, ws: [...base, ...metAhead].filter((w) => w.emoji) };
   return early.ws;
 }
@@ -607,7 +615,7 @@ export function S(): Save {
   return save;
 }
 /** Something came back from a copy (keep.ts): read it all again. */
-export function rereadStore(): void { forgetPools(); save = null; mastery = null; }
+export function rereadStore(): void { immersiveStop=undefined; forgetPools(); save = null; mastery = null; }
 export function commit(): void {
   write(SK, S());
 }

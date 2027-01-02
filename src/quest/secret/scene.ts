@@ -13,6 +13,7 @@ import { clockEye, gateEye } from "./tower";
 import {armLord,duel,powers} from "./apolion";
 import { harborView } from "./harborView";
 import { roadside } from "./companyView";
+import {regions} from "./chapters"
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
@@ -95,7 +96,7 @@ export function sceneFor(
   scene.fog = new T.FogExp2(0x47759e, 0.043);
   const light = new T.HemisphereLight(0xddeaff, 0xafa1cf, 1.81);
   scene.add(light);
-  if (g.level === 1) wingLight(art.monster.scene,true);
+  if (g.level === 1&&!art.special) wingLight(art.monster.scene,true);
   wingLight(art.wing.scene);
   const rim = new T.DirectionalLight(0xa7e1ff, 3.55);
   rim.position.set(-4, 8, -7);
@@ -117,7 +118,7 @@ export function sceneFor(
   const visitors=g.level<8?roadside(scene,g,art,soft):undefined;
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
-  const magic=g.level===5||g.level===9||g.level===12?powers(scene,soft):undefined;
+  const magic=!art.special&&(g.level===5||g.level===9||g.level===12)?powers(scene,soft):undefined;
   // Calibrated against the animated GLB (1.95 m idle, 2.25 m pounce).
   const wolfFrame={scale:2.16,nearest:7.08};
   const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
@@ -127,7 +128,7 @@ export function sceneFor(
     }));
     scene.add(mesh);mesh.visible=false;return mesh;
   }):[];
-  const kit=g.level===5||g.level===9||g.level===12?armLord(art.monster.scene,soft,art.monster.animations,g.level===9||g.level===12):undefined;
+  const kit=!art.special&&(g.level===5||g.level===9||g.level===12)?armLord(art.monster.scene,soft,art.monster.animations,g.level===9||g.level===12):undefined;
   const hero = new Actor(art.player),
     dragon = new Actor(art.monster),
     scroll = art.paper.scene;
@@ -198,6 +199,14 @@ export function sceneFor(
       rim.intensity = 2.7;
     } else fx.missile.material.color.setHex(0x32eaff);
   } else dragon.body.scale.setScalar(1.36);
+  const clips=new Set(art.monster.animations.map(a=>a.name))
+  let poseScale=1,heel=0
+  if(art.special){
+    dragon.body.scale.setScalar(1);dragon.step(.12);dragon.body.updateMatrixWorld(true)
+    const box=new T.Box3().setFromObject(dragon.body,true),size=box.getSize(new T.Vector3())
+    poseScale=Math.min((g.trip?.chapter===10?3.16:3.45)/size.y,7.6/size.x,8.4/size.z)
+    heel=-box.min.y*poseScale
+  }
   const gem = new T.Mesh(
     new T.OctahedronGeometry(0.31),
     new T.MeshStandardMaterial({
@@ -434,7 +443,11 @@ export function sceneFor(
       cy += 0.028 * Math.sin(g.time * 13);
       pitch += 0.004 * Math.cos(g.time * 6.5);
     }
-    const showing=!!g.harbor?.reveal||!!g.fair?.trial;
+    if(g.city?.below){
+      cx=g.city.boatX;cy=-8.48+.032*Math.sin(g.time*3);cz=g.city.boatZ
+      pitch=g.city.flags.canal===4?.066:-.116; yaw=0;fov=70+portrait*16
+    }
+    const showing=!!g.harbor?.reveal||!!g.fair?.trial||!!g.city?.below;
     const snap =
       showing!==lastReveal || previous === "" ||
       ["vault", "fetch", "riddle", "seal", "device"].includes(previous) !== !!g.vault ||
@@ -524,7 +537,24 @@ export function sceneFor(
       r.scale.setScalar((g.level===7?1.13:.48)+u*1.25+i*.099);
       r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,g.level===7?.59:.9);
     }
-    if(kit)duel(g,dragon,kit,dt);
+    if(art.special){
+      const alive=p==="fight"&&g.attack!=="rest"&&g.counter<=0
+      const leap=g.attack==="bomb"||g.attack==="charge",flight=clips.has("Hover")
+      const escape=p==="flee"?g.age:0
+      const enter=p==="arrive"?clamp(1-g.age/2,0,1):0
+      const crouch=alive?Math.sin(pi*clamp(g.beat/g.warn,0,1)):0
+      const jab=alive?Math.pow(Math.max(0,1-Math.abs(g.beat-g.warn)*2.5),2):0
+      const pick=(...names:string[])=>names.find(k=>clips.has(k))||"Idle"
+      const clip=escape?pick("Fly","Run","Slither"):p==="arrive"?pick("Roar","Howl","Rear Up"):
+        g.recoil||p==="stagger"?pick("Hit","Block"):!alive?pick("Idle"):leap?pick("Ground Slam","Leap","Charge","Stomp","Take Off","Bite"):
+        g.attack==="fire"||g.attack==="arrows"?pick("Water Jet","Breathe Crystals","Breathe Fire","Throw a Lava Rock","Throw an Ice Block","Spin Web","Howl","Wide Swing","Bite"):
+        g.attack==="tail"?pick("Tail Swipe","Tail Swing","Wide Swing","Claw Swipes","Leg Stab","Bite"):pick("Bite","Punch","Overhead Chop","Ground Slam")
+      dragon.play(clip,escape?.73:p==="arrive"?1.92:g.recoil?.39:alive?g.duration:2.32,!alive)
+      boss.position.z+=jab*(leap?.67:.42)-enter*7-escape*4.2-(g.trip?.chapter===10?1.23:0)
+      boss.position.y=heel+(flight?enter*3+escape*1.55:0)+(leap?(flight?1.45:.39)*crouch:0)
+      boss.rotation.y+=pi*clamp(escape*2,0,1)
+      boss.scale.setScalar(poseScale*clamp((2.85-escape)*1.32,.01,1))
+    }else if(kit)duel(g,dragon,kit,dt);
     else if(g.level===11){
       const attacking=p==="fight"&&g.attack!=="rest",a=g.attack;
       const strike=attacking&&a!=="howl",u=strike?clamp(g.beat/g.warn,0,1.5):0;
@@ -701,7 +731,7 @@ export function sceneFor(
       dragon.play("Idle", 3.33);
       boss.scale.y = 1.36;
     }
-    if (!lake && p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
+    if (!art.special && !lake && p === "fight") boss.scale.y = g.attack === "rest" ? 1.24 + 0.064 * Math.sin(t * 6) : 1.36;
     if (boss.visible) dragon.step(p === "stagger" ? dt * 0.44 : dt);
     if(kit&&boss.visible)kit.wings(g);
     beast.position.set(g.bx, 0.025, g.level>=6?boss.position.z:kit?boss.position.z+.39:g.bz);
@@ -752,7 +782,7 @@ export function sceneFor(
     trailLights(g, camera, pace.tier);
     props(g);
     if (world) world.sky.visible = !g.vault;
-    scene.fog!.color.setHex(g.city?0x9f6165:g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
+    scene.fog!.color.setHex(g.city?.below?0x093040:g.city?(g.trip?.chapter&&regions[g.trip.chapter]?.sky||0x9f6165):g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
     (scene.fog as T.FogExp2).density = g.city?(pace.tier>=2?.065:.043):g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
     if (g.vault) {
@@ -902,6 +932,7 @@ export function sceneFor(
     if (g.errands.open || g.company.open || g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      if(g.city?.below)return
       if(g.city?.above){
         if(g.city.beacon)g.city.light(g)
         return
@@ -1080,7 +1111,7 @@ export function sceneFor(
       }
     }
     if (!g.ravine?.atFire && !g.ravine?.trade && !g.fair?.working && !g.fair?.flight && !g.harbor?.reveal && (g.moving || g.phase === "arrive" || g.phase === "flee" || g.phase === "stagger"))
-      if(!g.field?.open&&!g.river?.rescue)weapon.draw(view, w / h, dt);
+      if(!g.field?.open&&!g.river?.rescue&&!g.city?.below)weapon.draw(view, w / h, dt);
     last = now;
     if (metrics && !(view.info.render.frame % 15)) {
       const info = view.info.render;

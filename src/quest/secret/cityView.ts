@@ -734,6 +734,27 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
       );
     }
   }
+  // The four bronze pieces echo the same bell motif over the back lanes.
+  for (const index of v.bronze) {
+    const x = (index % v.width) * tile,
+      z = Math.floor(index / v.width) * tile;
+    const dx = x < 50 ? -1 : 1,
+      dz = z < 50 ? -1 : 1;
+    const batch = chunk(x, z).b;
+    const a = x + dx * 1.75,
+      b = z + dz * 1.74;
+    for (const i of [-1, 1]) {
+      batch.post(a + i * 0.86, 2.04, b, 0.145, 0.18, 4.1, oak, 8);
+      for (const y of [0.37, 3.68])
+        batch.post(a + i * 0.86, y, b, 0.21, 0.21, 0.19, honey, 8);
+    }
+    batch.block(a, 4, b, 2.54, 0.24, 0.26, oak);
+    batch.post(a, 3.53, b, 0.045, 0.05, 0.95, metal, 6);
+    batch.post(a, 2.91, b, 0.25, 0.46, 0.58, honey, 10);
+    batch.post(a, 2.61, b, 0.48, 0.53, 0.09, 0xffd772, 10);
+    batch.post(a, 2.49, b, 0.11, 0.08, 0.19, metal, 8);
+    lamp(a, 3.24, b - dz * 0.35);
+  }
   const extras = details.mesh();
   group.add(extras);
   const vapor = glow(soft, 0xded8b2, 1.1, 1.5, 0.53);

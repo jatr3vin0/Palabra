@@ -1,15 +1,15 @@
 # PALABRA — THE BIBLE (single source of truth)
 
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
-> Last updated: 2026-12-30. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
+> Last updated: 2027-01-02. **`master` is the released game** (owner's order of 30 Dec 2026). What is not released yet stands on `palabra-final-review`.
 
 ---
 
-### Camino inmersivo · local first chapter
+### Camino inmersivo · local route through twenty chapters
 
-See the [owner's journey rules](SECRET-WORLD-IMMERSIVE.md) and [20-chapter design](SECRET-WORLD-ROADMAP.md). The classic map and the immersive adventure have separate starts, saves and route unlocks. Keep Spanish learning and equipment on the same player. The design assigns 55 games and all 40 roads. Play [La Ciudad de la Destrucción](IMMERSIVE-01.md) locally through `?inmersivo=1` or the first station. The city uses the shared lessons, actual game sessions and roads 1 and 21. The [continuous improvement rule](SECRET-WORLD-IMMERSIVE.md#continuous-improvement) requires a distinct theme and boss each time, with 15 measured gains over the previous delivery. Keep Apolión as the river boss. The old twelve-dungeon preview remains separate. The four targeted checks passed locally. Full checklist acceptance, physical iPhone testing, publishing and merging remain open.
+Use [the journey rules](SECRET-WORLD-IMMERSIVE.md), [the roadmap](SECRET-WORLD-ROADMAP.md), [per-chapter targets](IMMERSIVE-STEPS.md) and [current audit](IMMERSIVE-AUDIT.md). Start at La Ciudad de la Destrucción with `?inmersivo=1`. The classic route and the old twelve-dungeon preview remain separate. Preserve the active player's gear and learning. The first city has three game portals, a rooftop, a flood channel and a field exit. The 55 games and roads 1–40 have a local implementation. Road 1 now leads into the marsh. The last walk in the Celestial City comes before Road 20.
 
-[El Pantano del Desánimo](IMMERSIVE-02.md) has fifteen design targets and an initial mechanical model. The registered check proves the three discoveries, rescue and causeway are attainable from all 2,720 reachable puzzle states. Road 1 still ends at the landing. Next, connect the model to a walkable shoreline, the player's shared lessons, persistent saves and the serpent. The focused checks with the model passed. The wider quick run reported failures in the test runner and picture fingerprints.
+These are development builds. Verify the shared game and road transitions with ordinary players. Close remaining voice, device, content and checklist gaps before release. No merge or publication.
 
 ### Shared vocabulary in every new game
 

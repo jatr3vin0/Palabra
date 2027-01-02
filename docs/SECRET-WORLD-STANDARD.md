@@ -35,7 +35,7 @@ The Fair taught us that the price and the choice matter. The ravine gave a spoke
 | 11 · Terreno | 44 | 4 | 59 | 21 | 17 | 6 | Stay awake with Esperanza. Consider what Burbuja's money will cost. |
 | 12 · Río | 41 | 4 | 48 | 21 | 18 | 8 | Search the coves, help the pilgrims and take a friend into the final duel. |
 
-The local [City of Destruction](IMMERSIVE-01.md) is separate from the first row. It has 24 enemy sites including 22 mobile enemies, four roles, 32 containers, ten potential star sites, six visitors with offers and three real game portals. Run `city-phone` and `secret-crossing` for its checks.
+The local [City of Destruction](IMMERSIVE-01.md) is separate from the first row. It has 40 enemy sites including 38 mobile enemies, five roles, 42 containers, 20 potential star sites, eight visitors with offers and three real game portals. The optional canal has three sluices and a rescue. Four pieces of bronze repair the warning bell. Run `city-phone` and `secret-crossing` for its checks.
 
 The figures describe what can be found. A direct route can skip optional encounters. The table includes fixed fire sentries as an extra type. All twelve roads also pass the twenty-creature check with every sentry removed. Treasure counts combine bonus chests, hidden treasures and eligible star locations, with a maximum of three stars per play. Optional visits count the new roadside group in 1–7, the trade stalls in 8 and all visitor sites in 9–12. A person can appear more than once. Existing story and puzzle hosts in 1–8 are additional. The castle uses its own workshop instead of the traveling puzzle board.
 

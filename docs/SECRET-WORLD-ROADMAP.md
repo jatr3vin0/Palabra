@@ -2,7 +2,7 @@
 
 Choose the familiar map or step into Cristiano’s journey. In the immersive path, a loose brick, a broken mill or an answering knock can lead to a game.
 
-20 small worlds · 55 games · 40 roads · 41 story stops. All twelve existing dungeons return. Eight are new. “From” gives the old dungeon number. The [first city](IMMERSIVE-01.md) has its own local build. Further entries remain designs. The separate preview still has twelve chapters.
+20 small worlds · 55 games · 40 roads · 41 story stops. All twelve existing dungeons return. Eight are new. “From” gives the old dungeon number. The local build begins at the [first city](IMMERSIVE-01.md) and connects all twenty chapters. This document describes the design. Compare the [audit](IMMERSIVE-AUDIT.md) with the [per-chapter targets](IMMERSIVE-STEPS.md) for remaining work. The separate preview still has twelve chapters.
 
 Two independent journeys · Reaching the fair on the classic map still starts the first immersive visit in the city. Switch back to resume at the fair. Only Spanish learning and owned equipment carry between journeys.
 
@@ -315,7 +315,7 @@ The valley champion knocks your weapon away. His own shadow shows where it lande
 
 **Map · Fortress descent into a narrowing arena.** The basalt fortress and lava channels lead to a sunken road. Each broken pillar removes cover. The battlefield gets smaller while a low wall protects the route back to the fallen weapon.
 
-**Travelers.** Apolión recognizes you and offers to let you go home. The bell trick only works once. Wounds to head, hand and foot briefly affect sight, guard and movement. A fallen pillar offers cover to recover.
+**Travelers.** The champion carries an offer from Apolión to let you go home. The bell trick only works once. Wounds to head, hand and foot briefly affect sight, guard and movement. A fallen pillar offers cover to recover.
 
 **Spanish in action · débil (weak).** Spot a cracked scale by its dull sound and pale seam. Strike it to interrupt the wing sweep. After the weapon falls, recall the scripture promise, recover your weapon and land the blow yourself.
 

@@ -14,6 +14,7 @@ import { planAdventure, type Lesson } from "../../src/quest/secret/lesson";
 import { pool } from "../../src/quest/store";
 import { newCard } from "../../src/quest/srs";
 import { bookmark, reopen } from "../../src/quest/secret/bookmark";
+import { lights, breakable } from "../../src/quest/secret/vault";
 import { Pace } from "../../src/quest/secret/quality";
 export function cityChecks() {
   const clips = JSON.parse(
@@ -102,6 +103,21 @@ export function cityChecks() {
     const district = game.city!;
     assert(district);
     assert.equal(district.hintSite, "g");
+    // Keep the city above the encounter, breakable and treasure counts
+    // of the old ravine (33 / 28 / 19) and castle (37 / 32 / 19).
+    const foes = district.marks.filter((m) => "BGMXF".includes(m.kind));
+    assert(foes.length > 37 && new Set(foes.map((m) => m.kind)).size >= 5);
+    assert(district.marks.filter(breakable).length > 32);
+    assert(lights(game, district).length > 19);
+    assert.equal(game.company.stops(game, district).length, 8);
+    const old = JSON.parse(bookmark(game)!);
+    assert.equal(old.room.done.length, 73 + district.extraSites);
+    old.room.done.length = 73;
+    old.room.done[41] = true;
+    assert(
+      reopen(JSON.stringify(old), 1, town),
+      "preserve the original city save",
+    );
     const met = new Set<string>();
     for (const id of "gfecadb") {
       district.inspect(game, id);
@@ -151,6 +167,24 @@ export function cityChecks() {
       district.use(game, i);
       district.closePanel(game);
     };
+    for (const piece of district.bronze) {
+      const m = district.marks.find((m) => m.index === piece && breakable(m))!;
+      district.x = m.x;
+      district.z = m.z + 1.4;
+      district.yaw = 0;
+      district.cooldown = 0;
+      district.act(game);
+      assert(m.done);
+    }
+    assert.equal(district.shards, 4);
+    doSite("r");
+    assert(
+      town.flags.alarm &&
+        district.marks.filter((m) => m.kind === "F").every((m) => m.done),
+    );
+    const bonus = game.company.coins;
+    doSite("r");
+    assert.equal(game.company.coins, bonus);
     if (lose) doSite("h");
     doSite("p");
     doSite("q", 1);
@@ -227,6 +261,11 @@ export function cityChecks() {
           acted = true;
           if (game.attack === "tail") game.evade("up");
           if (game.attack === "bite") game.evade("down");
+          if (game.attack === "bomb")
+            assert(
+              game.warn >= 2.59,
+              "restored bell must warn of a dive early",
+            );
           if (game.attack === "bomb" && !lose) {
             game.vent();
             assert(game.risingAir);

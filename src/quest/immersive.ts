@@ -23,13 +23,18 @@ export const schemes: string[][] = [
   ["crucigrama"],
   [],
 ];
-export type Ticket = { id: string; serial: number };
-export const roadNumber = (n: number, back: boolean) => n + (back ? 20 : 0);
-export function newTrip(chapter: number) {
+export type Ticket = {
+  id: string;
+  serial: number;
+  origin?: number;
+  owner?: string;
+};
+type ChapterRecord = ReturnType<typeof localState>;
+function localState(chapter: number) {
   return {
     chapter,
-    serial: 0,
-    pending: null as Ticket | null,
+    deck: [] as string[][],
+    assigned: schemes[chapter - 1].slice(),
     discovered: [] as string[],
     done: [] as string[],
     replay: false,
@@ -37,28 +42,76 @@ export function newTrip(chapter: number) {
     departure: false,
     travelled: false,
     returning: false,
-    unlock: 1,
-    rewards: 0,
     flags: {} as Record<string, number>,
     snapshot: "",
     town: "",
+    summit: "",
     warning: "",
+    basin: undefined as import("./secret/slough").Basin | undefined,
+  };
+}
+export const roadNumber = (n: number, back: boolean) => n + (back ? 20 : 0);
+export function newTrip(chapter: number) {
+  return {
+    serial: 0,
+    pending: null as Ticket | null,
+    ...localState(chapter),
+    archive: {} as Record<number, ChapterRecord>,
+    unlock: chapter,
+    rewards: 0,
   };
 }
 export type Trip = ReturnType<typeof newTrip>;
+export function canVisit(t: Trip, destination: number) {
+  return (
+    Number.isInteger(destination) &&
+    destination > 0 &&
+    destination <= 20 &&
+    t.departure &&
+    (destination === t.chapter ? t.travelled : !!t.archive[destination])
+  );
+}
+function arrive(t: Trip, n: number) {
+  const { archive, serial, unlock, pending, rewards, ...current } = t;
+  const previous = archive[n];
+  if (n !== t.chapter) {
+    archive[t.chapter] = current;
+    delete archive[n];
+    Object.assign(t, localState(n), previous);
+  }
+  if (t.cleared) {
+    t.flags.inner = 0;
+    t.flags.promenade = 0;
+    t.snapshot = t.town;
+  }
+  t.returning = !!previous || n === current.chapter;
+  t.departure = t.travelled = false;
+  t.warning = "";
+}
+export function enterNext(t: Trip) {
+  if (!t.travelled || t.pending || t.chapter === 20 || t.unlock <= t.chapter)
+    return false;
+  arrive(t, t.chapter + 1);
+  return true;
+}
 export function startRound(t: Trip, id: string) {
-  const home = "camino-" + roadNumber(t.chapter, true);
+  const destination = Number(id.slice(7)) - 20;
   const out = "camino-" + roadNumber(t.chapter, false);
   if (t.pending) return;
   if (
     id === out
-      ? !t.departure
-      : id === home
-        ? !t.travelled
-        : !schemes[t.chapter - 1].includes(id) || !t.discovered.includes(id)
+      ? !t.departure || t.travelled
+      : id.startsWith("camino-")
+        ? id !== "camino-" + (destination + 20) || !canVisit(t, destination)
+        : t.departure || !t.assigned.includes(id) || !t.discovered.includes(id)
   )
     return;
-  return (t.pending = { id, serial: ++t.serial });
+  return (t.pending = {
+    id,
+    serial: ++t.serial,
+    origin: t.chapter,
+    owner: tripKey(),
+  });
 }
 export function advance(
   t: Trip,
@@ -68,7 +121,11 @@ export function advance(
   if (
     !ticket ||
     t.pending?.serial !== ticket.serial ||
-    t.pending?.id !== ticket.id
+    t.pending?.id !== ticket.id ||
+    t.pending?.origin !== ticket.origin ||
+    t.pending?.owner !== ticket.owner ||
+    (ticket.origin !== undefined && ticket.origin !== t.chapter) ||
+    (ticket.owner !== undefined && ticket.owner !== tripKey())
   )
     return false;
   t.pending = null;
@@ -79,9 +136,7 @@ export function advance(
         t.travelled = true;
         t.unlock = Math.max(t.unlock, Math.min(20, t.chapter + 1));
       } else {
-        t.returning = true;
-        t.departure = t.travelled = false;
-        t.snapshot = t.town;
+        arrive(t, Number(ticket.id.slice(7)) - 20);
       }
     }
     return true;
@@ -97,12 +152,14 @@ export function readTrip() {
   try {
     const s = JSON.parse(localStorage.getItem(tripKey()) || "null");
     if (
-      s?.chapter === 1 &&
+      Number.isInteger(s?.chapter) &&
+      s.chapter >= 1 &&
+      s.chapter <= 20 &&
       Array.isArray(s.discovered) &&
       Array.isArray(s.done) &&
       s.flags
     )
-      return Object.assign(t, s) as Trip;
+      return Object.assign(newTrip(s.chapter), s) as Trip;
   } catch {}
   return t;
 }

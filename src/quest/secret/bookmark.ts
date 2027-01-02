@@ -1,5 +1,7 @@
 // A bookmark for this one preview, separate from rewards and the live map.
 // Save word IDs, not definitions, URLs, audio buffers, input or render objects.
+import {sceneLevel} from "./chapters"
+import {Frontier} from "./front"
 import {City} from "./city"
 import {saveTrip,type Trip} from "../immersive"
 import { restoreRequests } from "./errands";
@@ -169,7 +171,7 @@ const stages =
     " ",
   );
 export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
-  if (!raw || raw.length > (chapter>=9?32000:16000)) return;
+  if (!raw || raw.length > (trip?40000:chapter>=9?32000:16000)) return;
   try {
     const b: ReturnType<typeof snapshot> = JSON.parse(raw),
       s = b.state,
@@ -185,12 +187,12 @@ export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
       s.round < 0 ||
       s.round >= boxZ.length ||
       s.tries < 0 ||
-      b.rounds.length !== boxZ.length + locks[chapter - 1] ||
+      b.rounds.length !== boxZ.length + locks[(trip?.chapter??chapter) - 1] ||
       b.tasks.length !== (chapter===12?14:chapter===11?13:chapter===10?12:chapter===9?11:chapter===8?10:chapter===7?9:chapter===6?8:chapter===5?7:6) ||
       !Array.isArray(b.gems) ||
       !Array.isArray(b.pattern) ||
       new Set(b.order).size !== b.order.length ||
-      b.order.some((i) => !Number.isInteger(i) || i < 0 || i >= locks[chapter - 1]) ||
+      b.order.some((i) => !Number.isInteger(i) || i < 0 || i >= locks[(trip?.chapter??chapter) - 1]) ||
       (s.phase === "door" && !b.order.length) ||
       (s.phase === "challenge" && !b.challenge) ||
       !!r !== ["vault", "fetch", "riddle", "seal", "device"].includes(s.phase)
@@ -219,7 +221,7 @@ export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = trip?new City(trip):chapter===12?new River(d.flip,lesson):chapter===11?new Dream(d.flip,lesson):chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = trip&&!trip.flags.inner?(trip.chapter===1?new City(trip):new Frontier(trip)):chapter===12?new River(d.flip,lesson):chapter===11?new Dream(d.flip,lesson):chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
       if(v instanceof City)v.sync();
       if (v instanceof Harbor) {
@@ -310,8 +312,9 @@ export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
       // Only append new encounters. Old indices still refer to the same
       // open chests, current opponent, and pending delivery.
       if (v.marks.length !== r.done.length) {
-        const added=v.addedPatrols;
-        if(!added||r.done.length+added!==v.marks.length||b.company)return;
+        const expanded=v instanceof City && trip?.chapter===1 && v.extraSites>0
+        const added=expanded?v.extraSites:v.addedPatrols;
+        if(!added||r.done.length+added!==v.marks.length||(!expanded&&b.company))return;
         r.done.push(...Array(added).fill(false));
       }
       v.found = new Set(r.found);
@@ -373,7 +376,7 @@ export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
         g.errands.restore(b.errands);
         g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
-        g.risingAir=!!g.trip&&!!b.risingAir&&g.attack==="bomb";
+        g.risingAir=!!g.trip&&!!b.risingAir&&g.attack===g.weakness;
         if(chapter===12&&b.final)g.resumeFinal(b.final);
         if(chapter===11&&b.veil){
           const {n,mirrors}=b.veil;
@@ -460,8 +463,9 @@ export function previewBookmark(params: URLSearchParams, hero: string) {
 }
 
 export function cityBookmark(trip:Trip) {
-  const saved=reopen(trip.snapshot||trip.town,1,trip)
-  if(saved&&trip.replay){
+  const inner=!!trip.flags.inner
+  const saved=reopen(trip.snapshot||(inner?trip.summit:trip.flags.promenade?"":trip.town),sceneLevel(trip),trip)
+  if(saved&&(trip.replay||trip.flags.redraw)){
     // Only a real loss redraws the order. Persist this draw before leaving for the replay.
     const cards=saved.lesson.rounds.splice(boxZ.length)
     for(const card of cards)card.choices=shuffleCity(card.choices)
@@ -469,16 +473,25 @@ export function cityBookmark(trip:Trip) {
   }
   return {saved,attach(g:Game){
     const write=()=>{
-      if(trip.pending||g.phase==="portal"||g.phase==="pull")return
+      if(trip.pending||inner!==!!trip.flags.inner||g.phase==="portal"||g.phase==="pull"||trip.flags.promenade&&trip.departure)return
       const snap=bookmark(g)
       if(g.tries<0||g.phase==="lost"){
-        trip.replay=true;trip.snapshot=trip.town
+        trip.replay=!!trip.assigned.length
+        trip.flags.redraw=1
+        // The river has no game to replay. Stay at the recovered scroll.
+        const rematch=trip.chapter===20&&!!trip.summit
+        trip.flags.inner=rematch?1:0
+        trip.snapshot=rematch?trip.summit:trip.town
       }else if(g.phase==="opening"||g.phase==="win"){
-        trip.departure=trip.cleared=true
+        if(!trip.cleared){trip.rewards+=trip.chapter*2;trip.cleared=true}
+        trip.departure=trip.chapter!==20||!!trip.flags.gift
+        if(!trip.departure){trip.flags.promenade=1;trip.flags.inner=0}
         trip.snapshot=""
       }else if(snap){
         trip.snapshot=snap
-        if(g.city&&!g.city.foe&&!g.city.exitTime)trip.town=snap
+        if(g.city&&!g.city.foe&&!g.city.exitTime&&!trip.flags.promenade)trip.town=snap
+        if(inner&&g.phase==="cache")trip.summit=snap
+        if(g.phase==="fight")trip.flags.redraw=0
       }
       if(!saveTrip(trip))trip.warning="No hay espacio para guardar."
     }

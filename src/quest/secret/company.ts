@@ -111,7 +111,7 @@ export class Company {
     if (old) return old;
     const plan = g.level === 1 ? 10 + v.level : g.level;
     if (g.level >= 8 || !camps[plan]) return [];
-    const stops = (g.trip?cityCamps:camps[plan]).map(([col, row, face], i) => {
+    const stops = (g.city?(g.city.campSites??cityCamps):camps[plan]).map(([col, row, face], i) => {
       const x = (v.flip ? v.width - 1 - col : col) * tile,
         z = row * tile;
       const mark = v.marks.find((m) => m.index === v.index(x, z) && "HVC".includes(m.kind))!;
@@ -132,7 +132,7 @@ export class Company {
   }
   nearest(g: Game, v: Vault, radius: number) {
     let near: Stop | undefined;
-    if (g.city?.above || v.foe || v.asleep > 0 || v.exitTime || g.harbor?.reveal || g.phase !== "vault") return;
+    if (g.city?.above || g.city?.below || v.foe || v.asleep > 0 || v.exitTime || g.harbor?.reveal || g.phase !== "vault") return;
     for (const s of this.stops(g, v)) {
       const d = Math.hypot(s.x - v.x, s.z - v.z);
       if (d < radius && v.visible(s)) {
@@ -315,13 +315,13 @@ export class Company {
     this.edge = safe(q.edge, 200);
     if (g.level >= 9) return;
     this.coins = safe(q.coins, 200);
-    this.spent = safe(q.spent, 63);
-    this.cleared = safe(q.cleared, 63) & this.spent;
+    this.spent = safe(q.spent, g.trip?.chapter===1?255:g.trip?127:63);
+    this.cleared = safe(q.cleared, g.trip?.chapter===1?255:g.trip?127:63) & this.spent;
     this.trap = q.trap === true;
     this.sight = q.sight >= 0 && q.sight <= 90 ? Number(q.sight) : 0;
     this.haste = q.haste >= 0 && q.haste <= 900 ? Number(q.haste) : 0;
-    const cards = [...g.pack.tasks, ...g.pack.rounds.slice(0, 4)];
-    const found=g.trip&&(q.word==="cuerda"||q.word==="martillo"||q.word==="agua")&&g.trip.flags[q.word==="agua"?"w":q.word];
+    const cards = [...g.pack.tasks, ...g.trip?g.pack.rounds:g.pack.rounds.slice(0, 4)];
+    const found=g.trip&&(q.word==="la campana"&&g.city?.shards||(q.word==="cuerda"||q.word==="martillo"||q.word==="agua")&&g.trip.flags[q.word==="agua"?"w":q.word]);
     this.word = found || cards.some((b) => b.choices.some((w) => w.es === q.word)) ? q.word : "";
   }
 }

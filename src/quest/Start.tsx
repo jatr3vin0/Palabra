@@ -10,7 +10,7 @@ import {readTrip} from "./immersive";
 import { QuestApp } from "./QuestApp";
 import { older } from "./older";
 import { loadPaths } from "./paths/link";
-import { rereadStore } from "./store";
+import { studyChapter, rereadStore } from "./store";
 import { Safe, Stuck, Waiting } from "./Wait";
 
 older(); // what an older iPhone does not know yet
@@ -60,6 +60,7 @@ function ImmersiveJourney(){
   if(state==="stuck")return <Stuck go={()=>setState("loading")}/>
   if(state!=="ready")return <Waiting/>
   const trip=readTrip()
+  studyChapter(trip.unlock)
   return <Safe><Suspense fallback={<Waiting/>}>{trip.pending?<QuestApp excursion={trip.pending}/>:<Crossing trip={trip}/>}</Suspense></Safe>
 }
 

@@ -1,3 +1,4 @@
+import {Frontier} from "./front"
 import {City,sites as citySites} from "./city"
 import type {Trip} from "../immersive"
 import { Errands } from "./errands";
@@ -152,7 +153,7 @@ export class Game {
     return this.pack.level ?? 1;
   }
   get lockCount() {
-    return locks[this.level - 1];
+    return locks[(this.trip?.chapter??this.level) - 1];
   }
   get instruction() {
     if (this.harbor?.talking && this.phase==="fetch")return this.text===lines.choose?lines.choose:this.harbor.intro;
@@ -257,6 +258,7 @@ export class Game {
     this.next("vault");
   }
   leaveVault() {
+    if(this.city instanceof Frontier&&this.city.cross())return;
     if (this.harbor||this.ravine||this.city) {
       this.vault = undefined;
       this.round = 3;
@@ -466,7 +468,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.city?.panel||this.errands.open||this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
+    if(this.city?.below||this.city?.panel||this.errands.open||this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -641,11 +643,11 @@ export class Game {
       this.next("pull", L.go);
     } else if (this.phase === "scroll") {
       if (this.listening) return;
-      this.next("arrive", this.level===12?story.voice:this.level===11?V.sleep:this.level===9?story.voice:this.level>=6?story.roar:this.level===5?story.voice:L.warning);
+      this.next("arrive", this.trip&&(this.level===5||this.level===9)?story.roar:this.level===12?story.voice:this.level===11?V.sleep:this.level===9?story.voice:this.level>=6?story.roar:this.level===5?story.voice:L.warning);
       this.audio.fx(this.level===10?"boombig":this.level === 3 ? "anvil" : this.level === 2 ? "wave" : "flap", 1, -4, 0.32);
       this.bx = 0;
       this.bz = -8;
-    } else if (this.phase === "lost" && this.level >= 2) {
+    } else if (!this.trip && this.phase === "lost" && this.level >= 2) {
       const url = new URL(location.href);
       url.searchParams.set("level", "1");
       url.searchParams.set("verse", "salmo");
@@ -886,7 +888,7 @@ export class Game {
         const damage = Math.min(
           this.dragon,
           (aided?1.5:1)*((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
-            (this.trip?(riposte?.86:.63):this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
+            (this.trip&&this.level===1?(riposte?.86:.63)*Math.max(.54,1-(this.trip.chapter-1)*.028):this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal(aided?"ally":"hit", Math.ceil(damage));
@@ -1045,6 +1047,15 @@ export class Game {
   private prepare(counter=false) {
     this.cycle++;
     this.earnedOpening = false;
+    if(this.trip&&this.level===1&&this.trip.chapter>1){
+      const turns:Record<number,Attack[]>={2:["fire","tail","bite","bomb"],5:["sand","bite","tail","charge","bomb"],6:["bite","tail","fire","bomb","charge"],7:["howl","charge","tail","bite","bomb"],9:["charge","tail","bite","fire","bomb"],13:["bite","tail","arrows","charge","bomb"],15:["fire","charge","bite","arrows","bomb"],17:["gale","tail","fire","bite","bomb"],18:["arrows","bite","tail","bomb","charge"]}
+      const moves=turns[this.trip.chapter]
+      if(moves){
+        this.pattern=[moves[0],...mix(moves.slice(1,-1)),moves[moves.length-1],"rest"]
+        if(this.dragon<45&&this.trip.chapter>=9)this.pattern.splice(2,0,this.cycle%2?"tail":"bite")
+        this.telegraph();return
+      }
+    }
     if(this.level===12){
       const [a,b]=mix<Attack>(["bite","tail"]);
       this.pattern=this.tide===1?[a,"charge",b,"fire","rest"]:this.tide===2?
@@ -1148,6 +1159,12 @@ export class Game {
     if(this.level===9&&(this.wounds&1))this.warn=Math.max(1.25,this.warn-.15);
     this.duration =
       this.attack === "rest" ? (this.level===12?2.28:this.level===11?2.57:this.level===10?2.64:this.level===9?2.54:this.level===8?2.7:this.level===7?2.78:this.level===6?2.85:this.level===5?2.72:this.level===4 ? (this.cycle===1?3.27:2.82) : this.level === 3 ? (this.cycle === 1 ? 3.54 : 3.05) : 3.87) : this.warn + 0.88;
+    if(this.trip?.chapter===1&&this.trip.flags.alarm&&this.attack==="bomb"){this.warn+=.65;this.duration+=.65;this.audio.fx("bell")}
+    if(this.trip&&this.level===1&&this.trip.chapter>1){
+      if(this.trip.chapter===2&&this.trip.flags.fireg&&this.attack==="bomb"){this.warn+=.53;this.duration+=.53;this.audio.fx("bell")}
+      if(this.attack==="rest")this.duration=Math.max(2.61,3.62-.061*this.trip.chapter)
+      if(this.attack==="fire")this.blocks=Math.max(this.blocks,1)
+    }
     this.aimX = this.x;
     this.aimZ = this.z;
     if (this.attack === "rest") {
@@ -1175,24 +1192,29 @@ export class Game {
   }
   // The glassworks and the tower vents share one set of bellows.
   risingAir=false;
+  get weakness(){
+    const n=this.trip?.chapter||0
+    return n===5?"sand":n===7||n===11||n===13||n===15?"charge":n===6||n===9?"tail":n===8||n===17?"gale":n===10||n===18?"arrows":n===12?"howl":n===14?"sand":"bomb"
+  }
   get canVent(){
-    return !!this.trip?.flags.vent && this.phase==="fight" && this.attack==="bomb" &&
+    return !!this.trip?.flags.vent && this.trip.chapter<19 && this.phase==="fight" && this.attack===this.weakness &&
       !this.risingAir && this.beat<this.warn && !this.suspended;
   }
   vent(){
     if(!this.canVent)return;
     this.risingAir=true;
-    this.audio.say("el viento");
-    this.audio.fx("wind");
+    if(this.trip?.chapter===1)this.audio.say("el viento");
+    this.audio.fx(this.trip?.chapter===2?"wave":"wind");
     this.changed++;
     this.checkpoint?.();
   }
   private damage() {
-    if(this.trip && this.risingAir && this.attack==="bomb"){
+    if(this.trip && this.risingAir && this.attack===this.weakness){
       const f=this.trip.flags;
-      const force=6+2*(Number(!!f.fireg)+Number(!!f.fired)+Number(!!f.firee));
+      const force=(this.trip.chapter===1?6:!f.countered?9:4)+2*(Number(!!f.fireg)+Number(!!f.fired)+Number(!!f.firee));
       const damage=Math.min(force,Math.max(0,this.dragon-1));
       this.dragon-=damage;
+      f.countered=1
       this.earnedOpening=true;this.recoil=.7;this.counter=1.55;
       this.signal("hit",damage);this.shake=.15;
       this.audio.fx("boom");this.impact(this.bx,this.bz,0xffac39,false,1.8);
@@ -1234,7 +1256,7 @@ export class Game {
       this.blocks--;
       this.parry = 0.28;
       this.signal("block");
-      if(this.trip&&this.attack==="fire"){
+      if(this.trip&&this.level===1&&this.attack==="fire"){
         this.dragon=Math.max(1,this.dragon-9)
         this.signal("hit",9);this.audio.fx("wind");this.recoil=.6
         this.impact(this.bx,this.bz,0x58efff,false,2)
@@ -1512,9 +1534,9 @@ export class Game {
       case "pull":
         this.z = 17 - 4.52 * this.portal ** 1.6;
         if (this.age > 1.54) {
-          if(this.trip){
+          if(this.trip&&!this.trip.flags.inner){
             this.round=1
-            this.vault=new City(this.trip)
+            this.vault=this.trip.chapter===1?new City(this.trip):new Frontier(this.trip)
             this.next("vault")
             this.audio.fx("bell",.65)
             this.checkpoint?.()

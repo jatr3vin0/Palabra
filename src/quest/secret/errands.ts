@@ -97,6 +97,7 @@ export class Errands {
     const v = g.vault;
     return (
       !!this.current &&
+      !g.city?.below &&
       !this.open &&
       !g.suspended &&
       g.phase === "vault" &&

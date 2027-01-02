@@ -1,3 +1,5 @@
+import type {Trip} from "../immersive";
+import {marshActions} from "./slough";
 import { clipAddress, hasClip, primeVoice } from "~/lib/voice";
 import { clash } from "../clash";
 import { picHere, preparePics } from "../pictos";
@@ -277,7 +279,7 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure> & {legacyRequests?: boolean}, level = 1, city = false) {
+export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure> & {legacyRequests?: boolean}, level = 1, city = false, trip?:Trip) {
   primeVoice();
   warmSounds();
   preload(takes);
@@ -292,6 +294,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       previewVerse,
       level,hasClip,city,
     );
+  if(trip&&trip.chapter>1&&!saved) journeyDoor(trip,rounds,pool(),rec,hasClip);
   const boards = challenge ? [...rounds, ...tasks, challenge] : [...rounds, ...tasks];
   const targets = boards.map((r) => r.word.es);
   const tiles = [...boards.flatMap((r) => r.choices), ...pictures,...(city?["cuerda","martillo","agua"].map(es=>SPELLED.get(es)!):[])].map((w) => w.emoji);
@@ -300,6 +303,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
+        ...(trip?.chapter===2?Object.values(marshActions):[]),
         ...(city?["cuerda","martillo","agua","la vela","empuja","hueco","pan","el viento","abre","gira","la puerta","ayuda","la campana","la lámpara"]:[]),
         ...(level<8?[N.toll,N.thief,N.greed,N.mean]:[]),
         ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
@@ -331,6 +335,36 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     ...requests.map(b=>audio.prepareRequest(b.word.es)),
   ])).every(Boolean);
   return { level, audio, rounds, tasks, scripture, solution, pictures, challenge, glass, requests: ready ? requests : [] };
+}
+// The same illustrated words power discoveries, survive a game visit and
+// become eligible at the door. A missed game card takes priority over a new card.
+export function journeyDoor(t:Trip, rounds:ReturnType<typeof planAdventure>["rounds"], available:Word[], cards:typeof rec, voiced:typeof hasClip){
+ const count=locks[t.chapter-1], bank=mix(available.filter(w=>pictured(w,voiced)&&w.es.length<=21))
+ const boards:typeof rounds=[]
+ if(!t.deck.length){
+  const missed=bank.filter(w=>cards(w.id).wrong&&!cards(w.id).streak&&cards(w.id).due<=Date.now()).sort((a,b)=>cards(a.id).due-cards(b.id).due)
+  const ids=bank.map(w=>w.id)
+  const due=plan({n:count,pool:ids,current:ids,cards,now:Date.now()}).map(id=>BY_ID[id])
+  const used=new Set<string>()
+  for(const w of [...missed,...due,...bank.filter(w=>learned(cards(w.id))),...bank]){
+   if(used.has(w.id))continue
+   const choices=[w]
+   for(const x of mix(bank)){if(choices.every(a=>a.id!==x.id&&a.emoji!==x.emoji&&!clash(a,x)))choices.push(x)
+     if(choices.length===3)break}
+   if(choices.length!==3)continue
+   boards.push({word:w,choices:mix(choices)})
+   used.add(w.id)
+   if(boards.length===count)break
+  }
+  if(boards.length!==count)throw Error("incomplete chapter vocabulary")
+  t.deck=boards.map(b=>[b.word.id,...b.choices.map(w=>w.id)])
+ }else for(const [id,...other] of t.deck){
+   const word=BY_ID[id],choices=other.map(x=>BY_ID[x])
+   if(!pictured(word,voiced)||choices.length!==3||!choices.includes(word)||!choices.every(w=>pictured(w,voiced)))throw Error("missing chapter media")
+   boards.push({word,choices})
+ }
+ if(boards.length!==count)throw Error("incomplete chapter deck")
+ rounds.splice(camps.length,rounds.length-camps.length,...mix(boards))
 }
 export type Lesson = Awaited<ReturnType<typeof lesson>>;
 

@@ -66,7 +66,7 @@ export function lights(g: Game, room: Vault) {
   const supplies = room.marks.filter(m => breakable(m) && !g.castle?.reserved(m));
   const distance = (m: Mark) => Math.hypot(m.x - room.start.x, m.z - room.start.z);
   supplies.sort((a,b) => distance(a)-distance(b));
-  const n = Math.min(supplies.length, g.trip?10:g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
+  const n = Math.min(supplies.length, g.trip?(g.trip.chapter>1?12:20):g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
   const selected: Mark[] = [];
   for (let i = 0; i < n; i++) {
     // Start within sight, then reward going out of the way on both layouts.
