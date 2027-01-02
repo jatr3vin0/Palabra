@@ -99,15 +99,15 @@ export class Speech {
   get dialogueBusy() {
     return this.dialogue && this.busy;
   }
-  async prepare(texts: string[], scripture: ReturnType<typeof chooseScroll>, level: number) {
+  async prepare(texts: string[], scripture: ReturnType<typeof chooseScroll>) {
     const ac = mixer();
     if (!ac) throw Error("audio");
     const all = Array.from(new Set([...texts, scripture.verse]))
-      .filter(t => level < 3 || (!womanCut(t) && t !== voices11.rest));
-    const women = level >= 3 ? fetch(womenUrl)
+      .filter(t => !womanCut(t) && t !== voices11.rest);
+    const women = fetch(womenUrl)
       .then(r => r.arrayBuffer())
       .then(buf => ac.decodeAudioData(buf))
-      .then(b => { this.women = b; }) : undefined;
+      .then(b => { this.women = b; });
     const tasks = fetch(promptUrl)
       .then((r) => r.arrayBuffer())
       .then((data) => ac.decodeAudioData(data))
@@ -280,6 +280,7 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
     audio.prepare(
       [
         ...Object.values(line),
+        ...(level<8?[N.toll,N.thief,N.greed,N.mean]:[]),
         ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
         ...(level===12?[...Object.values(riverLines),...Object.values(N)]:[]),
         ...(level!==10?Object.values(fieldLines).filter(text=>!routeClips.has(text)):[]),
@@ -296,7 +297,6 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
         solution.es,
       ],
       scripture,
-      level,
     ),
   ]);
   if (!tiles.every(picHere) || pictures.length !== 3) throw Error("pictures");

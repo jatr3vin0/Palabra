@@ -16,9 +16,13 @@ At the river, Esperanza restores faith, Caridad protects against a current and V
 
 The chapter link and save now use the same reading as the lesson. The old Psalm link from XI still finds XII with Ephesians 6:16. Old save aliases retire on the first successful checkpoint so they cannot restore a lost attempt. Use the same player, hero, armor and preview address to continue.
 
+## Campaign standard
+
+See the [twelve-road checklist and measured counts](SECRET-WORLD-STANDARD.md). The first seven chapters add thirty optional visits. The first eight now let a player use a successful word again. Every road can bring one ally into the duel. Early routes include visible patrols and the same shield response used later. Patrols are appended to keep older checkpoint indices intact. The castle reserves ingredients across all rooms before selecting star locations.
+
 ## Character voices
 
-Eight women have 25 recorded lines in the owner-approved Mexican Spanish cast. We used original fictional performances and kept the finished clips in a single 802,125-byte MP3. The extra audio loads with the adventure from level 3 onward. Levels 1 and 2 have no speaking women. The family map does not fetch this file.
+Eight women have 25 recorded lines in the owner-approved Mexican Spanish cast. We used original fictional performances and kept the finished clips in a single 802,125-byte MP3. The extra audio now loads from the first road. Caridad offers her shield in the first hall. Esperanza and Piedad visit the port. The family map does not fetch this file.
 
 | Character | Where to listen |
 | --- | --- |

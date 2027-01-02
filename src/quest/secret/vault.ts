@@ -63,7 +63,7 @@ const glints = new WeakMap<Vault, Mark[]>();
 export function lights(g: Game, room: Vault) {
   const old = glints.get(room);
   if (old) return old;
-  const supplies = room.marks.filter(m => breakable(m) && !g.castle?.isPart(m));
+  const supplies = room.marks.filter(m => breakable(m) && !g.castle?.reserved(m));
   const distance = (m: Mark) => Math.hypot(m.x - room.start.x, m.z - room.start.z);
   supplies.sort((a,b) => distance(a)-distance(b));
   const n = Math.min(supplies.length, g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
@@ -253,6 +253,7 @@ export class Vault {
       const z = row * tile + dz;
       this.marks.push({ x, z, kind, index: this.index(x, z), done: false });
     }
+    if(!layout)this.patrol(level===1?[[1,5,"B"]]:level===2?[[11,2,"M"]]:[[12,1,"G"]]);
     this.start = this.marks.find((m) => m.kind === "S")!;
     this.exit = this.marks.find((m) => m.kind === "D")!;
     this.x = this.start.x;
@@ -260,6 +261,16 @@ export class Vault {
     // The lamp gallery starts at a T-junction. Face down the hall, toward
     // the chest, even if the layout is reflected.
     this.yaw = this.initialYaw = this.floor(this.x, this.z - tile) ? 0 : ((flip ? -1 : 1) * Math.PI) / 2;
+  }
+  // Append after the old actors and pickups so earlier bookmarks can
+  // still identify an open chest, pending delivery or active opponent.
+  addedPatrols=0;
+  protected patrol(points:[number,number,"B"|"M"|"G"|"X"][]){
+    for(const [col,row,kind] of points){
+      const x=(this.flip?this.width-1-col:col)*tile,z=row*tile;
+      this.marks.push({x,z,index:this.index(x,z),kind,done:false});
+      this.addedPatrols++;
+    }
   }
   index(x: number, z: number) {
     return Math.round(x / tile) + this.width * Math.round(z / tile);
@@ -360,7 +371,9 @@ export class Vault {
         if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
-      const damage = Math.min(this.life, g.ravine?.kindled?3:answered ? 2+Number(!!g.fair?.strong)+Number(g.hollow?.companion==="f")+Number(!!g.hollow?.resonance) : 1);
+      const counter = 2 + Number(!!g.fair?.strong) + Number(g.hollow?.companion==="f") + Number(!!g.hollow?.resonance);
+      const damage = Math.min(this.life, g.ravine?.kindled ? 3 : Number(g.company.edge>0)+(answered ? counter : 1));
+      if(g.company.edge>0)g.company.edge--;
       this.riposte = false;
       this.life -= damage;
       g.castle?.afterBlow(g, damage);
@@ -373,6 +386,7 @@ export class Vault {
       if (this.life <= 0) {
         g.consumeGuard();
         foe.done = true;
+        g.company.defeat(g);
         if(g.hollow?.orchard&&this.marks.filter(m=>m.done&&mobile(m)).length%2===0)g.heal();
         this.foe = undefined;
         this.cooldown = 0.74;
@@ -496,6 +510,7 @@ export class Vault {
   private awake(g: Game, m: Mark) {
     this.foe = m;
     this.life = this.max = g.dream ? (m.kind==="B"?3:m.kind==="X"?5:m.kind==="M"?4:g.dream.count>=8?6:4) : g.castle ? g.castle.endurance(m) : m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
+    if(g.company.trap){this.max+=2;this.life=this.max;}
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
     g.tilt = 0;
@@ -514,13 +529,19 @@ export class Vault {
     }
     if (!g.aiming && this.steer <= 0) this.yaw += wrap(heading(this, m) - this.yaw) * (1 - Math.exp(-dt * 10));
     if (d > 3.69 && m.kind !== "F" && !ranged) return;
-    const speed=g.castle?g.castle.tempo:g.ravine?(m.kind==="X"?.85:m.kind==="B"?1.03:g.ravine.feint?.9:1.17):g.fair?(m.kind==="B"?1.18:m.kind==="X"?(this.life<3?1.15:.84):m.kind==="M"?.89:1.03):g.hollow?(m.kind==="B"?1.17:m.kind==="X"?.86:m.kind==="M"?.94:1.06):1;
+    // Keep the warning window readable even when a wounded spider speeds up.
+    let speed = 1;
+    if (g.castle) speed = g.castle.tempo;
+    else if (g.ravine) speed = m.kind==="X" ? .85 : m.kind==="B" ? 1.03 : g.ravine.feint ? .9 : 1.17;
+    else if (g.fair) speed = m.kind==="B" ? 1.18 : m.kind==="X" ? (this.life<3 ? 1.15 : .84) : m.kind==="M" ? .89 : 1.03;
+    else if (g.hollow) speed = m.kind==="B" ? 1.17 : m.kind==="X" ? .86 : m.kind==="M" ? .94 : 1.06;
+    else if (g.harbor) speed = m.kind==="B" ? 1.14 : m.kind==="X" ? (this.life<=2 ? 1.16 : .84) : m.kind==="M" ? .9 : 1;
     dt*=speed;
     this.enemyTime += dt;
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
       const leapt = (m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump";
-      if (g.consumeGuard() || leapt || g.ravine?.absorb() || this.route?.absorb()) {
+      if (g.consumeGuard() || leapt || g.ravine?.absorb() || this.route?.absorb() || g.company.absorb()) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");
@@ -657,7 +678,7 @@ export class Vault {
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
     this.stride=this.route&&!this.foe&&!g.guard&&!g.ravine?.ambush&&(f||r||this.target.length)?this.stride+dt:0;
     const pace=1+Math.min(1,Math.max(0,this.stride-1.1))*(this.target.length?.61:.4);
-    const d = Math.min(remaining, (dt * pace * (g.ravine?.speed??1) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
+    const d = Math.min(remaining, (dt * pace * (g.ravine?.speed??(g.company.haste>0?1.24:1)) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
       dz = (-f * Math.cos(this.yaw) - r * Math.sin(this.yaw)) * d;
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a

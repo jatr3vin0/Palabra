@@ -3550,6 +3550,10 @@ for(const flip of [true,false]){
 }
 import {exerciseRoutes} from "./fieldTest";
 exerciseRoutes(pack,check);
+import {auditCampaign,testCampLayout,testCompany} from "./campaignTest";
+auditCampaign(pack.audio,check);
+testCampLayout(check);
+testCompany(pack.audio,check);
 // Drive the real monitor with exact frame gaps, including a short cluster
 // of expensive frames during a scene change. No real clocks or GPU needed.
 import { watchSpeed as monitorDisplay } from "../../src/quest/speed";

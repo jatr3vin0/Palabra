@@ -9,6 +9,23 @@ import { crate } from "./props";
 import { breakable, tile, type Vault, type Mark } from "./vault";
 import { Batch, clamp, glow, painted, pi, rng, shade, tau } from "./valley";
 
+// Select one patrol before updating a skeleton. A nearer candidate
+// replaces the previous one without doing extra animation work.
+export function scoutAhead(g:Game,v:Vault,tier:number){
+  if(g.phase!=="vault"||v.foe||g.company.open||g.harbor?.reveal||g.fair?.trial||g.fair?.flight||g.field?.open)return;
+  // Keep the long sightline on the lava bridges. On compact early
+  // maps there is little value in a skeleton farther than three tiles.
+  const horizon=g.harbor?.pass||g.level>=4?18:14;
+  let nearest=tier>=2?12:horizon, choice:Mark|undefined;
+  for(const m of v.marks){
+    if(m.done||!"XBMG".includes(m.kind))continue;
+    const d=Math.hypot(m.x-v.x,m.z-v.z);
+    if(d>=nearest||!v.visible(m))continue;
+    nearest=d;
+    choice=m;
+  }
+  return choice;
+}
 const brass = 0xd9933a,
   gold = 0xffcf66;
 // A solid enamel heart on each breakable, distinct from the vocabulary seals.
@@ -643,24 +660,17 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       // Show a real idle patrol ahead of its aggro radius. It uses the
       // same actor that fights, so no duplicate armature or pop at contact.
       if(!f){
-        if(g.ravine||((g.harbor?.tower||g.harbor?.pass)&&!g.harbor.device&&!g.harbor.reveal&&!g.puzzle)){
-          let nearest=tier>=2?12:18;
-          for(const m of v.marks){
-            if(m.done||!"XBMG".includes(m.kind))continue;
-            const d=Math.hypot(m.x-v.x,m.z-v.z);
-            if(d>=nearest||!v.visible(m))continue;
-            nearest=d;
-            for(const actor of Object.values(enemies))if(actor)actor.body.visible=false;
-            const k=m.kind as keyof typeof enemies,actor=enemies[k]!;
-            actor.body.visible=shadow.visible=true;
-            actor.body.scale.setScalar(scales[k]);
-            const dx=Math.sin(g.time*1.4+m.index)*.78;
-            actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
-            actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
-            actor.play(enemyMotion(g.level,k,"patrol"),1.5);
-            actor.step(dt);shadow.position.set(m.x+dx,.038,m.z);
-          }
-        }
+        const m=scoutAhead(g,v,tier);
+        if(!m)return;
+        const k=m.kind as keyof typeof enemies, actor=enemies[k]!;
+        actor.body.visible=shadow.visible=true;
+        actor.body.scale.setScalar(scales[k]);
+        const dx=Math.sin(g.time*1.4+m.index)*.68;
+        actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
+        actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
+        actor.play(enemyMotion(g.level,k,"patrol"),1.5);
+        actor.step(dt);
+        shadow.position.set(m.x+dx,.038,m.z);
         return;
       }
       const attack = v.enemyTime > 1.12 && v.enemyTime < 2.63;

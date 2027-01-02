@@ -66,7 +66,7 @@ export async function load(outfit: Outfit, report: (p: number) => void, level = 
       get(slime),
       get(fist),
       level>=4 ? get(riverBeasts(level)?satyr:spider):null,
-      level>=4 ? get(outfit.hero==="boy"?girl:boy):null,
+      get(outfit.hero==="boy"?girl:boy),
     ]);
   if(level>=9)stones.colorSpace=earth.colorSpace=T.SRGBColorSpace;
   night.colorSpace = rock.colorSpace = T.SRGBColorSpace;

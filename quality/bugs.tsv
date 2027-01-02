@@ -342,3 +342,9 @@ B505	secret-trade-width	Long offers from river pilgrims were clipped on a narrow
 B506	secret-ward	A leap consumed a ward, Caridad offered protection without granting it and a wave rearmed spent protection	secret-crossing H05	Keep the shield beside faith in both orientations, keep protection on a dodge and spend it once on a missed defense
 B507	secret-last-counter	The opening expired between a valid tap and contact with the enemy	secret-crossing H05	Test late counters and rests against armor and bosses at fast and slow frames
 B508	secret-review-contrast	Door recap labels inherited the glass puzzle color on parchment	secret-crossing H05	Keep the door replay and puzzle controls separate and read the words on a small phone
+B509	secret-adventure-depth	Early paths fell below twenty moving enemies and optional trades and word powers stopped at chapter boundaries	secret-crossing H05	Count creatures without turrets, visit real traders, use the word and load pre-patrol saves
+B510	secret-guard-hall	Outdoor guards used the first hall number and never raised a shield when wounded	secret-crossing H05	Guard, parry and counter on both layouts
+B511	secret-visitor-clip	The fair styled the new visitor text as a square button and a turn arrow overlapped a portrait action	secret-crossing H05	Read the full offer and tap both controls on a short phone
+B512	secret-castle-star	The active workshop changed optional stars on resume and let them share a required ingredient	secret-crossing H05	Compare every one of the sixteen room starts on both layouts
+B513	secret-rail-word	Using a word could hide the controls for the rail and wind puzzles	secret-crossing H05	Store the power until the controls clear
+B514	secret-early-patrol	The first three chapters hid approaching creatures until combat began	secret-crossing H05	Check the same patrol before contact and after victory

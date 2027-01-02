@@ -226,7 +226,9 @@ function Pages({ g, Mark, close }: Props & { close: () => void }) {
                 : "Tres estrellas en cajas y vasijas pueden salvar tu último corazón."}
           </p>
           {!entry.words.length && (
-            <div className="sw-margin-note">{notes[page]}</div>
+            <div className="sw-margin-note">{playing&&g.company.ally?
+              (g.company.joined?"Tu aliado ya te ayudó en el duelo.":g.company.ready?"Tu aliado refuerza tu primer contraataque contra el jefe.":`Vence a tres enemigos para recibir apoyo. Llevas ${g.company.victories}.`)
+              :playing&&g.level<8?"Puedes ofrecer una palabra en vez de monedas.":notes[page]}</div>
           )}
           {entry.words.length > 0 && (
             <>

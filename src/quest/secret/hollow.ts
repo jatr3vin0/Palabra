@@ -557,6 +557,7 @@ export class Hollow extends Harbor {
       return;
     }
     grade(b.word, n === correct, assisted);
+      if(n===correct)g.company.charge(g,b.word.es);
     if (n !== correct) {
       this.wrongNote = n;
       g.audio.fx("wrong");

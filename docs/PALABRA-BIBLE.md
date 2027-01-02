@@ -5,6 +5,10 @@
 
 ---
 
+### Secret World · shared adventure standard
+
+Use the [campaign checklist](SECRET-WORLD-STANDARD.md) for all twelve chapters. Keep the twenty moving creatures, optional visitors with trades, reusable word powers, carried puzzles, star sites and once-only ally counter. The preview includes new early patrols and travelers, plus the saved companion across each chapter. Check old marker indices before changing any map. The family release and real phone checks remain separate.
+
 ### Secret World · campaign polish
 
 The [twelve-chapter preview](SECRET-WORLD.md#mi-viaje) has a player journal, door word replay, hidden stars, a one-use last-heart rescue and visible counter timing. Keep the journal on the current player and preview origin. A medal can never select a chapter or bypass the door. The last crossing has three word-powered side channels. The family map and production release are separate.

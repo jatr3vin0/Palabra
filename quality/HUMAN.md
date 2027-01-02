@@ -30,6 +30,8 @@ Before every release: a child plays 20 minutes without help. Where does it stop,
 
 ### Secret crossing preview
 
+- H05. Test both orientations at the first jar with Caridad, in the port with Mundano, at the fair rails and in a boss fight. Read the complete offer and replay the same voice. Refuse and return. Pay with a word, close and resume. Confirm no second charge. Meet a friend, defeat three creatures and time a counter. Watch for the portrait on the sword, the ally strike and its one use. Reopen the castle between workshops. Stars must stay on the same optional supplies. Test with the staff and a sword in Low Power Mode on a physical iPhone 7.
+
 - H05. Open the ninth chapter with the staff in portrait. Check the guide, tiny gem and full map. Refuse the toll and tap the rock marker. Break it, collect two caches and rotate. Close with a half-lit puzzle and resume. Check dark glass, a single early jump, the unblocked chasm and the top of the dragon's sky. Recall the promise, finish and look for IX. Check speech after a phone call and movement on an iPhone 7 in Low Power Mode. Time a skilled run to the scroll separately from the duel.
 
 - H05. After playing an earlier preview, use the new deployment link on the same iPhone. Check the portal opens, the keep, flooded hall and gallery come before the dragon and all three answers fit on the final scroll. Tap the answer with the phone sideways in the in-app browser.

@@ -7,6 +7,7 @@ import { story } from "./stories";
 import { lanternWords, townLines as T } from "./tower";
 import { course,vane } from "./hill";
 import { sunLines, wall } from "./canyon";
+import { CompanyHud } from "./CompanyHud";
 import { TravelBook, emblems } from "./TravelBook";
 import { chapterVerse } from "./scripture";
 import { chapterOf, previewBookmark } from "./bookmark";
@@ -127,6 +128,18 @@ export function setup(
     if (g.journalOpen || e.metaKey || e.altKey || e.ctrlKey) return;
     const k = e.code;
     if (k === "Tab") return;
+    if(g.company.open&&!g.suspended){
+      if(!e.repeat){
+        if(k==="KeyY")g.company.deal(g);
+        if(k==="KeyI")g.company.deal(g,true);
+        if(k==="Escape"||k==="KeyN")g.company.close(g);
+      }
+      return;
+    }
+    if(g.level<=8&&g.phase==="vault"&&!e.repeat&&!g.suspended){
+      if(k==="KeyT"){if(g.company.nearby){clearTouches();g.company.meet(g)}return}
+      if(k==="KeyV"){g.company.invoke(g);return}
+    }
     if(g.field&&!g.suspended&&!g.vault?.foe&&k!=="Escape"&&k!=="KeyP"){
       const r=g.field;
       if(k==="KeyH"){if(!e.repeat)r.open?r.help(g):r.guide(g);return}
@@ -422,13 +435,15 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
             const x = m.x / tile + 0.5,
               z = m.z / tile + 0.5,
               k = m.kind;
+            if(!m.done&&g.company.sight&&"BGXMF".includes(k))
+              return <path key={m.index} d="M0 -.52L.48 .38H-.48Z" transform={"translate("+x+" "+z+")"} fill="#ff6f4c" stroke="#500d02" strokeWidth=".13"/>;
             if(g.field&&v.highlight(k))return null;
             if(v instanceof Fair && stops.includes(k)&&!v.isTool(k))return null;
             if (!(v instanceof Fair&&(shops.includes(k)||v.isTool(k))) && v instanceof Harbor && !v.highlight(k) && !"HVCFJY".includes(k) && k!=="Z" && !(v instanceof Hollow&&"ef".includes(k))) return null;
             if(k==="Y"&&v instanceof Harbor&&!v.reachable(m.index))return null;
             if((k==="J"||k==="Z") && v instanceof Harbor && !v.bellKnown(Math.round(m.z/tile)))return null;
             if (m.done || "BGMS".includes(k)) return null;
-            if ((k === "C" || breakable(m)) && !v.found.has(m.index)) return null;
+            if ((k === "C" || breakable(m)) && !v.found.has(m.index)&&!g.company.sight) return null;
             const c =
               k === "U"
                 ? "#9bffeb"
@@ -518,6 +533,11 @@ function DungeonMap({ g, v, wide, toggle }: { g:Game;v: Vault; wide: boolean; to
               </g>
             );
           })}
+          {g.company.stops(g,v).filter(s=>!(g.company.spent&s.id)&&(!(v instanceof Harbor)||v.reachable(s.mark.index))).map(s=>
+            <g key={s.id} transform={"translate("+(s.x/tile+.5)+" "+(s.z/tile+.5)+")"}>
+              <circle r=".59" fill="#293251" stroke="#ffdc8c" strokeWidth=".12"/>
+              <path fill="#fff4b4" d="M-.36 .31a.36 .36 0 0 1 .72 0ZM0 -.4a.19 .19 0 1 1 0 .38A.19 .19 0 1 1 0 -.4"/>
+            </g>)}
           <Pin r={g.field}/>
           <path
             id="vault-arrow"
@@ -1080,7 +1100,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
     garden.readingMap=mapOpen;
     return ()=>{garden.readingMap=false};
   },[mapOpen]);
-  const stopMap=!!(ref.current?.ravine?.foe||ref.current?.ravine?.trade||ref.current?.ravine?.exitTime);
+  const stopMap=!!(ref.current?.company.open||ref.current?.vault?.foe||ref.current?.ravine?.trade||ref.current?.ravine?.exitTime);
   useLayoutEffect(()=>{if(stopMap)setMapOpen(false)},[stopMap]);
   const [progress, report] = useState(0),
     [, invalidate] = useState(0);
@@ -1199,7 +1219,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
       binding.current?.tap(space.x(e.clientX),space.y(e.clientY));
       return;
     }
-    if (!g || g.suspended || g.fair?.trial || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (!g || g.suspended || g.company.open || g.fair?.trial || g.puzzle || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     e.preventDefault();
     void mixer()?.resume();
     const el = e.currentTarget;
@@ -1232,7 +1252,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
   }
   function drag(e: PointerEvent) {
     const a = pointers.current.get(e.pointerId);
-    if (!a || !g || g.suspended || g.seal || g.harbor?.device) return;
+    if (!a || !g || g.suspended || g.company.open || g.seal || g.harbor?.device) return;
     const px = a.space.x(e.clientX),
       py = a.space.y(e.clientY);
     const x = px - a.x,
@@ -1425,6 +1445,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               }}
             />
           )}
+          {p==="vault"&&g.level<=8&&!mapOpen&&<CompanyHud g={g} Mark={Icon} clear={cancelTouches}/>}
           {g.field?.open&&!g.suspended&&<FieldBoard g={g} r={g.field}/>}
           {g.seal && (
             <SealPanel
@@ -1542,7 +1563,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                 )}
                 {g.dream?<Watch v={g.dream}/>:g.vault && (
                   <div className="sw-journey" aria-label={g.vault.count+"/"+g.vault.need}>
-                    {g.river?<span className="sw-faith">Fe {g.river.faith}/4{g.river.ward&&<Icon name="shield"/>}</span>:g.vault.route?.ward||g.ravine?.ward?<span className="sw-pendant" aria-label="Protección"><Icon name="shield"/></span>:<Icon name="walk" />}
+                    {g.river?<span className="sw-faith">Fe {g.river.faith}/4{g.river.ward&&<Icon name="shield"/>}</span>:g.company.ward||g.vault.route?.ward||g.ravine?.ward?<span className="sw-pendant" aria-label="Protección"><Icon name="shield"/></span>:<Icon name="walk" />}
                     {Array.from({length:g.vault.need},(_,i)=><b key={i} data-done={i<g.vault!.count||undefined}/>)}
                   </div>
                 )}
@@ -1591,7 +1612,7 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
               {g.feedback?.kind==="loss"&&!modal && <div aria-hidden="true" className="sw-hurt" />}
               {g.feedback && !modal && (
                 <div aria-hidden="true" key={g.feedback.id} className={"sw-pop sw-pop-" + g.feedback.kind}>
-                  {g.feedback.kind==="pearl"?<><Icon name="diamond"/>+3<Icon name="shield"/></>:g.feedback.kind==="rescue"?<><Icon name="star"/><Icon name="shield"/><Icon name="heart"/></>:
+                  {g.feedback.kind==="ally"?<><img src={"/hero/cast/"+g.company.ally+".webp"} alt=""/><Icon name="blade"/>−{g.feedback.amount}</>:g.feedback.kind==="coin"?<><span className="sw-wallet"><i/>+{g.feedback.amount}</span></>:g.feedback.kind==="pearl"?<><Icon name="diamond"/>+3<Icon name="shield"/></>:g.feedback.kind==="rescue"?<><Icon name="star"/><Icon name="shield"/><Icon name="heart"/></>:
                    g.feedback.kind==="star"?<>{!!g.feedback.amount&&<img src="/hero/art/e-heart.webp" alt=""/>}<Icon name="star"/>{g.stars}/3{g.stars===3&&<Icon name="shield"/>}</>:
                    g.level===6&&g.feedback.kind==="heart"&&g.text===story.reinforce?<><Icon name="plume"/> + <Icon name="shield"/></>:g.feedback.kind==="loss"?<><img src="/hero/art/e-heart.webp" alt=""/>−1</>:g.feedback.kind === "heart" ? (
                     <>
@@ -1774,6 +1795,8 @@ export default function Crossing({preview=false}:{preview?:boolean}) {
                       }}
                     >
                       <Icon name={actionIcon} />
+                      {p==="fight"&&g.company.ready&&!g.vision&&<img className="sw-pledge" data-lit={g.counter>0||undefined}
+                        alt="Apoyo en el contraataque" src={"/hero/cast/"+g.company.ally+".webp"}/>}
                       {(g.vault?.foe||p==="fight")&&<svg className="sw-window" viewBox="0 0 100 100" aria-hidden="true">
                         <circle id="sw-opening" cx="50" cy="50" r="46" pathLength="100" strokeDasharray="100" strokeDashoffset="100"/>
                       </svg>}

@@ -189,6 +189,7 @@ export class Dream extends Ravine {
     if (yes) {
       m.done = true;
       this.coins -= cost;
+      g.company.enlist(g,visitors[m.kind].face);
       if (m.kind === "d") {
         this.remaining = Math.min(this.remaining, 6);
         this.frost = 5;

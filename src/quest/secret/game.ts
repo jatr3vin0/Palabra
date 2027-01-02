@@ -1,3 +1,4 @@
+import { Company } from "./company";
 import { lines } from "./directions";
 import { perks } from "../armor";
 import { mixer } from "../sound";
@@ -72,6 +73,7 @@ export const boxZ = camps,
   boxX = [-1.69, 0, 1.69];
 const ease = (x: number) => x * x * (3 - 2 * x);
 export class Game {
+  readonly company=new Company();
   journalOpen = false;
   reviewWords: string[] = [];
   stars = 0;
@@ -297,7 +299,7 @@ export class Game {
   private strikeCanHit = false;
   private strikeTarget = false;
   feedback?: {
-    kind: "block" | "hit" | "armor" | "heart" | "loss" | "star" | "pearl" | "rescue";
+    kind: "ally" | "coin" | "block" | "hit" | "armor" | "heart" | "loss" | "star" | "pearl" | "rescue";
     amount: number;
     at: number;
     id: number;
@@ -457,7 +459,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
+    if(this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -542,6 +544,7 @@ export class Game {
     this.changed++;
   }
   repeat() {
+    if(this.company.open){this.company.speak(this);return}
     if(this.dream?.scored&&!this.dream.trade&&!this.vault?.foe){this.dream.playAgain(this);return}
     if (!this.suspended && this.harbor?.device) {
       this.harbor.replay(this);
@@ -830,6 +833,7 @@ export class Game {
       const i = this.slashBox,
         ok = this.clue.choices[i].id === this.clue.word.id;
       grade(this.clue.word, ok);
+      if(ok)this.company.charge(this,this.clue.word.es);
       this.impact(boxX[i], boxZ[this.round], ok ? 0xffc33a : 0xff5a37, true, 0.69);
       this.audio.fx("woodbig", 1, -2);
       this.audio.fx("plank", 0.75, 3, 0.12);
@@ -868,13 +872,18 @@ export class Game {
         this.recoil = 0.31;
         const riposte = this.counterSwing || this.counter > 0;
         this.counter = 0;
+        const aided=riposte&&this.company.answer();
         const damage = Math.min(
           this.dragon,
-          ((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
+          (aided?1.5:1)*((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
             (this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
-        this.signal("hit", Math.ceil(damage));
+        this.signal(aided?"ally":"hit", Math.ceil(damage));
+        if(aided){
+          this.audio.fx("bell",.88,4);
+          this.impact(this.bx,this.bz+1.22,0x72fff3,false,1.7);
+        }
         this.audio.fx("punch", 0.96, -4);
         if (riposte) {
           this.audio.fx("sparkle");
@@ -896,6 +905,7 @@ export class Game {
           this.next("stagger");
           this.audio.fx("gong");
         }
+        if(aided)this.checkpoint?.();
       }
     }
   }
@@ -948,6 +958,7 @@ export class Game {
       }
     } else {
       if (door) this.unlocked++;
+      else if(this.vault)this.company.charge(this,word.es);
       this.checkpoint?.();
       this.audio.fx("key", 0.93, this.unlocked);
       this.audio.fx("bell", 0.4, this.unlocked);
@@ -1384,7 +1395,7 @@ export class Game {
     if (this.phase === "gate" && this.z < -10.52 && Math.abs(this.x) < 2.6) this.enterDoor();
   }
   tick(dt: number) {
-    if (this.vision||this.suspended||this.field?.open) return;
+    if (this.company.open||this.vision||this.suspended||this.field?.open) return;
     const route=this.vault?.route;
     if(route?.pickup)route.pickup=Math.max(0,route.pickup-dt);
     if(route?.reveal)route.reveal=Math.max(0,route.reveal-dt);
@@ -1445,7 +1456,10 @@ export class Game {
     if (this.vault) {
       if (this.phase === "device") return;
       if (this.seal) this.advanceSeal(dt);
-      else if (!this.puzzle) this.vault.tick(this, dt);
+      else if (!this.puzzle) {
+        if(this.level<=8)this.company.tick(this,this.vault,dt);
+        this.vault.tick(this, dt);
+      }
       return;
     }
     if (this.moving) this.walkTo(dt);

@@ -111,6 +111,7 @@ function snapshot(g: Game) {
       notes: g.harbor.notes,
       sequence: g.harbor.sequence,
     },
+    company:g.company.save(),
     stars:g.stars,spentLight:g.spentLight,review:g.reviewWords,
     state: fields(g, player),
     gems: [...g.gems],
@@ -298,7 +299,13 @@ export function reopen(raw: string | null, chapter = 1) {
           }else if (a.hinted === (b ? b.choices.indexOf(b.word) : v.advice)) v.hinted = a.hinted;
         }
       }
-      if (v.marks.length !== r.done.length) return;
+      // Only append new encounters. Old indices still refer to the same
+      // open chests, current opponent, and pending delivery.
+      if (v.marks.length !== r.done.length) {
+        const added=v.addedPatrols;
+        if(!added||r.done.length+added!==v.marks.length||b.company)return;
+        r.done.push(...Array(added).fill(false));
+      }
       v.found = new Set(r.found);
       v.visited = new Set(r.visited);
       v.marks.forEach((m, i) => (m.done = r.done[i]));
@@ -353,7 +360,8 @@ export function reopen(raw: string | null, chapter = 1) {
         g.wounds=chapter===9?b.wounds&7:0;g.promise=chapter===9&&b.promise===true;
         g.pendant=chapter===8&&b.pendant===true;
         g.feathers=chapter>=6?b.feathers:0;
-        g.blessing=chapter>=5&&b.blessing===true;
+        g.blessing=b.blessing===true;
+        g.company.restore(g,b.company);
         g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
         if(chapter===12&&b.final)g.resumeFinal(b.final);

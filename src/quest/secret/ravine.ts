@@ -468,6 +468,7 @@ export class Ravine extends Vault {
     if (yes) {
       m.done = true;
       this.coins -= v.cost;
+      g.company.enlist(g,v.face);
       g.cue(v.reply, v.cost > 0, "", visitorVoice(v.face));
       if (m.kind === "e" || m.kind === "w") {
         g.heal();

@@ -117,23 +117,27 @@ const castleMap = plan(false),
   oldMap = plan(true);
 
 export class Castle extends Ravine {
-  private kit?: { n: number; parts: Mark[] };
+  private kits=new Map<number,Mark[]>();
   get bench() {
     return this.span === stride ? benchFor(this.count) : undefined;
   }
-  get parts() {
-    if (this.kit?.n !== this.count) {
-      const room = this.routeMarks[this.count] ?? [];
-      const parts = Array.from(
-        this.bench?.needs ?? "",
-        (kind) =>
-          room.find(
-            (m) => m.kind === kind && ("WL".includes(kind) || Math.abs(m.x - this.start.x) < tile * 1.5),
-          )!,
-      );
-      this.kit = { n: this.count, parts };
+  private toolsAt(n:number) {
+    let parts=this.kits.get(n);
+    if(!parts){
+      const room=this.routeMarks[n]??[];
+      const recipe=this.span===stride?benchFor(n):undefined;
+      parts=Array.from(recipe?.needs??"",kind=>
+        room.find(m=>m.kind===kind&&("WL".includes(kind)||Math.abs(m.x-this.start.x)<tile*1.5))!);
+      this.kits.set(n,parts);
     }
-    return this.kit.parts;
+    return parts;
+  }
+  get parts() {
+    return this.toolsAt(this.count);
+  }
+  // A treasure site needs to be optional throughout the entire castle.
+  reserved(m:Mark) {
+    return this.toolsAt(this.area(m)).includes(m);
   }
   isPart(m: Mark) {
     return this.parts.includes(m);
@@ -618,6 +622,7 @@ export class Castle extends Ravine {
     }
     m.done = true;
     this.coins -= v.cost;
+    g.company.enlist(g,v.face);
     this.trade = undefined;
     this.cooldown = 2.7;
     g.cue(v.reply, false, "", visitorVoice(v.face));

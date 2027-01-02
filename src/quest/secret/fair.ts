@@ -834,6 +834,7 @@ export class Fair extends Harbor {
       b = this.order,
       yes = pick === this.advice;
     grade(b.word, yes, this.assisted || this.miss);
+      if(yes)g.company.charge(g,b.word.es);
     if (!yes) {
       this.miss = true;
       this.cooldown = 0.94;
@@ -901,6 +902,7 @@ export class Fair extends Harbor {
     }
     if (n === 0) {
       this.purse -= this.price;
+      g.company.enlist(g,portraits[k]);
       if (k === "h") {
         g.blocks++;
         g.blessing = true;

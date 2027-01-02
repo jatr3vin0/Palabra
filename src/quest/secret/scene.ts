@@ -11,6 +11,7 @@ import { focusSeal } from "./relief";
 import { clockEye, gateEye } from "./tower";
 import {armLord,duel,powers} from "./apolion";
 import { harborView } from "./harborView";
+import { roadside } from "./companyView";
 import { crypt } from "./crypt";
 import { breakable, tile, heading } from "./vault";
 import { arms } from "./arms";
@@ -112,6 +113,7 @@ export function sceneFor(
   close.add(sealGate);
   const chambers = crypt(scene, art, soft, g);
   const props=fieldView(scene,soft);
+  const visitors=g.level<8?roadside(scene,g,art,soft):undefined;
   const weapon = arms(art, g, soft);
   const country = lake ? undefined : trail(scene, art, soft, g);
   const magic=g.level===5||g.level===9||g.level===12?powers(scene,soft):undefined;
@@ -739,6 +741,7 @@ export function sceneFor(
     }
     close.visible = !g.vault && (!g.onRoad || g.z < 27);
     chambers.step(dt, pace.tier);
+    visitors?.(dt,pace.tier);
     trailLights(g, camera, pace.tier);
     props(g);
     if (world) world.sky.visible = !g.vault;
@@ -889,9 +892,15 @@ export function sceneFor(
       if(item)g.fair.trial.choose(g,item);
       return;
     }
-    if (g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
+    if (g.company.open || g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      const traveler=g.level<8&&g.company.nearest(g,v,pace.tier>=2?8:14);
+      if(traveler&&ray.ray.distanceToPoint(new T.Vector3(traveler.x,1.22,traveler.z))<.76){
+        if(Math.hypot(v.x-traveler.x,v.z-traveler.z)<5.4)g.company.meet(g);
+        else v.travel(traveler.mark);
+        return;
+      }
       const r=g.field;
       if(r&&!v.foe){
         if(r.open)return;

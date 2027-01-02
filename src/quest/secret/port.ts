@@ -231,6 +231,11 @@ export class Harbor extends Vault {
     required=13,
   ) {
     super(1, false, flip, lake??(hill?hillPlan():pass?passPlan():tower ? towerPlan() : canyon ? canyonPlan() : portPlan()),lake?required:hill?11:10);
+    if(!lake){
+      if(hill)this.patrol([[2,23,"B"],[2,13,"X"]]);
+      else if(canyon)this.patrol([[1,16,"B"],[12,13,"M"],[3,3,"G"]]);
+      else if(!tower&&!pass)this.patrol([[3,15,"G"],[18,16,"M"],[1,5,"B"],[15,15,"B"],[12,6,"G"],[6,8,"M"]]);
+    }
     if(pass)this.tour=valleyRoutes[Number(flip)];
     if(tower)this.targetHour=previousHour=chooseHour(previousHour);
     [this.hour,this.quarter]=clockStart(flip,this.targetHour);
@@ -241,6 +246,11 @@ export class Harbor extends Vault {
       for (let t = 0; t < 1 + (i % 3); t++) m = turnPipe(m);
       return m;
     });
+  }
+  // The outdoor maps use hall 1 for geometry in every chapter. Their
+  // wounded guards still raise a shield until the traveler counters.
+  get armored(){
+    return super.armored || (this.foe?.kind==="G" && this.life<=2 && this.blocked<=0);
   }
   get shortcut() {
     return this.canyon && this.marks.some((m) => m.kind === "C" && m.z === 16 * tile && m.done);
@@ -611,6 +621,7 @@ export class Harbor extends Vault {
       const b = this.stepBoard(g),
         ok = b.choices[n] === b.word;
       grade(b.word, ok, ok && this.hinted >= 0);
+      if(ok)g.company.charge(g,b.word.es);
       this.hinted = -1;
       g.audio.fx(ok ? "sparkle" : "wrong");
       g.lock = ok ? 0.56 : 1.1;
@@ -714,6 +725,7 @@ export class Harbor extends Vault {
       } else {
         const word=lanternWords(g.pack)[this.advice],ok=n===this.advice;
         grade(word,ok,ok&&assisted);
+      if(ok)g.company.charge(g,word.es);
         g.audio.fx(ok?"bell":"wrong",1,this.notes*3);
         g.lock=ok?.42:1.02;
         if(!ok){
@@ -741,6 +753,7 @@ export class Harbor extends Vault {
       const word = bellWords(g.pack)[this.sequence[this.notes]],
         ok = n === this.sequence[this.notes];
       grade(word, ok, ok && assisted);
+      if(ok)g.company.charge(g,word.es);
       if (ok) this.notes++;
       g.lock = ok ? 0.4 : 1.2;
       g.audio.fx(ok ? "bell" : "wrong", 0.9, n * 3 - 2);
