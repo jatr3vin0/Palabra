@@ -126,6 +126,14 @@ export class Vault {
   life = 0;
   max = 0;
   enemyTime = 0;
+  // The creature commits to where the player stood on the warning beat.
+  // A resume rewinds to before the warning, so no hidden aim survives a call.
+  aimed?: {x:number;z:number};
+  get winding() {return !!this.foe && this.enemyTime>=1.12 && !this.hit}
+  get evadeRadius() {return this.foe?.kind==="M"?1.65:this.foe?.kind==="X"?1.35:1.05}
+  get clearOfBlow() {
+    return !!this.aimed && Math.hypot(this.x-this.aimed.x,this.z-this.aimed.z)>this.evadeRadius
+  }
   foeHit = 0;
   hit = false;
   count = 0;
@@ -183,11 +191,12 @@ export class Vault {
     if (this.level === 2) return this.count === 1 ? P.twoLamps : P.lastLamp;
     return L.order;
   }
+  canInteract(m:Mark){return !m.done && !mobile(m) && m.kind!=="S"}
   get close() {
     let nearest: Mark | undefined;
     let radius = 3.18;
     for (const m of this.marks) {
-      if (m.done || mobile(m) || m.kind === "S") continue;
+      if (!this.canInteract(m)) continue;
       const d = dist(this, m);
       if (
         breakable(m) &&
@@ -371,15 +380,19 @@ export class Vault {
         if (g.text !== this.defend && this.enemyTime >= 1.12) g.cue(this.defend);
         return;
       }
-      const counter = 2 + Number(!!g.fair?.strong) + Number(g.hollow?.companion==="f") + Number(!!g.hollow?.resonance);
+      const counter = (g.trip?.chapter===1?3:2) + Number(!!g.fair?.strong) + Number(g.hollow?.companion==="f") + Number(!!g.hollow?.resonance);
       const damage = Math.min(this.life, g.ravine?.kindled ? 3 : Number(g.company.edge>0)+(answered ? counter : 1));
       if(g.company.edge>0)g.company.edge--;
       this.riposte = false;
+      if (g.trip?.chapter===1 && answered) {
+        g.returningTo=undefined;
+        g.audio.fx("wind",.65);
+      }
       this.life -= damage;
       g.castle?.afterBlow(g, damage);
       g.signal("hit", damage);
       this.foeHit = 0.24;
-      g.burst = { x: foe.x, y: 1, z: foe.z, color: 0xffcc55, wood: false };
+      g.burst = { x: foe.x, y: 1, z: foe.z, color: g.trip?.chapter===1&&answered?0x78ffff:0xffcc55, wood: false };
       g.freeze = 0.045;
       g.shake = 0.16;
       g.audio.fx(foe.kind === "M" ? "squish" : "thud", 0.91, -1);
@@ -512,6 +525,12 @@ export class Vault {
   private awake(g: Game, m: Mark) {
     this.foe = m;
     this.life = this.max = g.dream ? (m.kind==="B"?3:m.kind==="X"?5:m.kind==="M"?4:g.dream.count>=8?6:4) : g.castle ? g.castle.endurance(m) : m.kind === "B" ? 2 : m.kind==="X" ? 4 : m.kind === "G" ? 4 : 3;
+    this.aimed=undefined;
+    if(g.trip?.chapter===1) {
+      // A fast bat can be turned in two swings after a parry. Heavier
+      // opponents can survive that trade. The bell still disables turrets.
+      this.max=this.life=m.kind==="B"?4:m.kind==="G"?6:m.kind==="F"?3:5
+    }
     if(g.company.trap){this.max+=2;this.life=this.max;}
     this.foeHit = this.enemyTime = this.blocked = this.steer = 0;
     this.hit = this.riposte = false;
@@ -539,12 +558,20 @@ export class Vault {
     else if (g.fair) speed = m.kind==="B" ? 1.18 : m.kind==="X" ? (this.life<3 ? 1.15 : .84) : m.kind==="M" ? .89 : 1.03;
     else if (g.hollow) speed = m.kind==="B" ? 1.17 : m.kind==="X" ? .86 : m.kind==="M" ? .94 : 1.06;
     else if (g.harbor) speed = m.kind==="B" ? 1.14 : m.kind==="X" ? (this.life<=2 ? 1.16 : .84) : m.kind==="M" ? .9 : 1;
+    const city=g.trip?.chapter===1;
+    if(city) {
+      // Different approaches, consistent readable warnings. The spider
+      // crouches, the bat circles, and the slime rushes at low health.
+      const approach = m.kind==="B"?1.27:m.kind==="M"?(this.life<=2?1.44:.87):m.kind==="X"?.78:this.armored?1.32:1.03
+      speed=this.enemyTime<1.12?approach:this.hit?(this.riposte?.75:1.23):1;
+    }
     dt*=speed;
     this.enemyTime += dt;
+    if(city&&!this.hit && this.enemyTime>=1.12 && !this.aimed) this.aimed={x:this.x,z:this.z};
     if (!this.hit && this.enemyTime >= 2.18) {
       this.hit = true;
       const leapt = (m.kind === "M" || m.kind === "X" || m.kind === "B") && g.move === "jump";
-      if (g.consumeGuard() || leapt || g.ravine?.absorb() || this.route?.absorb() || g.company.absorb()) {
+      if (g.consumeGuard() || leapt || (city && this.clearOfBlow) || g.ravine?.absorb() || this.route?.absorb() || g.company.absorb()) {
         this.blocked = 2.14;
         this.riposte = true;
         g.signal("block");
@@ -572,6 +599,7 @@ export class Vault {
     }
     if (this.enemyTime >= 3.38) {
       this.enemyTime = 0;
+      this.aimed=undefined;
       this.hit = false;
     }
     if (this.enemyTime >= 1.12 && this.enemyTime - dt < 1.12)
@@ -585,6 +613,8 @@ export class Vault {
     this.clock += dt;
     this.cooldown -= dt;
     this.blocked -= dt;
+    if(this.riposte && this.blocked<=0 && !(g.move==="slash" && g.returningTo===this.foe))
+      this.riposte=false;
     this.steer -= dt;
     this.victory -= dt;
     if (this.exitTime) {

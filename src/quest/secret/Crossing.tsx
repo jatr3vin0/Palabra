@@ -1,3 +1,4 @@
+import {chooseEconomy,economy} from "./quality";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type CSSProperties } from "react";
 import { breakable, lights, type Vault, tile } from "./vault";
 import { directions, mirrors, sealLines } from "./seal";
@@ -1393,6 +1394,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
       data-pact={g?.ravine?.trade?.kind} data-cold={g?.ravine&&g.ravine.frost>0||undefined} data-trial={g?.fair?.trial?.step} data-pendant={g?.pendant||undefined} data-job={g?.fair?.active} data-sales={g?.fair?.count} data-aloft={g?.fair?.flight?true:undefined} data-stall={g?.fair?.working||undefined} data-gearbox={g?.fair?.mechanism||undefined}
       data-errands={g?.errands.available(g)&&!mapOpen||undefined}
       data-fieldboard={g?.field?.open||undefined}
+      data-chapter={g?.trip?.chapter}
       data-phase={p}
       data-hearing={g?.listening || undefined}
       onContextMenu={(e) => e.preventDefault()}
@@ -1644,7 +1646,7 @@ function CrossingWorld({preview=false,trip}:Mode) {
               {g.moving && !g.fair?.flight && !modal && !mapOpen && (g.vault || p === "fight") && (
                 <i className="sw-aim" aria-hidden="true" />
               )}
-              {g.feedback?.kind==="loss"&&!modal && <div aria-hidden="true" className="sw-hurt" />}
+              {(g.feedback?.kind==="loss"||g.trip?.chapter===1&&g.hurt>0)&&!modal && <div aria-hidden="true" className="sw-hurt" />}
               {g.feedback && !modal && (
                 <div aria-hidden="true" key={g.feedback.id} className={"sw-pop sw-pop-" + g.feedback.kind}>
                   {g.feedback.kind==="ally"?<><img src={"/hero/cast/"+g.company.ally+".webp"} alt=""/><Icon name="blade"/>−{g.feedback.amount}</>:g.feedback.kind==="coin"?<><span className="sw-wallet"><i/>+{g.feedback.amount}</span></>:g.feedback.kind==="pearl"?<><Icon name="diamond"/>+3<Icon name="shield"/></>:g.feedback.kind==="rescue"?<><Icon name="star"/><Icon name="shield"/><Icon name="heart"/></>:
@@ -1994,6 +1996,10 @@ function CrossingWorld({preview=false,trip}:Mode) {
                 {Array.from({length:24},(_,i)=><i key={i} style={{left:(i*37%99)+"%",animationDelay:(i%8)*.11+"s"}}/>)}
                 <div className="sw-medal"><Icon name={emblems[g.level-1]}/><b>{trip?.chapter??["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"][g.level-1]}</b></div>
               </div>}
+              {g.paused && <button type="button" data-power-mode="" className="sw-detail" aria-pressed={economy}
+                onClick={()=>{chooseEconomy(!economy);update()}}>
+                <span>Modo ligero</span><small>{economy?"Activo · 30 fps":"Automático"}</small><i/>
+              </button>}
               {g.paused && g.foundScroll && p === "fight" ? (
                 <button className="sw-reading" onClick={() => g.audio.say(g.pack.scripture.verse)}>
                   <strong>

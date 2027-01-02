@@ -903,3 +903,9 @@ The owner set the campaign at **12 levels**. The [plan for levels 9–12](SECRET
 ### Secret World · bringing pieces between areas
 
 The owner wants an object found in one place to do something useful somewhere else, with little empty walking. [The first nine chapters](SECRET-WORLD.md#pieces-carried-between-rooms--levels-19) now have 30 such crossings. Level 10 keeps its six castle mechanisms. Keep the main path busy in future chapters, preserve free exploration and check the return journey as well as the way in. Keep spoken directions short and let the player replay them. A puzzle hint never gives credit for a Spanish word. The next two chapters are still on hold.
+
+### Chapter 1 · La Ciudad de la Destrucción, 2 January 2027
+
+The immersive entry has an autumn square, moving leaves, dappled paving, a rooftop skyline and a chain of lamps awakened by the candle. Caridad and the travelers have role-colored wraps. The shared Spanish deck, recordings, chapter routes and test rules stay in place. The bat, spider, slime and goblin have different approaches. Their warning locks the target so a sidestep can earn the same one-use counter as a block. The boss has separate windup and impact effects. Check the sequence in scripts/secret/cityTest.ts and scripts/secret/cityPhone.cjs.
+
+The pause switch Modo ligero belongs to the device and applies across the adventure. It targets 30 fps with reduced resolution, distance and effects. Automatic adaptation remains active. The clock for attacks is independent of the quality tier. A browser trace cannot establish performance on a physical iPhone 7. See H07 in quality/HUMAN.md.

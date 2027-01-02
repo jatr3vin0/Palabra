@@ -1,3 +1,5 @@
+import {cityDuel,furnace} from "./cityDuel";
+import {economy} from "./quality";
 import * as T from "three";
 import {sites as citySites} from "./city"
 import {lightTrail} from "./lightTrail";
@@ -38,13 +40,15 @@ const wyvernScales = `
   outgoingLight *= lacquer*max(.50,1.-.38*seam-.18*cell.y);
   outgoingLight += (.09+.16*warm)*plate*mix(vec3(.21,.69,.98),vec3(1.,.64,.18),warm);
 `;
-function wingLight(body: T.Group, scales=false) {
+function wingLight(body: T.Group, scales=false, dusk=false) {
   body.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
     o.material.fog = false;
+    const plum=dusk&&o.material.name==="fur", silk=dusk&&o.material.name==="wings"
+    if(dusk&&!scales)o.material.customProgramCacheKey=()=>"dusk"+o.material.name
     if(scales)o.material.customProgramCacheKey=()=>"wyvernScales";
     o.material.onBeforeCompile = (shader: T.WebGLProgramParametersWithUniforms) => {
-      if(scales){
+      if(scales||silk||plum){
         shader.vertexShader="varying vec3 skinPoint;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n skinPoint=position;");
         shader.fragmentShader="varying vec3 skinPoint;\n"+shader.fragmentShader;
       }
@@ -55,6 +59,22 @@ function wingLight(body: T.Group, scales=false) {
         float blue=smoothstep(-.025,.04,diffuseColor.b-diffuseColor.r);
         outgoingLight*=mix(vec3(1.32,1.15,.96),vec3(.39,1.42,3.15),blue);
         ${scales?wyvernScales:""}
+        ${scales&&dusk?`
+          float sheen2=smoothstep(.22,.99,edge+.17*normal.y);
+          outgoingLight=mix(outgoingLight,outgoingLight*vec3(.42,.73,1.69),1.-warm);
+          outgoingLight+=sheen2*mix(vec3(.04,.48,.96),vec3(1.,.21,.01),warm);
+          outgoingLight+=pow(max(0.,dot(normal,normalize(vec3(.4,1.,.57)))),16.)*vec3(.21,.18,.08);
+        `:""}
+        ${silk?`
+          float sail=abs(skinPoint.x);
+          float bar=smoothstep(.82,.99,sin(sail*17.+skinPoint.y*7.));
+          vec3 pigment=mix(vec3(.022,.013,.12),vec3(.41,.03,.32),smoothstep(.18,1.2,sail));
+          outgoingLight=pigment*(.76+normal.y*.28-.34*bar)+outgoingLight*.24;
+          outgoingLight+=edge*vec3(.64,.12,.23);
+        `:plum?`
+          outgoingLight+=vec3(.048,.023,.132)*(.9+.43*normal.y);
+          outgoingLight+=edge*vec3(.18,.22,.69);
+        `:""}
         outgoingLight+=edge*vec3(.035,.22,.51);
         #include <opaque_fragment>
       `,
@@ -96,8 +116,14 @@ export function sceneFor(
   scene.fog = new T.FogExp2(0x47759e, 0.043);
   const light = new T.HemisphereLight(0xddeaff, 0xafa1cf, 1.81);
   scene.add(light);
-  if (g.level === 1&&!art.special) wingLight(art.monster.scene,true);
-  wingLight(art.wing.scene);
+  if (g.level === 1&&!art.special) wingLight(art.monster.scene,true,g.trip?.chapter===1);
+  const harvest=g.trip?.chapter===1;
+  wingLight(art.wing.scene,false,harvest);
+  if(harvest){
+    wingLight(art.scout.scene);
+    wingLight(art.blob.scene);
+    if(art.web)wingLight(art.web.scene)
+  }
   const rim = new T.DirectionalLight(0xa7e1ff, 3.55);
   rim.position.set(-4, 8, -7);
   const key = new T.DirectionalLight(0xffd199, 2.06);
@@ -114,6 +140,8 @@ export function sceneFor(
     fx = effects(scene, soft);
   close.add(sealGate);
   const chambers = crypt(scene, art, soft, g);
+  const forge=harvest?furnace(scene,g,soft):null;
+  const clash=harvest?cityDuel(scene,g,soft):null;
   const props=fieldView(scene,soft);
   const visitors=g.level<8?roadside(scene,g,art,soft):undefined;
   const weapon = arms(art, g, soft);
@@ -724,6 +752,14 @@ export function sceneFor(
       }[g.attack];
       dragon.play(clip, g.duration, false);
       if (g.attack === "bomb") boss.position.y = 0.75 * Math.sin((pi * g.beat) / g.duration);
+      if(harvest){
+        const a=clamp(g.beat/g.warn,0,1),wind=Math.sin(pi*a)
+        const lunge=Math.sin(pi*clamp((g.beat-g.warn+.38)/.79,0,1))
+        if(g.attack==="bite")boss.position.z+=.62*lunge-.24*wind
+        if(g.attack==="tail")boss.rotation.y+=.33*wind-.21*lunge
+        if(g.attack==="bomb")boss.position.y+=1.22*wind
+        if(g.attack==="fire")boss.rotation.x-=.125*wind
+      }
     } else if (p === "stagger" || p === "finish" || p === "challenge" || p === "question" || p === "retry") {
       dragon.play("Hit", 2.2, false);
       boss.scale.y = 1.12;
@@ -782,9 +818,9 @@ export function sceneFor(
     trailLights(g, camera, pace.tier);
     props(g);
     if (world) world.sky.visible = !g.vault;
-    scene.fog!.color.setHex(g.city?.below?0x093040:g.city?(g.trip?.chapter&&regions[g.trip.chapter]?.sky||0x9f6165):g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
+    scene.fog!.color.setHex(g.city?.below?0x093040:g.trip?.chapter===1&&g.city?0xe4a384:g.city?(g.trip?.chapter&&regions[g.trip.chapter]?.sky||0x9f6165):g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
-    (scene.fog as T.FogExp2).density = g.city?(pace.tier>=2?.065:.043):g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
+    (scene.fog as T.FogExp2).density = g.city?(pace.tier>=2?.060:g.trip?.chapter===1?.034:.043):g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
     if (g.vault) {
       if(g.ravine){
         const v=g.ravine;
@@ -907,6 +943,8 @@ export function sceneFor(
       fx.core.position.copy(fx.missile.position);
       fx.core.scale.setScalar(0.95 + Math.sin(t * 21) * 0.14);
     }
+    forge?.(pace.tier,fx.missile);
+    clash?.(camera,pace.tier);
     if (g.burst) {
       const b = g.burst;
       const v = g.vault ? b : at(b.x, b.z, b.y);
@@ -915,7 +953,7 @@ export function sceneFor(
     }
     fx.step(dt,camera.position);
     canvas.style.filter =
-      g.flash > 0 ? "brightness(" + (1 + g.flash * 6) + ")" : g.hurt > 0 && !g.battle ? "sepia(.84) saturate(3)" : "";
+      harvest ? "" : g.flash > 0 ? "brightness(" + (1 + g.flash * 6) + ")" : g.hurt > 0 && !g.battle ? "sepia(.84) saturate(3)" : "";
   }
   const ray = new T.Raycaster();
   function tap(x: number, y: number) {
@@ -938,7 +976,7 @@ export function sceneFor(
         return
       }
       if(g.city&&!v.foe&&!g.city.panel){
-        const touched=v.marks.find(m=>citySites[m.kind]&&v.visible(m)&&Math.hypot(m.x-v.x,m.z-v.z)<15&&
+        const touched=v.marks.find(m=>citySites[m.kind]&&v.canInteract(m)&&v.visible(m)&&Math.hypot(m.x-v.x,m.z-v.z)<15&&
           ray.ray.distanceToPoint(new T.Vector3(m.x,1.21,m.z))<1.14)
         if(touched){
           if(touched===v.close)v.act(g)
@@ -1074,7 +1112,7 @@ export function sceneFor(
     id = requestAnimationFrame(frame);
     const ms = last ? now - last : 0;
     // Avoid burning through a phone battery on a 90 or 120 Hz screen.
-    if (ms > 0 && ms < 14) return;
+    if (ms > 0 && ms < (pace.light ? 30 : 14)) return;
     if (g.suspended || document.hidden) {
       last = 0;
       stopSpeed?.();
@@ -1082,6 +1120,7 @@ export function sceneFor(
       pace.clear();
       return;
     }
+    if (pace.light !== economy) { pace.setEconomy(economy); resize(); }
     stopSpeed ??= watchSpeed(resize);
     if (w !== canvas.clientWidth || h !== canvas.clientHeight) {
       pace.clear();

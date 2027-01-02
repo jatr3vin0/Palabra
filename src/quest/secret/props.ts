@@ -176,11 +176,17 @@ function wood() {
   map.wrapS = map.wrapT = T.RepeatWrapping;
   return map;
 }
-export function crate(emoji: string) {
+export function crate(emoji: string, harvest=false) {
   const box = new T.Group(),
     b = new Batch();
   b.block(0, 0.58, 0, 1.15, 1.15, 1.15, 0xffffff, 0, 0, false);
-  box.add(b.mesh(wood()));
+  if(harvest){
+    // Explicit UVs on every face, including the side visible from the alley.
+    const lid=new T.BoxGeometry(1.14,1.14,1.14)
+    const wall=new T.Mesh(lid,new T.MeshStandardMaterial({map:wood(),roughness:.84,color:0xe7a467}))
+    wall.position.y=.58
+    box.add(wall)
+  }else box.add(b.mesh(wood()));
   const frame = new Batch();
   for (const s of [-1, 1]) {
     for (const y of [0.08, 1.09]) {
@@ -193,6 +199,18 @@ export function crate(emoji: string) {
       frame.block(s * 0.518, y, 0.65, 0.203, 0.17, 0.07, 0x55332a, 0, 0, false);
       frame.block(s * 0.519, y, 0.69, 0.073, 0.073, 0.04, 0xffd27b, pi / 4, 0, false);
     }
+  }
+  if(harvest)for(const s of [-1,1]){
+    for(const d of [-1,1]){
+      frame.block(s*.58,.58,d*.515,.11,1.14,.13,0x91422c)
+      for(const y of [.096,1.083]){
+        frame.block(s*.627,y,d*.514,.061,.18,.206,0x3e2732)
+        frame.block(s*.66,y,d*.515,.043,.066,.066,0xffbf4c,0,0,false)
+      }
+    }
+    frame.block(s*.591,.58,0,1.26,.094,.055,0xbf682e,pi*.25,s*pi*.5)
+    frame.block(s*.49,.59,-.59,.16,.99,.07,0x974821)
+    frame.block(0,1.16,s*.49,1.15,.042,.117,0xf2a653)
   }
   box.add(frame.mesh());
   if (!emoji) return box;

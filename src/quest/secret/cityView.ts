@@ -1,3 +1,4 @@
+import {autumn, harvestSky, nightWatch, roofBoards} from "./cityAutumn"
 import * as T from "three";
 import { vortex } from "./props";
 import { Batch, glow, pi, rng, painted, flameTexture } from "./valley";
@@ -83,85 +84,55 @@ function plaster() {
     c.putImageData(a, 0, 0);
   });
 }
-function paving(art: Art) {
+function paving(art: Art, shadow: T.Texture) {
   const geo = new T.PlaneGeometry(112, 112).rotateX(-pi / 2);
   const material = new T.ShaderMaterial({
     uniforms: {
       ground: { value: art.stones },
+      shadows:{value:shadow},
       earth: { value: art.earth },
       relief: { value: art.normal },
-      smoke: { value: new T.Color(0x905c62) },
+      smoke: { value: new T.Color(0xc49591) },
       heat: { value: 0 },
     },
     vertexShader: `varying vec3 pos;void main(){pos=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);}`,
-    fragmentShader: `varying vec3 pos;uniform sampler2D ground,earth,relief;uniform vec3 smoke;uniform float heat;
+    fragmentShader: `varying vec3 pos;uniform sampler2D ground,earth,relief,shadows;uniform vec3 smoke;uniform float heat;
   void main(){
    vec2 p=pos.xz*.192;
    vec3 stone=texture2D(ground,p).rgb;
    vec3 dirt=texture2D(earth,p*.7).rgb;
    vec3 n=texture2D(relief,p).rgb*2.-1.;
    n=normalize(vec3(n.x,n.z,n.y));
-   vec3 eye=normalize(cameraPosition-pos),sun=normalize(vec3(-.37,.27,-.73));
+   vec3 eye=normalize(cameraPosition-pos),sun=normalize(vec3(-.12,.26,-.92));
    float field=1.-smoothstep(11.,22.,pos.z+dirt.r*5.);
    float street=1.-smoothstep(1.4,2.5,abs(pos.x-50.)+dirt.g);
    vec3 tex=mix(stone,dirt*vec3(.63,.85,.27),field*(1.-street));
    float spec=pow(max(dot(n,normalize(sun+eye)),0.),24.);
-   vec3 col=tex*(vec3(.24,.29,.48)+vec3(.92,.43,.16)*max(0.,dot(n,sun)));
-   float fire=1./(1.+.27*dot(pos.xz-vec2(48.,82.),pos.xz-vec2(48.,82.)));
-   col+=fire*vec3(.78,.3,.035)*stone+spec*vec3(.72,.33,.11)*(.76+heat);
-   col+=.05*pow(1.-clamp(dot(n,eye),0.,1.),4.);
-   gl_FragColor=vec4(mix(col,smoke,smoothstep(7.,34.,distance(pos,cameraPosition))),1.);
+   vec3 occlusion=texture2D(shadows,(pos.xz+6.)/112.).rgb;
+   float daylight=occlusion.r;
+   float sunlit=max(0.,dot(n,sun))*daylight;
+   vec3 col=tex*(vec3(.115,.205,.42)+vec3(1.37,.79,.32)*sunlit);
+   float center=length((pos.xz-vec2(50.05,81.9)));
+   float shallow=1.-smoothstep(.05,.4,dirt.r+sin(pos.z*1.7+pos.x*.45)*.066);
+   float water=shallow*(1.-field);
+   vec3 ref=reflect(-eye,normalize(mix(n,vec3(0.,1.,0.),.73)));
+   float gloss=pow(max(dot(ref,sun),0.),24.);
+   vec3 tint=mix(vec3(.12,.35,.63),vec3(1.,.65,.18),daylight);
+   float sheen=pow(1.-max(0.,dot(n,eye)),3.);
+   col=mix(col,tint*.55+vec3(1.2,.66,.22)*gloss*daylight,water*(.28+.62*sheen));
+   col+=spec*vec3(.99,.51,.19)*(.6+heat)*daylight + .07*sheen*vec3(.46,.72,1.);
+   col+=vec3(1.,.37,.044)*(.62+heat)/(1.+center*center*1.68);
+   vec2 sconces=vec2(abs(pos.x-50.05)-6.825,pos.z-81.9);
+   col+=vec3(.91,.25,.04)*(.51+heat)/(1.+dot(sconces,sconces));
+   col*=.45+.55*occlusion.b;
+   gl_FragColor=vec4(mix(col,smoke,smoothstep(9.,42.,distance(pos,cameraPosition))),1.);
    #include <colorspace_fragment>
   }`,
   });
   const floor = new T.Mesh(geo, material);
+  material.addEventListener("dispose",()=>shadow.dispose());
   floor.position.set(50, 0, 50);
   return floor;
-}
-function twilight() {
-  const tex = painted(512, (c, n) => {
-    const grad = c.createLinearGradient(0, 0, 0, n);
-    for (const [u, col] of [
-      [0, "#09142d"],
-      [0.21, "#283154"],
-      [0.31, "#8c5363"],
-      [0.43, "#f4874d"],
-      [0.51, "#ffcc79"],
-      [1, "#995666"],
-    ] as const)
-      grad.addColorStop(u, col);
-    c.fillStyle = grad;
-    c.fillRect(0, 0, n, n);
-    const r = rng(26);
-    for (let i = 0; i < 680; i++) {
-      const x = r() * n,
-        y = r() * n * 0.46;
-      c.fillStyle =
-        y < 122 ? "#ffefc569" : r() > 0.54 ? "#37254013" : "#ffc09212";
-      c.beginPath();
-      c.ellipse(
-        x,
-        y,
-        y < 122 ? 0.48 : 4 + r() * 36,
-        y < 122 ? 0.48 : 1 + r() * 3,
-        0,
-        0,
-        pi * 2,
-      );
-      c.fill();
-    }
-  });
-  const sky = new T.Mesh(
-    new T.SphereGeometry(60, 32, 16),
-    new T.MeshBasicMaterial({
-      map: tex,
-      side: T.BackSide,
-      depthWrite: false,
-      fog: false,
-    }),
-  );
-  sky.renderOrder = -4;
-  return sky;
 }
 const honey = 0xffcb6d,
   oak = 0x804431,
@@ -191,6 +162,24 @@ function feature(k: string) {
           0,
           0.55,
         );
+    // A mason's sunburst split between the three loose stones.
+    for(const sign of [-1,1]) {
+      for(const x of [-.81,0,.81]){
+        const z=sign*.289
+        b.put(new T.TorusGeometry(.135,.016,4,18),x,.95,z,0xffcf74,0,0,0,false)
+        b.put(new T.OctahedronGeometry(.096).scale(.75,1,.23),x,.95,z,0x14d4e1,0,0,0,false)
+        for(const d of [-1,1]){
+          b.block(x+d*.261,.95,z,.159,.02,.019,0xffbd55,0,0,false)
+          b.block(x+d*.33,.95,z,.069,.069,.023,0xffbd55,pi*.25,0,false)
+        }
+      }
+      for(const r of [.36,.405])b.put(new T.TorusGeometry(r,.016,4,32),0,1.525,sign*.285,0xffac63)
+      for(let j=0;j<16;j++){
+        const a=j*pi/8
+        b.put(new T.OctahedronGeometry(.107).scale(.32,1,.12),.276*Math.sin(a),1.525+.276*Math.cos(a),sign*.296,0xffd66e,-a,0,0,false)
+      }
+      for(const h of [.107,1.877])block(0,h,2.45,.081,0xbf7e43,sign*.296,.049)
+    }
   } else if (k === "b" || k === "u") {
     block(0, 0.71, 1.53, 1.42, oak, 0, 1.28);
     for (let i = -1; i <= 1; i++)
@@ -261,6 +250,13 @@ function feature(k: string) {
       b.post(0, j, 0, 0.58, 0.58, 0.09, 0xd79a48, 8);
     if (k === "g" || k === "h") {
       b.post(0, 1.14, 0, 0.138, 0.15, 0.62, 0xffe6a8, 12, false);
+      b.post(0, .92, 0, .32, .16, .093, 0xd89a3d, 16);
+      for(let i=0;i<8;i++){
+        const a=i*pi/4,dx=Math.sin(a),dz=Math.cos(a)
+        b.put(new T.OctahedronGeometry(.154).scale(.63,1.16,.24),dx*.525,.443,dz*.525,honey,0,a)
+        b.put(new T.OctahedronGeometry(.096).scale(.64,1.09,.21),dx*.55,.443,dz*.55,0x0fc7de,0,a,0,false)
+        b.post(dx*.14,1.36+(i%3)*.02,dz*.14,.02,.014,.12+(i%3)*.07,0xffefb1,6,false)
+      }
     } else if (k === "w") {
       b.post(0, 0.86, 0, 0.53, 0.53, 0.11, 0x35c6d4, 16, false);
       for (const x of [-0.57, 0.57]) block(x, 1.27, 0.13, 2.45, oak);
@@ -302,8 +298,10 @@ function feature(k: string) {
 }
 export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
   const random = rng(771),
-    sky = twilight(),
-    floor = paving(art),
+    sky = harvestSky(),
+    kindle=nightWatch(v,group,soft),
+    grove=autumn(v,group),
+    floor = paving(art,grove.shadow),
     atlas = plaster();
   group.add(sky, floor);
   const chunks = new Map<
@@ -373,16 +371,20 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
       const h = 3.98 + Math.floor(random() * 3) * 0.86,
         w = tile;
       const tint = Math.floor(random() * 4);
-      b.block(x, h / 2, z, w - 0.025, h, w - 0.025, 0x42323b);
-      const roof = [0x963d2d, 0x394162, 0x3b5b68, 0x762930][tint];
+      b.block(x, h / 2, z, w - 0.025, h, w - 0.025, 0x432237);
+      const roof = [0xd03928, 0x315a98, 0x10656b, 0x9b193e][tint];
       b.put(
-        new T.CylinderGeometry(0.62, 3.72, 2.37, 4).rotateY(pi / 4),
+        new T.CylinderGeometry(0.62, 3.78, 2.37, 4).rotateY(pi / 4),
         x,
         h + 1.1,
         z,
         roof,
       );
       b.block(x, h, z, w + 0.41, 0.22, w + 0.41, metal);
+      for (let j=1;j<=3;j++) {
+        const r=3.87-j*.76;
+        b.put(new T.CylinderGeometry(r-.115,r,.095,4).rotateY(pi/4),x,h-.085+j*.58,z,j===3?0xefba60:0x432634);
+      }
       if (random() < 0.42) {
         b.block(x + 0.95, h + 1.69, z, 0.62, 3.6, 0.64, 0x924635);
         b.block(x + 0.95, h + 3.41, z, 0.83, 0.21, 0.84, 0x453246);
@@ -446,6 +448,13 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
             );
         } else {
           t.block(px, 0.92, pz, 1.3, 1.85, 0.14, 0x341f28, 0, a);
+          for (const sign of [-1,1]) {
+            t.block(px+dx*.11+dz*sign*.69,1,pz+dz*.11-dx*sign*.69,.13,2,.28,0x592132,0,a)
+            t.block(px+dx*.19+dz*sign*.44,1.62,pz+dz*.19-dx*sign*.44,.26,.33,.056,0xffbd5a,0,a,false)
+          }
+          t.block(px+dx*.16,.097,pz+dz*.16,1.62,.194,.56,0x775456,0,a)
+          t.block(px+dx*.19,.92,pz+dz*.19,1.19,.077,.08,metal,0,a)
+          t.block(px+dx*.28+dz*.33,.79,pz+dz*.28-dx*.33,.11,.13,.14,honey,0,a,false)
           for (let n = -2; n <= 2; n++)
             t.block(
               px + dx * 0.08 + dz * n * 0.213,
@@ -565,7 +574,7 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
   }
 
   group.add(tower.mesh());
-  const grids = [...chunks.values()].map((c) => {
+  const meshChunks = () => [...chunks.values()].map((c) => {
     const blocks = c.b.mesh(),
       wood = c.t.mesh(),
       walls = c.wall.mesh(atlas);
@@ -641,12 +650,20 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
     if (x === 2 || x === 20) continue;
     walk.post(x * tile, 9.63, bridgeZ - 1.34, 0.19, 0.3, 1.26, metal);
     walk.post(x * tile, 10.19, bridgeZ - 1.34, 0.56, 0.2, 0.42, honey);
+    for(const h of [9.07,9.19,9.83,9.97,10.37])
+      walk.post(x*tile,h,bridgeZ-1.34,h>10?.55:.3,h>10?.55:.31,.046,0xffb455,10,false)
+    for(let i=0;i<8;i++){
+      const a=i*pi/4
+      walk.put(new T.OctahedronGeometry(.152).scale(.49,1.7,.44),x*tile+.48*Math.sin(a),10.38,bridgeZ-1.34+.48*Math.cos(a),0xe49644)
+      walk.put(new T.OctahedronGeometry(.105).scale(.65,1.85,.44),x*tile+.25*Math.sin(a),9.52,bridgeZ-1.34+.25*Math.cos(a),0x00d8ec,0,0,0,false)
+    }
     const flare = glow(ember, 0xffc363, 1.18, 2, 1);
     flare.position.set(x * tile, 11, bridgeZ - 1.34);
     group.add(flare);
     firesAbove.push(flare);
   }
   const deck = walk.mesh();
+  deck.add(roofBoards());
   group.add(deck);
   const lights = [0, 1, 2].map((i) => {
     const x = tx + (i - 1) * 1.17;
@@ -755,6 +772,7 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
     batch.post(a, 2.49, b, 0.11, 0.08, 0.19, metal, 8);
     lamp(a, 3.24, b - dz * 0.35);
   }
+  const grids=meshChunks();
   const extras = details.mesh();
   group.add(extras);
   const vapor = glow(soft, 0xded8b2, 1.1, 1.5, 0.53);
@@ -764,23 +782,12 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
   group.add(plume);
   const wick = glow(ember, 0xffd271, 0.52, 0.94, 1);
   group.add(wick);
-  const sign = new Batch();
-  for (let i = 0; i < 9; i++)
-    sign.block(
-      50 + (i - 4) * 0.13,
-      0.031,
-      87 + i * 0.7,
-      0.42,
-      0.04,
-      0.21,
-      0xd6ac79,
-      i * 0.02,
-    );
-  group.add(sign.mesh());
   return (time: number, tier: number) => {
     const near = (x: number, z: number, d: number) =>
       Math.hypot(v.x - x, v.z - z) < d;
-    sky.position.set(v.x, 0, v.z);
+    grove.step(time,tier);
+    kindle(time,tier);
+    sky.position.set(v.x, v.above?9:0, v.z);
     deck.visible = Math.abs(v.z - bridgeZ) < (tier >= 2 ? 17 : 30);
     firesAbove.forEach((fire, i) => {
       fire.visible = deck.visible && !!v.flags["fire" + "dge"[i]];
@@ -790,7 +797,8 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
       0.17 * Math.sin(time * 6) + v.trip.done.length * 0.13;
     for (const c of grids) {
       const d = Math.hypot(c.x - v.x, c.z - v.z);
-      c.blocks.visible = c.walls.visible = d < (tier >= 2 ? 31 : 44);
+      c.blocks.visible = d < (tier >= 2 ? 31 : v.above ? 56 : 44);
+      c.walls.visible = d < (tier >= 2 ? 31 : 44);
       c.wood.visible = d < (tier >= 2 ? 20 : 28);
     }
     for (const [k, door] of doors)

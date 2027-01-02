@@ -1,7 +1,8 @@
+import {orchards} from "./cityTrees"
 import { features,walk,retired } from "./trailEvents"
 import { story } from "./stories";
 import type { Game } from "./game";
-import { Vault, tile, breakable } from "./vault";
+import { Vault, tile, breakable, type Mark } from "./vault";
 import { schemes, type Trip, beginRound } from "../immersive";
 import { rec, markSeen } from "../store";
 import { grade } from "./lesson";
@@ -146,6 +147,12 @@ export class City extends Vault {
   get warningTrap(){return this.trail.some(p=>p.time>0&&!retired(this,p))}
   get paceFactor(){return 1}
   solid(x: number, z: number) {
+    if(this.trip.chapter===1&&!this.above&&!this.below)
+      for (const [u,w] of orchards) {
+        if (Math.abs(x-u)>.73 || Math.abs(z-w)>.73) continue;
+        const radius=Math.hypot(x-u,z-w)
+        if (radius<.73 && radius<Math.hypot(this.x-u,this.z-w))return true
+      }
     for (const m of this.marks) {
       if (
         !sites[m.kind] ||
@@ -187,6 +194,10 @@ export class City extends Vault {
   override get armored() {
     return (
       super.armored ||
+      // The bat protects its last two points during the dive. As soon as
+      // it passes, the wings open again, even if the dodge was missed.
+      (this.trip.chapter===1 && this.winding && this.blocked<=0 &&
+        (this.foe?.kind==="G" || this.foe?.kind==="B" && this.life<=2)) ||
       (this.foe?.kind === "G" && this.life <= 2 && this.blocked <= 0)
     );
   }
@@ -805,6 +816,12 @@ export class City extends Vault {
     }
     g.changed++;
     g.checkpoint?.();
+  }
+  override canInteract(m:Mark){
+    // The bellows also lead upstairs. Only the candle and the crank
+    // leave an empty site, including when the tool came from a container.
+    if(this.trip.chapter===1 && (m.kind==="g"||m.kind==="d") && this.flags[m.kind])return false
+    return super.canInteract(m)
   }
   override get close() {
     return this.above || this.below ? undefined : super.close;

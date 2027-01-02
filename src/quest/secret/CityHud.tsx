@@ -1,3 +1,4 @@
+import {Candle, Shutter, Sunstone, WindWheel} from "./HarvestTools"
 import { story } from "./stories";
 import { tile } from "./vault";
 import { retired } from "./trailEvents";
@@ -263,6 +264,7 @@ export function CityHud({
       </>
     );
   const near = v.close?.kind || "";
+  const label=(key:string)=>key==="e"&&f.e&&t.chapter===1?"Subir a las azoteas":sites[key][0]
   const tool = SPELLED.get(v.foundTool);
   if (v.below) {
     const dock = f.canal === 4;
@@ -406,7 +408,7 @@ export function CityHud({
               update();
             }}
           >
-            {sites[near][0]} <span>›</span>
+            {label(near)} <span>›</span>
           </button>
         )}
         {tool && (
@@ -464,11 +466,11 @@ export function CityHud({
         : f[k] || (f.vent && k === "f")
           ? []
           : k === "a"
-            ? [0, 1].map((i) => (f.shutters & (1 << i) ? "☀" : "▥"))
+            ? ["Ventana izquierda", "Ventana derecha"]
             : k === "c"
-              ? ["▰", "▰", "▰"]
+              ? ["Piedra 1","Piedra 2","Piedra 3"]
               : k === "f"
-                ? ["↶", "↷"]
+                ? ["↷", "↶"]
                 : actions[k] || [];
   return (
     <div className="ci-shade" onPointerDown={(e) => e.stopPropagation()}>
@@ -482,13 +484,14 @@ export function CityHud({
         }
       >
         <div className="ci-head">
-          <b>{k === "?" ? "Pista" : b ? "Sello de voz" : sites[k][0]}</b>
+          <b>{k === "?" ? "Pista" : b && t.chapter!==1 ? "Sello de voz" : label(k)}</b>
           <button onClick={close} aria-label="Cerrar">
             ×
           </button>
         </div>
         {b ? (
           <>
+            {t.chapter===1&&<div className="ci-medallion" aria-hidden="true"><i/></div>}
             <button
               className="ci-listen"
               onClick={() => g.audio.say(b.word.es)}
@@ -559,36 +562,31 @@ export function CityHud({
               </button>
             ) : null}
             {k === "c" && !found && f.g ? (
-              <div
-                className="ci-draft"
-                style={{ transform: "rotate(" + (v.weak - 1) * 40 + "deg)" }}
-              >
-                ♨
-              </div>
+              <Candle weak={v.weak}/>
             ) : null}
             {k === "b" && !found && (
               <div className="ci-rail">
-                <b style={{ left: (f.crate || 0) * 40 + "%" }}>▣</b>
+                <b className="hw-wagon" aria-hidden="true" style={{left: (f.crate || 0)*40+"%"}}/>
               </div>
             )}
             {k === "f" && !f.vent && (
-              <div className="ci-fan">
-                ↑ <b>{"↓←↑→"[wind]}</b> ↑
-              </div>
+              <WindWheel turn={wind}/>
             )}
             <div className="ci-options">
               {buttons.map((txt, i) => (
                 <button
                   key={k + i}
                   className="ci-op"
-                  aria-label={k === "c" ? "Piedra " + (i + 1) : txt + " " + i}
+                  data-tool={!found&&"ac".includes(k)?k:undefined}
+                  aria-pressed={k==="a"&&!found?!!(f.shutters & (1<<i)):undefined}
+                  aria-label={k==="f"?"Girar a la "+(i?"izquierda":"derecha"):txt}
                   data-lit={(k === "c" && f.g && i === v.weak) || undefined}
                   onClick={() => {
                     v.use(g, i);
                     update();
                   }}
                 >
-                  {txt}
+                  {!found&&k==="a"?<Shutter lit={!!(f.shutters&(1<<i))}/>:!found&&k==="c"?<Sunstone/>:txt}
                 </button>
               ))}
             </div>

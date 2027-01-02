@@ -62,12 +62,68 @@ export function cityChecks() {
     advance(trip, startRound(trip, id)!, "lost");
     assert(!trip.replay);
   }
+  // A real encounter, with the same controls and save path as the phone.
+  for (const kind of ["B","M","X","G"]) {
+    const town=newTrip(1);
+    const pack={...planAdventure(pool(),()=>newCard(),null,1,voiced,true),audio:{say(){},fx(){},stop(){}}} as unknown as Lesson;
+    const game=new Game(pack,{hero:"boy",gear:()=>0},town);
+    game.phase="pull";
+    const tick=(n:number)=>{for(let i=0;i<n;i++) game.tick(1/60)};
+    tick(118);
+    const area=game.city!;
+    const foe=area.marks.find(m=>m.kind===kind)!;
+    for(const m of area.marks)if("GBXMF".includes(m.kind)&&m!==foe)m.done=true;
+    foe.x=area.x;foe.z=area.z-2.9;
+    tick(4);
+    assert.equal(area.foe,foe);
+    assert(area.max>=4,"a bat must survive the opening flurry");
+    if(kind==="B"){
+      // Even with held attack the dive must get its turn. Pushing sideways
+      // during the warning avoids it on a 30 fps clock, without a shield.
+      game.attacking=true
+      const hp=game.hp
+      for(let i=0;i<66&&!area.winding;i++)game.tick(1/30)
+      assert(area.winding&&area.aimed)
+      for(let i=0;i<13;i++)game.tick(1/30)
+      assert(area.foe&&area.life>0,"holding attack cannot erase a diving bat")
+      game.attacking=false
+      game.dx=1
+      for(let i=0;i<32&&!area.hit;i++)game.tick(1/30)
+      game.dx=0
+      assert.equal(game.hp,hp,"a sidestep escapes a committed dive")
+      assert(area.clearOfBlow&&area.riposte,"a successful sidestep opens a counter")
+      area.life=area.max
+      tick(150)
+      assert(!area.riposte,"unused sidestep bonus expired before the next warning")
+    }
+    game.guard=true;
+    for(let i=0;i<220&&!area.riposte;i++)tick(1);
+    assert(area.riposte && area.blocked>0);
+    game.guard=false;
+    const first=area.life;
+    area.act(game);
+    assert.equal(area.life,first-3,"a full counter breaks the ambush");
+    area.act(game);
+    assert.equal(area.life,first-4,"the second strike earns no extra counter");
+  }
   const v = new City(newTrip(1));
+  const cityArt=readFileSync("src/quest/secret/cityView.ts","utf8")
+  const bronze=cityArt.search(/for\s*\(const index of v\.bronze\)/)
+  assert.equal(v.bronze.length,4)
+  assert(bronze>0 && cityArt.search(/const grids\s*=/)>bronze, "freeze the scenery only after placing the four bronze frames")
   assert(cityPlan.every((x) => x.length === v.width));
   assert(v.marks.filter((m) => "BGM".includes(m.kind)).length >= 20);
   for (const m of v.marks) {
     if (m !== v.start)
       assert(v.path(m)?.length, "unreachable " + m.kind + " " + m.index);
+  }
+  for (const kind of ["g","d","e"]) {
+    const city=new City(newTrip(1)),site=city.marks.find(m=>m.kind===kind)!;
+    city.x=site.x;city.z=site.z+.86;
+    assert.equal(city.close?.kind,kind);
+    city.flags[kind]=1;
+    if(kind==="e")assert.equal(city.close?.kind,kind,"the loft remains accessible");
+    else assert(city.close?.kind!==kind,"no prompt at an empty pedestal: "+kind);
   }
   assert.equal(v.boardEnabled, false, "an idle city has no active word");
   const candle = v.marks.find((m) => m.kind === "g")!;
@@ -301,6 +357,17 @@ export function cityChecks() {
       assert(town.returning && !town.departure);
     }
   }
+  const low = new Pace();
+  low.setEconomy(true);
+  assert(low.scale(667*375)<=1 && low.tier>=2, "use a light scene before the first slow frame");
+  for(let i=0;i<900;i++) low.tick(16);
+  assert(low.tier>=2, "manual economy must survive a fast interval");
+  low.setEconomy(false);
+  for(let i=0;i<920;i++) low.tick(16);
+  assert(low.tier===0, "automatic quality recovers");
+  const stable = new Pace();
+  for(let i=0;i<180;i++) stable.tick(1000/30);
+  assert.equal(stable.tier,0,"a stable 30 fps is playable");
   const p = new Pace();
   for (let i = 0; i < 190; i++) p.tick(44);
   assert.equal(p.tier, 4);

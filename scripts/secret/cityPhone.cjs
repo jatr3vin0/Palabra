@@ -14,6 +14,7 @@ async function play() {
       viewport: { width: 667, height: 331 },
     });
     const errors = [];
+    p.on("console",m=>{if (m.type()==="error" && /shader|webgl.*error|computed radius is nan/i.test(m.text())) errors.push(m.text().slice(0,250))});
     p.on("pageerror", (e) => errors.push(e.message));
     const q = (s) => p.locator(s).first();
     await p.goto(
@@ -21,6 +22,14 @@ async function play() {
         .href,
     );
     await q(".sw-intro .sw-cta").tap();
+    await q(".ci-help").waitFor();
+    await q(".sw-pause").tap();
+    const economy=q("[data-power-mode]");
+    assert.equal(await economy.count(),1,"low-end mode is reachable from pause");
+    await economy.tap();
+    assert.equal(await economy.getAttribute("aria-pressed"),"true");
+    await q(".sw-paused .sw-cta").tap();
+    await p.waitForFunction(()=>document.querySelector(".sw canvas")?.width<=667);
     await q(".ci-help").tap();
     await q(".ci-listen").tap();
     const failures = [];
@@ -54,9 +63,11 @@ async function play() {
     await q(".ci-interact").waitFor();
     await p.keyboard.up("w");
     await q(".ci-interact").tap();
+    assert.match(await q(".ci-head").textContent(),/La vela/);
     await q(".ci-options [data-help]").tap();
     await q(".ci-op").tap();
     await q(".ci-head button").tap();
+    assert.equal(await q(".ci-interact").count(),0,"no empty candle prompt");
     await p.keyboard.down("w");
     await q(".sw-foe-life").waitFor();
     await p.keyboard.up("w");
@@ -77,6 +88,18 @@ async function play() {
     await q(".sw-continue").tap();
     await q(".sw-foe-life").waitFor();
     assert.deepEqual(errors, []);
+    await q(".sw-pause").tap();
+    assert.equal(await economy.getAttribute("aria-pressed"),"true","remember across reload");
+    await economy.tap();
+    assert.equal(await economy.getAttribute("aria-pressed"),"false");
+    await q(".sw-paused .sw-cta").tap();
+    await q(".sw-foe-life").waitFor();
+    await p.keyboard.down("Shift");
+    await q(".sw-pop-block").waitFor();
+    await p.keyboard.up("Shift");
+    await p.keyboard.press("Space");
+    await p.waitForFunction(()=>document.querySelector(".sw-foe-life")?.getAttribute("aria-valuenow")==="1");
+    assert.deepEqual(errors,[]);
     console.log("ok interrupted fight continues");
   } finally {
     await browser.close();

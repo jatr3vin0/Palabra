@@ -1,3 +1,4 @@
+import {duskBat} from "./cityDuel"
 import {trailView} from "./landmarks"
 import {Frontier} from "./front"
 import {culvert} from "./culvert"
@@ -35,7 +36,7 @@ export function scoutAhead(g:Game,v:Vault,tier:number){
 const brass = 0xd9933a,
   gold = 0xffcf66;
 // A solid enamel heart on each breakable, distinct from the vocabulary seals.
-function supply(root: T.Group, trim: Batch, pot: boolean) {
+function supply(root: T.Group, trim: Batch, pot: boolean, harvest:boolean) {
   const ground = shade(2.14, 1.85);
   ground.position.y = 0.032;
   root.add(ground);
@@ -78,7 +79,7 @@ function supply(root: T.Group, trim: Batch, pot: boolean) {
     for (const s of [-1, 1])
       trim.put(new T.TorusGeometry(0.18, 0.043, 6, 16), s * 0.43, 1, 0, brass, s * 0.21);
   } else {
-    root.add(crate(""));
+    root.add(crate("",harvest));
   }
   const heart = new T.Shape();
   heart.moveTo(0, -0.235);
@@ -127,14 +128,14 @@ function lampFire() {
   return fire;
 }
 
-export function token(m: Mark, soft: T.Texture) {
+export function token(m: Mark, soft: T.Texture, harvest=false) {
   const root = new T.Group(),
     wood = new Batch(),
     metal = new Batch();
   const k = m.kind,
     red = k === "R";
   if (breakable(m)) {
-    supply(root, metal, k === "V");
+    supply(root, metal, k === "V",harvest);
     root.rotation.y = Math.atan2(Math.round(m.x / tile) * tile - m.x, Math.round(m.z / tile) * tile - m.z);
     // Aim the entrance seals down the approach, away from the wall.
     if (Math.abs(m.z / tile - Math.round(m.z / tile)) > 0.34)
@@ -534,7 +535,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
   const things = v.marks
     .filter((m) => !"BSGM".includes(m.kind)&&(!g.city||!sites[m.kind]||m.kind==="D"))
     .map((m) => {
-      const b = token(m, soft);
+      const b = token(m, soft,g.trip?.chapter===1);
       group.add(b);
       return { b, m };
     });
@@ -647,6 +648,8 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
     actor.body.visible = false;
     scene.add(actor.body);
   }
+  const harvest=g.trip?.chapter===1;
+  const bat=harvest?duskBat(enemies.B.body):null;
   let current: Vault | undefined, room: ReturnType<typeof hall> | undefined;
   return {
     dispose() {
@@ -664,6 +667,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         }
       }
       shadow.visible = fire.visible = hot.visible = false;
+      if(harvest)shadow.scale.setScalar(1);
       for (const actor of Object.values(enemies)) if(actor)actor.body.visible = false;
       if (!v) return;
       room?.step(g.time, tier);
@@ -678,7 +682,7 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
         actor.body.scale.setScalar(scales[k]);
         const dx=Math.sin(g.time*1.4+m.index)*.68;
         actor.body.position.set(m.x+dx,k==="B"?.3:0,m.z);
-        actor.body.rotation.y=Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38;
+        actor.body.rotation.set(0,Math.atan2(v.x-m.x,v.z-m.z)+Math.sin(g.time)*.38,0);
         actor.play(enemyMotion(g.level,k,"patrol"),1.5);
         actor.step(dt);
         shadow.position.set(m.x+dx,.038,m.z);
@@ -688,7 +692,8 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       if (f.kind === "F") {
         const progress = Math.min(1, (v.enemyTime - 1.12) / 1.12);
         fire.visible = hot.visible = attack && !v.hit;
-        fire.position.set(f.x + (v.x - f.x) * progress, 1.89 - 0.67 * progress, f.z + (v.z - f.z) * progress);
+        const target=v.aimed??v
+        fire.position.set(f.x + (target.x - f.x) * progress, 1.89 - 0.67 * progress, f.z + (target.z - f.z) * progress);
         hot.position.copy(fire.position);
         return;
       }
@@ -708,6 +713,10 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
       body.rotation.y = Math.atan2(v.x - f.x, v.z - f.z);
       const run = closeness > 2.62;
       if (v.foeHit > 0) actor.play("Hit", 0.37, false);
+      else if (harvest && k==="B") {
+        const dive=v.enemyTime>=1.77&&v.enemyTime<2.54;
+        actor.play(dive?"Bite":v.winding?"Screech":run?"Fly_Loop":"Hover_Loop",dive?.77:v.winding?.7:.98,!dive)
+      }
       else if (g.ravine) actor.play(enemyMotion(g.level,k,attack?g.ravine.feint?"throw":"strike":run?"run":"idle"),attack?1.45:1.22);
       else if (attack) actor.play(k==="X"?"Leap":k === "B" ? "Bite" : k === "G" ? "Stab" : "Jump and Splat", 1.52, false);
       else
@@ -716,6 +725,24 @@ export function crypt(scene: T.Scene, art: Art, soft: T.Texture, g: Game) {
           run ? 0.69 : 1.36,
         );
       actor.step(dt);
+      if(harvest){
+        const t=v.enemyTime,aim=v.aimed??v
+        const wind=clamp((t-1.12)/.68,0,1)*(1-clamp((t-1.8)/.36,0,1))
+        const leap=Math.sin(pi*clamp((t-1.8)/.76,0,1))
+        const arch=Math.sin(pi*clamp((t-1.63)/.57,0,1))
+        const sting=Math.sin(pi*v.foeHit/.28)
+        const angle=Math.atan2(aim.x-f.x,aim.z-f.z)
+        const fly=k==="B",jelly=k==="M",crawl=k==="X"
+        const bank=fly?.46*Math.sin(g.time*3.5)*(1-leap):k==="G"?.17*Math.cos(g.time*4)*(1-leap):0
+        const forward=Math.min(Math.max(0,closeness-1.27),leap*(fly?.83:.7))-.23*wind-.45*sting
+        const squash=(jelly?.25:crawl?.19:.06)*wind-(jelly?.2:.04)*leap+.1*sting
+        const altitude=fly?.34+Math.sin(g.time*6)*.1+.38*wind-.25*leap:arch*(crawl?.72:jelly?.55:.064)
+        body.position.set(f.x+forward*Math.sin(angle)+bank*Math.cos(angle),altitude,f.z+forward*Math.cos(angle)-bank*Math.sin(angle))
+        body.scale.set(1+squash*.6,1-squash,1+squash*.6).multiplyScalar(scales[k]*(fly?1.2:1))
+        body.rotation.set(.12*leap-.14*sting-.085*wind,angle-.33*bank,bank*.27+sting*.11,"YXZ")
+        if(fly)bat?.(g.time,wind,sting)
+        shadow.scale.set(1.22-altitude*.32,1.25-altitude*.35,1)
+      }
       shadow.position.set(body.position.x, 0.038, body.position.z);
     },
   };

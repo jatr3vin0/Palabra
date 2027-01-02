@@ -144,3 +144,7 @@ Try 320 × 454, 375 × 548 and 667 × 335, then rotate with the book open. Read 
 ### H06 · The eight new pilgrim areas and chapter travel
 
 On a warm older phone, rotate in the lion pass, by the cisterns and with the destination list open. Cross between the lions, change the water twice, free the prisoner and try taking the silver instead of balancing the cage. Ask whether the change in each boss fight is perceptible. Listen to the existing deck words, check the new written dialogue with a Mexican Spanish speaker and check that the shield warning leaves enough time. Reopen an old town save. Return through Camino 25 after a rematch, including one attempt with the network off and a downloaded chapter pack.
+
+### H07 · La Ciudad de la Destrucción at dusk
+
+On a physical older iPhone, play from a cold start and again after ten minutes. Switch Modo ligero on in pause, rotate, resume a saved fight and then switch back. Read the creature's windup, try a sidestep, hold the staff across the dive and counter once. Listen for the block and check that the flash leaves the next move visible. Try the candle, the crank, the loft from the bellows, the four bronze frames, the ferry, the three game entrances and the wyvern. Check the lamps, mural and falling leaves for clipping and compare the same views on a recent phone. Record device, duration, frame pacing and any audio interruption separately from browser results.

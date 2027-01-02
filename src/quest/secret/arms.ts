@@ -96,6 +96,20 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
   sleeve.geometry.translate(0, -0.044, 0);
   grip.add(hand);
   stage.add(sleeve);
+  if(g.trip?.chapter===1){
+    // Fit the leather to the wrist joint so the cuff never lags the hand.
+    const trim=new Batch()
+    trim.post(0,.035,0,.066,.054,.071,0x4b2730,14,false)
+    for(const y of [.007,.019,.062,.073]){
+      const r=.057+y*.16
+      trim.post(0,y,0,r,r+.001,.006,y===.019?bronze:gold,14,false)
+    }
+    for(let j=0;j<10;j++){
+      const a=j*tau/10
+      trim.put(new T.OctahedronGeometry(.009).scale(1,1.46,.46),.063*Math.sin(a),.04,.063*Math.cos(a),j%2?gold:0x35ccc5,0,a,0,false)
+    }
+    sleeve.add(metal(trim))
+  }
   const cuff = new T.Vector3(0.1285, -0.0428, -0.0505);
   const elbow = new T.Vector3(),
     inverse = new T.Quaternion();
@@ -308,7 +322,7 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     }
     if (staff && up > 0.01) {
       grip.position.x -= up * (right * 0.34 + 0.035);
-      grip.position.y += up * 0.16;
+      grip.position.y += up * (g.trip?.chapter===1?.103:.16);
       grip.rotation.z += up * 1.08;
       grip.rotation.x += 0.81 * up;
     }
@@ -335,15 +349,16 @@ export function arms(art: Art, g: Game, soft: T.Texture) {
     sleeve.scale.set(handScale * carry, (length + 0.094) / 0.16, handScale * carry);
     if (g.combo !== last || !hit) pos.fill(0);
     pos.copyWithin(6, 0, 54);
-    const tip = new T.Vector3(0, 1.03, 0).applyMatrix4(grip.matrixWorld),
+    const tip = new T.Vector3(0, staff?.812:1.03, 0).applyMatrix4(grip.matrixWorld),
       base = new T.Vector3(0, 0.43, 0).applyMatrix4(grip.matrixWorld);
     tip.toArray(pos, 0);
     base.toArray(pos, 3);
     if (last !== g.combo || !hit) for (let i = 6; i < 60; i += 6) pos.copyWithin(i, 0, 6);
     attr.needsUpdate = true;
     last = g.combo;
-    ribbon.visible = !staff && hit && t > 0.13 && t < 0.74;
-    ribbon.material.opacity = 0.27 * slash;
+    ribbon.visible = (!staff || g.trip?.chapter===1) && hit && t > 0.13 && t < 0.74;
+    ribbon.material.color.setHex(g.returningTo||g.counter>0?0x87faff:0xffdb7a)
+    ribbon.material.opacity = (staff?.16:.27) * slash;
     shield.visible = !!gear("shield");
     shield.scale.setScalar(0.74 + 0.26 * v);
     shield.position.set(
