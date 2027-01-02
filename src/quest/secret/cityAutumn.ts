@@ -166,6 +166,31 @@ function leaves() {
           c.fill();
         }
       }
+      // Sunlit flowers are part of the ground foliage, even on light mode.
+      if (k === 2)
+        for (let j = 0; j < 31; j++) {
+          const a = j * 2.4,
+            r = Math.sqrt(rand()) * 74;
+          const x = Math.cos(a) * r,
+            y = Math.sin(a) * r * 0.66;
+          c.fillStyle = j % 3 ? "#fff9c8" : "#ff976c";
+          for (let petal = 0; petal < 5; petal++) {
+            const t = (petal * tau) / 5;
+            c.beginPath();
+            c.ellipse(
+              x + Math.sin(t) * 5,
+              y + Math.cos(t) * 5,
+              3,
+              5,
+              -t,
+              0,
+              tau,
+            );
+            c.fill();
+          }
+          c.fillStyle = "#ffae11";
+          c.fillRect(x - 3, y - 3, 6, 6);
+        }
       c.restore();
     }
   });
@@ -255,36 +280,53 @@ export function autumn(v: City, group: T.Group) {
   shadow.flipY = false;
   for (const [x, z, h, k] of orchards) {
     const skew = (rand() - 0.5) * 0.26;
-    bark.put(
-      new T.CylinderGeometry(0.2, 0.39, h * 0.71, 8),
-      x,
-      h * 0.35,
-      z,
-      0x613743,
-      skew,
-    );
+    // A leaning trunk with a flared foot, a bowed waist and a fork.
+    // Leave hidden ends uncapped to pay for the extra rings.
+    const trunk = new T.CylinderGeometry(0.18, 0.4, h * 0.7, 8, 3, true);
+    const p = trunk.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const t = Math.floor(i / 9);
+      const w = [1, 0.95, 0.83, 1.18][t];
+      p.setX(i, p.getX(i) * w + [0, 0.03, 0.16 * Math.sin(x), 0][t]);
+      p.setZ(i, p.getZ(i) * w + 0.12 * Math.sin((t * pi) / 3) * Math.cos(z));
+    }
+    trunk.computeVertexNormals();
+    bark.put(trunk, x, h * 0.35, z, 0x9d5440, skew);
     for (let j = 0; j < 7; j++) {
       const a = j * 2.399 + x,
         rad = 1.5 + rand() * 0.7,
         r = Math.sin(a),
         f = Math.cos(a);
       const y = h * (0.8 + rand() * 0.27);
-      const base = new T.Vector3(x - skew * h * 0.26, h * 0.48, z),
+      const base = new T.Vector3(
+          x - skew * h * 0.18,
+          h * (0.47 + 0.13 * Math.sin(j * 8 + x)),
+          z + 0.08 * Math.cos(z),
+        ),
         top = new T.Vector3(x + rad * r, y, z + rad * f);
       const d = top.clone().sub(base);
       const branch = new T.CylinderGeometry(
         0.045,
-        0.17,
-        d.length(),
+        0.15,
+        d.length() + 0.09,
         5,
-      ).applyQuaternion(
+        2,
+        true,
+      );
+      const joint = branch.attributes.position;
+      for (let i = 6; i < 12; i++) {
+        joint.setX(i, joint.getX(i) + 0.34 * Math.sin(a));
+        joint.setZ(i, joint.getZ(i) + 0.29 * Math.cos(a));
+      }
+      branch.computeVertexNormals();
+      branch.applyQuaternion(
         new T.Quaternion().setFromUnitVectors(
           new T.Vector3(0, 1, 0),
           d.normalize(),
         ),
       );
       const mid = base.lerp(top, 0.5);
-      bark.put(branch, mid.x, mid.y, mid.z, 0x784334);
+      bark.put(branch, mid.x, mid.y, mid.z, 0x9b5235);
       const w = 2.51 + rand() * 1.37;
       for (let s = 0; s < 3; s++)
         spray(
@@ -301,13 +343,13 @@ export function autumn(v: City, group: T.Group) {
           s === 2 ? 0.85 : -0.28,
         );
       bark.put(
-        new T.CylinderGeometry(0.18, 0.08, 1.24, 5),
+        new T.CylinderGeometry(0.18, 0.045, 1.16, 5, 1, true),
         x + 0.36 * r,
-        0.18,
+        0.142,
         z + 0.36 * f,
-        0x663b33,
-        1.24,
-        a,
+        0x975341,
+        1.21,
+        a - pi / 2,
       );
       spray(
         leafy,
@@ -396,9 +438,29 @@ export function autumn(v: City, group: T.Group) {
           );
       }
     }
+  // This small repeating woodcut also textures the window boxes.
+  const grain = painted(256, (c, n) => {
+    c.fillStyle = "#f4ded2";
+    c.fillRect(0, 0, n, n);
+    const noise = rng(212);
+    for (let j = 0; j < 125; j++) {
+      const x = noise() * n,
+        y = noise() * n,
+        length = 16 + noise() * 102;
+      c.fillStyle = j % 3 ? "#70383259" : "#ffd98581";
+      for (const v of [y, y - n]) {
+        c.beginPath();
+        c.moveTo(x, v);
+        c.quadraticCurveTo(x - 11, v + length * 0.32, x + 4, v + length);
+        c.quadraticCurveTo(x + noise() * 10, v + length * 0.56, x, v);
+        c.fill();
+      }
+    }
+  });
+  grain.wrapS = grain.wrapT = T.RepeatWrapping;
   const crowns = leafy.mesh(atlas),
     tips = extra.mesh(atlas),
-    wood = bark.mesh(),
+    wood = bark.mesh(grain),
     fallen = drift.mesh();
   for (const layer of [crowns, tips]) {
     layer.material.alphaTest = 0.49;

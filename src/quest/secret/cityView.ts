@@ -1,4 +1,4 @@
-import {autumn, harvestSky, nightWatch, roofBoards} from "./cityAutumn"
+import { autumn, harvestSky, nightWatch, roofBoards } from "./cityAutumn";
 import * as T from "three";
 import { vortex } from "./props";
 import { Batch, glow, pi, rng, painted, flameTexture } from "./valley";
@@ -19,12 +19,17 @@ function plaster() {
     for (let i = 0; i < 4; i++) {
       c.save();
       c.translate((i % 2) * 512, i >= 2 ? 512 : 0);
+      c.beginPath();
+      c.rect(0, 0, 512, 512);
+      c.clip();
       const base = ["#c78558", "#788795", "#b34e39", "#ceaa72"][i];
       rect(0, 0, 512, 512, base);
       for (let y = 250; y < 520; y += 30)
         for (let x = y % 60 === 10 ? -45 : 0; x < 520; x += 88) {
           rect(x, y, 88, 30, "#2d2028");
-          rect(x + 1, y + 1, 85, 27, r() > 0.45 ? "#715463" : "#81635f");
+          const brick = ["#9e6249", "#637489", "#a54b44", "#877370"][i];
+          rect(x + 1, y + 1, 85, 27, brick);
+          rect(x + 1, y + 1, 85, 27, r() > 0.45 ? "#2d21404a" : "#ffbc6d25");
           rect(x + 3, y + 2, 81, 2, "#be9e8655");
         }
       for (const x of [4, 245, 485]) {
@@ -46,6 +51,18 @@ function plaster() {
           rect(58, -44, 15, 186, "#452638");
           c.restore();
         }
+        if (i === 0 || i === 2) {
+          for (const side of [-1, 1]) {
+            c.save();
+            c.scale(side, 1);
+            rect(46, -20, 40, 98, "#3a2532");
+            rect(48, -18, 36, 92, i ? "#174e61" : "#833537");
+            for (let y = -14; y < 68; y += 9)
+              rect(50, y, 32, 4, i ? "#4a9293" : "#b05d43");
+            for (const y of [-12, 59]) rect(47, y, 40, 6, "#392735");
+            c.restore();
+          }
+        }
         const light = c.createRadialGradient(0, 18, 5, 0, 18, 130);
         light.addColorStop(0, "#ffcc5ec0");
         light.addColorStop(1, "#ff910000");
@@ -54,18 +71,123 @@ function plaster() {
         for (let j = 0; j < 2; j++) {
           const w = j ? 37 : 47;
           c.beginPath();
-          c.arc(0, 0, w, pi, 2 * pi);
+          if (i === 1) {
+            c.moveTo(-w, -0.67 * w);
+            c.lineTo(w, -0.67 * w);
+          } else if (i === 2) {
+            c.moveTo(-w, 0);
+            c.quadraticCurveTo(-w, -w * 0.71, 0, -w * 1.23);
+            c.quadraticCurveTo(w, -w * 0.71, w, 0);
+          } else c.arc(0, 0, w, pi, 2 * pi);
           c.lineTo(w, 78);
           c.lineTo(-w, 78);
           c.fillStyle = j ? (r() > 0.24 ? "#ffbd5e" : "#293346") : "#251a26";
           c.fill();
         }
-        rect(-4, -42, 8, 119, "#5e3327");
+        if (i === 3) {
+          c.save();
+          c.beginPath();
+          c.arc(0, 0, 37, pi, 2 * pi);
+          c.lineTo(37, 78);
+          c.lineTo(-37, 78);
+          c.clip();
+          for (let j = -6; j < 7; j++) {
+            c.save();
+            c.translate(j * 24, 0);
+            for (const sign of [-1, 1]) {
+              c.save();
+              c.rotate(sign * 0.52);
+              rect(-1.5, -80, 3, 240, "#6c4033");
+              c.restore();
+            }
+            c.restore();
+          }
+          c.restore();
+        }
+        rect(-4, i === 1 ? -26 : -42, 8, i === 1 ? 103 : 119, "#5e3327");
         rect(-38, 1, 76, 7, "#733420");
         rect(-38, 39, 76, 6, "#663529");
         rect(-62, 78, 124, 11, "#362331");
         c.restore();
       }
+      // Paint flowering vines in the existing sheet. No extra geometry.
+      const garden = rng(947 + i);
+      for (const side of [-1, 1]) {
+        c.save();
+        c.translate(side === 1 ? 0 : 512, 0);
+        c.scale(side, 1);
+        for (let j = 0; j < 4; j++) {
+          const x = 43 + j * 21;
+          const length = 24 + garden() * (j === 0 ? 185 : 97);
+          for (let y = 0; y < length; y += 7) {
+            c.fillStyle = [
+              "#1b3842",
+              "#255650",
+              "#649345",
+              "#9fb83d",
+              "#ffbe45",
+            ][Math.floor(garden() * 4 + 0.5)];
+            c.beginPath();
+            c.ellipse(
+              x + Math.sin(y * 0.15) * 8 + garden() * 7,
+              222 + y,
+              7,
+              13,
+              Math.sin(y) * 0.92,
+              0,
+              2 * pi,
+            );
+            c.fill();
+            if (garden() > 0.81)
+              rect(
+                x + garden() * 17,
+                224 + y,
+                7,
+                7,
+                i % 2 ? "#f7614c" : "#fff2a4",
+              );
+          }
+        }
+        c.restore();
+      }
+      // The same joinery is visible under the market awnings and behind the
+      // carved doorframes. Sample the panel again on the recessed front face.
+      c.save();
+      c.translate(0, 128);
+      c.scale(1, 0.75);
+      const wood = ["#70331f", "#18555d", "#593445", "#765638"][i];
+      rect(181, 284, 150, 228, "#221820");
+      for (let j = 0; j < 6; j++) {
+        const x = 184 + j * 24;
+        rect(x, 288, 22, 224, wood);
+        rect(x, 288, 2, 218, "#ffd49066");
+        for (let f = 0; f < 8; f++)
+          rect(
+            x + garden() * 20,
+            292 + garden() * 170,
+            1 + garden(),
+            40,
+            "#170f2a38",
+          );
+      }
+      for (const y of [354, 466]) {
+        rect(181, y, 150, 11, "#201f27");
+        rect(181, y, 150, 2, "#c38546");
+        for (const x of [189, 224, 248, 269, 300, 319])
+          rect(x, y + 3, 4, 4, "#dfa66b");
+      }
+      c.save();
+      c.translate(256, 328);
+      c.rotate(pi / 4);
+      rect(-27, -27, 54, 54, "#2b151c");
+      rect(-23, -23, 46, 46, "#e8a054");
+      rect(-20, -20, 40, 40, "#fff1a8");
+      for (const x of [-9, 7]) {
+        rect(x, -20, 3, 40, "#653327");
+        rect(-20, x, 40, 3, "#653327");
+      }
+      c.restore();
+      c.restore();
       const dark = c.createLinearGradient(0, 0, 0, 512);
       dark.addColorStop(0, "#150f27b0");
       dark.addColorStop(0.23, "#3a172400");
@@ -89,7 +211,7 @@ function paving(art: Art, shadow: T.Texture) {
   const material = new T.ShaderMaterial({
     uniforms: {
       ground: { value: art.stones },
-      shadows:{value:shadow},
+      shadows: { value: shadow },
       earth: { value: art.earth },
       relief: { value: art.normal },
       smoke: { value: new T.Color(0xc49591) },
@@ -130,7 +252,7 @@ function paving(art: Art, shadow: T.Texture) {
   }`,
   });
   const floor = new T.Mesh(geo, material);
-  material.addEventListener("dispose",()=>shadow.dispose());
+  material.addEventListener("dispose", () => shadow.dispose());
   floor.position.set(50, 0, 50);
   return floor;
 }
@@ -450,23 +572,14 @@ export function cityView(v: City, art: Art, soft: T.Texture, group: T.Group) {
           t.block(px, 0.92, pz, 1.3, 1.85, 0.14, 0x341f28, 0, a);
           for (const sign of [-1,1]) {
             t.block(px+dx*.11+dz*sign*.69,1,pz+dz*.11-dx*sign*.69,.13,2,.28,0x592132,0,a)
-            t.block(px+dx*.19+dz*sign*.44,1.62,pz+dz*.19-dx*sign*.44,.26,.33,.056,0xffbd5a,0,a,false)
           }
           t.block(px+dx*.16,.097,pz+dz*.16,1.62,.194,.56,0x775456,0,a)
           t.block(px+dx*.19,.92,pz+dz*.19,1.19,.077,.08,metal,0,a)
           t.block(px+dx*.28+dz*.33,.79,pz+dz*.28-dx*.33,.11,.13,.14,honey,0,a,false)
-          for (let n = -2; n <= 2; n++)
-            t.block(
-              px + dx * 0.08 + dz * n * 0.213,
-              0.9,
-              pz + dz * 0.08 - dx * n * 0.213,
-              0.197,
-              1.77,
-              0.14,
-              oak,
-              0,
-              a,
-            );
+          const entry = wall.uv.length;
+          wall.put(new T.PlaneGeometry(1.28,1.85),px+dx*.12,.945,pz+dz*.12,0xffffff,0,a,0,false);
+          const l = ox + 181/1024, r = ox + 331/1024, top = oy + 171/1024, low = oy + 0.003;
+          wall.uv.splice(entry,8,l,top,r,top,l,low,r,low);
           t.block(px, 1.97, pz, 1.53, 0.16, 0.25, 0xc98945, 0, a);
         }
         if (random() < 0.12 && j >= 5) {
