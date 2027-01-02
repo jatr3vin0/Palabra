@@ -353,3 +353,7 @@ B516	listening-registration	A newly registered game skipped the shared listening
 B517	secret-word-audio	A guide cue could replace a narrator word and a female courier could speak with the male guide's voice	secret-crossing H05	Check pergamino and muy bien after the courier speaks
 B518	secret-word-reserved	The oldest miss could occupy another job even after its ID had been reserved	secret-crossing	Reserve one target and check that only the other jobs can claim it
 B519	secret-correction	The drawing revealed after a miss carried a red cross beside the right answer	secret-crossing H05	Look for the hint lamp on the correction and a check only after delivery
+B520	immersive-city	A close approach could walk through the candle and the pantry shortcut never opened a blocked street	secret-crossing H05	Check solid props, distinct alley gates, anchored torch flames and the saved view after a portal
+B521	immersive-layout	An icon rule shrank the folded map to 21 pixels and the active word covered an enemy meter	city-phone	Check the rendered map after seven resizes and the active power during the first real encounter
+B522	immersive-bread	Sharing bread after first meeting Evangelista permanently hid the meal	secret-crossing	Check both visit orders, keep the meal until hurt, then redeem it once
+B523	immersive-tool	A rope or hammer was still in the bag but lost its reusable charge on reload	secret-crossing	Restore only collected tools or an actual lesson word

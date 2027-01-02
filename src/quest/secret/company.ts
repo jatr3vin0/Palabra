@@ -1,5 +1,6 @@
 import type { Game } from "./game";
 import { heading, tile, type Mark, type Vault } from "./vault";
+import {cityCamps} from "./city"
 import { powerOf } from "./ravine";
 import { story } from "./stories";
 import { fairLines as F } from "./fairLines";
@@ -110,7 +111,7 @@ export class Company {
     if (old) return old;
     const plan = g.level === 1 ? 10 + v.level : g.level;
     if (g.level >= 8 || !camps[plan]) return [];
-    const stops = camps[plan].map(([col, row, face], i) => {
+    const stops = (g.trip?cityCamps:camps[plan]).map(([col, row, face], i) => {
       const x = (v.flip ? v.width - 1 - col : col) * tile,
         z = row * tile;
       const mark = v.marks.find((m) => m.index === v.index(x, z) && "HVC".includes(m.kind))!;
@@ -131,7 +132,7 @@ export class Company {
   }
   nearest(g: Game, v: Vault, radius: number) {
     let near: Stop | undefined;
-    if (v.foe || v.asleep > 0 || v.exitTime || g.harbor?.reveal || g.phase !== "vault") return;
+    if (g.city?.above || v.foe || v.asleep > 0 || v.exitTime || g.harbor?.reveal || g.phase !== "vault") return;
     for (const s of this.stops(g, v)) {
       const d = Math.hypot(s.x - v.x, s.z - v.z);
       if (d < radius && v.visible(s)) {
@@ -320,6 +321,7 @@ export class Company {
     this.sight = q.sight >= 0 && q.sight <= 90 ? Number(q.sight) : 0;
     this.haste = q.haste >= 0 && q.haste <= 900 ? Number(q.haste) : 0;
     const cards = [...g.pack.tasks, ...g.pack.rounds.slice(0, 4)];
-    this.word = cards.some((b) => b.choices.some((w) => w.es === q.word)) ? q.word : "";
+    const found=g.trip&&(q.word==="cuerda"||q.word==="martillo"||q.word==="agua")&&g.trip.flags[q.word==="agua"?"w":q.word];
+    this.word = found || cards.some((b) => b.choices.some((w) => w.es === q.word)) ? q.word : "";
   }
 }

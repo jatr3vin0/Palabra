@@ -66,7 +66,7 @@ export function lights(g: Game, room: Vault) {
   const supplies = room.marks.filter(m => breakable(m) && !g.castle?.reserved(m));
   const distance = (m: Mark) => Math.hypot(m.x - room.start.x, m.z - room.start.z);
   supplies.sort((a,b) => distance(a)-distance(b));
-  const n = Math.min(supplies.length, g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
+  const n = Math.min(supplies.length, g.trip?10:g.level === 1 ? 2 : Math.min(9, 4 + Math.floor(supplies.length/8)));
   const selected: Mark[] = [];
   for (let i = 0; i < n; i++) {
     // Start within sight, then reward going out of the way on both layouts.
@@ -533,7 +533,8 @@ export class Vault {
     if (d > 3.69 && m.kind !== "F" && !ranged) return;
     // Keep the warning window readable even when a wounded spider speeds up.
     let speed = 1;
-    if (g.castle) speed = g.castle.tempo;
+    if (g.trip) speed=m.kind==="B"?1.18:m.kind==="M"?(this.life===1?1.23:.82):m.kind==="G"?(this.armored?.86:1.06):.94
+    else if (g.castle) speed = g.castle.tempo;
     else if (g.ravine) speed = m.kind==="X" ? .85 : m.kind==="B" ? 1.03 : g.ravine.feint ? .9 : 1.17;
     else if (g.fair) speed = m.kind==="B" ? 1.18 : m.kind==="X" ? (this.life<3 ? 1.15 : .84) : m.kind==="M" ? .89 : 1.03;
     else if (g.hollow) speed = m.kind==="B" ? 1.17 : m.kind==="X" ? .86 : m.kind==="M" ? .94 : 1.06;
@@ -665,7 +666,7 @@ export class Vault {
       !this.foe &&
       !g.aiming &&
       this.steer <= 0 &&
-      !g.fair?.looking &&
+      !g.trip && !g.fair?.looking &&
       !g.ravine &&
       this.close &&
       !this.target.length &&
@@ -678,7 +679,7 @@ export class Vault {
     if (!g.aiming && this.steer < 0 && (this.foe || this.target.length || this.close))
       g.tilt *= Math.exp(-dt * 3);
     if (this.foe?.kind === "F" && dist(this, this.foe) > 3.01 && !r && !f) f = 0.72;
-    this.stride=this.route&&!this.foe&&!g.guard&&!g.ravine?.ambush&&(f||r||this.target.length)?this.stride+dt:0;
+    this.stride=(this.route||g.trip)&&!this.foe&&!g.guard&&!g.ravine?.ambush&&(f||r||this.target.length)?this.stride+dt:0;
     const pace=1+Math.min(1,Math.max(0,this.stride-1.1))*(this.target.length?.61:.4);
     const d = Math.min(remaining, (dt * pace * (g.ravine?.speed??(g.company.haste>0?1.24:1)) * (g.guard ? 1.92 : (g.hollow?.current||g.fair?.bought("f"))&&!this.foe?4.16:3.58) * (1 + 0.42 * (1 - g.skills.slow))) / Math.max(1, Math.hypot(f, r)));
     const dx = (r * Math.cos(this.yaw) - f * Math.sin(this.yaw)) * d,
@@ -686,7 +687,7 @@ export class Vault {
     // Keep the enemy in sight while the player sidesteps. Avoid pulling a
     // stationary tower around a corner, or walking into a creature's mesh.
     const can = (x: number, z: number) => {
-      if (!this.fits(x, z)) return false;
+      if (!this.fits(x, z)||g.city?.solid(x,z)) return false;
       for (const m of this.marks) {
         if (m.done || !breakable(m) || Math.abs(m.x - x) > 1 || Math.abs(m.z - z) > 1) continue;
         if (Math.hypot(m.x - x, m.z - z) < (m.kind === "H" ? 0.86 : 0.72)) return false;

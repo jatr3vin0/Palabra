@@ -277,7 +277,7 @@ export class Speech {
     sound(name, { vol: vol * (this.busy ? 0.34 : 0.84), pitch, delay });
   }
 }
-export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure> & {legacyRequests?: boolean}, level = 1) {
+export async function lesson(previewVerse: string | null, saved?: ReturnType<typeof planAdventure> & {legacyRequests?: boolean}, level = 1, city = false) {
   primeVoice();
   warmSounds();
   preload(takes);
@@ -290,16 +290,17 @@ export async function lesson(previewVerse: string | null, saved?: ReturnType<typ
       pool().filter((w) => pictured(w) && w.es.length <= 21),
       rec,
       previewVerse,
-      level,
+      level,hasClip,city,
     );
   const boards = challenge ? [...rounds, ...tasks, challenge] : [...rounds, ...tasks];
   const targets = boards.map((r) => r.word.es);
-  const tiles = [...boards.flatMap((r) => r.choices), ...pictures].map((w) => w.emoji);
+  const tiles = [...boards.flatMap((r) => r.choices), ...pictures,...(city?["cuerda","martillo","agua"].map(es=>SPELLED.get(es)!):[])].map((w) => w.emoji);
   await Promise.all([
     preparePics(tiles),
     audio.prepare(
       [
         ...Object.values(line),
+        ...(city?["cuerda","martillo","agua","la vela","empuja","hueco","pan","el viento","abre","gira","la puerta","ayuda","la campana","la lámpara"]:[]),
         ...(level<8?[N.toll,N.thief,N.greed,N.mean]:[]),
         ...(level===11?[...Object.values(voices11),K.light,...Object.values(N)]:[]),
         ...(level===12?[...Object.values(riverLines),...Object.values(N)]:[]),
@@ -335,7 +336,7 @@ export type Lesson = Awaited<ReturnType<typeof lesson>>;
 
 // Draw once. Only real cards go into the engine. The live profile supplies
 // the active station and any words met earlier on other roads.
-export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null, level = 1, voiced = hasClip) {
+export function planAdventure(available: Word[], cards: typeof rec, previewVerse: string | null, level = 1, voiced = hasClip, city = false) {
   const bank = [...new Map(available.map((w) => [w.id, w])).values()];
   const known = (w: Word) => learned(cards(w.id));
   const passed = (w: Word) => cards(w.id).right > 0;
@@ -424,7 +425,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
     locks[level - 1],
   );
   while (door.length < locks[level - 1]) {
-    const more = draw(practice, locks[level - 1] - door.length, door);
+    const more = draw(city?[hunts[0],...errands]:practice, locks[level - 1] - door.length, door);
     if (!more.length) throw Error("missing review pictures");
     door.push(...more);
   }
@@ -457,7 +458,7 @@ export function planAdventure(available: Word[], cards: typeof rec, previewVerse
   // word before the scripture. A first visit reviews a solved puzzle.
   const review = known(solution)
     ? undefined
-    : (draw(learnedWords, 1, door)[0] ?? draw(learnedWords, 1)[0] ?? draw(practice, 1, [solution, ...door])[0]);
+    : (draw(learnedWords, 1, door)[0] ?? draw(learnedWords, 1)[0] ?? draw(city?[hunts[0],...errands]:practice, 1, [solution, ...door])[0]);
   const challenge = review ? board(review, true) : undefined;
   return { level, rounds, tasks, scripture, solution, pictures, challenge, requests, glass: galleryPictures(tasks) };
 }

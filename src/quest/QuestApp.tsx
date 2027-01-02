@@ -99,7 +99,8 @@ function CheckedMeet({ focus, ...props }: Parameters<typeof Meet>[0] & { focus?:
   return prepared?.source === props.lesson ? <Meet {...props} lesson={prepared.value} /> : <Waiting leave={props.onExit} />;
 }
 
-export function QuestApp(): ReactNode {
+import {endRound, type Ticket} from "./immersive";
+export function QuestApp({excursion}:{excursion?:Ticket}={}): ReactNode {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
@@ -197,6 +198,7 @@ export function QuestApp(): ReactNode {
     atomic(() => { flushEngage(); if (due > got) s.coins += due - got; s.coinsGot = due; commit(); });
   };
   const goHub = useCallback((_atVillage?: string) => {
+    if(excursion){flushMastery();leaveSession();flushEngage();endRound(excursion,"quit");return;}
     const e = eng.current;
     if (!e) return;
     focusRef.current = null;
@@ -271,7 +273,12 @@ export function QuestApp(): ReactNode {
     if (info.golden) goldenTimer.current = window.setTimeout(() => say(T.goldenHour), 500);
   }, []);
   /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
-  const settle = useCallback((id: string, r: Result) => { flushMastery(); atomic(() => {   // the words of the last moment first (they are saved up to 0.6 s later): a phone that dies on the result must not keep the coins and forget the words
+  const settle = useCallback((id: string, r: Result) => { flushMastery();
+    if(excursion){
+      if(id===excursion.id){leaveSession();flushEngage();commit();endRound(excursion,r.win?"won":"lost")}
+      return
+    }
+    atomic(() => {   // the words of the last moment first (they are saved up to 0.6 s later): a phone that dies on the result must not keep the coins and forget the words
     window.clearTimeout(goldenTimer.current);
     const s = S();
     releasePictures(); // The result keeps only the pictures it actually uses.
@@ -519,7 +526,11 @@ export function QuestApp(): ReactNode {
     e.start();
     engageInit(); // daily and saved chests can be opened before any game
     const pending = engageState().pendingChests;
-    if (S().gender && Array.isArray(pending) && pending.length) {
+    if(excursion){
+      const k=pathOf(excursion.id)
+      if(k!==null)startPath(k)
+      else startGame(excursion.id)
+    }else if (S().gender && Array.isArray(pending) && pending.length) {
       setChestQ(pending); setScreen("result");
     } else if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
@@ -653,6 +664,7 @@ export function QuestApp(): ReactNode {
       onGo={() => { close(); doNext(n); }} />;
   };
   const exitGame = () => {
+    if(excursion){eng.current?.session?.flushWin();flushMastery();leaveSession();flushEngage();endRound(excursion,"quit");return}
     eng.current?.session?.flushWin(); // a win that was already decided is paid before he goes
     window.clearTimeout(goldenTimer.current);
     stopSpeaking(); leaveSession(); flushEngage(); const owed = engageState().pendingChests;
@@ -751,7 +763,7 @@ export function QuestApp(): ReactNode {
       {onPath && (
         <PathGame pack={pathRun.pack} fromStart={pathRun.fromStart} key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
-          onFail={() => startRoad(pathRun.k, true)} />
+          onFail={() => excursion ? endRound(excursion,"quit") : startRoad(pathRun.k, true)} />
       )}
       <div style={{ width: DW * scale, height: DH * scale }} className={`relative ${onPath ? "pointer-events-none" : ""}`}>
         <div style={{ width: DW, height: DH, transform: `scale(${scale})`, transformOrigin: "0 0" }} ref={shell} data-wide={wide || undefined} className={`pal-shell absolute left-0 top-0 overflow-hidden rounded-[28px] ${onPath ? "" : "bg-black shadow-2xl"}`}>
@@ -1005,7 +1017,7 @@ export function QuestApp(): ReactNode {
                   <div className="flex shrink-0 items-center gap-3">
                     <Art n={`st${i + 1}`} px={92} e={st.icon} />
                     <div className="min-w-0 flex-1">
-                      <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT}</div>
+                      {i===0?<button className="rounded-xl bg-teal-800 px-4 py-2 text-[20px] font-bold text-white" onClick={()=>{flushMastery();commit();location.assign("?inmersivo=1")}}>Camino inmersivo →</button>:<div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT}</div>}
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
                       <Gloss en={st.en} />
                     </div>

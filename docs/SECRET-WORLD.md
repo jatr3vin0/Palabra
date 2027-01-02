@@ -1,5 +1,7 @@
 # El Mundo Secreto · The moonlit crossing
 
+**Camino inmersivo.** The separate [first city](IMMERSIVE-01.md) runs locally with `?inmersivo=1`. Open three game portals and use a carried word in the streets, on the roofs or in the fight. The new architecture reuses the licensed models and recordings listed below. The city meshes, painted walls and ground shader are generated locally. No external assets were added.
+
 **Campaign status.** Levels 1–12 are in the branch preview. The [twelve-level plan](SECRET-WORLD-JOB.md#7-the-twelve-level-campaign) ends at the River of Death and the Celestial City. [Level 12 and audit notes](SECRET-WORLD-LEVEL-12.md) cover the crossing, the duel and the ending.
 
 Stage 1 lives behind `?secreto=1&level=1` on the preview branch. It never interrupts a family playing the normal map. Try `&hero=boy` or `&hero=girl`, `&gear=0` for the staff or `&gear=1` through `8` for one metal. Without overrides it reads the current pilgrim and armor. The two round buttons at the portal change pilgrim and equipment in the URL only.

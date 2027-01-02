@@ -6,6 +6,7 @@ import { homeFirst, HomeSteps } from "./HomeApp";
 import { begin, near, needsReload, recover } from "./keep";
 import { become, mustAsk, who } from "./players";
 import { playAs, PlayersPage } from "./WhoPlays";
+import {readTrip} from "./immersive";
 import { QuestApp } from "./QuestApp";
 import { older } from "./older";
 import { loadPaths } from "./paths/link";
@@ -36,7 +37,30 @@ const Crossing = lazy(() => import("./secret/Crossing"));
 export function Quest() {
   if (typeof location !== "undefined" && new URLSearchParams(location.search).get("secreto") === "1")
     return <Safe><Suspense fallback={<Waiting />}><Crossing preview /></Suspense></Safe>;
+  if (typeof location !== "undefined" && new URLSearchParams(location.search).get("inmersivo") === "1") {
+    return <ImmersiveJourney/>;
+  }
   return <Journey />;
+}
+
+function ImmersiveJourney(){
+  const [state,setState]=useState<"loading"|"stuck"|"ready">("loading")
+  useEffect(()=>{
+    if(state!=="loading")return
+    let active=true
+    void recover(false).then(async result=>{
+      if(!active)return
+      if(result.stuck){setState("stuck");return}
+      again()
+      await home()
+      if(active)setState("ready")
+    }).catch(()=>active&&setState("stuck"))
+    return ()=>{active=false}
+  },[state])
+  if(state==="stuck")return <Stuck go={()=>setState("loading")}/>
+  if(state!=="ready")return <Waiting/>
+  const trip=readTrip()
+  return <Safe><Suspense fallback={<Waiting/>}>{trip.pending?<QuestApp excursion={trip.pending}/>:<Crossing trip={trip}/>}</Suspense></Safe>
 }
 
 function Journey() {

@@ -103,7 +103,7 @@ export function CompanyHud({ g, Mark, clear }: { g: Game; Mark: typeof Icon; cle
   const near = !v.foe && g.level < 8 && c.nearby;
   if (!near && !c.word) return null;
   return (
-    <div className="sw-call">
+    <div className="sw-call" data-combat={v.foe?true:undefined}>
       {near && (
         <button
           className="sw-greet"

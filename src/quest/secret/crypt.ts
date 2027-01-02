@@ -1,3 +1,5 @@
+import {cityView} from "./cityView"
+import {sites} from "./city"
 import { relief } from "./relief";
 import { windows } from "./glass";
 import { grotto } from "./grotto";
@@ -513,7 +515,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
     rand = rng(v.level * 6467);
   const sconces: T.Sprite[] = [],
     steps: T.Sprite[] = [];
-  const surroundings = (v.level === 2 ? grotto : stoneHall)(v, art, soft, group, sconces);
+  const surroundings = g.city?cityView(g.city,art,soft,group):(v.level === 2 ? grotto : stoneHall)(v, art, soft, group, sconces);
   const lock = v.seal
     ? relief(
         v.seal,
@@ -524,7 +526,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
     : undefined;
   if (lock) group.add(lock.group);
   const things = v.marks
-    .filter((m) => !"BSGM".includes(m.kind))
+    .filter((m) => !"BSGM".includes(m.kind)&&(!g.city||!sites[m.kind]||m.kind==="D"))
     .map((m) => {
       const b = token(m, soft);
       group.add(b);
@@ -557,6 +559,7 @@ function hall(v: Vault, art: Art, soft: T.Texture, g: Game) {
     step(t: number, tier: number) {
       surroundings(t, tier);
       specks.visible = tier < 3;
+      if(g.city)mist.setDrawRange(0,tier>=2?350:2400)
       specks.position.y = 0.31 * Math.cos(t);
       for (const l of sconces) {
         l.visible = Math.hypot(l.position.x - v.x, l.position.z - v.z) < (tier < 3 ? 11 : 7);

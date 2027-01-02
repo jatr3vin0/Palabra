@@ -1,5 +1,11 @@
 # JOB: the secret world ("El Mundo Secreto")
 
+## Choose the correct journey before working
+
+**Camino inmersivo** is the owner's immersive option from the beginning of the game. For that work, read the [immersive instructions](SECRET-WORLD-IMMERSIVE.md) and [20-chapter roadmap](SECRET-WORLD-ROADMAP.md) first. The player discovers games in the world. A completed round counts even on a loss. The two journeys share Spanish learning and equipment, with independent route progress. Roads 1–20 go forward. Roads 21–40 return to visited chapters.
+
+The surprise portal, after-Cross download, minimum vocabulary, helmet retries at the door, restart at level one and twelve-level ending below describe the earlier adventure. The immersive instructions take precedence for the new journey. Preserve the existing preview, classic map and their saves. The [first immersive chapter](IMMERSIVE-01.md) runs locally with `?inmersivo=1`. Use its evidence as a starting point for the continuous improvement rule.
+
 **You take over. You are the lead designer and lead developer of this game.** The goal, the owner's decisions (section 2) and the quality (section 4) are fixed. **The way there is yours**: another warrior, other villains, other places, other tools, another order, better ideas. What lies ready in this branch is a gift, not a fence. If you find something better, use the better thing and write one line why.
 
 Read this file whole before you start, and again whenever your memory is shortened.

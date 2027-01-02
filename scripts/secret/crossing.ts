@@ -1,3 +1,4 @@
+import {cityChecks} from "./cityTest";
 import similar from "../../src/quest/data/lookalikes.json";
 import seenPairs from "../../src/quest/data/clash-seen.json";
 import { deliveryLine, lines, routeUrl, routeClips, clockCalls } from "../../src/quest/secret/directions";
@@ -20,6 +21,7 @@ Object.assign(globalThis, {
   document: page,
 });
 import { ALL_WORDS, SPELLED } from "../../src/quest/words";
+cityChecks();
 const pictures = ALL_WORDS.filter((w) => w.emoji).slice(0, 3);
 const tasks = Array.from({ length: 6 }, (_, i) => ({ word: pictures[i % 3], choices: pictures.slice() }));
 const calls: string[][] = [];

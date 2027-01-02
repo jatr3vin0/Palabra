@@ -1,5 +1,7 @@
 # The twelve roads · campaign standard
 
+For the [20-chapter immersive path](SECRET-WORLD-ROADMAP.md), carry these craft standards forward and follow the [new journey rules](SECRET-WORLD-IMMERSIVE.md) for entry, game discovery, test loss, travel, revisits and saves. The numbers in the tables below refer to preview dungeons. The forty playable roads have their own numbering.
+
 The Fair taught us that the price and the choice matter. The ravine gave a spoken word a second use. The castle put tools inside breakables and asked players to carry them elsewhere. The garden gave a friend a reason to stay close. The river made those choices visible in the duel. Use the following checklist when changing any of the twelve roads.
 
 1. Keep a recognizable place, landmark, atmosphere and boss pattern. A timed threat belongs in the garden. The ravine retains its full length.
@@ -32,6 +34,8 @@ The Fair taught us that the price and the choice matter. The ravine gave a spoke
 | 10 · Castillo | 37 | 3 | 32 | 19 | 16 | 6 | Build six mechanisms. Star locations stay fixed across the sixteen rooms. |
 | 11 · Terreno | 44 | 4 | 59 | 21 | 17 | 6 | Stay awake with Esperanza. Consider what Burbuja's money will cost. |
 | 12 · Río | 41 | 4 | 48 | 21 | 18 | 8 | Search the coves, help the pilgrims and take a friend into the final duel. |
+
+The local [City of Destruction](IMMERSIVE-01.md) is separate from the first row. It has 24 enemy sites including 22 mobile enemies, four roles, 32 containers, ten potential star sites, six visitors with offers and three real game portals. Run `city-phone` and `secret-crossing` for its checks.
 
 The figures describe what can be found. A direct route can skip optional encounters. The table includes fixed fire sentries as an extra type. All twelve roads also pass the twenty-creature check with every sentry removed. Treasure counts combine bonus chests, hidden treasures and eligible star locations, with a maximum of three stars per play. Optional visits count the new roadside group in 1–7, the trade stalls in 8 and all visitor sites in 9–12. A person can appear more than once. Existing story and puzzle hosts in 1–8 are additional. The castle uses its own workshop instead of the traveling puzzle board.
 

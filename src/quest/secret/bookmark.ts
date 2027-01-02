@@ -1,5 +1,7 @@
 // A bookmark for this one preview, separate from rewards and the live map.
 // Save word IDs, not definitions, URLs, audio buffers, input or render objects.
+import {City} from "./city"
+import {saveTrip,type Trip} from "../immersive"
 import { restoreRequests } from "./errands";
 import { BY_ID } from "../words";
 import { clash } from "../clash";
@@ -96,6 +98,7 @@ function snapshot(g: Game) {
   return {
     river:g.river?.memory(),final:g.level===12?g.finalState():undefined,
     veil:g.level===11?{n:g.veils,mirrors:g.mirrors}:undefined,dream:g.dream?.memory(),route:v?.route?.save(),castle:g.castle?.memory(),ravine:g.ravine?.snapshot(),wounds:g.wounds,promise:g.promise,pendant:g.pendant,blessing:g.blessing,feathers:g.feathers,
+    risingAir:g.trip&&g.risingAir,
     speaker: g.speaker,
     chimes: g.chimes,
     chapter: g.level,
@@ -165,7 +168,7 @@ const stages =
   "hunt trail vault seal device fetch riddle cache scroll arrive fight wake stagger challenge question retry finish flee gate door opening".split(
     " ",
   );
-export function reopen(raw: string | null, chapter = 1) {
+export function reopen(raw: string | null, chapter = 1,trip?:Trip) {
   if (!raw || raw.length > (chapter>=9?32000:16000)) return;
   try {
     const b: ReturnType<typeof snapshot> = JSON.parse(raw),
@@ -216,8 +219,9 @@ export function reopen(raw: string | null, chapter = 1) {
     if (r) {
       const d = r.data;
       if (d.level !== s.round || !hall.every((k) => Object.prototype.hasOwnProperty.call(d, k))) return;
-      const v = chapter===12?new River(d.flip,lesson):chapter===11?new Dream(d.flip,lesson):chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
+      const v = trip?new City(trip):chapter===12?new River(d.flip,lesson):chapter===11?new Dream(d.flip,lesson):chapter===10?new Castle(d.flip,lesson,b.castle?.layout===undefined || b.castle.layout===1):chapter===9?new Ravine(d.flip,lesson):chapter===8?new Fair(d.flip,lesson):chapter===7?new Hollow(d.flip):chapter >= 2 ? new Harbor(d.flip, chapter === 3, chapter===4,chapter>=5,chapter===6) : new Vault(d.level, d.want === "R", d.flip);
       Object.assign(v, fields(d, hall));
+      if(v instanceof City)v.sync();
       if (v instanceof Harbor) {
         const a = b.port;
         if (
@@ -369,6 +373,7 @@ export function reopen(raw: string | null, chapter = 1) {
         g.errands.restore(b.errands);
         g.chimes = b.chimes??0;
         Object.assign(g, fields(s, player));
+        g.risingAir=!!g.trip&&!!b.risingAir&&g.attack==="bomb";
         if(chapter===12&&b.final)g.resumeFinal(b.final);
         if(chapter===11&&b.veil){
           const {n,mirrors}=b.veil;
@@ -377,6 +382,7 @@ export function reopen(raw: string | null, chapter = 1) {
             &&mirrors.every(i=>[-1,0,1,2].includes(i)))g.mirrors=mirrors.slice();
         }
         g.vault = vault;
+        if(g.trip && g.city){g.city.sync();g.text="";g.dx=g.dz=0;g.city.cooldown=.6}
         g.gems = new Set(b.gems);
         g.order.splice(0, g.order.length, ...b.order);
         g.pattern = b.pattern;
@@ -451,4 +457,47 @@ export function previewBookmark(params: URLSearchParams, hero: string) {
       };
     },
   };
+}
+
+export function cityBookmark(trip:Trip) {
+  const saved=reopen(trip.snapshot||trip.town,1,trip)
+  if(saved&&trip.replay){
+    // Only a real loss redraws the order. Persist this draw before leaving for the replay.
+    const cards=saved.lesson.rounds.splice(boxZ.length)
+    for(const card of cards)card.choices=shuffleCity(card.choices)
+    saved.lesson.rounds.push(...shuffleCity(cards))
+  }
+  return {saved,attach(g:Game){
+    const write=()=>{
+      if(trip.pending||g.phase==="portal"||g.phase==="pull")return
+      const snap=bookmark(g)
+      if(g.tries<0||g.phase==="lost"){
+        trip.replay=true;trip.snapshot=trip.town
+      }else if(g.phase==="opening"||g.phase==="win"){
+        trip.departure=trip.cleared=true
+        trip.snapshot=""
+      }else if(snap){
+        trip.snapshot=snap
+        if(g.city&&!g.city.foe&&!g.city.exitTime)trip.town=snap
+      }
+      if(!saveTrip(trip))trip.warning="No hay espacio para guardar."
+    }
+    g.checkpoint=write
+    const id=window.setInterval(write,3200)
+    window.addEventListener("pagehide",write)
+    document.addEventListener("visibilitychange",write)
+    return ()=>{
+      clearInterval(id);g.checkpoint=undefined
+      window.removeEventListener("pagehide",write)
+      document.removeEventListener("visibilitychange",write)
+    }
+  }}
+}
+function shuffleCity<A>(a:A[]){
+ const copy=a.slice()
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[copy[i],copy[j]]=[copy[j],copy[i]]
+ }
+ return copy
 }

@@ -1,3 +1,5 @@
+import {City,sites as citySites} from "./city"
+import type {Trip} from "../immersive"
 import { Errands } from "./errands";
 import { Company } from "./company";
 import { lines } from "./directions";
@@ -93,6 +95,7 @@ export class Game {
   get puzzle() {
     return this.phase === "fetch" || this.phase === "riddle" || this.phase === "challenge";
   }
+  get city(){return this.vault instanceof City?this.vault:undefined}
   get river(){return this.vault instanceof River?this.vault:undefined}
   finalState(){return {hits:this.openingHits,earned:this.earnedOpening}}
   resumeFinal(s:ReturnType<Game["finalState"]>){
@@ -254,7 +257,7 @@ export class Game {
     this.next("vault");
   }
   leaveVault() {
-    if (this.harbor||this.ravine) {
+    if (this.harbor||this.ravine||this.city) {
       this.vault = undefined;
       this.round = 3;
       this.x = this.tilt = this.look = this.scrollX = 0;
@@ -452,6 +455,7 @@ export class Game {
   constructor(
     readonly pack: Lesson,
     readonly outfit: Outfit,
+    readonly trip?:Trip,
   ) {
     this.order = Array.from({ length: this.lockCount }, (_, i) => i);
     this.errands = new Errands(pack.requests ?? []);
@@ -462,7 +466,7 @@ export class Game {
     this.tries = this.skills.revive;
   }
   get moving() {
-    if(this.errands.open||this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
+    if(this.city?.panel||this.errands.open||this.company.open||this.vision||this.field?.open||this.fair?.trial||this.ravine?.trade)return false;
     return ["vault", "trail", "hunt", "cache", "fight", "finish", "gate"].includes(this.phase);
   }
   get battle() {
@@ -586,6 +590,7 @@ export class Game {
     this.picked = -1;
     this.delay = 0;
     this.miss = -1;
+    if(this.trip && (p==="opening"||p==="win"||p==="door"||p==="fight"||p==="cache"))this.checkpoint?.();
     if (text) this.cue(text, p === "arrive" && (text===V.sleep||text === L.warning||text===story.roar||text===story.voice));
   }
   // Loss of focus (including the browser toolbar) isn't a request to pause.
@@ -725,6 +730,7 @@ export class Game {
     if (v && !v.foe) {
       if(this.field)return this.field.packed&&this.field.near?"deliver":"blade";
       const k = v.close?.kind;
+      if(this.city&&k&&citySites[k]&&!v.foe)return k==="D"?"key":"touch";
       if(this.ravine&&!v.foe&&k&&"mpechnwdayr".includes(k))return "talk";
       if(k&&this.fair)return this.fair.icon(k);
       if(k&&this.hollow)return this.hollow.icon(k);
@@ -880,7 +886,7 @@ export class Game {
         const damage = Math.min(
           this.dragon,
           (aided?1.5:1)*((riposte ? 13 : 8.6) + this.outfit.gear("sword") * 0.46) *
-            (this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
+            (this.trip?(riposte?.86:.63):this.level===12?(riposte?.24:.19):this.level===11?(riposte?.48:.36):this.level===10?(riposte?.51:.39):this.level===9?((this.wounds&2)?.43:.54):this.level===8?.51:this.level===7?.53:this.level===6?.54:this.level===5?.56:this.level === 4 ? 0.61 : this.level === 3 ? 0.69 : this.level === 2 ? 0.86 : 1),
         );
         this.dragon -= damage;
         this.signal(aided?"ally":"hit", Math.ceil(damage));
@@ -914,7 +920,8 @@ export class Game {
     }
   }
   private enterDoor() {
-    this.tries = this.skills.revive;
+    if(this.trip?.cleared){this.next("opening",L.victory);this.audio.fx("gate");return}
+    this.tries = this.trip?0:this.skills.revive;
     this.next("door", this.pack.rounds[boxZ.length].word.es);
     this.audio.fx("lock");
     this.lock = 0.45;
@@ -1115,6 +1122,7 @@ export class Game {
     this.telegraph();
   }
   private telegraph() {
+    this.risingAir=false;
     this.feedback=undefined;
     this.attack = this.pattern.shift()!;
     if(this.attack==="sand"||this.attack==="howl"||this.attack==="gale"||(this.level===12||this.level===9)&&this.attack==="fire"||this.level===6&&this.attack==="fire"||this.level===5&&this.attack==="fire"&&this.pattern[0]==="bomb"&&this.dragon<=50){
@@ -1165,7 +1173,31 @@ export class Game {
       -3,
     );
   }
+  // The glassworks and the tower vents share one set of bellows.
+  risingAir=false;
+  get canVent(){
+    return !!this.trip?.flags.vent && this.phase==="fight" && this.attack==="bomb" &&
+      !this.risingAir && this.beat<this.warn && !this.suspended;
+  }
+  vent(){
+    if(!this.canVent)return;
+    this.risingAir=true;
+    this.audio.say("el viento");
+    this.audio.fx("wind");
+    this.changed++;
+    this.checkpoint?.();
+  }
   private damage() {
+    if(this.trip && this.risingAir && this.attack==="bomb"){
+      const f=this.trip.flags;
+      const force=6+2*(Number(!!f.fireg)+Number(!!f.fired)+Number(!!f.firee));
+      const damage=Math.min(force,Math.max(0,this.dragon-1));
+      this.dragon-=damage;
+      this.earnedOpening=true;this.recoil=.7;this.counter=1.55;
+      this.signal("hit",damage);this.shake=.15;
+      this.audio.fx("boom");this.impact(this.bx,this.bz,0xffac39,false,1.8);
+      this.changed++;return;
+    }
     const d = Math.hypot(this.x - this.aimX, this.z - this.aimZ);
     const near = Math.hypot(this.x - this.bx, this.z - this.bz);
     const avoid =
@@ -1202,7 +1234,12 @@ export class Game {
       this.blocks--;
       this.parry = 0.28;
       this.signal("block");
-      const reflect = this.level >= 3 && (this.attack === "fire"||this.attack==="gale"||this.attack==="howl"||this.attack==="sand");
+      if(this.trip&&this.attack==="fire"){
+        this.dragon=Math.max(1,this.dragon-9)
+        this.signal("hit",9);this.audio.fx("wind");this.recoil=.6
+        this.impact(this.bx,this.bz,0x58efff,false,2)
+      }
+      const reflect = (this.level >= 3||this.trip) && (this.attack === "fire"||this.attack==="gale"||this.attack==="howl"||this.attack==="sand");
       this.counter = reflect ? 1.6 : 1.22;
       if (reflect) {
         this.audio.fx("anvil", 0.85, -3);
@@ -1403,7 +1440,7 @@ export class Game {
       if(this.errands.listening&&!this.audio.busy){this.errands.listening=false;this.changed++}
       return;
     }
-    if (this.company.open||this.vision||this.suspended||this.field?.open) return;
+    if (this.city?.panel||this.company.open||this.vision||this.suspended||this.field?.open) return;
     const route=this.vault?.route;
     if(route?.pickup)route.pickup=Math.max(0,route.pickup-dt);
     if(route?.reveal)route.reveal=Math.max(0,route.reveal-dt);
@@ -1475,6 +1512,14 @@ export class Game {
       case "pull":
         this.z = 17 - 4.52 * this.portal ** 1.6;
         if (this.age > 1.54) {
+          if(this.trip){
+            this.round=1
+            this.vault=new City(this.trip)
+            this.next("vault")
+            this.audio.fx("bell",.65)
+            this.checkpoint?.()
+            break
+          }
           if (this.level >= 2) {
             this.round = 1;
             const world = this.level===12?new River(Math.random()<.5,this.pack):this.level===11?new Dream(Math.random()<.5,this.pack):this.level===10?new Castle(Math.random()<.5,this.pack):this.level===9?new Ravine(Math.random()<.5,this.pack):this.level===8?new Fair(Math.random()<.5,this.pack):this.level===7?new Hollow(Math.random()<.5):new Harbor(Math.random() < 0.5, this.level === 3, this.level===4,this.level>=5,this.level===6);

@@ -1,4 +1,5 @@
 import * as T from "three";
+import {sites as citySites} from "./city"
 import {lightTrail} from "./lightTrail";
 import {fieldView} from "./fieldView";
 import { watchSpeed } from "../speed";
@@ -120,7 +121,7 @@ export function sceneFor(
   // Calibrated against the animated GLB (1.95 m idle, 2.25 m pounce).
   const wolfFrame={scale:2.16,nearest:7.08};
   const chimeraFrame={height:3.34,nearest:6.86,lift:.113};
-  const gusts=g.level>=6?Array.from({length:4},(_,i)=>{
+  const gusts=g.level>=6||g.trip?Array.from({length:4},(_,i)=>{
     const mesh=new T.Mesh(new T.TorusGeometry(1,.026,5,36,pi*1.74),new T.MeshBasicMaterial({
       color:g.level===8?(i%2?0xffa335:0xffed77):i%2?0x68faff:0xfff6bc,transparent:true,depthWrite:false
     }));
@@ -353,6 +354,7 @@ export function sceneFor(
       if (v.foe?.kind === "M" || (!v.foe && breakable(v.close))) pitch += 0.18;
       if(g.field?.near&&!v.foe&&!g.aiming&&v.steer<=0)pitch+=g.field.packed&&g.field.kind==="stone"?.29:.105;
       if (v.foe?.kind === "F") pitch -= 0.081;
+      if(g.city?.above){cy+=9;pitch+=.136;}
       if (g.seal) {
         const lock = focusSeal(g.seal.kind === "glass", v.exit.x, h, sealPixels, g.seal.opening);
         cx = lock.x;
@@ -502,7 +504,7 @@ export function sceneFor(
     boss.position.z -= g.recoil * 1.53;
     boss.rotation.x = -g.recoil * 0.56;
     for(const [i,r] of gusts.entries()){
-      r.visible=p==="fight"&&(g.attack==="gale"||g.attack==="howl"||g.attack==="sand")&&g.beat<g.warn+.48;
+      r.visible=p==="fight"&&(g.risingAir||g.attack==="gale"||g.attack==="howl"||g.attack==="sand")&&g.beat<g.warn+.48;
       if(!r.visible)continue;
       const back=g.counter>0&&g.beat>g.warn;
       const u=back?clamp(1-(g.beat-g.warn)*2.8+.046*i,0,1):clamp((g.beat/g.warn-.23-i*.055)/.67,0,1);
@@ -513,6 +515,11 @@ export function sceneFor(
         r.position.x=g.x+(g.aimX-g.x)*u;
       }
       r.rotation.set(.27*Math.sin(t*6+i),.26*Math.cos(t*7+i),t*5+pi*i*.5);
+      if(g.risingAir){
+        const lift=(g.beat*1.36+i*.22)%1;
+        r.rotation.set(pi/2,0,-t*4+i)
+        r.position.set(g.bx,.19+lift*3.8,g.bz+2)
+      }
       if(g.level===7)r.position.y-=.49;
       r.scale.setScalar((g.level===7?1.13:.48)+u*1.25+i*.099);
       r.material.opacity=clamp((g.warn+.45-g.beat)*3,0,g.level===7?.59:.9);
@@ -745,9 +752,9 @@ export function sceneFor(
     trailLights(g, camera, pace.tier);
     props(g);
     if (world) world.sky.visible = !g.vault;
-    scene.fog!.color.setHex(g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
+    scene.fog!.color.setHex(g.city?0x9f6165:g.vault ? [0x10172c, 0x57999e, 0x241531][g.vault.level - 1] : 0x47759e);
     scene.background = g.vault ? scene.fog!.color : null;
-    (scene.fog as T.FogExp2).density = g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
+    (scene.fog as T.FogExp2).density = g.city?(pace.tier>=2?.065:.043):g.seal ? 0.022 : g.vault ? 0.083 : 0.043;
     if (g.vault) {
       if(g.ravine){
         const v=g.ravine;
@@ -895,6 +902,19 @@ export function sceneFor(
     if (g.errands.open || g.company.open || g.fair?.trial || g.fair?.flight || g.seal || g.harbor?.device || g.harbor?.reveal) return;
     if (g.vault) {
       const v = g.vault;
+      if(g.city?.above){
+        if(g.city.beacon)g.city.light(g)
+        return
+      }
+      if(g.city&&!v.foe&&!g.city.panel){
+        const touched=v.marks.find(m=>citySites[m.kind]&&v.visible(m)&&Math.hypot(m.x-v.x,m.z-v.z)<15&&
+          ray.ray.distanceToPoint(new T.Vector3(m.x,1.21,m.z))<1.14)
+        if(touched){
+          if(touched===v.close)v.act(g)
+          else v.travel(touched)
+          return
+        }
+      }
       const traveler=g.level<8&&g.company.nearest(g,v,pace.tier>=2?8:14);
       if(traveler&&ray.ray.distanceToPoint(new T.Vector3(traveler.x,1.22,traveler.z))<.76){
         if(Math.hypot(v.x-traveler.x,v.z-traveler.z)<5.4)g.company.meet(g);
